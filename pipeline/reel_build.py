@@ -48,7 +48,7 @@ body{{font:11px/1.45 sans-serif;margin:18px;color:#1f2b2b}} h1{{font-size:16px;m
 .grid{{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}} figure{{margin:0}} img{{width:100%}} figcaption{{text-align:center;font-size:9px}}
 .box{{border:1px solid #ccc;border-radius:6px;padding:6px 8px;margin:6px 0}} .ok{{color:#0a7a3a}} ul{{margin:2px 0 2px 16px;padding:0}}
 </style></head><body>
-<h1>Review sheet · {e(rd['id'])} · « بدون رياء » · format {rd['format']} ({e(FMT_NAME[rd['format']][1])}) · {rd['duration']} s · theme {e(rd['theme'])} · {e(rd.get('scene') or (rd['stage']['setting'] if rd.get('stage') else (rd['motifs'][0]['motif'] if rd.get('motifs') else '')))}</h1>
+<h1>Review sheet · {e(rd['id'])} · « بدون رياء » · format {rd.get('format') or rd['id'].rsplit('_', 1)[-1]} ({e(FMT_NAME[rd.get('format') or rd['id'].rsplit('_', 1)[-1]][1])}) · {rd['duration']} s · theme {e(rd['theme'])} · {e(rd.get('scene') or (rd['stage']['setting'] if rd.get('stage') else (rd['motifs'][0]['motif'] if rd.get('motifs') else '')))}</h1>
 <div class="box"><b>Gate:</b> <span class="ok">verify_hadith.py PASSED</span> — grade «{e(ar.get('grade',''))}», every string verbatim from HadeethEnc, text found word for word in:
 <ul>{''.join(f'<li class="ar">{e(v)}</li>' for v in verified)}</ul>
 Picture: {e(rd.get('motif_reason') or (rd.get('stage') or {}).get('why') or ('hand-made parable scene from the hadith own image' if rd.get('kind') == 'parable' else ''))}. Sound: ambience + sound effects only (no voice, no music).<br>
