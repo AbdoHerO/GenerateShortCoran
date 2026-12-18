@@ -25,7 +25,7 @@ export const STYLES = {
   },
   night: {
     gy: 1450, s: 1.95, line: null, lw: 0, silhouette: true,
-    sky: ['#070c1c', '#2a2550'], sun: '#f3ead6', cloud: '#2b2f52',
+    sky: ['#070c1c', '#3a3268'], sun: '#f3ead6', cloud: '#2b2f52',
     wall: '#141a2e', wallShade: '#0e1324', trim: '#d9b56a', floor: '#0b0f1c', floorLine: 'rgba(217,181,106,0.12)',
     wood: '#1a1e30', woodShade: '#11141f', metal: '#22283b', fabric: ['#1c2338', '#232a42', '#1a2133', '#262c47'], glass: '#3a4a78',
     plant: '#3d5a4c', leaf: '#4d7060', flower: '#ffb36b', earth: '#15192a', water: '#1d2a55', lamp: '#ffc477',
@@ -54,7 +54,7 @@ export function skinFor(style, kind, look = 1) {
   const P = STYLES[style], i = (Math.max(1, look | 0) - 1) % 4;
   const base = { line: P.line, lw: P.lw, shadow: P.shadow };
   if (P.silhouette) {
-    const sil = { robe: '#0d1322', robeShade: '#0a0f1b', limb: '#0d1322', limbShade: '#0a0f1b', hand: '#0d1322', head: '#0d1322', shoe: '#070a12', shadow: 'rgba(0,0,0,0.35)' };
+    const sil = { robe: '#151c33', robeShade: '#10162a', limb: '#151c33', limbShade: '#10162a', hand: '#151c33', head: '#151c33', shoe: '#0a0e1a', shadow: 'rgba(0,0,0,0.35)' };
     if (kind === 'woman' || kind === 'elder_woman' || kind === 'girl') return { ...sil, hijab: '#0f1628' };
     if (kind === 'boy') return { ...sil, cap: '#111a2c' };
     return { ...sil, ghutra: '#111a2c', cane: kind === 'elder' ? '#0d1322' : null };
@@ -133,7 +133,7 @@ export function sky(mood) {
       const x = hash(i * 3) * (W + 800) - 400, y = hash(i * 5) * 1100 - 200, tw = 0.4 + 0.6 * Math.abs(Math.sin(T * (0.5 + hash(i) * 2) + i));
       C.fillStyle = `rgba(255,255,255,${0.5 * tw})`; C.fillRect(x, y, 2, 2);
     }
-    glow(260, 520, 230, '#fff0d2', 0.32); circ(260, 520, 48, '#f3ead6', 0);
+    glow(170, 720, 200, '#fff0d2', 0.3); circ(170, 720, 42, '#f3ead6', 0);   // low and left: never behind the captions
     return;
   }
   // sun and drifting clouds
