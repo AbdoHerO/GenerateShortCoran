@@ -1,0 +1,18 @@
+{
+ "hid": "6211", "style": "landscape", "theme": "dawn", "duration": 27.6,
+ "hook": [1.0, 4.4],
+ "labels": [
+  {"key": "subhan", "ar": ["سبحان الله", 1], "en": ["Glory be to Allah", 1], "start": 4.9, "end": 7.0},
+  {"key": "hamd", "ar": ["الحمد لله", 1], "en": ["praise be to Allah", 1], "start": 7.1, "end": 9.2},
+  {"key": "tahlil", "ar": ["لا إله إلا الله", 1], "en": ["there is no god but Allah", 1], "start": 9.3, "end": 11.4},
+  {"key": "takbir", "ar": ["الله أكبر", 1], "en": ["Allah is the Most Great", 1], "start": 11.5, "end": 13.6},
+  {"key": "sun", "ar": ["مما طلعت عليه الشمس", 1], "en": ["everything upon which the sun rises", 1], "start": 14.8, "end": 19.2}
+ ],
+ "split": null,
+ "pages": [19.8, 25.8], "source_at": 22.4, "outro": [25.8, 27.6],
+ "sfx": [
+  {"type": "crickets", "start": 0.4, "end": 11.0, "gain": 0.2},
+  {"type": "shimmer", "start": 12.6, "end": 20.0, "gain": 0.3},
+  {"type": "shimmer", "start": 20.0, "end": 27.6, "gain": 0.18}
+ ]
+}

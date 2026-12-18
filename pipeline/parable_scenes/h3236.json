@@ -1,0 +1,16 @@
+{
+ "hid": "3236", "style": "night_house", "theme": "night", "duration": 27.0,
+ "hook": [1.0, 4.4],
+ "labels": [
+  {"key": "lastpart", "ar": ["جوف الليل الآخر", 1], "en": ["the last part of the night", 1], "start": 8.4, "end": 12.6},
+  {"key": "remember", "ar": ["يذكر الله في تلك الساعة", 1], "en": ["remember Allah at that hour", 1], "start": 15.6, "end": 19.4}
+ ],
+ "split": null,
+ "pages": [19.9, 25.2], "source_at": 22.6, "outro": [25.2, 27.0],
+ "sfx": [
+  {"type": "crickets", "start": 0.3, "end": 20.0, "gain": 0.22},
+  {"type": "shimmer", "start": 4.6, "end": 9.4, "gain": 0.12},
+  {"type": "fire", "start": 11.0, "end": 27.0, "gain": 0.1},
+  {"type": "shimmer", "start": 19.6, "end": 27.0, "gain": 0.12}
+ ]
+}

@@ -28,7 +28,8 @@ THUMP = "aevalsrc='0.7*sin(2*PI*52*t)*exp(-9*t)+0.25*sin(2*PI*78*t)*exp(-14*t)':
 def event_chains(e, D):
     """Optional scene ambience (render_data "sfx" list, used by the parable reels): filtered noise only, no melody.
     steps (period/offset: one soft footfall per step, in sync with the walk) | crickets | shimmer (soft air) |
-    fire (low roar + sparse crackle) | bellows (one breath per pump: period/offset) | waves (slow surf)."""
+    fire (low roar + sparse crackle) | bellows (one breath per pump: period/offset) | waves (slow surf) | rain |
+    swell (one soft airy swell per period: period/offset) | wind (a soft low wind rising and falling)."""
     A, B, g = float(e["start"]), float(e["end"]), float(e.get("gain", 0.3))
     win = f"between(t,{A},{B})*min(1,(t-{A})/0.6)*min(1,({B}-t)/0.6)"
     src = lambda expr: f"aevalsrc=exprs='{expr}':s=48000:d={D}"
@@ -51,6 +52,18 @@ def event_chains(e, D):
     if k == "waves":
         return [src(f"(2*random(8)-1)*{win}*(0.25+0.75*pow(0.5+0.5*sin(2*PI*0.12*t+1),3))") + f",lowpass=f=850,highpass=f=45,volume={g:.3f}",
                 src(f"(2*random(9)-1)*{win}*(0.2+0.8*pow(0.5+0.5*sin(2*PI*0.09*t+3),4))") + f",bandpass=f=2200:width_type=h:w=2500,volume={g * 0.25:.3f}"]
+    if k == "rain":   # steady rain: a soft hiss + sparse drop ticks + a low patter (noise only)
+        return [src(f"(2*random(10)-1)*{win}*(0.8+0.2*sin(2*PI*0.21*t))") + f",bandpass=f=3800:width_type=h:w=5000,volume={g * 0.55:.3f}",
+                src(f"(2*random(11)-1)*{win}*gt(random(12),0.996)*3") + f",bandpass=f=2400:width_type=h:w=2600,volume={g * 0.5:.3f}",
+                src(f"(2*random(13)-1)*{win}") + f",lowpass=f=600,highpass=f=60,volume={g * 0.7:.3f}"]
+    if k == "swell":   # one soft airy swell per period (period/offset), e.g. each time something is raised: noise only
+        P, O = float(e["period"]), float(e.get("offset", A))
+        env = f"if(lt(mod(t-{O}+{P},{P}),0.6*{P}),pow(sin(PI*mod(t-{O}+{P},{P})/(0.6*{P})),2),0)"
+        return [src(f"(2*random(15)-1)*{win}*{env}") + f",highpass=f=1600,lowpass=f=6500,volume={g:.3f}",
+                src(f"(2*random(16)-1)*{win}*{env}") + f",lowpass=f=420,highpass=f=50,volume={g * 0.8:.3f}"]
+    if k == "wind":    # a soft low wind rising and falling over the window (darkness rolling in): noise only
+        return [src(f"(2*random(17)-1)*{win}*(0.55+0.3*sin(2*PI*0.11*t+1)+0.15*sin(2*PI*0.37*t))") + f",lowpass=f=520,highpass=f=55,volume={g:.3f}",
+                src(f"(2*random(18)-1)*{win}*(0.4+0.6*pow(0.5+0.5*sin(2*PI*0.13*t+2),3))") + f",bandpass=f=900:width_type=h:w=700,volume={g * 0.25:.3f}"]
     raise SystemExit(f"sfx: unknown event type {k!r}")
 
 
