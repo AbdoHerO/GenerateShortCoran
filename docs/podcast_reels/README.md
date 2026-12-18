@@ -72,13 +72,16 @@ Reuse them; do not start a new engine.
 | Path | Committed | What |
 |---|---|---|
 | `podcast/fanjan_277/source.json` | yes | episode facts, audio path + sha256, transcription settings |
-| `podcast/fanjan_277/clips.json` | yes | clip plan: id, start, end, title (our words), idea, status |
+| `podcast/fanjan_277/clips.json` | yes | clip plan: id, start, end, title (our words), idea, why, review notes, measured pauses, status |
+| `podcast/fanjan_277/CLIPS.md` | yes | the same plan as a readable table (`podcast_clips.py fanjan_277 md`) |
 | `pipeline/podcast_transcribe.py` | yes | pass 1 (whole episode) and pass 2 (one clip), resumable |
-| `pipeline/podcast_clips.py` | yes | helper: search the transcript, print a time range, cut a clip's audio |
+| `pipeline/podcast_clips.py` | yes | helpers: `find`, `show`, `list`, `snap` (cut points onto measured silences), `cut`, `md`, `previews` |
+| `media/podcast/previews/*.mp3`, `media/podcast/fanjan_277_clip_previews.zip` | **no** | one MP3 per candidate clip, for the owner to listen to (`podcast_clips.py fanjan_277 previews`) |
 | `media/podcast/fanjan_277_huzaimi.mp3` | **no** | the episode audio (owner's Google Drive) |
 | `data/podcast/fanjan_277/chunks/*.json` | **no** | pass 1 checkpoints (10 min each) |
 | `data/podcast/fanjan_277/transcript.{json,txt}` | **no** | pass 1 merged: segments + word timings |
 | `data/podcast/fanjan_277/clips/<id>.words.json` | **no** | pass 2 words of one clip (captions) |
+| `data/podcast/fanjan_277_huzaimi/rms10ms.npy` | **no** | loudness envelope (10 ms) used by `snap`, rebuilt in about 40 s |
 
 ## 5. How to resume in a new session
 1. Run `bash scripts/cloud-setup.sh`, then check out the working branch (CLAUDE.md, "Working conventions").
@@ -91,10 +94,14 @@ Reuse them; do not start a new engine.
    - Its PyAV decoder is skipped on purpose (PyAV 16 rejects `metadata_errors`). The script decodes with ffmpeg
      instead.
 4. **Transcript (pass 1):** `.venv/bin/python -I -X utf8 pipeline/podcast_transcribe.py fanjan_277`.
-   - It takes about 37 min on 4 CPU cores, at about 5× real time, and resumes from its chunks.
+   - It took 55 min on 4 CPU cores (about 3.3× real time) on 2026-12-18. It resumes from its chunks.
    - It ends with `TRANSCRIPT OK`.
-5. **Clip words (pass 2), per chosen clip:** `… pipeline/podcast_transcribe.py fanjan_277 --clip <id>`.
-6. Continue from section 6.
+5. **Listen:** `… pipeline/podcast_clips.py fanjan_277 previews` cuts every clip into `media/podcast/previews/`.
+   - To change a cut, edit `start`/`end` in `clips.json` and re-check the edge by ear or by re-transcribing it. Then
+     regenerate `CLIPS.md`.
+   - Whisper word times are off by up to about 0.5 s. Never trust them alone for a cut.
+6. **Clip words (pass 2), per chosen clip:** `… pipeline/podcast_transcribe.py fanjan_277 --clip <id>`.
+7. Continue from section 6.
 
 ## 6. State and next steps
 See the dated log at the end of this file. The newest entry is the current state.
@@ -123,3 +130,16 @@ Pipeline:
   - Whisper benchmark on 4 CPU cores: `large-v3-turbo` int8 beam 1 runs at about 4–5× real time with usable
     Arabic.
   - Pass 1 transcript started.
+  - Pass 1 finished: 5 805 segments, 22 854 words.
+  - The transcript was read in three one-hour parts, and **38 candidate clips** were written to
+    `podcast/fanjan_277/clips.json`.
+    - Each clip has an `idea`, a `why` and a `review` field listing the risks: recognition errors, Quran or hadith
+      quoted, and sensitive points.
+    - The cut times are snapped onto real pauses in the audio (`podcast_clips.py snap`). Whisper's word times run
+      back to back, so they cannot show pauses.
+    - Every start and end was re-transcribed to check that no word is cut.
+  - **Avoided on purpose:**
+    - segments that depend on verses (Adam in Paradise; rulings between men and women);
+    - the passages on Nietzsche, the Nazi camps and globalisation;
+    - the "welcome enmities" passage, because a cut would drop the guest's own qualifier.
+  - **Next:** the owner picks the clips, then the renderer's `podcast` mode is built (section 6, steps 4–8).
