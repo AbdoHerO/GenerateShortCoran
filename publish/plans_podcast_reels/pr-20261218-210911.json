@@ -1,0 +1,291 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261218-210911.zip",
+ "badges": [
+  {
+   "name": "علاقات",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "لوحة حية",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "ليل سينمائي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "خط يدوي",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "علاقات - أنت تختار من يبقى - c28",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/لوحة حية",
+   "badges": [
+    "علاقات",
+    "لوحة حية",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«أنت تختار من يبقى» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 8436.6–8492.6 s · When you meet an old acquaintance you decide in seconds: answer coldly but politely and the old relationship fades, answer warmly and it comes back to life - relationships are a choice, not an obligation.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "painterly",
+    "c28"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c28 · Fanjan 277 · video sha256 f32f774f6eed",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c28/pub/alaqat_c28.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c28/pub/alaqat_c28_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c28/pub/alaqat_c28_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c28/pub/alaqat_c28_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - شبكة المتأثرين بخلافك - c29",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/لوحة حية",
+   "badges": [
+    "علاقات",
+    "لوحة حية",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«شبكة المتأثرين بخلافك» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 8658.4–8715.6 s · A quarrel hurts a whole network: after coaching his son to apologise to his mother, he asked the son to apologise to him too (she is his wife) and to his siblings (she is their mother) - every relationship is a responsibility.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "painterly",
+    "c29"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c29 · Fanjan 277 · video sha256 6397e19f04ad",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c29/pub/alaqat_c29.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c29/pub/alaqat_c29_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c29/pub/alaqat_c29_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c29/pub/alaqat_c29_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - الضغينة سجن لصاحبها - c30",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ليل سينمائي",
+   "badges": [
+    "علاقات",
+    "ليل سينمائي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«الضغينة سجن لصاحبها» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 8993.4–9039.7 s · The more enemies you keep, the smaller your world gets; like a jailer who is himself locked in with his prisoners, release the grudges in your chest, because a grudge is a poison that kills whoever holds it.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "night",
+    "c30"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c30 · Fanjan 277 · video sha256 cf5b8f3588bb",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c30/pub/alaqat_c30.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c30/pub/alaqat_c30_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c30/pub/alaqat_c30_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c30/pub/alaqat_c30_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - بين المحبة والتعلق المرهق - c31",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ليل سينمائي",
+   "badges": [
+    "علاقات",
+    "ليل سينمائي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«بين المحبة والتعلق المرهق» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 9046.9–9109.2 s · The more intense a relationship becomes the shorter it lasts; attachment is like driving in first gear with the engine screaming - love is sweet and renewing, obsessive passion is torment and a disease.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "night",
+    "c31"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c31 · Fanjan 277 · video sha256 3dee8ee74abe",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c31/pub/alaqat_c31.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c31/pub/alaqat_c31_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c31/pub/alaqat_c31_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c31/pub/alaqat_c31_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - علامات التعلق المؤذي - c32",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/خط يدوي",
+   "badges": [
+    "علاقات",
+    "خط يدوي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«علامات التعلق المؤذي» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 9122.6–9163.4 s · Do you sacrifice because you love, or to make them love you? Three signs of unhealthy attachment: thinking of the person when absent, fixating on them when present, and wanting to own them.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "doodle",
+    "c32"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c32 · Fanjan 277 · video sha256 51e69d05fcda",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c32/pub/alaqat_c32.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c32/pub/alaqat_c32_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c32/pub/alaqat_c32_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c32/pub/alaqat_c32_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "c28",
+  "c29",
+  "c30",
+  "c31",
+  "c32"
+ ],
+ "_video_sha256": {
+  "c28": "f32f774f6eeded662751d300da07e086471cf1e8ab4ba50aa6c0b7682c91f3fb",
+  "c29": "6397e19f04ada01f1d8dfc507ab8d0e2c8daaa365811af775706fe86ce75f2b5",
+  "c30": "cf5b8f3588bbe334ad1c0fb1f441f68053798b4ff58ae708aad0726836ff0b9a",
+  "c31": "3dee8ee74abe7cf8b1815ea8cb3393d9acf31f9f1b6f4d8670279d40f327f22d",
+  "c32": "51e69d05fcda12d6a8812298d765c31194a9158317876e43af7120c698aa5caa"
+ }
+}
