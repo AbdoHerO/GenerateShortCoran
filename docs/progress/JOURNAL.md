@@ -1439,3 +1439,8 @@ all 46 videos. Reports: `out/wip/review_5a_gloss.md`, `review_5b_gloss.md`, `rev
   - added `pipeline/podcast_clips.py`;
   - made the pass 1 transcript and the candidate clip list (`podcast/fanjan_277/clips.json`).
 - **Waiting on the owner:** which clips to make first.
+- **Animation styles (same day):**
+  - The owner sent 8 example reels and asked for real character animation in 4–5 styles.
+  - Built `renderer/js/puppet.js` (faceless jointed rig, walk cycle, gestures, turns, props) and
+    `renderer/podlab.html` with 5 styles: parchment, flat, night, painterly, doodle.
+  - Rendered a 19 s excerpt of c28 in each style. Write-up: `docs/podcast_reels/ANIMATION_STYLES.md`.

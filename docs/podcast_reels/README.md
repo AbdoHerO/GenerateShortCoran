@@ -39,6 +39,17 @@ The studio already has most of this:
 - `renderer/js/scenes_lib.js` has faceless people, settings and the camera moves.
 Reuse them; do not start a new engine.
 
+**Update 2026-12-18:**
+- The owner sent 8 more examples and asked for real character animation in 4–5 styles.
+- `docs/podcast_reels/ANIMATION_STYLES.md` holds:
+  - the analysis of the examples;
+  - the comparison of methods;
+  - the new puppet rig (`renderer/js/puppet.js`);
+  - the 5 styles: parchment, flat, night, painterly, doodle;
+  - the working prototype (`renderer/podlab.html`);
+  - the production plan;
+  - the owner's open decisions.
+
 ## 3. Rules for this project
 1. **Faceless always.** Never draw eyes, a mouth, a nose or eyebrows on any figure.
    - The host and the guest are shown as **generic** figures: never a likeness of the real people, and never a photo
@@ -112,7 +123,8 @@ Pipeline:
 3. ✅ Candidate clips listed in `podcast/fanjan_277/clips.json` (`status: "candidate"`).
 4. ⏳ **The owner picks the clips** and the first one to build. Mark them `status: "chosen"`.
 5. ☐ Pass 2 words for each chosen clip, then a caption check by ear.
-6. ☐ **Renderer:** a `podcast` mode on top of the stage look in `renderer/js/reminder.js`.
+6. ◐ **Renderer:** the prototype `renderer/podlab.html` and `renderer/js/puppet.js` work in 5 styles
+   (`ANIMATION_STYLES.md`). Production needs the storyboard reader and the gate (ANIMATION_STYLES.md §6).
    - The clip audio is the soundtrack.
    - Captions are 1–3 words, timed to pass-2 words.
    - Scenes come from `scenes_lib.js` with faceless figures.
@@ -143,3 +155,15 @@ Pipeline:
     - the passages on Nietzsche, the Nazi camps and globalisation;
     - the "welcome enmities" passage, because a cut would drop the guest's own qualifier.
   - **Next:** the owner picks the clips, then the renderer's `podcast` mode is built (section 6, steps 4–8).
+  - **Animation styles:**
+    - Built a faceless puppet rig with walk cycles, gestures, turns and props
+      (`renderer/js/puppet.js`).
+    - Rendered a 19 s excerpt of c28 in 5 styles with the real audio (`renderer/podlab.html`,
+      `pipeline/podcast_lab.py`). The videos are in `out/lab/` and are not committed.
+    - Details and the owner's open decisions are in `ANIMATION_STYLES.md`.
+    - Rendering runs at about 0.1 s per frame.
+  - **Waiting on the owner:**
+    - which styles to use;
+    - whether women may appear as covered, faceless figures;
+    - the series title;
+    - which clips to make first.
