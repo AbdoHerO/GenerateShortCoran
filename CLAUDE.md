@@ -101,6 +101,20 @@ The owner wants the production to run without stopping and without their action:
 - **Read `docs/podcast_reels/README.md` first.** It holds the rules, the files, how to resume and the current state.
 - Its output is for **private use only**: Creative Hub drafts and local copies, never YouTube.
 - Never commit its audio, video or transcript (`media/` and `data/` are git-ignored), nor the Drive link.
+- **Owner decisions (2026-12-18, second round):**
+  - each clip gets the style that fits it;
+  - women appear in an abaya and hijab, faceless;
+  - the series title stays «علاقات»;
+  - **build all 38 clips now**, with many objects, interactions, characters and scene changes so that no video is
+    boring;
+  - publish them as Creative Hub drafts.
+- **Autonomous operation applies to this project too** (section "Autonomous operation and usage limits"):
+  - check the 5-hour usage before token work;
+  - at 95% or more, stop the token work, leave background renders running, and resume with `send_later` at the
+    reset + 1 minute;
+  - always keep one pending resume;
+  - never wait for the owner.
+  - Progress is in `podcast/fanjan_277/PROGRESS.md`.
 
 ## Working conventions
 - **Start of a session:** `bash scripts/cloud-setup.sh` must print `SETUP OK`. Then work on the branch
