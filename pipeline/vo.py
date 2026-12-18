@@ -2,6 +2,7 @@
 NEVER for the Quran).
 
   python pipeline/vo.py <hadeethenc_id> [--parts title,hadeeth] [--out data/h_<id>_P/vo]
+  python pipeline/vo.py <hadeethenc_id> --labels data/h_<id>_P/render_data.json     (story mode: narrator line + captions)
 
 What it voices: only HadeethEnc strings, verbatim (title, the hadith with its diacritics). Formatting marks that are
 not words are removed before synthesis («», ZWNJ). A Quran quotation ({…} or ﴿…﴾) is NEVER sent to the voice: the
@@ -95,12 +96,27 @@ def duration(wav):
                                 capture_output=True, text=True).stdout.strip() or 0)
 
 
-def make(hid, parts=("title", "hadeeth"), out=None):
+def make(hid, parts=("title", "hadeeth"), out=None, labels_rd=None):
     src = json.loads((ROOT / "data" / f"h_{hid}" / "source.json").read_text(encoding="utf-8"))
     ar = src["ar"]
     d = pathlib.Path(out) if out else ROOT / "data" / f"h_{hid}_P" / "vo"
     d.mkdir(parents=True, exist_ok=True)
     segs = []
+    if labels_rd:
+        # story mode: the narrator reads the narrator line, then exactly the captions of the reel (verbatim slices of
+        # the hadith made by parable_prepare.py), each at its caption's time
+        rd = json.loads(pathlib.Path(labels_rd).read_text(encoding="utf-8"))
+        intro = (ar.get("hadeeth_intro") or "").strip()
+        if intro:
+            segs.append({"part": "intro", "key": "intro", "text": re.sub(r"[«»\u200c\u200d]", "", intro)})
+        for lb in rd.get("labels", []):
+            t = re.sub(r"[«»\u200c\u200d]", "", lb["ar"]).strip()
+            if re.search(QURAN, lb["ar"]):
+                raise SystemExit(f"h{hid}: label {lb['key']} contains a Quran quotation - never voiced by the AI")
+            if t not in re.sub(r"[«»\u200c\u200d]", "", ar["hadeeth"]):
+                raise SystemExit(f"h{hid}: label {lb['key']} is not a verbatim slice of the hadith")
+            segs.append({"part": "label", "key": lb["key"], "text": t})
+        parts = ()
     for part in parts:
         text = (ar.get(part) or "").strip()
         if re.search(QURAN, text):
@@ -143,4 +159,5 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     parts = a[a.index("--parts") + 1].split(",") if "--parts" in a else ("title", "hadeeth")
     out = a[a.index("--out") + 1] if "--out" in a else None
-    make(a[0], parts, out)
+    labels_rd = a[a.index("--labels") + 1] if "--labels" in a else None
+    make(a[0], parts, out, labels_rd)
