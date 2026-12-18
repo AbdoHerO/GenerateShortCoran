@@ -42,6 +42,14 @@ def series_of(rel):
     return "حديث"
 
 
+def sound_line(rel):
+    v = rel.get("voice")
+    if not v:
+        return "Sound: ambience only (no music, no voice)."
+    return (f"Sound: ambience and an AI Arabic voice ({v['engine']}) reading the narrator line and the hadith text, never the Quran; "
+            f"every piece checked by speech recognition ({v['check']})" + (f"; {len(v['flagged'])} piece(s) flagged for review." if v["flagged"] else "."))
+
+
 def creative_for(rel, d, src):
     ar, en = src["ar"], src.get("en") or {}
     series = series_of(rel)
@@ -54,12 +62,12 @@ def creative_for(rel, d, src):
     yt_title = f"{rel['title_ar']} | {rel['attribution_ar']} | بدون رياء"[:100]
     yt_desc = "\n".join([rel["title_ar"], ar["hadeeth"].strip(), f"{rel['attribution_ar']} · {rel['grade_ar']} · {refs}", "",
                          rel["title_en"], en.get("hadeeth", "").strip(), "",
-                         f"HadeethEnc: {rel['url_ar']}", "Sound: ambience only (no music, no voice)."]).strip()
-    alt = f"Vertical video: the authentic hadith « {rel['title_en']} » in Arabic with an English translation, its source, and a calm animated symbol."
+                         f"HadeethEnc: {rel['url_ar']}", sound_line(rel)]).strip()
+    alt = f"Vertical video: the authentic hadith « {rel['title_en']} » in Arabic with an English translation, its source, and " + ("an animated cartoon story with faceless characters" if rel["format"] == "P" else "a calm animated symbol") + (", narrated by an AI Arabic voice." if rel.get("voice") else ".")
     f = rel["files"]
     return {
         "name": name, "category": CATEGORY, "folder": f"reels/{series}",
-        "badges": [series[:40], rel["format_ar"][:40], "حديث صحيح", "Reel 9:16", "Needs review"],
+        "badges": [series[:40], rel["format_ar"][:40], "حديث صحيح", "Reel 9:16", "Needs review"] + (["Voice flagged"] if (rel.get("voice") or {}).get("flagged") else []),
         "channels": CHANNELS,
         "copies": [{"label": "Instagram caption", "text": caption[:2200]}, {"label": "YouTube title", "text": yt_title},
                    {"label": "YouTube description", "text": yt_desc[:4900]}, {"label": "Alt text", "text": alt}],
