@@ -590,8 +590,9 @@ function limbPath(x, pts, widths) {
   x.arc(b[0], b[1], wb, Math.atan2(Rr[0][1] - b[1], Rr[0][0] - b[0]), Math.atan2(L[0][1] - b[1], L[0][0] - b[0]));
   x.closePath();
 }
-function drawArm(x, sh, hand, look, far, bend = 1) {
-  const [el, wr] = ik(sh, hand, UA, FA, bend);
+// optional k = [upper, fore] arm length factors (P.armK: an arm seen foreshortened, e.g. elbows out in sujud)
+function drawArm(x, sh, hand, look, far, bend = 1, k = null) {
+  const [el, wr] = ik(sh, hand, k ? UA * k[0] : UA, k ? FA * k[1] : FA, bend);
   const sleeve = far ? shade(look.robeArm || look.robe, -0.2) : (look.robeArm || look.robe);
   if (look.rolled) {
     x.fillStyle = sleeve; limbPath(x, [sh, el], [0.04, 0.034]); x.fill();
@@ -652,10 +653,12 @@ function drawBody(x, P, look) {
   const sh = R(SH), shFar = R([SH[0] - 0.012, SH[1] + 0.006]);
   const robe = look.robe, robeD = shade(robe, -0.22);
   const neckBase = R([0.004, -0.832]);
-  const hc = [neckBase[0] + Math.sin(lean) * 0.075 + 0.012, neckBase[1] - Math.cos(lean) * 0.078];
+  // optional P.neck (radians): the head bends further than the torso (sujud: forehead down to the ground)
+  const nk = lean + (P.neck || 0);
+  const hc = [neckBase[0] + Math.sin(nk) * 0.075 + 0.012, neckBase[1] - Math.cos(nk) * 0.078];
   const hands = P.hands;
   // far arm (behind the body)
-  const handFar = drawArm(x, shFar, hands[0], look, true, P.bend?.[0] ?? 1);
+  const handFar = drawArm(x, shFar, hands[0], look, true, P.bend?.[0] ?? 1, P.armK);
   // bundle on the back
   if (look.bundle) {
     const b = R([-0.1, -0.64]);
@@ -763,8 +766,8 @@ function drawBody(x, P, look) {
     const ang = 0.16 + 0.05 * Math.sin((P.ph || 0) * TAU), dx = Math.sin(ang), dy = Math.cos(ang);
     const k = (0 - hnd[1]) / dy, bot = [hnd[0] + dx * k, 0], top = [hnd[0] - dx * 0.22, hnd[1] - dy * 0.22];
     capsule(x, top, bot, 0.016, look.staff);
-    handNear = drawArm(x, sh, hnd, look, false, P.bend?.[1] ?? 1);
-  } else handNear = drawArm(x, sh, hands[1], look, false, P.bend?.[1] ?? 1);
+    handNear = drawArm(x, sh, hnd, look, false, P.bend?.[1] ?? 1, P.armK);
+  } else handNear = drawArm(x, sh, hands[1], look, false, P.bend?.[1] ?? 1, P.armK);
   if (look.vial) {
     x.fillStyle = look.vial; x.beginPath(); x.roundRect(handNear[0] - 0.012, handNear[1] - 0.05, 0.024, 0.04, 0.008); x.fill();
     x.fillStyle = '#3b2a1c'; x.fillRect(handNear[0] - 0.006, handNear[1] - 0.062, 0.012, 0.014);
