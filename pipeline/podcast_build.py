@@ -21,6 +21,16 @@ def run(cmd, what, env=None):
     return r.stdout
 
 
+ENGINE = ["renderer/js/podcast.js", "renderer/js/podcast_world.js", "renderer/js/puppet.js", "renderer/podcast.html"]
+
+
+def engine_sha():
+    h = hashlib.sha256()
+    for f in ENGINE:
+        h.update((ROOT / f).read_bytes())
+    return h.hexdigest()
+
+
 def sha256(p):
     h = hashlib.sha256()
     with open(p, "rb") as f:
@@ -116,7 +126,7 @@ def main():
     review_pdf(rd, clip, sb, out)
     rel = {"id": cid, "title": rd["title"], "style": rd["style"], "duration": rd["duration"], "built": datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z",
            "video": "video.mp4", "video_sha256": sha256(out / "video.mp4"), "preview": "preview.mp4", "cover": "cover.jpg", "review": "review_sheet.pdf",
-           "storyboard_sha256": sha256(ROOT / "podcast" / project / "storyboard" / f"{cid}.json")}
+           "storyboard_sha256": sha256(ROOT / "podcast" / project / "storyboard" / f"{cid}.json"), "engine_sha256": engine_sha()}
     (out / "release.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"BUILD OK {cid} -> {out.relative_to(ROOT)} ({rd['duration']} s)")
 

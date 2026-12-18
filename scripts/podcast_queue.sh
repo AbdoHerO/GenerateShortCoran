@@ -10,12 +10,13 @@ LOG=out/podcast/queue.log; mkdir -p out/podcast
 idle=0; MAX_IDLE=${MAX_IDLE:-120}
 while true; do
   did=0; total=0; built=0
+  eng=$(cat renderer/js/podcast.js renderer/js/podcast_world.js renderer/js/puppet.js renderer/podcast.html | sha256sum | cut -d' ' -f1)
   for sb in podcast/fanjan_277/storyboard/c*.json; do
     [ -e "$sb" ] || continue
     c=$(basename "$sb" .json)
     rel=out/podcast/$c/release.json
     sha=$(sha256sum "$sb" | cut -d' ' -f1)
-    if [ -f "$rel" ] && grep -q "$sha" "$rel"; then continue; fi
+    if [ -f "$rel" ] && grep -q "$sha" "$rel" && grep -q "$eng" "$rel"; then continue; fi
     [ -f data/podcast/fanjan_277/clips/$c.words.json ] || continue
     [ -f out/podcast/$c/HOLD ] && continue
     if $PY pipeline/podcast_verify.py "$c" > /tmp/qv_$c.txt 2>&1; then

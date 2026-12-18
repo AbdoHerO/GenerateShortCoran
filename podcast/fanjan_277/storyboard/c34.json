@@ -1,0 +1,223 @@
+{
+  "clip": "c34",
+  "style": "night",
+  "title": "لا تختصر حياتك بشخص",
+  "summary": "A wife reaches after her husband as he leaves, then waits by her phone while her plant collapses; a man at a night desk types her a reply, and a glowing book opens to show the husband's life with many pages, a small heart page among his work and trophy while a friend hands him a ball, while she hugs a book with a single title. A man stands on a night street as his roles appear one by one, his father, his son, his wife, a friend, a neighbour's door and his laptop, then vanish until one is left; a lover turns into a charging bull that smashes plant, chair, gift and puzzle on its way to a red heart, and when he turns round his friends are walking away from the wreck.",
+  "emphasis": ["كتاب", "زوجتي", "زوجي", "أدوار", "واحد", "الثور"],
+  "cast": {
+    "W": {"kind": "woman", "look": 2},
+    "H": {"kind": "man", "look": 2},
+    "G": {"kind": "man", "look": 3},
+    "F": {"kind": "man", "look": 4},
+    "M": {"kind": "man", "look": 1},
+    "E": {"kind": "elder", "look": 3},
+    "K": {"kind": "boy", "look": 1},
+    "V": {"kind": "woman", "look": 3},
+    "P": {"kind": "man", "look": 2},
+    "L": {"kind": "man", "look": 4},
+    "R": {"kind": "man", "look": 2},
+    "S": {"kind": "man", "look": 3}
+  },
+  "scenes": [
+    {
+      "at": 0.0, "set": "home", "mood": "dim", "transition": "fade",
+      "cast": {"W": {"x": 640, "dir": -1, "pose": "sit"}, "H": {"x": 330, "dir": -1}},
+      "props": [
+        {"id": "ch1", "kind": "chair", "x": 640},
+        {"id": "dr1", "kind": "door", "x": 100, "state": 1},
+        {"id": "ph1", "kind": "phone", "held_by": "W", "state": 1},
+        {"id": "pl1", "kind": "plant", "x": 870, "state": 0.8},
+        {"id": "fr1", "kind": "frame", "x": 860, "y": 560}
+      ],
+      "camera": {"z": 1.15, "x": 480},
+      "extras": 0,
+      "beats": [
+        {"at": 0.2, "do": "walk_to", "who": "H", "x": 160, "dur": 1.0},
+        {"at": 0.5, "do": "gesture", "who": "W", "g": "reach", "dur": 1.0},
+        {"at": 1.3, "do": "exit", "who": "H", "to": "left"},
+        {"at": 1.6, "do": "prop", "id": "dr1", "state": 0, "dur": 0.6},
+        {"at": 2.0, "do": "gesture", "who": "W", "g": "phone", "dur": 1.4},
+        {"at": 2.4, "do": "bubble", "who": "W", "icon": "phone", "dur": 1.0},
+        {"at": 3.3, "do": "prop", "id": "pl1", "state": 0.1, "dur": 1.2},
+        {"at": 3.5, "do": "shake_screen", "dur": 0.25},
+        {"at": 3.8, "do": "gesture", "who": "W", "g": "head_in_hands", "dur": 1.2},
+        {"at": 4.2, "do": "camera", "z": 1.3, "x": 640, "dur": 0.8}
+      ]
+    },
+    {
+      "at": 5.1, "set": "office", "mood": "night", "transition": "wipe",
+      "cast": {"G": {"x": 420, "dir": 1, "pose": "sit"}},
+      "props": [
+        {"id": "ch2", "kind": "chair", "x": 420},
+        {"id": "dk1", "kind": "desk", "x": 580},
+        {"id": "lt1", "kind": "laptop", "x": 560, "y": 150, "state": 1},
+        {"id": "bk1", "kind": "book", "x": 720, "y": 150, "state": 0},
+        {"id": "lp1", "kind": "lamp", "x": 920, "state": 0.8}
+      ],
+      "camera": {"z": 1.1, "x": 540},
+      "extras": 0,
+      "beats": [
+        {"at": 5.2, "do": "gesture", "who": "G", "g": "type", "dur": 1.8},
+        {"at": 6.2, "do": "bubble", "who": "G", "icon": "chat", "dur": 1.2},
+        {"at": 7.3, "do": "camera", "z": 1.25, "x": 620, "dur": 1.2},
+        {"at": 8.5, "do": "gesture", "who": "G", "g": "think", "dur": 0.8},
+        {"at": 9.3, "do": "prop", "id": "bk1", "state": 1, "dur": 0.8},
+        {"at": 9.4, "do": "fx", "kind": "glow", "dur": 1.2},
+        {"at": 10.2, "do": "camera", "z": 1.4, "x": 720, "dur": 0.8}
+      ]
+    },
+    {
+      "at": 11.0, "set": "abstract", "mood": "night", "transition": "zoom",
+      "cast": {"H": {"x": 220, "dir": 1}},
+      "props": [
+        {"id": "bk2", "kind": "book", "x": 600, "y": 200, "s": 2.2, "state": 1},
+        {"id": "hr1", "kind": "heart", "x": 600, "y": 560, "s": 0.4, "hidden": true},
+        {"id": "lt2", "kind": "laptop", "x": 820, "state": 1, "hidden": true},
+        {"id": "ba1", "kind": "ball", "x": 430, "hidden": true},
+        {"id": "tp1", "kind": "trophy", "x": 1000, "hidden": true}
+      ],
+      "camera": {"z": 1.1, "x": 540},
+      "extras": 0,
+      "beats": [
+        {"at": 11.1, "do": "camera", "z": 1.0, "x": 560, "dur": 1.5},
+        {"at": 11.9, "do": "gesture", "who": "H", "g": "point", "dur": 1.0},
+        {"at": 13.4, "do": "show", "id": "hr1"},
+        {"at": 13.5, "do": "label", "text": "زوجتي", "x": 600, "y": 700, "dur": 1.4},
+        {"at": 15.0, "do": "show", "id": "lt2"},
+        {"at": 15.2, "do": "enter", "who": "F", "from": "right", "x": 400},
+        {"at": 15.6, "do": "show", "id": "ba1"},
+        {"at": 16.1, "do": "show", "id": "tp1"},
+        {"at": 16.3, "do": "hold", "who": "F", "id": "ba1"},
+        {"at": 16.7, "do": "give", "from": "F", "to": "H", "id": "ba1"},
+        {"at": 17.3, "do": "gesture", "who": "H", "g": "shake", "dur": 0.8},
+        {"at": 17.3, "do": "gesture", "who": "F", "g": "shake", "dur": 0.8},
+        {"at": 17.6, "do": "camera", "z": 0.95, "x": 560, "dur": 0.6}
+      ]
+    },
+    {
+      "at": 18.3, "set": "home", "mood": "dusk", "transition": "page",
+      "cast": {"W": {"x": 460, "dir": 1}},
+      "props": [
+        {"id": "bk3", "kind": "book", "held_by": "W", "state": 0},
+        {"id": "ch3", "kind": "chair", "x": 280},
+        {"id": "lp2", "kind": "lamp", "x": 900, "state": 0.7},
+        {"id": "fr2", "kind": "frame", "x": 760, "y": 560}
+      ],
+      "camera": {"z": 1.15, "x": 500},
+      "extras": 0,
+      "beats": [
+        {"at": 18.4, "do": "gesture", "who": "W", "g": "chest", "dur": 1.4},
+        {"at": 19.2, "do": "camera", "z": 1.3, "x": 470, "dur": 1.2},
+        {"at": 20.5, "do": "label", "text": "زوجي", "x": 470, "y": 700, "dur": 1.4},
+        {"at": 21.0, "do": "prop", "id": "bk3", "state": 1, "dur": 0.6},
+        {"at": 21.8, "do": "bubble", "who": "W", "icon": "cross", "dur": 1.0},
+        {"at": 21.9, "do": "mood", "to": "cold", "dur": 0.8},
+        {"at": 22.8, "do": "gesture", "who": "W", "g": "think", "dur": 1.0},
+        {"at": 23.3, "do": "camera", "z": 1.0, "x": 500, "dur": 0.6}
+      ]
+    },
+    {
+      "at": 24.0, "set": "street", "mood": "night", "transition": "slide",
+      "cast": {"M": {"x": 540, "dir": 1}, "E": {"x": 330, "dir": 1, "hidden": true}, "K": {"x": 700, "dir": -1, "hidden": true}, "V": {"x": 880, "dir": -1, "hidden": true}, "P": {"x": 140, "dir": 1, "hidden": true}},
+      "props": [
+        {"id": "dr2", "kind": "door", "x": 1010, "state": 0.3, "hidden": true},
+        {"id": "lt3", "kind": "laptop", "x": 430, "state": 1, "hidden": true},
+        {"id": "lp3", "kind": "lamp", "x": 60, "state": 1}
+      ],
+      "camera": {"z": 1.3, "x": 540},
+      "extras": 2,
+      "beats": [
+        {"at": 24.1, "do": "camera", "z": 1.2, "x": 540, "dur": 1.0},
+        {"at": 24.7, "do": "label", "text": "أدوار", "x": 540, "y": 900, "dur": 1.2},
+        {"at": 25.5, "do": "fx", "kind": "stars", "dur": 1.6},
+        {"at": 26.0, "do": "camera", "z": 1.1, "x": 480, "dur": 1.0},
+        {"at": 27.5, "do": "show", "who": "E"},
+        {"at": 27.9, "do": "label", "text": "ابن", "x": 330, "y": 820, "dur": 0.9},
+        {"at": 28.4, "do": "show", "who": "K"},
+        {"at": 28.8, "do": "label", "text": "أب", "x": 700, "y": 700, "dur": 0.9},
+        {"at": 29.3, "do": "show", "who": "V"},
+        {"at": 29.6, "do": "label", "text": "زوج", "x": 880, "y": 820, "dur": 0.9},
+        {"at": 30.3, "do": "show", "who": "P"},
+        {"at": 30.7, "do": "label", "text": "صديق", "x": 140, "y": 820, "dur": 0.9},
+        {"at": 31.0, "do": "camera", "z": 0.95, "x": 560, "dur": 1.0},
+        {"at": 31.4, "do": "show", "id": "dr2"},
+        {"at": 31.9, "do": "label", "text": "جار", "x": 1000, "y": 820, "dur": 0.9},
+        {"at": 32.6, "do": "fx", "kind": "lanterns", "dur": 1.2},
+        {"at": 33.0, "do": "label", "text": "مواطن", "x": 540, "y": 1000, "dur": 0.9},
+        {"at": 33.6, "do": "show", "id": "lt3"},
+        {"at": 34.0, "do": "label", "text": "موظف", "x": 430, "y": 400, "dur": 0.9},
+        {"at": 34.6, "do": "mood", "to": "cold", "dur": 0.8},
+        {"at": 35.6, "do": "hide", "who": "E"},
+        {"at": 35.9, "do": "hide", "who": "P"},
+        {"at": 36.2, "do": "hide", "who": "K"},
+        {"at": 36.5, "do": "hide", "id": "dr2"},
+        {"at": 36.8, "do": "hide", "id": "lt3"},
+        {"at": 37.4, "do": "camera", "z": 1.25, "x": 700, "dur": 1.0},
+        {"at": 37.6, "do": "label", "text": "دور واحد", "x": 700, "y": 900, "dur": 0.8}
+      ]
+    },
+    {
+      "at": 38.4, "set": "desert", "mood": "night", "transition": "wipe",
+      "cast": {"L": {"x": 160, "dir": 1}},
+      "props": [
+        {"id": "hr2", "kind": "heart", "x": 980, "y": 200, "s": 0.8, "state": 0},
+        {"id": "bl1", "kind": "bull", "x": 160, "dir": 1, "hidden": true},
+        {"id": "pl2", "kind": "plant", "x": 320, "state": 1},
+        {"id": "ch4", "kind": "chair", "x": 480},
+        {"id": "gf1", "kind": "gift", "x": 620, "state": 0},
+        {"id": "pz1", "kind": "puzzle", "x": 760, "state": 1}
+      ],
+      "camera": {"z": 1.1, "x": 400},
+      "extras": 0,
+      "beats": [
+        {"at": 38.5, "do": "camera", "z": 1.0, "x": 540, "dur": 1.6},
+        {"at": 39.0, "do": "gesture", "who": "L", "g": "reach", "dur": 1.2},
+        {"at": 40.2, "do": "fx", "kind": "glow", "dur": 1.0},
+        {"at": 41.2, "do": "mood", "to": "dusk", "dur": 0.8},
+        {"at": 42.0, "do": "hide", "who": "L"},
+        {"at": 42.1, "do": "show", "id": "bl1"},
+        {"at": 42.4, "do": "shake_screen", "dur": 0.3},
+        {"at": 42.9, "do": "fx", "kind": "dust", "dur": 2.5},
+        {"at": 43.0, "do": "move", "id": "bl1", "x": 330, "dur": 1.0},
+        {"at": 43.9, "do": "prop", "id": "pl2", "state": 0, "dur": 0.4},
+        {"at": 44.1, "do": "move", "id": "bl1", "x": 500, "dur": 0.8},
+        {"at": 44.6, "do": "move", "id": "ch4", "x": 420, "dur": 0.3},
+        {"at": 45.0, "do": "move", "id": "bl1", "x": 650, "dur": 0.6},
+        {"at": 45.3, "do": "prop", "id": "gf1", "state": 1, "dur": 0.2},
+        {"at": 45.4, "do": "shake_screen", "dur": 0.3},
+        {"at": 45.7, "do": "move", "id": "bl1", "x": 800, "dur": 0.6},
+        {"at": 45.9, "do": "prop", "id": "pz1", "state": 0, "dur": 0.3},
+        {"at": 46.4, "do": "move", "id": "bl1", "x": 900, "dur": 0.8},
+        {"at": 46.6, "do": "camera", "z": 1.2, "x": 820, "dur": 1.2},
+        {"at": 47.4, "do": "fx", "kind": "dust", "dur": 0.8}
+      ]
+    },
+    {
+      "at": 48.2, "set": "desert", "mood": "dusk", "transition": "cut",
+      "cast": {"L": {"x": 880, "dir": 1}, "R": {"x": 260, "dir": -1}, "S": {"x": 400, "dir": -1}},
+      "props": [
+        {"id": "hr3", "kind": "heart", "x": 980, "y": 200, "s": 0.8, "state": 0},
+        {"id": "pl3", "kind": "plant", "x": 320, "state": 0},
+        {"id": "pz2", "kind": "puzzle", "x": 760, "state": 0},
+        {"id": "ba2", "kind": "ball", "x": 560},
+        {"id": "tp2", "kind": "trophy", "x": 640}
+      ],
+      "camera": {"z": 1.2, "x": 820},
+      "extras": 0,
+      "beats": [
+        {"at": 48.3, "do": "gesture", "who": "L", "g": "celebrate", "dur": 0.6},
+        {"at": 48.9, "do": "turn", "who": "L"},
+        {"at": 49.4, "do": "camera", "z": 0.95, "x": 560, "dur": 1.8},
+        {"at": 49.5, "do": "mood", "to": "gray", "dur": 1.0},
+        {"at": 50.4, "do": "bubble", "who": "L", "icon": "exclaim", "dur": 1.0},
+        {"at": 51.3, "do": "walk_to", "who": "R", "x": 120, "dur": 1.0},
+        {"at": 51.6, "do": "walk_to", "who": "S", "x": 260, "dur": 1.0},
+        {"at": 52.6, "do": "exit", "who": "R", "to": "left"},
+        {"at": 52.9, "do": "exit", "who": "S", "to": "left"},
+        {"at": 53.7, "do": "camera", "z": 1.1, "x": 640, "dur": 1.0},
+        {"at": 54.2, "do": "gesture", "who": "L", "g": "head_in_hands", "dur": 1.5},
+        {"at": 55.2, "do": "camera", "z": 0.95, "x": 560, "dur": 0.8}
+      ]
+    }
+  ]
+}

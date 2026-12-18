@@ -408,7 +408,8 @@ function drawLabels(sc, t) {
   for (const l of sc.ui.labels) {
     const e = env(t, l.t0, l.t1, 0.3, 0.3, ease.outBack);
     if (e <= 0) continue;
-    ctx.save(); ctx.translate(l.x, l.y); ctx.scale(e, e);
+    // labels stay between the caption zone and the floor
+    ctx.save(); ctx.translate(clamp(l.x, 200, 880), clamp(l.y, 620, 1480)); ctx.scale(e, e);
     ctx.font = `800 54px ${AR_UI}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const w = ctx.measureText(l.text).width + 60;
     ctx.fillStyle = S.bubble; ctx.beginPath(); ctx.roundRect(-w / 2, -44, w, 88, 26); ctx.fill();
@@ -503,6 +504,11 @@ const CAPTION = {
     const p = curPhrase(t); if (!p) return;
     const a = env(t, p.t0, p.t1 + 0.2, 0.3, 0.2);
     ctx.save(); ctx.textBaseline = 'alphabetic';
+    // a soft dark band keeps the light text readable on bright painted skies and walls
+    const m = measureWords(p.words, `72px ${AR_BOOK}`), bw = Math.min(1000, m.total + 140);
+    const band = ctx.createLinearGradient(0, 360, 0, 520);
+    band.addColorStop(0, 'rgba(25,15,8,0)'); band.addColorStop(0.3, `rgba(25,15,8,${0.42 * a})`); band.addColorStop(0.7, `rgba(25,15,8,${0.42 * a})`); band.addColorStop(1, 'rgba(25,15,8,0)');
+    ctx.fillStyle = band; ctx.beginPath(); ctx.roundRect(540 - bw / 2, 360, bw, 160, 60); ctx.fill();
     ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 16;
     lineRTL(p.words, `72px ${AR_BOOK}`, 540, 460, (w, x, y, i, f) => {
       const u = prog(t, w.s - 0.2, w.s + 0.2);

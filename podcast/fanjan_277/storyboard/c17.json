@@ -2,7 +2,7 @@
   "clip": "c17",
   "style": "parchment",
   "title": "الحاجات تبني العلاقات",
-  "summary": "A man arrives with an open rule book, stones rise and gears start turning the moment he hands the book to a friend; in a garden, a puzzle joins and a bridge appears only when one reaches for what the other needs, then a calm dawn sky with a rising sun and soft light. In the market an exchange glues two men together while an onlooker's 'opportunists' suspicion is crossed out, in a majlis coffee and a listening ear make the gears spin, and in the office the phone keeps glowing as people come; the man's grumbling is crossed out and he opens his arms as the visitor comes back.",
+  "summary": "A man arrives with an open rule book, stones rise and gears start turning the moment he hands the book to a friend; in a garden, a puzzle joins and a bridge appears only when one reaches for what the other needs, then a calm dawn sky with drifting clouds. In the market an exchange glues two men together while an onlooker's 'opportunists' suspicion is crossed out, in a majlis coffee and a listening ear make the gears spin, and in the office the phone keeps glowing as people come; the man's grumbling is crossed out and he opens his arms as the visitor comes back.",
   "emphasis": ["تلبية", "الحاجات", "حاجة", "ليسوا", "طبيعي"],
   "cast": {
     "A": {"kind": "man", "look": 1},
@@ -58,17 +58,17 @@
       "at": 13.5, "set": "desert", "mood": "dawn", "transition": "fade",
       "cast": {},
       "props": [
-        {"id": "sun1", "kind": "sun", "x": 540, "y": 700},
-        {"id": "cloud1", "kind": "cloud", "x": 300, "y": 1000, "state": 0}
+        {"id": "cloud1", "kind": "cloud", "x": 250, "y": 1000, "state": 0},
+        {"id": "cloud2", "kind": "cloud", "x": 860, "y": 880, "state": 0}
       ],
       "camera": {"z": 1.15, "x": 540},
       "extras": 0,
       "beats": [
-        {"at": 13.7, "do": "move", "id": "sun1", "x": 540, "y": 900, "dur": 4.0},
+        {"at": 13.7, "do": "move", "id": "cloud1", "x": 450, "dur": 4.0},
         {"at": 14.3, "do": "fx", "kind": "motes", "dur": 4.0},
         {"at": 15.6, "do": "camera", "z": 1.0, "x": 540, "dur": 3.0},
-        {"at": 16.7, "do": "fx", "kind": "glow", "dur": 1.5},
-        {"at": 18.0, "do": "move", "id": "cloud1", "x": 800, "dur": 3.0}
+        {"at": 16.7, "do": "move", "id": "cloud2", "x": 660, "dur": 3.0},
+        {"at": 18.0, "do": "move", "id": "cloud1", "x": 560, "dur": 2.0}
       ]
     },
     {
@@ -124,7 +124,11 @@
     },
     {
       "at": 37.8, "set": "office", "mood": "day", "transition": "slide",
-      "cast": {"A": {"x": 420, "dir": 1}, "B": {"x": 640, "dir": -1, "hidden": true}, "C": {"x": 840, "dir": -1, "hidden": true}},
+      "cast": {
+        "A": {"x": 420, "dir": 1},
+        "B": {"x": 640, "dir": -1, "hidden": true},
+        "C": {"x": 840, "dir": -1, "hidden": true}
+      },
       "props": [
         {"id": "desk1", "kind": "desk", "x": 260},
         {"id": "phone1", "kind": "phone", "x": 420, "state": 0, "held_by": "A"}
@@ -146,7 +150,7 @@
       ]
     },
     {
-      "at": 43.3, "set": "street", "mood": "gray", "transition": "rewind",
+      "at": 43.3, "set": "street", "mood": "gray", "transition": "cut",
       "cast": {"A": {"x": 380, "dir": 1}, "B": {"x": 620, "dir": -1}},
       "props": [
         {"id": "phone2", "kind": "phone", "x": 380, "state": 1, "held_by": "A"},

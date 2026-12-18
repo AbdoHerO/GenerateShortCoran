@@ -3,7 +3,7 @@
   "style": "parchment",
   "title": "السيف والغمد في العلاقات",
   "summary": "A man stands before the door of relationships and finds a sheathed sword and a shield waiting for him; a gruff stranger tries to intimidate him, and the wise man learns to keep the sword sheathed before his father, uncle, friend and teacher while showing it only to stop a man at his limit. Then the two wrong extremes: harshness alone tips the scale and drives people away, and softness alone gives everything away until the man's balloon pops and his battery runs empty.",
-  "emphasis": ["سيف", "غمد", "عنف", "لطف", "ضعف"],
+  "emphasis": ["سيف", "عنف", "لطف", "ضعف"],
   "cast": {
     "A": {"kind": "man", "look": 1},
     "B": {"kind": "man", "look": 2},

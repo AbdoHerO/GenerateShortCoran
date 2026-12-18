@@ -3,927 +3,183 @@
   "style": "flat",
   "title": "الثقة أم الغرور",
   "summary": "Confidence is shown as a feeling gauge (thermometer) that rises together with a real ability (battery): a man looks back at the trophy of his past and forward to a rising sun, then records a talk calmly because he has done it before, and a boy with no past climbs on hope. Arrogance is the same gauge with an empty battery: a strutting man puffs up a balloon, boasts to bystanders, finds no record and no lit bulb behind him, and his balloon pops.",
-  "emphasis": [
-    "الثقة",
-    "بالقدرة",
-    "وجودها",
-    "الغرور",
-    "مغتر",
-    "رصيد"
-  ],
+  "emphasis": ["الثقة", "بالقدرة", "وجودها", "الغرور", "مغتر", "رصيد"],
   "cast": {
-    "A": {
-      "kind": "man",
-      "look": 1
-    },
-    "B": {
-      "kind": "man",
-      "look": 2
-    },
-    "C": {
-      "kind": "man",
-      "look": 3
-    },
-    "D": {
-      "kind": "man",
-      "look": 4
-    },
-    "K": {
-      "kind": "boy",
-      "look": 2
-    }
+    "A": {"kind": "man", "look": 1},
+    "B": {"kind": "man", "look": 2},
+    "C": {"kind": "man", "look": 3},
+    "D": {"kind": "man", "look": 4},
+    "K": {"kind": "boy", "look": 2}
   },
   "scenes": [
     {
-      "at": 0.0,
-      "set": "abstract",
-      "mood": "day",
-      "transition": "cut",
-      "cast": {
-        "A": {
-          "x": 380,
-          "dir": 1
-        }
-      },
+      "at": 0.0, "set": "abstract", "mood": "day", "transition": "cut",
+      "cast": {"A": {"x": 380, "dir": 1}},
       "props": [
-        {
-          "id": "th1",
-          "kind": "thermometer",
-          "x": 640,
-          "y": 320,
-          "s": 1.2,
-          "state": 0.1
-        },
-        {
-          "id": "bt1",
-          "kind": "battery",
-          "x": 830,
-          "y": 320,
-          "s": 1.2,
-          "state": 0.1
-        }
+        {"id": "th1", "kind": "thermometer", "x": 640, "y": 320, "s": 1.2, "state": 0.1},
+        {"id": "bt1", "kind": "battery", "x": 830, "y": 320, "s": 1.2, "state": 0.1}
       ],
-      "camera": {
-        "z": 1.3,
-        "x": 540
-      },
+      "camera": {"z": 1.3, "x": 540},
       "beats": [
-        {
-          "at": 0.3,
-          "do": "walk_to",
-          "who": "A",
-          "x": 460,
-          "dur": 0.8
-        },
-        {
-          "at": 0.6,
-          "do": "label",
-          "text": "الثقة",
-          "x": 540,
-          "y": 900,
-          "dur": 1.6
-        },
-        {
-          "at": 1.7,
-          "do": "gesture",
-          "who": "A",
-          "g": "think",
-          "dur": 1.0
-        },
-        {
-          "at": 2.3,
-          "do": "prop",
-          "id": "th1",
-          "state": 0.9,
-          "dur": 1.0
-        },
-        {
-          "at": 3.6,
-          "do": "prop",
-          "id": "bt1",
-          "state": 1,
-          "dur": 1.0
-        },
-        {
-          "at": 4.4,
-          "do": "bubble",
-          "who": "A",
-          "icon": "check",
-          "dur": 1.0
-        },
-        {
-          "at": 5.3,
-          "do": "camera",
-          "z": 1.0,
-          "x": 540,
-          "dur": 1.0
-        },
-        {
-          "at": 6.0,
-          "do": "gesture",
-          "who": "A",
-          "g": "open",
-          "dur": 0.9
-        },
-        {
-          "at": 7.0,
-          "do": "prop",
-          "id": "th1",
-          "state": 0.2,
-          "dur": 0.5
-        },
-        {
-          "at": 7.2,
-          "do": "prop",
-          "id": "bt1",
-          "state": 0.2,
-          "dur": 0.5
-        },
-        {
-          "at": 8.2,
-          "do": "prop",
-          "id": "th1",
-          "state": 1,
-          "dur": 0.8
-        },
-        {
-          "at": 9.8,
-          "do": "prop",
-          "id": "bt1",
-          "state": 1,
-          "dur": 0.8
-        },
-        {
-          "at": 10.3,
-          "do": "fx",
-          "kind": "sparkle",
-          "dur": 0.8
-        },
-        {
-          "at": 11.0,
-          "do": "gesture",
-          "who": "A",
-          "g": "chest",
-          "dur": 1.0
-        },
-        {
-          "at": 12.2,
-          "do": "gesture",
-          "who": "A",
-          "g": "celebrate",
-          "dur": 1.2
-        },
-        {
-          "at": 13.9,
-          "do": "bubble",
-          "who": "A",
-          "icon": "star",
-          "dur": 0.8
-        }
+        {"at": 0.3, "do": "walk_to", "who": "A", "x": 460, "dur": 0.8},
+        {"at": 0.6, "do": "label", "text": "الثقة", "x": 540, "y": 900, "dur": 1.6},
+        {"at": 1.7, "do": "gesture", "who": "A", "g": "think", "dur": 1.0},
+        {"at": 2.3, "do": "prop", "id": "th1", "state": 0.9, "dur": 1.0},
+        {"at": 3.6, "do": "prop", "id": "bt1", "state": 1, "dur": 1.0},
+        {"at": 4.4, "do": "bubble", "who": "A", "icon": "check", "dur": 1.0},
+        {"at": 5.3, "do": "camera", "z": 1.0, "x": 540, "dur": 1.0},
+        {"at": 6.0, "do": "gesture", "who": "A", "g": "open", "dur": 0.9},
+        {"at": 7.0, "do": "prop", "id": "th1", "state": 0.2, "dur": 0.5},
+        {"at": 7.2, "do": "prop", "id": "bt1", "state": 0.2, "dur": 0.5},
+        {"at": 8.2, "do": "prop", "id": "th1", "state": 1, "dur": 0.8},
+        {"at": 9.8, "do": "prop", "id": "bt1", "state": 1, "dur": 0.8},
+        {"at": 10.3, "do": "fx", "kind": "sparkle", "dur": 0.8},
+        {"at": 11.0, "do": "gesture", "who": "A", "g": "chest", "dur": 1.0},
+        {"at": 12.2, "do": "gesture", "who": "A", "g": "celebrate", "dur": 1.2},
+        {"at": 13.9, "do": "bubble", "who": "A", "icon": "star", "dur": 0.8}
       ]
     },
     {
-      "at": 14.73,
-      "set": "road",
-      "mood": "dawn",
-      "transition": "wipe",
-      "cast": {
-        "A": {
-          "x": 540,
-          "dir": 1
-        }
-      },
+      "at": 14.73, "set": "road", "mood": "dawn", "transition": "wipe",
+      "cast": {"A": {"x": 540, "dir": 1}},
       "props": [
-        {
-          "id": "ck1",
-          "kind": "clock",
-          "x": 540,
-          "y": 760,
-          "state": 1,
-          "hidden": true
-        },
-        {
-          "id": "st1",
-          "kind": "stairs",
-          "x": 240
-        },
-        {
-          "id": "tr1",
-          "kind": "trophy",
-          "x": 120,
-          "hidden": true
-        },
-        {
-          "id": "sn1",
-          "kind": "sun",
-          "x": 900,
-          "y": 880,
-          "hidden": true
-        },
-        {
-          "id": "sg1",
-          "kind": "signpost",
-          "x": 780
-        }
+        {"id": "ck1", "kind": "clock", "x": 540, "y": 760, "state": 1, "hidden": true},
+        {"id": "st1", "kind": "stairs", "x": 240},
+        {"id": "tr1", "kind": "trophy", "x": 120, "hidden": true},
+        {"id": "sn1", "kind": "sun", "x": 900, "y": 880, "hidden": true},
+        {"id": "sg1", "kind": "signpost", "x": 780}
       ],
-      "camera": {
-        "z": 1.15,
-        "x": 540
-      },
+      "camera": {"z": 1.15, "x": 540},
       "beats": [
-        {
-          "at": 15.0,
-          "do": "show",
-          "id": "ck1"
-        },
-        {
-          "at": 15.7,
-          "do": "prop",
-          "id": "ck1",
-          "state": 0.3,
-          "dur": 0.6
-        },
-        {
-          "at": 16.2,
-          "do": "gesture",
-          "who": "A",
-          "g": "chest",
-          "dur": 1.0
-        },
-        {
-          "at": 17.2,
-          "do": "turn",
-          "who": "A"
-        },
-        {
-          "at": 17.4,
-          "do": "camera",
-          "z": 1.2,
-          "x": 300,
-          "dur": 1.0
-        },
-        {
-          "at": 18.3,
-          "do": "gesture",
-          "who": "A",
-          "g": "point",
-          "dur": 1.0
-        },
-        {
-          "at": 19.8,
-          "do": "bubble",
-          "who": "A",
-          "icon": "dots",
-          "dur": 0.8
-        },
-        {
-          "at": 20.6,
-          "do": "show",
-          "id": "tr1"
-        },
-        {
-          "at": 21.1,
-          "do": "turn",
-          "who": "A"
-        },
-        {
-          "at": 21.3,
-          "do": "camera",
-          "z": 1.2,
-          "x": 780,
-          "dur": 1.0
-        },
-        {
-          "at": 21.6,
-          "do": "show",
-          "id": "sn1"
-        },
-        {
-          "at": 22.3,
-          "do": "mood",
-          "to": "warm",
-          "dur": 0.8
-        },
-        {
-          "at": 22.8,
-          "do": "camera",
-          "z": 1.0,
-          "x": 540,
-          "dur": 0.3
-        }
+        {"at": 15.0, "do": "show", "id": "ck1"},
+        {"at": 15.7, "do": "prop", "id": "ck1", "state": 0.3, "dur": 0.6},
+        {"at": 16.2, "do": "gesture", "who": "A", "g": "chest", "dur": 1.0},
+        {"at": 17.2, "do": "turn", "who": "A"},
+        {"at": 17.4, "do": "camera", "z": 1.2, "x": 300, "dur": 1.0},
+        {"at": 18.3, "do": "gesture", "who": "A", "g": "point", "dur": 1.0},
+        {"at": 19.8, "do": "bubble", "who": "A", "icon": "dots", "dur": 0.8},
+        {"at": 20.6, "do": "show", "id": "tr1"},
+        {"at": 21.1, "do": "turn", "who": "A"},
+        {"at": 21.3, "do": "camera", "z": 1.2, "x": 780, "dur": 1.0},
+        {"at": 21.6, "do": "show", "id": "sn1"},
+        {"at": 22.3, "do": "mood", "to": "warm", "dur": 0.8},
+        {"at": 22.8, "do": "camera", "z": 1.0, "x": 540, "dur": 0.3}
       ]
     },
     {
-      "at": 23.11,
-      "set": "office",
-      "mood": "day",
-      "transition": "slide",
-      "cast": {
-        "A": {
-          "x": 380,
-          "dir": 1,
-          "pose": "sit"
-        },
-        "B": {
-          "x": 720,
-          "dir": -1,
-          "pose": "sit"
-        }
-      },
+      "at": 23.11, "set": "office", "mood": "day", "transition": "slide",
+      "cast": {"A": {"x": 380, "dir": 1, "pose": "sit"}, "B": {"x": 720, "dir": -1, "pose": "sit"}},
       "props": [
-        {
-          "id": "ch1",
-          "kind": "chair",
-          "x": 380
-        },
-        {
-          "id": "ch2",
-          "kind": "chair",
-          "x": 720
-        },
-        {
-          "id": "tb1",
-          "kind": "table",
-          "x": 550
-        },
-        {
-          "id": "lt1",
-          "kind": "laptop",
-          "x": 550,
-          "y": 150,
-          "state": 0.4
-        },
-        {
-          "id": "cp1",
-          "kind": "cup",
-          "x": 620,
-          "y": 150
-        },
-        {
-          "id": "fr1",
-          "kind": "frame",
-          "x": 300,
-          "y": 560,
-          "hidden": true
-        },
-        {
-          "id": "th2",
-          "kind": "thermometer",
-          "x": 900,
-          "y": 520,
-          "state": 0.3,
-          "hidden": true
-        }
+        {"id": "ch1", "kind": "chair", "x": 380},
+        {"id": "ch2", "kind": "chair", "x": 720},
+        {"id": "tb1", "kind": "table", "x": 550},
+        {"id": "lt1", "kind": "laptop", "x": 550, "y": 150, "state": 0.4},
+        {"id": "cp1", "kind": "cup", "x": 620, "y": 150},
+        {"id": "fr1", "kind": "frame", "x": 300, "y": 560, "hidden": true},
+        {"id": "th2", "kind": "thermometer", "x": 900, "y": 520, "state": 0.3, "hidden": true}
       ],
-      "camera": {
-        "z": 1.3,
-        "x": 550
-      },
+      "camera": {"z": 1.3, "x": 550},
       "beats": [
-        {
-          "at": 23.4,
-          "do": "prop",
-          "id": "lt1",
-          "state": 1,
-          "dur": 0.6
-        },
-        {
-          "at": 24.0,
-          "do": "gesture",
-          "who": "B",
-          "g": "wave_small",
-          "dur": 0.8
-        },
-        {
-          "at": 24.8,
-          "do": "talk",
-          "who": "B",
-          "dur": 0.7
-        },
-        {
-          "at": 25.6,
-          "do": "show",
-          "id": "fr1"
-        },
-        {
-          "at": 25.7,
-          "do": "camera",
-          "z": 1.15,
-          "x": 420,
-          "dur": 0.8
-        },
-        {
-          "at": 26.6,
-          "do": "gesture",
-          "who": "A",
-          "g": "point",
-          "dur": 0.8
-        },
-        {
-          "at": 27.4,
-          "do": "bubble",
-          "who": "A",
-          "icon": "check",
-          "dur": 0.8
-        },
-        {
-          "at": 28.2,
-          "do": "show",
-          "id": "th2"
-        },
-        {
-          "at": 28.3,
-          "do": "prop",
-          "id": "th2",
-          "state": 0.9,
-          "dur": 1.0
-        },
-        {
-          "at": 29.7,
-          "do": "gesture",
-          "who": "A",
-          "g": "nod",
-          "dur": 0.8
-        },
-        {
-          "at": 30.7,
-          "do": "camera",
-          "z": 1.25,
-          "x": 550,
-          "dur": 0.8
-        },
-        {
-          "at": 31.0,
-          "do": "talk",
-          "who": "A",
-          "dur": 1.5
-        },
-        {
-          "at": 32.0,
-          "do": "gesture",
-          "who": "B",
-          "g": "nod",
-          "dur": 0.5
-        }
+        {"at": 23.4, "do": "prop", "id": "lt1", "state": 1, "dur": 0.6},
+        {"at": 24.0, "do": "gesture", "who": "B", "g": "wave_small", "dur": 0.8},
+        {"at": 24.8, "do": "talk", "who": "B", "dur": 0.7},
+        {"at": 25.6, "do": "show", "id": "fr1"},
+        {"at": 25.7, "do": "camera", "z": 1.15, "x": 420, "dur": 0.8},
+        {"at": 26.6, "do": "gesture", "who": "A", "g": "point", "dur": 0.8},
+        {"at": 27.4, "do": "bubble", "who": "A", "icon": "check", "dur": 0.8},
+        {"at": 28.2, "do": "show", "id": "th2"},
+        {"at": 28.3, "do": "prop", "id": "th2", "state": 0.9, "dur": 1.0},
+        {"at": 29.7, "do": "gesture", "who": "A", "g": "nod", "dur": 0.8},
+        {"at": 30.7, "do": "camera", "z": 1.25, "x": 550, "dur": 0.8},
+        {"at": 31.0, "do": "talk", "who": "A", "dur": 1.5},
+        {"at": 32.0, "do": "gesture", "who": "B", "g": "nod", "dur": 0.5}
       ]
     },
     {
-      "at": 32.55,
-      "set": "mountain",
-      "mood": "dawn",
-      "transition": "zoom",
+      "at": 32.55, "set": "mountain", "mood": "dawn", "transition": "zoom",
       "cast": {},
       "props": [
-        {
-          "id": "bg1",
-          "kind": "bag",
-          "held_by": "K",
-          "state": 0.3
-        },
-        {
-          "id": "sn2",
-          "kind": "sun",
-          "x": 900,
-          "y": 900,
-          "hidden": true
-        },
-        {
-          "id": "ld1",
-          "kind": "ladder",
-          "x": 760
-        },
-        {
-          "id": "th3",
-          "kind": "thermometer",
-          "x": 420,
-          "y": 640,
-          "s": 0.8,
-          "state": 0.15
-        }
+        {"id": "bg1", "kind": "bag", "held_by": "K", "state": 0.3},
+        {"id": "sn2", "kind": "sun", "x": 900, "y": 900, "hidden": true},
+        {"id": "ld1", "kind": "ladder", "x": 760},
+        {"id": "th3", "kind": "thermometer", "x": 420, "y": 640, "s": 0.8, "state": 0.15}
       ],
-      "camera": {
-        "z": 1.1,
-        "x": 480
-      },
+      "camera": {"z": 1.1, "x": 480},
       "beats": [
-        {
-          "at": 32.7,
-          "do": "enter",
-          "who": "K",
-          "from": "left",
-          "x": 300
-        },
-        {
-          "at": 33.5,
-          "do": "camera",
-          "z": 1.1,
-          "x": 520,
-          "dur": 1.5
-        },
-        {
-          "at": 34.3,
-          "do": "bubble",
-          "who": "K",
-          "icon": "question",
-          "dur": 1.0
-        },
-        {
-          "at": 35.4,
-          "do": "gesture",
-          "who": "K",
-          "g": "shrug",
-          "dur": 1.0
-        },
-        {
-          "at": 36.4,
-          "do": "gesture",
-          "who": "K",
-          "g": "point",
-          "dur": 1.0
-        },
-        {
-          "at": 37.4,
-          "do": "show",
-          "id": "sn2"
-        },
-        {
-          "at": 37.5,
-          "do": "mood",
-          "to": "day",
-          "dur": 1.2
-        },
-        {
-          "at": 38.9,
-          "do": "gesture",
-          "who": "K",
-          "g": "celebrate",
-          "dur": 1.0
-        },
-        {
-          "at": 39.4,
-          "do": "prop",
-          "id": "th3",
-          "state": 1,
-          "dur": 1.5
-        },
-        {
-          "at": 40.6,
-          "do": "walk_to",
-          "who": "K",
-          "x": 650,
-          "dur": 1.4
-        },
-        {
-          "at": 42.0,
-          "do": "bubble",
-          "who": "K",
-          "icon": "check",
-          "dur": 0.6
-        }
+        {"at": 32.7, "do": "enter", "who": "K", "from": "left", "x": 300},
+        {"at": 33.5, "do": "camera", "z": 1.1, "x": 520, "dur": 1.5},
+        {"at": 34.3, "do": "bubble", "who": "K", "icon": "question", "dur": 1.0},
+        {"at": 35.4, "do": "gesture", "who": "K", "g": "shrug", "dur": 1.0},
+        {"at": 36.4, "do": "gesture", "who": "K", "g": "point", "dur": 1.0},
+        {"at": 37.4, "do": "show", "id": "sn2"},
+        {"at": 37.5, "do": "mood", "to": "day", "dur": 1.2},
+        {"at": 38.9, "do": "gesture", "who": "K", "g": "celebrate", "dur": 1.0},
+        {"at": 39.4, "do": "prop", "id": "th3", "state": 1, "dur": 1.5},
+        {"at": 40.6, "do": "walk_to", "who": "K", "x": 650, "dur": 1.4},
+        {"at": 42.0, "do": "bubble", "who": "K", "icon": "check", "dur": 0.6}
       ]
     },
     {
-      "at": 42.67,
-      "set": "abstract",
-      "mood": "day",
-      "transition": "iris",
-      "cast": {
-        "A": {
-          "x": 300,
-          "dir": 1
-        }
-      },
+      "at": 42.67, "set": "abstract", "mood": "day", "transition": "iris",
+      "cast": {"A": {"x": 300, "dir": 1}},
       "props": [
-        {
-          "id": "sc1",
-          "kind": "scale",
-          "x": 540,
-          "s": 1.3,
-          "state": 0
-        },
-        {
-          "id": "bl1",
-          "kind": "balloon",
-          "x": 920,
-          "state": 0,
-          "hidden": true
-        },
-        {
-          "id": "th4",
-          "kind": "thermometer",
-          "x": 640,
-          "y": 720,
-          "state": 0.2,
-          "hidden": true
-        },
-        {
-          "id": "bt4",
-          "kind": "battery",
-          "x": 800,
-          "y": 760,
-          "state": 0,
-          "hidden": true
-        }
+        {"id": "sc1", "kind": "scale", "x": 540, "s": 1.3, "state": 0},
+        {"id": "bl1", "kind": "balloon", "x": 920, "state": 0, "hidden": true},
+        {"id": "th4", "kind": "thermometer", "x": 640, "y": 720, "state": 0.2, "hidden": true},
+        {"id": "bt4", "kind": "battery", "x": 800, "y": 760, "state": 0, "hidden": true}
       ],
-      "camera": {
-        "z": 1.1,
-        "x": 540
-      },
+      "camera": {"z": 1.1, "x": 540},
       "beats": [
-        {
-          "at": 43.4,
-          "do": "bubble",
-          "who": "A",
-          "icon": "question",
-          "dur": 1.0
-        },
-        {
-          "at": 44.6,
-          "do": "gesture",
-          "who": "A",
-          "g": "open",
-          "dur": 1.0
-        },
-        {
-          "at": 45.1,
-          "do": "bubble",
-          "who": "A",
-          "icon": "check",
-          "dur": 1.2
-        },
-        {
-          "at": 46.3,
-          "do": "fx",
-          "kind": "sparkle",
-          "dur": 1.0
-        },
-        {
-          "at": 47.5,
-          "do": "mood",
-          "to": "gray",
-          "dur": 1.0
-        },
-        {
-          "at": 48.1,
-          "do": "enter",
-          "who": "C",
-          "from": "right",
-          "x": 780
-        },
-        {
-          "at": 49.0,
-          "do": "gesture",
-          "who": "C",
-          "g": "chest",
-          "dur": 1.2
-        },
-        {
-          "at": 50.6,
-          "do": "show",
-          "id": "bl1"
-        },
-        {
-          "at": 50.8,
-          "do": "prop",
-          "id": "bl1",
-          "state": 1.4,
-          "dur": 1.6
-        },
-        {
-          "at": 51.6,
-          "do": "gesture",
-          "who": "A",
-          "g": "shake_head",
-          "dur": 0.8
-        },
-        {
-          "at": 52.3,
-          "do": "show",
-          "id": "th4"
-        },
-        {
-          "at": 52.4,
-          "do": "prop",
-          "id": "th4",
-          "state": 1,
-          "dur": 0.8
-        },
-        {
-          "at": 53.7,
-          "do": "show",
-          "id": "bt4"
-        },
-        {
-          "at": 54.4,
-          "do": "prop",
-          "id": "sc1",
-          "state": 1,
-          "dur": 0.6
-        }
+        {"at": 43.4, "do": "bubble", "who": "A", "icon": "question", "dur": 1.0},
+        {"at": 44.6, "do": "gesture", "who": "A", "g": "open", "dur": 1.0},
+        {"at": 45.1, "do": "bubble", "who": "A", "icon": "check", "dur": 1.2},
+        {"at": 46.3, "do": "fx", "kind": "sparkle", "dur": 1.0},
+        {"at": 47.5, "do": "mood", "to": "gray", "dur": 1.0},
+        {"at": 48.1, "do": "enter", "who": "C", "from": "right", "x": 780},
+        {"at": 49.0, "do": "gesture", "who": "C", "g": "chest", "dur": 1.2},
+        {"at": 50.6, "do": "show", "id": "bl1"},
+        {"at": 50.8, "do": "prop", "id": "bl1", "state": 1.4, "dur": 1.6},
+        {"at": 51.6, "do": "gesture", "who": "A", "g": "shake_head", "dur": 0.8},
+        {"at": 52.3, "do": "show", "id": "th4"},
+        {"at": 52.4, "do": "prop", "id": "th4", "state": 1, "dur": 0.8},
+        {"at": 53.7, "do": "show", "id": "bt4"},
+        {"at": 54.4, "do": "prop", "id": "sc1", "state": 1, "dur": 0.6}
       ]
     },
     {
-      "at": 55.11,
-      "set": "street",
-      "mood": "day",
-      "transition": "slide",
-      "cast": {
-        "C": {
-          "x": 400,
-          "dir": 1
-        },
-        "D": {
-          "x": 760,
-          "dir": -1
-        },
-        "B": {
-          "x": 900,
-          "dir": -1
-        }
-      },
+      "at": 55.11, "set": "street", "mood": "day", "transition": "slide",
+      "cast": {"C": {"x": 400, "dir": 1}, "D": {"x": 760, "dir": -1}, "B": {"x": 900, "dir": -1}},
       "props": [
-        {
-          "id": "pd1",
-          "kind": "pedestal",
-          "x": 180,
-          "state": 0.3,
-          "hidden": true
-        },
-        {
-          "id": "bl2",
-          "kind": "balloon",
-          "x": 580,
-          "state": 1.4
-        },
-        {
-          "id": "lb1",
-          "kind": "lightbulb",
-          "x": 980,
-          "y": 720,
-          "state": 0.6
-        }
+        {"id": "pd1", "kind": "pedestal", "x": 180, "state": 0.3, "hidden": true},
+        {"id": "bl2", "kind": "balloon", "x": 580, "state": 1.4},
+        {"id": "lb1", "kind": "lightbulb", "x": 980, "y": 720, "state": 0.6}
       ],
-      "camera": {
-        "z": 1.1,
-        "x": 540
-      },
+      "camera": {"z": 1.1, "x": 540},
       "extras": 2,
       "beats": [
-        {
-          "at": 55.3,
-          "do": "walk_to",
-          "who": "C",
-          "x": 480,
-          "dur": 1.0
-        },
-        {
-          "at": 56.3,
-          "do": "gesture",
-          "who": "C",
-          "g": "chest",
-          "dur": 1.2
-        },
-        {
-          "at": 57.8,
-          "do": "gesture",
-          "who": "C",
-          "g": "celebrate",
-          "dur": 1.0
-        },
-        {
-          "at": 58.8,
-          "do": "gesture",
-          "who": "D",
-          "g": "shake_head",
-          "dur": 1.0
-        },
-        {
-          "at": 59.0,
-          "do": "face",
-          "who": "D",
-          "dir": 1
-        },
-        {
-          "at": 59.6,
-          "do": "talk",
-          "who": "B",
-          "dur": 1.2
-        },
-        {
-          "at": 60.5,
-          "do": "face",
-          "who": "D",
-          "dir": -1
-        },
-        {
-          "at": 60.9,
-          "do": "label",
-          "text": "مغتر",
-          "x": 540,
-          "y": 900,
-          "dur": 1.4
-        },
-        {
-          "at": 62.2,
-          "do": "gesture",
-          "who": "C",
-          "g": "point",
-          "dur": 1.0
-        },
-        {
-          "at": 63.1,
-          "do": "camera",
-          "z": 1.2,
-          "x": 320,
-          "dur": 0.8
-        },
-        {
-          "at": 64.2,
-          "do": "gesture",
-          "who": "C",
-          "g": "reach",
-          "dur": 1.0
-        },
-        {
-          "at": 65.9,
-          "do": "bubble",
-          "who": "C",
-          "icon": "cross",
-          "dur": 0.9
-        },
-        {
-          "at": 66.8,
-          "do": "show",
-          "id": "pd1"
-        },
-        {
-          "at": 66.9,
-          "do": "label",
-          "text": "رصيد",
-          "x": 200,
-          "y": 700,
-          "dur": 1.4
-        },
-        {
-          "at": 68.3,
-          "do": "bubble",
-          "who": "C",
-          "icon": "cross",
-          "dur": 0.8
-        },
-        {
-          "at": 68.5,
-          "do": "camera",
-          "z": 1.2,
-          "x": 760,
-          "dur": 0.8
-        },
-        {
-          "at": 69.3,
-          "do": "prop",
-          "id": "lb1",
-          "state": 0.4,
-          "dur": 0.3
-        },
-        {
-          "at": 70.0,
-          "do": "prop",
-          "id": "lb1",
-          "state": 0,
-          "dur": 0.3
-        },
-        {
-          "at": 70.6,
-          "do": "prop",
-          "id": "bl2",
-          "state": 0,
-          "dur": 0.2
-        },
-        {
-          "at": 70.7,
-          "do": "shake_screen",
-          "dur": 0.3
-        },
-        {
-          "at": 71.0,
-          "do": "gesture",
-          "who": "C",
-          "g": "shrug",
-          "dur": 1.2
-        },
-        {
-          "at": 71.2,
-          "do": "camera",
-          "z": 0.95,
-          "x": 540,
-          "dur": 1.5
-        },
-        {
-          "at": 71.4,
-          "do": "mood",
-          "to": "dusk",
-          "dur": 1.0
-        }
+        {"at": 55.3, "do": "walk_to", "who": "C", "x": 480, "dur": 1.0},
+        {"at": 56.3, "do": "gesture", "who": "C", "g": "chest", "dur": 1.2},
+        {"at": 57.8, "do": "gesture", "who": "C", "g": "celebrate", "dur": 1.0},
+        {"at": 58.8, "do": "gesture", "who": "D", "g": "shake_head", "dur": 1.0},
+        {"at": 59.0, "do": "face", "who": "D", "dir": 1},
+        {"at": 59.6, "do": "talk", "who": "B", "dur": 1.2},
+        {"at": 60.5, "do": "face", "who": "D", "dir": -1},
+        {"at": 60.9, "do": "label", "text": "مغتر", "x": 540, "y": 900, "dur": 1.4},
+        {"at": 62.2, "do": "gesture", "who": "C", "g": "point", "dur": 1.0},
+        {"at": 63.1, "do": "camera", "z": 1.2, "x": 320, "dur": 0.8},
+        {"at": 64.2, "do": "gesture", "who": "C", "g": "reach", "dur": 1.0},
+        {"at": 65.9, "do": "bubble", "who": "C", "icon": "cross", "dur": 0.9},
+        {"at": 66.8, "do": "show", "id": "pd1"},
+        {"at": 66.9, "do": "label", "text": "رصيد", "x": 200, "y": 700, "dur": 1.4},
+        {"at": 68.3, "do": "bubble", "who": "C", "icon": "cross", "dur": 0.8},
+        {"at": 68.5, "do": "camera", "z": 1.2, "x": 760, "dur": 0.8},
+        {"at": 69.3, "do": "prop", "id": "lb1", "state": 0.4, "dur": 0.3},
+        {"at": 70.0, "do": "prop", "id": "lb1", "state": 0, "dur": 0.3},
+        {"at": 70.6, "do": "prop", "id": "bl2", "state": 0, "dur": 0.2},
+        {"at": 70.7, "do": "shake_screen", "dur": 0.3},
+        {"at": 71.0, "do": "gesture", "who": "C", "g": "shrug", "dur": 1.2},
+        {"at": 71.2, "do": "camera", "z": 0.95, "x": 540, "dur": 1.5},
+        {"at": 71.4, "do": "mood", "to": "dusk", "dur": 1.0}
       ]
     }
   ]
