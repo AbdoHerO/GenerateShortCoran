@@ -286,7 +286,7 @@ function camAt(t) {
 // ------------------------------------------------------------------ frame
 function draw(ctx, t) {
   const cam = camAt(t), P = K.palAt(t, SKYP), v = { a: 0, b: 1, u: P.dawn };
-  ctx.fillStyle = P.top; ctx.fillRect(0, 0, K.W, Math.max(0, cam.hy + 40 - 1600));
+  ctx.fillStyle = K.mix('#090c2a', '#141d4a', P.dawn); ctx.fillRect(0, 0, K.W, Math.max(0, cam.hy + 40 - 1600));   // above the painted sky: its top colour
   K.drawSky(ctx, [SKYN, SKYD], v, { drift: t * 4 + cam.x * 0.03, y: cam.hy + 30 - 1600, h: 1600 });
   // true dawn: the whiteness spreading along the horizon (east = left)
   K.glow(ctx, 160 - cam.x * 0.05, cam.hy + 20, 1300, K.mix('#8a86c8', '#ffe2c8', P.dawn), 0.12 + 0.4 * P.dawn, 'lighter', 0.32);
