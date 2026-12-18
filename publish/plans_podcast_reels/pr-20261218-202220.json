@@ -1,0 +1,79 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261218-202220.zip",
+ "badges": [
+  {
+   "name": "علاقات",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "ليل سينمائي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "علاقات - العفو قبل فوات الأوان - c03",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ليل سينمائي",
+   "badges": [
+    "علاقات",
+    "ليل سينمائي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«العفو قبل فوات الأوان» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 750.5–786.2 s · When the Quran reminds that the Hour is coming, the command that follows is not more prayer or fasting but gracious forgiveness; people say forgiveness comes with power, yet many only forgive at the graveside, when death shows them the world was not worth the grudge.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "night",
+    "c03"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c03 · Fanjan 277 · video sha256 ffde730687ce",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c03/pub/alaqat_c03.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c03/pub/alaqat_c03_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c03/pub/alaqat_c03_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c03/pub/alaqat_c03_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "c03"
+ ],
+ "_video_sha256": {
+  "c03": "ffde730687cee4033fe34f0e6a7edfd1428afad5e58bcf5c60b0fa2987b26c86"
+ }
+}
