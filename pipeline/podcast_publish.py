@@ -2,6 +2,7 @@
 
   podcast_publish.py plan [--ids c01,c03] [--max 10]     build + validate the plan and ZIP from out/podcast/<clip>/
   podcast_publish.py upload <plan.json>                   import it (--confirm, never --approve)
+  podcast_publish.py record <plan.json> <importId>        write the ledger for an import whose client was cut off
 
 Platform « podcast_reels », own ledger publish/ledger_podcast_reels.json (the other ledgers are never touched).
 Each reel = one creative: MP4, 720p preview, cover, review sheet PDF. Rights: the audio belongs to Thmanyah; the owner
@@ -135,8 +136,30 @@ def cmd_upload(plan_path):
         raise SystemExit("import COMPLETED but the counts do not match the plan - check it (ledger updated)")
 
 
+def cmd_record(plan_path, import_id):
+    """Recover the ledger after an upload whose client was cut off: read the finished import and record it."""
+    plan = json.loads((ROOT / plan_path).read_text(encoding="utf-8"))
+    r = subprocess.run(["node", str(TOOLS / "creative-hub-agent.mjs"), "status", import_id, "--items", "none"], capture_output=True, text=True, encoding="utf-8")
+    res = json.loads(r.stdout)
+    if res.get("status") != "COMPLETED" or res.get("archiveFilename", pathlib.Path(plan["zip"]).name) != pathlib.Path(plan["zip"]).name:
+        raise SystemExit(f"import {import_id} is {res.get('status')} / {res.get('archiveFilename')}: not recorded")
+    ledger = load_ledger()
+    urls = {c.get("name"): c.get("url") for c in res.get("creatives", []) if isinstance(c, dict)}
+    now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    for pid, c in zip(plan["_ids"], plan["creatives"]):
+        if pid in ledger:
+            continue
+        ledger[pid] = {"creative": c["name"], "url": urls.get(c["name"]), "import_id": import_id,
+                       "video_sha256": plan["_video_sha256"][pid], "status": "DRAFT (needs human review)", "published_at": now, "recorded_after_cutoff": True}
+    LEDGER.write_text(json.dumps(ledger, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    pathlib.Path(plan["zip"]).unlink(missing_ok=True)
+    print(f"recorded {len(plan['_ids'])} reel(s) from import {import_id}")
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a and a[0] == "record":
+        cmd_record(a[1], a[2]); sys.exit(0)
     if not a or a[0] not in ("plan", "upload"):
         print(__doc__); sys.exit(2)
     if a[0] == "plan":
