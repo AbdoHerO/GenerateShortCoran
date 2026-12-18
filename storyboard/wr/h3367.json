@@ -1,0 +1,129 @@
+{
+ "hadeethenc_id": "3367",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "poor",
+   "place": "center",
+   "pose": "sit"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "raise_hands",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.25,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.4,
+   "do": "stand_up",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.52,
+   "do": "pray",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.64,
+   "do": "ruku",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.76,
+   "do": "rise",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.88,
+   "do": "sujud",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.7,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.75,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.36,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.64,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.9,
+   "do": "push_in"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.5,
+   "do": "sujud",
+   "who": "m"
+  }
+ ],
+ "why": "«بضعفائكم» (the explanation: «بدعواتهم وصلاتهم وإخلاصهم»): one poor man in a prayer hall by day raises his hands in supplication, then prays; Sa'd and the Prophet ﷺ are not drawn."
+}

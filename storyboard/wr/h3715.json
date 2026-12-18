@@ -1,0 +1,107 @@
+{
+ "hadeethenc_id": "3715",
+ "stage": 1,
+ "setting": "city",
+ "time": "day",
+ "actors": [
+  {
+   "id": "p",
+   "type": "man",
+   "look": "poor",
+   "place": "left",
+   "pose": "stand"
+  },
+  {
+   "id": "r",
+   "type": "man",
+   "look": "plain",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.15,
+   "do": "walk_to",
+   "who": "p",
+   "to": "center"
+  },
+  {
+   "card": "hook",
+   "f": 0.65,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.1,
+   "do": "shake_head",
+   "who": "r"
+  },
+  {
+   "card": "hadith",
+   "f": 0.4,
+   "do": "walk_to",
+   "who": "p",
+   "to": "left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.75,
+   "do": "shot_close",
+   "who": "p"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.15,
+   "do": "bow",
+   "who": "p"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "p"
+  },
+  {
+   "card": "explain",
+   "f": 0.05,
+   "do": "shot_close",
+   "who": "p"
+  },
+  {
+   "card": "explain",
+   "f": 0.4,
+   "do": "bow",
+   "who": "p"
+  },
+  {
+   "card": "explain",
+   "f": 0.7,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "bow",
+   "who": "p"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«رب أشعث مدفوع بالأبواب» and «فهم يدفعونه عن أبوابهم» (explanation): a poor man comes to a door in a town by day, is turned away with a shake of the head (no pushing), walks off and lowers his head humbly. His oath and his honour with Allah are not drawn."
+}

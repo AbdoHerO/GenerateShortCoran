@@ -1,0 +1,103 @@
+{
+ "hadeethenc_id": "5482",
+ "stage": 1,
+ "setting": "home",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "center",
+   "pose": "sit"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.2,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.6,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "raise_hands",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.7,
+   "do": "raise_hands",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.1,
+   "do": "raise_hands",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.15,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.6,
+   "do": "raise_hands",
+   "who": "m"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.05,
+   "do": "raise_hands",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.4,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.7,
+   "do": "raise_hands",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "raise_hands",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«اللهم أصلح لي ديني الذي هو عصمة أمري»: an ordinary believer making this supplication, sitting at home by day with raised hands; no figure stands for the Prophet ﷺ, and life, death and the Hereafter are not drawn."
+}

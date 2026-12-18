@@ -1,0 +1,91 @@
+{
+ "hadeethenc_id": "4559",
+ "stage": 1,
+ "setting": "river",
+ "time": "day",
+ "actors": [],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.35,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.65,
+   "do": "leaves"
+  },
+  {
+   "card": "hadith",
+   "f": 0.9,
+   "do": "birds"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.7,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "birds"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "leaves"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.75,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.36,
+   "do": "leaves"
+  },
+  {
+   "card": "explain",
+   "f": 0.64,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.9,
+   "do": "push_in"
+  },
+  {
+   "card": "source",
+   "f": 0.4,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«إذا لم تستحي فاصنع ما شئت» is a saying with no scene: a river bank by day with wind, leaves and birds only; no prophet and no person is drawn."
+}

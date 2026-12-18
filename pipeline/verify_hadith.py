@@ -91,7 +91,7 @@ def check_hadith(hid):
 # stage storyboards (storyboard/wr/h<id>.json): only these values may be used in « بدون رياء » reels
 STAGE_SETTINGS = {"desert", "city", "sea_shore", "mountains", "garden", "river", "home", "prayer_hall", "market", "fields"}
 STAGE_TIMES = {"day", "dawn", "dusk", "night"}
-STAGE_ACTORS = {"man", "believers", "people", "birds", "camel", "dog", "ship"}
+STAGE_ACTORS = {"man", "believers", "birds", "camel", "dog", "ship"}   # not "people": its mixed groups include a woman figure
 STAGE_LOOKS = {"plain", "rich", "poor", "traveller"}
 STAGE_POSES = {"stand", "walk", "sit", "sleep", "gather"}
 STAGE_PLACES = {"left", "center", "right"}

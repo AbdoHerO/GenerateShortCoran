@@ -1,0 +1,86 @@
+{
+ "hadeethenc_id": "3779",
+ "stage": 1,
+ "setting": "sea_shore",
+ "time": "day",
+ "actors": [],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.2,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.6,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.35,
+   "do": "birds"
+  },
+  {
+   "card": "hadith",
+   "f": 0.65,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.1,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.15,
+   "do": "shot_sky"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.6,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "wind"
+  },
+  {
+   "card": "explain",
+   "f": 0.05,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "birds"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "wind"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«لا يموتن أحدكم إلا وهو يحسن بالله الظن»: a saying about hope at the time of death, with no scene; death and the dying are not drawn, so only a calm sea shore by day with wind, birds and camera moves, no person."
+}

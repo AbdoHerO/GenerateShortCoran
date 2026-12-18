@@ -1,0 +1,110 @@
+{
+ "hadeethenc_id": "5377",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "center",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.15,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.5,
+   "do": "pray",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "ruku",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.2,
+   "do": "rise",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.4,
+   "do": "sujud",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.6,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "sujud",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.15,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.15,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.5,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.8,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«قد علمنا كيف نسلم عليك، فكيف نصلي عليك؟» and the explanation «بعد معرفتهم كيفية السلام عليه في التحيات»: an ordinary man praying in a prayer hall by day (standing, bowing, rising, two prostrations), ending in the sitting of the Tashahhud. The Prophet ﷺ, the Companions and the family of Ibrāhīm are not drawn."
+}

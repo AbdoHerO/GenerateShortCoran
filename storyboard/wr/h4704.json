@@ -1,0 +1,94 @@
+{
+ "hadeethenc_id": "4704",
+ "stage": 1,
+ "setting": "desert",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "traveller",
+   "place": "left",
+   "pose": "walk"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.2,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.6,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "walk_to",
+   "who": "m",
+   "to": "right"
+  },
+  {
+   "card": "hadith",
+   "f": 0.5,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.15,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.1,
+   "do": "wind"
+  },
+  {
+   "card": "explain",
+   "f": 0.4,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.7,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "wind"
+  }
+ ],
+ "why": "«كن في الدنيا كأنك غريب أو عابر سبيل»: a lone traveller with staff and bundle crossing the desert by day. The Prophet ﷺ taking Ibn ʿUmar by the shoulder is not drawn, nor sickness or death."
+}

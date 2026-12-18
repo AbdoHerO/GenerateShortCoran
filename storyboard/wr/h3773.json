@@ -1,0 +1,108 @@
+{
+ "hadeethenc_id": "3773",
+ "stage": 1,
+ "setting": "city",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "traveller",
+   "place": "left",
+   "pose": "walk"
+  },
+  {
+   "id": "a",
+   "type": "man",
+   "look": "plain",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.2,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.6,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "walk_to",
+   "who": "m",
+   "to": "center"
+  },
+  {
+   "card": "hadith",
+   "f": 0.55,
+   "do": "speak",
+   "who": "a"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "give",
+   "who": "a",
+   "to": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.15,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "shot_close",
+   "who": "a"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.1,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.4,
+   "do": "speak",
+   "who": "a"
+  },
+  {
+   "card": "explain",
+   "f": 0.7,
+   "do": "give",
+   "who": "a",
+   "to": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "shot_close",
+   "who": "a"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«فاغفر للأنصار والمهاجره» with the explanation «الذين تركوا ديارهم وأموالهم» and «وقاسموهم أموالهم»: an emigrant traveller arrives in a town by day; a man of the town welcomes him and hands him a small purse (sharing his wealth). The Prophet ﷺ and the Hereafter are not drawn."
+}

@@ -1,0 +1,98 @@
+{
+ "hadeethenc_id": "3701",
+ "stage": 1,
+ "setting": "fields",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.15,
+   "do": "walk_to",
+   "who": "m",
+   "to": "center"
+  },
+  {
+   "card": "hook",
+   "f": 0.65,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.15,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "bow",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.75,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.1,
+   "do": "bow",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "wind"
+  },
+  {
+   "card": "explain",
+   "f": 0.05,
+   "do": "bow",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.4,
+   "do": "wind"
+  },
+  {
+   "card": "explain",
+   "f": 0.7,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "bow",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«ما يصيب المسلم من نصب» and «ولا حزن»: a man walks through the fields by day, sits down tired and lowers his head in sorrow. No disease, wound or thorn on the body is drawn, and no sin."
+}

@@ -1,0 +1,105 @@
+{
+ "hadeethenc_id": "3575",
+ "stage": 1,
+ "setting": "fields",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "walk"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.2,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.6,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "walk_to",
+   "who": "m",
+   "to": "center"
+  },
+  {
+   "card": "hadith",
+   "f": 0.65,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.1,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.55,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.6,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.05,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "wind"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«ذكر الله تعالى في كل الأوقات وعلى جميع الهيئات والحالات» (explanation): one man in the fields by day remembering Allah while walking, standing and sitting (speech marks only). The gold, silver and battle of the comparison are not drawn."
+}

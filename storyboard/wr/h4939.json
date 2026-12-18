@@ -1,0 +1,86 @@
+{
+ "hadeethenc_id": "4939",
+ "stage": 1,
+ "setting": "garden",
+ "time": "day",
+ "actors": [],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.2,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.6,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.35,
+   "do": "birds"
+  },
+  {
+   "card": "hadith",
+   "f": 0.65,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.1,
+   "do": "leaves"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.15,
+   "do": "shot_sky"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.6,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "wind"
+  },
+  {
+   "card": "explain",
+   "f": 0.05,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "birds"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "wind"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«من يحرم الرفق يحرم الخير»: a saying with no scene; a calm garden by day with soft wind, leaves and birds, no person."
+}
