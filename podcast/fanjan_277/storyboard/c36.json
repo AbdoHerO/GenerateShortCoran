@@ -109,7 +109,7 @@
         {"at": 23.0, "do": "camera", "z": 1.15, "x": 760, "dur": 1.2},
         {"at": 24.3, "do": "bubble", "who": "S", "icon": "cross", "dur": 1.0},
         {"at": 24.6, "do": "gesture", "who": "S", "g": "think", "dur": 0.8},
-        {"at": 25.2, "do": "label", "text": "حد كامل", "x": 540, "y": 600, "dur": 1.3},
+        {"at": 25.2, "do": "label", "text": "أحد كامل", "x": 540, "y": 600, "dur": 1.3},
         {"at": 25.6, "do": "gesture", "who": "S", "g": "shrug", "dur": 0.9}
       ]
     },
