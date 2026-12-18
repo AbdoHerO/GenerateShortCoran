@@ -13,13 +13,45 @@ compared word by word with its text (diacritics and hamza forms ignored). A sent
 regenerated with another seed (up to 4 tries); the best take is kept and, if still below, flagged for the owner to
 listen to. Output: <out>/seg_NN.wav (24 kHz mono) and <out>/vo.json (text, duration, heard text, match, flagged).
 """
-import json, pathlib, re, subprocess, sys
+import contextlib, fcntl, json, os, pathlib, re, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SP = pathlib.Path("/tmp/claude-0/-home-user-GenerateShortCoran/ac00f74d-5f06-5bc9-9c25-6de3cddad070/scratchpad")
 TTS_PY = SP / "ttsvenv" / "bin" / "python"      # SILMA TTS environment (torch CPU)
 ASR_PY = SP / "wvenv" / "bin" / "python"        # faster-whisper environment
 THRESH, TRIES = 0.95, 4
+# the CPU is shared by several voice jobs: each TTS / ASR worker takes one of SLOTS slots and THREADS threads, so
+# parallel jobs queue instead of oversubscribing the cores (which slows every job)
+SLOTS = max(1, (os.cpu_count() or 4) // 2)
+THREADS = max(1, (os.cpu_count() or 4) // SLOTS)
+
+
+@contextlib.contextmanager
+def cpu_slot():
+    d = SP / "vo_slots"
+    d.mkdir(parents=True, exist_ok=True)
+    while True:
+        for i in range(SLOTS):
+            f = open(d / f"slot{i}.lock", "w")
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError:
+                f.close()
+                continue
+            try:
+                yield
+            finally:
+                fcntl.flock(f, fcntl.LOCK_UN)
+                f.close()
+            return
+        time.sleep(5)
+
+
+def worker_env():
+    e = dict(os.environ)
+    for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "CT2_INTER_THREADS"):
+        e[k] = str(THREADS)
+    return e
 QURAN = r"[{}﴿﴾]"
 
 TTS_WORKER = r'''
@@ -34,7 +66,8 @@ for it in job["items"]:
 ASR_WORKER = r'''
 import json, sys, subprocess, re, difflib, numpy as np
 from faster_whisper import WhisperModel
-m = WhisperModel("small", device="cpu", compute_type="int8")
+import os
+m = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("OMP_NUM_THREADS", "0")))
 def canon(s):
     s = re.sub(r"[\u0610-\u061A\u064B-\u065F\u0670\u0640\u200c\u200d]", "", s)
     s = re.sub(r"[إأآٱٲٳ]", "ا", s).replace("ى", "ي").replace("ة", "ه").replace("ؤ", "و").replace("ئ", "ي")
@@ -76,7 +109,8 @@ def run_tts(items, ref, ref_text, d):
     job = d / "_tts_job.json"
     job.write_text(json.dumps({"ref": ref, "ref_text": ref_text, "items": items}, ensure_ascii=False), encoding="utf-8")
     w = d / "_tts_worker.py"; w.write_text(TTS_WORKER, encoding="utf-8")
-    r = subprocess.run([str(TTS_PY), "-I", str(w), str(job)], capture_output=True, text=True)
+    with cpu_slot():
+        r = subprocess.run([str(TTS_PY), "-I", str(w), str(job)], capture_output=True, text=True, env=worker_env())
     if r.returncode:
         raise SystemExit("TTS failed: " + r.stderr[-1500:])
 
@@ -85,7 +119,8 @@ def run_asr(items, d):
     job, res = d / "_asr_job.json", d / "_asr_res.json"
     job.write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
     w = d / "_asr_worker.py"; w.write_text(ASR_WORKER, encoding="utf-8")
-    r = subprocess.run([str(ASR_PY), "-I", str(w), str(job), str(res)], capture_output=True, text=True)
+    with cpu_slot():
+        r = subprocess.run([str(ASR_PY), "-I", str(w), str(job), str(res)], capture_output=True, text=True, env=worker_env())
     if r.returncode:
         raise SystemExit("ASR failed: " + r.stderr[-1500:])
     return {x["wav"]: x for x in json.loads(res.read_text(encoding="utf-8"))}
