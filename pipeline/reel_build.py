@@ -77,6 +77,7 @@ def build(hid, fmt):
     run(PY + ["pipeline/verify_hadith.py", hid, fmt], "reel gate")
     ddir = ROOT / "data" / f"h_{hid}_{fmt}"
     run(PY + ["pipeline/sfx.py", ddir / "render_data.json"], "sound")
+    run([NODE, "renderer/tests/motion_check.mjs", "--data", (ddir / "render_data.json").relative_to(ROOT).as_posix()], "motion check (something moves in every 2 s)")
     rd = json.loads((ddir / "render_data.json").read_text(encoding="utf-8"))
     src = json.loads((ROOT / "data" / f"h_{hid}" / "source.json").read_text(encoding="utf-8"))
     verified = json.loads((ROOT / "data" / f"h_{hid}" / "verified.json").read_text(encoding="utf-8"))["verified_refs"]

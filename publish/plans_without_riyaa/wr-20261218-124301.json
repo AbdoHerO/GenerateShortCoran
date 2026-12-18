@@ -1,0 +1,98 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/wr-20261218-124301.zip",
+ "badges": [
+  {
+   "name": "الأدعية والأذكار",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "من فوائد الحديث",
+   "color": "#B08A43"
+  },
+  {
+   "name": "حديث صحيح",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#BE185D"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Reel - أقرب ما يكون العبد من ربه وهو ساجد، فأكثروا الدعاء - Lessons - h5382_B",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الأدعية والأذكار",
+   "badges": [
+    "الأدعية والأذكار",
+    "من فوائد الحديث",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "أقرب ما يكون العبد من ربه وهو ساجد، فأكثروا الدعاء\n\nعن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: «أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ، فَأَكْثِرُوا الدُّعَاءَ».\n\nرواه مسلم · صحيح\nصحيح مسلم (1/ 350) (482).\n\nThe nearest a slave to his Lord is while he is prostrating, so increase supplication\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"The nearest a slave to his Lord is while he is prostrating, so increase supplication.\"\nNarrated by Muslim · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الأدعية_والأذكار #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "أقرب ما يكون العبد من ربه وهو ساجد، فأكثروا الدعاء | رواه مسلم | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "أقرب ما يكون العبد من ربه وهو ساجد، فأكثروا الدعاء\nعن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: «أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ، فَأَكْثِرُوا الدُّعَاءَ».\nرواه مسلم · صحيح · صحيح مسلم (1/ 350) (482).\n\nThe nearest a slave to his Lord is while he is prostrating, so increase supplication\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"The nearest a slave to his Lord is while he is prostrating, so increase supplication.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/5382\nSound: ambience only (no music, no voice)."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « The nearest a slave to his Lord is while he is prostrating, so increase supplication » in Arabic with an English translation, its source, and a calm animated symbol."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "lessons",
+    "hadeethenc-5382"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h5382_B · HadeethEnc 5382 · video sha256 68b4547841cc",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h5382_B/BidunRiyaa_h5382_B.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h5382_B/BidunRiyaa_h5382_B_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h5382_B/BidunRiyaa_h5382_B_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h5382_B/BidunRiyaa_h5382_B_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h5382_B"
+ ],
+ "_video_sha256": {
+  "h5382_B": "68b4547841cc3f7e0bc1d63ed66b1c5b13c8180314ba15cbac0c9f0b95598d76"
+ }
+}
