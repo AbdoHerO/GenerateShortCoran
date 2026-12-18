@@ -53,7 +53,7 @@ body{{font:11px/1.45 sans-serif;margin:18px;color:#1f2b2b}} h1{{font-size:16px;m
 <ul>{''.join(f'<li class="ar">{e(v)}</li>' for v in verified)}</ul>
 Picture: {e(rd.get('motif_reason') or (rd.get('stage') or {}).get('why') or ('hand-made parable scene from the hadith own image' if rd.get('kind') == 'parable' else ''))}. Sound: ambience + sound effects only (no voice, no music).<br>
 HadeethEnc: <a href="{e(src['meta']['source_ar'])}">{e(src['meta']['source_ar'])}</a> · <a href="{e(src['meta']['source_en'])}">{e(src['meta']['source_en'])}</a></div>
-<div class="box"><b>Please check:</b> the text is readable on every frame; nothing for Allah, never the Prophet ﷺ, no person; the symbol suits the hadith; the source line is right.</div>
+<div class="box"><b>Please check:</b> the text is readable on every frame; nothing for Allah, never the Prophet ﷺ, people only as faceless adult men (no women, no children); the picture follows the hadith and adds no event; the source line is right.</div>
 <div class="box ar"><b>{e(ar.get('title',''))}</b><br>{e(ar.get('hadeeth',''))}<br><small>{e(ar.get('attribution',''))} · {e(ar.get('grade',''))}</small></div>
 <div class="box"><b>{e(en.get('title',''))}</b><br>{e(en.get('hadeeth',''))}</div>
 <div class="box"><b>Timeline</b><ul>{cards}</ul></div>
