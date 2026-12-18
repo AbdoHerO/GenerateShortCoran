@@ -3,7 +3,7 @@
   "style": "painterly",
   "title": "شبكة المتأثرين بخلافك",
   "summary": "A circle-of-people diagram grows as a father explains the network of a relationship; travelling by train, he gets a message from his son, and at home we see the boy's quarrel with his mother, who turns away hurt. From the train the father coaches him (sorry, a gift, tenderness, a little script), the boy gives his mother the gift, the family share treats and the brother and sister come and go happily, but on the phone the father asks for an apology too because she is his wife, then sends the boy to apologise to his siblings; the film ends on a dusk rooftop with the whole family together under lanterns as the circle completes: a relationship is a responsibility.",
-  "emphasis": ["شبكة", "آسف", "هدية", "زوجتي", "مسؤولية"],
+  "emphasis": ["شبكة", "آسف", "هدية", "زوجتي", "مسئولية"],
   "cast": {
     "F": {"kind": "man", "look": 1},
     "S": {"kind": "boy", "look": 2},
@@ -259,7 +259,7 @@
         {"at": 53.7, "do": "fx", "kind": "hearts", "dur": 1.5},
         {"at": 54.14, "do": "prop", "id": "ci2", "state": 1, "dur": 1.0},
         {"at": 55.5, "do": "show", "id": "ht1"},
-        {"at": 56.44, "do": "label", "text": "مسؤولية", "x": 540, "y": 760, "dur": 0.7},
+        {"at": 56.44, "do": "label", "text": "مسئولية", "x": 540, "y": 760, "dur": 0.7},
         {"at": 56.5, "do": "camera", "z": 0.9, "x": 540, "dur": 0.6}
       ]
     }

@@ -239,7 +239,7 @@ function actorState(A, t) {
   const two = A.gest.some(([t0, t1, g]) => TWO_HANDS.has(g) && t >= t0 && t <= t1);
   return { ...pose, x, dir, flipK, alpha: keyed(A.a, t), two };
 }
-const RIM = [{ col: 'rgba(255,196,120,0.9)', side: 1 }, { col: 'rgba(150,190,255,0.75)', side: -1 }];
+const RIM = [{ col: 'rgba(255,200,130,1)', side: 1 }, { col: 'rgba(160,200,255,0.9)', side: -1 }];
 function drawActor(g, A, st, sc, t) {
   const held = Object.values(sc.props).filter((p) => holderAt(p, t) === A.id);
   const drawHeld = held.length ? (c, hands, pose) => {
@@ -258,7 +258,7 @@ function drawActor(g, A, st, sc, t) {
   drawPuppet(L, { ...p, alpha: 1 }, A.skin, t, drawHeld);
   const rim = RIM[(A.id.charCodeAt(0) + (st.x > 540 ? 0 : 1)) % 2];
   L.globalCompositeOperation = 'source-atop';
-  const s = p.s, x0 = p.x + rim.side * 46 * s, x1 = p.x + rim.side * 4 * s;
+  const s = p.s, x0 = p.x + rim.side * 50 * s, x1 = p.x - rim.side * 6 * s;
   const gr = L.createLinearGradient(x0, 0, x1, 0);
   gr.addColorStop(0, rim.col); gr.addColorStop(1, 'rgba(0,0,0,0)');
   L.fillStyle = gr; L.fillRect(p.x - 140 * s, p.y - 360 * s, 280 * s, 380 * s);
@@ -561,15 +561,15 @@ const FRAME = {
       for (let i = 0; i < 8; i++) { ctx.rotate(TAU / 8); ctx.beginPath(); ctx.ellipse(0, -7, 3.5, 7, 0, 0, TAU); ctx.fill(); }
       ctx.restore();
     }
-    ctx.fillStyle = '#7a2b2b'; ctx.font = `700 54px ${AR_RUQ}`; ctx.textAlign = 'center'; ctx.fillText(D.series, 540, 170); ctx.textAlign = 'start';
+    ctx.fillStyle = '#7a2b2b'; ctx.font = `700 54px ${AR_RUQ}`; ctx.textAlign = 'center'; if (t > D.cover + 0.3) ctx.fillText(D.series, 540, 170); ctx.textAlign = 'start';
     ctx.strokeStyle = '#7a2b2b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(440, 196); ctx.lineTo(640, 196); ctx.stroke();
   },
-  flat(t) { ctx.fillStyle = 'rgba(31,90,69,0.2)'; ctx.fillRect(140, 1840, 800, 8); ctx.fillStyle = '#1f5a45'; ctx.fillRect(140, 1840, 800 * clamp(t / D.duration), 8); ctx.font = `44px ${AR_BIG}`; ctx.textAlign = 'center'; ctx.fillStyle = '#1f5a45'; ctx.fillText(D.series, 540, 200); ctx.textAlign = 'start'; },
-  night(t) { const v = ctx.createRadialGradient(540, 960, 500, 540, 960, 1200); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.font = `700 40px ${AR_RUQ}`; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(232,193,122,0.85)'; ctx.fillText(D.series, 540, 220); ctx.textAlign = 'start'; },
-  painterly(t) { const v = ctx.createRadialGradient(540, 900, 400, 540, 900, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(20,10,0,0.42)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 0.35; ctx.drawImage(TEX.grain, 0, 0); ctx.globalAlpha = 1; ctx.font = `44px ${AR_BOOK}`; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,250,240,0.85)'; ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 10; ctx.fillText(D.series, 540, 230); ctx.shadowBlur = 0; ctx.textAlign = 'start'; },
+  flat(t) { ctx.fillStyle = 'rgba(31,90,69,0.2)'; ctx.fillRect(140, 1840, 800, 8); ctx.fillStyle = '#1f5a45'; ctx.fillRect(140, 1840, 800 * clamp(t / D.duration), 8); ctx.font = `44px ${AR_BIG}`; ctx.textAlign = 'center'; ctx.fillStyle = '#1f5a45'; if (t > D.cover + 0.3) ctx.fillText(D.series, 540, 200); ctx.textAlign = 'start'; },
+  night(t) { const v = ctx.createRadialGradient(540, 960, 500, 540, 960, 1200); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.font = `700 40px ${AR_RUQ}`; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(232,193,122,0.85)'; if (t > D.cover + 0.3) ctx.fillText(D.series, 540, 220); ctx.textAlign = 'start'; },
+  painterly(t) { const v = ctx.createRadialGradient(540, 900, 400, 540, 900, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(20,10,0,0.42)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 0.35; ctx.drawImage(TEX.grain, 0, 0); ctx.globalAlpha = 1; ctx.font = `44px ${AR_BOOK}`; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,250,240,0.85)'; ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 10; if (t > D.cover + 0.3) ctx.fillText(D.series, 540, 230); ctx.shadowBlur = 0; ctx.textAlign = 'start'; },
   doodle(t) {
     for (let i = 0; i < 12; i++) { const on = i < Math.floor(clamp(t / D.duration) * 12) + 1; ctx.fillStyle = on ? '#ffd43b' : '#ffffff'; ctx.fillRect(300 + i * 40, 150, 30, 30); ctx.strokeStyle = '#1b1b1b'; ctx.lineWidth = 3; ctx.strokeRect(300 + i * 40, 150, 30, 30); }
-    ctx.font = `800 46px ${AR_UI}`; ctx.textAlign = 'center'; ctx.fillStyle = '#1b1b1b'; ctx.fillText(D.series, 540, 250); ctx.textAlign = 'start';
+    ctx.font = `800 46px ${AR_UI}`; ctx.textAlign = 'center'; ctx.fillStyle = '#1b1b1b'; if (t > D.cover + 0.3) ctx.fillText(D.series, 540, 250); ctx.textAlign = 'start';
   },
 };
 

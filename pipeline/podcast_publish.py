@@ -39,9 +39,21 @@ def creative_for(rel, d, clip):
         "tags": ["podcast", "fanjan-277", rel["style"], rel["id"]],
         "keywords": ["relationships", "podcast", "faceless cartoon"],
         "description": f"{rel['id']} · Fanjan 277 · video sha256 {rel['video_sha256'][:12]}",
-        "files": [{"source": str(d / rel["video"])}, {"source": str(d / rel["preview"]), "versionType": "PREVIEW"},
-                  {"source": str(d / rel["cover"]), "label": "Cover"}, {"source": str(d / rel["review"]), "label": "Review sheet"}],
+        "files": [{"source": str(unique(d, rel["video"], f"alaqat_{rel['id']}.mp4"))},
+                  {"source": str(unique(d, rel["preview"], f"alaqat_{rel['id']}_preview.mp4")), "versionType": "PREVIEW"},
+                  {"source": str(unique(d, rel["cover"], f"alaqat_{rel['id']}_cover.jpg")), "label": "Cover"},
+                  {"source": str(unique(d, rel["review"], f"alaqat_{rel['id']}_review_sheet.pdf")), "label": "Review sheet"}],
     }
+
+
+def unique(d, name, new):
+    """Creative Hub needs a unique file name per folder: a hard link named after the clip (no copy)."""
+    src, dst = d / name, d / "pub" / new
+    dst.parent.mkdir(exist_ok=True)
+    if dst.exists():
+        dst.unlink()
+    os.link(src, dst)
+    return dst
 
 
 def cmd_plan(ids=None, mx=10):

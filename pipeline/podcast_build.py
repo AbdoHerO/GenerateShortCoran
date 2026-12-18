@@ -123,6 +123,7 @@ def main():
     cid = sys.argv[1]
     project = sys.argv[sys.argv.index("--project") + 1] if "--project" in sys.argv else "fanjan_277"
     fast = "--fast" in sys.argv
+    eng = engine_sha()            # fingerprint of the engine this video is rendered with (taken before rendering)
     gate = run(PY + [ROOT / "pipeline" / "podcast_verify.py", cid], "gate")
     if "PASSED" not in gate:
         raise SystemExit("FAILED at gate:\n" + gate)
@@ -139,9 +140,9 @@ def main():
     run(["node", ROOT / "renderer" / "render.mjs", "sheet", "--page", "podcast.html", "--data", data, "--t", times, "--cols", "6",
          "--out", out / "sheet.png"], "sheet", env=env)
     review_pdf(rd, clip, sb, out)
-    rel = {"id": cid, "title": rd["title"], "style": rd["style"], "duration": rd["duration"], "built": datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z",
+    rel = {"id": cid, "title": rd["title"], "style": rd["style"], "duration": rd["duration"], "built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
            "video": "video.mp4", "video_sha256": sha256(out / "video.mp4"), "preview": "preview.mp4", "cover": "cover.jpg", "review": "review_sheet.pdf",
-           "storyboard_sha256": sha256(ROOT / "podcast" / project / "storyboard" / f"{cid}.json"), "engine_sha256": engine_sha()}
+           "storyboard_sha256": sha256(ROOT / "podcast" / project / "storyboard" / f"{cid}.json"), "engine_sha256": eng}
     (out / "release.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"BUILD OK {cid} -> {out.relative_to(ROOT)} ({rd['duration']} s)")
 
