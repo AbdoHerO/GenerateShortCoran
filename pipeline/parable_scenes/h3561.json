@@ -1,0 +1,36 @@
+{
+ "hid": "3561", "style": "journey", "theme": "night", "duration": 74.4,
+ "hook": [1.0, 4.6],
+ "labels": [
+  {"key": "far", "ar": ["كان رجل لا أعلم رجلا أبعد من المسجد منه", 1], "en": ["There was a man who, as far as I know, lived farther from the mosque than anyone else", 1], "start": 7.0, "end": 9.5},
+  {"key": "never", "ar": ["وكان لا تخطئه صلاة", 1], "en": ["and he never missed a prayer", 1], "start": 14.0, "end": 19.6},
+  {"key": "donkey", "ar": ["لو اشتريت حمارا تركبه في الظلماء، وفي الرمضاء", 1], "en": ["If only you would buy a donkey so that you may ride it in the darkness and the scorching heat", 1], "start": 31.2, "end": 36.6},
+  {"key": "notlike", "ar": ["ما يسرني أن منزلي إلى جنب المسجد", 1], "en": ["I do not like that my house be near the mosque", 1], "start": 37.3, "end": 41.4},
+  {"key": "steps", "ar": ["إني أريد أن يكتب لي ممشاي إلى المسجد، ورجوعي إذا رجعت إلى أهلي", 1], "en": ["for I want the steps I take to the mosque and back from it to my family to be recorded for me", 1], "start": 41.7, "end": 47.2},
+  {"key": "reply", "ar": ["فقال رسول الله صلى الله عليه وسلم: «قد جمع الله لك ذلك كله»", 1], "en": ["Upon this, the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Verily, Allah has gathered all of that for you.\"", 1], "start": 48.8, "end": 57.6}
+ ],
+ "split": {"ar": ["قال: ما يسرني", 1], "en": ["He said: I do not like", 1]},
+ "pages": [58.2, 65.0, 72.4], "source_at": 68.8, "outro": [72.4, 74.4],
+ "sfx": [
+  {"type": "crickets", "start": 0.3, "end": 17.4, "gain": 0.24},
+  {"type": "wind", "start": 0.0, "end": 17.4, "gain": 0.14},
+  {"type": "creak", "start": 9.8, "end": 10.6, "at": [9.8], "gain": 0.6},
+  {"type": "hits", "kind": "thud", "start": 11.4, "end": 12.0, "at": [11.4], "gain": 0.8},
+  {"type": "steps", "who": "night", "start": 10.0, "end": 17.4, "period": 0.6, "offset": 10.0, "gain": 1.1},
+  {"type": "cicadas", "start": 17.4, "end": 24.0, "gain": 0.35},
+  {"type": "wind", "start": 17.4, "end": 24.0, "gain": 0.2},
+  {"type": "steps", "who": "noon", "start": 17.4, "end": 24.0, "period": 0.62, "offset": 17.4, "gain": 1.3},
+  {"type": "steps", "who": "m1", "start": 24.0, "end": 25.5, "period": 0.55, "offset": 24.0, "gain": 0.9},
+  {"type": "steps", "who": "m2", "start": 25.8, "end": 27.3, "period": 0.55, "offset": 25.8, "gain": 0.9},
+  {"type": "steps", "who": "m3", "start": 27.6, "end": 29.1, "period": 0.55, "offset": 27.6, "gain": 0.9},
+  {"type": "swish", "start": 25.5, "end": 28.0, "at": [25.55, 27.35], "gain": 0.35},
+  {"type": "wind", "start": 29.4, "end": 47.4, "gain": 0.16},
+  {"type": "steps", "who": "meet", "start": 29.6, "end": 31.0, "period": 0.55, "offset": 29.6, "gain": 1.0},
+  {"type": "steps", "who": "feet", "start": 43.6, "end": 47.4, "period": 0.6, "offset": 43.6, "gain": 1.6},
+  {"type": "steps", "who": "home", "start": 47.4, "end": 56.4, "period": 0.62, "offset": 47.4, "gain": 1.0},
+  {"type": "crickets", "start": 51.0, "end": 74.4, "gain": 0.22},
+  {"type": "creak", "start": 55.8, "end": 56.6, "at": [55.8], "gain": 0.6},
+  {"type": "hits", "kind": "thud", "start": 57.6, "end": 58.2, "at": [57.6], "gain": 0.8},
+  {"type": "shimmer", "start": 57.8, "end": 74.4, "gain": 0.12}
+ ]
+}

@@ -185,6 +185,24 @@ def prepare(scene_id):
           "audio": {"file": "audio_master.wav"}}
     d = ROOT / "data" / f"h_{hid}_P"
     d.mkdir(parents=True, exist_ok=True)
+    if cfg.get("vo"):
+        # voice-over (pipeline/vo.py must have run: data/h_<id>_P/vo/vo.json): the title over the hook, then the hadith
+        # sentence by sentence from `hadith_at` (or per-sentence times in `at`), with `gap` seconds between sentences
+        vcfg, meta = cfg["vo"], json.loads((d / "vo" / "vo.json").read_text(encoding="utf-8"))
+        cues, t = [], None
+        for i, sg in enumerate(meta["segments"]):
+            if sg["part"] == "title":
+                at = float(vcfg.get("title_at", cfg["hook"][0] + 0.25))
+            else:
+                at = float(vcfg["at"][len([c for c in cues if c["part"] != "title"])]) if vcfg.get("at") else \
+                     (float(vcfg["hadith_at"]) if t is None else t + float(vcfg.get("gap", 0.35)))
+                t = at + sg["duration"]
+            cues.append({"seg": i, "part": sg["part"], "at": round(at, 2), "end": round(at + sg["duration"], 2), "text": sg["text"]})
+        last = max(c["end"] for c in cues)
+        if last > cfg["outro"][0] + 0.2:
+            raise SystemExit(f"{scene_id}: the voice ends at {last:.1f} s, after the outro ({cfg['outro'][0]} s) - retime the scene")
+        rd["vo"] = {"dir": "vo", "cues": cues, "gain": vcfg.get("gain", 1.0), "bed": vcfg.get("bed", 0.42),
+                    "flagged": meta.get("flagged", [])}
     (d / "render_data.json").write_text(json.dumps(rd, ensure_ascii=False, indent=1), encoding="utf-8")
     return d / "render_data.json", rd
 

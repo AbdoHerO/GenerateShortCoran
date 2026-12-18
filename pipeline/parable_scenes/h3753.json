@@ -1,0 +1,361 @@
+{
+ "hid": "3753",
+ "style": "story_town",
+ "theme": "ivory",
+ "duration": 66.4,
+ "hook": [
+  1.0,
+  5.4
+ ],
+ "labels": [
+  {
+   "key": "lends",
+   "ar": [
+    "يداين الناس",
+    1
+   ],
+   "en": [
+    "used to give loans to people",
+    1
+   ],
+   "start": 6.3,
+   "end": 11.8
+  },
+  {
+   "key": "fata",
+   "ar": [
+    "لفتاه",
+    1
+   ],
+   "en": [
+    "to his servant",
+    1
+   ],
+   "start": 12.9,
+   "end": 14.6
+  },
+  {
+   "key": "rule",
+   "ar": [
+    "اذا اتيت معسرا فتجاوز عنه",
+    1
+   ],
+   "en": [
+    "When you come to an insolvent person, overlook his debt",
+    1
+   ],
+   "start": 14.75,
+   "end": 18.0
+  },
+  {
+   "key": "hope",
+   "ar": [
+    "لعل الله يتجاوز عنا",
+    1
+   ],
+   "en": [
+    "perhaps Allah would overlook our sins",
+    1
+   ],
+   "start": 18.2,
+   "end": 21.0
+  },
+  {
+   "key": "insolvent",
+   "ar": [
+    "معسرا",
+    1
+   ],
+   "en": [
+    "an insolvent person",
+    1
+   ],
+   "start": 39.25,
+   "end": 41.35
+  },
+  {
+   "key": "overlook",
+   "ar": [
+    "فتجاوز عنه",
+    1
+   ],
+   "en": [
+    "overlook his debt",
+    1
+   ],
+   "start": 43.1,
+   "end": 46.1
+  },
+  {
+   "key": "met",
+   "ar": [
+    "فلقي الله فتجاوز عنه",
+    1
+   ],
+   "en": [
+    "So, the man met Allah (after death), and He overlooked his sins",
+    1
+   ],
+   "start": 53.6,
+   "end": 56.6
+  }
+ ],
+ "split": null,
+ "pages": [
+  56.8,
+  64.6
+ ],
+ "source_at": 60.6,
+ "outro": [
+  64.6,
+  66.4
+ ],
+ "sfx": [
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": -1500,
+   "dir": 1,
+   "start": 1.2,
+   "end": 6.957,
+   "period": 0.5,
+   "offset": 1.2,
+   "gain": 1.1
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": 1300,
+   "dir": -1,
+   "start": 5.2,
+   "end": 10.558,
+   "period": 0.52,
+   "offset": 5.2,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": -215,
+   "dir": -1,
+   "start": 9.25,
+   "end": 11.692,
+   "period": 0.5,
+   "offset": 9.25,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": 150,
+   "dir": 1,
+   "start": 11.95,
+   "end": 12.6,
+   "period": 0.55,
+   "offset": 11.95,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "S",
+   "x0": -330,
+   "dir": 1,
+   "start": 12.55,
+   "end": 13.065,
+   "period": 0.5,
+   "offset": 12.55,
+   "gain": 1.1,
+   "at": 12.4
+  },
+  {
+   "type": "steps",
+   "who": "S",
+   "x0": -150,
+   "dir": 1,
+   "start": 21.2,
+   "end": 27.0,
+   "period": 0.46,
+   "offset": 21.2,
+   "gain": 1.3,
+   "at": 21.2
+  },
+  {
+   "type": "steps",
+   "who": "S",
+   "x0": 2330,
+   "dir": 1,
+   "start": 27.0,
+   "end": 27.474,
+   "period": 0.46,
+   "offset": 27.0,
+   "gain": 1.3,
+   "at": 27.0
+  },
+  {
+   "type": "steps",
+   "who": "S",
+   "x0": 2445,
+   "dir": 1,
+   "start": 32.7,
+   "end": 33.4,
+   "period": 0.46,
+   "offset": 32.7,
+   "gain": 1.2
+  },
+  {
+   "type": "steps",
+   "who": "S",
+   "x0": 3700,
+   "dir": 1,
+   "start": 33.45,
+   "end": 35.556,
+   "period": 0.5,
+   "offset": 33.45,
+   "gain": 1.3,
+   "at": 33.4
+  },
+  {
+   "type": "steps",
+   "who": "S",
+   "x0": 4170,
+   "dir": 1,
+   "start": 42.95,
+   "end": 43.111,
+   "period": 0.6,
+   "offset": 42.95,
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "S",
+   "x0": 560,
+   "dir": -1,
+   "start": 46.35,
+   "end": 48.523,
+   "period": 0.5,
+   "offset": 46.35,
+   "gain": 1.2,
+   "at": 46.2
+  },
+  {
+   "type": "steps",
+   "who": "M",
+   "x0": -60,
+   "dir": 1,
+   "start": 48.55,
+   "end": 48.787,
+   "period": 0.55,
+   "offset": 48.55,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "sfx",
+   "start": 29.45,
+   "end": 30.1,
+   "period": 0.33,
+   "offset": 29.45,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "sfx",
+   "start": 36.95,
+   "end": 37.75,
+   "period": 0.4,
+   "offset": 36.95,
+   "gain": 0.7
+  },
+  {
+   "type": "bustle",
+   "start": 0.0,
+   "end": 12.6,
+   "gain": 0.16
+  },
+  {
+   "type": "shimmer",
+   "start": 0.0,
+   "end": 21.2,
+   "gain": 0.1
+  },
+  {
+   "type": "bustle",
+   "start": 21.2,
+   "end": 27.2,
+   "gain": 0.14
+  },
+  {
+   "type": "coins",
+   "start": 0.0,
+   "end": 66.4,
+   "at": [
+    7.95,
+    31.05
+   ],
+   "gain": 0.5
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 66.4,
+   "at": [
+    10.95,
+    12.4,
+    27.0,
+    35.6,
+    36.75,
+    39.0,
+    41.4,
+    42.8,
+    51.5,
+    52.15,
+    52.8
+   ],
+   "gain": 0.22
+  },
+  {
+   "type": "knock",
+   "start": 28.05,
+   "end": 28.9,
+   "period": 0.32,
+   "offset": 28.1,
+   "gain": 1.0
+  },
+  {
+   "type": "knock",
+   "start": 35.93,
+   "end": 36.45,
+   "period": 0.32,
+   "offset": 35.98,
+   "gain": 0.8
+  },
+  {
+   "type": "creak",
+   "start": 0.0,
+   "end": 66.4,
+   "at": [
+    29.0,
+    32.25
+   ],
+   "gain": 0.45
+  },
+  {
+   "type": "wind",
+   "start": 33.4,
+   "end": 46.4,
+   "gain": 0.3
+  },
+  {
+   "type": "crickets",
+   "start": 47.6,
+   "end": 66.4,
+   "gain": 0.22
+  },
+  {
+   "type": "shimmer",
+   "start": 53.3,
+   "end": 66.4,
+   "gain": 0.14
+  }
+ ]
+}

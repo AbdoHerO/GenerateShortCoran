@@ -6,6 +6,12 @@ Owner decisions (2026-12-18):
 - subtitles in **English**;
 - the hook is **always the HadeethEnc title**;
 - Creative Hub platform **`without_riyaa`**, drafts only.
+- 2026-12-18 (later): the reels need a **voice-over**. AI-generated Arabic voice is allowed for the narration and for
+  the **hadith** text, but **never for the Quran**: Quran is only ever voiced by real reciters (Quran Foundation API),
+  and a Quran quotation inside a hadith is never read by the AI. The AI voice reads the HadeethEnc text verbatim with its
+  diacritics; every sentence is checked by speech recognition against the text; lines that do not match are
+  regenerated, then listed for the owner to listen to before publishing.
+- Style direction: real stories like a cartoon movie (series « قصص من السنة »), plus painted parables.
 
 ## Accuracy rules (absolute)
 1. No religious text is typed or edited. Every hadith, title, benefit, explanation, grade, attribution, reference and
