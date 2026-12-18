@@ -198,3 +198,16 @@ The live state is in **`podcast/fanjan_277/PROGRESS.md`**: one row per clip. Reg
     - whether women may appear as covered, faceless figures;
     - the series title;
     - which clips to make first.
+- **2026-12-18 (evening): all 38 reels built and published as Creative Hub drafts.**
+  - Platform `podcast_reels`, ledger `publish/ledger_podcast_reels.json`.
+  - Each reel has the video, a 720p preview, a cover thumbnail and a review sheet PDF.
+  - **Process notes for next time:**
+    - Background jobs die when a turn ends, so stay in the turn while the queue runs. Run two lanes:
+      `SHARD=0/1 NSHARD=2 scripts/podcast_queue.sh`. Then publish with `scripts/podcast_checkin.sh`.
+    - If an upload is cut off, read the import with the client's `status <id>`, then run
+      `podcast_publish.py record <plan> <importId>`.
+  - **Next (owner):**
+    - review the drafts;
+    - check the captions by ear (Whisper errors in dialect, listed on each review sheet).
+    - Any clip to fix: edit its storyboard, then rebuild. It goes up as « - v2 ».
+

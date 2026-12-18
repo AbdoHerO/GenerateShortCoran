@@ -1444,3 +1444,10 @@ all 46 videos. Reports: `out/wip/review_5a_gloss.md`, `review_5b_gloss.md`, `rev
   - Built `renderer/js/puppet.js` (faceless jointed rig, walk cycle, gestures, turns, props) and
     `renderer/podlab.html` with 5 styles: parchment, flat, night, painterly, doodle.
   - Rendered a 19 s excerpt of c28 in each style. Write-up: `docs/podcast_reels/ANIMATION_STYLES.md`.
+- **Podcast reels, same evening:**
+  - 38 storyboards, written by 5 style sub-agents and all passing the gate.
+  - A new renderer (`renderer/podcast.html`) with 5 styles, 15 sets, about 60 props, women in abaya and hijab,
+    children and elders.
+  - Every reel opens on a thumbnail cover.
+  - **All 38 are published as drafts** (platform `podcast_reels`).
+
