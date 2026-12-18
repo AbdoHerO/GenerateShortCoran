@@ -29,6 +29,21 @@ def sha256(p):
     return h.hexdigest()
 
 
+def voice_info(rd, video=None):
+    """The AI voice of a reel (render_data `vo` + vo.json): every voiced piece with its speech-recognition match."""
+    vo = rd.get("vo")
+    if not vo or not vo.get("cues"):
+        return None
+    ddir = ROOT / "data" / rd["id"].replace("h", "h_", 1)
+    meta = json.loads((ddir / vo.get("dir", "vo") / "vo.json").read_text(encoding="utf-8"))
+    pieces = []
+    for c in vo["cues"]:
+        sg = meta["segments"][c["seg"]]
+        pieces.append({"text": sg["text"], "at": c["at"], "match": sg["match"], "heard": sg["heard"], "flagged": bool(sg["flagged"])})
+    return {"engine": meta.get("engine", ""), "check": meta.get("check", ""), "pieces": pieces,
+            "flagged": [p for p in pieces if p["flagged"]]}
+
+
 def review_pdf(rd, src, verified, video, out_pdf, tmp):
     """One A4 page per reel: what the reviewer must check, the exact API texts with links, and 8 frames."""
     frames = []
@@ -42,6 +57,17 @@ def review_pdf(rd, src, verified, video, out_pdf, tmp):
     e = html.escape
     rows = "".join(f'<figure><img src="data:image/jpeg;base64,{b}"><figcaption>{t:.1f} s</figcaption></figure>' for t, b in frames)
     cards = "".join(f"<li><b>{e(c['type'])}</b> {c['start']:.1f}–{c['end']:.1f} s</li>" for c in rd["cards"])
+    vo = voice_info(rd, video)
+    if vo:
+        sound = (f"Sound: ambience + sound effects, and an AI Arabic voice ({e(vo['engine'])}) that reads only the narrator line and the "
+                 f"hadith captions (never the Quran). Every piece was transcribed back ({e(vo['check'])}): "
+                 f"<b>{len(vo['pieces']) - len(vo['flagged'])}/{len(vo['pieces'])} matched</b>"
+                 + (f", <b style='color:#b00020'>{len(vo['flagged'])} FLAGGED — please listen to them (list below)</b>." if vo['flagged'] else "."))
+        vrows = "".join(f"<li{' style=\"color:#b00020\"' if v['flagged'] else ''}><span class='ar'>{e(v['text'])}</span> · {v['at']:.1f} s · "
+                        f"match {v['match']:.2f}{' · heard: <span class=ar>' + e(v['heard']) + '</span>' if v['flagged'] else ''}</li>" for v in vo['pieces'])
+        vbox = f'<div class="box"><b>Voice pieces</b> (AI voice, checked by speech recognition){" — FLAGGED pieces in red" if vo["flagged"] else ""}<ul>{vrows}</ul></div>'
+    else:
+        sound, vbox = "Sound: ambience + sound effects only (no voice, no music).", ""
     page = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:S;src:url(file://{ROOT}/renderer/fonts/ScheherazadeNew-Regular.ttf)}}
 body{{font:11px/1.45 sans-serif;margin:18px;color:#1f2b2b}} h1{{font-size:16px;margin:0 0 4px}} .ar{{font-family:S;font-size:15px;direction:rtl;text-align:right}}
@@ -51,12 +77,12 @@ body{{font:11px/1.45 sans-serif;margin:18px;color:#1f2b2b}} h1{{font-size:16px;m
 <h1>Review sheet · {e(rd['id'])} · « بدون رياء » · format {rd.get('format') or rd['id'].rsplit('_', 1)[-1]} ({e(FMT_NAME[rd.get('format') or rd['id'].rsplit('_', 1)[-1]][1])}) · {rd['duration']} s · theme {e(rd['theme'])} · {e(rd.get('scene') or (rd['stage']['setting'] if rd.get('stage') else (rd['motifs'][0]['motif'] if rd.get('motifs') else '')))}</h1>
 <div class="box"><b>Gate:</b> <span class="ok">verify_hadith.py PASSED</span> — grade «{e(ar.get('grade',''))}», every string verbatim from HadeethEnc, text found word for word in:
 <ul>{''.join(f'<li class="ar">{e(v)}</li>' for v in verified)}</ul>
-Picture: {e(rd.get('motif_reason') or (rd.get('stage') or {}).get('why') or ('hand-made parable scene from the hadith own image' if rd.get('kind') == 'parable' else ''))}. Sound: ambience + sound effects only (no voice, no music).<br>
+Picture: {e(rd.get('motif_reason') or (rd.get('stage') or {}).get('why') or ('hand-made parable scene from the hadith own image' if rd.get('kind') == 'parable' else ''))}. {sound}<br>
 HadeethEnc: <a href="{e(src['meta']['source_ar'])}">{e(src['meta']['source_ar'])}</a> · <a href="{e(src['meta']['source_en'])}">{e(src['meta']['source_en'])}</a></div>
 <div class="box"><b>Please check:</b> the text is readable on every frame; nothing for Allah, never the Prophet ﷺ, people only as faceless adult men (no women, no children); the picture follows the hadith and adds no event; the source line is right.</div>
 <div class="box ar"><b>{e(ar.get('title',''))}</b><br>{e(ar.get('hadeeth',''))}<br><small>{e(ar.get('attribution',''))} · {e(ar.get('grade',''))}</small></div>
 <div class="box"><b>{e(en.get('title',''))}</b><br>{e(en.get('hadeeth',''))}</div>
-<div class="box"><b>Timeline</b><ul>{cards}</ul></div>
+{vbox}<div class="box"><b>Timeline</b><ul>{cards}</ul></div>
 <div class="grid">{rows}</div></body></html>"""
     hp = tmp / "review.html"
     hp.write_text(page, encoding="utf-8")
@@ -113,6 +139,8 @@ def build(hid, fmt):
                "streams": [{k: s.get(k) for k in ("codec_name", "width", "height")} for s in probe["streams"]],
                "files": {"video": video.name, "preview": preview.name, "cover": cover.name, "review_sheet": sheet.name},
                "video_sha256": sha256(video), "render_data_sha256": sha256(ddir / "render_data.json"),
+               "voice": (lambda v: None if not v else {"engine": v["engine"], "check": v["check"], "pieces": len(v["pieces"]),
+                         "flagged": [{"text": f["text"], "heard": f["heard"], "match": f["match"], "at": f["at"]} for f in v["flagged"]]})(voice_info(rd)),
                "built_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
     (out / "release.json").write_text(json.dumps(release, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"built {rid}: {video.relative_to(ROOT)} ({release['duration_s']} s)")
