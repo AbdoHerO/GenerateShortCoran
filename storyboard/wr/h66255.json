@@ -36,9 +36,8 @@
   {
    "card": "hadith",
    "f": 0.35,
-   "do": "give",
-   "who": "g",
-   "to": "t"
+   "do": "speak",
+   "who": "g"
   },
   {
    "card": "hadith",
@@ -122,5 +121,5 @@
    "do": "shot_wide"
   }
  ],
- "why": "«لَا يَشْكُرُ اللَّهَ مَنْ لَا يَشْكُرُ النَّاسَ» (explanation: «على المعروف والجميل الذي صنعوه له»): in a town by day one man does a kindness, handing a small gift to another, who thanks him (speech marks only) and then raises his hands in thanks to Allah. Nothing is drawn for Allah."
+ "why": "«لَا يَشْكُرُ اللَّهَ مَنْ لَا يَشْكُرُ النَّاسَ» (explanation: «على المعروف والجميل الذي صنعوه له»): in a town by day one man does a kindness, handing a small gift to another, who thanks him (speech marks only) and then raises his hands in thanks to Allah. Nothing is drawn for Allah. | lead edit: thanking is shown as speaking (no purse: the hadith names no money)"
 }
