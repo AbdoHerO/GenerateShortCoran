@@ -1,0 +1,20 @@
+{
+ "hid": "5658", "style": "journey", "theme": "night", "duration": 27.0,
+ "hook": [1.0, 4.4],
+ "labels": [
+  {"key": "camels", "ar": ["الابل المعقلة", 1], "en": ["tied camels", 1], "start": 5.0, "end": 8.9},
+  {"key": "hold", "ar": ["امسكها", 1], "en": ["he will hold them", 1], "start": 9.4, "end": 13.2},
+  {"key": "gone", "ar": ["ذهبت", 1], "en": ["they will run away", 1], "start": 14.4, "end": 17.8}
+ ],
+ "split": null,
+ "pages": [18.4, 25.2], "source_at": 21.4, "outro": [25.2, 27.0],
+ "sfx": [
+  {"type": "fire", "start": 0.0, "end": 27.0, "gain": 0.35},
+  {"type": "crickets", "start": 0.5, "end": 16.5, "gain": 0.25},
+  {"type": "steps", "start": 5.0, "end": 6.5, "period": 0.5, "offset": 5.0, "gain": 1.2},
+  {"type": "steps", "start": 7.4, "end": 9.5, "period": 0.5, "offset": 7.4, "gain": 1.2},
+  {"type": "steps", "start": 10.4, "end": 12.5, "period": 0.5, "offset": 10.4, "gain": 1.2},
+  {"type": "steps", "start": 15.0, "end": 18.6, "period": 0.36, "offset": 15.0, "gain": 0.7},
+  {"type": "shimmer", "start": 18.0, "end": 27.0, "gain": 0.18}
+ ]
+}

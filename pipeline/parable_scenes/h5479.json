@@ -1,0 +1,15 @@
+{
+ "hid": "5479", "style": "night_house", "theme": "dawn", "duration": 24.0,
+ "hook": [1.0, 4.4],
+ "labels": [
+  {"key": "between", "ar": ["بين الأذان والإقامة", 1], "en": ["between the Adhān (call to prayer) and the Iqāmah (second call to prayer)", 1], "start": 8.6, "end": 14.2}
+ ],
+ "split": null,
+ "pages": [16.6, 22.0], "source_at": 19.2, "outro": [22.0, 24.0],
+ "sfx": [
+  {"type": "crickets", "start": 0.3, "end": 8.5, "gain": 0.2},
+  {"type": "shimmer", "start": 4.4, "end": 7.4, "gain": 0.16},
+  {"type": "steps", "start": 9.1, "end": 12.4, "period": 0.53, "offset": 9.1, "gain": 0.7},
+  {"type": "shimmer", "start": 14.2, "end": 24.0, "gain": 0.14}
+ ]
+}

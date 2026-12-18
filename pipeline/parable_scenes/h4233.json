@@ -1,0 +1,104 @@
+{
+ "hid": "4233",
+ "style": "landscape",
+ "theme": "ivory",
+ "duration": 28.0,
+ "hook": [
+  1.0,
+  4.4
+ ],
+ "labels": [
+  {
+   "key": "naqiyya",
+   "ar": [
+    "نقية، قبلت الماء",
+    1
+   ],
+   "en": [
+    "good, absorbing the water",
+    1
+   ],
+   "start": 5.3,
+   "end": 9.4
+  },
+  {
+   "key": "ajadib",
+   "ar": [
+    "أجادب، أمسكت الماء",
+    1
+   ],
+   "en": [
+    "bare patches in it that retained the water",
+    1
+   ],
+   "start": 10.6,
+   "end": 12.5
+  },
+  {
+   "key": "nas",
+   "ar": [
+    "فشربوا وسقوا وزرعوا",
+    1
+   ],
+   "en": [
+    "drank, watered, and grew plants",
+    1
+   ],
+   "start": 12.7,
+   "end": 14.5
+  },
+  {
+   "key": "qiaan",
+   "ar": [
+    "قيعان لا تمسك ماء ولا تنبت كلأ",
+    1
+   ],
+   "en": [
+    "flat portion that could not retain the water or produce herbage",
+    1
+   ],
+   "start": 15.5,
+   "end": 18.5
+  }
+ ],
+ "split": {
+  "ar": [
+   "فذلك مثل من فقه",
+   1
+  ],
+  "en": [
+   "That is like the one who",
+   1
+  ]
+ },
+ "pages": [
+  19.0,
+  23.8,
+  26.2
+ ],
+ "source_at": 24.2,
+ "outro": [
+  26.2,
+  28.0
+ ],
+ "sfx": [
+  {
+   "type": "rain",
+   "start": 2.0,
+   "end": 12.8,
+   "gain": 1.0
+  },
+  {
+   "type": "rain",
+   "start": 11.8,
+   "end": 18.3,
+   "gain": 0.6
+  },
+  {
+   "type": "shimmer",
+   "start": 17.6,
+   "end": 28.0,
+   "gain": 0.22
+  }
+ ]
+}

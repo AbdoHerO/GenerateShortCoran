@@ -40,15 +40,15 @@ def parse_refs(reference):
     """Each reference line naming a book we can check: (line, edition, number)."""
     out = []
     for line in (reference or "").splitlines():
-        line = line.strip()
+        line = line.strip().lstrip("-–— ").strip()
         for prefix, ed in BOOKS:
             if line.startswith(prefix):
                 nums = []
                 for a, b in re.findall(r"\((\d+)(?:\s*-\s*(\d+))?\)", line.translate(AR_NUM)):
                     a = int(a); b = int(b) if b else a
                     nums += list(range(a, min(b, a + 5) + 1))
-                if nums:
-                    out.append({"line": line, "edition": ed, "numbers": nums})
+                # a line that names the book without a hadith number: verify_hadith searches the whole book
+                out.append({"line": line if nums else prefix, "edition": ed, "numbers": nums, "book": prefix})
                 break
     return out
 

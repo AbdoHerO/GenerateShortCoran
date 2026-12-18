@@ -52,6 +52,19 @@ def segments(ar):
     return [body], "body"
 
 
+def story_clauses(text):
+    """The clauses of a hadith (3+ words between punctuation), without the narrator line, canonicalised."""
+    out = []
+    for part in re.split(r"[،,.؛:!?؟«»\n]+", text or ""):
+        c = canon(part)
+        if len(c.split()) < 3:
+            continue
+        if "رضي الله عن" in c or c.startswith("عن ") or ("صلي الله عليه وسلم" in c and len(c.split()) <= 9 and ("قال" in c or c.startswith("عن"))):
+            continue
+        out.append(c)
+    return out
+
+
 def font_cmap(name):
     from fontTools.ttLib import TTFont
     return set(TTFont(FONTS / name).getBestCmap().keys())
@@ -74,6 +87,20 @@ def check_hadith(hid):
     segs, mode = segments(ar)
     verified = []
     for r in src.get("second_source", []):
+        if not r.get("numbers"):
+            # the reference names the book only: search the whole book of the second source; the number shown is the
+            # number of the entry where the text was found, word for word
+            import hadith_fetch as HF
+            idx = HF.edition(r["edition"])
+            seen = {}
+            for lst in idx.values():
+                for e in lst:
+                    seen[e.get("hadithnumber")] = e
+            hits = sorted({str(e.get("arabicnumber") or n).split(".")[0] for n, e in seen.items()
+                           if all(canon(s) in canon(e.get("text", "")) for s in segs)}, key=lambda x: int(x) if x.isdigit() else 0)
+            if hits:
+                verified.append(f"{r.get('book', r['line'])} ({hits[0]})")
+            continue
         texts = [canon(e.get("text", "")) for e in r.get("entries", [])]
         if texts and all(any(canon(s) in t for t in texts) for s in segs):
             verified.append(r["line"])
@@ -84,6 +111,30 @@ def check_hadith(hid):
     else:
         miss = [canon(s)[:60] for s in segs if not any(canon(s) in canon(e.get("text", "")) for r in src["second_source"] for e in r.get("entries", []))]
         fail("second", f"{k}: text not found word for word in the cited books ({len(miss)} segment(s), e.g. «{miss[0] if miss else ''}»)")
+    if not verified and src.get("second_source"):
+        # long narrated stories: HadeethEnc often gives the wording of a compilation (e.g. Riyad as-Salihin) whose
+        # sentences are the book's own but whose narrator line or joins differ. Then EVERY clause (3+ words, between
+        # punctuation), except the narrator line, must be found word for word in at most 3 narrations of the cited book.
+        cl = story_clauses(ar.get("hadeeth", ""))
+        for r in src["second_source"]:
+            if r.get("numbers"):
+                pool = r.get("entries", [])
+            else:
+                import hadith_fetch as HF
+                seen = {}
+                for lst in HF.edition(r["edition"]).values():
+                    for e in lst:
+                        seen[e.get("hadithnumber")] = e
+                pool = list(seen.values())
+            scored = sorted(((sum(1 for c in cl if c in canon(e.get("text", ""))), e) for e in pool), key=lambda x: -x[0])
+            best = [e for n, e in scored[:3] if n]
+            if cl and best and all(any(c in canon(e.get("text", "")) for e in best) for c in cl):
+                nums = sorted({str(e.get("arabicnumber") or e.get("hadithnumber")).split(".")[0] for e in best}, key=lambda x: int(x) if x.isdigit() else 0)
+                verified.append(f"{r.get('book', r['line'])} ({'، '.join(nums)})" if not r.get("numbers") else r["line"])
+                mode = "clauses"
+        if verified:
+            results.pop(next(i for i in range(len(results) - 1, -1, -1) if results[i][1] == "second"))
+            ok("second", f"{k}: all {len(cl)} clauses found word for word in " + " ; ".join(verified))
     (d / "verified.json").write_text(json.dumps({"verified_refs": verified, "mode": mode}, ensure_ascii=False, indent=1), encoding="utf-8")
     return src, verified
 
