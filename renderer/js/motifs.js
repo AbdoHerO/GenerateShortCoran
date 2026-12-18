@@ -468,7 +468,8 @@ function sparkle(ctx, x, y, r, a, col) {
 }
 
 // one motif at time t (scene-canvas coordinates, 960 x 870)
-function drawOne(ctx, m, t, T, settle = false) {
+// style (optional, reminder reels): { stroke, ring, ringHi } replace NAVY / GOLD / GOLD_HI; null keeps the Quran look
+function drawOne(ctx, m, t, T, settle = false, style = null) {
   const C = compiled(m.id);
   if (!C || t < m.ts - 0.05 || t > m.te + 0.05) return;
   // leaving
@@ -503,12 +504,12 @@ function drawOne(ctx, m, t, T, settle = false) {
     ctx.beginPath(); ctx.arc(0, 0, 104, 0, TAU); ctx.fill();
     ctx.shadowColor = 'transparent';
     const ringP = ease.inOutCubic(prog(age, 0.1, 0.65)) * (1 - undraw);
-    ctx.strokeStyle = GOLD; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.strokeStyle = style?.ring ?? GOLD; ctx.lineWidth = 5; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.arc(0, 0, 104, -Math.PI / 2, -Math.PI / 2 + TAU * ringP); ctx.stroke();
-    ctx.strokeStyle = rgba(GOLD, 0.45); ctx.lineWidth = 2;
+    ctx.strokeStyle = rgba(style?.ring ?? GOLD, 0.45); ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(0, 0, 94, Math.PI / 2, Math.PI / 2 + TAU * ringP); ctx.stroke();
     // a slow orbiting bead on the ring keeps the plate alive
-    if (ringP > 0.98) { const ba = -Math.PI / 2 + life * 0.6; ctx.fillStyle = GOLD_HI; ctx.beginPath(); ctx.arc(Math.cos(ba) * 104, Math.sin(ba) * 104, 6, 0, TAU); ctx.fill(); }
+    if (ringP > 0.98) { const ba = -Math.PI / 2 + life * 0.6; ctx.fillStyle = style?.ringHi ?? GOLD_HI; ctx.beginPath(); ctx.arc(Math.cos(ba) * 104, Math.sin(ba) * 104, 6, 0, TAU); ctx.fill(); }
     ctx.restore();
   }
   // icon (clipped to the plate)
@@ -537,7 +538,7 @@ function drawOne(ctx, m, t, T, settle = false) {
     const p = drawP(j);
     if (p <= 0.005) return;
     withG(s.g, () => {
-      ctx.strokeStyle = C.stroke || NAVY; ctx.lineWidth = 6.5;
+      ctx.strokeStyle = C.stroke || style?.stroke || NAVY; ctx.lineWidth = 6.5;
       if (C.reveal === 'fade') ctx.globalAlpha *= p;   // whole outline, fading in: never a partial shape
       else if (p < 0.999) { ctx.setLineDash([s.len * p, s.len + 10]); ctx.lineDashOffset = 0; }
       ctx.stroke(s.p);
@@ -550,9 +551,9 @@ function drawOne(ctx, m, t, T, settle = false) {
 }
 
 // all motifs of a chapter, drawn on top of its scene
-export function drawMotifs(ctx, t, T, P, settle = false) {
+export function drawMotifs(ctx, t, T, P, settle = false, style = null) {
   const plan = motifPlan(P, T);
-  for (const m of plan) drawOne(ctx, m, t, T, settle);
+  for (const m of plan) drawOne(ctx, m, t, T, settle, style);
 }
 // motif anchors (scene coordinates) for gloss arrows: 'motif' = the motif visible now (latest started)
 export function motifAnchor(t, T, P) {

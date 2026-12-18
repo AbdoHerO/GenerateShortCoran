@@ -3,6 +3,8 @@
 // pixels that changed by more than 10 levels between consecutive samples. A 2-second window is STATIC when no pair of
 // its samples reaches the threshold (default 0.4 % of the frame = about 3,300 pixels).
 //   node renderer/tests/motion_check.mjs --data data/<id>/render_data.json [--thr 0.004] [--json out.json]
+// Reminder reels (kind "reminder", « بدون رياء »): --page reminder.html; the whole 1080x1920 frame is measured, from the
+// end of the cover (+0.6 s) to the start of the outro card.
 // Exit 1 if any window of the recitation (cover and outro excluded) is static.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -17,6 +19,8 @@ const DATA = opt('data');
 if (!DATA) { console.error('usage: motion_check.mjs --data data/<id>/render_data.json'); process.exit(2); }
 const THR = Number(opt('thr', 0.004)), STEP = 0.5;
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, DATA), 'utf8'));
+const REM = data.kind === 'reminder';
+const PAGE = opt('page', REM ? 'reminder.html' : 'index.html');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf' };
 const srv = http.createServer((q, r) => {
   const p = path.normalize(path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname)));
@@ -26,14 +30,16 @@ const srv = http.createServer((q, r) => {
 await new Promise((r) => srv.on('listening', r));
 const browser = await launchBrowser();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
-await page.goto(`http://127.0.0.1:${srv.address().port}/renderer/index.html?export=1&data=${encodeURIComponent(DATA)}`);
+await page.goto(`http://127.0.0.1:${srv.address().port}/renderer/${PAGE}?export=1&data=${encodeURIComponent(DATA)}`);
 await page.waitForFunction('window.R && window.R.ready', null, { timeout: 60000 });
-const t0 = (data.cover?.dur || 0) + 0.6, t1 = data.outro_start;
+const outroCard = REM ? data.cards.find((c) => c.type === 'outro') : null;
+const t0 = REM ? (data.cards[0]?.start ?? 1) + 0.6 : (data.cover?.dur || 0) + 0.6;
+const t1 = REM ? (outroCard ? outroCard.start : data.duration) : data.outro_start;
+const REGION = REM ? [0, 0, 1080, 1920] : [60, 222, 960, 870];
 const times = [];
 for (let t = t0; t <= t1 + 1e-6; t += STEP) times.push(+t.toFixed(3));
-const diffs = await page.evaluate((times) => {
+const diffs = await page.evaluate(([times, [X, Y, W, H]]) => {
   const cv = document.getElementById('c'), cx = cv.getContext('2d', { willReadFrequently: true });
-  const X = 60, Y = 222, W = 960, H = 870;
   let prev = null; const out = [];
   for (const t of times) {
     window.R.renderAt(t);
@@ -48,7 +54,7 @@ const diffs = await page.evaluate((times) => {
     prev = d;
   }
   return out;
-}, times);
+}, [times, REGION]);
 await browser.close(); srv.close();
 // window [t, t+2]: samples t..t+2 -> 4 consecutive pairs
 const per = Math.round(2 / STEP), windows = [];

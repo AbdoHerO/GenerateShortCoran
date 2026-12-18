@@ -4,6 +4,7 @@
 // node renderer/render.mjs stills --t 3,10.5 --out out/wip/s
 // node renderer/render.mjs sheet --from 0 --to 20 --n 12 --cols 4 --out out/wip/sheet.png
 // node renderer/render.mjs video --from 0 --to 200.6 --out out/pilot.mp4
+// --page <file> picks the page under renderer/ (default index.html; reminder.html for « بدون رياء » reels)
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,6 +19,8 @@ const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i
 const DATA = opt('data', 'data/15_57-77/render_data.json');
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, DATA), 'utf8'));
 const FPS = Number(opt('fps', data.fps));
+const PAGE = opt('page', 'index.html');
+if (!/^[\w.-]+\.html$/.test(PAGE) || !fs.existsSync(path.join(ROOT, 'renderer', PAGE))) { console.error(`ERROR: --page: no renderer/${PAGE}`); process.exit(1); }
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.wav': 'audio/wav', '.png': 'image/png', '.mp3': 'audio/mpeg' };
 function serve(port = 0) {
@@ -45,12 +48,15 @@ async function openPage(srv) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.goto(`http://127.0.0.1:${srv.address().port}/renderer/index.html?export=1&data=${encodeURIComponent(DATA)}`);
+  await page.goto(`http://127.0.0.1:${srv.address().port}/renderer/${PAGE}?export=1&data=${encodeURIComponent(DATA)}`);
   try { await page.waitForFunction('window.R && window.R.ready', null, { timeout: 60000 }); }
   catch (e) { throw new Error('renderer failed to init: ' + errors.join(' | ')); }
   const fonts = await page.evaluate(() => window.R.fontsOk);
   const bad = Object.entries(fonts).filter(([, ok]) => !ok);
   if (bad.length) throw new Error('fonts not loaded (refusing to render with fallback fonts): ' + bad.map(([f]) => f).join(', '));
+  // pages that check their own layout (reminder.html) list problems here; index.html has none
+  const warn = await page.evaluate(() => window.R.warnings || []);
+  if (warn.length) throw new Error('layout problems (refusing to render): ' + warn.join(' | '));
   if (errors.length) throw new Error('page errors: ' + errors.join(' | '));
   return { browser, page, errors };
 }
@@ -65,7 +71,7 @@ function ensureDir(d) { const p = path.resolve(ROOT, d); if (!fs.existsSync(p)) 
 async function main() {
   const srv = await serve(mode === 'serve' ? Number(opt('port', 5173)) : 0);
   if (mode === 'serve') {
-    console.log(`preview: http://127.0.0.1:${srv.address().port}/renderer/index.html?data=${DATA}`);
+    console.log(`preview: http://127.0.0.1:${srv.address().port}/renderer/${PAGE}?data=${DATA}`);
     return;
   }
   if (mode === 'review') {
