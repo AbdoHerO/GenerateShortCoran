@@ -7,12 +7,17 @@
 // Picture rule: symbols only. The motifs listed in render_data are drawn by motifs.js; everything else is abstract
 // geometry (8-point star lattice, gold frame, motes, stars). No people, no faces, nothing for Allah, never the
 // Prophet (peace be upon him) in any form, nothing literal of the unseen.
+// Two looks: with render_data.stage, the story stage of the Quran renderer (scenes_lib.js: a place, faceless men who
+// pray, read, walk...) fills the frame and the texts sit on a band (hook) and a paper panel (cards); without it, the
+// symbol design (a motif on its plate over the star lattice).
 import { TAU, clamp, lerp, prog, ease, hash, rgba } from './util.js';
 import { drawMotifs, PLACES } from './motifs.js';
+import { scenes as LIB, _debug as LIB_DEBUG } from './scenes_lib.js';
+import { SW, SH } from './scenes.js';
 
 const W = 1080, H = 1920;
 const SAFE = { x0: 70, x1: 1010, y0: 220, y1: 1700 };   // SPEC.md: nothing may leave it
-const MAXW = 916;            // text column, centred: x 82..998 (inside SAFE)
+let MAXW = 916;              // text column, centred: x 82..998 (inside SAFE); 860 on the stage panel
 const BOTTOM = SAFE.y1 - 12; // lowest ink of any card (room for the entrance offset)
 const AR = '"Scheherazade New"', RUQ = '"Aref Ruqaa"', EN = '"Montserrat", "Scheherazade New"';
 // the motif stage: centre and scale of the motif, top of the text area under it (level 0 = big symbol)
@@ -48,7 +53,22 @@ const THEMES = {
   },
 };
 
-let D, cv, ctx, TH, bg, latt, paper, scratch, sx, MSTYLE;
+// stage look: the scene viewport (SW x SH) is drawn k times larger, centred, with the actors' feet at y = feet in the
+// wide shot; the hook sits on a band over the upper scene, the cards on a paper panel over the lower scene
+// (feet at 1000: a push-in or a pan lowers them to ~1125, still above the panel, so a man in sujud is never hidden)
+// Cover and hook: a closer framing (no panel yet: the man stands larger in the lower half); the stage pulls back to the
+// card framing as the panel rises.
+const STG = {
+  k: 1.75, feet: 1000, footVY: 700, hookK: 2.2, hookFeet: 1440,
+  bandX: 70, bandW: 940, bandTop: 228, bandPad: 30, hookBottom: [740, 820],
+  panelX: 70, panelW: 940, panelBottom: 1700, padT: 34, padB: 34, panelTop: [1150, 1090], textW: 860,
+};
+const UI_DARK = {
+  text: '#f6efe0', en: '#e8e1d1', muted: '#d0c8b5', gold: '#e0bf78', goldText: '#ecd08f', goldHi: '#f6dc9e', brand: '#f0d48e',
+  ring: '#e0bf78', chip: 'rgba(14,24,40,0.55)', chipLine: '#e0bf78', frame: '#e0bf78', band: 'rgba(10,18,32,0.6)', scrim: '8,14,28', shade: '6,10,22',
+  mote: '#ffe7b0', moteA: 0.5,
+};
+let D, cv, ctx, TH, UI, bg, latt, paper, scratch, sx, MSTYLE, STAGE = null;
 const TILE = 168;
 let PAGES = [], GROUPS = [], OUTRO = null, HOOK = null, COVER = null, BEATS = [];
 let motifT, motifP, coverT, coverP, coverEnd = 1, brandW = 0, progressTicks = [];
@@ -64,11 +84,13 @@ async function init(data) {
   await Promise.all(specs.map(([f, s]) => document.fonts.load(f, s)));
   for (const [f] of specs) R.fontsOk[f] = document.fonts.check(f);
   TH = THEMES[D.theme] || THEMES.ivory;
+  UI = TH;
+  if (D.stage && typeof D.stage === 'object' && D.stage.setting) setupStage();
   MSTYLE = { stroke: '#1f4d3f', ring: TH.ring, ringHi: TH.goldHi };
   scratch = new OffscreenCanvas(W, 460); sx = scratch.getContext('2d');
-  buildBackground();
+  if (!STAGE) buildBackground();
   layoutAll();
-  buildMotifs();
+  if (STAGE) finishStage(); else buildMotifs();
   R.ready = true;
 }
 
@@ -280,21 +302,33 @@ function splitText(text, P, isAr) {
   return b.slice(0, -1).map((a, k) => toks.slice(a, b[k + 1]).map((t, i) => (t.para && i > 0 ? '\n' : '') + t.w).join(' ').replace(/ \n/g, '\n'));
 }
 
+// height available to a card's content at a level: symbol look = under the motif; stage look = the hook band
+// (level 1 lets it reach a little lower) or the paper panel (level 1 = taller panel, still under the actors' waist)
+const LMAX = () => (STAGE ? 1 : 2);
+function availFor(type, lv) {
+  if (!STAGE) return avail(lv);
+  return type === 'hook' ? STG.hookBottom[lv] - STG.bandTop - 2 * STG.bandPad : STG.panelBottom - STG.panelTop[lv] - STG.padT - STG.padB;
+}
 function fitCard(c, minLevel = 0) {
-  const build = BUILD[c.type];
+  const build0 = BUILD[c.type];
+  // on the stage the hook sits on the band over the scene: its items take the band's palette
+  const build = STAGE && c.type === 'hook' ? (...a) => build0(...a).map((x) => (x ? { ...x, pal: UI } : x)) : build0;
   const whole = { ar: c.ar, en: c.en };
   // a long text prefers consecutive pages to a single page in very small type (under ~42 px Arabic)
   const paged = c.type === 'hadith' || c.type === 'benefit' || c.type === 'explain';
   // (the hadith itself stays on one page down to ~42 px, so the narration is read in one piece)
-  const tries = c.type === 'hook' ? [[0, 0.6], [1, 0.52], [2, 0]] : c.type === 'source' ? [[0, 0.6], [1, 0.5], [2, 0]]
-    : c.type === 'hadith' ? [[0, 0.8], [1, 0.7], [2, 0.66]] : [[0, 0.8], [1, 0.72], [2, 0.76]];
+  const tries = STAGE
+    ? (c.type === 'hook' || c.type === 'source' ? [[0, 0.6], [1, 0]] : c.type === 'hadith' ? [[0, 0.76], [1, 0.66]] : [[0, 0.8], [1, 0.76]])
+    : c.type === 'hook' ? [[0, 0.6], [1, 0.52], [2, 0]] : c.type === 'source' ? [[0, 0.6], [1, 0.5], [2, 0]]
+      : c.type === 'hadith' ? [[0, 0.8], [1, 0.7], [2, 0.66]] : [[0, 0.8], [1, 0.72], [2, 0.76]];
   const coverH = (st) => (c.type === 'hook' && COVER ? st.hc : st.h);
+  const av = (lv) => availFor(c.type, lv);
   for (const [lv, sLo] of tries) {
     if (lv < minLevel) continue;
     for (const s of SCALES) {
       if (s < sLo - 1e-9) break;
       const st = stack(withCover(c, build(c, s, whole, true)));
-      if (st.ok && coverH(st) <= avail(lv)) return { level: lv, s, pages: [{ ...st, ch: whole }] };
+      if (st.ok && coverH(st) <= av(lv)) return { level: lv, s, pages: [{ ...st, ch: whole }] };
     }
   }
   if (paged) {
@@ -303,13 +337,13 @@ function fitCard(c, minLevel = 0) {
       const ar = splitText(c.ar, P, true), en = splitText(c.en, P, false);
       if (!ar || !en) continue;
       if (norm(ar.join(' ')) !== norm(c.ar) || norm(en.join(' ')) !== norm(c.en)) { R.warnings.push(`text changed by paging (${c.type})`); continue; }
-      // pages keep the bigger symbol (level 1) when they fit there in full-size type
-      for (const [lv, sLo] of [[Math.max(1, minLevel), 0.88], [2, 0]]) {
+      // pages keep the bigger symbol (level 1) / the smaller panel (stage level 0) when they fit there in full-size type
+      for (const [lv, sLo] of (STAGE ? [[Math.max(0, minLevel), 0.88], [1, 0]] : [[Math.max(1, minLevel), 0.88], [2, 0]])) {
         let hit = null;
         for (const s of SCALES) {
           if (s < sLo - 1e-9) break;
           const pages = ar.map((x, k) => ({ ...stack(build(c, s, { ar: x, en: en[k] }, k === 0)), ch: { ar: x, en: en[k] } }));
-          if (pages.every((p) => p.ok && p.h <= avail(lv))) { hit = { level: lv, s, pages }; break; }
+          if (pages.every((p) => p.ok && p.h <= av(lv))) { hit = { level: lv, s, pages }; break; }
         }
         if (hit) { if (!best || hit.s > best.s || (hit.s === best.s && hit.level < best.level)) best = hit; break; }
       }
@@ -319,17 +353,18 @@ function fitCard(c, minLevel = 0) {
     // no good split: one page in the smallest type that fits
     for (const s of SCALES) {
       const st = stack(build(c, s, whole, true));
-      if (st.ok && st.h <= avail(2)) return { level: 2, s, pages: [{ ...st, ch: whole }] };
+      if (st.ok && st.h <= av(LMAX())) return { level: LMAX(), s, pages: [{ ...st, ch: whole }] };
     }
     if (best) return best;
   }
   const s = SCALES[SCALES.length - 1], st = stack(withCover(c, build(c, s, whole, true)));
-  R.warnings.push(`${c.type} card at ${c.start}s does not fit the safe area (${Math.round(coverH(st))} px > ${avail(2)} px)`);
-  return { level: 2, s, pages: [{ ...st, ch: whole }] };
+  R.warnings.push(`${c.type} card at ${c.start}s does not fit the safe area (${Math.round(coverH(st))} px > ${av(LMAX())} px)`);
+  return { level: LMAX(), s, pages: [{ ...st, ch: whole }] };
 }
 // the hook carries the cover chip above it while the cover frame is shown (same strings as the cover)
 function withCover(c, items) {
-  return c.type === 'hook' && COVER?.cont ? [chipItem(D.cover), gap(34), ...items].map((x, i) => (i < 2 && x ? { ...x, cover: true } : x)) : items;
+  return c.type === 'hook' && COVER?.cont
+    ? [chipItem(D.cover), gap(34), ...items].map((x, i) => (i < 2 && x ? { ...x, cover: true, ...(STAGE ? { pal: UI } : {}) } : x)) : items;
 }
 
 const PAGED_GROUP = { benefit: true, explain: true };
@@ -371,13 +406,15 @@ function layoutAll() {
       sizes: [...new Set(f.pages[0].items.filter((x) => x.k === 'text').map((x) => x.size))] });
   });
   for (const gr of GROUPS) {
-    const maxH = Math.max(...gr.pages.map((p) => p.h)), lv = gr.pages[0].level, top = LEVELS[lv].top;
-    gr.top = top + Math.max(0, (avail(lv) - maxH) * BIAS);
+    const maxH = Math.max(...gr.pages.map((p) => p.h)), lv = gr.pages[0].level, top = STAGE ? 0 : LEVELS[lv].top;
+    if (!STAGE) gr.top = top + Math.max(0, (avail(lv) - maxH) * BIAS);
+    else if (gr.pages[0].c.type === 'hook') gr.top = STG.bandTop + STG.bandPad;   // top of the band
+    else { gr.top = STG.panelBottom - STG.padB - maxH; gr.panelTop = gr.top - STG.padT; }   // the panel hugs its text
     gr.t0 = gr.pages[0].t0; gr.t1 = gr.pages[gr.pages.length - 1].t1;
     gr.pill = gr.pages[0].items.find((x) => x.k === 'pill') || null;
     for (const pg of gr.pages) {
       pg.top = gr.top;
-      if (pg.c.type === 'hook' && COVER?.cont) pg.topC = top + Math.max(0, (avail(lv) - pg.hc) * BIAS);
+      if (pg.c.type === 'hook' && COVER?.cont) pg.topC = STAGE ? gr.top : top + Math.max(0, (avail(lv) - pg.hc) * BIAS);
       // bounds check: nothing leaves the safe area
       const bot = pg.top + pg.h, wide = pg.items.some((it) => (it.lines || []).some((ln) => ln.w > MAXW));
       if (pg.top < SAFE.y0 || bot > BOTTOM + 0.5 || wide) R.warnings.push(`${pg.c.type} page ${pg.k + 1} outside the safe area`);
@@ -387,15 +424,16 @@ function layoutAll() {
   HOOK = PAGES.find((p) => p.c.type === 'hook') || null;
   if (COVER && !COVER.cont) {
     // cover strings differ from the hook: the cover is its own block that fades out as the hook comes in
-    const lv = HOOK ? HOOK.level : 0;
+    const lv = HOOK ? HOOK.level : 0, fitH = availFor('hook', lv);
     let st = null;
     for (const s of SCALES) {
       st = stack([chipItem(D.cover), gap(34), ...BUILD.hook({ ar: D.cover.title_ar, en: D.cover.title_en }, s)]);
-      if (st.ok && st.hc <= avail(lv)) break;
+      if (st.ok && st.hc <= fitH) break;
     }
-    COVER.items = st.items.map((x) => ({ ...x, y: x.yc }));
-    COVER.top = LEVELS[lv].top + Math.max(0, (avail(lv) - st.hc) * BIAS);
-    if (!st.ok || st.hc > avail(lv)) R.warnings.push('cover title does not fit');
+    COVER.items = st.items.map((x) => ({ ...x, y: x.yc, ...(STAGE ? { pal: UI } : {}) }));
+    COVER.h = st.hc;
+    COVER.top = STAGE ? STG.bandTop + STG.bandPad : LEVELS[lv].top + Math.max(0, (avail(lv) - st.hc) * BIAS);
+    if (!st.ok || st.hc > fitH) R.warnings.push('cover title does not fit');
   }
   progressTicks = cards.filter((c) => c.type !== 'hook').map((c) => c.start / D.duration);
   BEATS.sort((a, b) => a - b);
@@ -568,15 +606,15 @@ function drawStars(t) {
   }
   ctx.restore();
 }
-function drawMotes(t) {
+function drawMotes(t, pal = TH) {
   ctx.save();
-  ctx.fillStyle = TH.mote;
+  ctx.fillStyle = pal.mote;
   for (let i = 0; i < 34; i++) {
     const sp = 12 + hash(i * 5 + 1) * 26, span = H + 120;
     const y = H + 60 - ((hash(i * 5 + 2) * span + t * sp) % span);
     const x = hash(i * 5 + 3) * W + Math.sin(t * (0.25 + hash(i * 5 + 4) * 0.35) + i) * 28;
     const tw = 0.5 + 0.5 * Math.sin(t * (1 + hash(i * 9) * 1.6) + i * 1.3), r = 1.6 + hash(i * 11) * 2.8;
-    ctx.globalAlpha = TH.moteA * (0.3 + 0.7 * tw);
+    ctx.globalAlpha = pal.moteA * (0.3 + 0.7 * tw);
     ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
   }
   ctx.restore();
@@ -598,18 +636,18 @@ function diamond(x, y, r, fill, a = 1) {
 function drawFrame(t) {
   const m = 30, w = W - 2 * m, h = H - 2 * m;
   ctx.save();
-  ctx.strokeStyle = rgba(TH.frame, 0.8); ctx.lineWidth = 2;
+  ctx.strokeStyle = rgba(UI.frame, 0.8); ctx.lineWidth = 2;
   ctx.strokeRect(m, m, w, h);
-  ctx.strokeStyle = rgba(TH.frame, 0.35); ctx.lineWidth = 1;
+  ctx.strokeStyle = rgba(UI.frame, 0.35); ctx.lineWidth = 1;
   ctx.strokeRect(m + 11, m + 11, w - 22, h - 22);
-  for (const [x, y] of [[W / 2, m], [W / 2, H - m]]) diamond(x, y, 11, TH.gold);
-  for (const [x, y] of [[m, m], [W - m, m], [m, H - m], [W - m, H - m]]) diamond(x, y, 6, TH.gold);
+  for (const [x, y] of [[W / 2, m], [W / 2, H - m]]) diamond(x, y, 11, UI.gold);
+  for (const [x, y] of [[m, m], [W - m, m], [m, H - m], [W - m, H - m]]) diamond(x, y, 6, UI.gold);
   const per = 2 * (w + h);
   for (const k of [0, 0.5]) {
     let d = (((t * 0.028 + k) % 1) + 1) % 1 * per, x, y;
     if (d < w) { x = m + d; y = m; } else if ((d -= w) < h) { x = m + w; y = m + d; } else if ((d -= h) < w) { x = m + w - d; y = m + h; } else { d -= w; x = m; y = m + h - d; }
     const gg = ctx.createRadialGradient(x, y, 0, x, y, 26);
-    gg.addColorStop(0, rgba(TH.goldHi, 0.9)); gg.addColorStop(1, rgba(TH.goldHi, 0));
+    gg.addColorStop(0, rgba(UI.goldHi, 0.9)); gg.addColorStop(1, rgba(UI.goldHi, 0));
     ctx.globalAlpha = 1; ctx.fillStyle = gg; ctx.fillRect(x - 26, y - 26, 52, 52);
     sparkle(x, y, 9, 0.95, '#fffaf0');
   }
@@ -622,45 +660,45 @@ function drawHeader(t, a) {
   ctx.save();
   ctx.globalAlpha = a;
   ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-  ctx.direction = 'rtl'; ctx.font = fnt(50, RUQ, 700); ctx.fillStyle = TH.brand;
+  ctx.direction = 'rtl'; ctx.font = fnt(50, RUQ, 700); ctx.fillStyle = UI.brand;
   ctx.fillText(D.brand?.ar || '', W / 2, 124);
   if (D.brand?.en) {
-    ctx.direction = 'ltr'; ctx.font = fnt(17, EN, 600); ctx.letterSpacing = '6px'; ctx.fillStyle = TH.gold;
+    ctx.direction = 'ltr'; ctx.font = fnt(17, EN, 600); ctx.letterSpacing = '6px'; ctx.fillStyle = UI.gold;
     ctx.fillText(D.brand.en, W / 2 + 3, 162); ctx.letterSpacing = '0px';
   }
   // flanking ornaments
   const y = 104, x0 = brandW / 2 + 34, x1 = x0 + 120;
-  ctx.strokeStyle = rgba(TH.gold, 0.7); ctx.lineWidth = 1.5;
+  ctx.strokeStyle = rgba(UI.gold, 0.7); ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(W / 2 - x0, y); ctx.lineTo(W / 2 - x1, y); ctx.moveTo(W / 2 + x0, y); ctx.lineTo(W / 2 + x1, y); ctx.stroke();
-  diamond(W / 2 - x1 - 8, y, 6, TH.gold); diamond(W / 2 + x1 + 8, y, 6, TH.gold);
+  diamond(W / 2 - x1 - 8, y, 6, UI.gold); diamond(W / 2 + x1 + 8, y, 6, UI.gold);
   ctx.restore();
 }
 function drawProgress(t) {
   const x0 = 250, x1 = 830, y = 196, p = clamp(t / D.duration);
   ctx.save();
   ctx.lineCap = 'round';
-  ctx.strokeStyle = rgba(TH.gold, 0.22); ctx.lineWidth = 3;
+  ctx.strokeStyle = rgba(UI.gold, 0.22); ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
-  for (const k of progressTicks) { ctx.fillStyle = rgba(TH.gold, k <= p ? 0.9 : 0.4); ctx.beginPath(); ctx.arc(lerp(x0, x1, k), y, 3.2, 0, TAU); ctx.fill(); }
+  for (const k of progressTicks) { ctx.fillStyle = rgba(UI.gold, k <= p ? 0.9 : 0.4); ctx.beginPath(); ctx.arc(lerp(x0, x1, k), y, 3.2, 0, TAU); ctx.fill(); }
   // reading direction: the bar fills from the right
   const xp = lerp(x1, x0, p);
-  ctx.strokeStyle = TH.gold; ctx.lineWidth = 3;
+  ctx.strokeStyle = UI.gold; ctx.lineWidth = 3;
   if (p > 0.001) { ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(xp, y); ctx.stroke(); }
-  diamond(xp, y, 6.5, TH.gold);
+  diamond(xp, y, 6.5, UI.gold);
   ctx.restore();
 }
 
 // ================================================================ cards
-const roleCol = (r) => ({ text: TH.text, en: TH.en, muted: TH.muted, gold: TH.goldText }[r] || TH.text);
+const roleCol = (r, pal = TH) => ({ text: pal.text, en: pal.en, muted: pal.muted, gold: pal.goldText }[r] || pal.text);
 
-function drawOrn(cx, y, w, p, a) {
+function drawOrn(cx, y, w, p, a, pal = TH) {
   if (a <= 0.01 || p <= 0.001) return;
   ctx.save(); ctx.globalAlpha *= a;
   const half = (w / 2) * p;
-  ctx.strokeStyle = rgba(TH.gold, 0.85); ctx.lineWidth = 2; ctx.lineCap = 'round';
+  ctx.strokeStyle = rgba(pal.gold, 0.85); ctx.lineWidth = 2; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(cx - 18, y); ctx.lineTo(cx - 18 - half, y); ctx.moveTo(cx + 18, y); ctx.lineTo(cx + 18 + half, y); ctx.stroke();
-  diamond(cx, y, 8 * ease.outBack(p), TH.gold);
-  if (p > 0.9) { diamond(cx - 24 - half, y, 3.5, TH.gold); diamond(cx + 24 + half, y, 3.5, TH.gold); }
+  diamond(cx, y, 8 * ease.outBack(p), pal.gold);
+  if (p > 0.9) { diamond(cx - 24 - half, y, 3.5, pal.gold); diamond(cx + 24 + half, y, 3.5, pal.gold); }
   ctx.restore();
 }
 
@@ -712,17 +750,17 @@ function drawPill(it, y, t, a, counter) {
 }
 function drawChip(it, y, a) {
   if (a <= 0.01) return;
-  const x = W / 2 - it.pw / 2;
+  const x = W / 2 - it.pw / 2, pal = it.pal || TH;
   ctx.save(); ctx.globalAlpha = a;
-  ctx.fillStyle = TH.chip; pillPath(x, y, it.pw, it.ph); ctx.fill();
-  ctx.strokeStyle = TH.chipLine; ctx.lineWidth = 2; pillPath(x, y, it.pw, it.ph); ctx.stroke();
+  ctx.fillStyle = pal.chip; pillPath(x, y, it.pw, it.ph); ctx.fill();
+  ctx.strokeStyle = pal.chipLine; ctx.lineWidth = 2; pillPath(x, y, it.pw, it.ph); ctx.stroke();
   const by = y + it.ph / 2 + 12;
   ctx.textBaseline = 'alphabetic';
-  ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.font = it.fa; ctx.fillStyle = TH.text;
+  ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.font = it.fa; ctx.fillStyle = pal.text;
   ctx.fillText(it.cv.label_ar || '', x + it.pw - 40, by);
   if (it.cv.label_en) {
-    diamond(x + it.pw - 40 - it.aw - 25, y + it.ph / 2, 6, TH.gold);
-    ctx.direction = 'ltr'; ctx.textAlign = 'left'; ctx.font = it.fe; ctx.letterSpacing = `${it.lsE}px`; ctx.fillStyle = TH.gold;
+    diamond(x + it.pw - 40 - it.aw - 25, y + it.ph / 2, 6, pal.gold);
+    ctx.direction = 'ltr'; ctx.textAlign = 'left'; ctx.font = it.fe; ctx.letterSpacing = `${it.lsE}px`; ctx.fillStyle = pal.gold;
     ctx.fillText(it.cv.label_en, x + 40, y + it.ph / 2 + 8);
     ctx.letterSpacing = '0px';
   }
@@ -746,7 +784,7 @@ function wipeLine(it, ln, by, p, a) {
   const pad = Math.ceil(it.size * 0.5), top = Math.floor(by - ln.asc - pad), hh = Math.min(scratch.height, Math.ceil(ln.asc + ln.desc + 2 * pad));
   sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'source-over'; sx.globalAlpha = 1;
   sx.clearRect(0, 0, W, hh);
-  sx.font = it.font; sx.direction = 'rtl'; sx.textAlign = 'center'; sx.textBaseline = 'alphabetic'; sx.fillStyle = roleCol(it.role);
+  sx.font = it.font; sx.direction = 'rtl'; sx.textAlign = 'center'; sx.textBaseline = 'alphabetic'; sx.fillStyle = roleCol(it.role, it.pal);
   sx.fillText(ln.s, W / 2, by - top);
   const F = 180, xr = W / 2 + ln.w / 2 + 24, xl = W / 2 - ln.w / 2 - 24 - F, e = lerp(xr, xl, p);
   const g = sx.createLinearGradient(e, 0, e + F, 0);
@@ -765,7 +803,8 @@ function shimmerLine(it, ln, by, p, a) {
   sx.fillText(ln.s, W / 2, by - top);
   const x = lerp(W / 2 + ln.w / 2 + 160, W / 2 - ln.w / 2 - 160, p);
   const g = sx.createLinearGradient(x - 140, 0, x + 140, 0);
-  g.addColorStop(0, rgba(TH.goldHi, 0)); g.addColorStop(0.5, rgba(TH.goldHi, 1)); g.addColorStop(1, rgba(TH.goldHi, 0));
+  const gh = (it.pal || TH).goldHi;
+  g.addColorStop(0, rgba(gh, 0)); g.addColorStop(0.5, rgba(gh, 1)); g.addColorStop(1, rgba(gh, 0));
   sx.globalCompositeOperation = 'source-in'; sx.fillStyle = g; sx.fillRect(0, 0, W, hh);
   sx.globalCompositeOperation = 'source-over';
   ctx.globalAlpha = a; ctx.drawImage(scratch, 0, 0, W, hh, 0, top, W, hh);
@@ -773,7 +812,7 @@ function shimmerLine(it, ln, by, p, a) {
 
 function drawText(it, y0, t, a, pg) {
   ctx.font = it.font; ctx.direction = it.dir; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.letterSpacing = '0px';
-  const col = roleCol(it.role);
+  const col = roleCol(it.role, it.pal);
   it.lines.forEach((ln, i) => {
     const by = y0 + ln.y;
     if (it.anim === 'wipe') {
@@ -830,7 +869,7 @@ function drawItems(items, top, topC, coverMix, t, a, dy, pg, skipPill) {
     if (al <= 0.01) continue;
     switch (it.k) {
       case 'text': drawText(it, y, t, al, pg); break;
-      case 'orn': drawOrn(W / 2, y + it.h / 2, it.w, it.at > -5 ? ease.inOutCubic(prog(t, it.at, it.at + 0.7)) : 1, al); break;
+      case 'orn': drawOrn(W / 2, y + it.h / 2, it.w, it.at > -5 ? ease.inOutCubic(prog(t, it.at, it.at + 0.7)) : 1, al, it.pal); break;
       case 'grade': drawGrade(it, y, t, al); break;
       case 'chip': drawChip(it, y, al); break;
       case 'pill': drawPill(it, y, t, al, null); break;
@@ -839,31 +878,33 @@ function drawItems(items, top, topC, coverMix, t, a, dy, pg, skipPill) {
   }
 }
 
-function drawPages(t) {
-  for (const pg of PAGES) {
-    const cont = pg.c.type === 'hook' && COVER?.cont;
-    if ((!cont && t < pg.t0 - 0.05) || t > pg.t1 + 0.02) continue;
-    const ex = ease.inCubic(prog(t, pg.t1 - 0.42, pg.t1)), a = 1 - ex, dy = -20 * ex;
-    const mix = cont ? ease.inOutCubic(prog(t, coverEnd + 0.05, coverEnd + 0.8)) : 0;
-    ctx.save();
-    drawItems(pg.items, pg.top, cont ? pg.topC : null, mix, t, a, dy, pg, !!pg.group.pill);
-    ctx.restore();
-  }
-  // shared headings: enter once, stay over the pages of their group, the counter rolls on a new card
-  for (const g of GROUPS) {
-    if (!g.pill || t < g.t0 - 0.05 || t > g.t1 + 0.02) continue;
-    const ex = ease.inCubic(prog(t, g.t1 - 0.42, g.t1));
-    let i = 0;
-    while (i + 1 < g.pages.length && t >= g.pages[i + 1].t0) i++;
-    const pg = g.pages[i];
-    let j = i; while (j > 0 && g.pages[j - 1].c === pg.c) j--;
-    const prevPg = j > 0 ? g.pages[j - 1] : null;
-    const counter = g.pill.counter ? { cur: { n: pg.c.n, of: pg.c.of }, prev: prevPg ? { n: prevPg.c.n, of: prevPg.c.of } : null, t: pg.c.start } : null;
-    const pill = { ...g.pill, at: g.pages[0].items.find((x) => x.k === 'pill').at };
-    drawPill(pill, g.top + pill.y - 20 * ex, t, 1 - ex, counter);
-  }
+function drawPage(pg, t) {
+  const cont = pg.c.type === 'hook' && COVER?.cont;
+  if ((!cont && t < pg.t0 - 0.05) || t > pg.t1 + 0.02) return;
+  const ex = ease.inCubic(prog(t, pg.t1 - 0.42, pg.t1)), a = 1 - ex, dy = -20 * ex;
+  const mix = cont ? ease.inOutCubic(prog(t, coverEnd + 0.05, coverEnd + 0.8)) : 0;
+  ctx.save();
+  drawItems(pg.items, pg.top, cont ? pg.topC : null, mix, t, a, dy, pg, !!pg.group.pill);
+  ctx.restore();
 }
-
+// shared headings: enter once, stay over the pages of their group, the counter rolls on a new card
+function drawGroupPill(g, t) {
+  if (!g.pill || t < g.t0 - 0.05 || t > g.t1 + 0.02) return;
+  const ex = ease.inCubic(prog(t, g.t1 - 0.42, g.t1));
+  let i = 0;
+  while (i + 1 < g.pages.length && t >= g.pages[i + 1].t0) i++;
+  const pg = g.pages[i];
+  let j = i; while (j > 0 && g.pages[j - 1].c === pg.c) j--;
+  const prevPg = j > 0 ? g.pages[j - 1] : null;
+  const counter = g.pill.counter ? { cur: { n: pg.c.n, of: pg.c.of }, prev: prevPg ? { n: prevPg.c.n, of: prevPg.c.of } : null, t: pg.c.start } : null;
+  const pill = { ...g.pill, at: g.pages[0].items.find((x) => x.k === 'pill').at };
+  drawPill(pill, g.top + pill.y - 20 * ex, t, 1 - ex, counter);
+}
+function drawPages(t) {
+  if (STAGE) { drawStagePages(t); return; }
+  for (const pg of PAGES) drawPage(pg, t);
+  for (const g of GROUPS) drawGroupPill(g, t);
+}
 function drawCover(t) {
   if (!COVER || COVER.cont || !COVER.items) return;
   const a = 1 - ease.inOutSine(prog(t, coverEnd, coverEnd + 0.4));
@@ -894,11 +935,210 @@ function drawOutro(t) {
   ctx.restore();
 }
 
+// ================================================================ stage look (render_data.stage)
+// The scene is the Quran renderer's `stage` (scenes_lib.js), unchanged: a setting, faceless men, timed beats and its own
+// camera. render_data times are seconds ("at": [5.6]); scenes_lib resolves refs through T.at, so [s] becomes [s, 0].
+const sec = (a) => (Array.isArray(a) && Number.isFinite(Number(a[0])) ? [Number(a[0]), 0] : Number.isFinite(a) ? [a, 0] : undefined);
+const CAM_DO = new Set(['shot_wide', 'shot_close', 'shot_sky', 'shot_ground', 'pan_left', 'pan_right', 'push_in']);
+// gestures that are a short envelope in scenes_lib (read 3.6 s, raise_hands 2 s): repeated so the posture holds until
+// the actor's next beat. [repeat period, envelope length]
+const HOLD = { read: [3.0, 3.6], raise_hands: [1.4, 2.0] };
+function setupStage() {
+  const S0 = D.stage;
+  const actors = (Array.isArray(S0.actors) ? S0.actors : []).map((a) => ({ ...a }));
+  for (const a of actors) {
+    // reminder reels: faceless men only; no light drops (prophet, angel, honoured person), no mixed groups (the stage's
+    // `people` groups include a woman figure), no fleeing crowd (it draws "!" bubbles), no labels
+    if (['prophet', 'angel', 'honored'].includes(a.type)) R.warnings.push(`stage actor "${a.id}" (${a.type}) is not allowed in reminder reels`);
+    if (a.type === 'people' && (a.uncountable || (Number(a.count) || 1) > 3)) R.warnings.push(`stage actor "${a.id}": a people group of more than 3 includes a woman figure`);
+    if (a.pose === 'flee') R.warnings.push(`stage actor "${a.id}": pose flee draws "!" bubbles (text)`);
+    delete a.label;
+    if (a.enter) a.enter = sec(a.enter);
+    if (a.exit) a.exit = sec(a.exit);
+  }
+  const ids = new Set(actors.map((a) => String(a.id)));
+  const beats = (Array.isArray(S0.beats) ? S0.beats : []).filter((b) => b && typeof b.do === 'string').map((b) => ({ ...b, at: sec(b.at) })).filter((b) => b.at);
+  for (const b of beats) if (!CAM_DO.has(b.do) && b.who != null && !ids.has(String(b.who))) R.warnings.push(`stage beat "${b.do}" for unknown actor "${b.who}"`);
+  const held = [];
+  for (const b of beats) {
+    const h = HOLD[b.do];
+    if (!h) continue;
+    const next = beats.filter((o) => o !== b && o.who === b.who && !CAM_DO.has(o.do) && o.at[0] > b.at[0]).map((o) => o.at[0]);
+    const end = next.length ? Math.min(...next) : D.duration + 1;
+    for (let x = b.at[0] + h[0]; x + h[1] <= end + 0.4; x += h[0]) held.push({ ...b, at: [x, 0] });
+  }
+  const events = (Array.isArray(S0.events) ? S0.events : []).map((e) => ({ ...e, at: sec(e.at), until: e.until ? sec(e.until) : undefined }));
+  const P = { setting: S0.setting, time: S0.time, actors, beats: [...beats, ...held], events, motifs: [], moon: S0.moon };
+  const dark = P.time === 'night' || P.time === 'dusk';
+  UI = dark ? UI_DARK : { ...THEMES.ivory, band: 'rgba(252,248,238,0.84)', scrim: '252,248,238', shade: '70,46,22', mote: '#fff4d6', moteA: 0.55 };
+  TH = THEMES.ivory;    // the paper panel
+  MAXW = STG.textW;
+  const cv = new OffscreenCanvas(W, H);
+  STAGE = { P, cv, cx: cv.getContext('2d'), dark, T: null, cover: null, pull: Infinity };
+}
+function stageT(P) {
+  // pauses at the card changes: the stage's automatic camera recomposes there
+  const words = (D.cards || []).filter((c) => c.start > 0.5).map((c) => ({ s: c.start - 0.25, e: c.start, pause: true, sacred: false, n: 0, p: 0 }));
+  return { start: 0, end: D.duration, c: { start: 0, end: D.duration, params: P }, at: (r) => r[0], words };
+}
+function finishStage() {
+  const S = STAGE;
+  S.T = stageT(S.P);
+  // the cover is the stage at rest: live from t = 0, or (an actor walks in, or stage.cover_t) the stage frozen at the
+  // moment the scene is set, dissolving into the live stage when the video starts
+  let tc = Number(D.stage.cover_t);
+  if (!Number.isFinite(tc)) {
+    const walkIn = S.P.actors.some((a) => a.pose === 'walk' || a.enter);
+    const first = S.P.beats.filter((b) => !CAM_DO.has(b.do) && b.do !== 'walk_to').map((b) => b.at[0]).sort((a, b) => a - b)[0];
+    tc = walkIn && Number.isFinite(first) ? Math.max(0, first - 0.2) : 0;
+  }
+  // the pull-back from the hook framing to the card framing, as the first card's panel rises
+  const firstPanel = GROUPS.find((g) => g.panelTop != null);
+  S.pull = firstPanel ? firstPanel.t0 : OUTRO ? OUTRO.start : Infinity;
+  if (tc > coverEnd) {
+    S.cover = new OffscreenCanvas(W, H);
+    S.coverH = renderStage(S.cover.getContext('2d'), tc, S.T, 0);
+  }
+  // the paper panel: one per group of cards (it grows or shrinks between them), then the outro's
+  S.panels = GROUPS.filter((g) => g.panelTop != null).map((g) => ({ t0: g.t0, top: g.panelTop }));
+  if (OUTRO) S.panels.push({ t0: OUTRO.start, top: STG.panelBottom - STG.padB - 236 - STG.padT, outro: true });
+}
+// framing at time t: p = 0 hook framing, 1 card framing
+const framingAt = (t) => ease.inOutCubic(prog(t, STAGE.pull - 0.9, STAGE.pull + 0.2));
+// draws the stage viewport k times larger (centred, feet at `feet`) into cx; returns the rows it covers and the row
+// from which the floor is continued downward: the row of world y = 875 (just in front of the actors: the carpet of
+// the hall, the floor of a room, the ground outside). A fixed world row keeps the same colour whatever the stage camera
+// does (the viewport's own last row would flip between carpet and bare floor as the camera zooms).
+const FLOOR_Y = 875;
+function renderStage(cx, t, T, p) {
+  const k = lerp(STG.hookK, STG.k, p), feet = lerp(STG.hookFeet, STG.feet, p);
+  // only rows the viewport covers completely (a half-covered last row would let the frame below show through)
+  const x0 = SW / 2 - W / (2 * k), top = feet - STG.footVY * k, h = Math.min(H, Math.floor(SH * k + top));
+  cx.setTransform(1, 0, 0, 1, 0, 0);
+  cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over'; cx.shadowColor = 'transparent'; cx.shadowBlur = 0; cx.setLineDash([]);
+  cx.clearRect(0, 0, W, h);
+  cx.setTransform(k, 0, 0, k, -x0 * k, top);
+  LIB.stage.draw(cx, t, T);
+  const c = LIB_DEBUG.cam('stage', t, T);
+  const row = clamp(Math.floor(top + ((FLOOR_Y - c.y) * c.z + SH / 2) * k), 0, h - 1);
+  return { h, row };
+}
+function drawStage(t) {
+  const S = STAGE;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);   // an opaque base: nothing of an earlier frame can show through
+  const m = S.cover ? ease.inOutSine(prog(t, coverEnd, coverEnd + 0.6)) : 1;
+  const layers = [];
+  if (S.cover && m < 1) layers.push([S.cover, S.coverH, 1]);
+  if (m > 0) layers.push([S.cv, renderStage(S.cx, t, S.T, framingAt(t)), m]);
+  for (const [img, { row }, a] of layers) {
+    ctx.globalAlpha = a;
+    ctx.drawImage(img, 0, 0, W, row + 1, 0, 0, W, row + 1);
+    // below that row the floor / ground simply continues (the row, stretched)
+    ctx.drawImage(img, 0, row, W, 1, 0, row + 1, W, H - row - 1);
+  }
+  ctx.globalAlpha = 1;
+  // a soft shade at the top (the brand reads on any scene) and at the bottom (the panel sits on it)
+  const g = ctx.createLinearGradient(0, 0, 0, 330);
+  g.addColorStop(0, `rgba(${UI.scrim},${S.dark ? 0.62 : 0.72})`); g.addColorStop(1, `rgba(${UI.scrim},0)`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 330);
+  const b = ctx.createLinearGradient(0, 1180, 0, H);
+  b.addColorStop(0, `rgba(${UI.shade},0)`); b.addColorStop(1, `rgba(${UI.shade},${S.dark ? 0.55 : 0.32})`);
+  ctx.fillStyle = b; ctx.fillRect(0, 1180, W, H - 1180);
+}
+
+function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+// a rounded glass band / paper panel with a gold double line and a small diamond on its top edge
+function drawGlass(x, y, w, h, a, fill, line, shadow) {
+  if (a <= 0.01 || h <= 1) return;
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.shadowColor = shadow; ctx.shadowBlur = 34; ctx.shadowOffsetY = 12;
+  if (Array.isArray(fill)) { const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, fill[0]); g.addColorStop(1, fill[1]); ctx.fillStyle = g; }
+  else ctx.fillStyle = fill;
+  roundRect(x, y, w, h, 34); ctx.fill();
+  ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  ctx.strokeStyle = rgba(line, 0.9); ctx.lineWidth = 2; roundRect(x, y, w, h, 34); ctx.stroke();
+  ctx.strokeStyle = rgba(line, 0.35); ctx.lineWidth = 1; roundRect(x + 8, y + 8, w - 16, h - 16, 27); ctx.stroke();
+  diamond(x + w / 2, y, 9, line);
+  ctx.restore();
+}
+function bandAt(t) {
+  if (!HOOK) return null;
+  const cont = !!COVER?.cont, ownCover = !!COVER?.items;
+  let ch = HOOK.h;
+  if (cont) ch = lerp(HOOK.hc, HOOK.h, ease.inOutCubic(prog(t, coverEnd + 0.05, coverEnd + 0.8)));
+  else if (ownCover) ch = lerp(COVER.h, HOOK.h, ease.inOutCubic(prog(t, coverEnd, coverEnd + 0.6)));
+  const ex = ease.inCubic(prog(t, HOOK.t1 - 0.45, HOOK.t1));
+  const enter = cont || ownCover ? 1 : ease.outCubic(prog(t, HOOK.t0 - 0.1, HOOK.t0 + 0.35));
+  if (ex >= 0.999 || enter <= 0.001) return null;
+  return { x: STG.bandX, y: STG.bandTop - 20 * ex, w: STG.bandW, h: ch + 2 * STG.bandPad, a: (1 - ex) * enter };
+}
+function panelAt(t) {
+  const L = STAGE.panels;
+  if (!L.length || t < L[0].t0 - 0.3) return null;
+  let i = 0;
+  while (i + 1 < L.length && t >= L[i + 1].t0 - 0.25) i++;
+  let top = L[i].top;
+  if (i > 0) top = lerp(L[i - 1].top, top, ease.inOutCubic(prog(t, L[i].t0 - 0.25, L[i].t0 + 0.3)));
+  const e = ease.outCubic(prog(t, L[0].t0 - 0.3, L[0].t0 + 0.4));
+  const y = top + (1 - e) * 90;
+  return { x: STG.panelX, y, w: STG.panelW, h: STG.panelBottom - y, a: e };
+}
+function drawStagePages(t) {
+  const B = bandAt(t);
+  if (B) {
+    drawGlass(B.x, B.y, B.w, B.h, B.a, UI.band, UI.gold, STAGE.dark ? 'rgba(0,0,0,0.35)' : 'rgba(60,40,15,0.22)');
+    ctx.save(); roundRect(B.x, B.y, B.w, B.h, 34); ctx.clip();
+    drawPage(HOOK, t);
+    drawCover(t);
+    ctx.restore();
+  }
+  const P = panelAt(t);
+  if (P) {
+    drawGlass(P.x, P.y, P.w, P.h, P.a, ['rgba(253,250,243,0.985)', 'rgba(246,239,225,0.985)'], TH.gold, 'rgba(20,12,4,0.38)');
+    ctx.save(); roundRect(P.x, P.y, P.w, P.h, 34); ctx.clip();
+    for (const pg of PAGES) if (pg !== HOOK) drawPage(pg, t);
+    for (const g of GROUPS) drawGroupPill(g, t);
+    drawStageOutro(t, P);
+    ctx.restore();
+  }
+}
+// the outro on the panel: the brand, calm
+function drawStageOutro(t, P) {
+  if (!OUTRO || t < OUTRO.start) return;
+  const os = OUTRO.start, a1 = ease.outCubic(prog(t, os + 0.25, os + 1.0)), a2 = ease.outCubic(prog(t, os + 0.55, os + 1.2));
+  const top = STAGE.panels[STAGE.panels.length - 1].top, by = top + STG.padT + 118;
+  ctx.save();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.globalAlpha = a1; ctx.direction = 'rtl'; ctx.font = fnt(120, RUQ, 700); ctx.fillStyle = TH.brand;
+  const sc = lerp(0.92, 1, a1);
+  ctx.save(); ctx.translate(W / 2, by - 40); ctx.scale(sc, sc); ctx.fillText(D.brand?.ar || '', 0, 40); ctx.restore();
+  ctx.globalAlpha = a2;
+  const g = ease.inOutCubic(prog(t, os + 0.4, os + 1.3)) * 150, yl = by + 52;
+  ctx.strokeStyle = rgba(TH.gold, 0.85); ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(W / 2 - 22, yl); ctx.lineTo(W / 2 - 22 - g, yl); ctx.moveTo(W / 2 + 22, yl); ctx.lineTo(W / 2 + 22 + g, yl); ctx.stroke();
+  diamond(W / 2, yl, 9, TH.gold);
+  if (D.brand?.en) {
+    ctx.direction = 'ltr'; ctx.font = fnt(23, EN, 600); ctx.letterSpacing = '9px'; ctx.fillStyle = TH.gold;
+    ctx.fillText(D.brand.en, W / 2 + 4.5, yl + 62 + (1 - a2) * 12); ctx.letterSpacing = '0px';
+  }
+  ctx.restore();
+}
+function renderStageFrame(t) {
+  drawStage(t);
+  drawMotes(t, UI);
+  drawFrame(t);
+  drawHeader(t, OUTRO ? 1 - ease.inOutSine(prog(t, OUTRO.start, OUTRO.start + 0.6)) : 1);
+  drawProgress(t);
+  drawPages(t);
+}
+
 // ================================================================ frame
 function renderAt(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1; ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.globalCompositeOperation = 'source-over'; ctx.letterSpacing = '0px';
   ctx.lineCap = 'butt'; ctx.lineJoin = 'miter'; ctx.setLineDash([]); ctx.textAlign = 'start'; ctx.direction = 'ltr'; ctx.textBaseline = 'alphabetic';
+  if (STAGE) { renderStageFrame(t); return; }
   const L = levelAt(t);
   drawBackground(t, L);
   drawFrame(t);
