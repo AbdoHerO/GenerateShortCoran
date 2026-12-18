@@ -190,7 +190,18 @@ def prepare(scene_id):
         # sentence by sentence from `hadith_at` (or per-sentence times in `at`), with `gap` seconds between sentences
         vcfg, meta = cfg["vo"], json.loads((d / "vo" / "vo.json").read_text(encoding="utf-8"))
         cues, t = [], None
-        for i, sg in enumerate(meta["segments"]):
+        if vcfg.get("mode") == "labels":
+            # story mode: the narrator line at `intro_at`, then each caption's words at the caption's start (+lead)
+            lab = {l["key"]: l for l in labels}
+            for i, sg in enumerate(meta["segments"]):
+                at = float(vcfg.get("intro_at", cfg["hook"][1] + 0.3)) if sg["part"] == "intro" else lab[sg["key"]]["start"] + float(vcfg.get("lead", 0.25))
+                cues.append({"seg": i, "part": sg["part"], "key": sg.get("key"), "at": round(at, 2), "end": round(at + sg["duration"], 2), "text": sg["text"]})
+            cues.sort(key=lambda c: c["at"])
+            for a, b in zip(cues, cues[1:]):
+                if a["end"] > b["at"] + 0.05:
+                    raise SystemExit(f"{scene_id}: the voice of «{a['key']}» ({a['at']}–{a['end']} s) runs into «{b['key']}» at {b['at']} s - give that caption more time")
+            meta["segments"] = meta["segments"]
+        for i, sg in (enumerate(meta["segments"]) if vcfg.get("mode") != "labels" else []):
             if sg["part"] == "title":
                 at = float(vcfg.get("title_at", cfg["hook"][0] + 0.25))
             else:

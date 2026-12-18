@@ -19,7 +19,7 @@
 const MH = 360, GY = 300, BASE = 236, PS = 2;
 const BACK = { Y: BASE + 14, sc: 0.74 }, INSIDE = { Y: BASE - 8, sc: 0.9 }, DOORLANE = { Y: BASE + 12, sc: 0.93 };
 const STEP = 0.31;                                   // one footfall every 0.31 body heights (walkPose stride 0.62)
-let K, D, TL, TLX, MSK, MSKX, FZ, FZX, FZ_KEY = -1, CUR_T = 0;
+let K, D, TL, TLX, MSK, MSKX, FZ, FZX, LO, LOX, FZ_KEY = -1, CUR_T = 0;
 const WALKS = {}, SPR = [], WINS = [];
 let MID = [], FARP = [], CLOUD = [];
 
@@ -143,7 +143,7 @@ const SHOTS = [
   // 5b: medium two-shot at the hut
   { a: 35.6, b: 39.0, cam: (t) => look(K.lerp(4234, 4240, K.prog(t, 35.6, 39)), GY - 0.55 * MH, K.lerp(2.05, 2.2, K.ease.inOutSine(K.prog(t, 35.6, 39))), 1225) },
   // 5c: close shot over the servant's shoulder: the empty purse shaken out
-  { a: 39.0, b: 41.4, cam: (t) => look(K.lerp(4284, 4290, K.prog(t, 39, 41.4)), GY - 0.56 * MH, K.lerp(3.35, 3.55, K.ease.inOutSine(K.prog(t, 39, 41.4))), 1080, 620, { dof: 5 }) },
+  { a: 39.0, b: 41.4, cam: (t) => look(K.lerp(4232, 4236, K.prog(t, 39, 41.4)), GY - 0.56 * MH, K.lerp(5.1, 5.45, K.ease.inOutSine(K.prog(t, 39, 41.4))), 1000, 540, { dof: 5 }) },
   // 5d: reaction shot on the servant
   { a: 41.4, b: 42.8, cam: (t) => look(4172, GY - 0.86 * MH, K.lerp(4.7, 5.0, K.ease.inOutSine(K.prog(t, 41.4, 42.8))), 880, 430, { dof: 6 }) },
   // 5e: back to the two-shot: he overlooks the debt
@@ -165,7 +165,7 @@ function setup(k, d) {
     (WALKS[e.who] = WALKS[e.who] || []).push({ a: e.start, b: e.end, x0: e.x0, dir: e.dir, V: (STEP * MH) / e.period, at: e.at ?? e.start });
   }
   for (const w of Object.values(WALKS)) w.sort((p, q) => p.at - q.at);
-  [TL, TLX] = K.mk(K.W, K.H); [MSK, MSKX] = K.mk(K.W, K.H); [FZ, FZX] = K.mk(K.W, K.H);
+  [TL, TLX] = K.mk(K.W, K.H); [MSK, MSKX] = K.mk(K.W, K.H); [FZ, FZX] = K.mk(K.W, K.H); [LO, LOX] = K.mk(K.W / 2, K.H / 2);
   for (const f of FACS) SPR.push(paintFacade(f));
   // the distant town (p = 0.5): roofs, domes, a minaret, palms; sparse towards the town's edge
   let X = -2600, i = 0;
@@ -986,7 +986,7 @@ const FG = [[-420, 'jar'], [380, 'palm'], [1080, 'jar'], [1500, 'palm'], [2240, 
 function foreground(x, cam, t, P) {
   if (!cam.fg) return;
   const p = 1.35, k = cam.z * 1.45, base = K.mix('#5a3e26', '#10101c', P.night), dk = K.shade(base, -0.35);
-  x.save(); x.filter = 'blur(5px)';
+  soft(x, 0.33, (x) => {
   for (const [X, kind] of FG) {
     const sx = cam.cx + (X - cam.x * p) * k, by = K.H + 40;
     if (sx < -300 || sx > K.W + 300) continue;
@@ -1003,7 +1003,7 @@ function foreground(x, cam, t, P) {
       x.fillRect(sx - 46, by - 330, 92, 60); x.fillStyle = K.shade(K.mix('#b06a40', '#1a1a2a', P.night), -0.1); x.beginPath(); x.ellipse(sx, by - 330, 58, 14, 0, 0, K.TAU); x.fill();
     }
   }
-  x.restore();
+  });
 }
 
 // ------------------------------------------------------------------ rendering one shot (camera) at time t
@@ -1014,34 +1014,34 @@ function gradeLayer(col) {
   TLX.globalCompositeOperation = 'destination-in'; TLX.drawImage(MSK, 0, 0);
   TLX.globalCompositeOperation = 'source-over';
 }
+// depth of field in the close shots: what is out of focus is drawn at a quarter of the resolution, then scaled up
+// smoothly (a soft blur at a fraction of the cost of a canvas blur filter)
+function soft(dst, q, fn) {
+  LOX.setTransform(1, 0, 0, 1, 0, 0); LOX.globalAlpha = 1; LOX.globalCompositeOperation = 'source-over'; LOX.clearRect(0, 0, LO.width, LO.height);
+  LOX.setTransform(q, 0, 0, q, 0, 0); fn(LOX); LOX.setTransform(1, 0, 0, 1, 0, 0);
+  dst.save(); dst.imageSmoothingEnabled = true; dst.imageSmoothingQuality = 'high';
+  dst.drawImage(LO, 0, 0, K.W * q, K.H * q, 0, 0, K.W, K.H); dst.restore();
+}
 function renderShot(ctx, t, cam) {
   const P = tod(t); CUR_T = t;
   sky(ctx, t, P, cam);
-  if (cam.dof) ctx.filter = `blur(${cam.dof}px)`;
-  far(ctx, cam, P);
-  midTown(ctx, cam, t, P);
-  ctx.filter = 'none';
+  const q = cam.dof ? (cam.dof >= 5 ? 0.2 : 0.25) : 0;
+  if (q) soft(ctx, q, (c) => { far(c, cam, P); midTown(c, cam, t, P); });
+  else { far(ctx, cam, P); midTown(ctx, cam, t, P); }
   // the town layer
   const x = TLX;
   x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, K.W, K.H);
-  if (cam.dof) x.filter = `blur(${cam.dof * 0.7}px)`;
-  ground(x, cam, t, P);
-  facades(x, cam);
-  payerDoor(x, cam, t);
-  hutCurtain(x, cam, t);
-  shopProps(x, cam, t, P);
-  edgeProps(x, cam, t, P);
-  well(x, cam, t);
-  x.filter = 'none';
-  // people, back to front
+  const street = (c) => { ground(c, cam, t, P); facades(c, cam); payerDoor(c, cam, t); hutCurtain(c, cam, t); shopProps(c, cam, t, P); edgeProps(c, cam, t, P); well(c, cam, t); };
+  if (q) soft(x, q, street); else street(x);
+  // people, back to front (in the close shots the one out of focus is soft)
   const actors = [];
   if (PASS_ON(t)) for (const p of PASSERS) actors.push(passerState(p, t));
   for (const f of [stateM, stateS, stateA, stateB]) { const a = f(t); if (a.on) actors.push(a); }
   actors.push({ sackPile: true, Y: BASE + 25 });
-  actors.sort((p, q) => p.Y - q.Y);
+  actors.sort((p, q2) => p.Y - q2.Y);
   for (const a of actors) {
     if (a.sackPile) { sackPile(x, cam, t); continue; }
-    if (cam.dof && a.who && a.who !== (t < 41.4 ? 'B' : 'S')) { x.filter = `blur(${cam.dof * 0.5}px)`; drawActor(x, cam, a, P); x.filter = 'none'; continue; }
+    if (q && a.who && a.who !== (t < 41.4 ? 'B' : 'S')) { soft(x, Math.min(0.5, q * 2), (c) => drawActor(c, cam, a, P)); continue; }
     drawActor(x, cam, a, P);
   }
   dust(x, cam, t, P);
@@ -1106,7 +1106,7 @@ function labelAt(key, t) {
   const cam = camAt(t);
   if (key === 'lends' || key === 'rule' || key === 'hope') return headPoint(stateM(t), cam);
   if (key === 'fata' || key === 'overlook') return headPoint(stateS(t), cam);
-  if (key === 'insolvent') { const B = stateB(t), [x, y] = S(cam, B.X - 0.2 * MH, B.Y - 0.78 * MH); return [x, Math.max(330, y - 20)]; }
+  if (key === 'insolvent') { const B = stateB(t), [x, y] = S(cam, B.X - 0.2 * MH, B.Y - 0.7 * MH); return [x, K.clamp(y - 10, 330, 760)]; }
   if (key === 'met') return [540, 900];
   return null;
 }
