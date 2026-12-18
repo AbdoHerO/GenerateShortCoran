@@ -1,0 +1,115 @@
+{
+ "hadeethenc_id": "5512",
+ "stage": 1,
+ "setting": "market",
+ "time": "day",
+ "actors": [
+  {
+   "id": "g",
+   "type": "man",
+   "look": "rich",
+   "place": "left",
+   "pose": "stand"
+  },
+  {
+   "id": "p",
+   "type": "man",
+   "look": "poor",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.71,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "walk_to",
+   "who": "g",
+   "to": "center"
+  },
+  {
+   "card": "hadith",
+   "f": 0.22,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.4,
+   "do": "give",
+   "who": "g",
+   "to": "p"
+  },
+  {
+   "card": "hadith",
+   "f": 0.58,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.75,
+   "do": "bow",
+   "who": "g"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "g"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.01,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.2,
+   "do": "give",
+   "who": "g",
+   "to": "p"
+  },
+  {
+   "card": "explain",
+   "f": 0.4,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.6,
+   "do": "bow",
+   "who": "g"
+  },
+  {
+   "card": "explain",
+   "f": 0.82,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "push_in"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ ... وَمَا تَوَاضَعَ أَحَدٌ لِلهِ»: in a market a man gives charity to a poor man, then lowers his head in humility."
+}

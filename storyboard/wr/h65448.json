@@ -1,0 +1,80 @@
+{
+ "hadeethenc_id": "65448",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "night",
+ "actors": [
+  {
+   "id": "w",
+   "type": "believers",
+   "place": "center",
+   "pose": "sit",
+   "count": 2
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "read",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.27,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.5,
+   "do": "shot_close",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "read",
+   "who": "w"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "read",
+   "who": "w"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.2,
+   "do": "read",
+   "who": "w"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "read",
+   "who": "w"
+  },
+  {
+   "card": "source",
+   "f": 0.7,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«أُنْزِلَتْ عَلَيَّ آيَاتٌ ... الْمُعَوِّذَتَيْنِ» (explanation: «الليلة»; hint: «الحث على التعوذ بهما»): two believers reading in a prayer hall at night. A group, so nobody stands for the Prophet ﷺ; nothing of the revelation is drawn."
+}

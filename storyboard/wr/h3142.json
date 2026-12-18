@@ -1,0 +1,124 @@
+{
+ "hadeethenc_id": "3142",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "w",
+   "type": "believers",
+   "place": "center",
+   "pose": "sit",
+   "count": 3
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "hook",
+   "f": 0.78,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.1,
+   "do": "raise_hands",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.5,
+   "do": "shot_close",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.75,
+   "do": "raise_hands",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.89,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.77,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "raise_hands",
+   "who": "w"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.73,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.17,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.64,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.05,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.2,
+   "do": "raise_hands",
+   "who": "w"
+  },
+  {
+   "card": "explain",
+   "f": 0.4,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.6,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.82,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "pan_left"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«يَا مُقَلِّبَ القُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ» (hint: «الحث على الإكثار من هذا الدعاء»): a few believers sitting in a prayer hall raise their hands in this supplication. A group, so nobody stands for the Prophet ﷺ; nothing is drawn for Allah."
+}

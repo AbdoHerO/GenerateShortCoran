@@ -1,0 +1,41 @@
+{
+ "hadeethenc_id": "6274",
+ "stage": 1,
+ "setting": "home",
+ "time": "night",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "center",
+   "pose": "sit"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "read",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.6,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.3,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«من قرأ … في ليلة»: a man reading at home at night."
+}

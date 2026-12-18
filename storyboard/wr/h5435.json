@@ -1,0 +1,55 @@
+{
+ "hadeethenc_id": "5435",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "dawn",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "walk"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.4,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "walk_to",
+   "who": "m",
+   "to": "center"
+  },
+  {
+   "card": "hadith",
+   "f": 0.35,
+   "do": "pray",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.6,
+   "do": "ruku",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "sujud",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.2,
+   "do": "rise",
+   "who": "m"
+  }
+ ],
+ "why": "«من صلى صلاة الصبح»: a man arrives and prays in a prayer hall at dawn."
+}

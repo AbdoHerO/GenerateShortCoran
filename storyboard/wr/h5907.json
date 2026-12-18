@@ -1,0 +1,115 @@
+{
+ "hadeethenc_id": "5907",
+ "stage": 1,
+ "setting": "desert",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "sit"
+  },
+  {
+   "id": "c",
+   "type": "camel",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.7,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "read",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.25,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.75,
+   "do": "pan_right"
+  },
+  {
+   "card": "hadith",
+   "f": 0.94,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "read",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.73,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.68,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.15,
+   "do": "read",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.38,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.6,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.81,
+   "do": "wind"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "read",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.7,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«تَعَاهَدُوا هَذَا الْقُرْآنَ ... مِنَ الْإِبِلِ فِي عُقُلِهَا» (explanation: «المواظبة على تلاوته»): a man sitting in the desert keeps up his reading; beside him a camel, the hadith's own animal, staying where it is kept."
+}

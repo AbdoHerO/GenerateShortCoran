@@ -88,6 +88,51 @@ def check_hadith(hid):
     return src, verified
 
 
+# stage storyboards (storyboard/wr/h<id>.json): only these values may be used in « بدون رياء » reels
+STAGE_SETTINGS = {"desert", "city", "sea_shore", "mountains", "garden", "river", "home", "prayer_hall", "market", "fields"}
+STAGE_TIMES = {"day", "dawn", "dusk", "night"}
+STAGE_ACTORS = {"man", "believers", "people", "birds", "camel", "dog", "ship"}
+STAGE_LOOKS = {"plain", "rich", "poor", "traveller"}
+STAGE_POSES = {"stand", "walk", "sit", "sleep", "gather"}
+STAGE_PLACES = {"left", "center", "right"}
+STAGE_EVENTS = {"rain", "growth", "sunset_far", "sunrise_open", "moonrise"}
+STAGE_BEATS = {"shot_wide", "shot_close", "shot_sky", "shot_ground", "pan_left", "pan_right", "push_in",
+               "turn", "point", "raise_hands", "bow", "pray", "ruku", "sujud", "rise", "give", "read", "speak", "shake_head",
+               "walk_to", "look_up", "wring_hands", "sit", "stand_up", "birds", "wind", "sparkle", "clouds_part", "leaves"}
+CARD_NAMES = {"hook", "hadith", "benefit", "benefit#1", "benefit#2", "benefit#3", "explain", "source", "outro"}
+
+
+def check_storyboard(hid):
+    p = ROOT / "storyboard" / "wr" / f"h{hid}.json"
+    if not p.exists():
+        return None
+    k = f"h{hid} storyboard"
+    sb = json.loads(p.read_text(encoding="utf-8"))
+    if sb.get("skip"):
+        fail("stage", f"{k}: marked skip ({sb['skip']})"); return sb
+    if sb.get("setting") not in STAGE_SETTINGS: fail("stage", f"{k}: setting «{sb.get('setting')}» not allowed")
+    if sb.get("time", "day") not in STAGE_TIMES: fail("stage", f"{k}: time «{sb.get('time')}» not allowed")
+    ids = set()
+    for a in sb.get("actors", []):
+        ids.add(a.get("id"))
+        if a.get("type") not in STAGE_ACTORS: fail("stage", f"{k}: actor type «{a.get('type')}» not allowed (only faceless men, groups, animals)")
+        if a.get("look", "plain") not in STAGE_LOOKS: fail("stage", f"{k}: look «{a.get('look')}»")
+        if a.get("pose", "stand") not in STAGE_POSES: fail("stage", f"{k}: pose «{a.get('pose')}»")
+        if a.get("place", "center") not in STAGE_PLACES: fail("stage", f"{k}: place «{a.get('place')}»")
+        if a.get("label"): fail("stage", f"{k}: actors carry no label in these reels")
+    if len(sb.get("actors", [])) > 3: fail("stage", f"{k}: more than 3 actors")
+    for e in sb.get("events", []):
+        if e.get("do", e.get("event")) not in STAGE_EVENTS and e.get("type") not in STAGE_EVENTS: fail("stage", f"{k}: event {e} not allowed")
+    beats = sb.get("beats", [])
+    for b in beats:
+        if b.get("do") not in STAGE_BEATS: fail("stage", f"{k}: beat «{b.get('do')}» not allowed")
+        if b.get("card") not in CARD_NAMES or not (0 <= float(b.get("f", 0)) <= 1): fail("stage", f"{k}: beat timing {b}")
+        if b.get("who") and b["who"] not in ids and b["who"] not in ("center", "sky", "ground"): fail("stage", f"{k}: beat who «{b['who']}» is not an actor")
+    if not beats: fail("stage", f"{k}: no beats (the scene must move)")
+    if not (sb.get("why") or "").strip(): fail("stage", f"{k}: no 'why' (which words of the hadith the scene shows)")
+    return sb
+
+
 def check_reel(hid, fmt, src, verified):
     rd = json.loads((ROOT / "data" / f"h_{hid}_{fmt}" / "render_data.json").read_text(encoding="utf-8"))
     ar, en = src["ar"], src.get("en") or {}
@@ -167,12 +212,13 @@ def check_reel(hid, fmt, src, verified):
         miss = sorted({ch for s in strings for ch in s if not ch.isspace() and ord(ch) not in cm and ch not in "\u200c\u200d"})
         if miss: fail("fonts", f"{k}: {fname} lacks " + " ".join(f"U+{ord(c):04X}" for c in miss[:8]))
     if not any(r[0] == "FAIL" and r[2].startswith(k + ":") for r in results):
-        ok("reel", f"{k}: {len(rd['cards'])} cards, {rd['duration']} s, motif {rd['motifs'][0]['motif']}, every string verbatim")
+        ok("reel", f"{k}: {len(rd['cards'])} cards, {rd['duration']} s, " + (f"stage {rd['stage']['setting']}" if rd.get('stage') else f"motif {rd['motifs'][0]['motif']}") + ", every string verbatim")
 
 
 def main():
     hid = str(int(sys.argv[1]))
     src, verified = check_hadith(hid)
+    check_storyboard(hid)
     if len(sys.argv) > 2:
         p = ROOT / "data" / f"h_{hid}_{sys.argv[2].upper()}" / "render_data.json"
         if p.exists():

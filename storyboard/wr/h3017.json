@@ -1,0 +1,114 @@
+{
+ "hadeethenc_id": "3017",
+ "stage": 1,
+ "setting": "city",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m1",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "stand"
+  },
+  {
+   "id": "m2",
+   "type": "man",
+   "look": "plain",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "walk_to",
+   "who": "m1",
+   "to": "center"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "speak",
+   "who": "m1",
+   "to": "m2"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "shot_close",
+   "who": "m1"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "m2"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.83,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.81,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.26,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.67,
+   "do": "wind"
+  },
+  {
+   "card": "explain",
+   "f": 0.2,
+   "do": "speak",
+   "who": "m1",
+   "to": "m2"
+  },
+  {
+   "card": "explain",
+   "f": 0.4,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.6,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.83,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "birds"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«إِذَا أَحَبَّ الرَّجُلُ أَخَاهُ فَلْيُخْبِرْهُ أَنَّهُ يُحِبُّهُ»: in a town street a man walks up to his brother and tells him (he speaks)."
+}

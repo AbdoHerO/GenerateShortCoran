@@ -1,0 +1,54 @@
+{
+ "hadeethenc_id": "4202",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "night",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "center",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "pray",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.4,
+   "do": "ruku",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.7,
+   "do": "sujud",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.5,
+   "do": "raise_hands",
+   "who": "m"
+  }
+ ],
+ "why": "«من يقم ليلة القدر»: a man standing in night prayer (qiyam) in a prayer hall at night."
+}

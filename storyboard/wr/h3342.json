@@ -1,0 +1,106 @@
+{
+ "hadeethenc_id": "3342",
+ "stage": 1,
+ "setting": "mountains",
+ "time": "day",
+ "actors": [],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.77,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.1,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.28,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "birds"
+  },
+  {
+   "card": "hadith",
+   "f": 0.62,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.96,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.79,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.71,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.11,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.25,
+   "do": "leaves"
+  },
+  {
+   "card": "explain",
+   "f": 0.45,
+   "do": "wind"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.84,
+   "do": "push_in"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.65,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«أَنَا أَغْنَى الشُّرَكَاءِ عَنِ الشِّرْكِ»: words of Allah with no scene; nothing is drawn for Allah and no person, only a calm valley with birds, wind and camera moves."
+}

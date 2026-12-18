@@ -1,0 +1,116 @@
+{
+ "hadeethenc_id": "3406",
+ "stage": 1,
+ "setting": "sea_shore",
+ "time": "day",
+ "actors": [],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.76,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.1,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.28,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "birds"
+  },
+  {
+   "card": "hadith",
+   "f": 0.63,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.94,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.85,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.74,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.18,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.62,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.1,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.25,
+   "do": "leaves"
+  },
+  {
+   "card": "explain",
+   "f": 0.45,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.84,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.65,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«لَا تُطْرُونِي ... فَقُولُوا: عَبْدُ اللهِ وَرَسُولُهُ»: a saying with no scene, about the Prophet ﷺ himself; no person is drawn, only a calm shore with birds, wind and camera moves."
+}

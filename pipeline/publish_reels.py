@@ -45,7 +45,7 @@ def series_of(rel):
 def creative_for(rel, d, src):
     ar, en = src["ar"], src.get("en") or {}
     series = series_of(rel)
-    name = f"Reel - {rel['title_ar']} - {rel['format_en']} - {rel['id']}"[:190]
+    name = f"Reel - {rel['title_ar']} - {rel['format_en']} - {rel['id']}"[:185] + (" - v2" if rel.get("_key", "").endswith("@v2") else "")
     refs = " · ".join(rel["verified_refs"])
     caption = "\n".join([rel["title_ar"], "", ar["hadeeth"].strip(), "", f"{rel['attribution_ar']} · {rel['grade_ar']}", refs, "",
                          rel["title_en"], en.get("hadeeth", "").strip(), f"{rel['attribution_en']} · {rel['grade_en']}", "",
@@ -79,8 +79,15 @@ def cmd_plan(ids=None, mx=40):
         if not rf.exists() or (ids and d.name not in ids):
             continue
         rel = json.loads(rf.read_text(encoding="utf-8"))
-        if rel["id"] in ledger or (d / "HOLD").exists():
+        if (d / "HOLD").exists():
             continue
+        key = rel["id"]
+        if key in ledger:
+            # already uploaded in an earlier design: a NEW render goes up as « - v2 » next to it, never as a duplicate
+            if ledger[key]["video_sha256"] == rel["video_sha256"] or f"{key}@v2" in ledger:
+                continue
+            key = f"{key}@v2"
+        rel["_key"] = key
         if sha256(d / rel["files"]["video"]) != rel["video_sha256"]:
             print(f"SKIP {rel['id']}: the MP4 on disk does not match release.json"); continue
         rels.append((rel, d))
@@ -99,7 +106,7 @@ def cmd_plan(ids=None, mx=40):
     zip_path = ROOT / "out" / "_publish" / f"wr-{stamp}.zip"
     zip_path.parent.mkdir(parents=True, exist_ok=True)
     plan = {"platform": PLATFORM, "zip": str(zip_path), "badges": [{"name": n, "color": col} for n, col in badges.items()],
-            "creatives": creatives, "_ids": [r["id"] for r, _ in rels], "_video_sha256": {r["id"]: r["video_sha256"] for r, _ in rels}}
+            "creatives": creatives, "_ids": [r["_key"] for r, _ in rels], "_video_sha256": {r["_key"]: r["video_sha256"] for r, _ in rels}}
     pdir = ROOT / "publish" / "plans_without_riyaa"
     pdir.mkdir(parents=True, exist_ok=True)
     plan_path = pdir / f"wr-{stamp}.json"

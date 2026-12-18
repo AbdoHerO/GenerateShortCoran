@@ -130,6 +130,34 @@ def pick_benefits(ar, en, k=3):
     return out[:k]
 
 
+def card_time(cards, ref, f):
+    """'hadith' / 'benefit#2' + fraction f of that card -> seconds; None when this format has no such card."""
+    name, _, k = ref.partition("#")
+    hits = [c for c in cards if c["type"] == name]
+    k = int(k) if k else 1
+    if len(hits) < k:
+        return None
+    c = hits[k - 1]
+    return round(c["start"] + max(0.0, min(1.0, float(f))) * (c["end"] - c["start"]), 2)
+
+
+def stage_for(hid, cards):
+    """The hadith's stage storyboard (storyboard/wr/h<id>.json), with its beats and events timed in seconds."""
+    p = ROOT / "storyboard" / "wr" / f"h{hid}.json"
+    if not p.exists():
+        return None
+    sb = json.loads(p.read_text(encoding="utf-8"))
+    def timed(items):
+        out = []
+        for b in items or []:
+            at = card_time(cards, b["card"], b.get("f", 0))
+            if at is not None:
+                out.append({k: v for k, v in b.items() if k not in ("card", "f")} | {"at": [at]})
+        return sorted(out, key=lambda b: b["at"][0])
+    return {"setting": sb["setting"], "time": sb.get("time", "day"), "actors": sb.get("actors", []),
+            "events": timed(sb.get("events")), "beats": timed(sb.get("beats")), "why": sb.get("why", "")}
+
+
 def prepare(hid, fmt, out_root=ROOT / "data"):
     src = json.loads((ROOT / "data" / f"h_{hid}" / "source.json").read_text(encoding="utf-8"))
     ar, en = src["ar"], src.get("en") or {}
@@ -169,13 +197,15 @@ def prepare(hid, fmt, out_root=ROOT / "data"):
     add({"type": "outro"}, 1.8)
     duration = round(t, 2)
     rid = f"h{hid}_{fmt}"
+    stage = stage_for(hid, cards)
     rd = {"kind": "reminder", "format": fmt, "id": rid, "fps": FPS, "W": W, "H": H, "duration": duration,
           "theme": choose_theme(ar), "brand": {"ar": LABELS["brand_ar"], "en": LABELS["brand_en"]},
           "cover": {"title_ar": ar["title"].strip(), "title_en": en.get("title", "").strip(),
                     "label_ar": LABELS["cover_label_ar"], "label_en": LABELS["cover_label_en"]},
           "cards": cards,
-          "motifs": [{"motif": motif, "at": [1.2], "until": [t_source], "place": "center", "size": "l"},
-                     {"motif": "seal", "at": [t_source + 0.2], "until": [duration], "place": "center", "size": "m"}],
+          "motifs": [] if stage else [{"motif": motif, "at": [1.2], "until": [t_source], "place": "center", "size": "l"},
+                                      {"motif": "seal", "at": [t_source + 0.2], "until": [duration], "place": "center", "size": "m"}],
+          **({"stage": stage} if stage else {}),
           "motif_reason": motif_why,
           "hadeethenc": {"id": str(hid), "url_ar": src["meta"]["source_ar"], "url_en": src["meta"]["source_en"]},
           "audio": {"file": "audio_master.wav"}}
@@ -187,4 +217,4 @@ def prepare(hid, fmt, out_root=ROOT / "data"):
 
 if __name__ == "__main__":
     d, rd = prepare(sys.argv[1], sys.argv[2].upper())
-    print(f"{d}/render_data.json  format {rd['format']}  {rd['duration']} s  theme {rd['theme']}  motif {rd['motifs'][0]['motif']} ({rd['motif_reason']})")
+    print(f"{d}/render_data.json  format {rd['format']}  {rd['duration']} s  theme {rd['theme']}  " + (f"stage {rd['stage']['setting']}/{rd['stage']['time']}" if rd.get('stage') else f"motif {rd['motifs'][0]['motif']} ({rd['motif_reason']})"))

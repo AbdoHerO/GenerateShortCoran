@@ -1,0 +1,108 @@
+{
+ "hadeethenc_id": "3031",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "w",
+   "type": "believers",
+   "place": "left",
+   "pose": "stand",
+   "count": 4
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.1,
+   "do": "walk_to",
+   "who": "w",
+   "to": "center"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "pray",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "ruku",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.55,
+   "do": "rise",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "sujud",
+   "who": "w"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "w"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.89,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.67,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.06,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.25,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.45,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "shot_close",
+   "who": "w"
+  },
+  {
+   "card": "explain",
+   "f": 0.84,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "sit",
+   "who": "w"
+  },
+  {
+   "card": "source",
+   "f": 0.65,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«سَوُّوا صُفُوفَكُمْ، فَإِنَّ تَسْوِيَةَ الصَّفِّ مِنْ تَمَامِ الصَّلَاةِ»: a row of worshippers comes into line in a prayer hall, then prays together: standing, bowing, rising, prostrating, sitting."
+}

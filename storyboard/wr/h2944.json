@@ -1,0 +1,118 @@
+{
+ "hadeethenc_id": "2944",
+ "stage": 1,
+ "setting": "city",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m1",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "stand"
+  },
+  {
+   "id": "m2",
+   "type": "man",
+   "look": "plain",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "walk_to",
+   "who": "m1",
+   "to": "center"
+  },
+  {
+   "card": "hadith",
+   "f": 0.25,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "speak",
+   "who": "m1",
+   "to": "m2"
+  },
+  {
+   "card": "hadith",
+   "f": 0.72,
+   "do": "speak",
+   "who": "m2",
+   "to": "m1"
+  },
+  {
+   "card": "hadith",
+   "f": 0.88,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "m1"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.95,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "m2"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.64,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.98,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.54,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.2,
+   "do": "speak",
+   "who": "m1",
+   "to": "m2"
+  },
+  {
+   "card": "explain",
+   "f": 0.55,
+   "do": "speak",
+   "who": "m2",
+   "to": "m1"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "birds"
+  }
+ ],
+ "why": "«وَإِفْشَاءِ السَّلَامِ» (explanation: «إشاعة إلقاء السلام ونشره والرد عليه»): in a town street one man walks up to another and greets him, and he answers. None of the other items (the sick, the funeral, gold, silver, silk) is drawn."
+}

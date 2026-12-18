@@ -1,0 +1,106 @@
+{
+ "hadeethenc_id": "65002",
+ "stage": 1,
+ "setting": "garden",
+ "time": "day",
+ "actors": [],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.78,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.1,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.27,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "birds"
+  },
+  {
+   "card": "hadith",
+   "f": 0.62,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.97,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.73,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.11,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.25,
+   "do": "leaves"
+  },
+  {
+   "card": "explain",
+   "f": 0.45,
+   "do": "wind"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.84,
+   "do": "push_in"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.65,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«مَنْ أَحْسَنَ فِي الْإِسْلَامِ لَمْ يُؤَاخَذْ بِمَا عَمِلَ فِي الْجَاهِلِيَّةِ»: a saying with no scene, given in answer to a man's question to the Prophet ﷺ; no person is drawn, only a calm garden with birds, wind and camera moves."
+}

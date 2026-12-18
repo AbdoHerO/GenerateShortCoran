@@ -1,0 +1,81 @@
+{
+ "hadeethenc_id": "8964",
+ "stage": 1,
+ "setting": "fields",
+ "time": "day",
+ "actors": [],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.1,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "birds"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.76,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.81,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.26,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.68,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.25,
+   "do": "leaves"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.65,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«مَنْ حَلَفَ بِالْأَمَانَةِ فَلَيْسَ مِنَّا»: a saying with no scene; only swaying fields with birds, wind and camera moves. No person is drawn."
+}

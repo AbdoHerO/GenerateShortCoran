@@ -1,0 +1,59 @@
+{
+ "hadeethenc_id": "5382",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "night",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "center",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.2,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "pray",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "ruku",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.55,
+   "do": "sujud",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.75,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "rise",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.5,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«وهو ساجد»: one man prostrating in a prayer hall at night (the hadith's own image); no other person."
+}
