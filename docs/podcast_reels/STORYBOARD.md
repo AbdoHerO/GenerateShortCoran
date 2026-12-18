@@ -90,6 +90,9 @@ One file per clip: `podcast/fanjan_277/storyboard/<clip>.json`.
 - **`title`:** 2–4 Arabic words, MSA, our own words, no diacritics (it can be the clip's title from
   `clips.json`).
 - **`emphasis`:** words of this clip's transcript to highlight in the captions, 2–6 of them.
+- **`thumb_at`** (optional): the moment, in seconds, shown on the cover and thumbnail under the title.
+  - By default it is the busiest scene (people and props), 2 s in.
+  - The cover must show the subject at a glance (owner, 2026-12-18).
 - **`cast`:** short ids mapped to `kind` (`man`, `woman`, `boy`, `girl`, `elder`, `elder_woman`) and `look` (1–4, a
   colour variant).
   - At most 5 people in one scene, plus `extras`.

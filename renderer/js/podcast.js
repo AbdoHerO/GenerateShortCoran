@@ -144,7 +144,8 @@ function renderAt(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   ctx.clearRect(0, 0, W, H);
-  const tw = clamp(tc, -10, D.clip_duration + 10);
+  // the cover (thumbnail) shows the film's key moment (thumb_at), slowly alive, under the title; then the film starts
+  const tw = t < D.cover ? (D.thumb_at ?? 0) + t * 0.3 : clamp(tc, -10, D.clip_duration + 10);
   const i = sceneIndex(Math.max(0, Math.min(tw, D.clip_duration - 0.001)));
   const sc = SC[i];
   const trD = TR_DUR[sc.transition] ?? 0;
@@ -575,21 +576,24 @@ const FRAME = {
 // ---------------------------------------------------------------- cover and ending
 function titleFont() { return D.style === 'flat' ? `120px ${AR_BIG}` : D.style === 'doodle' ? `800 112px ${AR_UI}` : D.style === 'painterly' ? `120px ${AR_BOOK}` : `700 118px ${AR_RUQ}`; }
 function drawCover(t) {
+  // thumbnail layout: the title block sits in the sky at the top, the key moment of the film stays visible below
   const a = t < D.cover ? 1 : 1 - (t - D.cover) / 0.4;
   if (a <= 0) return;
   const dark = S.silhouette || D.style === 'painterly';
+  const bg = dark ? '#0b1020' : '#fffaf0';
   ctx.save(); ctx.globalAlpha = a;
-  const g = ctx.createLinearGradient(0, 520, 0, 1300);
-  g.addColorStop(0, rgba(dark ? '#0b1020' : '#fffaf0', 0)); g.addColorStop(0.35, rgba(dark ? '#0b1020' : '#fffaf0', 0.82)); g.addColorStop(0.75, rgba(dark ? '#0b1020' : '#fffaf0', 0.82)); g.addColorStop(1, rgba(dark ? '#0b1020' : '#fffaf0', 0));
-  ctx.fillStyle = g; ctx.fillRect(0, 520, W, 780);
+  const g = ctx.createLinearGradient(0, 0, 0, 820);
+  g.addColorStop(0, rgba(bg, 0.92)); g.addColorStop(0.62, rgba(bg, 0.86)); g.addColorStop(1, rgba(bg, 0));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 820);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const ink = dark ? '#fff3dd' : S.ink === '#fffaf0' ? '#2a211d' : S.ink;
-  ctx.font = `700 50px ${AR_RUQ}`; ctx.fillStyle = dark ? '#e8c17a' : S.accent; ctx.fillText(D.series, 540, 720);
-  ctx.strokeStyle = dark ? '#e8c17a' : S.accent; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(400, 770); ctx.lineTo(680, 770); ctx.stroke();
-  let f = titleFont(); ctx.font = f; let w = ctx.measureText(D.title).width;
-  if (w > 940) { f = f.replace(/\d+px/, `${Math.floor(parseFloat(f.match(/(\d+)px/)[1]) * 940 / w)}px`); ctx.font = f; }
-  ctx.fillStyle = ink; ctx.fillText(D.title, 540, 890);
-  ctx.font = `700 42px ${AR_UI}`; ctx.fillStyle = rgba(ink, 0.8); ctx.fillText(D.credit, 540, 1040);
+  const acc = dark ? '#e8c17a' : S.accent;
+  ctx.font = `700 54px ${AR_RUQ}`; ctx.fillStyle = acc; ctx.fillText(D.series, 540, 250);
+  ctx.strokeStyle = acc; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(400, 300); ctx.lineTo(680, 300); ctx.stroke();
+  let f = titleFont(); ctx.font = f; const w = ctx.measureText(D.title).width;
+  if (w > 960) { f = f.replace(/\d+px/, `${Math.floor(parseFloat(f.match(/(\d+)px/)[1]) * 960 / w)}px`); ctx.font = f; }
+  ctx.fillStyle = ink; ctx.fillText(D.title, 540, 420);
+  ctx.font = `700 40px ${AR_UI}`; ctx.fillStyle = rgba(ink, 0.82); ctx.fillText(D.credit, 540, 545);
   ctx.restore();
 }
 function drawOutro(u) {

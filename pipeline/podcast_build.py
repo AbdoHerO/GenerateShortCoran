@@ -39,6 +39,21 @@ def sha256(p):
     return h.hexdigest()
 
 
+def thumb_time(sb, dur):
+    """The cover/thumbnail moment: the storyboard's thumb_at, else the busiest scene (people and props), 2 s in."""
+    if isinstance(sb.get("thumb_at"), (int, float)) and 0 <= sb["thumb_at"] < dur:
+        return float(sb["thumb_at"])
+    sc = sb["scenes"]
+    best, bt = -1, 0.0
+    for i, s in enumerate(sc):
+        t0, t1 = s["at"], sc[i + 1]["at"] if i + 1 < len(sc) else dur
+        visible = sum(1 for c in s.get("cast", {}).values() if not c.get("hidden"))
+        score = visible * 2 + len(s.get("props", [])) + (t1 - t0) * 0.05
+        if score > best:
+            best, bt = score, t0 + min(2.0, (t1 - t0) / 2)
+    return round(bt, 2)
+
+
 def prepare(cid, project):
     plan = json.loads((ROOT / "podcast" / project / "clips.json").read_text(encoding="utf-8"))
     clip = next(c for c in plan["clips"] if c["id"] == cid)
@@ -56,7 +71,7 @@ def prepare(cid, project):
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{clip['start']:.3f}", "-t", f"{dur:.3f}", "-i", ROOT / src["audio"]["path"], "-map", "0:a",
          "-af", f"afade=t=in:d=0.04,afade=t=out:st={dur - 0.12:.3f}:d=0.12,adelay={int(COVER * 1000)}|{int(COVER * 1000)},apad=pad_dur={OUTRO}",
          "-ac", "2", "-ar", "48000", out / "audio.wav"], "audio")
-    rd = {"kind": "podcast", "id": cid, "style": sb["style"], "fps": 30, "W": 1080, "H": 1920,
+    rd = {"kind": "podcast", "id": cid, "style": sb["style"], "fps": 30, "W": 1080, "H": 1920, "thumb_at": thumb_time(sb, dur),
           "cover": COVER, "clip_duration": dur, "duration": round(COVER + dur + OUTRO, 3),
           "title": sb["title"], "series": SERIES, "credit": CREDIT, "emphasis": sb.get("emphasis", []),
           "cast": sb["cast"], "scenes": sb["scenes"], "words": words, "audio": {"file": "audio.wav"},
