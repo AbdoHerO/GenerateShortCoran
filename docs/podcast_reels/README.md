@@ -115,25 +115,56 @@ Reuse them; do not start a new engine.
 7. Continue from section 6.
 
 ## 6. State and next steps
-See the dated log at the end of this file. The newest entry is the current state.
 
-Pipeline:
-1. ✅ Audio downloaded and checked (sha256 in `source.json`).
-2. ✅ Pass 1 transcript of the whole episode (`large-v3-turbo`, int8, beam 1).
-3. ✅ Candidate clips listed in `podcast/fanjan_277/clips.json` (`status: "candidate"`).
-4. ⏳ **The owner picks the clips** and the first one to build. Mark them `status: "chosen"`.
-5. ☐ Pass 2 words for each chosen clip, then a caption check by ear.
-6. ◐ **Renderer:** the prototype `renderer/podlab.html` and `renderer/js/puppet.js` work in 5 styles
-   (`ANIMATION_STYLES.md`). Production needs the storyboard reader and the gate (ANIMATION_STYLES.md §6).
-   - The clip audio is the soundtrack.
-   - Captions are 1–3 words, timed to pass-2 words.
-   - Scenes come from `scenes_lib.js` with faceless figures.
-   - The parchment palette and frame follow section 2.
-   - Cover frame first; motion in every 2 s window.
-7. ☐ Storyboard per clip (`podcast/fanjan_277/storyboard/<id>.json`): scene beats tied to word times, picture
-   metaphor per idea.
-8. ☐ Build → frame sheet check → review sheet PDF (captions + times + frames) → Creative Hub **draft** on a new
-   platform (proposed id `podcast_reels`, own ledger `publish/ledger_podcast_reels.json`). Never `--approve`.
+The live state is in **`podcast/fanjan_277/PROGRESS.md`**: one row per clip. Regenerate it with
+`pipeline/podcast_progress.py`.
+
+**Owner decisions, 2026-12-18 (second round):**
+- each clip gets the style that fits it (table in `STORYBOARD.md` §5);
+- women appear in an abaya and hijab, faceless;
+- the series is «علاقات»;
+- **all 38 clips are built now**, rich in objects, interactions, characters and scenes;
+- they are published as Creative Hub drafts;
+- the work runs without stopping, under the usage-limit rule in CLAUDE.md.
+
+**Production pipeline** (all working):
+1. **Pass-2 words:** `podcast_transcribe.py fanjan_277 --clip all` (large-v3, beam 5, about 1× real time, skips
+   clips already done). It writes `data/podcast/fanjan_277/clips/<clip>.words.json`.
+2. **Storyboards:** `podcast/fanjan_277/storyboard/<clip>.json`, following `docs/podcast_reels/STORYBOARD.md` and
+   `renderer/js/podcast_catalog.json`. Sub-agents can write them in parallel: give each one its clips, the guide, the
+   catalog and the words file.
+3. **Gate:** `podcast_verify.py <clip>` must print PASSED.
+4. **Thumbnail (owner, 2026-12-18):** every reel needs a thumbnail that says its subject before anyone opens it.
+   - The video opens on a 1 s cover: the series, the title (2–4 words) and the credit sit at the top. Below them is
+     the film's key moment (`thumb_at`).
+   - `cover.jpg` is cut from that cover and uploaded with the video as its « Cover ».
+5. **Build:** `podcast_build.py <clip>` writes into `out/podcast/<clip>/`:
+   - `video.mp4`;
+   - `preview.mp4`;
+   - `cover.jpg`;
+   - `sheet.png`;
+   - `review_sheet.pdf`;
+   - `release.json`, which records the storyboard and engine hashes.
+6. **Queue:** `nohup bash scripts/podcast_queue.sh &` builds every clip that is ready. It rebuilds a clip when its
+   storyboard or the engine (`renderer/js/podcast*.js`, `puppet.js`) changes, and logs to `out/podcast/queue.log`.
+   It uses no tokens.
+7. **Look at the sheets** (`out/podcast/<clip>/sheet.png`) before publishing. Put a file named `HOLD` in a clip's
+   folder to keep it back.
+8. **Publish:** `podcast_publish.py plan [--ids …]`, then `podcast_publish.py upload <plan>`.
+   - It needs `CREATIVE_HUB_URL` (`https://creatives.abdocloud.com`) and `CREATIVE_HUB_TOKEN` exported in the shell.
+     Never print or write the token.
+   - Uploads are drafts only, on the platform `podcast_reels`, with the ledger `publish/ledger_podcast_reels.json`.
+   - Never re-import an id that is in the ledger. A changed video goes up as « - v2 ».
+9. **Commit and push** after each published batch: storyboards, ledger, `PROGRESS.md`, code. Push both the working
+   branch and `production`.
+
+**Renderer:**
+- `renderer/podcast.html` and `js/podcast.js` hold the engine: timeline compiler, scenes and transitions, camera,
+  moods, effects, bubbles, labels, counters, captions per style, cover and ending.
+- `js/podcast_world.js` holds the 5 style palettes, 15 sets and about 60 props.
+- `js/puppet.js` is the rig: men, women in abaya and hijab, children, elders with a cane, sitting and kneeling,
+  28 gestures and hand props.
+- The lab prototype (`podlab.html`) is kept for reference only.
 
 ## 7. Log
 - **2026-12-18:**

@@ -1,0 +1,154 @@
+{
+  "clip": "c35",
+  "style": "parchment",
+  "title": "مراحل نشوء العلاقة",
+  "summary": "A road with three signposts lights up one by one (a magnet for attraction, a puzzle for getting to know, a bulb for the decision), and one man runs to the magnet and stays chained there, shaking his head while a friend beckons him on, until the clock spins and the friend leaves; on a night rooftop his blind passion turns into cold, sharp fault-finding, the heart cracks and the friend walks away, yet he goes back to the magnet. A wise man in a dawn garden feels the same pull, lets it lead him on to the second signpost, and meets a friend who hands him a cup as they get to know each other.",
+  "emphasis": ["الميل", "التعرف", "القرار", "التعلق", "عمياء"],
+  "cast": {
+    "A": {"kind": "man", "look": 2},
+    "W": {"kind": "man", "look": 1},
+    "B": {"kind": "man", "look": 3}
+  },
+  "scenes": [
+    {
+      "at": 0.0, "set": "road", "mood": "day", "transition": "iris",
+      "variant": {"fork": true},
+      "cast": {"A": {"x": 100, "dir": 1}},
+      "props": [
+        {"id": "sign1", "kind": "signpost", "x": 260},
+        {"id": "magnet1", "kind": "magnet", "x": 260, "y": 430, "s": 0.6, "hidden": true},
+        {"id": "sign2", "kind": "signpost", "x": 560},
+        {"id": "puz1", "kind": "puzzle", "x": 560, "y": 430, "s": 0.6, "state": 0.4, "hidden": true},
+        {"id": "sign3", "kind": "signpost", "x": 860},
+        {"id": "bulb1", "kind": "lightbulb", "x": 860, "y": 430, "s": 0.8, "state": 0, "hidden": true}
+      ],
+      "camera": {"z": 1.3, "x": 260},
+      "extras": 0,
+      "beats": [
+        {"at": 0.3, "do": "walk_to", "who": "A", "x": 180, "dur": 1.0},
+        {"at": 1.4, "do": "counter", "n": 3, "dur": 1.0},
+        {"at": 2.4, "do": "show", "id": "magnet1"},
+        {"at": 2.45, "do": "label", "text": "الميل", "x": 260, "y": 720, "dur": 1.4},
+        {"at": 3.3, "do": "camera", "z": 1.2, "x": 560, "dur": 1.0},
+        {"at": 3.8, "do": "show", "id": "puz1"},
+        {"at": 3.85, "do": "label", "text": "التعرف", "x": 560, "y": 720, "dur": 1.4},
+        {"at": 4.8, "do": "camera", "z": 1.1, "x": 780, "dur": 1.2},
+        {"at": 5.0, "do": "walk_to", "who": "A", "x": 300, "dur": 1.2},
+        {"at": 6.5, "do": "show", "id": "bulb1"},
+        {"at": 6.55, "do": "label", "text": "القرار", "x": 860, "y": 720, "dur": 1.2},
+        {"at": 6.6, "do": "prop", "id": "bulb1", "state": 1, "dur": 0.3}
+      ]
+    },
+    {
+      "at": 6.9, "set": "road", "mood": "day", "transition": "slide",
+      "cast": {"A": {"x": 120, "dir": 1}, "B": {"x": 800, "dir": -1, "hidden": true}},
+      "props": [
+        {"id": "magnet2", "kind": "magnet", "x": 380, "y": 430, "s": 0.8},
+        {"id": "chain1", "kind": "chain", "x": 340, "y": 200, "hidden": true},
+        {"id": "sign4", "kind": "signpost", "x": 760},
+        {"id": "clock1", "kind": "clock", "x": 600, "y": 640, "state": 1},
+        {"id": "cal1", "kind": "calendar", "x": 160, "y": 640, "state": 0}
+      ],
+      "camera": {"z": 1.1, "x": 420},
+      "extras": 0,
+      "beats": [
+        {"at": 7.0, "do": "run_to", "who": "A", "x": 300, "dur": 0.8},
+        {"at": 8.0, "do": "bubble", "who": "A", "icon": "heart", "dur": 1.2},
+        {"at": 8.8, "do": "show", "id": "chain1"},
+        {"at": 9.3, "do": "enter", "who": "B", "from": "right", "x": 800},
+        {"at": 9.6, "do": "gesture", "who": "A", "g": "reach", "dur": 1.2},
+        {"at": 10.6, "do": "camera", "z": 1.25, "x": 380, "dur": 1.2},
+        {"at": 10.9, "do": "label", "text": "الأولى", "x": 380, "y": 720, "dur": 1.4},
+        {"at": 11.6, "do": "camera", "z": 1.0, "x": 560, "dur": 1.0},
+        {"at": 12.3, "do": "gesture", "who": "B", "g": "beckon", "dur": 1.2},
+        {"at": 12.9, "do": "gesture", "who": "A", "g": "shake_head", "dur": 1.0},
+        {"at": 13.5, "do": "prop", "id": "clock1", "state": 4, "dur": 0.5},
+        {"at": 14.3, "do": "mood", "to": "dusk", "dur": 1.0},
+        {"at": 15.2, "do": "prop", "id": "cal1", "state": 1, "dur": 1.5},
+        {"at": 15.5, "do": "gesture", "who": "B", "g": "shrug", "dur": 0.8},
+        {"at": 16.0, "do": "turn", "who": "B"},
+        {"at": 16.3, "do": "exit", "who": "B", "to": "right"},
+        {"at": 16.6, "do": "gesture", "who": "A", "g": "think", "dur": 0.9}
+      ]
+    },
+    {
+      "at": 17.6, "set": "rooftop", "mood": "night", "transition": "fade",
+      "cast": {"A": {"x": 380, "dir": 1}},
+      "props": [
+        {"id": "heart1", "kind": "heart", "x": 640, "y": 380, "s": 0.8, "state": 0},
+        {"id": "moon1", "kind": "moon", "x": 860, "y": 1000}
+      ],
+      "camera": {"z": 1.1, "x": 520},
+      "extras": 0,
+      "beats": [
+        {"at": 17.8, "do": "walk_to", "who": "A", "x": 460, "dur": 1.0},
+        {"at": 18.1, "do": "fx", "kind": "hearts", "dur": 1.5},
+        {"at": 19.1, "do": "gesture", "who": "A", "g": "reach", "dur": 1.0},
+        {"at": 20.2, "do": "bubble", "who": "A", "icon": "eye_off", "dur": 2.0},
+        {"at": 21.5, "do": "mood", "to": "dim", "dur": 1.0},
+        {"at": 22.6, "do": "gesture", "who": "A", "g": "open", "dur": 1.0},
+        {"at": 23.5, "do": "fx", "kind": "hearts", "dur": 1.2},
+        {"at": 25.7, "do": "bubble", "who": "A", "icon": "eye_off", "dur": 1.0},
+        {"at": 26.3, "do": "mood", "to": "cold", "dur": 0.8},
+        {"at": 27.0, "do": "camera", "z": 1.4, "x": 560, "dur": 1.2},
+        {"at": 28.3, "do": "fx", "kind": "sparkle", "dur": 0.8},
+        {"at": 28.8, "do": "bubble", "who": "A", "icon": "exclaim", "dur": 0.6}
+      ]
+    },
+    {
+      "at": 29.4, "set": "abstract", "mood": "cold", "transition": "zoom",
+      "cast": {"A": {"x": 300, "dir": 1}, "B": {"x": 660, "dir": -1}},
+      "props": [
+        {"id": "heart2", "kind": "heart", "x": 480, "y": 380, "s": 0.8, "state": 0},
+        {"id": "magnet3", "kind": "magnet", "x": 900, "y": 430, "s": 0.7}
+      ],
+      "camera": {"z": 1.15, "x": 480},
+      "extras": 0,
+      "beats": [
+        {"at": 29.5, "do": "walk_to", "who": "A", "x": 420, "dur": 0.8},
+        {"at": 30.4, "do": "gesture", "who": "A", "g": "point", "dur": 1.2},
+        {"at": 31.6, "do": "bubble", "who": "A", "icon": "cross", "dur": 0.5},
+        {"at": 32.1, "do": "bubble", "who": "A", "icon": "exclaim", "dur": 0.5},
+        {"at": 32.7, "do": "bubble", "who": "A", "icon": "angry", "dur": 0.6},
+        {"at": 33.0, "do": "prop", "id": "heart2", "state": 0.8, "dur": 0.8},
+        {"at": 33.2, "do": "gesture", "who": "B", "g": "sad", "dur": 1.0},
+        {"at": 33.7, "do": "mood", "to": "gray", "dur": 0.6},
+        {"at": 34.2, "do": "turn", "who": "B"},
+        {"at": 34.5, "do": "exit", "who": "B", "to": "right"},
+        {"at": 35.4, "do": "walk_to", "who": "A", "x": 760, "dur": 1.0},
+        {"at": 36.3, "do": "gesture", "who": "A", "g": "reach", "dur": 0.8},
+        {"at": 36.9, "do": "label", "text": "الأولى", "x": 900, "y": 720, "dur": 0.8}
+      ]
+    },
+    {
+      "at": 37.2, "set": "garden", "mood": "dawn", "transition": "rewind",
+      "cast": {"W": {"x": 300, "dir": 1, "hidden": true}, "B": {"x": 820, "dir": -1, "hidden": true}},
+      "props": [
+        {"id": "magnet4", "kind": "magnet", "x": 200, "y": 430, "s": 0.6},
+        {"id": "bulb2", "kind": "lightbulb", "x": 300, "y": 560, "state": 0, "hidden": true},
+        {"id": "sign5", "kind": "signpost", "x": 560},
+        {"id": "cup1", "kind": "cup", "x": 820, "held_by": "B"},
+        {"id": "bench1", "kind": "bench", "x": 960}
+      ],
+      "camera": {"z": 1.15, "x": 400},
+      "extras": 1,
+      "beats": [
+        {"at": 37.3, "do": "enter", "who": "W", "from": "left", "x": 300},
+        {"at": 38.6, "do": "show", "id": "bulb2"},
+        {"at": 38.7, "do": "prop", "id": "bulb2", "state": 1, "dur": 0.5},
+        {"at": 40.1, "do": "bubble", "who": "W", "icon": "heart", "dur": 1.0},
+        {"at": 40.8, "do": "walk_to", "who": "W", "x": 640, "dur": 1.4},
+        {"at": 41.0, "do": "camera", "z": 1.0, "x": 640, "dur": 1.5},
+        {"at": 41.5, "do": "mood", "to": "warm", "dur": 1.0},
+        {"at": 42.2, "do": "label", "text": "للثانية", "x": 560, "y": 760, "dur": 1.4},
+        {"at": 42.9, "do": "enter", "who": "B", "from": "right", "x": 820},
+        {"at": 44.1, "do": "talk", "who": "W", "dur": 1.2},
+        {"at": 44.5, "do": "bubble", "who": "W", "icon": "heart", "dur": 0.8},
+        {"at": 45.4, "do": "talk", "who": "B", "dur": 0.8},
+        {"at": 45.9, "do": "give", "from": "B", "to": "W", "id": "cup1"},
+        {"at": 46.6, "do": "fx", "kind": "sparkle", "dur": 0.7},
+        {"at": 46.8, "do": "camera", "z": 0.95, "x": 620, "dur": 0.5}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "clip": "c20",
+  "style": "parchment",
+  "title": "الفضل فوق العدل",
+  "summary": "A worker agrees to fifty, shakes hands, hauls a heavy load (a sack standing in for the wardrobe) across the room and is paid exactly fifty under a level scale; after a calm dawn sky, the load turns out heavier than expected and the stairs reach a second and third floor while the employer shrugs that it was agreed, then a contract glows softly on a table. The employer pays fifty, sees the scale tip slightly against the worker and adds more to make seventy; giving it with crossed arms and a crown is crossed out, so he rewinds and humbly adds twenty more, and at home he gives his wife a gift and his children a ball in warm light.",
+  "emphasis": ["خمسين", "سبعين", "بالفضل", "العدل", "عشرين"],
+  "cast": {
+    "H": {"kind": "man", "look": 1},
+    "W": {"kind": "man", "look": 3},
+    "Wf": {"kind": "woman", "look": 1},
+    "K": {"kind": "boy", "look": 2},
+    "G": {"kind": "girl", "look": 4}
+  },
+  "scenes": [
+    {
+      "at": 0.0, "set": "home", "mood": "day", "transition": "iris",
+      "cast": {"H": {"x": 360, "dir": 1}, "W": {"x": 540, "dir": -1, "hidden": true}},
+      "props": [
+        {"id": "money1", "kind": "money", "x": 360, "held_by": "H"},
+        {"id": "load1", "kind": "bag", "x": 880, "state": 0.4},
+        {"id": "scale1", "kind": "scale", "x": 450, "y": 560, "s": 0.8, "state": 0, "hidden": true}
+      ],
+      "camera": {"z": 1.05, "x": 560},
+      "extras": 0,
+      "beats": [
+        {"at": 0.4, "do": "enter", "who": "W", "from": "right", "x": 540},
+        {"at": 1.9, "do": "talk", "who": "H", "dur": 0.9},
+        {"at": 2.5, "do": "counter", "n": 50, "dur": 1.4},
+        {"at": 2.9, "do": "gesture", "who": "W", "g": "nod", "dur": 0.9},
+        {"at": 3.6, "do": "gesture", "who": "H", "g": "shake", "dur": 1.0},
+        {"at": 3.6, "do": "gesture", "who": "W", "g": "shake", "dur": 1.0},
+        {"at": 4.6, "do": "gesture", "who": "H", "g": "point", "dur": 1.0},
+        {"at": 5.0, "do": "camera", "z": 1.0, "x": 700, "dur": 1.5},
+        {"at": 5.9, "do": "walk_to", "who": "W", "x": 820, "dur": 0.6},
+        {"at": 6.3, "do": "hold", "who": "W", "id": "load1"},
+        {"at": 6.6, "do": "prop", "id": "load1", "state": 1, "dur": 0.4},
+        {"at": 6.8, "do": "walk_to", "who": "W", "x": 1000, "dur": 0.6},
+        {"at": 7.3, "do": "drop", "who": "W", "id": "load1", "x": 1040},
+        {"at": 7.5, "do": "run_to", "who": "W", "x": 540, "dur": 1.0},
+        {"at": 8.0, "do": "camera", "z": 1.1, "x": 470, "dur": 1.0},
+        {"at": 8.6, "do": "give", "from": "H", "to": "W", "id": "money1"},
+        {"at": 8.9, "do": "show", "id": "scale1"},
+        {"at": 8.95, "do": "label", "text": "عدل", "x": 450, "y": 760, "dur": 1.4},
+        {"at": 9.7, "do": "bubble", "who": "H", "icon": "check", "dur": 1.0},
+        {"at": 10.6, "do": "gesture", "who": "W", "g": "nod", "dur": 0.8}
+      ]
+    },
+    {
+      "at": 11.6, "set": "desert", "mood": "dawn", "transition": "fade",
+      "cast": {},
+      "props": [
+        {"id": "cloud1", "kind": "cloud", "x": 300, "y": 1000, "state": 0},
+        {"id": "scale2", "kind": "scale", "x": 540, "s": 1.2, "state": 0}
+      ],
+      "camera": {"z": 1.2, "x": 540},
+      "extras": 0,
+      "beats": [
+        {"at": 11.8, "do": "move", "id": "cloud1", "x": 700, "dur": 3.5},
+        {"at": 12.7, "do": "counter", "n": 2, "dur": 1.0},
+        {"at": 13.8, "do": "camera", "z": 1.0, "x": 540, "dur": 2.0},
+        {"at": 14.3, "do": "fx", "kind": "motes", "dur": 2.0}
+      ]
+    },
+    {
+      "at": 15.5, "set": "home", "mood": "day", "transition": "slide",
+      "cast": {"W": {"x": 300, "dir": 1}, "H": {"x": 780, "dir": -1, "hidden": true}},
+      "props": [
+        {"id": "load2", "kind": "bag", "x": 300, "state": 0.2, "held_by": "W"},
+        {"id": "stairs1", "kind": "stairs", "x": 700}
+      ],
+      "camera": {"z": 1.1, "x": 480},
+      "extras": 0,
+      "beats": [
+        {"at": 15.6, "do": "walk_to", "who": "W", "x": 480, "dur": 1.0},
+        {"at": 16.2, "do": "bubble", "who": "W", "icon": "idea", "dur": 1.0},
+        {"at": 17.8, "do": "prop", "id": "load2", "state": 1, "dur": 0.8},
+        {"at": 18.7, "do": "shake_screen", "dur": 0.3},
+        {"at": 18.8, "do": "bubble", "who": "W", "icon": "exclaim", "dur": 0.8},
+        {"at": 19.8, "do": "bubble", "who": "W", "icon": "question", "dur": 1.0},
+        {"at": 20.7, "do": "camera", "z": 1.2, "x": 640, "dur": 1.2},
+        {"at": 21.0, "do": "walk_to", "who": "W", "x": 600, "dur": 1.2},
+        {"at": 21.5, "do": "counter", "n": 2, "dur": 0.4},
+        {"at": 21.9, "do": "counter", "n": 3, "dur": 0.6},
+        {"at": 22.3, "do": "enter", "who": "H", "from": "right", "x": 780},
+        {"at": 23.2, "do": "talk", "who": "H", "dur": 1.0},
+        {"at": 23.9, "do": "gesture", "who": "H", "g": "shrug", "dur": 1.0},
+        {"at": 25.2, "do": "gesture", "who": "H", "g": "point", "dur": 0.6}
+      ]
+    },
+    {
+      "at": 25.9, "set": "arcade", "mood": "dawn", "transition": "page",
+      "cast": {},
+      "props": [
+        {"id": "table1", "kind": "table", "x": 540},
+        {"id": "contract1", "kind": "contract", "x": 540, "y": 150},
+        {"id": "lamp1", "kind": "lamp", "x": 740, "y": 150, "state": 0}
+      ],
+      "camera": {"z": 1.1, "x": 540},
+      "extras": 1,
+      "beats": [
+        {"at": 26.0, "do": "fx", "kind": "glow", "dur": 1.5},
+        {"at": 27.0, "do": "camera", "z": 1.3, "x": 540, "dur": 2.5},
+        {"at": 28.3, "do": "prop", "id": "lamp1", "state": 1, "dur": 1.0},
+        {"at": 29.4, "do": "fx", "kind": "motes", "dur": 2.0}
+      ]
+    },
+    {
+      "at": 31.0, "set": "home", "mood": "day", "transition": "fade",
+      "cast": {"H": {"x": 360, "dir": 1}, "W": {"x": 540, "dir": -1}},
+      "props": [
+        {"id": "money2", "kind": "money", "x": 360, "held_by": "H"},
+        {"id": "table2", "kind": "table", "x": 200},
+        {"id": "money3", "kind": "money", "x": 200, "y": 150},
+        {"id": "scale3", "kind": "scale", "x": 450, "y": 560, "s": 0.8, "state": 0, "hidden": true}
+      ],
+      "camera": {"z": 1.15, "x": 420},
+      "extras": 0,
+      "beats": [
+        {"at": 31.2, "do": "talk", "who": "H", "dur": 0.6},
+        {"at": 31.9, "do": "give", "from": "H", "to": "W", "id": "money2"},
+        {"at": 32.3, "do": "counter", "n": 50, "dur": 1.2},
+        {"at": 33.9, "do": "show", "id": "scale3"},
+        {"at": 35.4, "do": "prop", "id": "scale3", "state": -0.35, "dur": 0.8},
+        {"at": 35.6, "do": "bubble", "who": "H", "icon": "question", "dur": 1.0},
+        {"at": 36.6, "do": "gesture", "who": "W", "g": "sad", "dur": 1.2},
+        {"at": 37.3, "do": "turn", "who": "H"},
+        {"at": 37.6, "do": "walk_to", "who": "H", "x": 260, "dur": 0.6},
+        {"at": 38.3, "do": "hold", "who": "H", "id": "money3"},
+        {"at": 39.0, "do": "walk_to", "who": "H", "x": 360, "dur": 0.6},
+        {"at": 40.5, "do": "give", "from": "H", "to": "W", "id": "money3"},
+        {"at": 41.0, "do": "prop", "id": "scale3", "state": 0, "dur": 0.8},
+        {"at": 42.2, "do": "fx", "kind": "sparkle", "dur": 1.0},
+        {"at": 42.3, "do": "mood", "to": "warm", "dur": 1.0},
+        {"at": 43.2, "do": "counter", "n": 70, "dur": 1.2}
+      ]
+    },
+    {
+      "at": 43.5, "set": "street", "mood": "day", "transition": "slide",
+      "cast": {"H": {"x": 380, "dir": 1}, "W": {"x": 560, "dir": -1}},
+      "props": [
+        {"id": "money4", "kind": "money", "x": 380, "held_by": "H"},
+        {"id": "crown1", "kind": "crown", "x": 380, "y": 430, "hidden": true}
+      ],
+      "camera": {"z": 1.0, "x": 520},
+      "extras": 2,
+      "beats": [
+        {"at": 43.6, "do": "camera", "z": 1.15, "x": 470, "dur": 1.2},
+        {"at": 44.5, "do": "bubble", "who": "H", "icon": "money", "dur": 1.0},
+        {"at": 45.4, "do": "give", "from": "H", "to": "W", "id": "money4"},
+        {"at": 46.5, "do": "gesture", "who": "H", "g": "cross_arms", "dur": 2.0},
+        {"at": 47.1, "do": "show", "id": "crown1"},
+        {"at": 47.8, "do": "mood", "to": "gray", "dur": 0.6},
+        {"at": 48.5, "do": "bubble", "who": "H", "icon": "cross", "dur": 0.8},
+        {"at": 48.7, "do": "gesture", "who": "W", "g": "sad", "dur": 0.6}
+      ]
+    },
+    {
+      "at": 49.3, "set": "street", "mood": "warm", "transition": "rewind",
+      "cast": {"H": {"x": 380, "dir": 1}, "W": {"x": 560, "dir": -1}},
+      "props": [
+        {"id": "money5", "kind": "money", "x": 380, "held_by": "H"},
+        {"id": "plant1", "kind": "plant", "x": 860, "state": 0.6}
+      ],
+      "camera": {"z": 1.1, "x": 470},
+      "extras": 2,
+      "beats": [
+        {"at": 49.4, "do": "gesture", "who": "H", "g": "chest", "dur": 1.2},
+        {"at": 50.3, "do": "label", "text": "العدل", "x": 470, "y": 720, "dur": 1.2},
+        {"at": 51.5, "do": "gesture", "who": "H", "g": "nod", "dur": 1.0},
+        {"at": 52.7, "do": "talk", "who": "H", "dur": 1.0},
+        {"at": 53.0, "do": "camera", "z": 1.25, "x": 470, "dur": 1.0},
+        {"at": 54.1, "do": "give", "from": "H", "to": "W", "id": "money5"},
+        {"at": 54.7, "do": "counter", "n": 20, "dur": 1.2},
+        {"at": 55.2, "do": "gesture", "who": "H", "g": "chest", "dur": 0.9},
+        {"at": 55.6, "do": "prop", "id": "plant1", "state": 1, "dur": 1.0}
+      ]
+    },
+    {
+      "at": 56.2, "set": "home", "mood": "warm", "transition": "iris",
+      "cast": {
+        "H": {"x": 420, "dir": -1},
+        "Wf": {"x": 240, "dir": 1, "hidden": true},
+        "K": {"x": 600, "dir": -1, "hidden": true},
+        "G": {"x": 780, "dir": -1, "hidden": true}
+      },
+      "props": [
+        {"id": "gift1", "kind": "gift", "x": 420, "state": 0, "held_by": "H"},
+        {"id": "table3", "kind": "table", "x": 500},
+        {"id": "ball1", "kind": "ball", "x": 500, "y": 150},
+        {"id": "lamp2", "kind": "lamp", "x": 960, "state": 1}
+      ],
+      "camera": {"z": 1.15, "x": 420},
+      "extras": 0,
+      "beats": [
+        {"at": 56.3, "do": "enter", "who": "Wf", "from": "left", "x": 240},
+        {"at": 57.4, "do": "give", "from": "H", "to": "Wf", "id": "gift1"},
+        {"at": 58.0, "do": "prop", "id": "gift1", "state": 1, "dur": 0.6},
+        {"at": 58.3, "do": "bubble", "who": "Wf", "icon": "heart", "dur": 1.0},
+        {"at": 58.9, "do": "enter", "who": "K", "from": "right", "x": 600},
+        {"at": 59.1, "do": "enter", "who": "G", "from": "right", "x": 780},
+        {"at": 59.4, "do": "turn", "who": "H"},
+        {"at": 59.6, "do": "hold", "who": "H", "id": "ball1"},
+        {"at": 60.4, "do": "camera", "z": 1.0, "x": 520, "dur": 1.2},
+        {"at": 60.6, "do": "give", "from": "H", "to": "K", "id": "ball1"},
+        {"at": 61.4, "do": "fx", "kind": "hearts", "dur": 1.5},
+        {"at": 61.9, "do": "gesture", "who": "G", "g": "celebrate", "dur": 1.0},
+        {"at": 62.7, "do": "gesture", "who": "H", "g": "chest", "dur": 1.0},
+        {"at": 63.3, "do": "camera", "z": 0.95, "x": 520, "dur": 1.0},
+        {"at": 63.6, "do": "fx", "kind": "motes", "dur": 0.7}
+      ]
+    }
+  ]
+}

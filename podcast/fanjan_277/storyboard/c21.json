@@ -1,0 +1,114 @@
+{
+  "clip": "c21",
+  "style": "flat",
+  "title": "درس من السباك",
+  "summary": "A light bulb flashes over a homeowner at his door as a plumber arrives with his bag; the host waves away the paperwork and offers coffee, but the plumber raises his hand and points to an agreement first. A seesaw rocks between sun and rain as the plumber explains (nice now then trouble later, or a little trouble now then peace), they shake hands, sign at the table, the plumber fixes the heater and is then served coffee, and two puzzle pieces click together.",
+  "emphasis": ["صفعة", "معرفية", "اتفاق", "تعاقدية", "سياقه"],
+  "cast": {
+    "A": {"kind": "man", "look": 1},
+    "P": {"kind": "man", "look": 3}
+  },
+  "scenes": [
+    {
+      "at": 0.0, "set": "street", "mood": "day", "transition": "cut",
+      "cast": {"A": {"x": 380, "dir": 1}},
+      "props": [
+        {"id": "dr1", "kind": "door", "x": 180, "state": 1},
+        {"id": "lb1", "kind": "lightbulb", "x": 380, "y": 820, "state": 0, "hidden": true},
+        {"id": "tb1", "kind": "table", "x": 280},
+        {"id": "cp1", "kind": "cup", "x": 300, "y": 150},
+        {"id": "dl1", "kind": "dallah", "x": 250, "y": 150}
+      ],
+      "camera": {"z": 1.15, "x": 500},
+      "extras": 1,
+      "beats": [
+        {"at": 0.3, "do": "show", "id": "lb1"},
+        {"at": 0.6, "do": "camera", "z": 1.3, "x": 420, "dur": 0.8},
+        {"at": 1.0, "do": "prop", "id": "lb1", "state": 1, "dur": 0.3},
+        {"at": 1.3, "do": "shake_screen", "dur": 0.3},
+        {"at": 2.3, "do": "bubble", "who": "A", "icon": "idea", "dur": 1.0},
+        {"at": 3.4, "do": "enter", "who": "P", "from": "right", "x": 620},
+        {"at": 3.6, "do": "camera", "z": 1.1, "x": 520, "dur": 0.8},
+        {"at": 3.7, "do": "hide", "id": "lb1"},
+        {"at": 4.2, "do": "talk", "who": "P", "dur": 1.0},
+        {"at": 5.2, "do": "gesture", "who": "A", "g": "chest", "dur": 1.0},
+        {"at": 5.6, "do": "bubble", "who": "A", "icon": "heart", "dur": 1.0},
+        {"at": 6.6, "do": "gesture", "who": "A", "g": "open", "dur": 0.7},
+        {"at": 7.3, "do": "gesture", "who": "P", "g": "stop", "dur": 1.0},
+        {"at": 8.4, "do": "gesture", "who": "P", "g": "point", "dur": 0.8},
+        {"at": 9.4, "do": "gesture", "who": "A", "g": "wave_small", "dur": 1.0},
+        {"at": 10.5, "do": "gesture", "who": "A", "g": "shake_head", "dur": 0.6},
+        {"at": 11.0, "do": "walk_to", "who": "P", "x": 560, "dur": 0.5},
+        {"at": 11.4, "do": "hold", "who": "A", "id": "cp1"},
+        {"at": 12.2, "do": "give", "from": "A", "to": "P", "id": "cp1"},
+        {"at": 13.0, "do": "gesture", "who": "A", "g": "chest", "dur": 0.9},
+        {"at": 14.0, "do": "bubble", "who": "A", "icon": "money", "dur": 0.9},
+        {"at": 15.0, "do": "gesture", "who": "P", "g": "shake_head", "dur": 0.5}
+      ]
+    },
+    {
+      "at": 15.58, "set": "abstract", "mood": "day", "transition": "wipe",
+      "cast": {"A": {"x": 260, "dir": 1}, "P": {"x": 820, "dir": -1}},
+      "props": [
+        {"id": "ss1", "kind": "seesaw", "x": 540, "state": 0},
+        {"id": "sn1", "kind": "sun", "x": 300, "y": 860, "hidden": true},
+        {"id": "cl1", "kind": "cloud", "x": 780, "y": 860, "state": 0, "hidden": true}
+      ],
+      "camera": {"z": 1.05, "x": 540},
+      "beats": [
+        {"at": 15.7, "do": "talk", "who": "P", "dur": 1.4},
+        {"at": 17.2, "do": "camera", "z": 1.15, "x": 540, "dur": 1.0},
+        {"at": 18.7, "do": "show", "id": "sn1"},
+        {"at": 18.8, "do": "prop", "id": "ss1", "state": -1, "dur": 0.6},
+        {"at": 19.4, "do": "mood", "to": "warm", "dur": 0.6},
+        {"at": 20.6, "do": "show", "id": "cl1"},
+        {"at": 20.7, "do": "prop", "id": "cl1", "state": 1, "dur": 0.6},
+        {"at": 20.8, "do": "prop", "id": "ss1", "state": 1, "dur": 0.6},
+        {"at": 21.0, "do": "mood", "to": "cold", "dur": 0.6},
+        {"at": 22.6, "do": "talk", "who": "P", "dur": 1.0},
+        {"at": 23.0, "do": "prop", "id": "cl1", "state": 0.3, "dur": 0.4},
+        {"at": 23.9, "do": "prop", "id": "ss1", "state": 0, "dur": 0.8},
+        {"at": 24.0, "do": "mood", "to": "day", "dur": 0.6},
+        {"at": 24.4, "do": "walk_to", "who": "A", "x": 450, "dur": 0.6},
+        {"at": 24.4, "do": "walk_to", "who": "P", "x": 630, "dur": 0.6},
+        {"at": 25.1, "do": "gesture", "who": "A", "g": "shake", "dur": 1.2},
+        {"at": 25.1, "do": "gesture", "who": "P", "g": "shake", "dur": 1.2},
+        {"at": 26.3, "do": "bubble", "who": "P", "icon": "check", "dur": 0.8}
+      ]
+    },
+    {
+      "at": 27.14, "set": "home", "mood": "day", "transition": "slide",
+      "cast": {"A": {"x": 450, "dir": 1}, "P": {"x": 630, "dir": -1}},
+      "props": [
+        {"id": "tb2", "kind": "table", "x": 540},
+        {"id": "ct2", "kind": "contract", "x": 540, "y": 150},
+        {"id": "cp2", "kind": "cup", "x": 490, "y": 150},
+        {"id": "dl2", "kind": "dallah", "x": 590, "y": 150, "hidden": true},
+        {"id": "dv1", "kind": "device", "x": 930, "state": 0.8},
+        {"id": "tx1", "kind": "toolbox", "x": 790},
+        {"id": "pz1", "kind": "puzzle", "x": 540, "y": 720, "state": 0, "hidden": true}
+      ],
+      "camera": {"z": 1.2, "x": 540},
+      "beats": [
+        {"at": 27.3, "do": "gesture", "who": "P", "g": "point", "dur": 1.0},
+        {"at": 28.4, "do": "hold", "who": "A", "id": "ct2"},
+        {"at": 28.9, "do": "gesture", "who": "A", "g": "read", "dur": 0.5},
+        {"at": 29.4, "do": "give", "from": "A", "to": "P", "id": "ct2"},
+        {"at": 30.4, "do": "walk_to", "who": "P", "x": 820, "dur": 0.8},
+        {"at": 31.1, "do": "gesture", "who": "P", "g": "reach", "dur": 1.6},
+        {"at": 31.3, "do": "prop", "id": "dv1", "state": 0, "dur": 1.4},
+        {"at": 32.4, "do": "camera", "z": 1.0, "x": 640, "dur": 1.2},
+        {"at": 33.0, "do": "show", "id": "dl2"},
+        {"at": 33.7, "do": "hold", "who": "A", "id": "cp2"},
+        {"at": 34.6, "do": "walk_to", "who": "A", "x": 640, "dur": 0.8},
+        {"at": 35.6, "do": "give", "from": "A", "to": "P", "id": "cp2"},
+        {"at": 36.4, "do": "gesture", "who": "P", "g": "drink", "dur": 0.7},
+        {"at": 37.1, "do": "show", "id": "pz1"},
+        {"at": 37.3, "do": "prop", "id": "pz1", "state": 1, "dur": 0.8},
+        {"at": 38.0, "do": "fx", "kind": "sparkle", "dur": 1.2},
+        {"at": 38.2, "do": "mood", "to": "warm", "dur": 0.8},
+        {"at": 38.3, "do": "camera", "z": 0.95, "x": 600, "dur": 1.2}
+      ]
+    }
+  ]
+}

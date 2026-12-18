@@ -1,0 +1,130 @@
+"""Gate for a podcast-reel storyboard (docs/podcast_reels/STORYBOARD.md). Must print PASSED before a build.
+
+  podcast_verify.py <clip> [--project fanjan_277]
+
+Checks: schema; every name exists in renderer/js/podcast_catalog.json; style; title; emphasis and label words come
+from this clip's transcript; counters are digits; scene count, beat density (a beat at least every 3.2 s), prop
+variety; times inside the clip; no man-woman handshake; women only as woman/elder_woman/girl. Never weaken a check
+to make a storyboard pass: fix the storyboard.
+"""
+import json, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CAT = json.loads((ROOT / "renderer" / "js" / "podcast_catalog.json").read_text(encoding="utf-8"))
+HAND_PROPS = {"phone", "book", "cup", "money", "gift", "contract", "key", "ball", "bag", "balloon", "lightbulb", "heart", "crown", "glass",
+              "toolbox", "dallah", "laptop", "sword", "shield", "stones", "calendar", "hourglass", "trophy", "magnet", "puzzle", "lock", "chain"}
+FEMALE = {"woman", "elder_woman", "girl"}
+DIAC = re.compile("[\u064B-\u0652\u0670]")
+norm = lambda w: re.sub(r"[^\u0621-\u064A]", "", w)
+
+
+def clip_words(project, cid, clip):
+    p2 = ROOT / "data" / "podcast" / project / "clips" / f"{cid}.words.json"
+    if p2.exists():
+        d = json.loads(p2.read_text(encoding="utf-8"))
+        return [w["w"] for s in d["segments"] for w in s["words"]], "pass2"
+    T = json.loads((ROOT / "data" / "podcast" / project / "transcript.json").read_text(encoding="utf-8"))
+    return [w["w"] for s in T["segments"] for w in s["words"] if clip["start"] - 0.1 <= w["s"] < clip["end"]], "pass1"
+
+
+def verify(cid, project="fanjan_277"):
+    errs, warns = [], []
+    plan = json.loads((ROOT / "podcast" / project / "clips.json").read_text(encoding="utf-8"))
+    clip = next((c for c in plan["clips"] if c["id"] == cid), None)
+    if not clip:
+        return [f"no clip {cid}"], []
+    sb_path = ROOT / "podcast" / project / "storyboard" / f"{cid}.json"
+    try:
+        sb = json.loads(sb_path.read_text(encoding="utf-8"))
+    except Exception as e:
+        return [f"storyboard unreadable: {e}"], []
+    dur = clip["end"] - clip["start"]
+    words, src = clip_words(project, cid, clip)
+    vocab = {norm(w) for w in words}
+    E = errs.append
+    if sb.get("clip") != cid: E(f"clip field {sb.get('clip')} != {cid}")
+    if sb.get("style") not in CAT["styles"]: E(f"style {sb.get('style')}")
+    title = sb.get("title", "")
+    if not (2 <= len(title.split()) <= 4): E(f"title must be 2-4 words: {title!r}")
+    if DIAC.search(title): E("title has diacritics")
+    emph = sb.get("emphasis", [])
+    if not (1 <= len(emph) <= 6): E("emphasis must list 1-6 words")
+    for w in emph:
+        if norm(w) not in vocab: warns.append(f"emphasis word not in the {src} transcript: {w}")
+    cast = sb.get("cast", {})
+    for k, c in cast.items():
+        if c.get("kind") not in CAT["kinds"]: E(f"cast {k}: kind {c.get('kind')}")
+        if c.get("look", 1) not in CAT["looks"]: E(f"cast {k}: look {c.get('look')}")
+    scenes = sb.get("scenes", [])
+    need = 2 if dur < 40 else 3
+    if len(scenes) < need: E(f"{len(scenes)} scenes, need {need}")
+    if scenes and scenes[0].get("at") != 0: E("first scene must start at 0")
+    times, kinds = [], set()
+    for i, sc in enumerate(scenes):
+        t0 = sc.get("at", -1)
+        t1 = scenes[i + 1]["at"] if i + 1 < len(scenes) else dur
+        if not (0 <= t0 < dur): E(f"scene {i} at {t0} outside the clip")
+        if i and t0 <= scenes[i - 1]["at"]: E(f"scene {i} not after scene {i - 1}")
+        if sc.get("set") not in CAT["sets"]: E(f"scene {i}: set {sc.get('set')}")
+        if sc.get("mood", "day") not in CAT["moods"]: E(f"scene {i}: mood {sc.get('mood')}")
+        if sc.get("transition", "cut") not in CAT["transitions"]: E(f"scene {i}: transition {sc.get('transition')}")
+        times.append(t0)
+        for a in sc.get("cast", {}):
+            if a not in cast: E(f"scene {i}: {a} not in cast")
+        ids = set()
+        for p in sc.get("props", []):
+            if p.get("kind") not in CAT["props"]: E(f"scene {i}: prop kind {p.get('kind')}")
+            if p.get("id") in ids: E(f"scene {i}: duplicate prop id {p.get('id')}")
+            ids.add(p.get("id")); kinds.add(p.get("kind"))
+            if p.get("held_by") and p.get("kind") not in HAND_PROPS: E(f"scene {i}: {p.get('kind')} cannot be held")
+        last = t0
+        shakes = []
+        for b in sc.get("beats", []):
+            v, t = b.get("do"), b.get("at", -1)
+            if v not in CAT["verbs"]: E(f"scene {i}: verb {v}"); continue
+            if not (t0 - 1e-6 <= t <= t1 + 1e-6): E(f"scene {i}: beat {v} at {t} outside the scene [{t0}, {t1}]")
+            if t < last - 1e-6: E(f"scene {i}: beats not sorted at {t}")
+            last = t; times.append(t)
+            who = b.get("who")
+            if who is not None and who not in cast: E(f"scene {i}: beat {v} names {who}, not in the cast")
+            if v == "gesture" and b.get("g") not in CAT["gestures"]: E(f"scene {i}: gesture {b.get('g')}")
+            if v == "gesture" and b.get("g") == "shake": shakes.append((t, t + b.get("dur", 1.6), who))
+            if v == "pose" and b.get("p") not in CAT["poses"]: E(f"scene {i}: pose {b.get('p')}")
+            if v == "bubble" and b.get("icon") not in CAT["icons"]: E(f"scene {i}: icon {b.get('icon')}")
+            if v == "fx" and b.get("kind") not in CAT["fx"]: E(f"scene {i}: fx {b.get('kind')}")
+            if v == "mood" and b.get("to") not in CAT["moods"]: E(f"scene {i}: mood {b.get('to')}")
+            if v in ("prop", "move", "hold", "drop", "give") and b.get("id") not in ids: E(f"scene {i}: {v} on unknown prop {b.get('id')}")
+            if v in ("hold", "give") and b.get("id") in ids:
+                k = next(p["kind"] for p in sc["props"] if p["id"] == b["id"])
+                if k not in HAND_PROPS: E(f"scene {i}: {k} cannot be held")
+            if v == "give":
+                for r in ("from", "to"):
+                    if b.get(r) not in cast: E(f"scene {i}: give {r} {b.get(r)} not in the cast")
+            if v == "label":
+                for w in str(b.get("text", "")).split():
+                    if norm(w) not in vocab: E(f"scene {i}: label word not in the transcript: {w}")
+                if DIAC.search(str(b.get("text", ""))): E("label has diacritics")
+            if v == "counter" and not isinstance(b.get("n"), int): E(f"scene {i}: counter n must be an integer")
+            if v == "transition": E("use the scene's transition field, not a beat")
+        # a man and a woman never shake hands
+        for a0, a1, wa in shakes:
+            for b0, b1, wb in shakes:
+                if wa != wb and a0 < b1 and b0 < a1:
+                    ka, kb = cast.get(wa, {}).get("kind"), cast.get(wb, {}).get("kind")
+                    if (ka in FEMALE) != (kb in FEMALE): E(f"scene {i}: handshake between a man and a woman ({wa}, {wb})")
+    if len(kinds) < 4: E(f"only {len(kinds)} prop kinds, need 4")
+    ts = sorted(times + [dur])
+    gaps = [(b - a, a) for a, b in zip(ts, ts[1:])]
+    worst = max(gaps) if gaps else (dur, 0)
+    if worst[0] > 3.2: E(f"no beat for {worst[0]:.1f} s after {worst[1]:.1f} s (max 3.2)")
+    return errs, warns
+
+
+if __name__ == "__main__":
+    cid = sys.argv[1]
+    errs, warns = verify(cid)
+    for w in warns: print("  warn:", w)
+    for e in errs: print("  FAIL:", e)
+    print("PASSED" if not errs else f"FAILED ({len(errs)})")
+    sys.exit(1 if errs else 0)

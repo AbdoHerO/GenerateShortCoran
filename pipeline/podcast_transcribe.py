@@ -1,7 +1,7 @@
 """Transcribe a long podcast episode with word timings (faster-whisper), resumably.
 
 Pass 1 (whole episode, fast):   podcast_transcribe.py <project>            -> data/podcast/<project>/transcript.json
-Pass 2 (one clip, accurate):    podcast_transcribe.py <project> --clip <clip_id>
+Pass 2 (one clip, accurate):    podcast_transcribe.py <project> --clip <clip_id>|all
 
 The audio file and model are read from podcast/<project>/source.json. Work is checkpointed in chunks of about
 10 minutes (data/podcast/<project>/chunks/), so a reclaimed VM resumes where it stopped. Each chunk ends on a
@@ -95,19 +95,28 @@ def pass1(project, src, audio):
     print(f"TRANSCRIPT OK: {len(merged)} segments, {sum(len(s['words']) for s in merged)} words -> {work}")
 
 
-def pass2(project, src, audio, clip_id):
+def pass2(project, src, audio, clip_id, model=None):
+    """clip_id may be "all": every clip without words yet, one model load."""
     cfg = src["transcribe"]["pass2"]
     plan = json.loads((ROOT / "podcast" / project / "clips.json").read_text(encoding="utf-8"))
+    if clip_id == "all":
+        model = model_for(cfg)
+        for c in plan["clips"]:
+            if not (ROOT / "data" / "podcast" / project / "clips" / f"{c['id']}.words.json").exists():
+                pass2(project, src, audio, c["id"], model)
+        print("PASS2 ALL OK")
+        return
     clip = next((c for c in plan["clips"] if c["id"] == clip_id), None)
     if not clip:
         sys.exit(f"no clip {clip_id} in podcast/{project}/clips.json")
     start, end = clip["start"], clip["end"]
-    segs = run(model_for(cfg), audio, start, end - start, cfg.get("beam_size", 5))
+    t0 = time.time()
+    segs = run(model or model_for(cfg), audio, start, end - start, cfg.get("beam_size", 5))
     out = ROOT / "data" / "podcast" / project / "clips" / f"{clip_id}.words.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"clip": clip_id, "start": start, "end": end, "model": cfg["model"], "segments": segs},
                               ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"CLIP WORDS OK: {clip_id} {sum(len(s['words']) for s in segs)} words -> {out}")
+    print(f"CLIP WORDS OK: {clip_id} {sum(len(s['words']) for s in segs)} words in {time.time() - t0:.0f}s -> {out}", flush=True)
 
 
 if __name__ == "__main__":
