@@ -152,7 +152,10 @@ def stage_for(hid, cards):
         for b in items or []:
             at = card_time(cards, b["card"], b.get("f", 0))
             if at is not None:
-                out.append({k: v for k, v in b.items() if k not in ("card", "f")} | {"at": [at]})
+                o = {k: v for k, v in b.items() if k not in ("card", "f")} | {"at": [at]}
+                if "do" in o and "type" not in o and items is sb.get("events"):
+                    o["type"] = o["do"]          # the stage engine reads an event's name from "type"
+                out.append(o)
         return sorted(out, key=lambda b: b["at"][0])
     return {"setting": sb["setting"], "time": sb.get("time", "day"), "actors": sb.get("actors", []),
             "events": timed(sb.get("events")), "beats": timed(sb.get("beats")), "why": sb.get("why", "")}

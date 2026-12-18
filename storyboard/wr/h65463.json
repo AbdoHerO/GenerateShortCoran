@@ -1,0 +1,128 @@
+{
+ "hadeethenc_id": "65463",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "w",
+   "type": "believers",
+   "place": "center",
+   "pose": "stand",
+   "count": 3
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "pray",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.17,
+   "do": "ruku",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.34,
+   "do": "rise",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.51,
+   "do": "sujud",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.68,
+   "do": "sit",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.85,
+   "do": "sujud",
+   "who": "w"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "shot_close",
+   "who": "w"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.7,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.75,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.07,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.27,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.47,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.67,
+   "do": "shot_close",
+   "who": "w"
+  },
+  {
+   "card": "explain",
+   "f": 0.87,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "sit",
+   "who": "w"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«يُسَلِّمُ عَنْ يَمِينِهِ، وَعَنْ يَسَارِهِ»: what the Prophet ﷺ did, so a group of believers is shown, never one man: they pray in a prayer hall by day in the right order and end seated, where the salutation is given. The engine has no head-turn for the taslim, so it is not drawn, and nothing of the Prophet's ﷺ face."
+}

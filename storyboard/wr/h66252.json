@@ -1,0 +1,151 @@
+{
+ "hadeethenc_id": "66252",
+ "stage": 1,
+ "setting": "city",
+ "time": "day",
+ "actors": [
+  {
+   "id": "a",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "stand"
+  },
+  {
+   "id": "r",
+   "type": "man",
+   "look": "plain",
+   "place": "center",
+   "pose": "stand"
+  },
+  {
+   "id": "b",
+   "type": "man",
+   "look": "plain",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.15,
+   "do": "turn",
+   "who": "a"
+  },
+  {
+   "card": "hook",
+   "f": 0.55,
+   "do": "turn",
+   "who": "b"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "speak",
+   "who": "r",
+   "to": "a"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "turn",
+   "who": "a"
+  },
+  {
+   "card": "hadith",
+   "f": 0.5,
+   "do": "speak",
+   "who": "r",
+   "to": "b"
+  },
+  {
+   "card": "hadith",
+   "f": 0.7,
+   "do": "turn",
+   "who": "b"
+  },
+  {
+   "card": "hadith",
+   "f": 0.88,
+   "do": "speak",
+   "who": "a",
+   "to": "b"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "shot_close",
+   "who": "r"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.7,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "speak",
+   "who": "b",
+   "to": "a"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.75,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.07,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.27,
+   "do": "speak",
+   "who": "b",
+   "to": "a"
+  },
+  {
+   "card": "explain",
+   "f": 0.47,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.67,
+   "do": "shot_close",
+   "who": "r"
+  },
+  {
+   "card": "explain",
+   "f": 0.87,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "speak",
+   "who": "b",
+   "to": "a"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«صَلاَحُ ذَاتِ البَيْنِ» (explanation: «الإصلاح بين المتخاصمين» and «التدابر»): two men in a town by day stand with their backs turned to each other; a third man speaks to each in turn, they turn back to face each other and speak (speech marks only). No quarrel, raised voice or violence is drawn, and the gathering with the Prophet ﷺ is not drawn."
+}

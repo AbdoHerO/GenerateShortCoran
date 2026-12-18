@@ -1,0 +1,135 @@
+{
+ "hadeethenc_id": "11287",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "w",
+   "type": "believers",
+   "place": "left",
+   "pose": "stand",
+   "count": 3
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.1,
+   "do": "walk_to",
+   "who": "w",
+   "to": "center"
+  },
+  {
+   "card": "hook",
+   "f": 0.7,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "pray",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.17,
+   "do": "ruku",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.34,
+   "do": "rise",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.51,
+   "do": "sujud",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.68,
+   "do": "sit",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.85,
+   "do": "sujud",
+   "who": "w"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "shot_close",
+   "who": "w"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.7,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.75,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.07,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.27,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.47,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.67,
+   "do": "shot_close",
+   "who": "w"
+  },
+  {
+   "card": "explain",
+   "f": 0.87,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "sit",
+   "who": "w"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«فَأَجِبْ» (explanation: «فأجب المُنادي بالصلاة»): a few believers walk into a prayer hall by day and pray together in the right order. The blind man, his request, the caller and the Prophet ﷺ are not drawn."
+}
