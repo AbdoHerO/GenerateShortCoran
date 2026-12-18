@@ -116,6 +116,40 @@ The owner wants the production to run without stopping and without their action:
   - never wait for the owner.
   - Progress is in `podcast/fanjan_277/PROGRESS.md`.
 
+## Side project: « بدون رياء » hadith reels (owner requests 2026-12-18)
+- A separate series, published as Creative Hub **drafts** on the platform **`without_riyaa`**. Its ledger is
+  `publish/ledger_without_riyaa.json`.
+- Read `docs/without_riyaa/SPEC.md` (rules, owner decisions) and `docs/without_riyaa/INVESTIGATION.md`.
+- **Content:**
+  - only HadeethEnc hadiths graded exactly «صحيح», with the text confirmed word for word in a second source
+    (`pipeline/verify_hadith.py` must PASS);
+  - every on-screen religious string is a verbatim slice of the API data;
+  - the hook and title are the HadeethEnc title.
+- **Format the owner wants:** real STORIES like a cartoon movie: several shots, characters who interact, dialogue
+  captions taken verbatim from the hadith, and the full hadith and source at the end (`renderer/parable.html`,
+  `renderer/js/parables/h<id>.js`, `pipeline/parable_scenes/h<id>.json`, `pipeline/reel_build.py <id> P`).
+- **Every reel** opens on its cover (a thumbnail that shows the subject: title over the scene), and the upload
+  includes `cover.jpg`.
+- **Voice-over** (`pipeline/vo.py`):
+  - an AI Arabic voice may read the narration and the hadith text, but **never the Quran**;
+  - every voiced piece must be heard back at the match threshold by speech recognition, and anything flagged is
+    listed for the owner.
+- **Pictures:**
+  - faceless adult men only: no women, no children;
+  - never the Prophet ﷺ;
+  - nothing for Allah;
+  - nothing literal of the unseen;
+  - no violence;
+  - the staging adds no event that the hadith does not tell.
+- **Autonomous operation** (owner, 2026-12-18): maximise the token-consuming creative work (writing new episodes)
+  while the weekly usage allows; renders, voices and builds run in background queues and may finish later.
+  - Check the 5-hour usage at every turn.
+  - At ≥95%: stop the token work, leave background jobs running, and `send_later` or `update_trigger` the resume at
+    reset + 1 min.
+  - Always keep one pending resume.
+  - Never wait for the owner.
+  - State and queues: scratchpad `WR_PENDING.md`.
+
 ## Working conventions
 - **Start of a session:** `bash scripts/cloud-setup.sh` must print `SETUP OK`. Then work on the branch
   `production`: `git fetch origin && git checkout production && git pull` (create it from `main` the first time).
