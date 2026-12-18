@@ -1,8 +1,8 @@
-# Podcast reels «علاقات» (Fanjan 277): progress (generated 2026-12-18 20:33 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels «علاقات» (Fanjan 277): progress (generated 2026-12-18 20:45 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 38 · storyboards 38 · gate passed 38 · pass-2 words 37 · built 11 · published 11
+**Totals:** clips 38 · storyboards 38 · gate passed 38 · pass-2 words 38 · built 17 · published 17
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -17,12 +17,12 @@
 | c09 | حين نختبئ ليبحثوا عنا | 48 s | painterly | yes | PASSED | yes | yes | draft |
 | c10 | حجم الناس في عينيك | 54 s | parchment | yes | PASSED | yes | yes | draft |
 | c11 | بالون المديح الخارجي | 41 s | doodle | yes | PASSED | yes | yes | draft |
-| c12 | التقبل لا الاستسلام | 60 s | doodle | yes | PASSED | yes | - | - |
-| c13 | الأسرة مصدر الأمان | 59 s | painterly | yes | PASSED | yes | - | - |
-| c14 | انزل من القطار قليلا | 66 s | painterly | yes | PASSED | yes | - | - |
-| c15 | العلاقة ليست عقدا | 56 s | doodle | yes | PASSED | yes | - | - |
-| c16 | نصلح أم نستبدل | 45 s | flat | yes | PASSED | yes | - | - |
-| c17 | الحاجات تبني العلاقات | 49 s | parchment | yes | PASSED | yes | - | - |
+| c12 | التقبل لا الاستسلام | 60 s | doodle | yes | PASSED | yes | yes | draft |
+| c13 | الأسرة مصدر الأمان | 59 s | painterly | yes | PASSED | yes | yes | draft |
+| c14 | انزل من القطار قليلا | 66 s | painterly | yes | PASSED | yes | yes | draft |
+| c15 | العلاقة ليست عقدا | 56 s | doodle | yes | PASSED | yes | yes | draft |
+| c16 | نصلح أم نستبدل | 45 s | flat | yes | PASSED | yes | yes | draft |
+| c17 | الحاجات تبني العلاقات | 49 s | parchment | yes | PASSED | yes | yes | draft |
 | c18 | سؤال إلى رجل معمر | 62 s | painterly | yes | PASSED | yes | - | - |
 | c19 | فخ العيش بسرعة | 66 s | flat | yes | PASSED | yes | - | - |
 | c20 | الفضل فوق العدل | 64 s | parchment | yes | PASSED | yes | - | - |
@@ -43,4 +43,4 @@
 | c35 | مراحل نشوء العلاقة | 47 s | parchment | yes | PASSED | yes | - | - |
 | c36 | لا أحد بلا عيوب | 47 s | doodle | yes | PASSED | yes | - | - |
 | c37 | درجات التعامل مع المسيء | 52 s | doodle | yes | PASSED | yes | - | - |
-| c38 | التعافي من علاقة مؤذية | 50 s | night | yes | PASSED | - | - | - |
+| c38 | التعافي من علاقة مؤذية | 50 s | night | yes | PASSED | yes | - | - |
