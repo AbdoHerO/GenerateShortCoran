@@ -1,0 +1,190 @@
+"""Verification gate for « بدون رياء » reels. Exit code 1 = do NOT render.
+
+Hadith checks (data/h_<id>/source.json, from hadith_fetch.py):
+  A. grade is exactly «صحيح» (owner decision 2026-12-18: authentic only).
+  B. every quoted segment «…» of the hadith (or, without quotes, the text after the narrator's intro) is found word for
+     word (diacritics and punctuation ignored) in at least one cited book of the second source, by book and number.
+     The references that confirm it are written to data/h_<id>/verified.json; only those are shown on screen.
+  C. no Quran quotation typed inside HadeethEnc text that would be shown ({…} or ﴿…﴾).
+Reel checks (data/h_<id>_<F>/render_data.json, from hadith_prepare.py), when a format is given:
+  D. every string drawn equals, character for character, its HadeethEnc field, or is one of the fixed LABELS.
+  E. only allowed motifs; banned motifs never; no motif other than `scroll`/`seal` when the unseen is mentioned.
+  F. every character drawn exists in the font that draws it (no silent fallback).
+  G. timing: cards in order, each long enough to read, total under 60 s.
+
+Usage:
+  python pipeline/verify_hadith.py 2962            (hadith only)
+  python pipeline/verify_hadith.py 2962 A          (hadith + reel h_2962_A)
+"""
+import json, pathlib, re, sys, unicodedata
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "pipeline"))
+import hadith_prepare as HP  # noqa: E402
+
+FONTS = ROOT / "renderer" / "fonts"
+ALLOWED_MOTIFS = {m for _, m in HP.KEYWORDS} | {"scroll", "seal"}
+BANNED_MOTIFS = {"fire", "chains", "lightning", "crown", "coins", "scales", "key", "geometric", "light", "crowd", "burst"}
+results = []
+
+
+def ok(area, msg): results.append(("PASS", area, msg))
+def fail(area, msg): results.append(("FAIL", area, msg))
+
+
+def canon(s):
+    """Letters only, for word-for-word comparison: diacritics, tatweel, punctuation, zero-width marks removed; alef
+    forms unified; dotless ya == ya; spaces collapsed. Nothing else is changed (no ة/ه folding)."""
+    s = unicodedata.normalize("NFC", s or "")
+    s = re.sub(r"[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u200b-\u200f\u202a-\u202e\u2066-\u2069]", "", s)
+    s = re.sub(r"[إأآٱ]", "ا", s).replace("ى", "ي")   # dotless ya (old print orthography) == ya
+    s = re.sub(r"[^\u0621-\u064A\s]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def segments(ar):
+    """What must be found in the books: the quoted segments, else the text after the intro."""
+    full = ar.get("hadeeth", "")
+    segs = [x for x in re.findall(r"«([^»]+)»", full) if len(canon(x).split()) >= 2]
+    if segs:
+        return segs, "quoted"
+    intro, body = HP.split_intro(ar)
+    return [body], "body"
+
+
+def font_cmap(name):
+    from fontTools.ttLib import TTFont
+    return set(TTFont(FONTS / name).getBestCmap().keys())
+
+
+def check_hadith(hid):
+    d = ROOT / "data" / f"h_{hid}"
+    src = json.loads((d / "source.json").read_text(encoding="utf-8"))
+    ar = src["ar"]
+    k = f"h{hid}"
+    # A. grade
+    if (ar.get("grade") or "").strip() == "صحيح":
+        ok("grade", f"{k}: «صحيح»")
+    else:
+        fail("grade", f"{k}: grade «{ar.get('grade')}» is not exactly «صحيح»")
+    # C. Quran quotations in the hadith / title
+    if re.search(HP.QURAN_QUOTE, ar.get("hadeeth", "") + ar.get("title", "")):
+        fail("quran", f"{k}: the hadith or title contains a Quran quotation (Quran text must come from the Quran API)")
+    # B. second source
+    segs, mode = segments(ar)
+    verified = []
+    for r in src.get("second_source", []):
+        texts = [canon(e.get("text", "")) for e in r.get("entries", [])]
+        if texts and all(any(canon(s) in t for t in texts) for s in segs):
+            verified.append(r["line"])
+    if verified:
+        ok("second", f"{k}: {len(segs)} {mode} segment(s) found word for word in " + " ; ".join(verified))
+    elif not src.get("second_source"):
+        fail("second", f"{k}: no reference in a book the second source has (only {[l for l in (ar.get('reference') or '').splitlines()[:2]]})")
+    else:
+        miss = [canon(s)[:60] for s in segs if not any(canon(s) in canon(e.get("text", "")) for r in src["second_source"] for e in r.get("entries", []))]
+        fail("second", f"{k}: text not found word for word in the cited books ({len(miss)} segment(s), e.g. «{miss[0] if miss else ''}»)")
+    (d / "verified.json").write_text(json.dumps({"verified_refs": verified, "mode": mode}, ensure_ascii=False, indent=1), encoding="utf-8")
+    return src, verified
+
+
+def check_reel(hid, fmt, src, verified):
+    rd = json.loads((ROOT / "data" / f"h_{hid}_{fmt}" / "render_data.json").read_text(encoding="utf-8"))
+    ar, en = src["ar"], src.get("en") or {}
+    k = f"h{hid}_{fmt}"
+    L = set(HP.LABELS.values())
+    exp_hints = list(zip(ar.get("hints") or [], en.get("hints") or []))
+    drawn_ar, drawn_en, drawn_title = [], [], []
+
+    def same(area, got, want, what):
+        if got != want:
+            fail(area, f"{k}: {what} differs from HadeethEnc"); return False
+        return True
+
+    same("text", rd["cover"]["title_ar"], ar["title"].strip(), "cover title")
+    same("text", rd["cover"]["title_en"], (en.get("title") or "").strip(), "cover English title")
+    for lab in ("label_ar", "label_en"):
+        if rd["cover"][lab] not in L: fail("text", f"{k}: cover {lab} is not a fixed label")
+    if rd["brand"]["ar"] != HP.LABELS["brand_ar"] or rd["brand"]["en"] != HP.LABELS["brand_en"]: fail("text", f"{k}: brand changed")
+    drawn_title += [rd["cover"]["title_ar"], rd["cover"]["label_ar"], rd["brand"]["ar"]]
+    drawn_en += [rd["cover"]["title_en"], rd["cover"]["label_en"], rd["brand"]["en"]]
+    prev_end, types = 0.0, []
+    for c in rd["cards"]:
+        types.append(c["type"])
+        if c["start"] < prev_end - 1e-6 or c["end"] <= c["start"]: fail("timing", f"{k}: card {c['type']} out of order")
+        prev_end = c["end"]
+        dur = c["end"] - c["start"]
+        t = c["type"]
+        if t == "hook":
+            same("text", c["ar"], ar["title"].strip(), "hook"); same("text", c["en"], (en.get("title") or "").strip(), "hook English")
+            drawn_title.append(c["ar"]); drawn_en.append(c["en"])
+            if dur < 3.0: fail("timing", f"{k}: hook shorter than 3 s")
+        elif t == "hadith":
+            intro, body = HP.split_intro(ar)
+            same("text", c["intro_ar"], intro, "hadith intro"); same("text", c["ar"], body, "hadith text")
+            same("text", c["en"], en["hadeeth"].strip(), "hadith English")
+            if (c["intro_ar"] + (" " if c["intro_ar"] else "") + c["ar"]).replace(" ", "") != ar["hadeeth"].strip().replace(" ", ""):
+                fail("text", f"{k}: intro + text do not rebuild the hadith")
+            drawn_ar += [c["intro_ar"], c["ar"]]; drawn_en.append(c["en"])
+            if dur < HP.read_time(intro + " " + body, c["en"], 5.0, 16.0) - 0.01: fail("timing", f"{k}: hadith card too short to read")
+        elif t == "benefit":
+            if (c["ar"], c["en"]) not in [(a.strip(), b.strip()) for a, b in exp_hints]: fail("text", f"{k}: benefit {c['n']} is not a HadeethEnc benefit pair")
+            if c["label_ar"] not in L or c["label_en"] not in L: fail("text", f"{k}: benefit label is not fixed")
+            if re.search(HP.QURAN_QUOTE, c["ar"]): fail("quran", f"{k}: benefit {c['n']} quotes the Quran")
+            drawn_ar.append(c["ar"]); drawn_en += [c["en"], c["label_en"]]; drawn_title.append(c["label_ar"])
+        elif t == "explain":
+            same("text", c["ar"], ar["explanation"].strip(), "explanation"); same("text", c["en"], en["explanation"].strip(), "explanation English")
+            if re.search(HP.QURAN_QUOTE, c["ar"]): fail("quran", f"{k}: explanation quotes the Quran")
+            drawn_ar.append(c["ar"]); drawn_en += [c["en"], c["label_en"]]; drawn_title.append(c["label_ar"])
+        elif t == "source":
+            same("text", c["attribution_ar"], (ar.get("attribution") or "").strip(), "attribution")
+            same("text", c["grade_ar"], (ar.get("grade") or "").strip(), "grade")
+            same("text", c["attribution_en"], (en.get("attribution") or "").strip(), "attribution English")
+            same("text", c["grade_en"], (en.get("grade") or "").strip(), "grade English")
+            if not c["refs_ar"] or any(r.rstrip(".") not in [v.rstrip(".") for v in verified] for r in c["refs_ar"]):
+                fail("text", f"{k}: a reference on screen is not a verified reference line")
+            for lab in ("grade_label_ar", "grade_label_en", "credit_ar", "credit_en"):
+                if c[lab] not in L: fail("text", f"{k}: {lab} is not a fixed label")
+            drawn_ar += [c["attribution_ar"], c["grade_ar"]] + c["refs_ar"]; drawn_title += [c["grade_label_ar"], c["credit_ar"]]
+            drawn_en += [c["attribution_en"], c["grade_en"], c["credit_en"], c["grade_label_en"]]
+            if dur < 3.5: fail("timing", f"{k}: source card shorter than 3.5 s")
+    want = {"A": ["hook", "hadith", "source", "outro"], "B": None, "C": ["hook", "hadith", "explain", "source", "outro"]}[fmt]
+    if fmt == "B":
+        if not (types[:2] == ["hook", "hadith"] and types[-2:] == ["source", "outro"] and 2 <= types.count("benefit") <= 4):
+            fail("timing", f"{k}: card sequence {types} is not format B")
+    elif types != want:
+        fail("timing", f"{k}: card sequence {types} is not format {fmt}")
+    if rd["duration"] > 60 or abs(rd["duration"] - prev_end) > 0.05: fail("timing", f"{k}: duration {rd['duration']} s")
+    # E. motifs
+    unseen = bool(HP.find(HP.UNSEEN, ar.get("hadeeth", "")) or HP.find(HP.UNSEEN, ar.get("title", "")))
+    for m in rd["motifs"]:
+        mid = m["motif"]
+        if mid in BANNED_MOTIFS or mid not in ALLOWED_MOTIFS: fail("motif", f"{k}: motif «{mid}» not allowed")
+        elif unseen and mid not in ("scroll", "seal"): fail("motif", f"{k}: «{mid}» drawn while the unseen is mentioned")
+    # F. fonts
+    sch, ruq, mon = font_cmap("ScheherazadeNew-Regular.ttf"), font_cmap("ArefRuqaa-Bold.ttf"), font_cmap("Montserrat-SemiBold.ttf")
+    for strings, cm, fname in ((drawn_ar, sch, "Scheherazade New"), (drawn_title, ruq, "Aref Ruqaa"), (drawn_en, mon | sch, "Montserrat")):
+        miss = sorted({ch for s in strings for ch in s if not ch.isspace() and ord(ch) not in cm and ch not in "\u200c\u200d"})
+        if miss: fail("fonts", f"{k}: {fname} lacks " + " ".join(f"U+{ord(c):04X}" for c in miss[:8]))
+    if not any(r[0] == "FAIL" and r[2].startswith(k + ":") for r in results):
+        ok("reel", f"{k}: {len(rd['cards'])} cards, {rd['duration']} s, motif {rd['motifs'][0]['motif']}, every string verbatim")
+
+
+def main():
+    hid = str(int(sys.argv[1]))
+    src, verified = check_hadith(hid)
+    if len(sys.argv) > 2:
+        p = ROOT / "data" / f"h_{hid}_{sys.argv[2].upper()}" / "render_data.json"
+        if p.exists():
+            check_reel(hid, sys.argv[2].upper(), src, verified)
+        else:
+            fail("reel", f"h{hid}_{sys.argv[2].upper()}: render_data.json missing")
+    bad = [r for r in results if r[0] == "FAIL"]
+    for r in results:
+        if r[0] == "FAIL" or "-v" in sys.argv: print(f"{r[0]} [{r[1]}] {r[2]}")
+    print("FAILED" if bad else "PASSED", f"({len(results) - len(bad)} pass, {len(bad)} fail)")
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()
