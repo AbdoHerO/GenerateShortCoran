@@ -1,0 +1,236 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261218-203200.zip",
+ "badges": [
+  {
+   "name": "علاقات",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "رق الحكايات",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "ألوان مسطحة",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "علاقات - أمير وأسير ونظير - c04",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/رق الحكايات",
+   "badges": [
+    "علاقات",
+    "رق الحكايات",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«أمير وأسير ونظير» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 1348.8–1409.5 s · People move between three positions toward each other (ruler, captive, equal); living always in only one is a mistake, because human nature is to need others: as long as you live you need and are needed.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "parchment",
+    "c04"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c04 · Fanjan 277 · video sha256 5694b6173014",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c04/pub/alaqat_c04.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c04/pub/alaqat_c04_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c04/pub/alaqat_c04_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c04/pub/alaqat_c04_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - الفجوة بين حقيقتك ومظهرك - c05",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/رق الحكايات",
+   "badges": [
+    "علاقات",
+    "رق الحكايات",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«الفجوة بين حقيقتك ومظهرك» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 1411.6–1467.8 s · A healthy relationship with yourself means what you are is close to what you show; when two people meet there are really six of them, and the wider the gap between who you are and who you pretend to be, the more it fills with depression, sadness and shame.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "parchment",
+    "c05"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c05 · Fanjan 277 · video sha256 5724a8df3abc",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c05/pub/alaqat_c05.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c05/pub/alaqat_c05_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c05/pub/alaqat_c05_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c05/pub/alaqat_c05_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - ارتباك اليوم الأول - c06",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ألوان مسطحة",
+   "badges": [
+    "علاقات",
+    "ألوان مسطحة",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«ارتباك اليوم الأول» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 1945.2–1995.2 s · Fear before trying is a form of helplessness: every beginning is clumsy, you must accept weak performance and bad reviews at first, and the first day of driving or a new job that felt like life or death later becomes a story we laugh about.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "flat",
+    "c06"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c06 · Fanjan 277 · video sha256 900aa22993e1",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c06/pub/alaqat_c06.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c06/pub/alaqat_c06_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c06/pub/alaqat_c06_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c06/pub/alaqat_c06_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - الثقة أم الغرور - c07",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ألوان مسطحة",
+   "badges": [
+    "علاقات",
+    "ألوان مسطحة",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«الثقة أم الغرور» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 2015.2–2088.0 s · Confidence is feeling able when the ability really exists, built on past experience or optimism about the future; arrogance is feeling able without the ability, with no track record and no realistic forecast behind it.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "flat",
+    "c07"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c07 · Fanjan 277 · video sha256 8dbcb19425fb",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c07/pub/alaqat_c07.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c07/pub/alaqat_c07_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c07/pub/alaqat_c07_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c07/pub/alaqat_c07_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "c04",
+  "c05",
+  "c06",
+  "c07"
+ ],
+ "_video_sha256": {
+  "c04": "5694b6173014fb88590e302649676d14de5310fdd551ed954c6e64f3467d4420",
+  "c05": "5724a8df3abcdc6f9708175ecb8a1b2269d5228c1eca930a458181ec20958cc7",
+  "c06": "900aa22993e1993966fc59a5e75f71d459368efed7d79ba374fa370c0f50ea5d",
+  "c07": "8dbcb19425fb5ac36f15aa5d1bf4f5ccd84d5a79bab121d54c5df96f806ab2b9"
+ }
+}
