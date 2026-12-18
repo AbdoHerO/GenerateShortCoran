@@ -1,0 +1,102 @@
+{
+ "hadeethenc_id": "5886",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "g",
+   "type": "believers",
+   "place": "center",
+   "pose": "sit",
+   "count": 3
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "raise_hands",
+   "who": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "shot_close",
+   "who": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "bow",
+   "who": "g"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "raise_hands",
+   "who": "g"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.7,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "raise_hands",
+   "who": "g"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "raise_hands",
+   "who": "g"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "shot_close",
+   "who": "g"
+  },
+  {
+   "card": "explain",
+   "f": 0.9,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "raise_hands",
+   "who": "g"
+  },
+  {
+   "card": "source",
+   "f": 0.65,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«يَسْتَحِبُّ الْجَوَامِعَ مِنَ الدُّعَاءِ» (hint: «استحباب الدعاء بالألفاظ اليسيرة الجامعة لمعاني الخير»): a few believers sitting in a prayer hall by day raise their hands in supplication. The Prophet ﷺ is not drawn (a group, never one man)."
+}

@@ -1,0 +1,125 @@
+{
+ "hadeethenc_id": "6103",
+ "stage": 1,
+ "setting": "home",
+ "time": "day",
+ "actors": [
+  {
+   "id": "v",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "stand"
+  },
+  {
+   "id": "s",
+   "type": "man",
+   "look": "plain",
+   "place": "right",
+   "pose": "sleep"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "walk_to",
+   "who": "v",
+   "to": "center"
+  },
+  {
+   "card": "hadith",
+   "f": 0.35,
+   "do": "sit",
+   "who": "v"
+  },
+  {
+   "card": "hadith",
+   "f": 0.6,
+   "do": "raise_hands",
+   "who": "v"
+  },
+  {
+   "card": "hadith",
+   "f": 0.85,
+   "do": "shot_close",
+   "who": "v"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "s"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.8,
+   "do": "speak",
+   "who": "v"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.65,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.3,
+   "do": "speak",
+   "who": "v"
+  },
+  {
+   "card": "explain",
+   "f": 0.52,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.74,
+   "do": "raise_hands",
+   "who": "v"
+  },
+  {
+   "card": "explain",
+   "f": 0.92,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "push_in"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«وَعُودُوا المَرِيضَ» (hint: «مشروعية العيادة للمريض؛ جبرًا لخاطره، والدعاء له»): at home by day a man visits a sick man resting under his cover, sits beside him and raises his hands in supplication for him. No illness is shown on the body; the hungry and the captive are not drawn."
+}

@@ -1,0 +1,121 @@
+{
+ "hadeethenc_id": "5808",
+ "stage": 1,
+ "setting": "city",
+ "time": "day",
+ "actors": [
+  {
+   "id": "t",
+   "type": "man",
+   "look": "traveller",
+   "place": "left",
+   "pose": "stand"
+  },
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "center",
+   "pose": "stand"
+  },
+  {
+   "id": "p",
+   "type": "man",
+   "look": "poor",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "give",
+   "who": "m",
+   "to": "p"
+  },
+  {
+   "card": "hadith",
+   "f": 0.4,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.7,
+   "do": "speak",
+   "who": "t"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "give",
+   "who": "m",
+   "to": "p"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "speak",
+   "who": "t"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "give",
+   "who": "m",
+   "to": "p"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.6,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.88,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "speak",
+   "who": "t"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«تُطْعِمُ الطَّعَامَ، وَتَقْرَأُ السَّلاَمَ عَلَى مَنْ عَرَفْتَ وَمَنْ لَمْ تَعْرِفْ» (explanation: «الإكثار من إطعام الفقراء، ويدخل فيه الصدقة»): in a town by day a man gives to a poor man (the engine's gift is a small purse, which «الصدقة» covers), then greets a traveller he does not know, who returns the greeting (speech marks only). The man who asked and the Prophet ﷺ are not drawn."
+}

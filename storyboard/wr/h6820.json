@@ -1,0 +1,124 @@
+{
+ "hadeethenc_id": "6820",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "a",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "sit"
+  },
+  {
+   "id": "b",
+   "type": "man",
+   "look": "plain",
+   "place": "right",
+   "pose": "sit"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "speak",
+   "who": "a"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "b"
+  },
+  {
+   "card": "hadith",
+   "f": 0.55,
+   "do": "bow",
+   "who": "b"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "speak",
+   "who": "b"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "a"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.8,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.65,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.3,
+   "do": "speak",
+   "who": "a"
+  },
+  {
+   "card": "explain",
+   "f": 0.52,
+   "do": "shot_close",
+   "who": "b"
+  },
+  {
+   "card": "explain",
+   "f": 0.74,
+   "do": "speak",
+   "who": "b"
+  },
+  {
+   "card": "explain",
+   "f": 0.92,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "push_in"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«سَمِعَ مِنَّا شَيْئًا فَبَلَّغَهُ كَمَا سَمِعَ، فَرُبَّ مُبَلِّغٍ أَوْعَى مِنْ سَامِعٍ»: two men sitting in a prayer hall by day; one conveys what he heard, the other listens with his head lowered, then answers. No figure stands for the Prophet ﷺ; nothing of Paradise."
+}

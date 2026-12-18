@@ -1,0 +1,116 @@
+{
+ "hadeethenc_id": "5658",
+ "stage": 1,
+ "setting": "desert",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "sit"
+  },
+  {
+   "id": "c",
+   "type": "camel",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.7,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "read",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "hadith",
+   "f": 0.55,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.85,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "read",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.7,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "read",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.1,
+   "do": "read",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.38,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.62,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.85,
+   "do": "wind"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "read",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.65,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«كَمَثَلِ صَاحِبِ الإِبِلِ المُعَقَّلَةِ، إِنْ عَاهَدَ عَلَيْهَا أَمْسَكَهَا» (explanation: «من دَرَس القرآن وأَلِفَ تلاوته»): a man sitting in the desert by day keeps up his reading; beside him his camel, the hadith's own animal, stays where it is kept. No rope and no runaway camel is drawn."
+}

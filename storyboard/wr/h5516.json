@@ -1,0 +1,117 @@
+{
+ "hadeethenc_id": "5516",
+ "stage": 1,
+ "setting": "fields",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "center",
+   "pose": "sit"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "bow",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.55,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.8,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.65,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.3,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.52,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.74,
+   "do": "bow",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.92,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«مَنْ قَالَ: سُبْحَانَ اللهِ وَبِحَمْدِهِ، فِي يَوْمٍ مِائَةَ مَرَّةٍ»: a man sitting in the fields by day repeats his glorification with his head lowered. The sea foam is a measure of sins and is not drawn."
+}

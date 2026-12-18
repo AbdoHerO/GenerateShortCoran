@@ -1,0 +1,121 @@
+{
+ "hadeethenc_id": "6203",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "g",
+   "type": "believers",
+   "place": "center",
+   "pose": "stand",
+   "count": 3
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "pray",
+   "who": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.18,
+   "do": "ruku",
+   "who": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.33,
+   "do": "rise",
+   "who": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.5,
+   "do": "sujud",
+   "who": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.68,
+   "do": "sit",
+   "who": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.86,
+   "do": "bow",
+   "who": "g"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "bow",
+   "who": "g"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.65,
+   "do": "shot_close",
+   "who": "g"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "bow",
+   "who": "g"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "bow",
+   "who": "g"
+  },
+  {
+   "card": "explain",
+   "f": 0.62,
+   "do": "shot_close",
+   "who": "g"
+  },
+  {
+   "card": "explain",
+   "f": 0.88,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "bow",
+   "who": "g"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«يَقُولُ فِي دُبُرِ كُلِّ صَلَاةٍ حِينَ يُسَلِّمُ» (hint: «استحباب المحافظة على هذا الذكر بعد كل صلاة مكتوبة»): a few believers pray in a prayer hall by day (standing, bowing, rising, prostrating, sitting), then stay seated with heads lowered in remembrance after the prayer. The Prophet ﷺ is not drawn (a group, never one man), nor any disbeliever."
+}

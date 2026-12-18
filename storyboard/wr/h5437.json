@@ -1,0 +1,123 @@
+{
+ "hadeethenc_id": "5437",
+ "stage": 1,
+ "setting": "home",
+ "time": "day",
+ "actors": [
+  {
+   "id": "t",
+   "type": "man",
+   "look": "traveller",
+   "place": "left",
+   "pose": "stand"
+  },
+  {
+   "id": "h",
+   "type": "man",
+   "look": "plain",
+   "place": "right",
+   "pose": "sit"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.15,
+   "do": "walk_to",
+   "who": "t",
+   "to": "center"
+  },
+  {
+   "card": "hook",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "stand_up",
+   "who": "h"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "speak",
+   "who": "h"
+  },
+  {
+   "card": "hadith",
+   "f": 0.55,
+   "do": "speak",
+   "who": "t"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "sit",
+   "who": "t"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.15,
+   "do": "sit",
+   "who": "h"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "shot_close",
+   "who": "h"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "speak",
+   "who": "h"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "sit",
+   "who": "h"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "speak",
+   "who": "h"
+  },
+  {
+   "card": "explain",
+   "f": 0.62,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.88,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "sit",
+   "who": "h"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«فَلْيُكْرِمْ ضَيْفَهُ» (explanation: «إكرام الضيف القادم لزيارتك: بطِيْبِ الكلام وإطعام الطعام»): a traveller arrives as a guest at a home by day; the host rises, welcomes him with kind words (speech marks only) and they sit together. The food, the neighbour and the Last Day are not drawn."
+}

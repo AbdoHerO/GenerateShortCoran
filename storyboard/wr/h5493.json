@@ -1,0 +1,110 @@
+{
+ "hadeethenc_id": "5493",
+ "stage": 1,
+ "setting": "fields",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.15,
+   "do": "walk_to",
+   "who": "m",
+   "to": "center"
+  },
+  {
+   "card": "hook",
+   "f": 0.75,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "raise_hands",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.4,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.7,
+   "do": "walk_to",
+   "who": "m",
+   "to": "right"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "raise_hands",
+   "who": "m"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "raise_hands",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.62,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.88,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "raise_hands",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«احْرِصْ عَلَى مَا يَنْفَعُكَ، وَاسْتَعِنْ بِاللهِ وَلَا تَعْجَزْ» (explanation: «بالأخذِ بالأسبابِ فيما ينفعه ... مع ... الاستعانة به»): a man walks out to his fields by day, raises his hands asking Allah's help, then walks on to his work without giving up. The devil, any calamity and the word «لو» are not drawn."
+}

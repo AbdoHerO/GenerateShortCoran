@@ -1,0 +1,124 @@
+{
+ "hadeethenc_id": "5866",
+ "stage": 1,
+ "setting": "city",
+ "time": "day",
+ "actors": [
+  {
+   "id": "a",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "stand"
+  },
+  {
+   "id": "b",
+   "type": "man",
+   "look": "traveller",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "walk_to",
+   "who": "a",
+   "to": "center"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "speak",
+   "who": "a"
+  },
+  {
+   "card": "hadith",
+   "f": 0.55,
+   "do": "raise_hands",
+   "who": "b"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "shot_close",
+   "who": "b"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "a"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.8,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.65,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.3,
+   "do": "speak",
+   "who": "a"
+  },
+  {
+   "card": "explain",
+   "f": 0.52,
+   "do": "shot_close",
+   "who": "b"
+  },
+  {
+   "card": "explain",
+   "f": 0.74,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.92,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "push_in"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«وَبَشِّرُوا وَلَا تُنَفِّرُوا» (explanation: «ويَحُثُّ على تَبْشِيرِهم بالخير»; hint: «التبشير يُولِّدُ السرورَ والإقبالَ»): in a town by day a man walks up to a traveller and speaks kindly to him, and the traveller raises his hands in gladness."
+}

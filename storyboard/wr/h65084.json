@@ -1,0 +1,117 @@
+{
+ "hadeethenc_id": "65084",
+ "stage": 1,
+ "setting": "city",
+ "time": "day",
+ "actors": [
+  {
+   "id": "b",
+   "type": "believers",
+   "place": "left",
+   "pose": "stand",
+   "count": 3
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "walk_to",
+   "who": "b",
+   "to": "center"
+  },
+  {
+   "card": "hadith",
+   "f": 0.35,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.6,
+   "do": "shot_close",
+   "who": "b"
+  },
+  {
+   "card": "hadith",
+   "f": 0.85,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "b"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.8,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.65,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.52,
+   "do": "walk_to",
+   "who": "b",
+   "to": "right"
+  },
+  {
+   "card": "explain",
+   "f": 0.74,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.92,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "walk_to",
+   "who": "b",
+   "to": "right"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«وأَولى هذه الأيام يومُ الجمعة» … «والاغتسال يوم الجمعة قبل الصلاة» and «وكانوا إذا راحوا إلى الجمعة» (explanation): a few men in clean robes walk through a town by day on their way to the Friday prayer; the bath itself is not drawn."
+}

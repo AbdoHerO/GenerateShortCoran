@@ -1,0 +1,123 @@
+{
+ "hadeethenc_id": "5497",
+ "stage": 1,
+ "setting": "market",
+ "time": "day",
+ "actors": [
+  {
+   "id": "r",
+   "type": "man",
+   "look": "rich",
+   "place": "left",
+   "pose": "stand"
+  },
+  {
+   "id": "p",
+   "type": "man",
+   "look": "poor",
+   "place": "right",
+   "pose": "sit"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "walk_to",
+   "who": "r",
+   "to": "center"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "speak",
+   "who": "r"
+  },
+  {
+   "card": "hadith",
+   "f": 0.55,
+   "do": "sit",
+   "who": "r"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "shot_close",
+   "who": "r"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "p"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.8,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.65,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.3,
+   "do": "speak",
+   "who": "r"
+  },
+  {
+   "card": "explain",
+   "f": 0.52,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.74,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.92,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "push_in"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«أَنْ تَوَاضَعُوا حَتَّى لَا يَفْخَرَ أَحَدٌ عَلَى أَحَدٍ» (explanation: «بخفض الجناح للخلق ولين الجانب» … «بنسبه أو ماله»): in a market by day a richly dressed man walks up to a poor man, speaks gently and sits down beside him as an equal. The sermon and the Prophet ﷺ are not drawn."
+}

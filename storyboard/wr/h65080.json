@@ -1,0 +1,109 @@
+{
+ "hadeethenc_id": "65080",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "g",
+   "type": "believers",
+   "place": "center",
+   "pose": "stand",
+   "count": 3
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "pray",
+   "who": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "ruku",
+   "who": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.5,
+   "do": "rise",
+   "who": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.75,
+   "do": "sujud",
+   "who": "g"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.15,
+   "do": "sit",
+   "who": "g"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "shot_close",
+   "who": "g"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "sujud",
+   "who": "g"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "sit",
+   "who": "g"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.62,
+   "do": "shot_close",
+   "who": "g"
+  },
+  {
+   "card": "explain",
+   "f": 0.88,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "sit",
+   "who": "g"
+  },
+  {
+   "card": "source",
+   "f": 0.55,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«يَتَوَضَّأُ عِنْدَ كُلِّ صَلَاةٍ» and «يُجْزِئُ أَحَدَنَا الْوُضُوءُ مَا لَمْ يُحْدِثْ»: a few believers praying in a prayer hall by day (standing, bowing, rising, prostrating, sitting). The engine has no ablution gesture, so the ablution is not drawn; the Prophet ﷺ is not drawn (a group, never one man)."
+}

@@ -1,0 +1,109 @@
+{
+ "hadeethenc_id": "5932",
+ "stage": 1,
+ "setting": "desert",
+ "time": "day",
+ "actors": [
+  {
+   "id": "t",
+   "type": "man",
+   "look": "traveller",
+   "place": "left",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.1,
+   "do": "walk_to",
+   "who": "t",
+   "to": "center"
+  },
+  {
+   "card": "hook",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "sit",
+   "who": "t"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "raise_hands",
+   "who": "t"
+  },
+  {
+   "card": "hadith",
+   "f": 0.7,
+   "do": "shot_close",
+   "who": "t"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "raise_hands",
+   "who": "t"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.7,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "raise_hands",
+   "who": "t"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "raise_hands",
+   "who": "t"
+  },
+  {
+   "card": "explain",
+   "f": 0.62,
+   "do": "shot_close",
+   "who": "t"
+  },
+  {
+   "card": "explain",
+   "f": 0.88,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "raise_hands",
+   "who": "t"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«مَنْ نَزَلَ مَنْزِلًا ثُمَّ قَالَ: أَعُوذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ» (explanation: «عندما يَنزِل مكانًا من الأرض، سواء كان في سفر»): a traveller arrives at a stopping place by the tents in the desert by day, sits down and raises his hands in this supplication. No harmful creature is drawn."
+}
