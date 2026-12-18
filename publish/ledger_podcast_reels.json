@@ -188,5 +188,37 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxtguqkd00jt0utj7hshd42e",
   "video_sha256": "1b843b2f0a174bdc280489f24d920155680b0f5218ce64b4b2fc33326b005782"
+ },
+ "c24": {
+  "creative": "علاقات - لكل دائرة حقها - c24",
+  "import_id": "cmxth2vhk002e3dqb8y15lrfl",
+  "published_at": "2026-12-18T21:02:00+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxth429t00k70utjf5fp3l9c",
+  "video_sha256": "4f21ae700f17fadf017cc9529b4fd48f7ebaa28188bf20035f991b8ddb7cf703"
+ },
+ "c25": {
+  "creative": "علاقات - نهاية بلا خصومة - c25",
+  "import_id": "cmxth2vhk002e3dqb8y15lrfl",
+  "published_at": "2026-12-18T21:02:00+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxth46j700ki0utjvfo0rc73",
+  "video_sha256": "b091e0c035d2f37758a8fdded66b7a7b318571e65ff6b01992045ebf36c06deb"
+ },
+ "c26": {
+  "creative": "علاقات - حين تموت العلاقة بصمت - c26",
+  "import_id": "cmxth2vhk002e3dqb8y15lrfl",
+  "published_at": "2026-12-18T21:02:00+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxth4h9500kt0utjfowsaafz",
+  "video_sha256": "d672b2e54e4db09a48bc13674824c7cd75b064f1b458a34745795e55873d6468"
+ },
+ "c27": {
+  "creative": "علاقات - علاقات يجمعها المكان - c27",
+  "import_id": "cmxth2vhk002e3dqb8y15lrfl",
+  "published_at": "2026-12-18T21:02:00+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxth4l7t00l40utj937qnbwp",
+  "video_sha256": "f001c57574ca915d8e18754376d9cf73ac1e412e2f6c8aa09922c8a54c9d2670"
  }
 }

@@ -1,8 +1,8 @@
-# Podcast reels «علاقات» (Fanjan 277): progress (generated 2026-12-18 20:54 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels «علاقات» (Fanjan 277): progress (generated 2026-12-18 21:02 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 38 · storyboards 38 · gate passed 38 · pass-2 words 38 · built 24 · published 23
+**Totals:** clips 38 · storyboards 38 · gate passed 38 · pass-2 words 38 · built 27 · published 27
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -29,10 +29,10 @@
 | c21 | درس من السباك | 40 s | flat | yes | PASSED | yes | yes | draft |
 | c22 | التفسير يصنع ردك | 48 s | flat | yes | PASSED | yes | yes | draft |
 | c23 | أحسن الظن لترتاح | 50 s | flat | yes | PASSED | yes | yes | draft |
-| c24 | لكل دائرة حقها | 50 s | parchment | yes | PASSED | yes | - | - |
-| c25 | فراق بلا خصومة | 51 s | painterly | yes | PASSED | yes | yes | - |
-| c26 | حين تموت العلاقة بصمت | 59 s | night | yes | PASSED | yes | - | - |
-| c27 | علاقات يجمعها المكان | 58 s | painterly | yes | PASSED | yes | - | - |
+| c24 | لكل دائرة حقها | 50 s | parchment | yes | PASSED | yes | yes | draft |
+| c25 | فراق بلا خصومة | 51 s | painterly | yes | PASSED | yes | yes | draft |
+| c26 | حين تموت العلاقة بصمت | 59 s | night | yes | PASSED | yes | yes | draft |
+| c27 | علاقات يجمعها المكان | 58 s | painterly | yes | PASSED | yes | yes | draft |
 | c28 | أنت تختار من يبقى | 56 s | painterly | yes | PASSED | yes | - | - |
 | c29 | شبكة المتأثرين بخلافك | 57 s | painterly | yes | PASSED | yes | - | - |
 | c30 | الضغينة سجن لصاحبها | 46 s | night | yes | PASSED | yes | - | - |
