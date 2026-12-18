@@ -1,0 +1,98 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/wr-20261218-171350.zip",
+ "badges": [
+  {
+   "name": "الفضائل",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "مثل نبوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "حديث صحيح",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#BE185D"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Reel - بينما رجل يمشي بطريق وجد غصن شوك على الطريق فأخره، فشكر الله له فغفر له - Parable - h6469_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الفضائل",
+   "badges": [
+    "الفضائل",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "بينما رجل يمشي بطريق وجد غصن شوك على الطريق فأخره، فشكر الله له فغفر له\n\nعَنْ أَبِي هُرَيْرَةَ رَضيَ اللهُ عنهُ أَنَّ رَسُولَ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «بَيْنَمَا رَجُلٌ يَمْشِي بِطَرِيقٍ وَجَدَ غُصْنَ شَوْكٍ عَلَى الطَّرِيقِ فَأَخَّرَهُ، فَشَكَرَ اللَّهُ لَهُ فَغَفَرَ لَهُ».\n\nمتفق عليه · صحيح\nصحيح البخاري (1/ 132) (652). · صحيح مسلم (3/ 1521) (1914).\n\nWhile a man was walking on a path, he found a thorn branch on the road, so he put it aside. Allah, thus, thanked him and forgave him\nAbu Hurayrah (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"While a man was walking on a path, he found a thorn branch on the road, so he put it aside. Allah, thus, thanked him and forgave him.\"\nAgreed upon · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الفضائل #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "بينما رجل يمشي بطريق وجد غصن شوك على الطريق فأخره، فشكر الله له فغفر له | متفق عليه | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "بينما رجل يمشي بطريق وجد غصن شوك على الطريق فأخره، فشكر الله له فغفر له\nعَنْ أَبِي هُرَيْرَةَ رَضيَ اللهُ عنهُ أَنَّ رَسُولَ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «بَيْنَمَا رَجُلٌ يَمْشِي بِطَرِيقٍ وَجَدَ غُصْنَ شَوْكٍ عَلَى الطَّرِيقِ فَأَخَّرَهُ، فَشَكَرَ اللَّهُ لَهُ فَغَفَرَ لَهُ».\nمتفق عليه · صحيح · صحيح البخاري (1/ 132) (652). · صحيح مسلم (3/ 1521) (1914).\n\nWhile a man was walking on a path, he found a thorn branch on the road, so he put it aside. Allah, thus, thanked him and forgave him\nAbu Hurayrah (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"While a man was walking on a path, he found a thorn branch on the road, so he put it aside. Allah, thus, thanked him and forgave him.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/6469\nSound: ambience only (no music, no voice)."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « While a man was walking on a path, he found a thorn branch on the road, so he put it aside. Allah, thus, thanked him and forgave him » in Arabic with an English translation, its source, and a calm animated symbol."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-6469"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h6469_P · HadeethEnc 6469 · video sha256 e4241804c129",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h6469_P/BidunRiyaa_h6469_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h6469_P/BidunRiyaa_h6469_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h6469_P/BidunRiyaa_h6469_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h6469_P/BidunRiyaa_h6469_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h6469_P"
+ ],
+ "_video_sha256": {
+  "h6469_P": "e4241804c1296a66395855c4c9b47d0a5044b1e90b1924cbb5913ebaab5b8b53"
+ }
+}
