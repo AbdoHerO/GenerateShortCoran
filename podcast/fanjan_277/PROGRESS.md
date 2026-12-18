@@ -1,8 +1,8 @@
-# Podcast reels «علاقات» (Fanjan 277): progress (generated 2026-12-18 20:45 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels «علاقات» (Fanjan 277): progress (generated 2026-12-18 20:54 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 38 · storyboards 38 · gate passed 38 · pass-2 words 38 · built 17 · published 17
+**Totals:** clips 38 · storyboards 38 · gate passed 38 · pass-2 words 38 · built 24 · published 23
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -23,14 +23,14 @@
 | c15 | العلاقة ليست عقدا | 56 s | doodle | yes | PASSED | yes | yes | draft |
 | c16 | نصلح أم نستبدل | 45 s | flat | yes | PASSED | yes | yes | draft |
 | c17 | الحاجات تبني العلاقات | 49 s | parchment | yes | PASSED | yes | yes | draft |
-| c18 | سؤال إلى رجل معمر | 62 s | painterly | yes | PASSED | yes | - | - |
-| c19 | فخ العيش بسرعة | 66 s | flat | yes | PASSED | yes | - | - |
-| c20 | الفضل فوق العدل | 64 s | parchment | yes | PASSED | yes | - | - |
-| c21 | درس من السباك | 40 s | flat | yes | PASSED | yes | - | - |
-| c22 | التفسير يصنع ردك | 48 s | flat | yes | PASSED | yes | - | - |
-| c23 | أحسن الظن لترتاح | 50 s | flat | yes | PASSED | yes | - | - |
+| c18 | سؤال إلى رجل معمر | 62 s | painterly | yes | PASSED | yes | yes | draft |
+| c19 | فخ العيش بسرعة | 66 s | flat | yes | PASSED | yes | yes | draft |
+| c20 | الفضل فوق العدل | 64 s | parchment | yes | PASSED | yes | yes | draft |
+| c21 | درس من السباك | 40 s | flat | yes | PASSED | yes | yes | draft |
+| c22 | التفسير يصنع ردك | 48 s | flat | yes | PASSED | yes | yes | draft |
+| c23 | أحسن الظن لترتاح | 50 s | flat | yes | PASSED | yes | yes | draft |
 | c24 | لكل دائرة حقها | 50 s | parchment | yes | PASSED | yes | - | - |
-| c25 | فراق بلا خصومة | 51 s | painterly | yes | PASSED | yes | - | - |
+| c25 | فراق بلا خصومة | 51 s | painterly | yes | PASSED | yes | yes | - |
 | c26 | حين تموت العلاقة بصمت | 59 s | night | yes | PASSED | yes | - | - |
 | c27 | علاقات يجمعها المكان | 58 s | painterly | yes | PASSED | yes | - | - |
 | c28 | أنت تختار من يبقى | 56 s | painterly | yes | PASSED | yes | - | - |
