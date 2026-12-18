@@ -10,7 +10,8 @@ import base64, datetime, hashlib, html, json, pathlib, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PY = [str(ROOT / ".venv" / "bin" / "python"), "-I", "-X", "utf8"]
 NODE = "node"
-FMT_NAME = {"A": ("بطاقة حديث", "Hadith card"), "B": ("من فوائد الحديث", "Lessons"), "C": ("شرح الحديث", "Explanation")}
+FMT_NAME = {"A": ("بطاقة حديث", "Hadith card"), "B": ("من فوائد الحديث", "Lessons"), "C": ("شرح الحديث", "Explanation"),
+            "P": ("مثل نبوي", "Parable")}
 
 
 def run(cmd, what):
@@ -47,10 +48,10 @@ body{{font:11px/1.45 sans-serif;margin:18px;color:#1f2b2b}} h1{{font-size:16px;m
 .grid{{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}} figure{{margin:0}} img{{width:100%}} figcaption{{text-align:center;font-size:9px}}
 .box{{border:1px solid #ccc;border-radius:6px;padding:6px 8px;margin:6px 0}} .ok{{color:#0a7a3a}} ul{{margin:2px 0 2px 16px;padding:0}}
 </style></head><body>
-<h1>Review sheet · {e(rd['id'])} · « بدون رياء » · format {rd['format']} ({e(FMT_NAME[rd['format']][1])}) · {rd['duration']} s · theme {e(rd['theme'])} · motif {e(rd['motifs'][0]['motif'])}</h1>
+<h1>Review sheet · {e(rd['id'])} · « بدون رياء » · format {rd['format']} ({e(FMT_NAME[rd['format']][1])}) · {rd['duration']} s · theme {e(rd['theme'])} · {e(rd.get('scene') or (rd['stage']['setting'] if rd.get('stage') else (rd['motifs'][0]['motif'] if rd.get('motifs') else '')))}</h1>
 <div class="box"><b>Gate:</b> <span class="ok">verify_hadith.py PASSED</span> — grade «{e(ar.get('grade',''))}», every string verbatim from HadeethEnc, text found word for word in:
 <ul>{''.join(f'<li class="ar">{e(v)}</li>' for v in verified)}</ul>
-Motif reason: {e(rd.get('motif_reason',''))}. Sound: ambience + sound effects only (no voice, no music).<br>
+Picture: {e(rd.get('motif_reason') or (rd.get('stage') or {}).get('why') or ('hand-made parable scene from the hadith own image' if rd.get('kind') == 'parable' else ''))}. Sound: ambience + sound effects only (no voice, no music).<br>
 HadeethEnc: <a href="{e(src['meta']['source_ar'])}">{e(src['meta']['source_ar'])}</a> · <a href="{e(src['meta']['source_en'])}">{e(src['meta']['source_en'])}</a></div>
 <div class="box"><b>Please check:</b> the text is readable on every frame; nothing for Allah, never the Prophet ﷺ, no person; the symbol suits the hadith; the source line is right.</div>
 <div class="box ar"><b>{e(ar.get('title',''))}</b><br>{e(ar.get('hadeeth',''))}<br><small>{e(ar.get('attribution',''))} · {e(ar.get('grade',''))}</small></div>
@@ -72,12 +73,16 @@ await b.close();"""
 def build(hid, fmt):
     hid, fmt = str(int(hid)), fmt.upper()
     rid = f"h{hid}_{fmt}"
+    page = "parable.html" if fmt == "P" else "reminder.html"
     run(PY + ["pipeline/verify_hadith.py", hid], "hadith gate")
-    run(PY + ["pipeline/hadith_prepare.py", hid, fmt], "prepare")
-    run(PY + ["pipeline/verify_hadith.py", hid, fmt], "reel gate")
+    if fmt == "P":   # hand-made parable scene: every string is a verbatim slice, asserted by parable_prepare.py
+        run(PY + ["pipeline/parable_prepare.py", f"h{hid}"], "prepare (parable)")
+    else:
+        run(PY + ["pipeline/hadith_prepare.py", hid, fmt], "prepare")
+        run(PY + ["pipeline/verify_hadith.py", hid, fmt], "reel gate")
     ddir = ROOT / "data" / f"h_{hid}_{fmt}"
     run(PY + ["pipeline/sfx.py", ddir / "render_data.json"], "sound")
-    run([NODE, "renderer/tests/motion_check.mjs", "--data", (ddir / "render_data.json").relative_to(ROOT).as_posix()], "motion check (something moves in every 2 s)")
+    run([NODE, "renderer/tests/motion_check.mjs", "--page", page, "--data", (ddir / "render_data.json").relative_to(ROOT).as_posix()], "motion check (something moves in every 2 s)")
     rd = json.loads((ddir / "render_data.json").read_text(encoding="utf-8"))
     src = json.loads((ROOT / "data" / f"h_{hid}" / "source.json").read_text(encoding="utf-8"))
     verified = json.loads((ROOT / "data" / f"h_{hid}" / "verified.json").read_text(encoding="utf-8"))["verified_refs"]
@@ -85,7 +90,7 @@ def build(hid, fmt):
     out.mkdir(parents=True, exist_ok=True)
     name = f"BidunRiyaa_{rid}"
     video, preview, cover, sheet = out / f"{name}.mp4", out / f"{name}_preview.mp4", out / f"{name}_cover.jpg", out / f"{name}_review.pdf"
-    run([NODE, "renderer/render.mjs", "video", "--page", "reminder.html", "--data", (ddir / "render_data.json").relative_to(ROOT).as_posix(),
+    run([NODE, "renderer/render.mjs", "video", "--page", page, "--data", (ddir / "render_data.json").relative_to(ROOT).as_posix(),
          "--from", "0", "--to", str(rd["duration"]), "--crf", "18", "--out", video.relative_to(ROOT).as_posix()], "render")
     run(["ffmpeg", "-v", "error", "-y", "-ss", "0.5", "-i", video, "-frames:v", "1", "-q:v", "2", cover], "cover")
     run(["ffmpeg", "-v", "error", "-y", "-i", video, "-vf", "scale=720:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "27",
@@ -102,7 +107,7 @@ def build(hid, fmt):
                "title_ar": ar["title"].strip(), "title_en": (en.get("title") or "").strip(),
                "attribution_ar": (ar.get("attribution") or "").strip(), "attribution_en": (en.get("attribution") or "").strip(),
                "grade_ar": (ar.get("grade") or "").strip(), "grade_en": (en.get("grade") or "").strip(), "verified_refs": verified,
-               "categories": ar.get("categories"), "theme": rd["theme"], "motif": rd["motifs"][0]["motif"],
+               "categories": ar.get("categories"), "theme": rd["theme"], "motif": (rd.get("scene") or ((rd.get("motifs") or [{}])[0].get("motif")) or (rd.get("stage") or {}).get("setting")),
                "url_ar": src["meta"]["source_ar"], "url_en": src["meta"]["source_en"],
                "duration_s": round(float(probe["format"]["duration"]), 2),
                "streams": [{k: s.get(k) for k in ("codec_name", "width", "height")} for s in probe["streams"]],

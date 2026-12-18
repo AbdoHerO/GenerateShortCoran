@@ -19,7 +19,7 @@ const DATA = opt('data');
 if (!DATA) { console.error('usage: motion_check.mjs --data data/<id>/render_data.json'); process.exit(2); }
 const THR = Number(opt('thr', 0.004)), STEP = 0.5;
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, DATA), 'utf8'));
-const REM = data.kind === 'reminder';
+const REM = data.kind === 'reminder' || data.kind === 'parable';   // both measure the whole frame between the first card and the outro
 const PAGE = opt('page', REM ? 'reminder.html' : 'index.html');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf' };
 const srv = http.createServer((q, r) => {
