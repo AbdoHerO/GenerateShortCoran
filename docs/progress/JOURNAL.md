@@ -1425,3 +1425,17 @@ all 46 videos. Reports: `out/wip/review_5a_gloss.md`, `review_5b_gloss.md`, `rev
   source, the centre rosette or the sky while the Name or «ربك» was recited. Some glosses were about Allah, the Prophet ﷺ
   or Paradise. Al-Fatiha 1:3 was one of them. The renderer now never draws an arrow to `light`, `center` or `sky` in an
   ambient chapter. Ambient arrows go only to a plate or the ground. Renders built before this change are rebuilt.
+
+## 2026-12-18: podcast reels (side project)
+
+- The owner asked for short faceless cartoon reels cut from Fanjan 277 («كيف تنجح العلاقات مع ياسر الحزيمي»,
+  Thmanyah). The reels keep the original voice and are for private use only (Creative Hub drafts and local copies),
+  never YouTube.
+- Everything about this project lives in `docs/podcast_reels/README.md`: rules, files, how to resume, state and log.
+- Done this session:
+  - downloaded and checked the audio (not committed);
+  - added `podcast/fanjan_277/source.json` and `pipeline/podcast_transcribe.py`, a resumable Whisper transcription
+    (pass 1 for the whole episode, pass 2 per clip);
+  - added `pipeline/podcast_clips.py`;
+  - made the pass 1 transcript and the candidate clip list (`podcast/fanjan_277/clips.json`).
+- **Waiting on the owner:** which clips to make first.

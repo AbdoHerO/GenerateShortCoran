@@ -1,0 +1,125 @@
+# Podcast reels: Fanjan 277 as faceless cartoon shorts
+
+Separate project from the Quran series and « بدون رياء ». Started 2026-12-18 at the owner's request.
+**Read this whole file before working on it.** Current state and next step: section 6.
+
+## 1. Owner decisions (2026-12-18)
+- **Source:** Fanjan podcast (Thmanyah), episode 277, «كيف تنجح العلاقات مع ياسر الحزيمي», YouTube `pJ0auP7dbcY`,
+  November 2022, about 3 h 3 min. Facts in `podcast/fanjan_277/source.json`.
+- **Goal:** cut the episode into short vertical reels (about 30–60 s, one complete idea each). Each reel keeps the
+  original voice and turns the picture into a cartoon.
+- **Picture:** cartoon characters **without a face**: no eyes, no mouth, no nose, no eyebrows.
+- **Sound:** the **original audio of the episode**, cut without change. No voice-over, no AI voice.
+- **Use:** **private only.** Drafts in the owner's Creative Hub and copies on the owner's computer. **Not for YouTube
+  or any public upload.**
+  - Thmanyah owns the episode, and the owner chose this scope knowing it.
+  - If the owner later wants public posting, they must get Thmanyah's permission first. Remind them.
+
+## 2. Style reference: the owner's example reel
+The owner sent a 40 s, 720×1280 reel titled «من فيديو لريل». It is the same advert as sample 8 in
+`docs/without_riyaa/INVESTIGATION.md`. The file itself is media and is not committed. It shows:
+- **Palette:** warm sand and parchment background with soft clouds and a gentle sun. The architecture is a row of
+  arches and a stone floor. A thin maroon double frame runs round the picture with small rosettes in the corners.
+- **Title:** a calligraphic header at the top (Aref Ruqaa style) with a short underline.
+- **Characters:** flat cartoon men in thobe and shemagh, plus robed figures in muted colours (beige, green,
+  striped). They walk, point and stand by objects. **No facial features at all.**
+- **Objects that carry the idea:**
+  - framed pictures hanging on the wall;
+  - a big open book on a stand;
+  - a road to the horizon with signposts;
+  - a medal with a counter, and a calendar page;
+  - a profile disc with a "follow" button.
+- **Text:** one short Arabic phrase at a time, in black, at the top third. It changes with the speech, roughly every
+  1–3 s.
+- **Motion:** the camera pans along the wall, objects pop in with a small bounce, and the characters walk. Something
+  moves all the time.
+
+The studio already has most of this:
+- `renderer/js/reminder.js` has the **stage** look: a full-bleed cartoon scene, a hook band and a paper panel.
+- `renderer/js/scenes_lib.js` has faceless people, settings and the camera moves.
+Reuse them; do not start a new engine.
+
+## 3. Rules for this project
+1. **Faceless always.** Never draw eyes, a mouth, a nose or eyebrows on any figure.
+   - The host and the guest are shown as **generic** figures: never a likeness of the real people, and never a photo
+     or a video frame of them.
+2. **No religious depiction.** The rules of the Quran series still apply:
+   - Allah is never depicted;
+   - no prophet, angel or Companion is drawn as a person;
+   - nothing literal of the unseen;
+   - no violence.
+3. **Quran and hadith inside a clip.** The guest often quotes verses and hadiths.
+   - The **audio** is the guest's own voice and is kept as it is.
+   - **On screen, never type or "fix" Quranic text** (CLAUDE.md rule 1). Show a verse only by its surah and verse
+     number, or with its text taken from the Quran Foundation API by `[surah, verse]`.
+   - For a hadith, show only text taken verbatim from HadeethEnc, the way `pipeline/hadith_prepare.py` does.
+   - If the source of a quote cannot be confirmed, show no text for it.
+4. **Captions come from the transcript, not from memory.**
+   - Pass 2 (`large-v3`, beam 5) gives the words.
+   - Whisper makes mistakes in Gulf dialect. Every caption is listed on the review sheet for the owner to check by
+     ear.
+   - A caption may be corrected only to match what is heard. Never change what the speaker says.
+5. **Cuts.**
+   - Start and end only in a pause between sentences, never in the middle of a word or a thought.
+   - Keep the clip's meaning intact: never cut so the speaker seems to say something he does not mean. Examples:
+     dropping a "not", or keeping a question as if it were a statement.
+6. **Never commit the audio, the video or the transcript** to this public repository: `media/` and `data/` are
+   git-ignored.
+   - Commit only code, docs, the clip plan (times and short titles in our own words) and storyboards.
+   - Do not commit the Google Drive link to the audio either.
+
+## 4. Files
+| Path | Committed | What |
+|---|---|---|
+| `podcast/fanjan_277/source.json` | yes | episode facts, audio path + sha256, transcription settings |
+| `podcast/fanjan_277/clips.json` | yes | clip plan: id, start, end, title (our words), idea, status |
+| `pipeline/podcast_transcribe.py` | yes | pass 1 (whole episode) and pass 2 (one clip), resumable |
+| `pipeline/podcast_clips.py` | yes | helper: search the transcript, print a time range, cut a clip's audio |
+| `media/podcast/fanjan_277_huzaimi.mp3` | **no** | the episode audio (owner's Google Drive) |
+| `data/podcast/fanjan_277/chunks/*.json` | **no** | pass 1 checkpoints (10 min each) |
+| `data/podcast/fanjan_277/transcript.{json,txt}` | **no** | pass 1 merged: segments + word timings |
+| `data/podcast/fanjan_277/clips/<id>.words.json` | **no** | pass 2 words of one clip (captions) |
+
+## 5. How to resume in a new session
+1. Run `bash scripts/cloud-setup.sh`, then check out the working branch (CLAUDE.md, "Working conventions").
+2. **Get the audio.** Ask the owner for the Google Drive link of the episode MP3, then download it:
+   `curl -L -o media/podcast/fanjan_277_huzaimi.mp3 'https://drive.usercontent.google.com/download?id=<FILE_ID>&export=download&confirm=t'`
+   - YouTube and noTube links do **not** work from a cloud VM: YouTube asks to sign in, and noTube links are tied to
+     the browser that made them.
+   - Check the file: `sha256sum` must equal `audio.sha256` in `source.json`.
+3. **Install Whisper:** `.venv/bin/pip install faster-whisper`.
+   - Its PyAV decoder is skipped on purpose (PyAV 16 rejects `metadata_errors`). The script decodes with ffmpeg
+     instead.
+4. **Transcript (pass 1):** `.venv/bin/python -I -X utf8 pipeline/podcast_transcribe.py fanjan_277`.
+   - It takes about 37 min on 4 CPU cores, at about 5× real time, and resumes from its chunks.
+   - It ends with `TRANSCRIPT OK`.
+5. **Clip words (pass 2), per chosen clip:** `… pipeline/podcast_transcribe.py fanjan_277 --clip <id>`.
+6. Continue from section 6.
+
+## 6. State and next steps
+See the dated log at the end of this file. The newest entry is the current state.
+
+Pipeline:
+1. ✅ Audio downloaded and checked (sha256 in `source.json`).
+2. ✅ Pass 1 transcript of the whole episode (`large-v3-turbo`, int8, beam 1).
+3. ✅ Candidate clips listed in `podcast/fanjan_277/clips.json` (`status: "candidate"`).
+4. ⏳ **The owner picks the clips** and the first one to build. Mark them `status: "chosen"`.
+5. ☐ Pass 2 words for each chosen clip, then a caption check by ear.
+6. ☐ **Renderer:** a `podcast` mode on top of the stage look in `renderer/js/reminder.js`.
+   - The clip audio is the soundtrack.
+   - Captions are 1–3 words, timed to pass-2 words.
+   - Scenes come from `scenes_lib.js` with faceless figures.
+   - The parchment palette and frame follow section 2.
+   - Cover frame first; motion in every 2 s window.
+7. ☐ Storyboard per clip (`podcast/fanjan_277/storyboard/<id>.json`): scene beats tied to word times, picture
+   metaphor per idea.
+8. ☐ Build → frame sheet check → review sheet PDF (captions + times + frames) → Creative Hub **draft** on a new
+   platform (proposed id `podcast_reels`, own ledger `publish/ledger_podcast_reels.json`). Never `--approve`.
+
+## 7. Log
+- **2026-12-18:**
+  - Project started.
+  - Audio downloaded from the owner's Google Drive (252 MB, 192 kbps, 10 988 s).
+  - Whisper benchmark on 4 CPU cores: `large-v3-turbo` int8 beam 1 runs at about 4–5× real time with usable
+    Arabic.
+  - Pass 1 transcript started.

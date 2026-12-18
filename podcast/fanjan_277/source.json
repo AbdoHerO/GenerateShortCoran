@@ -1,0 +1,24 @@
+{
+  "project": "fanjan_277",
+  "title": "كيف تنجح العلاقات مع ياسر الحزيمي | بودكاست فنجان",
+  "show": "فنجان (Fanjan), episode 277",
+  "channel": "إذاعة ثمانية (Thmanyah), youtube.com/@thmanyahPodcasts",
+  "youtube_id": "pJ0auP7dbcY",
+  "published": "2022-11",
+  "speakers": {"host": "عبدالرحمن أبومالح (host of Fanjan)", "guest": "ياسر الحزيمي"},
+  "rights": "Owned by Thmanyah. Owner's decision (2026-12-18): private use only, drafts in Creative Hub and local copies; NOT for YouTube or any public upload. The audio is never committed.",
+  "audio": {
+    "path": "media/podcast/fanjan_277_huzaimi.mp3",
+    "format": "mp3 192 kbps 44.1 kHz stereo",
+    "duration_seconds": 10988.25,
+    "bytes": 263774019,
+    "sha256": "bbf9b63be3b058551dd537ff2a0f21795095f943013801916391ddbd56fb1963",
+    "where": "Owner's Google Drive (link kept out of this public repo: ask the owner for it)"
+  },
+  "transcribe": {
+    "pass1": {"model": "large-v3-turbo", "compute_type": "int8", "beam_size": 1, "chunk_seconds": 600,
+              "note": "whole episode; about 4x real time on 4 CPU cores (about 45 min)"},
+    "pass2": {"model": "large-v3", "compute_type": "int8", "beam_size": 5,
+              "note": "selected clips only; captions come from this pass"}
+  }
+}

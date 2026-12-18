@@ -95,6 +95,13 @@ The owner wants the production to run without stopping and without their action:
   - cancel the pending resume `send_later`, and do not schedule a new one;
   - report the final state to the owner.
 
+## Side project: podcast reels (owner request 2026-12-18)
+- The project cuts Fanjan 277 («كيف تنجح العلاقات مع ياسر الحزيمي») into faceless cartoon shorts that keep the
+  original voice. It is separate from the Quran scope above.
+- **Read `docs/podcast_reels/README.md` first.** It holds the rules, the files, how to resume and the current state.
+- Its output is for **private use only**: Creative Hub drafts and local copies, never YouTube.
+- Never commit its audio, video or transcript (`media/` and `data/` are git-ignored), nor the Drive link.
+
 ## Working conventions
 - **Start of a session:** `bash scripts/cloud-setup.sh` must print `SETUP OK`. Then work on the branch
   `production`: `git fetch origin && git checkout production && git pull` (create it from `main` the first time).
