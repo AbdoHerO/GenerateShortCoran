@@ -99,7 +99,7 @@ const PREDAWN = { top: '#0e1638', mid: '#26306a', low: '#56528a', hor: '#8a6c8e'
 const PREDAWN2 = { ...PREDAWN, top: '#16204a', mid: '#3a3e7a', low: '#7a6492', hor: '#b88a92', star: 0.45, grade: '#8a8cb8', night: 0.62 };
 const NIGHT = { ...TOD.night, moon: 0, win: 0.6 };
 // story time: the cover (t < 5.4) shows a slowed moment of the end of the night (shot 10b: his supplication)
-const storyT = (t) => (t < 5.4 ? 50.45 + 0.06 * t : t);
+const storyT = (t) => (t < 5.4 ? 50.8 + 0.035 * t : t);
 function tod(st) {
   if (st < 19.0) return K.palAt(st, [[5.4, PREDAWN], [19.0, PREDAWN2]]);
   if (st < 35.6) return K.palAt(st, [[24.6, TOD.morning2], [31.6, TOD.noon]]);
