@@ -192,7 +192,7 @@ function paintHouses() {
     }
     x.fillStyle = K.rgba('#2a1a10', 0.35); x.fillRect(cx - dw / 2 - 6, -4, dw + 12, 6);
   };
-  door(-LANE.x0 + DOOR.X, true, '#6e4a2c');
+  door(-LANE.x0 + DOOR.X, false, '#6e4a2c');
   door(-LANE.x0 - 1150, false, '#7a5634'); door(-LANE.x0 + 1260, false, '#6a4a30'); door(-LANE.x0 + 2420 - 1900, false, '#7e5a36');
   // the mud bench (mastaba) beside the door
   const bx = -LANE.x0 + 140;
@@ -587,7 +587,7 @@ function laneSet(ctx, cam, t, P, items, o = {}) {
 // the road: the man walks ahead at V, the camel OFF behind him on the rein; the lane: they come in and stop at X_STOP,
 // then the camel steps up close behind his shoulder
 const V = 160, OFF = 560, X_STOP = 268;
-const roadManX = (t) => V * t;
+const ROAD0 = 380, roadManX = (t) => ROAD0 + V * t;
 function laneManX(t) {
   if (t < 20.4) return -220 + V * (t - 17.6);
   if (t < 20.9) { const u = t - 20.4; return 228 + V * u - (V * u * u) / (2 * 0.5); }
@@ -609,7 +609,7 @@ const vel = (fn, t) => Math.abs(fn(t + 0.05) - fn(t - 0.05)) / 0.1;
 // the camel in the lane: she lowers her head to his hand / to him (nuzzle) at the end
 function laneCamel(t) {
   const X = laneCamelX(t), v = vel(laneCamelX, t);
-  const toHand = io(t, 22.0, 22.5) * (1 - io(t, 24.6, 25.2)) + io(t, 31.0, 31.6) * (1 - io(t, 36.8, 37.6));
+  const toHand = io(t, 21.9, 22.4) * (1 - io(t, 23.2, 23.9)) + io(t, 31.2, 32.2) * (1 - io(t, 36.8, 37.6));
   const nuzzle = io(t, 38.4, 39.4) * (1 - io(t, 44.0, 45.0)) + io(t, 46.4, 47.2) * (1 - io(t, 50.0, 51.0));
   const listen = pulse(t, 25.6, 26.2, 29.4, 30.0);
   return camelSt(t, X, v, { nx: 0.03 * toHand + 0.05 * nuzzle, ny: 0.05 * toHand + 0.1 * nuzzle, head: 0.1 * toHand + 0.25 * nuzzle - 0.06 * listen });
@@ -622,22 +622,24 @@ function roadMan(t) {
   a.pose.hands[0] = ROPE_HAND(t);
   return a;
 }
-// the man in the lane: walks in, stops; «هذه في سبيل الله»: far hand on her cheek, near palm opened forward; he listens;
-// he strokes her cheek; he lowers his head, a hand on his chest
+// the man in the lane: walks in, stops; «هذه في سبيل الله»: he turns to her and lays his hand on her neck, turns back and
+// opens his palm forward; he listens; he lowers his head, a hand on his chest; then he turns to his camel and stays with her
 function laneMan(t) {
   const a = { who: 'M', X: laneManX(t), Y: GY + 10, facing: 1, look: LOOK };
   if (t < 20.9) { a.pose = K.walkPose((a.X + 220) / MH, { lean: 0.05 }); a.pose.hands[0] = ROPE_HAND(t); return a; }
-  const cheek = io(t, 21.9, 22.4) * (1 - io(t, 24.7, 25.2)) + io(t, 31.0, 31.6) * (1 - io(t, 36.9, 37.5));
-  const face = io(t, 46.4, 47.0) * (1 - io(t, 50.2, 50.8));      // (turned to her) the near hand on her face
-  const stroke = 0.02 * Math.sin(t * 2.6);
-  const offer = pulse(t, 22.7, 23.2, 24.2, 24.8);
-  const listen = pulse(t, 25.6, 26.2, 29.6, 30.2);
+  const stroke = 0.015 * Math.sin(t * 2.6);
+  const neck = pulse(t, 21.85, 22.15, 22.45, 22.75);
+  const offer = pulse(t, 23.0, 23.45, 24.3, 24.9);
+  const listen = pulse(t, 25.6, 26.2, 29.6, 30.2) + 0.6 * pulse(t, 31.0, 31.6, 36.6, 37.4);
   const bow = io(t, 37.8, 38.6) * (1 - io(t, 43.6, 44.6)), chest = io(t, 38.0, 38.6) * (1 - io(t, 43.4, 44.2));
-  const hf = mixP(ROPE_HAND(t), [-0.12 + stroke, -0.8 + stroke * 0.5], cheek);
-  let hn = mixP(REST[1], [0.3, -0.62], offer); hn = mixP(hn, [0.08, -0.66], chest); hn = mixP(hn, [0.24, -0.8 + stroke], face);
-  // after the words he turns to his camel (44.8) and stays with her
-  a.facing = t < 44.8 ? 1 : turn(t, 44.8, 1, -1, 0.35);
-  a.pose = K.standPose({ lean: 0.02 + 0.03 * offer + 0.04 * bow, hands: [hf, hn], headTilt: -0.07 * listen + 0.16 * bow + 0.03 * cheek + 0.06 * face + breathe(t) });
+  const face = io(t, 46.4, 47.0) * (1 - io(t, 50.2, 50.8));
+  const hold = [-0.07, -0.5 + 0.006 * Math.sin(t * 1.7)];
+  let hn = mixP(REST[1], [0.22, -0.74], neck); hn = mixP(hn, [0.3, -0.62], offer); hn = mixP(hn, [0.08, -0.66], chest);
+  hn = mixP(hn, [0.24, -0.8 + stroke], face);
+  if (t < 22.7) a.facing = turn(t, 21.45, 1, -1, 0.32);
+  else if (t < 44.8) a.facing = turn(t, 22.7, -1, 1, 0.32);
+  else a.facing = turn(t, 44.8, 1, -1, 0.35);
+  a.pose = K.standPose({ lean: 0.02 + 0.05 * neck + 0.03 * offer + 0.04 * bow, hands: [hold, hn], headTilt: -0.07 * listen + 0.16 * bow + 0.05 * neck + 0.06 * face + breathe(t) });
   return a;
 }
 // draw the man (+ his shadow) and return his screen data
@@ -674,7 +676,7 @@ function dust(ctx, cam, t, P) {
   const z = cam.z, life = 0.9, stepD = 0.31 * MH;
   const k1 = Math.floor(roadManX(t) / stepD);
   for (let k = k1 - 3; k <= k1; k++) {
-    const X = k * stepD, age = t - X / V; if (age < 0 || age > life) continue;
+    const X = k * stepD, age = t - (X - ROAD0) / V; if (age < 0 || age > life) continue;
     const [x, y] = K.proj(cam, X + 30, GY + 14, 1), u = age / life;
     K.puff(ctx, x - u * 20 * z, y - (8 + 26 * u) * z, (14 + 30 * u) * z, '#e8cfa6', 0.32 * (1 - u), k);
   }
@@ -742,7 +744,7 @@ function S4(ctx, t) {
 function S5(ctx, t) {
   const cam = cl(kf(t, [[21.0, X_STOP - 170], [25.4, X_STOP - 130]]), kf(t, [[21.0, 1.5], [25.4, 1.62]]), kf(t, [[21.0, 1780], [25.4, 1790]]));
   const out = laneShot(ctx, t, cam, { noDoves: false });
-  ANCH.fsb = anchorAbove(out.M, 40);
+  ANCH.fsb = anchorAbove(out.M, 150);
 }
 // close: he lifts his head and listens; she chews by his shoulder
 function S6(ctx, t) {
