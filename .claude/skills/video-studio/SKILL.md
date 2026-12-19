@@ -1,0 +1,136 @@
+---
+name: video-studio
+description: Produce and publish the owner's animated vertical Islamic and educational videos from the GenerateShortCoran repo. It covers three series - Quran recitation videos («Coran»), authentic-hadith story reels («بدون رياء»), and faceless-cartoon podcast reels («علاقات»), the last cut from a podcast with the guest's original voice. Use it for any work on these videos, on a new podcast or on prophet stories: setup, storyboards, rendering, review, Creative Hub drafts, captions, git and progress tracking.
+---
+
+# Video Studio (GenerateShortCoran)
+
+The owner makes animated 9:16 reels. They review **drafts** in their Creative Hub and approve them themselves.
+Accuracy and adab come first: one mistake in Quran or hadith text is unacceptable. Talk to the owner in
+**Arabic**; write code, commits and docs in English.
+
+## Start of every session
+1. Get the repo: `git clone https://github.com/AbdoHerO/GenerateShortCoran`, then
+   `git fetch origin && git checkout production && git pull`. `production` is the source of truth; `main` is stale.
+2. `bash scripts/cloud-setup.sh` must print `SETUP OK`.
+   - Podcast work also needs `.venv/bin/pip install faster-whisper numpy`.
+   - Render with `CHROME_PATH=/opt/pw-browsers/chromium`, or your machine's Chromium.
+3. Read `docs/HANDOFF.md` (the full map), then `CLAUDE.md` (the absolute rules), then the spec of the series you
+   work on:
+   - **Quran:** `docs/MASTER_DOCUMENTATION.md`, `docs/STORYBOARD_GUIDE.md`, `docs/progress/STATUS.md`.
+   - **« بدون رياء »:** `docs/without_riyaa/SPEC.md`, `docs/without_riyaa/INVESTIGATION.md`.
+   - **«علاقات» podcast:** `docs/podcast_reels/README.md`, `docs/podcast_reels/STORYBOARD.md`,
+     `docs/podcast_reels/ANIMATION_STYLES.md`, `podcast/fanjan_277/PROGRESS.md`.
+4. Check the usage limit before token-heavy work. At 95% or more of the 5-hour window, stop the token work, schedule
+   a resume at the reset + 1 minute, and end the turn.
+
+## Absolute rules (never break them)
+- **Text:** never type, generate or "fix" Quran text, translation, tafsir or hadith; copy them from the APIs only.
+  The AI voice never reads the Quran.
+- **People:** faceless always: no eyes, mouth, nose or eyebrows. Generic figures, never a real person's likeness.
+- **Never depict:**
+  - Allah;
+  - the Prophet Muhammad ﷺ, in any form;
+  - angels as people;
+  - the unseen: Paradise, Hell, Judgement, jinn, Iblis.
+- **Prophets and honoured people:**
+  - prophets only as blue labelled light drops;
+  - angels only as gold drops;
+  - al-Khidr, Yusha', Dhul-Qarnayn and Maryam only as green drops.
+- **Content:** no violence, no blood, no mocking. Never cut a sentence so its meaning changes.
+- **Per series:**
+  - « بدون رياء »: adult men only, hadiths graded «صحيح» only.
+  - «علاقات»: women in an abaya and hijab, and no man-woman physical contact.
+- **Titles:** 2–4 words of MSA, no diacritics, never Quran wording.
+- **Every video:**
+  - opens on its cover frame (the thumbnail that tells the subject) and exports `cover.jpg`;
+  - moves in every 2-second window.
+- **Gates:** a gate must print PASSED before any build:
+  - `pipeline/verify.py` (Quran);
+  - `pipeline/verify_hadith.py` (hadith);
+  - `pipeline/podcast_verify.py` (podcast).
+  Never weaken a check: fix the storyboard.
+- **Creative Hub:**
+  - drafts only: `--confirm`, **never `--approve`**, always with the review sheet PDF;
+  - never re-import an id that is in a ledger; a changed video goes up as « - v2 ».
+- **Secrets:**
+  - `CREATIVE_HUB_TOKEN` lives only in an environment variable and is sent only to
+    `https://creatives.abdocloud.com/api/agent/v1`;
+  - never print, log, write or commit it;
+  - never read it from the `.env` committed on `main`.
+- **The repo is public:**
+  - never commit `media/`, `data/` (except `data/catalog.json`), `out/`, audio, video, transcripts, `.env` or Drive
+    links;
+  - commit plans, storyboards, ledgers, progress files and code, then push your branch and
+    `git push origin HEAD:production`. Merge `origin/production` first; other sessions push too.
+
+## Workflows (commands; details are in the docs)
+**Quran series** (platform « Coran », ledger `publish/ledger.json`):
+
+```
+audit_surah.py <n>
+produce.py new <ch> <from> <to> --reciter 97
+verify.py storyboard/<id>.json
+produce.py build <id>
+node renderer/render.mjs sheet …
+publish_hub.py plan <ch>
+publish_hub.py upload <plan>
+```
+
+Scope: surahs 1–15 and 18 only, and 59 videos wait on owner decisions in `docs/progress/DECISIONS_NEEDED.md`.
+
+**« بدون رياء »** (platform `without_riyaa`, ledger `publish/ledger_without_riyaa.json`):
+
+```
+hadith_fetch.py <id>
+verify_hadith.py
+parable_prepare.py      # scene: pipeline/parable_scenes/h<id>.json + renderer/js/parables/h<id>.js
+vo.py <id> --labels …   # AI voice: hadith and narration only, every sentence checked by Whisper
+vo_retime.py <id>
+reel_build.py <id> P
+publish_reels.py plan …
+publish_reels.py upload …
+```
+
+**«علاقات» podcast reels** (platform `podcast_reels`, ledger `publish/ledger_podcast_reels.json`):
+1. Get the audio from the owner's Google Drive:
+   `curl -L 'https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t'`. YouTube and noTube
+   fail from cloud machines.
+2. `podcast_transcribe.py <p>` (pass 1), then pick the clips into `podcast/<p>/clips.json`:
+   `podcast_clips.py <p> snap|md|previews`.
+3. `podcast_transcribe.py <p> --clip all` (pass 2: caption words).
+4. Storyboards go in `podcast/<p>/storyboard/<clip>.json`:
+   - follow `STORYBOARD.md` and use only names from `renderer/js/podcast_catalog.json`;
+   - at least 3 scenes, a beat at least every 3 s, at least 4 prop kinds;
+   - real interactions, mood and camera changes, and the style fitted to the clip.
+5. `podcast_verify.py <clip>` (gate).
+6. Build in two lanes: `SHARD=0 NSHARD=2 bash scripts/podcast_queue.sh` and the same with `SHARD=1`. Each video takes
+   about 3.5 min. Look at `out/podcast/<clip>/sheet.png`.
+7. `CREATIVE_HUB_URL=… CREATIVE_HUB_TOKEN=… bash scripts/podcast_checkin.sh` publishes the current builds, then
+   commits and pushes.
+8. Captions: write `podcast/<p>/captions.json`, then run `podcast_copy.py`. Each caption has Arabic first, then the
+   same in English, with emojis, a question, the credit (guest, show, publisher) and hashtags, in at most 2,200
+   characters, with no Quran or hadith text.
+
+## Creative Hub API essentials
+- **Base URL:** `https://creatives.abdocloud.com/api/agent/v1`.
+- **Importing:** build a ZIP with `tools/creative-hub/build_creative_zip.py` (file names must be unique per folder),
+  then run `node tools/creative-hub/creative-hub-agent.mjs import <zip> --confirm`.
+- **Editing:**
+  - `GET /creatives?q=…` and `GET /creatives/:id` read creatives;
+  - `PATCH /creatives/:id` changes name, description, tags or keywords;
+  - `POST /creatives/:id/texts {label, body}` adds or replaces a text with that label;
+  - `DELETE /creatives/:id/texts/:id` removes one.
+  - From Python, send a `User-Agent` header and retry on 429 or 5xx.
+- **If an upload is cut off:** list `GET /imports?limit=5`. If yours is COMPLETED, record it with
+  `podcast_publish.py record <plan> <importId>`; never upload it again.
+
+## Long jobs in cloud sessions
+- Background processes can die when a turn ends. Stay in the turn while queues run: sleep about 9 minutes, then
+  check and publish, and repeat.
+- After any restart, run `pgrep` and restart the jobs.
+- Foreground commands time out at about 10 minutes.
+
+## When unsure
+Draw less, quote nothing, and ask the owner only for decisions that are really theirs: rights, public posting,
+content scope. Everything else follows these rules and the docs.
