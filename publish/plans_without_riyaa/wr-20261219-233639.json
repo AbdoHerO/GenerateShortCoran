@@ -1,0 +1,170 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/wr-20261219-233639.zip",
+ "badges": [
+  {
+   "name": "الزكاة",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "مثل نبوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "حديث صحيح",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#BE185D"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "الأدعية والأذكار",
+   "color": "#1F4D3F"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Reel - لا تُلْحِفُوا في المسأَلة، فوالله لا يَسْألني أحدٌ منكم شيئًا، فَتُخْرِجَ له مسألته منِّي شيئًا وأنا له كارِهٌ، فيُبَارَك له فيما أَعْطَيتُه - Parable - h3580_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الزكاة",
+   "badges": [
+    "الزكاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "لا تُلْحِفُوا في المسأَلة، فوالله لا يَسْألني أحدٌ منكم شيئًا، فَتُخْرِجَ له مسألته منِّي شيئًا وأنا له كارِهٌ، فيُبَارَك له فيما أَعْطَيتُه\n\nعن معاوية بن أبي سفيان رضي الله عنهما قال: قال رسول الله صلى الله عليه وسلم : «لا تُلْحِفُوا في المسأَلة، فوالله لا يَسْألني أحدٌ منكم شيئًا، فَتُخْرِجَ له مسألته منِّي شيئًا وأنا له كارِهٌ، فيُبَارَك له فيما أَعْطَيتُه».\n\nرواه مسلم · صحيح\nصحيح مسلم (1038)\n\nDo not be importunate in asking (for something), for by Allah, if one of you asked me for something and I gave it to him while I am reluctant, there will be no blessing in what I gave him\nAbu ‘Abdur-Rahmān Mu‘āwiyah ibn Abi Sufyān (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Do not be importunate in asking (for something), for by Allah, if one of you asked me for something and I gave it to him while I am reluctant, there will be no blessing in what I gave him.\"\nNarrated by Muslim · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الزكاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "لا تُلْحِفُوا في المسأَلة، فوالله لا يَسْألني أحدٌ منكم شيئًا، فَتُخْرِجَ له مسألته منِّي شيئًا وأنا"
+    },
+    {
+     "label": "YouTube description",
+     "text": "لا تُلْحِفُوا في المسأَلة، فوالله لا يَسْألني أحدٌ منكم شيئًا، فَتُخْرِجَ له مسألته منِّي شيئًا وأنا له كارِهٌ، فيُبَارَك له فيما أَعْطَيتُه\nعن معاوية بن أبي سفيان رضي الله عنهما قال: قال رسول الله صلى الله عليه وسلم : «لا تُلْحِفُوا في المسأَلة، فوالله لا يَسْألني أحدٌ منكم شيئًا، فَتُخْرِجَ له مسألته منِّي شيئًا وأنا له كارِهٌ، فيُبَارَك له فيما أَعْطَيتُه».\nرواه مسلم · صحيح · صحيح مسلم (1038)\n\nDo not be importunate in asking (for something), for by Allah, if one of you asked me for something and I gave it to him while I am reluctant, there will be no blessing in what I gave him\nAbu ‘Abdur-Rahmān Mu‘āwiyah ibn Abi Sufyān (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Do not be importunate in asking (for something), for by Allah, if one of you asked me for something and I gave it to him while I am reluctant, there will be no blessing in what I gave him.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3580\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « Do not be importunate in asking (for something), for by Allah, if one of you asked me for something and I gave it to him while I am reluctant, there will be no blessing in what I gave him » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3580"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3580_P · HadeethEnc 3580 · video sha256 db97d1b665b6",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3580_P/BidunRiyaa_h3580_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3580_P/BidunRiyaa_h3580_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3580_P/BidunRiyaa_h3580_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3580_P/BidunRiyaa_h3580_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - اللهم إني أسألك الهدى والتقى، والعفاف والغنى - Parable - h3596_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الأدعية والأذكار",
+   "badges": [
+    "الأدعية والأذكار",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "اللهم إني أسألك الهدى والتقى، والعفاف والغنى\n\nعَنْ عَبْدِ اللهِ بْنِ مَسْعُودٍ رَضيَ اللهُ عنهُ عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ أَنَّهُ كَانَ يَقُولُ: «اللهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى، وَالْعَفَافَ وَالْغِنَى».\n\nرواه مسلم · صحيح\nصحيح مسلم (4/ 2087) (2721).\n\nAllāhumma inni as’aluka al-huda wa at-tuqa wa al-‘afāf wa al-ghina (O Allah, I ask You for guidance, piety, chastity, and self-sufficiency)\n‘Abdullah ibn Mas‘ūd (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) used to say: \"Allāhumma inni as’aluka al-huda wa at-tuqa wa al-‘afāf wa al-ghina (O Allah, I ask You for guidance, piety, chastity, and self-sufficiency).\"\nNarrated by Muslim · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الأدعية_والأذكار #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "اللهم إني أسألك الهدى والتقى، والعفاف والغنى | رواه مسلم | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "اللهم إني أسألك الهدى والتقى، والعفاف والغنى\nعَنْ عَبْدِ اللهِ بْنِ مَسْعُودٍ رَضيَ اللهُ عنهُ عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ أَنَّهُ كَانَ يَقُولُ: «اللهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى، وَالْعَفَافَ وَالْغِنَى».\nرواه مسلم · صحيح · صحيح مسلم (4/ 2087) (2721).\n\nAllāhumma inni as’aluka al-huda wa at-tuqa wa al-‘afāf wa al-ghina (O Allah, I ask You for guidance, piety, chastity, and self-sufficiency)\n‘Abdullah ibn Mas‘ūd (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) used to say: \"Allāhumma inni as’aluka al-huda wa at-tuqa wa al-‘afāf wa al-ghina (O Allah, I ask You for guidance, piety, chastity, and self-sufficiency).\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3596\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 2 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « Allāhumma inni as’aluka al-huda wa at-tuqa wa al-‘afāf wa al-ghina (O Allah, I ask You for guidance, piety, chastity, and self-sufficiency) » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3596"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3596_P · HadeethEnc 3596 · video sha256 a3c2b305f8a8",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3596_P/BidunRiyaa_h3596_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3596_P/BidunRiyaa_h3596_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3596_P/BidunRiyaa_h3596_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3596_P/BidunRiyaa_h3596_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h3580_P",
+  "h3596_P"
+ ],
+ "_video_sha256": {
+  "h3580_P": "db97d1b665b626fac9326b21a25ac38140fb4f6fe9db84b4561cf25f3039db8d",
+  "h3596_P": "a3c2b305f8a84dca8080c7d2d325946140153deb5c79202a1e3bf422211bdf6f"
+ }
+}
