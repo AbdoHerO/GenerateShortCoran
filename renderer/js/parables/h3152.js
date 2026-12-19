@@ -468,7 +468,7 @@ function roadShot(ctx, t, cam, o = {}) {
   const list = [];
   scenery(ctx, cam, t, P, list);
   const C = camelSt(ts), M = manSt(ts), out = {};
-  const riding = ts >= 31.3;
+  const riding = o.riding ?? ts >= 31.3;   // S7 keeps him standing, S8 seats him: the dissolve between them is the mount
   list.push({ Y: C.Y, f: () => {
     const [x, y, z] = K.proj(cam, C.X, C.Y, 1);
     castShadow(ctx, x, y, CH * z, P, 1, 0.5);
@@ -575,13 +575,13 @@ function S6(ctx, t) {
 // the stern repetition: he nods, goes to its shoulder, pulls the rope down: the camel kneels
 function S7(ctx, t) {
   const cam = cl(kf(t, [[26.6, X_NEAR + 160], [28.4, X_STOP + 380], [31.2, X_STOP + 400]]), kf(t, [[26.6, 1.3], [31.2, 1.42]]), kf(t, [[26.6, 1780], [31.2, 1800]]));
-  roadShot(ctx, t, cam);
+  roadShot(ctx, t, cam, { riding: false });
   ANCH.r3 = TOPC;
 }
 // he sits on it; it rises, hind legs first, then the forelegs
 function S8(ctx, t) {
   const cam = cl(kf(t, [[31.2, X_STOP + 330], [33.4, X_STOP + 350]]), kf(t, [[31.2, 1.25], [33.4, 1.15]]), kf(t, [[31.2, 1760], [33.4, 1740]]));
-  roadShot(ctx, t, cam);
+  roadShot(ctx, t, cam, { riding: true });
 }
 // tracking: he rides on, upright; the road moves under them
 function S9(ctx, t) {
@@ -596,7 +596,7 @@ function S10(ctx, t) {
   roadShot(ctx, t, cam, { birds: 44 });
 }
 const SHOTS = [[0, S0, 0], [6.0, S1, 0.9], [10.8, S2, 0.5], [14.4, S3, 0], [16.6, S4, 0], [20.6, S5, 0], [23.8, S6, 0], [26.6, S7, 0],
-  [31.2, S8, 0.4], [33.4, S9, 0], [40.0, S10, 0.8]];
+  [31.2, S8, 0.6], [33.4, S9, 0], [40.0, S10, 0.8]];
 function draw(ctx, t) {
   for (const k in ANCH) delete ANCH[k];
   let i = SHOTS.length - 1;
