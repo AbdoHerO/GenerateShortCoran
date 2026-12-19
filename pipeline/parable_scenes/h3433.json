@@ -206,5 +206,12 @@
    "offset": 38.8,
    "gain": 0.5
   }
- ]
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
 }
