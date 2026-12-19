@@ -210,4 +210,12 @@ The live state is in **`podcast/fanjan_277/PROGRESS.md`**: one row per clip. Reg
     - review the drafts;
     - check the captions by ear (Whisper errors in dialect, listed on each review sheet).
     - Any clip to fix: edit its storyboard, then rebuild. It goes up as « - v2 ».
+- **2026-12-19: Instagram / Facebook captions** (owner request).
+  - Every creative now has two texts, « Instagram caption » and « Facebook caption ».
+  - Each caption is Arabic first, then the same in English, with emojis, a question for comments, the credit (guest,
+    Fanjan, Thmanyah) and hashtags. They are 720–954 characters.
+  - The texts are in `podcast/fanjan_277/captions.json`; `pipeline/podcast_copy.py` sends them. The old internal
+    « Note » is removed.
+  - The rights note is kept in the description: the audio belongs to Thmanyah, so check before posting publicly.
+  - The videos are unchanged.
 
