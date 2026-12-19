@@ -1,0 +1,342 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261218-205256.zip",
+ "badges": [
+  {
+   "name": "علاقات",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "لوحة حية",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "ألوان مسطحة",
+   "color": "#B08A43"
+  },
+  {
+   "name": "رق الحكايات",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "علاقات - سؤال إلى رجل معمر - c18",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/لوحة حية",
+   "badges": [
+    "علاقات",
+    "لوحة حية",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«سؤال إلى رجل معمر» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 5742.7–5804.8 s · Asked who deserves to be called a fine man, a 114-year-old said 'everyone nowadays', because money now covers every need, while in his day you bore a difficult neighbour because you needed him to watch your children when you travelled.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "painterly",
+    "c18"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c18 · Fanjan 277 · video sha256 e0d69170da10",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c18/pub/alaqat_c18.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c18/pub/alaqat_c18_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c18/pub/alaqat_c18_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c18/pub/alaqat_c18_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - فخ العيش بسرعة - c19",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ألوان مسطحة",
+   "badges": [
+    "علاقات",
+    "ألوان مسطحة",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«فخ العيش بسرعة» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 6163.6–6230.1 s · A quick finger-counting riddle shows that a hurried mind repeats its last answer; life at speed works against wisdom, awareness, wonder, calm and devotion, so you can be busy without being effective.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "flat",
+    "c19"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c19 · Fanjan 277 · video sha256 239fea962c4b",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c19/pub/alaqat_c19.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c19/pub/alaqat_c19_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c19/pub/alaqat_c19_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c19/pub/alaqat_c19_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - الفضل فوق العدل - c20",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/رق الحكايات",
+   "badges": [
+    "علاقات",
+    "رق الحكايات",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«الفضل فوق العدل» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 6398.4–6462.7 s · If you agreed 50 with a worker, paying 50 is fair, but you may have wronged him unknowingly, so give 70, not as a benefactor but as someone seeking to be just; apply the same to your spouse and children.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "parchment",
+    "c20"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c20 · Fanjan 277 · video sha256 15c455134c82",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c20/pub/alaqat_c20.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c20/pub/alaqat_c20_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c20/pub/alaqat_c20_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c20/pub/alaqat_c20_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - درس من السباك - c21",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ألوان مسطحة",
+   "badges": [
+    "علاقات",
+    "ألوان مسطحة",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«درس من السباك» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 6556.7–6596.5 s · A plumber insisted on agreeing the price first, so that being nice now would not turn into a quarrel later; contracts are not bad, they have their place, and wisdom is using each approach in its context.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "flat",
+    "c21"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c21 · Fanjan 277 · video sha256 81a90d0b51db",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c21/pub/alaqat_c21.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c21/pub/alaqat_c21_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c21/pub/alaqat_c21_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c21/pub/alaqat_c21_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - التفسير يصنع ردك - c22",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ألوان مسطحة",
+   "badges": [
+    "علاقات",
+    "ألوان مسطحة",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«التفسير يصنع ردك» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 6877.1–6925.5 s · Between an action and your reaction lies your interpretation of it; a slap on the back from a stranger angers you but from your uncle makes you smile, so it is your reading, not the act, that drives your response.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "flat",
+    "c22"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c22 · Fanjan 277 · video sha256 014520177c67",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c22/pub/alaqat_c22.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c22/pub/alaqat_c22_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c22/pub/alaqat_c22_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c22/pub/alaqat_c22_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - أحسن الظن لترتاح - c23",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ألوان مسطحة",
+   "badges": [
+    "علاقات",
+    "ألوان مسطحة",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«أحسن الظن لترتاح» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 6925.5–6976.0 s · A honk or an unanswered call can be read as rudeness or as someone in a hurry or busy; interpreting kindly is for your own peace, since interpretation has many possibilities and the morally poor pick the worst one.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "flat",
+    "c23"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c23 · Fanjan 277 · video sha256 1b843b2f0a17",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c23/pub/alaqat_c23.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c23/pub/alaqat_c23_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c23/pub/alaqat_c23_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c23/pub/alaqat_c23_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "c18",
+  "c19",
+  "c20",
+  "c21",
+  "c22",
+  "c23"
+ ],
+ "_video_sha256": {
+  "c18": "e0d69170da10056273e6c7f4019e1b2a63bb229454841b4617ab9c24638ad0a9",
+  "c19": "239fea962c4b2585f5c38e4a0cf10434be32e58cb4f7e79152055d48fad7cb96",
+  "c20": "15c455134c82009c167d7b2da40bc8960427188e31064a5f937897b876c47d4d",
+  "c21": "81a90d0b51dbe2a57ee8b7cd7a0a383aa7eefd81cffb78892c047e1132c37b40",
+  "c22": "014520177c67ebae94269890d632b23987e0e86f779b3fc382b8dcc2eae61d69",
+  "c23": "1b843b2f0a174bdc280489f24d920155680b0f5218ce64b4b2fc33326b005782"
+ }
+}
