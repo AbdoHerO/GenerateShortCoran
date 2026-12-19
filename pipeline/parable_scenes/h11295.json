@@ -1,0 +1,248 @@
+{
+ "hid": "11295",
+ "style": "story_prayer",
+ "theme": "dawn",
+ "duration": 69.0,
+ "hook": [
+  1.0,
+  6.4
+ ],
+ "labels": [
+  {
+   "key": "nar",
+   "ar": [
+    "عن ابي مسعود الانصاري رضي الله عنه قال:",
+    1
+   ],
+   "en": [
+    "Abu Mas‘ūd al-Ansāri (may Allah be pleased with him) reported:",
+    1
+   ],
+   "start": 6.8,
+   "end": 12.0
+  },
+  {
+   "key": "man",
+   "ar": [
+    "قال رجل يا رسول الله،",
+    1
+   ],
+   "en": [
+    "A man said: \"O Messenger of Allah,",
+    1
+   ],
+   "start": 12.6,
+   "end": 16.0
+  },
+  {
+   "key": "late",
+   "ar": [
+    "لا اكاد ادرك الصلاة مما يطول بنا فلان،",
+    1
+   ],
+   "en": [
+    "I would almost fail to attend the prayer because so-and-so prolongs it when he leads us.\"",
+    1
+   ],
+   "start": 16.6,
+   "end": 22.2
+  },
+  {
+   "key": "angry",
+   "ar": [
+    "فما رايت النبي صلى الله عليه وسلم في موعظة اشد غضبا من يومئذ،",
+    1
+   ],
+   "en": [
+    "I never saw the Prophet (may Allah's peace and blessings be upon him) more angry in giving admonition than he was on that day.",
+    1
+   ],
+   "start": 22.8,
+   "end": 31.0
+  },
+  {
+   "key": "people",
+   "ar": [
+    "ايها الناس، انكم منفرون،",
+    1
+   ],
+   "en": [
+    "O people, you cause aversion to others.",
+    1
+   ],
+   "start": 31.6,
+   "end": 35.4
+  },
+  {
+   "key": "light",
+   "ar": [
+    "فمن صلى بالناس فليخفف،",
+    1
+   ],
+   "en": [
+    "Whoever leads people in prayer should make it brief,",
+    1
+   ],
+   "start": 35.8,
+   "end": 39.4
+  },
+  {
+   "key": "sick",
+   "ar": [
+    "فان فيهم المريض،",
+    1
+   ],
+   "en": [
+    "for among them are the sick,",
+    1
+   ],
+   "start": 39.8,
+   "end": 42.8
+  },
+  {
+   "key": "weak",
+   "ar": [
+    "والضعيف،",
+    1
+   ],
+   "en": [
+    "the weak,",
+    1
+   ],
+   "start": 43.2,
+   "end": 45.8
+  },
+  {
+   "key": "need",
+   "ar": [
+    "وذا الحاجة",
+    1
+   ],
+   "en": [
+    "and those with needs to be fulfilled",
+    1
+   ],
+   "start": 46.2,
+   "end": 49.0
+  }
+ ],
+ "split": {
+  "ar": [
+   "فما رايت النبي",
+   1
+  ],
+  "en": [
+   "I never saw the Prophet",
+   1
+  ]
+ },
+ "pages": [
+  50.2,
+  59.4,
+  67.0
+ ],
+ "source_at": 63.4,
+ "outro": [
+  67.0,
+  69.0
+ ],
+ "sfx": [
+  {
+   "type": "crickets",
+   "start": 0.0,
+   "end": 12.6,
+   "gain": 0.16
+  },
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 69.0,
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "who": "worker",
+   "start": 12.4,
+   "end": 14.7,
+   "period": 0.56,
+   "offset": 12.4,
+   "gain": 0.8
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 13.0,
+   "end": 19.0,
+   "at": [
+    14.95,
+    17.1,
+    18.2
+   ],
+   "gain": 0.4
+  },
+  {
+   "type": "crickets",
+   "start": 19.0,
+   "end": 22.6,
+   "gain": 0.1
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 23.0,
+   "end": 26.0,
+   "at": [
+    24.4,
+    25.1
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 39.0,
+   "end": 49.0,
+   "at": [
+    40.6,
+    44.0,
+    47.0
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "shimmer",
+   "start": 49.0,
+   "end": 69.0,
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "who": "leave",
+   "start": 52.0,
+   "end": 62.0,
+   "period": 0.66,
+   "offset": 52.0,
+   "gain": 0.45
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 69.0,
+   "at": [
+    6.4,
+    12.4,
+    16.4,
+    19.0,
+    22.6,
+    26.8,
+    31.4,
+    35.6,
+    39.6,
+    43.0,
+    46.0,
+    49.4
+   ],
+   "gain": 0.16
+  }
+ ]
+}
