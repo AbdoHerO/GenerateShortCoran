@@ -1,0 +1,38 @@
+{
+ "hid": "3880",
+ "style": "story_town",
+ "theme": "ivory",
+ "duration": 76.2,
+ "hook": [1.0, 5.0],
+ "labels": [
+  {"key": "p1", "ar": ["مر رجل على النبي صلى الله عليه وسلم", 1], "en": ["a man passed by the Prophet (may Allah's peace and blessings be upon him)", 1], "start": 5.5, "end": 10.0},
+  {"key": "q1", "ar": ["ما رايك في هذا؟", 1], "en": ["What do you say about this man?", 1], "start": 11.2, "end": 13.3},
+  {"key": "a1", "ar": ["رجل من اشراف الناس", 1], "en": ["He is one of the noblest of people.", 1], "start": 13.8, "end": 16.5},
+  {"key": "a2", "ar": ["هذا والله حري ان خطب ان ينكح، وان شفع ان يشفع", 1], "en": ["By Allah, if he proposes marriage his proposal deserves to be accepted, and if he intercedes his intercession deserves to be accepted.", 1], "start": 16.9, "end": 22.3},
+  {"key": "s1", "ar": ["فسكت رسول الله صلى الله عليه وسلم", 1], "en": ["The Messenger of Allah (may Allah's peace and blessings be upon him) remained silent.", 1], "start": 22.8, "end": 27.2},
+  {"key": "p2", "ar": ["ثم مر رجل اخر", 1], "en": ["Then another man passed by.", 1], "start": 27.9, "end": 29.9},
+  {"key": "q2", "ar": ["ما رايك في هذا؟", 2], "en": ["What do you think about this man?", 1], "start": 30.3, "end": 32.4},
+  {"key": "b1", "ar": ["يا رسول الله، هذا رجل من فقراء المسلمين", 1], "en": ["O Messenger of Allah, this is one of the poor Muslims.", 1], "start": 33.0, "end": 37.9},
+  {"key": "b2", "ar": ["هذا حري ان خطب ان لا ينكح، وان شفع ان لا يشفع", 1], "en": ["If he proposes marriage he does not deserve to get married, and if he intercedes his intercession does not deserve to be accepted", 1], "start": 38.3, "end": 43.5},
+  {"key": "b3", "ar": ["وان قال ان لا يسمع لقوله", 1], "en": ["and if he speaks he does not deserve to be listened to.", 1], "start": 43.9, "end": 47.2},
+  {"key": "f1", "ar": ["فقال رسول الله صلى الله عليه وسلم", 1], "en": ["The Messenger of Allah, peace be upon him, said:", 1], "start": 47.6, "end": 52.0},
+  {"key": "f2", "ar": ["هذا خير من ملء الارض مثل هذا", 1], "en": ["This one (the second) is better than an earthful of the other (the first).", 1], "start": 52.4, "end": 57.4}
+ ],
+ "split": {"ar": ["ثم مر رجل اخر", 1], "en": ["Then another man passed by", 1]},
+ "pages": [59.4, 66.6, 74.4],
+ "source_at": 70.6,
+ "outro": [74.4, 76.2],
+ "sfx": [
+  {"type": "steps", "who": "A", "x0": 1250, "dir": -1, "start": 5.4, "end": 22.8, "period": 0.8, "offset": 5.4, "gain": 0.85},
+  {"type": "steps", "who": "B", "x0": 1250, "dir": -1, "start": 28.0, "end": 52.2, "period": 0.78, "offset": 28.0, "gain": 0.75},
+  {"type": "steps", "who": "B", "x0": -2350, "dir": -1, "start": 58.8, "end": 66.4, "period": 0.78, "offset": 58.8, "gain": 0.6},
+  {"type": "bustle", "start": 0.0, "end": 22.8, "gain": 0.12},
+  {"type": "wind", "start": 22.4, "end": 28.0, "gain": 0.16},
+  {"type": "bustle", "start": 27.4, "end": 47.6, "gain": 0.09},
+  {"type": "wind", "start": 47.2, "end": 76.2, "gain": 0.18},
+  {"type": "shimmer", "start": 51.8, "end": 59.2, "gain": 0.16},
+  {"type": "shimmer", "start": 59.0, "end": 76.2, "gain": 0.09},
+  {"type": "swish", "start": 0.0, "end": 76.2, "at": [5.0, 11.0, 13.6, 16.6, 22.6, 27.6, 33.0, 38.4, 43.7, 47.4, 52.0, 58.8], "gain": 0.2},
+  {"type": "hits", "kind": "cloth", "start": 14.5, "end": 34.4, "at": [14.6, 33.7], "gain": 0.5}
+ ]
+}

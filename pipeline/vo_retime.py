@@ -78,7 +78,7 @@ for s in cfg["sfx"]:
         if k in s:
             s[k] = f(s[k])
     if "at" in s:
-        s["at"] = [f(x) for x in s["at"]]
+        s["at"] = [f(x) for x in s["at"]] if isinstance(s["at"], list) else f(s["at"])
 if intro:
     vcfg["intro_at"] = round(f(ia - lead) + lead, 3)
 other = [k for k in cfg if k not in known | {"duration", "hook", "pages", "source_at", "outro"}]
