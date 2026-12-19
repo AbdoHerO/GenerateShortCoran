@@ -1393,7 +1393,7 @@ function draw(ctx, t) {
   }
   drawShot(ctx, shotAt(t), t);
   // pointers under the spoken lines (the chips are drawn by the core)
-  for (const L of D.labels) if (SPOKEN.has(L.key) && t > L.start && t < L.end) pointer(ctx, t, L.key, labelAt(L.key, t));
+  for (const L of D.labels) if (SPOKEN.has(L.key) && __TN > L.start && __TN < L.end) pointer(ctx, t, L.key, labelAt(L.key, t));
 }
 
 function labelAt(key, t) {
@@ -1403,8 +1403,22 @@ function labelAt(key, t) {
   return [p[0], who === 'b' || who === 'l' ? p[1] - 30 : p[1]];
 }
 
+// ------------------------------------------------------------------ time map (scratchpad tools/vo_retime.py)
+// The voice-over needs more time on some lines: the shots play slower between those caption starts.
+// Pairs [new time, old time]; the shots keep their old times, the captions and sounds (scene json) use the new ones.
+const __TW = [[0.000, 0.000], [6.800, 6.800], [8.749, 8.550], [10.539, 10.200], [12.267, 11.800], [14.082, 13.350], [28.082, 27.350], [30.864, 29.150], [40.914, 39.200], [43.930, 41.200], [51.530, 48.800], [54.101, 50.650], [56.271, 52.250], [60.115, 54.350], [80.765, 75.000]];
+let __TN = 0;
+function __tw(t) {
+  for (let i = 1; i < __TW.length; i++) if (t <= __TW[i][0]) {
+    const [n0, o0] = __TW[i - 1], [n1, o1] = __TW[i];
+    return n1 > n0 ? o0 + (t - n0) * (o1 - o0) / (n1 - n0) : o0;
+  }
+  return t - (__TW[__TW.length - 1][0] - __TW[__TW.length - 1][1]);
+}
+function __twDraw(ctx, t, K) { __TN = t; return draw(ctx, __tw(t), K); }
+
 export default {
-  style: 'story', setup, draw, labelAt,
+  style: 'story', setup, draw: __twDraw, labelAt,
   labelStyle: 'chip',
   hookRegion: { top: 250, bottom: 860 }, hookBias: 0.1,
   endRegion: { top: 200, bottom: 1300 }, endBias: 0.2,
