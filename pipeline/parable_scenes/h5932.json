@@ -1,0 +1,379 @@
+{
+ "hid": "5932",
+ "style": "landscape",
+ "theme": "night",
+ "duration": 68.5,
+ "hook": [
+  1.0,
+  4.6
+ ],
+ "labels": [
+  {
+   "key": "alight",
+   "ar": [
+    "من نزل منزلا",
+    1
+   ],
+   "en": [
+    "Whoever alights somewhere",
+    1
+   ],
+   "start": 14.4,
+   "end": 17.4
+  },
+  {
+   "key": "says",
+   "ar": [
+    "ثم قال",
+    1
+   ],
+   "en": [
+    "and then says",
+    1
+   ],
+   "start": 29.6,
+   "end": 31.6
+  },
+  {
+   "key": "words",
+   "ar": [
+    "أعوذ بكلمات الله التامات من شر ما خلق",
+    1
+   ],
+   "en": [
+    "I seek refuge in the perfect words of Allah from the evil of what He has created",
+    1
+   ],
+   "start": 32.0,
+   "end": 38.4
+  },
+  {
+   "key": "safe",
+   "ar": [
+    "لم يضره شيء",
+    1
+   ],
+   "en": [
+    "nothing will harm him",
+    1
+   ],
+   "start": 41.5,
+   "end": 45.2
+  },
+  {
+   "key": "leaves",
+   "ar": [
+    "حتى يرتحل من منزله ذلك",
+    1
+   ],
+   "en": [
+    "until he leaves that place",
+    1
+   ],
+   "start": 52.2,
+   "end": 56.8
+  }
+ ],
+ "split": null,
+ "pages": [
+  58.0,
+  66.5
+ ],
+ "source_at": 62.0,
+ "outro": [
+  66.5,
+  68.5
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 68.5,
+   "gain": 0.18
+  },
+  {
+   "type": "wind",
+   "start": 38.6,
+   "end": 49.8,
+   "gain": 0.16
+  },
+  {
+   "type": "steps",
+   "who": "men",
+   "start": 0.0,
+   "end": 8.4,
+   "period": 0.744,
+   "offset": 0.0,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "camels",
+   "start": 0.0,
+   "end": 8.4,
+   "period": 0.5,
+   "offset": 0.1,
+   "gain": 0.45
+  },
+  {
+   "type": "steps",
+   "who": "men",
+   "start": 8.4,
+   "end": 14.2,
+   "period": 0.6975,
+   "offset": 0.0,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "camels",
+   "start": 8.4,
+   "end": 14.2,
+   "period": 0.469,
+   "offset": 0.1,
+   "gain": 0.5
+  },
+  {
+   "type": "steps",
+   "who": "lead",
+   "start": 14.2,
+   "end": 16.4,
+   "period": 0.63,
+   "offset": 14.2,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "camels",
+   "start": 14.2,
+   "end": 17.4,
+   "period": 0.5,
+   "offset": 14.3,
+   "gain": 0.5
+  },
+  {
+   "type": "swish",
+   "start": 16.5,
+   "end": 19.4,
+   "at": [
+    16.6,
+    17.2,
+    17.8,
+    18.4
+   ],
+   "gain": 0.16
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 17.2,
+   "end": 19.4,
+   "at": [
+    17.3,
+    18.0,
+    17.9,
+    18.6,
+    18.5,
+    19.2
+   ],
+   "gain": 0.55
+  },
+  {
+   "type": "swish",
+   "start": 21.2,
+   "end": 21.8,
+   "at": [
+    21.3
+   ],
+   "gain": 0.2
+  },
+  {
+   "type": "saw",
+   "soft": 1,
+   "start": 21.0,
+   "end": 23.6,
+   "period": 0.65,
+   "offset": 21.0,
+   "gain": 0.2
+  },
+  {
+   "type": "steps",
+   "who": "t2",
+   "start": 22.0,
+   "end": 23.4,
+   "period": 0.65,
+   "offset": 22.0,
+   "gain": 0.8
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 23.8,
+   "end": 24.3,
+   "at": [
+    23.9
+   ],
+   "gain": 0.7
+  },
+  {
+   "type": "swish",
+   "start": 25.0,
+   "end": 26.8,
+   "at": [
+    25.1,
+    25.7,
+    26.3
+   ],
+   "gain": 0.2
+  },
+  {
+   "type": "creak",
+   "start": 25.2,
+   "end": 26.1,
+   "at": [
+    25.3
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 25.8,
+   "end": 27.1,
+   "at": [
+    25.85,
+    26.05,
+    26.3,
+    26.55
+   ],
+   "gain": 0.7
+  },
+  {
+   "type": "swell",
+   "start": 26.9,
+   "end": 28.1,
+   "period": 0.6,
+   "offset": 26.9,
+   "gain": 0.22
+  },
+  {
+   "type": "fire",
+   "start": 26.2,
+   "end": 38.8,
+   "gain": 0.9
+  },
+  {
+   "type": "fire",
+   "start": 38.6,
+   "end": 47.0,
+   "gain": 0.4
+  },
+  {
+   "type": "steps",
+   "who": "lead",
+   "start": 29.8,
+   "end": 30.9,
+   "period": 0.6,
+   "offset": 29.8,
+   "gain": 0.8
+  },
+  {
+   "type": "crickets",
+   "start": 28.5,
+   "end": 49.0,
+   "gain": 0.24
+  },
+  {
+   "type": "shimmer",
+   "start": 38.6,
+   "end": 49.8,
+   "gain": 0.14
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 50.4,
+   "end": 52.0,
+   "at": [
+    50.45,
+    51.4,
+    51.8
+   ],
+   "gain": 0.55
+  },
+  {
+   "type": "swish",
+   "start": 50.7,
+   "end": 51.9,
+   "at": [
+    50.8,
+    51.5
+   ],
+   "gain": 0.2
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 53.2,
+   "end": 55.5,
+   "at": [
+    53.3,
+    53.9,
+    54.0,
+    54.6,
+    54.7,
+    55.3
+   ],
+   "gain": 0.45
+  },
+  {
+   "type": "steps",
+   "who": "men",
+   "start": 54.6,
+   "end": 57.0,
+   "period": 0.744,
+   "offset": 54.6,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "camels",
+   "start": 54.6,
+   "end": 57.0,
+   "period": 0.5,
+   "offset": 54.7,
+   "gain": 0.45
+  },
+  {
+   "type": "steps",
+   "who": "men",
+   "start": 57.0,
+   "end": 68.5,
+   "period": 0.744,
+   "offset": 0.0,
+   "gain": 0.6
+  },
+  {
+   "type": "steps",
+   "who": "camels",
+   "start": 57.0,
+   "end": 68.5,
+   "period": 0.5,
+   "offset": 0.1,
+   "gain": 0.3
+  },
+  {
+   "type": "shimmer",
+   "start": 57.0,
+   "end": 68.5,
+   "gain": 0.12
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 5.0,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

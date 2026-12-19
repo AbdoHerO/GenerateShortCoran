@@ -1,0 +1,305 @@
+{
+ "hid": "5866",
+ "style": "story_caravan",
+ "theme": "dawn",
+ "duration": 68.5,
+ "hook": [
+  1.0,
+  5.0
+ ],
+ "labels": [
+  {
+   "key": "ease",
+   "ar": [
+    "يسروا",
+    1
+   ],
+   "en": [
+    "Make matters easy",
+    1
+   ],
+   "start": 18.6,
+   "end": 22.4
+  },
+  {
+   "key": "hard",
+   "ar": [
+    "ولا تعسروا",
+    1
+   ],
+   "en": [
+    "and do not make them difficult",
+    1
+   ],
+   "start": 25.8,
+   "end": 30.4
+  },
+  {
+   "key": "glad",
+   "ar": [
+    "وبشروا",
+    1
+   ],
+   "en": [
+    "and give people glad tidings",
+    1
+   ],
+   "start": 43.6,
+   "end": 47.6
+  },
+  {
+   "key": "away",
+   "ar": [
+    "ولا تنفروا",
+    1
+   ],
+   "en": [
+    "and do not drive them away",
+    1
+   ],
+   "start": 50.4,
+   "end": 54.8
+  }
+ ],
+ "split": null,
+ "pages": [
+  57.0,
+  66.5
+ ],
+ "source_at": 62.0,
+ "outro": [
+  66.5,
+  68.5
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 32.0,
+   "gain": 0.22
+  },
+  {
+   "type": "steps",
+   "who": "caravan",
+   "start": 5.0,
+   "end": 13.0,
+   "period": 0.744,
+   "offset": 5.0,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "camels",
+   "start": 5.0,
+   "end": 15.2,
+   "period": 0.28,
+   "offset": 5.0,
+   "gain": 0.35
+  },
+  {
+   "type": "steps",
+   "who": "L_back",
+   "start": 15.45,
+   "end": 17.2,
+   "period": 0.41,
+   "offset": 15.45,
+   "gain": 1.1
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 17.2,
+   "end": 17.8,
+   "at": [
+    17.3
+   ],
+   "gain": 0.7
+  },
+  {
+   "type": "steps",
+   "who": "around",
+   "start": 17.7,
+   "end": 18.5,
+   "period": 0.45,
+   "offset": 17.7,
+   "gain": 0.9
+  },
+  {
+   "type": "swish",
+   "start": 19.2,
+   "end": 20.6,
+   "at": [
+    19.3,
+    20.1
+   ],
+   "gain": 0.5
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 20.3,
+   "end": 20.8,
+   "at": [
+    20.42
+   ],
+   "gain": 0.6
+  },
+  {
+   "type": "pour",
+   "start": 21.3,
+   "end": 22.1,
+   "gain": 0.3
+  },
+  {
+   "type": "steps",
+   "who": "together",
+   "start": 22.5,
+   "end": 25.0,
+   "period": 0.74,
+   "offset": 22.5,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "caravan2",
+   "start": 25.6,
+   "end": 31.8,
+   "period": 1.17,
+   "offset": 25.6,
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "camels2",
+   "start": 25.6,
+   "end": 31.6,
+   "period": 0.45,
+   "offset": 25.6,
+   "gain": 0.32
+  },
+  {
+   "type": "bustle",
+   "start": 31.0,
+   "end": 68.5,
+   "gain": 0.1
+  },
+  {
+   "type": "steps",
+   "who": "T_in",
+   "start": 31.6,
+   "end": 36.0,
+   "period": 0.58,
+   "offset": 31.6,
+   "gain": 1.0
+  },
+  {
+   "type": "swish",
+   "start": 38.4,
+   "end": 38.9,
+   "at": [
+    38.45
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "steps",
+   "who": "S_off",
+   "start": 39.15,
+   "end": 41.6,
+   "period": 0.64,
+   "offset": 39.15,
+   "gain": 0.6
+  },
+  {
+   "type": "steps",
+   "who": "T_away",
+   "start": 39.55,
+   "end": 43.4,
+   "period": 1.06,
+   "offset": 39.55,
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "Tc_hurry",
+   "start": 41.8,
+   "end": 43.4,
+   "period": 0.42,
+   "offset": 41.8,
+   "gain": 1.0
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 43.4,
+   "end": 44.0,
+   "at": [
+    43.45
+   ],
+   "gain": 0.7
+  },
+  {
+   "type": "swish",
+   "start": 44.0,
+   "end": 44.6,
+   "at": [
+    44.1
+   ],
+   "gain": 0.4
+  },
+  {
+   "type": "steps",
+   "who": "both",
+   "start": 46.8,
+   "end": 48.6,
+   "period": 0.74,
+   "offset": 46.8,
+   "gain": 0.9
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 50.0,
+   "end": 53.6,
+   "at": [
+    50.15,
+    53.0,
+    53.3
+   ],
+   "gain": 0.6
+  },
+  {
+   "type": "steps",
+   "who": "late",
+   "start": 50.8,
+   "end": 53.0,
+   "period": 0.74,
+   "offset": 50.8,
+   "gain": 0.8
+  },
+  {
+   "type": "shimmer",
+   "start": 55.5,
+   "end": 68.5,
+   "gain": 0.16
+  },
+  {
+   "type": "swish",
+   "start": 57.0,
+   "end": 57.9,
+   "at": [
+    57.0,
+    57.2,
+    57.4
+   ],
+   "gain": 0.35
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 5.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

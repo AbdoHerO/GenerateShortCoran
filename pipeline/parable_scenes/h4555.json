@@ -1,0 +1,329 @@
+{
+ "hid": "4555",
+ "style": "story_town",
+ "theme": "ivory",
+ "duration": 64.0,
+ "hook": [
+  1.0,
+  5.0
+ ],
+ "labels": [
+  {
+   "key": "forms",
+   "ar": [
+    "ان الله لا ينظر الى صوركم",
+    1
+   ],
+   "en": [
+    "Indeed, Allah does not look at your appearance",
+    1
+   ],
+   "start": 12.8,
+   "end": 17.4
+  },
+  {
+   "key": "wealth",
+   "ar": [
+    "واموالكم",
+    1
+   ],
+   "en": [
+    "and wealth",
+    1
+   ],
+   "start": 18.4,
+   "end": 22.2
+  },
+  {
+   "key": "hearts",
+   "ar": [
+    "ولكن ينظر الى قلوبكم",
+    1
+   ],
+   "en": [
+    "but He looks at your hearts",
+    1
+   ],
+   "start": 31.6,
+   "end": 35.2
+  },
+  {
+   "key": "deeds",
+   "ar": [
+    "واعمالكم",
+    1
+   ],
+   "en": [
+    "and deeds",
+    1
+   ],
+   "start": 43.6,
+   "end": 46.6
+  }
+ ],
+ "split": null,
+ "pages": [
+  54.4,
+  62.0
+ ],
+ "source_at": 58.6,
+ "outro": [
+  62.0,
+  64.0
+ ],
+ "sfx": [
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": -1460,
+   "dir": 1,
+   "start": 12.4,
+   "end": 18.0,
+   "period": 0.56,
+   "offset": 12.4,
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "C",
+   "x0": -1200,
+   "dir": 1,
+   "start": 12.4,
+   "end": 18.0,
+   "period": 0.74,
+   "offset": 12.4,
+   "gain": 0.6
+  },
+  {
+   "type": "steps",
+   "x0": 0,
+   "dir": 1,
+   "start": 12.4,
+   "end": 18.0,
+   "period": 0.29,
+   "offset": 12.4,
+   "gain": 0.45
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": 757,
+   "dir": 1,
+   "start": 23.6,
+   "end": 26.4,
+   "period": 0.55,
+   "offset": 23.6,
+   "gain": 0.7
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": 1359,
+   "dir": -1,
+   "start": 28.8,
+   "end": 31.4,
+   "period": 0.46,
+   "offset": 28.8,
+   "gain": 0.75
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": 2203,
+   "dir": -1,
+   "start": 29.0,
+   "end": 31.4,
+   "period": 0.56,
+   "offset": 29.0,
+   "gain": 0.7
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": 1773,
+   "dir": 1,
+   "start": 33.45,
+   "end": 36.0,
+   "period": 0.56,
+   "offset": 33.45,
+   "gain": 0.6
+  },
+  {
+   "type": "steps",
+   "who": "C",
+   "x0": -330,
+   "dir": 1,
+   "start": 39.6,
+   "end": 42.3,
+   "period": 0.7,
+   "offset": 39.6,
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": -413,
+   "dir": 1,
+   "start": 41.4,
+   "end": 43.6,
+   "period": 0.56,
+   "offset": 41.4,
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": 200,
+   "dir": 1,
+   "start": 45.2,
+   "end": 48.6,
+   "period": 0.845,
+   "offset": 45.2,
+   "gain": 0.7
+  },
+  {
+   "type": "steps",
+   "who": "C",
+   "x0": 66,
+   "dir": 1,
+   "start": 45.8,
+   "end": 48.6,
+   "period": 0.733,
+   "offset": 45.8,
+   "gain": 0.6
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": -19,
+   "dir": 1,
+   "start": 45.8,
+   "end": 48.6,
+   "period": 0.717,
+   "offset": 45.8,
+   "gain": 0.6
+  },
+  {
+   "type": "bustle",
+   "start": 0.0,
+   "end": 22.8,
+   "gain": 0.16
+  },
+  {
+   "type": "bustle",
+   "start": 39.4,
+   "end": 48.8,
+   "gain": 0.15
+  },
+  {
+   "type": "coins",
+   "start": 18.6,
+   "end": 20.4,
+   "at": [
+    18.78,
+    19.08,
+    19.38,
+    20.05
+   ],
+   "gain": 0.5
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 5.0,
+   "end": 18.0,
+   "at": [
+    5.6,
+    10.0,
+    14.4
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "wind",
+   "start": 22.6,
+   "end": 35.6,
+   "gain": 0.16
+  },
+  {
+   "type": "crickets",
+   "start": 22.8,
+   "end": 35.6,
+   "gain": 0.26
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 27.0,
+   "end": 29.0,
+   "at": [
+    27.92
+   ],
+   "gain": 0.7
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 31.0,
+   "end": 33.0,
+   "at": [
+    32.12
+   ],
+   "gain": 0.6
+  },
+  {
+   "type": "creak",
+   "start": 35.4,
+   "end": 37.0,
+   "at": [
+    35.7
+   ],
+   "gain": 0.45
+  },
+  {
+   "type": "shimmer",
+   "start": 33.4,
+   "end": 39.6,
+   "gain": 0.08
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 42.0,
+   "end": 44.0,
+   "at": [
+    42.92
+   ],
+   "gain": 0.8
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 64.0,
+   "at": [
+    12.35,
+    17.95,
+    20.15,
+    26.15,
+    28.75,
+    31.35,
+    33.35,
+    43.35,
+    45.75
+   ],
+   "gain": 0.2
+  },
+  {
+   "type": "shimmer",
+   "start": 48.6,
+   "end": 64.0,
+   "gain": 0.14
+  },
+  {
+   "type": "wind",
+   "start": 48.6,
+   "end": 64.0,
+   "gain": 0.12
+  }
+ ]
+}
