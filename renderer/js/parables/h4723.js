@@ -86,7 +86,7 @@ function S(cam, X, Y, p = 1) { return K.proj(cam, X, Y, p); }
 const look = (X, Y, z, sy, extra = {}) => ({ x: X, y: Y, z, hy: sy, cx: 540, ...extra });
 const SHOTS = [
   // A cover: two-shot under the shade
-  { a: 0, b: 5.6, cam: (t) => look(K.lerp(4, -4, K.prog(t, 0, 5.6)), -120, kn(t, [[0, 2.08], [5.6, 2.2]]), 1470) },
+  { a: 0, b: 5.6, cam: (t) => look(K.lerp(4, -4, K.prog(t, 0, 5.6)), -120, kn(t, [[0, 2.3], [5.6, 2.42]]), 1450) },
   // B the grove at noon, wide: H hoes; G brings the pot along the path
   { a: 5.6, b: 11.0, fade: 0.8, cam: (t) => look(kn(t, [[5.6, -600], [8.6, -440], [11.0, -170]]), -200, kn(t, [[5.6, 0.72], [11.0, 0.8]]), 1330, { fg: 1 }) },
   // C under the shade, medium: the pot set down, H sits, the lid lifted
@@ -278,7 +278,7 @@ function stateH(t) {
   }
   if (t < 42.6) {          // the meal
     const bowl = toLocal(a, BOWL.H, TBL.top - 8), bread = toLocal(a, BREAD.X, TBL.top - 8), cup = toLocal(a, CUP.X, TBL.top - 12);
-    const jug = toLocal(a, JUG.X, JUG.Y - 40), pot = toLocal(a, potX(t), TBL.top - 30), pourP = [0.21, -0.31];
+    const jug = toLocal(a, JUG.X - 22, JUG.Y - 28), pot = toLocal(a, potX(t), TBL.top - 30), pourP = [0.085, -0.335];
     const hn = kp(t, [[15.4, KNEE[1]], [20.8, KNEE[1]], [21.1, bread], [21.3, [bread[0] - 0.03, bread[1] - 0.02]], [21.55, bowl], [21.8, bowl], [22.05, MOUTH], [22.35, MOUTH],
       [22.6, bowl], [22.85, bowl], [23.1, MOUTH], [23.4, MOUTH], [23.65, bowl], [23.9, bowl], [24.15, MOUTH], [24.55, MOUTH], [24.95, KNEE[1]],
       [28.2, KNEE[1]], [28.55, pot], [28.8, pot], [29.1, [bowl[0] + 0.01, bowl[1] - 0.06]], [29.35, [bowl[0] + 0.01, bowl[1] - 0.05]], [29.7, KNEE[1]],
@@ -371,7 +371,7 @@ function stateG(t) {
     return a;
   }
   if (t < 18.0) {          // D1: four ladles heap his bowl
-    const potT = toLocal(a, POT.x0 + 4, TBL.top - 52), potIn = toLocal(a, POT.x0 + 4, TBL.top - 36), over = [bowl[0] + 0.06, bowl[1] - 0.16];
+    const potT = toLocal(a, POT.x0 + 32, -138), potIn = toLocal(a, POT.x0 + 32, -112), over = [bowl[0] - 0.09, bowl[1] - 0.17];
     const kf = [[15.4, toLocal(a, POT.x0 + 14, TBL.top - 70)]];
     for (const s of SCOOPS) kf.push([s - 0.12, potT], [s, potIn], [s + 0.1, potT], [s + 0.26, over], [s + 0.44, over]);
     const hn = kp(t, kf), tip = SCOOPS.reduce((m, s) => Math.max(m, pulse(t, s + 0.28, s + 0.34, s + 0.4, s + 0.5)), 0);
@@ -656,10 +656,10 @@ function cupDraw(ctx, x, y, z, full) {
 }
 function ladleDraw(ctx, hx, hy, z, f, tip) {
   // a wooden ladle held at (hx, hy): handle down-forward, its cup at the end (tip: 0 level .. 1 poured)
-  ctx.save(); ctx.translate(hx, hy); ctx.scale(f, 1); ctx.rotate(0.9 - 1.1 * tip);
+  ctx.save(); ctx.translate(hx, hy); ctx.scale(f, 1); ctx.rotate(0.6 + 0.55 * tip);
   ctx.strokeStyle = '#9a6a3a'; ctx.lineWidth = 5 * z; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-8 * z, 0); ctx.lineTo(44 * z, 0); ctx.stroke();
   ctx.fillStyle = '#7a4a26'; ctx.beginPath(); ctx.ellipse(52 * z, 3 * z, 12 * z, 8 * z, 0.2, 0, K.TAU); ctx.fill();
-  if (tip < 0.5) { ctx.fillStyle = '#c47636'; ctx.beginPath(); ctx.ellipse(52 * z, -1 * z, 10 * z, 4.5 * z, 0.2, 0, K.TAU); ctx.fill(); ctx.fillStyle = '#e2a058'; ctx.beginPath(); ctx.arc(49 * z, -3 * z, 2.4 * z, 0, K.TAU); ctx.fill(); }
+  if (tip < 0.6) { ctx.fillStyle = '#c47636'; ctx.beginPath(); ctx.ellipse(52 * z, -1 * z, 10 * z, 4.5 * z, 0.2, 0, K.TAU); ctx.fill(); ctx.fillStyle = '#e2a058'; ctx.beginPath(); ctx.arc(49 * z, -3 * z, 2.4 * z, 0, K.TAU); ctx.fill(); }
   ctx.restore();
 }
 function hoeDraw(ctx, a, z, P) {
@@ -701,12 +701,12 @@ function drawActor(ctx, cam, a, P, dim = 0) {
   if (a.lidHeld) lidDraw(ctx, hn[0] + f * 6 * z, hn[1] + 6 * z, z, P);
   if (a.ladleHeld) ladleDraw(ctx, hn[0], hn[1], z, f, a.ladleHeld.tip);
   if (a.ladle != null) ladleDraw(ctx, hn[0], hn[1], z, f, a.ladle);
-  if (a.jug != null) jugDraw(ctx, hn[0] + f * 10 * z, hn[1] + 44 * z, z, f * (0.15 - a.jug * 1.25), P);
+  if (a.jug != null) { ctx.save(); ctx.translate(hn[0], hn[1]); ctx.scale(f, 1); ctx.rotate(a.jug); jugDraw(ctx, 22 * z, 28 * z, z, 0, P); ctx.restore(); }
   if (a.cup) cupDraw(ctx, hn[0] + f * 6 * z, hn[1] + 10 * z, z, 1 - io(CUR_T, 36.6, 37.0));
 }
 let CUR_T = 0;
 function tableItems(ctx, cam, t, P) {
-  if (t >= 48.8 && t < 52.8) return;      // cleared by the golden hour
+  if (t >= 48.8) return;      // cleared by the golden hour
   table(ctx, cam, t, P);
   const z = cam.z, top = TBL.top;
   const g = stateGCache, h = stateHCache;
@@ -732,9 +732,9 @@ function tableItems(ctx, cam, t, P) {
   // the poured water stream
   if (h.jug != null && h.jug > 0.3 && h.screen) {
     const [cx, cy] = S(cam, CUP.X, top - 12), Hs = h.pose._hands, f = h.facing, hn = [h.screen.sx + f * Hs[1][0] * h.screen.s, h.screen.sy + Hs[1][1] * h.screen.s];
-    const spx = hn[0] + f * 34 * z, spy = hn[1] + 4 * z;
+    const ca = Math.cos(h.jug), sa = Math.sin(h.jug), spx = hn[0] + f * (37 * ca + 22 * sa) * z, spy = hn[1] + (37 * sa - 22 * ca) * z;
     ctx.save(); ctx.strokeStyle = K.rgba('#cfe4ff', 0.8 * K.prog(h.jug, 0.3, 0.6)); ctx.lineWidth = 3.4 * z; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(spx, spy); ctx.quadraticCurveTo(spx + f * 4 * z, (spy + cy) / 2, cx, cy - 2 * z); ctx.stroke(); ctx.restore();
+    ctx.beginPath(); ctx.moveTo(spx, spy); ctx.quadraticCurveTo(spx + f * 6 * z, spy + 4 * z, cx, cy - 2 * z); ctx.stroke(); ctx.restore();
     K.glow(ctx, cx, cy - 4 * z, 16 * z, '#e8f2ff', 0.4);
   }
 }

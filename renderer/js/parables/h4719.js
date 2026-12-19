@@ -937,7 +937,7 @@ function S7a(ctx, t) {
 // they come into the mosque, past the palm trunks (tracking)
 function S7b(ctx, t) {
   const d = (t - 37.6) * 118;
-  const cam = cl(-330 + d + 150, kf(t, [[37.6, 1.05], [41.0, 1.2]]), 1700);
+  const cam = cl(-330 + d - 10, kf(t, [[37.6, 1.05], [41.0, 1.2]]), 1700);
   mosqueSet(ctx, cam, t, todAt(t), bothMosque(t));
   ANCH.case = TOPC;
 }

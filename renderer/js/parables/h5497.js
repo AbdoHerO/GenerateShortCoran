@@ -134,9 +134,9 @@ const SHOTS = [
   // 0 cover: side by side under their loads (a slowed moment of shot 6), the camera travels with them
   { a: 0, b: 5.6, cam: (t) => { const st = storyT(t), m = (stateP(st).X + stateM(st).X) / 2; return look(m + 10, GY - 0.5 * MH, K.lerp(1.78, 1.88, io(t, 0, 5.6)), 1400); } },
   // 1 dawn: the camera comes down over the waking town; the merchant walks to his storehouse and opens it
-  { a: 5.6, b: 11.0, fade: 0.8, cam: (t) => look(kk(t, [[5.6, -250], [11.0, -330]]), GY, kk(t, [[5.6, 0.74], [11.0, 0.9]]), kk(t, [[5.6, 2380], [8.8, 1880], [11.0, 1690]])) },
+  { a: 5.6, b: 11.0, fade: 0.8, cam: (t) => look(kk(t, [[5.6, -250], [11.0, -330]]), GY, kk(t, [[5.6, 0.74], [11.0, 0.9]]), kk(t, [[5.6, 2120], [8.8, 1820], [11.0, 1690]])) },
   // 2 at his shop: he unrolls his fine cloth on the bench, looks down the lane and goes
-  { a: 11.0, b: 15.6, cam: (t) => look(K.lerp(-640, -662, K.prog(t, 11.0, 15.6)), GY - 0.5 * MH, K.lerp(1.74, 1.86, io(t, 11.0, 15.6)), 1330) },
+  { a: 11.0, b: 15.6, cam: (t) => look(K.lerp(-640, -662, K.prog(t, 11.0, 15.6)), GY - 0.5 * MH, K.lerp(1.74, 1.86, io(t, 11.0, 15.6)), 1330, 540, { quiet: true }) },
   // 3 by the well: the pile of sacks; the porter comes; greetings; the merchant shows the work
   { a: 15.6, b: 21.0, cam: (t) => look(kk(t, [[15.6, 640], [17.8, 800], [21.0, 835]]), GY - 0.45 * MH, kk(t, [[15.6, 1.24], [21.0, 1.36]]), 1380) },
   // 4 the porter ropes a sack and heaves it onto his back
@@ -156,7 +156,7 @@ const SHOTS = [
   // 10 the porter drinks; the merchant drinks after him from the same cup
   { a: 45.4, b: 48.4, cam: (t) => look(K.lerp(-598, -606, K.prog(t, 45.4, 48.4)), GY - 0.32 * MH, K.lerp(2.14, 2.26, io(t, 45.4, 48.4)), 1290) },
   // 11 time-lapse: the rest of the sacks; the sun goes down the sky
-  { a: 48.4, b: 52.4, fade: 0.6, cam: (t) => look(K.lerp(270, 250, K.prog(t, 48.4, 52.4)), GY - 0.3 * MH, K.lerp(0.78, 0.8, K.prog(t, 48.4, 52.4)), 1600) },
+  { a: 48.4, b: 52.4, fade: 0.6, cam: (t) => look(K.lerp(275, 255, K.prog(t, 48.4, 52.4)), GY - 0.4 * MH, K.lerp(0.98, 1.0, K.prog(t, 48.4, 52.4)), 1460) },
   // 12 sunset at the door: the last sack; the merchant comes with his purse
   { a: 52.4, b: 55.4, fade: 0.6, cam: (t) => look(kk(t, [[52.4, -110], [55.4, -168]]), GY - 0.5 * MH, kk(t, [[52.4, 1.6], [55.4, 1.86]]), 1320) },
   // 13 close: the wage poured into the porter's palm
@@ -649,7 +649,7 @@ function stateP(t) {
     // noon: sitting on the mat in the shade; he takes the cup, drinks, gives it back
     a.X = -700; a.facing = 1; a.sit = true;
     hands = [LAP[0], LAP[1].slice()]; lean = 0.06; head = breathe(t, 2) + 0.06;
-    const H = toLocal(a, HAND_CUP[0] + 14, HAND_CUP[1]);
+    const H = toLocal(a, HAND_CUP[0] - 9, HAND_CUP[1]);
     const reach = io(t, 42.1, 42.5) * (1 - io(t, 43.9, 44.5)), bring = io(t, 43.9, 44.5), drink = pulse(t, 45.5, 45.9, 46.3, 46.6);
     const back = io(t, 46.6, 47.0) * (1 - io(t, 47.1, 47.5));
     let hn = mixP(LAP[1], H, reach);
@@ -786,7 +786,7 @@ function stateM(t) {
     // then he drinks after him from the same cup
     a.X = -520; a.facing = -1; a.sit = true;
     hands = [LAP[0], LAP[1].slice()]; lean = 0.04; head = breathe(t) + 0.05;
-    const J = toLocal(a, JUG[0], JUG[1] - 0.12 * MH), C = toLocal(a, CUP0[0], CUP0[1] - 0.05 * MH), H = toLocal(a, HAND_CUP[0] - 14, HAND_CUP[1]);
+    const J = toLocal(a, JUG[0], JUG[1] - 0.12 * MH), C = toLocal(a, CUP0[0], CUP0[1] - 0.05 * MH), H = toLocal(a, HAND_CUP[0] + 9, HAND_CUP[1]);
     const jr = io(t, 39.0, 39.4), jl = io(t, 39.4, 39.8), pour = pulse(t, 39.9, 40.1, 40.9, 41.1), jd = io(t, 41.1, 41.4);
     const cr = io(t, 41.45, 41.75), off = io(t, 41.8, 42.3), rel = io(t, 43.4, 43.9);
     const rb = io(t, 46.5, 46.9), drink = pulse(t, 47.15, 47.5, 47.95, 48.3);
@@ -973,14 +973,13 @@ function drawActor(ctx, cam, a, P) {
   if (a.passer) return;
   if (a.who === 'P') {
     patches(ctx, a, P);
-    if (a.rope === 'coil') ropeCoil(ctx, a, P);
     if (a.rope === 'tied' && a.sack) ropeTied(ctx, a, P);
     if (a.cup) { const h = handPt(a, 1); cupAt(ctx, h[0] + 0.004 * s, h[1] + 0.012 * s, s / MH / 1.0, st0(), true); }
     if (a.coins) coinsInHand(ctx, a);
   } else if (a.who === 'M') {
     if (a.jug) { const h = handPt(a, 1); jugAt(ctx, h[0], h[1] + 0.03 * s, s / MH, Math.sign(a.facing) * 0.95 * a.jug.tilt, Math.sign(a.facing)); }
     if (a.cup) { const h = handPt(a, 1); cupAt(ctx, h[0] - 0.004 * s, h[1] + 0.012 * s, s / MH, st0(), true); }
-    if (a.purse) { const h = handPt(a, 1); purseAt(ctx, h[0], h[1], s / MH, Math.sign(a.facing), a.tip || 0); }
+    if (a.purse) { const h = handPt(a, 1); purseAt(ctx, h[0], h[1], 0.62 * s / MH, Math.sign(a.facing), a.tip || 0); }
   }
 }
 let CUR_ST = 0;
@@ -1036,12 +1035,14 @@ function patches(ctx, a, P) {
 }
 const ROPE_C = '#b89a64';
 function ropeCoil(ctx, a, P) {
-  // the coiled rope hangs from his near shoulder down his back (not drawn while he sits)
+  // the coiled rope hangs from his near shoulder at his back (not drawn while he sits)
   if (a.sit) return;
-  const s = a.screen.s, [cx, cy] = bodyPt(a, -0.075, -0.6), f = Math.sign(a.facing), lean = (a.pose.lean || 0) * f;
-  ctx.save(); ctx.strokeStyle = K.mix(ROPE_C, '#4a4450', 0.5 * (P.night || 0)); ctx.lineWidth = Math.max(1.5, s * 0.009);
-  for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.ellipse(cx - f * k * 0.006 * s, cy + k * 0.008 * s, 0.035 * s, 0.11 * s, lean - f * 0.12, 0, K.TAU); ctx.stroke(); }
-  const sh = bodyPt(a, 0.0, -0.8); ctx.beginPath(); ctx.moveTo(sh[0], sh[1]); ctx.lineTo(cx, cy - 0.1 * s); ctx.stroke();
+  const s = a.screen.s, [cx, cy] = bodyPt(a, -0.085, -0.66), f = Math.sign(a.facing), lean = (a.pose.lean || 0) * f, nt = 0.5 * (P.night || 0);
+  ctx.save();
+  for (const [lw, col] of [[0.016, K.mix('#5a4426', '#1a1820', nt)], [0.009, K.mix(ROPE_C, '#4a4450', nt)]]) {
+    ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.5, s * lw);
+    for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.ellipse(cx - f * k * 0.005 * s, cy + k * 0.006 * s, 0.028 * s, 0.075 * s, lean - f * 0.18, 0, K.TAU); ctx.stroke(); }
+  }
   ctx.restore();
 }
 function ropeTied(ctx, a, P) {
@@ -1089,7 +1090,7 @@ function coinsInHand(ctx, a) {
   const st = CUR_ST; if (st >= 57.9) return;        // closed in his fist, then held to his chest
   const s = a.screen.s, h = handPt(a, 1), n = Math.min(6, Math.floor(K.prog(st, 55.75, 56.3) * 6.99));
   const closed = io(st, 56.6, 56.95);
-  for (let k = 0; k < n; k++) coin(ctx, h[0] + (k % 3 - 1) * 0.014 * s * (1 - 0.6 * closed), h[1] - 0.012 * s - Math.floor(k / 3) * 0.006 * s, 0.012 * s * (1 - 0.3 * closed), (k - 2) * 0.3);
+  for (let k = 0; k < n; k++) coin(ctx, h[0] + (k % 3 - 1) * 0.014 * s * (1 - 0.6 * closed), h[1] - 0.014 * s - Math.floor(k / 3) * 0.007 * s, 0.016 * s * (1 - 0.3 * closed), (k - 2) * 0.3);
 }
 // coins falling from the tipped purse into the open palm
 function coinsFall(ctx, cam, st, Pa, Ma) {
@@ -1098,7 +1099,7 @@ function coinsFall(ctx, cam, st, Pa, Ma) {
   K.emit(st, { rate: 12, life: 0.28, t0: 55.75, t1: 56.3, seed: 131 }, (i, age, u, r) => {
     const x0 = mx + Math.sign(Ma.facing) * 0.03 * s, y0 = my + 0.02 * s;
     const x = K.lerp(x0, px + (r(0) - 0.5) * 0.02 * s, u), y = K.lerp(y0, py - 0.012 * s, u * u) - Math.sin(Math.PI * u) * 0.015 * s;
-    coin(ctx, x, y, 0.012 * s, r(1) * 6 + age * 20);
+    coin(ctx, x, y, 0.016 * s, r(1) * 6 + age * 20);
     if (u > 0.85) K.glow(ctx, x, y, 0.03 * s, '#ffe09a', 0.35);
   });
 }
@@ -1209,8 +1210,8 @@ function renderShot(ctx, t, cam) {
   if (q) { mat(x, cam, P); }
   matThings(x, cam, st, Ma);
   const actors = [];
-  const crowd = cam.z < 1.9;
-  if (PASS_ON(st) && crowd) for (const p of PASSERS) actors.push(passerState(p, st));
+  const crowd = cam.z < 1.9 && !cam.quiet;
+  if (PASS_ON(st) && crowd && t >= 5.6) for (const p of PASSERS) actors.push(passerState(p, st));
   if (st >= 61.4 && crowd) for (const p of EVENING) actors.push(passerState(p, st));
   if (st >= 48.4 && st < 52.4) for (const c of CUST) actors.push(custState(c, st));
   for (const a of [Pa, Ma]) if (a.on) actors.push(a);

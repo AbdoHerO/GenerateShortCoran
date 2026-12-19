@@ -509,7 +509,7 @@ function awningBack(x, cam, t, P) {
   const sg = x.createLinearGradient(0, gy0, 0, gy1); sg.addColorStop(0, K.rgba('#3a2414', 0.34)); sg.addColorStop(1, K.rgba('#3a2414', 0.08));
   x.fillStyle = sg; x.beginPath(); x.moveTo(gx0 + 10 * z, gy0); x.lineTo(gx1, gy0); x.lineTo(gx1 + 40 * z * P.dir * -1, gy1); x.lineTo(gx0 + 40 * z * P.dir * -1, gy1); x.closePath(); x.fill();
   // the woven mat
-  const [m0, my0] = S(cam, CX - 170, SEAT_Y - 14), [m1, my1] = S(cam, CX + 175, SEAT_Y + 12);
+  const [m0, my0] = S(cam, CX - 165, SEAT_Y - 14), [m1, my1] = S(cam, CX + 118, SEAT_Y + 12);
   x.fillStyle = '#9a4a32'; x.beginPath(); x.moveTo(m0 + 12 * z, my0); x.lineTo(m1 - 8 * z, my0); x.lineTo(m1, my1); x.lineTo(m0, my1); x.closePath(); x.fill();
   x.save(); x.clip();
   x.strokeStyle = K.rgba('#f0d8a8', 0.45); x.lineWidth = 2 * z;
@@ -652,10 +652,11 @@ function stateC(t) {
   const a = { who: 'C', X: CX + 40, Y: SEAT_Y, sc: SC.C, facing: 1, look: LOOK.C, on: t >= 5.0 && t < 52.0 };
   let head = breathe(t, 0.7), lean = 0.04, hn = LAP[1];
   // facing: towards the market (where they come from), then after each man as he passes
-  if (t < 14.25) a.facing = 1;
-  else if (t < 23.4) a.facing = turn(t, 14.25, 1, -1, 0.45);
-  else if (t < 37.15) a.facing = turn(t, 23.4, -1, 1, 0.6);
-  else a.facing = turn(t, 37.15, 1, -1, 0.45);
+  // (each turn happens while the passer-by crosses in front of him, or on a cut)
+  if (t < 13.7) a.facing = 1;
+  else if (t < 27.6) a.facing = turn(t, 13.7, 1, -1, 0.4);
+  else if (t < 36.85) a.facing = 1;
+  else a.facing = turn(t, 36.85, 1, -1, 0.4);
   // watching the passer-by come: the head rises a little
   head += -0.05 * pulse(t, 9.0, 10.0, 13.6, 14.2) - 0.05 * pulse(t, 31.0, 32.0, 36.6, 37.2);
   // speaking: the open hand goes out towards the man, small beats; a nod
