@@ -1403,7 +1403,7 @@ function labelAt(key, t) {
   return [p[0], who === 'b' || who === 'l' ? p[1] - 30 : p[1]];
 }
 
-// ------------------------------------------------------------------ time map (scratchpad tools/vo_retime.py)
+// ------------------------------------------------------------------ time map (pipeline/vo_retime.py)
 // The voice-over needs more time on some lines: the shots play slower between those caption starts.
 // Pairs [new time, old time]; the shots keep their old times, the captions and sounds (scene json) use the new ones.
 const __TW = [[0.000, 0.000], [6.800, 6.800], [8.749, 8.550], [10.539, 10.200], [12.267, 11.800], [14.082, 13.350], [28.082, 27.350], [30.864, 29.150], [40.914, 39.200], [43.930, 41.200], [51.530, 48.800], [54.101, 50.650], [56.271, 52.250], [60.115, 54.350], [80.765, 75.000]];
