@@ -1,0 +1,207 @@
+{
+ "hid": "3107",
+ "style": "story_friday",
+ "theme": "ivory",
+ "duration": 52.0,
+ "hook": [
+  1.0,
+  6.0
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "اذا قلت لصاحبك:",
+    1
+   ],
+   "en": [
+    "If you say to your companion",
+    1
+   ],
+   "start": 13.0,
+   "end": 16.2
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "انصت،",
+    1
+   ],
+   "en": [
+    "'listen'",
+    1
+   ],
+   "start": 17.0,
+   "end": 19.6
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "يوم الجمعة،",
+    1
+   ],
+   "en": [
+    "on Friday",
+    1
+   ],
+   "start": 20.4,
+   "end": 23.4
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "والامام يخطب،",
+    1
+   ],
+   "en": [
+    "while the Imām is delivering the sermon,",
+    1
+   ],
+   "start": 24.2,
+   "end": 27.6
+  },
+  {
+   "key": "c5",
+   "ar": [
+    "فقد لغوت",
+    1
+   ],
+   "en": [
+    "you have thus engaged in idle talk",
+    1
+   ],
+   "start": 28.4,
+   "end": 31.8
+  }
+ ],
+ "split": null,
+ "pages": [
+  40.0,
+  50.0
+ ],
+ "source_at": 45.2,
+ "outro": [
+  50.0,
+  52.0
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 6.4,
+   "gain": 0.12
+  },
+  {
+   "type": "bustle",
+   "start": 0.0,
+   "end": 6.2,
+   "gain": 0.07
+  },
+  {
+   "type": "steps",
+   "start": 1.0,
+   "end": 6.0,
+   "period": 0.46,
+   "offset": 1.0,
+   "gain": 0.3
+  },
+  {
+   "type": "shimmer",
+   "start": 5.8,
+   "end": 52.0,
+   "gain": 0.07
+  },
+  {
+   "type": "steps",
+   "start": 6.2,
+   "end": 10.6,
+   "period": 0.5,
+   "offset": 6.2,
+   "gain": 0.2
+  },
+  {
+   "type": "steps",
+   "start": 6.9,
+   "end": 11.5,
+   "period": 0.52,
+   "offset": 6.9,
+   "gain": 0.18
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 10.4,
+   "end": 12.6,
+   "at": [
+    10.85,
+    11.75
+   ],
+   "gain": 0.22
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 13.0,
+   "end": 16.6,
+   "at": [
+    13.45,
+    14.2,
+    14.95,
+    15.85
+   ],
+   "gain": 0.15
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 17.0,
+   "end": 18.4,
+   "at": [
+    17.35
+   ],
+   "gain": 0.16
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 28.4,
+   "end": 30.8,
+   "at": [
+    28.75,
+    30.15
+   ],
+   "gain": 0.16
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 36.2,
+   "end": 47.0,
+   "at": [
+    36.45,
+    36.6,
+    37.15,
+    40.95,
+    44.05,
+    46.45
+   ],
+   "gain": 0.22
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 52.0,
+   "at": [
+    5.8,
+    12.55,
+    16.35,
+    20.0,
+    23.75,
+    27.75,
+    31.95,
+    36.35
+   ],
+   "gain": 0.12
+  }
+ ]
+}

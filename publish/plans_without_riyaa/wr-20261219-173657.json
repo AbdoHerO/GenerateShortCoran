@@ -1,0 +1,170 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/wr-20261219-173657.zip",
+ "badges": [
+  {
+   "name": "الصلاة",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "مثل نبوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "حديث صحيح",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#BE185D"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "الفضائل",
+   "color": "#1F4D3F"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Reel - صل قائما، فإن لم تستطع فقاعدا، فإن لم تستطع فعلى جنب - Parable - h10951_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الصلاة",
+   "badges": [
+    "الصلاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "صل قائما، فإن لم تستطع فقاعدا، فإن لم تستطع فعلى جنب\n\nعن عمران بن حصين رضي الله عنه قال: كَانَتْ بِي بَوَاسِيرُ، فَسَأَلْتُ النَّبِيَّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ عَنِ الصَّلَاةِ، فَقَالَ: «صَلِّ قَائِمًا، فَإِنْ لَمْ تَسْتَطِعْ فَقَاعِدًا، فَإِنْ لَمْ تَسْتَطِعْ فَعَلَى جَنْبٍ».\n\nرواه البخاري · صحيح\nصحيح البخاري (2/ 48) (1117).\n\nPray while standing; if you cannot, then while sitting; and if you cannot, then while lying on your side\n‘Imrān ibn Husayn (may Allah be pleased with him) reported: I was suffering from hemorrhoids (piles); so I asked the Prophet (may Allah's peace and blessings be upon him) about the prayer and he said: \"Pray while standing; if you cannot, then while sitting; and if you cannot, then while lying on your side.\"\nNarrated by Al-Bukhāri · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الصلاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "صل قائما، فإن لم تستطع فقاعدا، فإن لم تستطع فعلى جنب | رواه البخاري | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "صل قائما، فإن لم تستطع فقاعدا، فإن لم تستطع فعلى جنب\nعن عمران بن حصين رضي الله عنه قال: كَانَتْ بِي بَوَاسِيرُ، فَسَأَلْتُ النَّبِيَّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ عَنِ الصَّلَاةِ، فَقَالَ: «صَلِّ قَائِمًا، فَإِنْ لَمْ تَسْتَطِعْ فَقَاعِدًا، فَإِنْ لَمْ تَسْتَطِعْ فَعَلَى جَنْبٍ».\nرواه البخاري · صحيح · صحيح البخاري (2/ 48) (1117).\n\nPray while standing; if you cannot, then while sitting; and if you cannot, then while lying on your side\n‘Imrān ibn Husayn (may Allah be pleased with him) reported: I was suffering from hemorrhoids (piles); so I asked the Prophet (may Allah's peace and blessings be upon him) about the prayer and he said: \"Pray while standing; if you cannot, then while sitting; and if you cannot, then while lying on your side.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/10951\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 3 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « Pray while standing; if you cannot, then while sitting; and if you cannot, then while lying on your side » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-10951"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h10951_P · HadeethEnc 10951 · video sha256 39ee81c1467e",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h10951_P/BidunRiyaa_h10951_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h10951_P/BidunRiyaa_h10951_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h10951_P/BidunRiyaa_h10951_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h10951_P/BidunRiyaa_h10951_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - كان أخوان على عهد النبي صلى الله عليه وسلم وكان أحدهما يأتي النبي صلى الله عليه وسلم والآخر يحترف، فشكا المحترف أخاه للنبي صلى الله عليه وسلم فقال: لعلك ترزق به - Parable - h3126",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الفضائل",
+   "badges": [
+    "الفضائل",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "كان أخوان على عهد النبي صلى الله عليه وسلم وكان أحدهما يأتي النبي صلى الله عليه وسلم والآخر يحترف، فشكا المحترف أخاه للنبي صلى الله عليه وسلم فقال: لعلك ترزق به\n\nعن أنس بن مالك رضي الله عنه قال: كان أخوانِ على عهد النبي صلى الله عليه وسلم وكان أحدُهما يأتي النبي صلى الله عليه وسلم والآخر يَحتَرِف، فَشَكَا الُمحتَرِف أَخَاه للنبي صلى الله عليه وسلم فقال: «لعَلَّك تُرزَقُ بِهِ».\n\nرواه الترمذي · صحيح\nجامع الترمذي (2345)\n\nThere were two brothers during the time of the Prophet (may Allah's peace and blessings be upon him). One of them used to come to the Prophet (may Allah's peace and blessings be upon him) and the other used to work to earn a living. Once, the working brother complained to the Prophet (may Allah's peace and blessings be upon him) about his brother. Thereupon, he replied: Perhaps you are granted sustenance because of him\nAnas ibn Mālik (may Allah be pleased with him) reported: There were two brothers during the time of the Prophet (may Allah's peace and blessings be upon him). One of them used to come to the Prophet (may Allah's peace and blessings be upon him) and the other used to work to earn a living. Once, the working brother complained to the Prophet (may Allah's peace and blessings be upon him) about his brother. Thereupon, he replied: \"Perhaps you are granted sustenance because of him.\"\nNarrated by At-Termedhy · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الفضائل #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "كان أخوان على عهد النبي صلى الله عليه وسلم وكان أحدهما يأتي النبي صلى الله عليه وسلم والآخر يحترف، ف"
+    },
+    {
+     "label": "YouTube description",
+     "text": "كان أخوان على عهد النبي صلى الله عليه وسلم وكان أحدهما يأتي النبي صلى الله عليه وسلم والآخر يحترف، فشكا المحترف أخاه للنبي صلى الله عليه وسلم فقال: لعلك ترزق به\nعن أنس بن مالك رضي الله عنه قال: كان أخوانِ على عهد النبي صلى الله عليه وسلم وكان أحدُهما يأتي النبي صلى الله عليه وسلم والآخر يَحتَرِف، فَشَكَا الُمحتَرِف أَخَاه للنبي صلى الله عليه وسلم فقال: «لعَلَّك تُرزَقُ بِهِ».\nرواه الترمذي · صحيح · جامع الترمذي (2345)\n\nThere were two brothers during the time of the Prophet (may Allah's peace and blessings be upon him). One of them used to come to the Prophet (may Allah's peace and blessings be upon him) and the other used to work to earn a living. Once, the working brother complained to the Prophet (may Allah's peace and blessings be upon him) about his brother. Thereupon, he replied: Perhaps you are granted sustenance because of him\nAnas ibn Mālik (may Allah be pleased with him) reported: There were two brothers during the time of the Prophet (may Allah's peace and blessings be upon him). One of them used to come to the Prophet (may Allah's peace and blessings be upon him) and the other used to work to earn a living. Once, the working brother complained to the Prophet (may Allah's peace and blessings be upon him) about his brother. Thereupon, he replied: \"Perhaps you are granted sustenance because of him.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3126\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « There were two brothers during the time of the Prophet (may Allah's peace and blessings be upon him). One of them used to come to the Prophet (may Allah's peace and blessings be upon him) and the other used to work to earn a living. Once, the working brother complained to the Prophet (may Allah's peace and blessings be upon him) about his brother. Thereupon, he replied: Perhaps you are granted sustenance because of him » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3126"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3126_P · HadeethEnc 3126 · video sha256 ed65bb40808e",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3126_P/BidunRiyaa_h3126_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3126_P/BidunRiyaa_h3126_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3126_P/BidunRiyaa_h3126_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3126_P/BidunRiyaa_h3126_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h10951_P",
+  "h3126_P"
+ ],
+ "_video_sha256": {
+  "h10951_P": "39ee81c1467e8f82088d885a3b1f1a006bd14298de50bbc7bcd39bce1e268afa",
+  "h3126_P": "ed65bb40808ef7878eeb7854e497ddb4cc3e558c8d438bb4cf495c6cb3de224b"
+ }
+}

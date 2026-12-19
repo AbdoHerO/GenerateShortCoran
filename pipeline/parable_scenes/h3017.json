@@ -3,28 +3,192 @@
  "style": "story_harbour",
  "theme": "dawn",
  "duration": 60.5,
- "hook": [1.0, 5.6],
+ "hook": [
+  1.0,
+  5.6
+ ],
  "labels": [
-  {"key": "love", "ar": ["اذا احب الرجل اخاه", 1], "en": ["When a man loves his brother", 1], "start": 25.6, "end": 29.4},
-  {"key": "tell", "ar": ["فليخبره انه يحبه", 1], "en": ["he should tell him that he loves him", 1], "start": 31.9, "end": 36.0},
-  {"key": "full", "ar": ["اذا احب الرجل اخاه فليخبره انه يحبه", 1], "en": ["When a man loves his brother, he should tell him that he loves him", 1], "start": 43.6, "end": 49.0}
+  {
+   "key": "love",
+   "ar": [
+    "اذا احب الرجل اخاه",
+    1
+   ],
+   "en": [
+    "When a man loves his brother",
+    1
+   ],
+   "start": 25.6,
+   "end": 29.4
+  },
+  {
+   "key": "tell",
+   "ar": [
+    "فليخبره انه يحبه",
+    1
+   ],
+   "en": [
+    "he should tell him that he loves him",
+    1
+   ],
+   "start": 31.9,
+   "end": 36.0
+  },
+  {
+   "key": "full",
+   "ar": [
+    "اذا احب الرجل اخاه فليخبره انه يحبه",
+    1
+   ],
+   "en": [
+    "When a man loves his brother, he should tell him that he loves him",
+    1
+   ],
+   "start": 43.6,
+   "end": 49.0
+  }
  ],
  "split": null,
- "pages": [50.4, 58.5],
+ "pages": [
+  50.4,
+  58.5
+ ],
  "source_at": 54.6,
- "outro": [58.5, 60.5],
+ "outro": [
+  58.5,
+  60.5
+ ],
  "sfx": [
-  {"type": "waves", "start": 0.0, "end": 60.5, "gain": 0.9},
-  {"type": "wind", "start": 0.0, "end": 60.5, "gain": 0.12},
-  {"type": "steps", "who": "A", "x0": -770, "dir": 1, "start": 10.7, "end": 15.2, "period": 0.56, "offset": 10.7, "gain": 0.9},
-  {"type": "steps", "who": "B", "x0": -700, "dir": 1, "start": 10.75, "end": 15.2, "period": 0.56, "offset": 10.98, "gain": 0.7},
-  {"type": "steps", "start": 29.9, "end": 30.95, "period": 0.5, "offset": 29.95, "gain": 0.8},
-  {"type": "creak", "start": 5.6, "end": 49.6, "at": [6.4, 8.9, 17.0, 18.4, 41.4, 43.2, 44.9, 46.6, 48.3], "gain": 0.32},
-  {"type": "scrape", "start": 16.4, "end": 19.6, "gain": 0.1},
-  {"type": "hits", "kind": "thud", "start": 19.5, "end": 20.6, "at": [19.8], "gain": 0.6},
-  {"type": "hits", "kind": "cloth", "start": 10.4, "end": 41.0, "at": [10.6, 16.0, 29.75, 31.7, 33.0, 34.0, 36.7, 39.3], "gain": 0.5},
-  {"type": "splash", "start": 42.1, "end": 43.3, "gain": 0.35},
-  {"type": "shimmer", "start": 24.6, "end": 31.0, "gain": 0.06},
-  {"type": "swish", "start": 0.0, "end": 60.5, "at": [5.35, 10.15, 15.35, 19.35, 21.35, 24.75, 29.35, 31.15, 34.15, 36.15, 40.75, 49.35], "gain": 0.18}
- ]
+  {
+   "type": "waves",
+   "start": 0.0,
+   "end": 60.5,
+   "gain": 0.9
+  },
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 60.5,
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": -770,
+   "dir": 1,
+   "start": 10.7,
+   "end": 15.2,
+   "period": 0.56,
+   "offset": 10.7,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": -700,
+   "dir": 1,
+   "start": 10.75,
+   "end": 15.2,
+   "period": 0.56,
+   "offset": 10.98,
+   "gain": 0.7
+  },
+  {
+   "type": "steps",
+   "start": 29.9,
+   "end": 30.95,
+   "period": 0.5,
+   "offset": 29.95,
+   "gain": 0.8
+  },
+  {
+   "type": "creak",
+   "start": 5.6,
+   "end": 49.6,
+   "at": [
+    6.4,
+    8.9,
+    17.0,
+    18.4,
+    41.4,
+    43.2,
+    44.9,
+    46.6,
+    48.3
+   ],
+   "gain": 0.32
+  },
+  {
+   "type": "scrape",
+   "start": 16.4,
+   "end": 19.6,
+   "gain": 0.1
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 19.5,
+   "end": 20.6,
+   "at": [
+    19.8
+   ],
+   "gain": 0.6
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 10.4,
+   "end": 41.0,
+   "at": [
+    10.6,
+    16.0,
+    29.75,
+    31.7,
+    33.0,
+    34.0,
+    36.7,
+    39.3
+   ],
+   "gain": 0.5
+  },
+  {
+   "type": "splash",
+   "start": 42.1,
+   "end": 43.3,
+   "gain": 0.35
+  },
+  {
+   "type": "shimmer",
+   "start": 24.6,
+   "end": 31.0,
+   "gain": 0.06
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 60.5,
+   "at": [
+    5.35,
+    10.15,
+    15.35,
+    19.35,
+    21.35,
+    24.75,
+    29.35,
+    31.15,
+    34.15,
+    36.15,
+    40.75,
+    49.35
+   ],
+   "gain": 0.18
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
 }
