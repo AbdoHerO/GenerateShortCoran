@@ -3,46 +3,337 @@
  "style": "story_patience",
  "theme": "ivory",
  "duration": 71.6,
- "hook": [1.0, 5.4],
+ "hook": [
+  1.0,
+  5.4
+ ],
  "labels": [
-  {"key": "k1", "ar": ["ما يصيب المسلم من نصب", 1], "en": ["No fatigue", 1], "start": 15.8, "end": 19.4},
-  {"key": "k2", "ar": ["ولا وصب", 1], "en": ["disease", 1], "start": 22.6, "end": 25.6},
-  {"key": "k3", "ar": ["ولا هم ولا حزن", 1], "en": ["sorrow, sadness", 1], "start": 31.0, "end": 34.6},
-  {"key": "k4", "ar": ["ولا اذى ولا غم", 1], "en": ["harm, or distress befalls a Muslim", 1], "start": 39.6, "end": 43.2},
-  {"key": "k5", "ar": ["حتى الشوكة يشاكها", 1], "en": ["even if it were a prick of a thorn", 1], "start": 49.8, "end": 53.4},
-  {"key": "k6", "ar": ["الا كفر الله بها من خطاياه", 1], "en": ["but Allah will expiate some of his sins thereby", 1], "start": 57.4, "end": 61.2}
+  {
+   "key": "k1",
+   "ar": [
+    "ما يصيب المسلم من نصب",
+    1
+   ],
+   "en": [
+    "No fatigue",
+    1
+   ],
+   "start": 15.8,
+   "end": 19.4
+  },
+  {
+   "key": "k2",
+   "ar": [
+    "ولا وصب",
+    1
+   ],
+   "en": [
+    "disease",
+    1
+   ],
+   "start": 22.6,
+   "end": 25.6
+  },
+  {
+   "key": "k3",
+   "ar": [
+    "ولا هم ولا حزن",
+    1
+   ],
+   "en": [
+    "sorrow, sadness",
+    1
+   ],
+   "start": 31.0,
+   "end": 34.6
+  },
+  {
+   "key": "k4",
+   "ar": [
+    "ولا اذى ولا غم",
+    1
+   ],
+   "en": [
+    "harm, or distress befalls a Muslim",
+    1
+   ],
+   "start": 39.6,
+   "end": 43.2
+  },
+  {
+   "key": "k5",
+   "ar": [
+    "حتى الشوكة يشاكها",
+    1
+   ],
+   "en": [
+    "even if it were a prick of a thorn",
+    1
+   ],
+   "start": 49.8,
+   "end": 53.4
+  },
+  {
+   "key": "k6",
+   "ar": [
+    "الا كفر الله بها من خطاياه",
+    1
+   ],
+   "en": [
+    "but Allah will expiate some of his sins thereby",
+    1
+   ],
+   "start": 57.4,
+   "end": 61.2
+  }
  ],
  "split": null,
- "pages": [61.8, 69.6],
+ "pages": [
+  61.8,
+  69.6
+ ],
  "source_at": 65.8,
- "outro": [69.6, 71.6],
+ "outro": [
+  69.6,
+  71.6
+ ],
  "sfx": [
-  {"type": "wind", "start": 0.0, "end": 10.6, "gain": 0.07},
-  {"type": "creak", "start": 5.9, "end": 6.8, "at": [6.0], "gain": 0.12},
-  {"type": "steps", "start": 6.6, "end": 10.6, "period": 0.9, "offset": 6.7, "gain": 0.5},
-  {"type": "cicadas", "start": 10.6, "end": 21.0, "gain": 0.16},
-  {"type": "scrape", "start": 10.6, "end": 15.7, "gain": 0.08},
-  {"type": "hits", "kind": "thud", "start": 10.6, "end": 21.0, "at": [11.55, 13.25, 14.95, 20.6], "gain": 0.32},
-  {"type": "hits", "kind": "cloth", "start": 15.6, "end": 20.0, "at": [15.9, 16.5, 17.7, 19.0], "gain": 0.36},
-  {"type": "crickets", "start": 21.0, "end": 29.0, "gain": 0.18},
-  {"type": "wind", "start": 21.0, "end": 29.4, "gain": 0.12},
-  {"type": "hits", "kind": "cloth", "start": 21.0, "end": 29.0, "at": [21.9, 22.4, 25.5, 27.3], "gain": 0.34},
-  {"type": "shimmer", "start": 27.6, "end": 37.0, "gain": 0.05},
-  {"type": "hits", "kind": "cloth", "start": 29.4, "end": 37.0, "at": [33.0, 34.7, 35.7], "gain": 0.34},
-  {"type": "steps", "start": 36.2, "end": 37.0, "period": 0.9, "offset": 36.3, "gain": 0.45},
-  {"type": "wind", "start": 37.0, "end": 45.0, "gain": 0.55},
-  {"type": "scrape", "start": 38.4, "end": 43.6, "gain": 0.05},
-  {"type": "steps", "start": 37.0, "end": 44.6, "period": 1.15, "offset": 37.1, "gain": 0.4},
-  {"type": "hits", "kind": "cloth", "start": 38.0, "end": 45.0, "at": [38.6, 43.9, 44.3], "gain": 0.4},
-  {"type": "wind", "start": 44.6, "end": 57.0, "gain": 0.06},
-  {"type": "steps", "start": 44.6, "end": 47.2, "period": 0.9, "offset": 44.7, "gain": 0.5},
-  {"type": "steps", "start": 47.9, "end": 48.8, "period": 0.45, "offset": 47.95, "gain": 0.4},
-  {"type": "hits", "kind": "twig", "start": 47.0, "end": 47.8, "at": [47.22], "gain": 0.3},
-  {"type": "hits", "kind": "cloth", "start": 48.8, "end": 57.0, "at": [49.1, 50.9, 52.05, 54.5, 55.3], "gain": 0.36},
-  {"type": "steps", "start": 55.7, "end": 57.0, "period": 0.9, "offset": 55.75, "gain": 0.45},
-  {"type": "crickets", "start": 58.0, "end": 71.6, "gain": 0.1},
-  {"type": "steps", "start": 57.0, "end": 66.0, "period": 1.0, "offset": 57.1, "gain": 0.3},
-  {"type": "shimmer", "start": 57.0, "end": 71.6, "gain": 0.07},
-  {"type": "swish", "start": 0.0, "end": 71.6, "at": [4.6, 10.2, 15.1, 20.6, 24.8, 29.0, 36.7, 44.3, 49.4, 54.0, 56.7], "gain": 0.15}
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 10.6,
+   "gain": 0.07
+  },
+  {
+   "type": "creak",
+   "start": 5.9,
+   "end": 6.8,
+   "at": [
+    6.0
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "start": 6.6,
+   "end": 10.6,
+   "period": 0.9,
+   "offset": 6.7,
+   "gain": 0.5
+  },
+  {
+   "type": "cicadas",
+   "start": 10.6,
+   "end": 21.0,
+   "gain": 0.16
+  },
+  {
+   "type": "scrape",
+   "start": 10.6,
+   "end": 15.7,
+   "gain": 0.08
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 10.6,
+   "end": 21.0,
+   "at": [
+    11.59,
+    13.29,
+    14.99,
+    20.12
+   ],
+   "gain": 0.32
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 15.6,
+   "end": 20.0,
+   "at": [
+    15.9,
+    16.5,
+    17.7,
+    19.0
+   ],
+   "gain": 0.36
+  },
+  {
+   "type": "crickets",
+   "start": 21.0,
+   "end": 29.0,
+   "gain": 0.18
+  },
+  {
+   "type": "wind",
+   "start": 21.0,
+   "end": 29.4,
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 21.0,
+   "end": 29.0,
+   "at": [
+    21.9,
+    22.4,
+    25.5,
+    27.3
+   ],
+   "gain": 0.34
+  },
+  {
+   "type": "shimmer",
+   "start": 27.6,
+   "end": 37.0,
+   "gain": 0.05
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 29.4,
+   "end": 37.0,
+   "at": [
+    33.0,
+    34.7,
+    35.7
+   ],
+   "gain": 0.34
+  },
+  {
+   "type": "steps",
+   "start": 36.2,
+   "end": 37.0,
+   "period": 0.9,
+   "offset": 36.3,
+   "gain": 0.45
+  },
+  {
+   "type": "wind",
+   "start": 37.0,
+   "end": 45.0,
+   "gain": 0.55
+  },
+  {
+   "type": "scrape",
+   "start": 38.4,
+   "end": 43.6,
+   "gain": 0.05
+  },
+  {
+   "type": "steps",
+   "start": 37.0,
+   "end": 44.6,
+   "period": 1.15,
+   "offset": 37.1,
+   "gain": 0.4
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 38.0,
+   "end": 45.0,
+   "at": [
+    38.6,
+    43.9,
+    44.3
+   ],
+   "gain": 0.4
+  },
+  {
+   "type": "wind",
+   "start": 44.6,
+   "end": 57.0,
+   "gain": 0.06
+  },
+  {
+   "type": "steps",
+   "start": 44.6,
+   "end": 47.2,
+   "period": 0.9,
+   "offset": 44.7,
+   "gain": 0.5
+  },
+  {
+   "type": "steps",
+   "start": 47.9,
+   "end": 48.8,
+   "period": 0.45,
+   "offset": 47.95,
+   "gain": 0.4
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 47.0,
+   "end": 47.8,
+   "at": [
+    47.22
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 48.8,
+   "end": 57.0,
+   "at": [
+    49.1,
+    50.9,
+    52.05,
+    54.5,
+    55.3
+   ],
+   "gain": 0.36
+  },
+  {
+   "type": "steps",
+   "start": 55.7,
+   "end": 57.0,
+   "period": 0.9,
+   "offset": 55.75,
+   "gain": 0.45
+  },
+  {
+   "type": "crickets",
+   "start": 58.0,
+   "end": 71.6,
+   "gain": 0.1
+  },
+  {
+   "type": "steps",
+   "start": 57.0,
+   "end": 66.0,
+   "period": 1.0,
+   "offset": 57.1,
+   "gain": 0.3
+  },
+  {
+   "type": "shimmer",
+   "start": 57.0,
+   "end": 71.6,
+   "gain": 0.07
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 71.6,
+   "at": [
+    4.6,
+    10.2,
+    15.1,
+    20.6,
+    24.8,
+    29.0,
+    36.7,
+    44.3,
+    49.4,
+    54.0,
+    56.7
+   ],
+   "gain": 0.15
+  }
  ]
 }
