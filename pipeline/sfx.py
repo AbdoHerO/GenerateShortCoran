@@ -29,7 +29,8 @@ def event_chains(e, D):
     """Optional scene ambience (render_data "sfx" list, used by the parable reels): filtered noise only, no melody.
     steps (period/offset: one soft footfall per step, in sync with the walk) | crickets | shimmer (soft air) |
     fire (low roar + sparse crackle) | bellows (one breath per pump: period/offset) | waves (slow surf) | rain |
-    swell (one soft airy swell per period: period/offset) | wind (a soft low wind rising and falling)."""
+    swell (one soft airy swell per period: period/offset) | wind (a soft low wind rising and falling) |
+    brook (a small water channel running)."""
     A, B, g = float(e["start"]), float(e["end"]), float(e.get("gain", 0.3))
     win = f"between(t,{A},{B})*min(1,(t-{A})/0.6)*min(1,({B}-t)/0.6)"
     src = lambda expr: f"aevalsrc=exprs='{expr}':s=48000:d={D}"
@@ -119,6 +120,12 @@ def event_chains(e, D):
             return [src(f"(2*random(43)-1)*{win}*{env}") + f",bandpass=f=1100:width_type=h:w=900,volume={g:.3f}"]
         return [src(f"(2*random(43)-1)*{win}*{env}*(0.6+0.4*gt(random(44),0.5))") + f",bandpass=f=2600:width_type=h:w=2600,volume={g:.3f}",
                 src(f"(2*random(45)-1)*{win}*{env}") + f",highpass=f=5500,lowpass=f=11000,volume={g * 0.35:.3f}"]
+    if k == "pour":    # water poured from a jug into a cup over the window: a gurgling hiss + droplet ticks (noise only)
+        return [src(f"(2*random(46)-1)*{win}*(0.55+0.45*abs(sin(2*PI*6.5*t)))") + f",bandpass=f=1800:width_type=h:w=2200,volume={g:.3f}",
+                src(f"(2*random(47)-1)*{win}*gt(random(48),0.992)*3") + f",highpass=f=2800,lowpass=f=9000,volume={g * 0.5:.3f}"]
+    if k == "brook":   # a small water channel running over the window: a soft gurgling hiss + rare bubbles (noise only, no tone)
+        return [src(f"(2*random(46)-1)*{win}*(0.55+0.25*sin(2*PI*1.7*t)*sin(2*PI*0.63*t+1)+0.2*sin(2*PI*3.1*t))") + f",bandpass=f=1700:width_type=h:w=2200,volume={g:.3f}",
+                src(f"(2*random(47)-1)*{win}*gt(random(48),0.996)*2.5") + f",bandpass=f=900:width_type=h:w=700,volume={g * 0.6:.3f}"]
     raise SystemExit(f"sfx: unknown event type {k!r}")
 
 

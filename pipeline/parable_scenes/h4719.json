@@ -1,0 +1,368 @@
+{
+ "hid": "4719",
+ "style": "story_mosque",
+ "theme": "ivory",
+ "duration": 68.0,
+ "hook": [
+  1.0,
+  5.6
+ ],
+ "labels": [
+  {
+   "key": "nar",
+   "ar": [
+    "عن معن بن يزيد بن الاخنس رضي الله عنهم",
+    1
+   ],
+   "en": [
+    "Ma‘in ibn Yazīd ibn al-Akhnas (may Allah be pleased with him) reported",
+    1
+   ],
+   "start": 6.0,
+   "end": 10.9
+  },
+  {
+   "key": "give",
+   "ar": [
+    "كان ابي يزيد اخرج دنانير يتصدق بها",
+    1
+   ],
+   "en": [
+    "My father, Yazīd, took out some dinars for charity",
+    1
+   ],
+   "start": 11.6,
+   "end": 16.4
+  },
+  {
+   "key": "put",
+   "ar": [
+    "فوضعها عند رجل في المسجد",
+    1
+   ],
+   "en": [
+    "and kept them with a man in the mosque",
+    1
+   ],
+   "start": 17.0,
+   "end": 21.2
+  },
+  {
+   "key": "took",
+   "ar": [
+    "فجئت فاخذتها",
+    1
+   ],
+   "en": [
+    "I went and took them",
+    1
+   ],
+   "start": 23.0,
+   "end": 25.8
+  },
+  {
+   "key": "brought",
+   "ar": [
+    "فاتيته بها",
+    1
+   ],
+   "en": [
+    "and brought them to him",
+    1
+   ],
+   "start": 26.4,
+   "end": 28.8
+  },
+  {
+   "key": "oath",
+   "ar": [
+    "فقال: والله، ما اياك اردت",
+    1
+   ],
+   "en": [
+    "By Allah! It was not you whom I intended",
+    1
+   ],
+   "start": 29.2,
+   "end": 33.0
+  },
+  {
+   "key": "case",
+   "ar": [
+    "فخاصمته الى رسول الله صلى الله عليه وسلم فقال:",
+    1
+   ],
+   "en": [
+    "So I took the case to the Messenger of Allah (may Allah's peace and blessings be upon him) who said:",
+    1
+   ],
+   "start": 33.8,
+   "end": 40.4
+  },
+  {
+   "key": "yazid",
+   "ar": [
+    "لك ما نويت يا يزيد",
+    1
+   ],
+   "en": [
+    "For you, Yazīd, is (the reward for) what you intended",
+    1
+   ],
+   "start": 40.8,
+   "end": 43.7
+  },
+  {
+   "key": "man",
+   "ar": [
+    "ولك ما اخذت يا معن",
+    1
+   ],
+   "en": [
+    "and for you, Ma‘in, is what you took",
+    1
+   ],
+   "start": 44.2,
+   "end": 47.2
+  }
+ ],
+ "split": {
+  "ar": [
+   "فخاصمته",
+   1
+  ],
+  "en": [
+   "So I took the case",
+   1
+  ]
+ },
+ "pages": [
+  49.6,
+  57.6,
+  66.0
+ ],
+ "source_at": 62.0,
+ "outro": [
+  66.0,
+  68.0
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 10.8,
+   "gain": 0.16
+  },
+  {
+   "type": "bustle",
+   "start": 4.0,
+   "end": 10.8,
+   "gain": 0.08
+  },
+  {
+   "type": "creak",
+   "start": 10.6,
+   "end": 12.0,
+   "at": [
+    10.95
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 11.6,
+   "end": 13.4,
+   "at": [
+    11.9,
+    12.75
+   ],
+   "gain": 0.5
+  },
+  {
+   "type": "coins",
+   "start": 13.3,
+   "end": 16.0,
+   "at": [
+    13.45,
+    13.9,
+    15.45
+   ],
+   "gain": 0.55
+  },
+  {
+   "type": "swish",
+   "start": 15.9,
+   "end": 16.5,
+   "at": [
+    15.95
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "shimmer",
+   "start": 16.4,
+   "end": 26.6,
+   "gain": 0.08
+  },
+  {
+   "type": "steps",
+   "who": "Y_in",
+   "start": 16.6,
+   "end": 19.0,
+   "period": 0.56,
+   "offset": 16.6,
+   "gain": 0.9
+  },
+  {
+   "type": "coins",
+   "start": 19.6,
+   "end": 20.4,
+   "at": [
+    19.85
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "steps",
+   "who": "Y_out",
+   "start": 21.0,
+   "end": 22.4,
+   "period": 0.56,
+   "offset": 21.0,
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "M_in",
+   "start": 22.2,
+   "end": 23.9,
+   "period": 0.5,
+   "offset": 22.2,
+   "gain": 0.9
+  },
+  {
+   "type": "coins",
+   "start": 24.0,
+   "end": 24.8,
+   "at": [
+    24.35
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "steps",
+   "who": "M_out",
+   "start": 25.2,
+   "end": 26.4,
+   "period": 0.5,
+   "offset": 25.2,
+   "gain": 0.8
+  },
+  {
+   "type": "bustle",
+   "start": 26.2,
+   "end": 41.2,
+   "gain": 0.06
+  },
+  {
+   "type": "steps",
+   "who": "M_lane",
+   "start": 26.4,
+   "end": 28.6,
+   "period": 0.5,
+   "offset": 26.4,
+   "gain": 1.0
+  },
+  {
+   "type": "creak",
+   "start": 27.6,
+   "end": 28.6,
+   "at": [
+    27.75
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "coins",
+   "start": 29.1,
+   "end": 29.9,
+   "at": [
+    29.35
+   ],
+   "gain": 0.45
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 29.8,
+   "end": 30.4,
+   "at": [
+    29.95
+   ],
+   "gain": 0.45
+  },
+  {
+   "type": "steps",
+   "who": "both_lane",
+   "start": 33.6,
+   "end": 37.6,
+   "period": 0.62,
+   "offset": 33.6,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "both_in",
+   "start": 37.6,
+   "end": 41.0,
+   "period": 0.62,
+   "offset": 37.6,
+   "gain": 0.8
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 41.4,
+   "end": 45.6,
+   "at": [
+    41.6,
+    44.9
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "steps",
+   "who": "both_out",
+   "start": 48.4,
+   "end": 56.0,
+   "period": 0.66,
+   "offset": 48.4,
+   "gain": 0.6
+  },
+  {
+   "type": "shimmer",
+   "start": 47.0,
+   "end": 68.0,
+   "gain": 0.12
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 68.0,
+   "at": [
+    10.45,
+    14.25,
+    16.45,
+    26.25,
+    28.85,
+    33.45,
+    37.45,
+    40.85,
+    43.85,
+    47.45
+   ],
+   "gain": 0.18
+  }
+ ]
+}

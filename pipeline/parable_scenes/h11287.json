@@ -1,0 +1,493 @@
+{
+ "hid": "11287",
+ "style": "landscape",
+ "theme": "dawn",
+ "duration": 75.0,
+ "hook": [
+  1.0,
+  4.6
+ ],
+ "labels": [
+  {
+   "key": "blind",
+   "ar": [
+    "أتى النبي صلى الله عليه وسلم رجل أعمى",
+    1
+   ],
+   "en": [
+    "A blind man came to the Prophet (may Allah's peace and blessings be upon him)",
+    1
+   ],
+   "start": 9.2,
+   "end": 14.8
+  },
+  {
+   "key": "noguide",
+   "ar": [
+    "يا رسول الله، إنه ليس لي قائد يقودني إلى المسجد",
+    1
+   ],
+   "en": [
+    "O Messenger of Allah, I have no one to lead me to the mosque",
+    1
+   ],
+   "start": 21.2,
+   "end": 27.2
+  },
+  {
+   "key": "asked",
+   "ar": [
+    "فسأل رسول الله صلى الله عليه وسلم أن يرخص له فيصلي في بيته",
+    1
+   ],
+   "en": [
+    "He asked the Messenger of Allah (may Allah's peace and blessings be upon him) to allow him to pray at home",
+    1
+   ],
+   "start": 27.6,
+   "end": 35.2
+  },
+  {
+   "key": "granted",
+   "ar": [
+    "فرخص له",
+    1
+   ],
+   "en": [
+    "which the Messenger of Allah did",
+    1
+   ],
+   "start": 35.6,
+   "end": 37.8
+  },
+  {
+   "key": "called",
+   "ar": [
+    "فلما ولى دعاه",
+    1
+   ],
+   "en": [
+    "When the man was leaving, the Prophet (may Allah's peace and blessings be upon him) called him back",
+    1
+   ],
+   "start": 38.8,
+   "end": 41.8
+  },
+  {
+   "key": "hear",
+   "ar": [
+    "هل تسمع النداء بالصلاة؟",
+    1
+   ],
+   "en": [
+    "Do you hear the Adhān?",
+    1
+   ],
+   "start": 42.3,
+   "end": 46.0
+  },
+  {
+   "key": "yes",
+   "ar": [
+    "فقال: نعم",
+    1
+   ],
+   "en": [
+    "He replied in the affirmative",
+    1
+   ],
+   "start": 46.6,
+   "end": 49.2
+  },
+  {
+   "key": "respond",
+   "ar": [
+    "فأجب",
+    1
+   ],
+   "en": [
+    "Then respond to it",
+    1
+   ],
+   "start": 49.8,
+   "end": 53.6
+  }
+ ],
+ "split": {
+  "ar": [
+   "فلما ولى دعاه",
+   1
+  ],
+  "en": [
+   "When the man was leaving",
+   1
+  ]
+ },
+ "pages": [
+  61.0,
+  66.8,
+  73.0
+ ],
+ "source_at": 70.0,
+ "outro": [
+  73.0,
+  75.0
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 75.0,
+   "gain": 0.14
+  },
+  {
+   "type": "crickets",
+   "start": 0.0,
+   "end": 4.8,
+   "gain": 0.16
+  },
+  {
+   "type": "crickets",
+   "start": 53.4,
+   "end": 57.0,
+   "gain": 0.22
+  },
+  {
+   "type": "swell",
+   "start": 0.0,
+   "end": 7.6,
+   "period": 1.6,
+   "offset": 0.2,
+   "gain": 0.22
+  },
+  {
+   "type": "swell",
+   "start": 42.2,
+   "end": 45.4,
+   "period": 1.6,
+   "offset": 41.4,
+   "gain": 0.26
+  },
+  {
+   "type": "swell",
+   "start": 53.4,
+   "end": 56.8,
+   "period": 1.6,
+   "offset": 52.8,
+   "gain": 0.22
+  },
+  {
+   "type": "creak",
+   "start": 5.9,
+   "end": 55.8,
+   "at": [
+    5.95,
+    53.75,
+    55.05
+   ],
+   "gain": 0.5
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 6.5,
+   "end": 55.9,
+   "at": [
+    6.55,
+    55.65
+   ],
+   "gain": 0.7
+  },
+  {
+   "type": "steps",
+   "who": "blind",
+   "start": 5.4,
+   "end": 9.2,
+   "period": 0.8,
+   "offset": 5.4,
+   "gain": 1.2
+  },
+  {
+   "type": "knock",
+   "who": "staff",
+   "start": 5.4,
+   "end": 9.2,
+   "period": 0.8,
+   "offset": 5.8,
+   "gain": 0.32
+  },
+  {
+   "type": "steps",
+   "who": "blind",
+   "start": 9.2,
+   "end": 16.0,
+   "period": 0.8,
+   "offset": 9.2,
+   "gain": 1.2
+  },
+  {
+   "type": "knock",
+   "who": "staff",
+   "start": 9.2,
+   "end": 16.0,
+   "period": 0.8,
+   "offset": 9.6,
+   "gain": 0.32
+  },
+  {
+   "type": "steps",
+   "who": "blind",
+   "start": 17.0,
+   "end": 19.6,
+   "period": 0.8,
+   "offset": 17.0,
+   "gain": 1.2
+  },
+  {
+   "type": "knock",
+   "who": "staff",
+   "start": 17.0,
+   "end": 19.6,
+   "period": 0.8,
+   "offset": 17.4,
+   "gain": 0.32
+  },
+  {
+   "type": "steps",
+   "who": "blind",
+   "start": 19.6,
+   "end": 21.5,
+   "period": 0.8,
+   "offset": 19.6,
+   "gain": 1.2
+  },
+  {
+   "type": "knock",
+   "who": "staff",
+   "start": 19.6,
+   "end": 21.5,
+   "period": 0.8,
+   "offset": 20.0,
+   "gain": 0.32
+  },
+  {
+   "type": "steps",
+   "who": "blind",
+   "start": 37.3,
+   "end": 39.8,
+   "period": 0.8,
+   "offset": 37.3,
+   "gain": 1.2
+  },
+  {
+   "type": "knock",
+   "who": "staff",
+   "start": 37.3,
+   "end": 39.8,
+   "period": 0.8,
+   "offset": 37.7,
+   "gain": 0.32
+  },
+  {
+   "type": "steps",
+   "who": "blind",
+   "start": 54.5,
+   "end": 56.6,
+   "period": 0.8,
+   "offset": 54.5,
+   "gain": 1.2
+  },
+  {
+   "type": "knock",
+   "who": "staff",
+   "start": 54.5,
+   "end": 56.6,
+   "period": 0.8,
+   "offset": 54.9,
+   "gain": 0.32
+  },
+  {
+   "type": "steps",
+   "who": "blind",
+   "start": 56.6,
+   "end": 59.6,
+   "period": 0.8,
+   "offset": 56.4,
+   "gain": 1.2
+  },
+  {
+   "type": "knock",
+   "who": "staff",
+   "start": 56.6,
+   "end": 59.6,
+   "period": 0.8,
+   "offset": 56.8,
+   "gain": 0.32
+  },
+  {
+   "type": "steps",
+   "who": "blind",
+   "start": 59.6,
+   "end": 63.9,
+   "period": 0.8,
+   "offset": 59.4,
+   "gain": 1.2
+  },
+  {
+   "type": "knock",
+   "who": "staff",
+   "start": 59.6,
+   "end": 63.9,
+   "period": 0.8,
+   "offset": 59.8,
+   "gain": 0.32
+  },
+  {
+   "type": "steps",
+   "who": "blind",
+   "start": 64.5,
+   "end": 66.3,
+   "period": 0.8,
+   "offset": 64.5,
+   "gain": 1.2
+  },
+  {
+   "type": "knock",
+   "who": "staff",
+   "start": 64.5,
+   "end": 66.3,
+   "period": 0.8,
+   "offset": 64.9,
+   "gain": 0.32
+  },
+  {
+   "type": "knock",
+   "who": "tap",
+   "start": 16.78,
+   "end": 17.05,
+   "period": 10,
+   "offset": 16.8,
+   "gain": 0.4
+  },
+  {
+   "type": "knock",
+   "who": "tap",
+   "start": 21.68,
+   "end": 21.95,
+   "period": 10,
+   "offset": 21.7,
+   "gain": 0.4
+  },
+  {
+   "type": "knock",
+   "who": "tap",
+   "start": 22.13,
+   "end": 22.4,
+   "period": 10,
+   "offset": 22.15,
+   "gain": 0.4
+  },
+  {
+   "type": "knock",
+   "who": "tap",
+   "start": 50.58,
+   "end": 50.85,
+   "period": 10,
+   "offset": 50.6,
+   "gain": 0.4
+  },
+  {
+   "type": "knock",
+   "who": "tap",
+   "start": 64.13,
+   "end": 64.4,
+   "period": 10,
+   "offset": 64.15,
+   "gain": 0.4
+  },
+  {
+   "type": "splash",
+   "start": 16.32,
+   "end": 17.4,
+   "gain": 0.3
+  },
+  {
+   "type": "brook",
+   "start": 14.9,
+   "end": 17.7,
+   "gain": 0.35
+  },
+  {
+   "type": "brook",
+   "start": 17.6,
+   "end": 20.0,
+   "gain": 0.12
+  },
+  {
+   "type": "brook",
+   "start": 56.6,
+   "end": 59.8,
+   "gain": 0.12
+  },
+  {
+   "type": "swish",
+   "start": 36.1,
+   "end": 40.5,
+   "at": [
+    36.15,
+    37.0,
+    40.0
+   ],
+   "gain": 0.18
+  },
+  {
+   "type": "steps",
+   "who": "w1",
+   "start": 59.4,
+   "end": 62.6,
+   "period": 0.715,
+   "offset": 59.4,
+   "gain": 0.6
+  },
+  {
+   "type": "steps",
+   "who": "w2",
+   "start": 59.4,
+   "end": 62.1,
+   "period": 0.656,
+   "offset": 59.4,
+   "gain": 0.6
+  },
+  {
+   "type": "steps",
+   "who": "w3",
+   "start": 66.0,
+   "end": 70.0,
+   "period": 0.544,
+   "offset": 66.0,
+   "gain": 0.5
+  },
+  {
+   "type": "steps",
+   "who": "w4",
+   "start": 67.2,
+   "end": 71.4,
+   "period": 0.69,
+   "offset": 67.2,
+   "gain": 0.5
+  },
+  {
+   "type": "shimmer",
+   "start": 60.0,
+   "end": 75.0,
+   "gain": 0.12
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 5.0,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

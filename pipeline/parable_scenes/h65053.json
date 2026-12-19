@@ -1,0 +1,265 @@
+{
+ "hid": "65053",
+ "style": "story_court",
+ "theme": "ivory",
+ "duration": 61.0,
+ "hook": [
+  1.0,
+  5.6
+ ],
+ "labels": [
+  {
+   "key": "q1",
+   "ar": [
+    "ايحب احدكم اذا رجع الى اهله",
+    1
+   ],
+   "en": [
+    "when he returns to his family",
+    1
+   ],
+   "start": 13.0,
+   "end": 16.9
+  },
+  {
+   "key": "q2",
+   "ar": [
+    "ان يجد فيه ثلاث خلفات عظام سمان؟",
+    1
+   ],
+   "en": [
+    "Would any one of you like to find three large, fat, pregnant she-camels",
+    1
+   ],
+   "start": 17.3,
+   "end": 21.9
+  },
+  {
+   "key": "yes",
+   "ar": [
+    "قلنا: نعم",
+    1
+   ],
+   "en": [
+    "We said: 'Yes.'",
+    1
+   ],
+   "start": 22.3,
+   "end": 24.9
+  },
+  {
+   "key": "v1",
+   "ar": [
+    "فثلاث ايات يقرا بهن احدكم في صلاته",
+    1
+   ],
+   "en": [
+    "Three verses that one of you recites in his prayer",
+    1
+   ],
+   "start": 31.0,
+   "end": 36.6
+  },
+  {
+   "key": "v2",
+   "ar": [
+    "خير له من ثلاث خلفات عظام سمان",
+    1
+   ],
+   "en": [
+    "are better for him than three large, fat, pregnant she-camels",
+    1
+   ],
+   "start": 37.6,
+   "end": 42.8
+  }
+ ],
+ "split": null,
+ "pages": [
+  50.4,
+  59.0
+ ],
+ "source_at": 54.6,
+ "outro": [
+  59.0,
+  61.0
+ ],
+ "sfx": [
+  {
+   "type": "steps",
+   "who": "M",
+   "x0": 20,
+   "dir": -1,
+   "start": 9.6,
+   "end": 10.99,
+   "period": 0.62,
+   "gain": 1.1,
+   "offset": 9.6
+  },
+  {
+   "type": "steps",
+   "who": "M",
+   "x0": -230,
+   "dir": 1,
+   "start": 18.3,
+   "end": 20.32,
+   "period": 0.62,
+   "gain": 1.1,
+   "offset": 18.3
+  },
+  {
+   "type": "steps",
+   "who": "M",
+   "x0": 134,
+   "dir": 1,
+   "start": 21.1,
+   "end": 21.63,
+   "period": 0.62,
+   "gain": 1.0,
+   "offset": 21.1
+  },
+  {
+   "type": "steps",
+   "who": "M",
+   "x0": 230,
+   "dir": 1,
+   "start": 26.0,
+   "end": 28.6,
+   "period": 0.62,
+   "gain": 1.1,
+   "offset": 26.0
+  },
+  {
+   "type": "steps",
+   "who": "sfx",
+   "start": 8.75,
+   "end": 9.5,
+   "period": 0.36,
+   "offset": 8.75,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "sfx",
+   "start": 28.6,
+   "end": 29.3,
+   "period": 0.36,
+   "offset": 28.6,
+   "gain": 0.9
+  },
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 31.0,
+   "gain": 0.2
+  },
+  {
+   "type": "creak",
+   "start": 0.0,
+   "end": 61.0,
+   "at": [
+    8.4,
+    28.1
+   ],
+   "gain": 0.45
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 17.6,
+   "end": 22.6,
+   "at": [
+    17.75,
+    20.7,
+    22.05
+   ],
+   "gain": 0.7
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 26.4,
+   "end": 28.8,
+   "at": [
+    26.55,
+    27.25,
+    27.75,
+    28.45
+   ],
+   "gain": 0.55
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 29.6,
+   "end": 30.2,
+   "at": [
+    29.9
+   ],
+   "gain": 0.6
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 61.0,
+   "at": [
+    5.5,
+    8.6,
+    22.6,
+    25.2,
+    31.0,
+    38.2,
+    40.0,
+    41.0,
+    43.6
+   ],
+   "gain": 0.18
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 38.1,
+   "end": 41.9,
+   "at": [
+    38.25,
+    39.85,
+    40.95,
+    41.35
+   ],
+   "gain": 0.45
+  },
+  {
+   "type": "swell",
+   "start": 25.2,
+   "end": 31.0,
+   "period": 5.8,
+   "offset": 25.2,
+   "gain": 0.12
+  },
+  {
+   "type": "crickets",
+   "start": 28.0,
+   "end": 61.0,
+   "gain": 0.2
+  },
+  {
+   "type": "shimmer",
+   "start": 0.0,
+   "end": 12.6,
+   "gain": 0.08
+  },
+  {
+   "type": "shimmer",
+   "start": 43.6,
+   "end": 61.0,
+   "gain": 0.12
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 5.75,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

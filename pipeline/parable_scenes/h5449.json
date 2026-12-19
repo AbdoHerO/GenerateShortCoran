@@ -1,0 +1,295 @@
+{
+ "hid": "5449",
+ "style": "story_town",
+ "theme": "ivory",
+ "duration": 65.5,
+ "hook": [
+  1.0,
+  5.0
+ ],
+ "labels": [
+  {
+   "key": "two",
+   "ar": [
+    "نعمتان",
+    1
+   ],
+   "en": [
+    "two blessings",
+    1
+   ],
+   "start": 13.3,
+   "end": 16.4
+  },
+  {
+   "key": "loss",
+   "ar": [
+    "مغبون فيهما كثير من الناس",
+    1
+   ],
+   "en": [
+    "in which many people incur loss",
+    1
+   ],
+   "start": 21.4,
+   "end": 25.4
+  },
+  {
+   "key": "health",
+   "ar": [
+    "الصحة",
+    1
+   ],
+   "en": [
+    "health",
+    1
+   ],
+   "start": 27.4,
+   "end": 30.2
+  },
+  {
+   "key": "free",
+   "ar": [
+    "والفراغ",
+    1
+   ],
+   "en": [
+    "and free time",
+    1
+   ],
+   "start": 33.6,
+   "end": 36.4
+  }
+ ],
+ "split": null,
+ "pages": [
+  55.5,
+  63.5
+ ],
+ "source_at": 59.5,
+ "outro": [
+  63.5,
+  65.5
+ ],
+ "sfx": [
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": -1190,
+   "dir": -1,
+   "start": 10.1,
+   "end": 11.1,
+   "period": 0.5,
+   "offset": 10.1,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": -1330,
+   "dir": 1,
+   "start": 17.6,
+   "end": 22.8,
+   "period": 0.44,
+   "offset": 17.6,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": -1175,
+   "dir": 1,
+   "start": 17.4,
+   "end": 27.05,
+   "period": 0.6,
+   "offset": 17.4,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "OB",
+   "x0": -350,
+   "dir": 1,
+   "start": 46.0,
+   "end": 52.5,
+   "period": 0.5,
+   "offset": 46.0,
+   "gain": 0.8,
+   "step": 0.22,
+   "sc": 0.95
+  },
+  {
+   "type": "steps",
+   "start": 7.7,
+   "end": 8.45,
+   "period": 0.36,
+   "offset": 7.75,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "start": 8.5,
+   "end": 9.25,
+   "period": 0.36,
+   "offset": 8.55,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "start": 28.8,
+   "end": 29.95,
+   "period": 0.5,
+   "offset": 28.9,
+   "gain": 0.7
+  },
+  {
+   "type": "steps",
+   "start": 52.5,
+   "end": 55.8,
+   "period": 0.85,
+   "offset": 52.6,
+   "gain": 0.6
+  },
+  {
+   "type": "bustle",
+   "start": 5.0,
+   "end": 12.6,
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 9.0,
+   "end": 12.2,
+   "at": [
+    9.25,
+    10.05,
+    11.8
+   ],
+   "gain": 1.0
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 6.4,
+   "end": 10.8,
+   "at": [
+    6.5,
+    7.35,
+    10.0,
+    10.3,
+    10.6
+   ],
+   "gain": 0.6
+  },
+  {
+   "type": "creak",
+   "start": 0.0,
+   "end": 65.5,
+   "at": [
+    11.15
+   ],
+   "gain": 0.5
+  },
+  {
+   "type": "cicadas",
+   "start": 12.6,
+   "end": 26.8,
+   "gain": 0.14
+  },
+  {
+   "type": "shimmer",
+   "start": 12.8,
+   "end": 17.0,
+   "gain": 0.08
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 29.9,
+   "end": 31.9,
+   "at": [
+    30.05,
+    30.85,
+    31.45
+   ],
+   "gain": 0.55
+  },
+  {
+   "type": "shimmer",
+   "start": 28.8,
+   "end": 36.0,
+   "gain": 0.06
+  },
+  {
+   "type": "cicadas",
+   "start": 36.0,
+   "end": 38.8,
+   "gain": 0.16
+  },
+  {
+   "type": "swell",
+   "start": 38.8,
+   "end": 46.0,
+   "period": 1.0,
+   "offset": 39.0,
+   "gain": 0.16
+  },
+  {
+   "type": "wind",
+   "start": 38.8,
+   "end": 46.3,
+   "gain": 0.2
+  },
+  {
+   "type": "wind",
+   "start": 46.0,
+   "end": 65.5,
+   "gain": 0.13
+  },
+  {
+   "type": "knock",
+   "start": 46.2,
+   "end": 52.5,
+   "period": 1.0,
+   "offset": 46.25,
+   "gain": 0.22
+  },
+  {
+   "type": "crickets",
+   "start": 52.0,
+   "end": 65.5,
+   "gain": 0.18
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 65.5,
+   "at": [
+    4.85,
+    12.45,
+    17.25,
+    20.85,
+    22.65,
+    26.65,
+    28.65,
+    31.25,
+    32.25,
+    35.85,
+    38.65,
+    45.85,
+    49.85,
+    53.25,
+    55.25
+   ],
+   "gain": 0.2
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 5.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

@@ -1,0 +1,343 @@
+{
+ "hid": "5497",
+ "style": "story_town",
+ "theme": "ivory",
+ "duration": 72.0,
+ "hook": [
+  1.0,
+  5.6
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "وان الله اوحى الي",
+    1
+   ],
+   "en": [
+    "And verily, Allah revealed to me",
+    1
+   ],
+   "start": 21.0,
+   "end": 24.6
+  },
+  {
+   "key": "humble",
+   "ar": [
+    "ان تواضعوا",
+    1
+   ],
+   "en": [
+    "that you must be humble",
+    1
+   ],
+   "start": 25.0,
+   "end": 29.2
+  },
+  {
+   "key": "boast",
+   "ar": [
+    "حتى لا يفخر احد على احد",
+    1
+   ],
+   "en": [
+    "so that no one boasts of oneself before another",
+    1
+   ],
+   "start": 39.4,
+   "end": 44.6
+  },
+  {
+   "key": "wrong",
+   "ar": [
+    "ولا يبغي احد على احد",
+    1
+   ],
+   "en": [
+    "or oppresses another",
+    1
+   ],
+   "start": 53.0,
+   "end": 57.4
+  }
+ ],
+ "split": null,
+ "pages": [
+  61.8,
+  70.0
+ ],
+ "source_at": 66.0,
+ "outro": [
+  70.0,
+  72.0
+ ],
+ "sfx": [
+  {
+   "type": "steps",
+   "who": "sfx",
+   "start": 0.0,
+   "end": 5.6,
+   "period": 1.0628,
+   "offset": 0.0,
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "sfx",
+   "start": 0.0,
+   "end": 5.6,
+   "period": 1.0628,
+   "offset": 0.4,
+   "gain": 0.65
+  },
+  {
+   "type": "steps",
+   "who": "M",
+   "x0": -1100,
+   "dir": 1,
+   "start": 6.0,
+   "end": 9.77,
+   "period": 0.5,
+   "offset": 6.0,
+   "gain": 0.55
+  },
+  {
+   "type": "steps",
+   "who": "M",
+   "x0": -560,
+   "dir": 1,
+   "start": 14.6,
+   "end": 15.8,
+   "period": 0.5,
+   "offset": 14.6,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "P",
+   "x0": 190,
+   "dir": 1,
+   "start": 15.8,
+   "end": 17.68,
+   "period": 0.5,
+   "offset": 15.8,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "M",
+   "x0": 1050,
+   "dir": -1,
+   "start": 27.8,
+   "end": 30.62,
+   "period": 0.4464,
+   "offset": 27.8,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "P",
+   "x0": 610,
+   "dir": -1,
+   "start": 30.1,
+   "end": 33.43,
+   "period": 0.5314,
+   "offset": 30.1,
+   "gain": 1.1
+  },
+  {
+   "type": "steps",
+   "who": "M",
+   "x0": 345,
+   "dir": -1,
+   "start": 30.62,
+   "end": 33.45,
+   "period": 0.5314,
+   "offset": 30.62,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "P",
+   "x0": 200,
+   "dir": -1,
+   "start": 52.4,
+   "end": 53.78,
+   "period": 0.5314,
+   "offset": 52.4,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "M",
+   "x0": -640,
+   "dir": 1,
+   "start": 52.6,
+   "end": 54.46,
+   "period": 0.5314,
+   "offset": 52.6,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "P",
+   "x0": -90,
+   "dir": 1,
+   "start": 59.3,
+   "end": 60.73,
+   "period": 0.5314,
+   "offset": 59.3,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "P",
+   "x0": 210,
+   "dir": 1,
+   "start": 62.6,
+   "end": 70.0,
+   "period": 0.5314,
+   "offset": 62.6,
+   "gain": 0.55
+  },
+  {
+   "type": "steps",
+   "who": "M",
+   "x0": -250,
+   "dir": -1,
+   "start": 62.6,
+   "end": 63.9,
+   "period": 0.5314,
+   "offset": 62.6,
+   "gain": 0.6
+  },
+  {
+   "type": "bustle",
+   "start": 0.0,
+   "end": 38.2,
+   "gain": 0.15
+  },
+  {
+   "type": "bustle",
+   "start": 48.0,
+   "end": 52.6,
+   "gain": 0.13
+  },
+  {
+   "type": "bustle",
+   "start": 52.4,
+   "end": 61.6,
+   "gain": 0.06
+  },
+  {
+   "type": "shimmer",
+   "start": 5.6,
+   "end": 11.2,
+   "gain": 0.12
+  },
+  {
+   "type": "creak",
+   "start": 0.0,
+   "end": 72.0,
+   "at": [
+    9.95
+   ],
+   "gain": 0.4
+  },
+  {
+   "type": "saw",
+   "soft": 1,
+   "start": 11.4,
+   "end": 13.8,
+   "period": 0.45,
+   "offset": 11.4,
+   "gain": 0.25
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 11.4,
+   "end": 37.0,
+   "at": [
+    11.45,
+    22.35,
+    26.75,
+    36.5
+   ],
+   "gain": 0.6
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 34.9,
+   "end": 54.8,
+   "at": [
+    35.0,
+    35.5,
+    49.5,
+    51.3,
+    54.3
+   ],
+   "gain": 0.8
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 72.0,
+   "at": [
+    11.0,
+    15.6,
+    21.0,
+    25.0,
+    27.8,
+    29.6,
+    34.4,
+    42.6,
+    45.4,
+    55.4,
+    57.8
+   ],
+   "gain": 0.14
+  },
+  {
+   "type": "cicadas",
+   "start": 38.2,
+   "end": 48.6,
+   "gain": 0.06
+  },
+  {
+   "type": "pour",
+   "start": 39.9,
+   "end": 41.1,
+   "gain": 0.5
+  },
+  {
+   "type": "coins",
+   "start": 55.7,
+   "end": 56.4,
+   "at": [
+    55.75,
+    56.0
+   ],
+   "gain": 0.7
+  },
+  {
+   "type": "wind",
+   "start": 61.4,
+   "end": 72.0,
+   "gain": 0.18
+  },
+  {
+   "type": "crickets",
+   "start": 62.0,
+   "end": 72.0,
+   "gain": 0.18
+  },
+  {
+   "type": "shimmer",
+   "start": 64.0,
+   "end": 72.0,
+   "gain": 0.1
+  }
+ ]
+}

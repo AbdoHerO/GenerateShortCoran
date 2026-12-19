@@ -2,7 +2,7 @@
  "hid": "8318",
  "style": "story",
  "theme": "ivory",
- "duration": 75.0,
+ "duration": 80.77,
  "hook": [
   1.0,
   4.4
@@ -32,7 +32,7 @@
     1
    ],
    "start": 6.8,
-   "end": 8.5
+   "end": 8.699
   },
   {
    "key": "shd",
@@ -44,8 +44,8 @@
     "Allah is sufficient as witness",
     1
    ],
-   "start": 8.55,
-   "end": 10.15
+   "start": 8.749,
+   "end": 10.489
   },
   {
    "key": "kaf",
@@ -57,8 +57,8 @@
     "Bring me a surety",
     1
    ],
-   "start": 10.2,
-   "end": 11.75
+   "start": 10.539,
+   "end": 12.217
   },
   {
    "key": "kfl",
@@ -70,8 +70,8 @@
     "Allah is sufficient as surety",
     1
    ],
-   "start": 11.8,
-   "end": 13.3
+   "start": 12.267,
+   "end": 14.032
   },
   {
    "key": "sdq",
@@ -83,8 +83,8 @@
     "You are right",
     1
    ],
-   "start": 13.35,
-   "end": 14.55
+   "start": 14.082,
+   "end": 15.282
   },
   {
    "key": "ajl",
@@ -96,8 +96,8 @@
     "for a certain period",
     1
    ],
-   "start": 14.65,
-   "end": 16.45
+   "start": 15.382,
+   "end": 17.182
   },
   {
    "key": "none",
@@ -109,8 +109,8 @@
     "but he could not find any",
     1
    ],
-   "start": 23.2,
-   "end": 25.3
+   "start": 23.932,
+   "end": 26.032
   },
   {
    "key": "naqr",
@@ -122,8 +122,8 @@
     "So he took a piece of wood and made a hole in it",
     1
    ],
-   "start": 25.45,
-   "end": 27.25
+   "start": 26.182,
+   "end": 28.032
   },
   {
    "key": "fill",
@@ -135,8 +135,8 @@
     "inserted one thousand dinars and a letter",
     1
    ],
-   "start": 27.35,
-   "end": 29.05
+   "start": 28.082,
+   "end": 30.814
   },
   {
    "key": "seal",
@@ -148,8 +148,8 @@
     "firmly closed (i.e. sealed) the hole",
     1
    ],
-   "start": 29.15,
-   "end": 30.95
+   "start": 30.864,
+   "end": 32.757
   },
   {
    "key": "wada",
@@ -161,8 +161,8 @@
     "so I hand over this money to You",
     1
    ],
-   "start": 31.9,
-   "end": 33.9
+   "start": 33.614,
+   "end": 35.614
   },
   {
    "key": "throw",
@@ -174,8 +174,8 @@
     "he threw the piece of wood into the sea",
     1
    ],
-   "start": 34.3,
-   "end": 36.2
+   "start": 36.014,
+   "end": 38.114
   },
   {
    "key": "look",
@@ -187,8 +187,8 @@
     "to see whether a ship had arrived bringing his money",
     1
    ],
-   "start": 39.2,
-   "end": 41.1
+   "start": 40.914,
+   "end": 43.88
   },
   {
    "key": "wood",
@@ -200,8 +200,8 @@
     "he saw the piece of wood",
     1
    ],
-   "start": 41.2,
-   "end": 42.8
+   "start": 43.93,
+   "end": 45.53
   },
   {
    "key": "found",
@@ -213,8 +213,8 @@
     "he found his money and the letter",
     1
    ],
-   "start": 45.55,
-   "end": 47.35
+   "start": 48.28,
+   "end": 50.511
   },
   {
    "key": "jahid",
@@ -226,8 +226,8 @@
     "I had been trying hard to find a boat",
     1
    ],
-   "start": 48.8,
-   "end": 50.6
+   "start": 51.53,
+   "end": 54.051
   },
   {
    "key": "hal",
@@ -239,8 +239,8 @@
     "Have you sent something to me?",
     1
    ],
-   "start": 50.65,
-   "end": 52.2
+   "start": 54.101,
+   "end": 56.221
   },
   {
    "key": "adda",
@@ -252,8 +252,8 @@
     "Allah has delivered the money which you sent in the piece of wood on your behalf",
     1
    ],
-   "start": 52.25,
-   "end": 54.3
+   "start": 56.271,
+   "end": 60.065
   },
   {
    "key": "insarif",
@@ -265,8 +265,8 @@
     "keep your one thousand dinars and depart while being guided on the straight path",
     1
    ],
-   "start": 54.35,
-   "end": 56.3
+   "start": 60.115,
+   "end": 62.615
   }
  ],
  "split": {
@@ -280,14 +280,14 @@
   ]
  },
  "pages": [
-  56.9,
-  66.0,
-  73.3
+  62.665,
+  71.765,
+  79.065
  ],
- "source_at": 71.0,
+ "source_at": 76.765,
  "outro": [
-  73.3,
-  75.0
+  79.065,
+  80.765
  ],
  "sfx": [
   {
@@ -314,308 +314,315 @@
   },
   {
    "type": "coins",
-   "start": 15.4,
-   "end": 16.0,
+   "start": 16.132,
+   "end": 16.732,
    "at": [
-    15.5
+    16.232
    ],
    "gain": 0.9
   },
   {
    "type": "swish",
-   "start": 16.3,
-   "end": 16.8,
+   "start": 17.032,
+   "end": 17.532,
    "at": [
-    16.35
+    17.082
    ],
    "gain": 0.5
   },
   {
    "type": "waves",
-   "start": 16.3,
-   "end": 19.7,
+   "start": 17.032,
+   "end": 20.432,
    "gain": 1.3
   },
   {
    "type": "wind",
-   "start": 16.3,
-   "end": 19.7,
+   "start": 17.032,
+   "end": 20.432,
    "gain": 0.5
   },
   {
    "type": "bustle",
-   "start": 19.3,
-   "end": 21.7,
+   "start": 20.032,
+   "end": 22.432,
    "gain": 0.8
   },
   {
    "type": "waves",
-   "start": 21.5,
-   "end": 25.5,
+   "start": 22.232,
+   "end": 26.232,
    "gain": 0.9
   },
   {
    "type": "wind",
-   "start": 21.5,
-   "end": 25.5,
+   "start": 22.232,
+   "end": 26.232,
    "gain": 0.6
   },
   {
    "type": "steps",
-   "start": 21.7,
-   "end": 23.1,
+   "start": 22.432,
+   "end": 23.832,
    "period": 0.52,
-   "offset": 21.7,
+   "offset": 22.432,
    "gain": 1.3
   },
   {
    "type": "knock",
-   "start": 25.5,
-   "end": 27.25,
+   "start": 26.232,
+   "end": 27.982,
    "period": 0.42,
-   "offset": 25.62,
+   "offset": 26.352,
    "gain": 1.0
   },
   {
    "type": "waves",
-   "start": 25.4,
-   "end": 31.2,
+   "start": 26.132,
+   "end": 32.914,
    "gain": 0.35
   },
   {
    "type": "coins",
-   "start": 27.75,
-   "end": 28.75,
+   "start": 28.7,
+   "end": 30.246,
    "at": [
-    27.82,
-    28.0,
-    28.18,
-    28.36,
-    28.54
+    28.808,
+    29.087,
+    29.365,
+    29.643,
+    29.921
    ],
    "gain": 1.0
   },
   {
    "type": "swish",
-   "start": 28.4,
-   "end": 28.9,
+   "start": 29.705,
+   "end": 30.478,
    "at": [
-    28.45
+    29.782
    ],
    "gain": 0.45
   },
   {
    "type": "knock",
-   "start": 29.3,
-   "end": 29.7,
+   "start": 31.014,
+   "end": 31.414,
    "period": 0.2,
-   "offset": 29.32,
+   "offset": 31.034,
    "gain": 0.8
   },
   {
    "type": "saw",
-   "start": 29.75,
-   "end": 30.9,
+   "start": 31.464,
+   "end": 32.614,
    "period": 0.36,
-   "offset": 29.75,
+   "offset": 31.464,
    "gain": 0.35,
    "soft": 1
   },
   {
    "type": "waves",
-   "start": 31.0,
-   "end": 37.2,
+   "start": 32.714,
+   "end": 38.914,
    "gain": 0.8
   },
   {
    "type": "wind",
-   "start": 31.0,
-   "end": 37.2,
+   "start": 32.714,
+   "end": 38.914,
    "gain": 0.3
   },
   {
    "type": "swish",
-   "start": 34.45,
-   "end": 34.95,
+   "start": 36.164,
+   "end": 36.664,
    "at": [
-    34.5
+    36.214
    ],
    "gain": 0.6
   },
   {
    "type": "splash",
-   "start": 34.85,
-   "end": 36.0,
+   "start": 36.564,
+   "end": 37.714,
    "gain": 1.0
   },
   {
    "type": "steps",
-   "start": 36.45,
-   "end": 37.0,
+   "start": 38.164,
+   "end": 38.714,
    "period": 0.5,
-   "offset": 36.5,
+   "offset": 38.214,
    "gain": 0.8
   },
   {
    "type": "waves",
-   "start": 37.0,
-   "end": 39.2,
+   "start": 38.714,
+   "end": 40.914,
    "gain": 1.4
   },
   {
    "type": "wind",
-   "start": 37.0,
-   "end": 39.2,
+   "start": 38.714,
+   "end": 40.914,
    "gain": 0.6
   },
   {
    "type": "waves",
-   "start": 39.0,
-   "end": 43.5,
+   "start": 40.714,
+   "end": 46.23,
    "gain": 0.8
   },
   {
    "type": "steps",
-   "start": 39.0,
-   "end": 39.9,
+   "start": 40.714,
+   "end": 41.97,
    "period": 0.55,
-   "offset": 39.05,
+   "offset": 40.764,
    "gain": 0.9
   },
   {
    "type": "steps",
-   "start": 41.9,
-   "end": 42.4,
+   "start": 44.63,
+   "end": 45.13,
    "period": 0.5,
-   "offset": 41.95,
+   "offset": 44.68,
    "gain": 0.9
   },
   {
    "type": "hits",
    "kind": "thud",
-   "start": 42.4,
-   "end": 42.7,
+   "start": 45.13,
+   "end": 45.43,
    "at": [
-    42.5
+    45.23
    ],
    "gain": 0.7
   },
   {
    "type": "steps",
-   "start": 43.0,
-   "end": 43.4,
+   "start": 45.73,
+   "end": 46.13,
    "period": 0.5,
-   "offset": 43.05,
+   "offset": 45.78,
    "gain": 0.9
   },
   {
    "type": "saw",
-   "start": 43.4,
-   "end": 45.25,
+   "start": 46.13,
+   "end": 47.98,
    "period": 0.5,
-   "offset": 43.4,
+   "offset": 46.13,
    "gain": 1.0
   },
   {
    "type": "hits",
    "kind": "thud",
-   "start": 45.2,
-   "end": 45.5,
+   "start": 47.93,
+   "end": 48.23,
    "at": [
-    45.22,
-    45.36
+    47.95,
+    48.09
    ],
    "gain": 1.0
   },
   {
    "type": "coins",
-   "start": 45.2,
-   "end": 46.0,
+   "start": 47.93,
+   "end": 48.73,
    "at": [
-    45.28,
-    45.42,
-    45.58,
-    45.75
+    48.01,
+    48.15,
+    48.31,
+    48.48
    ],
    "gain": 1.0
   },
   {
    "type": "swish",
-   "start": 46.2,
-   "end": 46.7,
+   "start": 48.93,
+   "end": 49.43,
    "at": [
-    46.25
+    48.98
    ],
    "gain": 0.4
   },
   {
    "type": "waves",
-   "start": 47.3,
-   "end": 48.8,
+   "start": 50.03,
+   "end": 51.53,
    "gain": 0.8
   },
   {
    "type": "steps",
-   "start": 47.9,
-   "end": 48.7,
+   "start": 50.63,
+   "end": 51.43,
    "period": 0.48,
-   "offset": 47.95,
+   "offset": 50.68,
    "gain": 1.0
   },
   {
    "type": "steps",
-   "start": 48.7,
-   "end": 49.2,
+   "start": 51.43,
+   "end": 52.086,
    "period": 0.45,
-   "offset": 48.72,
+   "offset": 51.45,
    "gain": 1.0
   },
   {
    "type": "coins",
-   "start": 49.2,
-   "end": 49.6,
+   "start": 52.086,
+   "end": 52.642,
    "at": [
-    49.3
+    52.225
    ],
    "gain": 0.6
   },
   {
    "type": "swish",
-   "start": 50.8,
-   "end": 51.25,
+   "start": 54.304,
+   "end": 54.915,
    "at": [
-    50.85
+    54.372
    ],
    "gain": 0.4
   },
   {
    "type": "coins",
-   "start": 54.95,
-   "end": 55.5,
+   "start": 60.715,
+   "end": 61.265,
    "at": [
-    55.1
+    60.865
    ],
    "gain": 0.6
   },
   {
    "type": "waves",
-   "start": 56.3,
-   "end": 75.0,
+   "start": 62.065,
+   "end": 80.765,
    "gain": 0.5
   },
   {
    "type": "steps",
-   "start": 56.6,
-   "end": 61.0,
+   "start": 62.365,
+   "end": 66.765,
    "period": 0.55,
-   "offset": 56.65,
+   "offset": 62.415,
    "gain": 0.6
   },
   {
    "type": "shimmer",
-   "start": 59.0,
-   "end": 75.0,
+   "start": 64.765,
+   "end": 80.765,
    "gain": 0.2
   }
- ]
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 4.8,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
 }

@@ -1,0 +1,377 @@
+{
+ "hid": "5437",
+ "style": "story_town",
+ "theme": "ivory",
+ "duration": 72.8,
+ "hook": [
+  1.0,
+  5.6
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "من كان يؤمن بالله واليوم الاخر",
+    1
+   ],
+   "en": [
+    "Whoever believes in Allah and the Last Day",
+    1
+   ],
+   "start": 12.9,
+   "end": 17.3
+  },
+  {
+   "key": "say",
+   "ar": [
+    "فليقل خيرا",
+    1
+   ],
+   "en": [
+    "should say what is good",
+    1
+   ],
+   "start": 17.6,
+   "end": 21.4
+  },
+  {
+   "key": "silent",
+   "ar": [
+    "او ليصمت",
+    1
+   ],
+   "en": [
+    "or keep silent",
+    1
+   ],
+   "start": 21.8,
+   "end": 25.4
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "ومن كان يؤمن بالله واليوم الاخر",
+    1
+   ],
+   "en": [
+    "Whoever believes in Allah and the Last Day",
+    2
+   ],
+   "start": 30.8,
+   "end": 35.2
+  },
+  {
+   "key": "neighbor",
+   "ar": [
+    "فليكرم جاره",
+    1
+   ],
+   "en": [
+    "should honor his neighbor",
+    1
+   ],
+   "start": 36.4,
+   "end": 40.4
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "ومن كان يؤمن بالله واليوم الاخر",
+    2
+   ],
+   "en": [
+    "Whoever believes in Allah and the Last Day",
+    3
+   ],
+   "start": 44.8,
+   "end": 49.4
+  },
+  {
+   "key": "guest",
+   "ar": [
+    "فليكرم ضيفه",
+    1
+   ],
+   "en": [
+    "should honor his guest",
+    1
+   ],
+   "start": 55.2,
+   "end": 59.4
+  }
+ ],
+ "split": null,
+ "pages": [
+  62.8,
+  70.8
+ ],
+ "source_at": 66.6,
+ "outro": [
+  70.8,
+  72.8
+ ],
+ "sfx": [
+  {
+   "type": "steps",
+   "who": "H",
+   "x0": -700,
+   "dir": -1,
+   "start": 27.15,
+   "end": 27.39,
+   "period": 0.45,
+   "offset": 27.15,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "C",
+   "x0": -880,
+   "dir": -1,
+   "start": 29.5,
+   "end": 30.6,
+   "period": 0.5,
+   "offset": 29.5,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "N",
+   "x0": 1000,
+   "dir": -1,
+   "start": 30.4,
+   "end": 33.4,
+   "period": 0.78,
+   "offset": 30.4,
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "H",
+   "x0": -215,
+   "dir": 1,
+   "start": 34.2,
+   "end": 36.1,
+   "period": 0.42,
+   "offset": 34.2,
+   "gain": 1.2
+  },
+  {
+   "type": "steps",
+   "who": "N",
+   "x0": 571,
+   "dir": -1,
+   "start": 34.4,
+   "end": 35.45,
+   "period": 0.78,
+   "offset": 34.4,
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "H",
+   "x0": 290,
+   "dir": -1,
+   "start": 37.9,
+   "end": 38.9,
+   "period": 0.6,
+   "offset": 37.9,
+   "gain": 1.2
+  },
+  {
+   "type": "steps",
+   "who": "N",
+   "x0": 421,
+   "dir": -1,
+   "start": 38.0,
+   "end": 39.3,
+   "period": 0.78,
+   "offset": 38.0,
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "T",
+   "x0": 2500,
+   "dir": -1,
+   "start": 44.4,
+   "end": 49.6,
+   "period": 0.62,
+   "offset": 44.4,
+   "gain": 1.1
+  },
+  {
+   "type": "steps",
+   "who": "T",
+   "x0": 150,
+   "dir": -1,
+   "start": 49.6,
+   "end": 50.84,
+   "period": 0.6,
+   "offset": 49.6,
+   "gain": 1.1
+  },
+  {
+   "type": "steps",
+   "who": "sfx",
+   "start": 52.45,
+   "end": 53.0,
+   "period": 0.3,
+   "offset": 52.45,
+   "gain": 0.8
+  },
+  {
+   "type": "knock",
+   "start": 30.4,
+   "end": 33.45,
+   "period": 1.56,
+   "offset": 30.79,
+   "gain": 0.25
+  },
+  {
+   "type": "knock",
+   "start": 34.4,
+   "end": 35.5,
+   "period": 1.56,
+   "offset": 34.79,
+   "gain": 0.25
+  },
+  {
+   "type": "bustle",
+   "start": 0.0,
+   "end": 21.8,
+   "gain": 0.17
+  },
+  {
+   "type": "bustle",
+   "start": 21.5,
+   "end": 25.9,
+   "gain": 0.05
+  },
+  {
+   "type": "bustle",
+   "start": 25.6,
+   "end": 30.8,
+   "gain": 0.13
+  },
+  {
+   "type": "bustle",
+   "start": 30.4,
+   "end": 44.6,
+   "gain": 0.07
+  },
+  {
+   "type": "cicadas",
+   "start": 30.4,
+   "end": 44.6,
+   "gain": 0.05
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 72.8,
+   "at": [
+    0.5,
+    1.7,
+    3.0,
+    4.4,
+    7.1,
+    8.5,
+    9.9,
+    11.3,
+    13.3,
+    14.7,
+    16.1,
+    22.0,
+    22.8,
+    23.6,
+    24.4,
+    27.9,
+    36.75,
+    52.95,
+    56.5
+   ],
+   "gain": 0.2
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 36.7,
+   "end": 37.4,
+   "at": [
+    36.75,
+    37.2
+   ],
+   "gain": 0.8
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 36.7,
+   "end": 39.8,
+   "at": [
+    36.8,
+    39.55
+   ],
+   "gain": 0.7
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 39.5,
+   "end": 40.0,
+   "at": [
+    39.6
+   ],
+   "gain": 0.8
+  },
+  {
+   "type": "creak",
+   "start": 0.0,
+   "end": 72.8,
+   "at": [
+    33.0,
+    51.8
+   ],
+   "gain": 0.45
+  },
+  {
+   "type": "knock",
+   "start": 50.95,
+   "end": 51.75,
+   "period": 0.3,
+   "offset": 51.0,
+   "gain": 1.0
+  },
+  {
+   "type": "wind",
+   "start": 44.4,
+   "end": 54.6,
+   "gain": 0.26
+  },
+  {
+   "type": "pour",
+   "start": 56.4,
+   "end": 57.5,
+   "gain": 0.5
+  },
+  {
+   "type": "crickets",
+   "start": 51.0,
+   "end": 72.8,
+   "gain": 0.2
+  },
+  {
+   "type": "shimmer",
+   "start": 61.0,
+   "end": 72.8,
+   "gain": 0.1
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 5.75,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

@@ -1,0 +1,247 @@
+{
+ "hid": "66255",
+ "style": "story_town",
+ "theme": "ivory",
+ "duration": 60.5,
+ "hook": [
+  1.0,
+  5.0
+ ],
+ "labels": [
+  {
+   "key": "people",
+   "ar": [
+    "من لا يشكر الناس",
+    1
+   ],
+   "en": [
+    "He who does not thank people",
+    1
+   ],
+   "start": 32.4,
+   "end": 36.4
+  },
+  {
+   "key": "full",
+   "ar": [
+    "لا يشكر الله من لا يشكر الناس",
+    1
+   ],
+   "en": [
+    "He who does not thank people in fact does not thank Allah",
+    1
+   ],
+   "start": 43.6,
+   "end": 49.0
+  }
+ ],
+ "split": null,
+ "pages": [
+  51.5,
+  58.5
+ ],
+ "source_at": 55.0,
+ "outro": [
+  58.5,
+  60.5
+ ],
+ "sfx": [
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": -1900,
+   "dir": 1,
+   "start": 5.2,
+   "end": 13.15,
+   "period": 0.62,
+   "offset": 5.2,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": -455,
+   "dir": 1,
+   "start": 26.85,
+   "end": 29.0,
+   "period": 0.5,
+   "offset": 26.85,
+   "gain": 0.9,
+   "at": 26.2
+  },
+  {
+   "type": "steps",
+   "who": "C",
+   "x0": -50,
+   "dir": -1,
+   "start": 27.6,
+   "end": 29.82,
+   "period": 0.55,
+   "offset": 27.6,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "C",
+   "x0": -500,
+   "dir": -1,
+   "start": 33.5,
+   "end": 37.2,
+   "period": 0.55,
+   "offset": 33.5,
+   "gain": 1.0,
+   "at": 33.2
+  },
+  {
+   "type": "steps",
+   "start": 16.0,
+   "end": 17.0,
+   "period": 0.4,
+   "offset": 16.1,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "start": 26.5,
+   "end": 27.5,
+   "period": 0.42,
+   "offset": 26.6,
+   "gain": 0.7
+  },
+  {
+   "type": "bustle",
+   "start": 0.0,
+   "end": 37.4,
+   "gain": 0.14
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 13.5,
+   "end": 14.4,
+   "at": [
+    13.7
+   ],
+   "gain": 1.1
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 13.6,
+   "end": 14.8,
+   "at": [
+    13.75,
+    13.95,
+    14.15
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "scrape",
+   "start": 13.7,
+   "end": 14.8,
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 13.1,
+   "end": 26.9,
+   "at": [
+    13.2,
+    16.9,
+    20.3,
+    21.6,
+    22.75,
+    23.45,
+    26.3
+   ],
+   "gain": 0.6
+  },
+  {
+   "type": "cicadas",
+   "start": 27.6,
+   "end": 37.2,
+   "gain": 0.13
+  },
+  {
+   "type": "pour",
+   "start": 30.3,
+   "end": 31.05,
+   "gain": 0.45
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 32.8,
+   "end": 33.4,
+   "at": [
+    33.05
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "wind",
+   "start": 33.4,
+   "end": 41.3,
+   "gain": 0.18
+  },
+  {
+   "type": "crickets",
+   "start": 40.6,
+   "end": 60.5,
+   "gain": 0.24
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 42.4,
+   "end": 43.2,
+   "at": [
+    42.55
+   ],
+   "gain": 0.6
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 41.4,
+   "end": 45.4,
+   "at": [
+    41.6,
+    44.75
+   ],
+   "gain": 0.5
+  },
+  {
+   "type": "shimmer",
+   "start": 44.6,
+   "end": 50.0,
+   "gain": 0.07
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 60.5,
+   "at": [
+    4.85,
+    8.85,
+    12.85,
+    14.35,
+    15.85,
+    19.85,
+    22.25,
+    24.65,
+    26.05,
+    27.45,
+    30.85,
+    33.05,
+    34.85,
+    37.05,
+    40.85,
+    50.35
+   ],
+   "gain": 0.2
+  }
+ ]
+}
