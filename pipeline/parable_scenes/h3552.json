@@ -1,0 +1,225 @@
+{
+ "hid": "3552",
+ "style": "story_valley",
+ "theme": "ivory",
+ "duration": 62.4,
+ "hook": [
+  1.0,
+  5.8
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "اذا لقي احدكم اخاه",
+    1
+   ],
+   "en": [
+    "When any of you meets his brother,",
+    1
+   ],
+   "start": 10.6,
+   "end": 13.8
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "فليسلم عليه،",
+    1
+   ],
+   "en": [
+    "let him greet him with peace.",
+    1
+   ],
+   "start": 14.3,
+   "end": 16.9
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "فان حالت بينهما شجرة",
+    1
+   ],
+   "en": [
+    "If a tree,",
+    1
+   ],
+   "start": 21.8,
+   "end": 25.2
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "او جدار",
+    1
+   ],
+   "en": [
+    "a wall,",
+    1
+   ],
+   "start": 28.4,
+   "end": 30.6
+  },
+  {
+   "key": "c5",
+   "ar": [
+    "او حجر",
+    1
+   ],
+   "en": [
+    "or a rock comes between them",
+    1
+   ],
+   "start": 34.8,
+   "end": 36.9
+  },
+  {
+   "key": "c6",
+   "ar": [
+    "ثم لقيه فليسلم عليه ايضا",
+    1
+   ],
+   "en": [
+    "and then he meets him, let him greet him with peace again.",
+    1
+   ],
+   "start": 40.0,
+   "end": 44.0
+  }
+ ],
+ "split": null,
+ "pages": [
+  50.4,
+  60.4
+ ],
+ "source_at": 55.8,
+ "outro": [
+  60.4,
+  62.4
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 62.4,
+   "gain": 0.07
+  },
+  {
+   "type": "shimmer",
+   "start": 0.0,
+   "end": 10.0,
+   "gain": 0.04
+  },
+  {
+   "type": "creak",
+   "start": 6.0,
+   "end": 7.6,
+   "at": [
+    6.45
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "steps",
+   "start": 10.6,
+   "end": 13.6,
+   "period": 0.93,
+   "offset": 1.0,
+   "gain": 0.35
+  },
+  {
+   "type": "steps",
+   "start": 17.2,
+   "end": 21.6,
+   "period": 0.93,
+   "offset": 17.2,
+   "gain": 0.5
+  },
+  {
+   "type": "steps",
+   "start": 17.4,
+   "end": 21.6,
+   "period": 0.86,
+   "offset": 17.6,
+   "gain": 0.35
+  },
+  {
+   "type": "steps",
+   "start": 21.4,
+   "end": 27.8,
+   "period": 0.47,
+   "offset": 21.4,
+   "gain": 0.3
+  },
+  {
+   "type": "steps",
+   "start": 27.6,
+   "end": 32.45,
+   "period": 0.93,
+   "offset": 27.6,
+   "gain": 0.5
+  },
+  {
+   "type": "steps",
+   "start": 33.4,
+   "end": 40.0,
+   "period": 0.97,
+   "offset": 33.4,
+   "gain": 0.45
+  },
+  {
+   "type": "steps",
+   "start": 43.8,
+   "end": 52.0,
+   "period": 0.93,
+   "offset": 43.8,
+   "gain": 0.45
+  },
+  {
+   "type": "steps",
+   "start": 43.8,
+   "end": 52.0,
+   "period": 0.93,
+   "offset": 44.25,
+   "gain": 0.3
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 13.0,
+   "end": 42.5,
+   "at": [
+    14.05,
+    15.15,
+    26.05,
+    32.55,
+    40.5,
+    41.6
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "shimmer",
+   "start": 40.0,
+   "end": 46.0,
+   "gain": 0.05
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 62.4,
+   "at": [
+    5.6,
+    10.2,
+    17.4,
+    21.0,
+    27.3,
+    33.7,
+    39.4,
+    45.1,
+    50.0
+   ],
+   "gain": 0.14
+  }
+ ]
+}
