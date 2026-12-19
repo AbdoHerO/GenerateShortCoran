@@ -1,0 +1,153 @@
+{
+ "hid": "3031",
+ "style": "story_mosque",
+ "theme": "ivory",
+ "duration": 53.5,
+ "hook": [
+  1.0,
+  6.0
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "سووا صفوفكم،",
+    1
+   ],
+   "en": [
+    "Straighten your rows,",
+    1
+   ],
+   "start": 11.0,
+   "end": 14.6
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "فان تسوية الصف",
+    1
+   ],
+   "en": [
+    "for indeed, straightening the row",
+    1
+   ],
+   "start": 19.4,
+   "end": 23.0
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "من تمام الصلاة",
+    1
+   ],
+   "en": [
+    "is from the perfection of the prayer.",
+    1
+   ],
+   "start": 28.6,
+   "end": 32.2
+  }
+ ],
+ "split": null,
+ "pages": [
+  41.5,
+  51.5
+ ],
+ "source_at": 46.6,
+ "outro": [
+  51.5,
+  53.5
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 5.8,
+   "gain": 0.12
+  },
+  {
+   "type": "bustle",
+   "start": 0.0,
+   "end": 5.8,
+   "gain": 0.08
+  },
+  {
+   "type": "steps",
+   "start": 1.0,
+   "end": 5.4,
+   "period": 0.48,
+   "offset": 1.0,
+   "gain": 0.3
+  },
+  {
+   "type": "shimmer",
+   "start": 5.0,
+   "end": 53.5,
+   "gain": 0.08
+  },
+  {
+   "type": "steps",
+   "start": 5.6,
+   "end": 10.6,
+   "period": 0.52,
+   "offset": 5.6,
+   "gain": 0.22
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 11.0,
+   "end": 19.0,
+   "at": [
+    12.35,
+    12.95,
+    13.7,
+    14.3,
+    15.1,
+    15.7
+   ],
+   "gain": 0.2
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 19.0,
+   "end": 27.5,
+   "at": [
+    20.6,
+    21.3,
+    24.2,
+    24.8
+   ],
+   "gain": 0.2
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 28.0,
+   "end": 41.0,
+   "at": [
+    29.0,
+    33.6,
+    36.4
+   ],
+   "gain": 0.24
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 53.5,
+   "at": [
+    5.35,
+    10.85,
+    18.95,
+    23.85,
+    28.25,
+    33.45,
+    36.25,
+    41.35
+   ],
+   "gain": 0.13
+  }
+ ]
+}
