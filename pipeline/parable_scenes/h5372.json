@@ -1,0 +1,17 @@
+{
+ "hid": "5372",
+ "style": "story_oasis",
+ "theme": "dawn",
+ "duration": 62.0,
+ "hook": [1.0, 5.0],
+ "labels": [
+  {"key": "c1", "ar": ["من احب ان يبسط له في رزقه", 1], "en": ["Whoever loves to have his sustenance expanded", 1], "start": 10.6, "end": 14.8},
+  {"key": "c2", "ar": ["وينسا له في اثره", 1], "en": ["and his term of life prolonged", 1], "start": 20.2, "end": 23.6},
+  {"key": "c3", "ar": ["فليصل رحمه", 1], "en": ["should maintain his kinship ties.", 1], "start": 30.2, "end": 33.0}
+ ],
+ "split": null,
+ "pages": [52.0, 60.0],
+ "source_at": 55.2,
+ "outro": [60.0, 62.0],
+ "sfx": []
+}

@@ -3,8 +3,8 @@
 // الله أصابتني جنابةٌ، ولا مَاءَ، فقال: (عليك بالصَّعِيدِ، فإنه يَكْفِيَكَ)». HadeethEnc: «صلى النبي ﷺ بالصحابة صلاة الصبح، فلما فرغ من
 // صلاته رأى رجلا لم يصل معهم … لم يعنفه … ولا ماء عنده»; «معتزلًا: منفردا عن القوم، متنحيا عنهم»; «الصعيد: وجه الأرض».
 // The film, in the hadith's order (neutral staging only: the place, the light, time passing):
-//   0 cover  dawn over an open sandy plain: on the right the men sit in their rows after the prayer; on the left, apart by a
-//            rock, one man sits alone (indigo cloak, head-cloth), his head lowered
+//   0 cover  dawn over an open sandy plain: in front, apart by a rock, one man sits alone (indigo cloak, head-cloth), his head
+//            lowered; further off on the right the rows bow in the prayer (their front beyond the frame)
 //   1 hook   before dawn, stars: the camp at rest; the last men walk to the rows; the takbir
 //   2 «عن عمران بن حصين …» the dawn prayer (صلاة الصبح): standing, bowing, (dissolve) prostration, (dissolve) sitting. The camera
 //            stays on the back rows; the rows go on beyond the right edge of the frame: the front and the one who leads are
