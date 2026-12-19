@@ -3,15 +3,235 @@
  "style": "story_oasis",
  "theme": "dawn",
  "duration": 62.0,
- "hook": [1.0, 5.0],
+ "hook": [
+  1.0,
+  5.0
+ ],
  "labels": [
-  {"key": "c1", "ar": ["من احب ان يبسط له في رزقه", 1], "en": ["Whoever loves to have his sustenance expanded", 1], "start": 10.6, "end": 14.8},
-  {"key": "c2", "ar": ["وينسا له في اثره", 1], "en": ["and his term of life prolonged", 1], "start": 20.2, "end": 23.6},
-  {"key": "c3", "ar": ["فليصل رحمه", 1], "en": ["should maintain his kinship ties.", 1], "start": 30.2, "end": 33.0}
+  {
+   "key": "c1",
+   "ar": [
+    "من احب ان يبسط له في رزقه",
+    1
+   ],
+   "en": [
+    "Whoever loves to have his sustenance expanded",
+    1
+   ],
+   "start": 10.6,
+   "end": 14.8
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "وينسا له في اثره",
+    1
+   ],
+   "en": [
+    "and his term of life prolonged",
+    1
+   ],
+   "start": 20.2,
+   "end": 23.6
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "فليصل رحمه",
+    1
+   ],
+   "en": [
+    "should maintain his kinship ties.",
+    1
+   ],
+   "start": 30.2,
+   "end": 33.0
+  }
  ],
  "split": null,
- "pages": [52.0, 60.0],
+ "pages": [
+  52.0,
+  60.0
+ ],
  "source_at": 55.2,
- "outro": [60.0, 62.0],
- "sfx": []
+ "outro": [
+  60.0,
+  62.0
+ ],
+ "sfx": [
+  {
+   "type": "crickets",
+   "start": 0.0,
+   "end": 9.8,
+   "gain": 0.05
+  },
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 62.0,
+   "gain": 0.08
+  },
+  {
+   "type": "brook",
+   "start": 0.0,
+   "end": 62.0,
+   "gain": 0.1
+  },
+  {
+   "type": "shimmer",
+   "start": 9.0,
+   "end": 62.0,
+   "gain": 0.06
+  },
+  {
+   "type": "steps",
+   "who": "M_dawn",
+   "start": 5.0,
+   "end": 9.95,
+   "period": 0.858,
+   "offset": 5.0,
+   "gain": 0.7
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 10.0,
+   "end": 44.5,
+   "at": [
+    10.25,
+    29.3,
+    33.6,
+    41.5,
+    43.9
+   ],
+   "gain": 0.2
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 10.9,
+   "end": 14.4,
+   "at": [
+    11.05,
+    12.45,
+    13.85
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 11.5,
+   "end": 47.2,
+   "at": [
+    11.75,
+    13.15,
+    14.55,
+    15.45,
+    16.25,
+    18.0,
+    30.15,
+    30.75,
+    31.1,
+    31.45,
+    31.8,
+    32.6,
+    34.7,
+    35.75,
+    36.8,
+    45.2,
+    46.2,
+    47.0
+   ],
+   "gain": 0.26
+  },
+  {
+   "type": "steps",
+   "who": "M_path",
+   "start": 19.2,
+   "end": 25.2,
+   "period": 0.797,
+   "offset": 19.2,
+   "gain": 0.85
+  },
+  {
+   "type": "steps",
+   "who": "M_house",
+   "start": 25.2,
+   "end": 27.55,
+   "period": 0.797,
+   "offset": 25.2,
+   "gain": 0.85
+  },
+  {
+   "type": "knock",
+   "start": 27.8,
+   "end": 28.5,
+   "period": 0.3,
+   "offset": 27.83,
+   "gain": 0.7
+  },
+  {
+   "type": "creak",
+   "start": 28.5,
+   "end": 42.0,
+   "at": [
+    28.6,
+    38.7,
+    39.6,
+    40.5
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "saw",
+   "soft": 1,
+   "start": 38.6,
+   "end": 41.3,
+   "period": 0.9,
+   "offset": 38.6,
+   "gain": 0.3
+  },
+  {
+   "type": "pour",
+   "start": 42.2,
+   "end": 43.3,
+   "gain": 0.45
+  },
+  {
+   "type": "steps",
+   "who": "M_bye",
+   "start": 50.4,
+   "end": 53.55,
+   "period": 0.93,
+   "offset": 50.4,
+   "gain": 0.7
+  },
+  {
+   "type": "steps",
+   "who": "M_home",
+   "start": 55.6,
+   "end": 62.0,
+   "period": 0.93,
+   "offset": 52.267,
+   "gain": 0.5
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 62.0,
+   "at": [
+    9.7,
+    14.8,
+    18.9,
+    24.9,
+    29.6,
+    34.0,
+    37.9,
+    44.3,
+    50.0
+   ],
+   "gain": 0.16
+  }
+ ]
 }

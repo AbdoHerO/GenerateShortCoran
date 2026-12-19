@@ -768,9 +768,13 @@ function oldBye(t) {
 
 // ------------------------------------------------------------------ the shots
 const TOPC = [W / 2, 420];
-const PALMS_B = [[-1000, 700, 0.3], [-520, 760, 1.1], [420, 720, 2.2], [980, 680, 0.8], [1700, 740, 1.7], [2350, 700, 2.9], [3080, 760, 0.4], [4060, 820, 1.4], [4600, 700, 2.4]];
+const PALMS_B = [[-1000, 700, 0.3], [-520, 760, 1.1], [420, 720, 2.2], [980, 680, 0.8], [1700, 740, 1.7], [2350, 700, 2.9], [2900, 760, 0.4], [4060, 820, 1.4], [4600, 700, 2.4]];
 function scenery(cam, t, P, items, o = {}) {
-  for (const [X, h, ph] of PALMS_B) items.push({ Y: FB - 30, f: () => palm(cam.ctx, cam, t, X, FB - 34, h, P, ph) });
+  for (const [X, h, ph] of PALMS_B) items.push({ Y: FB - 30, f: () => {
+    const [x, y, z] = K.proj(cam, X, FB - 34, 1);
+    if (x > -300 && x < W + 300) { cam.ctx.save(); cam.ctx.globalAlpha = 0.45; cam.ctx.drawImage(K.glowSprite('#2a1a0c'), x - 50 * z, y - 9 * z, 120 * z, 18 * z); cam.ctx.restore(); }
+    palm(cam.ctx, cam, t, X, FB - 34, h, P, ph);
+  } });
   items.push({ Y: FB - 2, f: () => facadeSprite(cam.ctx, cam, A.house) });
   items.push({ Y: FB - 1, f: () => { doorLeaf(cam.ctx, cam, o.door ?? 0); if (o.cane) caneLeaning(cam.ctx, cam); } });
   items.push({ Y: GROVE.PY, f: () => youngPalm(cam.ctx, cam, t, GROVE.PX, GROVE.PY, P, o.picked ?? 1) });
@@ -893,7 +897,7 @@ function shadeSpots(ctx, cam, t, P) {
 // farewell, then the oasis from above
 function S10(ctx, t) {
   const u = io(t, 50.4, 58), v = K.prog(t, 58, 62);
-  const cam = camA(ctx, K.lerp(3180, 3000, u) - 40 * v, K.lerp(1.3, 0.82, u) - 0.03 * v, K.lerp(1740, 1660, u)), P = todAt(t);
+  const cam = camA(ctx, K.lerp(3200, 3230, u) - 20 * v, K.lerp(1.3, 0.84, u) - 0.03 * v, K.lerp(1740, 1700, u)), P = todAt(t);
   const items = []; scenery(cam, t, P, items, { door: 1 });
   items.push(actorItem(cam, t, P, oldBye(t)), actorItem(cam, t, P, manBye(t)));
   oasisSet(ctx, cam, t, P, items, { prints: walkPrints(3300, 50.4, 53.5, 120, GY + 8, -1).concat(walkPrints(2928, 55.6, 62, 120, GY + 8, -1)), flyAt: [52.5, 57.0], flyY: 820 });
@@ -922,6 +926,6 @@ export default {
   style: 'story_oasis', setup, draw, labelAt,
   labelStyle: 'chip',
   hookRegion: { top: 240, bottom: 860 }, hookBias: 0.1,
-  endRegion: { top: 230, bottom: 1120 }, endBias: 0.3,
-  scrim: 0.36, vignette: 0.45, grain: 0.045,
+  endRegion: { top: 230, bottom: 1120 }, endBias: 0.22,
+  scrim: 0.42, vignette: 0.45, grain: 0.045,
 };
