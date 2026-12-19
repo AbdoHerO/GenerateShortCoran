@@ -1,0 +1,99 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/wr-20261219-170311.zip",
+ "badges": [
+  {
+   "name": "الآداب",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "مثل نبوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "حديث صحيح",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#BE185D"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Reel - ويحك! قطعت عنق صاحبك - Parable - h5735_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الآداب",
+   "badges": [
+    "الآداب",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "ويحك! قطعت عنق صاحبك\n\nعن أبي بكرة رضي الله عنه : أن رجلًا ذكر عند النبي صلى الله عليه وسلم فأثنى عليه رجلٌ خيرًا، فقال النبي صلى الله عليه وسلم : «ويحك! قطعت عنق صاحبك» يقوله مرارًا: «إن كان أحدكم مادحا لا محالة فليقل: أحسب كذا وكذا إن كان يرى أنه كذلك وحسيبه الله، ولا يُزكَّى على الله أحد».\n\nمتفق عليه · صحيح\nصحيح البخاري (6061)\n\nWoe unto you! You have cut the neck of your companion\nAbu Bakrah (may Allah be pleased with him) reported that a man was mentioned in the presence of the Prophet (may Allah's peace and blessings be upon him) and another man praised him. So the Prophet (may Allah's peace and blessings be upon him) said: “Woe unto you! You have cut the neck of your companion,” repeating it several times. Then he said: “If one of you has to praise (another), let him say: ‘I reckon him to be as such and such' if he sees him to be like that, and Allah is the One Who will take account of him. No one can testify the purity of others against Allah.\"\nNarrated by Bukhari & Muslim · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الآداب #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "ويحك! قطعت عنق صاحبك | متفق عليه | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "ويحك! قطعت عنق صاحبك\nعن أبي بكرة رضي الله عنه : أن رجلًا ذكر عند النبي صلى الله عليه وسلم فأثنى عليه رجلٌ خيرًا، فقال النبي صلى الله عليه وسلم : «ويحك! قطعت عنق صاحبك» يقوله مرارًا: «إن كان أحدكم مادحا لا محالة فليقل: أحسب كذا وكذا إن كان يرى أنه كذلك وحسيبه الله، ولا يُزكَّى على الله أحد».\nمتفق عليه · صحيح · صحيح البخاري (6061)\n\nWoe unto you! You have cut the neck of your companion\nAbu Bakrah (may Allah be pleased with him) reported that a man was mentioned in the presence of the Prophet (may Allah's peace and blessings be upon him) and another man praised him. So the Prophet (may Allah's peace and blessings be upon him) said: “Woe unto you! You have cut the neck of your companion,” repeating it several times. Then he said: “If one of you has to praise (another), let him say: ‘I reckon him to be as such and such' if he sees him to be like that, and Allah is the One Who will take account of him. No one can testify the purity of others against Allah.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/5735\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « Woe unto you! You have cut the neck of your companion » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-5735"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h5735_P · HadeethEnc 5735 · video sha256 d5e877ea44d2",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h5735_P/BidunRiyaa_h5735_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h5735_P/BidunRiyaa_h5735_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h5735_P/BidunRiyaa_h5735_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h5735_P/BidunRiyaa_h5735_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h5735_P"
+ ],
+ "_video_sha256": {
+  "h5735_P": "d5e877ea44d25908cb42d59644a595be194382390b4f1f57b55ac3103b13b70a"
+ }
+}
