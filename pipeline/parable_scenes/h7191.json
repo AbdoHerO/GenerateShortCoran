@@ -3,18 +3,240 @@
  "style": "story_mosque",
  "theme": "ivory",
  "duration": 73.0,
- "hook": [1.0, 5.0],
- "labels": [
-  {"key": "c1", "ar": ["لو يعلم المار بين يدي المصلي", 1], "en": ["If the person passing in front of someone praying knew", 1], "start": 26.0, "end": 30.4},
-  {"key": "c2", "ar": ["ماذا عليه", 1], "en": ["the extent of the guilt he is incurring", 1], "start": 30.8, "end": 32.9},
-  {"key": "c3", "ar": ["لكان ان يقف اربعين", 1], "en": ["he would prefer to stand for forty", 1], "start": 33.4, "end": 36.7},
-  {"key": "c4", "ar": ["خيرا له من ان يمر بين يديه", 1], "en": ["rather than pass in front him.", 1], "start": 37.2, "end": 41.4},
-  {"key": "c5", "ar": ["قال ابو النضر: لا ادري", 1], "en": ["Abu an-Nadr said: I am not sure", 1], "start": 42.6, "end": 45.9},
-  {"key": "c6", "ar": ["قال: اربعين يوما او شهرا او سنة؟", 1], "en": ["if he said forty days, months, or years.", 1], "start": 46.4, "end": 51.2}
+ "hook": [
+  1.0,
+  5.0
  ],
- "split": {"ar": ["قال ابو النضر", 1], "en": ["Abu an-Nadr said", 1]},
- "pages": [54.0, 63.2, 71.0],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "لو يعلم المار بين يدي المصلي",
+    1
+   ],
+   "en": [
+    "If the person passing in front of someone praying knew",
+    1
+   ],
+   "start": 26.0,
+   "end": 30.4
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "ماذا عليه",
+    1
+   ],
+   "en": [
+    "the extent of the guilt he is incurring",
+    1
+   ],
+   "start": 30.8,
+   "end": 32.9
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "لكان ان يقف اربعين",
+    1
+   ],
+   "en": [
+    "he would prefer to stand for forty",
+    1
+   ],
+   "start": 33.4,
+   "end": 36.7
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "خيرا له من ان يمر بين يديه",
+    1
+   ],
+   "en": [
+    "rather than pass in front him.",
+    1
+   ],
+   "start": 37.2,
+   "end": 41.4
+  },
+  {
+   "key": "c5",
+   "ar": [
+    "قال ابو النضر: لا ادري",
+    1
+   ],
+   "en": [
+    "Abu an-Nadr said: I am not sure",
+    1
+   ],
+   "start": 42.6,
+   "end": 45.9
+  },
+  {
+   "key": "c6",
+   "ar": [
+    "قال: اربعين يوما او شهرا او سنة؟",
+    1
+   ],
+   "en": [
+    "if he said forty days, months, or years.",
+    1
+   ],
+   "start": 46.4,
+   "end": 51.2
+  }
+ ],
+ "split": {
+  "ar": [
+   "قال ابو النضر",
+   1
+  ],
+  "en": [
+   "Abu an-Nadr said",
+   1
+  ]
+ },
+ "pages": [
+  54.0,
+  63.2,
+  71.0
+ ],
  "source_at": 66.2,
- "outro": [71.0, 73.0],
- "sfx": []
+ "outro": [
+  71.0,
+  73.0
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 26.0,
+   "gain": 0.14
+  },
+  {
+   "type": "bustle",
+   "start": 4.6,
+   "end": 25.6,
+   "gain": 0.06
+  },
+  {
+   "type": "steps",
+   "who": "Busr_out",
+   "start": 8.75,
+   "end": 12.1,
+   "period": 0.827,
+   "offset": 8.75,
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "Busr_in",
+   "start": 12.0,
+   "end": 14.1,
+   "period": 0.744,
+   "offset": 12.0,
+   "gain": 0.85
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 7.5,
+   "end": 50.6,
+   "at": [
+    7.6,
+    13.35,
+    14.15,
+    14.85,
+    18.15,
+    31.45,
+    33.45,
+    35.05,
+    36.85,
+    37.95,
+    38.4,
+    39.9,
+    40.9,
+    42.4,
+    47.65,
+    49.0,
+    50.25
+   ],
+   "gain": 0.32
+  },
+  {
+   "type": "swell",
+   "start": 25.1,
+   "end": 26.7,
+   "period": 1.5,
+   "offset": 25.15,
+   "gain": 0.2
+  },
+  {
+   "type": "wind",
+   "start": 25.8,
+   "end": 73.0,
+   "gain": 0.08
+  },
+  {
+   "type": "shimmer",
+   "start": 25.0,
+   "end": 73.0,
+   "gain": 0.07
+  },
+  {
+   "type": "steps",
+   "who": "R_in",
+   "start": 25.8,
+   "end": 31.45,
+   "period": 0.872,
+   "offset": 24.666,
+   "gain": 0.9
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 31.9,
+   "end": 32.7,
+   "at": [
+    32.05,
+    32.5
+   ],
+   "gain": 0.18
+  },
+  {
+   "type": "wind",
+   "start": 42.0,
+   "end": 46.4,
+   "gain": 0.1
+  },
+  {
+   "type": "steps",
+   "who": "R_on",
+   "start": 50.8,
+   "end": 56.5,
+   "period": 0.872,
+   "offset": 50.8,
+   "gain": 0.8
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 73.0,
+   "at": [
+    9.0,
+    11.85,
+    14.65,
+    17.65,
+    21.65,
+    30.45,
+    33.05,
+    36.8,
+    42.05,
+    45.95,
+    51.05
+   ],
+   "gain": 0.16
+  }
+ ]
 }

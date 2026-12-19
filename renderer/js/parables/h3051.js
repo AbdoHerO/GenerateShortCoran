@@ -269,7 +269,7 @@ function rock(ctx, cam, R, X, Y, k, P) {
   ctx.drawImage(R.c, x - R.ox * s, y - R.oy * s, R.w * s, R.h * s);
   if (P.gtintA > 0.01) { ctx.save(); ctx.globalAlpha = Math.min(1, P.gtintA * 1.6); ctx.drawImage(R.night, x - R.ox * s, y - R.oy * s, R.w * s, R.h * s); ctx.restore(); }
 }
-// saddle bags and a rolled blanket by the camels
+// saddle bags and a rolled blanket by the acacia (the camp)
 function bags(ctx, cam, X, Y, P) {
   const [x, y, z] = K.proj(cam, X, Y, 1), s = 100 * z;
   if (x < -3 * s || x > W + 3 * s) return;

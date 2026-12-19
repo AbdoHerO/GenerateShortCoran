@@ -3,30 +3,224 @@
  "style": "story_desert",
  "theme": "dawn",
  "duration": 64.5,
- "hook": [1.0, 8.0],
- "labels": [
-  {"key": "nar", "ar": ["عن عمران بن حصين رضي الله عنهما", 1], "en": ["‘Imrān ibn Husayn (may Allah be pleased with him) reported", 1], "start": 8.4, "end": 12.6},
-  {"key": "saw", "ar": ["ان رسول الله صلى الله عليه وسلم راى رجلا معتزلا،", 1], "en": ["The Messenger of Allah (may Allah's peace and blessings be upon him) saw a person sitting aloof", 1], "start": 13.0, "end": 19.0},
-  {"key": "notpray", "ar": ["لم يصل في القوم، فقال:", 1], "en": ["and not praying with the people. He asked him:", 1], "start": 19.6, "end": 22.7},
-  {"key": "q", "ar": ["يا فلان، ما منعك ان تصلي في القوم؟", 1], "en": ["O so and so, what prevented you from offering the prayer with the people?", 1], "start": 23.2, "end": 27.5},
-  {"key": "ans", "ar": ["فقال: يا رسول الله اصابتني جنابة،", 1], "en": ["O Messenger of Allah, I am ritually impure", 1], "start": 28.0, "end": 32.5},
-  {"key": "nowater", "ar": ["ولا ماء،", 1], "en": ["and there is no water", 1], "start": 33.0, "end": 35.2},
-  {"key": "earth", "ar": ["عليك بالصعيد،", 1], "en": ["You should use clean earth,", 1], "start": 36.4, "end": 38.9},
-  {"key": "suff", "ar": ["فانه يكفيك", 1], "en": ["and that will be sufficient for you", 1], "start": 39.6, "end": 42.8}
+ "hook": [
+  1.0,
+  8.0
  ],
- "split": {"ar": ["فقال: يا رسول الله", 1], "en": ["He replied", 1]},
- "pages": [46.0, 54.0, 62.5],
+ "labels": [
+  {
+   "key": "nar",
+   "ar": [
+    "عن عمران بن حصين رضي الله عنهما",
+    1
+   ],
+   "en": [
+    "‘Imrān ibn Husayn (may Allah be pleased with him) reported",
+    1
+   ],
+   "start": 8.4,
+   "end": 12.6
+  },
+  {
+   "key": "saw",
+   "ar": [
+    "ان رسول الله صلى الله عليه وسلم راى رجلا معتزلا،",
+    1
+   ],
+   "en": [
+    "The Messenger of Allah (may Allah's peace and blessings be upon him) saw a person sitting aloof",
+    1
+   ],
+   "start": 13.0,
+   "end": 19.0
+  },
+  {
+   "key": "notpray",
+   "ar": [
+    "لم يصل في القوم، فقال:",
+    1
+   ],
+   "en": [
+    "and not praying with the people. He asked him:",
+    1
+   ],
+   "start": 19.6,
+   "end": 22.7
+  },
+  {
+   "key": "q",
+   "ar": [
+    "يا فلان، ما منعك ان تصلي في القوم؟",
+    1
+   ],
+   "en": [
+    "O so and so, what prevented you from offering the prayer with the people?",
+    1
+   ],
+   "start": 23.2,
+   "end": 27.5
+  },
+  {
+   "key": "ans",
+   "ar": [
+    "فقال: يا رسول الله اصابتني جنابة،",
+    1
+   ],
+   "en": [
+    "O Messenger of Allah, I am ritually impure",
+    1
+   ],
+   "start": 28.0,
+   "end": 32.5
+  },
+  {
+   "key": "nowater",
+   "ar": [
+    "ولا ماء،",
+    1
+   ],
+   "en": [
+    "and there is no water",
+    1
+   ],
+   "start": 33.0,
+   "end": 35.2
+  },
+  {
+   "key": "earth",
+   "ar": [
+    "عليك بالصعيد،",
+    1
+   ],
+   "en": [
+    "You should use clean earth,",
+    1
+   ],
+   "start": 36.4,
+   "end": 38.9
+  },
+  {
+   "key": "suff",
+   "ar": [
+    "فانه يكفيك",
+    1
+   ],
+   "en": [
+    "and that will be sufficient for you",
+    1
+   ],
+   "start": 39.6,
+   "end": 42.8
+  }
+ ],
+ "split": {
+  "ar": [
+   "فقال: يا رسول الله",
+   1
+  ],
+  "en": [
+   "He replied",
+   1
+  ]
+ },
+ "pages": [
+  46.0,
+  54.0,
+  62.5
+ ],
  "source_at": 58.6,
- "outro": [62.5, 64.5],
+ "outro": [
+  62.5,
+  64.5
+ ],
  "sfx": [
-  {"type": "wind", "start": 0.0, "end": 64.5, "gain": 0.13},
-  {"type": "crickets", "start": 0.0, "end": 13.0, "gain": 0.16},
-  {"type": "steps", "start": 2.6, "end": 6.2, "period": 0.56, "offset": 2.6, "gain": 0.45},
-  {"type": "hits", "kind": "cloth", "start": 8.0, "end": 13.0, "at": [9.25, 10.15, 10.75, 11.75], "gain": 0.28},
-  {"type": "hits", "kind": "cloth", "start": 13.0, "end": 15.0, "at": [13.6, 14.3], "gain": 0.22},
-  {"type": "hits", "kind": "cloth", "start": 23.0, "end": 36.0, "at": [23.9, 28.6, 33.7, 34.7], "gain": 0.3},
-  {"type": "swell", "start": 36.2, "end": 39.4, "period": 3.2, "offset": 36.2, "gain": 0.22},
-  {"type": "shimmer", "start": 39.4, "end": 64.5, "gain": 0.11},
-  {"type": "swish", "start": 0.0, "end": 64.5, "at": [7.75, 12.95, 19.55, 23.15, 27.95, 32.95, 36.35, 39.55, 45.85], "gain": 0.15}
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 64.5,
+   "gain": 0.13
+  },
+  {
+   "type": "crickets",
+   "start": 0.0,
+   "end": 13.0,
+   "gain": 0.16
+  },
+  {
+   "type": "steps",
+   "start": 1.0,
+   "end": 6.2,
+   "period": 0.51,
+   "offset": 1.0,
+   "gain": 0.4
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 8.0,
+   "end": 13.0,
+   "at": [
+    9.25,
+    10.15,
+    10.75,
+    11.75
+   ],
+   "gain": 0.28
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 13.0,
+   "end": 15.0,
+   "at": [
+    13.6,
+    14.3
+   ],
+   "gain": 0.22
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 23.0,
+   "end": 36.0,
+   "at": [
+    23.9,
+    28.6,
+    33.7,
+    34.7
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "swell",
+   "start": 36.2,
+   "end": 39.4,
+   "period": 3.2,
+   "offset": 36.2,
+   "gain": 0.22
+  },
+  {
+   "type": "shimmer",
+   "start": 39.4,
+   "end": 64.5,
+   "gain": 0.11
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 64.5,
+   "at": [
+    7.75,
+    12.95,
+    19.55,
+    23.15,
+    27.95,
+    32.95,
+    36.35,
+    39.55,
+    45.85
+   ],
+   "gain": 0.15
+  }
  ]
 }

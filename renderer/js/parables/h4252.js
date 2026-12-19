@@ -319,7 +319,7 @@ function paintRoom(o) {
 // world rectangle of a room window (the room canvas is drawn at world X -950, top FB - 1296)
 const winWorld = (o) => ({ X0: -950 + o.wx, X1: -950 + o.wx + o.ww, Y0: FB - 1296 + 1300 + o.wy, Y1: FB - 1296 + 1300 + o.wy + o.wh });
 const WIN_A = { wx: 1060, wy: -800, ww: 150, wh: 150 };
-const WIN_N = { wx: 420, wy: -820, ww: 110, wh: 120 };
+const WIN_N = { wx: 700, wy: -700, ww: 110, wh: 120 };
 function setup(k, d) {
   K = k; D = d;
   [BUF, BUFX] = K.mk(W, H); [LO, LOX] = K.mk(W / 2, H / 2);
@@ -331,7 +331,7 @@ function setup(k, d) {
   A.court = paintGround(337, true);
   A.mwall = paintMosqueWall();
   A.room = paintRoom({ col: '#c9a87e', seed: 157, win: WIN_A, shelves: [[560, -560, 3], [300, -380, 2]], skin: [1600, -560], niche: [1760, -380] });
-  A.roomN = paintRoom({ col: '#b09474', seed: 191, win: WIN_N, night: true, shelves: [[1150, -600, 4]], skin: [300, -520], niche: [900, -420] });
+  A.roomN = paintRoom({ col: '#b09474', seed: 191, win: WIN_N, night: true, shelves: [[1180, -640, 4]], skin: [420, -560], niche: [1000, -440] });
 }
 
 // ------------------------------------------------------------------ sky, grade, finish
@@ -795,11 +795,11 @@ function roomHands(ctx, t, a) {
 }
 
 // ------------------------------------------------------------------ SET 5: the night room of another house (lamp light)
-const CN = { X: -330, Y: GY + 20 };                 // the old man, propped on cushions, facing right
-const D1P = { X: 40, Y: GY + 100 }, D2P = { X: 200, Y: GY + 10 };
-const LAMP = { X: -150, Y: GY + 140 };
-const CHN = { X: 390, Y: FB + 28, w: 220, h: 120 };
-const EP = { X: 430, Y: FB + 8 };                   // the heir kneels behind the chest (it hides his knees)
+const CN = { X: -290, Y: GY + 20 };                 // the old man, propped on cushions, facing right
+const D1P = { X: 0, Y: GY + 100 }, D2P = { X: 150, Y: GY + 10 };
+const LAMP = { X: -130, Y: GY + 140 };
+const CHN = { X: 300, Y: FB + 28, w: 220, h: 120 };
+const EP = { X: 340, Y: FB + 8 };                   // the heir kneels behind the chest (it hides his knees)
 function cOld(t) {
   const a = { who: 'C', X: CN.X, Y: CN.Y, facing: 1, look: LK.C, sc: 1 };
   const p1 = io(t, 42.75, 43.35), p2 = io(t, 44.55, 45.05), down = io(t, 46.4, 47.2);
@@ -1025,6 +1025,7 @@ function bothFinal(t) {
 // ------------------------------------------------------------------ the shots
 const anchorAbove = (a, dy = 30) => (a && a.s ? [a.sx, Math.max(330, a.sy - a.s * 1.06 - dy)] : null);
 const TOPC = [W / 2, 400];
+const A2AT = [W / 2, 820];                         // in the room the caption sits under the window
 // cover: the lane at his door, warm light: he pours the dinars into the cupped hands of the poor man
 function S0(ctx, t) {
   const ts = 53.32 + 0.33 * t;
@@ -1076,35 +1077,35 @@ function S6(ctx, t) {
 function S7a(ctx, t) {
   const cam = cl(kf(t, [[29.1, 66], [31.2, 84]]), kf(t, [[29.1, 1.6], [31.2, 1.76]]), kf(t, [[29.1, 1740], [31.2, 1752]]));
   roomSet(ctx, cam, t, todAt(t));
-  ANCH.a2 = [W / 2, 420];
+  ANCH.a2 = A2AT;
 }
 // close: a few dinars in his palm; his fist closes on them, held to his chest; he looks at them again
 function S7b(ctx, t) {
   const cam = cl(kf(t, [[31.2, 50], [34.0, 40]]), kf(t, [[31.2, 3.1], [34.0, 3.3]]), kf(t, [[31.2, 1690], [34.0, 1720]]));
   roomSet(ctx, cam, t, todAt(t));
-  ANCH.a2 = [W / 2, 420];
+  ANCH.a2 = A2AT;
 }
 // he lifts his head to the window: the palms of his grove hanging heavy with dates (the camera tilts up)
 function S7c(ctx, t) {
-  const cam = cl(kf(t, [[33.75, 70], [37.0, 100]]), kf(t, [[33.75, 1.52], [37.0, 1.64]]), kf(t, [[33.75, 1760], [37.0, 1930]]));
+  const cam = cl(kf(t, [[33.75, 75], [37.0, 95]]), kf(t, [[33.75, 1.85], [37.0, 1.95]]), kf(t, [[33.75, 1880], [37.0, 2000]]));
   roomSet(ctx, cam, t, todAt(t));
-  ANCH.a2 = [W / 2, 420];
+  ANCH.a2 = A2AT;
 }
 // night, another house: an old man propped on cushions, the lamp, two men before him, the closed chest
 function S8(ctx, t) {
-  const cam = cl(kf(t, [[36.2, 70], [42.4, 40]]), kf(t, [[36.2, 1.0], [42.4, 1.12]]), kf(t, [[36.2, 1340], [42.4, 1500]]));
+  const cam = cl(kf(t, [[36.2, 40], [42.4, 20]]), kf(t, [[36.2, 1.18], [42.4, 1.3]]), kf(t, [[36.2, 1560], [42.4, 1620]]));
   nightSet(ctx, cam, t);
   ANCH.a3 = TOPC;
 }
 // medium: his weak hand points to one man, then to the other
 function S9(ctx, t) {
-  const cam = cl(kf(t, [[42.4, -100], [47.0, -80]]), kf(t, [[42.4, 1.42], [47.0, 1.5]]), kf(t, [[42.4, 1600], [47.0, 1612]]));
+  const cam = cl(kf(t, [[42.4, -80], [47.0, -60]]), kf(t, [[42.4, 1.5], [47.0, 1.58]]), kf(t, [[42.4, 1640], [47.0, 1650]]));
   nightSet(ctx, cam, t);
   ANCH.a4 = TOPC;
 }
 // close: the chest; the younger man's hand rests on its lid
 function S10(ctx, t) {
-  const cam = cl(kf(t, [[46.8, CHN.X - 30], [50.4, CHN.X - 16]]), kf(t, [[46.8, 2.3], [50.4, 2.5]]), kf(t, [[46.8, 1560], [50.4, 1575]]), CHN.Y);
+  const cam = cl(kf(t, [[46.8, CHN.X + 40], [50.4, CHN.X + 52]]), kf(t, [[46.8, 2.75], [50.4, 2.95]]), kf(t, [[46.8, 1580], [50.4, 1600]]), CHN.Y);
   nightSet(ctx, cam, t);
   ANCH.a5 = TOPC;
 }
@@ -1125,9 +1126,9 @@ function S11c(ctx, t) {
 }
 // wide, warm light: the poor man goes his way; the man goes back in; doves; the hadith pages come over it
 function S11d(ctx, t) {
-  const u = io(t, 57.5, 70);
-  const cam = cl(K.lerp(250, 560, u), K.lerp(1.5, 0.92, u), K.lerp(1850, 1770, u));
-  laneSet(ctx, cam, t, todAt(t), bothFinal(t), { flyAt: [59.6, 67.0], flyY: 700 });
+  const u = K.ease.outCubic(K.prog(t, 57.5, 75.2));
+  const cam = cl(K.lerp(250, 600, u), K.lerp(1.5, 0.9, u), K.lerp(1850, 1770, u));
+  laneSet(ctx, cam, t, todAt(t), bothFinal(t), { flyAt: [59.6, 65.4, 69.6], flyY: 700 });
 }
 // [start, shot, transition length, kind] kind 'dip' = through darkness (another place and time)
 const SHOTS = [[0, S0, 0], [6.6, S1, 0.9], [12.4, S2, 0.6], [15.6, S3, 0.5], [19.0, S4, 0], [24.2, S5, 0], [26.0, S6, 0.6],
