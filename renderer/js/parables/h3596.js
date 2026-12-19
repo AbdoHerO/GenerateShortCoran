@@ -549,7 +549,7 @@ const LAMP_L = { dir: 1, rim: '#ffbf70', rimA: 0.62, key: '#ffcf90', keyA: 0.26,
 // before dawn: wide over the village; men walk to the lit mosque
 function S1(ctx, t) {
   const P = K.palAt(t, [[5.6, TOD.predawn], [10.8, TOD.dawn]]);
-  const cam = cl(kf(t, [[5.6, 1060], [10.8, 1180]]), kf(t, [[5.6, 0.4], [10.8, 0.46]]), kf(t, [[5.6, 1600], [10.8, 1540]]));
+  const cam = cl(kf(t, [[5.6, 1240], [10.8, 1330]]), kf(t, [[5.6, 0.56], [10.8, 0.62]]), K.lerp(2350, 1640, K.ease.inOutSine(K.prog(t, 5.2, 10.4))));
   const men = [[420, 0], [140, 2], [900, 3]].map(([X0, li], k) => {
     const v = 120, X = X0 + v * (t - 5.6), lk = [LK.M1, LK.M2, LK.M3, LK.M4][li];
     return { who: `W${k}`, X, Y: GY - 10 - k * 8, sc: 1, facing: 1, look: lk, pose: K.walkPose((v * (t - 5.6)) / MH + k, { lean: 0.05 }) };
