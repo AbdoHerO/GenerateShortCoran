@@ -1,0 +1,175 @@
+{
+ "hid": "2986",
+ "style": "story_clothmarket",
+ "theme": "ivory",
+ "duration": 57.0,
+ "hook": [
+  1.0,
+  6.6
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "من لبس الحرير",
+    1
+   ],
+   "en": [
+    "Whoever wears silk",
+    1
+   ],
+   "start": 9.4,
+   "end": 13.0
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "في الدنيا",
+    1
+   ],
+   "en": [
+    "in the life of this world",
+    1
+   ],
+   "start": 15.8,
+   "end": 19.0
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "لم يلبسه في الاخرة",
+    1
+   ],
+   "en": [
+    "will not wear it in the Hereafter",
+    1
+   ],
+   "start": 22.6,
+   "end": 26.6
+  }
+ ],
+ "split": null,
+ "pages": [
+  45.0,
+  55.0
+ ],
+ "source_at": 50.0,
+ "outro": [
+  55.0,
+  57.0
+ ],
+ "sfx": [
+  {
+   "type": "bustle",
+   "start": 0.0,
+   "end": 57.0,
+   "gain": 0.07
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "start": 1.0,
+   "end": 8.0,
+   "x0": -1513,
+   "dir": 1,
+   "period": 0.56,
+   "offset": 1.0,
+   "gain": 0.3
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 10.0,
+   "end": 26.0,
+   "at": [
+    10.6,
+    12.2,
+    17.3,
+    22.7,
+    23.25,
+    24.3,
+    25.0
+   ],
+   "gain": 0.2
+  },
+  {
+   "type": "coins",
+   "start": 28.0,
+   "end": 29.5,
+   "at": [
+    28.6
+   ],
+   "gain": 0.5
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 32.0,
+   "end": 39.0,
+   "at": [
+    33.3,
+    34.7,
+    36.9,
+    37.5
+   ],
+   "gain": 0.18
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 37.0,
+   "end": 38.5,
+   "at": [
+    37.55
+   ],
+   "gain": 0.18
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "start": 39.8,
+   "end": 56.0,
+   "x0": -10,
+   "dir": 1,
+   "period": 0.56,
+   "offset": 39.8,
+   "gain": 0.26
+  },
+  {
+   "type": "steps",
+   "who": "D",
+   "start": 45.6,
+   "end": 56.0,
+   "x0": 1230,
+   "dir": 1,
+   "period": 0.6,
+   "offset": 45.6,
+   "gain": 0.2
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 57.0,
+   "at": [
+    0.55,
+    6.6,
+    13.0,
+    19.2,
+    26.6,
+    31.6,
+    39.4,
+    44.8
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "coins",
+   "start": 37.6,
+   "end": 39.0,
+   "at": [
+    38.25
+   ],
+   "gain": 0.4
+  }
+ ]
+}
