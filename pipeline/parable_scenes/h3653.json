@@ -1,0 +1,270 @@
+{
+ "hid": "3653",
+ "style": "story_wealth",
+ "theme": "ivory",
+ "duration": 66.0,
+ "hook": [
+  1.0,
+  5.4
+ ],
+ "labels": [
+  {
+   "key": "nar",
+   "ar": [
+    "عن ابن مسعود رضي الله عنه قال:",
+    1
+   ],
+   "en": [
+    "‘Abdullāh ibn Mas‘ūd (may Allah be pleased with him) reported",
+    1
+   ],
+   "start": 5.6,
+   "end": 9.9
+  },
+  {
+   "key": "said",
+   "ar": [
+    "قال رسول الله صلى الله عليه وسلم :",
+    1
+   ],
+   "en": [
+    "that the Prophet (may Allah's peace and blessings be upon him) said:",
+    1
+   ],
+   "start": 10.1,
+   "end": 14.6
+  },
+  {
+   "key": "q",
+   "ar": [
+    "«ايكم مال وارثه احب اليه من ماله؟»",
+    1
+   ],
+   "en": [
+    "\"Who among you considers the wealth of his heirs more beloved to him than his own wealth?\"",
+    1
+   ],
+   "start": 15.0,
+   "end": 19.4
+  },
+  {
+   "key": "ans1",
+   "ar": [
+    "قالوا: يا رسول الله،",
+    1
+   ],
+   "en": [
+    "They replied: \"O Messenger of Allah,",
+    1
+   ],
+   "start": 19.8,
+   "end": 23.0
+  },
+  {
+   "key": "ans2",
+   "ar": [
+    "ما منا احد الا ماله احب اليه.",
+    1
+   ],
+   "en": [
+    "there is no one among us except that he loves his own wealth more.\"",
+    1
+   ],
+   "start": 23.4,
+   "end": 27.6
+  },
+  {
+   "key": "a1",
+   "ar": [
+    "قال: «فان ماله ما قدم،",
+    1
+   ],
+   "en": [
+    "He said: \"His wealth is whatever he spends during his life (in good ways),",
+    1
+   ],
+   "start": 28.0,
+   "end": 37.4
+  },
+  {
+   "key": "a2",
+   "ar": [
+    "ومال وارثه ما اخر».",
+    1
+   ],
+   "en": [
+    "while the wealth of his heir is whatever he leaves after his death.\"",
+    1
+   ],
+   "start": 37.8,
+   "end": 45.6
+  }
+ ],
+ "split": {
+  "ar": [
+   "قالوا:",
+   1
+  ],
+  "en": [
+   "They replied:",
+   1
+  ]
+ },
+ "pages": [
+  47.0,
+  53.4,
+  64.0
+ ],
+ "source_at": 58.8,
+ "outro": [
+  64.0,
+  66.0
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 66.0,
+   "gain": 0.08
+  },
+  {
+   "type": "shimmer",
+   "start": 0.0,
+   "end": 1.2,
+   "gain": 0.06
+  },
+  {
+   "type": "bustle",
+   "start": 1.0,
+   "end": 28.2,
+   "gain": 0.05
+  },
+  {
+   "type": "steps",
+   "start": 1.0,
+   "end": 9.6,
+   "period": 0.6,
+   "offset": 1.0,
+   "gain": 0.22
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 10.0,
+   "end": 27.0,
+   "at": [
+    10.4,
+    15.6,
+    16.5,
+    19.95,
+    20.4,
+    23.7,
+    24.4
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "creak",
+   "start": 28.2,
+   "end": 30.9,
+   "at": [
+    28.45,
+    30.25
+   ],
+   "gain": 0.28
+  },
+  {
+   "type": "coins",
+   "start": 29.0,
+   "end": 30.0,
+   "at": [
+    29.35,
+    29.55
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 30.4,
+   "end": 31.0,
+   "at": [
+    30.6
+   ],
+   "gain": 0.16
+  },
+  {
+   "type": "bustle",
+   "start": 31.2,
+   "end": 37.6,
+   "gain": 0.06
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 31.2,
+   "end": 34.4,
+   "at": [
+    31.45,
+    33.15
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "coins",
+   "start": 31.8,
+   "end": 33.2,
+   "at": [
+    32.0,
+    32.25,
+    32.5,
+    32.75,
+    33.0
+   ],
+   "gain": 0.42
+  },
+  {
+   "type": "steps",
+   "start": 34.4,
+   "end": 37.6,
+   "period": 0.67,
+   "offset": 34.45,
+   "gain": 0.8
+  },
+  {
+   "type": "wind",
+   "start": 37.6,
+   "end": 46.0,
+   "gain": 0.07
+  },
+  {
+   "type": "crickets",
+   "start": 40.4,
+   "end": 43.6,
+   "gain": 0.24
+  },
+  {
+   "type": "shimmer",
+   "start": 45.6,
+   "end": 66.0,
+   "gain": 0.09
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 66.0,
+   "at": [
+    9.35,
+    14.4,
+    19.5,
+    23.1,
+    27.5,
+    31.1,
+    34.2,
+    37.3,
+    45.5
+   ],
+   "gain": 0.16
+  }
+ ]
+}
