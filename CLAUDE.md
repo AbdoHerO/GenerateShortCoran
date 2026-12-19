@@ -2,6 +2,8 @@
 
 Animated vertical Quran recitation videos (reciter Yasser ad-Dussary, QF id 97), surah by surah. Finished videos go
 as DRAFTS to the owner's Creative Hub (platform « Coran »).
+- **New session? Start with `docs/HANDOFF.md`**: the map of all three series, setup, publishing and current state.
+  The skill `.claude/skills/video-studio/SKILL.md` gives the workflow.
 - Full documentation: `docs/MASTER_DOCUMENTATION.md` (read it before working).
 - Storyboards: `docs/STORYBOARD_GUIDE.md`.
 - Progress: `docs/progress/STATUS.md`.
