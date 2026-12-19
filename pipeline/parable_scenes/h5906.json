@@ -3,33 +3,264 @@
  "style": "landscape",
  "theme": "ivory",
  "duration": 68.0,
- "hook": [1.0, 5.0],
- "labels": [
-  {"key": "nar", "ar": ["عن ابي سعيد الخدري رضي الله عنه قال", 1], "en": ["Abu Sa‘īd al-Khudri (may Allah be pleased with him) reported", 1], "start": 5.4, "end": 9.9},
-  {"key": "c1", "ar": ["بينما نحن في سفر مع النبي صلى الله عليه وسلم", 1], "en": ["While we were on a journey with the Messenger of Allah (may Allah's peace and blessings be upon him)", 1], "start": 10.3, "end": 15.8},
-  {"key": "c2", "ar": ["اذ جاء رجل على راحلة له", 1], "en": ["a man came while riding a mount of his", 1], "start": 16.2, "end": 19.3},
-  {"key": "c3", "ar": ["فجعل يصرف بصره يمينا وشمالا", 1], "en": ["and he began to look on the right and left", 1], "start": 19.7, "end": 23.5},
-  {"key": "c4", "ar": ["فقال رسول الله صلى الله عليه وسلم", 1], "en": ["The Messenger of Allah (may Allah's peace and blessings be upon him) said:", 1], "start": 23.9, "end": 28.3},
-  {"key": "c5a", "ar": ["من كان معه فضل ظهر", 1], "en": ["The one who has an extra mount", 1], "start": 28.7, "end": 31.4},
-  {"key": "c5b", "ar": ["فليعد به على من لا ظهر له", 1], "en": ["should hand it over to one who has no mount", 1], "start": 31.8, "end": 35.1},
-  {"key": "c6a", "ar": ["ومن كان له فضل من زاد", 1], "en": ["and the one who possesses surplus provision", 1], "start": 35.5, "end": 38.3},
-  {"key": "c6b", "ar": ["فليعد به على من لا زاد له", 1], "en": ["should give it to the one who has no provision", 1], "start": 38.7, "end": 42.0},
-  {"key": "c7", "ar": ["فذكر من اصناف المال ما ذكر", 1], "en": ["He named various kinds of properties", 1], "start": 42.4, "end": 45.9},
-  {"key": "c8", "ar": ["حتى راينا انه لا حق لاحد منا في فضل", 1], "en": ["until we began to think that none of us had any right to anything surplus", 1], "start": 46.3, "end": 51.2}
+ "hook": [
+  1.0,
+  5.0
  ],
- "split": {"ar": ["فقال رسول الله", 1], "en": ["The Messenger of Allah (may Allah's peace and blessings be upon him) said", 1]},
- "pages": [52.0, 58.0, 66.2],
+ "labels": [
+  {
+   "key": "nar",
+   "ar": [
+    "عن ابي سعيد الخدري رضي الله عنه قال",
+    1
+   ],
+   "en": [
+    "Abu Sa‘īd al-Khudri (may Allah be pleased with him) reported",
+    1
+   ],
+   "start": 5.4,
+   "end": 9.9
+  },
+  {
+   "key": "c1",
+   "ar": [
+    "بينما نحن في سفر مع النبي صلى الله عليه وسلم",
+    1
+   ],
+   "en": [
+    "While we were on a journey with the Messenger of Allah (may Allah's peace and blessings be upon him)",
+    1
+   ],
+   "start": 10.3,
+   "end": 15.8
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "اذ جاء رجل على راحلة له",
+    1
+   ],
+   "en": [
+    "a man came while riding a mount of his",
+    1
+   ],
+   "start": 16.2,
+   "end": 19.3
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "فجعل يصرف بصره يمينا وشمالا",
+    1
+   ],
+   "en": [
+    "and he began to look on the right and left",
+    1
+   ],
+   "start": 19.7,
+   "end": 23.5
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "فقال رسول الله صلى الله عليه وسلم",
+    1
+   ],
+   "en": [
+    "The Messenger of Allah (may Allah's peace and blessings be upon him) said:",
+    1
+   ],
+   "start": 23.9,
+   "end": 28.3
+  },
+  {
+   "key": "c5a",
+   "ar": [
+    "من كان معه فضل ظهر",
+    1
+   ],
+   "en": [
+    "The one who has an extra mount",
+    1
+   ],
+   "start": 28.7,
+   "end": 31.4
+  },
+  {
+   "key": "c5b",
+   "ar": [
+    "فليعد به على من لا ظهر له",
+    1
+   ],
+   "en": [
+    "should hand it over to one who has no mount",
+    1
+   ],
+   "start": 31.8,
+   "end": 35.1
+  },
+  {
+   "key": "c6a",
+   "ar": [
+    "ومن كان له فضل من زاد",
+    1
+   ],
+   "en": [
+    "and the one who possesses surplus provision",
+    1
+   ],
+   "start": 35.5,
+   "end": 38.3
+  },
+  {
+   "key": "c6b",
+   "ar": [
+    "فليعد به على من لا زاد له",
+    1
+   ],
+   "en": [
+    "should give it to the one who has no provision",
+    1
+   ],
+   "start": 38.7,
+   "end": 42.0
+  },
+  {
+   "key": "c7",
+   "ar": [
+    "فذكر من اصناف المال ما ذكر",
+    1
+   ],
+   "en": [
+    "He named various kinds of properties",
+    1
+   ],
+   "start": 42.4,
+   "end": 45.9
+  },
+  {
+   "key": "c8",
+   "ar": [
+    "حتى راينا انه لا حق لاحد منا في فضل",
+    1
+   ],
+   "en": [
+    "until we began to think that none of us had any right to anything surplus",
+    1
+   ],
+   "start": 46.3,
+   "end": 51.2
+  }
+ ],
+ "split": {
+  "ar": [
+   "فقال رسول الله",
+   1
+  ],
+  "en": [
+   "The Messenger of Allah (may Allah's peace and blessings be upon him) said",
+   1
+  ]
+ },
+ "pages": [
+  52.0,
+  58.0,
+  66.2
+ ],
  "source_at": 62.4,
- "outro": [66.2, 68.0],
+ "outro": [
+  66.2,
+  68.0
+ ],
  "sfx": [
-  {"type": "wind", "start": 0.0, "end": 68.0, "gain": 0.22},
-  {"type": "steps", "start": 5.0, "end": 51.8, "period": 0.68, "offset": 5.0, "gain": 0.42},
-  {"type": "steps", "start": 16.0, "end": 19.8, "period": 0.31, "offset": 16.0, "gain": 0.6},
-  {"type": "steps", "start": 31.6, "end": 35.3, "period": 1.0, "offset": 31.9, "gain": 0.7},
-  {"type": "steps", "start": 38.5, "end": 42.2, "period": 1.0, "offset": 38.8, "gain": 0.7},
-  {"type": "pour", "start": 35.6, "end": 37.9, "gain": 0.12},
-  {"type": "swish", "start": 0.0, "end": 68.0, "at": [5.0, 10.1, 16.0, 19.6, 23.9, 28.5, 31.6, 35.3, 38.5, 42.2, 46.1, 51.6], "gain": 0.2},
-  {"type": "hits", "kind": "cloth", "start": 20.0, "end": 48.0, "at": [20.4, 21.7, 47.0], "gain": 0.45},
-  {"type": "shimmer", "start": 50.6, "end": 68.0, "gain": 0.12}
- ]
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 68.0,
+   "gain": 0.22
+  },
+  {
+   "type": "steps",
+   "start": 5.0,
+   "end": 51.8,
+   "period": 0.68,
+   "offset": 5.0,
+   "gain": 0.42
+  },
+  {
+   "type": "steps",
+   "start": 16.0,
+   "end": 19.8,
+   "period": 0.31,
+   "offset": 16.0,
+   "gain": 0.6
+  },
+  {
+   "type": "steps",
+   "start": 31.6,
+   "end": 35.3,
+   "period": 1.0,
+   "offset": 31.9,
+   "gain": 0.7
+  },
+  {
+   "type": "steps",
+   "start": 38.5,
+   "end": 42.2,
+   "period": 1.0,
+   "offset": 38.8,
+   "gain": 0.7
+  },
+  {
+   "type": "pour",
+   "start": 35.6,
+   "end": 37.9,
+   "gain": 0.12
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 68.0,
+   "at": [
+    5.0,
+    10.1,
+    16.0,
+    19.6,
+    23.9,
+    28.5,
+    31.6,
+    35.3,
+    38.5,
+    42.2,
+    46.1,
+    51.6
+   ],
+   "gain": 0.2
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 20.0,
+   "end": 48.0,
+   "at": [
+    20.4,
+    21.7,
+    47.0
+   ],
+   "gain": 0.45
+  },
+  {
+   "type": "shimmer",
+   "start": 50.6,
+   "end": 68.0,
+   "gain": 0.12
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
 }
