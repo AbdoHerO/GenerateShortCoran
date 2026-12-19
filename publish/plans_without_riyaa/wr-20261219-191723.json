@@ -1,0 +1,236 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/wr-20261219-191723.zip",
+ "badges": [
+  {
+   "name": "الصلاة",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "مثل نبوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "حديث صحيح",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#BE185D"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "الرقائق",
+   "color": "#1F4D3F"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Reel - إذا سمعتم النداء، فقولوا مثل ما يقول المؤذن - Parable - h3013_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الصلاة",
+   "badges": [
+    "الصلاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "إذا سمعتم النداء، فقولوا مثل ما يقول المؤذن\n\nعَنْ أَبِي سَعِيدٍ الخُدْرِيِّ رضي الله عنه أَنَّ رَسُولَ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «إِذَا سَمِعْتُمُ النِّدَاءَ، فَقُولُوا مِثْلَ مَا يَقُولُ المُؤَذِّنُ».\n\nمتفق عليه · صحيح\nصحيح البخاري (1/ 126) (611). · صحيح مسلم (1/ 288) (383).\n\nWhen you hear the Adhan (call to prayer), repeat what the Muezzin says\nAbu Sa‘īd al-Khudri (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"When you hear the Adhan (call to prayer), repeat what the Muezzin says.\"\nAgreed upon · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الصلاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "إذا سمعتم النداء، فقولوا مثل ما يقول المؤذن | متفق عليه | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "إذا سمعتم النداء، فقولوا مثل ما يقول المؤذن\nعَنْ أَبِي سَعِيدٍ الخُدْرِيِّ رضي الله عنه أَنَّ رَسُولَ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «إِذَا سَمِعْتُمُ النِّدَاءَ، فَقُولُوا مِثْلَ مَا يَقُولُ المُؤَذِّنُ».\nمتفق عليه · صحيح · صحيح البخاري (1/ 126) (611). · صحيح مسلم (1/ 288) (383).\n\nWhen you hear the Adhan (call to prayer), repeat what the Muezzin says\nAbu Sa‘īd al-Khudri (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"When you hear the Adhan (call to prayer), repeat what the Muezzin says.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3013\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95)."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « When you hear the Adhan (call to prayer), repeat what the Muezzin says » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3013"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3013_P · HadeethEnc 3013 · video sha256 7721bd7f8fb4",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3013_P/BidunRiyaa_h3013_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3013_P/BidunRiyaa_h3013_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3013_P/BidunRiyaa_h3013_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3013_P/BidunRiyaa_h3013_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - إني أحبك في الله، فقال: أحبك الذي أحببتني له - Parable - h3028_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الرقائق",
+   "badges": [
+    "الرقائق",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "إني أحبك في الله، فقال: أحبك الذي أحببتني له\n\nعن أنس بن مالك رضي الله عنه أنَّ رَجُلاً كَانَ عِند النَبِيَّ صلى الله عليه وسلم فَمَرَّ رَجُلٌ بِهِ، فقال: يا رسول الله، أنِّي لَأُحِبُّ هَذَا، فَقَال لَهُ النَبِيُّ صلى الله عليه وسلم : «أَأَعْلَمْتَهُ؟» قال: لا. قال: «أَعْلِمْهُ»، فَلَحِقَهُ، فقال: إِنِّي أُحِبُّك فِي الله، فقال: أّحَبَّك الَّذِي أَحْبَبْتَنِي لَهُ.\n\nرواه أبو داود والنسائي في الكبرى وأحمد · صحيح\nسنن أبي داود (25، 68، 5125)\n\nI love you for Allah's sake. He said: May the One you love me for His sake love you\nAnas ibn Mālik (may Allah be pleased with him) reported that a man was with the Prophet (may Allah's peace and blessings be upon him) and another man passed by him. He said: \"O Messenger of Allah, I love this man.\" The Prophet (may Allah's peace and blessings be upon him) said: \"Have you told him?\" He said: 'No!' He said: \"Tell him.\" He went after him and said: \"I love you for Allah's sake.\" He said: \"May the One you love me for His sake love you!\"\nAn-Nasaa’i - Narrated by Abu Daoud - Narrated by Ahmad · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الرقائق #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "إني أحبك في الله، فقال: أحبك الذي أحببتني له | رواه أبو داود والنسائي في الكبرى وأحمد | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "إني أحبك في الله، فقال: أحبك الذي أحببتني له\nعن أنس بن مالك رضي الله عنه أنَّ رَجُلاً كَانَ عِند النَبِيَّ صلى الله عليه وسلم فَمَرَّ رَجُلٌ بِهِ، فقال: يا رسول الله، أنِّي لَأُحِبُّ هَذَا، فَقَال لَهُ النَبِيُّ صلى الله عليه وسلم : «أَأَعْلَمْتَهُ؟» قال: لا. قال: «أَعْلِمْهُ»، فَلَحِقَهُ، فقال: إِنِّي أُحِبُّك فِي الله، فقال: أّحَبَّك الَّذِي أَحْبَبْتَنِي لَهُ.\nرواه أبو داود والنسائي في الكبرى وأحمد · صحيح · سنن أبي داود (25، 68، 5125)\n\nI love you for Allah's sake. He said: May the One you love me for His sake love you\nAnas ibn Mālik (may Allah be pleased with him) reported that a man was with the Prophet (may Allah's peace and blessings be upon him) and another man passed by him. He said: \"O Messenger of Allah, I love this man.\" The Prophet (may Allah's peace and blessings be upon him) said: \"Have you told him?\" He said: 'No!' He said: \"Tell him.\" He went after him and said: \"I love you for Allah's sake.\" He said: \"May the One you love me for His sake love you!\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3028\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 4 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « I love you for Allah's sake. He said: May the One you love me for His sake love you » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3028"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3028_P · HadeethEnc 3028 · video sha256 710087debc1b",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3028_P/BidunRiyaa_h3028_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3028_P/BidunRiyaa_h3028_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3028_P/BidunRiyaa_h3028_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3028_P/BidunRiyaa_h3028_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - إذا قلت لصاحبك: أنصت، يوم الجمعة، والإمام يخطب، فقد لغوت - Parable - h3107_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الصلاة",
+   "badges": [
+    "الصلاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "إذا قلت لصاحبك: أنصت، يوم الجمعة، والإمام يخطب، فقد لغوت\n\nعن أبِي هُرَيرةَ رضي الله عنه أنَّ رسول الله صلى الله عليه وسلمَ قال: «إذا قُلْتَ لِصَاحِبِكَ: أَنْصِتْ، يومَ الجمعةِ، والْإِمامُ يَخْطُبُ، فَقَدْ لَغَوْتَ».\n\nمتفق عليه · صحيح\nصحيح مسلم (2/ 583) (851).\n\nIf you say to your companion 'listen' on Friday while the Imām is delivering the sermon, you have thus engaged in idle talk\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"If you say to your companion 'listen' on Friday while the Imām is delivering the sermon, you have thus engaged in idle talk.\"\nAgreed upon · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الصلاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "إذا قلت لصاحبك: أنصت، يوم الجمعة، والإمام يخطب، فقد لغوت | متفق عليه | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "إذا قلت لصاحبك: أنصت، يوم الجمعة، والإمام يخطب، فقد لغوت\nعن أبِي هُرَيرةَ رضي الله عنه أنَّ رسول الله صلى الله عليه وسلمَ قال: «إذا قُلْتَ لِصَاحِبِكَ: أَنْصِتْ، يومَ الجمعةِ، والْإِمامُ يَخْطُبُ، فَقَدْ لَغَوْتَ».\nمتفق عليه · صحيح · صحيح مسلم (2/ 583) (851).\n\nIf you say to your companion 'listen' on Friday while the Imām is delivering the sermon, you have thus engaged in idle talk\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"If you say to your companion 'listen' on Friday while the Imām is delivering the sermon, you have thus engaged in idle talk.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3107\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 3 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « If you say to your companion 'listen' on Friday while the Imām is delivering the sermon, you have thus engaged in idle talk » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3107"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3107_P · HadeethEnc 3107 · video sha256 876598550349",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3107_P/BidunRiyaa_h3107_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3107_P/BidunRiyaa_h3107_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3107_P/BidunRiyaa_h3107_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3107_P/BidunRiyaa_h3107_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h3013_P",
+  "h3028_P",
+  "h3107_P"
+ ],
+ "_video_sha256": {
+  "h3013_P": "7721bd7f8fb42ab06ab96317760a191cf62293453298e95f94cd052cf1668b82",
+  "h3028_P": "710087debc1b693489af7fecd7c254ffd81fcb04ac21e87234c9cc9a663c3ae0",
+  "h3107_P": "876598550349296eaa32970261e4b1acb2e2159bdafebec28e2c8d0a2c4581ff"
+ }
+}
