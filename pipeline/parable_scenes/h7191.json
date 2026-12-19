@@ -1,0 +1,20 @@
+{
+ "hid": "7191",
+ "style": "story_mosque",
+ "theme": "ivory",
+ "duration": 73.0,
+ "hook": [1.0, 5.0],
+ "labels": [
+  {"key": "c1", "ar": ["لو يعلم المار بين يدي المصلي", 1], "en": ["If the person passing in front of someone praying knew", 1], "start": 26.0, "end": 30.4},
+  {"key": "c2", "ar": ["ماذا عليه", 1], "en": ["the extent of the guilt he is incurring", 1], "start": 30.8, "end": 32.9},
+  {"key": "c3", "ar": ["لكان ان يقف اربعين", 1], "en": ["he would prefer to stand for forty", 1], "start": 33.4, "end": 36.7},
+  {"key": "c4", "ar": ["خيرا له من ان يمر بين يديه", 1], "en": ["rather than pass in front him.", 1], "start": 37.2, "end": 41.4},
+  {"key": "c5", "ar": ["قال ابو النضر: لا ادري", 1], "en": ["Abu an-Nadr said: I am not sure", 1], "start": 42.6, "end": 45.9},
+  {"key": "c6", "ar": ["قال: اربعين يوما او شهرا او سنة؟", 1], "en": ["if he said forty days, months, or years.", 1], "start": 46.4, "end": 51.2}
+ ],
+ "split": {"ar": ["قال ابو النضر", 1], "en": ["Abu an-Nadr said", 1]},
+ "pages": [54.0, 63.2, 71.0],
+ "source_at": 66.2,
+ "outro": [71.0, 73.0],
+ "sfx": []
+}
