@@ -1009,10 +1009,12 @@ function sackDraw(ctx, x, y, len, rot, P) {
   ctx.bezierCurveTo(-len * 0.38, th * 0.5, -len * 0.5, th * 0.32, -len * 0.44, -th * 0.1);
   ctx.closePath(); ctx.fill();
   const nk = K.shade(base, -0.08);
-  ctx.fillStyle = nk; ctx.beginPath(); ctx.moveTo(len * 0.4, -th * 0.14); ctx.lineTo(len * 0.5, -th * 0.08); ctx.lineTo(len * 0.56, -th * 0.2);
-  ctx.lineTo(len * 0.58, th * 0.18); ctx.lineTo(len * 0.5, th * 0.08); ctx.lineTo(len * 0.4, th * 0.14); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = K.mix('#6a4424', '#2a2430', 0.5 * nt); ctx.lineWidth = Math.max(1.2, len * 0.03); ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(len * 0.47, -th * 0.12); ctx.lineTo(len * 0.47, th * 0.12); ctx.stroke();
+  // the gathered end: a short frayed tuft tied with cord (not a neck)
+  ctx.fillStyle = nk; ctx.beginPath(); ctx.moveTo(len * 0.41, -th * 0.2); ctx.quadraticCurveTo(len * 0.46, -th * 0.06, len * 0.5, -th * 0.16);
+  ctx.lineTo(len * 0.53, -th * 0.1); ctx.lineTo(len * 0.5, -th * 0.02); ctx.lineTo(len * 0.54, th * 0.05); ctx.lineTo(len * 0.5, th * 0.12);
+  ctx.quadraticCurveTo(len * 0.46, th * 0.08, len * 0.41, th * 0.2); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = K.mix('#6a4424', '#2a2430', 0.5 * nt); ctx.lineWidth = Math.max(1.2, len * 0.026); ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(len * 0.455, -th * 0.12); ctx.lineTo(len * 0.455, th * 0.12); ctx.stroke();
   // folds and the stamp
   ctx.strokeStyle = K.rgba('#4a3420', 0.3); ctx.lineWidth = Math.max(1, len * 0.014);
   ctx.beginPath(); ctx.moveTo(len * 0.3, -th * 0.36); ctx.quadraticCurveTo(len * 0.2, -th * 0.1, len * 0.28, th * 0.3); ctx.stroke();
