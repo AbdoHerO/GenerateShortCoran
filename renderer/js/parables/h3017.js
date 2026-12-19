@@ -500,6 +500,7 @@ function passerState(p, t) {
 }
 // the boat of A and B: moored (d = 0) until 42 s, then out into the bay
 function myBoat(t) {
+  if (t < 5.6) return { X: 820, d: 0 };            // the cover: the boat further along, so its mast stays clear of the title
   if (t < 42.0) return { X: 330, d: 0 };
   if (t < 49.6) { const u = K.prog(t, 42.0, 49.6); return { X: 330 + 430 * K.ease.inOutSine(u), d: 0.45 * Math.pow(K.smooth(u), 1.2) }; }
   const u = K.prog(t, 49.6, 60.5);
@@ -660,7 +661,7 @@ function sea(ctx, cam, t, P) {
   // reflections of the moored boats and of the lamps
   for (const b of BOATS) {
     if (b.mine && myBoat(t).d > 0.02) continue;
-    const [bx, by, z] = S(cam, b.X, WL + bob(b, t).dy);
+    const [bx, by, z] = S(cam, b.mine ? myBoat(t).X : b.X, WL + bob(b, t).dy);
     if (bx < -700 || bx > K.W + 700) continue;
     ctx.save(); ctx.globalAlpha = 0.3; ctx.translate(bx, by); ctx.scale(z, -0.55 * z);
     hullPath(ctx, b.L, b.H); ctx.fillStyle = mulHex(K.shade(b.hull, -0.2), P.grade); ctx.fill();
@@ -688,12 +689,12 @@ function drawBoat(x, cam, b, sx, sy, sc, rotA, t, P, crew = [], opts = {}) {
   x.strokeStyle = '#5a4030'; x.lineWidth = 12; x.lineCap = 'round';
   x.beginPath(); x.moveTo(mx, -H * 0.8); x.lineTo(mx, mt); x.stroke();
   if (opts.sailing) {
-    x.fillStyle = b.sail; x.beginPath(); x.moveTo(mx - 260, mt + 70); x.lineTo(mx + 300, mt - 40); x.lineTo(mx + 40, -H * 1.0); x.closePath(); x.fill();
-    x.fillStyle = K.rgba('#000000', 0.12); x.beginPath(); x.moveTo(mx + 40, -H * 1.0); x.lineTo(mx + 300, mt - 40); x.lineTo(mx + 120, -H); x.closePath(); x.fill();
+    x.fillStyle = b.sail; x.beginPath(); x.moveTo(mx + 260, mt + 70); x.lineTo(mx - 300, mt - 40); x.lineTo(mx - 40, -H * 1.0); x.closePath(); x.fill();
+    x.fillStyle = K.rgba('#000000', 0.12); x.beginPath(); x.moveTo(mx - 40, -H * 1.0); x.lineTo(mx - 300, mt - 40); x.lineTo(mx - 120, -H); x.closePath(); x.fill();
   } else {
-    x.lineWidth = 9; x.beginPath(); x.moveTo(mx - 330, mt + 130); x.lineTo(mx + 300, mt - 40); x.stroke();
-    x.strokeStyle = b.sail; x.lineWidth = 26; x.beginPath(); x.moveTo(mx - 250, mt + 108); x.lineTo(mx + 220, mt - 18); x.stroke();
-    x.strokeStyle = K.rgba('#000000', 0.15); x.lineWidth = 6; for (let k = -4; k <= 4; k++) { const u = (k + 4) / 8; x.beginPath(); x.moveTo(K.lerp(mx - 240, mx + 210, u), K.lerp(mt + 96, mt - 30, u)); x.lineTo(K.lerp(mx - 240, mx + 210, u) + 8, K.lerp(mt + 96, mt - 30, u) + 22); x.stroke(); }
+    x.lineWidth = 9; x.beginPath(); x.moveTo(mx + 330, mt + 130); x.lineTo(mx - 300, mt - 40); x.stroke();
+    x.strokeStyle = b.sail; x.lineWidth = 26; x.beginPath(); x.moveTo(mx + 250, mt + 108); x.lineTo(mx - 220, mt - 18); x.stroke();
+    x.strokeStyle = K.rgba('#000000', 0.15); x.lineWidth = 6; for (let k = -4; k <= 4; k++) { const u = (k + 4) / 8; x.beginPath(); x.moveTo(K.lerp(mx + 240, mx - 210, u), K.lerp(mt + 96, mt - 30, u)); x.lineTo(K.lerp(mx + 240, mx - 210, u) - 8, K.lerp(mt + 96, mt - 30, u) + 22); x.stroke(); }
     x.strokeStyle = K.rgba('#3a2a1c', 0.6); x.lineWidth = 2.5;
     x.beginPath(); x.moveTo(mx, mt + 10); x.lineTo(L / 2 + 20, -H * 1.3); x.moveTo(mx, mt + 10); x.lineTo(-L / 2 + 10, -H * 0.95); x.stroke();
   }
@@ -723,8 +724,8 @@ function drawBoat(x, cam, b, sx, sy, sc, rotA, t, P, crew = [], opts = {}) {
   }
   x.restore();
 }
-function boatRope(x, cam, b, t) {
-  const bb = bob(b, t), [bx, by, z] = S(cam, b.X + b.L / 2 - 40, WL + bb.dy - b.H * 1.25), bol = BOLLARDS.reduce((p, q) => (Math.abs(q - b.X - b.L / 2 + 100) < Math.abs(p - b.X - b.L / 2 + 100) ? q : p));
+function boatRope(x, cam, b0, t) {
+  const b = b0.mine ? { ...b0, X: myBoat(t).X } : b0, bb = bob(b, t), [bx, by, z] = S(cam, b.X + b.L / 2 - 40, WL + bb.dy - b.H * 1.25), bol = BOLLARDS.reduce((p, q) => (Math.abs(q - b.X - b.L / 2 + 100) < Math.abs(p - b.X - b.L / 2 + 100) ? q : p));
   const [qx, qy] = S(cam, bol, QE + 2);
   x.strokeStyle = '#a89060'; x.lineWidth = Math.max(1.5, 4 * z);
   x.beginPath(); x.moveTo(bx, by); x.quadraticCurveTo((bx + qx) / 2, Math.max(by, qy) + 30 * z, qx, qy - 26 * z); x.stroke();

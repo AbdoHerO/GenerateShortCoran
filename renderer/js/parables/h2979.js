@@ -923,7 +923,8 @@ function topFinish(ctx, t, warm = '#ffe9cc') {
 
 // ------------------------------------------------------------------ the actors
 const walk = (a, dist, lean = 0.05) => { a.pose = K.walkPose(dist / MH, { lean }); return a; };
-const HOLDB = [[0.1, -0.56], [0.14, -0.58]];                // both hands round the bundle at his chest
+const HOLDB = [[0.1, -0.56], [0.14, -0.58]];                // both hands round the bundle at his chest (standing)
+const HOLDK = [[0.13, -0.33], [0.17, -0.35]];               // the same, kneeling (his chest is lower)
 const drawBundle = (ctx, cam, a) => { const h = handScr(a, 1); bundleSide(ctx, h[0] + a.facing * a.s * 0.01, h[1] + a.s * 0.07, a.s); };
 // 1: Ka'b walks alone along the lane (right to left); the two men come the other way and pass behind him without turning
 function kaabS1(t) {
@@ -996,13 +997,13 @@ function kaabMosque(t) {
   const lap = [[0.11, -0.2], [0.13, -0.19]];
   if (t < 24.8) {
     const down = io(t, 24.15, 24.75);
-    a.pose = K.kneelPose({ lean: 0.04 + 0.22 * down, hands: [mixP(HOLDB[0], [0.2, -0.26], down), mixP(HOLDB[1], [0.24, -0.27], down)], headTilt: 0.04 + 0.1 * down + breathe(t) });
+    a.pose = K.kneelPose({ lean: 0.04 + 0.22 * down, hands: [mixP(HOLDK[0], [0.21, -0.2], down), mixP(HOLDK[1], [0.25, -0.21], down)], headTilt: 0.04 + 0.1 * down + breathe(t) });
     a.draw = drawBundle; return a;
   }
   if (t < 32.0) {
     const chest = io(t, 27.6, 28.3) * (1 - io(t, 29.2, 29.6)), give = io(t, 29.4, 30.2) * (1 - io(t, 31.3, 31.9));
-    let hn = mixP(lap[1], [0.07, -0.66], chest), hf = lap[0];
-    hn = mixP(hn, [0.33, -0.4], give); hf = mixP(hf, [0.31, -0.37], give);
+    let hn = mixP(lap[1], [0.08, -0.43], chest), hf = lap[0];
+    hn = mixP(hn, [0.34, -0.33], give); hf = mixP(hf, [0.32, -0.31], give);
     a.pose = K.kneelPose({ lean: 0.04 + 0.12 * give, hands: [hf, hn], headTilt: 0.05 + 0.12 * chest + 0.06 * give + breathe(t) });
     return a;
   }
@@ -1012,7 +1013,7 @@ function kaabMosque(t) {
     return a;
   }
   const raise = io(t, 45.15, 45.8), bow = io(t, 46.2, 47.0);
-  const hn = mixP([0.17, -0.27], [0.09, -0.6], raise), hf = mixP(lap[0], [0.07, -0.57], io(t, 45.5, 46.0));
+  const hn = mixP([0.17, -0.22], [0.12, -0.38], raise), hf = mixP(lap[0], [0.09, -0.4], io(t, 45.5, 46.0));
   a.pose = K.kneelPose({ lean: 0.04 + 0.06 * bow, hands: [hf, hn], headTilt: 0.02 + 0.18 * bow + breathe(t) });
   a.draw = (ctx, cam, k) => { const h = handScr(k, 1); pouch(ctx, h[0] + k.s * 0.016, h[1] + k.s * 0.03, k.s * PS2, {}); pouch(ctx, h[0] + k.s * 0.042, h[1] + k.s * 0.066, k.s * PS2, { rot: 0.3 }); };
   return a;
@@ -1161,7 +1162,7 @@ function S2(ctx, t) {
 }
 // 3: the two men come to his door
 function S3(ctx, t) {
-  const cam = cl(kf(t, [[10.6, -70], [15.4, -120]]), kf(t, [[10.6, 1.7], [15.4, 1.88]]), 1830);
+  const cam = cl(kf(t, [[10.6, -190], [12.8, -110], [15.4, -120]]), kf(t, [[10.6, 1.62], [15.4, 1.88]]), 1830);
   laneSet(ctx, cam, t, todAt(t), [kaabDoor(t), compDoor(t, 'A'), compDoor(t, 'B')]);
 }
 // 4a: the chest
@@ -1179,8 +1180,8 @@ function S5a(ctx, t) {
 // 5b: into the mosque, under the frond roof
 function S5b(ctx, t) {
   const k = kaabCarry(t, 220, 21.8, 170);
-  const cam = cl(k.X + 90, kf(t, [[21.8, 1.2], [23.8, 1.36]]), 1720);
-  mosqueSet(ctx, cam, t, todAt(t), [k]);
+  const cam = cl(k.X + 90, kf(t, [[21.8, 1.5], [23.8, 1.66]]), 1760);
+  mosqueSet(ctx, cam, t, todAt(t), [k], { inside: true, lift: 40 });
 }
 // 6a: he kneels in the shade, the bundle in his arms, and sets it down
 function S6a(ctx, t) {
