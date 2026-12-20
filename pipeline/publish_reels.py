@@ -53,7 +53,8 @@ def sound_line(rel):
 def creative_for(rel, d, src):
     ar, en = src["ar"], src.get("en") or {}
     series = series_of(rel)
-    name = f"Reel - {rel['title_ar']} - {rel['format_en']} - {rel['id']}"[:185] + (" - v2" if rel.get("_key", "").endswith("@v2") else "")
+    ver = rel.get("_key", "").partition("@v")[2]
+    name = f"Reel - {rel['title_ar']} - {rel['format_en']} - {rel['id']}"[:185] + (f" - v{ver}" if ver else "")
     refs = " · ".join(rel["verified_refs"])
     caption = "\n".join([rel["title_ar"], "", ar["hadeeth"].strip(), "", f"{rel['attribution_ar']} · {rel['grade_ar']}", refs, "",
                          rel["title_en"], en.get("hadeeth", "").strip(), f"{rel['attribution_en']} · {rel['grade_en']}", "",
@@ -91,10 +92,11 @@ def cmd_plan(ids=None, mx=40):
             continue
         key = rel["id"]
         if key in ledger:
-            # already uploaded in an earlier design: a NEW render goes up as « - v2 » next to it, never as a duplicate
-            if ledger[key]["video_sha256"] == rel["video_sha256"] or f"{key}@v2" in ledger:
+            # already uploaded: a NEW render goes up next to it as « - vN » (v2, v3…), never as a duplicate
+            versions = [key] + [f"{key}@v{n}" for n in range(2, 20) if f"{key}@v{n}" in ledger]
+            if any(ledger[k]["video_sha256"] == rel["video_sha256"] for k in versions):
                 continue
-            key = f"{key}@v2"
+            key = f"{rel['id']}@v{len(versions) + 1}"
         rel["_key"] = key
         if sha256(d / rel["files"]["video"]) != rel["video_sha256"]:
             print(f"SKIP {rel['id']}: the MP4 on disk does not match release.json"); continue

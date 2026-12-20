@@ -12,6 +12,14 @@ Owner decisions (2026-12-18):
   diacritics; every sentence is checked by speech recognition against the text; lines that do not match are
   regenerated, then listed for the owner to listen to before publishing.
 - Style direction: real stories like a cartoon movie (series « قصص من السنة »), plus painted parables.
+- 2026-12-20: **branding on every reel** (`pipeline/brand_reel.py`, called by `reel_build.py` at the end of every
+  build).
+  - **Watermark:** a pill at the top centre with the round logo (`renderer/brand/`) and the Instagram handle
+    **@without_riya2** (https://www.instagram.com/without_riya2/), on every frame.
+  - **End card, 3.6 s:** the logo, the HadeethEnc title (Arabic and English, verbatim), «تابعنا على إنستغرام» /
+    "Follow us on Instagram", the handle and the brand. It is drawn by `renderer/brand_card.html`.
+  - The unbranded render is kept as `*_unbranded.mp4`, and the branding is always re-applied to it.
+  - A rebranded reel goes up as « - vN » next to the old draft.
 
 ## Accuracy rules (absolute)
 1. No religious text is typed or edited. Every hadith, title, benefit, explanation, grade, attribution, reference and
