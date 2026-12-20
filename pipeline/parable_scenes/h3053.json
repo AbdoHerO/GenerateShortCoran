@@ -1,0 +1,279 @@
+{
+ "hid": "3053",
+ "style": "story_vineyard",
+ "theme": "dawn",
+ "duration": 71.8,
+ "hook": [
+  1.0,
+  5.6
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "«ان الدنيا حلوة خضرة،",
+    1
+   ],
+   "en": [
+    "\"Life in this world is sweet and green,",
+    1
+   ],
+   "start": 10.4,
+   "end": 14.6
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "وان الله مستخلفكم فيها،",
+    1
+   ],
+   "en": [
+    "and indeed, Allah has made you successors there",
+    1
+   ],
+   "start": 17.6,
+   "end": 21.6
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "فينظر كيف تعملون،",
+    1
+   ],
+   "en": [
+    "to see how you will behave.",
+    1
+   ],
+   "start": 25.8,
+   "end": 29.8
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "فاتقوا الدنيا",
+    1
+   ],
+   "en": [
+    "So, be cautious of this world",
+    1
+   ],
+   "start": 38.6,
+   "end": 42.0
+  },
+  {
+   "key": "c5",
+   "ar": [
+    "واتقوا النساء،",
+    1
+   ],
+   "en": [
+    "and be cautious of women,",
+    1
+   ],
+   "start": 48.4,
+   "end": 51.4
+  },
+  {
+   "key": "c6",
+   "ar": [
+    "فان اول فتنة بني اسرائيل كانت في النساء».",
+    1
+   ],
+   "en": [
+    "for indeed, the first temptation of the children of Israel was due to women.\"",
+    1
+   ],
+   "start": 52.0,
+   "end": 57.6
+  }
+ ],
+ "split": null,
+ "pages": [
+  58.4,
+  67.2
+ ],
+ "source_at": 63.0,
+ "outro": [
+  67.2,
+  71.8
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 71.8,
+   "gain": 0.05
+  },
+  {
+   "type": "shimmer",
+   "start": 0.0,
+   "end": 24.6,
+   "gain": 0.06
+  },
+  {
+   "type": "shimmer",
+   "start": 47.8,
+   "end": 71.8,
+   "gain": 0.05
+  },
+  {
+   "type": "creak",
+   "start": 25.0,
+   "end": 26.0,
+   "at": [
+    25.12
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "brook",
+   "start": 25.4,
+   "end": 31.6,
+   "gain": 0.16
+  },
+  {
+   "type": "steps",
+   "start": 14.8,
+   "end": 16.7,
+   "period": 0.72,
+   "offset": 14.8,
+   "gain": 0.4
+  },
+  {
+   "type": "steps",
+   "start": 19.2,
+   "end": 19.8,
+   "period": 0.7,
+   "offset": 19.25,
+   "gain": 0.35
+  },
+  {
+   "type": "steps",
+   "start": 21.6,
+   "end": 24.9,
+   "period": 0.74,
+   "offset": 21.65,
+   "gain": 0.3
+  },
+  {
+   "type": "steps",
+   "start": 26.3,
+   "end": 28.6,
+   "period": 0.83,
+   "offset": 26.35,
+   "gain": 0.38
+  },
+  {
+   "type": "steps",
+   "start": 31.4,
+   "end": 32.7,
+   "period": 0.8,
+   "offset": 31.45,
+   "gain": 0.38
+  },
+  {
+   "type": "steps",
+   "start": 35.6,
+   "end": 36.7,
+   "period": 0.86,
+   "offset": 35.65,
+   "gain": 0.3
+  },
+  {
+   "type": "steps",
+   "start": 36.3,
+   "end": 43.2,
+   "period": 0.45,
+   "offset": 36.3,
+   "gain": 0.22
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 11.0,
+   "end": 47.0,
+   "at": [
+    11.75,
+    14.3,
+    16.75,
+    17.4,
+    18.2,
+    18.6,
+    19.85,
+    21.0,
+    25.0,
+    28.75,
+    29.55,
+    30.35,
+    33.0,
+    33.7,
+    38.6,
+    38.95,
+    43.6,
+    44.9,
+    45.8
+   ],
+   "gain": 0.26
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 14.0,
+   "end": 31.0,
+   "at": [
+    14.5,
+    29.3,
+    30.1,
+    30.9
+   ],
+   "gain": 0.18
+  },
+  {
+   "type": "coins",
+   "start": 34.0,
+   "end": 38.2,
+   "at": [
+    34.6,
+    37.85
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "bustle",
+   "start": 31.0,
+   "end": 43.2,
+   "gain": 0.08
+  },
+  {
+   "type": "crickets",
+   "start": 52.0,
+   "end": 71.8,
+   "gain": 0.05
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 71.8,
+   "at": [
+    0.8,
+    9.8,
+    14.6,
+    24.4,
+    28.2,
+    31.1,
+    36.2,
+    42.7,
+    47.5,
+    52.1
+   ],
+   "gain": 0.12
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

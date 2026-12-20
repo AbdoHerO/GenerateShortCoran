@@ -1,0 +1,88 @@
+{
+ "hid": "3342",
+ "style": "story_sincere_giver",
+ "theme": "ivory",
+ "duration": 73.1,
+ "hook": [
+  1.0,
+  7.4
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "قال الله تبارك وتعالى:",
+    1
+   ],
+   "en": [
+    "Allah Almighty said:",
+    1
+   ],
+   "start": 9.4,
+   "end": 12.8
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "أنا أغنى الشركاء عن الشرك،",
+    1
+   ],
+   "en": [
+    "I am the One Who is most free from want of partners.",
+    1
+   ],
+   "start": 13.3,
+   "end": 17.2
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "من عمل عملا",
+    1
+   ],
+   "en": [
+    "So, he who does something",
+    1
+   ],
+   "start": 26.8,
+   "end": 29.6
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "أشرك فيه معي غيري",
+    1
+   ],
+   "en": [
+    "for the sake of someone else beside Me,",
+    1
+   ],
+   "start": 34.0,
+   "end": 37.2
+  },
+  {
+   "key": "c5",
+   "ar": [
+    "تركته وشركه",
+    1
+   ],
+   "en": [
+    "I discard him and his polytheism.",
+    1
+   ],
+   "start": 40.8,
+   "end": 43.6
+  }
+ ],
+ "split": null,
+ "pages": [
+  59.0,
+  68.6
+ ],
+ "source_at": 64.0,
+ "outro": [
+  68.6,
+  73.1
+ ],
+ "sfx": []
+}

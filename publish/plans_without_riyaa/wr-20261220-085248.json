@@ -1,0 +1,1401 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/wr-20261220-085248.zip",
+ "badges": [
+  {
+   "name": "الحج والعمرة",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "مثل نبوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "حديث صحيح",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#BE185D"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "التوحيد",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "الرقائق",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "الصلاة",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "الآداب",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "حديث",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "الزكاة",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "الفضائل",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "الأخلاق",
+   "color": "#1F4D3F"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Reel - من حج لله فلم يرفث ولم يفسق رجع كيوم ولدته أمه - Parable - h2758_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الحج والعمرة",
+   "badges": [
+    "الحج والعمرة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "من حج لله فلم يرفث ولم يفسق رجع كيوم ولدته أمه\n\nعن أبي هريرة رضي الله عنه قال: سمعت النبي صلى الله عليه وسلم يقول: «مَنْ حَجَّ لِلهِ فَلَمْ يَرْفُثْ وَلَمْ يَفْسُقْ رَجَعَ كَيَوْمِ وَلَدَتْهُ أُمُّهُ».\n\nمتفق عليه · صحيح\nصحيح البخاري (2/ 133) (1521).\n\nWhoever performs Hajj without engaging in rafath  (sexual relations or obscene speech) or sinning will return like the day his mother gave birth to him\nAbu Hurayrah (may Allah be pleased with him) reported: I heard the Messenger of Allah (may Allah’s peace and blessings be upon him) say: \"Whoever performs Hajj without engaging in rafath  (sexual relations or obscene speech) or sinning will return like the day his mother gave birth to him.\"\nAgreed upon · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الحج_والعمرة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "من حج لله فلم يرفث ولم يفسق رجع كيوم ولدته أمه | متفق عليه | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "من حج لله فلم يرفث ولم يفسق رجع كيوم ولدته أمه\nعن أبي هريرة رضي الله عنه قال: سمعت النبي صلى الله عليه وسلم يقول: «مَنْ حَجَّ لِلهِ فَلَمْ يَرْفُثْ وَلَمْ يَفْسُقْ رَجَعَ كَيَوْمِ وَلَدَتْهُ أُمُّهُ».\nمتفق عليه · صحيح · صحيح البخاري (2/ 133) (1521).\n\nWhoever performs Hajj without engaging in rafath  (sexual relations or obscene speech) or sinning will return like the day his mother gave birth to him\nAbu Hurayrah (may Allah be pleased with him) reported: I heard the Messenger of Allah (may Allah’s peace and blessings be upon him) say: \"Whoever performs Hajj without engaging in rafath  (sexual relations or obscene speech) or sinning will return like the day his mother gave birth to him.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/2758\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Anas) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « Whoever performs Hajj without engaging in rafath  (sexual relations or obscene speech) or sinning will return like the day his mother gave birth to him » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-2758"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h2758_P · HadeethEnc 2758 · video sha256 ee9225c046e5",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h2758_P/BidunRiyaa_h2758_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h2758_P/BidunRiyaa_h2758_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h2758_P/BidunRiyaa_h2758_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h2758_P/BidunRiyaa_h2758_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - إن الله عز وجل ينهاكم أن تحلفوا بآبائكم - Parable - h2945_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/التوحيد",
+   "badges": [
+    "التوحيد",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "إن الله عز وجل ينهاكم أن تحلفوا بآبائكم\n\nعَنْ عُمَرَ بْنِ الْخَطَّابِ رضي الله عنه قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «إِنَّ اللهَ عَزَّ وَجَلَّ يَنْهَاكُمْ أَنْ تَحْلِفُوا بِآبَائِكُمْ»، قَالَ عُمَرُ: فَوَاللهِ مَا حَلَفْتُ بِهَا مُنْذُ سَمِعْتُ رَسُولَ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ نَهَى عَنْهَا ذَاكِرًا وَلَا آثِرًا.\n\nمتفق عليه · صحيح\nصحيح مسلم (3/ 1266) (1646).\n\nIndeed, Allah Almighty forbids you to swear by your forefathers\n‘Umar ibn al-Khattāb (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Indeed, Allah Almighty forbids you to swear by your forefathers.\" ‘Umar said: By Allah, I have never sworn by that since I heard that the Messenger of Allah (may Allah's peace and blessings be upon him) forbade it, neither deliberately nor reporting it from others.\nAgreed upon · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #التوحيد #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "إن الله عز وجل ينهاكم أن تحلفوا بآبائكم | متفق عليه | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "إن الله عز وجل ينهاكم أن تحلفوا بآبائكم\nعَنْ عُمَرَ بْنِ الْخَطَّابِ رضي الله عنه قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «إِنَّ اللهَ عَزَّ وَجَلَّ يَنْهَاكُمْ أَنْ تَحْلِفُوا بِآبَائِكُمْ»، قَالَ عُمَرُ: فَوَاللهِ مَا حَلَفْتُ بِهَا مُنْذُ سَمِعْتُ رَسُولَ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ نَهَى عَنْهَا ذَاكِرًا وَلَا آثِرًا.\nمتفق عليه · صحيح · صحيح مسلم (3/ 1266) (1646).\n\nIndeed, Allah Almighty forbids you to swear by your forefathers\n‘Umar ibn al-Khattāb (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Indeed, Allah Almighty forbids you to swear by your forefathers.\" ‘Umar said: By Allah, I have never sworn by that since I heard that the Messenger of Allah (may Allah's peace and blessings be upon him) forbade it, neither deliberately nor reporting it from others.\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/2945\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Jeddawi) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « Indeed, Allah Almighty forbids you to swear by your forefathers » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-2945"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h2945_P · HadeethEnc 2945 · video sha256 42c798deb6dd",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h2945_P/BidunRiyaa_h2945_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h2945_P/BidunRiyaa_h2945_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h2945_P/BidunRiyaa_h2945_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h2945_P/BidunRiyaa_h2945_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - إن الدنيا حلوة خضرة، وإن الله مستخلفكم فيها، فينظر كيف تعملون، فاتقوا الدنيا واتقوا النساء - Parable - h3053_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الرقائق",
+   "badges": [
+    "الرقائق",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "إن الدنيا حلوة خضرة، وإن الله مستخلفكم فيها، فينظر كيف تعملون، فاتقوا الدنيا واتقوا النساء\n\nعَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ رضي الله عنه عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «إِنَّ الدُّنْيَا حُلْوَةٌ خَضِرَةٌ، وَإِنَّ اللهَ مُسْتَخْلِفُكُمْ فِيهَا، فَيَنْظُرُ كَيْفَ تَعْمَلُونَ، فَاتَّقُوا الدُّنْيَا وَاتَّقُوا النِّسَاءَ، فَإِنَّ أَوَّلَ فِتْنَةِ بَنِي إِسْرَائِيلَ كَانَتْ فِي النِّسَاءِ».\n\nرواه مسلم · صحيح\nصحيح مسلم (4/ 2098) (2742).\n\nLife in this world is sweet and green, and indeed, Allah has made you successors there to see how you will behave. So, be cautious of this world and be cautious of women\nAbu Sa‘īd al-Khudri (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"Life in this world is sweet and green, and indeed, Allah has made you successors there to see how you will behave. So, be cautious of this world and be cautious of women, for indeed, the first temptation of the children of Israel was due to women.\"\nNarrated by Muslim · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الرقائق #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "إن الدنيا حلوة خضرة، وإن الله مستخلفكم فيها، فينظر كيف تعملون، فاتقوا الدنيا واتقوا النساء | رواه مس"
+    },
+    {
+     "label": "YouTube description",
+     "text": "إن الدنيا حلوة خضرة، وإن الله مستخلفكم فيها، فينظر كيف تعملون، فاتقوا الدنيا واتقوا النساء\nعَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ رضي الله عنه عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «إِنَّ الدُّنْيَا حُلْوَةٌ خَضِرَةٌ، وَإِنَّ اللهَ مُسْتَخْلِفُكُمْ فِيهَا، فَيَنْظُرُ كَيْفَ تَعْمَلُونَ، فَاتَّقُوا الدُّنْيَا وَاتَّقُوا النِّسَاءَ، فَإِنَّ أَوَّلَ فِتْنَةِ بَنِي إِسْرَائِيلَ كَانَتْ فِي النِّسَاءِ».\nرواه مسلم · صحيح · صحيح مسلم (4/ 2098) (2742).\n\nLife in this world is sweet and green, and indeed, Allah has made you successors there to see how you will behave. So, be cautious of this world and be cautious of women\nAbu Sa‘īd al-Khudri (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"Life in this world is sweet and green, and indeed, Allah has made you successors there to see how you will behave. So, be cautious of this world and be cautious of women, for indeed, the first temptation of the children of Israel was due to women.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3053\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Anas) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « Life in this world is sweet and green, and indeed, Allah has made you successors there to see how you will behave. So, be cautious of this world and be cautious of women » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3053"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3053_P · HadeethEnc 3053 · video sha256 f2830ea2ae63",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3053_P/BidunRiyaa_h3053_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3053_P/BidunRiyaa_h3053_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3053_P/BidunRiyaa_h3053_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3053_P/BidunRiyaa_h3053_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - لو يعلم المار بين يدي الْمُصَلِّي ماذا عليه من الإثم، لكان أن يَقِفَ أربعين خيرا له من أن يَمُرَّ بين يديه - Parable - h3097_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الصلاة",
+   "badges": [
+    "الصلاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "لو يعلم المار بين يدي الْمُصَلِّي ماذا عليه من الإثم، لكان أن يَقِفَ أربعين خيرا له من أن يَمُرَّ بين يديه\n\nعن أبي جُهَيْمِ بْنِ الْحَارِثِ بْنِ الصِّمَّةِ الأنصاري رضي الله عنه مرفوعاً: «لو يعلم المار بين يدي الْمُصَلِّي ماذا عليه لكان أن يَقِفَ أربعين خيرا له من أن يَمُرَّ بين يديه». \nقال أَبُو النَّضْرِ: لا أدري: قال أربعين يوما أو شهرا أو سنة.\n\nمتفق عليه · صحيح\nصحيح البخاري (510) · صحيح مسلم (507)\n\nIf the one passing in front of a person who is praying would know the gravity of his sin, it would have been better for him to stand for forty than to pass in front him\nAbu Juhaym ibn al-Hārith ibn As-Simmah al-Ansāri (may Allah be pleased with him) reported directly from the Messenger of Allah (may Allah's peace and blessings be upon him) that he said: \"If the one passing in front of a person who is praying would know the gravity of his sin, it would have been better for him to stand for forty than to pass in front him.\" Abu An-Nadr said: \"I am not sure if he said forty days, months, or years.\"\nNarrated by Bukhari & Muslim · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الصلاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "لو يعلم المار بين يدي الْمُصَلِّي ماذا عليه من الإثم، لكان أن يَقِفَ أربعين خيرا له من أن يَمُرَّ بي"
+    },
+    {
+     "label": "YouTube description",
+     "text": "لو يعلم المار بين يدي الْمُصَلِّي ماذا عليه من الإثم، لكان أن يَقِفَ أربعين خيرا له من أن يَمُرَّ بين يديه\nعن أبي جُهَيْمِ بْنِ الْحَارِثِ بْنِ الصِّمَّةِ الأنصاري رضي الله عنه مرفوعاً: «لو يعلم المار بين يدي الْمُصَلِّي ماذا عليه لكان أن يَقِفَ أربعين خيرا له من أن يَمُرَّ بين يديه». \nقال أَبُو النَّضْرِ: لا أدري: قال أربعين يوما أو شهرا أو سنة.\nمتفق عليه · صحيح · صحيح البخاري (510) · صحيح مسلم (507)\n\nIf the one passing in front of a person who is praying would know the gravity of his sin, it would have been better for him to stand for forty than to pass in front him\nAbu Juhaym ibn al-Hārith ibn As-Simmah al-Ansāri (may Allah be pleased with him) reported directly from the Messenger of Allah (may Allah's peace and blessings be upon him) that he said: \"If the one passing in front of a person who is praying would know the gravity of his sin, it would have been better for him to stand for forty than to pass in front him.\" Abu An-Nadr said: \"I am not sure if he said forty days, months, or years.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3097\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Chaouki) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « If the one passing in front of a person who is praying would know the gravity of his sin, it would have been better for him to stand for forty than to pass in front him » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3097"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3097_P · HadeethEnc 3097 · video sha256 c60cffe81430",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3097_P/BidunRiyaa_h3097_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3097_P/BidunRiyaa_h3097_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3097_P/BidunRiyaa_h3097_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3097_P/BidunRiyaa_h3097_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - إذا عَطَسَ أَحَدُكُم فَلْيَقُل: الحَمْدُ للهِ، وَلْيَقُلْ لَهُ أَخُوهُ أو صاحبُهُ: يَرْحَمُكَ الله، فإذا قال له: يرحمك الله، فَلْيَقُلْ: يَهْدِيكُم الله ويُصْلِحُ بَالَكُم - Para - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الآداب",
+   "badges": [
+    "الآداب",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "إذا عَطَسَ أَحَدُكُم فَلْيَقُل: الحَمْدُ للهِ، وَلْيَقُلْ لَهُ أَخُوهُ أو صاحبُهُ: يَرْحَمُكَ الله، فإذا قال له: يرحمك الله، فَلْيَقُلْ: يَهْدِيكُم الله ويُصْلِحُ بَالَكُم\n\nعن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: «إذا عَطَسَ أَحَدُكُم فَلْيَقُل: الحَمْدُ للهِ، وَلْيَقُلْ لَهُ أَخُوهُ أو صاحبُهُ: يَرْحَمُكَ الله، فإذا قال له: يرحمك الله، فَلْيَقُلْ: يَهْدِيكُم الله ويُصْلِحُ بَالَكُم».\n\nرواه البخاري · صحيح\nصحيح البخاري (6224)\n\nWhen one of you sneezes, he should say \"alhamdu-lillāh\" (praise be to Allah) and his brother or companion should say to him: \"yarhamuk Allah\" (may Allah have mercy on you). When he says so to him, the sneezer should reply: \"yahdīkum Allah wa yuslih bālakum!\" (may Allah guide you and grant you well being)\nAbu Hurayrah (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) said: “When one of you sneezes, he should say 'alhamdu-lillāh' (praise be to Allah) and his brother or companion should say to him: 'yarhamuk Allah' (may Allah have mercy on you). When he says so to him, the sneezer should reply: 'yahdīkum Allah wa yuslih bālakum!' (may Allah guide you and grant you well being).”\nNarrated by Bukhari · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الآداب #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "إذا عَطَسَ أَحَدُكُم فَلْيَقُل: الحَمْدُ للهِ، وَلْيَقُلْ لَهُ أَخُوهُ أو صاحبُهُ: يَرْحَمُكَ الله، "
+    },
+    {
+     "label": "YouTube description",
+     "text": "إذا عَطَسَ أَحَدُكُم فَلْيَقُل: الحَمْدُ للهِ، وَلْيَقُلْ لَهُ أَخُوهُ أو صاحبُهُ: يَرْحَمُكَ الله، فإذا قال له: يرحمك الله، فَلْيَقُلْ: يَهْدِيكُم الله ويُصْلِحُ بَالَكُم\nعن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: «إذا عَطَسَ أَحَدُكُم فَلْيَقُل: الحَمْدُ للهِ، وَلْيَقُلْ لَهُ أَخُوهُ أو صاحبُهُ: يَرْحَمُكَ الله، فإذا قال له: يرحمك الله، فَلْيَقُلْ: يَهْدِيكُم الله ويُصْلِحُ بَالَكُم».\nرواه البخاري · صحيح · صحيح البخاري (6224)\n\nWhen one of you sneezes, he should say \"alhamdu-lillāh\" (praise be to Allah) and his brother or companion should say to him: \"yarhamuk Allah\" (may Allah have mercy on you). When he says so to him, the sneezer should reply: \"yahdīkum Allah wa yuslih bālakum!\" (may Allah guide you and grant you well being)\nAbu Hurayrah (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) said: “When one of you sneezes, he should say 'alhamdu-lillāh' (praise be to Allah) and his brother or companion should say to him: 'yarhamuk Allah' (may Allah have mercy on you). When he says so to him, the sneezer should reply: 'yahdīkum Allah wa yuslih bālakum!' (may Allah guide you and grant you well being).”\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3433\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Anas) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 2 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « When one of you sneezes, he should say \"alhamdu-lillāh\" (praise be to Allah) and his brother or companion should say to him: \"yarhamuk Allah\" (may Allah have mercy on you). When he says so to him, the sneezer should reply: \"yahdīkum Allah wa yuslih bālakum!\" (may Allah guide you and grant you well being) » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3433"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3433_P · HadeethEnc 3433 · video sha256 298e885903b9",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3433_P/BidunRiyaa_h3433_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3433_P/BidunRiyaa_h3433_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3433_P/BidunRiyaa_h3433_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3433_P/BidunRiyaa_h3433_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - كان رجل لا أعلم رجلا أبعد من المسجد منه، وكان لا تخطئه صلاة - Parable - h3561_P - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حديث",
+   "badges": [
+    "حديث",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "كان رجل لا أعلم رجلا أبعد من المسجد منه، وكان لا تخطئه صلاة\n\nعَنْ أُبَيِّ بْنِ كَعْبٍ رَضيَ اللهُ عنه قَالَ: كَانَ رَجُلٌ لَا أَعْلَمُ رَجُلًا أَبْعَدَ مِنَ الْمَسْجِدِ مِنْهُ، وَكَانَ لَا تُخْطِئُهُ صَلَاةٌ، قَالَ: فَقِيلَ لَهُ: أَوْ قُلْتُ لَهُ: لَوْ اشْتَرَيْتَ حِمَارًا تَرْكَبُهُ فِي الظَّلْمَاءِ، وَفِي الرَّمْضَاءِ، قَالَ: مَا يَسُرُّنِي أَنَّ مَنْزِلِي إِلَى جَنْبِ الْمَسْجِدِ، إِنِّي أُرِيدُ أَنْ يُكْتَبَ لِي مَمْشَايَ إِلَى الْمَسْجِدِ، وَرُجُوعِي إِذَا رَجَعْتُ إِلَى أَهْلِي، فَقَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «قَدْ جَمَعَ اللهُ لَكَ ذَلِكَ كُلَّهُ».\n\nرواه مسلم · صحيح\nصحيح مسلم (1/ 460) (663).\n\nThere was a man who, as far as I know, lived farther from the mosque than anyone else, and he never missed a prayer\n’Ubayy ibn Ka‘b (may Allah be pleased with him) reported: There was a man who, as far as I know, lived farther from the mosque than anyone else, and he never missed a prayer. He said: It was said to him, or I said to him: If only you would buy a donkey so that you may ride it in the darkness and the scorching heat. He said: I do not like that my house be near the mosque, for I want the steps I take to the mosque and back from it to my family to be recorded for me. Upon this, the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Verily, Allah has gathered all of that for you.\"\nNarrated by Muslim · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #حديث #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "كان رجل لا أعلم رجلا أبعد من المسجد منه، وكان لا تخطئه صلاة | رواه مسلم | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "كان رجل لا أعلم رجلا أبعد من المسجد منه، وكان لا تخطئه صلاة\nعَنْ أُبَيِّ بْنِ كَعْبٍ رَضيَ اللهُ عنه قَالَ: كَانَ رَجُلٌ لَا أَعْلَمُ رَجُلًا أَبْعَدَ مِنَ الْمَسْجِدِ مِنْهُ، وَكَانَ لَا تُخْطِئُهُ صَلَاةٌ، قَالَ: فَقِيلَ لَهُ: أَوْ قُلْتُ لَهُ: لَوْ اشْتَرَيْتَ حِمَارًا تَرْكَبُهُ فِي الظَّلْمَاءِ، وَفِي الرَّمْضَاءِ، قَالَ: مَا يَسُرُّنِي أَنَّ مَنْزِلِي إِلَى جَنْبِ الْمَسْجِدِ، إِنِّي أُرِيدُ أَنْ يُكْتَبَ لِي مَمْشَايَ إِلَى الْمَسْجِدِ، وَرُجُوعِي إِذَا رَجَعْتُ إِلَى أَهْلِي، فَقَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «قَدْ جَمَعَ اللهُ لَكَ ذَلِكَ كُلَّهُ».\nرواه مسلم · صحيح · صحيح مسلم (1/ 460) (663).\n\nThere was a man who, as far as I know, lived farther from the mosque than anyone else, and he never missed a prayer\n’Ubayy ibn Ka‘b (may Allah be pleased with him) reported: There was a man who, as far as I know, lived farther from the mosque than anyone else, and he never missed a prayer. He said: It was said to him, or I said to him: If only you would buy a donkey so that you may ride it in the darkness and the scorching heat. He said: I do not like that my house be near the mosque, for I want the steps I take to the mosque and back from it to my family to be recorded for me. Upon this, the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Verily, Allah has gathered all of that for you.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3561\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Mazen) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « There was a man who, as far as I know, lived farther from the mosque than anyone else, and he never missed a prayer » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3561"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3561_P · HadeethEnc 3561 · video sha256 90c714da4716",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3561_P/BidunRiyaa_h3561_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3561_P/BidunRiyaa_h3561_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3561_P/BidunRiyaa_h3561_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3561_P/BidunRiyaa_h3561_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - سُئِل رسول الله صلى الله عليه وسلم : أي الصلاة أفضل؟ قال: طُول القُنُوتِ - Parable - h3569_P - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الصلاة",
+   "badges": [
+    "الصلاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "سُئِل رسول الله صلى الله عليه وسلم : أي الصلاة أفضل؟ قال: طُول القُنُوتِ\n\nوعن جابر رضي الله عنه قال: سُئِل رسول الله صلى الله عليه وسلم أي الصلاة أفضل؟ قال: «طُول القُنُوتِ».\n\nرواه مسلم · صحيح\nصحيح مسلم (756)\n\nThe Messenger of Allah (may Allah's peace and blessings be upon him) was asked: Which part of the prayer is the best? He replied: The long standing\nJābir (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) was asked: \"Which part of the prayer is the best?\" He replied: \"The long standing.\"\nNarrated by Muslim · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الصلاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "سُئِل رسول الله صلى الله عليه وسلم : أي الصلاة أفضل؟ قال: طُول القُنُوتِ | رواه مسلم | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "سُئِل رسول الله صلى الله عليه وسلم : أي الصلاة أفضل؟ قال: طُول القُنُوتِ\nوعن جابر رضي الله عنه قال: سُئِل رسول الله صلى الله عليه وسلم أي الصلاة أفضل؟ قال: «طُول القُنُوتِ».\nرواه مسلم · صحيح · صحيح مسلم (756)\n\nThe Messenger of Allah (may Allah's peace and blessings be upon him) was asked: Which part of the prayer is the best? He replied: The long standing\nJābir (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) was asked: \"Which part of the prayer is the best?\" He replied: \"The long standing.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3569\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Omar) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « The Messenger of Allah (may Allah's peace and blessings be upon him) was asked: Which part of the prayer is the best? He replied: The long standing » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3569"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3569_P · HadeethEnc 3569 · video sha256 e625b482a386",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3569_P/BidunRiyaa_h3569_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3569_P/BidunRiyaa_h3569_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3569_P/BidunRiyaa_h3569_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3569_P/BidunRiyaa_h3569_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - لا تُلْحِفُوا في المسأَلة، فوالله لا يَسْألني أحدٌ منكم شيئًا، فَتُخْرِجَ له مسألته منِّي شيئًا وأنا له كارِهٌ، فيُبَارَك له فيما أَعْطَيتُه - Parable - h3580_P - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الزكاة",
+   "badges": [
+    "الزكاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "لا تُلْحِفُوا في المسأَلة، فوالله لا يَسْألني أحدٌ منكم شيئًا، فَتُخْرِجَ له مسألته منِّي شيئًا وأنا له كارِهٌ، فيُبَارَك له فيما أَعْطَيتُه\n\nعن معاوية بن أبي سفيان رضي الله عنهما قال: قال رسول الله صلى الله عليه وسلم : «لا تُلْحِفُوا في المسأَلة، فوالله لا يَسْألني أحدٌ منكم شيئًا، فَتُخْرِجَ له مسألته منِّي شيئًا وأنا له كارِهٌ، فيُبَارَك له فيما أَعْطَيتُه».\n\nرواه مسلم · صحيح\nصحيح مسلم (1038)\n\nDo not be importunate in asking (for something), for by Allah, if one of you asked me for something and I gave it to him while I am reluctant, there will be no blessing in what I gave him\nAbu ‘Abdur-Rahmān Mu‘āwiyah ibn Abi Sufyān (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Do not be importunate in asking (for something), for by Allah, if one of you asked me for something and I gave it to him while I am reluctant, there will be no blessing in what I gave him.\"\nNarrated by Muslim · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الزكاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "لا تُلْحِفُوا في المسأَلة، فوالله لا يَسْألني أحدٌ منكم شيئًا، فَتُخْرِجَ له مسألته منِّي شيئًا وأنا"
+    },
+    {
+     "label": "YouTube description",
+     "text": "لا تُلْحِفُوا في المسأَلة، فوالله لا يَسْألني أحدٌ منكم شيئًا، فَتُخْرِجَ له مسألته منِّي شيئًا وأنا له كارِهٌ، فيُبَارَك له فيما أَعْطَيتُه\nعن معاوية بن أبي سفيان رضي الله عنهما قال: قال رسول الله صلى الله عليه وسلم : «لا تُلْحِفُوا في المسأَلة، فوالله لا يَسْألني أحدٌ منكم شيئًا، فَتُخْرِجَ له مسألته منِّي شيئًا وأنا له كارِهٌ، فيُبَارَك له فيما أَعْطَيتُه».\nرواه مسلم · صحيح · صحيح مسلم (1038)\n\nDo not be importunate in asking (for something), for by Allah, if one of you asked me for something and I gave it to him while I am reluctant, there will be no blessing in what I gave him\nAbu ‘Abdur-Rahmān Mu‘āwiyah ibn Abi Sufyān (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Do not be importunate in asking (for something), for by Allah, if one of you asked me for something and I gave it to him while I am reluctant, there will be no blessing in what I gave him.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3580\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Jeddawi) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « Do not be importunate in asking (for something), for by Allah, if one of you asked me for something and I gave it to him while I am reluctant, there will be no blessing in what I gave him » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3580"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3580_P · HadeethEnc 3580 · video sha256 7eb540df0836",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3580_P/BidunRiyaa_h3580_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3580_P/BidunRiyaa_h3580_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3580_P/BidunRiyaa_h3580_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3580_P/BidunRiyaa_h3580_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - الصلوات الخمس، والجمعة إلى الجمعة، ورمضان إلى رمضان، مكفرات ما بينهن إذا اجتنب الكبائر - Parable - h3591_P - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الفضائل",
+   "badges": [
+    "الفضائل",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "الصلوات الخمس، والجمعة إلى الجمعة، ورمضان إلى رمضان، مكفرات ما بينهن إذا اجتنب الكبائر\n\nعن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم كان يقول: «الصَّلَوَاتُ الْخَمْسُ، وَالْجُمُعَةُ إِلَى الْجُمُعَةِ، وَرَمَضَانُ إِلَى رَمَضَانَ، مُكَفِّرَاتٌ مَا بَيْنَهُنَّ إِذَا اجْتَنَبَ الْكَبَائِرَ».\n\nرواه مسلم · صحيح\nصحيح مسلم (1/ 209) (233).\n\nThe five (daily) prayers, Friday prayer to the next Friday prayer, and Ramadan to the next Ramadan are expiation of the sins committed between them, so long as major sins are avoided\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah’s peace and blessings be upon him) said: \"The five (daily) prayers, Friday prayer to the next Friday prayer, and Ramadan to the next Ramadan are expiation of the sins committed between them, so long as major sins are avoided.\"\nNarrated by Muslim · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الفضائل #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "الصلوات الخمس، والجمعة إلى الجمعة، ورمضان إلى رمضان، مكفرات ما بينهن إذا اجتنب الكبائر | رواه مسلم |"
+    },
+    {
+     "label": "YouTube description",
+     "text": "الصلوات الخمس، والجمعة إلى الجمعة، ورمضان إلى رمضان، مكفرات ما بينهن إذا اجتنب الكبائر\nعن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم كان يقول: «الصَّلَوَاتُ الْخَمْسُ، وَالْجُمُعَةُ إِلَى الْجُمُعَةِ، وَرَمَضَانُ إِلَى رَمَضَانَ، مُكَفِّرَاتٌ مَا بَيْنَهُنَّ إِذَا اجْتَنَبَ الْكَبَائِرَ».\nرواه مسلم · صحيح · صحيح مسلم (1/ 209) (233).\n\nThe five (daily) prayers, Friday prayer to the next Friday prayer, and Ramadan to the next Ramadan are expiation of the sins committed between them, so long as major sins are avoided\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah’s peace and blessings be upon him) said: \"The five (daily) prayers, Friday prayer to the next Friday prayer, and Ramadan to the next Ramadan are expiation of the sins committed between them, so long as major sins are avoided.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3591\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Mazen) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95)."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « The five (daily) prayers, Friday prayer to the next Friday prayer, and Ramadan to the next Ramadan are expiation of the sins committed between them, so long as major sins are avoided » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3591"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3591_P · HadeethEnc 3591 · video sha256 4adf2582acd0",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3591_P/BidunRiyaa_h3591_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3591_P/BidunRiyaa_h3591_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3591_P/BidunRiyaa_h3591_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3591_P/BidunRiyaa_h3591_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - فإن مالَه ما قدَّم ومال وارثِه ما أخَّر - Parable - h3653_P - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الزكاة",
+   "badges": [
+    "الزكاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "فإن مالَه ما قدَّم ومال وارثِه ما أخَّر\n\nعن ابن مسعود رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم : «أيُّكم مالُ وارثِه أحَبُّ إليه من مالَه؟» قالوا: يا رسول الله، ما منَّا أحد إلا مَالُه أحَبُّ إليه. قال: «فإن مالَه ما قدَّم، ومالُ وارثِه ما أخَّر».\n\nرواه البخاري · صحيح\nصحيح البخاري (6442)\n\nHis wealth is whatever he spends during his life, while the wealth of his heir is whatever he leaves after his death\n‘Abdullāh ibn Mas‘ūd (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"Who among you considers the wealth of his heirs more beloved to him than his own wealth?\" They replied: \"O Messenger of Allah, there is no one among us except that he loves his own wealth more.\" He said: \"His wealth is whatever he spends during his life (in good ways), while the wealth of his heir is whatever he leaves after his death.\"\nNarrated by Bukhari · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الزكاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "فإن مالَه ما قدَّم ومال وارثِه ما أخَّر | رواه البخاري | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "فإن مالَه ما قدَّم ومال وارثِه ما أخَّر\nعن ابن مسعود رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم : «أيُّكم مالُ وارثِه أحَبُّ إليه من مالَه؟» قالوا: يا رسول الله، ما منَّا أحد إلا مَالُه أحَبُّ إليه. قال: «فإن مالَه ما قدَّم، ومالُ وارثِه ما أخَّر».\nرواه البخاري · صحيح · صحيح البخاري (6442)\n\nHis wealth is whatever he spends during his life, while the wealth of his heir is whatever he leaves after his death\n‘Abdullāh ibn Mas‘ūd (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"Who among you considers the wealth of his heirs more beloved to him than his own wealth?\" They replied: \"O Messenger of Allah, there is no one among us except that he loves his own wealth more.\" He said: \"His wealth is whatever he spends during his life (in good ways), while the wealth of his heir is whatever he leaves after his death.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3653\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Anas) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 2 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « His wealth is whatever he spends during his life, while the wealth of his heir is whatever he leaves after his death » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3653"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3653_P · HadeethEnc 3653 · video sha256 8041653b9277",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3653_P/BidunRiyaa_h3653_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3653_P/BidunRiyaa_h3653_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3653_P/BidunRiyaa_h3653_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3653_P/BidunRiyaa_h3653_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - ما يصيب المسلم من نصب ولا وصب ولا هم ولا حزن ولا أذى ولا غم حتى الشوكة يشاكها إلا كفر الله بها من خطاياه - Parable - h3701_P - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الفضائل",
+   "badges": [
+    "الفضائل",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "ما يصيب المسلم من نصب ولا وصب ولا هم ولا حزن ولا أذى ولا غم حتى الشوكة يشاكها إلا كفر الله بها من خطاياه\n\nعَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ وَعَنْ أَبِي هُرَيْرَةَ رضي الله عنهما عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ: «مَا يُصِيبُ الْمُسْلِمَ مِنْ نَصَبٍ وَلَا وَصَبٍ وَلَا هَمٍّ وَلَا حُزْنٍ وَلَا أَذًى وَلَا غَمٍّ حَتَّى الشَّوْكَةِ يُشَاكُهَا إِلَّا كَفَّرَ اللهُ بِهَا مِنْ خَطَايَاهُ».\n\nمتفق عليه · صحيح\nصحيح البخاري (7/ 114) (5641).\n\nNo fatigue, disease, sorrow, sadness, harm, or distress befalls a Muslim, even if it were a prick of a thorn, but Allah will expiate some of his sins thereby\nAbu Sa‘īd al-Khudri and Abu Hurayah (may Allah be pleased with both of them) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"No fatigue, disease, sorrow, sadness, harm, or distress befalls a Muslim, even if it were a prick of a thorn, but Allah will expiate some of his sins thereby.\"\nAgreed upon · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الفضائل #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "ما يصيب المسلم من نصب ولا وصب ولا هم ولا حزن ولا أذى ولا غم حتى الشوكة يشاكها إلا كفر الله بها من خط"
+    },
+    {
+     "label": "YouTube description",
+     "text": "ما يصيب المسلم من نصب ولا وصب ولا هم ولا حزن ولا أذى ولا غم حتى الشوكة يشاكها إلا كفر الله بها من خطاياه\nعَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ وَعَنْ أَبِي هُرَيْرَةَ رضي الله عنهما عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ: «مَا يُصِيبُ الْمُسْلِمَ مِنْ نَصَبٍ وَلَا وَصَبٍ وَلَا هَمٍّ وَلَا حُزْنٍ وَلَا أَذًى وَلَا غَمٍّ حَتَّى الشَّوْكَةِ يُشَاكُهَا إِلَّا كَفَّرَ اللهُ بِهَا مِنْ خَطَايَاهُ».\nمتفق عليه · صحيح · صحيح البخاري (7/ 114) (5641).\n\nNo fatigue, disease, sorrow, sadness, harm, or distress befalls a Muslim, even if it were a prick of a thorn, but Allah will expiate some of his sins thereby\nAbu Sa‘īd al-Khudri and Abu Hurayah (may Allah be pleased with both of them) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"No fatigue, disease, sorrow, sadness, harm, or distress befalls a Muslim, even if it were a prick of a thorn, but Allah will expiate some of his sins thereby.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3701\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Mazen) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « No fatigue, disease, sorrow, sadness, harm, or distress befalls a Muslim, even if it were a prick of a thorn, but Allah will expiate some of his sins thereby » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3701"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3701_P · HadeethEnc 3701 · video sha256 c1ec8e644892",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3701_P/BidunRiyaa_h3701_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3701_P/BidunRiyaa_h3701_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3701_P/BidunRiyaa_h3701_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3701_P/BidunRiyaa_h3701_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - يا حكيم، إن هذا المال خضر حلو - Parable - h3703_P - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الرقائق",
+   "badges": [
+    "الرقائق",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "يا حكيم، إن هذا المال خضر حلو\n\nعَنْ حَكِيمِ بْنِ حِزَامٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: سَأَلْتُ رَسُولَ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ فَأَعْطَانِي، ثُمَّ سَأَلْتُهُ فَأَعْطَانِي، ثُمَّ قَالَ لِي: «يَا حَكِيمُ، إِنَّ هَذَا المَالَ خَضِرٌ حُلْوٌ، فَمَنْ أَخَذَهُ بِسَخَاوَةِ نَفْسٍ، بُورِكَ لَهُ فِيهِ، وَمَنْ أَخَذَهُ بِإِشْرَافِ نَفْسٍ لَمْ يُبَارَكْ لَهُ فِيهِ، وَكَانَ كَالَّذِي يَأْكُلُ وَلاَ يَشْبَعُ، وَاليَدُ العُلْيَا خَيْرٌ مِنَ اليَدِ السُّفْلَى»، قَالَ حَكِيمٌ: فَقُلْتُ: يَا رَسُولَ اللَّهِ، وَالَّذِي بَعَثَكَ بِالحَقِّ لاَ أَرْزَأُ أَحَدًا بَعْدَكَ شَيْئًا حَتَّى أُفَارِقَ الدُّنْيَا، فَكَانَ أَبُو بَكْرٍ يَدْعُو حَكِيمًا لِيُعْطِيَهُ العَطَاءَ، فَيَأْبَى أَنْ يَقْبَلَ مِنْهُ شَيْئًا، ثُمَّ إِنَّ عُمَرَ دَعَاهُ لِيُعْطِيَهُ، فَيَأْبَى أَنْ يَقْبَلَهُ، فَقَالَ: يَا مَعْشَرَ المُسْلِمِينَ، إِنِّي أَعْرِضُ عَلَيْهِ حَقَّهُ الَّذِي قَسَمَ اللَّهُ لَهُ مِنْ هَذَا الفَيْءِ، فَيَأْبَى أَنْ يَأْخُذَهُ. فَلَمْ يَرْزَأْ حَكِيمٌ أَحَدًا مِنَ النَّاسِ بَعْدَ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ حَتَّى تُوُفِّيَ رَحِمَهُ اللَّهُ.\n\nمتفق عليه · صحيح\nصحيح البخاري (4/ 5) (2750).\n\nO Hakīm, this money is like a sweet, fresh fruit\nHakīm ibn Hizām (may Allah be pleased with him) reported: I asked the Messenger of Allah (may Allah's peace and blessings be upon him) for some money, and he gave it to me. Then I asked him again, and he gave it to me. Then I asked him again, and he gave it to me, and then he said: \"O Hakīm, this money is like a sweet, fresh fruit; whoever takes it without greediness, he is blessed with it, and whoever takes it with greediness, he is not blessed with it, and he is like a person who eats but is never satiated; and the upper hand is better than the lower hand.\" Hakīm added: I said: O Messenger of Allah, by the One Who sent you with the truth, I shall never accept anything from anyone after you until I depart this world. Then Abu Bakr would call Hakīm in order to give him, and he would refuse to take anything. Then ‘Umar called him to give it to him, but he would refuse to accept it. Upon that, ‘Umar said: O Muslims, I offer Hakīm his share from this booty that Allah entitled him to, and he refuses to take it. So, Hakīm never took anyth"
+    },
+    {
+     "label": "YouTube title",
+     "text": "يا حكيم، إن هذا المال خضر حلو | متفق عليه | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "يا حكيم، إن هذا المال خضر حلو\nعَنْ حَكِيمِ بْنِ حِزَامٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: سَأَلْتُ رَسُولَ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ فَأَعْطَانِي، ثُمَّ سَأَلْتُهُ فَأَعْطَانِي، ثُمَّ قَالَ لِي: «يَا حَكِيمُ، إِنَّ هَذَا المَالَ خَضِرٌ حُلْوٌ، فَمَنْ أَخَذَهُ بِسَخَاوَةِ نَفْسٍ، بُورِكَ لَهُ فِيهِ، وَمَنْ أَخَذَهُ بِإِشْرَافِ نَفْسٍ لَمْ يُبَارَكْ لَهُ فِيهِ، وَكَانَ كَالَّذِي يَأْكُلُ وَلاَ يَشْبَعُ، وَاليَدُ العُلْيَا خَيْرٌ مِنَ اليَدِ السُّفْلَى»، قَالَ حَكِيمٌ: فَقُلْتُ: يَا رَسُولَ اللَّهِ، وَالَّذِي بَعَثَكَ بِالحَقِّ لاَ أَرْزَأُ أَحَدًا بَعْدَكَ شَيْئًا حَتَّى أُفَارِقَ الدُّنْيَا، فَكَانَ أَبُو بَكْرٍ يَدْعُو حَكِيمًا لِيُعْطِيَهُ العَطَاءَ، فَيَأْبَى أَنْ يَقْبَلَ مِنْهُ شَيْئًا، ثُمَّ إِنَّ عُمَرَ دَعَاهُ لِيُعْطِيَهُ، فَيَأْبَى أَنْ يَقْبَلَهُ، فَقَالَ: يَا مَعْشَرَ المُسْلِمِينَ، إِنِّي أَعْرِضُ عَلَيْهِ حَقَّهُ الَّذِي قَسَمَ اللَّهُ لَهُ مِنْ هَذَا الفَيْءِ، فَيَأْبَى أَنْ يَأْخُذَهُ. فَلَمْ يَرْزَأْ حَكِيمٌ أَحَدًا مِنَ النَّاسِ بَعْدَ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ حَتَّى تُوُفِّيَ رَحِمَهُ اللَّهُ.\nمتفق عليه · صحيح · صحيح البخاري (4/ 5) (2750).\n\nO Hakīm, this money is like a sweet, fresh fruit\nHakīm ibn Hizām (may Allah be pleased with him) reported: I asked the Messenger of Allah (may Allah's peace and blessings be upon him) for some money, and he gave it to me. Then I asked him again, and he gave it to me. Then I asked him again, and he gave it to me, and then he said: \"O Hakīm, this money is like a sweet, fresh fruit; whoever takes it without greediness, he is blessed with it, and whoever takes it with greediness, he is not blessed with it, and he is like a person who eats but is never satiated; and the upper hand is better than the lower hand.\" Hakīm added: I said: O Messenger of Allah, by the One Who sent you with the truth, I shall never accept anything from anyone after you until I depart this world. Then Abu Bakr would call Hakīm in order to give him, and he would refuse to take anything. Then ‘Umar called him to give it to him, but he would refuse to accept it. Upon that, ‘Umar said: O Muslims, I offer Hakīm his share from this booty that Allah entitled him to, and he refuses to take it. So, Hakīm never took anything from anybody after the Prophet (may Allah's peace and blessings be upon him) till he died (may Allah have mercy upon him).\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3703\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Anas) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 3 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « O Hakīm, this money is like a sweet, fresh fruit » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3703"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3703_P · HadeethEnc 3703 · video sha256 7919a4577f2c",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3703_P/BidunRiyaa_h3703_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3703_P/BidunRiyaa_h3703_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3703_P/BidunRiyaa_h3703_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3703_P/BidunRiyaa_h3703_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - حق المسلم على المسلم خمس: رد السلام، وعيادة المريض، واتباع الجنائز، وإجابة الدعوة، وتشميت العاطس - Parable - h3706_P - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الآداب",
+   "badges": [
+    "الآداب",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "حق المسلم على المسلم خمس: رد السلام، وعيادة المريض، واتباع الجنائز، وإجابة الدعوة، وتشميت العاطس\n\nعن أبي هريرة رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: «حَقُّ الْمُسْلِمِ عَلَى الْمُسْلِمِ خَمْسٌ: رَدُّ السَّلَامِ، وَعِيَادَةُ الْمَرِيضِ، وَاتِّبَاعُ الْجَنَائِزِ، وَإِجَابَةُ الدَّعْوَةِ، وَتَشْمِيتُ الْعَاطِسِ».\n\nمتفق عليه · صحيح\nصحيح البخاري (2/ 71) (1240).\n\nA Muslim owes another Muslim five rights: returning the greeting of peace, visiting the sick, following the funeral processions, accepting invitations, and saying tashmīt (yarhamuk Allah) (may Allah show mercy to you) to the person who sneezes\nAbu Hurayrah (may Allah be pleased with him) reported: I heard the Messenger of Allah (may Allah’s peace and blessings be upon him) say: \"A Muslim owes another Muslim five rights: returning the greeting of peace, visiting the sick, following the funeral processions, accepting invitations, and saying tashmīt (yarhamuk Allah) (may Allah show mercy to you) to the person who sneezes.\"\nAgreed upon · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الآداب #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "حق المسلم على المسلم خمس: رد السلام، وعيادة المريض، واتباع الجنائز، وإجابة الدعوة، وتشميت العاطس | م"
+    },
+    {
+     "label": "YouTube description",
+     "text": "حق المسلم على المسلم خمس: رد السلام، وعيادة المريض، واتباع الجنائز، وإجابة الدعوة، وتشميت العاطس\nعن أبي هريرة رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: «حَقُّ الْمُسْلِمِ عَلَى الْمُسْلِمِ خَمْسٌ: رَدُّ السَّلَامِ، وَعِيَادَةُ الْمَرِيضِ، وَاتِّبَاعُ الْجَنَائِزِ، وَإِجَابَةُ الدَّعْوَةِ، وَتَشْمِيتُ الْعَاطِسِ».\nمتفق عليه · صحيح · صحيح البخاري (2/ 71) (1240).\n\nA Muslim owes another Muslim five rights: returning the greeting of peace, visiting the sick, following the funeral processions, accepting invitations, and saying tashmīt (yarhamuk Allah) (may Allah show mercy to you) to the person who sneezes\nAbu Hurayrah (may Allah be pleased with him) reported: I heard the Messenger of Allah (may Allah’s peace and blessings be upon him) say: \"A Muslim owes another Muslim five rights: returning the greeting of peace, visiting the sick, following the funeral processions, accepting invitations, and saying tashmīt (yarhamuk Allah) (may Allah show mercy to you) to the person who sneezes.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3706\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Mazen) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95)."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « A Muslim owes another Muslim five rights: returning the greeting of peace, visiting the sick, following the funeral processions, accepting invitations, and saying tashmīt (yarhamuk Allah) (may Allah show mercy to you) to the person who sneezes » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3706"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3706_P · HadeethEnc 3706 · video sha256 6a9c42380027",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3706_P/BidunRiyaa_h3706_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3706_P/BidunRiyaa_h3706_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3706_P/BidunRiyaa_h3706_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3706_P/BidunRiyaa_h3706_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - عليك بكثرة السجود لله، فإنك لا تسجد لله سجدة، إلا رفعك الله بها درجة، وحط عنك بها خطيئة - Parable - h3732_P - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الصلاة",
+   "badges": [
+    "الصلاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "عليك بكثرة السجود لله، فإنك لا تسجد لله سجدة، إلا رفعك الله بها درجة، وحط عنك بها خطيئة\n\nعَنْ مَعْدَانَ بْنِ أَبِي طَلْحَةَ الْيَعْمَرِيُّ قَالَ: لَقِيتُ ثَوْبَانَ مَوْلَى رَسُولِ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، فَقُلْتُ: أَخْبِرْنِي بِعَمَلٍ أَعْمَلُهُ يُدْخِلُنِي اللهُ بِهِ الْجَنَّةَ؟ أَوْ قَالَ قُلْتُ: بِأَحَبِّ الْأَعْمَالِ إِلَى اللهِ، فَسَكَتَ. ثُمَّ سَأَلْتُهُ فَسَكَتَ. ثُمَّ سَأَلْتُهُ الثَّالِثَةَ فَقَالَ: سَأَلْتُ عَنْ ذَلِكَ رَسُولَ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، فَقَالَ: «عَلَيْكَ بِكَثْرَةِ السُّجُودِ لِلَّهِ، فَإِنَّكَ لَا تَسْجُدُ لِلَّهِ سَجْدَةً، إِلَّا رَفَعَكَ اللهُ بِهَا دَرَجَةً، وَحَطَّ عَنْكَ بِهَا خَطِيئَةً» قَالَ مَعْدَانُ: ثُمَّ لَقِيتُ أَبَا الدَّرْدَاءِ فَسَأَلْتُهُ فَقَالَ لِي: مِثْلَ مَا قَالَ لِي: ثَوْبَانُ.\n\nرواه مسلم · صحيح\nصحيح مسلم (1/ 353) (488).\n\nMake frequent prostrations to Allah, for you do not make a single prostration to Allah except that Allah raises you one degree therewith and remits one sin from you therewith\nMa‘dān ibn Abi Talhah al-Ya‘mari reported: I met Thawbān, the freed slave of the Messenger of Allah (may Allah's peace and blessings be upon him), and he said: Tell me about a deed to perform by virtue of which Allah admits me to Paradise - or he said: I said: about the deeds that Allah loves most - but he remained silent. Then I asked him, but he remained silent. Then I asked him for the third time, and he said: I asked the Messenger of Allah (may Allah's peace and blessings be upon him) about this, and he said: \"Make frequent prostrations to Allah, for you do not make a single prostration to Allah except that Allah raises you one degree therewith and remits one sin from you therewith.\" Ma‘dān said: Then I met Abu ad-Dardā’ and I asked him and he told me the same as Thawbān.\nNarrated by Muslim · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الصلاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "عليك بكثرة السجود لله، فإنك لا تسجد لله سجدة، إلا رفعك الله بها درجة، وحط عنك بها خطيئة | رواه مسلم "
+    },
+    {
+     "label": "YouTube description",
+     "text": "عليك بكثرة السجود لله، فإنك لا تسجد لله سجدة، إلا رفعك الله بها درجة، وحط عنك بها خطيئة\nعَنْ مَعْدَانَ بْنِ أَبِي طَلْحَةَ الْيَعْمَرِيُّ قَالَ: لَقِيتُ ثَوْبَانَ مَوْلَى رَسُولِ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، فَقُلْتُ: أَخْبِرْنِي بِعَمَلٍ أَعْمَلُهُ يُدْخِلُنِي اللهُ بِهِ الْجَنَّةَ؟ أَوْ قَالَ قُلْتُ: بِأَحَبِّ الْأَعْمَالِ إِلَى اللهِ، فَسَكَتَ. ثُمَّ سَأَلْتُهُ فَسَكَتَ. ثُمَّ سَأَلْتُهُ الثَّالِثَةَ فَقَالَ: سَأَلْتُ عَنْ ذَلِكَ رَسُولَ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، فَقَالَ: «عَلَيْكَ بِكَثْرَةِ السُّجُودِ لِلَّهِ، فَإِنَّكَ لَا تَسْجُدُ لِلَّهِ سَجْدَةً، إِلَّا رَفَعَكَ اللهُ بِهَا دَرَجَةً، وَحَطَّ عَنْكَ بِهَا خَطِيئَةً» قَالَ مَعْدَانُ: ثُمَّ لَقِيتُ أَبَا الدَّرْدَاءِ فَسَأَلْتُهُ فَقَالَ لِي: مِثْلَ مَا قَالَ لِي: ثَوْبَانُ.\nرواه مسلم · صحيح · صحيح مسلم (1/ 353) (488).\n\nMake frequent prostrations to Allah, for you do not make a single prostration to Allah except that Allah raises you one degree therewith and remits one sin from you therewith\nMa‘dān ibn Abi Talhah al-Ya‘mari reported: I met Thawbān, the freed slave of the Messenger of Allah (may Allah's peace and blessings be upon him), and he said: Tell me about a deed to perform by virtue of which Allah admits me to Paradise - or he said: I said: about the deeds that Allah loves most - but he remained silent. Then I asked him, but he remained silent. Then I asked him for the third time, and he said: I asked the Messenger of Allah (may Allah's peace and blessings be upon him) about this, and he said: \"Make frequent prostrations to Allah, for you do not make a single prostration to Allah except that Allah raises you one degree therewith and remits one sin from you therewith.\" Ma‘dān said: Then I met Abu ad-Dardā’ and I asked him and he told me the same as Thawbān.\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3732\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Chaouki) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « Make frequent prostrations to Allah, for you do not make a single prostration to Allah except that Allah raises you one degree therewith and remits one sin from you therewith » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3732"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3732_P · HadeethEnc 3732 · video sha256 daa5acb77293",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3732_P/BidunRiyaa_h3732_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3732_P/BidunRiyaa_h3732_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3732_P/BidunRiyaa_h3732_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3732_P/BidunRiyaa_h3732_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - كان رجل يداين الناس، فكان يقول لفتاه: إذا أتيت معسرا فتجاوز عنه، لعل الله يتجاوز عنا - Parable - h3753_P - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الأخلاق",
+   "badges": [
+    "الأخلاق",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "كان رجل يداين الناس، فكان يقول لفتاه: إذا أتيت معسرا فتجاوز عنه، لعل الله يتجاوز عنا\n\nعن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: «كان رجلٌ يُدَايِنُ الناسَ، فكان يقول لفتاه: إذا أتيتَ مُعسِرًا فتجاوز عنه، لعل اللهَ يَتجاوزُ عنا، فلقي اللهَ فتجاوز عنه».\n\nمتفق عليه · صحيح\nصحيح مسلم (3/ 1196) (1562).\n\nThere was a man who used to give loans to people. He would say to his servant: ‘When you come to an insolvent person, overlook his debt; perhaps Allah would overlook our sins.’\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"There was a man who used to give loans to people. He would say to his servant: ‘When you come to an insolvent person, overlook his debt; perhaps Allah would overlook our sins.’ So, the man met Allah (after death), and He overlooked his sins.\"\nAgreed upon · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الأخلاق #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "كان رجل يداين الناس، فكان يقول لفتاه: إذا أتيت معسرا فتجاوز عنه، لعل الله يتجاوز عنا | متفق عليه | ب"
+    },
+    {
+     "label": "YouTube description",
+     "text": "كان رجل يداين الناس، فكان يقول لفتاه: إذا أتيت معسرا فتجاوز عنه، لعل الله يتجاوز عنا\nعن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: «كان رجلٌ يُدَايِنُ الناسَ، فكان يقول لفتاه: إذا أتيتَ مُعسِرًا فتجاوز عنه، لعل اللهَ يَتجاوزُ عنا، فلقي اللهَ فتجاوز عنه».\nمتفق عليه · صحيح · صحيح مسلم (3/ 1196) (1562).\n\nThere was a man who used to give loans to people. He would say to his servant: ‘When you come to an insolvent person, overlook his debt; perhaps Allah would overlook our sins.’\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"There was a man who used to give loans to people. He would say to his servant: ‘When you come to an insolvent person, overlook his debt; perhaps Allah would overlook our sins.’ So, the man met Allah (after death), and He overlooked his sins.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3753\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Anas) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 4 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « There was a man who used to give loans to people. He would say to his servant: ‘When you come to an insolvent person, overlook his debt; perhaps Allah would overlook our sins.’ » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3753"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3753_P · HadeethEnc 3753 · video sha256 7474b30e59cb",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3753_P/BidunRiyaa_h3753_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3753_P/BidunRiyaa_h3753_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3753_P/BidunRiyaa_h3753_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3753_P/BidunRiyaa_h3753_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - لئن كنت كما قلت، فكأنما تسفهم المل ولا يزال معك من الله ظهير عليهم ما دمت على ذلك - Parable - h3863_P - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الفضائل",
+   "badges": [
+    "الفضائل",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "لئن كنت كما قلت، فكأنما تسفهم المل ولا يزال معك من الله ظهير عليهم ما دمت على ذلك\n\nعَنْ أَبِي هُرَيْرَةَ رضي الله عنه: أَنَّ رَجُلًا قَالَ: يَا رَسُولَ اللهِ إِنَّ لِي قَرَابَةً أَصِلُهُمْ وَيَقْطَعُونِي، وَأُحْسِنُ إِلَيْهِمْ وَيُسِيئُونَ إِلَيَّ، وَأَحْلُمُ عَنْهُمْ وَيَجْهَلُونَ عَلَيَّ، فَقَالَ: «لَئِنْ كُنْتَ كَمَا قُلْتَ، فَكَأَنَّمَا تُسِفُّهُمُ الْمَلَّ وَلَا يَزَالُ مَعَكَ مِنَ اللهِ ظَهِيرٌ عَلَيْهِمْ مَا دُمْتَ عَلَى ذَلِكَ».\n\nرواه مسلم · صحيح\nصحيح مسلم (4/ 1982) (2558).\n\nIf you are as you say, then it is as if you are feeding them hot ashes, and you will continue to have a supporter against them from Allah as long as you continue to do this\nAbu Hurayrah (may Allah be pleased with him) reported: A man said: O Messenger of Allah, I have relatives with whom I maintain kinship ties, but they sever them with me; I treat them kindly, but they mistreat me; I tolerate them, but they are intolerant with me. He said: \"If you are as you say, then it is as if you are feeding them hot ashes, and you will continue to have a supporter against them from Allah as long as you continue to do this.\"\nNarrated by Muslim · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الفضائل #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "لئن كنت كما قلت، فكأنما تسفهم المل ولا يزال معك من الله ظهير عليهم ما دمت على ذلك | رواه مسلم | بدون"
+    },
+    {
+     "label": "YouTube description",
+     "text": "لئن كنت كما قلت، فكأنما تسفهم المل ولا يزال معك من الله ظهير عليهم ما دمت على ذلك\nعَنْ أَبِي هُرَيْرَةَ رضي الله عنه: أَنَّ رَجُلًا قَالَ: يَا رَسُولَ اللهِ إِنَّ لِي قَرَابَةً أَصِلُهُمْ وَيَقْطَعُونِي، وَأُحْسِنُ إِلَيْهِمْ وَيُسِيئُونَ إِلَيَّ، وَأَحْلُمُ عَنْهُمْ وَيَجْهَلُونَ عَلَيَّ، فَقَالَ: «لَئِنْ كُنْتَ كَمَا قُلْتَ، فَكَأَنَّمَا تُسِفُّهُمُ الْمَلَّ وَلَا يَزَالُ مَعَكَ مِنَ اللهِ ظَهِيرٌ عَلَيْهِمْ مَا دُمْتَ عَلَى ذَلِكَ».\nرواه مسلم · صحيح · صحيح مسلم (4/ 1982) (2558).\n\nIf you are as you say, then it is as if you are feeding them hot ashes, and you will continue to have a supporter against them from Allah as long as you continue to do this\nAbu Hurayrah (may Allah be pleased with him) reported: A man said: O Messenger of Allah, I have relatives with whom I maintain kinship ties, but they sever them with me; I treat them kindly, but they mistreat me; I tolerate them, but they are intolerant with me. He said: \"If you are as you say, then it is as if you are feeding them hot ashes, and you will continue to have a supporter against them from Allah as long as you continue to do this.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3863\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Anas) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 7 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « If you are as you say, then it is as if you are feeding them hot ashes, and you will continue to have a supporter against them from Allah as long as you continue to do this » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3863"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3863_P · HadeethEnc 3863 · video sha256 65e370318b62",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3863_P/BidunRiyaa_h3863_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3863_P/BidunRiyaa_h3863_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3863_P/BidunRiyaa_h3863_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3863_P/BidunRiyaa_h3863_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - هذا خَيرٌ من مِلءِ الأرض مثل هذا - Parable - h3880_P - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الرقائق",
+   "badges": [
+    "الرقائق",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "هذا خَيرٌ من مِلءِ الأرض مثل هذا\n\nعن سهل بن سعد الساعدي رضي الله عنه قال: مَرَّ رجلٌ على النبي صلى الله عليه وسلم فقال لرجل عنده جالسٌ: «ما رأيُك في هَذا؟»، فقال: رجل من أَشراف الناس، هذا والله حَرِيٌّ إن خَطب أن يُنْكَحَ، وإن شَفع أن يُشَفَّعَ، فَسكت رسول الله صلى الله عليه وسلم ثم مرَّ رجلٌ آخر، فقال له رسول الله صلى الله عليه وسلم : «ما رأيُك في هذا؟» فقال: يا رسول الله، هذا رجلٌ من فقراء المسلمين، هذا حَرِيٌّ إن خَطب أن لا يُنْكَحَ، وإن شَفَعَ أن لا يُشَفَّعَ، وإن قال أن لا يُسمع لقوله، فقال رسول الله صلى الله عليه وسلم : «هذا خَيرٌ من مِلءِ الأرض مثل هذا».\n\nرواه البخاري · صحيح\nصحيح البخاري (6447)\n\nThis one is better than an earthful of the other\nSahl ibn Sa‘d As-Sā‘idi (may Allah be pleased with him) reported that a man passed by the Prophet (may Allah's peace and blessings be upon him) so he said to a man who was sitting with him: \"What do you say about this man?\" He replied: \"He is one of the noblest of people. By Allah, if he proposes marriage his proposal deserves to be accepted, and if he intercedes his intercession deserves to be accepted.\" The Messenger of Allah (may Allah's peace and blessings be upon him) remained silent. Then another man passed by. The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"What do you think about this man?\" He replied: \"O Messenger of Allah, this is one of the poor Muslims. If he proposes marriage he does not deserve to get married, and if he intercedes his intercession does not deserve to be accepted, and if he speaks he does not deserve to be listened to.\" The Messenger of Allah, peace be upon him, said: \"This one (the second) is better than an earthful of the other (the first).”\nNarrated by Bukhari · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الرقائق #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "هذا خَيرٌ من مِلءِ الأرض مثل هذا | رواه البخاري | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "هذا خَيرٌ من مِلءِ الأرض مثل هذا\nعن سهل بن سعد الساعدي رضي الله عنه قال: مَرَّ رجلٌ على النبي صلى الله عليه وسلم فقال لرجل عنده جالسٌ: «ما رأيُك في هَذا؟»، فقال: رجل من أَشراف الناس، هذا والله حَرِيٌّ إن خَطب أن يُنْكَحَ، وإن شَفع أن يُشَفَّعَ، فَسكت رسول الله صلى الله عليه وسلم ثم مرَّ رجلٌ آخر، فقال له رسول الله صلى الله عليه وسلم : «ما رأيُك في هذا؟» فقال: يا رسول الله، هذا رجلٌ من فقراء المسلمين، هذا حَرِيٌّ إن خَطب أن لا يُنْكَحَ، وإن شَفَعَ أن لا يُشَفَّعَ، وإن قال أن لا يُسمع لقوله، فقال رسول الله صلى الله عليه وسلم : «هذا خَيرٌ من مِلءِ الأرض مثل هذا».\nرواه البخاري · صحيح · صحيح البخاري (6447)\n\nThis one is better than an earthful of the other\nSahl ibn Sa‘d As-Sā‘idi (may Allah be pleased with him) reported that a man passed by the Prophet (may Allah's peace and blessings be upon him) so he said to a man who was sitting with him: \"What do you say about this man?\" He replied: \"He is one of the noblest of people. By Allah, if he proposes marriage his proposal deserves to be accepted, and if he intercedes his intercession deserves to be accepted.\" The Messenger of Allah (may Allah's peace and blessings be upon him) remained silent. Then another man passed by. The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"What do you think about this man?\" He replied: \"O Messenger of Allah, this is one of the poor Muslims. If he proposes marriage he does not deserve to get married, and if he intercedes his intercession does not deserve to be accepted, and if he speaks he does not deserve to be listened to.\" The Messenger of Allah, peace be upon him, said: \"This one (the second) is better than an earthful of the other (the first).”\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3880\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Jeddawi) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95)."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « This one is better than an earthful of the other » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3880"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3880_P · HadeethEnc 3880 · video sha256 cbcd97a60931",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3880_P/BidunRiyaa_h3880_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3880_P/BidunRiyaa_h3880_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3880_P/BidunRiyaa_h3880_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3880_P/BidunRiyaa_h3880_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - أَيُّ الصَّدَقةِ أَعْظَمُ أَجْرًا؟ قال: أَنْ تَصَدَّقَ وَأَنْتَ صَحِيحٌ شَحِيحٌ، تَخْشَى الفَقْرَ وتَأْمَلُ الغِنَى، ولا تُمْهِلُ حتى إذا بَلَغَتِ الحُلْقُومَ قُلْتَ لفلانٍ كَذَا - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الزكاة",
+   "badges": [
+    "الزكاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "أَيُّ الصَّدَقةِ أَعْظَمُ أَجْرًا؟ قال: أَنْ تَصَدَّقَ وَأَنْتَ صَحِيحٌ شَحِيحٌ، تَخْشَى الفَقْرَ وتَأْمَلُ الغِنَى، ولا تُمْهِلُ حتى إذا بَلَغَتِ الحُلْقُومَ قُلْتَ لفلانٍ كَذَا ولفلانٍ كَذَا، وقد كان لفلانٍ\n\nعن أبي هريرة رضي الله عنه قال: جاء رجل إلى النبي صلى الله عليه وسلم فقال: يا رسول الله، أي الصدقة أعظم أجرًا؟ قال: «أن تَصَدَّقَ وأنت صحيحٌ شَحِيحٌ، تخشى الفقر وتَأَمَلُ الغِنى، ولا تُمْهِلْ حتى إذا بلغتِ الحُلْقُومَ قلت: لفلان كذا ولفلان كذا، وقد كان لفلان».\n\nمتفق عليه · صحيح\nصحيح البخاري (1419)\n\nWhich charity earns the greatest reward? He said: That you give charity when you are healthy and miserly, fearing poverty and hoping to become rich. Do not delay charity until your soul reaches up to the throat, and then you say: This is for so-and-so and this is for so-and-so. Lo, it has already come into the possession of so-and-so\nAbu Hurayrah (may Allah be pleased with him) reported that a man came to the Prophet (may Allah's peace and blessings be upon him) and said: \"O Messenger of Allah, which charity earns the greatest reward?\" He said: \"That you give charity when you are healthy and miserly, fearing poverty and hoping to become rich. Do not delay (charity) until your soul reaches up to the throat and you then say: 'This is for so-and-so, and this is for so-and-so.' Lo, it has already come into the possession of so-and-so.\"\nNarrated by Bukhari & Muslim · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الزكاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "أَيُّ الصَّدَقةِ أَعْظَمُ أَجْرًا؟ قال: أَنْ تَصَدَّقَ وَأَنْتَ صَحِيحٌ شَحِيحٌ، تَخْشَى الفَقْرَ وت"
+    },
+    {
+     "label": "YouTube description",
+     "text": "أَيُّ الصَّدَقةِ أَعْظَمُ أَجْرًا؟ قال: أَنْ تَصَدَّقَ وَأَنْتَ صَحِيحٌ شَحِيحٌ، تَخْشَى الفَقْرَ وتَأْمَلُ الغِنَى، ولا تُمْهِلُ حتى إذا بَلَغَتِ الحُلْقُومَ قُلْتَ لفلانٍ كَذَا ولفلانٍ كَذَا، وقد كان لفلانٍ\nعن أبي هريرة رضي الله عنه قال: جاء رجل إلى النبي صلى الله عليه وسلم فقال: يا رسول الله، أي الصدقة أعظم أجرًا؟ قال: «أن تَصَدَّقَ وأنت صحيحٌ شَحِيحٌ، تخشى الفقر وتَأَمَلُ الغِنى، ولا تُمْهِلْ حتى إذا بلغتِ الحُلْقُومَ قلت: لفلان كذا ولفلان كذا، وقد كان لفلان».\nمتفق عليه · صحيح · صحيح البخاري (1419)\n\nWhich charity earns the greatest reward? He said: That you give charity when you are healthy and miserly, fearing poverty and hoping to become rich. Do not delay charity until your soul reaches up to the throat, and then you say: This is for so-and-so and this is for so-and-so. Lo, it has already come into the possession of so-and-so\nAbu Hurayrah (may Allah be pleased with him) reported that a man came to the Prophet (may Allah's peace and blessings be upon him) and said: \"O Messenger of Allah, which charity earns the greatest reward?\" He said: \"That you give charity when you are healthy and miserly, fearing poverty and hoping to become rich. Do not delay (charity) until your soul reaches up to the throat and you then say: 'This is for so-and-so, and this is for so-and-so.' Lo, it has already come into the possession of so-and-so.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/4252\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Chaouki) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 4 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « Which charity earns the greatest reward? He said: That you give charity when you are healthy and miserly, fearing poverty and hoping to become rich. Do not delay charity until your soul reaches up to the throat, and then you say: This is for so-and-so and this is for so-and-so. Lo, it has already come into the possession of so-and-so » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-4252"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h4252_P · HadeethEnc 4252 · video sha256 0c9ec3b7bb5a",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4252_P/BidunRiyaa_h4252_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4252_P/BidunRiyaa_h4252_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4252_P/BidunRiyaa_h4252_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4252_P/BidunRiyaa_h4252_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - إن الله لا ينظر إلى صوركم وأموالكم، ولكن ينظر إلى قلوبكم وأعمالكم - Parable - h4555_P - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الرقائق",
+   "badges": [
+    "الرقائق",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "إن الله لا ينظر إلى صوركم وأموالكم، ولكن ينظر إلى قلوبكم وأعمالكم\n\nعن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «إِنَّ اللهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ».\n\nرواه مسلم · صحيح\nصحيح مسلم (2564) (4/ 1986).\n\nIndeed, Allah does not look at your appearance and wealth, but He looks at your hearts and deeds.”\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Indeed, Allah does not look at your appearance and wealth, but He looks at your hearts and deeds.”\nNarrated by Muslim · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الرقائق #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "إن الله لا ينظر إلى صوركم وأموالكم، ولكن ينظر إلى قلوبكم وأعمالكم | رواه مسلم | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "إن الله لا ينظر إلى صوركم وأموالكم، ولكن ينظر إلى قلوبكم وأعمالكم\nعن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «إِنَّ اللهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ».\nرواه مسلم · صحيح · صحيح مسلم (2564) (4/ 1986).\n\nIndeed, Allah does not look at your appearance and wealth, but He looks at your hearts and deeds.”\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Indeed, Allah does not look at your appearance and wealth, but He looks at your hearts and deeds.”\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/4555\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Jeddawi) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « Indeed, Allah does not look at your appearance and wealth, but He looks at your hearts and deeds.” » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-4555"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h4555_P · HadeethEnc 4555 · video sha256 41871b8cdd7b",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4555_P/BidunRiyaa_h4555_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4555_P/BidunRiyaa_h4555_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4555_P/BidunRiyaa_h4555_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4555_P/BidunRiyaa_h4555_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - ما ملأ آدمي وعاء شرا من بطن، بحسب ابن آدم أكلات يقمن صلبه، فإن كان لا محالة، فثلث لطعامه، وثلث لشرابه، وثلث لنفسه - Parable - h4723_P - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الرقائق",
+   "badges": [
+    "الرقائق",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "ما ملأ آدمي وعاء شرا من بطن، بحسب ابن آدم أكلات يقمن صلبه، فإن كان لا محالة، فثلث لطعامه، وثلث لشرابه، وثلث لنفسه\n\nعَنْ المِقْدَامِ بْنِ مَعْدِي كَرِبَ رَضِيَ اللَّهُ عَنْهُ قَالَ: سَمِعْتُ رَسُولَ اللهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَقُولُ: «مَا مَلأَ آدَمِيٌّ وِعَاءً شَرًّا مِنْ بَطْنٍ، بِحَسْبِ ابْنِ آدَمَ أَكَلاَتٌ يُقِمْنَ صُلْبَهُ، فَإِنْ كَانَ لَا مَحَالَةَ، فَثُلُثٌ لِطَعَامِهِ، وَثُلُثٌ لِشَرَابِهِ، وَثُلُثٌ لِنَفَسِهِ».\n\nرواه الإمام أحمد والترمذي والنسائي وابن ماجه · صحيح\nسنن الترمذي (4/ 188) (2380).\n\nThe son of Adam does not fill any vessel worse than his stomach. It is enough for the son of Adam to eat a few mouthfuls to straighten his back, but if he must (fill his stomach), then one-third for his food, one-third for his drink, and one-third for his breath\nAl-Miqdām ibn Ma‘di Karib (may Allah be pleased with him) reported: I heard the Messenger of Allah (ﷺ) say: \"The son of Adam does not fill any vessel worse than his stomach. It is enough for the son of Adam to eat a few mouthfuls to straighten his back, but if he must (fill his stomach), then one-third for his food, one-third for his drink, and one-third for his breath.\"\nNarrated by Imam Ahmad, At-Tirmidhi, An-Nasā’i, and Ibn Mājah · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الرقائق #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "ما ملأ آدمي وعاء شرا من بطن، بحسب ابن آدم أكلات يقمن صلبه، فإن كان لا محالة، فثلث لطعامه، وثلث لشراب"
+    },
+    {
+     "label": "YouTube description",
+     "text": "ما ملأ آدمي وعاء شرا من بطن، بحسب ابن آدم أكلات يقمن صلبه، فإن كان لا محالة، فثلث لطعامه، وثلث لشرابه، وثلث لنفسه\nعَنْ المِقْدَامِ بْنِ مَعْدِي كَرِبَ رَضِيَ اللَّهُ عَنْهُ قَالَ: سَمِعْتُ رَسُولَ اللهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَقُولُ: «مَا مَلأَ آدَمِيٌّ وِعَاءً شَرًّا مِنْ بَطْنٍ، بِحَسْبِ ابْنِ آدَمَ أَكَلاَتٌ يُقِمْنَ صُلْبَهُ، فَإِنْ كَانَ لَا مَحَالَةَ، فَثُلُثٌ لِطَعَامِهِ، وَثُلُثٌ لِشَرَابِهِ، وَثُلُثٌ لِنَفَسِهِ».\nرواه الإمام أحمد والترمذي والنسائي وابن ماجه · صحيح · سنن الترمذي (4/ 188) (2380).\n\nThe son of Adam does not fill any vessel worse than his stomach. It is enough for the son of Adam to eat a few mouthfuls to straighten his back, but if he must (fill his stomach), then one-third for his food, one-third for his drink, and one-third for his breath\nAl-Miqdām ibn Ma‘di Karib (may Allah be pleased with him) reported: I heard the Messenger of Allah (ﷺ) say: \"The son of Adam does not fill any vessel worse than his stomach. It is enough for the son of Adam to eat a few mouthfuls to straighten his back, but if he must (fill his stomach), then one-third for his food, one-third for his drink, and one-third for his breath.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/4723\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Anas) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 3 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « The son of Adam does not fill any vessel worse than his stomach. It is enough for the son of Adam to eat a few mouthfuls to straighten his back, but if he must (fill his stomach), then one-third for his food, one-third for his drink, and one-third for his breath » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-4723"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h4723_P · HadeethEnc 4723 · video sha256 ae685104ce00",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4723_P/BidunRiyaa_h4723_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4723_P/BidunRiyaa_h4723_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4723_P/BidunRiyaa_h4723_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4723_P/BidunRiyaa_h4723_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h2758_P",
+  "h2945_P",
+  "h3053_P",
+  "h3097_P",
+  "h3433_P@v2",
+  "h3561_P@v2",
+  "h3569_P@v2",
+  "h3580_P@v2",
+  "h3591_P@v2",
+  "h3653_P@v2",
+  "h3701_P@v2",
+  "h3703_P@v2",
+  "h3706_P@v2",
+  "h3732_P@v2",
+  "h3753_P@v2",
+  "h3863_P@v2",
+  "h3880_P@v2",
+  "h4252_P@v2",
+  "h4555_P@v2",
+  "h4723_P@v2"
+ ],
+ "_video_sha256": {
+  "h2758_P": "ee9225c046e50d32975debf7a2a9b41894f8990883bac75595bdd9155796c550",
+  "h2945_P": "42c798deb6ddda61eb155202170845aabd32753fe03d7f27d8b0d1df2f71ea05",
+  "h3053_P": "f2830ea2ae6329dbe8c135038107cdf6e511b34c9df07206cdcd085ea19b0c6e",
+  "h3097_P": "c60cffe8143064e226ccdcf38324b937ad4f8a8804a07acb3815b9f13fdc34b3",
+  "h3433_P@v2": "298e885903b920c5310b72a77609b5b9b8af118b9c193ee3781ccceea7284dc9",
+  "h3561_P@v2": "90c714da47163849e5157d4a0cf0bddbfc227d14603c9495287873f2f7aad382",
+  "h3569_P@v2": "e625b482a386887c88372b7fb73304fdbf8eae2f56957f506f4981a0f0435357",
+  "h3580_P@v2": "7eb540df0836fd5b80c63c5bfca4228cee2949d508a57f5cd807a38884467040",
+  "h3591_P@v2": "4adf2582acd0b7069e99e0e632f7ca8d3bf8b318c61d5bfa8b50f05526711808",
+  "h3653_P@v2": "8041653b9277cb7e1c85d51b7b1567f88e19e0436561486937bce90420bfabac",
+  "h3701_P@v2": "c1ec8e644892503fa6dbec229470b739e3e738f8296da41782711e9d36e4682a",
+  "h3703_P@v2": "7919a4577f2c5d70d92fe3b5423b86707d78b1cb31410fd06a2c3f4e42fef4f8",
+  "h3706_P@v2": "6a9c42380027c2f546793364f83ad2306d5867999d26413dbb11df01edd9d174",
+  "h3732_P@v2": "daa5acb772935279315b9f5cd0e391792f899f15d7f26014b465eb17eec63f20",
+  "h3753_P@v2": "7474b30e59cbe0d97ae714ffdab8090e36799c40c7f1766a30b15a6a1df89abe",
+  "h3863_P@v2": "65e370318b6202b53e21815d0de4ace36edfdbf0095ec3d4ea89deaeefb485a2",
+  "h3880_P@v2": "cbcd97a60931d9c3f3d13c3c3a49c501f09dd8ec1b4ac0b6bde703a62e443a37",
+  "h4252_P@v2": "0c9ec3b7bb5a6ebecefd77217172a2fa73b60a4cd9464046d260145c356871a3",
+  "h4555_P@v2": "41871b8cdd7b7a1e5ae8199719b29ebfcfaec05abfa8a9e3eb1be405d71034bd",
+  "h4723_P@v2": "ae685104ce00d098464d7e9a9d3200dd393e62753b8a453d0cf3e977fa25093e"
+ }
+}

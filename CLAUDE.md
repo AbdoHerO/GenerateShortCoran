@@ -148,8 +148,12 @@ The owner wants the production to run without stopping and without their action:
   - nothing literal of the unseen;
   - no violence;
   - the staging adds no event that the hadith does not tell.
-- **Autonomous operation** (owner, 2026-12-18): maximise the token-consuming creative work (writing new episodes)
-  while the weekly usage allows; renders, voices and builds run in background queues and may finish later.
+- **No more new episodes (owner decision 2026-12-20, supersedes the 2026-12-18 "maximise new episodes" rule):**
+  finish the episodes already in progress (the last six: 3342, 3588, 3599, 3518, 3718, 3135) and everything already
+  built, plus the re-voice (ElevenLabs) + branding of the older reels uploaded as « - v2 »; after that, start no new
+  hadith episode. Never change the Quran videos.
+- **Autonomous operation** (owner, 2026-12-18): renders, voices and builds run in background queues and may finish
+  later.
   - Check the 5-hour usage at every turn.
   - At ≥95%: stop the token work, leave background jobs running, and `send_later` or `update_trigger` the resume at
     reset + 1 min.

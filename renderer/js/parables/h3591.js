@@ -361,8 +361,22 @@ function labelAt(key, t) {
   return [K.W / 2, cam.hy - 470];
 }
 
+// ------------------------------------------------------------------ time map (pipeline/vo_retime.py)
+// The voice-over needs more time on some lines: the shots play slower between those caption starts.
+// Pairs [new time, old time]; the shots keep their old times, the captions and sounds (scene json) use the new ones.
+const __TW = [[0.000, 0.000], [1.050, 1.050], [6.278, 4.600], [29.678, 28.000]];
+let __TN = 0;
+function __tw(t) {
+  for (let i = 1; i < __TW.length; i++) if (t <= __TW[i][0]) {
+    const [n0, o0] = __TW[i - 1], [n1, o1] = __TW[i];
+    return n1 > n0 ? o0 + (t - n0) * (o1 - o0) / (n1 - n0) : o0;
+  }
+  return t - (__TW[__TW.length - 1][0] - __TW[__TW.length - 1][1]);
+}
+function __twDraw(ctx, t, K) { __TN = t; return draw(ctx, __tw(t), K); }
+
 export default {
-  style: 'landscape', setup, draw, labelAt,
+  style: 'landscape', setup, draw: __twDraw, labelAt,
   labelStyle: 'plain', labelHalo: 1.0,
   hookRegion: { top: 250, bottom: 880 }, hookBias: 0.05,
   endRegion: { top: 230, bottom: 980 }, endBias: 0.25,

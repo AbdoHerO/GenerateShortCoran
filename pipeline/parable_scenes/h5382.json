@@ -1,15 +1,75 @@
 {
- "hid": "5382", "style": "night_house", "theme": "night", "duration": 23.0,
- "hook": [1.0, 4.4],
+ "hid": "5382",
+ "style": "night_house",
+ "theme": "night",
+ "duration": 23.0,
+ "hook": [
+  1.0,
+  4.4
+ ],
  "labels": [
-  {"key": "sajid", "ar": ["وهو ساجد", 1], "en": ["while he is prostrating", 1], "start": 6.0, "end": 10.0},
-  {"key": "dua", "ar": ["فأكثروا الدعاء", 1], "en": ["so increase supplication", 1], "start": 10.8, "end": 14.8}
+  {
+   "key": "sajid",
+   "ar": [
+    "وهو ساجد",
+    1
+   ],
+   "en": [
+    "while he is prostrating",
+    1
+   ],
+   "start": 6.0,
+   "end": 10.0
+  },
+  {
+   "key": "dua",
+   "ar": [
+    "فأكثروا الدعاء",
+    1
+   ],
+   "en": [
+    "so increase supplication",
+    1
+   ],
+   "start": 10.8,
+   "end": 14.8
+  }
  ],
  "split": null,
- "pages": [15.8, 21.0], "source_at": 18.4, "outro": [21.0, 23.0],
+ "pages": [
+  15.8,
+  21.0
+ ],
+ "source_at": 18.4,
+ "outro": [
+  21.0,
+  23.0
+ ],
  "sfx": [
-  {"type": "crickets", "start": 0.4, "end": 15.5, "gain": 0.22},
-  {"type": "shimmer", "start": 9.5, "end": 16.5, "gain": 0.16},
-  {"type": "shimmer", "start": 16.0, "end": 23.0, "gain": 0.12}
- ]
+  {
+   "type": "crickets",
+   "start": 0.4,
+   "end": 15.5,
+   "gain": 0.22
+  },
+  {
+   "type": "shimmer",
+   "start": 9.5,
+   "end": 16.5,
+   "gain": 0.16
+  },
+  {
+   "type": "shimmer",
+   "start": 16.0,
+   "end": 23.0,
+   "gain": 0.12
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
 }

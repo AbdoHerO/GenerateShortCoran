@@ -1,0 +1,498 @@
+{
+ "hid": "5351",
+ "style": "story_wrestle",
+ "theme": "ivory",
+ "duration": 62.6,
+ "hook": [
+  1.0,
+  8.8
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "«ليس الشديد بالصرعة،",
+    1
+   ],
+   "en": [
+    "\"The strong man is not the one who can overpower others;",
+    1
+   ],
+   "start": 21.6,
+   "end": 49.2
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "انما الشديد الذي يملك نفسه عند الغضب».",
+    1
+   ],
+   "en": [
+    "rather, the strong man is the one who controls himself when he is angry.\"",
+    1
+   ],
+   "start": 36.6,
+   "end": 49.2
+  }
+ ],
+ "split": null,
+ "pages": [
+  50.0,
+  58.0
+ ],
+ "source_at": 54.0,
+ "outro": [
+  58.0,
+  62.6
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 62.6,
+   "gain": 0.04
+  },
+  {
+   "type": "shimmer",
+   "start": 0.0,
+   "end": 62.6,
+   "gain": 0.025
+  },
+  {
+   "type": "bustle",
+   "start": 1.0,
+   "end": 25.4,
+   "gain": 0.07
+  },
+  {
+   "type": "bustle",
+   "start": 25.4,
+   "end": 50.0,
+   "gain": 0.04
+  },
+  {
+   "type": "steps",
+   "start": 1.0,
+   "end": 5.6,
+   "period": 0.45,
+   "offset": 1.0,
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "start": 5.6,
+   "end": 9.0,
+   "period": 0.56,
+   "offset": 5.6,
+   "gain": 0.15
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 9.2,
+   "end": 11.6,
+   "at": [
+    9.3,
+    9.5,
+    10.2,
+    10.9,
+    11.4
+   ],
+   "gain": 0.15
+  },
+  {
+   "type": "steps",
+   "start": 9.6,
+   "end": 11.8,
+   "period": 0.38,
+   "offset": 9.6,
+   "gain": 0.12
+  },
+  {
+   "type": "swish",
+   "start": 11.6,
+   "end": 12.4,
+   "at": [
+    11.85
+   ],
+   "gain": 0.16
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 12.2,
+   "end": 12.9,
+   "at": [
+    12.4
+   ],
+   "gain": 0.24
+  },
+  {
+   "type": "swell",
+   "start": 12.45,
+   "end": 15.4,
+   "period": 2.9,
+   "offset": 12.45,
+   "gain": 0.1
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 12.6,
+   "end": 15.2,
+   "at": [
+    12.65,
+    13.15,
+    13.75,
+    14.1,
+    14.4
+   ],
+   "gain": 0.13
+  },
+  {
+   "type": "steps",
+   "start": 15.2,
+   "end": 16.9,
+   "period": 0.55,
+   "offset": 15.2,
+   "gain": 0.14
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 17.1,
+   "end": 19.6,
+   "at": [
+    17.2,
+    17.4,
+    18.2,
+    18.9,
+    19.5
+   ],
+   "gain": 0.15
+  },
+  {
+   "type": "steps",
+   "start": 17.5,
+   "end": 20.0,
+   "period": 0.36,
+   "offset": 17.5,
+   "gain": 0.13
+  },
+  {
+   "type": "swish",
+   "start": 19.8,
+   "end": 20.6,
+   "at": [
+    20.05
+   ],
+   "gain": 0.18
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 20.5,
+   "end": 21.2,
+   "at": [
+    20.7
+   ],
+   "gain": 0.28
+  },
+  {
+   "type": "swell",
+   "start": 20.75,
+   "end": 23.4,
+   "period": 2.6,
+   "offset": 20.75,
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 20.9,
+   "end": 24.2,
+   "at": [
+    20.95,
+    21.45,
+    21.95,
+    22.6,
+    23.3
+   ],
+   "gain": 0.13
+  },
+  {
+   "type": "steps",
+   "start": 24.5,
+   "end": 25.8,
+   "period": 0.52,
+   "offset": 24.5,
+   "gain": 0.15
+  },
+  {
+   "type": "coins",
+   "start": 26.2,
+   "end": 26.8,
+   "at": [
+    26.32
+   ],
+   "gain": 0.18
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 26.8,
+   "end": 27.2,
+   "at": [
+    26.95
+   ],
+   "gain": 0.08
+  },
+  {
+   "type": "steps",
+   "start": 27.2,
+   "end": 29.05,
+   "period": 0.56,
+   "offset": 27.2,
+   "gain": 0.15
+  },
+  {
+   "type": "steps",
+   "start": 27.6,
+   "end": 29.05,
+   "period": 0.36,
+   "offset": 27.6,
+   "gain": 0.2
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 29.0,
+   "end": 29.3,
+   "at": [
+    29.05
+   ],
+   "gain": 0.15
+  },
+  {
+   "type": "swish",
+   "start": 29.1,
+   "end": 29.7,
+   "at": [
+    29.18
+   ],
+   "gain": 0.2
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 29.3,
+   "end": 30.1,
+   "at": [
+    29.39,
+    29.77
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 29.7,
+   "end": 30.4,
+   "at": [
+    29.77
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "splash",
+   "start": 29.77,
+   "end": 30.9,
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 30.3,
+   "end": 30.8,
+   "at": [
+    30.45
+   ],
+   "gain": 0.15
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 30.4,
+   "end": 31.0,
+   "at": [
+    30.45
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "swell",
+   "start": 31.1,
+   "end": 33.6,
+   "period": 2.5,
+   "offset": 31.1,
+   "gain": 0.07
+  },
+  {
+   "type": "steps",
+   "start": 32.8,
+   "end": 33.3,
+   "period": 0.5,
+   "offset": 32.8,
+   "gain": 0.12
+  },
+  {
+   "type": "swell",
+   "start": 34.3,
+   "end": 35.7,
+   "period": 1.4,
+   "offset": 34.3,
+   "gain": 0.09
+  },
+  {
+   "type": "swell",
+   "start": 35.8,
+   "end": 37.6,
+   "period": 1.8,
+   "offset": 35.8,
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "start": 37.6,
+   "end": 38.2,
+   "period": 0.4,
+   "offset": 37.6,
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 38.2,
+   "end": 38.8,
+   "at": [
+    38.3,
+    38.55
+   ],
+   "gain": 0.13
+  },
+  {
+   "type": "cicadas",
+   "start": 36.8,
+   "end": 49.8,
+   "gain": 0.04
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 41.1,
+   "end": 43.0,
+   "at": [
+    41.3,
+    42.75
+   ],
+   "gain": 0.11
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 42.7,
+   "end": 43.3,
+   "at": [
+    42.8
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "steps",
+   "start": 43.0,
+   "end": 47.4,
+   "period": 0.5,
+   "offset": 43.0,
+   "gain": 0.14
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 44.1,
+   "end": 44.7,
+   "at": [
+    44.3
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 45.2,
+   "end": 48.6,
+   "at": [
+    45.3,
+    45.9,
+    46.5,
+    47.1,
+    47.7,
+    48.3
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 48.5,
+   "end": 50.2,
+   "at": [
+    48.65,
+    48.95,
+    49.95
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "start": 50.4,
+   "end": 62.6,
+   "period": 0.6,
+   "offset": 50.4,
+   "gain": 0.13
+  },
+  {
+   "type": "crickets",
+   "start": 52.0,
+   "end": 62.6,
+   "gain": 0.2
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 62.6,
+   "at": [
+    8.8,
+    14.6,
+    16.6,
+    23.6,
+    25.8,
+    27.6,
+    29.55,
+    30.9,
+    34.2,
+    36.8,
+    42.4,
+    46.0,
+    49.8
+   ],
+   "gain": 0.08
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

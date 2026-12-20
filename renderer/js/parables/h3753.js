@@ -1114,7 +1114,7 @@ function labelAt(key, t) {
 // ------------------------------------------------------------------ time map (pipeline/vo_retime.py)
 // The voice-over needs more time on some lines: the shots play slower between those caption starts.
 // Pairs [new time, old time]; the shots keep their old times, the captions and sounds (scene json) use the new ones.
-const __TW = [[0.000, 0.000], [1.050, 1.050], [8.289, 6.300], [68.389, 66.400]];
+const __TW = [[0.000, 0.000], [1.050, 1.050], [6.975, 6.300], [67.075, 66.400]];
 let __TN = 0;
 function __tw(t) {
   for (let i = 1; i < __TW.length; i++) if (t <= __TW[i][0]) {

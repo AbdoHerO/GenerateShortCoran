@@ -1,0 +1,19 @@
+{
+ "hid": "3599",
+ "style": "story_upper_hand",
+ "theme": "ivory",
+ "duration": 68.5,
+ "hook": [1.0, 6.6],
+ "labels": [
+  {"key": "c1", "ar": ["وذكر الصدقة،", 1], "en": ["mentioning charity", 1], "start": 8.8, "end": 11.6},
+  {"key": "c2", "ar": ["والتعفف، والمسألة:", 1], "en": ["and refraining from asking people:", 1], "start": 15.8, "end": 19.2},
+  {"key": "c3", "ar": ["اليد العليا خير من اليد السفلى،", 1], "en": ["The upper hand is better than the lower hand;", 1], "start": 35.6, "end": 40.4},
+  {"key": "c4", "ar": ["فاليد العليا: هي المنفقة،", 1], "en": ["the upper hand is the giving hand,", 1], "start": 41.0, "end": 44.9},
+  {"key": "c5", "ar": ["والسفلى: هي السائلة", 1], "en": ["and the lower hand is the begging hand.", 1], "start": 45.4, "end": 48.8}
+ ],
+ "split": null,
+ "pages": [54.4, 64.0],
+ "source_at": 59.6,
+ "outro": [64.0, 68.5],
+ "sfx": []
+}
