@@ -866,6 +866,7 @@ export function counter(ctx, cx, cy, value, { size = 84, col = '#f6d48c', a = 1,
 
 // ================================================================ text (all strings from render_data)
 let D, cv, ctx, SCENE, K;
+let LOGO = null;   // the owner's brand badge (render_data brand.logo), drawn on the cover, the corner mark and the end card
 const MC = new Map();
 const fnt = (size, fam, wt) => `${wt ? wt + ' ' : ''}${+size.toFixed(1)}px ${fam}`;
 function measure(font, s, dir = 'rtl', ls = 0) {
@@ -1016,6 +1017,18 @@ function layoutText() {
     textItem(D.brand.en, { fam: EN, wt: 600, size: 24, lh: 1.2, dir: 'ltr', ls: 7, col: PAL.goldD, anim: 'fade', shadow: 0.7 }),
   ]));
   TX.outro = outro;
+  // brand mark + end card (owner 2026-12-20): logo, the hadith's title, the Instagram account
+  const handle = D.brand.handle || '';
+  TX.handleSmall = handle ? prerender(stack([textItem(handle, { fam: EN, wt: 600, size: 30, lh: 1.1, dir: 'ltr', col: PAL.cream, anim: 'fade', shadow: 0.85 })])) : null;
+  TX.outTitle = prerender(fit((s) => [
+    textItem(hookC.ar, { fam: RUQ, wt: 700, size: Math.round(66 * s), lh: 1.3, col: PAL.cream, anim: 'fade', shadow: 0.8, maxW: 900 }),
+    gap(18 * s), orn(150),
+  ], 420, 'end card title'));
+  TX.outHandle = handle ? prerender(stack([
+    textItem(handle, { fam: EN, wt: 600, size: 56, lh: 1.15, dir: 'ltr', col: PAL.cream, anim: 'fade', shadow: 0.8 }),
+    gap(10),
+    textItem(`${D.brand.platform || 'Instagram'}`, { fam: EN, wt: 500, size: 26, lh: 1.2, dir: 'ltr', ls: 6, col: PAL.goldD, anim: 'fade', shadow: 0.8 }),
+  ])) : null;
   // hadith pages (+ the source block under the last page)
   const er = SCENE.endRegion || { top: 250, bottom: 1180 };
   const S = D.source, gradeLine = [S.attribution_ar, S.grade_label_ar && S.grade_ar ? `${S.grade_label_ar}: ${S.grade_ar}` : S.grade_ar].filter(Boolean).join('  ·  ');
@@ -1087,7 +1100,10 @@ function drawText(t) {
     const shimmer = prog(t, 1.0, 2.6);
     drawBlock(TX.hook, W / 2, TX.hookTop - (1 - outA) * 30, outA, (it) => ({ p: 1, a: 1 }));
     if (shimmer > 0 && shimmer < 1) glow(ctx, lerp(W + 100, -100, ease.inOutSine(shimmer)), TX.hookTop + TX.hook.h * 0.45, 160, '#ffe2a8', 0.25 * Math.sin(Math.PI * shimmer), 'lighter', 0.6);
-    drawBlock(TX.brandSmall, W / 2, 118, outA * (SCENE.coverBrand === false ? 0 : 1), () => ({ p: 1, a: 1 }));
+    if (SCENE.coverBrand !== false) {
+      if (LOGO) drawLogo(W / 2, 128, 150, outA, t);
+      else drawBlock(TX.brandSmall, W / 2, 118, outA, () => ({ p: 1, a: 1 }));
+    }
   }
   // labels
   for (const b of TX.labels) {
@@ -1124,11 +1140,79 @@ function drawText(t) {
       return { p: prog(t, at, at + d), a: 1 };
     });
   }
-  if (outro && t > outro.start - 0.1) {
-    const a = ease.outCubic(prog(t, outro.start + 0.1, outro.start + 0.9));
-    const er = SCENE.endRegion || { top: 250, bottom: 1180 }, top = (er.top + er.bottom) / 2 - TX.brandBig.h / 2 - (1 - a) * 20;
-    glow(ctx, W / 2, top + TX.brandBig.h / 2, 420, '#ffd58a', 0.12 * a);
-    drawBlock(TX.brandBig, W / 2, top, a, (it) => ({ p: prog(t, outro.start + 0.2, outro.start + 1.0), a: 1 }));
+  // the brand mark (logo + account) over the whole story, from the hook's end to the end card
+  if (LOGO && TX.handleSmall) {
+    const ma = Math.min(ease.outCubic(prog(t, hk.end - 0.2, hk.end + 0.6)), outro ? 1 - ease.inCubic(prog(t, outro.start - 0.4, outro.start + 0.2)) : 1);
+    if (ma > 0.004) drawMark(ma, t);
+  }
+  if (outro && t > outro.start - 0.4) drawEndCard(t, outro);
+}
+
+// ---------------------------------------------------------------- brand (owner 2026-12-20)
+function drawLogo(cx, cy, d, a, t, ring = false) {
+  if (!LOGO || a <= 0.004) return;
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = d * 0.12; ctx.shadowOffsetY = d * 0.03;
+  ctx.drawImage(LOGO, cx - d / 2, cy - d / 2, d, d);
+  ctx.shadowColor = 'transparent';
+  if (ring) {
+    // a slow golden ring around the badge (keeps the end card alive)
+    ctx.strokeStyle = rgba(PAL.gold, 0.85); ctx.lineWidth = 3; ctx.setLineDash([d * 0.06, d * 0.045]);
+    ctx.lineDashOffset = -t * d * 0.08;
+    ctx.beginPath(); ctx.arc(cx, cy, d * 0.56, 0, TAU); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = rgba(PAL.gold, 0.35); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, d * 0.6 + 4 * Math.sin(t * 2.2), 0, TAU); ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawMark(a, t) {
+  // bottom-centre pill: badge + @account, above the area the reel apps cover with their own buttons
+  const d = 66, tw = TX.handleSmall.w ?? Math.max(...TX.handleSmall.items.filter((x) => x.k === 'text').flatMap((x) => x.lines.map((l) => l.w)));
+  const pw = d + 18 + tw + 46, ph = d + 16, cx = W / 2, cy = H - 300;
+  ctx.save(); ctx.globalAlpha = a * 0.92;
+  ctx.fillStyle = 'rgba(10,12,24,0.55)'; ctx.beginPath(); ctx.roundRect(cx - pw / 2, cy - ph / 2, pw, ph, ph / 2); ctx.fill();
+  ctx.strokeStyle = rgba(PAL.gold, 0.55); ctx.lineWidth = 1.4; ctx.beginPath(); ctx.roundRect(cx - pw / 2, cy - ph / 2, pw, ph, ph / 2); ctx.stroke();
+  ctx.restore();
+  drawLogo(cx - pw / 2 + 8 + d / 2, cy, d, a * 0.97, t);
+  drawBlock(TX.handleSmall, cx - pw / 2 + 8 + d + 18 + tw / 2, cy - TX.handleSmall.h / 2, a, () => ({ p: 1, a: 1 }));
+}
+function igGlyph(cx, cy, s, a) {
+  // the Instagram camera glyph, drawn (rounded square, lens, flash dot) in the app's warm gradient
+  ctx.save(); ctx.globalAlpha = a;
+  const g = ctx.createLinearGradient(cx - s / 2, cy + s / 2, cx + s / 2, cy - s / 2);
+  g.addColorStop(0, '#feda75'); g.addColorStop(0.35, '#fa7e1e'); g.addColorStop(0.6, '#d62976'); g.addColorStop(0.85, '#962fbf'); g.addColorStop(1, '#4f5bd5');
+  ctx.strokeStyle = g; ctx.lineWidth = s * 0.09;
+  ctx.beginPath(); ctx.roundRect(cx - s / 2, cy - s / 2, s, s, s * 0.28); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, s * 0.22, 0, TAU); ctx.stroke();
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx + s * 0.27, cy - s * 0.27, s * 0.055, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+function drawEndCard(t, outro) {
+  const a = ease.outCubic(prog(t, outro.start - 0.3, outro.start + 0.6));
+  if (a <= 0.004) return;
+  // darken the picture (it keeps moving underneath)
+  ctx.save(); ctx.globalAlpha = 0.78 * a;
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, 'rgba(8,10,20,0.92)'); g.addColorStop(0.5, 'rgba(10,12,24,0.86)'); g.addColorStop(1, 'rgba(8,10,20,0.94)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+  const logoD = 340, gap1 = 70, gap2 = 50, gap3 = 26;
+  const hT = TX.outTitle.h, hH = TX.outHandle ? TX.outHandle.h : 0, ig = TX.outHandle ? 86 : 0;
+  const total = logoD + gap1 + hT + (TX.outHandle ? gap2 + ig + gap3 + hH : 0);
+  let y = Math.max(160, (H - total) / 2 - 40) - (1 - a) * 24;
+  const breathe = 1 + 0.015 * Math.sin(t * 1.8);
+  glow(ctx, W / 2, y + logoD / 2, 520, '#ffd58a', 0.16 * a);
+  drawLogo(W / 2, y + logoD / 2, logoD * breathe, a, t, true);
+  y += logoD + gap1;
+  drawBlock(TX.outTitle, W / 2, y, a, () => ({ p: prog(t, outro.start + 0.2, outro.start + 1.0), a: 1 }));
+  y += hT;
+  if (TX.outHandle) {
+    y += gap2;
+    const ia = ease.outCubic(prog(t, outro.start + 0.6, outro.start + 1.3));
+    igGlyph(W / 2, y + ig / 2, ig * (0.85 + 0.15 * ia), a * ia);
+    y += ig + gap3;
+    drawBlock(TX.outHandle, W / 2, y, a * ia, () => ({ p: prog(t, outro.start + 0.8, outro.start + 1.6), a: 1 }));
   }
 }
 
@@ -1143,6 +1227,14 @@ async function init(data) {
   const specs = [[`64px ${AR}`, pa], [`700 64px ${RUQ}`, pa], [`500 30px ${EN}`, pe], [`600 30px ${EN}`, pe]];
   await Promise.all(specs.map(([f, s]) => document.fonts.load(f, s)));
   for (const [f] of specs) R.fontsOk[f] = document.fonts.check(f);
+  if (D.brand?.logo) {
+    LOGO = await new Promise((ok) => {
+      const im = new Image();
+      im.onload = () => ok(im);
+      im.onerror = () => { R.warnings.push('brand logo not found: ' + D.brand.logo); ok(null); };
+      im.src = D.brand.logo;
+    });
+  }
   buildTextures();
   [SCR, SCRX] = mk(W, 480);
   SCENE = (await import(`./parables/${D.scene}.js`)).default;

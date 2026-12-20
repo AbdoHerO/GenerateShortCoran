@@ -21,6 +21,8 @@ from hadith_prepare import LABELS, split_intro  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FPS, W, H = 30, 1080, 1920
+OUTRO_MIN = 4.5                    # seconds of end card (logo, hadith title, Instagram account)
+SOCIAL_HANDLE = "@without_riya2"   # the owner's Instagram account (instagram.com/without_riya2)
 DIAC = "[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]*"
 ALEF = "[اأإآٱ]"
 
@@ -168,14 +170,21 @@ def prepare(scene_id):
               "refs_ar": refs, "credit_ar": LABELS["credit_ar"], "credit_en": LABELS["credit_en"],
               "start": cfg["source_at"], "end": cfg["outro"][0]}
     D = cfg["duration"]
+    # end card (owner 2026-12-20): logo, hadith title and the Instagram account - at least OUTRO_MIN seconds, the reel
+    # is lengthened if the scene gave it less (the picture keeps playing under the card)
+    outro = [float(cfg["outro"][0]), float(cfg["outro"][1])]
+    if outro[1] - outro[0] < OUTRO_MIN:
+        outro[1] = round(outro[0] + OUTRO_MIN, 2)
+        D = round(max(D, outro[1]), 2)
     # cards: the same timing contract as the reminder reels (sfx.py puts a whoosh at each card start)
     cards = [{"type": "hook", "ar": title_ar, "en": title_en, "start": cfg["hook"][0], "end": cfg["hook"][1]},
              {"type": "hadith", "start": pt[0], "end": pt[-1]},
-             {"type": "source", "start": cfg["source_at"], "end": cfg["outro"][0]},
-             {"type": "outro", "start": cfg["outro"][0], "end": cfg["outro"][1]}]
+             {"type": "source", "start": cfg["source_at"], "end": outro[0]},
+             {"type": "outro", "start": outro[0], "end": outro[1]}]
     rd = {"kind": "parable", "id": f"h{hid}_P", "fps": FPS, "W": W, "H": H, "duration": D,
           "scene": scene_id, "style": cfg["style"], "theme": cfg["theme"],
-          "brand": {"ar": LABELS["brand_ar"], "en": LABELS["brand_en"]},
+          "brand": {"ar": LABELS["brand_ar"], "en": LABELS["brand_en"], "logo": "assets/brand/without_riyaa_logo.png",
+                    "handle": SOCIAL_HANDLE, "platform": "Instagram"},
           "cover": {"title_ar": title_ar, "title_en": title_en,
                     "label_ar": LABELS["cover_label_ar"], "label_en": LABELS["cover_label_en"]},
           "labels": labels, "pages": pages, "source": source, "cards": cards,

@@ -115,6 +115,52 @@ def run_tts(items, ref, ref_text, d):
         raise SystemExit("TTS failed: " + r.stderr[-1500:])
 
 
+# ElevenLabs (owner 2026-12-20: the SILMA voice sounded robotic). The owner picked samples 1-5; no. 6 (Hijazi) is never
+# used for hadith. Each episode gets one narrator voice from this pool, rotating over the episodes ("mix them").
+# The API key lives only in the environment (ELEVENLABS_API_KEY), never in a file of the repo.
+EL_VOICES = {"Jeddawi": "yXEnnEln9armDCyhkXcA", "Mazen": "rPNcQ53R703tTmtue1AT", "Chaouki": "G1HOkzin3NMwRHSq60UI",
+             "Anas": "R6nda3uM038xEEKi7GFl", "Omar": "xvhpbk8otnNHtT3fjCpr"}
+EL_MODEL, EL_TRIES = "eleven_multilingual_v2", 3
+
+
+def engine():
+    return os.environ.get("VO_ENGINE") or ("elevenlabs" if os.environ.get("ELEVENLABS_API_KEY") else "silma")
+
+
+def el_voice(hid):
+    names = list(EL_VOICES)
+    name = os.environ.get("VO_VOICE") or names[int(re.sub(r"\D", "", str(hid)) or 0) % len(names)]
+    return name, EL_VOICES[name]
+
+
+def run_tts_eleven(items, voice_id, d):
+    import urllib.error
+    import urllib.request
+    key = os.environ["ELEVENLABS_API_KEY"]
+    for it in items:
+        body = json.dumps({"text": it["text"], "model_id": EL_MODEL, "seed": int(it["seed"]) % 4294967295,
+                           "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True}}).encode()
+        mp3 = it["wav"][:-4] + ".mp3"
+        for k in range(5):
+            req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128", data=body,
+                                         headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg",
+                                                  "User-Agent": "vo-pipeline/1.0"})
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    pathlib.Path(mp3).write_bytes(r.read())
+                break
+            except urllib.error.HTTPError as e:
+                if e.code in (429, 500, 502, 503, 504) and k < 4:
+                    time.sleep(5 * (k + 1)); continue
+                raise SystemExit(f"ElevenLabs TTS failed (HTTP {e.code}): {e.read()[:300]!r}")
+            except urllib.error.URLError as e:
+                if k < 4:
+                    time.sleep(5 * (k + 1)); continue
+                raise SystemExit(f"ElevenLabs TTS failed: {e.reason}")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ac", "1", "-ar", "44100", it["wav"]], check=True)
+        pathlib.Path(mp3).unlink()
+
+
 def run_asr(items, d):
     job, res = d / "_asr_job.json", d / "_asr_res.json"
     job.write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
@@ -158,12 +204,21 @@ def make(hid, parts=("title", "hadeeth"), out=None, labels_rd=None):
             raise SystemExit(f"h{hid}: the {part} contains a Quran quotation - the AI voice never reads the Quran")
         for s in (sentences(text) if part != "title" else [re.sub(r"[«»\u200c\u200d]", "", text)]):
             segs.append({"part": part, "text": s})
-    ref, ref_text = ref_voice()
+    eng = engine()
+    if eng == "elevenlabs":
+        vname, vid = el_voice(hid)
+        tries, eng_label = EL_TRIES, f"ElevenLabs {EL_MODEL}, voice {vname}"
+    else:
+        ref, ref_text = ref_voice()
+        tries, eng_label = TRIES, "SILMA TTS v1 (Apache-2.0), local CPU"
     best = {}
     todo = list(range(len(segs)))
-    for attempt in range(TRIES):
+    for attempt in range(tries):
         items = [{"text": segs[i]["text"], "wav": str(d / f"seg_{i:02d}_t{attempt}.wav"), "seed": 7 + 101 * attempt + i} for i in todo]
-        run_tts(items, ref, ref_text, d)
+        if eng == "elevenlabs":
+            run_tts_eleven(items, vid, d)
+        else:
+            run_tts(items, ref, ref_text, d)
         heard = run_asr([{"wav": it["wav"], "text": it["text"]} for it in items], d)
         for i, it in zip(todo, items):
             h = heard[it["wav"]]
@@ -183,7 +238,7 @@ def make(hid, parts=("title", "hadeeth"), out=None, labels_rd=None):
         f.unlink()
     for f in d.glob("_*"):
         f.unlink()
-    meta = {"hadeethenc_id": str(hid), "engine": "SILMA TTS v1 (Apache-2.0), local CPU", "check": f"faster-whisper small, threshold {THRESH}",
+    meta = {"hadeethenc_id": str(hid), "engine": eng_label, "check": f"faster-whisper small, threshold {THRESH}",
             "segments": segs, "flagged": [i for i, s in enumerate(segs) if s["flagged"]]}
     (d / "vo.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"h{hid}: {len(segs)} sentences, {sum(s['duration'] for s in segs):.1f} s of voice, flagged {meta['flagged']}")
