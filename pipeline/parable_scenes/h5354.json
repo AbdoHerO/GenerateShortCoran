@@ -1,0 +1,270 @@
+{
+ "hid": "5354",
+ "style": "story_guide",
+ "theme": "ivory",
+ "duration": 74.9,
+ "hook": [
+  1.0,
+  5.0
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "اني ابدع بي فاحملني",
+    1
+   ],
+   "en": [
+    "My camel has become exhausted, so give me a mount.",
+    1
+   ],
+   "start": 18.4,
+   "end": 23.0
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "«ما عندي»",
+    1
+   ],
+   "en": [
+    "\"I do not have any.\"",
+    1
+   ],
+   "start": 23.9,
+   "end": 26.7
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "يا رسول الله، انا ادله على من يحمله",
+    1
+   ],
+   "en": [
+    "O Messenger of Allah, I can guide him to one who will give him a mount.",
+    1
+   ],
+   "start": 27.7,
+   "end": 33.5
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "«من دل على خير فله مثل اجر فاعله»",
+    1
+   ],
+   "en": [
+    "\"Whoever guides to a good deed will get the same reward as the doer of that deed.\"",
+    1
+   ],
+   "start": 52.2,
+   "end": 57.8
+  }
+ ],
+ "split": {
+  "ar": [
+   "فقال رجل",
+   1
+  ],
+  "en": [
+   "Someone said",
+   1
+  ]
+ },
+ "pages": [
+  58.4,
+  64.0,
+  70.4
+ ],
+ "source_at": 67.4,
+ "outro": [
+  70.4,
+  74.9
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 74.9,
+   "gain": 0.08
+  },
+  {
+   "type": "shimmer",
+   "start": 1.0,
+   "end": 11.0,
+   "gain": 0.05
+  },
+  {
+   "type": "steps",
+   "start": 10.6,
+   "end": 14.3,
+   "period": 0.39,
+   "offset": 10.62,
+   "gain": 0.22
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 14.8,
+   "end": 15.8,
+   "at": [
+    14.92,
+    15.47
+   ],
+   "gain": 0.9
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 15.0,
+   "end": 47.6,
+   "at": [
+    15.05,
+    16.5,
+    17.4,
+    18.75,
+    20.7,
+    32.0,
+    33.3,
+    41.0,
+    42.0,
+    44.2,
+    44.5,
+    46.9,
+    47.3
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "cicadas",
+   "start": 20.5,
+   "end": 34.4,
+   "gain": 0.06
+  },
+  {
+   "type": "steps",
+   "start": 27.2,
+   "end": 31.7,
+   "period": 0.76,
+   "offset": 27.3,
+   "gain": 0.45
+  },
+  {
+   "type": "bustle",
+   "start": 34.0,
+   "end": 48.0,
+   "gain": 0.07
+  },
+  {
+   "type": "steps",
+   "start": 34.4,
+   "end": 39.4,
+   "period": 0.745,
+   "offset": 34.45,
+   "gain": 0.4
+  },
+  {
+   "type": "steps",
+   "start": 34.4,
+   "end": 36.25,
+   "period": 0.69,
+   "offset": 34.75,
+   "gain": 0.35
+  },
+  {
+   "type": "steps",
+   "start": 37.0,
+   "end": 39.4,
+   "period": 0.69,
+   "offset": 37.05,
+   "gain": 0.35
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 36.3,
+   "end": 37.2,
+   "at": [
+    36.4,
+    36.52,
+    36.64,
+    36.76,
+    36.88
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "creak",
+   "start": 34.4,
+   "end": 39.4,
+   "at": [
+    35.0,
+    36.8,
+    38.6
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "start": 39.4,
+   "end": 40.85,
+   "period": 0.28,
+   "offset": 39.45,
+   "gain": 0.35
+  },
+  {
+   "type": "steps",
+   "start": 44.6,
+   "end": 45.5,
+   "period": 0.45,
+   "offset": 44.65,
+   "gain": 0.3
+  },
+  {
+   "type": "steps",
+   "start": 44.8,
+   "end": 46.35,
+   "period": 0.5,
+   "offset": 44.85,
+   "gain": 0.22
+  },
+  {
+   "type": "steps",
+   "start": 47.6,
+   "end": 58.0,
+   "period": 0.52,
+   "offset": 47.7,
+   "gain": 0.22
+  },
+  {
+   "type": "crickets",
+   "start": 60.0,
+   "end": 74.9,
+   "gain": 0.12
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 74.9,
+   "at": [
+    10.3,
+    15.8,
+    17.8,
+    23.3,
+    26.9,
+    34.1,
+    39.1,
+    47.25,
+    51.4
+   ],
+   "gain": 0.15
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

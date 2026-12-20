@@ -1,0 +1,436 @@
+{
+ "hid": "66252",
+ "style": "story_peace",
+ "theme": "ivory",
+ "duration": 67.47,
+ "hook": [
+  1.0,
+  8.8
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "الا اخبركم بافضل من درجة",
+    1
+   ],
+   "en": [
+    "Shall I not tell you of something better in degree than",
+    1
+   ],
+   "start": 9.4,
+   "end": 24.667
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "الصيام",
+    1
+   ],
+   "en": [
+    "fasting,",
+    1
+   ],
+   "start": 13.6,
+   "end": 24.667
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "والصلاة",
+    1
+   ],
+   "en": [
+    "prayer,",
+    1
+   ],
+   "start": 17.667,
+   "end": 24.667
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "والصدقة؟",
+    1
+   ],
+   "en": [
+    "and charity?",
+    1
+   ],
+   "start": 21.267,
+   "end": 24.667
+  },
+  {
+   "key": "c5",
+   "ar": [
+    "قالوا: بلى،",
+    1
+   ],
+   "en": [
+    "They said: Yes.",
+    1
+   ],
+   "start": 25.267,
+   "end": 27.867
+  },
+  {
+   "key": "c6",
+   "ar": [
+    "صلاح ذات البين،",
+    1
+   ],
+   "en": [
+    "Reconciling between people,",
+    1
+   ],
+   "start": 34.267,
+   "end": 53.867
+  },
+  {
+   "key": "c7",
+   "ar": [
+    "فان فساد ذات البين هي الحالقة",
+    1
+   ],
+   "en": [
+    "for discord among them is the shaver.",
+    1
+   ],
+   "start": 49.467,
+   "end": 53.867
+  }
+ ],
+ "split": null,
+ "pages": [
+  54.467,
+  62.867
+ ],
+ "source_at": 59.067,
+ "outro": [
+  62.867,
+  67.467
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 67.467,
+   "gain": 0.05
+  },
+  {
+   "type": "bustle",
+   "start": 0.0,
+   "end": 13.4,
+   "gain": 0.025
+  },
+  {
+   "type": "bustle",
+   "start": 20.667,
+   "end": 49.467,
+   "gain": 0.02
+  },
+  {
+   "type": "shimmer",
+   "start": 0.0,
+   "end": 67.467,
+   "gain": 0.035
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": 830,
+   "dir": -1,
+   "start": 1.0,
+   "end": 3.6,
+   "period": 0.58,
+   "offset": 1.0,
+   "gain": 0.22
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": -120,
+   "dir": 1,
+   "start": 2.1,
+   "end": 3.62,
+   "period": 0.58,
+   "offset": 2.1,
+   "gain": 0.24
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": 330,
+   "dir": 1,
+   "start": 5.2,
+   "end": 6.84,
+   "period": 0.58,
+   "offset": 5.2,
+   "gain": 0.24
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": 172,
+   "dir": -1,
+   "start": 6.6,
+   "end": 8.0,
+   "period": 0.6,
+   "offset": 6.6,
+   "gain": 0.2
+  },
+  {
+   "type": "creak",
+   "start": 1.0,
+   "end": 9.0,
+   "at": [
+    1.25,
+    6.45,
+    7.3,
+    8.05
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 7.0,
+   "end": 9.0,
+   "at": [
+    7.68,
+    8.55
+   ],
+   "gain": 0.22
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 4.0,
+   "end": 6.0,
+   "at": [
+    4.05,
+    4.55,
+    4.8
+   ],
+   "gain": 0.14
+  },
+  {
+   "type": "shimmer",
+   "start": 13.2,
+   "end": 17.215,
+   "gain": 0.06
+  },
+  {
+   "type": "crickets",
+   "start": 16.989,
+   "end": 21.067,
+   "gain": 0.28
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 17.215,
+   "end": 20.867,
+   "at": [
+    17.498,
+    18.117,
+    19.067,
+    19.917
+   ],
+   "gain": 0.14
+  },
+  {
+   "type": "steps",
+   "who": "C",
+   "x0": -40,
+   "dir": 1,
+   "start": 20.867,
+   "end": 22.067,
+   "period": 0.6,
+   "offset": 20.867,
+   "gain": 0.24
+  },
+  {
+   "type": "coins",
+   "start": 22.467,
+   "end": 23.467,
+   "at": [
+    22.917
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "steps",
+   "who": "C",
+   "x0": 183.2,
+   "dir": -1,
+   "start": 24.417,
+   "end": 25.067,
+   "period": 0.6,
+   "offset": 24.417,
+   "gain": 0.18
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 25.467,
+   "end": 26.967,
+   "at": [
+    25.817,
+    26.417
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "who": "C",
+   "x0": -600,
+   "dir": 1,
+   "start": 27.667,
+   "end": 31.817,
+   "period": 0.56,
+   "offset": 27.667,
+   "gain": 0.24
+  },
+  {
+   "type": "steps",
+   "who": "C",
+   "x0": 227.05,
+   "dir": -1,
+   "start": 34.067,
+   "end": 35.017,
+   "period": 0.56,
+   "offset": 34.067,
+   "gain": 0.26
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 35.267,
+   "end": 37.467,
+   "at": [
+    35.417,
+    36.167,
+    36.867
+   ],
+   "gain": 0.16
+  },
+  {
+   "type": "steps",
+   "who": "C",
+   "x0": 37.75,
+   "dir": 1,
+   "start": 37.467,
+   "end": 39.427,
+   "period": 0.56,
+   "offset": 37.467,
+   "gain": 0.26
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": -68,
+   "dir": 1,
+   "start": 37.467,
+   "end": 39.427,
+   "period": 0.56,
+   "offset": 37.747,
+   "gain": 0.2
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 39.467,
+   "end": 44.967,
+   "at": [
+    39.867,
+    40.367,
+    41.167,
+    41.767,
+    42.467,
+    43.617,
+    43.967
+   ],
+   "gain": 0.16
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": 470,
+   "dir": 1,
+   "start": 45.067,
+   "end": 45.667,
+   "period": 0.58,
+   "offset": 45.067,
+   "gain": 0.2
+  },
+  {
+   "type": "creak",
+   "start": 44.467,
+   "end": 47.467,
+   "at": [
+    45.367,
+    46.317
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 46.467,
+   "end": 48.067,
+   "at": [
+    46.917,
+    47.467
+   ],
+   "gain": 0.14
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 47.467,
+   "end": 53.467,
+   "at": [
+    48.067,
+    48.967,
+    50.167,
+    51.367,
+    52.567
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "crickets",
+   "start": 55.467,
+   "end": 67.467,
+   "gain": 0.22
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 67.467,
+   "at": [
+    8.6,
+    13.0,
+    16.989,
+    20.667,
+    24.667,
+    27.867,
+    33.767,
+    37.367,
+    41.267,
+    43.167,
+    46.867,
+    49.267
+   ],
+   "gain": 0.1
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

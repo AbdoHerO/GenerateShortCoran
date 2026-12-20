@@ -1,0 +1,324 @@
+{
+ "hid": "6258",
+ "style": "story_garden",
+ "theme": "dawn",
+ "duration": 74.7,
+ "hook": [
+  1.0,
+  5.4
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "مثل المؤمن الذي يقرا القران كمثل الاترجة،",
+    1
+   ],
+   "en": [
+    "The example of a believer who recites the Qur'an is like that of a citron;",
+    1
+   ],
+   "start": 14.3,
+   "end": 20.3
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "ريحها طيب وطعمها طيب،",
+    1
+   ],
+   "en": [
+    "it smells and tastes good.",
+    1
+   ],
+   "start": 20.6,
+   "end": 24.2
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "ومثل المؤمن الذي لا يقرا القران كمثل التمرة،",
+    1
+   ],
+   "en": [
+    "And the example of a believer who does not recite the Qur'an is like that of a date;",
+    1
+   ],
+   "start": 24.6,
+   "end": 30.7
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "لا ريح لها وطعمها حلو،",
+    1
+   ],
+   "en": [
+    "it has no smell and tastes good.",
+    1
+   ],
+   "start": 31.0,
+   "end": 34.6
+  },
+  {
+   "key": "c5",
+   "ar": [
+    "ومثل المنافق الذي يقرا القران مثل الريحانة،",
+    1
+   ],
+   "en": [
+    "And the example of a hypocrite who recites the Qur'an is like that of a basil;",
+    1
+   ],
+   "start": 35.0,
+   "end": 41.1
+  },
+  {
+   "key": "c6",
+   "ar": [
+    "ريحها طيب وطعمها مر،",
+    1
+   ],
+   "en": [
+    "it smells good but tastes bitter.",
+    1
+   ],
+   "start": 41.4,
+   "end": 44.8
+  },
+  {
+   "key": "c7",
+   "ar": [
+    "ومثل المنافق الذي لا يقرا القران كمثل الحنظلة،",
+    1
+   ],
+   "en": [
+    "And the example of a hypocrite who does not recite the Qur'an is like that of a colocynth;",
+    1
+   ],
+   "start": 45.2,
+   "end": 51.6
+  },
+  {
+   "key": "c8",
+   "ar": [
+    "ليس لها ريح وطعمها مر",
+    1
+   ],
+   "en": [
+    "it has no smell and tastes bitter.",
+    1
+   ],
+   "start": 52.0,
+   "end": 55.6
+  }
+ ],
+ "split": {
+  "ar": [
+   "ومثل المنافق الذي يقرا",
+   1
+  ],
+  "en": [
+   "And the example of a hypocrite who recites",
+   1
+  ]
+ },
+ "pages": [
+  56.6,
+  63.4,
+  70.2
+ ],
+ "source_at": 66.6,
+ "outro": [
+  70.2,
+  74.7
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 74.7,
+   "gain": 0.05
+  },
+  {
+   "type": "crickets",
+   "start": 0.0,
+   "end": 8.5,
+   "gain": 0.05
+  },
+  {
+   "type": "shimmer",
+   "start": 1.0,
+   "end": 14.4,
+   "gain": 0.05
+  },
+  {
+   "type": "brook",
+   "start": 13.8,
+   "end": 34.8,
+   "gain": 0.12
+  },
+  {
+   "type": "shimmer",
+   "start": 16.4,
+   "end": 24.4,
+   "gain": 0.07
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 16.0,
+   "end": 67.0,
+   "at": [
+    16.2,
+    18.9,
+    20.6,
+    21.3,
+    22.4,
+    28.1,
+    29.6,
+    31.0,
+    33.2,
+    59.5,
+    66.0
+   ],
+   "gain": 0.22
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 21.0,
+   "end": 30.2,
+   "at": [
+    21.05,
+    23.05,
+    28.5,
+    30.0
+   ],
+   "gain": 0.25
+  },
+  {
+   "type": "steps",
+   "start": 25.2,
+   "end": 27.55,
+   "period": 0.62,
+   "offset": 25.2,
+   "gain": 0.4
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 22.0,
+   "end": 28.2,
+   "at": [
+    22.45,
+    27.8
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "shimmer",
+   "start": 23.0,
+   "end": 24.4,
+   "gain": 0.08
+  },
+  {
+   "type": "shimmer",
+   "start": 32.8,
+   "end": 34.4,
+   "gain": 0.08
+  },
+  {
+   "type": "shimmer",
+   "start": 37.6,
+   "end": 43.2,
+   "gain": 0.07
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 42.5,
+   "end": 43.5,
+   "at": [
+    42.9
+   ],
+   "gain": 0.22
+  },
+  {
+   "type": "wind",
+   "start": 44.8,
+   "end": 56.2,
+   "gain": 0.38
+  },
+  {
+   "type": "cicadas",
+   "start": 45.0,
+   "end": 56.0,
+   "gain": 0.05
+  },
+  {
+   "type": "wind",
+   "start": 51.8,
+   "end": 54.6,
+   "gain": 0.5
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 53.0,
+   "end": 54.2,
+   "at": [
+    53.2,
+    53.6
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 53.4,
+   "end": 54.4,
+   "at": [
+    53.62
+   ],
+   "gain": 0.4
+  },
+  {
+   "type": "brook",
+   "start": 56.5,
+   "end": 74.7,
+   "gain": 0.05
+  },
+  {
+   "type": "crickets",
+   "start": 62.0,
+   "end": 74.7,
+   "gain": 0.07
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 74.7,
+   "at": [
+    7.6,
+    14.1,
+    20.2,
+    24.1,
+    30.4,
+    34.3,
+    40.8,
+    44.4,
+    51.4,
+    55.8
+   ],
+   "gain": 0.12
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}
