@@ -1,0 +1,358 @@
+{
+ "hid": "3135",
+ "style": "story_widow_poor",
+ "theme": "ivory",
+ "duration": 63.9,
+ "hook": [
+  1.0,
+  6.6
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "الساعي على الأرملة",
+    1
+   ],
+   "en": [
+    "The one who looks after a widow",
+    1
+   ],
+   "start": 14.0,
+   "end": 17.4
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "والمسكين،",
+    1
+   ],
+   "en": [
+    "or a needy person",
+    1
+   ],
+   "start": 23.0,
+   "end": 25.2
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "كالمجاهد في سبيل الله،",
+    1
+   ],
+   "en": [
+    "is like one who performs Jihad in the cause of Allah,",
+    1
+   ],
+   "start": 30.0,
+   "end": 33.8
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "أو القائم الليل",
+    1
+   ],
+   "en": [
+    "or one who regularly observes voluntary prayer at night",
+    1
+   ],
+   "start": 35.0,
+   "end": 38.0
+  },
+  {
+   "key": "c5",
+   "ar": [
+    "الصائم النهار",
+    1
+   ],
+   "en": [
+    "and fasting during the day",
+    1
+   ],
+   "start": 40.6,
+   "end": 43.4
+  }
+ ],
+ "split": null,
+ "pages": [
+  49.2,
+  59.4
+ ],
+ "source_at": 55.0,
+ "outro": [
+  59.4,
+  63.9
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 7.0,
+   "gain": 0.05
+  },
+  {
+   "type": "shimmer",
+   "start": 0.4,
+   "end": 6.8,
+   "gain": 0.05
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 63.9,
+   "at": [
+    6.4,
+    10.8,
+    13.4,
+    20.2,
+    22.2,
+    29.4,
+    34.4,
+    40.0,
+    44.8,
+    48.8
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "bustle",
+   "start": 6.4,
+   "end": 11.2,
+   "gain": 0.07
+  },
+  {
+   "type": "steps",
+   "start": 6.6,
+   "end": 7.9,
+   "period": 0.62,
+   "offset": 6.7,
+   "gain": 0.12
+  },
+  {
+   "type": "coins",
+   "start": 8.5,
+   "end": 9.4,
+   "at": [
+    8.75
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 9.2,
+   "end": 9.9,
+   "at": [
+    9.45
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "start": 9.8,
+   "end": 11.1,
+   "period": 0.62,
+   "offset": 9.9,
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 11.0,
+   "end": 12.4,
+   "at": [
+    11.25,
+    11.65,
+    12.05
+   ],
+   "gain": 0.11
+  },
+  {
+   "type": "creak",
+   "start": 11.0,
+   "end": 12.4,
+   "at": [
+    11.15,
+    11.75
+   ],
+   "gain": 0.04
+  },
+  {
+   "type": "pour",
+   "start": 12.65,
+   "end": 13.5,
+   "gain": 0.13
+  },
+  {
+   "type": "steps",
+   "start": 13.6,
+   "end": 16.5,
+   "period": 0.68,
+   "offset": 13.75,
+   "gain": 0.13
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 16.4,
+   "end": 17.0,
+   "at": [
+    16.6
+   ],
+   "gain": 0.15
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 17.0,
+   "end": 18.2,
+   "at": [
+    17.25,
+    17.95
+   ],
+   "gain": 0.08
+  },
+  {
+   "type": "knock",
+   "start": 18.3,
+   "end": 18.85,
+   "period": 0.3,
+   "offset": 18.4,
+   "gain": 0.09
+  },
+  {
+   "type": "steps",
+   "start": 19.2,
+   "end": 22.2,
+   "period": 0.68,
+   "offset": 19.35,
+   "gain": 0.11
+  },
+  {
+   "type": "wind",
+   "start": 20.4,
+   "end": 22.6,
+   "gain": 0.04
+  },
+  {
+   "type": "steps",
+   "start": 22.4,
+   "end": 23.9,
+   "period": 0.68,
+   "offset": 22.5,
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 23.9,
+   "end": 24.5,
+   "at": [
+    24.05
+   ],
+   "gain": 0.15
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 24.6,
+   "end": 25.4,
+   "at": [
+    24.85
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "coins",
+   "start": 25.9,
+   "end": 26.6,
+   "at": [
+    26.15
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "wind",
+   "start": 29.4,
+   "end": 34.8,
+   "gain": 0.07
+  },
+  {
+   "type": "cicadas",
+   "start": 29.6,
+   "end": 34.6,
+   "gain": 0.035
+  },
+  {
+   "type": "crickets",
+   "start": 34.4,
+   "end": 40.4,
+   "gain": 0.08
+  },
+  {
+   "type": "fire",
+   "start": 34.6,
+   "end": 40.2,
+   "gain": 0.02
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 36.6,
+   "end": 39.4,
+   "at": [
+    36.85,
+    38.05,
+    38.65,
+    39.0
+   ],
+   "gain": 0.11
+  },
+  {
+   "type": "shimmer",
+   "start": 40.0,
+   "end": 45.2,
+   "gain": 0.04
+  },
+  {
+   "type": "pour",
+   "start": 42.55,
+   "end": 42.95,
+   "gain": 0.06
+  },
+  {
+   "type": "steps",
+   "start": 45.0,
+   "end": 48.8,
+   "period": 0.7,
+   "offset": 45.2,
+   "gain": 0.1
+  },
+  {
+   "type": "crickets",
+   "start": 46.0,
+   "end": 63.9,
+   "gain": 0.07
+  },
+  {
+   "type": "wind",
+   "start": 48.8,
+   "end": 63.9,
+   "gain": 0.04
+  },
+  {
+   "type": "shimmer",
+   "start": 48.8,
+   "end": 63.9,
+   "gain": 0.045
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

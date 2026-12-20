@@ -2,19 +2,303 @@
  "hid": "3718",
  "style": "story_parents_old_age",
  "theme": "ivory",
- "duration": 61.9,
- "hook": [1.0, 7.6],
+ "duration": 62.7,
+ "hook": [
+  1.0,
+  7.6
+ ],
  "labels": [
-  {"key": "c1", "ar": ["رغم أنف،", 1], "en": ["May his nose be rubbed in dust,", 1], "start": 8.6, "end": 10.9},
-  {"key": "c2", "ar": ["ثم رغم أنف،", 1], "en": ["then may his nose be rubbed in dust,", 1], "start": 11.3, "end": 13.9},
-  {"key": "c3", "ar": ["ثم رغم أنف", 2], "en": ["and may his nose be rubbed in dust.", 1], "start": 14.3, "end": 16.9},
-  {"key": "c4", "ar": ["قيل: من؟ يا رسول الله", 1], "en": ["O Messenger of Allah, who?", 1], "start": 17.6, "end": 21.0},
-  {"key": "c5", "ar": ["من أدرك أبويه عند الكبر، أحدهما أو كليهما", 1], "en": ["The one whose parents, one of them or both, reach old age in his life", 1], "start": 26.8, "end": 32.8},
-  {"key": "c6", "ar": ["فلم يدخل الجنة", 1], "en": ["yet he does not enter Paradise", 1], "start": 39.8, "end": 42.8}
+  {
+   "key": "c1",
+   "ar": [
+    "رغم أنف،",
+    1
+   ],
+   "en": [
+    "May his nose be rubbed in dust,",
+    1
+   ],
+   "start": 8.6,
+   "end": 10.9
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "ثم رغم أنف،",
+    1
+   ],
+   "en": [
+    "then may his nose be rubbed in dust,",
+    1
+   ],
+   "start": 11.3,
+   "end": 13.9
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "ثم رغم أنف",
+    2
+   ],
+   "en": [
+    "and may his nose be rubbed in dust.",
+    1
+   ],
+   "start": 14.3,
+   "end": 16.9
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "قيل: من؟ يا رسول الله",
+    1
+   ],
+   "en": [
+    "O Messenger of Allah, who?",
+    1
+   ],
+   "start": 17.6,
+   "end": 21.0
+  },
+  {
+   "key": "c5",
+   "ar": [
+    "من أدرك أبويه عند الكبر، أحدهما أو كليهما",
+    1
+   ],
+   "en": [
+    "The one whose parents, one of them or both, reach old age in his life",
+    1
+   ],
+   "start": 26.8,
+   "end": 32.8
+  },
+  {
+   "key": "c6",
+   "ar": [
+    "فلم يدخل الجنة",
+    1
+   ],
+   "en": [
+    "yet he does not enter Paradise",
+    1
+   ],
+   "start": 44.1,
+   "end": 47.2
+  }
  ],
  "split": null,
- "pages": [47.0, 57.4],
- "source_at": 53.0,
- "outro": [57.4, 61.9],
- "sfx": []
+ "pages": [
+  47.8,
+  58.2
+ ],
+ "source_at": 53.8,
+ "outro": [
+  58.2,
+  62.7
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 8.8,
+   "gain": 0.05
+  },
+  {
+   "type": "shimmer",
+   "start": 0.4,
+   "end": 8.6,
+   "gain": 0.05
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 62.7,
+   "at": [
+    8.2,
+    10.9,
+    13.9,
+    17.0,
+    22.6,
+    26.4,
+    29.4,
+    32.6,
+    36.2,
+    39.2,
+    43.4,
+    47.6
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "wind",
+   "start": 8.4,
+   "end": 17.4,
+   "gain": 0.035
+  },
+  {
+   "type": "brook",
+   "start": 11.0,
+   "end": 17.3,
+   "gain": 0.02
+  },
+  {
+   "type": "steps",
+   "start": 17.2,
+   "end": 22.6,
+   "period": 0.66,
+   "offset": 17.35,
+   "gain": 0.13
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 18.7,
+   "end": 19.6,
+   "at": [
+    18.95,
+    19.1,
+    19.3
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "creak",
+   "start": 21.6,
+   "end": 22.6,
+   "at": [
+    21.75
+   ],
+   "gain": 0.09
+  },
+  {
+   "type": "creak",
+   "start": 22.9,
+   "end": 23.8,
+   "at": [
+    23.0
+   ],
+   "gain": 0.08
+  },
+  {
+   "type": "steps",
+   "start": 23.35,
+   "end": 25.9,
+   "period": 0.7,
+   "offset": 23.5,
+   "gain": 0.1
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 25.8,
+   "end": 26.6,
+   "at": [
+    25.95,
+    26.25
+   ],
+   "gain": 0.15
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 26.3,
+   "end": 26.8,
+   "at": [
+    26.45
+   ],
+   "gain": 0.08
+  },
+  {
+   "type": "pour",
+   "start": 26.9,
+   "end": 28.15,
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 28.5,
+   "end": 29.4,
+   "at": [
+    28.75
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 31.7,
+   "end": 32.6,
+   "at": [
+    31.95,
+    32.35
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "cicadas",
+   "start": 32.6,
+   "end": 38.0,
+   "gain": 0.03
+  },
+  {
+   "type": "steps",
+   "start": 32.8,
+   "end": 36.4,
+   "period": 0.98,
+   "offset": 33.0,
+   "gain": 0.1
+  },
+  {
+   "type": "knock",
+   "start": 32.9,
+   "end": 36.3,
+   "period": 0.98,
+   "offset": 33.25,
+   "gain": 0.04
+  },
+  {
+   "type": "shimmer",
+   "start": 36.4,
+   "end": 39.6,
+   "gain": 0.04
+  },
+  {
+   "type": "crickets",
+   "start": 38.2,
+   "end": 62.7,
+   "gain": 0.08
+  },
+  {
+   "type": "fire",
+   "start": 39.4,
+   "end": 43.8,
+   "gain": 0.025
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 39.7,
+   "end": 41.4,
+   "at": [
+    39.95,
+    40.45,
+    41.15
+   ],
+   "gain": 0.14
+  },
+  {
+   "type": "wind",
+   "start": 43.4,
+   "end": 62.7,
+   "gain": 0.04
+  },
+  {
+   "type": "shimmer",
+   "start": 47.4,
+   "end": 62.7,
+   "gain": 0.045
+  }
+ ]
 }
