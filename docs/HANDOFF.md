@@ -49,7 +49,7 @@
 |---|---|
 | Repo | `https://github.com/AbdoHerO/GenerateShortCoran` |
 | Main working branch | **`production`**: all progress lands here |
-| `main` | stale. It still contains a committed `.env` with secrets (see §4) |
+| `main` | updated from `production` at the owner's request (merge of 2026-12-20). It may lag behind, and it still contains a committed `.env` with secrets (see §4) |
 | Session branches | `claude/<name>`. Push your branch **and** `git push origin HEAD:production` |
 
 > ⚠️ **The repository is PUBLIC** (checked 2026-12-18). Older docs call it private. Treat every committed file as
