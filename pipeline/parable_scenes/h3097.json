@@ -1,0 +1,338 @@
+{
+ "hid": "3097",
+ "style": "story_courtyard",
+ "theme": "ivory",
+ "duration": 67.9,
+ "hook": [
+  1.0,
+  5.8
+ ],
+ "labels": [
+  {
+   "key": "nar",
+   "ar": [
+    "عن ابي جهيم بن الحارث بن الصمة الانصاري رضي الله عنه مرفوعا:",
+    1
+   ],
+   "en": [
+    "Abu Juhaym ibn al-Hārith ibn As-Simmah al-Ansāri (may Allah be pleased with him) reported directly from the Messenger of Allah (may Allah's peace and blessings be upon him) that he said:",
+    1
+   ],
+   "start": 6.3,
+   "end": 13.9
+  },
+  {
+   "key": "c1",
+   "ar": [
+    "«لو يعلم المار بين يدي المصلي",
+    1
+   ],
+   "en": [
+    "\"If the one passing in front of a person who is praying would know",
+    1
+   ],
+   "start": 14.4,
+   "end": 37.0
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "ماذا عليه",
+    1
+   ],
+   "en": [
+    "the gravity of his sin,",
+    1
+   ],
+   "start": 20.4,
+   "end": 37.0
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "لكان ان يقف اربعين خيرا له",
+    1
+   ],
+   "en": [
+    "it would have been better for him to stand for forty",
+    1
+   ],
+   "start": 25.6,
+   "end": 37.0
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "من ان يمر بين يديه».",
+    1
+   ],
+   "en": [
+    "than to pass in front him.\"",
+    1
+   ],
+   "start": 31.6,
+   "end": 37.0
+  },
+  {
+   "key": "nadr",
+   "ar": [
+    "قال ابو النضر: لا ادري: قال اربعين يوما او شهرا او سنة.",
+    1
+   ],
+   "en": [
+    "Abu An-Nadr said: \"I am not sure if he said forty days, months, or years.\"",
+    1
+   ],
+   "start": 37.8,
+   "end": 45.0
+  }
+ ],
+ "split": {
+  "ar": [
+   "قال ابو النضر",
+   1
+  ],
+  "en": [
+   "Abu An-Nadr said",
+   1
+  ]
+ },
+ "pages": [
+  51.0,
+  57.6,
+  63.4
+ ],
+ "source_at": 60.2,
+ "outro": [
+  63.4,
+  67.9
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 67.9,
+   "gain": 0.05
+  },
+  {
+   "type": "bustle",
+   "start": 0.0,
+   "end": 67.9,
+   "gain": 0.025
+  },
+  {
+   "type": "brook",
+   "start": 1.0,
+   "end": 67.9,
+   "gain": 0.035
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 1.0,
+   "end": 2.0,
+   "at": [
+    1.3,
+    1.38,
+    1.47,
+    1.55,
+    1.64,
+    1.72
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "steps",
+   "start": 1.0,
+   "end": 6.0,
+   "period": 0.61,
+   "offset": 1.0,
+   "gain": 0.22
+  },
+  {
+   "type": "steps",
+   "start": 6.0,
+   "end": 7.0,
+   "period": 0.31,
+   "offset": 6.0,
+   "gain": 0.32
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 7.0,
+   "end": 7.6,
+   "at": [
+    7.15
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "steps",
+   "start": 7.3,
+   "end": 8.2,
+   "period": 0.36,
+   "offset": 7.3,
+   "gain": 0.26
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 8.3,
+   "end": 11.5,
+   "at": [
+    8.45,
+    8.8,
+    9.2,
+    10.65,
+    11.25
+   ],
+   "gain": 0.26
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 9.0,
+   "end": 9.6,
+   "at": [
+    9.25
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "start": 13.8,
+   "end": 18.8,
+   "period": 0.51,
+   "offset": 13.8,
+   "gain": 0.4
+  },
+  {
+   "type": "steps",
+   "start": 18.8,
+   "end": 19.5,
+   "period": 0.62,
+   "offset": 18.8,
+   "gain": 0.34
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 19.4,
+   "end": 20.0,
+   "at": [
+    19.6
+   ],
+   "gain": 0.22
+  },
+  {
+   "type": "steps",
+   "start": 22.1,
+   "end": 24.4,
+   "period": 0.9,
+   "offset": 22.2,
+   "gain": 0.26
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 21.0,
+   "end": 36.0,
+   "at": [
+    21.85,
+    24.05,
+    26.65,
+    28.85,
+    30.05,
+    34.05,
+    35.7
+   ],
+   "gain": 0.2
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 26.0,
+   "end": 27.0,
+   "at": [
+    26.65
+   ],
+   "gain": 0.22
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 42.0,
+   "end": 44.5,
+   "at": [
+    42.65,
+    43.75
+   ],
+   "gain": 0.16
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 46.0,
+   "end": 46.8,
+   "at": [
+    46.35
+   ],
+   "gain": 0.18
+  },
+  {
+   "type": "steps",
+   "start": 47.6,
+   "end": 51.2,
+   "period": 0.54,
+   "offset": 47.6,
+   "gain": 0.34
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 55.0,
+   "end": 56.0,
+   "at": [
+    55.1,
+    55.18,
+    55.27,
+    55.35,
+    55.44
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "shimmer",
+   "start": 0.0,
+   "end": 67.9,
+   "gain": 0.04
+  },
+  {
+   "type": "shimmer",
+   "start": 50.0,
+   "end": 67.9,
+   "gain": 0.06
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 67.9,
+   "at": [
+    5.8,
+    9.4,
+    13.8,
+    19.6,
+    22.2,
+    25.2,
+    31.2,
+    34.2,
+    37.2,
+    41.2,
+    45.2,
+    50.8
+   ],
+   "gain": 0.12
+  }
+ ]
+}
