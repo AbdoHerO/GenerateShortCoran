@@ -1,0 +1,99 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/wr-20261220-050038.zip",
+ "badges": [
+  {
+   "name": "الأخلاق",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "مثل نبوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "حديث صحيح",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#BE185D"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Reel - رحم الله رجلا سمحا إذا باع، وإذا اشترى، وإذا اقتضى - Parable - h3716_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الأخلاق",
+   "badges": [
+    "الأخلاق",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "رحم الله رجلا سمحا إذا باع، وإذا اشترى، وإذا اقتضى\n\nعن جابر رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: «رَحِمَ اللهُ رَجُلًا سَمْحًا إِذَا بَاعَ، وَإِذَا اشْتَرَى، وَإِذَا اقْتَضَى».\n\nرواه البخاري · صحيح\nصحيح البخاري (3/ 57) (2076).\n\nMay Allah have mercy on a man who is lenient when he sells, when he buys, and when he asks for repayment of the debt\nJābir (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"May Allah have mercy on a man who is lenient when he sells, when he buys, and when he asks for repayment of the debt.\"\nNarrated by Al-Bukhāri · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الأخلاق #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "رحم الله رجلا سمحا إذا باع، وإذا اشترى، وإذا اقتضى | رواه البخاري | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "رحم الله رجلا سمحا إذا باع، وإذا اشترى، وإذا اقتضى\nعن جابر رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: «رَحِمَ اللهُ رَجُلًا سَمْحًا إِذَا بَاعَ، وَإِذَا اشْتَرَى، وَإِذَا اقْتَضَى».\nرواه البخاري · صحيح · صحيح البخاري (3/ 57) (2076).\n\nMay Allah have mercy on a man who is lenient when he sells, when he buys, and when he asks for repayment of the debt\nJābir (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"May Allah have mercy on a man who is lenient when he sells, when he buys, and when he asks for repayment of the debt.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3716\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Mazen) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 2 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « May Allah have mercy on a man who is lenient when he sells, when he buys, and when he asks for repayment of the debt » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3716"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3716_P · HadeethEnc 3716 · video sha256 9454573cfd01",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3716_P/BidunRiyaa_h3716_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3716_P/BidunRiyaa_h3716_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3716_P/BidunRiyaa_h3716_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3716_P/BidunRiyaa_h3716_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h3716_P"
+ ],
+ "_video_sha256": {
+  "h3716_P": "9454573cfd014d2e1ed71d38840faf75c49ba2aa8cda07276f08b0d04cbb3ae8"
+ }
+}
