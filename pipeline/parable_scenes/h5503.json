@@ -2,46 +2,357 @@
  "hid": "5503",
  "style": "story_day_night",
  "theme": "night",
- "duration": 79.1,
- "hook": [1.0, 5.8],
- "labels": [
-  {"key": "c1", "ar": ["سيد الاستغفار أن تقول:", 1], "en": ["The best way of seeking Allah's forgiveness is to say:", 1], "start": 8.4, "end": 11.6},
-  {"key": "c2", "ar": ["اللهم أنت ربي لا إله إلا أنت،", 1], "en": ["O Allah, You are my Lord.", 1], "start": 12.0, "end": 15.8},
-  {"key": "c3", "ar": ["خلقتني وأنا عبدك،", 1], "en": ["You created me, and I am Your slave.", 1], "start": 16.2, "end": 18.9},
-  {"key": "c4", "ar": ["وأنا على عهدك ووعدك ما استطعت،", 1], "en": ["I will remain faithful to Your covenant and promise as much as possible.", 1], "start": 19.3, "end": 23.4},
-  {"key": "c5", "ar": ["أعوذ بك من شر ما صنعت،", 1], "en": ["I seek refuge with You from the evil of what I have done.", 1], "start": 23.8, "end": 26.7},
-  {"key": "c6", "ar": ["أبوء لك بنعمتك علي، وأبوء لك بذنبي فاغفر لي،", 1], "en": ["I acknowledge Your favor upon me, and I admit my sin. So, forgive me.", 1], "start": 27.1, "end": 32.6},
-  {"key": "c7", "ar": ["فإنه لا يغفر الذنوب إلا أنت", 1], "en": ["Indeed, none can forgive sins but You", 1], "start": 33.0, "end": 36.8},
-  {"key": "c8", "ar": ["ومن قالها من النهار موقنا بها،", 1], "en": ["And whoever says this during the day while being certain of its meaning,", 1], "start": 38.8, "end": 42.9},
-  {"key": "c9", "ar": ["فمات من يومه قبل أن يمسي، فهو من أهل الجنة،", 1], "en": ["then he dies before the evening, he will be from the people of Paradise,", 1], "start": 43.3, "end": 48.5},
-  {"key": "c10", "ar": ["ومن قالها من الليل وهو موقن بها،", 1], "en": ["and whoever says it at night while being certain of its meaning", 1], "start": 50.0, "end": 54.2},
-  {"key": "c11", "ar": ["فمات قبل أن يصبح، فهو من أهل الجنة", 1], "en": ["then he dies before the morning, he will be from the people of Paradise.", 1], "start": 54.6, "end": 58.9}
+ "duration": 79.64,
+ "hook": [
+  1.0,
+  5.8
  ],
- "split": {"ar": ["قال: «ومن قالها", 1], "en": ["He (may Allah's peace and blessings be upon him) added:", 1]},
- "pages": [59.4, 67.4, 74.6],
- "source_at": 71.2,
- "outro": [74.6, 79.1],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "سيد الاستغفار أن تقول:",
+    1
+   ],
+   "en": [
+    "The best way of seeking Allah's forgiveness is to say:",
+    1
+   ],
+   "start": 8.4,
+   "end": 11.6
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "اللهم أنت ربي لا إله إلا أنت،",
+    1
+   ],
+   "en": [
+    "O Allah, You are my Lord.",
+    1
+   ],
+   "start": 12.0,
+   "end": 16.575
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "خلقتني وأنا عبدك،",
+    1
+   ],
+   "en": [
+    "You created me, and I am Your slave.",
+    1
+   ],
+   "start": 16.625,
+   "end": 19.325
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "وأنا على عهدك ووعدك ما استطعت،",
+    1
+   ],
+   "en": [
+    "I will remain faithful to Your covenant and promise as much as possible.",
+    1
+   ],
+   "start": 19.725,
+   "end": 23.825
+  },
+  {
+   "key": "c5",
+   "ar": [
+    "أعوذ بك من شر ما صنعت،",
+    1
+   ],
+   "en": [
+    "I seek refuge with You from the evil of what I have done.",
+    1
+   ],
+   "start": 24.225,
+   "end": 27.125
+  },
+  {
+   "key": "c6",
+   "ar": [
+    "أبوء لك بنعمتك علي، وأبوء لك بذنبي فاغفر لي،",
+    1
+   ],
+   "en": [
+    "I acknowledge Your favor upon me, and I admit my sin. So, forgive me.",
+    1
+   ],
+   "start": 27.525,
+   "end": 33.493
+  },
+  {
+   "key": "c7",
+   "ar": [
+    "فإنه لا يغفر الذنوب إلا أنت",
+    1
+   ],
+   "en": [
+    "Indeed, none can forgive sins but You",
+    1
+   ],
+   "start": 33.543,
+   "end": 37.372
+  },
+  {
+   "key": "c8",
+   "ar": [
+    "ومن قالها من النهار موقنا بها،",
+    1
+   ],
+   "en": [
+    "And whoever says this during the day while being certain of its meaning,",
+    1
+   ],
+   "start": 39.343,
+   "end": 43.443
+  },
+  {
+   "key": "c9",
+   "ar": [
+    "فمات من يومه قبل أن يمسي، فهو من أهل الجنة،",
+    1
+   ],
+   "en": [
+    "then he dies before the evening, he will be from the people of Paradise,",
+    1
+   ],
+   "start": 43.843,
+   "end": 49.043
+  },
+  {
+   "key": "c10",
+   "ar": [
+    "ومن قالها من الليل وهو موقن بها،",
+    1
+   ],
+   "en": [
+    "and whoever says it at night while being certain of its meaning",
+    1
+   ],
+   "start": 50.543,
+   "end": 54.743
+  },
+  {
+   "key": "c11",
+   "ar": [
+    "فمات قبل أن يصبح، فهو من أهل الجنة",
+    1
+   ],
+   "en": [
+    "then he dies before the morning, he will be from the people of Paradise.",
+    1
+   ],
+   "start": 55.143,
+   "end": 59.443
+  }
+ ],
+ "split": {
+  "ar": [
+   "قال: «ومن قالها",
+   1
+  ],
+  "en": [
+   "He (may Allah's peace and blessings be upon him) added:",
+   1
+  ]
+ },
+ "pages": [
+  59.943,
+  67.943,
+  75.143
+ ],
+ "source_at": 71.743,
+ "outro": [
+  75.143,
+  79.643
+ ],
  "sfx": [
-  {"type": "wind", "start": 0.0, "end": 12.0, "gain": 0.07},
-  {"type": "swish", "start": 0.0, "end": 79.1, "at": [4.35, 11.7, 15.75, 19.05, 23.45, 26.75, 32.55, 36.6, 38.4, 42.95, 48.45, 49.85, 52.0, 54.25, 58.9], "gain": 0.1},
-  {"type": "steps", "start": 7.9, "end": 11.7, "period": 0.68, "offset": 8.1, "gain": 0.13},
-  {"type": "hits", "kind": "thud", "start": 10.2, "end": 12.4, "at": [10.45, 11.95], "gain": 0.08},
-  {"type": "hits", "kind": "cloth", "start": 11.4, "end": 12.4, "at": [11.7, 11.95], "gain": 0.16},
-  {"type": "fire", "start": 10.3, "end": 36.8, "gain": 0.05},
-  {"type": "crickets", "start": 13.0, "end": 38.2, "gain": 0.09},
-  {"type": "hits", "kind": "cloth", "start": 23.6, "end": 32.4, "at": [24.0, 29.95, 31.45], "gain": 0.12},
-  {"type": "shimmer", "start": 36.6, "end": 39.4, "gain": 0.08},
-  {"type": "wind", "start": 38.4, "end": 43.4, "gain": 0.06},
-  {"type": "creak", "start": 38.6, "end": 39.6, "at": [38.75], "gain": 0.09},
-  {"type": "steps", "start": 42.0, "end": 43.4, "period": 0.62, "offset": 42.1, "gain": 0.13},
-  {"type": "bustle", "start": 43.0, "end": 50.2, "gain": 0.06},
-  {"type": "saw", "soft": 1, "start": 43.1, "end": 48.7, "period": 1.1, "offset": 43.2, "gain": 0.1},
-  {"type": "shimmer", "start": 48.4, "end": 50.4, "gain": 0.06},
-  {"type": "steps", "start": 50.0, "end": 51.9, "period": 0.62, "offset": 50.1, "gain": 0.13},
-  {"type": "creak", "start": 51.2, "end": 52.2, "at": [51.4], "gain": 0.08},
-  {"type": "fire", "start": 52.4, "end": 54.8, "gain": 0.05},
-  {"type": "crickets", "start": 54.2, "end": 74.0, "gain": 0.08},
-  {"type": "wind", "start": 59.0, "end": 79.1, "gain": 0.045},
-  {"type": "shimmer", "start": 70.0, "end": 79.1, "gain": 0.05}
- ]
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 12.0,
+   "gain": 0.07
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 79.643,
+   "at": [
+    4.35,
+    11.7,
+    16.129,
+    19.475,
+    23.875,
+    27.175,
+    33.084,
+    37.143,
+    38.943,
+    43.493,
+    48.993,
+    50.393,
+    52.543,
+    54.793,
+    59.443
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "steps",
+   "start": 7.9,
+   "end": 11.7,
+   "period": 0.68,
+   "offset": 8.1,
+   "gain": 0.13
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 10.2,
+   "end": 12.44,
+   "at": [
+    10.45,
+    11.95
+   ],
+   "gain": 0.08
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 11.4,
+   "end": 12.44,
+   "at": [
+    11.7,
+    11.95
+   ],
+   "gain": 0.16
+  },
+  {
+   "type": "fire",
+   "start": 10.3,
+   "end": 37.343,
+   "gain": 0.05
+  },
+  {
+   "type": "crickets",
+   "start": 13.101,
+   "end": 38.743,
+   "gain": 0.09
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 24.025,
+   "end": 32.931,
+   "at": [
+    24.425,
+    30.432,
+    31.962
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "shimmer",
+   "start": 37.143,
+   "end": 39.943,
+   "gain": 0.08
+  },
+  {
+   "type": "wind",
+   "start": 38.943,
+   "end": 43.943,
+   "gain": 0.06
+  },
+  {
+   "type": "creak",
+   "start": 39.143,
+   "end": 40.143,
+   "at": [
+    39.293
+   ],
+   "gain": 0.09
+  },
+  {
+   "type": "steps",
+   "start": 42.543,
+   "end": 43.943,
+   "period": 0.62,
+   "offset": 42.643,
+   "gain": 0.13
+  },
+  {
+   "type": "bustle",
+   "start": 43.543,
+   "end": 50.743,
+   "gain": 0.06
+  },
+  {
+   "type": "saw",
+   "soft": 1,
+   "start": 43.643,
+   "end": 49.243,
+   "period": 1.1,
+   "offset": 43.743,
+   "gain": 0.1
+  },
+  {
+   "type": "shimmer",
+   "start": 48.943,
+   "end": 50.943,
+   "gain": 0.06
+  },
+  {
+   "type": "steps",
+   "start": 50.543,
+   "end": 52.443,
+   "period": 0.62,
+   "offset": 50.643,
+   "gain": 0.13
+  },
+  {
+   "type": "creak",
+   "start": 51.743,
+   "end": 52.743,
+   "at": [
+    51.943
+   ],
+   "gain": 0.08
+  },
+  {
+   "type": "fire",
+   "start": 52.943,
+   "end": 55.343,
+   "gain": 0.05
+  },
+  {
+   "type": "crickets",
+   "start": 54.743,
+   "end": 74.543,
+   "gain": 0.08
+  },
+  {
+   "type": "wind",
+   "start": 59.543,
+   "end": 79.643,
+   "gain": 0.045
+  },
+  {
+   "type": "shimmer",
+   "start": 70.543,
+   "end": 79.643,
+   "gain": 0.05
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
 }

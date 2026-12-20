@@ -772,8 +772,22 @@ function dissolve(ctx, t, Af, Bf, u) {
 }
 function labelAt(key) { return LABEL_KEYS.includes(key) ? TOPC : null; }
 
+// ------------------------------------------------------------------ time map (pipeline/vo_retime.py)
+// The voice-over needs more time on some lines: the shots play slower between those caption starts.
+// Pairs [new time, old time]; the shots keep their old times, the captions and sounds (scene json) use the new ones.
+const __TW = [[0.000, 0.000], [12.000, 12.000], [16.625, 16.200], [27.525, 27.100], [33.543, 33.000], [79.643, 79.100]];
+let __TN = 0;
+function __tw(t) {
+  for (let i = 1; i < __TW.length; i++) if (t <= __TW[i][0]) {
+    const [n0, o0] = __TW[i - 1], [n1, o1] = __TW[i];
+    return n1 > n0 ? o0 + (t - n0) * (o1 - o0) / (n1 - n0) : o0;
+  }
+  return t - (__TW[__TW.length - 1][0] - __TW[__TW.length - 1][1]);
+}
+function __twDraw(ctx, t, K) { __TN = t; return draw(ctx, __tw(t), K); }
+
 export default {
-  style: 'story_day_night', setup, draw, labelAt,
+  style: 'story_day_night', setup, draw: __twDraw, labelAt,
   labelStyle: 'chip',
   hookRegion: { top: 260, bottom: 820 }, hookBias: 0.1,
   endRegion: { top: 210, bottom: 1440 }, endBias: 0.12,
