@@ -1,4 +1,4 @@
-"""Build one « بدون رياء » reel: gate -> prepare -> reel gate -> sound -> render -> cover -> preview -> review PDF -> release.json.
+"""Build one « بدون رياء » reel: gate -> prepare -> reel gate -> sound -> render -> cover -> preview -> review PDF -> release.json -> brand.
 
   python pipeline/reel_build.py <hadeethenc_id> <A|B|C>      -> out/wr/h<id>_<F>/
 
@@ -143,7 +143,9 @@ def build(hid, fmt):
                          "flagged": [{"text": f["text"], "heard": f["heard"], "match": f["match"], "at": f["at"]} for f in v["flagged"]]})(voice_info(rd)),
                "built_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
     (out / "release.json").write_text(json.dumps(release, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"built {rid}: {video.relative_to(ROOT)} ({release['duration_s']} s)")
+    # owner request 2026-12-20: logo + Instagram handle on every frame, and the brand end card (updates release.json)
+    run(PY + ["pipeline/brand_reel.py", out.relative_to(ROOT).as_posix()], "brand (logo, handle, end card)")
+    print(f"built {rid}: {video.relative_to(ROOT)} (branded)")
 
 
 if __name__ == "__main__":

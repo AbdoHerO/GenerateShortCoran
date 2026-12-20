@@ -132,6 +132,12 @@ The owner wants the production to run without stopping and without their action:
   `renderer/js/parables/h<id>.js`, `pipeline/parable_scenes/h<id>.json`, `pipeline/reel_build.py <id> P`).
 - **Every reel** opens on its cover (a thumbnail that shows the subject: title over the scene), and the upload
   includes `cover.jpg`.
+- **Branding (owner, 2026-12-20):**
+  - every reel carries the logo and **@without_riya2** at the top of every frame, and ends on the brand end card
+    (logo, HadeethEnc title, Instagram, handle);
+  - `reel_build.py` runs `pipeline/brand_reel.py` automatically;
+  - already-built reels: `python pipeline/brand_reel.py --all`, then `publish_reels.py plan`, which uploads them as
+    « - vN ».
 - **Voice-over** (`pipeline/vo.py`):
   - an AI Arabic voice may read the narration and the hadith text, but **never the Quran**;
   - every voiced piece must be heard back at the match threshold by speech recognition, and anything flagged is
