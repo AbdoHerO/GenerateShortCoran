@@ -1,0 +1,20 @@
+{
+ "hid": "3718",
+ "style": "story_parents_old_age",
+ "theme": "ivory",
+ "duration": 61.9,
+ "hook": [1.0, 7.6],
+ "labels": [
+  {"key": "c1", "ar": ["رغم أنف،", 1], "en": ["May his nose be rubbed in dust,", 1], "start": 8.6, "end": 10.9},
+  {"key": "c2", "ar": ["ثم رغم أنف،", 1], "en": ["then may his nose be rubbed in dust,", 1], "start": 11.3, "end": 13.9},
+  {"key": "c3", "ar": ["ثم رغم أنف", 2], "en": ["and may his nose be rubbed in dust.", 1], "start": 14.3, "end": 16.9},
+  {"key": "c4", "ar": ["قيل: من؟ يا رسول الله", 1], "en": ["O Messenger of Allah, who?", 1], "start": 17.6, "end": 21.0},
+  {"key": "c5", "ar": ["من أدرك أبويه عند الكبر، أحدهما أو كليهما", 1], "en": ["The one whose parents, one of them or both, reach old age in his life", 1], "start": 26.8, "end": 32.8},
+  {"key": "c6", "ar": ["فلم يدخل الجنة", 1], "en": ["yet he does not enter Paradise", 1], "start": 39.8, "end": 42.8}
+ ],
+ "split": null,
+ "pages": [47.0, 57.4],
+ "source_at": 53.0,
+ "outro": [57.4, 61.9],
+ "sfx": []
+}
