@@ -3,7 +3,8 @@
 > **To the new session:** read this whole file first, then `CLAUDE.md`.
 > - This file is the map; the detailed specs it points to live in the repo.
 > - The owner speaks **Arabic**: answer in Arabic. Keep code, commits and docs in English.
-> - Written 2026-12-19 by the session that built the «علاقات» podcast reels.
+> - Written 2026-12-19 by the session that built the «علاقات» podcast reels; updated 2026-12-20 (branding, the
+>   end of new « بدون رياء » episodes, ElevenLabs voices, versioned re-uploads).
 >
 > **ملخص للمالك:** هذا الملف يشرح لأي جلسة Claude جديدة كل شيء عن المشروع:
 > - المستودع والفروع، وتجهيز الجهاز؛
@@ -82,7 +83,11 @@
   (playwright-core), checks the data APIs and the Creative Hub token, builds `data/catalog.json`. Then:
   - **Podcast work:** `.venv/bin/pip install faster-whisper numpy`. Whisper models download from huggingface.co the
     first time: large-v3 is about 3 GB, large-v3-turbo about 1.6 GB.
-  - **« بدون رياء » voice-over:** see `pipeline/vo.py` (SILMA TTS, local CPU).
+  - **« بدون رياء » voice-over:** `pipeline/vo.py`.
+    - **ElevenLabs** (owner, 2026-12-20): model `eleven_multilingual_v2`, the owner's pool of five voices rotating
+      per episode; never the Hijazi sample no. 6.
+    - It needs `ELEVENLABS_API_KEY` in the environment and access to `api.elevenlabs.io`.
+    - Without the key it falls back to SILMA TTS on the local CPU, which the owner found robotic.
 - **Python:** always run it as `.venv/bin/python -I -X utf8 pipeline/<script>.py`.
 - **Hosts the work needs:**
   - `api.quran.com`, `api.alquran.cloud`, `download.quranicaudio.com`, `verses.quran.com`;
@@ -138,6 +143,12 @@
     - Never re-import an id that is in a ledger: duplicates become « (2) ».
     - A changed video goes up as « - v2 ».
 11. **Gates before builds:** a gate script must print PASSED before anything is built. Never weaken a check to pass.
+12. **Branding (owner, 2026-12-20)** on every « بدون رياء » and «علاقات» reel:
+    - the round logo and the Instagram handle **@without_riya2** (https://www.instagram.com/without_riya2/) on every
+      frame;
+    - a brand end card: logo, the reel's or the hadith's title, «تابعنا على إنستغرام» / "Follow us on Instagram",
+      the Instagram glyph and the handle.
+    - Logo files: `renderer/brand/`. **Never change the Quran videos** (no branding there).
 
 ---
 
@@ -218,11 +229,20 @@
   ```
 
 - **Branding (2026-12-20):** the logo and @without_riya2 on every reel, plus a brand end card.
-  - Parable reels are branded by their renderer (`parable_core.js`). The « بدون رياء » session re-rendered them (with
-    ElevenLabs voices) and uploads them as @v2.
-  - `pipeline/brand_reel.py` covers any other reel kind.
-- **State:** 52 reels and episodes uploaded (ledger `publish/ledger_without_riyaa.json`). Episodes are queued in the
-  other session's notes (scratchpad `WR_PENDING.md`, not in the repo).
+  - Parable reels are branded by their own renderer (`renderer/js/parable_core.js`, render_data `brand`).
+  - `pipeline/brand_reel.py` covers any other reel kind. `reel_build.py` picks the right one.
+- **Voices:** ElevenLabs (§3). Every reel was re-voiced and re-branded, then uploaded next to its first draft as
+  « - v2 » (`publish_reels.py` versions re-renders as « - vN »).
+- **No more new episodes (owner decision 2026-12-20).**
+  - Finish only what was already in progress: the last six episodes (3342, 3588, 3599, 3518, 3718, 3135), the
+    re-voice and branding v2 uploads, and everything already built.
+  - **Start no new hadith episode** unless the owner asks again.
+- **State (2026-12-20):** the ledger `publish/ledger_without_riyaa.json` has 173 entries, 69 of them « - v2 ». The
+  last six episodes are uploaded, and every reel has the ElevenLabs voice and the brand.
+- **Another session owns this series** (« بدون رياء » production) and runs long background chains on its machine.
+  - Do not edit `parable_core.js`, `parable_prepare.py`, `reel_build.py`, `vo.py` or `publish_reels.py` without
+    telling it first (`send_message`).
+  - The built MP4s live only on its machine: Creative Hub has no download API.
 
 ---
 
@@ -250,6 +270,10 @@ works, the 5 styles).
 - The series title is **«علاقات»**.
 - Many objects, interactions, characters and scene changes: never boring.
 - Every reel has a **thumbnail cover**: the title block on top and the film's key moment below.
+- **Branding (2026-12-20):**
+  - the logo and @without_riya2 at the top of every frame;
+  - the brand end card replaces the old «علاقات» outro (`pipeline/podcast_brand.py`, run by `podcast_build.py` after
+    every build).
 - Captions for Instagram and Facebook: **Arabic first, then the same in English**, with emojis (§8.6).
 
 ### 8.3 The 5 styles (renderer `renderer/podcast.html`)
@@ -313,24 +337,33 @@ works, the 5 styles).
    - It then commits and pushes the ledger and `PROGRESS.md`.
    - Underneath it are `podcast_publish.py plan --ids …` and `podcast_publish.py upload <plan>`, plus
      `podcast_publish.py record <plan> <importId>` when an upload was cut off (§9).
-10. **Captions:** `podcast_copy.py`, from `podcast/<p>/captions.json` (§8.6).
-11. **Progress:** `podcast_progress.py` writes `podcast/<p>/PROGRESS.md`.
+10. **Brand:** `podcast_brand.py <clip>|--all`.
+    - It cuts the old outro, lays the watermark over the film, appends `renderer/brand_card.html` and keeps
+      `video_unbranded.mp4`. Then it redoes the cover and preview and updates `release.json`.
+    - A changed video goes up as « - vN » next to the old draft.
+11. **Captions:** `podcast_copy.py`, from `podcast/<p>/captions.json` (§8.6). It writes them on **every** uploaded
+    version.
+12. **Progress:** `podcast_progress.py` writes `podcast/<p>/PROGRESS.md`.
 
-### 8.5 State (2026-12-19)
-- **All 38 «علاقات» reels are built and published as drafts** (ledger `publish/ledger_podcast_reels.json`, 38
-  entries).
+### 8.5 State (2026-12-20)
+- **All 38 «علاقات» reels are published twice as drafts** (ledger `publish/ledger_podcast_reels.json`, 76 entries):
+  - the first upload;
+  - the **branded « - v2 »**, with the logo, the handle and the brand end card.
 - Each creative has 4 files (FULL mp4, PREVIEW, Cover, Review sheet) and two texts, « Instagram caption » and
-  « Facebook caption ».
-- **Owner to do:** review the drafts, and check the captions by ear (Whisper errors in Gulf dialect).
-- **To fix a clip:** edit its storyboard, rebuild it, publish it as « - v2 » (`podcast_publish.py` handles `@v2`
-  keys).
+  « Facebook caption », the same on both versions.
+- **Owner to do:**
+  - review the v2 drafts and delete the old unbranded drafts if they are no longer needed (never delete them
+    yourself);
+  - check the captions by ear (Whisper errors in Gulf dialect).
+- **To fix a clip:** edit its storyboard, rebuild it (it comes out branded), and publish it as the next « - vN ».
 
 ### 8.6 Captions (social copy)
 - **Template** (`pipeline/podcast_copy.py`):
   1. an Arabic hook line with an emoji;
   2. 2–3 Arabic lines with the idea;
   3. a question for the comments 👇;
-  4. the credit: `🎙️ أ. ياسر الحزيمي · بودكاست فنجان (ثمانية)` and `🎬 سلسلة «علاقات» · n/38`;
+  4. the credit: `🎙️ أ. ياسر الحزيمي · بودكاست فنجان (ثمانية)` and `🎬 سلسلة «علاقات» · n/38`, then
+     `📲 تابعنا على إنستغرام: @without_riya2`;
   5. Arabic hashtags;
   6. `━━━━` and then **the same in English**, with English hashtags.
 - At most 2,200 characters (Instagram). The captions written so far are 720–954.
@@ -365,6 +398,10 @@ works, the 5 styles).
   - `POST /creatives/:id/files` adds or replaces files.
   - From Python, send a `User-Agent` header (for example `creative-hub-agent/1.0`): Python's default one gets a
     403. Retry on 429 or 5xx (`podcast_copy.py` shows how).
+- **No download API:** the agent API cannot give back a creative's files. Keep the built media until the drafts are
+  final, and re-render from the source when needed.
+- **Versions:** a re-render of an id already in a ledger goes up as a new creative « … - vN » (v2, v3…, computed from
+  the ledger). It is never a duplicate, and the old draft is never deleted by an agent.
 - **If an upload gets cut off** (a timeout or a restart), the import may still finish on the server:
   1. List the latest imports: `GET /imports?limit=5`, with a Bearer token, using curl.
   2. If yours is COMPLETED, record it: `podcast_publish.py record <plan> <importId>`.
@@ -450,6 +487,11 @@ works, the 5 styles).
 - **The night style:** keep the moon low-left (y ≈ 720) so it is never behind the captions. The silhouettes need
   the rim layer to be readable.
 - **The painterly style:** its light captions need the dark band behind them.
+- **Two sessions share `production`.**
+  - Merge `origin/production` before every push.
+  - Tell the other session before touching its files: it once branded the parable reels in the renderer at the same
+    moment this session added `brand_reel.py`, and the reels came out branded twice until `reel_build.py` learned to
+    skip one.
 
 ---
 
@@ -465,6 +507,8 @@ scripts/podcast_checkin.sh         publish current builds + commit + push
 renderer/podcast.html, js/podcast*.js, js/puppet.js   the cartoon engine
 renderer/render.mjs                headless renderer (video | sheet | stills) — --page <file> --data <render_data.json>
 renderer/pdf.mjs                   HTML → PDF (review sheets)
+renderer/brand/ · brand_card.html  logo files · animated brand end card
+pipeline/brand_reel.py             brand any non-parable reel · pipeline/podcast_brand.py: brand a podcast reel
 tools/creative-hub/                build_creative_zip.py · creative-hub-agent.mjs
 publish/ledger_podcast_reels.json  what is in Creative Hub (never delete entries)
 media/ data/ out/                  NOT committed (audio, transcripts, videos)
@@ -472,10 +516,12 @@ media/ data/ out/                  NOT committed (audio, transcripts, videos)
 
 ## 14. Open items
 - **Owner:**
-  - review the 38 «علاقات» drafts;
+  - review the drafts: 38 «علاقات» v2, and the « بدون رياء » v2 reels;
+  - delete the old unbranded drafts if they are no longer wanted;
+  - send a larger logo (1000 px or more, transparent background) to replace the 320 px one in `renderer/brand/`;
   - rotate the Creative Hub token and save the new one in the environment settings;
   - decide on making the repo private and purging `.env`;
   - decide on the 59 Quran videos in `DECISIONS_NEEDED.md`;
   - choose the next project (another podcast, or prophet stories by option A or B).
-- **Next session:** before starting new work, check `git log origin/production` for what the parallel « بدون رياء »
-  session pushed.
+- **Next session:** check `git log origin/production` for what the parallel session pushed. Start no new
+  « بدون رياء » episode unless the owner asks.
