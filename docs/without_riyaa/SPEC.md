@@ -78,3 +78,19 @@ Ambience bed per theme:
 
 Plus non-melodic effects at card changes (soft whoosh, paper rustle) and a low "thud" on the source card. Loudness
 is normalised to −16 LUFS.
+
+## Publishing-status badges (owner request 2026-12-20)
+The owner publishes the reels automatically, and a scheduling agent picks them from Creative Hub. Every creative on the
+platform `without_riyaa` therefore carries exactly ONE status tag, set by `pipeline/wr_status.py --apply` (run it again
+after every upload; it only touches drafts and never changes a creative's status, files, captions or name):
+
+| tag | description prefix | meaning |
+|---|---|---|
+| `status-ready` | `[READY]` | latest version, ElevenLabs voice + brand, checked: the only creatives that may be scheduled |
+| `status-needs-review` | `[NEEDS REVIEW]` | latest version, but the owner must check something first (reason in the text) |
+| `status-not-modified` | `[NOT MODIFIED]` | not re-made with the new voice and brand: do not schedule |
+| `status-superseded` | `[SUPERSEDED]` | an older version of a reel; the text names the creative to use instead: never publish |
+
+Each creative also gets a « Publishing status » text (Arabic + English) with the reason. The machine-readable list is
+`publish/without_riyaa_status.json` (`publish: true` only for `status-ready`). Open owner questions live in
+`REVIEW` inside `pipeline/wr_status.py`: remove an entry when the owner clears it, then re-run with `--apply`.

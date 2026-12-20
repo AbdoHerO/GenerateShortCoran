@@ -221,8 +221,17 @@
   - Parable reels are branded by their renderer (`parable_core.js`). The « بدون رياء » session re-rendered them (with
     ElevenLabs voices) and uploads them as @v2.
   - `pipeline/brand_reel.py` covers any other reel kind.
-- **State:** 52 reels and episodes uploaded (ledger `publish/ledger_without_riyaa.json`). Episodes are queued in the
-  other session's notes (scratchpad `WR_PENDING.md`, not in the repo).
+- **State (2026-12-20):** finished. 104 reels on Creative Hub as drafts (ledger `publish/ledger_without_riyaa.json`):
+  all story episodes and all older reels re-made with the ElevenLabs voice and the brand. No new episodes (owner).
+- **Publishing-status badges (for the agent that schedules the posts):** every without_riyaa creative carries exactly
+  one tag, set by `pipeline/wr_status.py --apply` (re-run it after every upload):
+  - `status-ready`: the reel's latest version, voice and brand checked. **Only these may be scheduled.**
+  - `status-needs-review`: latest version, but an open question for the owner (the reason is in the creative's
+    « Publishing status » text). Do not schedule until the owner clears it.
+  - `status-not-modified`: not re-made with the new voice and brand. Do not schedule.
+  - `status-superseded`: an older version; the text names the version to use instead. Never publish it.
+  - The same data, machine-readable: `publish/without_riyaa_status.json` (`publish: true` only for `status-ready`).
+  - The description also starts with `[READY]`, `[NEEDS REVIEW]`, `[NOT MODIFIED]` or `[SUPERSEDED]`.
 
 ---
 

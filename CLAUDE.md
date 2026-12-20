@@ -152,6 +152,9 @@ The owner wants the production to run without stopping and without their action:
   finish the episodes already in progress (the last six: 3342, 3588, 3599, 3518, 3718, 3135) and everything already
   built, plus the re-voice (ElevenLabs) + branding of the older reels uploaded as « - v2 »; after that, start no new
   hadith episode. Never change the Quran videos.
+- **Publishing-status badges (owner request 2026-12-20):** every without_riyaa creative carries one tag
+  (`status-ready`, `status-needs-review`, `status-not-modified`, `status-superseded`) for the scheduling agent.
+  Re-run `pipeline/wr_status.py --apply` after every upload (docs/without_riyaa/SPEC.md → "Publishing-status badges").
 - **Autonomous operation** (owner, 2026-12-18): renders, voices and builds run in background queues and may finish
   later.
   - Check the 5-hour usage at every turn.
