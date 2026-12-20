@@ -233,7 +233,7 @@ def cmd_apply(path):
             print(f"  {n}/{len(plan['items'])} {item['at']} {item['series']}: {'ok' if state[key]['done'] else state[key]['error']}",
                   flush=True)
     done = sum(1 for v in state.values() if v.get("done"))
-    print(f"applied: {done}/{len(plan['items'])} done; state {sf.relative_to(ROOT)}")
+    print(f"applied: {done}/{len(plan['items'])} done; state {sf}")
 
 
 def cmd_check(path):
