@@ -20,10 +20,10 @@ SEP = "━━━━━━━━━━━━"
 def caption(cid):
     c, n = CAP[cid], ORDER.index(cid) + 1
     ar = "\n\n".join([c["ar"][0], c["ar"][1], c["ar"][2],
-                      f"🎙️ أ. ياسر الحزيمي · بودكاست فنجان (ثمانية)\n🎬 سلسلة «علاقات» · {n}/38",
+                      f"🎙️ أ. ياسر الحزيمي · بودكاست فنجان (ثمانية)\n🎬 سلسلة «علاقات» · {n}/38\n📲 تابعنا على إنستغرام: @without_riya2",
                       " ".join(["#علاقات", "#ياسر_الحزيمي", "#بودكاست_فنجان", "#تطوير_الذات"] + c["tags_ar"])])
     en = "\n\n".join([c["en"][0], c["en"][1], c["en"][2],
-                      f"🎙️ Yasser Al-Huzaimi · Fanjan Podcast (Thmanyah)\n🎬 «Alaqat · Relationships» series · {n}/38",
+                      f"🎙️ Yasser Al-Huzaimi · Fanjan Podcast (Thmanyah)\n🎬 «Alaqat · Relationships» series · {n}/38\n📲 Follow us on Instagram: @without_riya2",
                       " ".join(["#Relationships", "#SelfDevelopment", "#FanjanPodcast", "#Psychology"] + c["tags_en"])])
     text = f"{ar}\n\n{SEP}\n\n{en}"
     assert len(text) <= 2200, (cid, len(text))      # Instagram's caption limit
@@ -52,9 +52,17 @@ def main():
         text = caption(cid)
         if dry:
             print(f"===== {cid} ({len(text)} chars)\n{text}\n"); continue
-        entry = LEDGER.get(cid)
-        if not entry:
+        # every uploaded version of the clip gets the same captions (v1 and the branded v2…)
+        keys = [k for k in [cid] + [f"{cid}@v{n}" for n in range(2, 20)] if k in LEDGER]
+        if not keys:
             print(f"{cid}: not published, skipped"); continue
+        for key in keys:
+            set_texts(cid, key, text)
+        print(f"{cid}: captions set on {', '.join(keys)} ({len(text)} chars)")
+
+
+def set_texts(cid, key, text):
+        entry = LEDGER[key]
         crid = entry["url"].rstrip("/").split("/")[-1]
         cur = api("GET", f"/creatives/{crid}")
         for label in ("Instagram caption", "Facebook caption"):
@@ -62,8 +70,7 @@ def main():
         for t in cur.get("texts", []):
             if t.get("label") == "Note":
                 api("DELETE", f"/creatives/{crid}/texts/{t['id']}")
-        api("PATCH", f"/creatives/{crid}", {"description": f"{cid} · Fanjan 277 · audio © Thmanyah (check the rights before public posting) · video sha256 {entry['video_sha256'][:12]}"})
-        print(f"{cid}: captions set ({len(text)} chars)")
+        api("PATCH", f"/creatives/{crid}", {"description": f"{key} · Fanjan 277 · audio © Thmanyah (check the rights before public posting) · video sha256 {entry['video_sha256'][:12]}"})
 
 
 if __name__ == "__main__":

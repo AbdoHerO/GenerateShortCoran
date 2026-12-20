@@ -144,7 +144,9 @@ def main():
            "video": "video.mp4", "video_sha256": sha256(out / "video.mp4"), "preview": "preview.mp4", "cover": "cover.jpg", "review": "review_sheet.pdf",
            "storyboard_sha256": sha256(ROOT / "podcast" / project / "storyboard" / f"{cid}.json"), "engine_sha256": eng}
     (out / "release.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"BUILD OK {cid} -> {out.relative_to(ROOT)} ({rd['duration']} s)")
+    # owner request 2026-12-20: logo + @without_riya2 on every frame and the brand end card (updates release.json)
+    run(PY + [ROOT / "pipeline" / "podcast_brand.py", cid], "brand", env=env)
+    print(f"BUILD OK {cid} -> {out.relative_to(ROOT)} (branded)")
 
 
 if __name__ == "__main__":
