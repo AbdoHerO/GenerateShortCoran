@@ -27,7 +27,8 @@ def load_ledger():
 
 
 def creative_for(rel, d, clip):
-    name = f"علاقات - {rel['title']} - {rel['id']}" + (" - v2" if rel.get("_key", "").endswith("@v2") else "")
+    ver = rel.get("_key", "").partition("@v")[2]
+    name = f"علاقات - {rel['title']} - {rel['id']}" + (f" - v{ver}" if ver else "")
     note = "\n".join([f"«{rel['title']}» · سلسلة علاقات", f"ياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277",
                       f"Episode time {clip['start']:.1f}–{clip['end']:.1f} s · {clip['idea']}", "",
                       "Private use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.",
@@ -68,9 +69,11 @@ def cmd_plan(ids=None, mx=10):
         rel = json.loads(rf.read_text(encoding="utf-8"))
         key = rel["id"]
         if key in ledger:
-            if ledger[key]["video_sha256"] == rel["video_sha256"] or f"{key}@v2" in ledger:
+            # a new render goes up next to the old draft as « - vN » (v2, v3…), never as a duplicate
+            versions = [key] + [f"{key}@v{n}" for n in range(2, 20) if f"{key}@v{n}" in ledger]
+            if any(ledger[k]["video_sha256"] == rel["video_sha256"] for k in versions):
                 continue
-            key = f"{key}@v2"
+            key = f"{rel['id']}@v{len(versions) + 1}"
         rel["_key"] = key
         if sha256(d / rel["video"]) != rel["video_sha256"]:
             print(f"SKIP {rel['id']}: the MP4 on disk does not match release.json"); continue

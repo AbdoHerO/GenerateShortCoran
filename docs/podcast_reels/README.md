@@ -218,4 +218,11 @@ The live state is in **`podcast/fanjan_277/PROGRESS.md`**: one row per clip. Reg
     « Note » is removed.
   - The rights note is kept in the description: the audio belongs to Thmanyah, so check before posting publicly.
   - The videos are unchanged.
+- **2026-12-20: branding** (owner request): every «علاقات» reel now carries the round logo and **@without_riya2** at
+  the top of every frame.
+  - The old «علاقات» outro is replaced by the brand end card (`renderer/brand_card.html`): logo, the reel's title,
+    «تابعنا على إنستغرام», the Instagram handle and the brand.
+  - `pipeline/podcast_brand.py` does it. It keeps `video_unbranded.mp4`, and `podcast_build.py` runs it after every
+    build.
+  - The branded reels go up as « - v2 ». Every version gets the captions, which now include the Instagram line.
 

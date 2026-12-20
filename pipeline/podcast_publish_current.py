@@ -18,9 +18,12 @@ ready = []
 for i in range(1, 39):
     c = f"c{i:02d}"
     rf = ROOT / "out" / "podcast" / c / "release.json"
-    if not rf.exists() or c in led or (ROOT / "out" / "podcast" / c / "HOLD").exists():
+    if not rf.exists() or (ROOT / "out" / "podcast" / c / "HOLD").exists():
         continue
     r = json.loads(rf.read_text(encoding="utf-8"))
+    # already uploaded with this exact video (first upload or any later version): nothing to do
+    if any(led[k]["video_sha256"] == r.get("video_sha256") for k in [c] + [f"{c}@v{n}" for n in range(2, 20)] if k in led):
+        continue
     sb = hashlib.sha256((ROOT / "podcast" / "fanjan_277" / "storyboard" / f"{c}.json").read_bytes()).hexdigest()
     if r.get("engine_sha256") == eng and r.get("storyboard_sha256") == sb:
         ready.append(c)
