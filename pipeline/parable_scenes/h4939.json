@@ -1,0 +1,383 @@
+{
+ "hid": "4939",
+ "style": "story_caravan",
+ "theme": "dawn",
+ "duration": 61.1,
+ "hook": [
+  1.0,
+  7.6
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "من يحرم الرفق",
+    1
+   ],
+   "en": [
+    "He who is deprived of gentleness",
+    1
+   ],
+   "start": 8.4,
+   "end": 22.6
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "يحرم الخير",
+    1
+   ],
+   "en": [
+    "is deprived of goodness",
+    1
+   ],
+   "start": 16.8,
+   "end": 22.6
+  }
+ ],
+ "split": null,
+ "pages": [
+  49.6,
+  56.6
+ ],
+ "source_at": 52.6,
+ "outro": [
+  56.6,
+  61.1
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 61.1,
+   "gain": 0.05
+  },
+  {
+   "type": "bustle",
+   "start": 0.0,
+   "end": 44.8,
+   "gain": 0.05
+  },
+  {
+   "type": "shimmer",
+   "start": 0.0,
+   "end": 7.6,
+   "gain": 0.04
+  },
+  {
+   "type": "steps",
+   "start": 2.8,
+   "end": 4.4,
+   "period": 0.66,
+   "offset": 2.8,
+   "gain": 0.22
+  },
+  {
+   "type": "bellows",
+   "start": 5.5,
+   "end": 6.4,
+   "period": 0.9,
+   "offset": 5.55,
+   "gain": 0.16
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 5.3,
+   "end": 12.0,
+   "at": [
+    5.45,
+    8.25,
+    9.35,
+    10.45,
+    11.35
+   ],
+   "gain": 0.24
+  },
+  {
+   "type": "bellows",
+   "start": 8.4,
+   "end": 12.6,
+   "period": 1.1,
+   "offset": 8.45,
+   "gain": 0.22
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 12.3,
+   "end": 13.4,
+   "at": [
+    12.55,
+    13.1
+   ],
+   "gain": 0.2
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 13.4,
+   "end": 14.6,
+   "at": [
+    13.5,
+    14.45
+   ],
+   "gain": 0.2
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": -300,
+   "dir": -1,
+   "start": 14.6,
+   "end": 15.36,
+   "period": 0.5,
+   "offset": 14.6,
+   "gain": 0.26
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 15.5,
+   "end": 16.5,
+   "at": [
+    15.7,
+    16.32
+   ],
+   "gain": 0.2
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 16.3,
+   "end": 17.4,
+   "at": [
+    16.36,
+    17.05
+   ],
+   "gain": 0.26
+  },
+  {
+   "type": "bellows",
+   "start": 16.4,
+   "end": 17.3,
+   "period": 0.9,
+   "offset": 16.42,
+   "gain": 0.22
+  },
+  {
+   "type": "pour",
+   "start": 17.05,
+   "end": 19.4,
+   "gain": 0.22
+  },
+  {
+   "type": "steps",
+   "start": 17.4,
+   "end": 19.2,
+   "period": 0.6,
+   "offset": 17.45,
+   "gain": 0.14
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 19.6,
+   "end": 22.8,
+   "at": [
+    19.75,
+    21.45,
+    22.5
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": 170,
+   "dir": 1,
+   "start": 23.1,
+   "end": 23.6,
+   "period": 0.9,
+   "offset": 23.1,
+   "gain": 0.18
+  },
+  {
+   "type": "swell",
+   "start": 24.4,
+   "end": 27.1,
+   "period": 0.85,
+   "offset": 24.5,
+   "gain": 0.05
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 27.0,
+   "end": 28.0,
+   "at": [
+    27.1,
+    27.55
+   ],
+   "gain": 0.16
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 28.7,
+   "end": 31.8,
+   "at": [
+    28.9,
+    29.55,
+    29.95,
+    30.6,
+    31.0,
+    31.4
+   ],
+   "gain": 0.18
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 29.4,
+   "end": 30.8,
+   "at": [
+    29.6,
+    30.62
+   ],
+   "gain": 0.14
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": 560,
+   "dir": -1,
+   "start": 31.9,
+   "end": 33.9,
+   "period": 0.62,
+   "offset": 31.9,
+   "gain": 0.2
+  },
+  {
+   "type": "bellows",
+   "start": 34.0,
+   "end": 35.2,
+   "period": 1.2,
+   "offset": 34.05,
+   "gain": 0.1
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": 120,
+   "dir": -1,
+   "start": 35.4,
+   "end": 37.74,
+   "period": 0.9,
+   "offset": 35.4,
+   "gain": 0.2
+  },
+  {
+   "type": "steps",
+   "start": 35.5,
+   "end": 37.74,
+   "period": 0.9,
+   "offset": 35.85,
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 37.8,
+   "end": 39.6,
+   "at": [
+    37.95,
+    38.45,
+    39.3
+   ],
+   "gain": 0.14
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": -330,
+   "dir": -1,
+   "start": 40.0,
+   "end": 40.82,
+   "period": 1.3,
+   "offset": 40.0,
+   "gain": 0.2
+  },
+  {
+   "type": "swell",
+   "start": 41.2,
+   "end": 43.0,
+   "period": 0.9,
+   "offset": 41.3,
+   "gain": 0.05
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 43.4,
+   "end": 44.4,
+   "at": [
+    43.55,
+    44.15
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": 1400,
+   "dir": 1,
+   "start": 45.0,
+   "end": 61.1,
+   "period": 0.75,
+   "offset": 45.0,
+   "gain": 0.18
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": 640,
+   "dir": 1,
+   "start": 45.0,
+   "end": 61.1,
+   "period": 0.75,
+   "offset": 45.37,
+   "gain": 0.13
+  },
+  {
+   "type": "shimmer",
+   "start": 44.8,
+   "end": 61.1,
+   "gain": 0.05
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 61.1,
+   "at": [
+    7.4,
+    11.8,
+    14.4,
+    19.4,
+    22.8,
+    28.4,
+    35.0,
+    39.0,
+    44.8
+   ],
+   "gain": 0.1
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}
