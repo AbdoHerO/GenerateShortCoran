@@ -1,0 +1,450 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/wr-20261220-142041.zip",
+ "badges": [
+  {
+   "name": "الفضائل",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "مثل نبوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "حديث صحيح",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#BE185D"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "التوحيد",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "الصلاة",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "الطهارة",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "الزكاة",
+   "color": "#1F4D3F"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Reel - الساعي على الأرملة والمسكين، كالمجاهد في سبيل الله، أو القائم الليل الصائم النهار - Parable - h3135_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الفضائل",
+   "badges": [
+    "الفضائل",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "الساعي على الأرملة والمسكين، كالمجاهد في سبيل الله، أو القائم الليل الصائم النهار\n\nعَنْ أَبِي هُرَيْرَةَ قَالَ: قَالَ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «السَّاعِي عَلَى الأَرْمَلَةِ وَالمِسْكِينِ، كَالْمُجَاهِدِ فِي سَبِيلِ اللَّهِ، أَوِ القَائِمِ اللَّيْلَ الصَّائِمِ النَّهَارَ».\n\nمتفق عليه · صحيح\nصحيح البخاري (7/ 62) (5353).\n\nThe one who looks after a widow or a needy person is like one who performs Jihad in the cause of Allah, or one who regularly observes voluntary prayer at night and fasting during the day\nAbu Hurayrah reported that the Prophet (may Allah's peace and blessings be upon him) said: \"The one who looks after a widow or a needy person is like one who performs Jihad in the cause of Allah, or one who regularly observes voluntary prayer at night and fasting during the day.\"\nAgreed upon · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الفضائل #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "الساعي على الأرملة والمسكين، كالمجاهد في سبيل الله، أو القائم الليل الصائم النهار | متفق عليه | بدون"
+    },
+    {
+     "label": "YouTube description",
+     "text": "الساعي على الأرملة والمسكين، كالمجاهد في سبيل الله، أو القائم الليل الصائم النهار\nعَنْ أَبِي هُرَيْرَةَ قَالَ: قَالَ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «السَّاعِي عَلَى الأَرْمَلَةِ وَالمِسْكِينِ، كَالْمُجَاهِدِ فِي سَبِيلِ اللَّهِ، أَوِ القَائِمِ اللَّيْلَ الصَّائِمِ النَّهَارَ».\nمتفق عليه · صحيح · صحيح البخاري (7/ 62) (5353).\n\nThe one who looks after a widow or a needy person is like one who performs Jihad in the cause of Allah, or one who regularly observes voluntary prayer at night and fasting during the day\nAbu Hurayrah reported that the Prophet (may Allah's peace and blessings be upon him) said: \"The one who looks after a widow or a needy person is like one who performs Jihad in the cause of Allah, or one who regularly observes voluntary prayer at night and fasting during the day.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3135\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Jeddawi) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « The one who looks after a widow or a needy person is like one who performs Jihad in the cause of Allah, or one who regularly observes voluntary prayer at night and fasting during the day » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3135"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3135_P · HadeethEnc 3135 · video sha256 94b07baaaaf7",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3135_P/BidunRiyaa_h3135_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3135_P/BidunRiyaa_h3135_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3135_P/BidunRiyaa_h3135_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3135_P/BidunRiyaa_h3135_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - أنا أغنى الشركاء عن الشرك، من عمل عملا أشرك فيه معي غيري تركته وشركه - Parable - h3342_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/التوحيد",
+   "badges": [
+    "التوحيد",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "أنا أغنى الشركاء عن الشرك، من عمل عملا أشرك فيه معي غيري تركته وشركه\n\nعن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «قَالَ اللهُ تَبَارَكَ وَتَعَالَى: أَنَا أَغْنَى الشُّرَكَاءِ عَنِ الشِّرْكِ، مَنْ عَمِلَ عَمَلًا أَشْرَكَ فِيهِ مَعِي غَيْرِي تَرَكْتُهُ وَشِرْكَهُ».\n\nرواه مسلم · صحيح\nصحيح مسلم (4/ 2289) (2985).\n\nI am the One Who is most free from want of partners. So, he who does something for the sake of someone else beside Me, I discard him and his polytheism.'\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Allah Almighty said: 'I am the One Who is most free from want of partners. So, he who does something for the sake of someone else beside Me, I discard him and his polytheism.'\"\nNarrated by Muslim · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #التوحيد #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "أنا أغنى الشركاء عن الشرك، من عمل عملا أشرك فيه معي غيري تركته وشركه | رواه مسلم | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "أنا أغنى الشركاء عن الشرك، من عمل عملا أشرك فيه معي غيري تركته وشركه\nعن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «قَالَ اللهُ تَبَارَكَ وَتَعَالَى: أَنَا أَغْنَى الشُّرَكَاءِ عَنِ الشِّرْكِ، مَنْ عَمِلَ عَمَلًا أَشْرَكَ فِيهِ مَعِي غَيْرِي تَرَكْتُهُ وَشِرْكَهُ».\nرواه مسلم · صحيح · صحيح مسلم (4/ 2289) (2985).\n\nI am the One Who is most free from want of partners. So, he who does something for the sake of someone else beside Me, I discard him and his polytheism.'\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Allah Almighty said: 'I am the One Who is most free from want of partners. So, he who does something for the sake of someone else beside Me, I discard him and his polytheism.'\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3342\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Chaouki) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « I am the One Who is most free from want of partners. So, he who does something for the sake of someone else beside Me, I discard him and his polytheism.' » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3342"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3342_P · HadeethEnc 3342 · video sha256 9c5e3b33dc27",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3342_P/BidunRiyaa_h3342_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3342_P/BidunRiyaa_h3342_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3342_P/BidunRiyaa_h3342_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3342_P/BidunRiyaa_h3342_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - لا تدعن في دبر كل صلاة تقول: اللهم أعني على ذكرك وشكرك وحسن عبادتك - Parable - h3518_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الصلاة",
+   "badges": [
+    "الصلاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "لا تدعن في دبر كل صلاة تقول: اللهم أعني على ذكرك وشكرك وحسن عبادتك\n\nعَنْ مُعَاذِ بْنِ جَبَلٍ رضي الله عنه: أَنَّ رَسُولَ صَلَّى عَلَيْهِ وَسَلَّمَ أَخَذَ بِيَدِهِ، وَقَالَ: «يَا مُعَاذُ، وَاللَّهِ إِنِّي لَأُحِبُّكَ»، فَقَالَ: «أُوصِيكَ يَا مُعَاذُ لَا تَدَعَنَّ فِي دُبُرِ كُلِّ صَلَاةٍ تَقُولُ: اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ».\n\nرواه أبو داود والنسائي وأحمد · صحيح\nسنن أبي داود (2/ 630) (1522).\n\nnever fail to say after each prayer: Allāhumma a‘inni ‘ala dhikrika wa shukrika wa husni ‘ibādatik (O Allah, help me remember You, thank You, and excellently worship You)\nMu‘ādh ibn Jabal (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) took his hand and said: \"O Mu‘ādh, by Allah, I do love you,\" and he added: \"I advise you, O Mu‘ādh, never fail to say after each prayer: Allāhumma a‘inni ‘ala dhikrika wa shukrika wa husni ‘ibādatik (O Allah, help me remember You, thank You, and excellently worship You).\"\nNarrated by Abu Dāwūd, An-Nasā’i, and Ahmad · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الصلاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "لا تدعن في دبر كل صلاة تقول: اللهم أعني على ذكرك وشكرك وحسن عبادتك | رواه أبو داود والنسائي وأحمد | "
+    },
+    {
+     "label": "YouTube description",
+     "text": "لا تدعن في دبر كل صلاة تقول: اللهم أعني على ذكرك وشكرك وحسن عبادتك\nعَنْ مُعَاذِ بْنِ جَبَلٍ رضي الله عنه: أَنَّ رَسُولَ صَلَّى عَلَيْهِ وَسَلَّمَ أَخَذَ بِيَدِهِ، وَقَالَ: «يَا مُعَاذُ، وَاللَّهِ إِنِّي لَأُحِبُّكَ»، فَقَالَ: «أُوصِيكَ يَا مُعَاذُ لَا تَدَعَنَّ فِي دُبُرِ كُلِّ صَلَاةٍ تَقُولُ: اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ».\nرواه أبو داود والنسائي وأحمد · صحيح · سنن أبي داود (2/ 630) (1522).\n\nnever fail to say after each prayer: Allāhumma a‘inni ‘ala dhikrika wa shukrika wa husni ‘ibādatik (O Allah, help me remember You, thank You, and excellently worship You)\nMu‘ādh ibn Jabal (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) took his hand and said: \"O Mu‘ādh, by Allah, I do love you,\" and he added: \"I advise you, O Mu‘ādh, never fail to say after each prayer: Allāhumma a‘inni ‘ala dhikrika wa shukrika wa husni ‘ibādatik (O Allah, help me remember You, thank You, and excellently worship You).\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3518\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Anas) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 2 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « never fail to say after each prayer: Allāhumma a‘inni ‘ala dhikrika wa shukrika wa husni ‘ibādatik (O Allah, help me remember You, thank You, and excellently worship You) » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3518"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3518_P · HadeethEnc 3518 · video sha256 93c2f3ac25bf",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3518_P/BidunRiyaa_h3518_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3518_P/BidunRiyaa_h3518_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3518_P/BidunRiyaa_h3518_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3518_P/BidunRiyaa_h3518_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - السواك مطهرة للفم، مرضاة للرب - Parable - h3588_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الطهارة",
+   "badges": [
+    "الطهارة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "السواك مطهرة للفم، مرضاة للرب\n\nعن عائشة رضي الله عنها قالت: قال رسول الله صلى الله عليه وسلم: «السِّوَاكُ مَطْهَرَةٌ لِلْفَمِ، مَرْضَاةٌ لِلرَّبِّ».\n\nرواه النسائي وأحمد · صحيح\nسنن النسائي (1/ 10) (5).\n\nThe tooth-stick purifies the mouth and pleases the Lord\n‘Ā’ishah (may Allah be pleased with her) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"The tooth-stick purifies the mouth and pleases the Lord.\"\nNarrated by An-Nasā’i and Ahmad · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الطهارة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "السواك مطهرة للفم، مرضاة للرب | رواه النسائي وأحمد | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "السواك مطهرة للفم، مرضاة للرب\nعن عائشة رضي الله عنها قالت: قال رسول الله صلى الله عليه وسلم: «السِّوَاكُ مَطْهَرَةٌ لِلْفَمِ، مَرْضَاةٌ لِلرَّبِّ».\nرواه النسائي وأحمد · صحيح · سنن النسائي (1/ 10) (5).\n\nThe tooth-stick purifies the mouth and pleases the Lord\n‘Ā’ishah (may Allah be pleased with her) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"The tooth-stick purifies the mouth and pleases the Lord.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3588\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Anas) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « The tooth-stick purifies the mouth and pleases the Lord » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3588"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3588_P · HadeethEnc 3588 · video sha256 c8e4634b2467",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3588_P/BidunRiyaa_h3588_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3588_P/BidunRiyaa_h3588_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3588_P/BidunRiyaa_h3588_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3588_P/BidunRiyaa_h3588_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - اليد العليا خير من اليد السفلى - Parable - h3599_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الزكاة",
+   "badges": [
+    "الزكاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "اليد العليا خير من اليد السفلى\n\nعَنْ عَبْدِ اللَّهِ بْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا: أَنَّ رَسُولَ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ وَهُوَ عَلَى المِنْبَرِ، وَذَكَرَ الصَّدَقَةَ، وَالتَّعَفُّفَ، وَالمَسْأَلَةَ: «اليَدُ العُلْيَا خَيْرٌ مِنَ اليَدِ السُّفْلَى، فَاليَدُ العُلْيَا: هِيَ المُنْفِقَةُ، وَالسُّفْلَى: هِيَ السَّائِلَةُ».\n\nمتفق عليه · صحيح\nصحيح البخاري (2/ 112) (1429).\n\nThe upper hand is better than the lower hand\n‘Abdullah ibn ‘Umar (may Allah be pleased with him and his father) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said while he was on the pulpit, mentioning charity and refraining from asking people: \"The upper hand is better than the lower hand; the upper hand is the giving hand, and the lower hand is the begging hand.\"\nAgreed upon · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الزكاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "اليد العليا خير من اليد السفلى | متفق عليه | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "اليد العليا خير من اليد السفلى\nعَنْ عَبْدِ اللَّهِ بْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا: أَنَّ رَسُولَ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ وَهُوَ عَلَى المِنْبَرِ، وَذَكَرَ الصَّدَقَةَ، وَالتَّعَفُّفَ، وَالمَسْأَلَةَ: «اليَدُ العُلْيَا خَيْرٌ مِنَ اليَدِ السُّفْلَى، فَاليَدُ العُلْيَا: هِيَ المُنْفِقَةُ، وَالسُّفْلَى: هِيَ السَّائِلَةُ».\nمتفق عليه · صحيح · صحيح البخاري (2/ 112) (1429).\n\nThe upper hand is better than the lower hand\n‘Abdullah ibn ‘Umar (may Allah be pleased with him and his father) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said while he was on the pulpit, mentioning charity and refraining from asking people: \"The upper hand is better than the lower hand; the upper hand is the giving hand, and the lower hand is the begging hand.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3599\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Omar) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 2 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « The upper hand is better than the lower hand » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3599"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3599_P · HadeethEnc 3599 · video sha256 fb6cc7209c48",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3599_P/BidunRiyaa_h3599_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3599_P/BidunRiyaa_h3599_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3599_P/BidunRiyaa_h3599_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3599_P/BidunRiyaa_h3599_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - رغم أنف، ثم رغم أنف، ثم رغم أنف، قيل: من؟ يا رسول الله قال: من أدرك أبويه عند الكبر، أحدهما أو كليهما فلم يدخل الجنة - Parable - h3718_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الفضائل",
+   "badges": [
+    "الفضائل",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "رغم أنف، ثم رغم أنف، ثم رغم أنف، قيل: من؟ يا رسول الله قال: من أدرك أبويه عند الكبر، أحدهما أو كليهما فلم يدخل الجنة\n\nعَنْ أَبِي هُرَيْرَةَ رضي الله عنه عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «رَغِمَ أَنْفُ، ثُمَّ رَغِمَ أَنْفُ، ثُمَّ رَغِمَ أَنْفُ»، قِيلَ: مَنْ؟ يَا رَسُولَ اللهِ قَالَ: «مَنْ أَدْرَكَ أَبَوَيْهِ عِنْدَ الْكِبَرِ، أَحَدَهُمَا أَوْ كِلَيْهِمَا فَلَمْ يَدْخُلِ الْجَنَّةَ».\n\nرواه مسلم · صحيح\nصحيح مسلم (4/ 1978) (2551).\n\nMay his nose be rubbed in dust, then may his nose be rubbed in dust, and may his nose be rubbed in dust.\" It was said: \"O Messenger of Allah, who? He said: \"The one whose parents, one of them or both, reach old age in his life yet he does not enter Paradise\nAbu Hurayrah (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"May his nose be rubbed in dust, then may his nose be rubbed in dust, and may his nose be rubbed in dust.\" It was said: \"O Messenger of Allah, who? He said: \"The one whose parents, one of them or both, reach old age in his life yet he does not enter Paradise.\"\nNarrated by Muslim · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الفضائل #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "رغم أنف، ثم رغم أنف، ثم رغم أنف، قيل: من؟ يا رسول الله قال: من أدرك أبويه عند الكبر، أحدهما أو كليهم"
+    },
+    {
+     "label": "YouTube description",
+     "text": "رغم أنف، ثم رغم أنف، ثم رغم أنف، قيل: من؟ يا رسول الله قال: من أدرك أبويه عند الكبر، أحدهما أو كليهما فلم يدخل الجنة\nعَنْ أَبِي هُرَيْرَةَ رضي الله عنه عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «رَغِمَ أَنْفُ، ثُمَّ رَغِمَ أَنْفُ، ثُمَّ رَغِمَ أَنْفُ»، قِيلَ: مَنْ؟ يَا رَسُولَ اللهِ قَالَ: «مَنْ أَدْرَكَ أَبَوَيْهِ عِنْدَ الْكِبَرِ، أَحَدَهُمَا أَوْ كِلَيْهِمَا فَلَمْ يَدْخُلِ الْجَنَّةَ».\nرواه مسلم · صحيح · صحيح مسلم (4/ 1978) (2551).\n\nMay his nose be rubbed in dust, then may his nose be rubbed in dust, and may his nose be rubbed in dust.\" It was said: \"O Messenger of Allah, who? He said: \"The one whose parents, one of them or both, reach old age in his life yet he does not enter Paradise\nAbu Hurayrah (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"May his nose be rubbed in dust, then may his nose be rubbed in dust, and may his nose be rubbed in dust.\" It was said: \"O Messenger of Allah, who? He said: \"The one whose parents, one of them or both, reach old age in his life yet he does not enter Paradise.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3718\nSound: ambience and an AI Arabic voice (ElevenLabs eleven_multilingual_v2, voice Anas) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « May his nose be rubbed in dust, then may his nose be rubbed in dust, and may his nose be rubbed in dust.\" It was said: \"O Messenger of Allah, who? He said: \"The one whose parents, one of them or both, reach old age in his life yet he does not enter Paradise » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3718"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3718_P · HadeethEnc 3718 · video sha256 4ef742d4e83f",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3718_P/BidunRiyaa_h3718_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3718_P/BidunRiyaa_h3718_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3718_P/BidunRiyaa_h3718_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3718_P/BidunRiyaa_h3718_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h3135_P",
+  "h3342_P",
+  "h3518_P",
+  "h3588_P",
+  "h3599_P",
+  "h3718_P"
+ ],
+ "_video_sha256": {
+  "h3135_P": "94b07baaaaf762e4ca7692efa9abd378568df2f858caa30b4b57af7041885b0b",
+  "h3342_P": "9c5e3b33dc27c45813c1625f0330e5073140ec1fff1b4b3709787de76fc54482",
+  "h3518_P": "93c2f3ac25bf8c59f57e3da57038252ab5f06291c93e0e0e9139ae6e7889647c",
+  "h3588_P": "c8e4634b2467e49739b0833922bb43cb27e958d1b4fd9960e8bc4c49d0c8b682",
+  "h3599_P": "fb6cc7209c48cb7bcd9cc8607dc011ce167343619430cf2d6450cbe083395c2f",
+  "h3718_P": "4ef742d4e83f572bba4bba6a87ade013541d7d7789bb09a403810075334174ea"
+ }
+}
