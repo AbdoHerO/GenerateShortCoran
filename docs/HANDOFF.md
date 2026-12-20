@@ -417,6 +417,18 @@ works, the 5 styles).
   1. List the latest imports: `GET /imports?limit=5`, with a Bearer token, using curl.
   2. If yours is COMPLETED, record it: `podcast_publish.py record <plan> <importId>`.
   3. **Never upload the same plan twice.**
+- **Publishing calendar (owner decision 2026-12-20):** 4 reels a day, planned with `pipeline/hub_schedule.py`
+  (`plan --from … --to …`, then `apply <plan>` and `check <plan>`; plans and their state files are in
+  `publish/schedule/`). Times are UTC:
+  - 08:00 Quran and 20:00 Quran: Facebook Reel + Instagram Reel (with their Stories) + TikTok. **Never YouTube**
+    (the recitation's copyright).
+  - 12:00 a hadith reel (`status-ready` only) and 16:00 a podcast reel « - v2 »: the same platforms **plus a YouTube
+    Short**. When the podcast reels run out, a hadith reel takes the 16:00 slot.
+  - The owner accepted the risks: podcast reels (Thmanyah's audio) go public and to YouTube, and hadith reels are
+    published before the owner reviews them; they stop any that gets a restriction.
+  - TikTok keeps its current behaviour (« Only me » videos, some failing with 403) until the owner's TikTok app is
+    audited: do not try to fix it.
+  - First plan: 21 Dec 2026 → 31 Jan 2027 (`publish/schedule/plan-2026-12-21_2027-01-31.json`).
 - **Problems:**
   - 401: the token is wrong. Stop and tell the owner.
   - 403: not allowed. Report what was refused.

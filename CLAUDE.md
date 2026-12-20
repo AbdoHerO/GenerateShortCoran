@@ -101,7 +101,9 @@ The owner wants the production to run without stopping and without their action:
 - The project cuts Fanjan 277 («كيف تنجح العلاقات مع ياسر الحزيمي») into faceless cartoon shorts that keep the
   original voice. It is separate from the Quran scope above.
 - **Read `docs/podcast_reels/README.md` first.** It holds the rules, the files, how to resume and the current state.
-- Its output is for **private use only**: Creative Hub drafts and local copies, never YouTube.
+- Its output was for private use only (2026-12-18). **Owner decision 2026-12-20:** the « - v2 » reels are now
+  published (Facebook, Instagram, TikTok and YouTube) by the daily calendar (docs/HANDOFF.md → Creative Hub →
+  « Publishing calendar »); the owner accepted the risk on Thmanyah's audio.
 - Never commit its audio, video or transcript (`media/` and `data/` are git-ignored), nor the Drive link.
 - **Owner decisions (2026-12-18, second round):**
   - each clip gets the style that fits it;
@@ -155,6 +157,9 @@ The owner wants the production to run without stopping and without their action:
 - **Publishing-status badges (owner request 2026-12-20):** every without_riyaa creative carries one tag
   (`status-ready`, `status-needs-review`, `status-not-modified`, `status-superseded`) for the scheduling agent.
   Re-run `pipeline/wr_status.py --apply` after every upload (docs/without_riyaa/SPEC.md → "Publishing-status badges").
+- **Daily publishing calendar (owner decision 2026-12-20):** 08:00 Quran, 12:00 hadith, 16:00 podcast, 20:00 Quran
+  (UTC), planned with `pipeline/hub_schedule.py`; Quran never on YouTube, hadith and podcast also on YouTube
+  (docs/HANDOFF.md → Creative Hub → « Publishing calendar »).
 - **Autonomous operation** (owner, 2026-12-18): renders, voices and builds run in background queues and may finish
   later.
   - Check the 5-hour usage at every turn.
