@@ -42,6 +42,13 @@ Accuracy and adab come first: one mistake in Quran or hadith text is unacceptabl
   - « بدون رياء »: adult men only, hadiths graded «صحيح» only.
   - «علاقات»: women in an abaya and hijab, and no man-woman physical contact.
 - **Titles:** 2–4 words of MSA, no diacritics, never Quran wording.
+- **Branding (owner, 2026-12-20):** every « بدون رياء » and «علاقات» reel carries:
+  - the round logo and **@without_riya2** (https://www.instagram.com/without_riya2/) on every frame;
+  - a brand end card: logo, the reel's or the hadith's title, «تابعنا على إنستغرام», the Instagram glyph and the
+    handle.
+
+  It is done by `parable_core.js` (parable reels), `pipeline/podcast_brand.py` (podcast reels) and
+  `pipeline/brand_reel.py` (other reels). The logo is in `renderer/brand/`. **Never change the Quran videos.**
 - **Every video:**
   - opens on its cover frame (the thumbnail that tells the subject) and exports `cover.jpg`;
   - moves in every 2-second window.
@@ -52,7 +59,9 @@ Accuracy and adab come first: one mistake in Quran or hadith text is unacceptabl
   Never weaken a check: fix the storyboard.
 - **Creative Hub:**
   - drafts only: `--confirm`, **never `--approve`**, always with the review sheet PDF;
-  - never re-import an id that is in a ledger; a changed video goes up as « - v2 ».
+  - never re-import an id that is in a ledger;
+  - a changed video goes up as a new creative « - vN » (v2, v3…) next to the old draft;
+  - never delete a creative yourself: deleting old drafts is the owner's call.
 - **Secrets:**
   - `CREATIVE_HUB_TOKEN` lives only in an environment variable and is sent only to
     `https://creatives.abdocloud.com/api/agent/v1`;
@@ -78,6 +87,7 @@ publish_hub.py upload <plan>
 ```
 
 Scope: surahs 1–15 and 18 only, and 59 videos wait on owner decisions in `docs/progress/DECISIONS_NEEDED.md`.
+Never change the published Quran videos (no branding there).
 
 **« بدون رياء »** (platform `without_riyaa`, ledger `publish/ledger_without_riyaa.json`):
 
@@ -85,12 +95,19 @@ Scope: surahs 1–15 and 18 only, and 59 videos wait on owner decisions in `docs
 hadith_fetch.py <id>
 verify_hadith.py
 parable_prepare.py      # scene: pipeline/parable_scenes/h<id>.json + renderer/js/parables/h<id>.js
-vo.py <id> --labels …   # AI voice: hadith and narration only, every sentence checked by Whisper
+vo.py <id> --labels …   # ElevenLabs (ELEVENLABS_API_KEY; the owner's pool of 5 voices, never the Hijazi no. 6);
+                        # hadith and narration only, never the Quran; every sentence checked by Whisper
 vo_retime.py <id>
 reel_build.py <id> P
 publish_reels.py plan …
 publish_reels.py upload …
 ```
+
+- **No new episodes (owner decision 2026-12-20).** The last six (3342, 3588, 3599, 3518, 3718, 3135) and the
+  ElevenLabs and branding v2 re-uploads are the end of this series. Start no new hadith episode unless the owner
+  asks.
+- **Another session owns this series.** Tell it (`send_message`) before touching `parable_core.js`,
+  `parable_prepare.py`, `reel_build.py`, `vo.py` or `publish_reels.py`.
 
 **«علاقات» podcast reels** (platform `podcast_reels`, ledger `publish/ledger_podcast_reels.json`):
 1. Get the audio from the owner's Google Drive:
@@ -108,9 +125,16 @@ publish_reels.py upload …
    about 3.5 min. Look at `out/podcast/<clip>/sheet.png`.
 7. `CREATIVE_HUB_URL=… CREATIVE_HUB_TOKEN=… bash scripts/podcast_checkin.sh` publishes the current builds, then
    commits and pushes.
-8. Captions: write `podcast/<p>/captions.json`, then run `podcast_copy.py`. Each caption has Arabic first, then the
-   same in English, with emojis, a question, the credit (guest, show, publisher) and hashtags, in at most 2,200
-   characters, with no Quran or hadith text.
+8. Branding is automatic: `podcast_build.py` runs `podcast_brand.py`, which adds the top watermark, swaps the old
+   outro for the brand end card and keeps `video_unbranded.mp4`. Existing builds: `podcast_brand.py --all`, then the
+   check-in uploads them as « - v2 ».
+9. Captions: write `podcast/<p>/captions.json`, then run `podcast_copy.py`, which writes them on every version.
+   - Arabic first, then the same in English;
+   - emojis and a question;
+   - the credit (guest, show, publisher) and `📲 تابعنا على إنستغرام: @without_riya2`;
+   - hashtags;
+   - at most 2,200 characters, with no Quran or hadith text.
+10. State on 2026-12-20: all 38 «علاقات» reels are uploaded, plus their branded « - v2 », with captions on both.
 
 ## Creative Hub API essentials
 - **Base URL:** `https://creatives.abdocloud.com/api/agent/v1`.
@@ -122,6 +146,7 @@ publish_reels.py upload …
   - `POST /creatives/:id/texts {label, body}` adds or replaces a text with that label;
   - `DELETE /creatives/:id/texts/:id` removes one.
   - From Python, send a `User-Agent` header and retry on 429 or 5xx.
+- **There is no download API:** keep the built media until the drafts are final.
 - **If an upload is cut off:** list `GET /imports?limit=5`. If yours is COMPLETED, record it with
   `podcast_publish.py record <plan> <importId>`; never upload it again.
 
