@@ -1,0 +1,35 @@
+{
+ "hid": "3715",
+ "style": "story_hilltown",
+ "theme": "dawn",
+ "duration": 61.0,
+ "hook": [1.0, 5.8],
+ "labels": [
+  {"key": "k1", "ar": ["«رب اشعث", 1], "en": ["\"Perhaps a disheveled,", 1], "start": 10.6, "end": 48.6},
+  {"key": "k2", "ar": ["مدفوع بالابواب", 1], "en": ["rejected person at the doors,", 1], "start": 15.6, "end": 48.6},
+  {"key": "k3", "ar": ["لو اقسم على الله لابره».", 1], "en": ["if he were to swear by Allah, He would fulfill his oath.\"", 1], "start": 40.4, "end": 48.6}
+ ],
+ "split": null,
+ "pages": [49.4, 59.0],
+ "source_at": 54.4,
+ "outro": [59.0, 61.0],
+ "sfx": [
+  {"type": "wind", "start": 0.0, "end": 61.0, "gain": 0.07},
+  {"type": "bustle", "start": 0.0, "end": 30.0, "gain": 0.035},
+  {"type": "crickets", "start": 34.0, "end": 61.0, "gain": 0.06},
+  {"type": "steps", "start": 2.0, "end": 12.6, "period": 0.72, "offset": 2.0, "gain": 0.3},
+  {"type": "steps", "start": 15.3, "end": 16.7, "period": 0.72, "offset": 15.35, "gain": 0.3},
+  {"type": "knock", "start": 17.75, "end": 18.4, "period": 0.28, "offset": 17.8, "gain": 0.3},
+  {"type": "creak", "start": 18.5, "end": 21.8, "at": [18.55, 20.95], "gain": 0.16},
+  {"type": "hits", "kind": "thud", "start": 21.3, "end": 21.9, "at": [21.45], "gain": 0.16},
+  {"type": "steps", "start": 22.2, "end": 24.3, "period": 0.72, "offset": 22.25, "gain": 0.3},
+  {"type": "hits", "kind": "cloth", "start": 24.8, "end": 26.4, "at": [25.0, 25.75], "gain": 0.22},
+  {"type": "steps", "start": 27.0, "end": 30.1, "period": 0.72, "offset": 27.05, "gain": 0.3},
+  {"type": "creak", "start": 31.9, "end": 33.0, "at": [32.0], "gain": 0.16},
+  {"type": "hits", "kind": "thud", "start": 32.6, "end": 33.2, "at": [32.85], "gain": 0.18},
+  {"type": "steps", "start": 33.6, "end": 38.9, "period": 0.8, "offset": 33.65, "gain": 0.26},
+  {"type": "hits", "kind": "cloth", "start": 39.6, "end": 41.2, "at": [39.9, 40.5], "gain": 0.2},
+  {"type": "shimmer", "start": 47.0, "end": 61.0, "gain": 0.06},
+  {"type": "swish", "start": 0.0, "end": 61.0, "at": [6.0, 10.4, 15.2, 22.6, 28.4, 33.6, 37.6, 40.0, 48.8], "gain": 0.13}
+ ]
+}

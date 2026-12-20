@@ -1083,7 +1083,7 @@ function setup(k, d) {
 }
 
 // ------------------------------------------------------------------ the shots
-const STACK = { c1: [W / 2, 392], c2: [W / 2, 508], c3: [W / 2, 624], c4: [W / 2, 740] };
+const STACK = { c1: [W / 2, 380], c2: [W / 2, 502], c3: [W / 2, 624], c4: [W / 2, 746] };
 // the merchant must be drawn after the trader (his hand lifts the rug corner): the trader is drawn first at the same depth
 const all = (t, o = {}) => {
   const out = [merchant(t), buyer(t), trader(t), weaver(t), porter(t)];
