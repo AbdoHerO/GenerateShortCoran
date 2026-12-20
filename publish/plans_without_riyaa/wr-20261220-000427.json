@@ -1,0 +1,170 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/wr-20261220-000427.zip",
+ "badges": [
+  {
+   "name": "الصلاة",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "مثل نبوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "حديث صحيح",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#BE185D"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "الفضائل",
+   "color": "#1F4D3F"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Reel - سُئِل رسول الله صلى الله عليه وسلم : أي الصلاة أفضل؟ قال: طُول القُنُوتِ - Parable - h3569_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الصلاة",
+   "badges": [
+    "الصلاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "سُئِل رسول الله صلى الله عليه وسلم : أي الصلاة أفضل؟ قال: طُول القُنُوتِ\n\nوعن جابر رضي الله عنه قال: سُئِل رسول الله صلى الله عليه وسلم أي الصلاة أفضل؟ قال: «طُول القُنُوتِ».\n\nرواه مسلم · صحيح\nصحيح مسلم (756)\n\nThe Messenger of Allah (may Allah's peace and blessings be upon him) was asked: Which part of the prayer is the best? He replied: The long standing\nJābir (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) was asked: \"Which part of the prayer is the best?\" He replied: \"The long standing.\"\nNarrated by Muslim · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الصلاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "سُئِل رسول الله صلى الله عليه وسلم : أي الصلاة أفضل؟ قال: طُول القُنُوتِ | رواه مسلم | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "سُئِل رسول الله صلى الله عليه وسلم : أي الصلاة أفضل؟ قال: طُول القُنُوتِ\nوعن جابر رضي الله عنه قال: سُئِل رسول الله صلى الله عليه وسلم أي الصلاة أفضل؟ قال: «طُول القُنُوتِ».\nرواه مسلم · صحيح · صحيح مسلم (756)\n\nThe Messenger of Allah (may Allah's peace and blessings be upon him) was asked: Which part of the prayer is the best? He replied: The long standing\nJābir (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) was asked: \"Which part of the prayer is the best?\" He replied: \"The long standing.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3569\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « The Messenger of Allah (may Allah's peace and blessings be upon him) was asked: Which part of the prayer is the best? He replied: The long standing » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3569"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3569_P · HadeethEnc 3569 · video sha256 b1cc45ef32b4",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3569_P/BidunRiyaa_h3569_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3569_P/BidunRiyaa_h3569_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3569_P/BidunRiyaa_h3569_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3569_P/BidunRiyaa_h3569_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - ما يصيب المسلم من نصب ولا وصب ولا هم ولا حزن ولا أذى ولا غم حتى الشوكة يشاكها إلا كفر الله بها من خطاياه - Parable - h3701_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الفضائل",
+   "badges": [
+    "الفضائل",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "ما يصيب المسلم من نصب ولا وصب ولا هم ولا حزن ولا أذى ولا غم حتى الشوكة يشاكها إلا كفر الله بها من خطاياه\n\nعَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ وَعَنْ أَبِي هُرَيْرَةَ رضي الله عنهما عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ: «مَا يُصِيبُ الْمُسْلِمَ مِنْ نَصَبٍ وَلَا وَصَبٍ وَلَا هَمٍّ وَلَا حُزْنٍ وَلَا أَذًى وَلَا غَمٍّ حَتَّى الشَّوْكَةِ يُشَاكُهَا إِلَّا كَفَّرَ اللهُ بِهَا مِنْ خَطَايَاهُ».\n\nمتفق عليه · صحيح\nصحيح البخاري (7/ 114) (5641).\n\nNo fatigue, disease, sorrow, sadness, harm, or distress befalls a Muslim, even if it were a prick of a thorn, but Allah will expiate some of his sins thereby\nAbu Sa‘īd al-Khudri and Abu Hurayah (may Allah be pleased with both of them) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"No fatigue, disease, sorrow, sadness, harm, or distress befalls a Muslim, even if it were a prick of a thorn, but Allah will expiate some of his sins thereby.\"\nAgreed upon · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الفضائل #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "ما يصيب المسلم من نصب ولا وصب ولا هم ولا حزن ولا أذى ولا غم حتى الشوكة يشاكها إلا كفر الله بها من خط"
+    },
+    {
+     "label": "YouTube description",
+     "text": "ما يصيب المسلم من نصب ولا وصب ولا هم ولا حزن ولا أذى ولا غم حتى الشوكة يشاكها إلا كفر الله بها من خطاياه\nعَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ وَعَنْ أَبِي هُرَيْرَةَ رضي الله عنهما عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ: «مَا يُصِيبُ الْمُسْلِمَ مِنْ نَصَبٍ وَلَا وَصَبٍ وَلَا هَمٍّ وَلَا حُزْنٍ وَلَا أَذًى وَلَا غَمٍّ حَتَّى الشَّوْكَةِ يُشَاكُهَا إِلَّا كَفَّرَ اللهُ بِهَا مِنْ خَطَايَاهُ».\nمتفق عليه · صحيح · صحيح البخاري (7/ 114) (5641).\n\nNo fatigue, disease, sorrow, sadness, harm, or distress befalls a Muslim, even if it were a prick of a thorn, but Allah will expiate some of his sins thereby\nAbu Sa‘īd al-Khudri and Abu Hurayah (may Allah be pleased with both of them) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"No fatigue, disease, sorrow, sadness, harm, or distress befalls a Muslim, even if it were a prick of a thorn, but Allah will expiate some of his sins thereby.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3701\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 3 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « No fatigue, disease, sorrow, sadness, harm, or distress befalls a Muslim, even if it were a prick of a thorn, but Allah will expiate some of his sins thereby » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3701"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3701_P · HadeethEnc 3701 · video sha256 2bd4df672bda",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3701_P/BidunRiyaa_h3701_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3701_P/BidunRiyaa_h3701_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3701_P/BidunRiyaa_h3701_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3701_P/BidunRiyaa_h3701_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h3569_P",
+  "h3701_P"
+ ],
+ "_video_sha256": {
+  "h3569_P": "b1cc45ef32b4d2b57c9b476cb15fb1e69f060df7adbd12891dac2fb15ab6a604",
+  "h3701_P": "2bd4df672bda3eb62595279cbf31fa8ca2c4f1746260108f67550be8f70d8873"
+ }
+}
