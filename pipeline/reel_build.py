@@ -143,7 +143,12 @@ def build(hid, fmt):
                          "flagged": [{"text": f["text"], "heard": f["heard"], "match": f["match"], "at": f["at"]} for f in v["flagged"]]})(voice_info(rd)),
                "built_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
     (out / "release.json").write_text(json.dumps(release, ensure_ascii=False, indent=1), encoding="utf-8")
-    # owner request 2026-12-20: logo + Instagram handle on every frame, and the brand end card (updates release.json)
+    # owner request 2026-12-20: logo + Instagram handle on every frame, and the brand end card (updates release.json).
+    # Parable reels draw the brand in the renderer itself (parable_core.js: cover logo, logo + handle mark, animated end
+    # card over the scene, render_data brand.logo) - branding them again would show the logo and the end card twice.
+    if (rd.get("brand") or {}).get("logo"):
+        print(f"built {rid}: {video.relative_to(ROOT)} (branded in the renderer)")
+        return
     run(PY + ["pipeline/brand_reel.py", out.relative_to(ROOT).as_posix()], "brand (logo, handle, end card)")
     print(f"built {rid}: {video.relative_to(ROOT)} (branded)")
 
