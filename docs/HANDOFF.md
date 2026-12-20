@@ -217,10 +217,10 @@
   pipeline/publish_reels.py upload …
   ```
 
-- **Branding (2026-12-20):**
-  - logo and @without_riya2 on every frame, plus a brand end card (`pipeline/brand_reel.py`, run by
-    `reel_build.py`);
-  - existing reels: `brand_reel.py --all`, then `publish_reels.py plan`/`upload`, which uploads them as « - vN ».
+- **Branding (2026-12-20):** the logo and @without_riya2 on every reel, plus a brand end card.
+  - Parable reels are branded by their renderer (`parable_core.js`). The « بدون رياء » session re-rendered them (with
+    ElevenLabs voices) and uploads them as @v2.
+  - `pipeline/brand_reel.py` covers any other reel kind.
 - **State:** 52 reels and episodes uploaded (ledger `publish/ledger_without_riyaa.json`). Episodes are queued in the
   other session's notes (scratchpad `WR_PENDING.md`, not in the repo).
 
