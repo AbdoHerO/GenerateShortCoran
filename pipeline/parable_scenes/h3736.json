@@ -1,0 +1,298 @@
+{
+ "hid": "3736",
+ "style": "story_trial",
+ "theme": "ivory",
+ "duration": 63.8,
+ "hook": [
+  1.0,
+  5.0
+ ],
+ "labels": [
+  {
+   "key": "nar",
+   "ar": [
+    "عن كعب بن عياض رضي الله عنه قال:",
+    1
+   ],
+   "en": [
+    "Ka‘b ibn ‘Iyad (may Allah be pleased with him) reported",
+    1
+   ],
+   "start": 5.6,
+   "end": 10.2
+  },
+  {
+   "key": "said",
+   "ar": [
+    "سمعت رسول الله صلى الله عليه وسلم يقول:",
+    1
+   ],
+   "en": [
+    "that he heard the Messenger (may Allah's peace and blessings be upon him) say:",
+    1
+   ],
+   "start": 10.6,
+   "end": 16.4
+  },
+  {
+   "key": "k1",
+   "ar": [
+    "«ان لكل امة فتنة،",
+    1
+   ],
+   "en": [
+    "\"Every Ummah has a trial,",
+    1
+   ],
+   "start": 23.0,
+   "end": 26.8
+  },
+  {
+   "key": "k2",
+   "ar": [
+    "وفتنة امتي: المال».",
+    1
+   ],
+   "en": [
+    "and the trial of my Ummah is wealth.\"",
+    1
+   ],
+   "start": 27.4,
+   "end": 31.4
+  }
+ ],
+ "split": null,
+ "pages": [
+  51.8,
+  61.8
+ ],
+ "source_at": 57.6,
+ "outro": [
+  61.8,
+  63.8
+ ],
+ "sfx": [
+  {
+   "type": "bustle",
+   "start": 0.0,
+   "end": 31.8,
+   "gain": 0.1
+  },
+  {
+   "type": "bustle",
+   "start": 40.4,
+   "end": 48.0,
+   "gain": 0.07
+  },
+  {
+   "type": "bustle",
+   "start": 47.6,
+   "end": 63.8,
+   "gain": 0.05
+  },
+  {
+   "type": "wind",
+   "start": 31.4,
+   "end": 63.8,
+   "gain": 0.08
+  },
+  {
+   "type": "shimmer",
+   "start": 0.0,
+   "end": 1.2,
+   "gain": 0.06
+  },
+  {
+   "type": "shimmer",
+   "start": 27.0,
+   "end": 31.6,
+   "gain": 0.07
+  },
+  {
+   "type": "shimmer",
+   "start": 51.6,
+   "end": 63.8,
+   "gain": 0.09
+  },
+  {
+   "type": "steps",
+   "who": "M",
+   "x0": -20,
+   "dir": 1,
+   "start": 5.2,
+   "end": 9.644,
+   "period": 0.8,
+   "offset": 5.2,
+   "gain": 0.7
+  },
+  {
+   "type": "steps",
+   "who": "C",
+   "x0": 1300,
+   "dir": -1,
+   "start": 8.0,
+   "end": 11.125,
+   "period": 0.8,
+   "offset": 8.0,
+   "gain": 0.5
+  },
+  {
+   "type": "steps",
+   "who": "C",
+   "x0": 864,
+   "dir": 1,
+   "start": 15.1,
+   "end": 16.3,
+   "period": 0.8,
+   "offset": 15.1,
+   "gain": 0.5
+  },
+  {
+   "type": "steps",
+   "start": 31.6,
+   "end": 36.2,
+   "period": 0.558,
+   "offset": 31.6,
+   "gain": 0.35
+  },
+  {
+   "type": "steps",
+   "start": 31.6,
+   "end": 36.2,
+   "period": 0.558,
+   "offset": 31.85,
+   "gain": 0.25
+  },
+  {
+   "type": "steps",
+   "start": 36.95,
+   "end": 37.4,
+   "period": 0.8,
+   "offset": 36.95,
+   "gain": 0.6
+  },
+  {
+   "type": "steps",
+   "start": 37.5,
+   "end": 39.61,
+   "period": 0.8,
+   "offset": 37.5,
+   "gain": 0.6
+  },
+  {
+   "type": "steps",
+   "start": 37.4,
+   "end": 38.33,
+   "period": 0.558,
+   "offset": 37.4,
+   "gain": 0.3
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": 1080,
+   "dir": -1,
+   "start": 40.7,
+   "end": 42.757,
+   "period": 1.063,
+   "offset": 40.7,
+   "gain": 0.5
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": 864,
+   "dir": 1,
+   "start": 46.9,
+   "end": 48.0,
+   "period": 1.063,
+   "offset": 46.9,
+   "gain": 0.5
+  },
+  {
+   "type": "steps",
+   "who": "M",
+   "x0": 500,
+   "dir": -1,
+   "start": 47.8,
+   "end": 63.8,
+   "period": 0.8,
+   "offset": 47.8,
+   "gain": 0.35
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 12.0,
+   "end": 47.0,
+   "at": [
+    12.35,
+    13.4,
+    35.0,
+    35.9,
+    45.25,
+    46.6
+   ],
+   "gain": 0.4
+  },
+  {
+   "type": "coins",
+   "start": 13.8,
+   "end": 44.5,
+   "at": [
+    13.85,
+    14.6,
+    17.4,
+    18.5,
+    19.6,
+    20.7,
+    21.8,
+    28.6,
+    30.3,
+    36.3,
+    44.2
+   ],
+   "gain": 0.32
+  },
+  {
+   "type": "creak",
+   "start": 36.0,
+   "end": 43.4,
+   "at": [
+    36.05,
+    42.6
+   ],
+   "gain": 0.25
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 36.6,
+   "end": 43.5,
+   "at": [
+    36.65,
+    43.35
+   ],
+   "gain": 0.16
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 63.8,
+   "at": [
+    4.9,
+    10.3,
+    16.1,
+    22.5,
+    26.9,
+    31.5,
+    33.3,
+    37.3,
+    40.5,
+    47.7,
+    51.6
+   ],
+   "gain": 0.16
+  }
+ ]
+}
