@@ -1,0 +1,122 @@
+{
+ "hadeethenc_id": "65053",
+ "stage": 1,
+ "setting": "home",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "center",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "pray",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.55,
+   "do": "ruku",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.75,
+   "do": "rise",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.8,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.65,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.52,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.74,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.92,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "sujud",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.5,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.8,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«فَثَلَاثُ آيَاتٍ يَقْرَأُ بِهِنَّ أَحَدُكُمْ فِي صَلَاتِهِ» (explanation: «في بيته»): one man praying at home by day, standing long in recitation, then bowing, rising, prostrating and sitting. The she-camels (three in the hadith; the engine has one) are not drawn."
+}

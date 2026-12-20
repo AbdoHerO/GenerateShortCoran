@@ -1,0 +1,242 @@
+{
+ "hid": "2935",
+ "style": "story_meal",
+ "theme": "night",
+ "duration": 55.0,
+ "hook": [
+  1.0,
+  6.0
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "اذا اكل احدكم طعاما",
+    1
+   ],
+   "en": [
+    "When anyone of you eats food,",
+    1
+   ],
+   "start": 14.8,
+   "end": 18.4
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "فلا يمسح يده",
+    1
+   ],
+   "en": [
+    "let him not wipe his hand",
+    1
+   ],
+   "start": 21.4,
+   "end": 24.6
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "حتى يلعقها،",
+    1
+   ],
+   "en": [
+    "until he licks it",
+    1
+   ],
+   "start": 25.2,
+   "end": 28.0
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "او يلعقها",
+    1
+   ],
+   "en": [
+    "or has it licked.",
+    1
+   ],
+   "start": 30.4,
+   "end": 33.4
+  }
+ ],
+ "split": null,
+ "pages": [
+  43.0,
+  53.0
+ ],
+ "source_at": 48.4,
+ "outro": [
+  53.0,
+  55.0
+ ],
+ "sfx": [
+  {
+   "type": "crickets",
+   "start": 0.0,
+   "end": 7.0,
+   "gain": 0.22
+  },
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 6.6,
+   "gain": 0.08
+  },
+  {
+   "type": "steps",
+   "start": 1.0,
+   "end": 5.6,
+   "period": 0.5,
+   "offset": 1.0,
+   "gain": 0.28
+  },
+  {
+   "type": "creak",
+   "start": 0.0,
+   "end": 8.0,
+   "at": [
+    3.1
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "fire",
+   "start": 6.0,
+   "end": 55.0,
+   "gain": 0.06
+  },
+  {
+   "type": "crickets",
+   "start": 6.0,
+   "end": 55.0,
+   "gain": 0.05
+  },
+  {
+   "type": "steps",
+   "start": 7.4,
+   "end": 10.6,
+   "period": 0.5,
+   "offset": 7.4,
+   "gain": 0.22
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 11.0,
+   "end": 12.2,
+   "at": [
+    11.45
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 11.8,
+   "end": 13.4,
+   "at": [
+    12.35,
+    12.9
+   ],
+   "gain": 0.2
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 14.6,
+   "end": 21.2,
+   "at": [
+    15.3,
+    16.1,
+    16.9,
+    17.6,
+    19.0,
+    20.2
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 21.4,
+   "end": 24.0,
+   "at": [
+    21.8,
+    23.3
+   ],
+   "gain": 0.14
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 33.6,
+   "end": 36.2,
+   "at": [
+    33.85,
+    35.75
+   ],
+   "gain": 0.18
+  },
+  {
+   "type": "steps",
+   "start": 34.0,
+   "end": 35.4,
+   "period": 0.45,
+   "offset": 34.0,
+   "gain": 0.2
+  },
+  {
+   "type": "pour",
+   "start": 36.2,
+   "end": 38.2,
+   "gain": 0.45
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 38.6,
+   "end": 40.4,
+   "at": [
+    38.9,
+    39.5,
+    40.0
+   ],
+   "gain": 0.16
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 55.0,
+   "at": [
+    6.2,
+    14.4,
+    18.2,
+    21.0,
+    24.8,
+    27.9,
+    30.0,
+    33.3,
+    36.0,
+    38.4,
+    40.0,
+    42.4
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "shimmer",
+   "start": 40.0,
+   "end": 55.0,
+   "gain": 0.06
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

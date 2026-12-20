@@ -103,7 +103,7 @@
        71,
        2
       ],
-      "do": "pan_right"
+      "do": "shot_wide"
      },
      {
       "at": [
@@ -121,15 +121,7 @@
       ],
       "do": "walk_to",
       "who": "musa",
-      "to": "ship"
-     },
-     {
-      "at": [
-       71,
-       7
-      ],
-      "do": "shot_close",
-      "who": "ship"
+      "to": "center"
      },
      {
       "at": [
@@ -137,7 +129,8 @@
        8
       ],
       "do": "speak",
-      "who": "musa"
+      "who": "musa",
+      "to": "khidr"
      },
      {
       "at": [
@@ -152,8 +145,7 @@
        71,
        12
       ],
-      "do": "shot_close",
-      "who": "musa"
+      "do": "shot_wide"
      },
      {
       "at": [
@@ -169,7 +161,8 @@
        1
       ],
       "do": "speak",
-      "who": "khidr"
+      "who": "khidr",
+      "to": "musa"
      },
      {
       "at": [
@@ -185,7 +178,8 @@
        1
       ],
       "do": "speak",
-      "who": "musa"
+      "who": "musa",
+      "to": "khidr"
      },
      {
       "at": [
@@ -201,6 +195,21 @@
        7
       ],
       "do": "shot_wide"
+     }
+    ],
+    "motifs": [
+     {
+      "at": [
+       72,
+       6
+      ],
+      "until": [
+       73,
+       1
+      ],
+      "motif": "hourglass",
+      "place": "top",
+      "size": "s"
      }
     ]
    }
@@ -265,7 +274,7 @@
  ],
  "director": {
   "mode": "hand",
-  "notes": "One continuous stage chapter so the damaged ship stays damaged (a second chapter would redraw it whole or replay the event). Al-Khidr (neutral 'honored' drop) pulls a plank at the word that states it (ship_hole); nothing sinks and no one is harmed. Musa objects (speak, shake_head), al-Khidr reminds him (speak, glow), Musa apologises (speak, bow). The ship's people are a small faceless group (Al-Muyassar: they carried them without fare)."
+  "notes": "One continuous stage chapter so the damaged ship stays damaged (a second chapter would redraw it whole or replay the event). Al-Khidr (neutral 'honored' drop) pulls a plank at the word that states it (ship_hole); nothing sinks and no one is harmed. Musa objects (speak, shake_head), al-Khidr reminds him (speak, glow), Musa apologises (speak, bow). The ship's people are a small faceless group (Al-Muyassar: they carried them without fare). v2: Musa now walks to the shore beside al-Khidr instead of to the same spot by the ship (in v1 he was hidden behind al-Khidr from 71:6 on); each speaks to the other; no close-up on a light drop and no pan in this drop scene. The hourglass plate now covers 72:6-8 and leaves before Musa lowers his head (73:3). v2b: no close-up on the ship at 71:7: it cropped Musa and his label while he objects. A wide shot on 71:8 was not possible (0.5 s from his speech beat, under the 0.8 s minimum), so the camera simply stays wide; the hole is visible in the wide shot."
  },
  "cover": {
   "series_ar": "موسى والخضر",
@@ -276,5 +285,6 @@
    71,
    7
   ]
- }
+ },
+ "motion": 3
 }

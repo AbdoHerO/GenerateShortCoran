@@ -72,7 +72,7 @@
       "type": "people",
       "label": "",
       "place": "right",
-      "count": 4,
+      "count": 3,
       "pose": "stand",
       "enter": null,
       "exit": null
@@ -101,7 +101,7 @@
        77,
        2
       ],
-      "do": "pan_right"
+      "do": "shot_wide"
      },
      {
       "at": [
@@ -117,7 +117,8 @@
        7
       ],
       "do": "speak",
-      "who": "musa"
+      "who": "musa",
+      "to": "people"
      },
      {
       "at": [
@@ -164,8 +165,7 @@
        77,
        18
       ],
-      "do": "glow",
-      "who": "khidr"
+      "do": "shot_wide"
      },
      {
       "at": [
@@ -173,7 +173,8 @@
        19
       ],
       "do": "speak",
-      "who": "musa"
+      "who": "musa",
+      "to": "center"
      },
      {
       "at": [
@@ -191,6 +192,28 @@
       ],
       "do": "glow",
       "who": "musa"
+     }
+    ],
+    "motifs": [
+     {
+      "at": [
+       77,
+       7
+      ],
+      "until": null,
+      "motif": "wheat",
+      "place": "top",
+      "size": "s"
+     },
+     {
+      "at": [
+       77,
+       22
+      ],
+      "until": null,
+      "motif": "coins",
+      "place": "top",
+      "size": "s"
      }
     ]
    }
@@ -235,7 +258,8 @@
        1
       ],
       "do": "speak",
-      "who": "khidr"
+      "who": "khidr",
+      "to": "musa"
      },
      {
       "at": [
@@ -249,25 +273,45 @@
        78,
        7
       ],
-      "do": "glow",
-      "who": "khidr"
-     },
-     {
-      "at": [
-       78,
-       10
-      ],
-      "do": "bow",
-      "who": "musa"
+      "do": "speak",
+      "who": "khidr",
+      "to": "musa"
      },
      {
       "at": [
        78,
        12
       ],
-      "do": "push_in"
+      "do": "bow",
+      "who": "musa"
      }
-    ]
+    ],
+    "motifs": [
+     {
+      "at": [
+       78,
+       3
+      ],
+      "until": null,
+      "motif": "footsteps",
+      "place": "top",
+      "size": "s"
+     },
+     {
+      "at": [
+       78,
+       7
+      ],
+      "until": [
+       78,
+       11
+      ],
+      "motif": "door",
+      "place": "top",
+      "size": "s"
+     }
+    ],
+    "transition": "page_turn"
    }
   }
  ],
@@ -341,7 +385,7 @@
  ],
  "director": {
   "mode": "hand",
-  "notes": "The townspeople (faceless group) turn away and shake their heads when they refuse hospitality; al-Khidr (neutral 'honored' drop) walks to the leaning wall and it is straightened at the word that states it (wall_repair). Musa remarks on the payment (speak, point toward the townspeople, per Al-Muyassar: to buy food since they would not host us). The parting is a calm dusk scene with only the two light drops; the wall is left out there so it is never redrawn leaning."
+  "notes": "The townspeople (faceless group) turn away and shake their heads when they refuse hospitality; al-Khidr (neutral 'honored' drop) walks to the leaning wall and it is straightened at the word that states it (wall_repair). Musa remarks on the payment (speak, point toward the townspeople, per Al-Muyassar: to buy food since they would not host us). The parting is a calm dusk scene with only the two light drops; the wall is left out there so it is never redrawn leaning. v2: the townspeople are a group of 3 (a group of 4 drew a woman); 77:7 is asked of the townspeople, and 77:19 is spoken toward al-Khidr at the wall (centre), not toward the empty left edge; no pan or push-in in the drop scenes. The door plate leaves before Musa lowers his head, now on 78:12. v2b: no glow on al-Khidr when the wall is set right (77:18, a wide shot) or on «بتأويل» (78:7: he simply goes on speaking to Musa)."
  },
  "cover": {
   "series_ar": "موسى والخضر",
@@ -352,5 +396,6 @@
    77,
    18
   ]
- }
+ },
+ "motion": 3
 }

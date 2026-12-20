@@ -1,0 +1,192 @@
+{
+ "hid": "2945",
+ "style": "story_oath",
+ "theme": "dawn",
+ "duration": 62.8,
+ "hook": [
+  1.0,
+  5.6
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "«ان الله عز وجل ينهاكم ان تحلفوا بابائكم»",
+    1
+   ],
+   "en": [
+    "\"Indeed, Allah Almighty forbids you to swear by your forefathers.\"",
+    1
+   ],
+   "start": 10.4,
+   "end": 16.2
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "قال عمر: فوالله ما حلفت بها",
+    1
+   ],
+   "en": [
+    "‘Umar said: By Allah, I have never sworn by that",
+    1
+   ],
+   "start": 24.8,
+   "end": 29.4
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "منذ سمعت رسول الله صلى الله عليه وسلم نهى عنها",
+    1
+   ],
+   "en": [
+    "since I heard that the Messenger of Allah (may Allah's peace and blessings be upon him) forbade it,",
+    1
+   ],
+   "start": 31.2,
+   "end": 37.6
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "ذاكرا",
+    1
+   ],
+   "en": [
+    "neither deliberately",
+    1
+   ],
+   "start": 38.4,
+   "end": 40.6
+  },
+  {
+   "key": "c5",
+   "ar": [
+    "ولا اثرا.",
+    1
+   ],
+   "en": [
+    "nor reporting it from others.",
+    1
+   ],
+   "start": 41.0,
+   "end": 43.8
+  }
+ ],
+ "split": null,
+ "pages": [
+  50.0,
+  58.2
+ ],
+ "source_at": 54.6,
+ "outro": [
+  58.2,
+  62.8
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 62.8,
+   "gain": 0.05
+  },
+  {
+   "type": "crickets",
+   "start": 0.0,
+   "end": 8.0,
+   "gain": 0.05
+  },
+  {
+   "type": "shimmer",
+   "start": 6.0,
+   "end": 17.0,
+   "gain": 0.07
+  },
+  {
+   "type": "shimmer",
+   "start": 49.0,
+   "end": 62.8,
+   "gain": 0.06
+  },
+  {
+   "type": "steps",
+   "start": 16.6,
+   "end": 23.9,
+   "period": 0.69,
+   "offset": 16.6,
+   "gain": 0.42
+  },
+  {
+   "type": "saw",
+   "soft": 1,
+   "start": 16.6,
+   "end": 20.6,
+   "period": 1.8,
+   "offset": 16.6,
+   "gain": 0.08
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 18.6,
+   "end": 48.0,
+   "at": [
+    18.0,
+    19.25,
+    19.4,
+    19.55,
+    23.4,
+    25.0,
+    26.95,
+    31.55,
+    34.25,
+    38.55,
+    39.2,
+    41.15,
+    42.1,
+    44.8,
+    45.1,
+    45.4
+   ],
+   "gain": 0.24
+  },
+  {
+   "type": "steps",
+   "start": 49.0,
+   "end": 61.0,
+   "period": 0.93,
+   "offset": 49.05,
+   "gain": 0.3
+  },
+  {
+   "type": "crickets",
+   "start": 57.0,
+   "end": 62.8,
+   "gain": 0.05
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 62.8,
+   "at": [
+    0.8,
+    9.8,
+    16.3,
+    24.2,
+    30.8,
+    37.8,
+    44.1,
+    48.6
+   ],
+   "gain": 0.12
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

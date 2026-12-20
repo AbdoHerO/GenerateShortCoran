@@ -1,0 +1,212 @@
+{
+  "clip": "c36",
+  "style": "doodle",
+  "title": "لا أحد بلا عيوب",
+  "summary": "A husband and wife see each other as they are and accept it: puzzle pieces join while an empty pedestal stands for the perfect person nobody finds. Meanwhile a man hurries along a street opening door after door and rejecting each one, then builds a tower that collapses as his heart cracks and he keeps searching in vain. Back home the couple fasten their bond with the nails of a shared project, shared memories that pop up as frames and, in the park, their children who run in; the family ends walking together down a long road at dawn.",
+  "emphasis": ["كامل", "مسامير", "مشروع", "مواقف", "أبناء", "بالاستمرار"],
+  "cast": {
+    "H": {"kind": "man", "look": 1},
+    "W": {"kind": "woman", "look": 1},
+    "S": {"kind": "man", "look": 2},
+    "K": {"kind": "boy", "look": 1},
+    "G": {"kind": "girl", "look": 1}
+  },
+  "scenes": [
+    {
+      "at": 0,
+      "set": "home",
+      "mood": "day",
+      "transition": "cut",
+      "cast": {"H": {"x": 360, "dir": 1}, "W": {"x": 640, "dir": -1}},
+      "camera": {"z": 1.2, "x": 500},
+      "extras": 0,
+      "props": [
+        {"id": "pz1", "kind": "puzzle", "x": 530, "y": 380, "state": 0.3},
+        {"id": "pd1", "kind": "pedestal", "x": 900, "state": 0.8, "hidden": true}
+      ],
+      "beats": [
+        {"at": 0.2, "do": "walk_to", "who": "H", "x": 420, "dur": 0.6},
+        {"at": 0.9, "do": "talk", "who": "W", "dur": 0.8},
+        {"at": 2.0, "do": "bubble", "who": "H", "icon": "dots", "dur": 1.0},
+        {"at": 3.1, "do": "gesture", "who": "H", "g": "nod", "dur": 1.0},
+        {"at": 3.3, "do": "prop", "id": "pz1", "state": 1, "dur": 1.0},
+        {"at": 3.6, "do": "bubble", "who": "W", "icon": "heart", "dur": 1.0},
+        {"at": 4.2, "do": "camera", "z": 1.0, "x": 620, "dur": 1.6},
+        {"at": 4.6, "do": "show", "id": "pd1"},
+        {"at": 5.5, "do": "gesture", "who": "H", "g": "point", "dur": 1.0},
+        {"at": 6.2, "do": "label", "text": "أحد كامل", "x": 800, "y": 600, "dur": 1.4},
+        {"at": 6.9, "do": "gesture", "who": "H", "g": "shake_head", "dur": 0.8}
+      ]
+    },
+    {
+      "at": 7.58,
+      "set": "street",
+      "mood": "day",
+      "transition": "slide",
+      "cast": {"S": {"x": 100, "dir": 1}},
+      "camera": {"z": 1.25, "x": 300},
+      "extras": 2,
+      "props": [
+        {"id": "d1", "kind": "door", "x": 300, "state": 0},
+        {"id": "d2", "kind": "door", "x": 480, "state": 0},
+        {"id": "d3", "kind": "door", "x": 660, "state": 0},
+        {"id": "d4", "kind": "door", "x": 840, "state": 0},
+        {"id": "cal1", "kind": "calendar", "x": 600, "y": 560, "state": 0, "hidden": true}
+      ],
+      "beats": [
+        {"at": 7.6, "do": "walk_to", "who": "S", "x": 230, "dur": 0.8},
+        {"at": 8.4, "do": "prop", "id": "d1", "state": 1, "dur": 0.4},
+        {"at": 8.9, "do": "gesture", "who": "S", "g": "think", "dur": 0.5},
+        {"at": 9.4, "do": "bubble", "who": "S", "icon": "cross", "dur": 0.6},
+        {"at": 9.8, "do": "prop", "id": "d1", "state": 0, "dur": 0.3},
+        {"at": 9.9, "do": "run_to", "who": "S", "x": 410, "dur": 0.6},
+        {"at": 10.1, "do": "camera", "z": 1.25, "x": 520, "dur": 1.6},
+        {"at": 10.5, "do": "prop", "id": "d2", "state": 1, "dur": 0.3},
+        {"at": 10.7, "do": "bubble", "who": "S", "icon": "cross", "dur": 0.5},
+        {"at": 10.95, "do": "prop", "id": "d2", "state": 0, "dur": 0.2},
+        {"at": 11.0, "do": "run_to", "who": "S", "x": 590, "dur": 0.6},
+        {"at": 11.3, "do": "prop", "id": "d3", "state": 1, "dur": 0.3},
+        {"at": 11.6, "do": "bubble", "who": "S", "icon": "cross", "dur": 0.5},
+        {"at": 11.85, "do": "prop", "id": "d3", "state": 0, "dur": 0.2},
+        {"at": 11.9, "do": "run_to", "who": "S", "x": 770, "dur": 0.6},
+        {"at": 12.1, "do": "prop", "id": "d4", "state": 1, "dur": 0.3},
+        {"at": 12.3, "do": "gesture", "who": "S", "g": "shake_head", "dur": 0.6},
+        {"at": 12.5, "do": "mood", "to": "gray", "dur": 0.8},
+        {"at": 12.7, "do": "prop", "id": "d4", "state": 0, "dur": 0.3},
+        {"at": 13.0, "do": "show", "id": "cal1"},
+        {"at": 13.2, "do": "prop", "id": "cal1", "state": 3, "dur": 1.4},
+        {"at": 13.4, "do": "camera", "z": 1.0, "x": 600, "dur": 1.6},
+        {"at": 14.2, "do": "gesture", "who": "S", "g": "sad", "dur": 1.4},
+        {"at": 15.4, "do": "walk_to", "who": "S", "x": 950, "dur": 1.2}
+      ]
+    },
+    {
+      "at": 16.42,
+      "set": "abstract",
+      "mood": "dim",
+      "transition": "fade",
+      "cast": {"S": {"x": 300, "dir": 1}},
+      "camera": {"z": 1.15, "x": 520},
+      "extras": 0,
+      "props": [
+        {"id": "ht1", "kind": "heart", "x": 420, "y": 420, "state": 0},
+        {"id": "st1", "kind": "stones", "x": 640},
+        {"id": "pd2", "kind": "pedestal", "x": 780, "state": 0.3}
+      ],
+      "beats": [
+        {"at": 16.5, "do": "prop", "id": "ht1", "state": 0.4, "dur": 0.8},
+        {"at": 16.9, "do": "gesture", "who": "S", "g": "chest", "dur": 1.2},
+        {"at": 17.9, "do": "bubble", "who": "S", "icon": "heart_broken", "dur": 1.0},
+        {"at": 18.5, "do": "walk_to", "who": "S", "x": 600, "dur": 1.2},
+        {"at": 19.4, "do": "gesture", "who": "S", "g": "carry", "dur": 1.4},
+        {"at": 19.6, "do": "prop", "id": "pd2", "state": 1.3, "dur": 1.2},
+        {"at": 20.4, "do": "camera", "z": 1.0, "x": 600, "dur": 1.0},
+        {"at": 21.2, "do": "prop", "id": "ht1", "state": 0.85, "dur": 0.8},
+        {"at": 21.4, "do": "prop", "id": "pd2", "state": 0.3, "dur": 0.5},
+        {"at": 21.5, "do": "shake_screen", "dur": 0.3},
+        {"at": 22.0, "do": "gesture", "who": "S", "g": "head_in_hands", "dur": 0.8},
+        {"at": 22.9, "do": "walk_to", "who": "S", "x": 900, "dur": 1.6},
+        {"at": 23.0, "do": "camera", "z": 1.15, "x": 760, "dur": 1.2},
+        {"at": 24.3, "do": "bubble", "who": "S", "icon": "cross", "dur": 1.0},
+        {"at": 24.6, "do": "gesture", "who": "S", "g": "think", "dur": 0.8},
+        {"at": 25.2, "do": "label", "text": "أحد كامل", "x": 540, "y": 600, "dur": 1.3},
+        {"at": 25.6, "do": "gesture", "who": "S", "g": "shrug", "dur": 0.9}
+      ]
+    },
+    {
+      "at": 26.7,
+      "set": "home",
+      "mood": "warm",
+      "transition": "rewind",
+      "cast": {"H": {"x": 380, "dir": 1}, "W": {"x": 600, "dir": -1}},
+      "camera": {"z": 1.15, "x": 500},
+      "extras": 0,
+      "props": [
+        {"id": "t1", "kind": "table", "x": 820},
+        {"id": "hg1", "kind": "hourglass", "x": 820, "y": 150, "state": 0},
+        {"id": "tbx", "kind": "toolbox", "x": 200},
+        {"id": "t2", "kind": "table", "x": 490},
+        {"id": "lt1", "kind": "laptop", "x": 490, "y": 150, "state": 0},
+        {"id": "fr1", "kind": "frame", "x": 330, "y": 560, "hidden": true},
+        {"id": "fr2", "kind": "frame", "x": 650, "y": 560, "hidden": true}
+      ],
+      "beats": [
+        {"at": 26.8, "do": "prop", "id": "hg1", "state": 0.4, "dur": 1.5},
+        {"at": 27.4, "do": "camera", "z": 1.25, "x": 520, "dur": 1.2},
+        {"at": 28.3, "do": "label", "text": "أصبر", "x": 760, "y": 600, "dur": 1.2},
+        {"at": 29.0, "do": "walk_to", "who": "H", "x": 240, "dur": 0.9},
+        {"at": 29.6, "do": "label", "text": "مسامير العلاقة", "x": 540, "y": 560, "dur": 1.6},
+        {"at": 30.2, "do": "hold", "who": "H", "id": "tbx"},
+        {"at": 30.5, "do": "shake_screen", "dur": 0.2},
+        {"at": 31.0, "do": "walk_to", "who": "H", "x": 380, "dur": 0.8},
+        {"at": 31.7, "do": "counter", "n": 1, "dur": 1.2},
+        {"at": 32.0, "do": "prop", "id": "lt1", "state": 1, "dur": 0.6},
+        {"at": 32.5, "do": "talk", "who": "W", "dur": 1.0},
+        {"at": 33.0, "do": "gesture", "who": "H", "g": "nod", "dur": 0.6},
+        {"at": 33.5, "do": "shake_screen", "dur": 0.2},
+        {"at": 34.0, "do": "talk", "who": "H", "dur": 0.8},
+        {"at": 34.6, "do": "camera", "z": 1.05, "x": 500, "dur": 1.2},
+        {"at": 35.6, "do": "counter", "n": 2, "dur": 1.0},
+        {"at": 35.7, "do": "show", "id": "fr1"},
+        {"at": 36.0, "do": "show", "id": "fr2"},
+        {"at": 36.3, "do": "fx", "kind": "sparkle", "dur": 0.5}
+      ]
+    },
+    {
+      "at": 36.8,
+      "set": "garden",
+      "mood": "warm",
+      "transition": "page",
+      "cast": {"H": {"x": 380, "dir": 1}, "W": {"x": 560, "dir": 1}, "K": {"x": 1100, "dir": -1}, "G": {"x": 1220, "dir": -1}},
+      "camera": {"z": 1.1, "x": 520},
+      "extras": 0,
+      "props": [
+        {"id": "ball1", "kind": "ball", "x": 1100, "held_by": "K"},
+        {"id": "tr1", "kind": "tree", "x": 200, "state": 0.6},
+        {"id": "bn1", "kind": "bench", "x": 60}
+      ],
+      "beats": [
+        {"at": 36.9, "do": "walk_to", "who": "H", "x": 480, "dur": 1.4},
+        {"at": 36.95, "do": "walk_to", "who": "W", "x": 660, "dur": 1.4},
+        {"at": 37.6, "do": "shake_screen", "dur": 0.2},
+        {"at": 38.4, "do": "face", "who": "W", "dir": -1},
+        {"at": 38.45, "do": "talk", "who": "H", "dur": 0.8},
+        {"at": 39.4, "do": "counter", "n": 3, "dur": 1.2},
+        {"at": 39.5, "do": "run_to", "who": "K", "x": 860, "dur": 0.8},
+        {"at": 39.7, "do": "run_to", "who": "G", "x": 1000, "dur": 0.8},
+        {"at": 40.2, "do": "shake_screen", "dur": 0.2},
+        {"at": 40.4, "do": "face", "who": "W", "dir": 1},
+        {"at": 40.6, "do": "gesture", "who": "W", "g": "wave_big", "dur": 1.0},
+        {"at": 40.8, "do": "prop", "id": "tr1", "state": 1, "dur": 1.4},
+        {"at": 41.3, "do": "camera", "z": 1.0, "x": 680, "dur": 1.4},
+        {"at": 41.6, "do": "gesture", "who": "G", "g": "celebrate", "dur": 1.0},
+        {"at": 42.0, "do": "give", "from": "K", "to": "W", "id": "ball1"},
+        {"at": 42.6, "do": "gesture", "who": "H", "g": "nod", "dur": 0.8},
+        {"at": 43.2, "do": "bubble", "who": "H", "icon": "heart", "dur": 0.8}
+      ]
+    },
+    {
+      "at": 43.78,
+      "set": "road",
+      "mood": "dawn",
+      "transition": "fade",
+      "cast": {"K": {"x": 150, "dir": 1}, "H": {"x": 300, "dir": 1}, "W": {"x": 450, "dir": 1}, "G": {"x": 600, "dir": 1}},
+      "camera": {"z": 1.15, "x": 400},
+      "extras": 0,
+      "props": [
+        {"id": "sg1", "kind": "signpost", "x": 980},
+        {"id": "sun1", "kind": "sun", "x": 1000, "y": 700}
+      ],
+      "beats": [
+        {"at": 43.85, "do": "walk_to", "who": "H", "x": 560, "dur": 3.0},
+        {"at": 43.85, "do": "walk_to", "who": "W", "x": 720, "dur": 3.0},
+        {"at": 43.9, "do": "walk_to", "who": "K", "x": 400, "dur": 3.0},
+        {"at": 43.9, "do": "walk_to", "who": "G", "x": 860, "dur": 3.0},
+        {"at": 44.9, "do": "label", "text": "استقرار", "x": 540, "y": 600, "dur": 1.2},
+        {"at": 45.0, "do": "camera", "z": 0.92, "x": 620, "dur": 2.0},
+        {"at": 45.4, "do": "fx", "kind": "motes", "dur": 1.8},
+        {"at": 46.3, "do": "label", "text": "بالاستمرار", "x": 540, "y": 600, "dur": 0.9}
+      ]
+    }
+  ]
+}

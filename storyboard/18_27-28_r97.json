@@ -48,38 +48,63 @@
        27,
        3
       ],
-      "do": "light_up"
+      "do": "pan_left"
      },
      {
       "at": [
        27,
        6
       ],
-      "do": "sparkle",
-      "who": "light"
+      "do": "pan_right"
      },
      {
       "at": [
        27,
        10
       ],
-      "do": "shot_sky"
+      "do": "shot_wide"
      },
      {
       "at": [
        27,
        12
       ],
-      "do": "push_in"
+      "do": "pan_left"
      },
      {
       "at": [
        27,
        15
       ],
-      "do": "shot_close",
-      "who": "center"
+      "do": "shot_wide"
      }
+    ],
+    "motifs": [
+     {
+      "at": [
+       27,
+       3
+      ],
+      "until": [
+       27,
+       7
+      ],
+      "motif": "book",
+      "place": "top",
+      "size": "m"
+     }
+    ],
+    "quiet": [
+     [
+      [
+       27,
+       1
+      ],
+      [
+       27,
+       15
+      ]
+     ]
     ]
    }
   },
@@ -105,22 +130,14 @@
        28,
        5
       ],
-      "do": "shot_sky"
+      "do": "pan_right"
      },
      {
       "at": [
        28,
        7
       ],
-      "do": "light_up"
-     },
-     {
-      "at": [
-       28,
-       10
-      ],
-      "do": "sparkle",
-      "who": "light"
+      "do": "pan_left"
      },
      {
       "at": [
@@ -155,7 +172,7 @@
        28,
        26
       ],
-      "do": "push_in"
+      "do": "pan_left"
      },
      {
       "at": [
@@ -171,6 +188,51 @@
       ],
       "do": "shot_wide"
      }
+    ],
+    "motifs": [
+     {
+      "at": [
+       28,
+       7
+      ],
+      "until": null,
+      "motif": "night_day",
+      "place": "top",
+      "size": "m"
+     },
+     {
+      "at": [
+       28,
+       16
+      ],
+      "until": null,
+      "motif": "jewel",
+      "place": "top",
+      "size": "m"
+     },
+     {
+      "at": [
+       28,
+       27
+      ],
+      "until": null,
+      "motif": "two_paths",
+      "place": "top",
+      "size": "m"
+     }
+    ],
+    "transition": "slide",
+    "quiet": [
+     [
+      [
+       28,
+       1
+      ],
+      [
+       28,
+       30
+      ]
+     ]
     ]
    }
   }
@@ -256,7 +318,7 @@
  ],
  "director": {
   "mode": "hand",
-  "notes": "Calm ambient only. Rays of light for the revealed Book; a calm sea for patience: light on morning and evening, a wave on the adornment of this world, dark ink-like lines on the heedless heart."
+  "notes": "Calm ambient only. Rays of light for the revealed Book; a calm sea for patience: light on morning and evening, a wave on the adornment of this world, dark ink-like lines on the heedless heart. v2: both verses (Allah addresses the Prophet) are quiet ranges, 28:10 included; the book plate now covers 27:3-6 and leaves before the Name; the hands plate over the Name (28:5-6) is removed; no sparkle on 27:6 or on 28:10, no sky tilt on 27:10 or 28:5. v2b: no light swell, push-in or close-up anywhere in these quiet ranges (27:3, 27:12, 27:15, 28:7, 28:26): pans and wide shots only."
  },
  "cover": {
   "series_ar": "الصبر مع المؤمنين",
@@ -267,5 +329,6 @@
    28,
    1
   ]
- }
+ },
+ "motion": 3
 }

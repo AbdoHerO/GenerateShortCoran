@@ -1,0 +1,99 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/wr-20261219-084451.zip",
+ "badges": [
+  {
+   "name": "الزكاة",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "مثل نبوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "حديث صحيح",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#BE185D"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Reel - لكَ ما نويتَ يا يزيدُ، ولك ما أخذتَ يا معن - Parable - h4719_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الزكاة",
+   "badges": [
+    "الزكاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "لكَ ما نويتَ يا يزيدُ، ولك ما أخذتَ يا معن\n\nعن معن بن يزيد بن الأخنس رضي الله عنهم قال: كان أبي يزيدُ أَخْرجَ دَنَانِيرَ يتصدقُ بها، فوضعها عند رجلٍ في المسجدِ، فجِئْتُ فأخذتُها فأَتَيْتُهُ بها، فقال: واللهِ، ما إيَّاكَ أردتُ، فخَاصَمْتُهُ إلى رسولِ اللهِ صلى الله عليه وسلم فقال: «لكَ ما نويتَ يا يزيدُ، ولك ما أخذتَ يا معنُ».\n\nرواه البخاري · صحيح\nصحيح البخاري (1422)\n\nFor you, Yazīd, is (the reward for) what you intended, and for you, Ma‘in, is what you took\nMa‘in ibn Yazīd ibn al-Akhnas (may Allah be pleased with him) reported: My father, Yazīd, took out some dinars for charity and kept them with a man in the mosque. I went and took them and brought them to him, and he said: \"By Allah! It was not you whom I intended (to give these dinars to).\" So I took the case to the Messenger of Allah (may Allah's peace and blessings be upon him) who said: \"For you, Yazīd, is (the reward for) what you intended, and for you, Ma‘in, is what you took.\"\nNarrated by Bukhari · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الزكاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "لكَ ما نويتَ يا يزيدُ، ولك ما أخذتَ يا معن | رواه البخاري | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "لكَ ما نويتَ يا يزيدُ، ولك ما أخذتَ يا معن\nعن معن بن يزيد بن الأخنس رضي الله عنهم قال: كان أبي يزيدُ أَخْرجَ دَنَانِيرَ يتصدقُ بها، فوضعها عند رجلٍ في المسجدِ، فجِئْتُ فأخذتُها فأَتَيْتُهُ بها، فقال: واللهِ، ما إيَّاكَ أردتُ، فخَاصَمْتُهُ إلى رسولِ اللهِ صلى الله عليه وسلم فقال: «لكَ ما نويتَ يا يزيدُ، ولك ما أخذتَ يا معنُ».\nرواه البخاري · صحيح · صحيح البخاري (1422)\n\nFor you, Yazīd, is (the reward for) what you intended, and for you, Ma‘in, is what you took\nMa‘in ibn Yazīd ibn al-Akhnas (may Allah be pleased with him) reported: My father, Yazīd, took out some dinars for charity and kept them with a man in the mosque. I went and took them and brought them to him, and he said: \"By Allah! It was not you whom I intended (to give these dinars to).\" So I took the case to the Messenger of Allah (may Allah's peace and blessings be upon him) who said: \"For you, Yazīd, is (the reward for) what you intended, and for you, Ma‘in, is what you took.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/4719\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 2 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « For you, Yazīd, is (the reward for) what you intended, and for you, Ma‘in, is what you took » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-4719"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h4719_P · HadeethEnc 4719 · video sha256 71756836eebd",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4719_P/BidunRiyaa_h4719_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4719_P/BidunRiyaa_h4719_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4719_P/BidunRiyaa_h4719_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4719_P/BidunRiyaa_h4719_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h4719_P"
+ ],
+ "_video_sha256": {
+  "h4719_P": "71756836eebd43217b75e3c247a6ba51c4ffdff232ea7ddb316000e7b207780e"
+ }
+}

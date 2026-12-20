@@ -1,0 +1,135 @@
+{
+ "hadeethenc_id": "65091",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.1,
+   "do": "walk_to",
+   "who": "m",
+   "to": "center"
+  },
+  {
+   "card": "hook",
+   "f": 0.7,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "pray",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.17,
+   "do": "ruku",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.34,
+   "do": "rise",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.51,
+   "do": "sujud",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.68,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.85,
+   "do": "sujud",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.7,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.75,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.07,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.27,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.47,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.67,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.87,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«إِذَا دَخَلَ أَحَدُكُمُ الْمَسْجِدَ فَلْيَرْكَعْ رَكْعَتَيْنِ قَبْلَ أَنْ يَجْلِسَ»: a man walks into a prayer hall by day and prays before sitting (standing, bowing, rising, prostrating, sitting, prostrating), then stays seated."
+}

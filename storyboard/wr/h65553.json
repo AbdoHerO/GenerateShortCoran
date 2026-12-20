@@ -1,0 +1,106 @@
+{
+ "hadeethenc_id": "65553",
+ "stage": 1,
+ "setting": "city",
+ "time": "day",
+ "actors": [],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.1,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.5,
+   "do": "birds"
+  },
+  {
+   "card": "hadith",
+   "f": 0.7,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.9,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.8,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.75,
+   "do": "birds"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.65,
+   "do": "leaves"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.25,
+   "do": "leaves"
+  },
+  {
+   "card": "explain",
+   "f": 0.45,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "wind"
+  },
+  {
+   "card": "explain",
+   "f": 0.85,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«البَسُوا مِنْ ثِيَابِكُمُ البَيَاضَ … وَكَفِّنُوا فِيهَا مَوْتَاكُمْ»: the engine has no plain white robe (its light robes are tinted) and the shrouding of the dead is not drawn, so only a calm town by day with wind, birds and camera moves; no person is drawn."
+}

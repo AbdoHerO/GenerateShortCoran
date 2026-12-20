@@ -1,0 +1,368 @@
+{
+ "hid": "3753",
+ "style": "story_town",
+ "theme": "ivory",
+ "duration": 67.08,
+ "hook": [
+  1.0,
+  5.959
+ ],
+ "labels": [
+  {
+   "key": "lends",
+   "ar": [
+    "يداين الناس",
+    1
+   ],
+   "en": [
+    "used to give loans to people",
+    1
+   ],
+   "start": 6.975,
+   "end": 12.475
+  },
+  {
+   "key": "fata",
+   "ar": [
+    "لفتاه",
+    1
+   ],
+   "en": [
+    "to his servant",
+    1
+   ],
+   "start": 13.575,
+   "end": 15.275
+  },
+  {
+   "key": "rule",
+   "ar": [
+    "اذا اتيت معسرا فتجاوز عنه",
+    1
+   ],
+   "en": [
+    "When you come to an insolvent person, overlook his debt",
+    1
+   ],
+   "start": 15.425,
+   "end": 18.675
+  },
+  {
+   "key": "hope",
+   "ar": [
+    "لعل الله يتجاوز عنا",
+    1
+   ],
+   "en": [
+    "perhaps Allah would overlook our sins",
+    1
+   ],
+   "start": 18.875,
+   "end": 21.675
+  },
+  {
+   "key": "insolvent",
+   "ar": [
+    "معسرا",
+    1
+   ],
+   "en": [
+    "an insolvent person",
+    1
+   ],
+   "start": 39.925,
+   "end": 42.025
+  },
+  {
+   "key": "overlook",
+   "ar": [
+    "فتجاوز عنه",
+    1
+   ],
+   "en": [
+    "overlook his debt",
+    1
+   ],
+   "start": 43.775,
+   "end": 46.775
+  },
+  {
+   "key": "met",
+   "ar": [
+    "فلقي الله فتجاوز عنه",
+    1
+   ],
+   "en": [
+    "So, the man met Allah (after death), and He overlooked his sins",
+    1
+   ],
+   "start": 54.275,
+   "end": 57.275
+  }
+ ],
+ "split": null,
+ "pages": [
+  57.475,
+  65.275
+ ],
+ "source_at": 61.275,
+ "outro": [
+  65.275,
+  67.075
+ ],
+ "sfx": [
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": -1500,
+   "dir": 1,
+   "start": 1.219,
+   "end": 7.632,
+   "period": 0.5,
+   "offset": 1.219,
+   "gain": 1.1
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": 1300,
+   "dir": -1,
+   "start": 5.734,
+   "end": 11.233,
+   "period": 0.52,
+   "offset": 5.734,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": -215,
+   "dir": -1,
+   "start": 9.925,
+   "end": 12.367,
+   "period": 0.5,
+   "offset": 9.925,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "B",
+   "x0": 150,
+   "dir": 1,
+   "start": 12.625,
+   "end": 13.275,
+   "period": 0.55,
+   "offset": 12.625,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "S",
+   "x0": -330,
+   "dir": 1,
+   "start": 13.225,
+   "end": 13.74,
+   "period": 0.5,
+   "offset": 13.225,
+   "gain": 1.1,
+   "at": 13.075
+  },
+  {
+   "type": "steps",
+   "who": "S",
+   "x0": -150,
+   "dir": 1,
+   "start": 21.875,
+   "end": 27.675,
+   "period": 0.46,
+   "offset": 21.875,
+   "gain": 1.3,
+   "at": 21.875
+  },
+  {
+   "type": "steps",
+   "who": "S",
+   "x0": 2330,
+   "dir": 1,
+   "start": 27.675,
+   "end": 28.149,
+   "period": 0.46,
+   "offset": 27.675,
+   "gain": 1.3,
+   "at": 27.675
+  },
+  {
+   "type": "steps",
+   "who": "S",
+   "x0": 2445,
+   "dir": 1,
+   "start": 33.375,
+   "end": 34.075,
+   "period": 0.46,
+   "offset": 33.375,
+   "gain": 1.2
+  },
+  {
+   "type": "steps",
+   "who": "S",
+   "x0": 3700,
+   "dir": 1,
+   "start": 34.125,
+   "end": 36.231,
+   "period": 0.5,
+   "offset": 34.125,
+   "gain": 1.3,
+   "at": 34.075
+  },
+  {
+   "type": "steps",
+   "who": "S",
+   "x0": 4170,
+   "dir": 1,
+   "start": 43.625,
+   "end": 43.786,
+   "period": 0.6,
+   "offset": 43.625,
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "S",
+   "x0": 560,
+   "dir": -1,
+   "start": 47.025,
+   "end": 49.198,
+   "period": 0.5,
+   "offset": 47.025,
+   "gain": 1.2,
+   "at": 46.875
+  },
+  {
+   "type": "steps",
+   "who": "M",
+   "x0": -60,
+   "dir": 1,
+   "start": 49.225,
+   "end": 49.462,
+   "period": 0.55,
+   "offset": 49.225,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "sfx",
+   "start": 30.125,
+   "end": 30.775,
+   "period": 0.33,
+   "offset": 30.125,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "sfx",
+   "start": 37.625,
+   "end": 38.425,
+   "period": 0.4,
+   "offset": 37.625,
+   "gain": 0.7
+  },
+  {
+   "type": "bustle",
+   "start": 0.0,
+   "end": 13.275,
+   "gain": 0.16
+  },
+  {
+   "type": "shimmer",
+   "start": 0.0,
+   "end": 21.875,
+   "gain": 0.1
+  },
+  {
+   "type": "bustle",
+   "start": 21.875,
+   "end": 27.875,
+   "gain": 0.14
+  },
+  {
+   "type": "coins",
+   "start": 0.0,
+   "end": 67.075,
+   "at": [
+    8.625,
+    31.725
+   ],
+   "gain": 0.5
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 67.075,
+   "at": [
+    11.625,
+    13.075,
+    27.675,
+    36.275,
+    37.425,
+    39.675,
+    42.075,
+    43.475,
+    52.175,
+    52.825,
+    53.475
+   ],
+   "gain": 0.22
+  },
+  {
+   "type": "knock",
+   "start": 28.725,
+   "end": 29.575,
+   "period": 0.32,
+   "offset": 28.775,
+   "gain": 1.0
+  },
+  {
+   "type": "knock",
+   "start": 36.605,
+   "end": 37.125,
+   "period": 0.32,
+   "offset": 36.655,
+   "gain": 0.8
+  },
+  {
+   "type": "creak",
+   "start": 0.0,
+   "end": 67.075,
+   "at": [
+    29.675,
+    32.925
+   ],
+   "gain": 0.45
+  },
+  {
+   "type": "wind",
+   "start": 34.075,
+   "end": 47.075,
+   "gain": 0.3
+  },
+  {
+   "type": "crickets",
+   "start": 48.275,
+   "end": 67.075,
+   "gain": 0.22
+  },
+  {
+   "type": "shimmer",
+   "start": 53.975,
+   "end": 67.075,
+   "gain": 0.14
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

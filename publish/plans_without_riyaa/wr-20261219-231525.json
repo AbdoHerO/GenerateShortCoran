@@ -1,0 +1,241 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/wr-20261219-231525.zip",
+ "badges": [
+  {
+   "name": "الصلاة",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "مثل نبوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "حديث صحيح",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#BE185D"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "الزكاة",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "الآداب",
+   "color": "#1F4D3F"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Reel - صلاة الجماعة أفضل من صلاة الفذ بسبع وعشرين درجة - Parable - h3441_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الصلاة",
+   "badges": [
+    "الصلاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "صلاة الجماعة أفضل من صلاة الفذ بسبع وعشرين درجة\n\nعن عبد الله بن عمر رضي الله عنهما أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ: «صلاةُ الجَمَاعَة أَفضَلُ من صَلاَة الفَذِّ بِسَبعٍ وعِشرِين دَرَجَة».\n\nمتفق عليه · صحيح\nصحيح مسلم (650)\n\nPraying in congregation is twenty-seven degrees better than praying alone\n‘Abdullāh ibn ‘Umar (may Allah be pleased with him) reported that the Messenger (may Allah's peace and blessings be upon him) said: \"Praying in congregation is twenty-seven degrees better than praying alone.\"\nNarrated by Bukhari & Muslim · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الصلاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "صلاة الجماعة أفضل من صلاة الفذ بسبع وعشرين درجة | متفق عليه | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "صلاة الجماعة أفضل من صلاة الفذ بسبع وعشرين درجة\nعن عبد الله بن عمر رضي الله عنهما أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ: «صلاةُ الجَمَاعَة أَفضَلُ من صَلاَة الفَذِّ بِسَبعٍ وعِشرِين دَرَجَة».\nمتفق عليه · صحيح · صحيح مسلم (650)\n\nPraying in congregation is twenty-seven degrees better than praying alone\n‘Abdullāh ibn ‘Umar (may Allah be pleased with him) reported that the Messenger (may Allah's peace and blessings be upon him) said: \"Praying in congregation is twenty-seven degrees better than praying alone.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3441\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 2 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « Praying in congregation is twenty-seven degrees better than praying alone » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3441"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3441_P · HadeethEnc 3441 · video sha256 19a394f56572",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3441_P/BidunRiyaa_h3441_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3441_P/BidunRiyaa_h3441_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3441_P/BidunRiyaa_h3441_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3441_P/BidunRiyaa_h3441_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - فإن مالَه ما قدَّم ومال وارثِه ما أخَّر - Parable - h3653_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الزكاة",
+   "badges": [
+    "الزكاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "فإن مالَه ما قدَّم ومال وارثِه ما أخَّر\n\nعن ابن مسعود رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم : «أيُّكم مالُ وارثِه أحَبُّ إليه من مالَه؟» قالوا: يا رسول الله، ما منَّا أحد إلا مَالُه أحَبُّ إليه. قال: «فإن مالَه ما قدَّم، ومالُ وارثِه ما أخَّر».\n\nرواه البخاري · صحيح\nصحيح البخاري (6442)\n\nHis wealth is whatever he spends during his life, while the wealth of his heir is whatever he leaves after his death\n‘Abdullāh ibn Mas‘ūd (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"Who among you considers the wealth of his heirs more beloved to him than his own wealth?\" They replied: \"O Messenger of Allah, there is no one among us except that he loves his own wealth more.\" He said: \"His wealth is whatever he spends during his life (in good ways), while the wealth of his heir is whatever he leaves after his death.\"\nNarrated by Bukhari · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الزكاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "فإن مالَه ما قدَّم ومال وارثِه ما أخَّر | رواه البخاري | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "فإن مالَه ما قدَّم ومال وارثِه ما أخَّر\nعن ابن مسعود رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم : «أيُّكم مالُ وارثِه أحَبُّ إليه من مالَه؟» قالوا: يا رسول الله، ما منَّا أحد إلا مَالُه أحَبُّ إليه. قال: «فإن مالَه ما قدَّم، ومالُ وارثِه ما أخَّر».\nرواه البخاري · صحيح · صحيح البخاري (6442)\n\nHis wealth is whatever he spends during his life, while the wealth of his heir is whatever he leaves after his death\n‘Abdullāh ibn Mas‘ūd (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"Who among you considers the wealth of his heirs more beloved to him than his own wealth?\" They replied: \"O Messenger of Allah, there is no one among us except that he loves his own wealth more.\" He said: \"His wealth is whatever he spends during his life (in good ways), while the wealth of his heir is whatever he leaves after his death.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3653\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « His wealth is whatever he spends during his life, while the wealth of his heir is whatever he leaves after his death » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3653"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3653_P · HadeethEnc 3653 · video sha256 ea6a221d51bb",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3653_P/BidunRiyaa_h3653_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3653_P/BidunRiyaa_h3653_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3653_P/BidunRiyaa_h3653_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3653_P/BidunRiyaa_h3653_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - حق المسلم على المسلم خمس: رد السلام، وعيادة المريض، واتباع الجنائز، وإجابة الدعوة، وتشميت العاطس - Parable - h3706_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الآداب",
+   "badges": [
+    "الآداب",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "حق المسلم على المسلم خمس: رد السلام، وعيادة المريض، واتباع الجنائز، وإجابة الدعوة، وتشميت العاطس\n\nعن أبي هريرة رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: «حَقُّ الْمُسْلِمِ عَلَى الْمُسْلِمِ خَمْسٌ: رَدُّ السَّلَامِ، وَعِيَادَةُ الْمَرِيضِ، وَاتِّبَاعُ الْجَنَائِزِ، وَإِجَابَةُ الدَّعْوَةِ، وَتَشْمِيتُ الْعَاطِسِ».\n\nمتفق عليه · صحيح\nصحيح البخاري (2/ 71) (1240).\n\nA Muslim owes another Muslim five rights: returning the greeting of peace, visiting the sick, following the funeral processions, accepting invitations, and saying tashmīt (yarhamuk Allah) (may Allah show mercy to you) to the person who sneezes\nAbu Hurayrah (may Allah be pleased with him) reported: I heard the Messenger of Allah (may Allah’s peace and blessings be upon him) say: \"A Muslim owes another Muslim five rights: returning the greeting of peace, visiting the sick, following the funeral processions, accepting invitations, and saying tashmīt (yarhamuk Allah) (may Allah show mercy to you) to the person who sneezes.\"\nAgreed upon · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الآداب #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "حق المسلم على المسلم خمس: رد السلام، وعيادة المريض، واتباع الجنائز، وإجابة الدعوة، وتشميت العاطس | م"
+    },
+    {
+     "label": "YouTube description",
+     "text": "حق المسلم على المسلم خمس: رد السلام، وعيادة المريض، واتباع الجنائز، وإجابة الدعوة، وتشميت العاطس\nعن أبي هريرة رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: «حَقُّ الْمُسْلِمِ عَلَى الْمُسْلِمِ خَمْسٌ: رَدُّ السَّلَامِ، وَعِيَادَةُ الْمَرِيضِ، وَاتِّبَاعُ الْجَنَائِزِ، وَإِجَابَةُ الدَّعْوَةِ، وَتَشْمِيتُ الْعَاطِسِ».\nمتفق عليه · صحيح · صحيح البخاري (2/ 71) (1240).\n\nA Muslim owes another Muslim five rights: returning the greeting of peace, visiting the sick, following the funeral processions, accepting invitations, and saying tashmīt (yarhamuk Allah) (may Allah show mercy to you) to the person who sneezes\nAbu Hurayrah (may Allah be pleased with him) reported: I heard the Messenger of Allah (may Allah’s peace and blessings be upon him) say: \"A Muslim owes another Muslim five rights: returning the greeting of peace, visiting the sick, following the funeral processions, accepting invitations, and saying tashmīt (yarhamuk Allah) (may Allah show mercy to you) to the person who sneezes.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3706\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 2 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « A Muslim owes another Muslim five rights: returning the greeting of peace, visiting the sick, following the funeral processions, accepting invitations, and saying tashmīt (yarhamuk Allah) (may Allah show mercy to you) to the person who sneezes » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3706"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3706_P · HadeethEnc 3706 · video sha256 84de3d727665",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3706_P/BidunRiyaa_h3706_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3706_P/BidunRiyaa_h3706_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3706_P/BidunRiyaa_h3706_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3706_P/BidunRiyaa_h3706_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h3441_P",
+  "h3653_P",
+  "h3706_P"
+ ],
+ "_video_sha256": {
+  "h3441_P": "19a394f565720c6fcc40239ee6d41353c454366ce5842bc7820b1407b2cc2b61",
+  "h3653_P": "ea6a221d51bb01a43c4fcba69c9ac9fd3e9b0716291242c8778bac4837093253",
+  "h3706_P": "84de3d727665035be4bd7b85bd1189117fa9be3692f954d47eeaaaae75c4fe11"
+ }
+}

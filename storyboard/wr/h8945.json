@@ -1,0 +1,106 @@
+{
+ "hadeethenc_id": "8945",
+ "stage": 1,
+ "setting": "garden",
+ "time": "day",
+ "actors": [],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.1,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.5,
+   "do": "birds"
+  },
+  {
+   "card": "hadith",
+   "f": 0.7,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.9,
+   "do": "leaves"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.25,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.75,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.25,
+   "do": "birds"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.7,
+   "do": "leaves"
+  },
+  {
+   "card": "explain",
+   "f": 0.07,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.27,
+   "do": "birds"
+  },
+  {
+   "card": "explain",
+   "f": 0.47,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.67,
+   "do": "leaves"
+  },
+  {
+   "card": "explain",
+   "f": 0.87,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.65,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«نُهِينَا عَنِ التَّكَلُّفِ»: a saying with no scene; the gathering with ʿUmar is not drawn (a speaker before a seated group could be read as the Prophet ﷺ), so only a calm garden by day with wind, leaves and birds. No person is drawn."
+}

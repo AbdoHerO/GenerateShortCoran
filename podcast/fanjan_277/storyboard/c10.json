@@ -1,0 +1,868 @@
+{
+  "clip": "c10",
+  "style": "parchment",
+  "title": "حجم الناس في عينيك",
+  "summary": "A man admires a newcomer until the newcomer's podium towers and his own shrinks while he kneels; a scale, a big and a small ball, a cup that looks tiny in a wide studio and huge beside a bean, and a balloon that grows and shrinks show that size exists only by comparison. In a majlis he shrinks himself and is ignored, then in reverse he puffs up his podium and his balloon while the others turn away; after a calm glowing book, a garden scene gives the remedy: the balloon returns to normal, the men shake hands and share a cup as equals, showing open empty hands, and the plant flowers.",
+  "emphasis": [
+    "عملقت",
+    "قزما",
+    "مقارنة",
+    "الحل",
+    "بشر"
+  ],
+  "cast": {
+    "A": {
+      "kind": "man",
+      "look": 1
+    },
+    "B": {
+      "kind": "man",
+      "look": 2
+    },
+    "C": {
+      "kind": "man",
+      "look": 3
+    }
+  },
+  "scenes": [
+    {
+      "at": 0.0,
+      "set": "arcade",
+      "mood": "day",
+      "transition": "iris",
+      "cast": {
+        "A": {
+          "x": 330,
+          "dir": 1
+        },
+        "B": {
+          "x": 700,
+          "dir": -1,
+          "hidden": true
+        }
+      },
+      "props": [
+        {
+          "id": "pedA1",
+          "kind": "pedestal",
+          "x": 190,
+          "state": 0.8
+        },
+        {
+          "id": "pedB1",
+          "kind": "pedestal",
+          "x": 870,
+          "state": 0.8
+        }
+      ],
+      "camera": {
+        "z": 1.1,
+        "x": 540
+      },
+      "extras": 1,
+      "beats": [
+        {
+          "at": 0.2,
+          "do": "enter",
+          "who": "B",
+          "from": "right",
+          "x": 700
+        },
+        {
+          "at": 0.9,
+          "do": "gesture",
+          "who": "A",
+          "g": "open",
+          "dur": 1.2
+        },
+        {
+          "at": 2.3,
+          "do": "bubble",
+          "who": "A",
+          "icon": "star",
+          "dur": 1.2
+        },
+        {
+          "at": 3.1,
+          "do": "prop",
+          "id": "pedB1",
+          "state": 1.5,
+          "dur": 1.2
+        },
+        {
+          "at": 3.7,
+          "do": "gesture",
+          "who": "A",
+          "g": "point",
+          "dur": 1.0
+        },
+        {
+          "at": 4.3,
+          "do": "pose",
+          "who": "A",
+          "p": "kneel"
+        },
+        {
+          "at": 5.6,
+          "do": "prop",
+          "id": "pedA1",
+          "state": 0.3,
+          "dur": 1.0
+        },
+        {
+          "at": 5.7,
+          "do": "bubble",
+          "who": "A",
+          "icon": "down",
+          "dur": 1.2
+        },
+        {
+          "at": 6.3,
+          "do": "camera",
+          "z": 1.0,
+          "x": 540,
+          "dur": 1.0
+        }
+      ]
+    },
+    {
+      "at": 7.3,
+      "set": "abstract",
+      "mood": "day",
+      "transition": "zoom",
+      "cast": {
+        "C": {
+          "x": 200,
+          "dir": 1
+        }
+      },
+      "props": [
+        {
+          "id": "sc1",
+          "kind": "scale",
+          "x": 580,
+          "s": 1.2,
+          "state": 0
+        },
+        {
+          "id": "ball1",
+          "kind": "ball",
+          "x": 430,
+          "s": 1.6,
+          "hidden": true
+        },
+        {
+          "id": "ball2",
+          "kind": "ball",
+          "x": 730,
+          "s": 0.5,
+          "hidden": true
+        }
+      ],
+      "camera": {
+        "z": 1.05,
+        "x": 540
+      },
+      "extras": 0,
+      "beats": [
+        {
+          "at": 7.6,
+          "do": "gesture",
+          "who": "C",
+          "g": "shrug",
+          "dur": 1.0
+        },
+        {
+          "at": 8.5,
+          "do": "prop",
+          "id": "sc1",
+          "state": 0.5,
+          "dur": 0.8
+        },
+        {
+          "at": 9.8,
+          "do": "prop",
+          "id": "sc1",
+          "state": -0.5,
+          "dur": 0.8
+        },
+        {
+          "at": 10.2,
+          "do": "show",
+          "id": "ball1"
+        },
+        {
+          "at": 10.25,
+          "do": "label",
+          "text": "كبير",
+          "x": 430,
+          "y": 560,
+          "dur": 1.6
+        },
+        {
+          "at": 11.4,
+          "do": "show",
+          "id": "ball2"
+        },
+        {
+          "at": 11.45,
+          "do": "label",
+          "text": "صغير",
+          "x": 730,
+          "y": 420,
+          "dur": 1.6
+        },
+        {
+          "at": 12.6,
+          "do": "prop",
+          "id": "sc1",
+          "state": 0,
+          "dur": 0.6
+        },
+        {
+          "at": 12.9,
+          "do": "camera",
+          "z": 1.15,
+          "x": 580,
+          "dur": 0.4
+        }
+      ]
+    },
+    {
+      "at": 13.3,
+      "set": "office",
+      "mood": "day",
+      "transition": "slide",
+      "cast": {
+        "A": {
+          "x": 300,
+          "dir": 1
+        }
+      },
+      "props": [
+        {
+          "id": "table1",
+          "kind": "table",
+          "x": 560
+        },
+        {
+          "id": "cup1",
+          "kind": "cup",
+          "x": 560,
+          "y": 150
+        },
+        {
+          "id": "bean1",
+          "kind": "stones",
+          "x": 640,
+          "y": 150,
+          "s": 0.25,
+          "hidden": true
+        }
+      ],
+      "camera": {
+        "z": 1.4,
+        "x": 520
+      },
+      "extras": 0,
+      "beats": [
+        {
+          "at": 13.4,
+          "do": "walk_to",
+          "who": "A",
+          "x": 420,
+          "dur": 0.8
+        },
+        {
+          "at": 14.2,
+          "do": "gesture",
+          "who": "A",
+          "g": "point",
+          "dur": 1.2
+        },
+        {
+          "at": 15.4,
+          "do": "bubble",
+          "who": "A",
+          "icon": "question",
+          "dur": 1.2
+        },
+        {
+          "at": 16.5,
+          "do": "gesture",
+          "who": "A",
+          "g": "shrug",
+          "dur": 1.0
+        },
+        {
+          "at": 17.8,
+          "do": "camera",
+          "z": 0.9,
+          "x": 540,
+          "dur": 1.6
+        },
+        {
+          "at": 18.9,
+          "do": "fx",
+          "kind": "motes",
+          "dur": 2.0
+        },
+        {
+          "at": 19.9,
+          "do": "show",
+          "id": "bean1"
+        },
+        {
+          "at": 20.0,
+          "do": "camera",
+          "z": 1.4,
+          "x": 600,
+          "dur": 1.2
+        },
+        {
+          "at": 21.6,
+          "do": "fx",
+          "kind": "sparkle",
+          "dur": 0.8
+        },
+        {
+          "at": 22.1,
+          "do": "gesture",
+          "who": "A",
+          "g": "nod",
+          "dur": 0.5
+        }
+      ]
+    },
+    {
+      "at": 22.6,
+      "set": "abstract",
+      "mood": "warm",
+      "transition": "cut",
+      "cast": {
+        "A": {
+          "x": 170,
+          "dir": 1
+        }
+      },
+      "props": [
+        {
+          "id": "bal1",
+          "kind": "balloon",
+          "x": 560,
+          "y": 250,
+          "state": 0.8
+        },
+        {
+          "id": "peb1",
+          "kind": "stones",
+          "x": 400,
+          "s": 0.3
+        },
+        {
+          "id": "tree1",
+          "kind": "tree",
+          "x": 830,
+          "s": 1.3,
+          "state": 1
+        }
+      ],
+      "camera": {
+        "z": 1.1,
+        "x": 540
+      },
+      "extras": 0,
+      "beats": [
+        {
+          "at": 22.9,
+          "do": "camera",
+          "z": 1.3,
+          "x": 470,
+          "dur": 0.6
+        },
+        {
+          "at": 23.1,
+          "do": "prop",
+          "id": "bal1",
+          "state": 1.3,
+          "dur": 0.3
+        },
+        {
+          "at": 23.5,
+          "do": "prop",
+          "id": "bal1",
+          "state": 0.5,
+          "dur": 0.4
+        },
+        {
+          "at": 23.8,
+          "do": "camera",
+          "z": 1.1,
+          "x": 700,
+          "dur": 0.8
+        },
+        {
+          "at": 24.6,
+          "do": "prop",
+          "id": "bal1",
+          "state": 0.9,
+          "dur": 0.6
+        },
+        {
+          "at": 25.4,
+          "do": "gesture",
+          "who": "A",
+          "g": "think",
+          "dur": 0.8
+        }
+      ]
+    },
+    {
+      "at": 26.0,
+      "set": "majlis",
+      "mood": "warm",
+      "transition": "fade",
+      "cast": {
+        "A": {
+          "x": 200,
+          "dir": 1
+        },
+        "B": {
+          "x": 600,
+          "dir": -1,
+          "pose": "sit"
+        },
+        "C": {
+          "x": 800,
+          "dir": -1,
+          "pose": "sit"
+        }
+      },
+      "props": [
+        {
+          "id": "pedA2",
+          "kind": "pedestal",
+          "x": 110,
+          "state": 0.8
+        },
+        {
+          "id": "dallah1",
+          "kind": "dallah",
+          "x": 700,
+          "y": 0
+        }
+      ],
+      "camera": {
+        "z": 1.1,
+        "x": 500
+      },
+      "extras": 0,
+      "beats": [
+        {
+          "at": 26.1,
+          "do": "walk_to",
+          "who": "A",
+          "x": 330,
+          "dur": 1.0
+        },
+        {
+          "at": 27.4,
+          "do": "gesture",
+          "who": "A",
+          "g": "chest",
+          "dur": 1.0
+        },
+        {
+          "at": 27.8,
+          "do": "bubble",
+          "who": "A",
+          "icon": "star",
+          "dur": 1.0
+        },
+        {
+          "at": 28.2,
+          "do": "pose",
+          "who": "A",
+          "p": "kneel"
+        },
+        {
+          "at": 28.8,
+          "do": "prop",
+          "id": "pedA2",
+          "state": 0.3,
+          "dur": 0.8
+        },
+        {
+          "at": 29.1,
+          "do": "talk",
+          "who": "B",
+          "dur": 1.5
+        },
+        {
+          "at": 29.5,
+          "do": "mood",
+          "to": "cold",
+          "dur": 1.0
+        },
+        {
+          "at": 30.4,
+          "do": "bubble",
+          "who": "A",
+          "icon": "eye_off",
+          "dur": 1.0
+        },
+        {
+          "at": 30.6,
+          "do": "talk",
+          "who": "C",
+          "dur": 0.8
+        }
+      ]
+    },
+    {
+      "at": 31.4,
+      "set": "arcade",
+      "mood": "day",
+      "transition": "rewind",
+      "cast": {
+        "A": {
+          "x": 420,
+          "dir": 1
+        },
+        "B": {
+          "x": 640,
+          "dir": -1
+        },
+        "C": {
+          "x": 820,
+          "dir": -1
+        }
+      },
+      "props": [
+        {
+          "id": "pedA3",
+          "kind": "pedestal",
+          "x": 290,
+          "state": 0.5
+        },
+        {
+          "id": "bal2",
+          "kind": "balloon",
+          "x": 420,
+          "y": 380,
+          "state": 0.4
+        }
+      ],
+      "camera": {
+        "z": 1.05,
+        "x": 560
+      },
+      "extras": 0,
+      "beats": [
+        {
+          "at": 31.5,
+          "do": "gesture",
+          "who": "A",
+          "g": "cross_arms",
+          "dur": 2.0
+        },
+        {
+          "at": 32.8,
+          "do": "bubble",
+          "who": "A",
+          "icon": "up",
+          "dur": 1.0
+        },
+        {
+          "at": 33.9,
+          "do": "gesture",
+          "who": "A",
+          "g": "point",
+          "dur": 1.2
+        },
+        {
+          "at": 34.3,
+          "do": "bubble",
+          "who": "B",
+          "icon": "down",
+          "dur": 1.0
+        },
+        {
+          "at": 34.8,
+          "do": "prop",
+          "id": "pedA3",
+          "state": 1.5,
+          "dur": 1.0
+        },
+        {
+          "at": 35.2,
+          "do": "prop",
+          "id": "bal2",
+          "state": 1.5,
+          "dur": 1.2
+        },
+        {
+          "at": 35.6,
+          "do": "mood",
+          "to": "gray",
+          "dur": 0.8
+        },
+        {
+          "at": 36.0,
+          "do": "turn",
+          "who": "B"
+        },
+        {
+          "at": 36.2,
+          "do": "turn",
+          "who": "C"
+        }
+      ]
+    },
+    {
+      "at": 36.7,
+      "set": "arcade",
+      "mood": "dawn",
+      "transition": "fade",
+      "cast": {},
+      "props": [
+        {
+          "id": "table2",
+          "kind": "table",
+          "x": 540
+        },
+        {
+          "id": "book1",
+          "kind": "book",
+          "x": 540,
+          "y": 150,
+          "state": 0
+        },
+        {
+          "id": "lamp1",
+          "kind": "lamp",
+          "x": 720,
+          "y": 150,
+          "state": 1
+        }
+      ],
+      "camera": {
+        "z": 1.1,
+        "x": 540
+      },
+      "extras": 0,
+      "beats": [
+        {
+          "at": 36.8,
+          "do": "prop",
+          "id": "book1",
+          "state": 1,
+          "dur": 1.0
+        },
+        {
+          "at": 37.2,
+          "do": "fx",
+          "kind": "glow",
+          "dur": 2.0
+        },
+        {
+          "at": 38.3,
+          "do": "camera",
+          "z": 1.3,
+          "x": 540,
+          "dur": 2.0
+        },
+        {
+          "at": 39.3,
+          "do": "fx",
+          "kind": "motes",
+          "dur": 1.5
+        }
+      ]
+    },
+    {
+      "at": 40.4,
+      "set": "garden",
+      "mood": "warm",
+      "transition": "iris",
+      "cast": {
+        "A": {
+          "x": 300,
+          "dir": 1
+        },
+        "B": {
+          "x": 480,
+          "dir": -1
+        },
+        "C": {
+          "x": 660,
+          "dir": -1,
+          "hidden": true
+        }
+      },
+      "props": [
+        {
+          "id": "bulb1",
+          "kind": "lightbulb",
+          "x": 300,
+          "y": 520,
+          "state": 0,
+          "hidden": true
+        },
+        {
+          "id": "bal3",
+          "kind": "balloon",
+          "x": 160,
+          "y": 300,
+          "state": 1.5
+        },
+        {
+          "id": "bench1",
+          "kind": "bench",
+          "x": 640
+        },
+        {
+          "id": "cup2",
+          "kind": "cup",
+          "x": 660,
+          "held_by": "C"
+        },
+        {
+          "id": "plant1",
+          "kind": "plant",
+          "x": 950,
+          "state": 0.5
+        }
+      ],
+      "camera": {
+        "z": 1.15,
+        "x": 420
+      },
+      "extras": 1,
+      "beats": [
+        {
+          "at": 40.7,
+          "do": "gesture",
+          "who": "A",
+          "g": "think",
+          "dur": 1.0
+        },
+        {
+          "at": 41.9,
+          "do": "bubble",
+          "who": "A",
+          "icon": "question",
+          "dur": 0.8
+        },
+        {
+          "at": 42.3,
+          "do": "show",
+          "id": "bulb1"
+        },
+        {
+          "at": 42.4,
+          "do": "prop",
+          "id": "bulb1",
+          "state": 1,
+          "dur": 0.5
+        },
+        {
+          "at": 43.0,
+          "do": "prop",
+          "id": "bal3",
+          "state": 0.6,
+          "dur": 1.2
+        },
+        {
+          "at": 44.0,
+          "do": "gesture",
+          "who": "A",
+          "g": "shake",
+          "dur": 1.0
+        },
+        {
+          "at": 44.0,
+          "do": "gesture",
+          "who": "B",
+          "g": "shake",
+          "dur": 1.0
+        },
+        {
+          "at": 44.6,
+          "do": "enter",
+          "who": "C",
+          "from": "right",
+          "x": 660
+        },
+        {
+          "at": 45.3,
+          "do": "turn",
+          "who": "B"
+        },
+        {
+          "at": 45.9,
+          "do": "give",
+          "from": "C",
+          "to": "B",
+          "id": "cup2"
+        },
+        {
+          "at": 46.8,
+          "do": "label",
+          "text": "بشر",
+          "x": 540,
+          "y": 700,
+          "dur": 1.6
+        },
+        {
+          "at": 47.4,
+          "do": "camera",
+          "z": 1.0,
+          "x": 500,
+          "dur": 1.2
+        },
+        {
+          "at": 48.3,
+          "do": "gesture",
+          "who": "C",
+          "g": "open",
+          "dur": 1.4
+        },
+        {
+          "at": 49.3,
+          "do": "gesture",
+          "who": "A",
+          "g": "open",
+          "dur": 1.2
+        },
+        {
+          "at": 50.5,
+          "do": "prop",
+          "id": "plant1",
+          "state": 1,
+          "dur": 2.0
+        },
+        {
+          "at": 51.3,
+          "do": "gesture",
+          "who": "A",
+          "g": "nod",
+          "dur": 1.0
+        },
+        {
+          "at": 52.0,
+          "do": "camera",
+          "z": 0.95,
+          "x": 540,
+          "dur": 1.5
+        },
+        {
+          "at": 52.6,
+          "do": "fx",
+          "kind": "motes",
+          "dur": 1.2
+        }
+      ]
+    }
+  ]
+}

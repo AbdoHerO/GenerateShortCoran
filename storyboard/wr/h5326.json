@@ -1,0 +1,86 @@
+{
+ "hadeethenc_id": "5326",
+ "stage": 1,
+ "setting": "city",
+ "time": "day",
+ "actors": [],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.2,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.6,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.35,
+   "do": "birds"
+  },
+  {
+   "card": "hadith",
+   "f": 0.65,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.1,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.15,
+   "do": "shot_sky"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.6,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "wind"
+  },
+  {
+   "card": "explain",
+   "f": 0.05,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "birds"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "wind"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«ذكرك أخاك بما يكره»: a saying about speech with no scene; drawing men talking would stage the sin itself, and the dialogue is with the Prophet ﷺ, so only a town by day with wind, birds and camera moves, no person."
+}

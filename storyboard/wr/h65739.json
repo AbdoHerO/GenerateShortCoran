@@ -1,0 +1,134 @@
+{
+ "hadeethenc_id": "65739",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "w",
+   "type": "believers",
+   "place": "center",
+   "pose": "sit",
+   "count": 4
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.2,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.6,
+   "do": "stand_up",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "pray",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.17,
+   "do": "ruku",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.34,
+   "do": "rise",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.51,
+   "do": "sujud",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.68,
+   "do": "sit",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.85,
+   "do": "sujud",
+   "who": "w"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "shot_close",
+   "who": "w"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.7,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.75,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.07,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.27,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.47,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.67,
+   "do": "shot_close",
+   "who": "w"
+  },
+  {
+   "card": "explain",
+   "f": 0.87,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "sit",
+   "who": "w"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«إِذَا أُقِيمَتِ الصَّلَاةُ فَلَا صَلَاةَ إلَّا المَكْتُوبَةُ»: a few believers sitting in a prayer hall by day stand up together and pray the obligatory prayer in the right order; nobody starts another prayer. The iqamah itself is not drawn."
+}

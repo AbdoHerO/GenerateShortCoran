@@ -1,0 +1,100 @@
+{
+ "hadeethenc_id": "3013",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "center",
+   "pose": "sit"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.1,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.35,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.7,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.96,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.77,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.2,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.4,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.6,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.82,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "push_in"
+  }
+ ],
+ "why": "«إِذَا سَمِعْتُمُ النِّدَاءَ، فَقُولُوا مِثْلَ مَا يَقُولُ المُؤَذِّنُ» (explanation: «جُملةً بجملة»): a man sitting in a prayer hall repeats the call phrase by phrase (small sound waves). The muezzin is not drawn."
+}

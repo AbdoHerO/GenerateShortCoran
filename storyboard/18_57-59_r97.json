@@ -34,7 +34,7 @@
    ],
    "scene": "ambient",
    "params": {
-    "mood": "mountains",
+    "mood": "night_sky",
     "beats": [
      {
       "at": [
@@ -48,7 +48,7 @@
        57,
        5
       ],
-      "do": "light_up"
+      "do": "pan_right"
      },
      {
       "at": [
@@ -90,8 +90,7 @@
        57,
        24
       ],
-      "do": "sparkle",
-      "who": "light"
+      "do": "pan_left"
      },
      {
       "at": [
@@ -114,6 +113,43 @@
       ],
       "do": "shot_wide"
      }
+    ],
+    "motifs": [
+     {
+      "at": [
+       57,
+       4
+      ],
+      "until": [
+       57,
+       6
+      ],
+      "motif": "book",
+      "place": "top",
+      "size": "m"
+     },
+     {
+      "at": [
+       57,
+       24
+      ],
+      "until": null,
+      "motif": "two_paths",
+      "place": "top",
+      "size": "m"
+     }
+    ],
+    "quiet": [
+     [
+      [
+       57,
+       23
+      ],
+      [
+       57,
+       30
+      ]
+     ]
     ]
    }
   },
@@ -133,13 +169,6 @@
        1
       ],
       "do": "shot_wide"
-     },
-     {
-      "at": [
-       58,
-       2
-      ],
-      "do": "light_up"
      },
      {
       "at": [
@@ -176,7 +205,30 @@
       ],
       "do": "shot_ground"
      }
-    ]
+    ],
+    "motifs": [
+     {
+      "at": [
+       58,
+       4
+      ],
+      "until": null,
+      "motif": "geometric",
+      "place": "top",
+      "size": "m"
+     },
+     {
+      "at": [
+       58,
+       14
+      ],
+      "until": null,
+      "motif": "hourglass",
+      "place": "top",
+      "size": "m"
+     }
+    ],
+    "transition": "light_sweep"
    }
   },
   {
@@ -224,7 +276,20 @@
       ],
       "do": "stars"
      }
-    ]
+    ],
+    "motifs": [
+     {
+      "at": [
+       59,
+       8
+      ],
+      "until": null,
+      "motif": "hourglass",
+      "place": "top",
+      "size": "m"
+     }
+    ],
+    "transition": "morph"
    }
   }
  ],
@@ -281,7 +346,7 @@
    ],
    "tafsir": 16,
    "excerpt": "ولكنه تعالى حليم لا يعجل بالعقوبة",
-   "target": "light",
+   "target": "",
    "tone": "green"
   },
   {
@@ -331,7 +396,7 @@
  ],
  "director": {
   "mode": "hand",
-  "notes": "Calm visuals only: mountains in mist for hearts that turn away (wind on the turning away), rain for the Forgiving Lord's mercy and respite, a night sky for reflection on the ruined towns. No town, no people and no destruction is drawn."
+  "notes": "Calm visuals only: mountains in mist for hearts that turn away (wind on the turning away), rain for the Forgiving Lord's mercy and respite, a night sky for reflection on the ruined towns. No town, no people and no destruction is drawn. v2: c1 mood is now night_sky (not mountains over the Name, and no dawn over a threat); the book plate covers 57:4-5 and leaves before the Name; no light swell on 57:5-6 or on His attribute 58:2; the plate on His attribute 58:4 is geometric, not light; 57:23-30 (address to the Prophet) is a quiet range."
  },
  "cover": {
   "series_ar": "الجدال وسنة الله",
@@ -342,5 +407,6 @@
    59,
    2
   ]
- }
+ },
+ "motion": 3
 }

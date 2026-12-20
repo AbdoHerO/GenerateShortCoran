@@ -1,0 +1,106 @@
+{
+ "hadeethenc_id": "6468",
+ "stage": 1,
+ "setting": "city",
+ "time": "day",
+ "actors": [],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.78,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.1,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.27,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "shot_ground"
+  },
+  {
+   "card": "hadith",
+   "f": 0.62,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "shot_ground"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.94,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.34,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.72,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.04,
+   "do": "wind"
+  },
+  {
+   "card": "explain",
+   "f": 0.25,
+   "do": "leaves"
+  },
+  {
+   "card": "explain",
+   "f": 0.45,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.84,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "birds"
+  },
+  {
+   "card": "source",
+   "f": 0.65,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«وَأَدْنَاهَا إِمَاطَةُ الْأَذَى عَنِ الطَّرِيقِ»: the engine has no gesture for clearing the way, so only a town street with the camera moving down to the road; no person is drawn."
+}

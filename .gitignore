@@ -24,3 +24,6 @@ storyboard/*.candidate.json
 # local-only material
 agent-handoff/
 *.log
+
+# podcast reels: source audio and video never committed (rights: private use only)
+media/

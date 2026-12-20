@@ -1,0 +1,134 @@
+{
+ "hadeethenc_id": "3379",
+ "stage": 1,
+ "setting": "city",
+ "time": "dawn",
+ "actors": [
+  {
+   "id": "g",
+   "type": "man",
+   "look": "rich",
+   "place": "left",
+   "pose": "stand"
+  },
+  {
+   "id": "p",
+   "type": "man",
+   "look": "poor",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "birds"
+  },
+  {
+   "card": "hook",
+   "f": 0.71,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "walk_to",
+   "who": "g",
+   "to": "center"
+  },
+  {
+   "card": "hadith",
+   "f": 0.23,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.4,
+   "do": "give",
+   "who": "g",
+   "to": "p"
+  },
+  {
+   "card": "hadith",
+   "f": 0.58,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.75,
+   "do": "shot_close",
+   "who": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.97,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "p"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.78,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.76,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.21,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.64,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.2,
+   "do": "give",
+   "who": "g",
+   "to": "p"
+  },
+  {
+   "card": "explain",
+   "f": 0.4,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.6,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.82,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "push_in"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«مَا مِنْ يَوْمٍ يُصْبِحُ العِبَادُ فِيهِ ... أَعْطِ مُنْفِقًا خَلَفًا»: in a town in the morning a man spends, handing a purse to a poor man (the explanation: «منفقًا في ... التطوعات»). The two angels are not drawn: only the worldly deed."
+}

@@ -1,0 +1,107 @@
+{
+ "hadeethenc_id": "5805",
+ "stage": 1,
+ "setting": "market",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "walk"
+  },
+  {
+   "id": "p",
+   "type": "man",
+   "look": "poor",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "walk_to",
+   "who": "m",
+   "to": "right"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "give",
+   "who": "m",
+   "to": "p"
+  },
+  {
+   "card": "hadith",
+   "f": 0.75,
+   "do": "shot_close",
+   "who": "p"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.7,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.75,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.36,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.64,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.9,
+   "do": "push_in"
+  },
+  {
+   "card": "source",
+   "f": 0.3,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«أنفق يا ابن آدم» (the explanation: «من النفقات الواجبة والمستحبة»): a man in a market by day hands a purse to a poor man; nothing is drawn for «أنفق عليك»."
+}

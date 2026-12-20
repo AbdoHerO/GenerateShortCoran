@@ -1,0 +1,125 @@
+{
+ "hadeethenc_id": "66255",
+ "stage": 1,
+ "setting": "city",
+ "time": "day",
+ "actors": [
+  {
+   "id": "g",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "stand"
+  },
+  {
+   "id": "t",
+   "type": "man",
+   "look": "plain",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "walk_to",
+   "who": "g",
+   "to": "center"
+  },
+  {
+   "card": "hadith",
+   "f": 0.35,
+   "do": "speak",
+   "who": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.6,
+   "do": "speak",
+   "who": "t",
+   "to": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.85,
+   "do": "shot_close",
+   "who": "t"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "shot_close",
+   "who": "t"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.7,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.75,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.07,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.27,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.47,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.67,
+   "do": "shot_close",
+   "who": "t"
+  },
+  {
+   "card": "explain",
+   "f": 0.87,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "raise_hands",
+   "who": "t"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«لَا يَشْكُرُ اللَّهَ مَنْ لَا يَشْكُرُ النَّاسَ» (explanation: «على المعروف والجميل الذي صنعوه له»): in a town by day one man does a kindness, handing a small gift to another, who thanks him (speech marks only) and then raises his hands in thanks to Allah. Nothing is drawn for Allah. | lead edit: thanking is shown as speaking (no purse: the hadith names no money)"
+}

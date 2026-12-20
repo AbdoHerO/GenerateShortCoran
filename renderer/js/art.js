@@ -67,15 +67,28 @@ export function stars(ctx, w, h, n, seed, t, alpha = 1) {
 }
 
 // pyramid-like flat peaks: [{x, h, w}]
+// mountains with jagged, uneven ridgelines and shoulders: straight two-faced slopes with one shaded face read as
+// pyramids at phone size (Yusuf review, 2026-11-22; no pyramids outside Egypt)
+const jit = (a, b) => { const v = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return v - Math.floor(v) - 0.5; };
 export function mountains(ctx, peaks, baseY, light, dark) {
   for (const p of peaks) {
-    const ax = p.x, ay = baseY - p.h, l = p.x - p.w / 2, r = p.x + p.w / 2;
+    const ax = p.x + jit(p.x, 1) * p.w * 0.08, ay = baseY - p.h, l = p.x - p.w / 2, r = p.x + p.w / 2;
+    const side = (x0, k) => [1, 2, 3, 4, 5].map((i) => {
+      const u = i / 6, sh = i === 2 ? 0.09 : i === 4 ? -0.05 : 0;   // a shoulder low on the slope, a notch higher up
+      return [lerpN(x0, ax, u) + jit(p.x, i + k) * p.w * 0.05, lerpN(baseY, ay, u) + (jit(p.x, i + k + 7) * 0.10 + sh) * p.h];
+    });
+    const L = side(l, 0), R = side(r, 20).reverse();
     ctx.fillStyle = light;
-    ctx.beginPath(); ctx.moveTo(l, baseY); ctx.lineTo(ax, ay); ctx.lineTo(r, baseY); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(l, baseY); for (const q of L) ctx.lineTo(q[0], q[1]);
+    ctx.lineTo(ax, ay); for (const q of R) ctx.lineTo(q[0], q[1]); ctx.lineTo(r, baseY); ctx.closePath(); ctx.fill();
+    // shaded face: from the summit down the right ridge, back up an irregular gully line
     ctx.fillStyle = dark;
-    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(r, baseY); ctx.lineTo(ax + p.w * 0.08, baseY); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(ax, ay); for (const q of R) ctx.lineTo(q[0], q[1]); ctx.lineTo(r, baseY);
+    for (let i = 5; i >= 1; i--) { const u = i / 6; ctx.lineTo(lerpN(ax + p.w * 0.12, ax, u) + jit(p.x, i + 40) * p.w * 0.06, lerpN(baseY, ay, u)); }
+    ctx.closePath(); ctx.fill();
   }
 }
+const lerpN = (a, b, u) => a + (b - a) * u;
 
 export function ground(ctx, x0, x1, y, h, top, bottom, streak = null, seed = 1) {
   const g = ctx.createLinearGradient(0, y - 20, 0, y + h);
@@ -177,25 +190,25 @@ export function bird(ctx, x, y, s, t, seed = 0) {
 }
 
 export function tent(ctx, x, y, s) {
+  // a light woven Bedouin tent with a shaded opening: no black cube-like mass, no glowing gold doorway
+  // (a dark tent with a gold-lit door could read as the Kaaba in a hajj scene; Al-Baqara picture review)
   ctx.save();
   ctx.translate(x, y); ctx.scale(s, s);
-  ctx.fillStyle = '#3d2a1f';
+  ctx.fillStyle = '#b08a5e';
   ctx.beginPath();
   ctx.moveTo(-170, 0);
   ctx.bezierCurveTo(-170, -120, -120, -175, 0, -180);
   ctx.bezierCurveTo(120, -175, 170, -120, 170, 0);
   ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = '#523829'; ctx.lineWidth = 10;
+  ctx.strokeStyle = '#9a7650'; ctx.lineWidth = 10;
   for (const k of [-0.55, 0, 0.55]) {
     ctx.beginPath(); ctx.moveTo(k * 170, 0); ctx.quadraticCurveTo(k * 150, -120, k * 60, -176); ctx.stroke();
   }
-  const g = ctx.createRadialGradient(0, -40, 10, 0, -40, 110);
-  g.addColorStop(0, '#ffd77a'); g.addColorStop(1, '#f39a2c');
-  ctx.fillStyle = g;
+  ctx.fillStyle = '#7a5a3c';
   ctx.beginPath();
   ctx.moveTo(-58, 0); ctx.lineTo(-58, -78); ctx.quadraticCurveTo(-58, -118, 0, -120);
   ctx.quadraticCurveTo(58, -118, 58, -78); ctx.lineTo(58, 0); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#2b1d15';
+  ctx.fillStyle = '#5e432c';
   ctx.fillRect(-178, -6, 356, 8);
   ctx.restore();
 }

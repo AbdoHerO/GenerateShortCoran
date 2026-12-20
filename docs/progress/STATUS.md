@@ -1,31 +1,31 @@
 # Production status (generated - do not edit by hand)
 
-Regenerated 2026-11-21 00:15 UTC by `pipeline/progress.py` for reciter 97.
+Regenerated 2026-11-24 19:11 UTC by `pipeline/progress.py` for reciter 97.
 Columns: videos in the surah plan · storyboards written by hand · of those with motion graphics v3 (motifs) · built locally in this session · published to Creative Hub (drafts).
 `built` only counts files present on this machine; `published` (publish/ledger.json) is the durable record.
 
-**Totals:** planned 33 · written 33 · built 1 · published 0
+**Totals:** planned 641 · written 582 · built 576 · published 576
 
 | # | Surah | Name | Verses | Planned | Written | Motion v3 | Built | Published | State |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | الفاتحة | Al-Fatihah | 7 | - | - | - | - | - | not started |
-| 2 | البقرة | Al-Baqarah | 286 | - | - | - | - | - | not started |
-| 3 | آل عمران | Ali 'Imran | 200 | - | - | - | - | - | not started |
-| 4 | النساء | An-Nisa | 176 | - | - | - | - | - | not started |
-| 5 | المائدة | Al-Ma'idah | 120 | - | - | - | - | - | not started |
-| 6 | الأنعام | Al-An'am | 165 | - | - | - | - | - | not started |
-| 7 | الأعراف | Al-A'raf | 206 | - | - | - | - | - | not started |
-| 8 | الأنفال | Al-Anfal | 75 | - | - | - | - | - | not started |
-| 9 | التوبة | At-Tawbah | 129 | - | - | - | - | - | not started |
-| 10 | يونس | Yunus | 109 | - | - | - | - | - | not started |
-| 11 | هود | Hud | 123 | - | - | - | - | - | not started |
-| 12 | يوسف | Yusuf | 111 | - | - | - | - | - | not started |
-| 13 | الرعد | Ar-Ra'd | 43 | - | - | - | - | - | not started |
-| 14 | ابراهيم | Ibrahim | 52 | - | - | - | - | - | not started |
-| 15 | الحجر | Al-Hijr | 99 | - | - | - | - | - | not started |
+| 1 | الفاتحة | Al-Fatihah | 7 | 1 | 1 | 1 | 1 | 1 | published |
+| 2 | البقرة | Al-Baqarah | 286 | 103 | 85 | 85 | 82 | 82 | storyboards |
+| 3 | آل عمران | Ali 'Imran | 200 | 62 | 54 | 54 | 53 | 53 | storyboards |
+| 4 | النساء | An-Nisa | 176 | 68 | 63 | 63 | 63 | 63 | storyboards |
+| 5 | المائدة | Al-Ma'idah | 120 | 49 | 46 | 46 | 46 | 46 | storyboards |
+| 6 | الأنعام | Al-An'am | 165 | 52 | 45 | 45 | 45 | 45 | storyboards |
+| 7 | الأعراف | Al-A'raf | 206 | 60 | 57 | 57 | 57 | 57 | storyboards |
+| 8 | الأنفال | Al-Anfal | 75 | 26 | 23 | 23 | 23 | 23 | storyboards |
+| 9 | التوبة | At-Tawbah | 129 | 46 | 46 | 46 | 46 | 46 | published |
+| 10 | يونس | Yunus | 109 | 33 | 29 | 29 | 27 | 27 | storyboards |
+| 11 | هود | Hud | 123 | 34 | 31 | 31 | 31 | 31 | storyboards |
+| 12 | يوسف | Yusuf | 111 | 32 | 28 | 28 | 28 | 28 | storyboards |
+| 13 | الرعد | Ar-Ra'd | 43 | 17 | 16 | 16 | 16 | 16 | storyboards |
+| 14 | ابراهيم | Ibrahim | 52 | 13 | 13 | 13 | 13 | 13 | published |
+| 15 | الحجر | Al-Hijr | 99 | 12 | 12 | 12 | 12 | 12 | published |
 | 16 | النحل | An-Nahl | 128 | - | - | - | - | - | not started |
 | 17 | الإسراء | Al-Isra | 111 | - | - | - | - | - | not started |
-| 18 | الكهف | Al-Kahf | 110 | 33 | 33 | - | 1 | - | ready to build |
+| 18 | الكهف | Al-Kahf | 110 | 33 | 33 | 33 | 33 | 33 | published |
 | 19 | مريم | Maryam | 98 | - | - | - | - | - | not started |
 | 20 | طه | Taha | 135 | - | - | - | - | - | not started |
 | 21 | الأنبياء | Al-Anbya | 112 | - | - | - | - | - | not started |

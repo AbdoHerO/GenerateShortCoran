@@ -64,6 +64,18 @@
       ],
       "do": "pan_right"
      }
+    ],
+    "motifs": [
+     {
+      "at": [
+       25,
+       6
+      ],
+      "until": null,
+      "motif": "hourglass",
+      "place": "top",
+      "size": "m"
+     }
     ]
    }
   },
@@ -96,7 +108,7 @@
        26,
        7
       ],
-      "do": "shot_sky"
+      "do": "pan_right"
      },
      {
       "at": [
@@ -110,22 +122,14 @@
        26,
        12
       ],
-      "do": "light_up"
+      "do": "pattern_turn"
      },
      {
       "at": [
        26,
        16
       ],
-      "do": "push_in"
-     },
-     {
-      "at": [
-       26,
-       18
-      ],
-      "do": "sparkle",
-      "who": "center"
+      "do": "pan_left"
      },
      {
       "at": [
@@ -141,6 +145,44 @@
       ],
       "do": "shot_wide"
      }
+    ],
+    "motifs": [
+     {
+      "at": [
+       26,
+       7
+      ],
+      "until": [
+       26,
+       10
+      ],
+      "motif": "key",
+      "place": "top",
+      "size": "m"
+     },
+     {
+      "at": [
+       26,
+       22
+      ],
+      "until": null,
+      "motif": "seal",
+      "place": "top",
+      "size": "m"
+     }
+    ],
+    "transition": "morph",
+    "quiet": [
+     [
+      [
+       26,
+       1
+      ],
+      [
+       26,
+       5
+      ]
+     ]
     ]
    }
   }
@@ -182,7 +224,7 @@
  ],
  "director": {
   "mode": "hand",
-  "notes": "Calm ambient only: mountains and mist for the long stay (no cave or sleepers drawn), then the geometric pattern for Allah's attributes (knowledge of the unseen, seeing, hearing, sole rule). Verse 25 is a 7 s chapter so the mood can change with the meaning. Both tafsirs take verse 25 as Allah's statement of the duration."
+  "notes": "Calm ambient only: mountains and mist for the long stay (no cave or sleepers drawn), then the geometric pattern for Allah's attributes (knowledge of the unseen, seeing, hearing, sole rule). Verse 25 is a 7 s chapter so the mood can change with the meaning. Both tafsirs take verse 25 as Allah's statement of the duration. v2: 26:1-5 (address to the Prophet) is a quiet range; the key plate leaves before His attributes (26:10-12), which get a geometric ring instead of a light swell; a sideways pan replaces the push-in on 26:16. v2b: no sky tilt on His attribute (26:7, a pan instead) and no sparkle on the rosette at 26:18."
  },
  "cover": {
   "series_ar": "أصحاب الكهف",
@@ -193,5 +235,6 @@
    25,
    3
   ]
- }
+ },
+ "motion": 3
 }

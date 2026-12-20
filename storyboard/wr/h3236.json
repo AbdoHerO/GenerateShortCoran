@@ -1,0 +1,101 @@
+{
+ "hadeethenc_id": "3236",
+ "stage": 1,
+ "setting": "home",
+ "time": "night",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "center",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "pray",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.15,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "ruku",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.55,
+   "do": "rise",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "sujud",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.04,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.25,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.45,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.84,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.65,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«فِي جَوْفِ اللَّيْلِ الآخِرِ ... مِمَّنْ يَذْكُرُ اللَّهَ فِي تِلْكَ السَّاعَةِ» (explanation: «المتعبِّدين المصلِّين الذَّاكرين»): a man praying at home late at night. Nothing is drawn for Allah."
+}

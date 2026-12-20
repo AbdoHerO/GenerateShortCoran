@@ -104,8 +104,65 @@
        45,
        23
       ],
-      "do": "light_up"
+      "do": "pan_right"
      }
+    ],
+    "motifs": [
+     {
+      "at": [
+       45,
+       7
+      ],
+      "until": null,
+      "motif": "cloud_rain",
+      "place": "top",
+      "size": "m"
+     },
+     {
+      "at": [
+       45,
+       12
+      ],
+      "until": null,
+      "motif": "growth",
+      "place": "top",
+      "size": "m"
+     },
+     {
+      "at": [
+       45,
+       15
+      ],
+      "until": null,
+      "motif": "leaf",
+      "place": "top",
+      "size": "m"
+     },
+     {
+      "at": [
+       45,
+       17
+      ],
+      "until": [
+       45,
+       18
+      ],
+      "motif": "wind",
+      "place": "top",
+      "size": "m"
+     }
+    ],
+    "quiet": [
+     [
+      [
+       45,
+       1
+      ],
+      [
+       45,
+       5
+      ]
+     ]
     ]
    }
   },
@@ -144,7 +201,7 @@
      {
       "at": [
        46,
-       8
+       7
       ],
       "do": "light_up"
      },
@@ -153,7 +210,7 @@
        46,
        10
       ],
-      "do": "shot_sky"
+      "do": "pan_left"
      },
      {
       "at": [
@@ -162,7 +219,30 @@
       ],
       "do": "birds"
      }
-    ]
+    ],
+    "motifs": [
+     {
+      "at": [
+       46,
+       1
+      ],
+      "until": null,
+      "motif": "coins",
+      "place": "top",
+      "size": "m"
+     },
+     {
+      "at": [
+       46,
+       6
+      ],
+      "until": null,
+      "motif": "light",
+      "place": "top",
+      "size": "m"
+     }
+    ],
+    "transition": "wipe"
    }
   },
   {
@@ -202,7 +282,7 @@
        47,
        7
       ],
-      "do": "stars"
+      "do": "shot_wide"
      },
      {
       "at": [
@@ -223,14 +303,14 @@
        48,
        4
       ],
-      "do": "push_in"
+      "do": "pan_right"
      },
      {
       "at": [
        48,
        8
       ],
-      "do": "stars"
+      "do": "shot_ground"
      },
      {
       "at": [
@@ -246,6 +326,34 @@
       ],
       "do": "shot_wide"
      }
+    ],
+    "motifs": [
+     {
+      "at": [
+       47,
+       1
+      ],
+      "until": [
+       48,
+       1
+      ],
+      "motif": "hourglass",
+      "place": "top",
+      "size": "m"
+     }
+    ],
+    "transition": "morph",
+    "quiet": [
+     [
+      [
+       48,
+       5
+      ],
+      [
+       48,
+       16
+      ]
+     ]
     ]
    }
   },
@@ -300,16 +408,14 @@
        49,
        15
       ],
-      "do": "sparkle",
-      "who": "center"
+      "do": "pan_left"
      },
      {
       "at": [
        49,
        17
       ],
-      "do": "sparkle",
-      "who": "light"
+      "do": "pattern_turn"
      },
      {
       "at": [
@@ -330,7 +436,7 @@
        49,
        23
       ],
-      "do": "light_up"
+      "do": "pan_right"
      },
      {
       "at": [
@@ -339,7 +445,20 @@
       ],
       "do": "pattern_turn"
      }
-    ]
+    ],
+    "motifs": [
+     {
+      "at": [
+       49,
+       25
+      ],
+      "until": null,
+      "motif": "geometric",
+      "place": "top",
+      "size": "m"
+     }
+    ],
+    "transition": "page_turn"
    }
   }
  ],
@@ -449,8 +568,8 @@
     1,
     4
    ],
-   "tafsir": 16,
-   "excerpt": "مصطَفِّين لا يُحجب منهم أحد",
+   "tafsir": 91,
+   "excerpt": "فيعرضون عليه صفا ليستعرضهم وينظر في أعمالهم",
    "target": "",
    "tone": "amber"
   },
@@ -534,7 +653,7 @@
  ],
  "director": {
   "mode": "hand",
-  "notes": "Merged passage (the reciter joins 46 to 47 without a pause). Parable of this world: rain falls, plants bloom on 'mingles', rain stops and plants wither on 'dry remnants', wind and leaves on 'scattered by the winds'; dawn for what endures. The Day of Judgement (47-49) is the unseen: calm night sky and geometric pattern only, camera moves and stars, no mountains moving, no crowds, no book drawn, no light placed on 'your Lord'; Judgement glosses have no arrow. Timing data gives 18:49 words 4-5 only 80 ms / 280 ms, so no beat or gloss is placed on them."
+  "notes": "Merged passage (the reciter joins 46 to 47 without a pause). Parable of this world: rain falls, plants bloom on 'mingles', rain stops and plants wither on 'dry remnants', wind and leaves on 'scattered by the winds'; dawn for what endures. The Day of Judgement (47-49) is the unseen: calm night sky and geometric pattern only, camera moves and stars, no mountains moving, no crowds, no book drawn, no light placed on 'your Lord'; Judgement glosses have no arrow. Timing data gives 18:49 words 4-5 only 80 ms / 280 ms, so no beat or gloss is placed on them. v2: 45:1-5 (address to the Prophet) and Allah's words on the Day (48:5-16) are quiet ranges; the wind and hourglass plates leave before the Name (45:19, 48:3); no light swell on His attribute (45:23) or before 49:26, no sky tilt on 46:10, no push-in or stars during His words (48:4, 48:8). The light swell moved from 46:8 to 46:7 so it has faded before the Name (46:10). v2b: no stars on Allah's word 47:7 (a wide shot) and no sparkle on the recorded sins 49:15 and 49:17 (a pan and a pattern ring)."
  },
  "cover": {
   "series_ar": "مثل الدنيا ومشاهد القيامة",
@@ -545,5 +664,6 @@
    45,
    6
   ]
- }
+ },
+ "motion": 3
 }

@@ -1,0 +1,230 @@
+{
+ "hid": "3441",
+ "style": "story_potter",
+ "theme": "dawn",
+ "duration": 52.4,
+ "hook": [
+  1.0,
+  5.8
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "صلاة الجماعة",
+    1
+   ],
+   "en": [
+    "Praying in congregation",
+    1
+   ],
+   "start": 11.4,
+   "end": 14.6
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "افضل من صلاة الفذ",
+    1
+   ],
+   "en": [
+    "better than praying alone",
+    1
+   ],
+   "start": 15.9,
+   "end": 19.4
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "بسبع وعشرين درجة",
+    1
+   ],
+   "en": [
+    "twenty-seven degrees",
+    1
+   ],
+   "start": 34.6,
+   "end": 38.0
+  }
+ ],
+ "split": null,
+ "pages": [
+  40.4,
+  50.4
+ ],
+ "source_at": 45.8,
+ "outro": [
+  50.4,
+  52.4
+ ],
+ "sfx": [
+  {
+   "type": "bustle",
+   "start": 0.0,
+   "end": 6.4,
+   "gain": 0.06
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 52.4,
+   "at": [
+    5.6,
+    10.8,
+    15.4,
+    19.8,
+    24.8,
+    29.8,
+    33.8,
+    39.8
+   ],
+   "gain": 0.14
+  },
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 52.4,
+   "gain": 0.06
+  },
+  {
+   "type": "saw",
+   "start": 6.0,
+   "end": 12.6,
+   "period": 0.5,
+   "offset": 6.0,
+   "soft": 1,
+   "gain": 0.22
+  },
+  {
+   "type": "steps",
+   "start": 11.2,
+   "end": 15.8,
+   "period": 0.93,
+   "offset": 11.2,
+   "gain": 0.3
+  },
+  {
+   "type": "steps",
+   "start": 16.3,
+   "end": 17.4,
+   "period": 0.77,
+   "offset": 16.3,
+   "gain": 0.5
+  },
+  {
+   "type": "steps",
+   "start": 19.0,
+   "end": 20.0,
+   "period": 0.74,
+   "offset": 19.0,
+   "gain": 0.5
+  },
+  {
+   "type": "steps",
+   "start": 20.0,
+   "end": 21.05,
+   "period": 0.56,
+   "offset": 20.0,
+   "gain": 0.45
+  },
+  {
+   "type": "pour",
+   "start": 21.1,
+   "end": 22.2,
+   "gain": 0.32
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 22.0,
+   "end": 34.0,
+   "at": [
+    23.05,
+    31.6,
+    32.4
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "steps",
+   "start": 22.2,
+   "end": 22.8,
+   "period": 0.56,
+   "offset": 22.2,
+   "gain": 0.45
+  },
+  {
+   "type": "steps",
+   "start": 23.3,
+   "end": 24.4,
+   "period": 0.56,
+   "offset": 23.3,
+   "gain": 0.45
+  },
+  {
+   "type": "creak",
+   "start": 24.6,
+   "end": 26.0,
+   "at": [
+    25.05
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 24.6,
+   "end": 26.0,
+   "at": [
+    25.5
+   ],
+   "gain": 0.45
+  },
+  {
+   "type": "steps",
+   "start": 25.6,
+   "end": 28.3,
+   "period": 0.93,
+   "offset": 25.6,
+   "gain": 0.6
+  },
+  {
+   "type": "steps",
+   "start": 27.1,
+   "end": 28.3,
+   "period": 0.93,
+   "offset": 27.55,
+   "gain": 0.4
+  },
+  {
+   "type": "steps",
+   "start": 28.0,
+   "end": 30.6,
+   "period": 0.86,
+   "offset": 28.0,
+   "gain": 0.55
+  },
+  {
+   "type": "shimmer",
+   "start": 30.0,
+   "end": 52.4,
+   "gain": 0.05
+  },
+  {
+   "type": "steps",
+   "start": 30.6,
+   "end": 32.5,
+   "period": 0.74,
+   "offset": 30.6,
+   "gain": 0.4
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

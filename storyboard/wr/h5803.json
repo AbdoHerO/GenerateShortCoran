@@ -1,0 +1,126 @@
+{
+ "hadeethenc_id": "5803",
+ "stage": 1,
+ "setting": "market",
+ "time": "day",
+ "actors": [
+  {
+   "id": "b",
+   "type": "believers",
+   "place": "left",
+   "pose": "stand",
+   "count": 3
+  },
+  {
+   "id": "p",
+   "type": "man",
+   "look": "poor",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "walk_to",
+   "who": "b",
+   "to": "center"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "speak",
+   "who": "b"
+  },
+  {
+   "card": "hadith",
+   "f": 0.55,
+   "do": "give",
+   "who": "b",
+   "to": "p"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "shot_close",
+   "who": "p"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "b"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.8,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.65,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.3,
+   "do": "speak",
+   "who": "b"
+  },
+  {
+   "card": "explain",
+   "f": 0.52,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.74,
+   "do": "give",
+   "who": "b",
+   "to": "p"
+  },
+  {
+   "card": "explain",
+   "f": 0.92,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "push_in"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«إِنَّ مِنْ خِيَارِكُمْ أَحْسَنَكُمْ أَخْلَاقًا» (explanation: «بِبَذْلِ المعروف … ومخالطة الناس بالجميل»): a few believers in a market by day speak kindly with a poor man and hand him a small purse. A group, never one man, so no figure stands for the Prophet ﷺ."
+}

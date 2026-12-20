@@ -1,0 +1,193 @@
+{
+ "hid": "5036",
+ "style": "story_road",
+ "theme": "dawn",
+ "duration": 59.0,
+ "hook": [
+  1.0,
+  6.4
+ ],
+ "labels": [
+  {
+   "key": "nar",
+   "ar": [
+    "عن ابي مسعود رضي الله عنه قال:",
+    1
+   ],
+   "en": [
+    "Abu Mas‘ūd (may Allah be pleased with him) reported",
+    1
+   ],
+   "start": 6.8,
+   "end": 11.2
+  },
+  {
+   "key": "came",
+   "ar": [
+    "جاء رجل الى النبي صلى الله عليه وسلم بناقة مخطومة،",
+    1
+   ],
+   "en": [
+    "a man came to the Prophet (may Allah's peace and blessings be upon him) with a she-camel wearing a bridle",
+    1
+   ],
+   "start": 11.8,
+   "end": 18.8
+  },
+  {
+   "key": "fsb",
+   "ar": [
+    "فقال: هذه في سبيل الله،",
+    1
+   ],
+   "en": [
+    "and said: \"This is (a donation) in the cause of Allah.\"",
+    1
+   ],
+   "start": 21.2,
+   "end": 25.0
+  },
+  {
+   "key": "said",
+   "ar": [
+    "فقال رسول الله صلى الله عليه وسلم :",
+    1
+   ],
+   "en": [
+    "The Messenger of Allah (may Allah's peace and blessings be upon him) said:",
+    1
+   ],
+   "start": 25.5,
+   "end": 30.3
+  },
+  {
+   "key": "reward",
+   "ar": [
+    "لك بها يوم القيامة سبعمائة ناقة كلها مخطومة",
+    1
+   ],
+   "en": [
+    "You will receive seven hundred she-camels in return for it on the Day of Resurrection, all wearing bridles.",
+    1
+   ],
+   "start": 30.8,
+   "end": 37.6
+  }
+ ],
+ "split": {
+  "ar": [
+   "فقال رسول الله",
+   1
+  ],
+  "en": [
+   "The Messenger of Allah",
+   1
+  ]
+ },
+ "pages": [
+  41.8,
+  50.4,
+  57.0
+ ],
+ "source_at": 53.6,
+ "outro": [
+  57.0,
+  59.0
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 59.0,
+   "gain": 0.18
+  },
+  {
+   "type": "steps",
+   "who": "man",
+   "start": 0.0,
+   "end": 17.6,
+   "period": 0.7,
+   "offset": 0.0,
+   "gain": 0.85
+  },
+  {
+   "type": "steps",
+   "who": "camel",
+   "start": 0.0,
+   "end": 17.6,
+   "period": 0.45,
+   "offset": 0.1,
+   "gain": 0.32
+  },
+  {
+   "type": "steps",
+   "who": "man_lane",
+   "start": 17.6,
+   "end": 20.9,
+   "period": 0.7,
+   "offset": 17.6,
+   "gain": 0.75
+  },
+  {
+   "type": "steps",
+   "who": "camel_lane",
+   "start": 17.6,
+   "end": 22.4,
+   "period": 0.45,
+   "offset": 17.7,
+   "gain": 0.3
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 21.5,
+   "end": 25.0,
+   "at": [
+    21.95,
+    22.75
+   ],
+   "gain": 0.4
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 30.5,
+   "end": 39.0,
+   "at": [
+    31.05,
+    38.05
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "shimmer",
+   "start": 36.0,
+   "end": 59.0,
+   "gain": 0.12
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 59.0,
+   "at": [
+    6.4,
+    11.6,
+    15.0,
+    17.6,
+    21.0,
+    25.4,
+    30.2,
+    37.6,
+    41.6
+   ],
+   "gain": 0.16
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

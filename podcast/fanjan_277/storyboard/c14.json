@@ -1,0 +1,215 @@
+{
+  "clip": "c14",
+  "style": "painterly",
+  "title": "انزل من القطار قليلا",
+  "summary": "A young man rides a European train with a friend, steps off at a station arcade and reads at the gate that the train is going to France: he had no idea, and had he stayed asleep inside it would have carried him where he never meant to go. Life becomes that train full of passengers of every age, so he steps off at a dawn road fork to look where he is heading; he laughs at an old photo album, relives his carefree younger days speeding past unaware, stands puzzled between a child and a teenager as the calendar runs through twenty-one years, and ends on a mountain at dawn with a lit bulb: passing through without awareness is not experience.",
+  "emphasis": ["قطار", "فرنسا", "ننزل", "بوعي", "تجربة"],
+  "cast": {
+    "Y": {"kind": "man", "look": 1},
+    "P": {"kind": "man", "look": 2},
+    "E": {"kind": "elder", "look": 3},
+    "W": {"kind": "woman", "look": 4},
+    "C": {"kind": "girl", "look": 1},
+    "K": {"kind": "boy", "look": 2},
+    "T": {"kind": "boy", "look": 3},
+    "Z": {"kind": "man", "look": 4}
+  },
+  "scenes": [
+    {
+      "at": 0.0, "set": "train", "mood": "day", "transition": "cut",
+      "cast": {"Y": {"x": 420, "dir": 1, "pose": "sit"}, "P": {"x": 620, "dir": -1, "pose": "sit"}},
+      "props": [
+        {"id": "sc1", "kind": "suitcase", "x": 250},
+        {"id": "cu1", "kind": "cup", "x": 620, "held_by": "P"}
+      ],
+      "camera": {"z": 1.1, "x": 520},
+      "extras": 0,
+      "beats": [
+        {"at": 0.3, "do": "camera", "z": 1.2, "x": 520, "dur": 2.0},
+        {"at": 0.6, "do": "fx", "kind": "speedlines", "dur": 1.5},
+        {"at": 1.43, "do": "talk", "who": "Y", "dur": 1.2},
+        {"at": 2.23, "do": "gesture", "who": "P", "g": "point", "dur": 1.0},
+        {"at": 2.9, "do": "fx", "kind": "speedlines", "dur": 1.0},
+        {"at": 3.91, "do": "talk", "who": "P", "dur": 1.0},
+        {"at": 4.75, "do": "gesture", "who": "P", "g": "drink", "dur": 0.8},
+        {"at": 5.23, "do": "camera", "z": 1.0, "x": 540, "dur": 1.0},
+        {"at": 5.9, "do": "gesture", "who": "Y", "g": "talk", "dur": 0.8},
+        {"at": 6.87, "do": "pose", "who": "Y", "p": "stand"},
+        {"at": 7.0, "do": "gesture", "who": "P", "g": "wave_small", "dur": 0.3}
+      ]
+    },
+    {
+      "at": 7.3, "set": "arcade", "mood": "day", "transition": "slide",
+      "cast": {"Y": {"x": -150, "dir": 1, "hidden": true}},
+      "props": [
+        {"id": "sp1", "kind": "signpost", "x": 820},
+        {"id": "dr1", "kind": "door", "x": 990, "state": 0},
+        {"id": "cl1", "kind": "clock", "x": 540, "y": 580, "state": 1}
+      ],
+      "camera": {"z": 1.05, "x": 560},
+      "extras": 3,
+      "beats": [
+        {"at": 7.4, "do": "enter", "who": "Y", "from": "left", "x": 420},
+        {"at": 8.3, "do": "camera", "z": 1.15, "x": 640, "dur": 1.5},
+        {"at": 9.03, "do": "walk_to", "who": "Y", "x": 640, "dur": 1.0},
+        {"at": 9.1, "do": "prop", "id": "dr1", "state": 0.6, "dur": 0.8},
+        {"at": 10.05, "do": "gesture", "who": "Y", "g": "point", "dur": 1.4},
+        {"at": 11.87, "do": "label", "text": "فرنسا", "x": 820, "y": 700, "dur": 1.6},
+        {"at": 11.9, "do": "bubble", "who": "Y", "icon": "exclaim", "dur": 1.0},
+        {"at": 12.73, "do": "shake_screen", "dur": 0.3},
+        {"at": 13.31, "do": "gesture", "who": "Y", "g": "head_in_hands", "dur": 1.4},
+        {"at": 14.83, "do": "gesture", "who": "Y", "g": "chest", "dur": 0.5}
+      ]
+    },
+    {
+      "at": 15.4, "set": "train", "mood": "gray", "transition": "fade",
+      "cast": {"Y": {"x": 520, "dir": 1, "pose": "sit"}, "E": {"x": 220, "dir": 1, "pose": "sit", "hidden": true}, "W": {"x": 800, "dir": -1, "pose": "sit", "hidden": true}, "C": {"x": 940, "dir": -1, "pose": "sit", "hidden": true}},
+      "props": [
+        {"id": "sc2", "kind": "suitcase", "x": 380},
+        {"id": "bk1", "kind": "book", "x": 220, "state": 1, "held_by": "E"},
+        {"id": "cu2", "kind": "cup", "x": 800, "held_by": "W"}
+      ],
+      "camera": {"z": 1.1, "x": 520},
+      "extras": 0,
+      "beats": [
+        {"at": 15.5, "do": "mood", "to": "dim", "dur": 0.8},
+        {"at": 15.73, "do": "bubble", "who": "Y", "icon": "zzz", "dur": 2.0},
+        {"at": 16.0, "do": "camera", "z": 1.25, "x": 520, "dur": 2.0},
+        {"at": 16.85, "do": "fx", "kind": "speedlines", "dur": 2.0},
+        {"at": 18.4, "do": "bubble", "who": "Y", "icon": "cross", "dur": 1.2},
+        {"at": 19.81, "do": "mood", "to": "dusk", "dur": 1.0},
+        {"at": 20.4, "do": "show", "who": "E"},
+        {"at": 20.53, "do": "show", "who": "W"},
+        {"at": 20.6, "do": "camera", "z": 0.95, "x": 560, "dur": 2.0},
+        {"at": 21.0, "do": "show", "who": "C"},
+        {"at": 22.61, "do": "gesture", "who": "E", "g": "read", "dur": 2.0},
+        {"at": 23.03, "do": "gesture", "who": "W", "g": "drink", "dur": 1.2},
+        {"at": 23.5, "do": "gesture", "who": "C", "g": "wave_small", "dur": 0.8},
+        {"at": 24.3, "do": "pose", "who": "Y", "p": "stand"}
+      ]
+    },
+    {
+      "at": 24.6, "set": "road", "mood": "dawn", "transition": "wipe",
+      "variant": {"fork": true},
+      "cast": {"Y": {"x": 300, "dir": 1}},
+      "props": [
+        {"id": "sp2", "kind": "signpost", "x": 720},
+        {"id": "lb1", "kind": "lightbulb", "x": 520, "y": 480, "state": 0}
+      ],
+      "camera": {"z": 1.1, "x": 420},
+      "extras": 0,
+      "beats": [
+        {"at": 24.7, "do": "walk_to", "who": "Y", "x": 520, "dur": 1.2},
+        {"at": 25.93, "do": "gesture", "who": "Y", "g": "point", "dur": 1.2},
+        {"at": 26.0, "do": "camera", "z": 0.95, "x": 600, "dur": 2.0},
+        {"at": 27.19, "do": "bubble", "who": "Y", "icon": "question", "dur": 1.0},
+        {"at": 28.29, "do": "gesture", "who": "Y", "g": "think", "dur": 1.2},
+        {"at": 28.75, "do": "prop", "id": "lb1", "state": 1, "dur": 0.6},
+        {"at": 29.49, "do": "mood", "to": "dim", "dur": 0.8},
+        {"at": 30.49, "do": "bubble", "who": "Y", "icon": "exclaim", "dur": 1.0},
+        {"at": 31.03, "do": "fx", "kind": "dust", "dur": 0.7}
+      ]
+    },
+    {
+      "at": 31.8, "set": "home", "mood": "warm", "transition": "page",
+      "cast": {"Y": {"x": 460, "dir": 1, "pose": "sit"}, "P": {"x": 650, "dir": -1, "pose": "sit"}},
+      "props": [
+        {"id": "ch1", "kind": "chair", "x": 460},
+        {"id": "ch2", "kind": "chair", "x": 650},
+        {"id": "bk2", "kind": "book", "x": 460, "state": 0, "held_by": "Y"},
+        {"id": "fr1", "kind": "frame", "x": 300, "y": 600},
+        {"id": "fr2", "kind": "frame", "x": 780, "y": 580}
+      ],
+      "camera": {"z": 1.15, "x": 560},
+      "extras": 0,
+      "beats": [
+        {"at": 31.9, "do": "prop", "id": "bk2", "state": 1, "dur": 0.6},
+        {"at": 32.45, "do": "gesture", "who": "Y", "g": "read", "dur": 1.5},
+        {"at": 33.0, "do": "camera", "z": 1.3, "x": 560, "dur": 1.5},
+        {"at": 34.17, "do": "gesture", "who": "P", "g": "point", "dur": 1.0},
+        {"at": 34.55, "do": "gesture", "who": "Y", "g": "head_in_hands", "dur": 0.7},
+        {"at": 35.3, "do": "bubble", "who": "Y", "icon": "question", "dur": 0.8},
+        {"at": 36.03, "do": "gesture", "who": "P", "g": "clap", "dur": 0.8},
+        {"at": 36.7, "do": "prop", "id": "bk2", "state": 0, "dur": 0.3}
+      ]
+    },
+    {
+      "at": 37.0, "set": "street", "mood": "day", "transition": "iris",
+      "cast": {"Y": {"x": 300, "dir": 1}, "Z": {"x": 160, "dir": 1}},
+      "props": [
+        {"id": "bl1", "kind": "balloon", "x": 700, "state": 0.9},
+        {"id": "cl2", "kind": "clock", "x": 840, "y": 620, "state": 1},
+        {"id": "hg1", "kind": "hourglass", "x": 960, "state": 0.2}
+      ],
+      "camera": {"z": 1.1, "x": 420},
+      "extras": 2,
+      "beats": [
+        {"at": 37.23, "do": "walk_to", "who": "Y", "x": 520, "dur": 1.5},
+        {"at": 37.3, "do": "walk_to", "who": "Z", "x": 360, "dur": 1.5},
+        {"at": 38.33, "do": "gesture", "who": "Y", "g": "celebrate", "dur": 1.2},
+        {"at": 38.89, "do": "fx", "kind": "confetti", "dur": 1.2},
+        {"at": 39.5, "do": "talk", "who": "Z", "dur": 1.0},
+        {"at": 40.47, "do": "camera", "z": 1.0, "x": 600, "dur": 1.5},
+        {"at": 41.41, "do": "fx", "kind": "speedlines", "dur": 1.5},
+        {"at": 41.5, "do": "prop", "id": "cl2", "state": 4, "dur": 0.5},
+        {"at": 42.33, "do": "prop", "id": "hg1", "state": 0.8, "dur": 2.0},
+        {"at": 42.4, "do": "mood", "to": "gray", "dur": 1.0},
+        {"at": 43.63, "do": "bubble", "who": "Y", "icon": "zzz", "dur": 1.0},
+        {"at": 44.8, "do": "bubble", "who": "Y", "icon": "eye_off", "dur": 0.8}
+      ]
+    },
+    {
+      "at": 45.6, "set": "home", "mood": "day", "transition": "fade",
+      "cast": {"Y": {"x": 540, "dir": 1}, "K": {"x": 280, "dir": 1}, "T": {"x": 820, "dir": -1}},
+      "props": [
+        {"id": "cal1", "kind": "calendar", "x": 540, "y": 620, "state": 0},
+        {"id": "ba1", "kind": "ball", "x": 380},
+        {"id": "tv1", "kind": "tv", "x": 980, "state": 1},
+        {"id": "ph1", "kind": "phone", "x": 820, "state": 1, "held_by": "T"}
+      ],
+      "camera": {"z": 1.05, "x": 540},
+      "extras": 0,
+      "beats": [
+        {"at": 46.21, "do": "turn", "who": "Y"},
+        {"at": 46.3, "do": "move", "id": "ba1", "x": 220, "dur": 0.8},
+        {"at": 46.71, "do": "prop", "id": "cal1", "state": 6, "dur": 2.5},
+        {"at": 48.27, "do": "bubble", "who": "Y", "icon": "question", "dur": 1.0},
+        {"at": 49.69, "do": "gesture", "who": "T", "g": "phone", "dur": 2.0},
+        {"at": 50.11, "do": "counter", "n": 21, "dur": 1.8},
+        {"at": 51.0, "do": "camera", "z": 1.15, "x": 540, "dur": 1.0},
+        {"at": 53.25, "do": "turn", "who": "Y"},
+        {"at": 53.65, "do": "turn", "who": "Y"},
+        {"at": 53.93, "do": "mood", "to": "dim", "dur": 0.8},
+        {"at": 55.47, "do": "counter", "n": 21, "dur": 1.0},
+        {"at": 56.33, "do": "gesture", "who": "Y", "g": "head_in_hands", "dur": 1.2},
+        {"at": 56.4, "do": "run_to", "who": "K", "x": 400, "dur": 0.8},
+        {"at": 57.17, "do": "gesture", "who": "T", "g": "cross_arms", "dur": 0.8},
+        {"at": 57.5, "do": "bubble", "who": "Y", "icon": "question", "dur": 0.5}
+      ]
+    },
+    {
+      "at": 58.0, "set": "mountain", "mood": "dusk", "transition": "zoom",
+      "cast": {"Y": {"x": 300, "dir": 1}},
+      "props": [
+        {"id": "hg2", "kind": "hourglass", "x": 780, "state": 0.2},
+        {"id": "lb2", "kind": "lightbulb", "x": 600, "y": 520, "state": 0},
+        {"id": "sr1", "kind": "stairs", "x": 660}
+      ],
+      "camera": {"z": 1.15, "x": 420},
+      "extras": 0,
+      "beats": [
+        {"at": 58.31, "do": "walk_to", "who": "Y", "x": 460, "dur": 1.4},
+        {"at": 59.13, "do": "prop", "id": "hg2", "state": 1, "dur": 2.0},
+        {"at": 60.05, "do": "mood", "to": "dim", "dur": 0.6},
+        {"at": 60.51, "do": "bubble", "who": "Y", "icon": "cross", "dur": 1.0},
+        {"at": 61.37, "do": "gesture", "who": "Y", "g": "shake_head", "dur": 1.0},
+        {"at": 62.5, "do": "camera", "z": 1.0, "x": 560, "dur": 2.0},
+        {"at": 63.41, "do": "gesture", "who": "Y", "g": "sad", "dur": 0.8},
+        {"at": 64.41, "do": "mood", "to": "dawn", "dur": 1.0},
+        {"at": 64.5, "do": "prop", "id": "lb2", "state": 1, "dur": 0.6},
+        {"at": 64.6, "do": "walk_to", "who": "Y", "x": 600, "dur": 0.9},
+        {"at": 65.0, "do": "fx", "kind": "motes", "dur": 0.6}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261218-211715.zip",
+ "badges": [
+  {
+   "name": "علاقات",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "ليل سينمائي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "رق الحكايات",
+   "color": "#B08A43"
+  },
+  {
+   "name": "خط يدوي",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "علاقات - لماذا ينقلب التعلق عداوة - c33",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ليل سينمائي",
+   "badges": [
+    "علاقات",
+    "ليل سينمائي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«لماذا ينقلب التعلق عداوة» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 9254.4–9310.3 s · Friendship can turn into attachment but attachment never turns back into friendship: when you lean your whole weight on someone and they step away you fall and blame them, though they only used their right to have other relationships.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "night",
+    "c33"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c33 · Fanjan 277 · video sha256 8e5d48ac8f2e",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c33/pub/alaqat_c33.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c33/pub/alaqat_c33_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c33/pub/alaqat_c33_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c33/pub/alaqat_c33_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - لا تختصر حياتك بشخص - c34",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ليل سينمائي",
+   "badges": [
+    "علاقات",
+    "ليل سينمائي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«لا تختصر حياتك بشخص» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 9367.4–9423.5 s · A wife so attached to her husband that her life nearly collapsed: his life is a book with one page called 'my wife', hers was a book titled 'my husband' - a person has many roles, and the obsessed lover is a charging bull who wrecks everything on the way.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "night",
+    "c34"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c34 · Fanjan 277 · video sha256 39e466cb60b4",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c34/pub/alaqat_c34.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c34/pub/alaqat_c34_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c34/pub/alaqat_c34_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c34/pub/alaqat_c34_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - مراحل نشوء العلاقة - c35",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/رق الحكايات",
+   "badges": [
+    "علاقات",
+    "رق الحكايات",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«مراحل نشوء العلاقة» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 9742.5–9789.8 s · Relationships move through attraction, getting to know each other, then a decision; the obsessed lover gets stuck in the first stage (passion starts blind and ends with a falcon's eye for faults), while the wise person lets attraction lead to real acquaintance.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "parchment",
+    "c35"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c35 · Fanjan 277 · video sha256 2cf5e77639d3",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c35/pub/alaqat_c35.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c35/pub/alaqat_c35_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c35/pub/alaqat_c35_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c35/pub/alaqat_c35_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - لا أحد بلا عيوب - c36",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/خط يدوي",
+   "badges": [
+    "علاقات",
+    "خط يدوي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«لا أحد بلا عيوب» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 9842.1–9889.3 s · Once you see your spouse as they really are, accept it, because nobody is perfect; what keeps you patient are the 'nails' of the relationship (shared projects, shared moments, children), and there is no stability without continuing.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "doodle",
+    "c36"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c36 · Fanjan 277 · video sha256 53feb810a265",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c36/pub/alaqat_c36.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c36/pub/alaqat_c36_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c36/pub/alaqat_c36_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c36/pub/alaqat_c36_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - درجات التعامل مع المسيء - c37",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/خط يدوي",
+   "badges": [
+    "علاقات",
+    "خط يدوي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«درجات التعامل مع المسيء» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 10194.2–10245.7 s · Levels of dealing with people: worse than they treat you, equal, with generosity, as you would like to be treated, as God loves (forgive and overlook), and highest - treat others as you want God to treat you.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "doodle",
+    "c37"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c37 · Fanjan 277 · video sha256 86bcee0920d6",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c37/pub/alaqat_c37.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c37/pub/alaqat_c37_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c37/pub/alaqat_c37_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c37/pub/alaqat_c37_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - التعافي من علاقة مؤذية - c38",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ليل سينمائي",
+   "badges": [
+    "علاقات",
+    "ليل سينمائي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«التعافي من علاقة مؤذية» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 10317.7–10367.6 s · To heal from a harmful relationship cut contact completely and remove what keeps it alive - gifts, places, songs, perfumes - because a relationship is really memories and habits.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "night",
+    "c38"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c38 · Fanjan 277 · video sha256 0f1303326ea9",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c38/pub/alaqat_c38.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c38/pub/alaqat_c38_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c38/pub/alaqat_c38_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c38/pub/alaqat_c38_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "c33",
+  "c34",
+  "c35",
+  "c36",
+  "c37",
+  "c38"
+ ],
+ "_video_sha256": {
+  "c33": "8e5d48ac8f2eb15d6c3513f5ee8dfa3acedd7b3218171cd59206a5d396e7ae56",
+  "c34": "39e466cb60b4e7bca64a180c7deb1017e346b89aeca68bb9184b978613be73f4",
+  "c35": "2cf5e77639d30dc0dd85db9203fca84692865dc7d65e5c89f6d8845386138fcb",
+  "c36": "53feb810a265daa5f1a1d51e5a3a7f9dcc0e1c818a90557ef9917eb02a0e57b5",
+  "c37": "86bcee0920d61dfa9d5b1db95d8650801fdf9f60eee8151ecacc4a2bf5d3a33c",
+  "c38": "0f1303326ea9018834e9acc2fb833a5684ef560a2d9ddbdf1e59613ee10f140f"
+ }
+}

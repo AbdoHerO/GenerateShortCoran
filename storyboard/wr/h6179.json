@@ -1,0 +1,123 @@
+{
+ "hadeethenc_id": "6179",
+ "stage": 1,
+ "setting": "market",
+ "time": "day",
+ "actors": [
+  {
+   "id": "g",
+   "type": "believers",
+   "place": "left",
+   "pose": "stand",
+   "count": 3
+  },
+  {
+   "id": "p",
+   "type": "man",
+   "look": "poor",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [
+  {
+   "card": "source",
+   "f": 0.0,
+   "do": "rain"
+  }
+ ],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.15,
+   "do": "walk_to",
+   "who": "g",
+   "to": "center"
+  },
+  {
+   "card": "hook",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "give",
+   "who": "g",
+   "to": "p"
+  },
+  {
+   "card": "hadith",
+   "f": 0.4,
+   "do": "shot_close",
+   "who": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.75,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "give",
+   "who": "g",
+   "to": "p"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.65,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "give",
+   "who": "g",
+   "to": "p"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "give",
+   "who": "g",
+   "to": "p"
+  },
+  {
+   "card": "explain",
+   "f": 0.62,
+   "do": "wind"
+  },
+  {
+   "card": "explain",
+   "f": 0.88,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "shot_sky"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«وَكَانَ أَجْوَدُ مَا يَكُونُ فِي رَمَضَانَ» (hint: «الحث على الجود في كل وقت، وتستحب الزيادة في شهر رمضان») and «أَجْوَدُ بِالخَيْرِ مِنَ الرِّيحِ المُرْسَلَةِ» (explanation: «الريح الطيبة التي يرسلها الله بالغيث والرحمة»): a few believers in a market by day give to a poor man again and again; a wind blows and gentle rain falls. The Prophet ﷺ and Jibril (peace be upon him) are not drawn."
+}

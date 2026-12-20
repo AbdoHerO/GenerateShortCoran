@@ -1,0 +1,269 @@
+{
+ "hid": "5545",
+ "style": "story_town",
+ "theme": "night",
+ "duration": 64.4,
+ "hook": [
+  1.0,
+  5.4
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "ان الله يحب العبد",
+    1
+   ],
+   "en": [
+    "Verily, Allah loves the servant",
+    1
+   ],
+   "start": 15.2,
+   "end": 18.7
+  },
+  {
+   "key": "pious",
+   "ar": [
+    "التقي",
+    1
+   ],
+   "en": [
+    "who is pious",
+    1
+   ],
+   "start": 21.0,
+   "end": 24.4
+  },
+  {
+   "key": "rich",
+   "ar": [
+    "الغني",
+    1
+   ],
+   "en": [
+    "free of wants",
+    1
+   ],
+   "start": 28.8,
+   "end": 33.2
+  },
+  {
+   "key": "hidden",
+   "ar": [
+    "الخفي",
+    1
+   ],
+   "en": [
+    "and inconspicuous",
+    1
+   ],
+   "start": 40.6,
+   "end": 45.0
+  }
+ ],
+ "split": null,
+ "pages": [
+  55.6,
+  62.6
+ ],
+ "source_at": 59.2,
+ "outro": [
+  62.6,
+  64.4
+ ],
+ "sfx": [
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": -2944,
+   "dir": 1,
+   "start": 13.3,
+   "end": 14.6,
+   "period": 0.5314,
+   "offset": 13.3,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": -60,
+   "dir": 1,
+   "start": 14.6,
+   "end": 17.3,
+   "period": 0.5314,
+   "offset": 14.6,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "sfx",
+   "start": 17.3,
+   "end": 18.5,
+   "period": 0.62,
+   "offset": 17.3,
+   "gain": 0.6
+  },
+  {
+   "type": "steps",
+   "who": "sfx",
+   "start": 13.8,
+   "end": 17.0,
+   "period": 0.5,
+   "offset": 13.95,
+   "gain": 0.35
+  },
+  {
+   "type": "steps",
+   "who": "C",
+   "x0": -40,
+   "dir": -1,
+   "start": 31.6,
+   "end": 33.17,
+   "period": 0.5314,
+   "offset": 31.6,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "C",
+   "x0": -370,
+   "dir": 1,
+   "start": 35.7,
+   "end": 37.2,
+   "period": 0.5314,
+   "offset": 35.7,
+   "gain": 0.7
+  },
+  {
+   "type": "steps",
+   "who": "sfx",
+   "start": 42.6,
+   "end": 45.4,
+   "period": 0.55,
+   "offset": 42.6,
+   "gain": 0.35
+  },
+  {
+   "type": "crickets",
+   "start": 0.0,
+   "end": 5.6,
+   "gain": 0.14
+  },
+  {
+   "type": "crickets",
+   "start": 5.4,
+   "end": 19.2,
+   "gain": 0.12
+  },
+  {
+   "type": "shimmer",
+   "start": 5.4,
+   "end": 19.2,
+   "gain": 0.12
+  },
+  {
+   "type": "creak",
+   "start": 0.0,
+   "end": 64.4,
+   "at": [
+    10.8,
+    12.4
+   ],
+   "gain": 0.4
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 12.8,
+   "end": 13.4,
+   "at": [
+    12.85
+   ],
+   "gain": 0.6
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 20.0,
+   "end": 50.4,
+   "at": [
+    20.25,
+    21.6,
+    22.95,
+    36.1,
+    48.8,
+    49.95
+   ],
+   "gain": 0.4
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 64.4,
+   "at": [
+    10.4,
+    14.6,
+    22.9,
+    28.4,
+    31.6,
+    48.8
+   ],
+   "gain": 0.14
+  },
+  {
+   "type": "bustle",
+   "start": 24.6,
+   "end": 35.8,
+   "gain": 0.13
+  },
+  {
+   "type": "saw",
+   "soft": 1,
+   "start": 25.0,
+   "end": 33.4,
+   "period": 0.9,
+   "offset": 24.6,
+   "gain": 0.22
+  },
+  {
+   "type": "coins",
+   "start": 34.9,
+   "end": 35.3,
+   "at": [
+    34.95
+   ],
+   "gain": 0.6
+  },
+  {
+   "type": "cicadas",
+   "start": 35.6,
+   "end": 39.8,
+   "gain": 0.06
+  },
+  {
+   "type": "crickets",
+   "start": 45.6,
+   "end": 64.4,
+   "gain": 0.18
+  },
+  {
+   "type": "wind",
+   "start": 51.0,
+   "end": 64.4,
+   "gain": 0.14
+  },
+  {
+   "type": "shimmer",
+   "start": 57.0,
+   "end": 64.4,
+   "gain": 0.1
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

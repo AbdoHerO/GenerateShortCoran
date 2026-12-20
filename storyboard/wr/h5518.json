@@ -1,0 +1,115 @@
+{
+ "hadeethenc_id": "5518",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "b",
+   "type": "believers",
+   "place": "center",
+   "pose": "sit",
+   "count": 3
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "read",
+   "who": "b"
+  },
+  {
+   "card": "hadith",
+   "f": 0.35,
+   "do": "shot_close",
+   "who": "b"
+  },
+  {
+   "card": "hadith",
+   "f": 0.6,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.85,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "b"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.8,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.65,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.3,
+   "do": "read",
+   "who": "b"
+  },
+  {
+   "card": "explain",
+   "f": 0.52,
+   "do": "shot_close",
+   "who": "b"
+  },
+  {
+   "card": "explain",
+   "f": 0.74,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.92,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "read",
+   "who": "b"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«يُفَقِّهْهُ فِي الدِّينِ» (hint: «عَظَمة وفَضْل العلم الشرعي وتَعَلُّمُه والحثُّ عليه»): a few believers sitting in a prayer hall by day, studying from open books. No teacher is drawn; the Prophet ﷺ and the end of time are not shown."
+}

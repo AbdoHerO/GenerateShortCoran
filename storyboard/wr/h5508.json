@@ -1,0 +1,107 @@
+{
+ "hadeethenc_id": "5508",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "dawn",
+ "actors": [
+  {
+   "id": "g",
+   "type": "believers",
+   "place": "center",
+   "pose": "sit",
+   "count": 3
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "bow",
+   "who": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.35,
+   "do": "shot_close",
+   "who": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.65,
+   "do": "bow",
+   "who": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.9,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "bow",
+   "who": "g"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.65,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "bow",
+   "who": "g"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "bow",
+   "who": "g"
+  },
+  {
+   "card": "explain",
+   "f": 0.62,
+   "do": "shot_close",
+   "who": "g"
+  },
+  {
+   "card": "explain",
+   "f": 0.88,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "bow",
+   "who": "g"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«حِينَ صَلَّى الصُّبْحَ، وَهِيَ فِي مَسْجِدِهَا» and «سُبْحَانَ اللهِ وَبِحَمْدِهِ» (hint: «بيان فضل هذه الكلمات، والحث على قولها»): a few believers sitting in a prayer hall after the dawn prayer, heads lowered in glorification. The Prophet ﷺ, the Mother of the Believers and the Throne are not drawn."
+}

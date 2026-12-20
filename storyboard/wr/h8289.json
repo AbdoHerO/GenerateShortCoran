@@ -1,0 +1,125 @@
+{
+ "hadeethenc_id": "8289",
+ "stage": 1,
+ "setting": "city",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "stand"
+  },
+  {
+   "id": "p",
+   "type": "man",
+   "look": "poor",
+   "place": "right",
+   "pose": "sit"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "walk_to",
+   "who": "m",
+   "to": "center"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.55,
+   "do": "give",
+   "who": "m",
+   "to": "p"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "birds"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "p"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.8,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.65,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.3,
+   "do": "give",
+   "who": "m",
+   "to": "p"
+  },
+  {
+   "card": "explain",
+   "f": 0.52,
+   "do": "birds"
+  },
+  {
+   "card": "explain",
+   "f": 0.74,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.92,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "push_in"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«ارحَمُوا أهلَ الأرضِ» (explanation: «برحمةِ جميعِ مَن في الأرض مِن إنسانٍ أو حيوانٍ أو طيرٍ»): in a town by day a man speaks gently to a poor man sitting by the way and hands him a small purse, while birds cross the sky unharmed. Nothing is drawn for Allah, and the sky holds nothing but birds and clouds."
+}

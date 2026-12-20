@@ -86,6 +86,28 @@
       ],
       "do": "waves"
      }
+    ],
+    "motifs": [
+     {
+      "at": [
+       79,
+       2
+      ],
+      "until": null,
+      "motif": "ship",
+      "place": "top",
+      "size": "m"
+     },
+     {
+      "at": [
+       79,
+       13
+      ],
+      "until": null,
+      "motif": "crown",
+      "place": "top",
+      "size": "m"
+     }
     ]
    }
   },
@@ -133,14 +155,14 @@
        81,
        1
       ],
-      "do": "clouds_part"
+      "do": "light_up"
      },
      {
       "at": [
        81,
        4
       ],
-      "do": "shot_sky"
+      "do": "pan_right"
      },
      {
       "at": [
@@ -164,7 +186,33 @@
       ],
       "do": "light_up"
      }
-    ]
+    ],
+    "motifs": [
+     {
+      "at": [
+       80,
+       4
+      ],
+      "until": [
+       81,
+       1
+      ],
+      "motif": "house",
+      "place": "top",
+      "size": "m"
+     },
+     {
+      "at": [
+       81,
+       5
+      ],
+      "until": null,
+      "motif": "growth",
+      "place": "top",
+      "size": "m"
+     }
+    ],
+    "transition": "light_sweep"
    }
   }
  ],
@@ -231,7 +279,7 @@
     5
    ],
    "tafsir": 16,
-   "excerpt": "بمن هو خير منه صلاحًا ودينًا وبرًا بهما",
+   "excerpt": "صلاحًا ودينًا وبرًا بهما",
    "target": "light",
    "tone": "green"
   },
@@ -249,7 +297,7 @@
  ],
  "director": {
   "mode": "hand",
-  "notes": "Calm visuals only: the sea for the ship (no ship, king or people drawn), dawn for the mercy shown to the believing parents. Al-Muyassar and As-Sa'di differ on al-Khidr's status, so no gloss states it; glosses explain the reasons only and nothing of the boy or the killing is shown."
+  "notes": "Calm visuals only: the sea for the ship (no ship, king or people drawn), dawn for the mercy shown to the believing parents. Al-Muyassar and As-Sa'di differ on al-Khidr's status, so no gloss states it; glosses explain the reasons only and nothing of the boy or the killing is shown. v2: the house plate leaves before the Name (81:4); a sideways pan replaces the sky tilt on the Name. The clouds parting on 81:1 became a short light swell that fades before the Name (81:4): the parted-cloud rays from above would have shone on it."
  },
  "cover": {
   "series_ar": "موسى والخضر",
@@ -260,5 +308,6 @@
    79,
    7
   ]
- }
+ },
+ "motion": 3
 }

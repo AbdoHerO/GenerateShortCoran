@@ -1,0 +1,358 @@
+{
+ "hid": "4709",
+ "style": "story_no_anger",
+ "theme": "ivory",
+ "duration": 67.6,
+ "hook": [
+  1.0,
+  6.6
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "ان رجلا قال للنبي صلى الله عليه وسلم:",
+    1
+   ],
+   "en": [
+    "A man came to the Prophet (may Allah's peace and blessings be upon him) and said:",
+    1
+   ],
+   "start": 7.0,
+   "end": 12.0
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "اوصني،",
+    1
+   ],
+   "en": [
+    "\"Advise me.\"",
+    1
+   ],
+   "start": 12.4,
+   "end": 14.4
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "قال: «لا تغضب»",
+    1
+   ],
+   "en": [
+    "He said: \"Do not get angry.\"",
+    1
+   ],
+   "start": 14.8,
+   "end": 17.6
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "فردد مرارا",
+    1
+   ],
+   "en": [
+    "He repeated that several times,",
+    1
+   ],
+   "start": 27.6,
+   "end": 30.2
+  },
+  {
+   "key": "c5",
+   "ar": [
+    "قال: «لا تغضب».",
+    1
+   ],
+   "en": [
+    "and every time, he would say: \"Do not get angry.\"",
+    1
+   ],
+   "start": 30.9,
+   "end": 33.8
+  }
+ ],
+ "split": null,
+ "pages": [
+  54.6,
+  63.0
+ ],
+ "source_at": 58.6,
+ "outro": [
+  63.0,
+  67.6
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 67.6,
+   "gain": 0.05
+  },
+  {
+   "type": "shimmer",
+   "start": 0.0,
+   "end": 8.0,
+   "gain": 0.04
+  },
+  {
+   "type": "steps",
+   "start": 6.6,
+   "end": 14.8,
+   "period": 1.24,
+   "offset": 6.0,
+   "gain": 0.26
+  },
+  {
+   "type": "brook",
+   "start": 14.0,
+   "end": 27.4,
+   "gain": 0.09
+  },
+  {
+   "type": "steps",
+   "start": 17.8,
+   "end": 19.84,
+   "period": 0.93,
+   "offset": 17.6,
+   "gain": 0.26
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 20.0,
+   "end": 21.0,
+   "at": [
+    20.36
+   ],
+   "gain": 0.28
+  },
+  {
+   "type": "splash",
+   "start": 20.36,
+   "end": 21.6,
+   "gain": 0.22
+  },
+  {
+   "type": "pour",
+   "start": 20.4,
+   "end": 21.2,
+   "gain": 0.06
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 19.3,
+   "end": 25.0,
+   "at": [
+    19.45,
+    20.4,
+    20.95,
+    21.3,
+    22.2,
+    23.05,
+    23.55
+   ],
+   "gain": 0.13
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 25.0,
+   "end": 27.2,
+   "at": [
+    25.45,
+    25.7,
+    25.95,
+    26.2,
+    26.45,
+    26.7,
+    26.95
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "start": 27.2,
+   "end": 30.6,
+   "period": 2.23,
+   "offset": 26.8,
+   "gain": 0.2
+  },
+  {
+   "type": "bustle",
+   "start": 30.4,
+   "end": 42.6,
+   "gain": 0.03
+  },
+  {
+   "type": "swish",
+   "start": 31.0,
+   "end": 33.0,
+   "at": [
+    31.25,
+    31.5
+   ],
+   "gain": 0.05
+  },
+  {
+   "type": "steps",
+   "start": 34.0,
+   "end": 37.4,
+   "period": 1.01,
+   "offset": 34.0,
+   "gain": 0.24
+  },
+  {
+   "type": "steps",
+   "start": 34.0,
+   "end": 37.75,
+   "period": 0.53,
+   "offset": 34.0,
+   "gain": 0.2
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 37.0,
+   "end": 39.5,
+   "at": [
+    37.4,
+    38.0,
+    38.3,
+    38.9
+   ],
+   "gain": 0.16
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 37.4,
+   "end": 38.3,
+   "at": [
+    37.62,
+    37.74,
+    37.86,
+    37.98
+   ],
+   "gain": 0.07
+  },
+  {
+   "type": "steps",
+   "start": 38.6,
+   "end": 40.0,
+   "period": 0.49,
+   "offset": 38.6,
+   "gain": 0.16
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 40.0,
+   "end": 42.2,
+   "at": [
+    40.15,
+    40.35,
+    40.55,
+    40.75,
+    40.95,
+    41.15,
+    41.35,
+    41.55,
+    41.75,
+    41.95
+   ],
+   "gain": 0.08
+  },
+  {
+   "type": "steps",
+   "start": 42.4,
+   "end": 44.2,
+   "period": 0.65,
+   "offset": 42.4,
+   "gain": 0.24
+  },
+  {
+   "type": "knock",
+   "start": 44.28,
+   "end": 44.9,
+   "period": 0.22,
+   "offset": 44.3,
+   "gain": 0.3
+  },
+  {
+   "type": "creak",
+   "start": 44.9,
+   "end": 52.6,
+   "at": [
+    44.95,
+    52.0
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 45.0,
+   "end": 50.0,
+   "at": [
+    45.4,
+    46.05,
+    46.75,
+    47.4,
+    48.35,
+    48.75
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "start": 49.6,
+   "end": 51.0,
+   "period": 1.12,
+   "offset": 49.6,
+   "gain": 0.22
+  },
+  {
+   "type": "steps",
+   "start": 51.0,
+   "end": 56.0,
+   "period": 1.4,
+   "offset": 51.0,
+   "gain": 0.16
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 67.6,
+   "at": [
+    6.4,
+    14.2,
+    17.6,
+    24.85,
+    27.0,
+    30.4,
+    33.8,
+    39.45,
+    42.2,
+    50.8
+   ],
+   "gain": 0.08
+  },
+  {
+   "type": "crickets",
+   "start": 58.0,
+   "end": 67.6,
+   "gain": 0.18
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

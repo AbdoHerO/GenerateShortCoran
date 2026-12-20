@@ -1,0 +1,133 @@
+{
+ "hadeethenc_id": "5372",
+ "stage": 1,
+ "setting": "home",
+ "time": "day",
+ "actors": [
+  {
+   "id": "v",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "stand"
+  },
+  {
+   "id": "h",
+   "type": "man",
+   "look": "plain",
+   "place": "right",
+   "pose": "sit"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "walk_to",
+   "who": "v",
+   "to": "center"
+  },
+  {
+   "card": "hadith",
+   "f": 0.25,
+   "do": "stand_up",
+   "who": "h"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "speak",
+   "who": "v"
+  },
+  {
+   "card": "hadith",
+   "f": 0.65,
+   "do": "give",
+   "who": "v",
+   "to": "h"
+  },
+  {
+   "card": "hadith",
+   "f": 0.85,
+   "do": "sit",
+   "who": "v"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "v"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.8,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.65,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.3,
+   "do": "speak",
+   "who": "h"
+  },
+  {
+   "card": "explain",
+   "f": 0.52,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.74,
+   "do": "give",
+   "who": "v",
+   "to": "h"
+  },
+  {
+   "card": "explain",
+   "f": 0.92,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "sit",
+   "who": "h"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«فَلْيَصِلْ رَحِمَهُ» (explanation: «صِلة الأقاربِ بالزيارة والإكرام البدني والمالي»): a man visits his relative at home by day; the host rises to meet him, they talk, the visitor gives him a small gift and they sit together."
+}

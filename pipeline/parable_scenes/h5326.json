@@ -1,0 +1,401 @@
+{
+ "hid": "5326",
+ "style": "story_backbiting",
+ "theme": "ivory",
+ "duration": 73.5,
+ "hook": [
+  1.0,
+  7.6
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "اتدرون ما الغيبة؟",
+    1
+   ],
+   "en": [
+    "Do you know what backbiting is?",
+    1
+   ],
+   "start": 15.6,
+   "end": 19.2
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "قالوا: الله ورسوله اعلم،",
+    1
+   ],
+   "en": [
+    "They said: \"Allah and His Messenger know best.\"",
+    1
+   ],
+   "start": 19.8,
+   "end": 23.6
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "ذكرك اخاك بما يكره",
+    1
+   ],
+   "en": [
+    "It is to say of your brother what he dislikes.",
+    1
+   ],
+   "start": 24.2,
+   "end": 28.8
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "قيل: افرايت ان كان في اخي ما اقول؟",
+    1
+   ],
+   "en": [
+    "It was said: \"What do you think if what I say of my brother is true?\"",
+    1
+   ],
+   "start": 29.4,
+   "end": 34.2
+  },
+  {
+   "key": "c5",
+   "ar": [
+    "ان كان فيه ما تقول فقد اغتبته،",
+    1
+   ],
+   "en": [
+    "If what you say of him is true, you have backbitten him;",
+    1
+   ],
+   "start": 34.8,
+   "end": 39.4
+  },
+  {
+   "key": "c6",
+   "ar": [
+    "وان لم يكن فيه فقد بهته",
+    1
+   ],
+   "en": [
+    "and if not, you have slandered him.",
+    1
+   ],
+   "start": 40.0,
+   "end": 44.2
+  }
+ ],
+ "split": {
+  "ar": [
+   "قيل: افرايت",
+   1
+  ],
+  "en": [
+   "It was said:",
+   1
+  ]
+ },
+ "pages": [
+  55.6,
+  62.2,
+  69.0
+ ],
+ "source_at": 65.6,
+ "outro": [
+  69.0,
+  73.5
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 73.5,
+   "gain": 0.05
+  },
+  {
+   "type": "shimmer",
+   "start": 0.0,
+   "end": 8.0,
+   "gain": 0.035
+  },
+  {
+   "type": "bustle",
+   "start": 0.0,
+   "end": 15.6,
+   "gain": 0.03
+  },
+  {
+   "type": "bustle",
+   "start": 19.4,
+   "end": 34.6,
+   "gain": 0.022
+  },
+  {
+   "type": "bustle",
+   "start": 44.4,
+   "end": 58.0,
+   "gain": 0.024
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 3.0,
+   "end": 4.8,
+   "at": [
+    3.1,
+    3.5,
+    3.9,
+    4.3
+   ],
+   "gain": 0.08
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 2.6,
+   "end": 5.0,
+   "at": [
+    2.75,
+    4.65,
+    4.85
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 5.2,
+   "end": 5.6,
+   "at": [
+    5.33
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "steps",
+   "start": 5.8,
+   "end": 12.8,
+   "period": 0.8,
+   "offset": 5.8,
+   "gain": 0.24
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 8.2,
+   "end": 9.4,
+   "at": [
+    8.35,
+    8.55
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "steps",
+   "start": 11.6,
+   "end": 15.1,
+   "period": 0.744,
+   "offset": 11.6,
+   "gain": 0.22
+  },
+  {
+   "type": "steps",
+   "start": 11.6,
+   "end": 15.1,
+   "period": 0.744,
+   "offset": 11.97,
+   "gain": 0.17
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 14.6,
+   "end": 15.4,
+   "at": [
+    14.75,
+    15.1
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 19.8,
+   "end": 23.4,
+   "at": [
+    19.95,
+    20.3,
+    21.4,
+    22.6
+   ],
+   "gain": 0.09
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 23.9,
+   "end": 29.0,
+   "at": [
+    24.0,
+    24.7,
+    25.6,
+    25.9,
+    27.3,
+    27.75,
+    28.1
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 29.6,
+   "end": 34.0,
+   "at": [
+    29.75,
+    30.05,
+    33.85
+   ],
+   "gain": 0.09
+  },
+  {
+   "type": "brook",
+   "start": 34.4,
+   "end": 44.6,
+   "gain": 0.1
+  },
+  {
+   "type": "saw",
+   "soft": 1,
+   "start": 34.8,
+   "end": 44.2,
+   "period": 1.1636,
+   "offset": 34.8,
+   "gain": 0.05
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 44.4,
+   "end": 47.0,
+   "at": [
+    44.5,
+    45.2,
+    45.85,
+    46.1,
+    46.6
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 45.1,
+   "end": 45.6,
+   "at": [
+    45.32
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "start": 47.95,
+   "end": 49.2,
+   "period": 0.744,
+   "offset": 47.95,
+   "gain": 0.2
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 49.2,
+   "end": 50.6,
+   "at": [
+    49.35,
+    49.75,
+    50.2
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "steps",
+   "start": 51.2,
+   "end": 58.8,
+   "period": 0.858,
+   "offset": 51.0,
+   "gain": 0.22
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 53.9,
+   "end": 55.3,
+   "at": [
+    54.05,
+    54.3
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 59.2,
+   "end": 59.6,
+   "at": [
+    59.35
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 59.8,
+   "end": 61.4,
+   "at": [
+    59.9,
+    60.3,
+    60.7,
+    61.1
+   ],
+   "gain": 0.07
+  },
+  {
+   "type": "crickets",
+   "start": 62.0,
+   "end": 73.5,
+   "gain": 0.18
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 73.5,
+   "at": [
+    1.0,
+    7.4,
+    12.4,
+    15.2,
+    19.2,
+    23.6,
+    25.5,
+    28.8,
+    34.4,
+    39.6,
+    44.2,
+    46.3,
+    48.5,
+    51.2,
+    55.0
+   ],
+   "gain": 0.08
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

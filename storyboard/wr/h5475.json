@@ -1,0 +1,103 @@
+{
+ "hadeethenc_id": "5475",
+ "stage": 1,
+ "setting": "garden",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "center",
+   "pose": "sit"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.2,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.6,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.35,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.65,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.1,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "leaves"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.15,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.6,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.05,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "speak",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«أحب الكلام إلى الله أربع: سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر»: one man sitting in a garden by day, saying these words of remembrance (speech marks only, no text). The hadith names no place, so a calm garden; nothing stands for Allah."
+}

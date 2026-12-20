@@ -1,0 +1,228 @@
+{
+ "hid": "3106",
+ "style": "story_noon",
+ "theme": "ivory",
+ "duration": 63.0,
+ "hook": [
+  1.0,
+  6.4
+ ],
+ "labels": [
+  {
+   "key": "nar1",
+   "ar": [
+    "عن عبد الله بن عمر وابي هريرة وابي ذر رضي الله عنهم",
+    1
+   ],
+   "en": [
+    "‘Abdullāh ibn ‘Umar, Abu Hurayrah, and Abu Dharr (may Allah be pleased with them) reported",
+    1
+   ],
+   "start": 7.0,
+   "end": 13.4
+  },
+  {
+   "key": "nar2",
+   "ar": [
+    "عن النبي - صلى الله عليه وسلم - انه قال:",
+    1
+   ],
+   "en": [
+    "that the Prophet (may Allah's peace and blessings be upon him) said:",
+    1
+   ],
+   "start": 13.9,
+   "end": 18.7
+  },
+  {
+   "key": "c1",
+   "ar": [
+    "اذا اشتد الحر",
+    1
+   ],
+   "en": [
+    "When the heat is intense,",
+    1
+   ],
+   "start": 19.3,
+   "end": 23.6
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "فابردوا بالصلاة.",
+    1
+   ],
+   "en": [
+    "delay the prayer until it becomes fairly cool,",
+    1
+   ],
+   "start": 24.2,
+   "end": 28.8
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "فان شدة الحر من فيح جهنم",
+    1
+   ],
+   "en": [
+    "for intense heat is from the boiling and breathing of Hellfire.",
+    1
+   ],
+   "start": 29.4,
+   "end": 34.0
+  }
+ ],
+ "split": null,
+ "pages": [
+  51.6,
+  61.0
+ ],
+ "source_at": 56.6,
+ "outro": [
+  61.0,
+  63.0
+ ],
+ "sfx": [
+  {
+   "type": "cicadas",
+   "start": 0.0,
+   "end": 37.5,
+   "gain": 0.22
+  },
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 34.0,
+   "gain": 0.06
+  },
+  {
+   "type": "shimmer",
+   "start": 0.0,
+   "end": 6.0,
+   "gain": 0.1
+  },
+  {
+   "type": "steps",
+   "start": 4.0,
+   "end": 9.8,
+   "period": 0.8,
+   "offset": 4.0,
+   "gain": 0.22
+  },
+  {
+   "type": "steps",
+   "start": 11.4,
+   "end": 17.0,
+   "period": 0.8,
+   "offset": 11.4,
+   "gain": 0.22
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 15.0,
+   "end": 18.5,
+   "at": [
+    15.9,
+    17.2,
+    17.7
+   ],
+   "gain": 0.18
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 24.0,
+   "end": 28.5,
+   "at": [
+    24.8,
+    27.3
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "pour",
+   "start": 25.4,
+   "end": 27.0,
+   "gain": 0.22
+  },
+  {
+   "type": "shimmer",
+   "start": 34.6,
+   "end": 41.4,
+   "gain": 0.12
+  },
+  {
+   "type": "wind",
+   "start": 36.0,
+   "end": 46.0,
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 41.0,
+   "end": 43.5,
+   "at": [
+    41.5,
+    41.9,
+    42.3,
+    42.7
+   ],
+   "gain": 0.18
+  },
+  {
+   "type": "steps",
+   "start": 42.2,
+   "end": 45.6,
+   "period": 0.62,
+   "offset": 42.2,
+   "gain": 0.2
+  },
+  {
+   "type": "shimmer",
+   "start": 45.8,
+   "end": 63.0,
+   "gain": 0.08
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 46.0,
+   "end": 57.0,
+   "at": [
+    46.75,
+    50.75,
+    53.95,
+    56.45
+   ],
+   "gain": 0.22
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 63.0,
+   "at": [
+    6.35,
+    13.15,
+    18.75,
+    23.8,
+    34.3,
+    40.95,
+    45.45,
+    50.2,
+    53.85
+   ],
+   "gain": 0.12
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

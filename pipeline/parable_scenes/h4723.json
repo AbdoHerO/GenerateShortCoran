@@ -1,0 +1,338 @@
+{
+ "hid": "4723",
+ "style": "story_grove",
+ "theme": "ivory",
+ "duration": 66.0,
+ "hook": [
+  1.0,
+  5.6
+ ],
+ "labels": [
+  {
+   "key": "vessel",
+   "ar": [
+    "ما ملا ادمي وعاء شرا من بطن",
+    1
+   ],
+   "en": [
+    "The son of Adam does not fill any vessel worse than his stomach",
+    1
+   ],
+   "start": 15.6,
+   "end": 20.0
+  },
+  {
+   "key": "bites",
+   "ar": [
+    "بحسب ابن ادم اكلات يقمن صلبه",
+    1
+   ],
+   "en": [
+    "It is enough for the son of Adam to eat a few mouthfuls to straighten his back",
+    1
+   ],
+   "start": 20.6,
+   "end": 25.4
+  },
+  {
+   "key": "must",
+   "ar": [
+    "فان كان لا محالة",
+    1
+   ],
+   "en": [
+    "but if he must (fill his stomach)",
+    1
+   ],
+   "start": 26.2,
+   "end": 29.4
+  },
+  {
+   "key": "food",
+   "ar": [
+    "فثلث لطعامه",
+    1
+   ],
+   "en": [
+    "then one-third for his food",
+    1
+   ],
+   "start": 30.2,
+   "end": 33.6
+  },
+  {
+   "key": "drink",
+   "ar": [
+    "وثلث لشرابه",
+    1
+   ],
+   "en": [
+    "one-third for his drink",
+    1
+   ],
+   "start": 34.2,
+   "end": 37.6
+  },
+  {
+   "key": "breath",
+   "ar": [
+    "وثلث لنفسه",
+    1
+   ],
+   "en": [
+    "and one-third for his breath",
+    1
+   ],
+   "start": 38.2,
+   "end": 41.8
+  }
+ ],
+ "split": null,
+ "pages": [
+  55.0,
+  64.0
+ ],
+ "source_at": 59.8,
+ "outro": [
+  64.0,
+  66.0
+ ],
+ "sfx": [
+  {
+   "type": "steps",
+   "who": "G",
+   "x0": 1100,
+   "dir": -1,
+   "start": 5.6,
+   "end": 9.86,
+   "period": 0.5,
+   "offset": 5.6,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "H",
+   "x0": -900,
+   "dir": 1,
+   "start": 9.3,
+   "end": 12.53,
+   "period": 0.48,
+   "offset": 9.3,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "H",
+   "x0": -150,
+   "dir": -1,
+   "start": 43.8,
+   "end": 46.47,
+   "period": 0.42,
+   "offset": 43.8,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "H",
+   "x0": -500,
+   "dir": 1,
+   "start": 48.8,
+   "end": 51.21,
+   "period": 0.48,
+   "offset": 48.8,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "H",
+   "x0": 330,
+   "dir": 1,
+   "start": 52.8,
+   "end": 66.0,
+   "period": 0.55,
+   "offset": 52.8,
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "G",
+   "x0": 190,
+   "dir": 1,
+   "start": 53.1,
+   "end": 66.0,
+   "period": 0.55,
+   "offset": 53.1,
+   "gain": 0.7
+  },
+  {
+   "type": "cicadas",
+   "start": 0.0,
+   "end": 43.0,
+   "gain": 0.09
+  },
+  {
+   "type": "cicadas",
+   "start": 42.6,
+   "end": 52.8,
+   "gain": 0.05
+  },
+  {
+   "type": "brook",
+   "start": 5.2,
+   "end": 15.6,
+   "gain": 0.12
+  },
+  {
+   "type": "brook",
+   "start": 42.4,
+   "end": 52.8,
+   "gain": 0.12
+  },
+  {
+   "type": "brook",
+   "start": 52.4,
+   "end": 66.0,
+   "gain": 0.07
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 6.0,
+   "end": 8.4,
+   "at": [
+    6.15,
+    7.15,
+    8.15
+   ],
+   "gain": 0.55
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 47.3,
+   "end": 48.5,
+   "at": [
+    47.45,
+    48.25
+   ],
+   "gain": 0.6
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 8.9,
+   "end": 11.0,
+   "at": [
+    8.95,
+    10.95
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 10.0,
+   "end": 13.4,
+   "at": [
+    10.35,
+    13.05
+   ],
+   "gain": 0.6
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 42.8,
+   "end": 43.6,
+   "at": [
+    43.2
+   ],
+   "gain": 0.5
+  },
+  {
+   "type": "creak",
+   "start": 0.0,
+   "end": 66.0,
+   "at": [
+    13.7
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 66.0,
+   "at": [
+    11.0,
+    15.4,
+    18.0,
+    20.4,
+    26.0,
+    30.0,
+    34.0,
+    35.8,
+    38.0,
+    42.6,
+    48.8,
+    52.8
+   ],
+   "gain": 0.16
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 15.5,
+   "end": 18.0,
+   "at": [
+    15.75,
+    16.4,
+    17.05,
+    17.7
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "pour",
+   "start": 34.6,
+   "end": 35.6,
+   "gain": 0.5
+  },
+  {
+   "type": "wind",
+   "start": 38.6,
+   "end": 42.6,
+   "gain": 0.22
+  },
+  {
+   "type": "shimmer",
+   "start": 38.8,
+   "end": 41.8,
+   "gain": 0.09
+  },
+  {
+   "type": "wind",
+   "start": 52.8,
+   "end": 66.0,
+   "gain": 0.16
+  },
+  {
+   "type": "crickets",
+   "start": 56.0,
+   "end": 66.0,
+   "gain": 0.14
+  },
+  {
+   "type": "shimmer",
+   "start": 54.6,
+   "end": 66.0,
+   "gain": 0.08
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

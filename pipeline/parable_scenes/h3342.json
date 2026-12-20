@@ -1,0 +1,276 @@
+{
+ "hid": "3342",
+ "style": "story_sincere_giver",
+ "theme": "ivory",
+ "duration": 73.1,
+ "hook": [
+  1.0,
+  7.4
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "قال الله تبارك وتعالى:",
+    1
+   ],
+   "en": [
+    "Allah Almighty said:",
+    1
+   ],
+   "start": 9.4,
+   "end": 12.8
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "أنا أغنى الشركاء عن الشرك،",
+    1
+   ],
+   "en": [
+    "I am the One Who is most free from want of partners.",
+    1
+   ],
+   "start": 13.3,
+   "end": 17.2
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "من عمل عملا",
+    1
+   ],
+   "en": [
+    "So, he who does something",
+    1
+   ],
+   "start": 26.8,
+   "end": 29.6
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "أشرك فيه معي غيري",
+    1
+   ],
+   "en": [
+    "for the sake of someone else beside Me,",
+    1
+   ],
+   "start": 34.0,
+   "end": 37.2
+  },
+  {
+   "key": "c5",
+   "ar": [
+    "تركته وشركه",
+    1
+   ],
+   "en": [
+    "I discard him and his polytheism.",
+    1
+   ],
+   "start": 40.8,
+   "end": 43.6
+  }
+ ],
+ "split": null,
+ "pages": [
+  59.0,
+  68.6
+ ],
+ "source_at": 64.0,
+ "outro": [
+  68.6,
+  73.1
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 73.1,
+   "gain": 0.045
+  },
+  {
+   "type": "bustle",
+   "start": 5.0,
+   "end": 40.4,
+   "gain": 0.07
+  },
+  {
+   "type": "scrape",
+   "start": 5.6,
+   "end": 12.4,
+   "gain": 0.035
+  },
+  {
+   "type": "steps",
+   "start": 18.4,
+   "end": 24.4,
+   "period": 0.744,
+   "offset": 18.6,
+   "gain": 0.13
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 19.85,
+   "end": 23.5,
+   "at": [
+    20.05,
+    20.45,
+    20.85,
+    22.3,
+    22.7
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 24.75,
+   "end": 34.45,
+   "at": [
+    24.95,
+    26.05,
+    26.3,
+    33.65
+   ],
+   "gain": 0.15
+  },
+  {
+   "type": "swell",
+   "start": 26.8,
+   "end": 28.0,
+   "period": 1.2,
+   "offset": 26.9,
+   "gain": 0.06
+  },
+  {
+   "type": "coins",
+   "start": 31.4,
+   "end": 32.6,
+   "at": [
+    31.62
+   ],
+   "gain": 0.13
+  },
+  {
+   "type": "steps",
+   "start": 37.6,
+   "end": 40.4,
+   "period": 0.8,
+   "offset": 37.8,
+   "gain": 0.12
+  },
+  {
+   "type": "wind",
+   "start": 40.2,
+   "end": 46.6,
+   "gain": 0.07
+  },
+  {
+   "type": "shimmer",
+   "start": 40.4,
+   "end": 46.4,
+   "gain": 0.06
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 41.1,
+   "end": 42.7,
+   "at": [
+    41.3,
+    41.6,
+    41.9
+   ],
+   "gain": 0.08
+  },
+  {
+   "type": "crickets",
+   "start": 46.0,
+   "end": 73.1,
+   "gain": 0.07
+  },
+  {
+   "type": "steps",
+   "start": 46.4,
+   "end": 51.0,
+   "period": 0.797,
+   "offset": 46.6,
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 50.85,
+   "end": 52.7,
+   "at": [
+    51.05,
+    51.9
+   ],
+   "gain": 0.13
+  },
+  {
+   "type": "coins",
+   "start": 54.2,
+   "end": 55.2,
+   "at": [
+    54.35
+   ],
+   "gain": 0.06
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 55.4,
+   "end": 57.7,
+   "at": [
+    55.6,
+    56.9
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "steps",
+   "start": 56.9,
+   "end": 67.5,
+   "period": 0.945,
+   "offset": 57.2,
+   "gain": 0.11
+  },
+  {
+   "type": "shimmer",
+   "start": 58.6,
+   "end": 73.1,
+   "gain": 0.05
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 73.1,
+   "at": [
+    5.0,
+    12.3,
+    18.1,
+    24.3,
+    30.05,
+    33.15,
+    39.85,
+    45.95,
+    52.75,
+    56.2,
+    58.8
+   ],
+   "gain": 0.1
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

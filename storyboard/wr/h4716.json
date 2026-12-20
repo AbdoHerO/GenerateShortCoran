@@ -1,0 +1,110 @@
+{
+ "hadeethenc_id": "4716",
+ "stage": 1,
+ "setting": "garden",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.15,
+   "do": "walk_to",
+   "who": "m",
+   "to": "center"
+  },
+  {
+   "card": "hook",
+   "f": 0.75,
+   "do": "leaves"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "bow",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.4,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.7,
+   "do": "bow",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.65,
+   "do": "bow",
+   "who": "m"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "leaves"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "bow",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "bow",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.62,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.88,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "bow",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«لاَ يَزَالُ لِسَانُكَ رَطْبًا مِنْ ذِكْرِ اللَّهِ» (explanation: «من دوام ذكر الله سبحانه وتعالى في كل وقت وحال»): a man remembers Allah, head lowered, while walking through a garden by day and then sitting. The Prophet ﷺ is not drawn."
+}

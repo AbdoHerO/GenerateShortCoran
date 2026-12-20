@@ -1,0 +1,1166 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261220-133103.zip",
+ "badges": [
+  {
+   "name": "علاقات",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "رق الحكايات",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "ألوان مسطحة",
+   "color": "#B08A43"
+  },
+  {
+   "name": "ليل سينمائي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "خط يدوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "لوحة حية",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "علاقات - السيف والغمد في العلاقات - c01 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/رق الحكايات",
+   "badges": [
+    "علاقات",
+    "رق الحكايات",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«السيف والغمد في العلاقات» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 341.0–388.9 s · Enter relationships armed with a sword, a sheath and a shield: draw firmness only on those who deserve it, never on those you owe respect; a sword without a sheath is violence, a sheath without a sword is excess softness, and excess softness is weakness.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "parchment",
+    "c01"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c01 · Fanjan 277 · video sha256 7bfebcb32be5",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c01/pub/alaqat_c01.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c01/pub/alaqat_c01_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c01/pub/alaqat_c01_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c01/pub/alaqat_c01_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - تسويق الذات بين الناس - c02 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ألوان مسطحة",
+   "badges": [
+    "علاقات",
+    "ألوان مسطحة",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«تسويق الذات بين الناس» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 433.5–505.5 s · The self is merchandise in a social market: some have good goods and market them badly, others the reverse; if you do not value and accept yourself you cannot present yourself, and any contemptuous glance breaks you and pushes you to withdraw.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "flat",
+    "c02"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c02 · Fanjan 277 · video sha256 bcba2264dc76",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c02/pub/alaqat_c02.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c02/pub/alaqat_c02_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c02/pub/alaqat_c02_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c02/pub/alaqat_c02_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - العفو قبل فوات الأوان - c03 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ليل سينمائي",
+   "badges": [
+    "علاقات",
+    "ليل سينمائي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«العفو قبل فوات الأوان» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 750.5–786.2 s · When the Quran reminds that the Hour is coming, the command that follows is not more prayer or fasting but gracious forgiveness; people say forgiveness comes with power, yet many only forgive at the graveside, when death shows them the world was not worth the grudge.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "night",
+    "c03"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c03 · Fanjan 277 · video sha256 2ccc11aaac32",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c03/pub/alaqat_c03.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c03/pub/alaqat_c03_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c03/pub/alaqat_c03_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c03/pub/alaqat_c03_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - أمير وأسير ونظير - c04 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/رق الحكايات",
+   "badges": [
+    "علاقات",
+    "رق الحكايات",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«أمير وأسير ونظير» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 1348.8–1409.5 s · People move between three positions toward each other (ruler, captive, equal); living always in only one is a mistake, because human nature is to need others: as long as you live you need and are needed.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "parchment",
+    "c04"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c04 · Fanjan 277 · video sha256 7ae908fd953f",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c04/pub/alaqat_c04.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c04/pub/alaqat_c04_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c04/pub/alaqat_c04_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c04/pub/alaqat_c04_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - الفجوة بين حقيقتك ومظهرك - c05 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/رق الحكايات",
+   "badges": [
+    "علاقات",
+    "رق الحكايات",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«الفجوة بين حقيقتك ومظهرك» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 1411.6–1467.8 s · A healthy relationship with yourself means what you are is close to what you show; when two people meet there are really six of them, and the wider the gap between who you are and who you pretend to be, the more it fills with depression, sadness and shame.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "parchment",
+    "c05"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c05 · Fanjan 277 · video sha256 3bc979bd1662",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c05/pub/alaqat_c05.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c05/pub/alaqat_c05_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c05/pub/alaqat_c05_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c05/pub/alaqat_c05_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - ارتباك اليوم الأول - c06 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ألوان مسطحة",
+   "badges": [
+    "علاقات",
+    "ألوان مسطحة",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«ارتباك اليوم الأول» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 1945.2–1995.2 s · Fear before trying is a form of helplessness: every beginning is clumsy, you must accept weak performance and bad reviews at first, and the first day of driving or a new job that felt like life or death later becomes a story we laugh about.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "flat",
+    "c06"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c06 · Fanjan 277 · video sha256 9ab567c33a46",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c06/pub/alaqat_c06.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c06/pub/alaqat_c06_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c06/pub/alaqat_c06_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c06/pub/alaqat_c06_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - الثقة أم الغرور - c07 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ألوان مسطحة",
+   "badges": [
+    "علاقات",
+    "ألوان مسطحة",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«الثقة أم الغرور» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 2015.2–2088.0 s · Confidence is feeling able when the ability really exists, built on past experience or optimism about the future; arrogance is feeling able without the ability, with no track record and no realistic forecast behind it.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "flat",
+    "c07"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c07 · Fanjan 277 · video sha256 525d15e881dc",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c07/pub/alaqat_c07.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c07/pub/alaqat_c07_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c07/pub/alaqat_c07_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c07/pub/alaqat_c07_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - العطش إلى المديح - c08 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/خط يدوي",
+   "badges": [
+    "علاقات",
+    "خط يدوي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«العطش إلى المديح» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 2321.6–2363.7 s · Someone who was never given enough approval by family and those around him is like a thirsty man who drinks any water without asking if it is clean, or a hungry man eating crumbs of praise and doing foolish things just to be accepted.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "doodle",
+    "c08"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c08 · Fanjan 277 · video sha256 0e752190bc59",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c08/pub/alaqat_c08.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c08/pub/alaqat_c08_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c08/pub/alaqat_c08_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c08/pub/alaqat_c08_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - حين نختبئ ليبحثوا عنا - c09 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/لوحة حية",
+   "badges": [
+    "علاقات",
+    "لوحة حية",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«حين نختبئ ليبحثوا عنا» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 2378.0–2425.6 s · From childhood we learn we are welcome, good and valuable only through how others treat, praise and miss us; children hide to see if anyone looks for them, and adults do exactly the same with different strategies.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "painterly",
+    "c09"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c09 · Fanjan 277 · video sha256 73e9bb7b6ab7",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c09/pub/alaqat_c09.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c09/pub/alaqat_c09_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c09/pub/alaqat_c09_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c09/pub/alaqat_c09_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - حجم الناس في عينيك - c10 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/رق الحكايات",
+   "badges": [
+    "علاقات",
+    "رق الحكايات",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«حجم الناس في عينيك» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 2662.4–2716.2 s · The more you make others giants the more you become a dwarf, since size only exists by comparison; belittling others to enlarge yourself is arrogance, and the cure is to see people as humans who cannot even harm or benefit themselves.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "parchment",
+    "c10"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c10 · Fanjan 277 · video sha256 fa916359ef66",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c10/pub/alaqat_c10.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c10/pub/alaqat_c10_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c10/pub/alaqat_c10_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c10/pub/alaqat_c10_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - بالون المديح الخارجي - c11 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/خط يدوي",
+   "badges": [
+    "علاقات",
+    "خط يدوي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«بالون المديح الخارجي» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 2834.7–2876.0 s · Modern people often feel valuable only through outside recognition, like a leaking balloon that must be blown up by others, but whoever inflates you can pop you with one word, so anchor yourself in your own dignity and in Allah and leave people to people.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "doodle",
+    "c11"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c11 · Fanjan 277 · video sha256 b34b44ec39d9",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c11/pub/alaqat_c11.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c11/pub/alaqat_c11_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c11/pub/alaqat_c11_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c11/pub/alaqat_c11_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - التقبل لا الاستسلام - c12 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/خط يدوي",
+   "badges": [
+    "علاقات",
+    "خط يدوي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«التقبل لا الاستسلام» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 3048.7–3109.2 s · Accepting yourself is not the same as resigning yourself: an overweight man can accept his body, joke about it and still refuse to stay that way, and going to the gym from self-acceptance feels like a goal and a journey, while going from self-disgust feels like a burden.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "doodle",
+    "c12"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c12 · Fanjan 277 · video sha256 f53d487bd579",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c12/pub/alaqat_c12.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c12/pub/alaqat_c12_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c12/pub/alaqat_c12_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c12/pub/alaqat_c12_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - الأسرة مصدر الأمان - c13 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/لوحة حية",
+   "badges": [
+    "علاقات",
+    "لوحة حية",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«الأسرة مصدر الأمان» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 3745.8–3804.8 s · Freedom alone never brings safety (like driving alone where any horn scares you); the family gives freedom with safety, which is why elders turned neighbours into 'uncles' who owe you support, help and forgiveness.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "painterly",
+    "c13"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c13 · Fanjan 277 · video sha256 d0e111a2379f",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c13/pub/alaqat_c13.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c13/pub/alaqat_c13_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c13/pub/alaqat_c13_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c13/pub/alaqat_c13_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - انزل من القطار قليلا - c14 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/لوحة حية",
+   "badges": [
+    "علاقات",
+    "لوحة حية",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«انزل من القطار قليلا» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 4252.7–4318.3 s · A young man nearly rode a train to the wrong country; life is that train, and we need to step off now and then to see where we are heading, because passing through years without awareness is not experience.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "painterly",
+    "c14"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c14 · Fanjan 277 · video sha256 c8ae0f196edf",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c14/pub/alaqat_c14.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c14/pub/alaqat_c14_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c14/pub/alaqat_c14_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c14/pub/alaqat_c14_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - العلاقة ليست عقدا - c15 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/خط يدوي",
+   "badges": [
+    "علاقات",
+    "خط يدوي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«العلاقة ليست عقدا» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 4334.4–4390.0 s · Treating relationships as a contract (strict give-and-take, justice instead of generosity) is rich in law but poor in humanity; contracts are a remedy for disputes, not the air a family breathes, whose basis is mutual mercy and forgiveness.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "doodle",
+    "c15"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c15 · Fanjan 277 · video sha256 83020bc77e68",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c15/pub/alaqat_c15.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c15/pub/alaqat_c15_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c15/pub/alaqat_c15_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c15/pub/alaqat_c15_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - نصلح أم نستبدل - c16 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ألوان مسطحة",
+   "badges": [
+    "علاقات",
+    "ألوان مسطحة",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«نصلح أم نستبدل» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 5211.6–5257.1 s · We moved from repairing things to 'use and replace', and that habit leaked into relationships: instead of fixing things with a spouse or a friend, people simply cut them off.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "flat",
+    "c16"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c16 · Fanjan 277 · video sha256 a8a034f26cb9",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c16/pub/alaqat_c16.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c16/pub/alaqat_c16_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c16/pub/alaqat_c16_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c16/pub/alaqat_c16_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - الحاجات تبني العلاقات - c17 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/رق الحكايات",
+   "badges": [
+    "علاقات",
+    "رق الحكايات",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«الحاجات تبني العلاقات» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 5417.9–5466.5 s · A core rule: every relationship rests on meeting needs; this is human nature, not selfishness, so do not feel used when people come to you most for what you give them.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "parchment",
+    "c17"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c17 · Fanjan 277 · video sha256 258e66773803",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c17/pub/alaqat_c17.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c17/pub/alaqat_c17_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c17/pub/alaqat_c17_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c17/pub/alaqat_c17_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - سؤال إلى رجل معمر - c18 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/لوحة حية",
+   "badges": [
+    "علاقات",
+    "لوحة حية",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«سؤال إلى رجل معمر» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 5742.7–5804.8 s · Asked who deserves to be called a fine man, a 114-year-old said 'everyone nowadays', because money now covers every need, while in his day you bore a difficult neighbour because you needed him to watch your children when you travelled.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "painterly",
+    "c18"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c18 · Fanjan 277 · video sha256 3a7931a7321a",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c18/pub/alaqat_c18.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c18/pub/alaqat_c18_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c18/pub/alaqat_c18_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c18/pub/alaqat_c18_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - فخ العيش بسرعة - c19 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ألوان مسطحة",
+   "badges": [
+    "علاقات",
+    "ألوان مسطحة",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«فخ العيش بسرعة» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 6163.6–6230.1 s · A quick finger-counting riddle shows that a hurried mind repeats its last answer; life at speed works against wisdom, awareness, wonder, calm and devotion, so you can be busy without being effective.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "flat",
+    "c19"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c19 · Fanjan 277 · video sha256 3feda9c4bf0b",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c19/pub/alaqat_c19.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c19/pub/alaqat_c19_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c19/pub/alaqat_c19_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c19/pub/alaqat_c19_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - الفضل فوق العدل - c20 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/رق الحكايات",
+   "badges": [
+    "علاقات",
+    "رق الحكايات",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«الفضل فوق العدل» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 6398.4–6462.7 s · If you agreed 50 with a worker, paying 50 is fair, but you may have wronged him unknowingly, so give 70, not as a benefactor but as someone seeking to be just; apply the same to your spouse and children.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "parchment",
+    "c20"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c20 · Fanjan 277 · video sha256 8b25054e46a6",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c20/pub/alaqat_c20.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c20/pub/alaqat_c20_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c20/pub/alaqat_c20_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c20/pub/alaqat_c20_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - درس من السباك - c21 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ألوان مسطحة",
+   "badges": [
+    "علاقات",
+    "ألوان مسطحة",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«درس من السباك» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 6556.7–6596.5 s · A plumber insisted on agreeing the price first, so that being nice now would not turn into a quarrel later; contracts are not bad, they have their place, and wisdom is using each approach in its context.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "flat",
+    "c21"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c21 · Fanjan 277 · video sha256 cba5302895d0",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c21/pub/alaqat_c21.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c21/pub/alaqat_c21_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c21/pub/alaqat_c21_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c21/pub/alaqat_c21_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - أنت تختار من يبقى - c28 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/لوحة حية",
+   "badges": [
+    "علاقات",
+    "لوحة حية",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«أنت تختار من يبقى» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 8436.6–8492.6 s · When you meet an old acquaintance you decide in seconds: answer coldly but politely and the old relationship fades, answer warmly and it comes back to life - relationships are a choice, not an obligation.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "painterly",
+    "c28"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c28 · Fanjan 277 · video sha256 88d347fadc59",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c28/pub/alaqat_c28.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c28/pub/alaqat_c28_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c28/pub/alaqat_c28_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c28/pub/alaqat_c28_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "c01@v2",
+  "c02@v2",
+  "c03@v2",
+  "c04@v2",
+  "c05@v2",
+  "c06@v2",
+  "c07@v2",
+  "c08@v2",
+  "c09@v2",
+  "c10@v2",
+  "c11@v2",
+  "c12@v2",
+  "c13@v2",
+  "c14@v2",
+  "c15@v2",
+  "c16@v2",
+  "c17@v2",
+  "c18@v2",
+  "c19@v2",
+  "c20@v2",
+  "c21@v2",
+  "c28@v2"
+ ],
+ "_video_sha256": {
+  "c01@v2": "7bfebcb32be5b9371b3e90f2fdadc657c11c56a003a0d6977c57ad9664b97743",
+  "c02@v2": "bcba2264dc76e0ed9b617b4ce58facf46c51b86c15d19eb766a3cf4bb578e489",
+  "c03@v2": "2ccc11aaac3230d0cf14fa10a15ce96ce70049aed7b5f0cf9e4a724fb726d08c",
+  "c04@v2": "7ae908fd953f421d9371a5644deb75e8d8797d7e3fc28f898e30d0e7d77a4a41",
+  "c05@v2": "3bc979bd16625e30e5f15202cd6a91d9dc26fa1b40f29cab4653c20c74e920df",
+  "c06@v2": "9ab567c33a46a0317008abcf788cad5b704282ce2b24093fcd1e4546c5e18572",
+  "c07@v2": "525d15e881dc982d837b215c7f299289e1a0b06418abd7fc5e8e524eb2d0ad32",
+  "c08@v2": "0e752190bc59af683de3b0a82149aa234f7431f78ca6a8fb066c2eb5a026b16e",
+  "c09@v2": "73e9bb7b6ab7a8b22f0b1c9ca5c7e913de83cc88fa649e28cf190744754dd3d0",
+  "c10@v2": "fa916359ef66a86ce1942e1f151018fa0d9ca5b58b7fc1025fe2604a265b6fe5",
+  "c11@v2": "b34b44ec39d9278b1d3a53f73ee53c888783c01ab9780cf0ffb95d74971a6a2d",
+  "c12@v2": "f53d487bd579f45218235c6c3c1e52475722d8a30ef5d0887c69b7f1732e84f9",
+  "c13@v2": "d0e111a2379f6174a7260a5211d1b527110d235e3668c368b171ff54a9d93bf4",
+  "c14@v2": "c8ae0f196edf52756b0daa1cb883d504ffa548a1cfb68b811069ef2a7d177701",
+  "c15@v2": "83020bc77e6835129d8f8b6850295cffd33ffeb625e3c93eb13f3434fe88cfd6",
+  "c16@v2": "a8a034f26cb9bb769d2ecbcac9e785eeacb5d8588e3ecc799d49c5dd2a0f5494",
+  "c17@v2": "258e667738036baa8b9eded0b307afaa93aa5fecef92b1eb0d872b76e94e8ac0",
+  "c18@v2": "3a7931a7321a57a221d219cb7234df3c7a32faac336d215e178e81bcfaeb76ef",
+  "c19@v2": "3feda9c4bf0b7414231061e46cf75c9f74fc6e7b079e5ffe21abf9b5c27e6080",
+  "c20@v2": "8b25054e46a6e2ab3254362b3e8ecc388fbd1a41ceaa971c1788dc3fff87eb81",
+  "c21@v2": "cba5302895d05cd4c8a8c0590e629e9139d34eaabd2f70a4f857bfdd30953b32",
+  "c28@v2": "88d347fadc5966412dbc38d73521a49f5fbced466034aee241459b99db5116ca"
+ }
+}

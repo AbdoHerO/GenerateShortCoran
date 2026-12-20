@@ -1,0 +1,113 @@
+{
+ "hadeethenc_id": "10897",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "b",
+   "type": "believers",
+   "place": "center",
+   "pose": "sit",
+   "count": 3
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "bow",
+   "who": "b"
+  },
+  {
+   "card": "hadith",
+   "f": 0.35,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.6,
+   "do": "shot_close",
+   "who": "b"
+  },
+  {
+   "card": "hadith",
+   "f": 0.85,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "b"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.8,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.65,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.3,
+   "do": "bow",
+   "who": "b"
+  },
+  {
+   "card": "explain",
+   "f": 0.52,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.74,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.92,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "push_in"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«المساجد التي لم تبنَ إلا لذكر الله» (explanation): only the right use of the mosque is drawn: a few believers sitting in remembrance, heads lowered, in a plain prayer hall by day. No one boasts, and nothing of the Hour is shown."
+}

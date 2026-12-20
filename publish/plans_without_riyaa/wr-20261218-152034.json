@@ -1,0 +1,234 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/wr-20261218-152034.zip",
+ "badges": [
+  {
+   "name": "الفضائل",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "مثل نبوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "حديث صحيح",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#BE185D"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "الأدعية والأذكار",
+   "color": "#1F4D3F"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Reel - الصلوات الخمس، والجمعة إلى الجمعة، ورمضان إلى رمضان، مكفرات ما بينهن إذا اجتنب الكبائر - Parable - h3591_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الفضائل",
+   "badges": [
+    "الفضائل",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "الصلوات الخمس، والجمعة إلى الجمعة، ورمضان إلى رمضان، مكفرات ما بينهن إذا اجتنب الكبائر\n\nعن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم كان يقول: «الصَّلَوَاتُ الْخَمْسُ، وَالْجُمُعَةُ إِلَى الْجُمُعَةِ، وَرَمَضَانُ إِلَى رَمَضَانَ، مُكَفِّرَاتٌ مَا بَيْنَهُنَّ إِذَا اجْتَنَبَ الْكَبَائِرَ».\n\nرواه مسلم · صحيح\nصحيح مسلم (1/ 209) (233).\n\nThe five (daily) prayers, Friday prayer to the next Friday prayer, and Ramadan to the next Ramadan are expiation of the sins committed between them, so long as major sins are avoided\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah’s peace and blessings be upon him) said: \"The five (daily) prayers, Friday prayer to the next Friday prayer, and Ramadan to the next Ramadan are expiation of the sins committed between them, so long as major sins are avoided.\"\nNarrated by Muslim · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الفضائل #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "الصلوات الخمس، والجمعة إلى الجمعة، ورمضان إلى رمضان، مكفرات ما بينهن إذا اجتنب الكبائر | رواه مسلم |"
+    },
+    {
+     "label": "YouTube description",
+     "text": "الصلوات الخمس، والجمعة إلى الجمعة، ورمضان إلى رمضان، مكفرات ما بينهن إذا اجتنب الكبائر\nعن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم كان يقول: «الصَّلَوَاتُ الْخَمْسُ، وَالْجُمُعَةُ إِلَى الْجُمُعَةِ، وَرَمَضَانُ إِلَى رَمَضَانَ، مُكَفِّرَاتٌ مَا بَيْنَهُنَّ إِذَا اجْتَنَبَ الْكَبَائِرَ».\nرواه مسلم · صحيح · صحيح مسلم (1/ 209) (233).\n\nThe five (daily) prayers, Friday prayer to the next Friday prayer, and Ramadan to the next Ramadan are expiation of the sins committed between them, so long as major sins are avoided\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah’s peace and blessings be upon him) said: \"The five (daily) prayers, Friday prayer to the next Friday prayer, and Ramadan to the next Ramadan are expiation of the sins committed between them, so long as major sins are avoided.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3591\nSound: ambience only (no music, no voice)."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « The five (daily) prayers, Friday prayer to the next Friday prayer, and Ramadan to the next Ramadan are expiation of the sins committed between them, so long as major sins are avoided » in Arabic with an English translation, its source, and a calm animated symbol."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3591"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3591_P · HadeethEnc 3591 · video sha256 3d8b9262fa87",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3591_P/BidunRiyaa_h3591_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3591_P/BidunRiyaa_h3591_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3591_P/BidunRiyaa_h3591_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3591_P/BidunRiyaa_h3591_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - مثل ما بعثني الله به من الهدى والعلم كمثل الغيث الكثير أصاب أرضا - Parable - h4233_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الفضائل",
+   "badges": [
+    "الفضائل",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "مثل ما بعثني الله به من الهدى والعلم كمثل الغيث الكثير أصاب أرضا\n\nعَنْ أَبِي مُوسَى رَضيَ اللهُ عنه عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «مَثَلُ مَا بَعَثَنِي اللَّهُ بِهِ مِنَ الهُدَى وَالعِلْمِ كَمَثَلِ الغَيْثِ الكَثِيرِ أَصَابَ أَرْضًا، فَكَانَ مِنْهَا نَقِيَّةٌ، قَبِلَتِ المَاءَ، فَأَنْبَتَتِ الكَلَأَ وَالعُشْبَ الكَثِيرَ، وَكَانَتْ مِنْهَا أَجَادِبُ، أَمْسَكَتِ المَاءَ، فَنَفَعَ اللَّهُ بِهَا النَّاسَ، فَشَرِبُوا وَسَقَوْا وَزَرَعُوا، وَأَصَابَتْ مِنْهَا طَائِفَةً أُخْرَى، إِنَّمَا هِيَ قِيعَانٌ لاَ تُمْسِكُ مَاءً وَلاَ تُنْبِتُ كَلَأً، فَذَلِكَ مَثَلُ مَنْ فَقُهَ فِي دِينِ اللَّهِ وَنَفَعَهُ مَا بَعَثَنِي اللَّهُ بِهِ، فَعَلِمَ وَعَلَّمَ، وَمَثَلُ مَنْ لَمْ يَرْفَعْ بِذَلِكَ رَأْسًا، وَلَمْ يَقْبَلْ هُدَى اللَّهِ الَّذِي أُرْسِلْتُ بِهِ».\n\nمتفق عليه · صحيح\nصحيح البخاري (1/ 27) (79).\n\nThe guidance and knowledge with which Allah has sent me are like abundant rain that fell on some ground\nAbu Mūsa (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"The guidance and knowledge with which Allah has sent me are like abundant rain that fell on some ground. A part of it was good, absorbing the water, so it brought forth abundant herbage and pasture; and there were some bare patches in it that retained the water by which Allah gave benefit to people who drank, watered, and grew plants. But some of it fell on another flat portion that could not retain the water or produce herbage. That is like the one who becomes versed in Allah's religion and receives benefit from the message entrusted to me by Allah, so he knows for himself and teaches others; and it is like the one who does not show regard to that and does not accept Allah's guidance with which I have been sent.\"\nAgreed upon · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الفضائل #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "مثل ما بعثني الله به من الهدى والعلم كمثل الغيث الكثير أصاب أرضا | متفق عليه | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "مثل ما بعثني الله به من الهدى والعلم كمثل الغيث الكثير أصاب أرضا\nعَنْ أَبِي مُوسَى رَضيَ اللهُ عنه عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «مَثَلُ مَا بَعَثَنِي اللَّهُ بِهِ مِنَ الهُدَى وَالعِلْمِ كَمَثَلِ الغَيْثِ الكَثِيرِ أَصَابَ أَرْضًا، فَكَانَ مِنْهَا نَقِيَّةٌ، قَبِلَتِ المَاءَ، فَأَنْبَتَتِ الكَلَأَ وَالعُشْبَ الكَثِيرَ، وَكَانَتْ مِنْهَا أَجَادِبُ، أَمْسَكَتِ المَاءَ، فَنَفَعَ اللَّهُ بِهَا النَّاسَ، فَشَرِبُوا وَسَقَوْا وَزَرَعُوا، وَأَصَابَتْ مِنْهَا طَائِفَةً أُخْرَى، إِنَّمَا هِيَ قِيعَانٌ لاَ تُمْسِكُ مَاءً وَلاَ تُنْبِتُ كَلَأً، فَذَلِكَ مَثَلُ مَنْ فَقُهَ فِي دِينِ اللَّهِ وَنَفَعَهُ مَا بَعَثَنِي اللَّهُ بِهِ، فَعَلِمَ وَعَلَّمَ، وَمَثَلُ مَنْ لَمْ يَرْفَعْ بِذَلِكَ رَأْسًا، وَلَمْ يَقْبَلْ هُدَى اللَّهِ الَّذِي أُرْسِلْتُ بِهِ».\nمتفق عليه · صحيح · صحيح البخاري (1/ 27) (79).\n\nThe guidance and knowledge with which Allah has sent me are like abundant rain that fell on some ground\nAbu Mūsa (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"The guidance and knowledge with which Allah has sent me are like abundant rain that fell on some ground. A part of it was good, absorbing the water, so it brought forth abundant herbage and pasture; and there were some bare patches in it that retained the water by which Allah gave benefit to people who drank, watered, and grew plants. But some of it fell on another flat portion that could not retain the water or produce herbage. That is like the one who becomes versed in Allah's religion and receives benefit from the message entrusted to me by Allah, so he knows for himself and teaches others; and it is like the one who does not show regard to that and does not accept Allah's guidance with which I have been sent.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/4233\nSound: ambience only (no music, no voice)."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « The guidance and knowledge with which Allah has sent me are like abundant rain that fell on some ground » in Arabic with an English translation, its source, and a calm animated symbol."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-4233"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h4233_P · HadeethEnc 4233 · video sha256 66b7f2e86aa7",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4233_P/BidunRiyaa_h4233_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4233_P/BidunRiyaa_h4233_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4233_P/BidunRiyaa_h4233_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h4233_P/BidunRiyaa_h4233_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - لأن أقول: سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، أحب إلي مما طلعت عليه الشمس - Parable - h6211_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الأدعية والأذكار",
+   "badges": [
+    "الأدعية والأذكار",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "لأن أقول: سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، أحب إلي مما طلعت عليه الشمس\n\nعن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «لَأَنْ أَقُولَ: سُبْحَانَ اللهِ، وَالْحَمْدُ لِلهِ، وَلَا إِلَهَ إِلَّا اللهُ، وَاللهُ أَكْبَرُ، أَحَبُّ إِلَيَّ مِمَّا طَلَعَتْ عَلَيْهِ الشَّمْسُ».\n\nرواه مسلم · صحيح\nصحيح مسلم (4/ 2072) (2695).\n\nTo say 'subhān Allah wa al-hamdulillāh wa lā ilāha illa Allah wa Allāhu akbar (Glory be to Allah, praise be to Allah, there is no god but Allah, and Allah is the Most Great)' is more beloved to me than everything upon which the sun rises\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"To say 'subhān Allah wa al-hamdulillāh wa lā ilāha illa Allah wa Allāhu akbar (Glory be to Allah, praise be to Allah, there is no god but Allah, and Allah is the Most Great)' is more beloved to me than everything upon which the sun rises.\"\nNarrated by Muslim · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الأدعية_والأذكار #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "لأن أقول: سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، أحب إلي مما طلعت عليه الشمس | رواه م"
+    },
+    {
+     "label": "YouTube description",
+     "text": "لأن أقول: سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، أحب إلي مما طلعت عليه الشمس\nعن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «لَأَنْ أَقُولَ: سُبْحَانَ اللهِ، وَالْحَمْدُ لِلهِ، وَلَا إِلَهَ إِلَّا اللهُ، وَاللهُ أَكْبَرُ، أَحَبُّ إِلَيَّ مِمَّا طَلَعَتْ عَلَيْهِ الشَّمْسُ».\nرواه مسلم · صحيح · صحيح مسلم (4/ 2072) (2695).\n\nTo say 'subhān Allah wa al-hamdulillāh wa lā ilāha illa Allah wa Allāhu akbar (Glory be to Allah, praise be to Allah, there is no god but Allah, and Allah is the Most Great)' is more beloved to me than everything upon which the sun rises\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"To say 'subhān Allah wa al-hamdulillāh wa lā ilāha illa Allah wa Allāhu akbar (Glory be to Allah, praise be to Allah, there is no god but Allah, and Allah is the Most Great)' is more beloved to me than everything upon which the sun rises.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/6211\nSound: ambience only (no music, no voice)."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « To say 'subhān Allah wa al-hamdulillāh wa lā ilāha illa Allah wa Allāhu akbar (Glory be to Allah, praise be to Allah, there is no god but Allah, and Allah is the Most Great)' is more beloved to me than everything upon which the sun rises » in Arabic with an English translation, its source, and a calm animated symbol."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-6211"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h6211_P · HadeethEnc 6211 · video sha256 1c6b9d98c949",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h6211_P/BidunRiyaa_h6211_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h6211_P/BidunRiyaa_h6211_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h6211_P/BidunRiyaa_h6211_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h6211_P/BidunRiyaa_h6211_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h3591_P",
+  "h4233_P",
+  "h6211_P"
+ ],
+ "_video_sha256": {
+  "h3591_P": "3d8b9262fa87f142740027a119c8fb43ff2801529b10cd655095c396e1ca4eb7",
+  "h4233_P": "66b7f2e86aa70bd11540294853cdc572a0b01259ba2961e9986744060237c7de",
+  "h6211_P": "1c6b9d98c9497316a70ef83f9e1bd77fa121bed669b4ffe24868a1d945b636ed"
+ }
+}

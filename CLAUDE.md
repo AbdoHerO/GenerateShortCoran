@@ -2,6 +2,8 @@
 
 Animated vertical Quran recitation videos (reciter Yasser ad-Dussary, QF id 97), surah by surah. Finished videos go
 as DRAFTS to the owner's Creative Hub (platform « Coran »).
+- **New session? Start with `docs/HANDOFF.md`**: the map of all three series, setup, publishing and current state.
+  The skill `.claude/skills/video-studio/SKILL.md` gives the workflow.
 - Full documentation: `docs/MASTER_DOCUMENTATION.md` (read it before working).
 - Storyboards: `docs/STORYBOARD_GUIDE.md`.
 - Progress: `docs/progress/STATUS.md`.
@@ -41,11 +43,123 @@ as DRAFTS to the owner's Creative Hub (platform « Coran »).
    includes `cover.jpg`.
 8. **Every video must be motion graphics, animated, never static** (section 8 of the master documentation:
    motifs, continuous motion, designed transitions). Something must move in every 2-second window.
+   - Storyboards carry `"motion": 3`, with `params.motifs` and `params.transition` (STORYBOARD_GUIDE.md →
+     "Motion graphics v3").
+   - `verify.py` enforces an action at least every 6 s; `renderer/tests/motion_check.mjs` checks the frames.
+   - Motifs are symbols only: never for Allah, prophets or angels; nothing literal for the unseen. No `fire`, river
+     or gold motif in a Paradise or Hell passage, and no scales at the Mizan.
+   - **Staging v4 (owner decision 2026-11-21):** every this-world passage is a `stage` scene with a place, faceless
+     people and gestures, like Al-Kahf. `ambient` is only for Allah's names and attributes, the unseen and battles
+     (STORYBOARD_GUIDE.md → "Staging v4").
+   - Every person, place, object, number and gesture on stage comes from the verse or the Al-Muyassar / As-Sa'di
+     tafsir. Nothing is invented. When unsure, check official sources or draw less.
+   - The Prophet Muhammad ﷺ is never shown, not even as a drop.
+   - Every restaged surah gets an independent picture review.
+   - Videos already published are re-published as new versions « - v2 »
+     (`publish_hub.py plan <ch> --ids … --version 2`).
 9. **Human review is mandatory.**
    - Upload to Creative Hub only as drafts (`--confirm`, **never `--approve`**), with the review sheet PDF.
    - Never re-import an id that is in `publish/ledger.json`: duplicates become « (2) ».
 10. **Secrets:** never print, log, write or commit `CREATIVE_HUB_TOKEN` or `.env`. The token lives only in
     environment variables and is sent only to `https://creatives.abdocloud.com/api/agent/v1/…`.
+
+## Autonomous operation and usage limits (owner decision 2026-11-22)
+The owner wants the production to run without stopping and without their action:
+- **Check the usage limit** at the start of every turn and before starting any token-consuming work (sub-agents,
+  reviews, long writing). Read the newest `rate_limit_event` with `list_events(session_id=<this session>,
+  kinds=["rate_limit_event"])`. Look at `unifiedWindows.five_hour.utilization` and `seven_day.utilization`, and
+  `resetsAt` (epoch seconds).
+- **At 95% or more in a window:**
+  - Stop every token-consuming task (TaskStop the running sub-agents; their work is saved and they are resumed
+    later with SendMessage).
+  - Leave background renders and builds running: they use no tokens.
+  - Schedule the resume with `send_later` at that window's reset + 1 minute (reset 05:00 → 05:01, UTC), then end
+    the turn.
+- **Under 95%:** continue the work.
+- Always keep one pending resume `send_later` at the current five-hour window's reset + 1 minute, so the work
+  restarts by itself even if the limit is hit in the middle of a task.
+- After each resume, check again and repeat for the next reset. Continue until every surah in scope is done; never
+  wait for the owner's approval to resume.
+
+## Current scope (owner decision 2026-11-22): surahs 1–15 and Al-Kahf (18) only
+- Finish all the work on surahs **1 to 15** and on **Al-Kahf (18)**, then **stop**.
+  - The work includes: restage with Staging v4, independent picture reviews, fixes, builds, frame checks and
+    publishing drafts.
+  - Al-Kahf needs its v2 with all the renderer fixes (Name plates, desert, prayer and plate rules, quiet words, light
+    mood).
+- **Do not start surah 16 or any later surah:** the owner will do 16 to 114 later.
+- **Videos waiting on owner decisions (owner decision 2026-11-22):** the 59 videos blocked by DECISIONS_NEEDED are
+  deferred to the next phase, together with surahs 16–114. Do not work on them now. This phase is: render the rest
+  and upload everything that needs uploading.
+- When surahs 1–15 and 18 are all published with their final pictures (except the videos blocked by the owner's
+  pending decisions in DECISIONS_NEEDED), do these steps:
+  - commit and push;
+  - cancel the pending resume `send_later`, and do not schedule a new one;
+  - report the final state to the owner.
+
+## Side project: podcast reels (owner request 2026-12-18)
+- The project cuts Fanjan 277 («كيف تنجح العلاقات مع ياسر الحزيمي») into faceless cartoon shorts that keep the
+  original voice. It is separate from the Quran scope above.
+- **Read `docs/podcast_reels/README.md` first.** It holds the rules, the files, how to resume and the current state.
+- Its output is for **private use only**: Creative Hub drafts and local copies, never YouTube.
+- Never commit its audio, video or transcript (`media/` and `data/` are git-ignored), nor the Drive link.
+- **Owner decisions (2026-12-18, second round):**
+  - each clip gets the style that fits it;
+  - women appear in an abaya and hijab, faceless;
+  - the series title stays «علاقات»;
+  - **build all 38 clips now**, with many objects, interactions, characters and scene changes so that no video is
+    boring;
+  - publish them as Creative Hub drafts.
+- **Autonomous operation applies to this project too** (section "Autonomous operation and usage limits"):
+  - check the 5-hour usage before token work;
+  - at 95% or more, stop the token work, leave background renders running, and resume with `send_later` at the
+    reset + 1 minute;
+  - always keep one pending resume;
+  - never wait for the owner.
+  - Progress is in `podcast/fanjan_277/PROGRESS.md`.
+
+## Side project: « بدون رياء » hadith reels (owner requests 2026-12-18)
+- A separate series, published as Creative Hub **drafts** on the platform **`without_riyaa`**. Its ledger is
+  `publish/ledger_without_riyaa.json`.
+- Read `docs/without_riyaa/SPEC.md` (rules, owner decisions) and `docs/without_riyaa/INVESTIGATION.md`.
+- **Content:**
+  - only HadeethEnc hadiths graded exactly «صحيح», with the text confirmed word for word in a second source
+    (`pipeline/verify_hadith.py` must PASS);
+  - every on-screen religious string is a verbatim slice of the API data;
+  - the hook and title are the HadeethEnc title.
+- **Format the owner wants:** real STORIES like a cartoon movie: several shots, characters who interact, dialogue
+  captions taken verbatim from the hadith, and the full hadith and source at the end (`renderer/parable.html`,
+  `renderer/js/parables/h<id>.js`, `pipeline/parable_scenes/h<id>.json`, `pipeline/reel_build.py <id> P`).
+- **Every reel** opens on its cover (a thumbnail that shows the subject: title over the scene), and the upload
+  includes `cover.jpg`.
+- **Branding (owner, 2026-12-20):** every reel carries the logo and **@without_riya2**, and ends on the brand end
+  card (logo, HadeethEnc title, Instagram, handle).
+  - Parable reels (format P) are branded by the renderer itself (`parable_core.js`, render_data `brand`).
+  - `pipeline/brand_reel.py` is only for other reel kinds. `reel_build.py` skips it when the renderer already
+    branded the reel.
+- **Voice-over** (`pipeline/vo.py`):
+  - an AI Arabic voice may read the narration and the hadith text, but **never the Quran**;
+  - every voiced piece must be heard back at the match threshold by speech recognition, and anything flagged is
+    listed for the owner.
+- **Pictures:**
+  - faceless adult men only: no women, no children;
+  - never the Prophet ﷺ;
+  - nothing for Allah;
+  - nothing literal of the unseen;
+  - no violence;
+  - the staging adds no event that the hadith does not tell.
+- **No more new episodes (owner decision 2026-12-20, supersedes the 2026-12-18 "maximise new episodes" rule):**
+  finish the episodes already in progress (the last six: 3342, 3588, 3599, 3518, 3718, 3135) and everything already
+  built, plus the re-voice (ElevenLabs) + branding of the older reels uploaded as « - v2 »; after that, start no new
+  hadith episode. Never change the Quran videos.
+- **Autonomous operation** (owner, 2026-12-18): renders, voices and builds run in background queues and may finish
+  later.
+  - Check the 5-hour usage at every turn.
+  - At ≥95%: stop the token work, leave background jobs running, and `send_later` or `update_trigger` the resume at
+    reset + 1 min.
+  - Always keep one pending resume.
+  - Never wait for the owner.
+  - State and queues: scratchpad `WR_PENDING.md`.
 
 ## Working conventions
 - **Start of a session:** `bash scripts/cloud-setup.sh` must print `SETUP OK`. Then work on the branch

@@ -1,0 +1,117 @@
+{
+ "hadeethenc_id": "5365",
+ "stage": 1,
+ "setting": "city",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m1",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "stand"
+  },
+  {
+   "id": "m2",
+   "type": "man",
+   "look": "plain",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.15,
+   "do": "walk_to",
+   "who": "m1",
+   "to": "center"
+  },
+  {
+   "card": "hook",
+   "f": 0.65,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "turn",
+   "who": "m1"
+  },
+  {
+   "card": "hadith",
+   "f": 0.2,
+   "do": "turn",
+   "who": "m2"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "turn",
+   "who": "m1"
+  },
+  {
+   "card": "hadith",
+   "f": 0.65,
+   "do": "speak",
+   "who": "m1",
+   "to": "m2"
+  },
+  {
+   "card": "hadith",
+   "f": 0.85,
+   "do": "turn",
+   "who": "m2"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.15,
+   "do": "shot_close",
+   "who": "m1"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "m2"
+  },
+  {
+   "card": "explain",
+   "f": 0.1,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.4,
+   "do": "shot_close",
+   "who": "m1"
+  },
+  {
+   "card": "explain",
+   "f": 0.7,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "push_in"
+  }
+ ],
+ "why": "«يلتقيان، فيعرض هذا ويعرض هذا، وخيرهما الذي يبدأ بالسلام»: two men meet in a town by day and both turn their backs; then one turns back and greets the other first (speech marks only), and the other turns to face him."
+}

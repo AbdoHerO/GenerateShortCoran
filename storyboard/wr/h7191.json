@@ -1,0 +1,132 @@
+{
+ "hadeethenc_id": "7191",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "stand"
+  },
+  {
+   "id": "w",
+   "type": "man",
+   "look": "plain",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "pray",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "ruku",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.5,
+   "do": "rise",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.72,
+   "do": "sujud",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.88,
+   "do": "shot_close",
+   "who": "w"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.15,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "sujud",
+   "who": "m"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "shot_close",
+   "who": "w"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.1,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.4,
+   "do": "sujud",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.7,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.9,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.05,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.3,
+   "do": "stand_up",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "walk_to",
+   "who": "w",
+   "to": "left"
+  }
+ ],
+ "why": "«لَكَانَ أَنْ يَقِفَ أَرْبَعِينَ خَيْرًا لَهُ مِنْ أَنْ يَمُرَّ بَيْنَ يَدَيْهِ»: in a prayer hall by day one man prays (standing, bowing, rising, prostrating, sitting) while a second man stands still and waits; he walks across only after the prayer has ended. The forty and any sin are not drawn."
+}

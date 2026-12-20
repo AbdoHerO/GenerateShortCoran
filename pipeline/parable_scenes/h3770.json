@@ -1,0 +1,177 @@
+{
+ "hid": "3770",
+ "style": "story_greeting",
+ "theme": "ivory",
+ "duration": 56.0,
+ "hook": [
+  1.0,
+  5.0
+ ],
+ "labels": [
+  {
+   "key": "nar",
+   "ar": [
+    "عن ابي جري الهجيمي رضي الله عنه قال:",
+    1
+   ],
+   "en": [
+    "Abu Juray al Hujaymi (may Allah be pleased with him) reported:",
+    1
+   ],
+   "start": 5.6,
+   "end": 10.8
+  },
+  {
+   "key": "c1",
+   "ar": [
+    "اتيت رسول الله صلى الله عليه وسلم",
+    1
+   ],
+   "en": [
+    "I went to the Messenger of Allah (may Allah's peace and blessings be upon him)",
+    1
+   ],
+   "start": 11.4,
+   "end": 16.4
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "فقلت: عليك السلام يا رسول الله.",
+    1
+   ],
+   "en": [
+    "and said: \"Upon you be peace, O Messenger of Allah.\"",
+    1
+   ],
+   "start": 17.0,
+   "end": 21.6
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "قال: «لا تقل عليك السلام؛",
+    1
+   ],
+   "en": [
+    "He said: \"Do not say 'Upon you be peace'",
+    1
+   ],
+   "start": 22.2,
+   "end": 31.6
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "فان عليك السلام تحية الموتى».",
+    1
+   ],
+   "en": [
+    "for 'Upon you be peace' is the greeting of the dead.\"",
+    1
+   ],
+   "start": 26.2,
+   "end": 31.6
+  }
+ ],
+ "split": null,
+ "pages": [
+  42.6,
+  54.0
+ ],
+ "source_at": 49.4,
+ "outro": [
+  54.0,
+  56.0
+ ],
+ "sfx": [
+  {
+   "type": "bustle",
+   "start": 0.0,
+   "end": 22.4,
+   "gain": 0.1
+  },
+  {
+   "type": "bustle",
+   "start": 22.0,
+   "end": 38.8,
+   "gain": 0.05
+  },
+  {
+   "type": "wind",
+   "start": 16.6,
+   "end": 56.0,
+   "gain": 0.12
+  },
+  {
+   "type": "shimmer",
+   "start": 0.0,
+   "end": 1.2,
+   "gain": 0.06
+  },
+  {
+   "type": "steps",
+   "who": "J",
+   "x0": 1518,
+   "dir": -1,
+   "start": 5.0,
+   "end": 16.6,
+   "period": 0.8,
+   "offset": 5.0,
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "J",
+   "x0": -100,
+   "dir": 1,
+   "start": 37.4,
+   "end": 56.0,
+   "period": 0.8,
+   "offset": 37.4,
+   "gain": 0.45
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 17.0,
+   "end": 37.2,
+   "at": [
+    17.15,
+    23.45,
+    35.25,
+    36.95
+   ],
+   "gain": 0.4
+  },
+  {
+   "type": "shimmer",
+   "start": 42.4,
+   "end": 56.0,
+   "gain": 0.09
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 56.0,
+   "at": [
+    4.9,
+    11.1,
+    16.7,
+    21.9,
+    26.1,
+    31.9,
+    38.5,
+    42.5
+   ],
+   "gain": 0.16
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

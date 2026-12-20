@@ -1,0 +1,107 @@
+{
+ "hadeethenc_id": "11249",
+ "stage": 1,
+ "setting": "home",
+ "time": "dawn",
+ "actors": [],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.1,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.5,
+   "do": "shot_close",
+   "who": "center"
+  },
+  {
+   "card": "hadith",
+   "f": 0.7,
+   "do": "pan_right"
+  },
+  {
+   "card": "hadith",
+   "f": 0.9,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.8,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.75,
+   "do": "birds"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.65,
+   "do": "leaves"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.25,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.45,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.85,
+   "do": "push_in"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "pan_left"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«وركعتين قبل الغَدَاة» (hint: «الأفضل أن تصلى الرَّواتِب في البيت»): the hadith tells what the Prophet ﷺ himself did in his home, so no figure is drawn: only a quiet home at dawn with camera moves."
+}

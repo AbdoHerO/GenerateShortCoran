@@ -1,0 +1,206 @@
+{
+ "hid": "6469",
+ "style": "landscape",
+ "theme": "dawn",
+ "duration": 60.6,
+ "hook": [
+  1.0,
+  4.6
+ ],
+ "labels": [
+  {
+   "key": "walk",
+   "ar": [
+    "بينما رجل يمشي بطريق",
+    1
+   ],
+   "en": [
+    "While a man was walking on a path",
+    1
+   ],
+   "start": 21.6,
+   "end": 26.9
+  },
+  {
+   "key": "found",
+   "ar": [
+    "وجد غصن شوك على الطريق",
+    1
+   ],
+   "en": [
+    "he found a thorn branch on the road",
+    1
+   ],
+   "start": 28.6,
+   "end": 33.0
+  },
+  {
+   "key": "aside",
+   "ar": [
+    "فأخره",
+    1
+   ],
+   "en": [
+    "so he put it aside",
+    1
+   ],
+   "start": 35.8,
+   "end": 41.6
+  },
+  {
+   "key": "thanked",
+   "ar": [
+    "فشكر الله له فغفر له",
+    1
+   ],
+   "en": [
+    "Allah, thus, thanked him and forgave him",
+    1
+   ],
+   "start": 43.4,
+   "end": 49.4
+  }
+ ],
+ "split": null,
+ "pages": [
+  49.8,
+  58.6
+ ],
+ "source_at": 54.0,
+ "outro": [
+  58.6,
+  60.6
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 60.6,
+   "gain": 0.22
+  },
+  {
+   "type": "steps",
+   "who": "basket",
+   "start": 8.2,
+   "end": 10.45,
+   "period": 0.5,
+   "offset": 8.2,
+   "gain": 1.2
+  },
+  {
+   "type": "steps",
+   "who": "basket2",
+   "start": 12.5,
+   "end": 14.6,
+   "period": 0.5,
+   "offset": 12.5,
+   "gain": 1.2
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 10.5,
+   "end": 12.5,
+   "at": [
+    10.5,
+    11.45,
+    11.85
+   ],
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "camel",
+   "start": 14.6,
+   "end": 16.0,
+   "period": 0.62,
+   "offset": 14.6,
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "camel2",
+   "start": 18.5,
+   "end": 21.0,
+   "period": 0.72,
+   "offset": 18.5,
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "hero",
+   "start": 21.0,
+   "end": 27.6,
+   "period": 0.55,
+   "offset": 21.0,
+   "gain": 1.4
+  },
+  {
+   "type": "steps",
+   "who": "hero_in",
+   "start": 27.6,
+   "end": 28.65,
+   "period": 0.55,
+   "offset": 27.6,
+   "gain": 1.6
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 34.9,
+   "end": 36.2,
+   "at": [
+    34.9,
+    35.6
+   ],
+   "gain": 0.8
+  },
+  {
+   "type": "scrape",
+   "start": 35.95,
+   "end": 39.1,
+   "gain": 0.7
+  },
+  {
+   "type": "steps",
+   "who": "hero_drag",
+   "start": 35.95,
+   "end": 39.1,
+   "period": 0.6,
+   "offset": 35.95,
+   "gain": 1.2
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 39.85,
+   "end": 40.5,
+   "at": [
+    39.85
+   ],
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "hero_on",
+   "start": 42.2,
+   "end": 60.6,
+   "period": 0.62,
+   "offset": 42.2,
+   "gain": 0.9
+  },
+  {
+   "type": "shimmer",
+   "start": 43.0,
+   "end": 60.6,
+   "gain": 0.16
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 5.0,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "hadeethenc_id": "3910",
+ "stage": 1,
+ "setting": "home",
+ "time": "day",
+ "actors": [
+  {
+   "id": "g",
+   "type": "believers",
+   "place": "center",
+   "pose": "sit",
+   "count": 4
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "bow",
+   "who": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.4,
+   "do": "raise_hands",
+   "who": "g"
+  },
+  {
+   "card": "hadith",
+   "f": 0.75,
+   "do": "shot_close",
+   "who": "g"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "bow",
+   "who": "g"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.65,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "raise_hands",
+   "who": "g"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "bow",
+   "who": "g"
+  },
+  {
+   "card": "explain",
+   "f": 0.62,
+   "do": "raise_hands",
+   "who": "g"
+  },
+  {
+   "card": "explain",
+   "f": 0.9,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.2,
+   "do": "stand_up",
+   "who": "g"
+  },
+  {
+   "card": "source",
+   "f": 0.65,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«يَقُومُونَ مِنْ مَجْلِسٍ لَا يَذْكُرُونَ اللَّهَ فِيهِ» and the hint «يُكرَه لمَن قَعَد في مكان أن يُفارقه قبل أن يذكر الله تعالى فيه»: a few believers sitting together at home by day remember Allah (heads lowered, hands raised) and only then rise from their gathering. The carcass and the Day of Judgement are not drawn."
+}

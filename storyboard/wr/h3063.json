@@ -1,0 +1,102 @@
+{
+ "hadeethenc_id": "3063",
+ "stage": 1,
+ "setting": "home",
+ "time": "night",
+ "actors": [],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "hook",
+   "f": 0.73,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.1,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "shot_close",
+   "who": "center"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.76,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.82,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.26,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.67,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.07,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.25,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.45,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.85,
+   "do": "pan_left"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.65,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«كَانَ النَّبِيُّ ... إِذَا قَامَ مِنَ اللَّيْلِ يَشُوصُ فَاهُ بِالسِّوَاكِ»: what the Prophet ﷺ himself did, so no figure: only a home at night with camera moves."
+}

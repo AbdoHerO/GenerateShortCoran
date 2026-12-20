@@ -1,0 +1,116 @@
+{
+ "hadeethenc_id": "6261",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "walk"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.1,
+   "do": "walk_to",
+   "who": "m",
+   "to": "center"
+  },
+  {
+   "card": "hook",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "pray",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "ruku",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.5,
+   "do": "rise",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.75,
+   "do": "sujud",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.15,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "sujud",
+   "who": "m"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.62,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.88,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.55,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«بَكِّرُوا بِصَلَاةِ الْعَصْرِ» (hint: «الحث على المحافظة على صلاة العصر في أول وقتها والمبادرة إلى ذلك»): a man hurries into a prayer hall by day (the afternoon) and prays at once (standing, bowing, rising, prostrating, sitting). The loss of deeds is not drawn."
+}

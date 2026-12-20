@@ -1,0 +1,98 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/wr-20261219-074119.zip",
+ "badges": [
+  {
+   "name": "الأخلاق",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "مثل نبوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "حديث صحيح",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#BE185D"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Reel - لا يشكر الله من لا يشكر الناس - Parable - h66255_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الأخلاق",
+   "badges": [
+    "الأخلاق",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "لا يشكر الله من لا يشكر الناس\n\nعَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «لَا يَشْكُرُ اللَّهَ مَنْ لَا يَشْكُرُ النَّاسَ»\n\nرواه أبو داود والترمذي وأحمد · صحيح\nسنن أبي داود (7/ 188) (4811).\n\nHe who does not thank people in fact does not thank Allah\nAbu Hurayrah (may Allah be pleased with him) reported that the Prophet (ﷺ) said: \"He who does not thank people in fact does not thank Allah.\"\nNarrated by Abu Dāwūd, At-Tirmidhi, and Ahmad · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الأخلاق #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "لا يشكر الله من لا يشكر الناس | رواه أبو داود والترمذي وأحمد | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "لا يشكر الله من لا يشكر الناس\nعَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «لَا يَشْكُرُ اللَّهَ مَنْ لَا يَشْكُرُ النَّاسَ»\nرواه أبو داود والترمذي وأحمد · صحيح · سنن أبي داود (7/ 188) (4811).\n\nHe who does not thank people in fact does not thank Allah\nAbu Hurayrah (may Allah be pleased with him) reported that the Prophet (ﷺ) said: \"He who does not thank people in fact does not thank Allah.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/66255\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95)."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « He who does not thank people in fact does not thank Allah » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-66255"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h66255_P · HadeethEnc 66255 · video sha256 be3cb5d04f63",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h66255_P/BidunRiyaa_h66255_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h66255_P/BidunRiyaa_h66255_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h66255_P/BidunRiyaa_h66255_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h66255_P/BidunRiyaa_h66255_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h66255_P"
+ ],
+ "_video_sha256": {
+  "h66255_P": "be3cb5d04f633775ca7b5e29a33bf45808a229377bd9af3183a39a247054897d"
+ }
+}

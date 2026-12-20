@@ -1,0 +1,422 @@
+{
+ "hid": "4252",
+ "style": "story_charity",
+ "theme": "ivory",
+ "duration": 75.0,
+ "hook": [
+  1.0,
+  7.0
+ ],
+ "labels": [
+  {
+   "key": "nar",
+   "ar": [
+    "عن ابي هريرة رضي الله عنه قال:",
+    1
+   ],
+   "en": [
+    "Abu Hurayrah (may Allah be pleased with him) reported",
+    1
+   ],
+   "start": 7.4,
+   "end": 11.8
+  },
+  {
+   "key": "came",
+   "ar": [
+    "جاء رجل الى النبي صلى الله عليه وسلم فقال:",
+    1
+   ],
+   "en": [
+    "that a man came to the Prophet (may Allah's peace and blessings be upon him) and said:",
+    1
+   ],
+   "start": 12.4,
+   "end": 18.2
+  },
+  {
+   "key": "ask",
+   "ar": [
+    "يا رسول الله، اي الصدقة اعظم اجرا؟",
+    1
+   ],
+   "en": [
+    "O Messenger of Allah, which charity earns the greatest reward?",
+    1
+   ],
+   "start": 18.8,
+   "end": 23.8
+  },
+  {
+   "key": "a1",
+   "ar": [
+    "قال: «ان تصدق وانت صحيح شحيح،",
+    1
+   ],
+   "en": [
+    "He said: \"That you give charity when you are healthy and miserly,",
+    1
+   ],
+   "start": 24.4,
+   "end": 28.8
+  },
+  {
+   "key": "a2",
+   "ar": [
+    "تخشى الفقر وتامل الغنى،",
+    1
+   ],
+   "en": [
+    "fearing poverty and hoping to become rich.",
+    1
+   ],
+   "start": 29.6,
+   "end": 34.4
+  },
+  {
+   "key": "a3",
+   "ar": [
+    "ولا تمهل حتى اذا بلغت الحلقوم",
+    1
+   ],
+   "en": [
+    "Do not delay (charity) until your soul reaches up to the throat",
+    1
+   ],
+   "start": 37.4,
+   "end": 42.0
+  },
+  {
+   "key": "a4",
+   "ar": [
+    "قلت: لفلان كذا ولفلان كذا،",
+    1
+   ],
+   "en": [
+    "and you then say: 'This is for so-and-so, and this is for so-and-so.'",
+    1
+   ],
+   "start": 42.6,
+   "end": 46.8
+  },
+  {
+   "key": "a5",
+   "ar": [
+    "وقد كان لفلان».",
+    1
+   ],
+   "en": [
+    "Lo, it has already come into the possession of so-and-so.\"",
+    1
+   ],
+   "start": 47.4,
+   "end": 50.0
+  }
+ ],
+ "split": {
+  "ar": [
+   "قال: «ان",
+   1
+  ],
+  "en": [
+   "He said: \"That",
+   1
+  ]
+ },
+ "pages": [
+  57.8,
+  63.6,
+  73.0
+ ],
+ "source_at": 68.4,
+ "outro": [
+  73.0,
+  75.0
+ ],
+ "sfx": [
+  {
+   "type": "shimmer",
+   "start": 0.0,
+   "end": 6.8,
+   "gain": 0.08
+  },
+  {
+   "type": "coins",
+   "start": 0.0,
+   "end": 6.6,
+   "at": [
+    0.85,
+    1.61,
+    2.36,
+    3.12,
+    3.88
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 12.6,
+   "gain": 0.14
+  },
+  {
+   "type": "bustle",
+   "start": 6.0,
+   "end": 18.6,
+   "gain": 0.07
+  },
+  {
+   "type": "creak",
+   "start": 12.0,
+   "end": 13.2,
+   "at": [
+    12.3
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "steps",
+   "start": 12.4,
+   "end": 15.6,
+   "period": 0.72,
+   "offset": 12.7,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "start": 15.6,
+   "end": 18.5,
+   "period": 0.66,
+   "offset": 15.6,
+   "gain": 0.8
+  },
+  {
+   "type": "shimmer",
+   "start": 18.4,
+   "end": 26.2,
+   "gain": 0.06
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 19.0,
+   "end": 26.0,
+   "at": [
+    19.45,
+    24.75
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "wind",
+   "start": 25.8,
+   "end": 29.6,
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 26.0,
+   "end": 27.6,
+   "at": [
+    26.7
+   ],
+   "gain": 0.4
+  },
+  {
+   "type": "steps",
+   "start": 27.55,
+   "end": 29.6,
+   "period": 0.67,
+   "offset": 27.55,
+   "gain": 1.0
+  },
+  {
+   "type": "creak",
+   "start": 29.4,
+   "end": 30.6,
+   "at": [
+    29.7
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 30.2,
+   "end": 31.0,
+   "at": [
+    30.4
+   ],
+   "gain": 0.4
+  },
+  {
+   "type": "coins",
+   "start": 31.2,
+   "end": 32.6,
+   "at": [
+    31.55,
+    31.75,
+    31.95,
+    32.15
+   ],
+   "gain": 0.4
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 32.3,
+   "end": 33.2,
+   "at": [
+    32.6
+   ],
+   "gain": 0.45
+  },
+  {
+   "type": "shimmer",
+   "start": 33.6,
+   "end": 37.0,
+   "gain": 0.08
+  },
+  {
+   "type": "wind",
+   "start": 33.8,
+   "end": 37.4,
+   "gain": 0.08
+  },
+  {
+   "type": "crickets",
+   "start": 36.8,
+   "end": 50.4,
+   "gain": 0.25
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 42.4,
+   "end": 45.6,
+   "at": [
+    42.85,
+    44.75
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 47.8,
+   "end": 48.8,
+   "at": [
+    48.15
+   ],
+   "gain": 0.22
+  },
+  {
+   "type": "shimmer",
+   "start": 50.0,
+   "end": 75.0,
+   "gain": 0.09
+  },
+  {
+   "type": "wind",
+   "start": 50.0,
+   "end": 75.0,
+   "gain": 0.09
+  },
+  {
+   "type": "creak",
+   "start": 50.3,
+   "end": 51.4,
+   "at": [
+    50.6
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "steps",
+   "start": 50.6,
+   "end": 52.4,
+   "period": 0.9,
+   "offset": 50.6,
+   "gain": 0.9
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 53.0,
+   "end": 53.8,
+   "at": [
+    53.2
+   ],
+   "gain": 0.35
+  },
+  {
+   "type": "coins",
+   "start": 53.4,
+   "end": 55.0,
+   "at": [
+    53.6,
+    53.85,
+    54.1,
+    54.35,
+    54.6
+   ],
+   "gain": 0.45
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 55.6,
+   "end": 56.6,
+   "at": [
+    55.95
+   ],
+   "gain": 0.4
+  },
+  {
+   "type": "steps",
+   "start": 58.4,
+   "end": 66.0,
+   "period": 0.9,
+   "offset": 58.4,
+   "gain": 0.6
+  },
+  {
+   "type": "steps",
+   "start": 63.35,
+   "end": 64.9,
+   "period": 0.9,
+   "offset": 63.5,
+   "gain": 0.45
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 75.0,
+   "at": [
+    6.35,
+    12.15,
+    15.35,
+    18.75,
+    23.95,
+    25.75,
+    29.15,
+    30.95,
+    33.75,
+    42.15,
+    46.75,
+    52.75,
+    55.35,
+    57.55
+   ],
+   "gain": 0.16
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

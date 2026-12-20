@@ -1,0 +1,616 @@
+{
+ "c01": {
+  "creative": "علاقات - السيف والغمد في العلاقات - c01",
+  "import_id": "cmxtd5y1q001p3dqby7jg5kg7",
+  "published_at": "2026-12-18T19:11:49+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtd6oog00do0utjcb4tpqg3",
+  "video_sha256": "f2d1b7567ff0ea493edd5685824f69024ccc786d947e76a7f9eae827306192af"
+ },
+ "c01@v2": {
+  "creative": "علاقات - السيف والغمد في العلاقات - c01 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwelb802ff0utj13dibrv7",
+  "video_sha256": "7bfebcb32be5b9371b3e90f2fdadc657c11c56a003a0d6977c57ad9664b97743"
+ },
+ "c02": {
+  "creative": "علاقات - تسويق الذات بين الناس - c02",
+  "import_id": "cmxtd5y1q001p3dqby7jg5kg7",
+  "published_at": "2026-12-18T19:11:49+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtd6szn00e00utjl39o7sy0",
+  "video_sha256": "3de4b10cfe0e4220b2943068918ad7ce3b3d90e2c559bcf9d8f497702590cc3c"
+ },
+ "c02@v2": {
+  "creative": "علاقات - تسويق الذات بين الناس - c02 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwep8w02fp0utjl9z49y12",
+  "video_sha256": "bcba2264dc76e0ed9b617b4ce58facf46c51b86c15d19eb766a3cf4bb578e489"
+ },
+ "c03": {
+  "creative": "علاقات - العفو قبل فوات الأوان - c03",
+  "import_id": "cmxtfpqal001u3dqbbzhd7fv7",
+  "published_at": "2026-12-18T20:22:36+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtfpxyw00eo0utj8iwjz7d3",
+  "video_sha256": "ffde730687cee4033fe34f0e6a7edfd1428afad5e58bcf5c60b0fa2987b26c86"
+ },
+ "c03@v2": {
+  "creative": "علاقات - العفو قبل فوات الأوان - c03 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwew4u02fz0utjadr94vac",
+  "video_sha256": "2ccc11aaac3230d0cf14fa10a15ce96ce70049aed7b5f0cf9e4a724fb726d08c"
+ },
+ "c04": {
+  "creative": "علاقات - أمير وأسير ونظير - c04",
+  "import_id": "cmxtg26fv001z3dqb472dspej",
+  "published_at": "2026-12-18T20:33:07+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtg321j00f20utj1yxvp2tv",
+  "video_sha256": "5694b6173014fb88590e302649676d14de5310fdd551ed954c6e64f3467d4420"
+ },
+ "c04@v2": {
+  "creative": "علاقات - أمير وأسير ونظير - c04 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvweywj02g90utjis7o3g2z",
+  "video_sha256": "7ae908fd953f421d9371a5644deb75e8d8797d7e3fc28f898e30d0e7d77a4a41"
+ },
+ "c05": {
+  "creative": "علاقات - الفجوة بين حقيقتك ومظهرك - c05",
+  "import_id": "cmxtg26fv001z3dqb472dspej",
+  "published_at": "2026-12-18T20:33:07+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtg387n00fd0utjcnwhkomf",
+  "video_sha256": "5724a8df3abcdc6f9708175ecb8a1b2269d5228c1eca930a458181ec20958cc7"
+ },
+ "c05@v2": {
+  "creative": "علاقات - الفجوة بين حقيقتك ومظهرك - c05 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwf31x02gj0utjvxwdyb46",
+  "video_sha256": "3bc979bd16625e30e5f15202cd6a91d9dc26fa1b40f29cab4653c20c74e920df"
+ },
+ "c06": {
+  "creative": "علاقات - ارتباك اليوم الأول - c06",
+  "import_id": "cmxtg26fv001z3dqb472dspej",
+  "published_at": "2026-12-18T20:33:07+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtg3d0o00fo0utjxf01cjl2",
+  "video_sha256": "900aa22993e1993966fc59a5e75f71d459368efed7d79ba374fa370c0f50ea5d"
+ },
+ "c06@v2": {
+  "creative": "علاقات - ارتباك اليوم الأول - c06 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwf6uq02gt0utjj4t8uk1i",
+  "video_sha256": "9ab567c33a46a0317008abcf788cad5b704282ce2b24093fcd1e4546c5e18572"
+ },
+ "c07": {
+  "creative": "علاقات - الثقة أم الغرور - c07",
+  "import_id": "cmxtg26fv001z3dqb472dspej",
+  "published_at": "2026-12-18T20:33:07+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtg3fdu00fz0utjtamp49ny",
+  "video_sha256": "8dbcb19425fb5ac36f15aa5d1bf4f5ccd84d5a79bab121d54c5df96f806ab2b9"
+ },
+ "c07@v2": {
+  "creative": "علاقات - الثقة أم الغرور - c07 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwf8xf02h30utj84y6elj2",
+  "video_sha256": "525d15e881dc982d837b215c7f299289e1a0b06418abd7fc5e8e524eb2d0ad32"
+ },
+ "c08": {
+  "creative": "علاقات - العطش إلى المديح - c08",
+  "import_id": "cmxtav1ci001g3dqbumrdf4pi",
+  "published_at": "2026-12-18T18:09:10+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtaxzbk00cb0utj296rs9oq",
+  "video_sha256": "1117ecef61311895877bc27d815aabb2b0259d96d5efbae350b19d3ad704a738"
+ },
+ "c08@v2": {
+  "creative": "علاقات - العطش إلى المديح - c08 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwfipp02hd0utjl9rdmhps",
+  "video_sha256": "0e752190bc59af683de3b0a82149aa234f7431f78ca6a8fb066c2eb5a026b16e"
+ },
+ "c09": {
+  "creative": "علاقات - حين نختبئ ليبحثوا عنا - c09",
+  "import_id": "cmxtav1ci001g3dqbumrdf4pi",
+  "published_at": "2026-12-18T18:09:10+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtay3iu00cn0utjlu9n88vo",
+  "video_sha256": "aac6d718a7c3f451a4c68e761ff56b9619acbff4d88a16df570951d04afc782b"
+ },
+ "c09@v2": {
+  "creative": "علاقات - حين نختبئ ليبحثوا عنا - c09 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwfm6802hn0utjbe9uh7cw",
+  "video_sha256": "73e9bb7b6ab7a8b22f0b1c9ca5c7e913de83cc88fa649e28cf190744754dd3d0"
+ },
+ "c10": {
+  "creative": "علاقات - حجم الناس في عينيك - c10",
+  "import_id": "cmxtav1ci001g3dqbumrdf4pi",
+  "published_at": "2026-12-18T18:09:10+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtay7ie00cz0utjv49t4p85",
+  "video_sha256": "3fa9305216cd6e15997dd015c0cdba965231bc7243a62103b4acef028fca9fdc"
+ },
+ "c10@v2": {
+  "creative": "علاقات - حجم الناس في عينيك - c10 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwfso102hx0utjqm1ya54d",
+  "video_sha256": "fa916359ef66a86ce1942e1f151018fa0d9ca5b58b7fc1025fe2604a265b6fe5"
+ },
+ "c11": {
+  "creative": "علاقات - بالون المديح الخارجي - c11",
+  "import_id": "cmxtav1ci001g3dqbumrdf4pi",
+  "published_at": "2026-12-18T18:09:10+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtaybrg00da0utj9h3s4fff",
+  "video_sha256": "ddde0bb1edfa7653ec54aac4b055c7ee3a235e6eae79ca56e68d503ebba9325b"
+ },
+ "c11@v2": {
+  "creative": "علاقات - بالون المديح الخارجي - c11 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwfxla02i70utj4bkd6vze",
+  "video_sha256": "b34b44ec39d9278b1d3a53f73ee53c888783c01ab9780cf0ffb95d74971a6a2d"
+ },
+ "c12": {
+  "creative": "علاقات - التقبل لا الاستسلام - c12",
+  "import_id": "cmxtggjl200243dqb6fm7jf5u",
+  "published_at": "2026-12-18T20:45:40+00:00",
+  "recorded_after_cutoff": true,
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtgi0c300gd0utjeorsbvf9",
+  "video_sha256": "30595a9b6ceb5cee97ed648f8ba835dda133355e16abefccc72e27184615da29"
+ },
+ "c12@v2": {
+  "creative": "علاقات - التقبل لا الاستسلام - c12 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwg4th02ih0utjrpsrk7iy",
+  "video_sha256": "f53d487bd579f45218235c6c3c1e52475722d8a30ef5d0887c69b7f1732e84f9"
+ },
+ "c13": {
+  "creative": "علاقات - الأسرة مصدر الأمان - c13",
+  "import_id": "cmxtggjl200243dqb6fm7jf5u",
+  "published_at": "2026-12-18T20:45:40+00:00",
+  "recorded_after_cutoff": true,
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtgi5ze00go0utjuapq2wrc",
+  "video_sha256": "98ea56c2681f8bda7f55755044d829088f0e9b09c0bce99228ba0a5e91f43211"
+ },
+ "c13@v2": {
+  "creative": "علاقات - الأسرة مصدر الأمان - c13 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwgap802ir0utjp3twwl5y",
+  "video_sha256": "d0e111a2379f6174a7260a5211d1b527110d235e3668c368b171ff54a9d93bf4"
+ },
+ "c14": {
+  "creative": "علاقات - انزل من القطار قليلا - c14",
+  "import_id": "cmxtggjl200243dqb6fm7jf5u",
+  "published_at": "2026-12-18T20:45:40+00:00",
+  "recorded_after_cutoff": true,
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtgibl200gz0utj9p1fgc00",
+  "video_sha256": "9766fa463ac697aca69fb83700199fae0e762c6aad08d36f0157d17751a4f470"
+ },
+ "c14@v2": {
+  "creative": "علاقات - انزل من القطار قليلا - c14 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwgfst02j10utjkqzhq0su",
+  "video_sha256": "c8ae0f196edf52756b0daa1cb883d504ffa548a1cfb68b811069ef2a7d177701"
+ },
+ "c15": {
+  "creative": "علاقات - العلاقة ليست عقدا - c15",
+  "import_id": "cmxtggjl200243dqb6fm7jf5u",
+  "published_at": "2026-12-18T20:45:40+00:00",
+  "recorded_after_cutoff": true,
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtginvc00ha0utjb2o8bu2x",
+  "video_sha256": "074779b369e9c4068f2b6a5b1474fe8a41701f7585fa5d8a880661203d3ba848"
+ },
+ "c15@v2": {
+  "creative": "علاقات - العلاقة ليست عقدا - c15 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwgojt02jb0utjq8fqjest",
+  "video_sha256": "83020bc77e6835129d8f8b6850295cffd33ffeb625e3c93eb13f3434fe88cfd6"
+ },
+ "c16": {
+  "creative": "علاقات - نصلح أم نستبدل - c16",
+  "import_id": "cmxtggjl200243dqb6fm7jf5u",
+  "published_at": "2026-12-18T20:45:40+00:00",
+  "recorded_after_cutoff": true,
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtgisph00hl0utjwb4bfjhx",
+  "video_sha256": "f15fd1901f7b9f51b7734bfe1d01e2db137b1641cf5a91cf49cdb00d462dc93e"
+ },
+ "c16@v2": {
+  "creative": "علاقات - نصلح أم نستبدل - c16 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwgv3n02jl0utj1n8z0qq1",
+  "video_sha256": "a8a034f26cb9bb769d2ecbcac9e785eeacb5d8588e3ecc799d49c5dd2a0f5494"
+ },
+ "c17": {
+  "creative": "علاقات - الحاجات تبني العلاقات - c17",
+  "import_id": "cmxtggjl200243dqb6fm7jf5u",
+  "published_at": "2026-12-18T20:45:40+00:00",
+  "recorded_after_cutoff": true,
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtgiv4s00hw0utjzgspy3hm",
+  "video_sha256": "6a9f20ccf76ef216811886c8b323ef1e955e87a0636952194a8969362180448d"
+ },
+ "c17@v2": {
+  "creative": "علاقات - الحاجات تبني العلاقات - c17 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwgxsm02jv0utjqba24rn2",
+  "video_sha256": "258e667738036baa8b9eded0b307afaa93aa5fecef92b1eb0d872b76e94e8ac0"
+ },
+ "c18": {
+  "creative": "علاقات - سؤال إلى رجل معمر - c18",
+  "import_id": "cmxtgt3bs00293dqb21751hb6",
+  "published_at": "2026-12-18T20:54:19+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtgu51p00ia0utjo0fu980q",
+  "video_sha256": "e0d69170da10056273e6c7f4019e1b2a63bb229454841b4617ab9c24638ad0a9"
+ },
+ "c18@v2": {
+  "creative": "علاقات - سؤال إلى رجل معمر - c18 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwh54l02k50utjyd4yhzn6",
+  "video_sha256": "3a7931a7321a57a221d219cb7234df3c7a32faac336d215e178e81bcfaeb76ef"
+ },
+ "c19": {
+  "creative": "علاقات - فخ العيش بسرعة - c19",
+  "import_id": "cmxtgt3bs00293dqb21751hb6",
+  "published_at": "2026-12-18T20:54:19+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtgu8yn00il0utjh1h8f977",
+  "video_sha256": "239fea962c4b2585f5c38e4a0cf10434be32e58cb4f7e79152055d48fad7cb96"
+ },
+ "c19@v2": {
+  "creative": "علاقات - فخ العيش بسرعة - c19 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwh97a02kf0utjbn94z3rv",
+  "video_sha256": "3feda9c4bf0b7414231061e46cf75c9f74fc6e7b079e5ffe21abf9b5c27e6080"
+ },
+ "c20": {
+  "creative": "علاقات - الفضل فوق العدل - c20",
+  "import_id": "cmxtgt3bs00293dqb21751hb6",
+  "published_at": "2026-12-18T20:54:19+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtgueo200iw0utjzklvdc67",
+  "video_sha256": "15c455134c82009c167d7b2da40bc8960427188e31064a5f937897b876c47d4d"
+ },
+ "c20@v2": {
+  "creative": "علاقات - الفضل فوق العدل - c20 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwhc3n02kp0utj62xr7fou",
+  "video_sha256": "8b25054e46a6e2ab3254362b3e8ecc388fbd1a41ceaa971c1788dc3fff87eb81"
+ },
+ "c21": {
+  "creative": "علاقات - درس من السباك - c21",
+  "import_id": "cmxtgt3bs00293dqb21751hb6",
+  "published_at": "2026-12-18T20:54:19+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtgula400j70utjlms7hs3i",
+  "video_sha256": "81a90d0b51dbe2a57ee8b7cd7a0a383aa7eefd81cffb78892c047e1132c37b40"
+ },
+ "c21@v2": {
+  "creative": "علاقات - درس من السباك - c21 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwhggp02kz0utjnkzoht0d",
+  "video_sha256": "cba5302895d05cd4c8a8c0590e629e9139d34eaabd2f70a4f857bfdd30953b32"
+ },
+ "c22": {
+  "creative": "علاقات - التفسير يصنع ردك - c22",
+  "import_id": "cmxtgt3bs00293dqb21751hb6",
+  "published_at": "2026-12-18T20:54:19+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtgunvf00ji0utjus032nox",
+  "video_sha256": "014520177c67ebae94269890d632b23987e0e86f779b3fc382b8dcc2eae61d69"
+ },
+ "c22@v2": {
+  "creative": "علاقات - التفسير يصنع ردك - c22 - v2",
+  "import_id": "cmxvwi20h00dy3dqb3tmsvjf2",
+  "published_at": "2026-12-20T13:51:57+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwlc0o02lm0utjbgqxv8gw",
+  "video_sha256": "c0360c03dd4abbdc8acf7f7dc774881b86abf3a349b4e5dfe859a29930092d24"
+ },
+ "c23": {
+  "creative": "علاقات - أحسن الظن لترتاح - c23",
+  "import_id": "cmxtgt3bs00293dqb21751hb6",
+  "published_at": "2026-12-18T20:54:19+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxtguqkd00jt0utj7hshd42e",
+  "video_sha256": "1b843b2f0a174bdc280489f24d920155680b0f5218ce64b4b2fc33326b005782"
+ },
+ "c23@v2": {
+  "creative": "علاقات - أحسن الظن لترتاح - c23 - v2",
+  "import_id": "cmxvwi20h00dy3dqb3tmsvjf2",
+  "published_at": "2026-12-20T13:51:57+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwle8702lw0utjvu1sj9wn",
+  "video_sha256": "1876cbdf726adc0c3b44bc60b78530dcd9e98ea0a0529ead4822cb7f5cec056c"
+ },
+ "c24": {
+  "creative": "علاقات - لكل دائرة حقها - c24",
+  "import_id": "cmxth2vhk002e3dqb8y15lrfl",
+  "published_at": "2026-12-18T21:02:00+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxth429t00k70utjf5fp3l9c",
+  "video_sha256": "4f21ae700f17fadf017cc9529b4fd48f7ebaa28188bf20035f991b8ddb7cf703"
+ },
+ "c24@v2": {
+  "creative": "علاقات - لكل دائرة حقها - c24 - v2",
+  "import_id": "cmxvwi20h00dy3dqb3tmsvjf2",
+  "published_at": "2026-12-20T13:51:57+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwlhxy02m60utj3vi8t9u2",
+  "video_sha256": "bba64c1689824d542041660f85d4ff29ec0642f3daf1da739103d8e4149a10fb"
+ },
+ "c25": {
+  "creative": "علاقات - نهاية بلا خصومة - c25",
+  "import_id": "cmxth2vhk002e3dqb8y15lrfl",
+  "published_at": "2026-12-18T21:02:00+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxth46j700ki0utjvfo0rc73",
+  "video_sha256": "b091e0c035d2f37758a8fdded66b7a7b318571e65ff6b01992045ebf36c06deb"
+ },
+ "c25@v2": {
+  "creative": "علاقات - نهاية بلا خصومة - c25 - v2",
+  "import_id": "cmxvwi20h00dy3dqb3tmsvjf2",
+  "published_at": "2026-12-20T13:51:57+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwlln202mg0utj7izmrtit",
+  "video_sha256": "01bb37048d90efa8b8de95557b591287864092a6856bdc85a9e458f1da07f11e"
+ },
+ "c26": {
+  "creative": "علاقات - حين تموت العلاقة بصمت - c26",
+  "import_id": "cmxth2vhk002e3dqb8y15lrfl",
+  "published_at": "2026-12-18T21:02:00+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxth4h9500kt0utjfowsaafz",
+  "video_sha256": "d672b2e54e4db09a48bc13674824c7cd75b064f1b458a34745795e55873d6468"
+ },
+ "c26@v2": {
+  "creative": "علاقات - حين تموت العلاقة بصمت - c26 - v2",
+  "import_id": "cmxvwi20h00dy3dqb3tmsvjf2",
+  "published_at": "2026-12-20T13:51:57+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwlqcj02mq0utj2rpbcgdc",
+  "video_sha256": "98d331254409738007713abb3022fa10147b1de75ad76dd88fe663a070f6d751"
+ },
+ "c27": {
+  "creative": "علاقات - علاقات يجمعها المكان - c27",
+  "import_id": "cmxth2vhk002e3dqb8y15lrfl",
+  "published_at": "2026-12-18T21:02:00+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxth4l7t00l40utj937qnbwp",
+  "video_sha256": "f001c57574ca915d8e18754376d9cf73ac1e412e2f6c8aa09922c8a54c9d2670"
+ },
+ "c27@v2": {
+  "creative": "علاقات - علاقات يجمعها المكان - c27 - v2",
+  "import_id": "cmxvwi20h00dy3dqb3tmsvjf2",
+  "published_at": "2026-12-20T13:51:57+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwlu4b02n00utjracgmtgr",
+  "video_sha256": "0fdc83c6cb335812b679525f49751172db12c89828ad034c23bbe0b382ca23ea"
+ },
+ "c28": {
+  "creative": "علاقات - أنت تختار من يبقى - c28",
+  "import_id": "cmxthe027002j3dqbxykqf5sb",
+  "published_at": "2026-12-18T21:13:34+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxthiqru00li0utjm6lmy4gq",
+  "video_sha256": "f32f774f6eeded662751d300da07e086471cf1e8ab4ba50aa6c0b7682c91f3fb"
+ },
+ "c28@v2": {
+  "creative": "علاقات - أنت تختار من يبقى - c28 - v2",
+  "import_id": "cmxvvwku200dt3dqbdzcyt7dm",
+  "published_at": "2026-12-20T13:47:33+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwhkcv02l90utjswrog4jh",
+  "video_sha256": "88d347fadc5966412dbc38d73521a49f5fbced466034aee241459b99db5116ca"
+ },
+ "c29": {
+  "creative": "علاقات - شبكة المتأثرين بخلافك - c29",
+  "import_id": "cmxthe027002j3dqbxykqf5sb",
+  "published_at": "2026-12-18T21:13:34+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxthiw3900lt0utjp964ubep",
+  "video_sha256": "6397e19f04ada01f1d8dfc507ab8d0e2c8daaa365811af775706fe86ce75f2b5"
+ },
+ "c29@v2": {
+  "creative": "علاقات - شبكة المتأثرين بخلافك - c29 - v2",
+  "import_id": "cmxvwi20h00dy3dqb3tmsvjf2",
+  "published_at": "2026-12-20T13:51:57+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwm6tw02na0utjl9ob106y",
+  "video_sha256": "a0c467df7e368f4c34263d92189b8f740af533d0b4ddda6d9801b25460db33ce"
+ },
+ "c30": {
+  "creative": "علاقات - الضغينة سجن لصاحبها - c30",
+  "import_id": "cmxthe027002j3dqbxykqf5sb",
+  "published_at": "2026-12-18T21:13:34+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxthj2vs00m40utjrea47muv",
+  "video_sha256": "cf5b8f3588bbe334ad1c0fb1f441f68053798b4ff58ae708aad0726836ff0b9a"
+ },
+ "c30@v2": {
+  "creative": "علاقات - الضغينة سجن لصاحبها - c30 - v2",
+  "import_id": "cmxvwi20h00dy3dqb3tmsvjf2",
+  "published_at": "2026-12-20T13:51:57+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwmbti02nk0utj3k99dwf4",
+  "video_sha256": "545696090bd1b52b8117e4727835e19342d7b4e2a193ca52cc43c07b5e971f3e"
+ },
+ "c31": {
+  "creative": "علاقات - بين المحبة والتعلق المرهق - c31",
+  "import_id": "cmxthe027002j3dqbxykqf5sb",
+  "published_at": "2026-12-18T21:13:34+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxthjbua00mf0utjimasarus",
+  "video_sha256": "3dee8ee74abe7cf8b1815ea8cb3393d9acf31f9f1b6f4d8670279d40f327f22d"
+ },
+ "c31@v2": {
+  "creative": "علاقات - بين المحبة والتعلق المرهق - c31 - v2",
+  "import_id": "cmxvwi20h00dy3dqb3tmsvjf2",
+  "published_at": "2026-12-20T13:51:57+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwmf0j02nu0utjxxqjygu6",
+  "video_sha256": "d4e036493a4a9d936f485f1be60c74ecea270033e2585cfcea1a6627b178f4f5"
+ },
+ "c32": {
+  "creative": "علاقات - علامات التعلق المؤذي - c32",
+  "import_id": "cmxthe027002j3dqbxykqf5sb",
+  "published_at": "2026-12-18T21:13:34+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxthjg3s00mq0utjljl5clxd",
+  "video_sha256": "51e69d05fcda12d6a8812298d765c31194a9158317876e43af7120c698aa5caa"
+ },
+ "c32@v2": {
+  "creative": "علاقات - علامات التعلق المؤذي - c32 - v2",
+  "import_id": "cmxvwi20h00dy3dqb3tmsvjf2",
+  "published_at": "2026-12-20T13:51:57+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwmikp02o40utj91woerk8",
+  "video_sha256": "b4b01a3bdd55c6326ade0987006710401c2d7144dfb0c724817a6ab2864c3ede"
+ },
+ "c33": {
+  "creative": "علاقات - لماذا ينقلب التعلق عداوة - c33",
+  "import_id": "cmxthocyn002o3dqb07g6o2jv",
+  "published_at": "2026-12-18T21:18:51+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxthpm8n00n40utjyw8dy5ns",
+  "video_sha256": "8e5d48ac8f2eb15d6c3513f5ee8dfa3acedd7b3218171cd59206a5d396e7ae56"
+ },
+ "c33@v2": {
+  "creative": "علاقات - لماذا ينقلب التعلق عداوة - c33 - v2",
+  "import_id": "cmxvwi20h00dy3dqb3tmsvjf2",
+  "published_at": "2026-12-20T13:51:57+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwmlwo02oe0utj3x0hjhob",
+  "video_sha256": "431e76bc2a7c73425896657b9b75e134c416deadf196735e63e58e457d60d697"
+ },
+ "c34": {
+  "creative": "علاقات - لا تختصر حياتك بشخص - c34",
+  "import_id": "cmxthocyn002o3dqb07g6o2jv",
+  "published_at": "2026-12-18T21:18:51+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxthpprz00nf0utjot4xhge3",
+  "video_sha256": "39e466cb60b4e7bca64a180c7deb1017e346b89aeca68bb9184b978613be73f4"
+ },
+ "c34@v2": {
+  "creative": "علاقات - لا تختصر حياتك بشخص - c34 - v2",
+  "import_id": "cmxvwi20h00dy3dqb3tmsvjf2",
+  "published_at": "2026-12-20T13:51:57+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwmqr102oo0utjzvgelqiz",
+  "video_sha256": "22ac52361f4ac3176149311b9c0c44180a37b3d9ae2d2befc2763dab3b7244d6"
+ },
+ "c35": {
+  "creative": "علاقات - مراحل نشوء العلاقة - c35",
+  "import_id": "cmxthocyn002o3dqb07g6o2jv",
+  "published_at": "2026-12-18T21:18:51+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxthptrz00nq0utj02dtpu0m",
+  "video_sha256": "2cf5e77639d30dc0dd85db9203fca84692865dc7d65e5c89f6d8845386138fcb"
+ },
+ "c35@v2": {
+  "creative": "علاقات - مراحل نشوء العلاقة - c35 - v2",
+  "import_id": "cmxvwi20h00dy3dqb3tmsvjf2",
+  "published_at": "2026-12-20T13:51:57+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwmu7q02oy0utjedgsvyu0",
+  "video_sha256": "d17185e1cb6d0837abb6ca1da010a84dc5091576d91c52ec1d05fc6bc81f4eb6"
+ },
+ "c36": {
+  "creative": "علاقات - لا أحد بلا عيوب - c36",
+  "import_id": "cmxthocyn002o3dqb07g6o2jv",
+  "published_at": "2026-12-18T21:18:51+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxthpy2c00o10utj9ajfmnvj",
+  "video_sha256": "53feb810a265daa5f1a1d51e5a3a7f9dcc0e1c818a90557ef9917eb02a0e57b5"
+ },
+ "c36@v2": {
+  "creative": "علاقات - لا أحد بلا عيوب - c36 - v2",
+  "import_id": "cmxvwi20h00dy3dqb3tmsvjf2",
+  "published_at": "2026-12-20T13:51:57+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwmy4x02p80utjhefnqtg5",
+  "video_sha256": "78bac12ea3bfe4180b0c867cb7fa5032283c3097fb96e7dbd5bf5a01ceb83441"
+ },
+ "c37": {
+  "creative": "علاقات - درجات التعامل مع المسيء - c37",
+  "import_id": "cmxthocyn002o3dqb07g6o2jv",
+  "published_at": "2026-12-18T21:18:51+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxthq26k00oc0utjdmvxl8ks",
+  "video_sha256": "86bcee0920d61dfa9d5b1db95d8650801fdf9f60eee8151ecacc4a2bf5d3a33c"
+ },
+ "c37@v2": {
+  "creative": "علاقات - درجات التعامل مع المسيء - c37 - v2",
+  "import_id": "cmxvwi20h00dy3dqb3tmsvjf2",
+  "published_at": "2026-12-20T13:51:57+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwn24302pi0utjtjstrbdb",
+  "video_sha256": "ed2b55cb5079840c95a3c53d9ffa78f17474098afec5d5b3a163830e8d0b26bc"
+ },
+ "c38": {
+  "creative": "علاقات - التعافي من علاقة مؤذية - c38",
+  "import_id": "cmxthocyn002o3dqb07g6o2jv",
+  "published_at": "2026-12-18T21:18:51+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxthq8tv00on0utjdxn71odw",
+  "video_sha256": "0f1303326ea9018834e9acc2fb833a5684ef560a2d9ddbdf1e59613ee10f140f"
+ },
+ "c38@v2": {
+  "creative": "علاقات - التعافي من علاقة مؤذية - c38 - v2",
+  "import_id": "cmxvwi20h00dy3dqb3tmsvjf2",
+  "published_at": "2026-12-20T13:51:57+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxvwn8r902ps0utj6hdlrkm9",
+  "video_sha256": "e9d234dae83dd4abd3820b365f6a46c11a61bd0beb56695ce2eeca68c4db3297"
+ }
+}

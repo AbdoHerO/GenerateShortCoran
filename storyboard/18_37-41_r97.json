@@ -47,7 +47,7 @@
       "pose": "stand",
       "enter": null,
       "exit": null,
-      "look": "poor"
+      "look": "plain"
      },
      {
       "id": "owner",
@@ -69,7 +69,8 @@
        1
       ],
       "do": "speak",
-      "who": "companion"
+      "who": "companion",
+      "to": "owner"
      },
      {
       "at": [
@@ -116,15 +117,8 @@
        1
       ],
       "do": "speak",
-      "who": "companion"
-     },
-     {
-      "at": [
-       38,
-       4
-      ],
-      "do": "look_up",
-      "who": "companion"
+      "who": "companion",
+      "to": "owner"
      },
      {
       "at": [
@@ -140,6 +134,38 @@
        8
       ],
       "do": "push_in"
+     }
+    ],
+    "motifs": [
+     {
+      "at": [
+       37,
+       13
+      ],
+      "until": null,
+      "motif": "drop",
+      "place": "top",
+      "size": "s"
+     },
+     {
+      "at": [
+       37,
+       15
+      ],
+      "until": null,
+      "motif": "growth",
+      "place": "top",
+      "size": "s"
+     },
+     {
+      "at": [
+       38,
+       3
+      ],
+      "until": null,
+      "motif": "geometric",
+      "place": "top",
+      "size": "s"
      }
     ]
    }
@@ -164,7 +190,7 @@
       "pose": "stand",
       "enter": null,
       "exit": null,
-      "look": "poor"
+      "look": "plain"
      },
      {
       "id": "owner",
@@ -202,23 +228,15 @@
        5
       ],
       "do": "speak",
-      "who": "companion"
+      "who": "companion",
+      "to": "owner"
      },
      {
       "at": [
        39,
        8
       ],
-      "do": "shot_close",
-      "who": "companion"
-     },
-     {
-      "at": [
-       39,
-       12
-      ],
-      "do": "sparkle",
-      "who": "companion"
+      "do": "pan_left"
      },
      {
       "at": [
@@ -230,10 +248,11 @@
      {
       "at": [
        39,
-       16
+       14
       ],
-      "do": "bow",
-      "who": "companion"
+      "do": "speak",
+      "who": "companion",
+      "to": "owner"
      },
      {
       "at": [
@@ -243,7 +262,33 @@
       "do": "shot_close",
       "who": "owner"
      }
-    ]
+    ],
+    "motifs": [
+     {
+      "at": [
+       39,
+       5
+      ],
+      "until": [
+       39,
+       8
+      ],
+      "motif": "hands",
+      "place": "top",
+      "size": "s"
+     },
+     {
+      "at": [
+       39,
+       18
+      ],
+      "until": null,
+      "motif": "coins",
+      "place": "top",
+      "size": "s"
+     }
+    ],
+    "transition": "morph"
    }
   },
   {
@@ -267,7 +312,7 @@
       "pose": "stand",
       "enter": null,
       "exit": null,
-      "look": "poor"
+      "look": "plain"
      },
      {
       "id": "owner",
@@ -357,7 +402,31 @@
       "do": "shot_close",
       "who": "owner"
      }
-    ]
+    ],
+    "motifs": [
+     {
+      "at": [
+       40,
+       10
+      ],
+      "until": null,
+      "motif": "lightning",
+      "place": "top",
+      "size": "s"
+     },
+     {
+      "at": [
+       41,
+       3
+      ],
+      "until": null,
+      "motif": "drop",
+      "place": "top",
+      "size": "s",
+      "exit": "undraw"
+     }
+    ],
+    "transition": "slide"
    }
   }
  ],
@@ -464,7 +533,7 @@
  ],
  "director": {
   "mode": "hand",
-  "notes": "Hand storyboard. Same two faceless men as 18_32-36 (companion 'man' look poor, left; owner 'man' look rich, right). The companion speaks throughout: points at the owner on the question of disbelief, looks up and shakes his head on 'I associate no one', bows on 'less than you in wealth', raises his hands on 'perhaps my Lord'. The owner turns away. 18:40-41 describe what MAY happen: only camera moves and a gust of wind hint at it; the garden is not destroyed here (that is the 'wither' event of 18_42-44)."
+  "notes": "Hand storyboard. Same two faceless men as 18_32-36 (companion 'man' look plain, left; owner 'man' look rich, right). The companion speaks throughout: points at the owner on the question of disbelief, looks up and shakes his head on 'I associate no one', speaks on, as an adviser, at 'less than you in wealth', raises his hands on 'perhaps my Lord'. The owner turns away. 18:40-41 describe what MAY happen: only camera moves and a gust of wind hint at it; the garden is not destroyed here (that is the 'wither' event of 18_42-44). v2: the companion's speech is aimed at the owner; no look_up on the Name (38:4), no close-up or sparkle on a man while the Name is recited (39:8, 39:12); the hands plate leaves before the Name (39:8). His humble bow moved to 39:14 so it ends before the coins plate appears. v2b: the companion has the plain look (neither tafsir calls him poor), and at 39:14 he speaks to the owner as an adviser instead of lowering his head."
  },
  "cover": {
   "series_ar": "صاحب الجنتين",
@@ -475,5 +544,6 @@
    37,
    6
   ]
- }
+ },
+ "motion": 3
 }

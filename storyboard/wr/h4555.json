@@ -1,0 +1,165 @@
+{
+ "hadeethenc_id": "4555",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "r",
+   "type": "man",
+   "look": "rich",
+   "place": "center",
+   "pose": "stand"
+  },
+  {
+   "id": "p",
+   "type": "man",
+   "look": "poor",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.2,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.6,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "pray",
+   "who": "r"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "pray",
+   "who": "p"
+  },
+  {
+   "card": "hadith",
+   "f": 0.25,
+   "do": "ruku",
+   "who": "r"
+  },
+  {
+   "card": "hadith",
+   "f": 0.25,
+   "do": "ruku",
+   "who": "p"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "rise",
+   "who": "r"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "rise",
+   "who": "p"
+  },
+  {
+   "card": "hadith",
+   "f": 0.65,
+   "do": "sujud",
+   "who": "r"
+  },
+  {
+   "card": "hadith",
+   "f": 0.65,
+   "do": "sujud",
+   "who": "p"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.1,
+   "do": "sit",
+   "who": "r"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.1,
+   "do": "sit",
+   "who": "p"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.55,
+   "do": "sujud",
+   "who": "r"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.55,
+   "do": "sujud",
+   "who": "p"
+  },
+  {
+   "card": "explain",
+   "f": 0.1,
+   "do": "sit",
+   "who": "r"
+  },
+  {
+   "card": "explain",
+   "f": 0.1,
+   "do": "sit",
+   "who": "p"
+  },
+  {
+   "card": "explain",
+   "f": 0.4,
+   "do": "sujud",
+   "who": "r"
+  },
+  {
+   "card": "explain",
+   "f": 0.4,
+   "do": "sujud",
+   "who": "p"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "sit",
+   "who": "r"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "sit",
+   "who": "p"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "shot_close",
+   "who": "r"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.7,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "push_in"
+  }
+ ],
+ "why": "«لا ينظر إلى صوركم وأموالكم، ولكن ينظر إلى قلوبكم وأعمالكم»: a rich man and a poor man praying together in a prayer hall by day (standing, bowing, rising, prostrating, sitting): their wealth differs, their deed is the same. Nothing stands for Allah."
+}

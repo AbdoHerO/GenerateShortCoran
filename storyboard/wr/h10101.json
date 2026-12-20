@@ -1,0 +1,106 @@
+{
+ "hadeethenc_id": "10101",
+ "stage": 1,
+ "setting": "city",
+ "time": "day",
+ "actors": [],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.1,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.5,
+   "do": "birds"
+  },
+  {
+   "card": "hadith",
+   "f": 0.7,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.9,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.25,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.75,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.25,
+   "do": "birds"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.7,
+   "do": "wind"
+  },
+  {
+   "card": "explain",
+   "f": 0.07,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.27,
+   "do": "birds"
+  },
+  {
+   "card": "explain",
+   "f": 0.47,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.67,
+   "do": "wind"
+  },
+  {
+   "card": "explain",
+   "f": 0.87,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.65,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«المُسْلِمُ مَنْ سَلِمَ المُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ»: a saying with no scene; drawing men harming or sparing one another would stage the sin, so only a calm town by day with wind, birds and camera moves. No person is drawn."
+}

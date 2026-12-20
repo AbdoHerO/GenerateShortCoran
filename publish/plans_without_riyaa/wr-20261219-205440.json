@@ -1,0 +1,240 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/wr-20261219-205440.zip",
+ "badges": [
+  {
+   "name": "الآداب",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "مثل نبوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "حديث صحيح",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#BE185D"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "الصلاة",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "الفضائل",
+   "color": "#1F4D3F"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Reel - من لبس الحرير في الدنيا لم يلبسه في الآخرة - Parable - h2986_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الآداب",
+   "badges": [
+    "الآداب",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "من لبس الحرير في الدنيا لم يلبسه في الآخرة\n\nعَنْ عُمَرَ رضي الله عنه قَالَ: قَالَ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «مَنْ لَبِسَ الحَرِيرَ فِي الدُّنْيَا لَمْ يَلْبَسْهُ فِي الآخِرَةِ».\n\nمتفق عليه · صحيح\nصحيح البخاري (7/ 150) (5834).\n\nWhoever wears silk in the life of this world will not wear it in the Hereafter\n‘Umar (may Allah be pleased with him) reported: The Prophet (may Allah's peace and blessings be upon him) said: \"Whoever wears silk in the life of this world will not wear it in the Hereafter.\"\nAgreed upon · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الآداب #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "من لبس الحرير في الدنيا لم يلبسه في الآخرة | متفق عليه | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "من لبس الحرير في الدنيا لم يلبسه في الآخرة\nعَنْ عُمَرَ رضي الله عنه قَالَ: قَالَ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «مَنْ لَبِسَ الحَرِيرَ فِي الدُّنْيَا لَمْ يَلْبَسْهُ فِي الآخِرَةِ».\nمتفق عليه · صحيح · صحيح البخاري (7/ 150) (5834).\n\nWhoever wears silk in the life of this world will not wear it in the Hereafter\n‘Umar (may Allah be pleased with him) reported: The Prophet (may Allah's peace and blessings be upon him) said: \"Whoever wears silk in the life of this world will not wear it in the Hereafter.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/2986\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95)."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « Whoever wears silk in the life of this world will not wear it in the Hereafter » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-2986"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h2986_P · HadeethEnc 2986 · video sha256 790ee81ccc26",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h2986_P/BidunRiyaa_h2986_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h2986_P/BidunRiyaa_h2986_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h2986_P/BidunRiyaa_h2986_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h2986_P/BidunRiyaa_h2986_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - سووا صفوفكم، فإن تسوية الصف من تمام الصلاة - Parable - h3031_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الصلاة",
+   "badges": [
+    "الصلاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "سووا صفوفكم، فإن تسوية الصف من تمام الصلاة\n\nعَنْ أَنَسِ بْنِ مَالِكٍ رضي الله عنه قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «سَوُّوا صُفُوفَكُمْ، فَإِنَّ تَسْوِيَةَ الصَّفِّ مِنْ تَمَامِ الصَّلَاةِ».\n\nمتفق عليه · صحيح\nصحيح مسلم (1/ 324) (433).\n\nStraighten your rows, for indeed, straightening the row is from the perfection of the prayer\nAnas ibn Mālik (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Straighten your rows, for indeed, straightening the row is from the perfection of the prayer.\"\nAgreed upon · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الصلاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "سووا صفوفكم، فإن تسوية الصف من تمام الصلاة | متفق عليه | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "سووا صفوفكم، فإن تسوية الصف من تمام الصلاة\nعَنْ أَنَسِ بْنِ مَالِكٍ رضي الله عنه قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «سَوُّوا صُفُوفَكُمْ، فَإِنَّ تَسْوِيَةَ الصَّفِّ مِنْ تَمَامِ الصَّلَاةِ».\nمتفق عليه · صحيح · صحيح مسلم (1/ 324) (433).\n\nStraighten your rows, for indeed, straightening the row is from the perfection of the prayer\nAnas ibn Mālik (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Straighten your rows, for indeed, straightening the row is from the perfection of the prayer.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3031\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 2 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « Straighten your rows, for indeed, straightening the row is from the perfection of the prayer » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3031"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3031_P · HadeethEnc 3031 · video sha256 6870beac5800",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3031_P/BidunRiyaa_h3031_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3031_P/BidunRiyaa_h3031_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3031_P/BidunRiyaa_h3031_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3031_P/BidunRiyaa_h3031_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - لا تدخلون الجنة حتى تؤمنوا، ولا تؤمنوا حتى تحابوا، أولا أدلكم على شيء إذا فعلتموه تحاببتم؟ أفشوا السلام بينكم - Parable - h3361_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الفضائل",
+   "badges": [
+    "الفضائل",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "لا تدخلون الجنة حتى تؤمنوا، ولا تؤمنوا حتى تحابوا، أولا أدلكم على شيء إذا فعلتموه تحاببتم؟ أفشوا السلام بينكم\n\nعَنْ أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «لَا تَدْخُلُونَ الْجَنَّةَ حَتَّى تُؤْمِنُوا، وَلَا تُؤْمِنُوا حَتَّى تَحَابُّوا، أَوَلَا أَدُلُّكُمْ عَلَى شَيْءٍ إِذَا فَعَلْتُمُوهُ تَحَابَبْتُمْ؟ أَفْشُوا السَّلَامَ بَيْنَكُمْ».\n\nرواه مسلم · صحيح\nصحيح مسلم (1/ 74) (54).\n\nYou will not enter Paradise until you believe and you will not believe until you love one another. Shall I guide you to something which, if you do, you will love one another? Spread the greeting of peace among yourselves\nAbu Hurayrah (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"You will not enter Paradise until you believe and you will not believe until you love one another. Shall I guide you to something which, if you do, you will love one another? Spread the greeting of peace among yourselves.\"\nNarrated by Muslim · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الفضائل #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "لا تدخلون الجنة حتى تؤمنوا، ولا تؤمنوا حتى تحابوا، أولا أدلكم على شيء إذا فعلتموه تحاببتم؟ أفشوا الس"
+    },
+    {
+     "label": "YouTube description",
+     "text": "لا تدخلون الجنة حتى تؤمنوا، ولا تؤمنوا حتى تحابوا، أولا أدلكم على شيء إذا فعلتموه تحاببتم؟ أفشوا السلام بينكم\nعَنْ أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «لَا تَدْخُلُونَ الْجَنَّةَ حَتَّى تُؤْمِنُوا، وَلَا تُؤْمِنُوا حَتَّى تَحَابُّوا، أَوَلَا أَدُلُّكُمْ عَلَى شَيْءٍ إِذَا فَعَلْتُمُوهُ تَحَابَبْتُمْ؟ أَفْشُوا السَّلَامَ بَيْنَكُمْ».\nرواه مسلم · صحيح · صحيح مسلم (1/ 74) (54).\n\nYou will not enter Paradise until you believe and you will not believe until you love one another. Shall I guide you to something which, if you do, you will love one another? Spread the greeting of peace among yourselves\nAbu Hurayrah (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"You will not enter Paradise until you believe and you will not believe until you love one another. Shall I guide you to something which, if you do, you will love one another? Spread the greeting of peace among yourselves.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3361\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 3 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « You will not enter Paradise until you believe and you will not believe until you love one another. Shall I guide you to something which, if you do, you will love one another? Spread the greeting of peace among yourselves » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3361"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3361_P · HadeethEnc 3361 · video sha256 a918ebb12e94",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3361_P/BidunRiyaa_h3361_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3361_P/BidunRiyaa_h3361_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3361_P/BidunRiyaa_h3361_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3361_P/BidunRiyaa_h3361_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h2986_P",
+  "h3031_P",
+  "h3361_P"
+ ],
+ "_video_sha256": {
+  "h2986_P": "790ee81ccc26f84bb27023022eee125807e974c994ca2ba9e6eb68f61cdd2972",
+  "h3031_P": "6870beac58008e5ba09535957b2ffd4c03107938657f851ba015ca6adbc685c2",
+  "h3361_P": "a918ebb12e94486bac8fd26905f424b7bb3d7ed8f55a33a74305906d9472ef70"
+ }
+}

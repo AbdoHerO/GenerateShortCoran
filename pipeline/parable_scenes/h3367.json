@@ -1,0 +1,215 @@
+{
+ "hid": "3367",
+ "style": "story_field",
+ "theme": "dawn",
+ "duration": 66.9,
+ "hook": [
+  1.0,
+  5.0
+ ],
+ "labels": [
+  {
+   "key": "victory",
+   "ar": [
+    "هل تنصرون",
+    1
+   ],
+   "en": [
+    "Are you granted victory",
+    1
+   ],
+   "start": 21.7,
+   "end": 25.3
+  },
+  {
+   "key": "provided",
+   "ar": [
+    "وترزقون",
+    1
+   ],
+   "en": [
+    "and provided with sustenance",
+    1
+   ],
+   "start": 28.1,
+   "end": 31.5
+  },
+  {
+   "key": "weak",
+   "ar": [
+    "الا بضعفائكم",
+    1
+   ],
+   "en": [
+    "except through your weak ones",
+    1
+   ],
+   "start": 35.5,
+   "end": 39.7
+  }
+ ],
+ "split": null,
+ "pages": [
+  56.9,
+  64.9
+ ],
+ "source_at": 61.1,
+ "outro": [
+  64.9,
+  66.9
+ ],
+ "sfx": [
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": -344,
+   "dir": 1,
+   "start": 16.1,
+   "end": 20.0,
+   "period": 0.52,
+   "offset": 16.1,
+   "gain": 0.9
+  },
+  {
+   "type": "steps",
+   "who": "L1",
+   "x0": 60,
+   "dir": 1,
+   "start": 16.1,
+   "end": 19.9,
+   "period": 0.55,
+   "offset": 16.1,
+   "gain": 0.6
+  },
+  {
+   "type": "steps",
+   "who": "L2",
+   "x0": -496,
+   "dir": 1,
+   "start": 16.5,
+   "end": 19.5,
+   "period": 0.5,
+   "offset": 16.5,
+   "gain": 0.6
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": 560,
+   "dir": 1,
+   "start": 24.2,
+   "end": 26.78,
+   "period": 0.62,
+   "offset": 24.2,
+   "gain": 1.0
+  },
+  {
+   "type": "steps",
+   "who": "A",
+   "x0": 1062,
+   "dir": 1,
+   "start": 43.9,
+   "end": 45.19,
+   "period": 0.58,
+   "offset": 43.9,
+   "gain": 0.9
+  },
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 66.9,
+   "gain": 0.2
+  },
+  {
+   "type": "shimmer",
+   "start": 5.0,
+   "end": 20.9,
+   "gain": 0.09
+  },
+  {
+   "type": "cicadas",
+   "start": 23.3,
+   "end": 42.3,
+   "gain": 0.06
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 21.3,
+   "end": 28.3,
+   "at": [
+    21.62,
+    27.38
+   ],
+   "gain": 0.8
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 21.8,
+   "end": 23.3,
+   "at": [
+    22.6
+   ],
+   "gain": 0.5
+  },
+  {
+   "type": "rain",
+   "start": 28.4,
+   "end": 30.7,
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 42.8,
+   "end": 46.3,
+   "at": [
+    43.08,
+    45.88
+   ],
+   "gain": 0.7
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 46.3,
+   "end": 53.3,
+   "at": [
+    47.75,
+    51.9,
+    52.45
+   ],
+   "gain": 0.5
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 66.9,
+   "at": [
+    20.85,
+    24.05,
+    27.85,
+    30.85,
+    38.05,
+    42.05,
+    43.85,
+    46.25
+   ],
+   "gain": 0.2
+  },
+  {
+   "type": "shimmer",
+   "start": 51.1,
+   "end": 66.9,
+   "gain": 0.14
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 5.4,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

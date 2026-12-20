@@ -1,0 +1,126 @@
+{
+ "hadeethenc_id": "3095",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "w",
+   "type": "believers",
+   "place": "center",
+   "pose": "stand",
+   "count": 3
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "pray",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.15,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "ruku",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.55,
+   "do": "rise",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "sujud",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.96,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "w"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.85,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.74,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.17,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.61,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.11,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.25,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.45,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "shot_close",
+   "who": "w"
+  },
+  {
+   "card": "explain",
+   "f": 0.84,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "sit",
+   "who": "w"
+  },
+  {
+   "card": "source",
+   "f": 0.65,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«إِذَا افْتَتَحَ الصَّلَاةَ، وَإِذَا كَبَّرَ لِلرُّكُوعِ، وَإِذَا رَفَعَ رَأْسَهُ مِنَ الرُّكُوعِ ... وَكَانَ لاَ يَفْعَلُ ذَلِكَ فِي السُّجُودِ»: a row of believers prays in a prayer hall: standing, bowing, rising, prostrating, sitting. A group, so nobody stands for the Prophet ﷺ; the engine does not draw the raised hands inside the prayer."
+}

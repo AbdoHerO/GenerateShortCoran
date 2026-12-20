@@ -1,0 +1,170 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/wr-20261219-021822.zip",
+ "badges": [
+  {
+   "name": "الأخلاق",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "مثل نبوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "حديث صحيح",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#BE185D"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "الفضائل",
+   "color": "#1F4D3F"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Reel - من كان يؤمن بالله واليوم الآخر فليقل خيرا أو ليصمت - Parable - h5437_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الأخلاق",
+   "badges": [
+    "الأخلاق",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "من كان يؤمن بالله واليوم الآخر فليقل خيرا أو ليصمت\n\nعن أبي هريرة رضي الله عنه عن رسول الله صلى الله عليه وسلم قال: «مَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ، وَمَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ جَارَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ ضَيْفَهُ».\n\nمتفق عليه · صحيح\nصحيح مسلم (1/ 68) (47).\n\nWhoever believes in Allah and the Last Day should say what is good or keep silent\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Whoever believes in Allah and the Last Day should say what is good or keep silent. Whoever believes in Allah and the Last Day should honor his neighbor. Whoever believes in Allah and the Last Day should honor his guest.\"\nAgreed upon · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الأخلاق #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "من كان يؤمن بالله واليوم الآخر فليقل خيرا أو ليصمت | متفق عليه | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "من كان يؤمن بالله واليوم الآخر فليقل خيرا أو ليصمت\nعن أبي هريرة رضي الله عنه عن رسول الله صلى الله عليه وسلم قال: «مَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ، وَمَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ جَارَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ ضَيْفَهُ».\nمتفق عليه · صحيح · صحيح مسلم (1/ 68) (47).\n\nWhoever believes in Allah and the Last Day should say what is good or keep silent\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Whoever believes in Allah and the Last Day should say what is good or keep silent. Whoever believes in Allah and the Last Day should honor his neighbor. Whoever believes in Allah and the Last Day should honor his guest.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/5437\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 3 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « Whoever believes in Allah and the Last Day should say what is good or keep silent » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-5437"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h5437_P · HadeethEnc 5437 · video sha256 667978858687",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h5437_P/BidunRiyaa_h5437_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h5437_P/BidunRiyaa_h5437_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h5437_P/BidunRiyaa_h5437_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h5437_P/BidunRiyaa_h5437_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - أيحب أحدكم إذا رجع إلى أهله أن يجد فيه ثلاث خلفات عظام سمان؟ - Parable - h65053_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الفضائل",
+   "badges": [
+    "الفضائل",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "أيحب أحدكم إذا رجع إلى أهله أن يجد فيه ثلاث خلفات عظام سمان؟\n\nعَنْ ‌أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «أَيُحِبُّ أَحَدُكُمْ إِذَا رَجَعَ إِلَى أَهْلِهِ أَنْ يَجِدَ فِيهِ ثَلَاثَ خَلِفَاتٍ عِظَامٍ سِمَانٍ؟» قُلْنَا: نَعَمْ. قَالَ: «فَثَلَاثُ آيَاتٍ يَقْرَأُ بِهِنَّ أَحَدُكُمْ فِي صَلَاتِهِ خَيْرٌ لَهُ مِنْ ثَلَاثِ خَلِفَاتٍ عِظَامٍ سِمَانٍ».\n\nرواه مسلم · صحيح\nصحيح مسلم (1/ 552) (802)، إكمال المعلم (3/172)، الإفصاح عن معاني الصِّحاح (8/65)، فتح المنعم شرح صحيح مسلم (3/620)، البحر المحيط الثجاج (16/343).\n\nWould any one of you like to find three large, fat, pregnant she-camels when he returns to his family?\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Would any one of you like to find three large, fat, pregnant she-camels when he returns to his family?\" We said: 'Yes.' He said: \"Three verses that one of you recites in his prayer are better for him than three large, fat, pregnant she-camels.\"\nNarrated by Muslim · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الفضائل #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "أيحب أحدكم إذا رجع إلى أهله أن يجد فيه ثلاث خلفات عظام سمان؟ | رواه مسلم | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "أيحب أحدكم إذا رجع إلى أهله أن يجد فيه ثلاث خلفات عظام سمان؟\nعَنْ ‌أَبِي هُرَيْرَةَ رضي الله عنه قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «أَيُحِبُّ أَحَدُكُمْ إِذَا رَجَعَ إِلَى أَهْلِهِ أَنْ يَجِدَ فِيهِ ثَلَاثَ خَلِفَاتٍ عِظَامٍ سِمَانٍ؟» قُلْنَا: نَعَمْ. قَالَ: «فَثَلَاثُ آيَاتٍ يَقْرَأُ بِهِنَّ أَحَدُكُمْ فِي صَلَاتِهِ خَيْرٌ لَهُ مِنْ ثَلَاثِ خَلِفَاتٍ عِظَامٍ سِمَانٍ».\nرواه مسلم · صحيح · صحيح مسلم (1/ 552) (802)، إكمال المعلم (3/172)، الإفصاح عن معاني الصِّحاح (8/65)، فتح المنعم شرح صحيح مسلم (3/620)، البحر المحيط الثجاج (16/343).\n\nWould any one of you like to find three large, fat, pregnant she-camels when he returns to his family?\nAbu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Would any one of you like to find three large, fat, pregnant she-camels when he returns to his family?\" We said: 'Yes.' He said: \"Three verses that one of you recites in his prayer are better for him than three large, fat, pregnant she-camels.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/65053\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 4 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « Would any one of you like to find three large, fat, pregnant she-camels when he returns to his family? » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-65053"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h65053_P · HadeethEnc 65053 · video sha256 dd2d6992132c",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h65053_P/BidunRiyaa_h65053_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h65053_P/BidunRiyaa_h65053_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h65053_P/BidunRiyaa_h65053_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h65053_P/BidunRiyaa_h65053_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h5437_P",
+  "h65053_P"
+ ],
+ "_video_sha256": {
+  "h5437_P": "66797885868773fb57c0b6aee9db3077ef620cecb41f933905dd6d84f2d9cb90",
+  "h65053_P": "dd2d6992132c16e7acedb885354fd24f964f3d69740763800373c2d662739f77"
+ }
+}

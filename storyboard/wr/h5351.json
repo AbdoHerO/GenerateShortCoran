@@ -1,0 +1,105 @@
+{
+ "hadeethenc_id": "5351",
+ "stage": 1,
+ "setting": "city",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "center",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.15,
+   "do": "pan_right"
+  },
+  {
+   "card": "hook",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.55,
+   "do": "bow",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "bow",
+   "who": "m"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "leaves"
+  },
+  {
+   "card": "explain",
+   "f": 0.6,
+   "do": "bow",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.88,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "birds"
+  },
+  {
+   "card": "source",
+   "f": 0.55,
+   "do": "shot_close",
+   "who": "m"
+  }
+ ],
+ "why": "«إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ»: one man standing calm in a town, lowering his head (self-restraint); no second person (the provoker is not in the text) - lead edit"
+}

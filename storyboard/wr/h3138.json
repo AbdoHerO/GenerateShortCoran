@@ -1,0 +1,111 @@
+{
+ "hadeethenc_id": "3138",
+ "stage": 1,
+ "setting": "city",
+ "time": "dusk",
+ "actors": [],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.1,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.27,
+   "do": "pan_left"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "birds"
+  },
+  {
+   "card": "hadith",
+   "f": 0.62,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "push_in"
+  },
+  {
+   "card": "hadith",
+   "f": 0.97,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.81,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.78,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.23,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.65,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.11,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.25,
+   "do": "leaves"
+  },
+  {
+   "card": "explain",
+   "f": 0.45,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.84,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "pan_right"
+  },
+  {
+   "card": "source",
+   "f": 0.65,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«يُصْبِحُ الرَّجُلُ مُؤْمِنًا وَيُمْسِي كَافِرًا»: a warning with no scene; only a town at dusk («يمسي») with wind, birds and camera moves. No person is drawn, so nobody stands for the man who sells his religion."
+}

@@ -1,0 +1,165 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/wr-20261219-082049.zip",
+ "badges": [
+  {
+   "name": "الرقائق",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "مثل نبوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "حديث صحيح",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#BE185D"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Reel - هل تنصرون وترزقون إلا بضعفائكم - Parable - h3367_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الرقائق",
+   "badges": [
+    "الرقائق",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "هل تنصرون وترزقون إلا بضعفائكم\n\nعَنْ مُصْعَبِ بْنِ سَعْدٍ قَالَ: رَأَى سَعْدٌ رَضِيَ اللَّهُ عَنْهُ أَنَّ لَهُ فَضْلًا عَلَى مَنْ دُونَهُ، فَقَالَ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «هَلْ تُنْصَرُونَ وَتُرْزَقُونَ إِلَّا بِضُعَفَائِكُمْ».\n\nرواه البخاري · صحيح\nصحيح البخاري (4/ 36) (2896).\n\nAre you granted victory and provided with sustenance except through your weak ones?\nMus‘ab ibn Sa‘d reported: Sa‘d (may Allah be pleased with him) saw that he had superiority over those beneath him. So, the Prophet (may Allah's peace and blessings be upon him) said: \"Are you granted victory and provided with sustenance except through your weak ones?\"\nNarrated by Al-Bukhāri · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الرقائق #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "هل تنصرون وترزقون إلا بضعفائكم | رواه البخاري | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "هل تنصرون وترزقون إلا بضعفائكم\nعَنْ مُصْعَبِ بْنِ سَعْدٍ قَالَ: رَأَى سَعْدٌ رَضِيَ اللَّهُ عَنْهُ أَنَّ لَهُ فَضْلًا عَلَى مَنْ دُونَهُ، فَقَالَ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «هَلْ تُنْصَرُونَ وَتُرْزَقُونَ إِلَّا بِضُعَفَائِكُمْ».\nرواه البخاري · صحيح · صحيح البخاري (4/ 36) (2896).\n\nAre you granted victory and provided with sustenance except through your weak ones?\nMus‘ab ibn Sa‘d reported: Sa‘d (may Allah be pleased with him) saw that he had superiority over those beneath him. So, the Prophet (may Allah's peace and blessings be upon him) said: \"Are you granted victory and provided with sustenance except through your weak ones?\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3367\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 2 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « Are you granted victory and provided with sustenance except through your weak ones? » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3367"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3367_P · HadeethEnc 3367 · video sha256 c2abcd07927f",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3367_P/BidunRiyaa_h3367_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3367_P/BidunRiyaa_h3367_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3367_P/BidunRiyaa_h3367_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3367_P/BidunRiyaa_h3367_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - هذا خَيرٌ من مِلءِ الأرض مثل هذا - Parable - h3880_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الرقائق",
+   "badges": [
+    "الرقائق",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "هذا خَيرٌ من مِلءِ الأرض مثل هذا\n\nعن سهل بن سعد الساعدي رضي الله عنه قال: مَرَّ رجلٌ على النبي صلى الله عليه وسلم فقال لرجل عنده جالسٌ: «ما رأيُك في هَذا؟»، فقال: رجل من أَشراف الناس، هذا والله حَرِيٌّ إن خَطب أن يُنْكَحَ، وإن شَفع أن يُشَفَّعَ، فَسكت رسول الله صلى الله عليه وسلم ثم مرَّ رجلٌ آخر، فقال له رسول الله صلى الله عليه وسلم : «ما رأيُك في هذا؟» فقال: يا رسول الله، هذا رجلٌ من فقراء المسلمين، هذا حَرِيٌّ إن خَطب أن لا يُنْكَحَ، وإن شَفَعَ أن لا يُشَفَّعَ، وإن قال أن لا يُسمع لقوله، فقال رسول الله صلى الله عليه وسلم : «هذا خَيرٌ من مِلءِ الأرض مثل هذا».\n\nرواه البخاري · صحيح\nصحيح البخاري (6447)\n\nThis one is better than an earthful of the other\nSahl ibn Sa‘d As-Sā‘idi (may Allah be pleased with him) reported that a man passed by the Prophet (may Allah's peace and blessings be upon him) so he said to a man who was sitting with him: \"What do you say about this man?\" He replied: \"He is one of the noblest of people. By Allah, if he proposes marriage his proposal deserves to be accepted, and if he intercedes his intercession deserves to be accepted.\" The Messenger of Allah (may Allah's peace and blessings be upon him) remained silent. Then another man passed by. The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"What do you think about this man?\" He replied: \"O Messenger of Allah, this is one of the poor Muslims. If he proposes marriage he does not deserve to get married, and if he intercedes his intercession does not deserve to be accepted, and if he speaks he does not deserve to be listened to.\" The Messenger of Allah, peace be upon him, said: \"This one (the second) is better than an earthful of the other (the first).”\nNarrated by Bukhari · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الرقائق #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "هذا خَيرٌ من مِلءِ الأرض مثل هذا | رواه البخاري | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "هذا خَيرٌ من مِلءِ الأرض مثل هذا\nعن سهل بن سعد الساعدي رضي الله عنه قال: مَرَّ رجلٌ على النبي صلى الله عليه وسلم فقال لرجل عنده جالسٌ: «ما رأيُك في هَذا؟»، فقال: رجل من أَشراف الناس، هذا والله حَرِيٌّ إن خَطب أن يُنْكَحَ، وإن شَفع أن يُشَفَّعَ، فَسكت رسول الله صلى الله عليه وسلم ثم مرَّ رجلٌ آخر، فقال له رسول الله صلى الله عليه وسلم : «ما رأيُك في هذا؟» فقال: يا رسول الله، هذا رجلٌ من فقراء المسلمين، هذا حَرِيٌّ إن خَطب أن لا يُنْكَحَ، وإن شَفَعَ أن لا يُشَفَّعَ، وإن قال أن لا يُسمع لقوله، فقال رسول الله صلى الله عليه وسلم : «هذا خَيرٌ من مِلءِ الأرض مثل هذا».\nرواه البخاري · صحيح · صحيح البخاري (6447)\n\nThis one is better than an earthful of the other\nSahl ibn Sa‘d As-Sā‘idi (may Allah be pleased with him) reported that a man passed by the Prophet (may Allah's peace and blessings be upon him) so he said to a man who was sitting with him: \"What do you say about this man?\" He replied: \"He is one of the noblest of people. By Allah, if he proposes marriage his proposal deserves to be accepted, and if he intercedes his intercession deserves to be accepted.\" The Messenger of Allah (may Allah's peace and blessings be upon him) remained silent. Then another man passed by. The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"What do you think about this man?\" He replied: \"O Messenger of Allah, this is one of the poor Muslims. If he proposes marriage he does not deserve to get married, and if he intercedes his intercession does not deserve to be accepted, and if he speaks he does not deserve to be listened to.\" The Messenger of Allah, peace be upon him, said: \"This one (the second) is better than an earthful of the other (the first).”\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3880\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95)."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « This one is better than an earthful of the other » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3880"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3880_P · HadeethEnc 3880 · video sha256 641b4b971969",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3880_P/BidunRiyaa_h3880_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3880_P/BidunRiyaa_h3880_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3880_P/BidunRiyaa_h3880_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3880_P/BidunRiyaa_h3880_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h3367_P",
+  "h3880_P"
+ ],
+ "_video_sha256": {
+  "h3367_P": "c2abcd07927f88f0d1c9c1d28091a8c32f0adae69297a57d1ef421e91bcc8834",
+  "h3880_P": "641b4b971969065c5635e1f881308494a106d257e70d2aca49015ea29016b7e0"
+ }
+}

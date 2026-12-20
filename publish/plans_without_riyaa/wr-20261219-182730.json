@@ -1,0 +1,306 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/wr-20261219-182730.zip",
+ "badges": [
+  {
+   "name": "الصلاة",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "مثل نبوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "حديث صحيح",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#BE185D"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "الفضائل",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "الأخلاق",
+   "color": "#1F4D3F"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Reel - أيها الناس، إنكم منفرون، فمن صلى بالناس فليخفف، فإن فيهم المريض، والضعيف، وذا الحاجة - Parable - h11295_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الصلاة",
+   "badges": [
+    "الصلاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "أيها الناس، إنكم منفرون، فمن صلى بالناس فليخفف، فإن فيهم المريض، والضعيف، وذا الحاجة\n\nعن أبي مسعود الأنصاري رضي الله عنه قال: قال رجل يا رسول الله، لا أكاد أدرك الصلاة مما يطول بنا فلان، فما رأيت النبي صلى الله عليه وسلم في موعظة أشد غضبا من يومئذ، فقال: «أيها الناس، إنكم منفرون، فمن صلى بالناس فليخفف، فإن فيهم المريض، والضعيف، وذا الحاجة».\n\nرواه البخاري · صحيح\nصحيح البخاري (90)\n\nO people, you cause aversion to others. Whoever leads people in prayer should make it brief, for among them are the sick, the weak, and those with needs to be fulfilled\nAbu Mas‘ūd al-Ansāri (may Allah be pleased with him) reported: A man said: \"O Messenger of Allah, I would almost fail to attend the prayer because so-and-so prolongs it when he leads us.\" I never saw the Prophet (may Allah's peace and blessings be upon him) more angry in giving admonition than he was on that day. He said: \"O people, you cause aversion to others. Whoever leads people in prayer should make it brief, for among them are the sick, the weak, and those with needs to be fulfilled.\"\nNarrated by Bukhari · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الصلاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "أيها الناس، إنكم منفرون، فمن صلى بالناس فليخفف، فإن فيهم المريض، والضعيف، وذا الحاجة | رواه البخاري "
+    },
+    {
+     "label": "YouTube description",
+     "text": "أيها الناس، إنكم منفرون، فمن صلى بالناس فليخفف، فإن فيهم المريض، والضعيف، وذا الحاجة\nعن أبي مسعود الأنصاري رضي الله عنه قال: قال رجل يا رسول الله، لا أكاد أدرك الصلاة مما يطول بنا فلان، فما رأيت النبي صلى الله عليه وسلم في موعظة أشد غضبا من يومئذ، فقال: «أيها الناس، إنكم منفرون، فمن صلى بالناس فليخفف، فإن فيهم المريض، والضعيف، وذا الحاجة».\nرواه البخاري · صحيح · صحيح البخاري (90)\n\nO people, you cause aversion to others. Whoever leads people in prayer should make it brief, for among them are the sick, the weak, and those with needs to be fulfilled\nAbu Mas‘ūd al-Ansāri (may Allah be pleased with him) reported: A man said: \"O Messenger of Allah, I would almost fail to attend the prayer because so-and-so prolongs it when he leads us.\" I never saw the Prophet (may Allah's peace and blessings be upon him) more angry in giving admonition than he was on that day. He said: \"O people, you cause aversion to others. Whoever leads people in prayer should make it brief, for among them are the sick, the weak, and those with needs to be fulfilled.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/11295\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 2 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « O people, you cause aversion to others. Whoever leads people in prayer should make it brief, for among them are the sick, the weak, and those with needs to be fulfilled » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-11295"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h11295_P · HadeethEnc 11295 · video sha256 625ddce36f93",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h11295_P/BidunRiyaa_h11295_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h11295_P/BidunRiyaa_h11295_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h11295_P/BidunRiyaa_h11295_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h11295_P/BidunRiyaa_h11295_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - أَمْسِكْ عَلَيْكَ بَعْضَ مَالِكَ فَهُوَ خَيْرٌ لَكَ - Parable - h2979_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الفضائل",
+   "badges": [
+    "الفضائل",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "أَمْسِكْ عَلَيْكَ بَعْضَ مَالِكَ فَهُوَ خَيْرٌ لَكَ\n\nعن كَعْب بن مالك رضي الله عنه قال: قلتُ: يا رسولَ الله، إن مِن تَوبتي أن أَنْخَلِعَ مِنْ مالي؛ صدقةً إلى الله وإلى رسولِه، فقال رسولُ الله صلى الله عليه وسلم : \"أمسِكْ عليك بعضَ مالِكَ؛ فهو خيرٌ لكَ\".\n\nمتفق عليه · صحيح\nصحيح البخاري (2757، 4418، 4676)\n\nKeep some of your wealth, for this is better for you\nKa‘b ibn Mālik (may Allah be pleased with him) reported: I said: \"O Messenger of Allah, I would like to give all of my wealth as a charity for the sake of Allah and His Messenger to make my repentance fully approved.\" The Prophet (may Allah's peace and blessings be upon him) said: \"Keep some of your wealth, for this is better for you.\"\nNarrated by Bukhari & Muslim · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الفضائل #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "أَمْسِكْ عَلَيْكَ بَعْضَ مَالِكَ فَهُوَ خَيْرٌ لَكَ | متفق عليه | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "أَمْسِكْ عَلَيْكَ بَعْضَ مَالِكَ فَهُوَ خَيْرٌ لَكَ\nعن كَعْب بن مالك رضي الله عنه قال: قلتُ: يا رسولَ الله، إن مِن تَوبتي أن أَنْخَلِعَ مِنْ مالي؛ صدقةً إلى الله وإلى رسولِه، فقال رسولُ الله صلى الله عليه وسلم : \"أمسِكْ عليك بعضَ مالِكَ؛ فهو خيرٌ لكَ\".\nمتفق عليه · صحيح · صحيح البخاري (2757، 4418، 4676)\n\nKeep some of your wealth, for this is better for you\nKa‘b ibn Mālik (may Allah be pleased with him) reported: I said: \"O Messenger of Allah, I would like to give all of my wealth as a charity for the sake of Allah and His Messenger to make my repentance fully approved.\" The Prophet (may Allah's peace and blessings be upon him) said: \"Keep some of your wealth, for this is better for you.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/2979\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95)."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « Keep some of your wealth, for this is better for you » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-2979"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h2979_P · HadeethEnc 2979 · video sha256 4285df469ade",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h2979_P/BidunRiyaa_h2979_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h2979_P/BidunRiyaa_h2979_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h2979_P/BidunRiyaa_h2979_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h2979_P/BidunRiyaa_h2979_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - إذا أحب الرجل أخاه فليخبره أنه يحبه - Parable - h3017_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الأخلاق",
+   "badges": [
+    "الأخلاق",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "إذا أحب الرجل أخاه فليخبره أنه يحبه\n\nعن المِقدام بن معدي كرب رضي الله عنه عن النبي صلى الله عليه وسلم قال: «إِذَا أَحَبَّ الرَّجُلُ أَخَاهُ فَلْيُخْبِرْهُ أَنَّهُ يُحِبُّهُ».\n\nرواه أبو داود والترمذي والنسائي في الكبرى وأحمد · صحيح\nسنن أبي داود (7/ 444) (5124).\n\nWhen a man loves his brother, he should tell him that he loves him\nAl-Miqdām ibn Ma‘di Karib (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"When a man loves his brother, he should tell him that he loves him.\"\nNarrated by Abu Dāwūd, At-Tirmidhi, and An-Nasā’i in Al-Kubra and by Ahmad · Authentic\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الأخلاق #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "إذا أحب الرجل أخاه فليخبره أنه يحبه | رواه أبو داود والترمذي والنسائي في الكبرى وأحمد | بدون رياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "إذا أحب الرجل أخاه فليخبره أنه يحبه\nعن المِقدام بن معدي كرب رضي الله عنه عن النبي صلى الله عليه وسلم قال: «إِذَا أَحَبَّ الرَّجُلُ أَخَاهُ فَلْيُخْبِرْهُ أَنَّهُ يُحِبُّهُ».\nرواه أبو داود والترمذي والنسائي في الكبرى وأحمد · صحيح · سنن أبي داود (7/ 444) (5124).\n\nWhen a man loves his brother, he should tell him that he loves him\nAl-Miqdām ibn Ma‘di Karib (may Allah be pleased with him) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"When a man loves his brother, he should tell him that he loves him.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3017\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95)."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « When a man loves his brother, he should tell him that he loves him » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3017"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3017_P · HadeethEnc 3017 · video sha256 dea5507a2e61",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3017_P/BidunRiyaa_h3017_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3017_P/BidunRiyaa_h3017_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3017_P/BidunRiyaa_h3017_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3017_P/BidunRiyaa_h3017_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Reel - إذا اشْتَدَّ الْحَرُّ فَأَبْرِدُوا بالصلاة، فإن شدة الْحَرِّ من فَيْحِ جَهَنَّمَ - Parable - h3106_P",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/الصلاة",
+   "badges": [
+    "الصلاة",
+    "مثل نبوي",
+    "حديث صحيح",
+    "Reel 9:16",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "TIKTOK",
+    "YOUTUBE",
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "إذا اشْتَدَّ الْحَرُّ فَأَبْرِدُوا بالصلاة، فإن شدة الْحَرِّ من فَيْحِ جَهَنَّمَ\n\nعن عبد الله بن عُمَرَ وأبي هُرَيْرَةَ وأبي ذر رضي الله عنهم عن النبي - صلى الله عليه وسلم - أنه قال: «إذا اشْتَدَّ الْحَرُّ فَأَبْرِدُوا بالصلاة. فإن شدة الْحَرِّ من فَيْحِ جَهَنَّمَ».\n\nمتفق عليه عن أبي هريرة وأبي ذر -رضي الله عنهما-، ورواه البخاري عن ابن عمر -رضي الله عنهما · صحيح\nصحيح البخاري (536) · صحيح مسلم (615)\n\nWhen the heat is intense, delay the prayer until it becomes fairly cool, for intense heat is from the boiling and breathing of Hellfire\n‘Abdullāh ibn ‘Umar, Abu Hurayrah, and Abu Dharr (may Allah be pleased with them) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"When the heat is intense, delay the prayer until it becomes fairly cool, for intense heat is from the boiling and breathing of Hellfire.\"\nNarrated by Bukhari - Narrated by Bukhari & Muslim · Authentic hadith\n\nالمصدر: موسوعة الأحاديث النبوية المترجمة · Source: HadeethEnc.com\n\n#حديث #السنة_النبوية #الصلاة #بدون_رياء #Hadith #Sunnah"
+    },
+    {
+     "label": "YouTube title",
+     "text": "إذا اشْتَدَّ الْحَرُّ فَأَبْرِدُوا بالصلاة، فإن شدة الْحَرِّ من فَيْحِ جَهَنَّمَ | متفق عليه عن أبي "
+    },
+    {
+     "label": "YouTube description",
+     "text": "إذا اشْتَدَّ الْحَرُّ فَأَبْرِدُوا بالصلاة، فإن شدة الْحَرِّ من فَيْحِ جَهَنَّمَ\nعن عبد الله بن عُمَرَ وأبي هُرَيْرَةَ وأبي ذر رضي الله عنهم عن النبي - صلى الله عليه وسلم - أنه قال: «إذا اشْتَدَّ الْحَرُّ فَأَبْرِدُوا بالصلاة. فإن شدة الْحَرِّ من فَيْحِ جَهَنَّمَ».\nمتفق عليه عن أبي هريرة وأبي ذر -رضي الله عنهما-، ورواه البخاري عن ابن عمر -رضي الله عنهما · صحيح · صحيح البخاري (536) · صحيح مسلم (615)\n\nWhen the heat is intense, delay the prayer until it becomes fairly cool, for intense heat is from the boiling and breathing of Hellfire\n‘Abdullāh ibn ‘Umar, Abu Hurayrah, and Abu Dharr (may Allah be pleased with them) reported that the Prophet (may Allah's peace and blessings be upon him) said: \"When the heat is intense, delay the prayer until it becomes fairly cool, for intense heat is from the boiling and breathing of Hellfire.\"\n\nHadeethEnc: https://hadeethenc.com/ar/browse/hadith/3106\nSound: ambience and an AI Arabic voice (SILMA TTS v1 (Apache-2.0), local CPU) reading the narrator line and the hadith text, never the Quran; every piece checked by speech recognition (faster-whisper small, threshold 0.95); 1 piece(s) flagged for review."
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical video: the authentic hadith « When the heat is intense, delay the prayer until it becomes fairly cool, for intense heat is from the boiling and breathing of Hellfire » in Arabic with an English translation, its source, and an animated cartoon story with faceless characters, narrated by an AI Arabic voice."
+    }
+   ],
+   "tags": [
+    "hadith",
+    "parable",
+    "hadeethenc-3106"
+   ],
+   "keywords": [
+    "hadith",
+    "sunnah",
+    "reminder"
+   ],
+   "description": "h3106_P · HadeethEnc 3106 · video sha256 7049b571f97e",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3106_P/BidunRiyaa_h3106_P.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3106_P/BidunRiyaa_h3106_P_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3106_P/BidunRiyaa_h3106_P_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/wr/h3106_P/BidunRiyaa_h3106_P_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h11295_P",
+  "h2979_P",
+  "h3017_P",
+  "h3106_P"
+ ],
+ "_video_sha256": {
+  "h11295_P": "625ddce36f93318686640e2bba28204abfc6a42708602a042e8e1dbe3145e495",
+  "h2979_P": "4285df469ade64143423e4a2a27b8ad5bef1dc6ce5246111c4e17b4bf244aa38",
+  "h3017_P": "dea5507a2e617a0edda3d53ea7d4a6fbd377f36131cac6b6431fba139dafbf1f",
+  "h3106_P": "7049b571f97ec6e948ae0ebc58645659bba6b19de4641bccd400c2b82a37cb25"
+ }
+}

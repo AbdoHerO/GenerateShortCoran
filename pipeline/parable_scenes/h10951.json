@@ -1,0 +1,255 @@
+{
+ "hid": "10951",
+ "style": "story_room",
+ "theme": "night",
+ "duration": 68.0,
+ "hook": [
+  1.0,
+  5.6
+ ],
+ "labels": [
+  {
+   "key": "stand",
+   "ar": [
+    "صل قائما",
+    1
+   ],
+   "en": [
+    "Pray while standing",
+    1
+   ],
+   "start": 17.6,
+   "end": 20.8
+  },
+  {
+   "key": "sit",
+   "ar": [
+    "فان لم تستطع فقاعدا",
+    1
+   ],
+   "en": [
+    "if you cannot, then while sitting",
+    1
+   ],
+   "start": 30.4,
+   "end": 34.4
+  },
+  {
+   "key": "side",
+   "ar": [
+    "فان لم تستطع فعلى جنب",
+    1
+   ],
+   "en": [
+    "and if you cannot, then while lying on your side",
+    1
+   ],
+   "start": 43.4,
+   "end": 47.6
+  }
+ ],
+ "split": null,
+ "pages": [
+  58.6,
+  66.0
+ ],
+ "source_at": 62.2,
+ "outro": [
+  66.0,
+  68.0
+ ],
+ "sfx": [
+  {
+   "type": "steps",
+   "who": "M",
+   "x0": -300,
+   "dir": 1,
+   "start": 10.6,
+   "end": 12.28,
+   "period": 0.6,
+   "offset": 10.6,
+   "gain": 0.8
+  },
+  {
+   "type": "steps",
+   "who": "M",
+   "x0": 30,
+   "dir": 1,
+   "start": 14.45,
+   "end": 14.86,
+   "period": 0.6,
+   "offset": 14.45,
+   "gain": 0.7
+  },
+  {
+   "type": "steps",
+   "who": "M",
+   "x0": -260,
+   "dir": 1,
+   "start": 30.1,
+   "end": 32.14,
+   "period": 0.8,
+   "offset": 30.1,
+   "gain": 0.7
+  },
+  {
+   "type": "steps",
+   "who": "M",
+   "x0": 40,
+   "dir": 1,
+   "start": 32.75,
+   "end": 33.23,
+   "period": 0.8,
+   "offset": 32.75,
+   "gain": 0.6
+  },
+  {
+   "type": "knock",
+   "start": 30.1,
+   "end": 32.2,
+   "period": 1.6,
+   "offset": 30.5,
+   "gain": 0.12
+  },
+  {
+   "type": "crickets",
+   "start": 0.0,
+   "end": 17.6,
+   "gain": 0.16
+  },
+  {
+   "type": "wind",
+   "start": 5.6,
+   "end": 10.6,
+   "gain": 0.16
+  },
+  {
+   "type": "shimmer",
+   "start": 5.6,
+   "end": 10.6,
+   "gain": 0.06
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 12.3,
+   "end": 14.4,
+   "at": [
+    12.45,
+    14.05
+   ],
+   "gain": 0.55
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 68.0,
+   "at": [
+    10.4,
+    12.85,
+    13.3,
+    17.95,
+    25.6,
+    30.0,
+    35.15,
+    39.4,
+    43.0,
+    46.4,
+    53.2,
+    58.6
+   ],
+   "gain": 0.16
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 13.6,
+   "end": 13.9,
+   "at": [
+    13.75
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 21.6,
+   "end": 23.5,
+   "at": [
+    21.75,
+    23.35
+   ],
+   "gain": 0.45
+  },
+  {
+   "type": "wind",
+   "start": 25.6,
+   "end": 30.0,
+   "gain": 0.22
+  },
+  {
+   "type": "crickets",
+   "start": 27.0,
+   "end": 28.4,
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 32.5,
+   "end": 32.8,
+   "at": [
+    32.62
+   ],
+   "gain": 0.3
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 34.0,
+   "end": 38.4,
+   "at": [
+    34.5,
+    37.05,
+    38.25
+   ],
+   "gain": 0.45
+  },
+  {
+   "type": "rain",
+   "start": 39.4,
+   "end": 53.6,
+   "gain": 0.26
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 43.6,
+   "end": 44.9,
+   "at": [
+    43.7,
+    44.8
+   ],
+   "gain": 0.4
+  },
+  {
+   "type": "shimmer",
+   "start": 53.2,
+   "end": 68.0,
+   "gain": 0.08
+  },
+  {
+   "type": "wind",
+   "start": 58.6,
+   "end": 68.0,
+   "gain": 0.12
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "hadeethenc_id": "6017",
+ "stage": 1,
+ "setting": "home",
+ "time": "night",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "center",
+   "pose": "sleep"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "stand_up",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.22,
+   "do": "pray",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.42,
+   "do": "ruku",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.58,
+   "do": "rise",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.76,
+   "do": "sujud",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.15,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.62,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.88,
+   "do": "push_in"
+  },
+  {
+   "card": "source",
+   "f": 0.1,
+   "do": "sit",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.55,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«صم وأفطر، وقم ونم» (explanation) against «وَتَقُومُ اللَّيْلَ» all night: a man at home at night is asleep, then rises and prays (standing, bowing, rising, prostrating, sitting): sleep and night prayer both. Fasting cannot be drawn; Dawud (peace be upon him) and the enemy are not drawn."
+}

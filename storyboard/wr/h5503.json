@@ -1,0 +1,103 @@
+{
+ "hadeethenc_id": "5503",
+ "stage": 1,
+ "setting": "home",
+ "time": "night",
+ "actors": [
+  {
+   "id": "m",
+   "type": "man",
+   "look": "plain",
+   "place": "center",
+   "pose": "sit"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "raise_hands",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "hadith",
+   "f": 0.75,
+   "do": "bow",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.2,
+   "do": "raise_hands",
+   "who": "m"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.7,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.7,
+   "do": "bow",
+   "who": "m"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.35,
+   "do": "raise_hands",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "shot_close",
+   "who": "m"
+  },
+  {
+   "card": "explain",
+   "f": 0.9,
+   "do": "bow",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "raise_hands",
+   "who": "m"
+  },
+  {
+   "card": "source",
+   "f": 0.65,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«وَمَنْ قَالَهَا مِنَ اللَّيْلِ وَهُوَ مُوقِنٌ بِهَا» and «وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي»: an ordinary believer sitting at home at night raises his hands in this supplication, then lowers his head (admitting his sin). Death and Paradise are not drawn."
+}

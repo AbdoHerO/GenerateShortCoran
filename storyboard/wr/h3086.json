@@ -1,0 +1,136 @@
+{
+ "hadeethenc_id": "3086",
+ "stage": 1,
+ "setting": "prayer_hall",
+ "time": "day",
+ "actors": [
+  {
+   "id": "i",
+   "type": "man",
+   "look": "plain",
+   "place": "right",
+   "pose": "stand"
+  },
+  {
+   "id": "w",
+   "type": "believers",
+   "place": "center",
+   "pose": "stand",
+   "count": 3
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.0,
+   "do": "pray",
+   "who": "i"
+  },
+  {
+   "card": "hadith",
+   "f": 0.1,
+   "do": "pray",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.32,
+   "do": "ruku",
+   "who": "i"
+  },
+  {
+   "card": "hadith",
+   "f": 0.42,
+   "do": "ruku",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.64,
+   "do": "rise",
+   "who": "i"
+  },
+  {
+   "card": "hadith",
+   "f": 0.74,
+   "do": "rise",
+   "who": "w"
+  },
+  {
+   "card": "hadith",
+   "f": 0.92,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "w"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.73,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.91,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.65,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.25,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.45,
+   "do": "push_in"
+  },
+  {
+   "card": "explain",
+   "f": 0.65,
+   "do": "shot_close",
+   "who": "i"
+  },
+  {
+   "card": "source",
+   "f": 0.0,
+   "do": "sujud",
+   "who": "i"
+  },
+  {
+   "card": "source",
+   "f": 0.25,
+   "do": "sujud",
+   "who": "w"
+  },
+  {
+   "card": "source",
+   "f": 0.7,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«إِذَا رَفَعَ رَأْسَهُ قَبْلَ الإِمَامِ» (hint: «وجوب متابعة المأموم للإمام»): in a prayer hall an imam leads and the row behind him follows each move just after him. Nobody rises early and nothing of the threatened change is drawn."
+}

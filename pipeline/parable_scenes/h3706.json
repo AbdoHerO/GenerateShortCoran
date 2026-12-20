@@ -1,0 +1,351 @@
+{
+ "hid": "3706",
+ "style": "story_rights",
+ "theme": "ivory",
+ "duration": 70.0,
+ "hook": [
+  1.0,
+  5.4
+ ],
+ "labels": [
+  {
+   "key": "c0",
+   "ar": [
+    "حق المسلم على المسلم خمس:",
+    1
+   ],
+   "en": [
+    "A Muslim owes another Muslim five rights:",
+    1
+   ],
+   "start": 11.2,
+   "end": 14.8
+  },
+  {
+   "key": "c1",
+   "ar": [
+    "رد السلام،",
+    1
+   ],
+   "en": [
+    "returning the greeting of peace,",
+    1
+   ],
+   "start": 15.4,
+   "end": 18.6
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "وعيادة المريض،",
+    1
+   ],
+   "en": [
+    "visiting the sick,",
+    1
+   ],
+   "start": 24.0,
+   "end": 27.4
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "واتباع الجنائز،",
+    1
+   ],
+   "en": [
+    "following the funeral processions,",
+    1
+   ],
+   "start": 31.4,
+   "end": 34.8
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "واجابة الدعوة،",
+    1
+   ],
+   "en": [
+    "accepting invitations,",
+    1
+   ],
+   "start": 41.6,
+   "end": 45.0
+  },
+  {
+   "key": "c5",
+   "ar": [
+    "وتشميت العاطس",
+    1
+   ],
+   "en": [
+    "and saying tashmīt (yarhamuk Allah) (may Allah show mercy to you) to the person who sneezes",
+    1
+   ],
+   "start": 51.4,
+   "end": 54.8
+  }
+ ],
+ "split": null,
+ "pages": [
+  59.0,
+  68.0
+ ],
+ "source_at": 63.8,
+ "outro": [
+  68.0,
+  70.0
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 19.2,
+   "gain": 0.07
+  },
+  {
+   "type": "bustle",
+   "start": 5.0,
+   "end": 19.2,
+   "gain": 0.06
+  },
+  {
+   "type": "creak",
+   "start": 10.5,
+   "end": 11.4,
+   "at": [
+    10.6
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "start": 11.0,
+   "end": 14.6,
+   "period": 0.9,
+   "offset": 11.0,
+   "gain": 0.6
+  },
+  {
+   "type": "steps",
+   "start": 17.9,
+   "end": 19.2,
+   "period": 0.9,
+   "offset": 18.0,
+   "gain": 0.45
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 14.4,
+   "end": 17.8,
+   "at": [
+    14.55,
+    15.25,
+    16.0,
+    16.5,
+    17.5
+   ],
+   "gain": 0.4
+  },
+  {
+   "type": "knock",
+   "start": 19.4,
+   "end": 20.0,
+   "period": 0.36,
+   "offset": 19.45,
+   "gain": 0.16
+  },
+  {
+   "type": "creak",
+   "start": 20.0,
+   "end": 20.8,
+   "at": [
+    20.05
+   ],
+   "gain": 0.14
+  },
+  {
+   "type": "steps",
+   "start": 20.5,
+   "end": 23.0,
+   "period": 0.86,
+   "offset": 20.55,
+   "gain": 0.55
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 21.0,
+   "end": 26.0,
+   "at": [
+    21.05,
+    23.3,
+    24.0,
+    24.7
+   ],
+   "gain": 0.4
+  },
+  {
+   "type": "shimmer",
+   "start": 19.2,
+   "end": 28.4,
+   "gain": 0.04
+  },
+  {
+   "type": "wind",
+   "start": 28.4,
+   "end": 37.0,
+   "gain": 0.1
+  },
+  {
+   "type": "creak",
+   "start": 28.4,
+   "end": 29.2,
+   "at": [
+    28.45
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "start": 28.4,
+   "end": 37.0,
+   "period": 1.2,
+   "offset": 28.4,
+   "gain": 0.5
+  },
+  {
+   "type": "steps",
+   "start": 28.4,
+   "end": 37.0,
+   "period": 1.2,
+   "offset": 29.0,
+   "gain": 0.35
+  },
+  {
+   "type": "steps",
+   "start": 31.1,
+   "end": 37.0,
+   "period": 1.2,
+   "offset": 31.3,
+   "gain": 0.45
+  },
+  {
+   "type": "bustle",
+   "start": 37.0,
+   "end": 46.4,
+   "gain": 0.07
+  },
+  {
+   "type": "steps",
+   "start": 37.0,
+   "end": 39.3,
+   "period": 0.97,
+   "offset": 37.0,
+   "gain": 0.55
+  },
+  {
+   "type": "creak",
+   "start": 37.6,
+   "end": 38.4,
+   "at": [
+    37.7
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 39.2,
+   "end": 43.0,
+   "at": [
+    39.35,
+    39.75,
+    40.35,
+    40.7,
+    41.6,
+    42.2
+   ],
+   "gain": 0.38
+  },
+  {
+   "type": "steps",
+   "start": 44.0,
+   "end": 46.2,
+   "period": 0.97,
+   "offset": 44.1,
+   "gain": 0.5
+  },
+  {
+   "type": "crickets",
+   "start": 44.0,
+   "end": 70.0,
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 46.4,
+   "end": 57.8,
+   "at": [
+    47.3,
+    48.6,
+    50.2,
+    50.85,
+    51.45,
+    53.25,
+    55.4
+   ],
+   "gain": 0.36
+  },
+  {
+   "type": "pour",
+   "start": 47.0,
+   "end": 48.4,
+   "gain": 0.12
+  },
+  {
+   "type": "steps",
+   "start": 58.6,
+   "end": 66.0,
+   "period": 0.95,
+   "offset": 58.7,
+   "gain": 0.3
+  },
+  {
+   "type": "shimmer",
+   "start": 57.8,
+   "end": 70.0,
+   "gain": 0.07
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 70.0,
+   "at": [
+    4.6,
+    10.0,
+    18.9,
+    22.8,
+    28.1,
+    32.8,
+    36.8,
+    43.8,
+    46.1,
+    49.6,
+    54.4,
+    57.5
+   ],
+   "gain": 0.15
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

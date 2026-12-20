@@ -1,0 +1,105 @@
+{
+ "hadeethenc_id": "4717",
+ "stage": 1,
+ "setting": "garden",
+ "time": "day",
+ "actors": [
+  {
+   "id": "m1",
+   "type": "man",
+   "look": "plain",
+   "place": "left",
+   "pose": "stand"
+  },
+  {
+   "id": "m2",
+   "type": "man",
+   "look": "plain",
+   "place": "right",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.15,
+   "do": "walk_to",
+   "who": "m1",
+   "to": "center"
+  },
+  {
+   "card": "hook",
+   "f": 0.65,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.1,
+   "do": "speak",
+   "who": "m1"
+  },
+  {
+   "card": "hadith",
+   "f": 0.45,
+   "do": "shot_close",
+   "who": "m2"
+  },
+  {
+   "card": "hadith",
+   "f": 0.75,
+   "do": "speak",
+   "who": "m1"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.15,
+   "do": "speak",
+   "who": "m1"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "shot_close",
+   "who": "m1"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "leaves"
+  },
+  {
+   "card": "explain",
+   "f": 0.05,
+   "do": "speak",
+   "who": "m1"
+  },
+  {
+   "card": "explain",
+   "f": 0.4,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.7,
+   "do": "speak",
+   "who": "m1"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.55,
+   "do": "wind"
+  }
+ ],
+ "why": "«لا يؤمن أحدكم، حتى يحب لأخيه ما يحب لنفسه» and «ونصحه في أمر دينه أو دنياه» (explanation): two men in a garden by day; one walks to his brother and speaks to him with sincere advice (speech marks only)."
+}

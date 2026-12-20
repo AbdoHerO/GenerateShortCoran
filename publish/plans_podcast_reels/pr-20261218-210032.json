@@ -1,0 +1,240 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261218-210032.zip",
+ "badges": [
+  {
+   "name": "علاقات",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "رق الحكايات",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "لوحة حية",
+   "color": "#B08A43"
+  },
+  {
+   "name": "ليل سينمائي",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "علاقات - لكل دائرة حقها - c24",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/رق الحكايات",
+   "badges": [
+    "علاقات",
+    "رق الحكايات",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«لكل دائرة حقها» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 7151.8–7202.0 s · Ibn al-Muqaffa's ladder of relationships: give your friend your blood and wealth, acquaintances your help and presence, the public your smile, your enemy justice, and guard your religion and honour from everyone; true friendship is rare and most people are acquaintances.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "parchment",
+    "c24"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c24 · Fanjan 277 · video sha256 4f21ae700f17",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c24/pub/alaqat_c24.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c24/pub/alaqat_c24_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c24/pub/alaqat_c24_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c24/pub/alaqat_c24_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - نهاية بلا خصومة - c25",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/لوحة حية",
+   "badges": [
+    "علاقات",
+    "لوحة حية",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«نهاية بلا خصومة» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 7276.9–7328.2 s · Every relationship starts on agreement and must end with good manners: parting is no shame, so leave in a way that makes the other miss you rather than hate you.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "painterly",
+    "c25"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c25 · Fanjan 277 · video sha256 b091e0c035d2",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c25/pub/alaqat_c25.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c25/pub/alaqat_c25_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c25/pub/alaqat_c25_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c25/pub/alaqat_c25_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - حين تموت العلاقة بصمت - c26",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ليل سينمائي",
+   "badges": [
+    "علاقات",
+    "ليل سينمائي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«حين تموت العلاقة بصمت» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 7618.0–7677.2 s · A dead relationship is one where neither side asks anything of the other: a couple living in peace without love, each in their own world, like a tenant who never fixes the house he plans to leave.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "night",
+    "c26"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c26 · Fanjan 277 · video sha256 d672b2e54e4d",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c26/pub/alaqat_c26.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c26/pub/alaqat_c26_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c26/pub/alaqat_c26_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c26/pub/alaqat_c26_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - علاقات يجمعها المكان - c27",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/لوحة حية",
+   "badges": [
+    "علاقات",
+    "لوحة حية",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«علاقات يجمعها المكان» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277\nEpisode time 8314.0–8371.6 s · A personal story: leaving a school where he loved his colleagues, he promised to visit and never did - not because they were bad, but because relationships tied to a shared place fade when the place is gone.\n\nPrivate use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "painterly",
+    "c27"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c27 · Fanjan 277 · video sha256 f001c57574ca",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c27/pub/alaqat_c27.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c27/pub/alaqat_c27_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c27/pub/alaqat_c27_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c27/pub/alaqat_c27_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "c24",
+  "c25",
+  "c26",
+  "c27"
+ ],
+ "_video_sha256": {
+  "c24": "4f21ae700f17fadf017cc9529b4fd48f7ebaa28188bf20035f991b8ddb7cf703",
+  "c25": "b091e0c035d2f37758a8fdded66b7a7b318571e65ff6b01992045ebf36c06deb",
+  "c26": "d672b2e54e4db09a48bc13674824c7cd75b064f1b458a34745795e55873d6468",
+  "c27": "f001c57574ca915d8e18754376d9cf73ac1e412e2f6c8aa09922c8a54c9d2670"
+ }
+}

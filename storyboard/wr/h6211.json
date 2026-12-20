@@ -1,0 +1,121 @@
+{
+ "hadeethenc_id": "6211",
+ "stage": 1,
+ "setting": "fields",
+ "time": "dawn",
+ "actors": [
+  {
+   "id": "b",
+   "type": "believers",
+   "place": "left",
+   "pose": "sit",
+   "count": 3
+  }
+ ],
+ "events": [
+  {
+   "card": "hook",
+   "f": 0.1,
+   "do": "sunrise_open",
+   "type": "sunrise_open"
+  }
+ ],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.3,
+   "do": "shot_sky"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hadith",
+   "f": 0.3,
+   "do": "bow",
+   "who": "b"
+  },
+  {
+   "card": "hadith",
+   "f": 0.55,
+   "do": "pan_right"
+  },
+  {
+   "card": "hadith",
+   "f": 0.8,
+   "do": "shot_close",
+   "who": "b"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "b"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.8,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.3,
+   "do": "pan_right"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.75,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.2,
+   "do": "push_in"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.65,
+   "do": "pan_left"
+  },
+  {
+   "card": "explain",
+   "f": 0.08,
+   "do": "pan_right"
+  },
+  {
+   "card": "explain",
+   "f": 0.3,
+   "do": "bow",
+   "who": "b"
+  },
+  {
+   "card": "explain",
+   "f": 0.52,
+   "do": "shot_sky"
+  },
+  {
+   "card": "explain",
+   "f": 0.74,
+   "do": "shot_wide"
+  },
+  {
+   "card": "explain",
+   "f": 0.92,
+   "do": "push_in"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "shot_close",
+   "who": "b"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "shot_wide"
+  }
+ ],
+ "why": "«أَحَبُّ إِلَيَّ مِمَّا طَلَعَتْ عَلَيْهِ الشَّمْسُ» (hint: «الحث على ذكر الله»): the sun rises over fields and palms while a few believers sit at the edge, heads lowered in remembrance. No figure stands for the Prophet ﷺ."
+}

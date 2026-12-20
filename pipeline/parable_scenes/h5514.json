@@ -1,0 +1,201 @@
+{
+ "hid": "5514",
+ "style": "story_defend_honour",
+ "theme": "ivory",
+ "duration": 56.9,
+ "hook": [
+  1.0,
+  8.2
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "من رد عن عرض اخيه",
+    1
+   ],
+   "en": [
+    "Whoever protects the honor of his brother in his absence,",
+    1
+   ],
+   "start": 25.6,
+   "end": 29.6
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "رد الله عن وجهه النار يوم القيامة",
+    1
+   ],
+   "en": [
+    "Allah will protect his face from the Fire on the Day of Judgment.",
+    1
+   ],
+   "start": 30.2,
+   "end": 35.2
+  }
+ ],
+ "split": null,
+ "pages": [
+  44.6,
+  52.4
+ ],
+ "source_at": 48.6,
+ "outro": [
+  52.4,
+  56.9
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 56.9,
+   "gain": 0.05
+  },
+  {
+   "type": "shimmer",
+   "start": 0.0,
+   "end": 8.2,
+   "gain": 0.03
+  },
+  {
+   "type": "bustle",
+   "start": 8.2,
+   "end": 29.8,
+   "gain": 0.016
+  },
+  {
+   "type": "bustle",
+   "start": 29.8,
+   "end": 35.4,
+   "gain": 0.022
+  },
+  {
+   "type": "saw",
+   "start": 1.0,
+   "end": 10.6,
+   "period": 0.8696,
+   "offset": 0.0,
+   "gain": 0.12
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 8.9,
+   "end": 16.6,
+   "at": [
+    9.0,
+    9.9,
+    12.3,
+    13.6,
+    13.85,
+    14.7,
+    16.3
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 10.3,
+   "end": 26.0,
+   "at": [
+    10.4,
+    17.4,
+    20.6,
+    22.2,
+    25.75
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "pour",
+   "start": 26.5,
+   "end": 27.6,
+   "gain": 0.07
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 28.0,
+   "end": 28.5,
+   "at": [
+    28.2
+   ],
+   "gain": 0.08
+  },
+  {
+   "type": "swish",
+   "start": 31.0,
+   "end": 32.4,
+   "at": [
+    31.3,
+    31.7
+   ],
+   "gain": 0.05
+  },
+  {
+   "type": "saw",
+   "soft": 1,
+   "start": 35.4,
+   "end": 41.8,
+   "period": 1.25,
+   "offset": 35.4,
+   "gain": 0.09
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 41.8,
+   "end": 44.0,
+   "at": [
+    41.9,
+    43.0,
+    43.3,
+    43.75
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "saw",
+   "soft": 1,
+   "start": 45.0,
+   "end": 56.9,
+   "period": 1.25,
+   "offset": 35.4,
+   "gain": 0.05
+  },
+  {
+   "type": "crickets",
+   "start": 48.0,
+   "end": 56.9,
+   "gain": 0.16
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 56.9,
+   "at": [
+    1.0,
+    8.0,
+    11.4,
+    16.1,
+    20.4,
+    25.1,
+    29.4,
+    35.0,
+    39.0,
+    41.6,
+    44.3
+   ],
+   "gain": 0.08
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

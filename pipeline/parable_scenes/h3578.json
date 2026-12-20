@@ -1,0 +1,303 @@
+{
+ "hid": "3578",
+ "style": "story_anger",
+ "theme": "ivory",
+ "duration": 72.6,
+ "hook": [
+  1.0,
+  6.6
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "رجلان يستبان،",
+    1
+   ],
+   "en": [
+    "two men started to insult each other,",
+    1
+   ],
+   "start": 7.0,
+   "end": 11.6
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "فاحدهما احمر وجهه،",
+    1
+   ],
+   "en": [
+    "and the face of one of them turned red",
+    1
+   ],
+   "start": 12.3,
+   "end": 15.6
+  },
+  {
+   "key": "c3",
+   "ar": [
+    "وانتفخت اوداجه،",
+    1
+   ],
+   "en": [
+    "and his jugular veins got swollen.",
+    1
+   ],
+   "start": 16.0,
+   "end": 19.0
+  },
+  {
+   "key": "c4",
+   "ar": [
+    "فقال النبي صلى الله عليه وسلم:",
+    1
+   ],
+   "en": [
+    "The Prophet (may Allah's peace and blessings be upon him) said:",
+    1
+   ],
+   "start": 19.6,
+   "end": 24.0
+  },
+  {
+   "key": "c5",
+   "ar": [
+    "«اني لاعلم كلمة لو قالها ذهب عنه ما يجد،",
+    1
+   ],
+   "en": [
+    "\"Verily, I know a word; if he said it, his rage would go away.",
+    1
+   ],
+   "start": 24.4,
+   "end": 29.6
+  },
+  {
+   "key": "c6",
+   "ar": [
+    "لو قال: اعوذ بالله من الشيطان، ذهب عنه ما يجد»",
+    1
+   ],
+   "en": [
+    "If he said: I seek refuge with Allah from the devil, his rage would go away.\"",
+    1
+   ],
+   "start": 29.9,
+   "end": 35.6
+  },
+  {
+   "key": "c7",
+   "ar": [
+    "فقالوا له:",
+    1
+   ],
+   "en": [
+    "They said to him:",
+    1
+   ],
+   "start": 36.2,
+   "end": 38.4
+  },
+  {
+   "key": "c8",
+   "ar": [
+    "ان النبي صلى الله عليه وسلم قال: «تعوذ بالله من الشيطان»،",
+    1
+   ],
+   "en": [
+    "The Prophet (may Allah's peace and blessings be upon him) said: \"Seek refuge with Allah from the devil.\"",
+    1
+   ],
+   "start": 38.6,
+   "end": 45.6
+  },
+  {
+   "key": "c9",
+   "ar": [
+    "فقال: وهل بي جنون؟",
+    1
+   ],
+   "en": [
+    "Thereupon he said: Am I mad?",
+    1
+   ],
+   "start": 46.0,
+   "end": 49.2
+  }
+ ],
+ "split": {
+  "ar": [
+   "فقالوا له",
+   1
+  ],
+  "en": [
+   "They said to him:",
+   1
+  ]
+ },
+ "pages": [
+  53.6,
+  60.8,
+  68.0
+ ],
+ "source_at": 64.6,
+ "outro": [
+  68.0,
+  72.6
+ ],
+ "sfx": [
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 72.6,
+   "gain": 0.05
+  },
+  {
+   "type": "bustle",
+   "start": 0.0,
+   "end": 19.6,
+   "gain": 0.03
+  },
+  {
+   "type": "bustle",
+   "start": 35.6,
+   "end": 56.0,
+   "gain": 0.022
+  },
+  {
+   "type": "shimmer",
+   "start": 19.2,
+   "end": 36.0,
+   "gain": 0.05
+  },
+  {
+   "type": "brook",
+   "start": 29.6,
+   "end": 36.2,
+   "gain": 0.1
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 5.5,
+   "end": 12.0,
+   "at": [
+    5.65,
+    6.0,
+    6.95,
+    7.75,
+    8.65,
+    9.35,
+    10.25,
+    11.05,
+    11.3
+   ],
+   "gain": 0.15
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 13.5,
+   "end": 18.5,
+   "at": [
+    13.65,
+    16.95
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 10.0,
+   "end": 11.0,
+   "at": [
+    10.42
+   ],
+   "gain": 0.08
+  },
+  {
+   "type": "steps",
+   "start": 35.8,
+   "end": 38.5,
+   "period": 0.62,
+   "offset": 35.8,
+   "gain": 0.3
+  },
+  {
+   "type": "steps",
+   "start": 35.95,
+   "end": 38.5,
+   "period": 0.62,
+   "offset": 36.26,
+   "gain": 0.22
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 38.0,
+   "end": 49.0,
+   "at": [
+    38.55,
+    38.95,
+    39.25,
+    46.2,
+    46.55,
+    47.85,
+    48.3
+   ],
+   "gain": 0.14
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 46.5,
+   "end": 47.5,
+   "at": [
+    47.0
+   ],
+   "gain": 0.07
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 72.6,
+   "at": [
+    6.4,
+    11.85,
+    15.65,
+    19.0,
+    24.2,
+    29.6,
+    35.6,
+    45.45,
+    49.4
+   ],
+   "gain": 0.08
+  },
+  {
+   "type": "swish",
+   "start": 20.5,
+   "end": 28.5,
+   "at": [
+    21.2,
+    26.7,
+    27.0
+   ],
+   "gain": 0.05
+  },
+  {
+   "type": "crickets",
+   "start": 62.0,
+   "end": 72.6,
+   "gain": 0.18
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

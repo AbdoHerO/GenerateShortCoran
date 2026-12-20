@@ -1,0 +1,166 @@
+{
+ "hid": "3013",
+ "style": "story_adhan",
+ "theme": "ivory",
+ "duration": 52.6,
+ "hook": [
+  1.0,
+  8.4
+ ],
+ "labels": [
+  {
+   "key": "c1",
+   "ar": [
+    "اذا سمعتم النداء،",
+    1
+   ],
+   "en": [
+    "When you hear the Adhan (call to prayer),",
+    1
+   ],
+   "start": 9.2,
+   "end": 13.6
+  },
+  {
+   "key": "c2",
+   "ar": [
+    "فقولوا مثل ما يقول المؤذن",
+    1
+   ],
+   "en": [
+    "repeat what the Muezzin says.",
+    1
+   ],
+   "start": 14.4,
+   "end": 19.2
+  }
+ ],
+ "split": null,
+ "pages": [
+  41.8,
+  50.6
+ ],
+ "source_at": 46.8,
+ "outro": [
+  50.6,
+  52.6
+ ],
+ "sfx": [
+  {
+   "type": "bustle",
+   "start": 0.0,
+   "end": 12.4,
+   "gain": 0.1
+  },
+  {
+   "type": "wind",
+   "start": 0.0,
+   "end": 52.6,
+   "gain": 0.06
+  },
+  {
+   "type": "steps",
+   "start": 5.0,
+   "end": 12.3,
+   "period": 0.62,
+   "offset": 5.0,
+   "gain": 0.16
+  },
+  {
+   "type": "hits",
+   "kind": "twig",
+   "start": 5.0,
+   "end": 12.0,
+   "at": [
+    6.0,
+    8.0,
+    10.0
+   ],
+   "gain": 0.12
+  },
+  {
+   "type": "swell",
+   "start": 9.4,
+   "end": 31.4,
+   "period": 2.3,
+   "offset": 9.6,
+   "gain": 0.12
+  },
+  {
+   "type": "swell",
+   "start": 12.4,
+   "end": 32.6,
+   "period": 2.3,
+   "offset": 10.8,
+   "gain": 0.04
+  },
+  {
+   "type": "saw",
+   "start": 19.6,
+   "end": 21.3,
+   "period": 0.6,
+   "offset": 19.6,
+   "gain": 0.16
+  },
+  {
+   "type": "hits",
+   "kind": "thud",
+   "start": 15.0,
+   "end": 23.0,
+   "at": [
+    15.3,
+    22.2
+   ],
+   "gain": 0.1
+  },
+  {
+   "type": "hits",
+   "kind": "cloth",
+   "start": 32.0,
+   "end": 34.0,
+   "at": [
+    32.3,
+    33.0
+   ],
+   "gain": 0.16
+  },
+  {
+   "type": "steps",
+   "start": 33.6,
+   "end": 42.0,
+   "period": 0.62,
+   "offset": 33.6,
+   "gain": 0.18
+  },
+  {
+   "type": "shimmer",
+   "start": 33.0,
+   "end": 52.6,
+   "gain": 0.08
+  },
+  {
+   "type": "swish",
+   "start": 0.0,
+   "end": 52.6,
+   "at": [
+    4.75,
+    8.75,
+    11.35,
+    13.95,
+    19.35,
+    25.15,
+    30.35,
+    35.35,
+    41.35
+   ],
+   "gain": 0.12
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}

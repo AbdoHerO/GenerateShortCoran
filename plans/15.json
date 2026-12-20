@@ -1,0 +1,180 @@
+{
+ "surah": 15,
+ "summary": "12 short videos (reciter Yasser ad-Dussary) covering all 99 verses",
+ "made_by": "Research 2026-11-21 (cloud agent): audit_surah.py 15 --reciter 97 (with the nocut check), plan_split.py with thematic sections (short units merged by hand), Saheeh translation and both tafsirs.",
+ "reciter": {
+  "id": 97,
+  "name": "Yasser ad-Dussary"
+ },
+ "notes": [
+  "Recitation: 13.0 minutes. 7 JOINED boundaries and 5 more with no clean audio cut.",
+  "Text: identical to Tanzil. Short-word flag to hear: 65.",
+  "Pictures: ambient throughout. The angels, Iblis, the jinn, the devils, Paradise, Hell, the prophets and the destructions are never drawn."
+ ],
+ "groups": [
+  {
+   "title_ar": "القرآن والمستهزئون",
+   "title_en": "The Quran and the mockers",
+   "from": 1,
+   "to": 15,
+   "videos": [
+    {
+     "from": 1,
+     "to": 5,
+     "title_ar": "تمني الكافرين",
+     "title_en": "What the deniers will wish",
+     "visual": "ambient",
+     "care": "",
+     "est_s": 52
+    },
+    {
+     "from": 6,
+     "to": 15,
+     "title_ar": "عناد المستهزئين",
+     "title_en": "The mockers' obstinacy",
+     "visual": "ambient",
+     "care": "Angels (7-8) never drawn; no plate on the Prophet ﷺ.",
+     "est_s": 100
+    }
+   ]
+  },
+  {
+   "title_ar": "آيات الكون",
+   "title_en": "Signs of the universe",
+   "from": 16,
+   "to": 24,
+   "videos": [
+    {
+     "from": 16,
+     "to": 21,
+     "title_ar": "آيات الخلق والرزق",
+     "title_en": "Signs of creation and provision",
+     "visual": "ambient",
+     "care": "The devils and the shooting flame (17-18) never drawn.",
+     "est_s": 73
+    },
+    {
+     "from": 22,
+     "to": 24,
+     "title_ar": "الرياح والإحياء",
+     "title_en": "Winds and giving life",
+     "visual": "ambient",
+     "care": "",
+     "est_s": 44
+    }
+   ]
+  },
+  {
+   "title_ar": "خلق الإنسان وإبليس",
+   "title_en": "Man and Iblis",
+   "from": 25,
+   "to": 44,
+   "videos": [
+    {
+     "from": 25,
+     "to": 30,
+     "title_ar": "تكريم الإنسان",
+     "title_en": "Man honoured",
+     "visual": "ambient",
+     "care": "The jinn, the fire, the angels and their prostration never drawn.",
+     "est_s": 70
+    },
+    {
+     "from": 31,
+     "to": 43,
+     "title_ar": "عداوة الشيطان",
+     "title_en": "Satan's enmity",
+     "visual": "ambient",
+     "care": "Iblis never drawn; Hell (43) never drawn.",
+     "est_s": 108
+    }
+   ]
+  },
+  {
+   "title_ar": "جزاء المتقين",
+   "title_en": "The reward of the God-fearing",
+   "from": 44,
+   "to": 50,
+   "videos": [
+    {
+     "from": 44,
+     "to": 50,
+     "title_ar": "بين الخوف والرجاء",
+     "title_en": "Between fear and hope",
+     "visual": "ambient",
+     "care": "44 (the gates of Hell) is JOINED to 45: nothing drawn. Paradise: light only, no garden, river or gold.",
+     "est_s": 79
+    }
+   ]
+  },
+  {
+   "title_ar": "بشرى الخليل",
+   "title_en": "Good news for al-Khalil",
+   "from": 51,
+   "to": 60,
+   "videos": [
+    {
+     "from": 51,
+     "to": 60,
+     "title_ar": "بشارة وإنذار",
+     "title_en": "Good news and a warning",
+     "visual": "ambient",
+     "care": "Staging v4: Ibrahim as a labelled blue drop; the angel guests as ONE gold drop «الملائكة» (no number given); no plate starts on Ibrahim or the angels; no food, wife or door.",
+     "est_s": 91
+    }
+   ]
+  },
+  {
+   "title_ar": "لوط وقومه",
+   "title_en": "Lut and his people",
+   "from": 61,
+   "to": 79,
+   "videos": [
+    {
+     "from": 61,
+     "to": 67,
+     "title_ar": "ضيوف لوط",
+     "title_en": "Lut's guests",
+     "visual": "ambient",
+     "care": "Staging v4: Lut as a labelled blue drop; the angels as ONE gold drop; Lut's family is not drawn as figures (a footsteps plate at most); his wife and daughters never drawn; the indecency never described. 65: short-word flag (listen).",
+     "est_s": 72
+    },
+    {
+     "from": 68,
+     "to": 79,
+     "title_ar": "عبرة للمتأملين",
+     "title_en": "A lesson for those who reflect",
+     "visual": "ambient",
+     "care": "Staging v4: the people leave the stage before any punishment; blast, ruin and stones fall only on the empty town; nobody is shown hurt. Ayka (78-79) is joined here; Shu'ayb is not drawn (not named in these verses).",
+     "est_s": 90
+    }
+   ]
+  },
+  {
+   "title_ar": "عبر وتسلية",
+   "title_en": "Lessons and consolation",
+   "from": 80,
+   "to": 99,
+   "videos": [
+    {
+     "from": 80,
+     "to": 89,
+     "title_ar": "نعمة القرآن",
+     "title_en": "The gift of the Quran",
+     "visual": "ambient",
+     "care": "Staging v4: Salih as a labelled blue drop; the she-camel not drawn; Thamud leave before the blast, which falls on the empty valley; 84 cannot be cut from 85. 85-89 address the Prophet ﷺ: never shown, no plate on him.",
+     "est_s": 96
+    },
+    {
+     "from": 90,
+     "to": 99,
+     "title_ar": "دواء ضيق الصدر",
+     "title_en": "The cure for a heavy heart",
+     "visual": "ambient",
+     "care": "No plate on the Prophet ﷺ addressed; nothing on the mockers.",
+     "est_s": 76
+    }
+   ]
+  }
+ ]
+}

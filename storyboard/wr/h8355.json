@@ -1,0 +1,91 @@
+{
+ "hadeethenc_id": "8355",
+ "stage": 1,
+ "setting": "sea_shore",
+ "time": "day",
+ "actors": [
+  {
+   "id": "s",
+   "type": "ship",
+   "place": "center",
+   "pose": "stand"
+  }
+ ],
+ "events": [],
+ "beats": [
+  {
+   "card": "hook",
+   "f": 0.2,
+   "do": "shot_wide"
+  },
+  {
+   "card": "hook",
+   "f": 0.6,
+   "do": "wind"
+  },
+  {
+   "card": "hadith",
+   "f": 0.05,
+   "do": "shot_close",
+   "who": "s"
+  },
+  {
+   "card": "hadith",
+   "f": 0.4,
+   "do": "pan_right"
+  },
+  {
+   "card": "hadith",
+   "f": 0.7,
+   "do": "wind"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.15,
+   "do": "birds"
+  },
+  {
+   "card": "benefit#1",
+   "f": 0.6,
+   "do": "shot_wide"
+  },
+  {
+   "card": "benefit#2",
+   "f": 0.2,
+   "do": "pan_left"
+  },
+  {
+   "card": "benefit#3",
+   "f": 0.3,
+   "do": "shot_close",
+   "who": "s"
+  },
+  {
+   "card": "explain",
+   "f": 0.05,
+   "do": "wind"
+  },
+  {
+   "card": "explain",
+   "f": 0.4,
+   "do": "shot_close",
+   "who": "s"
+  },
+  {
+   "card": "explain",
+   "f": 0.7,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.15,
+   "do": "shot_wide"
+  },
+  {
+   "card": "source",
+   "f": 0.6,
+   "do": "wind"
+  }
+ ],
+ "why": "«إنا نركب البحر»: a wooden ship on the sea by day, with wind and camera moves. The man who asked, the Prophet ﷺ and any dead sea animal are not drawn."
+}
