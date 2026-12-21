@@ -60,7 +60,8 @@ def f(t_old):                                         # old -> new
 
 
 print(f"h{hid}: +{shift:.2f} s ({T} -> {T + shift:.2f}); knots {len(knots)}")
-known = {"hid", "style", "theme", "labels", "split", "sfx", "vo"}
+# "counter" (h5516) is drawn by the scene itself on the scene's own (old) clock: the wrapped draw maps it like the shots
+known = {"hid", "style", "theme", "labels", "split", "sfx", "vo", "counter"}
 cfg["duration"] = round(T + shift, 2)
 cfg["hook"] = [f(x) for x in cfg["hook"]]
 cfg["pages"] = [f(x) for x in cfg["pages"]]
@@ -93,6 +94,8 @@ js2 = js.replace(pat, "__TN > L.start && __TN < L.end")
 m = re.search(r"export default \{[^}]*?\bdraw\b(?!\s*:)", js2, re.S)
 if not m:
     sys.exit(f"h{hid}: no `draw` in the default export: retime by hand")
+if re.match(r"\s*\(", js2[m.end():]):   # `draw(ctx, t) { … }` method shorthand: wrapping it would break the file
+    sys.exit(f"h{hid}: the default export defines draw as a method: retime by hand")
 js2 = js2[:m.end()] + ": __twDraw" + js2[m.end():]
 kn = ", ".join(f"[{n:.3f}, {o:.3f}]" for n, o in knots)
 helper = f"""

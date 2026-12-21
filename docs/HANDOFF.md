@@ -4,7 +4,8 @@
 > - This file is the map; the detailed specs it points to live in the repo.
 > - The owner speaks **Arabic**: answer in Arabic. Keep code, commits and docs in English.
 > - Written 2026-12-19 by the session that built the «علاقات» podcast reels; updated 2026-12-20 (branding, the
->   end of new « بدون رياء » episodes, ElevenLabs voices, versioned re-uploads).
+>   end of new « بدون رياء » episodes, ElevenLabs voices, versioned re-uploads) and 2026-12-21 (publishing-status
+>   badges, the daily publishing calendar, podcast reels public and on YouTube, painted hadith reels voiced).
 >
 > **ملخص للمالك:** هذا الملف يشرح لأي جلسة Claude جديدة كل شيء عن المشروع:
 > - المستودع والفروع، وتجهيز الجهاز؛
@@ -232,13 +233,24 @@
   - Parable reels are branded by their own renderer (`renderer/js/parable_core.js`, render_data `brand`).
   - `pipeline/brand_reel.py` covers any other reel kind. `reel_build.py` picks the right one.
 - **Voices:** ElevenLabs (§3). Every reel was re-voiced and re-branded, then uploaded next to its first draft as
-  « - v2 » (`publish_reels.py` versions re-renders as « - vN »).
+  « - v2 » (`publish_reels.py` versions re-renders as « - vN »). The three painted prototypes (3127, 4704, 5516) got
+  their voice later and are « - v3 ».
 - **No more new episodes (owner decision 2026-12-20).**
   - Finish only what was already in progress: the last six episodes (3342, 3588, 3599, 3518, 3718, 3135), the
     re-voice and branding v2 uploads, and everything already built.
   - **Start no new hadith episode** unless the owner asks again.
-- **State (2026-12-20):** the ledger `publish/ledger_without_riyaa.json` has 173 entries, 69 of them « - v2 ». The
-  last six episodes are uploaded, and every reel has the ElevenLabs voice and the brand.
+- **State (2026-12-20):** finished. The ledger `publish/ledger_without_riyaa.json` has 176 entries for 104 reels; every
+  reel's latest version has the ElevenLabs voice and the brand, except the old symbol card h5382_B (replaced by the
+  story h5382_P).
+- **Publishing-status badges (for the agent that schedules the posts):** every without_riyaa creative carries exactly
+  one tag, set by `pipeline/wr_status.py --apply` (re-run it after every upload):
+  - `status-ready`: the reel's latest version, voice and brand checked. **Only these may be scheduled.**
+  - `status-needs-review`: latest version, but an open question for the owner (the reason is in the creative's
+    « Publishing status » text). Do not schedule until the owner clears it.
+  - `status-not-modified`: not re-made with the new voice and brand. Do not schedule.
+  - `status-superseded`: an older version; the text names the version to use instead. Never publish it.
+  - The same data, machine-readable: `publish/without_riyaa_status.json` (`publish: true` only for `status-ready`).
+  - The description also starts with `[READY]`, `[NEEDS REVIEW]`, `[NOT MODIFIED]` or `[SUPERSEDED]`.
 - **Another session owns this series** (« بدون رياء » production) and runs long background chains on its machine.
   - Do not edit `parable_core.js`, `parable_prepare.py`, `reel_build.py`, `vo.py` or `publish_reels.py` without
     telling it first (`send_message`).
@@ -261,8 +273,8 @@ works, the 5 styles).
   - The audio belongs to Thmanyah.
   - The owner first decided private use only (drafts and local copies), then asked for Instagram and Facebook
     captions.
-  - Each creative's description carries a reminder to check the rights before posting publicly.
-  - Mention this to the owner once if they plan public posting; do not lecture.
+  - **2026-12-20:** the owner decided to publish the « - v2 » reels publicly, YouTube included (the daily calendar,
+    §9), knowing the audio is Thmanyah's; they stop any reel that gets a restriction. Do not re-open the question.
 
 ### 8.2 Owner decisions
 - Each clip gets the style that fits it (`STORYBOARD.md` §5 has the table).
@@ -406,6 +418,18 @@ works, the 5 styles).
   1. List the latest imports: `GET /imports?limit=5`, with a Bearer token, using curl.
   2. If yours is COMPLETED, record it: `podcast_publish.py record <plan> <importId>`.
   3. **Never upload the same plan twice.**
+- **Publishing calendar (owner decision 2026-12-20):** 4 reels a day, planned with `pipeline/hub_schedule.py`
+  (`plan --from … --to …`, then `apply <plan>` and `check <plan>`; plans and their state files are in
+  `publish/schedule/`). Times are UTC:
+  - 08:00 Quran and 20:00 Quran: Facebook Reel + Instagram Reel (with their Stories) + TikTok. **Never YouTube**
+    (the recitation's copyright).
+  - 12:00 a hadith reel (`status-ready` only) and 16:00 a podcast reel « - v2 »: the same platforms **plus a YouTube
+    Short**. When the podcast reels run out, a hadith reel takes the 16:00 slot.
+  - The owner accepted the risks: podcast reels (Thmanyah's audio) go public and to YouTube, and hadith reels are
+    published before the owner reviews them; they stop any that gets a restriction.
+  - TikTok keeps its current behaviour (« Only me » videos, some failing with 403) until the owner's TikTok app is
+    audited: do not try to fix it.
+  - First plan: 21 Dec 2026 → 31 Jan 2027 (`publish/schedule/plan-2026-12-21_2027-01-31.json`).
 - **Problems:**
   - 401: the token is wrong. Stop and tell the owner.
   - 403: not allowed. Report what was refused.
@@ -516,7 +540,12 @@ media/ data/ out/                  NOT committed (audio, transcripts, videos)
 
 ## 14. Open items
 - **Owner:**
-  - review the drafts: 38 «علاقات» v2, and the « بدون رياء » v2 reels;
+  - the reels now go out on the daily calendar (§9) until 31 Jan 2027; plan February with `hub_schedule.py plan`
+    (the podcast reels are all used by 27 Jan: the 16:00 slot then takes a hadith reel);
+  - check the 5 hadith reels tagged `status-needs-review` (3055, 3441, 3031, 3753 voice words; 3518 source text),
+    then remove them from `REVIEW` in `pipeline/wr_status.py` and re-run it with `--apply`;
+  - rotate the ElevenLabs API key (it was pasted in a chat);
+  - TikTok: the app audit is pending; until then TikTok posts stay « Only me » and some fail with a 403;
   - delete the old unbranded drafts if they are no longer wanted;
   - send a larger logo (1000 px or more, transparent background) to replace the 320 px one in `renderer/brand/`;
   - rotate the Creative Hub token and save the new one in the environment settings;
@@ -524,4 +553,4 @@ media/ data/ out/                  NOT committed (audio, transcripts, videos)
   - decide on the 59 Quran videos in `DECISIONS_NEEDED.md`;
   - choose the next project (another podcast, or prophet stories by option A or B).
 - **Next session:** check `git log origin/production` for what the parallel session pushed. Start no new
-  « بدون رياء » episode unless the owner asks.
+  « بدون رياء » episode unless the owner asks. Never put a Quran reel on YouTube.

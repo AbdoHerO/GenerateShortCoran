@@ -1,0 +1,269 @@
+"""Daily publishing plan on Creative Hub: 4 reels a day (owner decision 2026-12-20).
+
+  08:00  Quran (Coran)           Facebook Reel + Instagram Reel (+ their Stories) + TikTok       — never YouTube
+  12:00  Hadith (without_riyaa)  Facebook Reel + Instagram Reel (+ Stories) + TikTok + YouTube Short
+  16:00  Podcast (podcast_reels) same as the hadith; once the 38 podcast reels are used, a hadith reel instead
+  20:00  Quran (Coran)           as at 08:00
+
+Times are UTC (the hub shows them as such). The Quran reels already planned keep their order and are moved to the new
+Quran slots; the days after them get Quran reels never published nor planned (final version of each video, surah 2
+and the videos named in docs/progress/DECISIONS_NEEDED.md left out). Hadith reels: only `status-ready`
+(publish/without_riyaa_status.json). Podcast reels: the « - v2 » versions, in series order.
+
+  python pipeline/hub_schedule.py plan  --from 2026-12-21 --to 2027-01-31   # writes publish/schedule/plan-<from>_<to>.json
+  python pipeline/hub_schedule.py apply publish/schedule/plan-….json        # moves and creates (resumable; state file)
+  python pipeline/hub_schedule.py check publish/schedule/plan-….json        # compares the hub calendar with the plan
+
+TikTok keeps the current behaviour (« Only me » videos) until the owner's TikTok app is audited.
+"""
+import datetime as dt
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUTDIR = ROOT / "publish" / "schedule"
+FB, IG = "cmxb8k37900ec3do2lzzmdf3g", "cmxc1r0bd00003epfy8wuaqe1"      # « بدون رياء - Without Riyaa » page and account
+TT, YT = "cmxcb61yr00003dw5ukjp9mbr", "cmxc2t4pi00033epfkh9t32t8"      # jinntales, OUHNA Abderrahmane
+SLOTS = {"q1": "08:00", "hadith": "12:00", "podcast": "16:00", "q2": "20:00"}
+QURAN_KINDS = ("FB_REEL", "IG_REEL", "TIKTOK_VIDEO")
+# videos named in DECISIONS_NEEDED.md (published drafts to check) and passages blocked there: never added here
+DECISION_IDS = {"18_45-49", "18_79-81", "2_97-101", "2_107-110"}
+BLOCKED_VERSES = {11: [(13, 13), (15, 17), (41, 49)], 12: [(39, 42), (50, 52), (90, 93)], 13: [(37, 37)]}
+
+
+def api(method, path, body=None):
+    base = os.environ["CREATIVE_HUB_URL"].rstrip("/") + "/api/agent/v1"
+    req = urllib.request.Request(base + path, method=method, data=None if body is None else json.dumps(body).encode(),
+                                 headers={"Authorization": "Bearer " + os.environ["CREATIVE_HUB_TOKEN"],
+                                          "Content-Type": "application/json", "User-Agent": "creative-hub-agent/1.0"})
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                raw = r.read()
+            return json.loads(raw) if raw else {}
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or attempt == 5:
+                raise RuntimeError(f"{method} {path}: HTTP {e.code} {e.read()[:500]!r}")
+            time.sleep(int(e.headers.get("Retry-After") or 0) or 5 * (attempt + 1))
+
+
+def cid_of(url):
+    return url.rstrip("/").split("/")[-1]
+
+
+def all_posts():
+    out, off = [], 0
+    while True:
+        r = api("GET", f"/posts?limit=200&offset={off}")
+        out += r["posts"]
+        if not r["posts"] or len(out) >= r["total"]:
+            return out
+        off += len(r["posts"])
+
+
+def keep5(text):
+    """Instagram keeps 5 hashtags: keep the first five, drop the others (the rest of the caption is unchanged)."""
+    n = [0]
+
+    def rep(m):
+        n[0] += 1
+        return m.group(0) if n[0] <= 5 else ""
+    t = re.sub(r"#[^\s#]+", rep, text)
+    t = "\n".join(re.sub(r"[ \t]+", " ", line).rstrip() for line in t.split("\n"))
+    return re.sub(r"\n{3,}", "\n\n", t).strip()
+
+
+def iso(day, hhmm):
+    return f"{day.isoformat()}T{hhmm}:00+00:00"
+
+
+def quran_pool(used_cids):
+    """Final version of each Quran video never published nor planned, in a surah rotation (variety)."""
+    led = json.loads((ROOT / "publish" / "ledger.json").read_text(encoding="utf-8"))
+    best = {}
+    for key, e in led.items():
+        if not e.get("url"):                                      # an import that never made a creative
+            continue
+        vid, ver = key.split("@")[0], int(key.split("@v")[1]) if "@v" in key else 1
+        best.setdefault(vid, []).append((ver, e))
+    by_surah = {}
+    for vid, vs in best.items():
+        if vid.split("_r")[0] in DECISION_IDS:
+            continue
+        if any(cid_of(e["url"]) in used_cids for _, e in vs):     # any version of it already published or planned
+            continue
+        s, rng = vid.split("_")[0], vid.split("_")[1]
+        s, (a, b) = int(s), (int(x) for x in (rng.split("-") + [rng])[:2])
+        if s == 2 or any(a <= hi and lo <= b for lo, hi in BLOCKED_VERSES.get(s, [])):
+            continue
+        ver, e = max(vs, key=lambda x: x[0])
+        by_surah.setdefault(s, []).append((a, vid, ver, e))
+    order = []
+    queues = {s: sorted(v) for s, v in sorted(by_surah.items())}
+    while any(queues.values()):
+        for s in list(queues):
+            if queues[s]:
+                a, vid, ver, e = queues[s].pop(0)
+                order.append({"video": vid, "version": ver, "creative_id": cid_of(e["url"]), "name": e["creative"]})
+    return order
+
+
+def hadith_pool():
+    st = json.loads((ROOT / "publish" / "without_riyaa_status.json").read_text(encoding="utf-8"))
+    ready = [r for r in st["creatives"] if r["status"] == "status-ready"]
+    cats = {}
+    for r in ready:
+        rel = ROOT / "out" / "wr" / r["reel"] / "release.json"
+        c = json.loads(rel.read_text(encoding="utf-8")).get("categories") if rel.exists() else None
+        cats[r["reel"]] = (c or ["?"])[0] if isinstance(c, list) else str(c)
+    # newest story episodes and older reels mixed; never the same first category twice in a row
+    rest = sorted(ready, key=lambda r: -int(re.sub(r"\D", "", r["reel"]) or 0) % 7919)
+    order, last = [], None
+    while rest:
+        i = next((k for k, r in enumerate(rest) if cats[r["reel"]] != last), 0)
+        r = rest.pop(i)
+        order.append({"reel": r["reel"], "ledger_key": r["ledger_key"], "creative_id": r["creative_id"]})
+        last = cats[r["reel"]]
+    return order
+
+
+def podcast_pool():
+    led = json.loads((ROOT / "publish" / "ledger_podcast_reels.json").read_text(encoding="utf-8"))
+    keys = sorted((k for k in led if k.endswith("@v2")), key=lambda k: int(re.sub(r"\D", "", k.split("@")[0])))
+    return [{"clip": k.split("@")[0], "ledger_key": k, "creative_id": cid_of(led[k]["url"]), "name": led[k]["creative"]}
+            for k in keys]
+
+
+def cmd_plan(d0, d1):
+    posts = all_posts()
+    used = {p["creative"]["id"] for p in posts if p.get("creative")}
+    queued = [p for p in posts if p["status"] == "QUEUED" and p["kind"] in QURAN_KINDS and p.get("scheduledFor")
+              and p["accountId"] in (FB, IG, TT)]
+    start = dt.datetime.fromisoformat(iso(d0, "00:00"))
+    keep = [p for p in queued if dt.datetime.fromisoformat(p["scheduledFor"].replace("Z", "+00:00")) < start]
+    move = [p for p in queued if p not in keep]
+    by_cr = {}
+    for p in sorted(move, key=lambda p: p["scheduledFor"]):
+        by_cr.setdefault(p["creative"]["id"], {"name": p["creative"]["name"], "old": p["scheduledFor"], "posts": []})
+        by_cr[p["creative"]["id"]]["posts"].append({"id": p["id"], "kind": p["kind"]})
+    quran = [{"creative_id": c, **v, "source": "already planned"} for c, v in by_cr.items()]
+    days = [d0 + dt.timedelta(days=i) for i in range((d1 - d0).days + 1)]
+    need = 2 * len(days) - len(quran)
+    extra = quran_pool(used)[:max(0, need)]
+    quran += [{"creative_id": e["creative_id"], "name": e["name"], "source": "new", "posts": []} for e in extra]
+    hadith, podcast = hadith_pool(), podcast_pool()
+    plan, hi, pi = [], 0, 0
+    for i, day in enumerate(days):
+        for slot, hhmm in SLOTS.items():
+            at = iso(day, hhmm)
+            if slot in ("q1", "q2"):
+                k = 2 * i + (slot == "q2")
+                if k < len(quran):
+                    plan.append({"at": at, "series": "quran", **quran[k]})
+            elif slot == "podcast" and pi < len(podcast):
+                plan.append({"at": at, "series": "podcast", "source": "new", **podcast[pi]}); pi += 1
+            elif hi < len(hadith):
+                plan.append({"at": at, "series": "hadith", "source": "new", **hadith[hi]}); hi += 1
+    ids = [p["creative_id"] for p in plan]
+    assert len(ids) == len(set(ids)), "a creative is planned twice"
+    OUTDIR.mkdir(parents=True, exist_ok=True)
+    out = OUTDIR / f"plan-{d0}_{d1}.json"
+    summary = {"from": str(d0), "to": str(d1), "slots_utc": SLOTS, "kept_before_start": len({p["creative"]["id"] for p in keep}),
+               "counts": {s: sum(1 for p in plan if p["series"] == s) for s in ("quran", "hadith", "podcast")},
+               "quran_moved": sum(1 for p in plan if p["series"] == "quran" and p["source"] != "new"),
+               "quran_new": sum(1 for p in plan if p["series"] == "quran" and p["source"] == "new")}
+    out.write_text(json.dumps({"summary": summary, "items": plan}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(out.relative_to(ROOT), json.dumps(summary, ensure_ascii=False))
+
+
+def targets(item):
+    cr = api("GET", f"/creatives/{item['creative_id']}")
+    cap = next((t["body"] for t in cr["texts"] if t["label"] == "Instagram caption"), "")
+    tg = [{"accountId": FB, "kind": "FB_REEL", "template": {"captionLabel": "Instagram", "hashtags": False}},
+          {"accountId": IG, "kind": "IG_REEL", "template": {"captionLabel": "Instagram", "hashtags": False, "shareToFeed": True},
+           "overrides": {"caption": keep5(cap)}},
+          {"accountId": TT, "kind": "TIKTOK_VIDEO", "template": {"privacyLevel": "SELF_ONLY"}}]
+    if item["series"] == "hadith":
+        tg.append({"accountId": YT, "kind": "YT_SHORT", "template": {"titleLabel": "YouTube title", "descriptionLabel":
+                   "YouTube description", "categoryId": "27", "privacy": "public"}})
+    elif item["series"] == "podcast":                     # « علاقات - <title> - cNN - v2 »
+        title = re.sub(r"^علاقات - ", "", re.sub(r" - c\d+ - v\d+$", "", cr["name"])).strip()
+        tg.append({"accountId": YT, "kind": "YT_SHORT", "template": {"categoryId": "27", "privacy": "public"},
+                   "overrides": {"title": f"{title} | علاقات"[:100], "description": cap}})
+    return tg
+
+
+def cmd_apply(path):
+    plan = json.loads(Path(path).read_text(encoding="utf-8"))
+    sf = Path(path).with_name(Path(path).name.replace("plan-", "state-"))
+    state = json.loads(sf.read_text(encoding="utf-8")) if sf.exists() else {}
+    now = dt.datetime.now(dt.timezone.utc)
+    for n, item in enumerate(plan["items"], 1):
+        key = f"{item['at']}|{item['creative_id']}"
+        if state.get(key, {}).get("done"):
+            continue
+        if dt.datetime.fromisoformat(item["at"]) <= now + dt.timedelta(minutes=10):
+            state[key] = {"done": False, "error": "time already passed"}; continue
+        try:
+            if item["series"] == "quran" and item["source"] != "new":
+                for p in item["posts"]:
+                    api("PATCH", f"/posts/{p['id']}", {"scheduledFor": item["at"]})
+                state[key] = {"done": True, "moved": [p["id"] for p in item["posts"]]}
+            else:
+                tg = targets(item)
+                chk = api("POST", f"/creatives/{item['creative_id']}/plan", {"when": {"mode": "at", "at": item["at"]},
+                                                                            "targets": tg, "checkOnly": True})
+                bad = [(r["kindLabel"], r["errors"]) for r in chk["results"] if not r["ok"]]
+                if bad:
+                    state[key] = {"done": False, "error": f"check failed: {bad}"}
+                else:
+                    res = api("POST", f"/creatives/{item['creative_id']}/plan", {"when": {"mode": "at", "at": item["at"]},
+                                                                                "targets": tg})
+                    state[key] = {"done": bool(res.get("created")), "result": res.get("posts") or res.get("results")}
+        except Exception as e:                                   # noqa: BLE001 — keep going, report at the end
+            state[key] = {"done": False, "error": str(e)[:400]}
+        sf.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+        if n % 20 == 0 or not state[key]["done"]:
+            print(f"  {n}/{len(plan['items'])} {item['at']} {item['series']}: {'ok' if state[key]['done'] else state[key]['error']}",
+                  flush=True)
+    done = sum(1 for v in state.values() if v.get("done"))
+    print(f"applied: {done}/{len(plan['items'])} done; state {sf}")
+
+
+def cmd_check(path):
+    plan = json.loads(Path(path).read_text(encoding="utf-8"))
+    d0, d1 = plan["summary"]["from"], plan["summary"]["to"]
+    cal = api("GET", f"/calendar?from={d0}T00:00:00Z&to={d1}T23:59:59Z")["events"]
+    got = {}
+    for e in cal:
+        if e.get("creative") and e["accountId"] in (FB, IG, TT, YT) and e["status"] in ("QUEUED", "PLANNED"):
+            got.setdefault((e["at"][:16], e["creative"]["id"]), set()).add(e["kind"])
+    bad = 0
+    for item in plan["items"]:
+        want = set(QURAN_KINDS) | ({"YT_SHORT"} if item["series"] != "quran" else set())
+        have = got.get((item["at"][:16], item["creative_id"]), set())
+        if not want <= have or (item["series"] == "quran" and "YT_SHORT" in have):
+            bad += 1
+            print("  MISMATCH", item["at"], item["series"], item.get("name") or item.get("reel") or item.get("clip"), sorted(have))
+    per_day = {}
+    for (at, _), kinds in got.items():
+        per_day.setdefault(at[:10], set()).add(at[11:16])
+    print(f"checked {len(plan['items'])} planned reels: {bad} mismatch(es); slots per day: "
+          f"{sorted({tuple(sorted(v)) for v in per_day.values()})}")
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    if cmd == "plan":
+        a = sys.argv.index("--from"); b = sys.argv.index("--to")
+        cmd_plan(dt.date.fromisoformat(sys.argv[a + 1]), dt.date.fromisoformat(sys.argv[b + 1]))
+    elif cmd == "apply":
+        cmd_apply(sys.argv[2])
+    elif cmd == "check":
+        cmd_check(sys.argv[2])

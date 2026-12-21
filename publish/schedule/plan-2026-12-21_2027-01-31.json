@@ -1,0 +1,2160 @@
+{
+ "summary": {
+  "from": "2026-12-21",
+  "to": "2027-01-31",
+  "slots_utc": {
+   "q1": "08:00",
+   "hadith": "12:00",
+   "podcast": "16:00",
+   "q2": "20:00"
+  },
+  "kept_before_start": 1,
+  "counts": {
+   "quran": 84,
+   "hadith": 46,
+   "podcast": 38
+  },
+  "quran_moved": 54,
+  "quran_new": 30
+ },
+ "items": [
+  {
+   "at": "2026-12-21T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtayl6t06oy0uo89iigaqgz",
+   "name": "Reel - 9:75-79 At-Tawbah - العهد المنكوث - Dussary",
+   "old": "2026-12-21T08:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt0u0q003c3ep5jkezfn63",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl3ofb00913dmmado7qty4",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl3of900903dmmf4hjjwq1",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-21T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h7191_P",
+   "ledger_key": "h7191_P@v2",
+   "creative_id": "cmxvvg4v902dn0utjpih6zwwl"
+  },
+  {
+   "at": "2026-12-21T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c01",
+   "ledger_key": "c01@v2",
+   "creative_id": "cmxvwelb802ff0utj13dibrv7",
+   "name": "علاقات - السيف والغمد في العلاقات - c01 - v2"
+  },
+  {
+   "at": "2026-12-21T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwv2jobn0ab40uo8yqhjk7f1",
+   "name": "Reel - 3:66-69 Ali 'Imran - الانتساب إلى إبراهيم - Dussary - v3",
+   "old": "2026-12-21T14:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt0wxt003f3ep5pe3bf6vb",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl3q81009a3dmm66o7sju4",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl3q8000993dmmnpe1ggec",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-22T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtj9bf007ql0uo8dguyz2nd",
+   "name": "Reel - 12:78-79 Yusuf - رجاء الإخوة - Dussary",
+   "old": "2026-12-21T20:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt0zsc003i3ep5vr8r92nu",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl3rzm009j3dmm60ml4z4f",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl3rzl009i3dmmufa2c80n",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-22T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h6469_P",
+   "ledger_key": "h6469_P@v2",
+   "creative_id": "cmxvvevxo02ci0utj1vad9x3w"
+  },
+  {
+   "at": "2026-12-22T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c02",
+   "ledger_key": "c02@v2",
+   "creative_id": "cmxvwep8w02fp0utjl9z49y12",
+   "name": "علاقات - تسويق الذات بين الناس - c02 - v2"
+  },
+  {
+   "at": "2026-12-22T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtetwpc074e0uo8q70cxigs",
+   "name": "Reel - 10:75-78 Yunus - مخاطبة فرعون - Dussary",
+   "old": "2026-12-22T08:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt12kw003l3ep53ycdtp8x",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl3trv009s3dmm14drei88",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl3tru009r3dmmtxk0p3b5",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-23T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwt3hczg05va0uo8gdq9f6of",
+   "name": "Reel - 7:125-126 Al-A'raf - ثبات المؤمنين - Dussary",
+   "old": "2026-12-22T14:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt15dx003o3ep5n1cqs96l",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdlaevp00ns3dmml21sop9b",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdlaevo00nr3dmmlbr3owmo",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-23T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h6468_P",
+   "ledger_key": "h6468_P",
+   "creative_id": "cmxvqc3pe023n0utjzspz5dom"
+  },
+  {
+   "at": "2026-12-23T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c03",
+   "ledger_key": "c03@v2",
+   "creative_id": "cmxvwew4u02fz0utjadr94vac",
+   "name": "علاقات - العفو قبل فوات الأوان - c03 - v2"
+  },
+  {
+   "at": "2026-12-23T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtj49or07kp0uo8mvk5smjc",
+   "name": "Reel - 12:16-18 Yusuf - حيلة الإخوة - Dussary",
+   "old": "2026-12-22T20:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt1876003r3ep5vyqa006r",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl3xci00aa3dmm3crfverl",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl3xch00a93dmmxf2ra0vw",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-24T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtmsdvs07xv0uo8kju5xpf3",
+   "name": "Reel - 13:25-26 Ar-Ra'd - صفات المفسدين - Dussary",
+   "old": "2026-12-23T08:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt1b1g003u3ep5c9tz05vu",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdlxno800s93dmmhx7tv8ss",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdlxno700s83dmmdx7jiuti",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-24T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h6272_P",
+   "ledger_key": "h6272_P",
+   "creative_id": "cmxvvejbv02c40utjggv032wv"
+  },
+  {
+   "at": "2026-12-24T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c04",
+   "ledger_key": "c04@v2",
+   "creative_id": "cmxvweywj02g90utjis7o3g2z",
+   "name": "علاقات - أمير وأسير ونظير - c04 - v2"
+  },
+  {
+   "at": "2026-12-24T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtmisme07rw0uo8p37seyg2",
+   "name": "Reel - 12:86-89 Yusuf - الأمل في الله - Dussary",
+   "old": "2026-12-23T14:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt1dv0003x3ep5j8gsepzn",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl40yq00as3dmmjwc7abdt",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl40yo00ar3dmmxmr8he21",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-25T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwt693pz061m0uo88nw7mmms",
+   "name": "Reel - 7:177-178 Al-A'raf - التوفيق والخذلان - Dussary",
+   "old": "2026-12-23T20:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt1gpi00403ep5t90eanl8",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdlah9700o13dmm75st4zam",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdlah9600o03dmm6m7ae365",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-25T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h6258_P",
+   "ledger_key": "h6258_P",
+   "creative_id": "cmxvqbjgy02380utj8szb47os"
+  },
+  {
+   "at": "2026-12-25T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c05",
+   "ledger_key": "c05@v2",
+   "creative_id": "cmxvwf31x02gj0utjvxwdyb46",
+   "name": "علاقات - الفجوة بين حقيقتك ومظهرك - c05 - v2"
+  },
+  {
+   "at": "2026-12-25T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwv2831d0a4d0uo8y2gy93sc",
+   "name": "Reel - 2:261-263 Al-Baqarah - مضاعفة أجر المنفقين - Dussary - v3",
+   "old": "2026-12-24T08:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt1jii00433ep517cjogr1",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl44iq00ba3dmmt9l6lt8g",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl44ip00b93dmmah37mdv9",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-26T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwv2j4q40aa10uo8au3sguvw",
+   "name": "Reel - 3:42-46 Ali 'Imran - اصطفاء مريم - Dussary - v3",
+   "old": "2026-12-24T14:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt1mcu00463ep522n4q7ag",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl46bn00bj3dmmqyj4oo39",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl46bi00bi3dmma4c60a1z",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-26T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h6211_P",
+   "ledger_key": "h6211_P@v2",
+   "creative_id": "cmxvve9ts02bq0utjbnmjjiqo"
+  },
+  {
+   "at": "2026-12-26T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c06",
+   "ledger_key": "c06@v2",
+   "creative_id": "cmxvwf6uq02gt0utjj4t8uk1i",
+   "name": "علاقات - ارتباك اليوم الأول - c06 - v2"
+  },
+  {
+   "at": "2026-12-26T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtirlko07f50uo832zsr39i",
+   "name": "Reel - 11:87-89 Hud - غاية المصلح - Dussary",
+   "old": "2026-12-24T20:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt1p6e00493ep5s4fk4umb",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl483700bs3dmmivltc1yw",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl483600br3dmm1vk4krcg",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-27T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwuxibpp09tp0uo8jxoi04np",
+   "name": "Reel - 2:146-148 Al-Baqarah - معرفة وكتمان - Dussary - v4",
+   "old": "2026-12-25T08:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt1ryv004c3ep59zfaiak7",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl49wy00c13dmm97p3vzy7",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl49wx00c03dmmxppvzlx7",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-27T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5932_P",
+   "ledger_key": "h5932_P@v2",
+   "creative_id": "cmxvvdrsp02bd0utjtd8oddib"
+  },
+  {
+   "at": "2026-12-27T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c07",
+   "ledger_key": "c07@v2",
+   "creative_id": "cmxvwf8xf02h30utj84y6elj2",
+   "name": "علاقات - الثقة أم الغرور - c07 - v2"
+  },
+  {
+   "at": "2026-12-27T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwsyt3j3057p0uo8vz63n6ou",
+   "name": "Reel - 6:74-77 Al-An'am - إبراهيم يحاور قومه - Dussary",
+   "old": "2026-12-25T14:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt1us3004f3ep5ck1hryh8",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl4bp200ca3dmmxctmgy8r",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl4bp000c93dmm7u2eyeie",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-28T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwv28ki40a5g0uo8n8umtduf",
+   "name": "Reel - 2:274 Al-Baqarah - إنفاق في كل حال - Dussary - v3",
+   "old": "2026-12-25T20:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt275s004i3ep5oxeltd8y",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl4di400cj3dmm3ox04s2h",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl4di300ci3dmmar92uq12",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-28T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5906_P",
+   "ledger_key": "h5906_P@v2",
+   "creative_id": "cmxvvd8gv02b00utje8f8ccgy"
+  },
+  {
+   "at": "2026-12-28T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c08",
+   "ledger_key": "c08@v2",
+   "creative_id": "cmxvwfipp02hd0utjl9rdmhps",
+   "name": "علاقات - العطش إلى المديح - c08 - v2"
+  },
+  {
+   "at": "2026-12-28T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtmijr707r40uo8er15wtne",
+   "name": "Reel - 12:80-82 Yusuf - مشورة الكبير - Dussary",
+   "old": "2026-12-26T08:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt29zf004l3ep59mr616u3",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl4f9f00cs3dmm5laapv8g",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl4f9e00cr3dmmgasyvmia",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-29T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwv2kmsx0ada0uo8pdv2quhq",
+   "name": "Reel - 3:116-118 Ali 'Imran - إنفاق لا ينفع - Dussary - v3",
+   "old": "2026-12-26T14:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt2cse004o3ep5oiglh957",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl4h0t00d13dmmg6lh4rxk",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl4h0s00d03dmmj47z6k1b",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-29T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5866_P",
+   "ledger_key": "h5866_P@v2",
+   "creative_id": "cmxvvcub702an0utjcricxjfb"
+  },
+  {
+   "at": "2026-12-29T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c09",
+   "ledger_key": "c09@v2",
+   "creative_id": "cmxvwfm6802hn0utjbe9uh7cw",
+   "name": "علاقات - حين نختبئ ليبحثوا عنا - c09 - v2"
+  },
+  {
+   "at": "2026-12-29T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwsqsk7204ks0uo82ticbtta",
+   "name": "Reel - 5:14 Al-Ma'idah - ميثاق النصارى - Dussary",
+   "old": "2026-12-26T20:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt2fop004r3ep5f1uebif1",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdlajku00oa3dmmf3sgb1sl",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdlajkt00o93dmmz8buafnx",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-30T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwsqj8bs04a60uo8uc0r2xa1",
+   "name": "Reel - 4:109-112 An-Nisa - الجدال عن الخائنين - Dussary",
+   "old": "2026-12-27T08:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt2il9004u3ep5uwktlu5x",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl4kkb00dj3dmmyywcewg6",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl4kka00di3dmmf8t9x1kl",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-30T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5808_P",
+   "ledger_key": "h5808_P",
+   "creative_id": "cmxvqb0y8022u0utjnv8y7oz7"
+  },
+  {
+   "at": "2026-12-30T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c10",
+   "ledger_key": "c10@v2",
+   "creative_id": "cmxvwfso102hx0utjqm1ya54d",
+   "name": "علاقات - حجم الناس في عينيك - c10 - v2"
+  },
+  {
+   "at": "2026-12-30T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtazi7906ra0uo875dagfw3",
+   "name": "Reel - 9:94-96 At-Tawbah - أعذار مردودة - Dussary",
+   "old": "2026-12-27T14:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt2lem004x3ep5f543c92j",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl4mbv00ds3dmmes65r3mb",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl4mbt00dr3dmmcsqub5ue",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-31T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwsytcc205830uo8ie27g4ll",
+   "name": "Reel - 6:78-79 Al-An'am - براءة إبراهيم - Dussary",
+   "old": "2026-12-27T20:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt2o7r00503ep5tu3xabze",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdlbnm300oj3dmmiz26s5qm",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdlbnm200oi3dmmu0c7nr6a",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2026-12-31T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5735_P",
+   "ledger_key": "h5735_P@v2",
+   "creative_id": "cmxvxj1ow02sa0utj0l62eew1"
+  },
+  {
+   "at": "2026-12-31T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c11",
+   "ledger_key": "c11@v2",
+   "creative_id": "cmxvwfxla02i70utj4bkd6vze",
+   "name": "علاقات - بالون المديح الخارجي - c11 - v2"
+  },
+  {
+   "at": "2026-12-31T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtj8ky807on0uo8zfap190v",
+   "name": "Reel - 12:58-62 Yusuf - اللقاء الأول - Dussary",
+   "old": "2026-12-28T08:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt2r0h00533ep5vajtpu7r",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl4pwq00ea3dmmw7fzct5r",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl4pwo00e93dmmgxhewjrw",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-01T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtirscx07fj0uo80n8suav9",
+   "name": "Reel - 11:90-93 Hud - رهط شعيب - Dussary",
+   "old": "2026-12-28T14:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt2tso00563ep5si1thks5",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl4roq00ej3dmmjuy7g9f9",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl4rop00ei3dmmzrp5tvbx",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-01T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5658_P",
+   "ledger_key": "h5658_P@v2",
+   "creative_id": "cmxvvcn8r02aa0utj0f5l5cn0"
+  },
+  {
+   "at": "2027-01-01T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c12",
+   "ledger_key": "c12@v2",
+   "creative_id": "cmxvwg4th02ih0utjrpsrk7iy",
+   "name": "علاقات - التقبل لا الاستسلام - c12 - v2"
+  },
+  {
+   "at": "2027-01-01T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwunkv1408id0uo8e3g43jex",
+   "name": "Reel - 18:71-73 Al-Kahf - خرق السفينة - Dussary - v2",
+   "old": "2026-12-28T20:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt2wmr00593ep57lqcldlm",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdlbpzl00os3dmmf4yl8sd9",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdlbpzj00or3dmmcq5xvvsl",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-02T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwt3jg7s05zk0uo8dszcqg1j",
+   "name": "Reel - 7:163-165 Al-A'raf - حيلة السبت - Dussary",
+   "old": "2026-12-29T08:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt2zfs005c3ep53m2snbvj",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdlbsc800p13dmm5al6dhyw",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdlbsc600p03dmmvdfvhbf6",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-02T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5545_P",
+   "ledger_key": "h5545_P@v2",
+   "creative_id": "cmxvvcc4j029x0utjj77hwsjc"
+  },
+  {
+   "at": "2027-01-02T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c13",
+   "ledger_key": "c13@v2",
+   "creative_id": "cmxvwgap802ir0utjp3twwl5y",
+   "name": "علاقات - الأسرة مصدر الأمان - c13 - v2"
+  },
+  {
+   "at": "2027-01-02T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtipsd807bn0uo82v57pnhi",
+   "name": "Reel - 11:53-56 Hud - توكل هود - Dussary",
+   "old": "2026-12-29T14:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt329t005f3ep5sy21vofs",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl4wzj00fa3dmmg0au4856",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl4wze00f93dmm6yc5mhoe",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-03T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwsqkn7q04eu0uo8nreoc6wq",
+   "name": "Reel - 4:148-151 An-Nisa - الكلام السيئ والعفو - Dussary",
+   "old": "2026-12-29T20:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt352r005i3ep56bunyqqz",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl4ys500fj3dmm9r7fxs8t",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl4ys400fi3dmmveg6fh7s",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-03T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5516_P",
+   "ledger_key": "h5516_P@v3",
+   "creative_id": "cmxvzcqxc02wz0utjp2e0zs9b"
+  },
+  {
+   "at": "2027-01-03T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c14",
+   "ledger_key": "c14@v2",
+   "creative_id": "cmxvwgfst02j10utjkqzhq0su",
+   "name": "علاقات - انزل من القطار قليلا - c14 - v2"
+  },
+  {
+   "at": "2027-01-03T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwt6a8iv063y0uo86pid2ooi",
+   "name": "Reel - 7:199-200 Al-A'raf - مكارم الأخلاق - Dussary",
+   "old": "2026-12-30T08:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt37wc005l3ep5szcvbh92",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl50kf00fs3dmmvyvsbly8",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl50kd00fr3dmmk6pot5vw",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-04T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwuxni1s09zx0uo8xo85ovcp",
+   "name": "Reel - 15:68-79 Al-Hijr - عبرة للمتأملين - Dussary - v2",
+   "old": "2026-12-30T14:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt3apo005o3ep5w07f2aem",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl52be00g13dmm582ozm0n",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl52bd00g03dmmt1142itp",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-04T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5514_P",
+   "ledger_key": "h5514_P",
+   "creative_id": "cmxvvbz86029k0utjb5p564ag"
+  },
+  {
+   "at": "2027-01-04T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c15",
+   "ledger_key": "c15@v2",
+   "creative_id": "cmxvwgojt02jb0utjq8fqjest",
+   "name": "علاقات - العلاقة ليست عقدا - c15 - v2"
+  },
+  {
+   "at": "2027-01-04T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwun8iso08ap0uo8b7yvpwbj",
+   "name": "Reel - 4:26-29 An-Nisa - التيسير ورفع الحرج - Dussary - v2",
+   "old": "2026-12-30T20:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt3n0l005r3ep5ckjqxcyn",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl542o00ga3dmms1kw6ebk",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl542n00g93dmmux9yykkh",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-05T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwunjdqn08fi0uo83bbrga6d",
+   "name": "Reel - 18:37-41 Al-Kahf - نصيحة الصاحب المؤمن - Dussary - v2",
+   "old": "2026-12-31T08:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt3pua005u3ep5jqe82fs8",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdlbuq100pa3dmmww9q3zc7",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdlbupz00p93dmmc2ojb9q7",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-05T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5512_P",
+   "ledger_key": "h5512_P@v2",
+   "creative_id": "cmxvqaisi022g0utjmvbarg0k"
+  },
+  {
+   "at": "2027-01-05T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c16",
+   "ledger_key": "c16@v2",
+   "creative_id": "cmxvwgv3n02jl0utj1n8z0qq1",
+   "name": "علاقات - نصلح أم نستبدل - c16 - v2"
+  },
+  {
+   "at": "2027-01-05T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwse99ey03te0uo8vwesc48o",
+   "name": "Reel - 2:57-59 Al-Baqarah - نعم في التيه - Dussary - v3",
+   "old": "2026-12-31T14:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt3snf005x3ep510ud16n9",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl57n500gs3dmmgtsahple",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl57n400gr3dmm8ixix5cs",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-06T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtj90mt07pt0uo88r0lcueg",
+   "name": "Reel - 12:69-73 Yusuf - خطة الصواع - Dussary",
+   "old": "2026-12-31T20:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt3vh400603ep5hrwe41tp",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl59f400h13dmm09t820w2",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl59f300h03dmmt0tzjqls",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-06T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5503_P",
+   "ledger_key": "h5503_P",
+   "creative_id": "cmxvvbiig02960utjig701f6y"
+  },
+  {
+   "at": "2027-01-06T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c17",
+   "ledger_key": "c17@v2",
+   "creative_id": "cmxvwgxsm02jv0utjqba24rn2",
+   "name": "علاقات - الحاجات تبني العلاقات - c17 - v2"
+  },
+  {
+   "at": "2027-01-06T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtax90q06lg0uo87hsvj5yr",
+   "name": "Reel - 9:53-55 At-Tawbah - نفقات المنافقين - Dussary",
+   "old": "2027-01-01T08:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt3yal00633ep5qbexvuet",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdlbx1a00pj3dmmvqg0o65v",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdlbx1800pi3dmmkb2jrxvz",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-07T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwt3gyak05u40uo817qbmmr1",
+   "name": "Reel - 7:109-112 Al-A'raf - مشورة الملأ - Dussary",
+   "old": "2027-01-01T14:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt413g00663ep5lwul0u92",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl5cys00hj3dmmf3picc3k",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl5cyr00hi3dmmlzcbnj5a",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-07T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5497_P",
+   "ledger_key": "h5497_P@v2",
+   "creative_id": "cmxvxik0m02rx0utjzhg95055"
+  },
+  {
+   "at": "2027-01-07T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c18",
+   "ledger_key": "c18@v2",
+   "creative_id": "cmxvwh54l02k50utjyd4yhzn6",
+   "name": "علاقات - سؤال إلى رجل معمر - c18 - v2"
+  },
+  {
+   "at": "2027-01-07T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwt6k3r706d20uo8ayl4ou3f",
+   "name": "Reel - 8:72-73 Al-Anfal - المحبة والتناصر - Dussary",
+   "old": "2027-01-01T20:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt43x800693ep57zirhkb2",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdlbze900ps3dmmegk1jvxk",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdlbze700pr3dmm0a6mwx4a",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-08T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwunj5yv08f50uo8dzjnbbwm",
+   "name": "Reel - 18:32-36 Al-Kahf - الجنتان والغرور - Dussary - v2",
+   "old": "2027-01-02T08:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt46r1006c3ep5l4d6e4yf",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl5gjf00i13dmmjrhbeps6",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl5gje00i03dmmxkeo229v",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-08T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5479_P",
+   "ledger_key": "h5479_P@v2",
+   "creative_id": "cmxvqabx102230utj1jd8xxlw"
+  },
+  {
+   "at": "2027-01-08T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c19",
+   "ledger_key": "c19@v2",
+   "creative_id": "cmxvwh97a02kf0utjbn94z3rv",
+   "name": "علاقات - فخ العيش بسرعة - c19 - v2"
+  },
+  {
+   "at": "2027-01-08T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwt6kv8r06dg0uo8r8p6anik",
+   "name": "Reel - 8:74-75 Al-Anfal - جزاء المهاجرين - Dussary",
+   "old": "2027-01-02T14:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt49k1006f3ep5tjtarpxr",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdld3hp00q13dmmm7cu24xt",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdld3hm00q03dmmdhkrapul",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-09T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwt3ikxw05xm0uo8qhcp620f",
+   "name": "Reel - 7:148-149 Al-A'raf - عبادة العجل - Dussary",
+   "old": "2027-01-02T20:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt4cfq006i3ep5xr2y2ftn",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl5k4e00ij3dmmwiv8iwo1",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl5k4c00ii3dmmgmcr21le",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-09T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5449_P",
+   "ledger_key": "h5449_P@v2",
+   "creative_id": "cmxvq9vtm021q0utjs3d9s2fr"
+  },
+  {
+   "at": "2027-01-09T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c20",
+   "ledger_key": "c20@v2",
+   "creative_id": "cmxvwhc3n02kp0utj62xr7fou",
+   "name": "علاقات - الفضل فوق العدل - c20 - v2"
+  },
+  {
+   "at": "2027-01-09T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwv288cy0a4q0uo8qyvrbh3p",
+   "name": "Reel - 2:264-265 Al-Baqarah - مبطلات الصدقة - Dussary - v3",
+   "old": "2027-01-03T08:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt4fa5006l3ep53xo3otk7",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl5lvz00is3dmms4dux5sz",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl5lvx00ir3dmmavcivwkm",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-10T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtj8p8607p10uo8lsi9cff9",
+   "name": "Reel - 12:63-65 Yusuf - طلب الأخ - Dussary",
+   "old": "2027-01-03T14:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt4i3b006o3ep5re1ad5s0",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdld5vf00qa3dmm9fuoc3bb",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdld5vc00q93dmmeahnffml",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-10T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5437_P",
+   "ledger_key": "h5437_P@v2",
+   "creative_id": "cmxvvb3sp028s0utj9rvt1kdj"
+  },
+  {
+   "at": "2027-01-10T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c21",
+   "ledger_key": "c21@v2",
+   "creative_id": "cmxvwhggp02kz0utjnkzoht0d",
+   "name": "علاقات - درس من السباك - c21 - v2"
+  },
+  {
+   "at": "2027-01-10T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwv2iaxt0a880uo88cg7du5e",
+   "name": "Reel - 3:8-9 Ali 'Imran - دعاء الراسخين - Dussary - v3",
+   "old": "2027-01-03T20:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt4kw5006r3ep5ntjzol63",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl5pg300ja3dmmt7err5m3",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl5pg100j93dmmr9ni553e",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-11T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwuxjh9z09vv0uo814sovisi",
+   "name": "Reel - 2:196 Al-Baqarah - مناسك الإحرام والهدي - Dussary - v4",
+   "old": "2027-01-04T08:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt4nrm006u3ep5e9oouxs8",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl5r7z00jj3dmmlczegla0",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl5r7y00ji3dmmlvf8pu6v",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-11T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5382_P",
+   "ledger_key": "h5382_P@v2",
+   "creative_id": "cmxvq9qbh021d0utjt19gqovj"
+  },
+  {
+   "at": "2027-01-11T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c22",
+   "ledger_key": "c22@v2",
+   "creative_id": "cmxvwlc0o02lm0utjbgqxv8gw",
+   "name": "علاقات - التفسير يصنع ردك - c22 - v2"
+  },
+  {
+   "at": "2027-01-11T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwsqsvfb04ll0uo8gn3mh81o",
+   "name": "Reel - 5:18 Al-Ma'idah - دعوى البنوة - Dussary",
+   "old": "2027-01-04T14:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt4ql6006x3ep5i1einhx1",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl5szr00js3dmmm9zr9og8",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl5szn00jr3dmmi25ydted",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-12T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwuxaybe09pz0uo8q204dna3",
+   "name": "Reel - 2:197-198 Al-Baqarah - أشهر الحج والتزود - Dussary - v3",
+   "old": "2027-01-04T20:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt530f00703ep5mc7olwni",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl5uri00k13dmmr3yf7rwv",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl5urh00k03dmmdsszl7k2",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-12T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5372_P",
+   "ledger_key": "h5372_P@v2",
+   "creative_id": "cmxvq9c4m02100utj07qnutfk"
+  },
+  {
+   "at": "2027-01-12T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c23",
+   "ledger_key": "c23@v2",
+   "creative_id": "cmxvwle8702lw0utjvu1sj9wn",
+   "name": "علاقات - أحسن الظن لترتاح - c23 - v2"
+  },
+  {
+   "at": "2027-01-12T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwsut9e5051c0uo8jt3w7krl",
+   "name": "Reel - 6:8-11 Al-An'am - طلب رسول ملائكي - Dussary",
+   "old": "2027-01-05T08:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt55wt00733ep5a0ll04x0",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdld88e00qj3dmmzeseqfl4",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdld88c00qi3dmm2c1rwmfm",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-13T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwteqbx306yi0uo8oi6dam2d",
+   "name": "Reel - 10:21 Yunus - نسيان النعمة - Dussary",
+   "old": "2027-01-05T14:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt58ql00763ep56d55tf30",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl5yb600kj3dmmv2yrfjxh",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl5yb400ki3dmmpt92zrca",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-13T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5368_P",
+   "ledger_key": "h5368_P",
+   "creative_id": "cmxvvapq6028f0utjhhjeaify"
+  },
+  {
+   "at": "2027-01-13T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c24",
+   "ledger_key": "c24@v2",
+   "creative_id": "cmxvwlhxy02m60utj3vi8t9u2",
+   "name": "علاقات - لكل دائرة حقها - c24 - v2"
+  },
+  {
+   "at": "2027-01-13T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwuxjm4q09w80uo85725g5xl",
+   "name": "Reel - 2:199-201 Al-Baqarah - الذكر والدعاء في الحج - Dussary - v4",
+   "old": "2027-01-05T20:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt5bkf00793ep575xrf25l",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdldaka00qs3dmmsdhc5qxf",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdldak900qr3dmmtk8omp87",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-14T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwseeypt03w30uo80elfj52e",
+   "name": "Reel - 3:17-19 Ali 'Imran - شهادة التوحيد - Dussary - v2",
+   "old": "2027-01-06T08:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt5eg6007c3ep5wyb7pb46",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl61ud00l13dmmrd2mpktz",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl61uc00l03dmm23oawnjp",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-14T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5365_P",
+   "ledger_key": "h5365_P@v2",
+   "creative_id": "cmxvq8te6020n0utjeecj9agc"
+  },
+  {
+   "at": "2027-01-14T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c25",
+   "ledger_key": "c25@v2",
+   "creative_id": "cmxvwlln202mg0utj7izmrtit",
+   "name": "علاقات - نهاية بلا خصومة - c25 - v2"
+  },
+  {
+   "at": "2027-01-14T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwsumqq404ve0uo863fll2j2",
+   "name": "Reel - 5:87-89 Al-Ma'idah - كفارة اليمين - Dussary",
+   "old": "2027-01-06T14:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt5h9u007f3ep5msz7m6an",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl63mr00la3dmmb7tvn53n",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl63mq00l93dmmskarpxty",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-15T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwuxb3n509qc0uo8r3hmuz88",
+   "name": "Reel - 2:218-220 Al-Baqarah - ضرر المسكر ورعاية اليتيم - Dussary - v3",
+   "old": "2027-01-06T20:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt5k33007i3ep5nm6ardn2",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl65fq00lj3dmmkfcvgwh9",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl65fp00li3dmm6j5dki4a",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-15T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5354_P",
+   "ledger_key": "h5354_P",
+   "creative_id": "cmxvq89i902090utj19eaou5l"
+  },
+  {
+   "at": "2027-01-15T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c26",
+   "ledger_key": "c26@v2",
+   "creative_id": "cmxvwlqcj02mq0utj2rpbcgdc",
+   "name": "علاقات - حين تموت العلاقة بصمت - c26 - v2"
+  },
+  {
+   "at": "2027-01-15T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwt3gcl605sy0uo8xdi4s9q9",
+   "name": "Reel - 7:93-95 Al-A'raf - سنة الابتلاء - Dussary",
+   "old": "2027-01-07T08:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt5myc007l3ep5088g9dke",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl677h00ls3dmm6e8izuot",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl677g00lr3dmmf7qd42dj",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-16T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwse9e8x03tr0uo82baj512c",
+   "name": "Reel - 2:67-69 Al-Baqarah - ذبح البقرة - Dussary - v3",
+   "old": "2027-01-07T14:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt5pr3007o3ep55nrgvh4g",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdl68yy00m13dmmgwubj7ki",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdl68yu00m03dmmxk0u3mfb",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-16T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5346_P",
+   "ledger_key": "h5346_P",
+   "creative_id": "cmxvv9vwy027m0utjri4j2ht0"
+  },
+  {
+   "at": "2027-01-16T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c27",
+   "ledger_key": "c27@v2",
+   "creative_id": "cmxvwlu4b02n00utjracgmtgr",
+   "name": "علاقات - علاقات يجمعها المكان - c27 - v2"
+  },
+  {
+   "at": "2027-01-16T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwt3gs1v05tq0uo8evzh3s4u",
+   "name": "Reel - 7:103-108 Al-A'raf - معجزات موسى - Dussary",
+   "old": "2027-01-07T20:00:00.000Z",
+   "posts": [
+    {
+     "id": "cmxdt5smd007r3ep52ui8jsdz",
+     "kind": "TIKTOK_VIDEO"
+    },
+    {
+     "id": "cmxdldcys00r13dmmcc3ujiec",
+     "kind": "IG_REEL"
+    },
+    {
+     "id": "cmxdldcyq00r03dmmzsg8g701",
+     "kind": "FB_REEL"
+    }
+   ],
+   "source": "already planned"
+  },
+  {
+   "at": "2027-01-17T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwsfxn7r041b0uo84i4m0rtv",
+   "name": "Reel - 1:1-7 Al-Fatihah - أعظم سورة - Dussary - v4",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-17T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5351_P",
+   "ledger_key": "h5351_P",
+   "creative_id": "cmxvva97802800utj44v0ai9e"
+  },
+  {
+   "at": "2027-01-17T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c28",
+   "ledger_key": "c28@v2",
+   "creative_id": "cmxvwhkcv02l90utjswrog4jh",
+   "name": "علاقات - أنت تختار من يبقى - c28 - v2"
+  },
+  {
+   "at": "2027-01-17T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwsee80k03v00uo8j732254c",
+   "name": "Reel - 3:1-5 Ali 'Imran - الكتب المنزلة - Dussary - v2",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-18T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwun6wfy08730uo8w5kug0j6",
+   "name": "Reel - 4:3-5 An-Nisa - تعدد الزوجات والمهر - Dussary - v2",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-18T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5326_P",
+   "ledger_key": "h5326_P",
+   "creative_id": "cmxvv9f0102780utjjqqfet7w"
+  },
+  {
+   "at": "2027-01-18T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c29",
+   "ledger_key": "c29@v2",
+   "creative_id": "cmxvwm6tw02na0utjl9ob106y",
+   "name": "علاقات - شبكة المتأثرين بخلافك - c29 - v2"
+  },
+  {
+   "at": "2027-01-18T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwsqrox504ig0uo8bskzqx6t",
+   "name": "Reel - 5:1-2 Al-Ma'idah - الوفاء بالعقود - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-19T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwsusxb6050k0uo8x5seub2h",
+   "name": "Reel - 6:1-5 Al-An'am - الثناء على الخالق - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-19T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5036_P",
+   "ledger_key": "h5036_P@v2",
+   "creative_id": "cmxvq7rdc01zv0utj71i2y62v"
+  },
+  {
+   "at": "2027-01-19T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c30",
+   "ledger_key": "c30@v2",
+   "creative_id": "cmxvwmbti02nk0utj3k99dwf4",
+   "name": "علاقات - الضغينة سجن لصاحبها - c30 - v2"
+  },
+  {
+   "at": "2027-01-19T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwsz0a3405ib0uo8ucb4chjz",
+   "name": "Reel - 7:1-4 Al-A'raf - رسالة الإنذار - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-20T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwt6g5qp064v0uo84027nx12",
+   "name": "Reel - 8:1-5 Al-Anfal - صفات أهل الإيمان - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-20T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h4939_P",
+   "ledger_key": "h4939_P",
+   "creative_id": "cmxvq7chn01zh0utjlm0f0y51"
+  },
+  {
+   "at": "2027-01-20T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c31",
+   "ledger_key": "c31@v2",
+   "creative_id": "cmxvwmf0j02nu0utjxxqjygu6",
+   "name": "علاقات - بين المحبة والتعلق المرهق - c31 - v2"
+  },
+  {
+   "at": "2027-01-20T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwt6nvyr06dy0uo8kmd6rezy",
+   "name": "Reel - 9:1-3 At-Tawbah - إعلان يوم النحر - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-21T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwteoyln06w60uo89b8npeb6",
+   "name": "Reel - 10:1-3 Yunus - القرآن والرسالة - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-21T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h4723_P",
+   "ledger_key": "h4723_P@v2",
+   "creative_id": "cmxvmqmdh01wo0utjtdkaepbd"
+  },
+  {
+   "at": "2027-01-21T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c32",
+   "ledger_key": "c32@v2",
+   "creative_id": "cmxvwmikp02o40utj91woerk8",
+   "name": "علاقات - علامات التعلق المؤذي - c32 - v2"
+  },
+  {
+   "at": "2027-01-21T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwteyop0076u0uo8a5bzgg3r",
+   "name": "Reel - 11:1-4 Hud - رسالة القرآن - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-22T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtj3jkp07j50uo8oz1uaxzu",
+   "name": "Reel - 12:1-4 Yusuf - الرؤيا الصادقة - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-22T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h4719_P",
+   "ledger_key": "h4719_P@v2",
+   "creative_id": "cmxvq6u7q01z30utjqkm8imn3"
+  },
+  {
+   "at": "2027-01-22T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c33",
+   "ledger_key": "c33@v2",
+   "creative_id": "cmxvwmlwo02oe0utj3x0hjhob",
+   "name": "علاقات - لماذا ينقلب التعلق عداوة - c33 - v2"
+  },
+  {
+   "at": "2027-01-22T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtmpp7n07uc0uo89ajiptke",
+   "name": "Reel - 13:1-3 Ar-Ra'd - آيات في الكون - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-23T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtn13xx080t0uo82c6fa31a",
+   "name": "Reel - 14:1-3 Ibrahim - رسالة الهداية - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-23T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h4717_P",
+   "ledger_key": "h4717_P",
+   "creative_id": "cmxvq6fmi01yp0utjv02tcypv"
+  },
+  {
+   "at": "2027-01-23T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c34",
+   "ledger_key": "c34@v2",
+   "creative_id": "cmxvwmqr102oo0utjzvgelqiz",
+   "name": "علاقات - لا تختصر حياتك بشخص - c34 - v2"
+  },
+  {
+   "at": "2027-01-23T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmws1o0zt03ri0uo8qr5v2z90",
+   "name": "Reel - 15:6-15 Al-Hijr - عناد المستهزئين - Dussary - v2",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-24T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtn5rev085x0uo85d67pv6k",
+   "name": "Reel - 18:1-5 Al-Kahf - الكتاب والإنذار - Dussary - v2",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-24T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h4704_P",
+   "ledger_key": "h4704_P@v3",
+   "creative_id": "cmxvzcjo002wm0utjp1kf78sh"
+  },
+  {
+   "at": "2027-01-24T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c35",
+   "ledger_key": "c35@v2",
+   "creative_id": "cmxvwmu7q02oy0utjedgsvyu0",
+   "name": "علاقات - مراحل نشوء العلاقة - c35 - v2"
+  },
+  {
+   "at": "2027-01-24T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwseedgn03vd0uo8y2pouci0",
+   "name": "Reel - 3:6-7 Ali 'Imran - المحكم والمتشابه - Dussary - v2",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-25T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwun75zz087t0uo8g3qogjx8",
+   "name": "Reel - 4:8-10 An-Nisa - الإحسان عند القسمة - Dussary - v2",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-25T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h4709_P",
+   "ledger_key": "h4709_P",
+   "creative_id": "cmxvv8xy1026t0utj38l9w3aa"
+  },
+  {
+   "at": "2027-01-25T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c36",
+   "ledger_key": "c36@v2",
+   "creative_id": "cmxvwmy4x02p80utjhefnqtg5",
+   "name": "علاقات - لا أحد بلا عيوب - c36 - v2"
+  },
+  {
+   "at": "2027-01-25T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwsqrth304iu0uo87mfengid",
+   "name": "Reel - 5:3 Al-Ma'idah - المحرمات من الأطعمة - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-26T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwsut140050y0uo8i4g8gqf2",
+   "name": "Reel - 6:6-7 Al-An'am - عبرة القرون - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-26T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h4555_P",
+   "ledger_key": "h4555_P@v2",
+   "creative_id": "cmxvmq75001wa0utj1hfzxanc"
+  },
+  {
+   "at": "2027-01-26T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c37",
+   "ledger_key": "c37@v2",
+   "creative_id": "cmxvwn24302pi0utjtjstrbdb",
+   "name": "علاقات - درجات التعامل مع المسيء - c37 - v2"
+  },
+  {
+   "at": "2027-01-26T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwsz0e4c05ip0uo82w7h1f4f",
+   "name": "Reel - 7:5-9 Al-A'raf - وزن الأعمال - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-27T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwt6gaia06590uo8xd71er2b",
+   "name": "Reel - 8:9-11 Al-Anfal - الإمداد والطمأنينة - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-27T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h4252_P",
+   "ledger_key": "h4252_P@v2",
+   "creative_id": "cmxvmpr4t01vx0utjvt3ymshm"
+  },
+  {
+   "at": "2027-01-27T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "c38",
+   "ledger_key": "c38@v2",
+   "creative_id": "cmxvwn8r902ps0utj6hdlrkm9",
+   "name": "علاقات - التعافي من علاقة مؤذية - c38 - v2"
+  },
+  {
+   "at": "2027-01-27T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwt6o5j106ec0uo86pciy9uz",
+   "name": "Reel - 9:4 At-Tawbah - الإسلام والوفاء - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-28T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtep3ku06wk0uo8uw02hp8a",
+   "name": "Reel - 10:4-5 Yunus - يقين البعث - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-28T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h4233_P",
+   "ledger_key": "h4233_P@v2",
+   "creative_id": "cmxvq63im01yb0utjvs5uvj8b"
+  },
+  {
+   "at": "2027-01-28T16:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h3880_P",
+   "ledger_key": "h3880_P@v2",
+   "creative_id": "cmxvmp97d01vk0utj230wfhic"
+  },
+  {
+   "at": "2027-01-28T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwteyxe807780uo8l6azypla",
+   "name": "Reel - 11:5-8 Hud - العلم المحيط - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-29T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtj3oni07jj0uo8836vxkux",
+   "name": "Reel - 12:5-6 Yusuf - تحذير الأب - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-29T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h3863_P",
+   "ledger_key": "h3863_P@v2",
+   "creative_id": "cmxvmoui101v70utjw4droxpi"
+  },
+  {
+   "at": "2027-01-29T16:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h3770_P",
+   "ledger_key": "h3770_P",
+   "creative_id": "cmxvv8kuo026f0utj48os9ja0"
+  },
+  {
+   "at": "2027-01-29T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtmq5gk07uq0uo8bt73p3w6",
+   "name": "Reel - 13:4 Ar-Ra'd - تفاضل الثمار - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-30T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtn19cl08170uo8b126jozb",
+   "name": "Reel - 14:4-6 Ibrahim - دروس الماضي - Dussary",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-30T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h3736_P",
+   "ledger_key": "h3736_P",
+   "creative_id": "cmxvxi3dd02rj0utjb6asfvtn"
+  },
+  {
+   "at": "2027-01-30T16:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h3732_P",
+   "ledger_key": "h3732_P@v2",
+   "creative_id": "cmxvmoc4e01uh0utj3f0i9uep"
+  },
+  {
+   "at": "2027-01-30T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmws1o7mq03rv0uo8bdeh5kfd",
+   "name": "Reel - 15:16-21 Al-Hijr - آيات الخلق والرزق - Dussary - v2",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-31T08:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwtn5xie086a0uo8mghhkorz",
+   "name": "Reel - 18:6-8 Al-Kahf - الدنيا دار اختبار - Dussary - v2",
+   "source": "new",
+   "posts": []
+  },
+  {
+   "at": "2027-01-31T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h3718_P",
+   "ledger_key": "h3718_P",
+   "creative_id": "cmxvxzq5q02vn0utju437k08d"
+  },
+  {
+   "at": "2027-01-31T16:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h3716_P",
+   "ledger_key": "h3716_P",
+   "creative_id": "cmxvdp49t01fg0utjfs6eurab"
+  },
+  {
+   "at": "2027-01-31T20:00:00+00:00",
+   "series": "quran",
+   "creative_id": "cmwv2ifdz0a8l0uo82dmfg88u",
+   "name": "Reel - 3:10-13 Ali 'Imran - عبرة الفئتين - Dussary - v3",
+   "source": "new",
+   "posts": []
+  }
+ ]
+}

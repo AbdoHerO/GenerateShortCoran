@@ -1,0 +1,2365 @@
+{
+ "platform": "without_riyaa",
+ "statuses": {
+  "status-ready": {
+   "en": "READY",
+   "ar": "جاهز للنشر",
+   "meaning_en": "Latest version, ElevenLabs voice and brand, checked. This is the creative to publish.",
+   "meaning_ar": "آخر نسخة، بصوت ElevenLabs والشعار، تم فحصها. هذه هي النسخة التي تُنشر."
+  },
+  "status-needs-review": {
+   "en": "NEEDS REVIEW",
+   "ar": "يحتاج مراجعة",
+   "meaning_en": "Latest version, but the owner must check it first. Do not schedule yet.",
+   "meaning_ar": "آخر نسخة، لكن يجب أن يراجعها المالك أولاً. لا تُجدول بعد."
+  },
+  "status-not-modified": {
+   "en": "NOT MODIFIED",
+   "ar": "لم يُعدَّل",
+   "meaning_en": "Not re-made with the new voice and brand. Do not schedule.",
+   "meaning_ar": "لم يُعَد بالصوت الجديد والشعار. لا تُجدول."
+  },
+  "status-superseded": {
+   "en": "SUPERSEDED",
+   "ar": "نسخة قديمة",
+   "meaning_en": "Old version: a newer version of this reel exists. Never publish this one.",
+   "meaning_ar": "نسخة قديمة: توجد نسخة أحدث من هذا الريل. لا تُنشر هذه أبداً."
+  }
+ },
+ "counts": {
+  "status-ready": 98,
+  "status-superseded": 72,
+  "status-needs-review": 5,
+  "status-not-modified": 1
+ },
+ "creatives": [
+  {
+   "ledger_key": "h10101_P",
+   "reel": "h10101_P",
+   "version": 1,
+   "creative_id": "cmxvv6lvu024w0utjpag6w5g0",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvv6lvu024w0utjpag6w5g0",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h10948_P",
+   "reel": "h10948_P",
+   "version": 1,
+   "creative_id": "cmxvv72rc025a0utjj3d1w3n8",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvv72rc025a0utjj3d1w3n8",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h10951_P",
+   "reel": "h10951_P",
+   "version": 1,
+   "creative_id": "cmxupb7dn01310utj34cjhg4h",
+   "url": "https://creatives.abdocloud.com/creatives/cmxupb7dn01310utj34cjhg4h",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h10951_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvv7ips025n0utj517isf20"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h10951_P@v2",
+   "reel": "h10951_P",
+   "version": 2,
+   "creative_id": "cmxvv7ips025n0utj517isf20",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvv7ips025n0utj517isf20",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h11287_P",
+   "reel": "h11287_P",
+   "version": 1,
+   "creative_id": "cmxu1fbbt00qg0utj5bffkw6p",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu1fbbt00qg0utj5bffkw6p",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h11287_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvv808e02610utj6t647o3j"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h11287_P@v2",
+   "reel": "h11287_P",
+   "version": 2,
+   "creative_id": "cmxvv808e02610utj6t647o3j",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvv808e02610utj6t647o3j",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h11289_P",
+   "reel": "h11289_P",
+   "version": 1,
+   "creative_id": "cmxuve81k01870utju8s4lgl2",
+   "url": "https://creatives.abdocloud.com/creatives/cmxuve81k01870utju8s4lgl2",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h11289_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvxgim702qe0utjje19hzpl"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h11289_P@v2",
+   "reel": "h11289_P",
+   "version": 2,
+   "creative_id": "cmxvxgim702qe0utjje19hzpl",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvxgim702qe0utjje19hzpl",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h11295_P",
+   "reel": "h11295_P",
+   "version": 1,
+   "creative_id": "cmxur5tze013y0utjgbvp2e16",
+   "url": "https://creatives.abdocloud.com/creatives/cmxur5tze013y0utjgbvp2e16",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h11295_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvxh55702qr0utjh5ju3mrw"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h11295_P@v2",
+   "reel": "h11295_P",
+   "version": 2,
+   "creative_id": "cmxvxh55702qr0utjh5ju3mrw",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvxh55702qr0utjh5ju3mrw",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h2758_P",
+   "reel": "h2758_P",
+   "version": 1,
+   "creative_id": "cmxvmixr501pm0utj4szphkvr",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmixr501pm0utj4szphkvr",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h2935_P",
+   "reel": "h2935_P",
+   "version": 1,
+   "creative_id": "cmxuvemqh018l0utj91cjg084",
+   "url": "https://creatives.abdocloud.com/creatives/cmxuvemqh018l0utj91cjg084",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h2935_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvijjci01fx0utjm21cxvtd"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h2935_P@v2",
+   "reel": "h2935_P",
+   "version": 2,
+   "creative_id": "cmxvijjci01fx0utjm21cxvtd",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvijjci01fx0utjm21cxvtd",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h2945_P",
+   "reel": "h2945_P",
+   "version": 1,
+   "creative_id": "cmxvmjdlu01q00utjnnpvo0yu",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmjdlu01q00utjnnpvo0yu",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h2979_P",
+   "reel": "h2979_P",
+   "version": 1,
+   "creative_id": "cmxur69qm014c0utjpjxydfwo",
+   "url": "https://creatives.abdocloud.com/creatives/cmxur69qm014c0utjpjxydfwo",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h2979_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvijxka01ga0utjqnf32aau"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h2979_P@v2",
+   "reel": "h2979_P",
+   "version": 2,
+   "creative_id": "cmxvijxka01ga0utjqnf32aau",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvijxka01ga0utjqnf32aau",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h2986_P",
+   "reel": "h2986_P",
+   "version": 1,
+   "creative_id": "cmxuwdozj019y0utjkmlipmwb",
+   "url": "https://creatives.abdocloud.com/creatives/cmxuwdozj019y0utjkmlipmwb",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h2986_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvike8c01gn0utjyupc6x32"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h2986_P@v2",
+   "reel": "h2986_P",
+   "version": 2,
+   "creative_id": "cmxvike8c01gn0utjyupc6x32",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvike8c01gn0utjyupc6x32",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3013_P",
+   "reel": "h3013_P",
+   "version": 1,
+   "creative_id": "cmxuswp22015p0utjw4t7nmkb",
+   "url": "https://creatives.abdocloud.com/creatives/cmxuswp22015p0utjw4t7nmkb",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3013_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvikrd401h10utj70g7hzx3"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3013_P@v2",
+   "reel": "h3013_P",
+   "version": 2,
+   "creative_id": "cmxvikrd401h10utj70g7hzx3",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvikrd401h10utj70g7hzx3",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3017_P",
+   "reel": "h3017_P",
+   "version": 1,
+   "creative_id": "cmxur6u1y014q0utj6z6v8q12",
+   "url": "https://creatives.abdocloud.com/creatives/cmxur6u1y014q0utj6z6v8q12",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3017_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvil2ck01he0utjqwb9secm"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3017_P@v2",
+   "reel": "h3017_P",
+   "version": 2,
+   "creative_id": "cmxvil2ck01he0utjqwb9secm",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvil2ck01he0utjqwb9secm",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3028_P",
+   "reel": "h3028_P",
+   "version": 1,
+   "creative_id": "cmxusx0su01630utj9q921l4i",
+   "url": "https://creatives.abdocloud.com/creatives/cmxusx0su01630utj9q921l4i",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3028_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvilgvu01hr0utjvngnxyu9"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3028_P@v2",
+   "reel": "h3028_P",
+   "version": 2,
+   "creative_id": "cmxvilgvu01hr0utjvngnxyu9",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvilgvu01hr0utjvngnxyu9",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3031_P",
+   "reel": "h3031_P",
+   "version": 1,
+   "creative_id": "cmxuwe0tj01ac0utjwpocb5p4",
+   "url": "https://creatives.abdocloud.com/creatives/cmxuwe0tj01ac0utjwpocb5p4",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3031_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvilxrv01i40utjc9clccth"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3031_P@v2",
+   "reel": "h3031_P",
+   "version": 2,
+   "creative_id": "cmxvilxrv01i40utjc9clccth",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvilxrv01i40utjc9clccth",
+   "status": "status-needs-review",
+   "publish": false,
+   "use_instead": null,
+   "reason_en": "voice: check the word «سوّوا»",
+   "reason_ar": "الصوت: راجع كلمة «سوّوا»"
+  },
+  {
+   "ledger_key": "h3051_P",
+   "reel": "h3051_P",
+   "version": 1,
+   "creative_id": "cmxuae3kt00zd0utjntgop2dz",
+   "url": "https://creatives.abdocloud.com/creatives/cmxuae3kt00zd0utjntgop2dz",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3051_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvima8m01ii0utjvhcj7nso"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3051_P@v2",
+   "reel": "h3051_P",
+   "version": 2,
+   "creative_id": "cmxvima8m01ii0utjvhcj7nso",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvima8m01ii0utjvhcj7nso",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3053_P",
+   "reel": "h3053_P",
+   "version": 1,
+   "creative_id": "cmxvmjv3z01qe0utjiodkwlww",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmjv3z01qe0utjiodkwlww",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3055_P",
+   "reel": "h3055_P",
+   "version": 1,
+   "creative_id": "cmxuumzhh01790utj9brr8vx6",
+   "url": "https://creatives.abdocloud.com/creatives/cmxuumzhh01790utj9brr8vx6",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3055_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvimt4501iv0utj4x9679qw"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3055_P@v2",
+   "reel": "h3055_P",
+   "version": 2,
+   "creative_id": "cmxvimt4501iv0utj4x9679qw",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvimt4501iv0utj4x9679qw",
+   "status": "status-needs-review",
+   "publish": false,
+   "use_instead": null,
+   "reason_en": "voice: «الحياء» may sound like «الحياة» — listen before publishing",
+   "reason_ar": "الصوت: كلمة «الحياء» قد تُسمع «الحياة»، استمع قبل النشر"
+  },
+  {
+   "ledger_key": "h3097_P",
+   "reel": "h3097_P",
+   "version": 1,
+   "creative_id": "cmxvmkdti01qs0utjvuapn7ho",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmkdti01qs0utjvuapn7ho",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3106_P",
+   "reel": "h3106_P",
+   "version": 1,
+   "creative_id": "cmxur78qi01550utjhva9n29t",
+   "url": "https://creatives.abdocloud.com/creatives/cmxur78qi01550utjhva9n29t",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3106_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvin6r901j90utjxzy74zvf"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3106_P@v2",
+   "reel": "h3106_P",
+   "version": 2,
+   "creative_id": "cmxvin6r901j90utjxzy74zvf",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvin6r901j90utjxzy74zvf",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3107_P",
+   "reel": "h3107_P",
+   "version": 1,
+   "creative_id": "cmxusxiol016h0utjli0mwy8s",
+   "url": "https://creatives.abdocloud.com/creatives/cmxusxiol016h0utjli0mwy8s",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3107_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvinkc101jm0utj0mqmqfi1"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3107_P@v2",
+   "reel": "h3107_P",
+   "version": 2,
+   "creative_id": "cmxvinkc101jm0utj0mqmqfi1",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvinkc101jm0utj0mqmqfi1",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3111_P",
+   "reel": "h3111_P",
+   "version": 1,
+   "creative_id": "cmxuunaug017n0utjzozsc36e",
+   "url": "https://creatives.abdocloud.com/creatives/cmxuunaug017n0utjzozsc36e",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3111_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvinxpy01jz0utjl7lzv487"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3111_P@v2",
+   "reel": "h3111_P",
+   "version": 2,
+   "creative_id": "cmxvinxpy01jz0utjl7lzv487",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvinxpy01jz0utjl7lzv487",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3126_P",
+   "reel": "h3126_P",
+   "version": 1,
+   "creative_id": "cmxupbo97013f0utjmfbuah50",
+   "url": "https://creatives.abdocloud.com/creatives/cmxupbo97013f0utjmfbuah50",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3126_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvio80301kc0utjtymtb64a"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3126_P@v2",
+   "reel": "h3126_P",
+   "version": 2,
+   "creative_id": "cmxvio80301kc0utjtymtb64a",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvio80301kc0utjtymtb64a",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3127_P",
+   "reel": "h3127_P",
+   "version": 1,
+   "creative_id": "cmxt4jq42006f0utjm6qy7by0",
+   "url": "https://creatives.abdocloud.com/creatives/cmxt4jq42006f0utjm6qy7by0",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3127_P@v3",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvzc9hu02w90utjmb94knnf"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3127_P@v2",
+   "reel": "h3127_P",
+   "version": 2,
+   "creative_id": "cmxviolt901kp0utjw34gxl6o",
+   "url": "https://creatives.abdocloud.com/creatives/cmxviolt901kp0utjw34gxl6o",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3127_P@v3",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvzc9hu02w90utjmb94knnf"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3127_P@v3",
+   "reel": "h3127_P",
+   "version": 3,
+   "creative_id": "cmxvzc9hu02w90utjmb94knnf",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvzc9hu02w90utjmb94knnf",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3135_P",
+   "reel": "h3135_P",
+   "version": 1,
+   "creative_id": "cmxvxxfpe02to0utjir2x7vik",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvxxfpe02to0utjir2x7vik",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3138_P",
+   "reel": "h3138_P",
+   "version": 1,
+   "creative_id": "cmxt4rzcm007r0utjba7zw77a",
+   "url": "https://creatives.abdocloud.com/creatives/cmxt4rzcm007r0utjba7zw77a",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3138_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxviovit01l20utjvpwo8js3"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3138_P@v2",
+   "reel": "h3138_P",
+   "version": 2,
+   "creative_id": "cmxviovit01l20utjvpwo8js3",
+   "url": "https://creatives.abdocloud.com/creatives/cmxviovit01l20utjvpwo8js3",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3152_P",
+   "reel": "h3152_P",
+   "version": 1,
+   "creative_id": "cmxu8mvs600yg0utj46zrnluy",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu8mvs600yg0utj46zrnluy",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3152_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvip2sl01lf0utj3d2qhs58"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3152_P@v2",
+   "reel": "h3152_P",
+   "version": 2,
+   "creative_id": "cmxvip2sl01lf0utj3d2qhs58",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvip2sl01lf0utj3d2qhs58",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3236_P",
+   "reel": "h3236_P",
+   "version": 1,
+   "creative_id": "cmxt54jy600af0utjvdpqcryr",
+   "url": "https://creatives.abdocloud.com/creatives/cmxt54jy600af0utjvdpqcryr",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3236_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvipk6p01ls0utjxyllo71g"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3236_P@v2",
+   "reel": "h3236_P",
+   "version": 2,
+   "creative_id": "cmxvipk6p01ls0utjxyllo71g",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvipk6p01ls0utjxyllo71g",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3298_P",
+   "reel": "h3298_P",
+   "version": 1,
+   "creative_id": "cmxuvf519018z0utje38h94j6",
+   "url": "https://creatives.abdocloud.com/creatives/cmxuvf519018z0utje38h94j6",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3298_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvipqu701m50utj7tizrhw5"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3298_P@v2",
+   "reel": "h3298_P",
+   "version": 2,
+   "creative_id": "cmxvipqu701m50utj7tizrhw5",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvipqu701m50utj7tizrhw5",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3342_P",
+   "reel": "h3342_P",
+   "version": 1,
+   "creative_id": "cmxvxxsxc02u20utjbm1ffqwd",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvxxsxc02u20utjbm1ffqwd",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3361_P",
+   "reel": "h3361_P",
+   "version": 1,
+   "creative_id": "cmxuweex001aq0utj0l1ijybf",
+   "url": "https://creatives.abdocloud.com/creatives/cmxuweex001aq0utj0l1ijybf",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3361_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxviq83o01mj0utjqataxlaw"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3361_P@v2",
+   "reel": "h3361_P",
+   "version": 2,
+   "creative_id": "cmxviq83o01mj0utjqataxlaw",
+   "url": "https://creatives.abdocloud.com/creatives/cmxviq83o01mj0utjqataxlaw",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3367_P",
+   "reel": "h3367_P",
+   "version": 1,
+   "creative_id": "cmxu5g75000wj0utjz1dx6huz",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu5g75000wj0utjz1dx6huz",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3367_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxviqm7o01mw0utjqlr445ug"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3367_P@v2",
+   "reel": "h3367_P",
+   "version": 2,
+   "creative_id": "cmxviqm7o01mw0utjqlr445ug",
+   "url": "https://creatives.abdocloud.com/creatives/cmxviqm7o01mw0utjqlr445ug",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3433_P",
+   "reel": "h3433_P",
+   "version": 1,
+   "creative_id": "cmxuyr1o601ba0utj1m6cia2j",
+   "url": "https://creatives.abdocloud.com/creatives/cmxuyr1o601ba0utj1m6cia2j",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3433_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvmksq201r60utjn3aov1q5"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3433_P@v2",
+   "reel": "h3433_P",
+   "version": 2,
+   "creative_id": "cmxvmksq201r60utjn3aov1q5",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmksq201r60utjn3aov1q5",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3441_P",
+   "reel": "h3441_P",
+   "version": 1,
+   "creative_id": "cmxv1evgi01ca0utj0o8xk9gm",
+   "url": "https://creatives.abdocloud.com/creatives/cmxv1evgi01ca0utj0o8xk9gm",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3441_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvir55501na0utj4eprp0f9"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3441_P@v2",
+   "reel": "h3441_P",
+   "version": 2,
+   "creative_id": "cmxvir55501na0utj4eprp0f9",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvir55501na0utj4eprp0f9",
+   "status": "status-needs-review",
+   "publish": false,
+   "use_instead": null,
+   "reason_en": "voice: «بسبع وعشرين» may sound like «بسبعين» — listen before publishing",
+   "reason_ar": "الصوت: «بسبع وعشرين» قد تُسمع «بسبعين»، استمع قبل النشر"
+  },
+  {
+   "ledger_key": "h3518_P",
+   "reel": "h3518_P",
+   "version": 1,
+   "creative_id": "cmxvxyc6d02ug0utjmnhmjgzu",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvxyc6d02ug0utjmnhmjgzu",
+   "status": "status-needs-review",
+   "publish": false,
+   "use_instead": null,
+   "reason_en": "source text: HadeethEnc writes «أن رسول صلى عليه وسلم» (the word «الله» is missing twice); kept verbatim — check before publishing",
+   "reason_ar": "نص المصدر: في HadeethEnc «أن رسول صلى عليه وسلم» بدون كلمة «الله» مرتين، تُرك كما هو، راجعه قبل النشر"
+  },
+  {
+   "ledger_key": "h3552_P",
+   "reel": "h3552_P",
+   "version": 1,
+   "creative_id": "cmxv085q401bs0utj24er7q9z",
+   "url": "https://creatives.abdocloud.com/creatives/cmxv085q401bs0utj24er7q9z",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3552_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvirl2701nn0utju6cm4rha"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3552_P@v2",
+   "reel": "h3552_P",
+   "version": 2,
+   "creative_id": "cmxvirl2701nn0utju6cm4rha",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvirl2701nn0utju6cm4rha",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3561_P",
+   "reel": "h3561_P",
+   "version": 1,
+   "creative_id": "cmxu2fmq400t10utj1686enfi",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu2fmq400t10utj1686enfi",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3561_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvml5v001rj0utjl8w613jb"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3561_P@v2",
+   "reel": "h3561_P",
+   "version": 2,
+   "creative_id": "cmxvml5v001rj0utjl8w613jb",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvml5v001rj0utjl8w613jb",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3569_P",
+   "reel": "h3569_P",
+   "version": 1,
+   "creative_id": "cmxv3599v01ej0utjqiffk4ws",
+   "url": "https://creatives.abdocloud.com/creatives/cmxv3599v01ej0utjqiffk4ws",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3569_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvmll8u01rx0utj95zf60yk"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3569_P@v2",
+   "reel": "h3569_P",
+   "version": 2,
+   "creative_id": "cmxvmll8u01rx0utj95zf60yk",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmll8u01rx0utj95zf60yk",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3578_P",
+   "reel": "h3578_P",
+   "version": 1,
+   "creative_id": "cmxvq56u901xl0utjhlzpq6a8",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvq56u901xl0utjhlzpq6a8",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3580_P",
+   "reel": "h3580_P",
+   "version": 1,
+   "creative_id": "cmxv25h6001dm0utja2yvb34i",
+   "url": "https://creatives.abdocloud.com/creatives/cmxv25h6001dm0utja2yvb34i",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3580_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvmm0ud01sa0utjdi7wmsc8"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3580_P@v2",
+   "reel": "h3580_P",
+   "version": 2,
+   "creative_id": "cmxvmm0ud01sa0utjdi7wmsc8",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmm0ud01sa0utjdi7wmsc8",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3588_P",
+   "reel": "h3588_P",
+   "version": 1,
+   "creative_id": "cmxvxyrqh02uv0utjre48hbbt",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvxyrqh02uv0utjre48hbbt",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3591_P",
+   "reel": "h3591_P",
+   "version": 1,
+   "creative_id": "cmxt4zafq00930utj57gs6vcq",
+   "url": "https://creatives.abdocloud.com/creatives/cmxt4zafq00930utj57gs6vcq",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3591_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvmmfey01sn0utj5nvilxqu"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3591_P@v2",
+   "reel": "h3591_P",
+   "version": 2,
+   "creative_id": "cmxvmmfey01sn0utj5nvilxqu",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmmfey01sn0utj5nvilxqu",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3596_P",
+   "reel": "h3596_P",
+   "version": 1,
+   "creative_id": "cmxv25vig01e00utjpdl96mos",
+   "url": "https://creatives.abdocloud.com/creatives/cmxv25vig01e00utjpdl96mos",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3596_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvq5m2201xy0utjdoz9jl8x"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3596_P@v2",
+   "reel": "h3596_P",
+   "version": 2,
+   "creative_id": "cmxvq5m2201xy0utjdoz9jl8x",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvq5m2201xy0utjdoz9jl8x",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3599_P",
+   "reel": "h3599_P",
+   "version": 1,
+   "creative_id": "cmxvxz5wo02v90utjqpelk9f7",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvxz5wo02v90utjqpelk9f7",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3653_P",
+   "reel": "h3653_P",
+   "version": 1,
+   "creative_id": "cmxv1fbgx01co0utj6enlyzke",
+   "url": "https://creatives.abdocloud.com/creatives/cmxv1fbgx01co0utj6enlyzke",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3653_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvmmnuj01t00utjj0rzeddk"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3653_P@v2",
+   "reel": "h3653_P",
+   "version": 2,
+   "creative_id": "cmxvmmnuj01t00utjj0rzeddk",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmmnuj01t00utjj0rzeddk",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3701_P",
+   "reel": "h3701_P",
+   "version": 1,
+   "creative_id": "cmxv35iui01ex0utjppmcvvbm",
+   "url": "https://creatives.abdocloud.com/creatives/cmxv35iui01ex0utjppmcvvbm",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3701_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvmn2o901te0utjg4dr26hz"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3701_P@v2",
+   "reel": "h3701_P",
+   "version": 2,
+   "creative_id": "cmxvmn2o901te0utjg4dr26hz",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmn2o901te0utjg4dr26hz",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3703_P",
+   "reel": "h3703_P",
+   "version": 1,
+   "creative_id": "cmxu3c2i000ty0utjya8wojjl",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu3c2i000ty0utjya8wojjl",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3703_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvmnj7o01tr0utjtwvhk9hl"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3703_P@v2",
+   "reel": "h3703_P",
+   "version": 2,
+   "creative_id": "cmxvmnj7o01tr0utjtwvhk9hl",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmnj7o01tr0utjtwvhk9hl",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3706_P",
+   "reel": "h3706_P",
+   "version": 1,
+   "creative_id": "cmxv1frvg01d30utjlk0rsdba",
+   "url": "https://creatives.abdocloud.com/creatives/cmxv1frvg01d30utjlk0rsdba",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3706_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvmnzq501u40utjnwonoqcw"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3706_P@v2",
+   "reel": "h3706_P",
+   "version": 2,
+   "creative_id": "cmxvmnzq501u40utjnwonoqcw",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmnzq501u40utjnwonoqcw",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3715_P",
+   "reel": "h3715_P",
+   "version": 1,
+   "creative_id": "cmxvxhopg02r50utjtfgrrf31",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvxhopg02r50utjtfgrrf31",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3716_P",
+   "reel": "h3716_P",
+   "version": 1,
+   "creative_id": "cmxvdp49t01fg0utjfs6eurab",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvdp49t01fg0utjfs6eurab",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3718_P",
+   "reel": "h3718_P",
+   "version": 1,
+   "creative_id": "cmxvxzq5q02vn0utju437k08d",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvxzq5q02vn0utju437k08d",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3732_P",
+   "reel": "h3732_P",
+   "version": 1,
+   "creative_id": "cmxt4s5cg00850utj77dy4x8h",
+   "url": "https://creatives.abdocloud.com/creatives/cmxt4s5cg00850utj77dy4x8h",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3732_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvmoc4e01uh0utj3f0i9uep"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3732_P@v2",
+   "reel": "h3732_P",
+   "version": 2,
+   "creative_id": "cmxvmoc4e01uh0utj3f0i9uep",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmoc4e01uh0utj3f0i9uep",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3736_P",
+   "reel": "h3736_P",
+   "version": 1,
+   "creative_id": "cmxvxi3dd02rj0utjb6asfvtn",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvxi3dd02rj0utjb6asfvtn",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3753_P",
+   "reel": "h3753_P",
+   "version": 1,
+   "creative_id": "cmxu3pc6r00va0utj0hp0c2be",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu3pc6r00va0utj0hp0c2be",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3753_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvmoif801uu0utjm978gqm2"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3753_P@v2",
+   "reel": "h3753_P",
+   "version": 2,
+   "creative_id": "cmxvmoif801uu0utjm978gqm2",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmoif801uu0utjm978gqm2",
+   "status": "status-needs-review",
+   "publish": false,
+   "use_instead": null,
+   "reason_en": "voice: check the word «يداين»",
+   "reason_ar": "الصوت: راجع كلمة «يداين»"
+  },
+  {
+   "ledger_key": "h3770_P",
+   "reel": "h3770_P",
+   "version": 1,
+   "creative_id": "cmxvv8kuo026f0utj48os9ja0",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvv8kuo026f0utj48os9ja0",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3863_P",
+   "reel": "h3863_P",
+   "version": 1,
+   "creative_id": "cmxu3cjv100uc0utjlv9ik56r",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu3cjv100uc0utjlv9ik56r",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3863_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvmoui101v70utjw4droxpi"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3863_P@v2",
+   "reel": "h3863_P",
+   "version": 2,
+   "creative_id": "cmxvmoui101v70utjw4droxpi",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmoui101v70utjw4droxpi",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3880_P",
+   "reel": "h3880_P",
+   "version": 1,
+   "creative_id": "cmxu5gpah00wx0utjoj4fvaoo",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu5gpah00wx0utjoj4fvaoo",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h3880_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvmp97d01vk0utj230wfhic"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h3880_P@v2",
+   "reel": "h3880_P",
+   "version": 2,
+   "creative_id": "cmxvmp97d01vk0utj230wfhic",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmp97d01vk0utj230wfhic",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h4233_P",
+   "reel": "h4233_P",
+   "version": 1,
+   "creative_id": "cmxt4zj6e009h0utjcl8y9d21",
+   "url": "https://creatives.abdocloud.com/creatives/cmxt4zj6e009h0utjcl8y9d21",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h4233_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvq63im01yb0utjvs5uvj8b"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h4233_P@v2",
+   "reel": "h4233_P",
+   "version": 2,
+   "creative_id": "cmxvq63im01yb0utjvs5uvj8b",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvq63im01yb0utjvs5uvj8b",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h4252_P",
+   "reel": "h4252_P",
+   "version": 1,
+   "creative_id": "cmxue6mdt011s0utjuj9wwgjq",
+   "url": "https://creatives.abdocloud.com/creatives/cmxue6mdt011s0utjuj9wwgjq",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h4252_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvmpr4t01vx0utjvt3ymshm"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h4252_P@v2",
+   "reel": "h4252_P",
+   "version": 2,
+   "creative_id": "cmxvmpr4t01vx0utjvt3ymshm",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmpr4t01vx0utjvt3ymshm",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h4555_P",
+   "reel": "h4555_P",
+   "version": 1,
+   "creative_id": "cmxu3d62j00uq0utjjgikxgcu",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu3d62j00uq0utjjgikxgcu",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h4555_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvmq75001wa0utj1hfzxanc"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h4555_P@v2",
+   "reel": "h4555_P",
+   "version": 2,
+   "creative_id": "cmxvmq75001wa0utj1hfzxanc",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmq75001wa0utj1hfzxanc",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h4704_P",
+   "reel": "h4704_P",
+   "version": 1,
+   "creative_id": "cmxt4jxft006t0utj52h7o6px",
+   "url": "https://creatives.abdocloud.com/creatives/cmxt4jxft006t0utj52h7o6px",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h4704_P@v3",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvzcjo002wm0utjp1kf78sh"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h4704_P@v2",
+   "reel": "h4704_P",
+   "version": 2,
+   "creative_id": "cmxvis1iy01o00utjhawbu4rx",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvis1iy01o00utjhawbu4rx",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h4704_P@v3",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvzcjo002wm0utjp1kf78sh"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h4704_P@v3",
+   "reel": "h4704_P",
+   "version": 3,
+   "creative_id": "cmxvzcjo002wm0utjp1kf78sh",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvzcjo002wm0utjp1kf78sh",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h4709_P",
+   "reel": "h4709_P",
+   "version": 1,
+   "creative_id": "cmxvv8xy1026t0utj38l9w3aa",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvv8xy1026t0utj38l9w3aa",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h4717_P",
+   "reel": "h4717_P",
+   "version": 1,
+   "creative_id": "cmxvq6fmi01yp0utjv02tcypv",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvq6fmi01yp0utjv02tcypv",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h4719_P",
+   "reel": "h4719_P",
+   "version": 1,
+   "creative_id": "cmxu69rz700xg0utj5ffyilml",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu69rz700xg0utj5ffyilml",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h4719_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvq6u7q01z30utjqkm8imn3"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h4719_P@v2",
+   "reel": "h4719_P",
+   "version": 2,
+   "creative_id": "cmxvq6u7q01z30utjqkm8imn3",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvq6u7q01z30utjqkm8imn3",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h4723_P",
+   "reel": "h4723_P",
+   "version": 1,
+   "creative_id": "cmxu6w0ex00xy0utj1wnps4u2",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu6w0ex00xy0utj1wnps4u2",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h4723_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvmqmdh01wo0utjtdkaepbd"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h4723_P@v2",
+   "reel": "h4723_P",
+   "version": 2,
+   "creative_id": "cmxvmqmdh01wo0utjtdkaepbd",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvmqmdh01wo0utjtdkaepbd",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h4939_P",
+   "reel": "h4939_P",
+   "version": 1,
+   "creative_id": "cmxvq7chn01zh0utjlm0f0y51",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvq7chn01zh0utjlm0f0y51",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5036_P",
+   "reel": "h5036_P",
+   "version": 1,
+   "creative_id": "cmxuvflq8019d0utjbamx60r8",
+   "url": "https://creatives.abdocloud.com/creatives/cmxuvflq8019d0utjbamx60r8",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h5036_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvq7rdc01zv0utj71i2y62v"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5036_P@v2",
+   "reel": "h5036_P",
+   "version": 2,
+   "creative_id": "cmxvq7rdc01zv0utj71i2y62v",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvq7rdc01zv0utj71i2y62v",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5326_P",
+   "reel": "h5326_P",
+   "version": 1,
+   "creative_id": "cmxvv9f0102780utjjqqfet7w",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvv9f0102780utjjqqfet7w",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5346_P",
+   "reel": "h5346_P",
+   "version": 1,
+   "creative_id": "cmxvv9vwy027m0utjri4j2ht0",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvv9vwy027m0utjri4j2ht0",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5351_P",
+   "reel": "h5351_P",
+   "version": 1,
+   "creative_id": "cmxvva97802800utj44v0ai9e",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvva97802800utj44v0ai9e",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5354_P",
+   "reel": "h5354_P",
+   "version": 1,
+   "creative_id": "cmxvq89i902090utj19eaou5l",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvq89i902090utj19eaou5l",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5365_P",
+   "reel": "h5365_P",
+   "version": 1,
+   "creative_id": "cmxu1fvg700qu0utjfjcoj6yr",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu1fvg700qu0utjfjcoj6yr",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h5365_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvq8te6020n0utjeecj9agc"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5365_P@v2",
+   "reel": "h5365_P",
+   "version": 2,
+   "creative_id": "cmxvq8te6020n0utjeecj9agc",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvq8te6020n0utjeecj9agc",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5368_P",
+   "reel": "h5368_P",
+   "version": 1,
+   "creative_id": "cmxvvapq6028f0utjhhjeaify",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvvapq6028f0utjhhjeaify",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5372_P",
+   "reel": "h5372_P",
+   "version": 1,
+   "creative_id": "cmxud6no3011a0utjqgwzlkmz",
+   "url": "https://creatives.abdocloud.com/creatives/cmxud6no3011a0utjqgwzlkmz",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h5372_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvq9c4m02100utj07qnutfk"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5372_P@v2",
+   "reel": "h5372_P",
+   "version": 2,
+   "creative_id": "cmxvq9c4m02100utj07qnutfk",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvq9c4m02100utj07qnutfk",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5382_B",
+   "reel": "h5382_B",
+   "version": 1,
+   "creative_id": "cmxszbb88005o0utjehqu3q39",
+   "url": "https://creatives.abdocloud.com/creatives/cmxszbb88005o0utjehqu3q39",
+   "status": "status-not-modified",
+   "publish": false,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5382_P",
+   "reel": "h5382_P",
+   "version": 1,
+   "creative_id": "cmxt54q4e00as0utjsiasquqw",
+   "url": "https://creatives.abdocloud.com/creatives/cmxt54q4e00as0utjsiasquqw",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h5382_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvq9qbh021d0utjt19gqovj"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5382_P@v2",
+   "reel": "h5382_P",
+   "version": 2,
+   "creative_id": "cmxvq9qbh021d0utjt19gqovj",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvq9qbh021d0utjt19gqovj",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5437_P",
+   "reel": "h5437_P",
+   "version": 1,
+   "creative_id": "cmxtshffm00pj0utjuytbfa1g",
+   "url": "https://creatives.abdocloud.com/creatives/cmxtshffm00pj0utjuytbfa1g",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h5437_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvvb3sp028s0utj9rvt1kdj"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5437_P@v2",
+   "reel": "h5437_P",
+   "version": 2,
+   "creative_id": "cmxvvb3sp028s0utj9rvt1kdj",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvvb3sp028s0utj9rvt1kdj",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5449_P",
+   "reel": "h5449_P",
+   "version": 1,
+   "creative_id": "cmxu1gck700r80utjq427aik6",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu1gck700r80utjq427aik6",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h5449_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvq9vtm021q0utjs3d9s2fr"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5449_P@v2",
+   "reel": "h5449_P",
+   "version": 2,
+   "creative_id": "cmxvq9vtm021q0utjs3d9s2fr",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvq9vtm021q0utjs3d9s2fr",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5479_P",
+   "reel": "h5479_P",
+   "version": 1,
+   "creative_id": "cmxt5505b00b70utjqcg3u7pb",
+   "url": "https://creatives.abdocloud.com/creatives/cmxt5505b00b70utjqcg3u7pb",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h5479_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvqabx102230utj1jd8xxlw"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5479_P@v2",
+   "reel": "h5479_P",
+   "version": 2,
+   "creative_id": "cmxvqabx102230utj1jd8xxlw",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvqabx102230utj1jd8xxlw",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5497_P",
+   "reel": "h5497_P",
+   "version": 1,
+   "creative_id": "cmxuczh0i010d0utjjmc8r4q0",
+   "url": "https://creatives.abdocloud.com/creatives/cmxuczh0i010d0utjjmc8r4q0",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h5497_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvxik0m02rx0utjzhg95055"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5497_P@v2",
+   "reel": "h5497_P",
+   "version": 2,
+   "creative_id": "cmxvxik0m02rx0utjzhg95055",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvxik0m02rx0utjzhg95055",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5503_P",
+   "reel": "h5503_P",
+   "version": 1,
+   "creative_id": "cmxvvbiig02960utjig701f6y",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvvbiig02960utjig701f6y",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5512_P",
+   "reel": "h5512_P",
+   "version": 1,
+   "creative_id": "cmxu1gszq00rm0utjuutxjobr",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu1gszq00rm0utjuutxjobr",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h5512_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvqaisi022g0utjmvbarg0k"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5512_P@v2",
+   "reel": "h5512_P",
+   "version": 2,
+   "creative_id": "cmxvqaisi022g0utjmvbarg0k",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvqaisi022g0utjmvbarg0k",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5514_P",
+   "reel": "h5514_P",
+   "version": 1,
+   "creative_id": "cmxvvbz86029k0utjb5p564ag",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvvbz86029k0utjb5p564ag",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5516_P",
+   "reel": "h5516_P",
+   "version": 1,
+   "creative_id": "cmxt4k9iy00780utjklny2ipy",
+   "url": "https://creatives.abdocloud.com/creatives/cmxt4k9iy00780utjklny2ipy",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h5516_P@v3",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvzcqxc02wz0utjp2e0zs9b"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5516_P@v2",
+   "reel": "h5516_P",
+   "version": 2,
+   "creative_id": "cmxvis97601oe0utja9huiwao",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvis97601oe0utja9huiwao",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h5516_P@v3",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvzcqxc02wz0utjp2e0zs9b"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5516_P@v3",
+   "reel": "h5516_P",
+   "version": 3,
+   "creative_id": "cmxvzcqxc02wz0utjp2e0zs9b",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvzcqxc02wz0utjp2e0zs9b",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5545_P",
+   "reel": "h5545_P",
+   "version": 1,
+   "creative_id": "cmxuczx3z010r0utjip2d5gwv",
+   "url": "https://creatives.abdocloud.com/creatives/cmxuczx3z010r0utjip2d5gwv",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h5545_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvvcc4j029x0utjj77hwsjc"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5545_P@v2",
+   "reel": "h5545_P",
+   "version": 2,
+   "creative_id": "cmxvvcc4j029x0utjj77hwsjc",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvvcc4j029x0utjj77hwsjc",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5658_P",
+   "reel": "h5658_P",
+   "version": 1,
+   "creative_id": "cmxt4sf4w008k0utjw2cdulgo",
+   "url": "https://creatives.abdocloud.com/creatives/cmxt4sf4w008k0utjw2cdulgo",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h5658_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvvcn8r02aa0utj0f5l5cn0"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5658_P@v2",
+   "reel": "h5658_P",
+   "version": 2,
+   "creative_id": "cmxvvcn8r02aa0utj0f5l5cn0",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvvcn8r02aa0utj0f5l5cn0",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5735_P",
+   "reel": "h5735_P",
+   "version": 1,
+   "creative_id": "cmxuo2lar012j0utj7ulvtitz",
+   "url": "https://creatives.abdocloud.com/creatives/cmxuo2lar012j0utj7ulvtitz",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h5735_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvxj1ow02sa0utj0l62eew1"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5735_P@v2",
+   "reel": "h5735_P",
+   "version": 2,
+   "creative_id": "cmxvxj1ow02sa0utj0l62eew1",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvxj1ow02sa0utj0l62eew1",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5808_P",
+   "reel": "h5808_P",
+   "version": 1,
+   "creative_id": "cmxvqb0y8022u0utjnv8y7oz7",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvqb0y8022u0utjnv8y7oz7",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5866_P",
+   "reel": "h5866_P",
+   "version": 1,
+   "creative_id": "cmxu1hc5400s10utjplz5tbun",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu1hc5400s10utjplz5tbun",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h5866_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvvcub702an0utjcricxjfb"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5866_P@v2",
+   "reel": "h5866_P",
+   "version": 2,
+   "creative_id": "cmxvvcub702an0utjcricxjfb",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvvcub702an0utjcricxjfb",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5906_P",
+   "reel": "h5906_P",
+   "version": 1,
+   "creative_id": "cmxu8n9s900yu0utjnhhak78b",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu8n9s900yu0utjnhhak78b",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h5906_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvvd8gv02b00utje8f8ccgy"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5906_P@v2",
+   "reel": "h5906_P",
+   "version": 2,
+   "creative_id": "cmxvvd8gv02b00utje8f8ccgy",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvvd8gv02b00utje8f8ccgy",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5932_P",
+   "reel": "h5932_P",
+   "version": 1,
+   "creative_id": "cmxu2g28j00tf0utjmhry8ns5",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu2g28j00tf0utjmhry8ns5",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h5932_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvvdrsp02bd0utjtd8oddib"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h5932_P@v2",
+   "reel": "h5932_P",
+   "version": 2,
+   "creative_id": "cmxvvdrsp02bd0utjtd8oddib",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvvdrsp02bd0utjtd8oddib",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h6211_P",
+   "reel": "h6211_P",
+   "version": 1,
+   "creative_id": "cmxt4ztya009w0utjwvtaodfi",
+   "url": "https://creatives.abdocloud.com/creatives/cmxt4ztya009w0utjwvtaodfi",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h6211_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvve9ts02bq0utjbnmjjiqo"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h6211_P@v2",
+   "reel": "h6211_P",
+   "version": 2,
+   "creative_id": "cmxvve9ts02bq0utjbnmjjiqo",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvve9ts02bq0utjbnmjjiqo",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h6258_P",
+   "reel": "h6258_P",
+   "version": 1,
+   "creative_id": "cmxvqbjgy02380utj8szb47os",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvqbjgy02380utj8szb47os",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h6272_P",
+   "reel": "h6272_P",
+   "version": 1,
+   "creative_id": "cmxvvejbv02c40utjggv032wv",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvvejbv02c40utjggv032wv",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h6468_P",
+   "reel": "h6468_P",
+   "version": 1,
+   "creative_id": "cmxvqc3pe023n0utjzspz5dom",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvqc3pe023n0utjzspz5dom",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h6469_P",
+   "reel": "h6469_P",
+   "version": 1,
+   "creative_id": "cmxt90cys00bq0utj2rbczgkt",
+   "url": "https://creatives.abdocloud.com/creatives/cmxt90cys00bq0utj2rbczgkt",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h6469_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvvevxo02ci0utj1vad9x3w"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h6469_P@v2",
+   "reel": "h6469_P",
+   "version": 2,
+   "creative_id": "cmxvvevxo02ci0utj1vad9x3w",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvvevxo02ci0utj1vad9x3w",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h65053_P",
+   "reel": "h65053_P",
+   "version": 1,
+   "creative_id": "cmxtshttf00px0utjkkacqz7l",
+   "url": "https://creatives.abdocloud.com/creatives/cmxtshttf00px0utjkkacqz7l",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h65053_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvvfayh02cv0utjn1ynq3s8"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h65053_P@v2",
+   "reel": "h65053_P",
+   "version": 2,
+   "creative_id": "cmxvvfayh02cv0utjn1ynq3s8",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvvfayh02cv0utjn1ynq3s8",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h65627_P",
+   "reel": "h65627_P",
+   "version": 1,
+   "creative_id": "cmxvvfn8f02d90utjv060zy8j",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvvfn8f02d90utjv060zy8j",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h66252_P",
+   "reel": "h66252_P",
+   "version": 1,
+   "creative_id": "cmxvqckde02410utjrvrzpm0j",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvqckde02410utjrvrzpm0j",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h66255_P",
+   "reel": "h66255_P",
+   "version": 1,
+   "creative_id": "cmxu4275000vs0utjicb586vq",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu4275000vs0utjicb586vq",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h66255_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvxjh5502sn0utjiyi2cyd1"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h66255_P@v2",
+   "reel": "h66255_P",
+   "version": 2,
+   "creative_id": "cmxvxjh5502sn0utjiyi2cyd1",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvxjh5502sn0utjiyi2cyd1",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h7191_P",
+   "reel": "h7191_P",
+   "version": 1,
+   "creative_id": "cmxubwgkn00zv0utjd17wr4ze",
+   "url": "https://creatives.abdocloud.com/creatives/cmxubwgkn00zv0utjd17wr4ze",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h7191_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvvg4v902dn0utjpih6zwwl"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h7191_P@v2",
+   "reel": "h7191_P",
+   "version": 2,
+   "creative_id": "cmxvvg4v902dn0utjpih6zwwl",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvvg4v902dn0utjpih6zwwl",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h8289_P",
+   "reel": "h8289_P",
+   "version": 1,
+   "creative_id": "cmxu1hrrg00sf0utjcuks1g1c",
+   "url": "https://creatives.abdocloud.com/creatives/cmxu1hrrg00sf0utjcuks1g1c",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h8289_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvvgm2l02e00utjvr134ecd"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h8289_P@v2",
+   "reel": "h8289_P",
+   "version": 2,
+   "creative_id": "cmxvvgm2l02e00utjvr134ecd",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvvgm2l02e00utjvr134ecd",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h8318_P",
+   "reel": "h8318_P",
+   "version": 1,
+   "creative_id": "cmxtrbn2a00p10utjwfn0qsxd",
+   "url": "https://creatives.abdocloud.com/creatives/cmxtrbn2a00p10utjwfn0qsxd",
+   "status": "status-superseded",
+   "publish": false,
+   "use_instead": {
+    "ledger_key": "h8318_P@v2",
+    "url": "https://creatives.abdocloud.com/creatives/cmxvxjuhb02t10utjpbjmdt18"
+   },
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h8318_P@v2",
+   "reel": "h8318_P",
+   "version": 2,
+   "creative_id": "cmxvxjuhb02t10utjpbjmdt18",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvxjuhb02t10utjpbjmdt18",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  },
+  {
+   "ledger_key": "h8388_P",
+   "reel": "h8388_P",
+   "version": 1,
+   "creative_id": "cmxvvgzyv02ee0utjxn4e18e4",
+   "url": "https://creatives.abdocloud.com/creatives/cmxvvgzyv02ee0utjxn4e18e4",
+   "status": "status-ready",
+   "publish": true,
+   "use_instead": null,
+   "reason_en": null,
+   "reason_ar": null
+  }
+ ]
+}

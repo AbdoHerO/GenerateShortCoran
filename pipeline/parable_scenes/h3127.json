@@ -1,0 +1,93 @@
+{
+ "hid": "3127",
+ "style": "landscape",
+ "theme": "ivory",
+ "duration": 28.45,
+ "hook": [
+  1.0,
+  5.208
+ ],
+ "labels": [
+  {
+   "key": "musk",
+   "ar": [
+    "حامل المسك",
+    2
+   ],
+   "en": [
+    "the carrier of the musk",
+    1
+   ],
+   "start": 5.953,
+   "end": 10.153
+  },
+  {
+   "key": "bellows",
+   "ar": [
+    "نافخ الكير",
+    2
+   ],
+   "en": [
+    "the blower of the bellows",
+    1
+   ],
+   "start": 11.953,
+   "end": 15.953
+  }
+ ],
+ "split": {
+  "ar": [
+   "فحامل المسك",
+   1
+  ],
+  "en": [
+   "The carrier of the musk",
+   1
+  ]
+ },
+ "pages": [
+  17.953,
+  22.753,
+  26.553
+ ],
+ "source_at": 24.353,
+ "outro": [
+  26.553,
+  28.453
+ ],
+ "sfx": [
+  {
+   "type": "shimmer",
+   "start": 4.091,
+   "end": 10.953,
+   "gain": 0.35
+  },
+  {
+   "type": "fire",
+   "start": 9.753,
+   "end": 17.553,
+   "gain": 1.1
+  },
+  {
+   "type": "bellows",
+   "start": 10.353,
+   "end": 16.753,
+   "period": 1.6,
+   "offset": 10.353,
+   "gain": 1.0
+  },
+  {
+   "type": "shimmer",
+   "start": 16.553,
+   "end": 28.453,
+   "gain": 0.25
+  }
+ ],
+ "vo": {
+  "mode": "labels",
+  "intro_at": 1.3,
+  "lead": 0.25,
+  "gain": 1.0,
+  "bed": 0.42
+ }
+}
