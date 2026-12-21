@@ -67,6 +67,7 @@ Accuracy and adab come first: one mistake in Quran or hadith text is unacceptabl
     `https://creatives.abdocloud.com/api/agent/v1`;
   - never print, log, write or commit it;
   - never read it from the `.env` committed on `main`.
+  - The ElevenLabs key (`ELEVENLABS_API_KEY`) follows the same rules: environment only, never in the repo.
 - **The repo is public:**
   - never commit `media/`, `data/` (except `data/catalog.json`), `out/`, audio, video, transcripts, `.env` or Drive
     links;
@@ -103,11 +104,17 @@ publish_reels.py plan …
 publish_reels.py upload …
 ```
 
-- **No new episodes (owner decision 2026-12-20).** The last six (3342, 3588, 3599, 3518, 3718, 3135) and the
-  ElevenLabs and branding v2 re-uploads are the end of this series. Start no new hadith episode unless the owner
-  asks.
-- **Another session owns this series.** Tell it (`send_message`) before touching `parable_core.js`,
-  `parable_prepare.py`, `reel_build.py`, `vo.py` or `publish_reels.py`.
+- **No new episodes (owner decision 2026-12-20).** The series is finished: 104 reels on Creative Hub, every one
+  re-made with the ElevenLabs voice and the brand (the three painted prototypes 3127, 4704, 5516 got their voice as
+  « - v3 »). Start no new hadith episode unless the owner asks.
+- **Publishing-status badges:** every without_riyaa creative carries ONE tag, set by `pipeline/wr_status.py --apply`
+  (re-run it after every upload); `publish/without_riyaa_status.json` holds the same data:
+  - `status-ready`: latest version, voice and brand checked: **the only ones that may be scheduled**;
+  - `status-needs-review`: an open question for the owner (`REVIEW` in `wr_status.py`: 3055, 3441, 3031, 3753
+    voice words; 3518 source text): do not schedule until the owner clears it;
+  - `status-not-modified` (h5382_B, an old symbol card) and `status-superseded` (older versions): never publish.
+- Before touching `parable_core.js`, `parable_prepare.py`, `reel_build.py`, `vo.py` or `publish_reels.py`, check
+  `git log origin/production` for a session still working on them.
 
 **«علاقات» podcast reels** (platform `podcast_reels`, ledger `publish/ledger_podcast_reels.json`):
 1. Get the audio from the owner's Google Drive:
@@ -135,6 +142,8 @@ publish_reels.py upload …
    - hashtags;
    - at most 2,200 characters, with no Quran or hadith text.
 10. State on 2026-12-20: all 38 «علاقات» reels are uploaded, plus their branded « - v2 », with captions on both.
+11. **Rights (owner decision 2026-12-20):** the audio is Thmanyah's. The owner chose to publish the « - v2 » reels
+    publicly, YouTube included, and stops any reel that gets a restriction. Do not re-open the question.
 
 ## Creative Hub API essentials
 - **Base URL:** `https://creatives.abdocloud.com/api/agent/v1`.
@@ -146,9 +155,31 @@ publish_reels.py upload …
   - `POST /creatives/:id/texts {label, body}` adds or replaces a text with that label;
   - `DELETE /creatives/:id/texts/:id` removes one.
   - From Python, send a `User-Agent` header and retry on 429 or 5xx.
+- **Publishing (admin token):** `POST /creatives/:id/plan {when, targets, checkOnly}` plans one creative to several
+  accounts (always `checkOnly: true` first); `PATCH /posts/:id {scheduledFor}` moves a planned post;
+  `GET /calendar?from=&to=` (100 days at most) and `GET /posts` read the plan. The guide is
+  `https://creatives.abdocloud.com/agent/README.md` §8.
 - **There is no download API:** keep the built media until the drafts are final.
 - **If an upload is cut off:** list `GET /imports?limit=5`. If yours is COMPLETED, record it with
   `podcast_publish.py record <plan> <importId>`; never upload it again.
+
+## Publishing calendar (owner decision 2026-12-20)
+Four reels a day, planned on Creative Hub with `pipeline/hub_schedule.py` (`plan --from … --to …`, then `apply` and
+`check`; plans and state files in `publish/schedule/`). Times are UTC, as the hub shows them:
+
+| time | reel | platforms |
+|---|---|---|
+| 08:00 | Quran | Facebook Reel + Instagram Reel (+ their Stories) + TikTok — **never YouTube** (copyright) |
+| 12:00 | hadith, `status-ready` only | the same + **YouTube Short** |
+| 16:00 | podcast « - v2 » (a hadith once they run out) | the same + **YouTube Short** |
+| 20:00 | Quran | as at 08:00 |
+
+- Planned so far: 21 Dec 2026 → 31 Jan 2027 (84 Quran, 46 hadith, 38 podcast; the podcast reels end on 27 Jan).
+  For February, run `plan` for the new month: it only takes reels never published nor planned.
+- TikTok keeps its current behaviour (« Only me » videos; some fail with a 403) until the owner's TikTok app is
+  audited: do not try to fix it.
+- Instagram keeps 5 hashtags: the tool keeps the first five in the Instagram caption only.
+- The owner publishes the hadith and podcast reels without approving each one first; they stop any they dislike.
 
 ## Long jobs in cloud sessions
 - Background processes can die when a turn ends. Stay in the turn while queues run: sleep about 9 minutes, then

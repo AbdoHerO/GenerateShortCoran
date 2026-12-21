@@ -4,7 +4,8 @@
 > - This file is the map; the detailed specs it points to live in the repo.
 > - The owner speaks **Arabic**: answer in Arabic. Keep code, commits and docs in English.
 > - Written 2026-12-19 by the session that built the «علاقات» podcast reels; updated 2026-12-20 (branding, the
->   end of new « بدون رياء » episodes, ElevenLabs voices, versioned re-uploads).
+>   end of new « بدون رياء » episodes, ElevenLabs voices, versioned re-uploads) and 2026-12-21 (publishing-status
+>   badges, the daily publishing calendar, podcast reels public and on YouTube, painted hadith reels voiced).
 >
 > **ملخص للمالك:** هذا الملف يشرح لأي جلسة Claude جديدة كل شيء عن المشروع:
 > - المستودع والفروع، وتجهيز الجهاز؛
@@ -272,8 +273,8 @@ works, the 5 styles).
   - The audio belongs to Thmanyah.
   - The owner first decided private use only (drafts and local copies), then asked for Instagram and Facebook
     captions.
-  - Each creative's description carries a reminder to check the rights before posting publicly.
-  - Mention this to the owner once if they plan public posting; do not lecture.
+  - **2026-12-20:** the owner decided to publish the « - v2 » reels publicly, YouTube included (the daily calendar,
+    §9), knowing the audio is Thmanyah's; they stop any reel that gets a restriction. Do not re-open the question.
 
 ### 8.2 Owner decisions
 - Each clip gets the style that fits it (`STORYBOARD.md` §5 has the table).
@@ -539,7 +540,12 @@ media/ data/ out/                  NOT committed (audio, transcripts, videos)
 
 ## 14. Open items
 - **Owner:**
-  - review the drafts: 38 «علاقات» v2, and the « بدون رياء » v2 reels;
+  - the reels now go out on the daily calendar (§9) until 31 Jan 2027; plan February with `hub_schedule.py plan`
+    (the podcast reels are all used by 27 Jan: the 16:00 slot then takes a hadith reel);
+  - check the 5 hadith reels tagged `status-needs-review` (3055, 3441, 3031, 3753 voice words; 3518 source text),
+    then remove them from `REVIEW` in `pipeline/wr_status.py` and re-run it with `--apply`;
+  - rotate the ElevenLabs API key (it was pasted in a chat);
+  - TikTok: the app audit is pending; until then TikTok posts stay « Only me » and some fail with a 403;
   - delete the old unbranded drafts if they are no longer wanted;
   - send a larger logo (1000 px or more, transparent background) to replace the 320 px one in `renderer/brand/`;
   - rotate the Creative Hub token and save the new one in the environment settings;
@@ -547,4 +553,4 @@ media/ data/ out/                  NOT committed (audio, transcripts, videos)
   - decide on the 59 Quran videos in `DECISIONS_NEEDED.md`;
   - choose the next project (another podcast, or prophet stories by option A or B).
 - **Next session:** check `git log origin/production` for what the parallel session pushed. Start no new
-  « بدون رياء » episode unless the owner asks.
+  « بدون رياء » episode unless the owner asks. Never put a Quran reel on YouTube.
