@@ -372,10 +372,10 @@ def review_pdf(video, pdf, n=12, cols=4):
     sheet.save(pdf, "PDF", resolution=100)
 
 
-def cmd_publish(story, upload=False):
+def cmd_publish(story, upload=False, out=None, movie=False):
     import datetime
     from publish_hub import TOOLS, sha256
-    out = ROOT / "out" / "story" / story["id"]
+    out = out or ROOT / "out" / "story" / story["id"]
     meta = load(ROOT / "data" / "story" / story["id"] / "vo" / "vo.json")
     ledger = load(LEDGER) if LEDGER.exists() else {}
     nparts = len(story["parts"])
@@ -396,7 +396,12 @@ def cmd_publish(story, upload=False):
         verses = sorted({int(p["verse"].split(":")[1]) for pt in ([part] if part else story["parts"]) for p in pt["narration"]})
         allv = [n for pt in ([part] if part else story["parts"]) for ps in pt["passages"] for n in (v["verse_number"] for v in source_of(ps)["verses"])]
         v0, v1 = str(min(allv)).translate(AR_DIGITS), str(max(allv)).translate(AR_DIGITS)
-        flagged = [k for k in meta.get("flagged", []) if not part or k.startswith(f"p{part['n']}_")]
+        if movie:   # the narration pieces this film part actually voices (by text), flagged by the voice check
+            used = {x["text"] for n_ in ([part["n"]] if part else [pp["n"] for pp in story["parts"]])
+                    for x in load(ROOT / "data" / "story_movie" / f"{story['id']}_p{n_}" / "render_data.json")["narration"]}
+            flagged = [k for k in meta.get("flagged", []) if meta["pieces"][k]["text"] in used]
+        else:
+            flagged = [k for k in meta.get("flagged", []) if not part or k.startswith(f"p{part['n']}_")]
         head = (f"{story['story_ar']} · الجزء {str(part['n']).translate(AR_DIGITS)} من {str(nparts).translate(AR_DIGITS)}: {part['title_ar']}"
                 if part else f"{story['story_ar']} · القصة كاملة")
         caption = "\n".join([head, f"سورة الكهف · الآيات {v0}–{v1}", "",
@@ -412,9 +417,10 @@ def cmd_publish(story, upload=False):
             "name": name[:190], "category": "MARKETING_VIDEO", "folder": f"stories/{story['id']}", "badges": badges,
             "channels": ["INSTAGRAM", "FACEBOOK", "TIKTOK"],
             "copies": [{"label": "Instagram caption", "text": caption[:2200]},
-                       {"label": "Alt text", "text": f"Vertical video: the story of {story['story_en']} (Surah Al-Kahf {min(allv)}-{max(allv)}): "
-                                                     "an AI Arabic voice reads the Al-Muyassar tafsir over animated scenes, then the verses are recited "
-                                                     "by Yasser ad-Dussary with the Arabic text and an English translation. Prophets appear only as labelled light drops."},
+                       {"label": "Alt text", "text": f"Vertical animated film: the story of {story['story_en']} (Surah Al-Kahf {min(allv)}-{max(allv)}). "
+                                                     + ("An AI Arabic voice reads the Al-Muyassar tafsir and Yasser ad-Dussary recites the verses, shown word by word. "
+                                                        if movie else "An AI Arabic voice reads the Al-Muyassar tafsir over animated scenes, then the verses are recited by Yasser ad-Dussary. ")
+                                                     + "Prophets appear only as labelled light figures; other people are faceless."},
                        {"label": "Note", "text": "Contains Quran recitation: do not publish to YouTube (copyright)." +
                                                  (f" Voice pieces to listen to: {', '.join(flagged)}." if flagged else "")}],
             "tags": ["prophet-stories", story["id"], "status-needs-review"],

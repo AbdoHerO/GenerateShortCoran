@@ -11,6 +11,8 @@ recited. A recitation never starts or ends at a JOINED boundary (audit_surah.py:
   python pipeline/story_movie.py prepare pipeline/story/<id>.json <part>   -> data/story_movie/<id>_p<part>/
   python pipeline/story_movie.py render  pipeline/story/<id>.json <part>   -> out/story_movie/<id>/<id>_part<part>.mp4
   python pipeline/story_movie.py sheet   pipeline/story/<id>.json <part>   -> out/wip/<id>_p<part>_sheet.png
+  python pipeline/story_movie.py long    pipeline/story/<id>.json          -> out/story_movie/<id>/<id>_long.mp4
+  python pipeline/story_movie.py publish pipeline/story/<id>.json [--upload] Creative Hub drafts (own ledger)
 """
 import json
 import os
@@ -163,7 +165,29 @@ def cmd_render(story, n):
     print(f"rendered {out.relative_to(ROOT)}")
 
 
+def cmd_long(story, _n=None):
+    """All parts in a row: every part keeps its own title over the film; only the last part keeps its end card."""
+    out = ROOT / "out" / "story_movie" / story["id"]
+    parts = sorted(p["n"] for p in story["movie"]["parts"])
+    ins, fc = [], []
+    for i, n in enumerate(parts):
+        rd = SB.load(ROOT / "data" / "story_movie" / f"{story['id']}_p{n}" / "render_data.json")
+        cut = None if n == parts[-1] else rd["story"]["story_end"] + 0.3
+        ins += (["-to", f"{cut:.2f}"] if cut else []) + ["-i", out / f"{story['id']}_part{n}.mp4"]
+        fc.append(f"[{i}:v]fps=30,scale=1080:1920,setsar=1[v{i}];[{i}:a]aresample=48000,aformat=channel_layouts=stereo[a{i}]")
+    fc.append("".join(f"[v{i}][a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[v][a]")
+    long = out / f"{story['id']}_long.mp4"
+    run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-c:v", "libx264",
+         "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", long], "long version")
+    print(f"long: {SB.probe_dur(long):.1f} s -> {long.relative_to(ROOT)}")
+
+
+def cmd_publish(story, _n=None):
+    SB.cmd_publish(story, upload="--upload" in sys.argv, out=ROOT / "out" / "story_movie" / story["id"], movie=True)
+
+
 if __name__ == "__main__":
-    cmd, path, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
+    cmd, path = sys.argv[1], sys.argv[2]
+    n = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3].isdigit() else None
     st = SB.resolve(SB.load(path))
-    {"prepare": cmd_prepare, "render": cmd_render, "sheet": cmd_sheet}[cmd](st, n)
+    {"prepare": cmd_prepare, "render": cmd_render, "sheet": cmd_sheet, "long": cmd_long, "publish": cmd_publish}[cmd](st, n)
