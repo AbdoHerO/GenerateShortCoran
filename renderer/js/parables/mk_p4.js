@@ -112,6 +112,13 @@ const FX = {
 };
 const TINT = { dawn: ['#e8a88e', 0.3, '#ffc48a', 0.1], morning: ['#f4e4ce', 0.14, '#fff4e0', 0.03], overcast: ['#8e9aac', 0.34, '#d0d8e2', 0.03],
   gold: ['#eaa46c', 0.42, '#ffb868', 0.07], sunset: ['#b46a80', 0.6, '#ff9a58', 0.05], night: ['#1e2756', 0.84, '#40508e', 0.03] };
+// per-frame colours of the ship's sail, mast and ropes (Part 3's LT, plus the other times of day of this part): [light, mix, darken]
+const LT = { dawn: ['#ffb894', 0.34, 0.16], morning: ['#fff0d8', 0.12, 0], day: ['#ffffff', 0, 0], gold: ['#ffc27a', 0.36, 0.04],
+  overcast: ['#c8d0dc', 0.22, 0.08], sunset: ['#ffa070', 0.4, 0.1], night: ['#40508e', 0.6, 0.5] };
+function tintC(col, v) {
+  const f = (n) => { const [lc, m, dk] = LT[n]; return K.shade(K.mix(col, lc, m), -dk); };
+  return v.u > 0.003 && v.a !== v.b ? K.mix(f(v.a), f(v.b), v.u) : f(v.a);
+}
 const tod = (name) => ({ a: name, b: name, u: 0 });
 const tmix = (a, b, u) => ({ a, b, u: cl(u) });
 function todAt(t, fr) {
@@ -331,95 +338,195 @@ function printsOf(ctx, wk, y, s, P, { kFrom = -30, a = 1, lat = 4, gy = null } =
   for (let k = kFrom; k <= n; k++) { const px = wk.x0 + wk.dir * (k + 0.5) * wk.step; print(ctx, px, (gy ? gy(px) : y) + (k % 2 ? lat : -lat) * s, s, a, P); }
 }
 
-// ------------------------------------------------------------------ the ship (side view, bow to the right), the plank
-const PS = 1.4;                                        // the ship is painted at PS x its design size (sharp in close-ups)
-const SHIP = { s: 0.7, x0: -120, wl: 990, piv: [230, 990] };
-SHIP.y0 = SHIP.wl - 520 * SHIP.s;
-const SHEER = [[94, 316], [500, 420], [912, 316]];
-const qb = (p, u) => { const v = 1 - u; return [v * v * p[0][0] + 2 * v * u * p[1][0] + u * u * p[2][0], v * v * p[0][1] + 2 * v * u * p[1][1] + u * u * p[2][1]]; };
-function sheerY(cx) { let a = 0, b = 1; for (let i = 0; i < 22; i++) { const m = (a + b) / 2; if (qb(SHEER, m)[0] < cx) a = m; else b = m; } return qb(SHEER, (a + b) / 2)[1]; }
-const deckY = (x) => SHIP.y0 + (sheerY(cl((x - SHIP.x0) / SHIP.s, 94, 912)) + 14) * SHIP.s;
-const shipBob = (t) => ({ dy: 3.5 * Math.sin(t * 1.15), rot: 0.006 * Math.sin(t * 0.85 + 1) });
-function shipP(t, x, y) {
-  const b = shipBob(t), [px, py] = SHIP.piv, cs = Math.cos(b.rot), sn = Math.sin(b.rot), dx = x - px, dy = y - py;
-  return [px + dx * cs - dy * sn, py + dx * sn + dy * cs + b.dy];
+// ------------------------------------------------------------------ the ship: Part 3's ship (mk_p3.js, copied as is: brown hull,
+// teal band, square sail, mast and rigging, the small hole at the waterline where the plank was taken out). Here it is moored,
+// its sail slack, the hole dry (no water drawn in it), no one on board but the two lights (the ship's people are not shown).
+// local units: waterline y = 0 (up negative), x -500 (stern) .. +500 (bow); a man is ~140 units tall
+const SHP = { OX: 640, OY: 330, CW: 1300, CH: 420, MX: 30, MT: -990 };
+const sheerY = (x) => -118 - 62 * Math.pow(cl(x / 500, -1, 1), 2);
+const deckY = (x) => sheerY(x) + 40;
+const strakeY = (x, k) => lerp(6, sheerY(x) + 28, k / 6);
+const HOLE = [106, 194];   // the plank taken out: strake 1, just above the waterline
+function hullPath(x) {
+  x.beginPath(); x.moveTo(-500, sheerY(-500));
+  for (let xx = -490; xx <= 500; xx += 10) x.lineTo(xx, sheerY(xx));
+  x.lineTo(538, -196); x.lineTo(554, -254); x.lineTo(570, -251);
+  x.quadraticCurveTo(552, -128, 470, 0); x.quadraticCurveTo(452, 28, 420, 36);
+  x.quadraticCurveTo(0, 64, -400, 36); x.quadraticCurveTo(-440, 26, -458, 0);
+  x.quadraticCurveTo(-530, -120, -550, -242); x.lineTo(-566, -240); x.lineTo(-540, -196); x.closePath();
 }
-function shipXf(ctx, t) { const b = shipBob(t), [px, py] = SHIP.piv; ctx.translate(px, py + b.dy); ctx.rotate(b.rot); ctx.translate(-px, -py); }
-const PLANK = { top: [500, 858], bot: [664, 1122], w0: 30, w1: 74 };
-function paintShip() {
-  const w = 1000, h = 640, [cb, b] = K.mk(w * PS, h * PS), [chl, x] = K.mk(w * PS, h * PS);
-  b.scale(PS, PS); x.scale(PS, PS);
-  b.lineCap = 'round'; b.lineJoin = 'round';
-  // a cloth shade over the stern on two posts
-  b.strokeStyle = '#4e3622'; b.lineWidth = 6;
-  for (const px of [132, 252]) { b.beginPath(); b.moveTo(px, sheerY(px) + 8); b.lineTo(px, 214); b.stroke(); }
-  const gc = b.createLinearGradient(0, 196, 0, 236); gc.addColorStop(0, '#eadcbc'); gc.addColorStop(1, '#b8a27c');
-  b.fillStyle = gc; b.beginPath(); b.moveTo(108, 206); b.quadraticCurveTo(190, 218, 274, 198); b.lineTo(278, 214); b.quadraticCurveTo(190, 240, 106, 224); b.closePath(); b.fill();
-  b.strokeStyle = 'rgba(110,84,56,0.5)'; b.lineWidth = 1.5;
-  for (let k = 0; k < 7; k++) { const px = 118 + k * 24; b.beginPath(); b.moveTo(px, 208 + k * 0.6); b.lineTo(px + 4, 226 - k * 0.8); b.stroke(); }
-  // the ropes from the masthead
-  b.strokeStyle = 'rgba(58,42,28,0.8)'; b.lineWidth = 2.4;
-  for (const [x2, y2] of [[976, 240], [86, 288], [404, 352], [546, 350]]) { b.beginPath(); b.moveTo(471, 30); b.quadraticCurveTo((471 + x2) / 2, (30 + y2) / 2 + 10, x2, y2); b.stroke(); }
-  // the mast
-  const gm = b.createLinearGradient(458, 0, 484, 0); gm.addColorStop(0, '#4a321e'); gm.addColorStop(0.4, '#9a7048'); gm.addColorStop(1, '#4a321e');
-  b.fillStyle = gm; b.beginPath(); b.moveTo(461, 380); b.lineTo(466, 20); b.lineTo(476, 20); b.lineTo(481, 380); b.closePath(); b.fill();
-  b.fillStyle = '#3e2a18'; b.beginPath(); b.roundRect(462, 14, 18, 14, 4); b.fill();
-  // the yard with the furled sail tied along it
-  b.save(); b.translate(471, 82); b.rotate(-0.07);
-  const gs = b.createLinearGradient(0, -6, 0, 46); gs.addColorStop(0, '#f4e8d0'); gs.addColorStop(0.55, '#dccaa4'); gs.addColorStop(1, '#a8906a');
-  b.fillStyle = gs; b.beginPath(); b.moveTo(-196, 2); b.bezierCurveTo(-120, 52, 120, 52, 196, 2); b.closePath(); b.fill();
-  b.strokeStyle = 'rgba(120,96,64,0.45)'; b.lineWidth = 2;
-  for (let k = 0; k < 9; k++) { const px = -170 + k * 42; b.beginPath(); b.moveTo(px, 4); b.quadraticCurveTo(px + 14, 18, px + 4, 30 * Math.sin(Math.PI * (k + 0.5) / 9)); b.stroke(); }
-  b.fillStyle = '#5e4228'; b.beginPath(); b.roundRect(-214, -6, 428, 12, 6); b.fill();
-  b.fillStyle = '#6a4a2c';
-  for (const px of [-140, -70, 0, 70, 140]) { const d = 6 + 34 * Math.sin(Math.PI * (px + 196) / 392); b.fillRect(px - 3, 0, 6, d); }
-  b.restore();
-  // ---- the hull (planked, wale, tarred bottom), the rail
-  const hull = () => { x.beginPath(); x.moveTo(70, 290); x.lineTo(94, 316); x.quadraticCurveTo(500, 420, 912, 316); x.quadraticCurveTo(956, 302, 970, 236); x.lineTo(986, 242); x.quadraticCurveTo(982, 430, 862, 560); x.quadraticCurveTo(500, 640, 150, 562); x.quadraticCurveTo(64, 470, 70, 290); x.closePath(); };
-  const gh = x.createLinearGradient(0, 300, 0, 600); gh.addColorStop(0, '#94704a'); gh.addColorStop(0.45, '#6e5034'); gh.addColorStop(1, '#3a281a');
-  hull(); x.fillStyle = gh; x.fill();
-  x.save(); hull(); x.clip();
-  for (let i = 0; i < 700; i++) {
-    const px = 60 + K.rnd(i, 401) * 930, py = 290 + K.rnd(i, 402) * 300;
-    K.dab(x, px, py, 40 + K.rnd(i, 403) * 120, 3 + K.rnd(i, 404) * 6, 0.12 * (px - 500) / 500 * (py < 420 ? -1 : 1) * 0.4, K.mix('#3e2a18', '#b08a5c', K.rnd(i, 405) * 0.8 + (420 - py) / 600), 0.22, i, 3);
+function lineF(x, f, col, w, a0 = -590, a1 = 590) {
+  x.strokeStyle = col; x.lineWidth = w; x.beginPath();
+  for (let xx = a0; xx <= a1; xx += 10) (xx === a0 ? x.moveTo(xx, f(xx)) : x.lineTo(xx, f(xx)));
+  x.stroke();
+}
+function paintHull() {
+  const [c, x] = K.mk(SHP.CW, SHP.CH); x.translate(SHP.OX, SHP.OY);
+  const g = x.createLinearGradient(0, -230, 0, 40);
+  g.addColorStop(0, '#a8764a'); g.addColorStop(0.4, '#8c5c36'); g.addColorStop(0.8, '#603c22'); g.addColorStop(1, '#3a2414');
+  hullPath(x); x.fillStyle = g; x.fill();
+  x.save(); hullPath(x); x.clip();
+  for (let i = 0; i < 1200; i++) {
+    const px = -600 + K.rnd(i, 301) * 1200, py = -270 + K.rnd(i, 302) * 320;
+    K.dab(x, px, py, 40 + K.rnd(i, 303) * 150, 2 + K.rnd(i, 304) * 5, (K.rnd(i, 305) - 0.5) * 0.04, K.shade(K.mix('#9a6a40', '#4a2e18', cl((py + 200) / 240)), (K.rnd(i, 306) - 0.5) * 0.3), 0.25, i, 3);
   }
-  for (let k = 0; k < 12; k++) {
-    const yA = 330 + k * 22, yM = 432 + k * 19;
-    x.strokeStyle = 'rgba(30,18,8,0.5)'; x.lineWidth = 2;
-    x.beginPath(); x.moveTo(60, yA); x.quadraticCurveTo(500, yM, 960, yA - 10); x.stroke();
-    x.strokeStyle = 'rgba(255,224,176,0.12)'; x.lineWidth = 1.5;
-    x.beginPath(); x.moveTo(60, yA + 3); x.quadraticCurveTo(500, yM + 3, 960, yA - 7); x.stroke();
-    if (k === 1) { x.strokeStyle = 'rgba(176,136,88,0.75)'; x.lineWidth = 12; x.beginPath(); x.moveTo(60, yA + 12); x.quadraticCurveTo(500, yM + 12, 960, yA + 2); x.stroke(); }
-  }
-  // butt joints of the planks
-  x.strokeStyle = 'rgba(30,18,8,0.35)'; x.lineWidth = 1.5;
-  for (let i = 0; i < 40; i++) { const px = 120 + K.rnd(i, 411) * 760, k = Math.floor(K.rnd(i, 412) * 11), u = (px - 60) / 900, yy = (1 - u) * (1 - u) * (330 + k * 22) + 2 * u * (1 - u) * (432 + k * 19) + u * u * (320 + k * 22); x.beginPath(); x.moveTo(px, yy + 2); x.lineTo(px, yy + 19); x.stroke(); }
-  const gt = x.createLinearGradient(0, 470, 0, 540); gt.addColorStop(0, 'rgba(26,18,12,0)'); gt.addColorStop(1, 'rgba(26,18,12,0.8)');
-  x.fillStyle = gt; x.fillRect(40, 470, 960, 180);
-  const gr = x.createLinearGradient(0, 316, 0, 360); gr.addColorStop(0, 'rgba(255,236,200,0.28)'); gr.addColorStop(1, 'rgba(255,236,200,0)');
-  x.fillStyle = gr; x.fillRect(40, 300, 960, 70);
-  x.restore();
-  // the rail: posts and a top rail along the gunwale
   x.lineCap = 'round';
-  for (let px = 112; px <= 900; px += 46) { x.strokeStyle = '#5a3e26'; x.lineWidth = 5; x.beginPath(); x.moveTo(px, sheerY(px) + 2); x.lineTo(px, sheerY(px) - 30); x.stroke(); }
-  x.strokeStyle = '#6e4e30'; x.lineWidth = 7; x.beginPath(); for (let px = 96; px <= 914; px += 8) (px === 96 ? x.moveTo(px, sheerY(px) - 30) : x.lineTo(px, sheerY(px) - 30)); x.stroke();
-  x.strokeStyle = 'rgba(255,232,190,0.45)'; x.lineWidth = 2; x.beginPath(); for (let px = 96; px <= 914; px += 8) (px === 96 ? x.moveTo(px, sheerY(px) - 33) : x.lineTo(px, sheerY(px) - 33)); x.stroke();
-  x.strokeStyle = '#4a321e'; x.lineWidth = 8; x.beginPath(); x.moveTo(96, sheerY(96) - 30); x.lineTo(72, 284); x.stroke();
-  return { back: cb, hull: chl };
+  for (let k = 1; k <= 5; k++) { lineF(x, (xx) => strakeY(xx, k), 'rgba(34,18,8,0.62)', 2.6); lineF(x, (xx) => strakeY(xx, k) + 3, 'rgba(255,214,160,0.16)', 1.6); }
+  // plank ends (staggered), the taken plank's ends at HOLE
+  for (let k = 0; k < 6; k++) {
+    const ends = k === 1 ? [HOLE[0], HOLE[1], -260, 420] : [0, 1, 2, 3].map((j) => -440 + ((j * 247 + k * 131) % 900));
+    for (const bx of ends) { x.strokeStyle = 'rgba(34,18,8,0.55)'; x.lineWidth = 2; x.beginPath(); x.moveTo(bx, strakeY(bx, k) - 1); x.lineTo(bx, strakeY(bx, k + 1) + 1); x.stroke(); }
+  }
+  // treenails
+  for (let xx = -470; xx <= 470; xx += 62) for (let k = 0; k < 6; k++) {
+    const y = (strakeY(xx, k) + strakeY(xx, k + 1)) / 2;
+    x.fillStyle = 'rgba(40,22,10,0.55)'; x.beginPath(); x.arc(xx, y, 2.4, 0, TAU); x.fill();
+    x.fillStyle = 'rgba(255,220,170,0.25)'; x.beginPath(); x.arc(xx - 0.8, y - 0.8, 1, 0, TAU); x.fill();
+  }
+  // the wale and a painted band under it
+  x.fillStyle = '#4e321c'; x.beginPath(); for (let xx = -600; xx <= 600; xx += 10) x.lineTo(xx, sheerY(xx) - 20); for (let xx = 600; xx >= -600; xx -= 10) x.lineTo(xx, sheerY(xx) + 14); x.closePath(); x.fill();
+  x.fillStyle = '#3c6a70'; x.beginPath(); for (let xx = -600; xx <= 600; xx += 10) x.lineTo(xx, sheerY(xx) + 14); for (let xx = 600; xx >= -600; xx -= 10) x.lineTo(xx, sheerY(xx) + 28); x.closePath(); x.fill();
+  for (let i = 0; i < 160; i++) K.dab(x, -560 + K.rnd(i, 311) * 1120, 0, 30 + K.rnd(i, 312) * 60, 3, 0, '#5e8e90', 0.2, i, 2);
+  lineF(x, (xx) => sheerY(xx) + 21 + 0 * xx, 'rgba(230,214,170,0.35)', 2);
+  lineF(x, (xx) => sheerY(xx) + 1.5, 'rgba(255,226,180,0.5)', 2.5);
+  lineF(x, (xx) => sheerY(xx) + 28, 'rgba(30,16,8,0.5)', 2);
+  // the wet foot: darker, weed
+  const gw = x.createLinearGradient(0, -24, 0, 8); gw.addColorStop(0, 'rgba(30,26,18,0)'); gw.addColorStop(1, 'rgba(24,26,16,0.7)');
+  x.fillStyle = gw; x.fillRect(-600, -24, 1200, 40);
+  for (let i = 0; i < 90; i++) { x.fillStyle = K.mix('#2e3a24', '#4a5430', K.rnd(i, 321)); x.globalAlpha = 0.6; x.beginPath(); x.ellipse(-460 + K.rnd(i, 322) * 920, 2 - Math.pow(K.rnd(i, 323), 2) * 16, 5 + K.rnd(i, 324) * 9, 2 + K.rnd(i, 325) * 2, 0, 0, TAU); x.fill(); }
+  x.globalAlpha = 1;
+  // the stem and the sternpost: dark timber edges
+  x.strokeStyle = '#3a2414'; x.lineWidth = 9;
+  x.beginPath(); x.moveTo(563, -251); x.quadraticCurveTo(548, -128, 468, 2); x.stroke();
+  x.beginPath(); x.moveTo(-558, -240); x.quadraticCurveTo(-528, -120, -456, 2); x.stroke();
+  x.restore();
+  x.strokeStyle = 'rgba(40,22,10,0.55)'; x.lineWidth = 2; hullPath(x); x.stroke();
+  return c;
 }
-// the water against the hull (screen-fixed: the hull bobs behind it) and the plank down to the sand
-function shipWater(ctx, t, P) {
-  const x0 = SHIP.x0 + 30, x1 = SHIP.x0 + 700, y0 = SHIP.wl - 3;
-  const g = ctx.createLinearGradient(0, y0, 0, y0 + 30); g.addColorStop(0, rgba(K.mix(P.A.far, P.A.near, 0.75), 0.92)); g.addColorStop(1, rgba(P.A.near, 0.95));
-  ctx.fillStyle = g; ctx.fillRect(x0 - 60, y0, x1 - x0 + 120, 34);
-  ctx.save(); ctx.strokeStyle = rgba(P.fx.foam, 0.75); ctx.lineWidth = 2.5; ctx.lineCap = 'round';
-  ctx.beginPath(); for (let xx = x0; xx <= x1; xx += 10) { const yy = y0 + 2 + 2.2 * Math.sin(xx / 22 + t * 2.4) + shipBob(t).dy * 0.4; xx === x0 ? ctx.moveTo(xx, yy) : ctx.lineTo(xx, yy); } ctx.stroke();
-  ctx.strokeStyle = rgba(P.fx.foam, 0.3); ctx.lineWidth = 2;
-  for (let k = 0; k < 9; k++) { const xx = x0 + ((K.rnd(k, 421) * 700 + t * 18) % 700), yy = y0 + 10 + K.rnd(k, 422) * 16; ctx.beginPath(); ctx.moveTo(xx - 14, yy); ctx.quadraticCurveTo(xx, yy + 3, xx + 14, yy); ctx.stroke(); }
+function paintSailTex() {
+  const [c, x] = K.mk(512, 512);
+  x.fillStyle = '#f3e8cf'; x.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 520; i++) K.dab(x, K.rnd(i, 401) * 512, K.rnd(i, 402) * 512, 30 + K.rnd(i, 403) * 90, 3 + K.rnd(i, 404) * 8, Math.PI / 2 + (K.rnd(i, 405) - 0.5) * 0.1, K.rnd(i, 406) < 0.5 ? '#fffaf0' : '#c4aa82', 0.2, i, 3);
+  for (let i = 0; i < 16; i++) { x.fillStyle = 'rgba(150,120,80,0.07)'; x.beginPath(); x.ellipse(K.rnd(i, 407) * 512, K.rnd(i, 408) * 512, 30 + K.rnd(i, 409) * 60, 20 + K.rnd(i, 410) * 40, 0, 0, TAU); x.fill(); }
+  return c;
+}
+function sailShape(ctx, t, L, R, top, bot, full) {
+  const b = (bot - top) * 0.07 * (0.3 + full), sb = (R - L) * 0.025 * full, fl = (1 - full) * (R - L) * 0.014 * Math.sin(t * 6.5);
+  ctx.beginPath(); ctx.moveTo(L, top);
+  ctx.quadraticCurveTo((L + R) / 2, top - 6, R, top);
+  ctx.quadraticCurveTo(R + sb + fl, (top + bot) / 2, R - (R - L) * 0.02, bot);
+  ctx.quadraticCurveTo((L + R) / 2 + fl, bot + b, L + (R - L) * 0.02, bot);
+  ctx.quadraticCurveTo(L - sb - fl * 0.6, (top + bot) / 2, L, top); ctx.closePath();
+  return b;
+}
+function drawSail(ctx, t, v, L, R, top, bot, full, lw = 3) {
+  const base = tintC('#ece0c2', v), dark = tintC('#bfa882', v), lit = tintC('#fff7e6', v);
+  ctx.save();
+  const b = sailShape(ctx, t, L, R, top, bot, full);
+  const g = ctx.createLinearGradient(L, 0, R, 0); g.addColorStop(0, dark); g.addColorStop(0.55 + 0.05 * Math.sin(t * 1.3), lit); g.addColorStop(1, base);
+  ctx.fillStyle = g; ctx.fill();
+  ctx.clip();
+  ctx.globalAlpha = 0.4; ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(A.sailTex, L, top, R - L, bot - top + b); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  ctx.strokeStyle = rgba('#7a603c', 0.22); ctx.lineWidth = lw * 0.6;
+  for (let i = 1; i < 9; i++) { const xx = lerp(L, R, i / 9), bw = b * 0.8 * Math.sin((Math.PI * i) / 9); ctx.beginPath(); ctx.moveTo(xx, top); ctx.quadraticCurveTo(xx + bw * 0.2, (top + bot) / 2, xx, bot + bw); ctx.stroke(); }
+  ctx.strokeStyle = rgba('#7a603c', 0.28); ctx.lineWidth = lw * 1.4;
+  for (const f of [0.34, 0.67]) { const yy = lerp(top, bot, f); ctx.beginPath(); ctx.moveTo(L - 20, yy); ctx.quadraticCurveTo((L + R) / 2, yy + b * f, R + 20, yy); ctx.stroke(); }
+  // a breath of wind across the belly (a moving soft light)
+  const wx = lerp(L, R, ((t * 0.23) % 1.4) - 0.2);
+  const gw = ctx.createLinearGradient(wx - (R - L) * 0.2, 0, wx + (R - L) * 0.2, 0); gw.addColorStop(0, 'rgba(255,250,235,0)'); gw.addColorStop(0.5, 'rgba(255,250,235,0.16)'); gw.addColorStop(1, 'rgba(255,250,235,0)');
+  ctx.fillStyle = gw; ctx.fillRect(L - 40, top - 10, R - L + 80, bot - top + b + 20);
+  const gy = ctx.createLinearGradient(0, top, 0, top + (bot - top) * 0.25); gy.addColorStop(0, 'rgba(60,40,20,0.35)'); gy.addColorStop(1, 'rgba(60,40,20,0)');
+  ctx.fillStyle = gy; ctx.fillRect(L - 40, top - 10, R - L + 80, (bot - top) * 0.3);
   ctx.restore();
+  ctx.save(); ctx.strokeStyle = rgba('#5a4428', 0.55); ctx.lineWidth = lw; sailShape(ctx, t, L, R, top, bot, full); ctx.stroke(); ctx.restore();
 }
+function rope(ctx, a, b, w, col, al = 0.85, sag = 0) {
+  ctx.strokeStyle = rgba(col, al); ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(a[0], a[1]);
+  ctx.quadraticCurveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + sag, b[0], b[1]); ctx.stroke();
+}
+// the ship at screen (X, Y) = middle of the waterline, scale s. o: {v, sail (fullness 0..1), speed (0..1), rock, hole (0..1),
+// holeGlow (0..1: the lights inside seen through the hole), figs(ctx, at, s, v) drawn on the deck behind the near side}
+function ship(ctx, t, X, Y, s, o = {}) {
+  const v = o.v || tod('day'), full = o.sail ?? 1, sp = o.speed ?? 1, rk = o.rock ?? 1;
+  const roll = rk * 0.013 * Math.sin(t * 0.83 + 1.3), hv = rk * 5 * s * Math.sin(t * 1.12);
+  const cr = Math.cos(roll), sr = Math.sin(roll), Y0 = Y + hv;
+  const at = (lx, ly) => [X + (lx * cr - ly * sr) * s, Y0 + (lx * sr + ly * cr) * s];
+  const loc = () => { ctx.translate(X, Y0); ctx.rotate(roll); ctx.scale(s, s); };
+  const rc = tintC('#3a2a1c', v), mast = tintC('#7a5232', v), mastD = tintC('#4e321c', v), lw = Math.max(0.7 / s, 2.2);
+  ctx.save(); loc();
+  // the hull's dark reflection on the water
+  for (let k = 0; k < 7; k++) {
+    const y = 6 + k * 9, wob = Math.sin(t * 2.2 + k * 1.7) * 10;
+    ctx.fillStyle = rgba('#141010', 0.2 * (1 - k / 7)); ctx.fillRect(-450 + wob + k * 8, y, 900 - k * 30, 5);
+  }
+  // stays (in the middle plane, behind the sail)
+  rope(ctx, [SHP.MX, SHP.MT + 6], [560, -250], lw, rc, 0.7);
+  rope(ctx, [SHP.MX, SHP.MT + 6], [-556, -238], lw, rc, 0.7);
+  // the mast and the yard
+  ctx.fillStyle = mast; ctx.beginPath(); ctx.moveTo(SHP.MX - 10, deckY(SHP.MX)); ctx.lineTo(SHP.MX - 6, SHP.MT); ctx.lineTo(SHP.MX + 6, SHP.MT); ctx.lineTo(SHP.MX + 10, deckY(SHP.MX)); ctx.fill();
+  ctx.fillStyle = mastD; ctx.fillRect(SHP.MX + 2, SHP.MT, 6, deckY(SHP.MX) - SHP.MT);
+  ctx.fillStyle = mastD; ctx.fillRect(SHP.MX - 11, SHP.MT - 14, 22, 18);
+  const L = -322, R = 392, top = -900, bot = lerp(-560, -352, full);
+  drawSail(ctx, t, v, L, R, top, bot, full, 3);
+  ctx.strokeStyle = mastD; ctx.lineWidth = 11; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-345, -902); ctx.quadraticCurveTo(30, -918, 410, -905); ctx.stroke();
+  rope(ctx, [SHP.MX, SHP.MT], [-330, -902], lw * 0.8, rc, 0.6); rope(ctx, [SHP.MX, SHP.MT], [398, -905], lw * 0.8, rc, 0.6);
+  // the sheets from the foot of the sail
+  rope(ctx, [L + 14, bot], [-430, sheerY(-430)], lw, rc, 0.75, 10); rope(ctx, [R - 14, bot], [470, sheerY(470)], lw, rc, 0.75, 10);
+  ctx.restore();
+  if (o.figs) o.figs(ctx, at, s, v);
+  ctx.save(); loc();
+  ctx.save(); ctx.beginPath(); ctx.rect(-700, -420, 1400, 423); ctx.clip(); dv(ctx, A.hull, v, -SHP.OX, -SHP.OY); ctx.restore();
+  // shrouds to the near rail (in front of the deck)
+  rope(ctx, [SHP.MX, SHP.MT + 40], [-70, sheerY(-70) + 4], lw, rc, 0.8); rope(ctx, [SHP.MX, SHP.MT + 40], [140, sheerY(140) + 4], lw, rc, 0.8);
+  // the hole (after the plank is out)
+  if ((o.hole || 0) > 0.01) {
+    ctx.save(); ctx.globalAlpha = o.hole;
+    ctx.beginPath(); for (let xx = HOLE[0]; xx <= HOLE[1]; xx += 8) ctx.lineTo(xx, strakeY(xx, 2) + 1); for (let xx = HOLE[1]; xx >= HOLE[0]; xx -= 8) ctx.lineTo(xx, strakeY(xx, 1) - 1); ctx.closePath();
+    ctx.fillStyle = '#120a05'; ctx.fill();
+    if (o.holeGlow) { ctx.save(); ctx.clip(); K.glow(ctx, 150, -20, 90, '#b8f0c8', 0.5 * o.holeGlow); K.glow(ctx, 120, -20, 70, '#a8dcff', 0.35 * o.holeGlow); ctx.restore(); }
+    ctx.strokeStyle = 'rgba(210,170,120,0.55)'; ctx.lineWidth = 2; ctx.beginPath(); for (let xx = HOLE[0]; xx <= HOLE[1]; xx += 8) ctx.lineTo(xx, strakeY(xx, 2) + 2); ctx.stroke();
+    ctx.restore();
+  }
+  // the steering oar on the stern quarter
+  ctx.save(); ctx.lineCap = 'round';
+  ctx.strokeStyle = mastD; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(-446, sheerY(-446) - 28); ctx.lineTo(-596, 20); ctx.stroke();
+  ctx.strokeStyle = mastD; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-446, sheerY(-446) - 26); ctx.lineTo(-398, sheerY(-398) - 34); ctx.stroke();
+  ctx.save(); ctx.beginPath(); ctx.rect(-800, -10, 400, 120); ctx.clip(); ctx.globalAlpha = 0.45;
+  ctx.fillStyle = mastD; ctx.translate(-604, 34); ctx.rotate(-0.83); ctx.beginPath(); ctx.ellipse(0, 0, 54, 15, 0, 0, TAU); ctx.fill(); ctx.restore();
+  ctx.restore();
+  // foam: along the waterline, the bow wave, streaks running aft
+  const P = pal(v);
+  ctx.save(); ctx.lineCap = 'round';
+  ctx.strokeStyle = rgba(P.fx.foam, 0.75); ctx.lineWidth = 4;
+  ctx.beginPath(); for (let xx = -456; xx <= 468; xx += 12) { const y = 3 + 2.5 * Math.sin(xx / 37 + t * 3.2); xx === -456 ? ctx.moveTo(xx, y) : ctx.lineTo(xx, y); } ctx.stroke();
+  ctx.fillStyle = rgba(P.fx.foam, 0.7);
+  for (let k = 0; k < 9; k++) {
+    const a = k / 9, r = (4 + 8 * a) * (0.5 + sp), xx = 462 + a * 26 * sp - k * 9, yy = -2 - (1 - a) * 8 * sp + 2 * Math.sin(t * 5 + k);
+    ctx.beginPath(); ctx.ellipse(xx, yy + 4, r * 1.6, r * 0.32, -0.15, 0, TAU); ctx.fill();
+  }
+  if (sp > 0.05) for (let j = 0; j < 16; j++) {
+    const xx = 470 - ((t * 260 * sp + j * 61) % 940);
+    ctx.fillStyle = rgba(P.fx.foam, 0.5 * sp * (0.5 + 0.5 * K.rnd(j, 341))); ctx.beginPath(); ctx.ellipse(xx, 6 + K.rnd(j, 342) * 10, 16 + 10 * K.rnd(j, 343), 2.6, 0, 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+  ctx.restore();
+  return at;
+}
+
+// the moored ship on the beach stage: its waterline middle at stage (SHX, SHWL), scale SHS; the plank from its bow to the sand
+const SHS = 1.0, SHX = 0, SHWL = 990, ROCK = 0.6;
+// a ship-local point -> stage (the same roll and heave as ship())
+function shipAt(t, lx, ly) {
+  const roll = ROCK * 0.013 * Math.sin(t * 0.83 + 1.3), hv = ROCK * 5 * SHS * Math.sin(t * 1.12), cr = Math.cos(roll), sr = Math.sin(roll);
+  return [SHX + (lx * cr - ly * sr) * SHS, SHWL + hv + (lx * sr + ly * cr) * SHS];
+}
+const onDeckAt = (t, lx) => shipAt(t, lx, sheerY(lx) + 12);          // where a light stands on deck (as Part 3's onDeck)
+const DECKS = 0.62;                                                     // a light on deck: 0.62 x the ship's scale (as Part 3)
+const PLANK = { lx: 430, bot: [640, 1122], w0: 30, w1: 74 };
+const plankTop = (t) => shipAt(t, PLANK.lx, sheerY(PLANK.lx) + 6);
 function plank(ctx, t) {
-  const [tx, ty] = shipP(t, ...PLANK.top), [bx, by] = PLANK.bot, w0 = PLANK.w0 / 2, w1 = PLANK.w1 / 2;
+  const [tx, ty] = plankTop(t), [bx, by] = PLANK.bot, w0 = PLANK.w0 / 2, w1 = PLANK.w1 / 2;
   ctx.fillStyle = 'rgba(30,22,14,0.25)'; ctx.beginPath(); ctx.ellipse(bx + 6, by + 6, w1 * 1.2, 8, 0, 0, TAU); ctx.fill();
   const g = ctx.createLinearGradient(tx, ty, bx, by); g.addColorStop(0, '#7a5a38'); g.addColorStop(1, '#a88458');
   ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(tx - w0, ty); ctx.lineTo(tx + w0, ty); ctx.lineTo(bx + w1, by); ctx.lineTo(bx - w1, by); ctx.closePath(); ctx.fill();
@@ -666,7 +773,8 @@ function paint() {
   A.hills = paintHills(1620, 120, 11, '#9aa2bc', '#b8b6c6', { top: 0.35, amp: 0.5 });
   A.mtn = paintHills(1620, 330, 23, '#9893b8', '#c4b2b2', { top: 0.2, amp: 0.6, cells: 4 });
   A.sand = paintSand();
-  const sh = paintShip(); A.shipBack = sh.back; A.shipHull = sh.hull;
+  A.hull = paintHull();
+  A.sailTex = paintSailTex();
   A.cliff = paintCliff();
   SL.g = profile(SL.pts, SL.X0, SL.X0 + SL.W);
   A.slope = paintSlope();
@@ -692,11 +800,9 @@ function shoreSet(ctx, t, c, v, o = {}) {
   sea(ctx, t, P.A, { hy, y1: wl + 40, ox, zs: c.z, seed: 5, rows: 20, drift: 18 + 14 * wind, crestA: 1 + 0.4 * wind });
   { const cc = par(c, 0.4); ctx.save(); setCam(ctx, cc); dv(ctx, A.cliff, v, CLIFF.x0, SD.HY + 46 - CLIFF.h); cliffFoam(ctx, t, P, SD.HY + 44); ctx.restore(); }
   if (o.ship) {
-    const sw = 1000 * SHIP.s, sh = 640 * SHIP.s;
-    ctx.save(); setCam(ctx, c); shipXf(ctx, t); dv(ctx, A.shipBack, v, SHIP.x0, SHIP.y0, sw, sh); ctx.restore();
-    if (o.deckFigs) o.deckFigs(ctx, P);
-    ctx.save(); setCam(ctx, c); shipXf(ctx, t); dv(ctx, A.shipHull, v, SHIP.x0, SHIP.y0, sw, sh); ctx.restore();
-    ctx.save(); setCam(ctx, c); shipWater(ctx, t, P); ctx.restore();
+    const [X, Y] = pt(c, SHX, SHWL);
+    ship(ctx, t, X, Y, SHS * c.z, { v, sail: 0.05, speed: 0, rock: ROCK, hole: 1, figs: o.deckFigs ? (x2) => o.deckFigs(x2, P) : null });
+    reset(ctx);
   }
   ctx.save(); setCam(ctx, c); tile(ctx, A.sand, v, 0, SD.WL - 12, c); ctx.restore();
   wash(ctx, t, { y0: wl, P: P.A, foam: P.fx.foam, amp: (20 + 8 * wind) * c.z, ox, z: c.z, per: 4.4 - 0.8 * wind });
@@ -863,43 +969,43 @@ function slopeFigs(x, c, t, st, { only = null, kEx = {}, mEx = {} } = {}) {
 
 // ================================================================== the shots
 // cover: dawn; the ship moored in the shallows, the plank down to the sand; the two lights on the deck
-function deckFig(x, c, t, who, sx, s, o = {}) {
-  const [X, Y] = shipP(t, sx, deckY(sx));
-  drop(x, who, ...pt(c, X, Y), s * c.z, t, { shadow: false, pool: false, ...o });
+function deckFig(x, c, t, who, lx, o = {}) {
+  drop(x, who, ...pt(c, ...onDeckAt(t, lx)), DECKS * SHS * c.z, t, { shadow: false, pool: false, ...o });
 }
 function sCover(ctx, t) {
-  const c = camK(t, [[0, C(262, 904, 1.32, 540, 1110)], [4.6, C(274, 902, 1.38, 540, 1110)]]);
+  const c = camK(t, [[0, C(88, 628, 0.8, 540, 1110)], [4.6, C(96, 626, 0.84, 540, 1110)]]);
   shoreSet(ctx, t, c, tod('dawn'), {
     ship: true,
     sky: (x, hy) => { K.glow(x, 820, hy + 4, 460, '#ffcf98', 0.34, 'lighter', 0.3); K.glow(x, 820, hy + 2, 170, '#fff0d0', 0.22, 'lighter', 0.25); },
-    deckFigs: (x) => { deckFig(x, c, t, 'M', 355, 0.8); deckFig(x, c, t, 'K', 450, 0.8); },
+    deckFigs: (x) => { deckFig(x, c, t, 'M', DK.m); deckFig(x, c, t, 'K', DK.k); },
     after: (x) => cornerGrass(x, t),
   });
 }
 // «فقبل الخضر عذره»: on the deck; al-Khidr's light turns to Musa's, a soft pulse; Musa's light rises a little
 function sDeck(ctx, t) {
   const c0 = T.c[0];
-  const c = camK(t, [[T.hook - 0.4, C(402, 862, 1.85, 540, 1010)], [T.c[1] + 0.2, C(410, 866, 2.0, 540, 1010)]]);
+  const c = camK(t, [[T.hook - 0.4, C(296, 846, 1.62, 540, 1010)], [T.c[1] + 0.2, C(302, 850, 1.75, 540, 1010)]]);
   const turn = pr(t, c0 + 0.05, c0 + 0.5);
   shoreSet(ctx, t, c, tod('morning'), {
     ship: true,
     deckFigs: (x) => {
-      deckFig(x, c, t, 'M', 355, 0.8, { lift: 9 * hump(t, c0 + 0.8, c0 + 1.2, c0 + 1.6, c0 + 2.2), lean: 0.02 });
-      deckFig(x, c, t, 'K', 452, 0.8, { sx: 1 - 0.5 * Math.sin(Math.PI * turn), lean: -0.035 * ss(t, c0 + 0.3, c0 + 0.6), speak: 0.8 * hump(t, c0 + 0.45, c0 + 0.7, c0 + 1.0, c0 + 1.7) });
+      deckFig(x, c, t, 'M', DK.m, { lift: 9 * hump(t, c0 + 0.8, c0 + 1.2, c0 + 1.6, c0 + 2.2), lean: 0.02 });
+      deckFig(x, c, t, 'K', DK.k, { sx: 1 - 0.5 * Math.sin(Math.PI * turn), lean: -0.035 * ss(t, c0 + 0.3, c0 + 0.6), speak: 0.8 * hump(t, c0 + 0.45, c0 + 0.7, c0 + 1.0, c0 + 1.7) });
     },
   });
 }
 // «ثم خرجا من السفينة»: down the plank to the sand (al-Khidr first), the first footprints
+const DK = { m: 250, k: 360 };      // where the two stand on the deck (ship-local x)
 function figState(t, who) {
   const c1 = T.c[1];
-  const p = who === 'K' ? { x0: 452, tDeck: c1 - 0.15, tTop: c1 + 0.25, tBot: c1 + 1.15, lane: SD.GK } : { x0: 355, tDeck: c1 + 0.4, tTop: c1 + 1.05, tBot: c1 + 2.0, lane: SD.GM };
+  const p = who === 'K' ? { x0: DK.k, tDeck: c1 - 0.15, tTop: c1 + 0.25, tBot: c1 + 1.15, lane: SD.GK } : { x0: DK.m, tDeck: c1 + 0.4, tTop: c1 + 1.05, tBot: c1 + 2.0, lane: SD.GM };
   if (t < p.tTop) {
-    const u = ss(t, p.tDeck, p.tTop), sx = lerp(p.x0, PLANK.top[0] - 6, u), [X, Y] = shipP(t, sx, deckY(sx));
-    return { layer: 'deck', x: X, y: Y, s: 0.8, ph: u > 0 && u < 1 ? (sx - p.x0) / 38 : null, hop: 0.8, lift: 10 * hump(t, p.tTop - 0.25, p.tTop - 0.05, p.tTop, p.tTop + 0.15) };
+    const u = ss(t, p.tDeck, p.tTop), lx = lerp(p.x0, PLANK.lx - 6, u), [X, Y] = onDeckAt(t, lx);
+    return { layer: 'deck', x: X, y: Y, s: DECKS * SHS, ph: u > 0 && u < 1 ? (lx - p.x0) / 30 : null, hop: 0.8, lift: 10 * hump(t, p.tTop - 0.25, p.tTop - 0.05, p.tTop, p.tTop + 0.15) };
   }
   if (t < p.tBot) {
-    const u = pr(t, p.tTop, p.tBot), [tx, ty] = shipP(t, ...PLANK.top);
-    return { layer: 'front', x: lerp(tx, PLANK.bot[0], u), y: lerp(ty, PLANK.bot[1], u), s: lerp(0.8, 0.95, u), ph: u * 4, hop: 0.7, lift: 10 * (1 - ss(t, p.tTop, p.tTop + 0.2)) };
+    const u = pr(t, p.tTop, p.tBot), [tx, ty] = plankTop(t);
+    return { layer: 'front', x: lerp(tx, PLANK.bot[0], u), y: lerp(ty, PLANK.bot[1], u), s: lerp(DECKS * SHS, 0.95, u), ph: u * 4, hop: 0.7, lift: 10 * (1 - ss(t, p.tTop, p.tTop + 0.2)) };
   }
   const wk = walker(t, { t0: p.tBot, x0: PLANK.bot[0], v: who === 'K' ? 175 : 150, step: who === 'K' ? 84 : 75, r: 0.3 });
   return { layer: 'front', x: wk.x, y: lerp(PLANK.bot[1], p.lane, ss(t, p.tBot, p.tBot + 0.4)), s: 0.95, ph: wk.ph, hop: wk.hop, wk, lane: p.lane };
