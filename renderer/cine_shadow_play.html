@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>Cine style: shadow play («خيال الظل»)</title>
+<link rel="icon" href="data:,">
+<!-- Cine sample, style « shadow play »: same contract as podcast.html.
+     ?data=<render_data.json of kind "cine"> [&export=1] -> window.R = { ready, fontsOk, warnings, renderAt(t) }.
+     LOOK: backlit cloth under a 2700 K oil lamp (#FFD08A -> #F4A651 -> #B9622A -> #2B0F07), jewel leather puppets
+     multiplied over it (madder #B8402A, teal #2E7F78, saffron #E3A72F, leather #5A2E17) with punched arabesque holes;
+     today's office under a cold lamp (#E3ECF2 -> #66798C -> #121922) in grey paper; Aref Ruqaa 700 title,
+     Tajawal 800 captions on a punched-leather plate (#140A05 at 80 %); weave 6 %, grain 7.5 % overlay, flicker +-5 %. -->
+<style>
+  @font-face { font-family: "Tajawal"; src: url(fonts/Tajawal-Medium.ttf) format("truetype"); font-weight: 500; }
+  @font-face { font-family: "Tajawal"; src: url(fonts/Tajawal-Bold.ttf) format("truetype"); font-weight: 700; }
+  @font-face { font-family: "Tajawal"; src: url(fonts/Tajawal-ExtraBold.ttf) format("truetype"); font-weight: 800; }
+  @font-face { font-family: "Aref Ruqaa"; src: url(fonts/ArefRuqaa-Bold.ttf) format("truetype"); font-weight: 700; }
+  @font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-SemiBold.ttf) format("truetype"); font-weight: 600; }
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #0d0603; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+  body.preview { overflow: auto; }
+  body.preview canvas { width: auto; height: 96vh; margin: 2vh auto 0; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+  import './js/cine_shadow_play.js';
+  const q = new URLSearchParams(location.search);
+  const dataPath = q.get('data');
+  if (!dataPath) throw new Error('cine_shadow_play.html needs ?data=<path to render_data.json>');
+  const data = await (await fetch('/' + dataPath)).json();
+  await window.R.init(data);
+  if (!q.has('export')) {
+    // preview: click to play with the voice, the picture follows the audio clock
+    document.body.classList.add('preview');
+    const audio = new Audio('/' + dataPath.replace(/[^/]+$/, '') + data.audio.file);
+    audio.currentTime = Number(q.get('t') || 0);
+    document.getElementById('c').onclick = () => (audio.paused ? audio.play() : audio.pause());
+    const loop = () => { window.R.renderAt(audio.currentTime); requestAnimationFrame(loop); };
+    loop();
+  }
+</script>
+</body>
+</html>

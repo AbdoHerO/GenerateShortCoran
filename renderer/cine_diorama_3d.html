@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar"
+  data-composition-variables='[
+  {"id":"color-ground","type":"color","label":"Dusk ground","default":"#2B3A5C"},
+  {"id":"color-ink","type":"color","label":"Text","default":"#FFF4E2"},
+  {"id":"color-accent","type":"color","label":"Ember accent","default":"#FFB547"},
+  {"id":"font-display","type":"string","label":"Title font","default":"Aref Ruqaa"}
+]'>
+<head>
+<meta charset="utf-8">
+<title>Cine style: diorama 3D («ديوراما ثلاثية الأبعاد»)</title>
+<link rel="icon" href="data:,">
+<!-- Candidate style for the podcast reels: a real Three.js miniature world (low-poly clay/wood/fabric, tilt-shift),
+     faceless peg people, captions and brand on a full-resolution 2D layer on top.
+     Contract: ?data=<render_data.json> [&export=1] [&gw=540] -> window.R = { ready, fontsOk, warnings, renderAt(t) }.
+     LOOK: dusk ground #2B3A5C, hearth light #FF8A3D, plaster #C8936E, ink #FFF4E2, ember accent #FFB547;
+     Aref Ruqaa Bold (title), Tajawal ExtraBold (captions), Montserrat SemiBold (handle); grain 4.5 %, vignette 28 %. -->
+<style>
+  @font-face { font-family: "Tajawal"; src: url(fonts/Tajawal-Medium.ttf) format("truetype"); font-weight: 500; }
+  @font-face { font-family: "Tajawal"; src: url(fonts/Tajawal-Bold.ttf) format("truetype"); font-weight: 700; }
+  @font-face { font-family: "Tajawal"; src: url(fonts/Tajawal-ExtraBold.ttf) format("truetype"); font-weight: 800; }
+  @font-face { font-family: "Aref Ruqaa"; src: url(fonts/ArefRuqaa-Bold.ttf) format("truetype"); font-weight: 700; }
+  @font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-SemiBold.ttf) format("truetype"); font-weight: 600; }
+  :root { --color-ground: #2B3A5C; --color-ink: #FFF4E2; --color-accent: #FFB547; --font-display: "Aref Ruqaa"; }
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #141a2c; width: 1080px; height: 1920px; }
+  #gl, #ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+  #tc { position: absolute; right: 12px; bottom: 10px; font: 600 22px Montserrat, sans-serif; color: #fff8; display: none; }
+  body.preview #tc { display: block; }
+</style>
+<script type="importmap">
+  { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="ov" width="1080" height="1920"></canvas>
+<div id="tc"></div>
+<script type="module" src="./js/cine_diorama_3d.js"></script>
+</body>
+</html>

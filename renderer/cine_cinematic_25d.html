@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>«سينما ثنائية ونصف الأبعاد» — cinematic 2.5D multiplane sample</title>
+<link rel="icon" href="data:,">
+<!-- Cinematic 2.5D multiplane style sample. Page contract: ?data=<render_data.json> [&export=1]
+     -> window.R = { ready, fontsOk, warnings, renderAt(t) }. Canvas 2D: every painted plane is pre-rendered once
+     (lighting variants + depth-of-field blur levels), then composited per frame under a multiplane camera. -->
+<style>
+  @font-face { font-family: "Tajawal"; src: url(fonts/Tajawal-Medium.ttf) format("truetype"); font-weight: 500; }
+  @font-face { font-family: "Tajawal"; src: url(fonts/Tajawal-Bold.ttf) format("truetype"); font-weight: 700; }
+  @font-face { font-family: "Tajawal"; src: url(fonts/Tajawal-ExtraBold.ttf) format("truetype"); font-weight: 800; }
+  @font-face { font-family: "Aref Ruqaa"; src: url(fonts/ArefRuqaa-Bold.ttf) format("truetype"); font-weight: 700; }
+  @font-face { font-family: "Montserrat"; src: url(fonts/Montserrat-Medium.ttf) format("truetype"); font-weight: 500; }
+  html, body { margin: 0; padding: 0; background: #0d0a09; overflow: hidden; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+  body.preview { overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px; font: 14px system-ui; color: #ddd; }
+  body.preview canvas { height: calc(100vh - 70px); width: auto; border-radius: 8px; }
+  #ui { display: flex; gap: 10px; align-items: center; width: min(560px, 95vw); }
+  #ui input { flex: 1; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="ui" hidden><button id="play">Play</button><input id="seek" type="range" min="0" max="1" step="0.0001" value="0"><span id="tc">0.0</span></div>
+<script type="module">
+  import './js/cine_cinematic_25d.js';
+  const q = new URLSearchParams(location.search);
+  const dataPath = q.get('data');
+  if (!dataPath) throw new Error('cine_cinematic_25d.html needs ?data=<path to render_data.json>');
+  const data = await (await fetch('/' + dataPath)).json();
+  await window.R.init(data);
+  if (!q.has('export')) {
+    document.body.classList.add('preview');
+    const ui = document.getElementById('ui'); ui.hidden = false;
+    const audio = new Audio('/' + dataPath.replace(/[^/]+$/, '') + data.audio.file);
+    const seek = document.getElementById('seek'), tc = document.getElementById('tc'), play = document.getElementById('play');
+    play.onclick = () => (audio.paused ? audio.play() : audio.pause());
+    seek.oninput = () => { audio.currentTime = seek.value * data.duration; };
+    const loop = () => { const t = audio.currentTime; window.R.renderAt(t); seek.value = t / data.duration; tc.textContent = t.toFixed(2) + ' s'; requestAnimationFrame(loop); };
+    loop();
+  }
+</script>
+</body>
+</html>
