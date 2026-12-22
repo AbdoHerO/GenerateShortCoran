@@ -430,6 +430,11 @@ works, the 5 styles).
   - TikTok keeps its current behaviour (« Only me » videos, some failing with 403) until the owner's TikTok app is
     audited: do not try to fix it.
   - First plan: 21 Dec 2026 → 31 Jan 2027 (`publish/schedule/plan-2026-12-21_2027-01-31.json`).
+  - Prophet stories (owner, 2026-12-22): `hub_schedule.py insert <plan> publish/ledger_stories.json --ids … --from …`
+    puts one part a day in the 12:00 slot. The hadith reel that held the slot is moved (not cancelled) to the first
+    free 12:00 slot after the plan. Stories hold Quran recitation, so they **never go to YouTube**. Musa and al-Khidr
+    parts 1–6: 24–29 Dec 2026; the six hadith reels they replaced moved to 1–6 Feb 2027 (the next plan must start
+    after them).
 - **Problems:**
   - 401: the token is wrong. Stop and tell the owner.
   - 403: not allowed. Report what was refused.

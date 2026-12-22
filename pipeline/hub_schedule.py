@@ -13,6 +13,12 @@ and the videos named in docs/progress/DECISIONS_NEEDED.md left out). Hadith reel
   python pipeline/hub_schedule.py plan  --from 2026-12-21 --to 2027-01-31   # writes publish/schedule/plan-<from>_<to>.json
   python pipeline/hub_schedule.py apply publish/schedule/plan-….json        # moves and creates (resumable; state file)
   python pipeline/hub_schedule.py check publish/schedule/plan-….json        # compares the hub calendar with the plan
+  python pipeline/hub_schedule.py insert publish/schedule/plan-….json publish/ledger_stories.json \
+         --ids musa_khidr_part1,… --from 2026-12-24 [--dry]        # a story series, one part a day in the 12:00 slot
+
+`insert` (prophet stories, owner request 2026-12-22): each part takes the 12:00 slot of one day; the hadith reel that
+held it is not cancelled but moved (its queued posts) to the first free 12:00 slot after the plan. Stories contain
+Quran recitation, so they never go to YouTube (Facebook Reel + Instagram Reel + TikTok, like the Quran reels).
 
 TikTok keeps the current behaviour (« Only me » videos) until the owner's TikTok app is audited.
 """
@@ -51,6 +57,10 @@ def api(method, path, body=None):
             if e.code not in (429, 500, 502, 503, 504) or attempt == 5:
                 raise RuntimeError(f"{method} {path}: HTTP {e.code} {e.read()[:500]!r}")
             time.sleep(int(e.headers.get("Retry-After") or 0) or 5 * (attempt + 1))
+        except (TimeoutError, urllib.error.URLError, ConnectionError) as e:   # slow read or dropped connection
+            if attempt == 5 or (method != "GET" and not isinstance(e, ConnectionRefusedError)):
+                raise
+            time.sleep(5 * (attempt + 1))
 
 
 def cid_of(url):
@@ -60,7 +70,7 @@ def cid_of(url):
 def all_posts():
     out, off = [], 0
     while True:
-        r = api("GET", f"/posts?limit=200&offset={off}")
+        r = api("GET", f"/posts?limit=100&offset={off}")
         out += r["posts"]
         if not r["posts"] or len(out) >= r["total"]:
             return out
@@ -238,7 +248,8 @@ def cmd_apply(path):
 
 def cmd_check(path):
     plan = json.loads(Path(path).read_text(encoding="utf-8"))
-    d0, d1 = plan["summary"]["from"], plan["summary"]["to"]
+    d0 = plan["summary"]["from"]
+    d1 = max([plan["summary"]["to"]] + [it["at"][:10] for it in plan["items"]])
     cal = api("GET", f"/calendar?from={d0}T00:00:00Z&to={d1}T23:59:59Z")["events"]
     got = {}
     for e in cal:
@@ -246,9 +257,10 @@ def cmd_check(path):
             got.setdefault((e["at"][:16], e["creative"]["id"]), set()).add(e["kind"])
     bad = 0
     for item in plan["items"]:
-        want = set(QURAN_KINDS) | ({"YT_SHORT"} if item["series"] != "quran" else set())
+        yt = item["series"] in ("hadith", "podcast")
+        want = set(QURAN_KINDS) | ({"YT_SHORT"} if yt else set())
         have = got.get((item["at"][:16], item["creative_id"]), set())
-        if not want <= have or (item["series"] == "quran" and "YT_SHORT" in have):
+        if not want <= have or (not yt and "YT_SHORT" in have):
             bad += 1
             print("  MISMATCH", item["at"], item["series"], item.get("name") or item.get("reel") or item.get("clip"), sorted(have))
     per_day = {}
@@ -256,6 +268,69 @@ def cmd_check(path):
         per_day.setdefault(at[:10], set()).add(at[11:16])
     print(f"checked {len(plan['items'])} planned reels: {bad} mismatch(es); slots per day: "
           f"{sorted({tuple(sorted(v)) for v in per_day.values()})}")
+
+
+def cmd_insert(path, ledger_path, ids, d0, dry=False):
+    plan = json.loads(Path(path).read_text(encoding="utf-8"))
+    sf = Path(path).with_name(Path(path).name.replace("plan-", "state-"))
+    state = json.loads(sf.read_text(encoding="utf-8")) if sf.exists() else {}
+    led = json.loads(Path(ledger_path).read_text(encoding="utf-8"))
+    hh = SLOTS["hadith"]
+    now = dt.datetime.now(dt.timezone.utc)
+    taken = {it["at"] for it in plan["items"] if it["at"][11:16] == hh}
+    planned = {it["creative_id"] for it in plan["items"]}
+    free = dt.date.fromisoformat(plan["summary"]["to"]) + dt.timedelta(days=1)
+    stories, moves = [], []
+    for i, k in enumerate(ids):
+        at = iso(d0 + dt.timedelta(days=i), hh)
+        if dt.datetime.fromisoformat(at) <= now + dt.timedelta(hours=1):
+            raise SystemExit(f"{at} is too close or already passed")
+        cid = cid_of(led[k]["url"])
+        if cid in planned:
+            raise SystemExit(f"{k} is already in the plan")
+        stories.append({"at": at, "series": "story", "source": "new", "story": k, "creative_id": cid, "name": led[k]["creative"]})
+        old = next((it for it in plan["items"] if it["at"] == at), None)
+        if old:
+            if old["series"] != "hadith":
+                raise SystemExit(f"{at} holds a {old['series']} item, not a hadith reel")
+            while iso(free, hh) in taken:
+                free += dt.timedelta(days=1)
+            moves.append((old, iso(free, hh))); taken.add(iso(free, hh)); free += dt.timedelta(days=1)
+    for st in stories:                                   # check every story target first: nothing moves if one fails
+        chk = api("POST", f"/creatives/{st['creative_id']}/plan", {"when": {"mode": "at", "at": st["at"]},
+                                                                  "targets": targets(st), "checkOnly": True})
+        bad = [(r["kindLabel"], r["errors"]) for r in chk["results"] if not r["ok"]]
+        print(f"  check {st['at'][:16]} {st['story']}: {'ok' if not bad else bad}")
+        if bad:
+            raise SystemExit("a story target failed the check: nothing was changed")
+    posts = all_posts()
+    for old, new_at in moves:
+        q = [p for p in posts if p.get("creative") and p["creative"]["id"] == old["creative_id"] and p["status"] == "QUEUED"
+             and (p.get("scheduledFor") or "")[:16] == old["at"][:16]]
+        print(f"  move {old.get('reel')} {old['at'][:16]} -> {new_at[:16]} ({len(q)} posts)")
+        if dry:
+            continue
+        for p in q:
+            api("PATCH", f"/posts/{p['id']}", {"scheduledFor": new_at})
+        state[f"{new_at}|{old['creative_id']}"] = {"done": True, "moved": [p["id"] for p in q], "from": old["at"]}
+        old["moved_from"], old["at"] = old["at"], new_at
+    for st in stories:
+        if dry:
+            continue
+        res = api("POST", f"/creatives/{st['creative_id']}/plan", {"when": {"mode": "at", "at": st["at"]}, "targets": targets(st)})
+        state[f"{st['at']}|{st['creative_id']}"] = {"done": bool(res.get("created")), "result": res.get("posts") or res.get("results")}
+        print(f"  planned {st['at'][:16]} {st['story']}: {'ok' if res.get('created') else res}")
+        plan["items"].append(st)
+    if dry:
+        return
+    plan["items"].sort(key=lambda it: it["at"])
+    plan["summary"].setdefault("inserted", []).append({"ledger": Path(ledger_path).name, "ids": ids, "from": str(d0),
+                                                       "hadith_moved": [{"reel": o.get("reel"), "from": o["moved_from"],
+                                                                         "to": o["at"]} for o, _ in moves]})
+    plan["summary"]["counts"]["story"] = sum(1 for it in plan["items"] if it["series"] == "story")
+    Path(path).write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+    sf.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"inserted {len(stories)} stories, moved {len(moves)} hadith reels; {path}")
 
 
 if __name__ == "__main__":
@@ -267,3 +342,7 @@ if __name__ == "__main__":
         cmd_apply(sys.argv[2])
     elif cmd == "check":
         cmd_check(sys.argv[2])
+    elif cmd == "insert":
+        f = sys.argv.index("--from")
+        cmd_insert(sys.argv[2], sys.argv[3], sys.argv[sys.argv.index("--ids") + 1].split(","),
+                   dt.date.fromisoformat(sys.argv[f + 1]), dry="--dry" in sys.argv)
