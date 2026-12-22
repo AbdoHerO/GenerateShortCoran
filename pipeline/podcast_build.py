@@ -1,6 +1,6 @@
 """Build one podcast reel: gate -> render data + audio -> video -> cover.jpg -> frame sheet -> review sheet PDF -> release.json.
 
-  podcast_build.py <clip> [--project fanjan_277] [--fast]      -> out/podcast/<clip>/
+  podcast_build.py <clip> [--fast]      -> out/podcast/<clip>/   (project found from the clip id)
 
 Stops at the first failure. Captions use the pass-2 words (data/podcast/<p>/clips/<clip>.words.json); if they are
 missing the build stops (pass 1 is not good enough for captions). Nothing here is committed: out/ is git-ignored.
@@ -11,7 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PY = [str(ROOT / ".venv" / "bin" / "python"), "-I", "-X", "utf8"]
 COVER, OUTRO = 1.0, 1.6
-SERIES, CREDIT = "علاقات", "ياسر الحزيمي · بودكاست فنجان"
+sys.path.insert(0, str(ROOT / "pipeline"))
+import podcast_common as PC  # noqa: E402
 
 
 def run(cmd, what, env=None):
@@ -66,6 +67,13 @@ def prepare(cid, project):
     dur = round(clip["end"] - clip["start"], 3)
     words = [{"w": w["w"], "s": round(w["s"] - clip["start"], 2), "e": round(w["e"] - clip["start"], 2)}
              for s in W["segments"] for w in s["words"] if 0.02 <= w["s"] - clip["start"] < dur - 0.05]
+    # Quran quotes in the guest's speech: the voice stays, the caption is hidden (never type Quran text on screen),
+    # plus any hand-marked no_captions ranges (hadith quotes) from the storyboard
+    qm = PC.quran_mask([w["w"] for w in words])
+    nc = sb.get("no_captions", [])
+    for w, q in zip(words, qm):
+        if q or any(a <= w["s"] <= b for a, b in nc):
+            w["hide"] = True
     out = ROOT / "out" / "podcast" / cid
     out.mkdir(parents=True, exist_ok=True)
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{clip['start']:.3f}", "-t", f"{dur:.3f}", "-i", ROOT / src["audio"]["path"], "-map", "0:a",
@@ -73,7 +81,7 @@ def prepare(cid, project):
          "-ac", "2", "-ar", "48000", out / "audio.wav"], "audio")
     rd = {"kind": "podcast", "id": cid, "style": sb["style"], "fps": 30, "W": 1080, "H": 1920, "thumb_at": thumb_time(sb, dur),
           "cover": COVER, "clip_duration": dur, "duration": round(COVER + dur + OUTRO, 3),
-          "title": sb["title"], "series": SERIES, "credit": CREDIT, "emphasis": sb.get("emphasis", []),
+          "title": sb["title"], "series": PC.source(project)["series"], "credit": PC.source(project)["credit"], "emphasis": sb.get("emphasis", []),
           "cast": sb["cast"], "scenes": sb["scenes"], "words": words, "audio": {"file": "audio.wav"},
           "source": {"project": project, "clip": cid, "start": clip["start"], "end": clip["end"], "words": "pass2 " + W.get("model", "")}}
     (out / "render_data.json").write_text(json.dumps(rd, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -97,7 +105,8 @@ def review_pdf(rd, clip, sb, out):
         if len(cur) >= 8:
             lines.append(cur); cur = []
     if cur: lines.append(cur)
-    cap = "".join(f"<tr><td>{rd['cover'] + l[0]['s']:.1f}</td><td class='ar'>{e(' '.join(w['w'] for w in l))}</td></tr>" for l in lines)
+    cap = "".join(f"<tr><td>{rd['cover'] + l[0]['s']:.1f}</td><td class='ar'>{e(' '.join(('⟦' + w['w'] + '⟧') if w.get('hide') else w['w'] for w in l))}</td></tr>" for l in lines)
+    hidden = sum(1 for w in rd["words"] if w.get("hide"))
     scenes = "".join(f"<li>{s['at']:.1f} s · {e(s['set'])} · {e(s.get('mood', 'day'))} · {e(s.get('transition', 'cut'))}</li>" for s in sb["scenes"])
     rows = "".join(f'<figure><img src="data:image/jpeg;base64,{b}"><figcaption>{t:.1f} s</figcaption></figure>' for t, b in frames)
     fnt = ROOT / "renderer" / "fonts" / "Tajawal-Bold.ttf"
@@ -111,7 +120,7 @@ body{{font:11px/1.45 sans-serif;margin:16px;color:#1f2b2b}} h1{{font-size:15px;m
 <div class="box"><b>Source:</b> Fanjan 277, {clip['start']:.2f}–{clip['end']:.2f} s of the episode ({e(clip['title'])}). Private use only (owner decision): Creative Hub draft, never YouTube.<br>
 <b>Gate:</b> podcast_verify.py PASSED. <b>Idea:</b> {e(clip['idea'])}<br><b>Film:</b> {e(sb.get('summary', ''))}<br><b>Scenes:</b><ul>{scenes}</ul></div>
 <div class="box"><b>Please check:</b> captions against the audio (Whisper errors in dialect); no one has a face; women in abaya and hijab; no religious depiction; nothing violent or mocking; the pictures do not change the guest's meaning.<br><b>Review notes for this clip:</b> {e(clip['review'])}</div>
-<div class="box"><b>Captions (time in the video, s)</b><table>{cap}</table></div>
+<div class="box"><b>Captions (time in the video, s).</b> Words in ⟦…⟧ ({hidden}) are a Quran or hadith quote: heard in the guest's voice, never shown as text. Check that no verse is captioned.<table>{cap}</table></div>
 <div class="grid">{rows}</div></body></html>"""
     hp = out / ".review.html"
     hp.write_text(page, encoding="utf-8")
@@ -121,7 +130,7 @@ body{{font:11px/1.45 sans-serif;margin:16px;color:#1f2b2b}} h1{{font-size:15px;m
 
 def main():
     cid = sys.argv[1]
-    project = sys.argv[sys.argv.index("--project") + 1] if "--project" in sys.argv else "fanjan_277"
+    project = sys.argv[sys.argv.index("--project") + 1] if "--project" in sys.argv else PC.project_of(cid)
     fast = "--fast" in sys.argv
     eng = engine_sha()            # fingerprint of the engine this video is rendered with (taken before rendering)
     gate = run(PY + [ROOT / "pipeline" / "podcast_verify.py", cid], "gate")

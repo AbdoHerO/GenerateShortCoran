@@ -1,6 +1,6 @@
 """Set the Instagram / Facebook captions of the published «علاقات» reels in Creative Hub (the videos stay as they are).
 
-  CREATIVE_HUB_URL=… CREATIVE_HUB_TOKEN=… podcast_copy.py [--dry] [--ids c01,c02]
+  CREATIVE_HUB_URL=… CREATIVE_HUB_TOKEN=… podcast_copy.py [--project fanjan_277] [--dry] [--ids c01,c02]
 
 Each caption = the Arabic text first, then the same in English, with emojis, a question for the comments, the credit
 (guest, show, publisher) and hashtags. Texts come from podcast/fanjan_277/captions.json. The creative gets two texts,
@@ -11,20 +11,29 @@ import json, os, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CAP = json.loads((ROOT / "podcast" / "fanjan_277" / "captions.json").read_text(encoding="utf-8"))["clips"]
+sys.path.insert(0, str(ROOT / "pipeline"))
+import podcast_common as PC  # noqa: E402
+PROJECT = sys.argv[sys.argv.index("--project") + 1] if "--project" in sys.argv else "fanjan_277"
+_CAPF = json.loads((ROOT / "podcast" / PROJECT / "captions.json").read_text(encoding="utf-8"))
+CAP = _CAPF["clips"]
+# per-project credit lines and base hashtags (Fanjan 277 defaults when captions.json has no "meta")
+META = {"credit_ar": "🎙️ أ. ياسر الحزيمي · بودكاست فنجان (ثمانية)", "credit_en": "🎙️ Yasser Al-Huzaimi · Fanjan Podcast (Thmanyah)",
+        "series_ar": "علاقات", "series_en": "Alaqat · Relationships",
+        "tags_ar": ["#علاقات", "#ياسر_الحزيمي", "#بودكاست_فنجان", "#تطوير_الذات"], "tags_en": ["#Relationships", "#SelfDevelopment", "#FanjanPodcast", "#Psychology"],
+        **_CAPF.get("meta", {})}
 LEDGER = json.loads((ROOT / "publish" / "ledger_podcast_reels.json").read_text(encoding="utf-8"))
-ORDER = [f"c{i:02d}" for i in range(1, 39)]
+ORDER = [c["id"] for c in PC.clips(PROJECT)]
 SEP = "━━━━━━━━━━━━"
 
 
 def caption(cid):
     c, n = CAP[cid], ORDER.index(cid) + 1
     ar = "\n\n".join([c["ar"][0], c["ar"][1], c["ar"][2],
-                      f"🎙️ أ. ياسر الحزيمي · بودكاست فنجان (ثمانية)\n🎬 سلسلة «علاقات» · {n}/38\n📲 تابعنا على إنستغرام: @without_riya2",
-                      " ".join(["#علاقات", "#ياسر_الحزيمي", "#بودكاست_فنجان", "#تطوير_الذات"] + c["tags_ar"])])
+                      f"{META['credit_ar']}\n🎬 سلسلة «{META['series_ar']}» · {n}/{len(ORDER)}\n📲 تابعنا على إنستغرام: @without_riya2",
+                      " ".join(META["tags_ar"] + c["tags_ar"])])
     en = "\n\n".join([c["en"][0], c["en"][1], c["en"][2],
-                      f"🎙️ Yasser Al-Huzaimi · Fanjan Podcast (Thmanyah)\n🎬 «Alaqat · Relationships» series · {n}/38\n📲 Follow us on Instagram: @without_riya2",
-                      " ".join(["#Relationships", "#SelfDevelopment", "#FanjanPodcast", "#Psychology"] + c["tags_en"])])
+                      f"{META['credit_en']}\n🎬 «{META['series_en']}» series · {n}/{len(ORDER)}\n📲 Follow us on Instagram: @without_riya2",
+                      " ".join(META["tags_en"] + c["tags_en"])])
     text = f"{ar}\n\n{SEP}\n\n{en}"
     assert len(text) <= 2200, (cid, len(text))      # Instagram's caption limit
     return text
@@ -70,7 +79,7 @@ def set_texts(cid, key, text):
         for t in cur.get("texts", []):
             if t.get("label") == "Note":
                 api("DELETE", f"/creatives/{crid}/texts/{t['id']}")
-        api("PATCH", f"/creatives/{crid}", {"description": f"{key} · Fanjan 277 · audio © Thmanyah (check the rights before public posting) · video sha256 {entry['video_sha256'][:12]}"})
+        api("PATCH", f"/creatives/{crid}", {"description": f"{key} · {PROJECT} · audio rights: see the note in the repo (check before public posting) · video sha256 {entry['video_sha256'][:12]}"})
 
 
 if __name__ == "__main__":

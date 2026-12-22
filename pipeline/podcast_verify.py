@@ -1,6 +1,6 @@
 """Gate for a podcast-reel storyboard (docs/podcast_reels/STORYBOARD.md). Must print PASSED before a build.
 
-  podcast_verify.py <clip> [--project fanjan_277]
+  podcast_verify.py <clip>          (the project is found from the clip id)
 
 Checks: schema; every name exists in renderer/js/podcast_catalog.json; style; title; emphasis and label words come
 from this clip's transcript; counters are digits; scene count, beat density (a beat at least every 3.2 s), prop
@@ -11,8 +11,9 @@ import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "pipeline"))
 CAT = json.loads((ROOT / "renderer" / "js" / "podcast_catalog.json").read_text(encoding="utf-8"))
-HAND_PROPS = {"phone", "book", "cup", "money", "gift", "contract", "key", "ball", "bag", "balloon", "lightbulb", "heart", "crown", "glass",
+HAND_PROPS = {"misbaha", "phone", "book", "cup", "money", "gift", "contract", "key", "ball", "bag", "balloon", "lightbulb", "heart", "crown", "glass",
               "toolbox", "dallah", "laptop", "sword", "shield", "stones", "calendar", "hourglass", "trophy", "magnet", "puzzle", "lock", "chain"}
 FEMALE = {"woman", "elder_woman", "girl"}
 DIAC = re.compile("[\u064B-\u0652\u0670]")
@@ -28,8 +29,10 @@ def clip_words(project, cid, clip):
     return [w["w"] for s in T["segments"] for w in s["words"] if clip["start"] - 0.1 <= w["s"] < clip["end"]], "pass1"
 
 
-def verify(cid, project="fanjan_277"):
+def verify(cid, project=None):
     errs, warns = [], []
+    import podcast_common as PC
+    project = project or PC.project_of(cid)
     plan = json.loads((ROOT / "podcast" / project / "clips.json").read_text(encoding="utf-8"))
     clip = next((c for c in plan["clips"] if c["id"] == cid), None)
     if not clip:
@@ -102,11 +105,26 @@ def verify(cid, project="fanjan_277"):
                 for r in ("from", "to"):
                     if b.get(r) not in cast: E(f"scene {i}: give {r} {b.get(r)} not in the cast")
             if v == "label":
-                for w in str(b.get("text", "")).split():
+                lw = str(b.get("text", "")).split()
+                if len(lw) >= 3 and any(PC.quran_mask(lw)):
+                    E(f"scene {i}: label looks like Quran wording (never typed on screen): {b.get('text')}")
+                for w in lw:
                     if norm(w) not in vocab: E(f"scene {i}: label word not in the transcript: {w}")
                 if DIAC.search(str(b.get("text", ""))): E("label has diacritics")
             if v == "counter" and not isinstance(b.get("n"), int): E(f"scene {i}: counter n must be an integer")
             if v == "transition": E("use the scene's transition field, not a beat")
+        # project rules (source.json "rules"): e.g. a worship episode never acts out a prayer
+        R = PC.source(project).get("rules", {})
+        calm = sc.get("set") in R.get("calm_sets", [])
+        for b in sc.get("beats", []):
+            if b.get("do") == "pose" and b.get("p") in R.get("forbid_poses", []): E(f"scene {i}: pose {b.get('p')} is not allowed in this project")
+            if b.get("do") == "gesture" and b.get("g") in R.get("forbid_gestures", []): E(f"scene {i}: gesture {b.get('g')} is not allowed in this project")
+            if calm and b.get("do") == "gesture" and b.get("g") in R.get("calm_forbid_gestures", []): E(f"scene {i}: gesture {b.get('g')} in {sc.get('set')}")
+            if calm and b.get("do") == "fx" and b.get("kind") in R.get("calm_forbid_fx", []): E(f"scene {i}: fx {b.get('kind')} in {sc.get('set')}")
+        for a in sc.get("cast", {}).values() if isinstance(sc.get("cast"), dict) else []:
+            if isinstance(a, dict) and a.get("pose") in R.get("forbid_poses", []): E(f"scene {i}: pose {a.get('pose')} is not allowed in this project")
+        for k in R.get("forbid_props", []):
+            if any(p.get("kind") == k for p in sc.get("props", [])): E(f"scene {i}: prop {k} is not allowed in this project")
         # a man and a woman never shake hands
         for a0, a1, wa in shakes:
             for b0, b1, wb in shakes:

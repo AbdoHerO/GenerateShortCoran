@@ -1,0 +1,60 @@
+{
+  "project": "fahem_36",
+  "clip_prefix": "f",
+  "series": "تذوق العبادات",
+  "credit": "د. أحمد العربي · فاهم بودكاست",
+  "title": "فاهم 36 | سلسلة تذوق العبادات - (1) الصلاة | مع د. أحمد العربي",
+  "show": "فاهم بودكاست (Fahem Podcast), episode 36, series «تذوق العبادات» part 1: prayer",
+  "channel": "فاهم بودكاست, youtube.com/@Fahem.Podcast",
+  "youtube_id": "63_AOCldyXo",
+  "speakers": {
+    "guest": "د. أحمد العربي"
+  },
+  "rights": "Owned by Fahem Podcast. Owner's request 2026-12-22: same treatment as Fanjan 277 (Creative Hub drafts with the owner's brand). The audio is never committed.",
+  "audio": {
+    "path": "media/podcast/fahem_36_salah.mp3",
+    "format": "mp3 192 kbps 44.1 kHz stereo",
+    "duration_seconds": 7967.634286,
+    "bytes": 191291189,
+    "sha256": "02460f96666e4c33d7f7ffe713981d322999ede6d1db80cf832cb19068b7c7b8",
+    "where": "Owner's Google Drive (link kept out of this public repo: ask the owner for it)"
+  },
+  "transcribe": {
+    "pass1": {
+      "model": "large-v3-turbo",
+      "compute_type": "int8",
+      "beam_size": 1,
+      "chunk_seconds": 600
+    },
+    "pass2": {
+      "model": "large-v3",
+      "compute_type": "int8",
+      "beam_size": 5
+    }
+  },
+  "rules": {
+    "_why": "A worship episode (prayer): no act of worship is acted out (docs/podcast_reels/STORYBOARD.md rule 4). Kneeling and raised hands read as prayer or takbir; the mosque stays calm.",
+    "forbid_poses": [
+      "kneel"
+    ],
+    "forbid_gestures": [
+      "hands_up"
+    ],
+    "calm_sets": [
+      "mosque_in",
+      "mosque_out"
+    ],
+    "calm_forbid_gestures": [
+      "celebrate",
+      "clap",
+      "wave_big",
+      "push",
+      "pull"
+    ],
+    "calm_forbid_fx": [
+      "confetti",
+      "hearts",
+      "speedlines"
+    ]
+  }
+}

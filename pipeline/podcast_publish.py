@@ -14,6 +14,7 @@ import datetime, json, os, pathlib, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
 from publish_hub import TOOLS, sha256  # noqa: E402
+import podcast_common as PC  # noqa: E402
 
 PLATFORM = "podcast_reels"
 LEDGER = ROOT / "publish" / "ledger_podcast_reels.json"
@@ -27,20 +28,22 @@ def load_ledger():
 
 
 def creative_for(rel, d, clip):
+    src = PC.source(PC.project_of(rel["id"]))
+    series = src["series"]
     ver = rel.get("_key", "").partition("@v")[2]
-    name = f"علاقات - {rel['title']} - {rel['id']}" + (f" - v{ver}" if ver else "")
-    note = "\n".join([f"«{rel['title']}» · سلسلة علاقات", f"ياسر الحزيمي · بودكاست فنجان (ثمانية)، الحلقة 277",
+    name = f"{series} - {rel['title']} - {rel['id']}" + (f" - v{ver}" if ver else "")
+    note = "\n".join([f"«{rel['title']}» · سلسلة {series}", src["credit"], src.get("title", ""),
                       f"Episode time {clip['start']:.1f}–{clip['end']:.1f} s · {clip['idea']}", "",
-                      "Private use only (owner decision): the audio belongs to Thmanyah. Do not publish publicly without their permission.",
+                      f"Audio rights: {src.get('rights', '')}",
                       "Check the captions by ear (Whisper errors in dialect) — see the review sheet."])
     return {
-        "name": name[:190], "category": "MARKETING_VIDEO", "folder": f"reels/علاقات/{STYLE_AR[rel['style']]}",
-        "badges": ["علاقات", STYLE_AR[rel["style"]], "Needs review", "Private use"],
+        "name": name[:190], "category": "MARKETING_VIDEO", "folder": f"reels/{series}/{STYLE_AR[rel['style']]}",
+        "badges": [series[:40], STYLE_AR[rel["style"]], "Needs review", "Private use"],
         "channels": ["OTHER"],
         "copies": [{"label": "Note", "text": note}],
-        "tags": ["podcast", "fanjan-277", rel["style"], rel["id"]],
+        "tags": ["podcast", PC.project_of(rel["id"]).replace("_", "-"), rel["style"], rel["id"]],
         "keywords": ["relationships", "podcast", "faceless cartoon"],
-        "description": f"{rel['id']} · Fanjan 277 · video sha256 {rel['video_sha256'][:12]}",
+        "description": f"{rel['id']} · {PC.project_of(rel['id'])} · video sha256 {rel['video_sha256'][:12]}",
         "files": [{"source": str(unique(d, rel["video"], f"alaqat_{rel['id']}.mp4"))},
                   {"source": str(unique(d, rel["preview"], f"alaqat_{rel['id']}_preview.mp4")), "versionType": "PREVIEW"},
                   {"source": str(unique(d, rel["cover"], f"alaqat_{rel['id']}_cover.jpg")), "label": "Cover"},
@@ -60,7 +63,7 @@ def unique(d, name, new):
 
 def cmd_plan(ids=None, mx=10):
     ledger = load_ledger()
-    plan_clips = {c["id"]: c for c in json.loads((ROOT / "podcast" / "fanjan_277" / "clips.json").read_text(encoding="utf-8"))["clips"]}
+    plan_clips = {c["id"]: c for _, c in PC.all_clips()}
     rels = []
     for d in sorted(OUT.glob("c*")):
         rf = d / "release.json"

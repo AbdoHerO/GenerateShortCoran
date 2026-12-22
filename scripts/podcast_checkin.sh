@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 .venv/bin/python -I -X utf8 pipeline/podcast_publish_current.py 2>&1 | grep -v -i "chub_"
 grep -E '^[0-9:]+ (OK|FAIL)' out/podcast/queue.log | tail -2
 pgrep -f podcast_queue.sh >/dev/null || echo "QUEUE NOT RUNNING"
-git add publish/ledger_podcast_reels.json publish/plans_podcast_reels podcast/fanjan_277/PROGRESS.md 2>/dev/null
+git add publish/ledger_podcast_reels.json publish/plans_podcast_reels podcast/*/PROGRESS.md 2>/dev/null
 if ! git diff --cached --quiet; then
   git commit -q -m "Podcast reels: drafts published ($(grep -c '"creative"' publish/ledger_podcast_reels.json) total)
 
