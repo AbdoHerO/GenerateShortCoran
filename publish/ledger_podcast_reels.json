@@ -289,6 +289,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxvwgap802ir0utjp3twwl5y",
   "video_sha256": "d0e111a2379f6174a7260a5211d1b527110d235e3668c368b171ff54a9d93bf4"
  },
+ "c13@v3": {
+  "creative": "علاقات - الأسرة مصدر الأمان - c13 - v3",
+  "import_id": "cmxz0z6we02uz3dqbmjg0s0cw",
+  "published_at": "2026-12-22T18:18:26+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz10o1h03c00utj7lrgibrr",
+  "video_sha256": "0073afacc5cd089382daad09b264bbd7f25252f460d621f2bcfeefab28ac9145"
+ },
  "c14": {
   "creative": "علاقات - انزل من القطار قليلا - c14",
   "import_id": "cmxtggjl200243dqb6fm7jf5u",
@@ -305,6 +313,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxvwgfst02j10utjkqzhq0su",
   "video_sha256": "c8ae0f196edf52756b0daa1cb883d504ffa548a1cfb68b811069ef2a7d177701"
+ },
+ "c14@v3": {
+  "creative": "علاقات - انزل من القطار قليلا - c14 - v3",
+  "import_id": "cmxz0z6we02uz3dqbmjg0s0cw",
+  "published_at": "2026-12-22T18:18:26+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz10thv03ca0utjr2bhug3a",
+  "video_sha256": "28f4261c1253969d551e656aee5ee0b143e92fa4933017bd8bec37fdc406e8da"
  },
  "c15": {
   "creative": "علاقات - العلاقة ليست عقدا - c15",
@@ -339,6 +355,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxvwgv3n02jl0utj1n8z0qq1",
   "video_sha256": "a8a034f26cb9bb769d2ecbcac9e785eeacb5d8588e3ecc799d49c5dd2a0f5494"
+ },
+ "c16@v3": {
+  "creative": "علاقات - نصلح أم نستبدل - c16 - v3",
+  "import_id": "cmxz0z6we02uz3dqbmjg0s0cw",
+  "published_at": "2026-12-22T18:18:26+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz1153c03ck0utj953xabwx",
+  "video_sha256": "38f1f84a4834892f0e0e96e1d6e58b367dca2dbd9da92987f8f624beb2cd5de6"
  },
  "c17": {
   "creative": "علاقات - الحاجات تبني العلاقات - c17",
@@ -829,6 +853,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxz0imk403at0utj0l12zwe6",
   "video_sha256": "2f816206d1a26d5bae97cdce1dfb233c136967d734de710e707b360c69862d02"
  },
+ "f18": {
+  "creative": "تذوق العبادات - حياة مضيئة - f18",
+  "import_id": "cmxz0z6we02uz3dqbmjg0s0cw",
+  "published_at": "2026-12-22T18:18:26+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz11ax403cv0utj5yujvqcn",
+  "video_sha256": "b2c7171f1c4fc53d094af77d07170adbfbb1df7d9d65b3177c20b6c803e32bb0"
+ },
  "f19": {
   "creative": "تذوق العبادات - تكبيرة صادقة - f19",
   "import_id": "cmxz0gz6602tb3dqbowb71uw3",
@@ -836,5 +868,21 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxz0irgu03b40utjzgja06ng",
   "video_sha256": "1ef519782d0a0371af0f719db61108420f3115a34e00dd439bfa68e7ee03f981"
+ },
+ "f20": {
+  "creative": "تذوق العبادات - منبه القلب - f20",
+  "import_id": "cmxz0z6we02uz3dqbmjg0s0cw",
+  "published_at": "2026-12-22T18:18:26+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz11fni03d60utjixtwd2vd",
+  "video_sha256": "32fcc24a9aed84ebcd504f6ef8f76a7c4a5494eb574112f9c66ba93c041f1d57"
+ },
+ "f21": {
+  "creative": "تذوق العبادات - من الجرثومة إلى المجرة - f21",
+  "import_id": "cmxz0z6we02uz3dqbmjg0s0cw",
+  "published_at": "2026-12-22T18:18:26+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz11n9n03dh0utjrkfm0jpz",
+  "video_sha256": "aed9469cdfbd323fbda4f11b2cbf9f805e9b7c5839048bed84fa88798011e939"
  }
 }
