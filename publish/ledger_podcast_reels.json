@@ -151,6 +151,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxvwf8xf02h30utj84y6elj2",
   "video_sha256": "525d15e881dc982d837b215c7f299289e1a0b06418abd7fc5e8e524eb2d0ad32"
  },
+ "c07@v3": {
+  "creative": "علاقات - الثقة أم الغرور - c07 - v3",
+  "import_id": "cmxyzlrwt02pp3dqb0gtgcidi",
+  "published_at": "2026-12-22T17:39:42+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxyzmzna036s0utjavdalkqx",
+  "video_sha256": "a6554ecafbc804b4a6ef374786d891674c3c13aac7f2e0ca2faab70ef9e0f3e3"
+ },
  "c08": {
   "creative": "علاقات - العطش إلى المديح - c08",
   "import_id": "cmxtav1ci001g3dqbumrdf4pi",
@@ -166,6 +174,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxvwfipp02hd0utjl9rdmhps",
   "video_sha256": "0e752190bc59af683de3b0a82149aa234f7431f78ca6a8fb066c2eb5a026b16e"
+ },
+ "c08@v3": {
+  "creative": "علاقات - العطش إلى المديح - c08 - v3",
+  "import_id": "cmxyzlrwt02pp3dqb0gtgcidi",
+  "published_at": "2026-12-22T17:39:42+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxyzn3nb03720utjt6skgj4x",
+  "video_sha256": "c8c68fab7b56cf628e65d02e9223da2a32f166b10a0a654c271157a15d03a15a"
  },
  "c09": {
   "creative": "علاقات - حين نختبئ ليبحثوا عنا - c09",
@@ -709,6 +725,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxyz4y5v03640utjp69p7t9o",
   "video_sha256": "ac74383b2426008116114bfc929d3ef8f9b3611cc770f51ebbc8cc665b3f5f00"
  },
+ "f08": {
+  "creative": "تذوق العبادات - هيبة اللقاء - f08",
+  "import_id": "cmxyzlrwt02pp3dqb0gtgcidi",
+  "published_at": "2026-12-22T17:39:42+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxyzn7qg037d0utjyucrdlwq",
+  "video_sha256": "6a085026fc7943dbeeb2dc086918b8859e182b86298fea0d925162aa6b5bc74a"
+ },
  "f09": {
   "creative": "تذوق العبادات - مطرقة الحداد - f09",
   "import_id": "cmxyz3hjv02ob3dqbi6bnwyom",
@@ -716,5 +740,21 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxyz53mv036f0utjux7yh5j6",
   "video_sha256": "3a0577f4abca6682ff87ea03a3e0c791a93a598989b2a8f2a209038d1912b784"
+ },
+ "f10": {
+  "creative": "تذوق العبادات - حالة طوارئ يومية - f10",
+  "import_id": "cmxyzlrwt02pp3dqb0gtgcidi",
+  "published_at": "2026-12-22T17:39:42+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxyznfsn037o0utju401l2tb",
+  "video_sha256": "d38f692867bef50b3b334c9f831c0b19236cdf0360f58b95771e6e1098c7f211"
+ },
+ "f11": {
+  "creative": "تذوق العبادات - الوقت لا يكفيه - f11",
+  "import_id": "cmxyzlrwt02pp3dqb0gtgcidi",
+  "published_at": "2026-12-22T17:39:42+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxyznorb037z0utj0yjpp69x",
+  "video_sha256": "90e9b6a6532a239d31da3c28353a5e1b103b9592aca46babd80e261bfce056f1"
  }
 }
