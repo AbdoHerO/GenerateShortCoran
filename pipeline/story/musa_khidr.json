@@ -94,6 +94,11 @@
    "narration": [
     {
      "verse": "18:74"
+    },
+    {
+     "verse": "18:76",
+     "from": "قد بلغت",
+     "yt_only": true
     }
    ]
   },
@@ -1174,6 +1179,13 @@
      }
     ]
    }
+  ]
+ },
+ "youtube": {
+  "note": "Narration-only version for YouTube (owner 2026-12-22): every recitation slot is narrated from Al-Muyassar instead (story_movie.py --yt). Verses 69 and 75 stay silent: their tafsir is Quran wording, and cutting it would drop a condition (69) or leave nothing (75). 18:76 uses its clean clause «قد بلغت … صبرا».",
+  "skip": [
+   "18:69",
+   "18:75"
   ]
  }
 }

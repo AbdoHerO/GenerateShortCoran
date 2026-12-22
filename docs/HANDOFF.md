@@ -452,6 +452,10 @@ works, the 5 styles).
   - TikTok keeps its current behaviour (« Only me » videos, some failing with 403) until the owner's TikTok app is
     audited: do not try to fix it.
   - First plan: 21 Dec 2026 → 31 Jan 2027 (`publish/schedule/plan-2026-12-21_2027-01-31.json`).
+  - Prophet stories come in **two versions** (owner, 2026-12-22): the Quran version (ad-Dussary's recitation, verse
+    text word by word) for Facebook, Instagram and TikTok, and a **narration-only version for YouTube**
+    (`story_movie.py prepare|render|long|publish|schedule … --yt`: no recitation and no verse text, the same film on a
+    time map). Reason: Content ID blocks every ad-Dussary (and Husary) passage longer than about 20 s in a Short.
   - Prophet stories (owner, 2026-12-22): `hub_schedule.py insert <plan> publish/ledger_stories.json --ids … --from …`
     puts one part a day in the 12:00 slot. The hadith reel that held the slot is moved (not cancelled) to the first
     free 12:00 slot after the plan. Stories hold Quran recitation, so they **never go to YouTube**. Musa and al-Khidr
