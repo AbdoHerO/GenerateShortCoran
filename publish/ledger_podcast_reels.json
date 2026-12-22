@@ -533,6 +533,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxvwle8702lw0utjvu1sj9wn",
   "video_sha256": "1876cbdf726adc0c3b44bc60b78530dcd9e98ea0a0529ead4822cb7f5cec056c"
  },
+ "c23@v3": {
+  "creative": "علاقات - أحسن الظن لترتاح - c23 - v3",
+  "import_id": "cmxz2au8w032k3dqbh9ca9j37",
+  "published_at": "2026-12-22T18:55:11+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz2c43g03hi0utj46am2zax",
+  "video_sha256": "e9f1aeed5eae75d9bb350702c7d61cdd1a52b2640644fb320311eaa818f2bbd7"
+ },
  "c24": {
   "creative": "علاقات - لكل دائرة حقها - c24",
   "import_id": "cmxth2vhk002e3dqb8y15lrfl",
@@ -572,6 +580,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxyvob9z02zp0utjeay2ntr1",
   "video_sha256": "b0398ee8e972b7715e29d7c08c7b23354fd3445361b16eea5419c095ce6b2642"
+ },
+ "c25@v4": {
+  "creative": "علاقات - نهاية بلا خصومة - c25 - v4",
+  "import_id": "cmxz2au8w032k3dqbh9ca9j37",
+  "published_at": "2026-12-22T18:55:11+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz2c7kz03hs0utjigf26beo",
+  "video_sha256": "9326e35e98fb60d97197bc2a847bd780cf6c09c01a304c97bf368318b4fae9ba"
  },
  "c26": {
   "creative": "علاقات - حين تموت العلاقة بصمت - c26",
@@ -797,6 +813,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxyynsp8034f0utj5h5d3shf",
   "video_sha256": "52d3a43bbfa7743eb1234db53db8b99ce7f2f5ae4585ffd47a6462000b57666e"
  },
+ "f03": {
+  "creative": "تذوق العبادات - دواء في متناول اليد - f03",
+  "import_id": "cmxz2au8w032k3dqbh9ca9j37",
+  "published_at": "2026-12-22T18:55:11+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz2cezt03i30utjnr35cbzd",
+  "video_sha256": "b4d6a31c23d88599ffbcd161ee708ac9c88337808c81d80331092a573ed9320a"
+ },
  "f04": {
   "creative": "تذوق العبادات - مقياس التدين الحقيقي - f04",
   "import_id": "cmxyz3hjv02ob3dqbi6bnwyom",
@@ -973,6 +997,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxz1hn4z03fc0utjdn0xm0nu",
   "video_sha256": "5ae221051cb6a5a0a2735b5bd013c821b180edb2c9142c6e66232efbae2eb626"
  },
+ "f26": {
+  "creative": "تذوق العبادات - من العادة إلى الثمرة - f26",
+  "import_id": "cmxz2au8w032k3dqbh9ca9j37",
+  "published_at": "2026-12-22T18:55:11+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz2clcm03ie0utjdp96imx4",
+  "video_sha256": "a524d8a15b750f99a8ea201e8e7b4c51a6ff179683ab274114469dc87e8cf1cd"
+ },
  "f27": {
   "creative": "تذوق العبادات - الجلسة الثمينة - f27",
   "import_id": "cmxz1vfeo02zr3dqbjm1walam",
@@ -980,5 +1012,13 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxz1x1bk03h50utjlgty7sk5",
   "video_sha256": "b9bc4d32255c63059ce128fa0bf7ba931a0590b08daf7b5d31ad5c85f1523dfe"
+ },
+ "f28": {
+  "creative": "تذوق العبادات - خطوة بعد خطوة - f28",
+  "import_id": "cmxz2au8w032k3dqbh9ca9j37",
+  "published_at": "2026-12-22T18:55:11+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz2cr3a03ip0utjnw591vhj",
+  "video_sha256": "d644614669d5bc9c8c9f1e92c6ea8401b1afade2ecca9f677a45024a772bf1d1"
  }
 }
