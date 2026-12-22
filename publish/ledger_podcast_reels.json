@@ -15,6 +15,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxvwelb802ff0utj13dibrv7",
   "video_sha256": "7bfebcb32be5b9371b3e90f2fdadc657c11c56a003a0d6977c57ad9664b97743"
  },
+ "c01@v3": {
+  "creative": "علاقات - السيف والغمد في العلاقات - c01 - v3",
+  "import_id": "cmxz3unmr03be3dqbsnjseiom",
+  "published_at": "2026-12-22T19:38:12+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz3vm3o03mk0utj8q9dxfyx",
+  "video_sha256": "3aded03f7822d1b760086d0e746711c1867aeb91128c3e81646d061616247e1f"
+ },
  "c02": {
   "creative": "علاقات - تسويق الذات بين الناس - c02",
   "import_id": "cmxtd5y1q001p3dqby7jg5kg7",
@@ -30,6 +38,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxvwep8w02fp0utjl9z49y12",
   "video_sha256": "bcba2264dc76e0ed9b617b4ce58facf46c51b86c15d19eb766a3cf4bb578e489"
+ },
+ "c02@v3": {
+  "creative": "علاقات - تسويق الذات بين الناس - c02 - v3",
+  "import_id": "cmxz3unmr03be3dqbsnjseiom",
+  "published_at": "2026-12-22T19:38:12+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz3vqev03mu0utjjahnr843",
+  "video_sha256": "a72025e6cd790d1255b3f44d5d4bc61d48dc389f9e318fdff7d011bbf145512e"
  },
  "c03": {
   "creative": "علاقات - العفو قبل فوات الأوان - c03",
@@ -869,6 +885,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxvwn24302pi0utjtjstrbdb",
   "video_sha256": "ed2b55cb5079840c95a3c53d9ffa78f17474098afec5d5b3a163830e8d0b26bc"
  },
+ "c37@v3": {
+  "creative": "علاقات - درجات التعامل مع المسيء - c37 - v3",
+  "import_id": "cmxz3unmr03be3dqbsnjseiom",
+  "published_at": "2026-12-22T19:38:12+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz3w0bt03n40utjkwklhcfa",
+  "video_sha256": "ca833dae0126cab8502509d1458974f6d99165ac5d6c235ac3a1f015e73feced"
+ },
  "c38": {
   "creative": "علاقات - التعافي من علاقة مؤذية - c38",
   "import_id": "cmxthocyn002o3dqb07g6o2jv",
@@ -884,6 +908,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxvwn8r902ps0utj6hdlrkm9",
   "video_sha256": "e9d234dae83dd4abd3820b365f6a46c11a61bd0beb56695ce2eeca68c4db3297"
+ },
+ "c38@v3": {
+  "creative": "علاقات - التعافي من علاقة مؤذية - c38 - v3",
+  "import_id": "cmxz3unmr03be3dqbsnjseiom",
+  "published_at": "2026-12-22T19:38:12+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz3w5ml03ne0utjh2w3doqc",
+  "video_sha256": "f1fbe6a85c8c8d3b4f3d1928a152fbfc9c5bff670b2066c8858c8afa42a41890"
  },
  "f01": {
   "creative": "تذوق العبادات - عبادة على عجل - f01",

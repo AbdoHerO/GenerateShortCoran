@@ -1,13 +1,13 @@
-# Podcast reels (fanjan_277): progress (generated 2026-12-22 19:20 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fanjan_277): progress (generated 2026-12-22 19:38 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 38 · storyboards 38 · gate passed 38 · pass-2 words 38 · built 37 · published 38
+**Totals:** clips 38 · storyboards 38 · gate passed 38 · pass-2 words 38 · built 38 · published 38
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
 | c01 | السيف والغمد في العلاقات | 48 s | parchment | yes | PASSED | yes | yes | draft |
-| c02 | تسويق الذات بين الناس | 72 s | flat | yes | PASSED | yes | - | draft |
+| c02 | تسويق الذات بين الناس | 72 s | flat | yes | PASSED | yes | yes | draft |
 | c03 | العفو قبل فوات الأوان | 36 s | night | yes | PASSED | yes | yes | draft |
 | c04 | أمير أم أسير أم نظير | 61 s | parchment | yes | PASSED | yes | yes | draft |
 | c05 | الفجوة بين حقيقتك ومظهرك | 56 s | parchment | yes | PASSED | yes | yes | draft |
