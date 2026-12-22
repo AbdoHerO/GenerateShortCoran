@@ -1,8 +1,8 @@
-# Podcast reels (fanjan_277): progress (generated 2026-12-22 19:07 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fanjan_277): progress (generated 2026-12-22 19:20 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 38 · storyboards 38 · gate passed 38 · pass-2 words 38 · built 36 · published 38
+**Totals:** clips 38 · storyboards 38 · gate passed 38 · pass-2 words 38 · built 37 · published 38
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -39,7 +39,7 @@
 | c31 | بين المحبة والتعلق المرهق | 62 s | night | yes | PASSED | yes | yes | draft |
 | c32 | علامات التعلق المؤذي | 41 s | doodle | yes | PASSED | yes | yes | draft |
 | c33 | لماذا ينقلب التعلق عداوة | 56 s | night | yes | PASSED | yes | yes | draft |
-| c34 | لا تختصر حياتك في شخص | 56 s | night | yes | PASSED | yes | - | draft |
+| c34 | لا تختصر حياتك في شخص | 56 s | night | yes | PASSED | yes | yes | draft |
 | c35 | مراحل نشوء العلاقة | 47 s | parchment | yes | PASSED | yes | yes | draft |
 | c36 | لا أحد بلا عيوب | 47 s | doodle | yes | PASSED | yes | yes | draft |
 | c37 | درجات التعامل مع المسيء | 52 s | doodle | yes | PASSED | yes | yes | draft |
