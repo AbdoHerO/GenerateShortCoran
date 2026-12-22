@@ -332,14 +332,17 @@ def plate(sc, cam, shot):
     sc.render.filepath = str(d / "sky.jpg"); bpy.ops.render.render(write_still=True)
     aim(cam, shot, over); sc.render.resolution_x, sc.render.resolution_y = W, H
     for layer in LAYERS:
+        if (d / f"{layer}_d.png").exists():                       # finished before a stop
+            continue
         t0 = time.time(); show(sc, (layer,), False)
-        sc.cycles.samples = 40
+        sc.cycles.samples = 24
         im.media_type = "MULTI_LAYER_IMAGE"; im.file_format = "OPEN_EXR_MULTILAYER"; im.color_depth = "32"
         exr = d / f"{layer}.exr"; sc.render.filepath = str(exr); bpy.ops.render.render(write_still=True)
         im.media_type = "IMAGE"; im.file_format = "PNG"; im.color_mode = "RGBA"; im.color_depth = "8"
         bpy.data.images["Render Result"].save_render(str(d / f"{layer}.png"))
-        with OpenEXR.File(str(exr)) as e:
-            ch = e.channels(); k = next(c for c in ch if "Position" in c); pos = np.array(ch[k].pixels)[..., :3]
+        with OpenEXR.File(str(exr), separate_channels=True) as e:
+            ch = {k: c for q in e.parts for k, c in q.channels.items() if ".Position." in k}
+            pos = np.stack([np.array(next(c for k, c in ch.items() if k.endswith(x)).pixels) for x in (".X", ".Y", ".Z")], -1)
         exr.unlink()
         alpha = np.asarray(Image.open(d / f"{layer}.png"))[..., 3]
         z = (pos - np.array(p)) @ np.array(f)

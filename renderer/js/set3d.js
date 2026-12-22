@@ -7,7 +7,7 @@ precision highp float; precision highp int;
 in vec2 a; uniform sampler2D uD, uG; uniform vec2 uSize, uTan; uniform vec3 P, F, R, U, cP, cF, cR, cU; uniform vec2 cTan;
 uniform float near, t, sway; out vec2 uv; out vec3 wp; out float vz;
 float gz(vec2 p) { vec2 q = clamp(p + 40.0, 0.0, 79.999); ivec2 i = ivec2(q); vec2 f = fract(q);
-  #define G(x, y) texelFetch(uG, ivec2(i.y + y, i.x + x), 0).r
+  #define G(dx, dy) texelFetch(uG, ivec2(i.y + dy, i.x + dx), 0).r
   return mix(mix(G(0,0), G(1,0), f.x), mix(G(0,1), G(1,1), f.x), f.y); }
 void main() {
   uv = a; ivec2 p = clamp(ivec2(a * uSize), ivec2(0), ivec2(uSize) - 1); vec3 d = texelFetch(uD, p, 0).rgb;
@@ -131,14 +131,16 @@ export async function loadSet3d(base, shots, W, H) {
       const common = (P) => { gl.useProgram(P.p); const s = (n, v) => { if (P.u[n]) gl[Array.isArray(v) ? `uniform${v.length}fv` : 'uniform1f'](P.u[n], v); };
         for (const [n, v] of Object.entries({ F: m.f, R: m.r, U: m.u, cF: cam.f, cR: cam.r, cU: cam.u, cTan: cam.tan, sat: o.sat ?? 1.18, con: o.con ?? 0.35, expo: o.expo ?? 1.08, tint: o.tint ?? [1.02, 1, 0.97], t })) s(n, v); return s; };
       const bind = (P, n, unit, tx) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tx); gl.uniform1i(P.u[n], unit); };
+      // the ground hides whatever is buried in it (the foot of the rock, the roots of the grass)
+      const mesh3 = (k, seen) => {
+        gl.enable(gl.DEPTH_TEST); gl.colorMask(seen, seen, seen, seen); const s = common(PM);
+        for (const [n, v] of Object.entries({ uSize: [m.w, m.h], uTan: m.tan, P: m.p, cP: cam.p, near: m.near, sway: k === 'front' ? 1 : 0, sea: k === 'back' && seen ? 1 : 0 })) s(n, v);
+        bind(PM, 'uC', 0, L[k].c); bind(PM, 'uD', 1, L[k].d); bind(PM, 'uG', 2, g);
+        gl.drawElements(gl.TRIANGLES, mesh.n, gl.UNSIGNED_INT, 0); gl.colorMask(true, true, true, true);
+      };
       for (const k of layers) {
-        if (k === 'sky') {
-          gl.disable(gl.DEPTH_TEST); const s = common(PS); s('skyTan', m.skyTan); s('drift', (o.drift ?? 0.0011) * t); bind(PS, 'uC', 0, L.sky);
-        } else {
-          gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); const s = common(PM);
-          for (const [n, v] of Object.entries({ uSize: [m.w, m.h], uTan: m.tan, P: m.p, cP: cam.p, near: m.near, sway: k === 'front' ? 1 : 0, sea: k === 'back' ? 1 : 0 })) s(n, v);
-          bind(PM, 'uC', 0, L[k].c); bind(PM, 'uD', 1, L[k].d); bind(PM, 'uG', 2, g);
-        }
+        if (k !== 'sky') { if (k !== 'back' && !layers.includes('back')) mesh3('back', false); mesh3(k, true); continue; }
+        gl.disable(gl.DEPTH_TEST); const s = common(PS); s('skyTan', m.skyTan); s('drift', (o.drift ?? 0.0011) * t); bind(PS, 'uC', 0, L.sky);
         gl.drawElements(gl.TRIANGLES, mesh.n, gl.UNSIGNED_INT, 0);
       }
       const e = gl.getError(); if (e) throw new Error('set3d gl error ' + e);

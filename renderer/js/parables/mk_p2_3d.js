@@ -17,7 +17,7 @@ async function setup(k, d) {
   K = k; D = d;
   const [n1, n2] = D.narration, q = D.quran.filter((x) => x.verse === '18:67');
   T = { hook: K.card('hook').end, n1, n2, q: q[0], end: q[0].end + 1.0 };
-  SET = await loadSet3d(`${BASE}/coast`, ['s1', 's2', 's3', 's4'], W, H);
+  SET = await loadSet3d(`${BASE}/${d.set3d || "coast"}`, ['s1', 's2', 's3', 's4'], W, H);
   for (const kind of ['prophet', 'honored']) SPR[kind] = await load(`${BASE}/drop_${kind}.png`);
   [BUF, BX] = K.mk(W, H);
   const cutA = T.hook + 0.15, cutB = n1.end + 0.35, cutC = K.lerp(n2.start, n2.end, 0.52), cutD = T.q.start - 0.25;
@@ -27,13 +27,13 @@ async function setup(k, d) {
     { a: cutA, b: cutB, id: 's2', x: 0.45, cam: (u) => { const e = K.ease.inOutCubic(K.clamp(u * 1.12)); return { yaw: K.lerp(-9, 1.6, e), x: K.lerp(-0.3, 1.0, e), z: K.lerp(0, 0.9, u), pitch: -0.5 }; }, cast: (t, u) => {
       const e = K.ease.outCubic(K.clamp(u / 0.8)), w = 1 - K.sstep(0.55, 0.8, u);
       return [fig('musa', [K.lerp(7.6, 11.0, e), K.lerp(-3.1, -0.55, e)], { walk: w }), fig('yusha', [K.lerp(6.6, 9.8, e), K.lerp(-4.3, -2.35, e)], { walk: w, seed: 4 }), fig('khidr', [15.0, 1.7], { seed: 7, h: 1.9 })]; } },
-    { a: cutB, b: cutC, id: 's3', x: 0.4, cam: (u) => ({ x: K.lerp(-0.30, 0.18, u), z: K.lerp(0, 0.75, K.ease.inOutSine(u)), y: K.lerp(0.05, -0.12, u) }), cast: (t) => {
+    { a: cutB, b: cutC, id: 's3', x: 0.4, cam: (u) => ({ x: K.lerp(-0.16, 0.20, u), z: K.lerp(0.1, 0.85, K.ease.inOutSine(u)), y: K.lerp(0.04, -0.12, u), zoom: 1.04 }), cast: (t) => {
       const sp = talk(t, n2.start + 0.2, cutC + 9), bow = Math.sin(Math.PI * K.prog(t, n2.start, n2.start + 1.3));   // «فسلّم عليه موسى»
-      return [fig('musa', [6.4, -0.76 + 0.10 * K.sstep(cutB, cutB + 1.2, t)], { say: sp, tilt: 0.05 + 0.13 * bow, dip: 14 * bow }), fig('khidr', [6.5, 0.92], { seed: 7, tilt: -0.02 }), fig('yusha', [10.2, -2.05], { seed: 4 })]; } },
+      return [fig('musa', [6.4, -0.76 + 0.10 * K.sstep(cutB, cutB + 1.2, t)], { say: sp, tilt: 0.05 + 0.13 * bow, dip: 14 * bow }), fig('khidr', [6.5, 0.92], { seed: 7, tilt: -0.02 }), fig('yusha', [11.2, -2.5], { seed: 4 })]; } },
     { a: cutC, b: cutD, id: 's4', x: 0.4, cam: (u) => ({ x: K.lerp(0.32, -0.12, u), z: K.lerp(0, 0.5, u) }), cast: (t) => [
       fig('khidr', [6.6, 0.42], { seed: 7, say: 0.12 }), fig('musa', [3.3, -0.92], { say: talk(t, cutC, n2.end), blur: 7 })] },
     { a: cutD, b: 1e9, id: 's3', x: 0, cam: (u, t) => { const e = K.ease.inOutSine(K.prog(t, cutD, T.end + 1)); return { x: K.lerp(0.62, 0.34, e), z: K.lerp(1.9, 1.15, e), y: K.lerp(-0.25, -0.1, e), yaw: K.lerp(2.4, 0.8, e), pitch: -0.6 }; }, cast: (t) => [
-      fig('musa', [6.4, -0.66], { tilt: 0.03 }), fig('khidr', [6.5, 0.92], { seed: 7, say: word(t), tilt: -0.05 }), fig('yusha', [10.2, -2.05], { seed: 4 })] },
+      fig('musa', [6.4, -0.66], { tilt: 0.03 }), fig('khidr', [6.5, 0.92], { seed: 7, say: word(t), tilt: -0.05 }), fig('yusha', [11.2, -2.5], { seed: 4 })] },
   ];
 }
 const fig = (who, spot, o = {}) => ({ who, spot, h: 1.75, seed: 0, say: 0, walk: 0, tilt: 0, dip: 0, blur: 0, ...o });
@@ -50,19 +50,19 @@ function drawFig(c, cam, f, id, t) {
   c.save(); if (f.blur) c.filter = `blur(${f.blur}px)`;
   // its light on the sand, then the soft contact shadow
   c.save(); c.translate(p.x, p.y); c.scale(1, fl);
-  let r = p.k * (1.45 + 0.45 * say), g = c.createRadialGradient(0, 0, 0, 0, 0, r);
+  let r = p.k * (1.15 + 0.35 * say), g = c.createRadialGradient(0, 0, 0, 0, 0, r);
   g.addColorStop(0, K.rgba(glow, 0.62 + 0.25 * say)); g.addColorStop(0.45, K.rgba(glow, 0.22 + 0.12 * say)); g.addColorStop(1, K.rgba(glow, 0));
-  c.globalCompositeOperation = 'soft-light'; c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r); c.globalAlpha = 0.5; c.globalCompositeOperation = 'source-over'; c.fillRect(-r, -r, 2 * r, 2 * r); c.globalAlpha = 1;
+  c.globalCompositeOperation = 'soft-light'; c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r); c.globalAlpha = 0.34; c.globalCompositeOperation = 'source-over'; c.fillRect(-r, -r, 2 * r, 2 * r); c.globalAlpha = 1;
   r = p.k * 0.46 * (1 - bob * 1.4); g = c.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, 'rgba(38,22,8,0.62)'); g.addColorStop(0.6, 'rgba(38,22,8,0.26)'); g.addColorStop(1, 'rgba(38,22,8,0)');
   c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r); c.restore();
   // halo, body, name
   c.save(); c.translate(p.x, y0); c.rotate(f.tilt + 0.04 * f.walk * Math.sin(t * 5.2 + f.seed)); c.translate(0, f.dip * p.k / 290); c.scale(1 / Math.sqrt(sq), sq);
-  const cy = -hp * 0.42; r = hp * (0.95 + 0.30 * say); g = c.createRadialGradient(0, cy, hp * 0.18, 0, cy, r);
-  g.addColorStop(0, K.rgba(glow, 0.55 + 0.35 * say)); g.addColorStop(0.45, K.rgba(glow, 0.16 + 0.16 * say)); g.addColorStop(1, K.rgba(glow, 0)); c.fillStyle = g; c.fillRect(-r, cy - r, 2 * r, 2 * r);
+  const cy = -hp * 0.42; r = hp * (0.74 + 0.22 * say); g = c.createRadialGradient(0, cy, hp * 0.18, 0, cy, r);
+  g.addColorStop(0, K.rgba(glow, 0.34 + 0.36 * say)); g.addColorStop(0.5, K.rgba(glow, 0.08 + 0.13 * say)); g.addColorStop(1, K.rgba(glow, 0)); c.fillStyle = g; c.fillRect(-r, cy - r, 2 * r, 2 * r);
   const ih = hp * 2.4 / 2.2, iw = ih * 0.7; c.drawImage(SPR[kind], -iw / 2, -hp / 2 - ih / 2, iw, ih);
   if (say > 0.02) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.30 * say; c.drawImage(SPR[kind], -iw / 2, -hp / 2 - ih / 2, iw, ih); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
   const ln = NAMES[f.who], s = hp / 178; c.textAlign = 'center'; c.textBaseline = 'middle'; c.direction = 'rtl'; c.fillStyle = ink;
-  ln.forEach((x, i) => { c.font = `700 ${(i ? 20 : 37) * s}px ${AR}`; c.fillText(x, 0, -hp * 0.36 + (i - (ln.length - 1) / 2) * 31 * s); });
+  ln.forEach((x, i) => { c.font = `700 ${(i ? 18 : 33) * s}px ${AR}`; c.fillText(x, 0, -hp * 0.36 + (i - (ln.length - 1) / 2) * 29 * s); });
   c.restore(); c.restore();
 }
 
