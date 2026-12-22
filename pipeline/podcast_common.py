@@ -57,6 +57,35 @@ def norm_word(w):
     return re.sub(r"[^\u0621-\u064A]", "", w)
 
 
+def _ed1(a, b):
+    """True when a and b differ by at most one letter (one substitution, insertion or deletion)."""
+    if a == b:
+        return True
+    if abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) == 1
+    if len(a) > len(b):
+        a, b = b, a
+    return any(b[:i] + b[i + 1:] == a for i in range(len(b)))
+
+
+@lru_cache(None)
+def quran_fuzzy4():
+    """Quran 4-word runs keyed with one position blanked: (key) -> the words that fill the blank."""
+    quran_ngrams()
+    data = json.loads(QURAN_CACHE.read_text(encoding="utf-8"))
+    idx = {}
+    for s in data["data"]["surahs"]:
+        for a in s["ayahs"]:
+            ws = [w for w in (norm_word(x) for x in a["text"].split()) if w]
+            for i in range(len(ws) - 3):
+                t = ws[i:i + 4]
+                for j in range(4):
+                    idx.setdefault((j,) + tuple(t[:j] + t[j + 1:]), set()).add(t[j])
+    return idx
+
+
 @lru_cache(None)
 def quran_ngrams(n=3):
     if not QURAN_CACHE.exists():
@@ -85,10 +114,24 @@ def quran_mask(words, n=3):
     g = quran_ngrams(n)
     nw = [norm_word(w) for w in words]
     mask = [False] * len(words)
+    fz = quran_fuzzy4()
     for i in range(len(nw) - n + 1):
-        if all(nw[i:i + n]) and tuple(nw[i:i + n]) in g:
+        t = nw[i:i + n]
+        if not all(t):
+            continue
+        if tuple(t) in g:
             for k in range(i, i + n):
                 mask[k] = True
+    # a 4-word Quran run with one misheard letter in one word (Whisper: «وعجلت إليك ربي لترضى» for «رب»)
+    for i in range(len(nw) - 3):
+        t = nw[i:i + 4]
+        if not all(t):
+            continue
+        for j in range(4):
+            if len(t[j]) >= 3 and any(_ed1(t[j], c) for c in fz.get((j,) + tuple(t[:j] + t[j + 1:]), ())):
+                for k in range(i, i + 4):
+                    mask[k] = True
+                break
     i = 0
     while i < len(mask):                       # unmask a run that is exactly one everyday formula
         if mask[i]:
