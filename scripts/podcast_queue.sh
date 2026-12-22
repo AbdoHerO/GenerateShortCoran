@@ -3,7 +3,7 @@
 # words exist, and rebuilds a clip when its storyboard changed. Uses no tokens. Stops when every clip is built
 # (or after MAX_IDLE empty rounds). Log: out/podcast/queue.log
 #   nohup bash scripts/podcast_queue.sh > /dev/null 2>&1 &
-# Two lanes in parallel (about 1.6x faster on 4 cores): SHARD=0 NSHARD=2 ... and SHARD=1 NSHARD=2 ...
+# PREFIX=f builds only clips whose id starts with f (one project). Two lanes in parallel (about 1.6x faster on 4 cores): SHARD=0 NSHARD=2 ... and SHARD=1 NSHARD=2 ...
 cd "$(dirname "$0")/.."
 export CHROME_PATH="${CHROME_PATH:-/opt/pw-browsers/chromium}"
 PY=".venv/bin/python -I -X utf8"
@@ -12,14 +12,15 @@ idle=0; MAX_IDLE=${MAX_IDLE:-120}
 while true; do
   did=0; total=0; built=0
   eng=$(cat renderer/js/podcast.js renderer/js/podcast_world.js renderer/js/puppet.js renderer/podcast.html | sha256sum | cut -d' ' -f1)
-  for sb in podcast/fanjan_277/storyboard/c*.json; do
+  for sb in podcast/*/storyboard/${PREFIX:-}*.json; do
     [ -e "$sb" ] || continue
     c=$(basename "$sb" .json)
-    n=$((10#${c#c})); [ $(( n % ${NSHARD:-1} )) -eq ${SHARD:-0} ] || continue
+    n=$((10#${c:1})); [ $(( n % ${NSHARD:-1} )) -eq ${SHARD:-0} ] || continue
     rel=out/podcast/$c/release.json
     sha=$(sha256sum "$sb" | cut -d' ' -f1)
     if [ -f "$rel" ] && grep -q "$sha" "$rel" && grep -q "$eng" "$rel"; then continue; fi
-    [ -f data/podcast/fanjan_277/clips/$c.words.json ] || continue
+    proj=$(basename "$(dirname "$(dirname "$sb")")")
+    [ -f data/podcast/$proj/clips/$c.words.json ] || continue
     [ -f out/podcast/$c/HOLD ] && continue
     if $PY pipeline/podcast_verify.py "$c" > /tmp/qv_$c.txt 2>&1; then
       echo "$(date -u +%H:%M:%S) build $c" >> $LOG
@@ -27,8 +28,8 @@ while true; do
       did=1
     fi
   done
-  n_sb=$(ls podcast/fanjan_277/storyboard/c*.json 2>/dev/null | wc -l)
-  n_ok=0; for sb in podcast/fanjan_277/storyboard/c*.json; do c=$(basename "$sb" .json); [ -f out/podcast/$c/release.json ] && grep -q "$(sha256sum "$sb" | cut -d' ' -f1)" out/podcast/$c/release.json && n_ok=$((n_ok+1)); done
-  if [ "$n_ok" -ge 38 ]; then echo "$(date -u +%H:%M:%S) ALL BUILT" >> $LOG; exit 0; fi
+  n_sb=$(ls podcast/*/storyboard/${PREFIX:-}*.json 2>/dev/null | wc -l)
+  n_ok=0; for sb in podcast/*/storyboard/${PREFIX:-}*.json; do c=$(basename "$sb" .json); [ -f out/podcast/$c/release.json ] && grep -q "$(sha256sum "$sb" | cut -d' ' -f1)" out/podcast/$c/release.json && n_ok=$((n_ok+1)); done
+  if [ "$n_ok" -ge "$n_sb" ] && [ "$n_sb" -gt 0 ]; then echo "$(date -u +%H:%M:%S) ALL BUILT" >> $LOG; exit 0; fi
   if [ $did = 0 ]; then idle=$((idle+1)); [ $idle -ge $MAX_IDLE ] && { echo "$(date -u +%H:%M:%S) idle stop" >> $LOG; exit 0; }; sleep 60; else idle=0; fi
 done

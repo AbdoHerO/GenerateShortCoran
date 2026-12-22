@@ -30,7 +30,7 @@ for c in plan["clips"]:
     tot["sb"] += bool(sb); tot["gate"] += gate == "PASSED"; tot["words"] += words; tot["built"] += built == "yes"; tot["pub"] += pub != "-"
     rows.append(f"| {cid} | {c['title']} | {c['duration']:.0f} s | {(sb or {}).get('style', '-')} | {'yes' if sb else '-'} | {gate} | {'yes' if words else '-'} | {built} | {pub} |")
 now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-md = [f"# Podcast reels «علاقات» (Fanjan 277): progress (generated {now} by `pipeline/podcast_progress.py`)", "",
+md = [f"# Podcast reels ({project}): progress (generated {now} by `pipeline/podcast_progress.py`)", "",
       "`built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.", "",
       f"**Totals:** clips {len(plan['clips'])} · storyboards {tot['sb']} · gate passed {tot['gate']} · pass-2 words {tot['words']} · built {tot['built']} · published {tot['pub']}", "",
       "| clip | title | length | style | storyboard | gate | words | built | published |", "|---|---|---|---|---|---|---|---|---|"] + rows

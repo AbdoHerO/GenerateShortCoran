@@ -379,6 +379,40 @@ export const SETS = {
     stroke(() => { C.moveTo(200, P.gy); C.quadraticCurveTo(500, P.gy - 300, 380, P.gy - 520); C.quadraticCurveTo(300, P.gy - 640, 520, P.gy - 760); }, P.silhouette ? '#1b2238' : light(P.earth, 0.3), 26, 1410);
     ground(P.silhouette ? '#0c1020' : shade(P.earth, 0.1), false);
   },
+  // mosque, outside: courtyard, dome, minaret, arched door; no writing anywhere
+  mosque_out(v) {
+    sky();
+    skyline(P.gy - 160, 220, P.silhouette ? '#10162a' : light(P.wallShade, 0.3), 17, 0);
+    const wall = P.silhouette ? '#151b30' : light(P.wall, 0.12), dome = P.silhouette ? '#1a2138' : mixHex(P.wallShade, '#d9e2e6', 0.35);
+    rect(60, P.gy - 520, 960, 520, wall, 1701);
+    shape(() => { C.moveTo(330, P.gy - 520); C.quadraticCurveTo(330, P.gy - 790, 540, P.gy - 820); C.quadraticCurveTo(750, P.gy - 790, 750, P.gy - 520); C.closePath(); }, dome, 1702);
+    stroke(() => { C.moveTo(540, P.gy - 820); C.lineTo(540, P.gy - 880); }, P.line || P.trim, 6, 1703);
+    circ(540, P.gy - 890, 12, P.hi, 1704);
+    for (const mx of [-60, 1100]) {                                    // two minarets
+      rect(mx - 34, P.gy - 900, 68, 900, wall, 1710 + mx); rect(mx - 46, P.gy - 760, 92, 22, P.wallShade, 1711 + mx, 6);
+      shape(() => { C.moveTo(mx - 34, P.gy - 900); C.lineTo(mx, P.gy - 990); C.lineTo(mx + 34, P.gy - 900); C.closePath(); }, dome, 1712 + mx);
+      if (P.silhouette) glow(mx, P.gy - 770, 60, P.lamp, 0.4);
+    }
+    for (let i = 0; i < 5; i++) { const x = 130 + i * 180; shape(() => { C.moveTo(x, P.gy - 140); C.lineTo(x, P.gy - 330); C.arc(x + 50, P.gy - 330, 50, Math.PI, TAU); C.lineTo(x + 100, P.gy - 140); C.closePath(); }, P.silhouette ? rgba(P.lamp, 0.5) : P.glass, 1720 + i); }
+    shape(() => { C.moveTo(470, P.gy); C.lineTo(470, P.gy - 260); C.arc(540, P.gy - 260, 70, Math.PI, TAU); C.lineTo(610, P.gy); C.closePath(); }, P.silhouette ? rgba(P.lamp, 0.75) : P.woodShade, 1730);
+    for (let i = -2; i < 6; i++) { const x = i * 250 + 100; if (x > 60 && x < 1020) continue; tree(x, P.gy - 20, 0.9, 1, 1740 + i * 5); }
+    ground(P.silhouette ? '#0d1120' : light(P.earth, 0.3));
+  },
+  // mosque, inside: arches, carpet rows, a plain mihrab niche, hanging lamps; no writing, no figures of worship
+  mosque_in(v) {
+    interiorWalls();
+    for (let i = -2; i < 8; i++) {
+      const x = i * 200 + 40;
+      shape(() => { C.moveTo(x, P.gy - 90); C.lineTo(x, P.gy - 620); C.arc(x + 80, P.gy - 620, 80, Math.PI, TAU); C.lineTo(x + 160, P.gy - 90); C.closePath(); }, light(P.wallShade, 0.08), 1801 + i);
+      lantern(x + 80, P.gy - 700, T, i + 20);
+    }
+    shape(() => { C.moveTo(470, P.gy - 90); C.lineTo(470, P.gy - 470); C.arc(540, P.gy - 470, 70, Math.PI, TAU); C.lineTo(610, P.gy - 90); C.closePath(); }, P.silhouette ? '#1d2440' : shade(P.wallShade, 0.12), 1820);
+    glow(540, P.gy - 380, 220, P.lamp, P.silhouette ? 0.35 : 0.18);
+    for (let i = -4; i < 14; i++) poly([[i * 100, P.gy - 330], [i * 100 + 50, P.gy - 370], [i * 100 + 100, P.gy - 330], [i * 100 + 50, P.gy - 290]], i % 2 ? P.trim : light(P.trim, 0.5), 1830 + i);
+    ground(P.boil ? null : mixHex(P.fabric[2], '#7a2b2b', 0.4), false);
+    if (P.boil) ground();
+    else for (let r = 0; r < 6; r++) { C.fillStyle = r % 2 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'; C.fillRect(-600, P.gy + r * 80, W + 1200, 80); }
+  },
   abstract(v) {
     const g = C.createRadialGradient(540, P.gy - 500, 100, 540, P.gy - 500, 1300);
     g.addColorStop(0, light(P.sky[1], 0.2)); g.addColorStop(1, P.sky[0]);
@@ -427,7 +461,7 @@ export function drawHandProp(ctx, kind, hx, hy, st) {
   C.restore();
   C = prevC;
 }
-export const HAND_PROPS = new Set(['phone', 'book', 'cup', 'money', 'gift', 'contract', 'key', 'ball', 'bag', 'balloon', 'lightbulb', 'heart', 'crown', 'glass', 'toolbox', 'dallah', 'laptop', 'sword', 'shield', 'stones', 'calendar', 'hourglass', 'trophy', 'magnet', 'puzzle', 'lock', 'chain']);
+export const HAND_PROPS = new Set(['misbaha', 'phone', 'book', 'cup', 'money', 'gift', 'contract', 'key', 'ball', 'bag', 'balloon', 'lightbulb', 'heart', 'crown', 'glass', 'toolbox', 'dallah', 'laptop', 'sword', 'shield', 'stones', 'calendar', 'hourglass', 'trophy', 'magnet', 'puzzle', 'lock', 'chain']);
 const HAND = {
   phone(st) { rect(-14, -46, 30, 52, '#1d2330', 1701, 6); C.fillStyle = rgba(P.silhouette ? '#bfe3ff' : '#9fd3ff', 0.4 + 0.6 * st); C.fillRect(-10, -42, 22, 40); if (st > 0.3) glow(0, -20, 70, '#bfe3ff', 0.25 * st); },
   balloon(st) { stroke(() => { C.moveTo(0, 0); C.quadraticCurveTo(20, -120, 0, -260); }, P.line || '#555', 3, 1702); PROPS.balloon(st, -260); },
@@ -573,6 +607,14 @@ const PROPS = {
   chain(st) { for (let i = 0; i < 6; i++) stroke(() => C.ellipse(-150 + i * 60, -100 + Math.sin(T * 2 + i) * 6, 36, 20, i % 2 ? 0.3 : 0, 0, TAU), '#868e96', 10, 2440 + i); },
   seesaw(st) { const a = clamp(st, -1, 1) * 0.3; poly([[-40, 0], [40, 0], [0, -70]], P.woodShade, 2451); C.save(); C.translate(0, -70); C.rotate(a); rect(-300, -12, 600, 24, P.wood, 2452, 8); C.restore(); },
   tree(st) { tree(0, 0, 1.2, st ?? 1, 2461); },
+  prayer_rug(st) { const o = clamp(st ?? 1); C.save(); C.scale(1, 0.32 + 0.68 * o);
+    rect(-140, -26, 280, 26, P.silhouette ? '#3a2340' : '#8a2f3a', 2501, 6); rect(-126, -22, 252, 18, P.silhouette ? '#4a2c50' : '#a84050', 2502, 4);
+    for (let i = 0; i < 9; i++) rect(-118 + i * 28, -18, 10, 10, P.hi, 0); C.restore(); },
+  misbaha(st) { for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; circ(Math.cos(a) * 30, -60 + Math.sin(a) * 40, 6, P.silhouette ? '#6b4a2e' : '#7a4a2a', 0); } rect(-4, -18, 8, 22, '#7a4a2a', 2510, 3); },
+  lantern(st) { const on = clamp(st ?? 1); stroke(() => { C.moveTo(0, -260); C.lineTo(0, -200); }, P.line || '#7a5a3a', 3, 2520); glow(0, -150, 120, P.lamp, 0.5 * on);
+    shape(() => { C.moveTo(-30, -200); C.lineTo(30, -200); C.lineTo(40, -130); C.lineTo(0, -100); C.lineTo(-40, -130); C.closePath(); }, on > 0.3 ? P.lamp : '#c9b79a', 2521); },
+  book_stand(st) { stroke(() => { C.moveTo(-70, 0); C.lineTo(50, -110); C.moveTo(70, 0); C.lineTo(-50, -110); }, P.woodShade, 10, 2530);
+    poly([[-90, -100], [0, -80], [0, -150], [-90, -170]], P.fabric[2], 2531); poly([[90, -100], [0, -80], [0, -150], [90, -170]], shade(P.fabric[2], 0.1), 2532); glow(0, -130, 120, '#fff3c4', 0.25 * clamp(st ?? 0)); },
   sun(st) { glow(0, -200, 180, P.sun, 0.6); circ(0, -200, 70, P.sun, 2471); C.save(); C.translate(0, -200); C.rotate(T * 0.4); for (let i = 0; i < 10; i++) { C.rotate(TAU / 10); stroke(() => { C.moveTo(0, -90); C.lineTo(0, -120); }, P.sun, 10, 2472 + i); } C.restore(); },
   moon(st) { glow(0, -200, 160, '#fff0d2', 0.4); circ(0, -200, 60, '#f3ead6', 2481); C.fillStyle = P.silhouette ? '#1d2350' : P.sky[0]; C.beginPath(); C.arc(26, -214, 52, 0, TAU); C.fill(); },
   cloud(st) { cloud(-80, -220, 1.3, P.silhouette ? '#2b2f52' : '#ffffff', 1, 2491); const r = clamp(st); if (r > 0) for (let i = 0; i < 12; i++) { const u = ((T * 1.5 + i / 12) % 1); stroke(() => { C.moveTo(-90 + (i % 6) * 34, -180 + u * 180); C.lineTo(-96 + (i % 6) * 34, -160 + u * 180); }, rgba('#74c0fc', r), 4, 0); } },

@@ -5,7 +5,10 @@
   "channel": "إذاعة ثمانية (Thmanyah), youtube.com/@thmanyahPodcasts",
   "youtube_id": "pJ0auP7dbcY",
   "published": "2022-11",
-  "speakers": {"host": "عبدالرحمن أبومالح (host of Fanjan)", "guest": "ياسر الحزيمي"},
+  "speakers": {
+    "host": "عبدالرحمن أبومالح (host of Fanjan)",
+    "guest": "ياسر الحزيمي"
+  },
   "rights": "Owned by Thmanyah. Owner's decision (2026-12-18): private use only, drafts in Creative Hub and local copies; NOT for YouTube or any public upload. The audio is never committed.",
   "audio": {
     "path": "media/podcast/fanjan_277_huzaimi.mp3",
@@ -16,9 +19,21 @@
     "where": "Owner's Google Drive (link kept out of this public repo: ask the owner for it)"
   },
   "transcribe": {
-    "pass1": {"model": "large-v3-turbo", "compute_type": "int8", "beam_size": 1, "chunk_seconds": 600,
-              "note": "whole episode; about 4x real time on 4 CPU cores (about 45 min)"},
-    "pass2": {"model": "large-v3", "compute_type": "int8", "beam_size": 5,
-              "note": "selected clips only; captions come from this pass"}
-  }
+    "pass1": {
+      "model": "large-v3-turbo",
+      "compute_type": "int8",
+      "beam_size": 1,
+      "chunk_seconds": 600,
+      "note": "whole episode; about 4x real time on 4 CPU cores (about 45 min)"
+    },
+    "pass2": {
+      "model": "large-v3",
+      "compute_type": "int8",
+      "beam_size": 5,
+      "note": "selected clips only; captions come from this pass"
+    }
+  },
+  "clip_prefix": "c",
+  "series": "علاقات",
+  "credit": "ياسر الحزيمي · بودكاست فنجان"
 }

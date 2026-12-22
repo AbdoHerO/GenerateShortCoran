@@ -26,7 +26,8 @@ async function init(data) {
   await Promise.all(specs.map(([f, s]) => document.fonts.load(f, s)));
   for (const [f] of specs) R.fontsOk[f] = document.fonts.check(f);
   compile();
-  PH = phrases(D.words);
+  // words marked hide (a Quran quote or a hand-marked hadith quote) are heard but never shown as captions
+  PH = phrases(D.words.filter((w) => !w.hide));
   buildTextures();
   R.ready = true;
 }

@@ -1,0 +1,134 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261222-154720.zip",
+ "badges": [
+  {
+   "name": "علاقات",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "ليل سينمائي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "لوحة حية",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "علاقات - العفو قبل فوات الأوان - c03 - v3",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ليل سينمائي",
+   "badges": [
+    "علاقات",
+    "ليل سينمائي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«العفو قبل فوات الأوان» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان\nكيف تنجح العلاقات مع ياسر الحزيمي | بودكاست فنجان\nEpisode time 750.5–786.2 s · When the Quran reminds that the Hour is coming, the command that follows is not more prayer or fasting but gracious forgiveness; people say forgiveness comes with power, yet many only forgive at the graveside, when death shows them the world was not worth the grudge.\n\nAudio rights: Owned by Thmanyah. Owner's decision (2026-12-18): private use only, drafts in Creative Hub and local copies; NOT for YouTube or any public upload. The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "night",
+    "c03"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c03 · fanjan_277 · video sha256 0ea57f517e51",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c03/pub/alaqat_c03.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c03/pub/alaqat_c03_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c03/pub/alaqat_c03_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c03/pub/alaqat_c03_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - نهاية بلا خصومة - c25 - v3",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/لوحة حية",
+   "badges": [
+    "علاقات",
+    "لوحة حية",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«نهاية بلا خصومة» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان\nكيف تنجح العلاقات مع ياسر الحزيمي | بودكاست فنجان\nEpisode time 7276.9–7328.2 s · Every relationship starts on agreement and must end with good manners: parting is no shame, so leave in a way that makes the other miss you rather than hate you.\n\nAudio rights: Owned by Thmanyah. Owner's decision (2026-12-18): private use only, drafts in Creative Hub and local copies; NOT for YouTube or any public upload. The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "painterly",
+    "c25"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c25 · fanjan_277 · video sha256 b0398ee8e972",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c25/pub/alaqat_c25.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c25/pub/alaqat_c25_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c25/pub/alaqat_c25_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c25/pub/alaqat_c25_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "c03@v3",
+  "c25@v3"
+ ],
+ "_video_sha256": {
+  "c03@v3": "0ea57f517e51742e99b1cb6547d6f7bfa9a778673fd1546b31135481557e36b6",
+  "c25@v3": "b0398ee8e972b7715e29d7c08c7b23354fd3445361b16eea5419c095ce6b2642"
+ }
+}
