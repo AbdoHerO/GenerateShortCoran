@@ -21,8 +21,7 @@
       },
       "props": [
         {"id": "sp1", "kind": "signpost", "x": 640},
-        {"id": "tr1", "kind": "tree", "x": 150, "state": 0.8},
-        {"id": "cl1", "kind": "cloud", "x": 820, "y": 900, "s": 0.8}
+        {"id": "tr1", "kind": "tree", "x": 150, "state": 0.8}
       ],
       "camera": {"z": 1.25, "x": 380},
       "extras": 0,

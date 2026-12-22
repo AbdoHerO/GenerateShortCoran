@@ -124,8 +124,7 @@
       "cast": {},
       "props": [
         {"id": "ln1", "kind": "lantern", "x": 300, "y": 560, "state": 1},
-        {"id": "ln2", "kind": "lantern", "x": 780, "y": 560, "state": 1},
-        {"id": "mn1", "kind": "moon", "x": 860, "y": 1000, "s": 0.7}
+        {"id": "ln2", "kind": "lantern", "x": 780, "y": 560, "state": 1}
       ],
       "camera": {"z": 1.2, "x": 400},
       "extras": 0,

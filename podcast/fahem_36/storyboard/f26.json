@@ -1,219 +1,977 @@
 {
-  "clip": "f26",
-  "style": "parchment",
-  "title": "من العادة إلى الثمرة",
-  "summary": "A man dozes on his sofa while habit runs the room: calendar pages flip by themselves, the clock races and a little music box opens and plays on its own. On a train that never stops he sleeps from the first station to the last, until a friend walks up and calls stop, focus, wake up, understand, and a bulb lights. In a garden his small plant grows as understanding grows; outside the mosque two men leave with glasses filled to very different levels, the hall stays quiet under lanterns while the Prophet's words are heard, and on a bare stage a glass drains to a tenth as he rattles off words until his friend says focus. At dawn a tree rises from the ground and fills with leaves beside the two men.",
-  "emphasis": ["تعودنا", "ركز", "اصحى", "افهم", "ثمرة", "تثمر"],
-  "thumb_at": 16.4,
-  "no_captions": [[39.0, 51.2]],
-  "cast": {
-    "A": {"kind": "man", "look": 1},
-    "B": {"kind": "man", "look": 2},
-    "C": {"kind": "man", "look": 3}
-  },
-  "scenes": [
-    {
-      "at": 0.0, "set": "home", "mood": "dim", "transition": "fade",
-      "cast": {
-        "A": {"x": 360, "dir": 1, "pose": "sit"}
-      },
-      "props": [
-        {"id": "tb1", "kind": "table", "x": 640},
-        {"id": "gf1", "kind": "gift", "x": 640, "y": 150, "s": 0.7, "state": 0},
-        {"id": "ck1", "kind": "clock", "x": 820, "y": 620, "state": 1},
-        {"id": "ca1", "kind": "calendar", "x": 560, "y": 560, "state": 0},
-        {"id": "lp1", "kind": "lamp", "x": 960, "state": 0.6}
-      ],
-      "camera": {"z": 1.3, "x": 460},
-      "extras": 0,
-      "beats": [
-        {"at": 0.1, "do": "camera", "z": 1.1, "x": 560, "dur": 2.4},
-        {"at": 0.5, "do": "bubble", "who": "A", "icon": "zzz", "dur": 1.6},
-        {"at": 2.6, "do": "prop", "id": "ca1", "state": 1, "dur": 0.6},
-        {"at": 3.2, "do": "prop", "id": "ca1", "state": 2, "dur": 0.6},
-        {"at": 3.4, "do": "prop", "id": "ck1", "state": 6, "dur": 1.0},
-        {"at": 3.8, "do": "prop", "id": "ca1", "state": 3, "dur": 0.6},
-        {"at": 4.4, "do": "prop", "id": "ca1", "state": 4, "dur": 0.6},
-        {"at": 5.0, "do": "label", "text": "تعودنا", "x": 560, "y": 820, "dur": 1.4},
-        {"at": 6.2, "do": "gesture", "who": "A", "g": "shrug", "dur": 1.0},
-        {"at": 7.4, "do": "camera", "z": 1.3, "x": 640, "dur": 1.5},
-        {"at": 8.4, "do": "prop", "id": "gf1", "state": 1, "dur": 0.8},
-        {"at": 8.8, "do": "fx", "kind": "sparkle", "dur": 1.4},
-        {"at": 9.4, "do": "bubble", "who": "A", "icon": "zzz", "dur": 0.9}
-      ]
-    },
-    {
-      "at": 10.3, "set": "train", "mood": "dusk", "transition": "slide",
-      "cast": {
-        "A": {"x": 420, "dir": 1, "pose": "sit"},
-        "B": {"x": 1200, "dir": -1, "hidden": true}
-      },
-      "props": [
-        {"id": "ck2", "kind": "clock", "x": 700, "y": 700, "s": 0.8, "state": 4},
-        {"id": "sc1", "kind": "suitcase", "x": 240},
-        {"id": "lb1", "kind": "lightbulb", "x": 420, "y": 640, "state": 0, "hidden": true}
-      ],
-      "camera": {"z": 1.2, "x": 480},
-      "extras": 0,
-      "beats": [
-        {"at": 10.4, "do": "camera", "z": 1.05, "x": 560, "dur": 2.5},
-        {"at": 10.8, "do": "bubble", "who": "A", "icon": "zzz", "dur": 2.0},
-        {"at": 11.2, "do": "fx", "kind": "speedlines", "dur": 2.2},
-        {"at": 13.0, "do": "gesture", "who": "A", "g": "sad", "dur": 1.6},
-        {"at": 13.6, "do": "enter", "who": "B", "from": "right", "x": 640, "dur": 1.4},
-        {"at": 15.2, "do": "gesture", "who": "B", "g": "stop", "dur": 1.0},
-        {"at": 15.4, "do": "label", "text": "وقف", "x": 560, "y": 820, "dur": 0.9},
-        {"at": 16.3, "do": "gesture", "who": "B", "g": "point", "dur": 1.0},
-        {"at": 16.4, "do": "label", "text": "ركز", "x": 560, "y": 820, "dur": 0.9},
-        {"at": 17.4, "do": "bubble", "who": "A", "icon": "exclaim", "dur": 1.0},
-        {"at": 17.5, "do": "label", "text": "اصحى", "x": 480, "y": 820, "dur": 0.9},
-        {"at": 17.7, "do": "pose", "who": "A", "p": "stand"},
-        {"at": 18.4, "do": "camera", "z": 1.2, "x": 520, "dur": 1.2},
-        {"at": 18.8, "do": "show", "id": "lb1"},
-        {"at": 19.3, "do": "prop", "id": "lb1", "state": 1, "dur": 0.5},
-        {"at": 19.5, "do": "label", "text": "افهم", "x": 520, "y": 820, "dur": 0.9}
-      ]
-    },
-    {
-      "at": 20.6, "set": "garden", "mood": "day", "transition": "iris",
-      "cast": {
-        "A": {"x": 380, "dir": 1}
-      },
-      "props": [
-        {"id": "pl1", "kind": "plant", "x": 600, "state": 0.2},
-        {"id": "ht1", "kind": "heart", "x": 380, "y": 560, "s": 0.55, "state": 0, "hidden": true},
-        {"id": "gl1", "kind": "glass", "x": 800, "state": 0.2},
-        {"id": "bn1", "kind": "bench", "x": 160}
-      ],
-      "camera": {"z": 1.2, "x": 520},
-      "extras": 0,
-      "beats": [
-        {"at": 20.7, "do": "gesture", "who": "A", "g": "think", "dur": 1.4},
-        {"at": 21.0, "do": "camera", "z": 1.05, "x": 560, "dur": 2.5},
-        {"at": 22.2, "do": "prop", "id": "pl1", "state": 0.5, "dur": 1.6},
-        {"at": 23.4, "do": "show", "id": "ht1"},
-        {"at": 24.2, "do": "fx", "kind": "glow", "dur": 1.6},
-        {"at": 25.4, "do": "gesture", "who": "A", "g": "chest", "dur": 1.4},
-        {"at": 26.6, "do": "prop", "id": "pl1", "state": 0.75, "dur": 1.4},
-        {"at": 27.2, "do": "label", "text": "ثمرة الصلاة", "x": 560, "y": 820, "dur": 1.5},
-        {"at": 28.4, "do": "prop", "id": "gl1", "state": 0.9, "dur": 1.2},
-        {"at": 29.2, "do": "bubble", "who": "A", "icon": "check", "dur": 1.0},
-        {"at": 29.8, "do": "camera", "z": 1.2, "x": 700, "dur": 0.8}
-      ]
-    },
-    {
-      "at": 30.6, "set": "mosque_out", "mood": "day", "transition": "wipe",
-      "cast": {
-        "A": {"x": 200, "dir": 1},
-        "B": {"x": 540, "dir": -1, "hidden": true},
-        "C": {"x": 540, "dir": 1, "hidden": true}
-      },
-      "props": [
-        {"id": "gl2", "kind": "glass", "held_by": "B", "state": 1},
-        {"id": "gl3", "kind": "glass", "held_by": "C", "state": 0.15},
-        {"id": "ln1", "kind": "lantern", "x": 330, "y": 560, "state": 0.6},
-        {"id": "ln2", "kind": "lantern", "x": 750, "y": 560, "state": 0.6}
-      ],
-      "camera": {"z": 1.15, "x": 420},
-      "extras": 0,
-      "beats": [
-        {"at": 30.7, "do": "camera", "z": 1.0, "x": 540, "dur": 2.0},
-        {"at": 31.2, "do": "talk", "who": "A", "dur": 1.6},
-        {"at": 32.6, "do": "show", "who": "B"},
-        {"at": 32.8, "do": "walk_to", "who": "B", "x": 400, "dur": 1.6},
-        {"at": 33.4, "do": "show", "who": "C"},
-        {"at": 33.6, "do": "walk_to", "who": "C", "x": 760, "dur": 1.6},
-        {"at": 34.6, "do": "camera", "z": 1.2, "x": 580, "dur": 1.4},
-        {"at": 35.0, "do": "label", "text": "زي بعض", "x": 580, "y": 820, "dur": 1.3},
-        {"at": 35.2, "do": "bubble", "who": "A", "icon": "question", "dur": 1.0},
-        {"at": 36.4, "do": "gesture", "who": "A", "g": "point", "dur": 1.0},
-        {"at": 37.2, "do": "gesture", "who": "A", "g": "shake_head", "dur": 1.2},
-        {"at": 38.2, "do": "camera", "z": 1.0, "x": 540, "dur": 0.8}
-      ]
-    },
-    {
-      "at": 39.0, "set": "mosque_in", "mood": "dim", "transition": "fade",
-      "cast": {},
-      "props": [
-        {"id": "bs1", "kind": "book_stand", "x": 540, "state": 0.2},
-        {"id": "ln3", "kind": "lantern", "x": 300, "y": 620, "state": 0.2},
-        {"id": "ln4", "kind": "lantern", "x": 780, "y": 620, "state": 0.2},
-        {"id": "pr1", "kind": "prayer_rug", "x": 800, "state": 1}
-      ],
-      "camera": {"z": 1.25, "x": 400},
-      "extras": 0,
-      "beats": [
-        {"at": 39.1, "do": "camera", "z": 1.1, "x": 540, "dur": 4.0},
-        {"at": 40.0, "do": "prop", "id": "ln3", "state": 1, "dur": 1.2},
-        {"at": 41.8, "do": "fx", "kind": "motes", "dur": 4.0},
-        {"at": 43.4, "do": "prop", "id": "bs1", "state": 0.8, "dur": 1.5},
-        {"at": 44.6, "do": "camera", "z": 1.25, "x": 680, "dur": 3.0},
-        {"at": 46.0, "do": "prop", "id": "ln4", "state": 1, "dur": 1.2},
-        {"at": 47.8, "do": "mood", "to": "dusk", "dur": 1.5},
-        {"at": 48.4, "do": "camera", "z": 1.05, "x": 540, "dur": 2.6},
-        {"at": 50.0, "do": "fx", "kind": "glow", "dur": 1.2}
-      ]
-    },
-    {
-      "at": 51.2, "set": "abstract", "mood": "cold", "transition": "zoom",
-      "cast": {
-        "A": {"x": 360, "dir": 1},
-        "B": {"x": 1200, "dir": -1, "hidden": true}
-      },
-      "props": [
-        {"id": "tb2", "kind": "table", "x": 640},
-        {"id": "gl4", "kind": "glass", "x": 640, "y": 150, "state": 1},
-        {"id": "hg1", "kind": "hourglass", "x": 900, "s": 0.8, "state": 0}
-      ],
-      "camera": {"z": 1.2, "x": 520},
-      "extras": 0,
-      "beats": [
-        {"at": 51.3, "do": "camera", "z": 1.05, "x": 560, "dur": 2.0},
-        {"at": 51.6, "do": "walk_to", "who": "A", "x": 460, "dur": 0.8},
-        {"at": 52.4, "do": "prop", "id": "hg1", "state": 1, "dur": 2.4},
-        {"at": 53.0, "do": "prop", "id": "gl4", "state": 0.1, "dur": 2.0},
-        {"at": 54.2, "do": "label", "text": "عشر الأجر", "x": 600, "y": 820, "dur": 1.4},
-        {"at": 55.0, "do": "mood", "to": "gray", "dur": 0.8},
-        {"at": 56.0, "do": "bubble", "who": "A", "icon": "question", "dur": 1.0},
-        {"at": 57.0, "do": "talk", "who": "A", "dur": 2.4},
-        {"at": 57.4, "do": "fx", "kind": "speedlines", "dur": 1.6},
-        {"at": 58.4, "do": "enter", "who": "B", "from": "right", "x": 660, "dur": 1.0},
-        {"at": 59.6, "do": "gesture", "who": "B", "g": "stop", "dur": 1.0},
-        {"at": 60.2, "do": "label", "text": "ركز", "x": 560, "y": 820, "dur": 1.0},
-        {"at": 60.8, "do": "face", "who": "A", "dir": 1},
-        {"at": 61.2, "do": "gesture", "who": "A", "g": "nod", "dur": 0.8},
-        {"at": 61.8, "do": "camera", "z": 1.2, "x": 560, "dur": 0.8}
-      ]
-    },
-    {
-      "at": 62.6, "set": "garden", "mood": "dawn", "transition": "iris",
-      "cast": {
-        "A": {"x": 320, "dir": 1},
-        "B": {"x": 160, "dir": 1}
-      },
-      "props": [
-        {"id": "tr1", "kind": "tree", "x": 640, "state": 0},
-        {"id": "ht2", "kind": "heart", "x": 640, "y": 700, "s": 0.5, "state": 0, "hidden": true},
-        {"id": "pl2", "kind": "plant", "x": 900, "state": 0.5},
-        {"id": "sn1", "kind": "sun", "x": 940, "y": 820, "s": 0.6}
-      ],
-      "camera": {"z": 1.25, "x": 560},
-      "extras": 0,
-      "beats": [
-        {"at": 62.7, "do": "camera", "z": 1.1, "x": 600, "dur": 3.0},
-        {"at": 63.2, "do": "prop", "id": "tr1", "state": 0.4, "dur": 2.0},
-        {"at": 64.0, "do": "gesture", "who": "A", "g": "chest", "dur": 1.4},
-        {"at": 65.4, "do": "prop", "id": "tr1", "state": 0.75, "dur": 1.6},
-        {"at": 65.6, "do": "label", "text": "تثمر", "x": 640, "y": 840, "dur": 1.2},
-        {"at": 66.4, "do": "fx", "kind": "leaves", "dur": 2.0},
-        {"at": 67.2, "do": "show", "id": "ht2"},
-        {"at": 67.4, "do": "prop", "id": "pl2", "state": 1, "dur": 1.2},
-        {"at": 68.2, "do": "prop", "id": "tr1", "state": 1, "dur": 1.4},
-        {"at": 68.6, "do": "fx", "kind": "sparkle", "dur": 1.4},
-        {"at": 69.2, "do": "label", "text": "إنسانا بحق", "x": 600, "y": 840, "dur": 1.6},
-        {"at": 69.4, "do": "camera", "z": 0.9, "x": 560, "dur": 2.3},
-        {"at": 70.2, "do": "gesture", "who": "B", "g": "nod", "dur": 1.0}
-      ]
-    }
+ "clip": "f26",
+ "style": "parchment",
+ "title": "من العادة إلى الثمرة",
+ "summary": "A man dozes on his sofa while habit runs the room: calendar pages flip by themselves, the clock races and a little music box opens and plays on its own. On a train that never stops he sleeps from the first station to the last, until a friend walks up and calls stop, focus, wake up, understand, and a bulb lights. In a garden his small plant grows as understanding grows; outside the mosque two men leave with glasses filled to very different levels, the hall stays quiet under lanterns while the Prophet's words are heard, and on a bare stage a glass drains to a tenth as he rattles off words until his friend says focus. At dawn a tree rises from the ground and fills with leaves beside the two men.",
+ "emphasis": [
+  "تعودنا",
+  "ركز",
+  "اصحى",
+  "افهم",
+  "ثمرة",
+  "تثمر"
+ ],
+ "thumb_at": 17.0,
+ "no_captions": [
+  [
+   39.0,
+   51.2
+  ],
+  [
+   54.9,
+   55.4
   ]
+ ],
+ "cast": {
+  "A": {
+   "kind": "man",
+   "look": 1
+  },
+  "B": {
+   "kind": "man",
+   "look": 2
+  },
+  "C": {
+   "kind": "man",
+   "look": 3
+  }
+ },
+ "scenes": [
+  {
+   "at": 0.0,
+   "set": "home",
+   "mood": "dim",
+   "transition": "fade",
+   "cast": {
+    "A": {
+     "x": 360,
+     "dir": 1,
+     "pose": "sit"
+    }
+   },
+   "props": [
+    {
+     "id": "tb1",
+     "kind": "table",
+     "x": 640
+    },
+    {
+     "id": "gf1",
+     "kind": "gift",
+     "x": 640,
+     "y": 150,
+     "s": 0.7,
+     "state": 0
+    },
+    {
+     "id": "ck1",
+     "kind": "clock",
+     "x": 820,
+     "y": 620,
+     "state": 1
+    },
+    {
+     "id": "ca1",
+     "kind": "calendar",
+     "x": 560,
+     "y": 560,
+     "state": 0
+    },
+    {
+     "id": "lp1",
+     "kind": "lamp",
+     "x": 960,
+     "state": 0.6
+    }
+   ],
+   "camera": {
+    "z": 1.3,
+    "x": 460
+   },
+   "extras": 0,
+   "beats": [
+    {
+     "at": 0.1,
+     "do": "camera",
+     "z": 1.1,
+     "x": 560,
+     "dur": 2.4
+    },
+    {
+     "at": 0.3,
+     "do": "bubble",
+     "who": "A",
+     "icon": "zzz",
+     "dur": 1.6
+    },
+    {
+     "at": 0.8,
+     "do": "label",
+     "text": "تعودنا",
+     "x": 560,
+     "y": 820,
+     "dur": 1.4
+    },
+    {
+     "at": 2.4,
+     "do": "gesture",
+     "who": "A",
+     "g": "shrug",
+     "dur": 1.0
+    },
+    {
+     "at": 3.4,
+     "do": "prop",
+     "id": "ck1",
+     "state": 6,
+     "dur": 1.0
+    },
+    {
+     "at": 4.4,
+     "do": "prop",
+     "id": "ca1",
+     "state": 1,
+     "dur": 0.6
+    },
+    {
+     "at": 5.0,
+     "do": "prop",
+     "id": "ca1",
+     "state": 2,
+     "dur": 0.6
+    },
+    {
+     "at": 5.6,
+     "do": "prop",
+     "id": "ca1",
+     "state": 3,
+     "dur": 0.6
+    },
+    {
+     "at": 6.2,
+     "do": "prop",
+     "id": "ca1",
+     "state": 4,
+     "dur": 0.6
+    },
+    {
+     "at": 6.6,
+     "do": "camera",
+     "z": 1.25,
+     "x": 540,
+     "dur": 1.4
+    },
+    {
+     "at": 7.4,
+     "do": "bubble",
+     "who": "A",
+     "icon": "zzz",
+     "dur": 1.2
+    },
+    {
+     "at": 8.6,
+     "do": "camera",
+     "z": 1.3,
+     "x": 640,
+     "dur": 1.2
+    },
+    {
+     "at": 9.9,
+     "do": "prop",
+     "id": "gf1",
+     "state": 1,
+     "dur": 0.8
+    },
+    {
+     "at": 10.2,
+     "do": "fx",
+     "kind": "sparkle",
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": 11.4,
+   "set": "train",
+   "mood": "dusk",
+   "transition": "slide",
+   "cast": {
+    "A": {
+     "x": 420,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "B": {
+     "x": 1200,
+     "dir": -1,
+     "hidden": true
+    }
+   },
+   "props": [
+    {
+     "id": "ck2",
+     "kind": "clock",
+     "x": 700,
+     "y": 700,
+     "s": 0.8,
+     "state": 4
+    },
+    {
+     "id": "sc1",
+     "kind": "suitcase",
+     "x": 240
+    },
+    {
+     "id": "lb1",
+     "kind": "lightbulb",
+     "x": 420,
+     "y": 640,
+     "state": 0,
+     "hidden": true
+    }
+   ],
+   "camera": {
+    "z": 1.2,
+    "x": 480
+   },
+   "extras": 0,
+   "beats": [
+    {
+     "at": 11.5,
+     "do": "camera",
+     "z": 1.05,
+     "x": 560,
+     "dur": 2.5
+    },
+    {
+     "at": 11.8,
+     "do": "bubble",
+     "who": "A",
+     "icon": "zzz",
+     "dur": 1.8
+    },
+    {
+     "at": 12.2,
+     "do": "fx",
+     "kind": "speedlines",
+     "dur": 2.0
+    },
+    {
+     "at": 13.4,
+     "do": "gesture",
+     "who": "A",
+     "g": "sad",
+     "dur": 1.6
+    },
+    {
+     "at": 13.8,
+     "do": "enter",
+     "who": "B",
+     "from": "right",
+     "x": 640,
+     "dur": 1.2
+    },
+    {
+     "at": 15.4,
+     "do": "gesture",
+     "who": "B",
+     "g": "stop",
+     "dur": 0.9
+    },
+    {
+     "at": 16.5,
+     "do": "gesture",
+     "who": "B",
+     "g": "point",
+     "dur": 1.0
+    },
+    {
+     "at": 16.9,
+     "do": "label",
+     "text": "ركز",
+     "x": 560,
+     "y": 820,
+     "dur": 0.9
+    },
+    {
+     "at": 18.2,
+     "do": "bubble",
+     "who": "A",
+     "icon": "exclaim",
+     "dur": 1.0
+    },
+    {
+     "at": 18.4,
+     "do": "label",
+     "text": "اصحى",
+     "x": 480,
+     "y": 820,
+     "dur": 0.8
+    },
+    {
+     "at": 18.5,
+     "do": "pose",
+     "who": "A",
+     "p": "stand"
+    },
+    {
+     "at": 19.0,
+     "do": "camera",
+     "z": 1.2,
+     "x": 520,
+     "dur": 1.2
+    },
+    {
+     "at": 19.3,
+     "do": "show",
+     "id": "lb1"
+    },
+    {
+     "at": 19.8,
+     "do": "prop",
+     "id": "lb1",
+     "state": 1,
+     "dur": 0.5
+    },
+    {
+     "at": 19.95,
+     "do": "label",
+     "text": "افهم",
+     "x": 520,
+     "y": 820,
+     "dur": 0.9
+    }
+   ]
+  },
+  {
+   "at": 20.9,
+   "set": "garden",
+   "mood": "day",
+   "transition": "iris",
+   "cast": {
+    "A": {
+     "x": 380,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "pl1",
+     "kind": "plant",
+     "x": 600,
+     "state": 0.2
+    },
+    {
+     "id": "ht1",
+     "kind": "heart",
+     "x": 380,
+     "y": 560,
+     "s": 0.55,
+     "state": 0,
+     "hidden": true
+    },
+    {
+     "id": "gl1",
+     "kind": "glass",
+     "x": 800,
+     "state": 0.2
+    },
+    {
+     "id": "bn1",
+     "kind": "bench",
+     "x": 160
+    }
+   ],
+   "camera": {
+    "z": 1.2,
+    "x": 520
+   },
+   "extras": 0,
+   "beats": [
+    {
+     "at": 21.0,
+     "do": "gesture",
+     "who": "A",
+     "g": "think",
+     "dur": 1.4
+    },
+    {
+     "at": 21.2,
+     "do": "camera",
+     "z": 1.05,
+     "x": 560,
+     "dur": 2.5
+    },
+    {
+     "at": 22.2,
+     "do": "prop",
+     "id": "pl1",
+     "state": 0.45,
+     "dur": 1.6
+    },
+    {
+     "at": 24.0,
+     "do": "gesture",
+     "who": "A",
+     "g": "chest",
+     "dur": 1.4
+    },
+    {
+     "at": 24.7,
+     "do": "show",
+     "id": "ht1"
+    },
+    {
+     "at": 25.0,
+     "do": "fx",
+     "kind": "glow",
+     "dur": 1.4
+    },
+    {
+     "at": 26.5,
+     "do": "label",
+     "text": "ثمرة الصلاة",
+     "x": 560,
+     "y": 820,
+     "dur": 1.5
+    },
+    {
+     "at": 26.6,
+     "do": "prop",
+     "id": "pl1",
+     "state": 0.8,
+     "dur": 1.4
+    },
+    {
+     "at": 28.4,
+     "do": "camera",
+     "z": 1.2,
+     "x": 700,
+     "dur": 1.4
+    },
+    {
+     "at": 30.0,
+     "do": "prop",
+     "id": "gl1",
+     "state": 0.9,
+     "dur": 1.0
+    },
+    {
+     "at": 30.9,
+     "do": "bubble",
+     "who": "A",
+     "icon": "check",
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "at": 31.7,
+   "set": "mosque_out",
+   "mood": "day",
+   "transition": "wipe",
+   "cast": {
+    "A": {
+     "x": 200,
+     "dir": 1
+    },
+    "B": {
+     "x": 540,
+     "dir": -1,
+     "hidden": true
+    },
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "hidden": true
+    }
+   },
+   "props": [
+    {
+     "id": "gl2",
+     "kind": "glass",
+     "held_by": "B",
+     "state": 1
+    },
+    {
+     "id": "gl3",
+     "kind": "glass",
+     "held_by": "C",
+     "state": 0.15
+    },
+    {
+     "id": "ln1",
+     "kind": "lantern",
+     "x": 330,
+     "y": 560,
+     "state": 0.6
+    },
+    {
+     "id": "ln2",
+     "kind": "lantern",
+     "x": 750,
+     "y": 560,
+     "state": 0.6
+    }
+   ],
+   "camera": {
+    "z": 1.15,
+    "x": 420
+   },
+   "extras": 0,
+   "beats": [
+    {
+     "at": 31.8,
+     "do": "camera",
+     "z": 1.0,
+     "x": 540,
+     "dur": 2.0
+    },
+    {
+     "at": 32.3,
+     "do": "talk",
+     "who": "A",
+     "dur": 1.2
+    },
+    {
+     "at": 33.3,
+     "do": "show",
+     "who": "B"
+    },
+    {
+     "at": 33.4,
+     "do": "walk_to",
+     "who": "B",
+     "x": 400,
+     "dur": 1.6
+    },
+    {
+     "at": 34.0,
+     "do": "show",
+     "who": "C"
+    },
+    {
+     "at": 34.1,
+     "do": "walk_to",
+     "who": "C",
+     "x": 760,
+     "dur": 1.6
+    },
+    {
+     "at": 34.9,
+     "do": "label",
+     "text": "زي بعض",
+     "x": 580,
+     "y": 820,
+     "dur": 1.3
+    },
+    {
+     "at": 35.2,
+     "do": "camera",
+     "z": 1.2,
+     "x": 580,
+     "dur": 1.4
+    },
+    {
+     "at": 35.6,
+     "do": "bubble",
+     "who": "A",
+     "icon": "question",
+     "dur": 1.0
+    },
+    {
+     "at": 36.7,
+     "do": "gesture",
+     "who": "A",
+     "g": "point",
+     "dur": 0.6
+    },
+    {
+     "at": 37.1,
+     "do": "gesture",
+     "who": "A",
+     "g": "shake_head",
+     "dur": 1.0
+    },
+    {
+     "at": 38.1,
+     "do": "camera",
+     "z": 1.05,
+     "x": 540,
+     "dur": 0.9
+    }
+   ]
+  },
+  {
+   "at": 39.0,
+   "set": "mosque_in",
+   "mood": "dim",
+   "transition": "fade",
+   "cast": {},
+   "props": [
+    {
+     "id": "bs1",
+     "kind": "book_stand",
+     "x": 540,
+     "state": 0.2
+    },
+    {
+     "id": "ln3",
+     "kind": "lantern",
+     "x": 300,
+     "y": 620,
+     "state": 0.8
+    },
+    {
+     "id": "ln4",
+     "kind": "lantern",
+     "x": 780,
+     "y": 620,
+     "state": 0.8
+    },
+    {
+     "id": "pr1",
+     "kind": "prayer_rug",
+     "x": 800,
+     "state": 1
+    }
+   ],
+   "camera": {
+    "z": 1.25,
+    "x": 400
+   },
+   "extras": 0,
+   "beats": [
+    {
+     "at": 39.1,
+     "do": "camera",
+     "z": 1.1,
+     "x": 540,
+     "dur": 3.0
+    },
+    {
+     "at": 40.4,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 4.5
+    },
+    {
+     "at": 42.2,
+     "do": "prop",
+     "id": "bs1",
+     "state": 0.8,
+     "dur": 2.0
+    },
+    {
+     "at": 44.6,
+     "do": "camera",
+     "z": 1.25,
+     "x": 680,
+     "dur": 3.0
+    },
+    {
+     "at": 47.4,
+     "do": "mood",
+     "to": "dusk",
+     "dur": 1.5
+    },
+    {
+     "at": 48.4,
+     "do": "camera",
+     "z": 1.05,
+     "x": 540,
+     "dur": 2.6
+    },
+    {
+     "at": 50.6,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "at": 51.4,
+   "set": "abstract",
+   "mood": "cold",
+   "transition": "zoom",
+   "cast": {
+    "A": {
+     "x": 360,
+     "dir": 1
+    },
+    "B": {
+     "x": 1200,
+     "dir": -1,
+     "hidden": true
+    }
+   },
+   "props": [
+    {
+     "id": "tb2",
+     "kind": "table",
+     "x": 640
+    },
+    {
+     "id": "gl4",
+     "kind": "glass",
+     "x": 640,
+     "y": 150,
+     "state": 1
+    },
+    {
+     "id": "hg1",
+     "kind": "hourglass",
+     "x": 900,
+     "s": 0.8,
+     "state": 0
+    }
+   ],
+   "camera": {
+    "z": 1.2,
+    "x": 520
+   },
+   "extras": 0,
+   "beats": [
+    {
+     "at": 51.5,
+     "do": "camera",
+     "z": 1.05,
+     "x": 560,
+     "dur": 2.0
+    },
+    {
+     "at": 51.6,
+     "do": "walk_to",
+     "who": "A",
+     "x": 460,
+     "dur": 0.8
+    },
+    {
+     "at": 52.5,
+     "do": "prop",
+     "id": "hg1",
+     "state": 1,
+     "dur": 2.4
+    },
+    {
+     "at": 53.4,
+     "do": "prop",
+     "id": "gl4",
+     "state": 0.1,
+     "dur": 1.6
+    },
+    {
+     "at": 54.5,
+     "do": "label",
+     "text": "عشر الاجر",
+     "x": 600,
+     "y": 820,
+     "dur": 1.2
+    },
+    {
+     "at": 55.0,
+     "do": "mood",
+     "to": "gray",
+     "dur": 0.8
+    },
+    {
+     "at": 55.4,
+     "do": "bubble",
+     "who": "A",
+     "icon": "question",
+     "dur": 1.0
+    },
+    {
+     "at": 56.9,
+     "do": "talk",
+     "who": "A",
+     "dur": 2.3
+    },
+    {
+     "at": 57.2,
+     "do": "fx",
+     "kind": "speedlines",
+     "dur": 1.6
+    },
+    {
+     "at": 57.8,
+     "do": "enter",
+     "who": "B",
+     "from": "right",
+     "x": 660,
+     "dur": 1.0
+    },
+    {
+     "at": 59.3,
+     "do": "gesture",
+     "who": "B",
+     "g": "stop",
+     "dur": 1.0
+    },
+    {
+     "at": 59.6,
+     "do": "face",
+     "who": "A",
+     "dir": 1
+    },
+    {
+     "at": 60.2,
+     "do": "label",
+     "text": "ركز",
+     "x": 560,
+     "y": 820,
+     "dur": 0.65
+    },
+    {
+     "at": 60.3,
+     "do": "gesture",
+     "who": "A",
+     "g": "nod",
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "at": 60.9,
+   "set": "garden",
+   "mood": "dawn",
+   "transition": "iris",
+   "cast": {
+    "A": {
+     "x": 320,
+     "dir": 1
+    },
+    "B": {
+     "x": 160,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "tr1",
+     "kind": "tree",
+     "x": 640,
+     "state": 0
+    },
+    {
+     "id": "ht2",
+     "kind": "heart",
+     "x": 640,
+     "y": 700,
+     "s": 0.5,
+     "state": 0,
+     "hidden": true
+    },
+    {
+     "id": "pl2",
+     "kind": "plant",
+     "x": 900,
+     "state": 0.5
+    }
+   ],
+   "camera": {
+    "z": 1.25,
+    "x": 560
+   },
+   "extras": 0,
+   "beats": [
+    {
+     "at": 61.0,
+     "do": "camera",
+     "z": 1.1,
+     "x": 600,
+     "dur": 3.0
+    },
+    {
+     "at": 61.2,
+     "do": "prop",
+     "id": "tr1",
+     "state": 0.35,
+     "dur": 2.0
+    },
+    {
+     "at": 62.6,
+     "do": "gesture",
+     "who": "A",
+     "g": "chest",
+     "dur": 1.4
+    },
+    {
+     "at": 64.2,
+     "do": "fx",
+     "kind": "glow",
+     "dur": 1.2
+    },
+    {
+     "at": 65.0,
+     "do": "prop",
+     "id": "tr1",
+     "state": 0.7,
+     "dur": 1.4
+    },
+    {
+     "at": 66.4,
+     "do": "label",
+     "text": "تثمر",
+     "x": 640,
+     "y": 840,
+     "dur": 1.2
+    },
+    {
+     "at": 66.9,
+     "do": "fx",
+     "kind": "leaves",
+     "dur": 2.0
+    },
+    {
+     "at": 67.6,
+     "do": "show",
+     "id": "ht2"
+    },
+    {
+     "at": 68.0,
+     "do": "prop",
+     "id": "pl2",
+     "state": 1,
+     "dur": 1.2
+    },
+    {
+     "at": 68.6,
+     "do": "prop",
+     "id": "tr1",
+     "state": 1,
+     "dur": 1.2
+    },
+    {
+     "at": 69.2,
+     "do": "fx",
+     "kind": "sparkle",
+     "dur": 1.2
+    },
+    {
+     "at": 69.4,
+     "do": "camera",
+     "z": 0.9,
+     "x": 560,
+     "dur": 2.3
+    },
+    {
+     "at": 70.3,
+     "do": "label",
+     "text": "إنسانا بحق",
+     "x": 600,
+     "y": 840,
+     "dur": 1.4
+    },
+    {
+     "at": 70.5,
+     "do": "gesture",
+     "who": "B",
+     "g": "nod",
+     "dur": 1.0
+    }
+   ]
+  }
+ ]
 }
