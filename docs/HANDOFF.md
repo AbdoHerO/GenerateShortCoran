@@ -264,6 +264,24 @@
 (schema, craft rules, style per clip) and `docs/podcast_reels/ANIMATION_STYLES.md` (why and how the cartoon engine
 works, the 5 styles).
 
+### 8.0 Several episodes (2026-12-22)
+- One folder per episode: `podcast/<project>/` (`source.json` holds `clip_prefix`, `series`, `credit` and gate
+  `rules`). Clip ids are unique across projects; every script finds the project from the clip id
+  (`pipeline/podcast_common.py`). Table and rules: `docs/podcast_reels/README.md` §0.
+- **`fahem_36`** (owner request 2026-12-22): Fahem Podcast 36, «سلسلة تذوق العبادات - (1) الصلاة» with Dr Ahmed
+  Al-Arabi; 28 reels `f01`–`f28`, series **«تذوق العبادات»**, drafts with the brand and bilingual captions
+  (`podcast/fahem_36/captions.json`, `podcast_copy.py --project fahem_36`). A worship episode: no act of worship is
+  acted out (no kneeling, raised hands, ablution or prayer on screen); Companions and early scholars praying are told
+  with places and objects only.
+- **Captions never show Quran text** (CLAUDE.md rule 1): the build hides every Quran run of 3+ words (and a 4-word run
+  with one misheard letter); hadith, unverified sayings and misheard words that change the meaning are hidden with the
+  storyboard field `no_captions`. «إن شاء الله», «ما شاء الله» and «الله أكبر» + one word stay captioned.
+- **2026-12-22 caption fix:** builds before that day dropped the first word of each clip from the captions (c27 lost
+  the negation «ما»). Every Fanjan reel was rebuilt (`words_rule: 2` in `release.json`) and uploaded as a new
+  version; `pipeline/podcast_reschedule.py <plan>` moved each future calendar slot to the newest version (c01 and c02
+  had already been posted).
+- Build one project: `PREFIX=f SHARD=0 NSHARD=2 bash scripts/podcast_queue.sh` (and `SHARD=1`).
+
 ### 8.1 What it is
 - **Source:** Fanjan podcast (Thmanyah) episode 277, «كيف تنجح العلاقات مع ياسر الحزيمي», YouTube `pJ0auP7dbcY`,
   3 h 3 min. Facts and the audio hash are in `podcast/fanjan_277/source.json`.

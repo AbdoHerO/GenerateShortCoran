@@ -119,7 +119,10 @@ publish_reels.py upload …
 - Before touching `parable_core.js`, `parable_prepare.py`, `reel_build.py`, `vo.py` or `publish_reels.py`, check
   `git log origin/production` for a session still working on them.
 
-**«علاقات» podcast reels** (platform `podcast_reels`, ledger `publish/ledger_podcast_reels.json`):
+**Podcast reels** («علاقات» = `fanjan_277`, «تذوق العبادات» = `fahem_36`; platform `podcast_reels`, ledger
+`publish/ledger_podcast_reels.json`). A new episode gets its own `podcast/<project>/source.json` (copy `fahem_36`:
+`clip_prefix`, `series`, `credit`, `rules`); see `docs/podcast_reels/README.md` §0 for the caption rules (Quran
+runs hidden automatically, hadith and misheard meaning-changing words hidden with `no_captions`).
 1. Get the audio from the owner's Google Drive:
    `curl -L 'https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t'`. YouTube and noTube
    fail from cloud machines.
@@ -131,14 +134,14 @@ publish_reels.py upload …
    - at least 3 scenes, a beat at least every 3 s, at least 4 prop kinds;
    - real interactions, mood and camera changes, and the style fitted to the clip.
 5. `podcast_verify.py <clip>` (gate).
-6. Build in two lanes: `SHARD=0 NSHARD=2 bash scripts/podcast_queue.sh` and the same with `SHARD=1`. Each video takes
+6. Build in two lanes: `PREFIX=<clip prefix> SHARD=0 NSHARD=2 bash scripts/podcast_queue.sh` and the same with `SHARD=1`. Each video takes
    about 3.5 min. Look at `out/podcast/<clip>/sheet.png`.
 7. `CREATIVE_HUB_URL=… CREATIVE_HUB_TOKEN=… bash scripts/podcast_checkin.sh` publishes the current builds, then
    commits and pushes.
 8. Branding is automatic: `podcast_build.py` runs `podcast_brand.py`, which adds the top watermark, swaps the old
    outro for the brand end card and keeps `video_unbranded.mp4`. Existing builds: `podcast_brand.py --all`, then the
    check-in uploads them as « - v2 ».
-9. Captions: write `podcast/<p>/captions.json`, then run `podcast_copy.py`, which writes them on every version.
+9. Captions: write `podcast/<p>/captions.json` (with a `meta` block for a new episode), then run `podcast_copy.py --project <p>`, which writes them on every version. After a fix uploaded as « - vN », `podcast_reschedule.py <calendar plan>` moves the planned posts to it.
    - Arabic first, then the same in English;
    - emojis and a question;
    - the credit (guest, show, publisher) and `📲 تابعنا على إنستغرام: @without_riya2`;
