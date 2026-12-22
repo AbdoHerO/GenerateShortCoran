@@ -97,7 +97,7 @@ def cmd_prepare(story, n):
             if b + 1 in vs:
                 s1 = min(s1, vs[b + 1]["segments"][0][1] - 0.05)
             wav = vdir / f"recite_{a}-{b}.wav"
-            run(["ffmpeg", "-v", "error", "-y", "-i", ROOT / "data" / passage / "audio_master.wav", "-ss", f"{s0:.3f}", "-to", f"{s1:.3f}",
+            run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s0:.3f}", "-to", f"{s1:.3f}", "-i", ROOT / "data" / passage / "audio_master.wav",
                  "-af", f"afade=t=in:d=0.04,afade=t=out:st={max(0, s1 - s0 - 0.08):.3f}:d=0.08", "-ar", "48000", wav], "recitation cut")
             dur = s1 - s0
             t0 = cur

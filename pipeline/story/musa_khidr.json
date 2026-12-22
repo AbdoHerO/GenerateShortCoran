@@ -175,6 +175,264 @@
      {
       "recite": "18:64"
      }
+    ],
+    "sfx": [
+     {
+      "type": "waves",
+      "start": 0.0,
+      "end": 8.79,
+      "gain": 0.2
+     },
+     {
+      "type": "wind",
+      "start": 8.14,
+      "end": 16.72,
+      "gain": 0.26
+     },
+     {
+      "type": "waves",
+      "start": 16.22,
+      "end": 89.93,
+      "gain": 0.2
+     },
+     {
+      "type": "crickets",
+      "start": 13.46,
+      "end": 15.284,
+      "gain": 0.1
+     },
+     {
+      "type": "crickets",
+      "start": 40.972,
+      "end": 42.036,
+      "gain": 0.08
+     },
+     {
+      "type": "steps",
+      "start": 0.0,
+      "end": 4.15,
+      "period": 0.55,
+      "offset": 0.025,
+      "gain": 0.14
+     },
+     {
+      "type": "steps",
+      "start": 3.35,
+      "end": 8.66,
+      "period": 0.5,
+      "offset": 1.7,
+      "gain": 0.18
+     },
+     {
+      "type": "steps",
+      "start": 3.35,
+      "end": 8.66,
+      "period": 0.5,
+      "offset": 1.95,
+      "gain": 0.13
+     },
+     {
+      "type": "steps",
+      "start": 16.22,
+      "end": 18.489,
+      "period": 0.339,
+      "offset": 14.57,
+      "gain": 0.2
+     },
+     {
+      "type": "steps",
+      "start": 16.22,
+      "end": 18.489,
+      "period": 0.339,
+      "offset": 14.47,
+      "gain": 0.15
+     },
+     {
+      "type": "steps",
+      "start": 17.989,
+      "end": 20.838,
+      "period": 0.45,
+      "offset": 18.014,
+      "gain": 0.14
+     },
+     {
+      "type": "steps",
+      "start": 20.288,
+      "end": 21.938,
+      "period": 0.471,
+      "offset": 19.588,
+      "gain": 0.16
+     },
+     {
+      "type": "steps",
+      "start": 37.682,
+      "end": 40.152,
+      "period": 0.4,
+      "offset": 36.032,
+      "gain": 0.17
+     },
+     {
+      "type": "steps",
+      "start": 37.682,
+      "end": 40.152,
+      "period": 0.4,
+      "offset": 35.832,
+      "gain": 0.12
+     },
+     {
+      "type": "steps",
+      "start": 42.352,
+      "end": 43.802,
+      "period": 0.653,
+      "offset": 40.852,
+      "gain": 0.15
+     },
+     {
+      "type": "steps",
+      "start": 77.248,
+      "end": 78.518,
+      "period": 0.5,
+      "offset": 77.248,
+      "gain": 0.14
+     },
+     {
+      "type": "steps",
+      "start": 78.078,
+      "end": 85.38,
+      "period": 0.471,
+      "offset": 76.448,
+      "gain": 0.18
+     },
+     {
+      "type": "steps",
+      "start": 78.078,
+      "end": 85.38,
+      "period": 0.471,
+      "offset": 76.298,
+      "gain": 0.13
+     },
+     {
+      "type": "steps",
+      "start": 84.48,
+      "end": 89.93,
+      "period": 0.55,
+      "offset": 84.655,
+      "gain": 0.1
+     },
+     {
+      "type": "hits",
+      "kind": "cloth",
+      "start": 30.354,
+      "end": 32.26,
+      "at": [
+       30.704,
+       31.154,
+       31.454,
+       31.754,
+       32.054
+      ],
+      "gain": 0.2
+     },
+     {
+      "type": "swish",
+      "start": 32.26,
+      "end": 32.76,
+      "at": [
+       32.26
+      ],
+      "gain": 0.28
+     },
+     {
+      "type": "splash",
+      "start": 32.81,
+      "end": 34.21,
+      "gain": 0.34
+     },
+     {
+      "type": "hits",
+      "kind": "cloth",
+      "start": 64.364,
+      "end": 66.873,
+      "at": [
+       64.714,
+       65.164,
+       65.464,
+       65.764,
+       66.064
+      ],
+      "gain": 0.14
+     },
+     {
+      "type": "swish",
+      "start": 66.873,
+      "end": 67.373,
+      "at": [
+       66.873
+      ],
+      "gain": 0.196
+     },
+     {
+      "type": "splash",
+      "start": 67.423,
+      "end": 68.823,
+      "gain": 0.238
+     },
+     {
+      "type": "brook",
+      "start": 34.057,
+      "end": 37.932,
+      "gain": 0.18
+     },
+     {
+      "type": "brook",
+      "start": 68.766,
+      "end": 71.423,
+      "gain": 0.12
+     },
+     {
+      "type": "hits",
+      "kind": "thud",
+      "start": 22.488,
+      "end": 44.952,
+      "at": [
+       22.538,
+       44.602
+      ],
+      "gain": 0.22
+     },
+     {
+      "type": "swish",
+      "start": 8.19,
+      "end": 78.598,
+      "at": [
+       8.22,
+       16.22,
+       78.078
+      ],
+      "gain": 0.22
+     },
+     {
+      "type": "swell",
+      "start": 52.493,
+      "end": 53.693,
+      "period": 1.2,
+      "offset": 52.493,
+      "gain": 0.22
+     },
+     {
+      "type": "swell",
+      "start": 70.623,
+      "end": 71.823,
+      "period": 1.2,
+      "offset": 70.623,
+      "gain": 0.22
+     },
+     {
+      "type": "shimmer",
+      "start": 53.043,
+      "end": 71.173,
+      "gain": 0.07
+     }
     ]
    },
    {
