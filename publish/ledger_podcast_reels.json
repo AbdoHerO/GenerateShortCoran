@@ -127,6 +127,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxvwf6uq02gt0utjj4t8uk1i",
   "video_sha256": "9ab567c33a46a0317008abcf788cad5b704282ce2b24093fcd1e4546c5e18572"
  },
+ "c06@v3": {
+  "creative": "علاقات - ارتباك اليوم الأول - c06 - v3",
+  "import_id": "cmxyz3hjv02ob3dqbi6bnwyom",
+  "published_at": "2026-12-22T17:25:10+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxyz4k3403570utjxl7jdzp5",
+  "video_sha256": "64242c51ea4d0f7bdec81333adc1b4da02e461c4bda8020a2c437dd1a62ca75a"
+ },
  "c07": {
   "creative": "علاقات - الثقة أم الغرور - c07",
   "import_id": "cmxtg26fv001z3dqb472dspej",
@@ -669,6 +677,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxyynsp8034f0utj5h5d3shf",
   "video_sha256": "52d3a43bbfa7743eb1234db53db8b99ce7f2f5ae4585ffd47a6462000b57666e"
  },
+ "f04": {
+  "creative": "تذوق العبادات - مقياس التدين الحقيقي - f04",
+  "import_id": "cmxyz3hjv02ob3dqbi6bnwyom",
+  "published_at": "2026-12-22T17:25:10+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxyz4o9e035i0utjgot8cwnx",
+  "video_sha256": "bb31fed6ca19ecda17ba15d45e9a9ceb1e3d7f458888fe376072c2bd7065e887"
+ },
  "f05": {
   "creative": "تذوق العبادات - ليست شريطا مسجلا - f05",
   "import_id": "cmxyymbk902mi3dqb3tncdjwp",
@@ -676,5 +692,29 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxyynvxd034q0utjog3d21a7",
   "video_sha256": "fdacac77dcf37525cb58e5a5cc050c49a0b3d60a7aa74c98f587c25e332023cd"
+ },
+ "f06": {
+  "creative": "تذوق العبادات - كأنها المرة الأخيرة - f06",
+  "import_id": "cmxyz3hjv02ob3dqbi6bnwyom",
+  "published_at": "2026-12-22T17:25:10+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxyz4tj9035t0utj2yqrt6kg",
+  "video_sha256": "82eaf12017e0f2b5d096a37d999caa620f64b9b0a79724c8a9909d11c0279e45"
+ },
+ "f07": {
+  "creative": "تذوق العبادات - أربعون عاما من الحضور - f07",
+  "import_id": "cmxyz3hjv02ob3dqbi6bnwyom",
+  "published_at": "2026-12-22T17:25:10+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxyz4y5v03640utjp69p7t9o",
+  "video_sha256": "ac74383b2426008116114bfc929d3ef8f9b3611cc770f51ebbc8cc665b3f5f00"
+ },
+ "f09": {
+  "creative": "تذوق العبادات - مطرقة الحداد - f09",
+  "import_id": "cmxyz3hjv02ob3dqbi6bnwyom",
+  "published_at": "2026-12-22T17:25:10+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxyz53mv036f0utjux7yh5j6",
+  "video_sha256": "3a0577f4abca6682ff87ea03a3e0c791a93a598989b2a8f2a209038d1912b784"
  }
 }

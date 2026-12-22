@@ -1,0 +1,299 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261222-172344.zip",
+ "badges": [
+  {
+   "name": "علاقات",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "ألوان مسطحة",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "تذوق العبادات",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "خط يدوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "ليل سينمائي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "رق الحكايات",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "علاقات - ارتباك اليوم الأول - c06 - v3",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/ألوان مسطحة",
+   "badges": [
+    "علاقات",
+    "ألوان مسطحة",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«ارتباك اليوم الأول» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان\nكيف تنجح العلاقات مع ياسر الحزيمي | بودكاست فنجان\nEpisode time 1945.2–1995.2 s · Fear before trying is a form of helplessness: every beginning is clumsy, you must accept weak performance and bad reviews at first, and the first day of driving or a new job that felt like life or death later becomes a story we laugh about.\n\nAudio rights: Owned by Thmanyah. Owner's decision (2026-12-18): private use only, drafts in Creative Hub and local copies; NOT for YouTube or any public upload. The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "flat",
+    "c06"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c06 · fanjan_277 · video sha256 64242c51ea4d",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c06/pub/alaqat_c06.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c06/pub/alaqat_c06_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c06/pub/alaqat_c06_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c06/pub/alaqat_c06_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "تذوق العبادات - مقياس التدين الحقيقي - f04",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تذوق العبادات/خط يدوي",
+   "badges": [
+    "تذوق العبادات",
+    "خط يدوي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«مقياس التدين الحقيقي» · سلسلة تذوق العبادات\nد. أحمد العربي · فاهم بودكاست\nفاهم 36 | سلسلة تذوق العبادات - (1) الصلاة | مع د. أحمد العربي\nEpisode time 1140.6–1202.7 s · Study, memorisation and da'wa are all good, but the real measure of one's religion is the state of one's prayer and whether it keeps improving.\n\nAudio rights: Owned by Fahem Podcast. Owner's request 2026-12-22: same treatment as Fanjan 277 (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fahem-36",
+    "doodle",
+    "f04"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "f04 · fahem_36 · video sha256 bb31fed6ca19",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f04/pub/alaqat_f04.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f04/pub/alaqat_f04_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f04/pub/alaqat_f04_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f04/pub/alaqat_f04_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "تذوق العبادات - كأنها المرة الأخيرة - f06",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تذوق العبادات/ليل سينمائي",
+   "badges": [
+    "تذوق العبادات",
+    "ليل سينمائي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«كأنها المرة الأخيرة» · سلسلة تذوق العبادات\nد. أحمد العربي · فاهم بودكاست\nفاهم 36 | سلسلة تذوق العبادات - (1) الصلاة | مع د. أحمد العربي\nEpisode time 2710.6–2757.0 s · The early generations prayed as if each prayer were their last, and Sufyan al-Thawri could hardly finish al-Fatiha for weeping; how many times have we read it without a single tear?\n\nAudio rights: Owned by Fahem Podcast. Owner's request 2026-12-22: same treatment as Fanjan 277 (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fahem-36",
+    "night",
+    "f06"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "f06 · fahem_36 · video sha256 82eaf12017e0",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f06/pub/alaqat_f06.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f06/pub/alaqat_f06_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f06/pub/alaqat_f06_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f06/pub/alaqat_f06_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "تذوق العبادات - أربعون عاما من الحضور - f07",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تذوق العبادات/رق الحكايات",
+   "badges": [
+    "تذوق العبادات",
+    "رق الحكايات",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«أربعون عاما من الحضور» · سلسلة تذوق العبادات\nد. أحمد العربي · فاهم بودكاست\nفاهم 36 | سلسلة تذوق العبادات - (1) الصلاة | مع د. أحمد العربي\nEpisode time 2774.0–2823.8 s · Sa'id ibn al-Musayyib was in the mosque before every call to prayer for forty years, and another early scholar missed the opening takbir only once in forty years: the day his mother died.\n\nAudio rights: Owned by Fahem Podcast. Owner's request 2026-12-22: same treatment as Fanjan 277 (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fahem-36",
+    "parchment",
+    "f07"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "f07 · fahem_36 · video sha256 ac74383b2426",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f07/pub/alaqat_f07.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f07/pub/alaqat_f07_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f07/pub/alaqat_f07_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f07/pub/alaqat_f07_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "تذوق العبادات - مطرقة الحداد - f09",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تذوق العبادات/رق الحكايات",
+   "badges": [
+    "تذوق العبادات",
+    "رق الحكايات",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«مطرقة الحداد» · سلسلة تذوق العبادات\nد. أحمد العربي · فاهم بودكاست\nفاهم 36 | سلسلة تذوق العبادات - (1) الصلاة | مع د. أحمد العربي\nEpisode time 3002.6–3046.7 s · A blacksmith of the early generations, hearing 'Allahu akbar' with his hammer raised, would not bring it down on the iron: work stopped at once for prayer.\n\nAudio rights: Owned by Fahem Podcast. Owner's request 2026-12-22: same treatment as Fanjan 277 (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fahem-36",
+    "parchment",
+    "f09"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "f09 · fahem_36 · video sha256 3a0577f4abca",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f09/pub/alaqat_f09.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f09/pub/alaqat_f09_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f09/pub/alaqat_f09_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f09/pub/alaqat_f09_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "c06@v3",
+  "f04",
+  "f06",
+  "f07",
+  "f09"
+ ],
+ "_video_sha256": {
+  "c06@v3": "64242c51ea4d0f7bdec81333adc1b4da02e461c4bda8020a2c437dd1a62ca75a",
+  "f04": "bb31fed6ca19ecda17ba15d45e9a9ceb1e3d7f458888fe376072c2bd7065e887",
+  "f06": "82eaf12017e0f2b5d096a37d999caa620f64b9b0a79724c8a9909d11c0279e45",
+  "f07": "ac74383b2426008116114bfc929d3ef8f9b3611cc770f51ebbc8cc665b3f5f00",
+  "f09": "3a0577f4abca6682ff87ea03a3e0c791a93a598989b2a8f2a209038d1912b784"
+ }
+}
