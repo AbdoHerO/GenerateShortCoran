@@ -1,8 +1,8 @@
-# Podcast reels (fahem_36): progress (generated 2026-12-22 18:18 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fahem_36): progress (generated 2026-12-22 18:30 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 28 · storyboards 28 · gate passed 28 · pass-2 words 28 · built 20 · published 20
+**Totals:** clips 28 · storyboards 28 · gate passed 28 · pass-2 words 28 · built 23 · published 23
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -27,10 +27,10 @@
 | f19 | تكبيرة صادقة | 42 s | doodle | yes | PASSED | yes | yes | draft |
 | f20 | منبه القلب | 64 s | doodle | yes | PASSED | yes | yes | draft |
 | f21 | من الجرثومة إلى المجرة | 48 s | night | yes | PASSED | yes | yes | draft |
-| f22 | هبة لا تشترى | 58 s | painterly | yes | PASSED | yes | - | - |
-| f23 | لن تصل وحدك | 48 s | painterly | yes | PASSED | yes | yes | - |
+| f22 | هبة لا تشترى | 58 s | painterly | yes | PASSED | yes | yes | draft |
+| f23 | لن تصل وحدك | 48 s | painterly | yes | PASSED | yes | yes | draft |
 | f24 | ماذا قرأت اليوم | 69 s | flat | yes | PASSED | yes | - | - |
-| f25 | لمن تنحني | 41 s | doodle | yes | PASSED | yes | - | - |
+| f25 | لمن تنحني | 41 s | doodle | yes | PASSED | yes | yes | draft |
 | f26 | شريط التسجيل | 72 s | parchment | yes | PASSED | yes | - | - |
-| f27 | الجلسة الثمينة | 45 s | night | yes | PASSED | yes | - | - |
+| f27 | الجلسة الثمينة | 45 s | night | yes | PASSED | yes | yes | - |
 | f28 | خطوة بعد خطوة | 71 s | flat | yes | PASSED | yes | - | - |

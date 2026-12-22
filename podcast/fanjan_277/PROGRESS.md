@@ -1,8 +1,8 @@
-# Podcast reels (fanjan_277): progress (generated 2026-12-22 18:18 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fanjan_277): progress (generated 2026-12-22 18:30 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 38 · storyboards 38 · gate passed 38 · pass-2 words 38 · built 35 · published 38
+**Totals:** clips 38 · storyboards 38 · gate passed 38 · pass-2 words 38 · built 36 · published 38
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -24,7 +24,7 @@
 | c16 | نصلح أم نستبدل | 45 s | flat | yes | PASSED | yes | yes | draft |
 | c17 | الحاجات تبني العلاقات | 49 s | parchment | yes | PASSED | yes | yes | draft |
 | c18 | سؤال إلى رجل معمر | 62 s | painterly | yes | PASSED | yes | yes | draft |
-| c19 | فخ العيش بسرعة | 66 s | flat | yes | PASSED | yes | - | draft |
+| c19 | فخ العيش بسرعة | 66 s | flat | yes | PASSED | yes | yes | draft |
 | c20 | الفضل فوق العدل | 64 s | parchment | yes | PASSED | yes | yes | draft |
 | c21 | درس من السباك | 40 s | flat | yes | PASSED | yes | yes | draft |
 | c22 | التفسير يصنع ردك | 48 s | flat | yes | PASSED | yes | yes | draft |

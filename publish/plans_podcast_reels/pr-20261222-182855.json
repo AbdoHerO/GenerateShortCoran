@@ -1,0 +1,346 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261222-182855.zip",
+ "badges": [
+  {
+   "name": "علاقات",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "خط يدوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "رق الحكايات",
+   "color": "#B08A43"
+  },
+  {
+   "name": "لوحة حية",
+   "color": "#B08A43"
+  },
+  {
+   "name": "تذوق العبادات",
+   "color": "#7A2B2B"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "علاقات - العلاقة ليست عقدا - c15 - v3",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/خط يدوي",
+   "badges": [
+    "علاقات",
+    "خط يدوي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«العلاقة ليست عقدا» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان\nكيف تنجح العلاقات مع ياسر الحزيمي | بودكاست فنجان\nEpisode time 4334.4–4390.0 s · Treating relationships as a contract (strict give-and-take, justice instead of generosity) is rich in law but poor in humanity; contracts are a remedy for disputes, not the air a family breathes, whose basis is mutual mercy and forgiveness.\n\nAudio rights: Owned by Thmanyah. Owner's decision (2026-12-18): private use only, drafts in Creative Hub and local copies; NOT for YouTube or any public upload. The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "doodle",
+    "c15"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c15 · fanjan_277 · video sha256 566c23338ecc",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c15/pub/alaqat_c15.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c15/pub/alaqat_c15_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c15/pub/alaqat_c15_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c15/pub/alaqat_c15_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - الحاجات تبني العلاقات - c17 - v3",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/رق الحكايات",
+   "badges": [
+    "علاقات",
+    "رق الحكايات",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«الحاجات تبني العلاقات» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان\nكيف تنجح العلاقات مع ياسر الحزيمي | بودكاست فنجان\nEpisode time 5417.9–5466.5 s · A core rule: every relationship rests on meeting needs; this is human nature, not selfishness, so do not feel used when people come to you most for what you give them.\n\nAudio rights: Owned by Thmanyah. Owner's decision (2026-12-18): private use only, drafts in Creative Hub and local copies; NOT for YouTube or any public upload. The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "parchment",
+    "c17"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c17 · fanjan_277 · video sha256 e90c9a0e14f4",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c17/pub/alaqat_c17.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c17/pub/alaqat_c17_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c17/pub/alaqat_c17_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c17/pub/alaqat_c17_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "علاقات - سؤال إلى رجل معمر - c18 - v3",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/لوحة حية",
+   "badges": [
+    "علاقات",
+    "لوحة حية",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«سؤال إلى رجل معمر» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان\nكيف تنجح العلاقات مع ياسر الحزيمي | بودكاست فنجان\nEpisode time 5742.7–5804.8 s · Asked who deserves to be called a fine man, a 114-year-old said 'everyone nowadays', because money now covers every need, while in his day you bore a difficult neighbour because you needed him to watch your children when you travelled.\n\nAudio rights: Owned by Thmanyah. Owner's decision (2026-12-18): private use only, drafts in Creative Hub and local copies; NOT for YouTube or any public upload. The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "painterly",
+    "c18"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c18 · fanjan_277 · video sha256 8d4ad87befae",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c18/pub/alaqat_c18.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c18/pub/alaqat_c18_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c18/pub/alaqat_c18_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c18/pub/alaqat_c18_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "تذوق العبادات - هبة لا تشترى - f22",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تذوق العبادات/لوحة حية",
+   "badges": [
+    "تذوق العبادات",
+    "لوحة حية",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«هبة لا تشترى» · سلسلة تذوق العبادات\nد. أحمد العربي · فاهم بودكاست\nفاهم 36 | سلسلة تذوق العبادات - (1) الصلاة | مع د. أحمد العربي\nEpisode time 5666.2–5724.4 s · Guidance is a pure gift from Allah that no muscle, strength, intelligence or cleverness can win, which is why we ask for it 17 times a day; to those who say 'if Allah wanted me He would have guided me', the answer is to step forward, because Allah helps whoever He sees sincere, striving and patient.\n\nAudio rights: Owned by Fahem Podcast. Owner's request 2026-12-22: same treatment as Fanjan 277 (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fahem-36",
+    "painterly",
+    "f22"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "f22 · fahem_36 · video sha256 6e8f493ec556",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f22/pub/alaqat_f22.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f22/pub/alaqat_f22_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f22/pub/alaqat_f22_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f22/pub/alaqat_f22_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "تذوق العبادات - لن تصل وحدك - f23",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تذوق العبادات/لوحة حية",
+   "badges": [
+    "تذوق العبادات",
+    "لوحة حية",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«لن تصل وحدك» · سلسلة تذوق العبادات\nد. أحمد العربي · فاهم بودكاست\nفاهم 36 | سلسلة تذوق العبادات - (1) الصلاة | مع د. أحمد العربي\nEpisode time 5935.8–5983.8 s · In al-Fatiha we ask to be guided with 'those You have blessed', and even when praying alone we say 'guide us', not 'guide me', because nobody reaches Allah alone: you get there hand in hand with good companions.\n\nAudio rights: Owned by Fahem Podcast. Owner's request 2026-12-22: same treatment as Fanjan 277 (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fahem-36",
+    "painterly",
+    "f23"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "f23 · fahem_36 · video sha256 61bb55af072c",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f23/pub/alaqat_f23.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f23/pub/alaqat_f23_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f23/pub/alaqat_f23_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f23/pub/alaqat_f23_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "تذوق العبادات - لمن تنحني - f25",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تذوق العبادات/خط يدوي",
+   "badges": [
+    "تذوق العبادات",
+    "خط يدوي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«لمن تنحني» · سلسلة تذوق العبادات\nد. أحمد العربي · فاهم بودكاست\nفاهم 36 | سلسلة تذوق العبادات - (1) الصلاة | مع د. أحمد العربي\nEpisode time 6656.1–6697.3 s · Bowing to Allah is a blessing, because whoever refuses to bow to Allah ends up bending to something else (Satan, his desires); people fled the servitude they were created for and fell into a worse one.\n\nAudio rights: Owned by Fahem Podcast. Owner's request 2026-12-22: same treatment as Fanjan 277 (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fahem-36",
+    "doodle",
+    "f25"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "f25 · fahem_36 · video sha256 5ae221051cb6",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f25/pub/alaqat_f25.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f25/pub/alaqat_f25_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f25/pub/alaqat_f25_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f25/pub/alaqat_f25_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "c15@v3",
+  "c17@v3",
+  "c18@v3",
+  "f22",
+  "f23",
+  "f25"
+ ],
+ "_video_sha256": {
+  "c15@v3": "566c23338ecceab28a1cc7c21b826dbbcc87fb180cfa3193cd166afab6a77df1",
+  "c17@v3": "e90c9a0e14f44c3ea31a88c9f033a7c1e957245be4552dc144b1b6b22c953cc9",
+  "c18@v3": "8d4ad87befae58f9f46de2e04ac2bdfae1aec9a14a27afe06799cf8510b999d4",
+  "f22": "6e8f493ec556a84f562e522d7e731c0c24e9ca199fe6e42d7de2e7f50565f93d",
+  "f23": "61bb55af072cfc83597bbaa9d2960422b4bdc18d1c850d203501d211ec056634",
+  "f25": "5ae221051cb6a5a0a2735b5bd013c821b180edb2c9142c6e66232efbae2eb626"
+ }
+}
