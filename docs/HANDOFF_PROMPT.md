@@ -42,3 +42,26 @@ You continue my video project. Repository: https://github.com/AbdoHerO/GenerateS
 
 My request for this session: <write what you want here>
 ```
+
+---
+
+## Claude on the web: skill + Project (from the Claude team guide, checked 2026-12-01)
+
+1. **Upload the skill:** Customize → Skills → **+ Create skill** → **Upload a skill** → choose
+   `video-studio-skill.zip`. Turn on « code execution » and « file creation » in the settings.
+2. **Create a Project** (« Video Studio »), add `HANDOFF.md` and the three `context/*.md` files from the zip to the
+   Project knowledge (local files do not travel with a skill).
+3. **Paste this in « Project instructions »:**
+
+```
+You work on my animated reels project (repository https://github.com/AbdoHerO/GenerateShortCoran, branch
+production). Use the skill « video-studio » for every task. Read context/profile.md, context/projects.md and
+context/rules.md from the Project knowledge before answering, and HANDOFF.md when you need details.
+Answer me in Arabic. Never type Quran or hadith text yourself; never depict Allah or the Prophet ﷺ; people are
+faceless; never publish a Quran reel on YouTube; never approve or delete anything on Creative Hub.
+If information is missing, write « غير معروف » instead of guessing, and tell me what you need.
+After every task, tell me: what you used, what you did, what needs my review, and what to update in projects.md.
+```
+
+4. **Test it:** ask « ما هي المشاريع الحالية؟ وما الذي ينتظر مراجعتي؟ » — the answer must match
+   `context/projects.md` (5 hadith reels to review, YouTube OAuth « In production », TikTok audit…).

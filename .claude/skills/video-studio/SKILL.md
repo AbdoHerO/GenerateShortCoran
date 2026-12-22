@@ -21,7 +21,10 @@ Accuracy and adab come first: one mistake in Quran or hadith text is unacceptabl
    - **« بدون رياء »:** `docs/without_riyaa/SPEC.md`, `docs/without_riyaa/INVESTIGATION.md`.
    - **«علاقات» podcast:** `docs/podcast_reels/README.md`, `docs/podcast_reels/STORYBOARD.md`,
      `docs/podcast_reels/ANIMATION_STYLES.md`, `podcast/fanjan_277/PROGRESS.md`.
-4. Check the usage limit before token-heavy work. At 95% or more of the 5-hour window, stop the token work, schedule
+4. **No repository (Claude on the web or in a chat)?** Read the three files next to this skill first:
+   `context/profile.md` (the owner), `context/projects.md` (state of every series) and `context/rules.md` (the rules
+   in short). `HANDOFF.md` in the same zip is the full map.
+5. Check the usage limit before token-heavy work. At 95% or more of the 5-hour window, stop the token work, schedule
    a resume at the reset + 1 minute, and end the turn.
 
 ## Absolute rules (never break them)

@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUTDIR = ROOT / "publish" / "schedule"
 FB, IG = "cmxb8k37900ec3do2lzzmdf3g", "cmxc1r0bd00003epfy8wuaqe1"      # « بدون رياء - Without Riyaa » page and account
-TT, YT = "cmxcb61yr00003dw5ukjp9mbr", "cmxc2t4pi00033epfkh9t32t8"      # jinntales, OUHNA Abderrahmane
+TT, YT = "cmxcb61yr00003dw5ukjp9mbr", "cmxc2t4pi00033epfkh9t32t8"      # TikTok jinntales, the owner's YouTube channel
 SLOTS = {"q1": "08:00", "hadith": "12:00", "podcast": "16:00", "q2": "20:00"}
 QURAN_KINDS = ("FB_REEL", "IG_REEL", "TIKTOK_VIDEO")
 # videos named in DECISIONS_NEEDED.md (published drafts to check) and passages blocked there: never added here
