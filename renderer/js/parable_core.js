@@ -1031,7 +1031,7 @@ function layoutText() {
   ])) : null;
   // hadith pages (+ the source block under the last page)
   const er = SCENE.endRegion || { top: 250, bottom: 1180 };
-  const S = D.source, gradeLine = [S.attribution_ar, S.grade_label_ar && S.grade_ar ? `${S.grade_label_ar}: ${S.grade_ar}` : S.grade_ar].filter(Boolean).join('  ·  ');
+  const S = D.source || {}, gradeLine = [S.attribution_ar, S.grade_label_ar && S.grade_ar ? `${S.grade_label_ar}: ${S.grade_ar}` : S.grade_ar].filter(Boolean).join('  ·  ');
   const gradeEn = [S.attribution_en, S.grade_label_en && S.grade_en ? `${S.grade_label_en}: ${S.grade_en}` : S.grade_en, S.credit_en].filter(Boolean).join('  ·  ');
   const srcItems = (s) => [
     gap(30 * s), orn(110, PAL.goldD), gap(22 * s),
@@ -1127,6 +1127,9 @@ function drawText(t) {
     }
     drawBlock(b, cx, top, a, () => ({ p: 1, a: 1 }));
   }
+  // prophet stories: the narrator's subtitle and the recited verse (never both at once)
+  if (D.narration) drawNarration(t);
+  if (D.quran) drawQuran(t);
   // end: hadith pages, source, brand
   const outro = TX.outro, endA = outro ? 1 - ease.inOutSine(prog(t, outro.start - 0.2, outro.start + 0.5)) : 1;
   for (const b of TX.pages) {
@@ -1146,6 +1149,125 @@ function drawText(t) {
     if (ma > 0.004) drawMark(ma, t);
   }
   if (outro && t > outro.start - 0.4) drawEndCard(t, outro);
+}
+
+// ---------------------------------------------------------------- prophet stories (owner 2026-12-22)
+// The narrator's line is a verbatim slice of a tafsir (render_data narration[].text, cut from the API by
+// pipeline/story_movie.py); the recited verse is the API's word text with the recitation's word times. Nothing typed.
+const STORY_BOX = { bottom: 1556, x0: 74, x1: 1006 };
+const NLAY = new Map();
+function storyLines(text, font, maxW) {
+  ctx.font = font; ctx.direction = 'rtl';
+  const out = [''];
+  for (const w of String(text).split(/\s+/).filter(Boolean)) {
+    const c = out[out.length - 1] ? out[out.length - 1] + ' ' + w : w;
+    if (ctx.measureText(c).width > maxW && out[out.length - 1]) out.push(w); else out[out.length - 1] = c;
+  }
+  return out;
+}
+function storyBox(top, h, a, gold) {
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.fillStyle = 'rgba(8,10,22,0.66)'; ctx.beginPath(); ctx.roundRect(STORY_BOX.x0, top, STORY_BOX.x1 - STORY_BOX.x0, h, 28); ctx.fill();
+  ctx.strokeStyle = rgba(PAL.gold, gold ? 0.8 : 0.4); ctx.lineWidth = gold ? 2.2 : 1.4;
+  ctx.beginPath(); ctx.roundRect(STORY_BOX.x0 + 8, top + 8, STORY_BOX.x1 - STORY_BOX.x0 - 16, h - 16, 22); ctx.stroke();
+  ctx.restore();
+}
+function drawNarration(t) {
+  const n = D.narration.find((x) => t >= x.start - 0.35 && t < x.end + 0.45);
+  if (!n) return;
+  const a = env(t, n.start - 0.35, n.end + 0.45, 0.35, 0.4);
+  if (a <= 0.004) return;
+  let L = NLAY.get(n);
+  if (!L) {
+    const fs = 50, lines = storyLines(n.text, `${fs}px ${AR}`, 860);   // large and paged (3 lines a page), never shrunk
+    const pages = []; for (let i = 0; i < lines.length; i += 3) pages.push(lines.slice(i, i + 3));
+    const tot = lines.reduce((x, l) => x + l.length + 1, 0); let acc = 0;
+    const spans = pages.map((pg) => { const s0 = acc / tot; acc += pg.reduce((x, l) => x + l.length + 1, 0); return [s0, acc / tot]; });
+    L = { fs, pages, spans }; NLAY.set(n, L);
+  }
+  const f = clamp((t - n.start) / Math.max(0.1, n.end - n.start), 0, 1);
+  let pi = L.spans.findIndex(([, e]) => f < e); if (pi < 0) pi = L.pages.length - 1;
+  const lines = L.pages[pi], [ps, pe] = L.spans[pi], pf = clamp((f - ps) / Math.max(0.01, pe - ps), 0, 1);
+  const lh = L.fs * 1.62, h = lines.length * lh + 96, top = STORY_BOX.bottom - h;
+  storyBox(top, h, a, false);
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.font = `${L.fs}px ${AR}`;
+  const tot = lines.reduce((x, l) => x + l.length + 1, 0); let acc = 0;
+  lines.forEach((ln, k) => {
+    const y = top + 34 + (k + 0.78) * lh, lw = ctx.measureText(ln).width, right = W / 2 + lw / 2;
+    const lp = clamp((pf * tot - acc) / (ln.length + 1), 0, 1); acc += ln.length + 1;
+    ctx.fillStyle = rgba(PAL.cream, 0.5); ctx.fillText(ln, W / 2, y);
+    if (lp > 0) { ctx.save(); ctx.beginPath(); ctx.rect(right - lw * lp - 4, y - L.fs * 1.3, lw * lp + 8, L.fs * 2); ctx.clip(); ctx.fillStyle = PAL.cream; ctx.fillText(ln, W / 2, y); ctx.restore(); }
+  });
+  ctx.font = `600 22px ${EN}`; ctx.direction = 'rtl'; ctx.fillStyle = rgba(PAL.gold, 0.9);
+  ctx.font = `28px ${AR}`; ctx.fillText(n.source || '', W / 2, top + h - 22);
+  ctx.restore();
+}
+function drawQuran(t) {
+  const q = D.quran.find((x) => t >= x.start - 0.4 && t < x.end + 0.5);
+  if (!q) return;
+  const a = env(t, q.start - 0.4, q.end + 0.5, 0.4, 0.45);
+  if (a <= 0.004) return;
+  // the verse in lines of the API words; the page holding the word being recited is shown, that word lit
+  if (!q._lay) {
+    const fs = 54, font = `${fs}px ${AR}`, maxW = 860;
+    ctx.font = font; ctx.direction = 'rtl';
+    const lines = [[]]; let cw = 0; const sp = ctx.measureText(' ').width;
+    q.words.forEach((w, i) => {
+      const ww = ctx.measureText(w.text).width;
+      if (lines[lines.length - 1].length && cw + sp + ww > maxW) { lines.push([]); cw = 0; }
+      lines[lines.length - 1].push({ ...w, i, w: ww }); cw += (cw ? sp : 0) + ww;
+    });
+    const pages = []; for (let i = 0; i < lines.length; i += 2) pages.push(lines.slice(i, i + 2));
+    q._lay = { fs, font, sp, pages };
+  }
+  const { fs, font, sp, pages } = q._lay;
+  let cur = q.words.findIndex((w) => t < w.e); if (cur < 0) cur = q.words.length - 1;
+  const pi = Math.max(0, pages.findIndex((pg) => pg.some((ln) => ln.some((w) => w.i === cur))));
+  const page = pages[pi], lh = fs * 1.75, h = page.length * lh + 120, top = STORY_BOX.bottom - h;
+  storyBox(top, h, a, true);
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.font = `30px ${AR}`; ctx.fillStyle = rgba(PAL.gold, 0.95);
+  ctx.fillText(q.ref_ar || '', W / 2, top + 50);
+  ctx.font = font;
+  page.forEach((ln, k) => {
+    const lw = ln.reduce((x, w) => x + w.w, 0) + sp * (ln.length - 1);
+    let x = W / 2 + lw / 2;
+    const y = top + 74 + (k + 0.78) * lh;
+    ctx.textAlign = 'right';
+    for (const w of ln) {
+      const said = t >= w.s, now = t >= w.s && t < w.e;
+      if (now) { ctx.save(); ctx.globalAlpha = a * 0.55; ctx.drawImage(glowSprite('#ffd98a'), x - w.w - 18, y - fs * 1.25, w.w + 36, fs * 1.7); ctx.restore(); }
+      ctx.fillStyle = now ? PAL.gold : said ? PAL.cream : rgba(PAL.cream, 0.55);
+      ctx.fillText(w.text, x, y);
+      x -= w.w + sp;
+    }
+  });
+  ctx.restore();
+}
+// a labelled light figure standing in for a prophet (blue) or an honoured person (green): never a human figure
+const LIGHT = { prophet: ['#f0f9ff', '#8fd0f5', '#3a8fd8', '#1d4f86'], honored: ['#f1fff2', '#9ae6aa', '#3fae66', '#1f6b3c'] };
+export function lightFigure(c, x, y, s, kind, label, t, o = {}) {
+  const [c0, c1, c2, c3] = LIGHT[kind] || LIGHT.prophet, a = o.alpha ?? 1, seed = o.seed ?? 0;
+  if (a <= 0.01) return;
+  const fy = y + Math.sin(t * 1.7 + seed) * 6 * s - (o.lift ?? 0);
+  c.save(); c.globalAlpha = a;
+  c.drawImage(glowSprite(c1), x - 150 * s, fy - 170 * s, 300 * s, 300 * s);
+  c.translate(x, fy); c.scale(s, s);
+  const path = () => { c.beginPath(); c.moveTo(0, -96); c.bezierCurveTo(20, -56, 62, -20, 62, 22); c.bezierCurveTo(62, 60, 34, 82, 0, 82);
+    c.bezierCurveTo(-34, 82, -62, 60, -62, 22); c.bezierCurveTo(-62, -20, -20, -56, 0, -96); c.closePath(); };
+  const g = c.createRadialGradient(0, 26, 5, 0, 22, 96); g.addColorStop(0, c0); g.addColorStop(0.55, c1); g.addColorStop(1, c2);
+  c.fillStyle = g; path(); c.fill();
+  c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = 3; path(); c.stroke();
+  const lines = Array.isArray(label) ? label : [label];
+  c.textAlign = 'center'; c.direction = 'rtl'; c.textBaseline = 'middle'; c.fillStyle = c3;
+  lines.filter(Boolean).forEach((ln, i, arr) => { c.font = `${i === 0 ? 700 : 400} ${i === 0 ? 30 : 19}px ${AR}`; c.fillText(ln, 0, 26 + (i - (arr.length - 1) / 2) * 30); });
+  c.restore();
+  for (let i = 0; i < 4; i++) {
+    const ph = t * 1.4 + i * 1.7 + seed, sa = Math.max(0, Math.sin(ph)) * a * 0.8;
+    if (sa > 0.02) { c.save(); c.globalAlpha = sa; c.drawImage(glowSprite('#ffffff'), x + (Math.sin(seed * 7 + i * 2.3) * 90 - 9) * s, fy + (Math.cos(seed * 5 + i * 1.9) * 90 - 9) * s, 18 * s, 18 * s); c.restore(); }
+  }
 }
 
 // ---------------------------------------------------------------- brand (owner 2026-12-20)
@@ -1262,6 +1384,8 @@ function makeK() {
     figure, walkPose, standPose, sitPose, kneelPose, prostratePose, ik,
     // style blocks
     glowLine, paintHouse, counter, arNum,
+    // prophet stories
+    lightFigure,
   };
 }
 function renderAt(t) {

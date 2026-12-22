@@ -151,5 +151,109 @@
     }
    ]
   }
- ]
+ ],
+ "movie": {
+  "note": "Cartoon-movie version (owner 2026-12-22): full-screen scenes, prophets as labelled light figures; each part alternates narration (Al-Muyassar) and recitation (ad-Dussary). No cut after 18:65 or 18:80 (JOINED).",
+  "parts": [
+   {
+    "n": 1,
+    "scene": "mk_p1",
+    "theme": "dawn",
+    "sequence": [
+     {
+      "recite": "18:60"
+     },
+     {
+      "narrate": "18:61"
+     },
+     {
+      "recite": "18:62"
+     },
+     {
+      "narrate": "18:63"
+     },
+     {
+      "recite": "18:64"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "scene": "mk_p2",
+    "theme": "dawn",
+    "sequence": [
+     {
+      "narrate": "18:65"
+     },
+     {
+      "narrate": "18:66"
+     },
+     {
+      "recite": "18:67-69"
+     },
+     {
+      "narrate": "18:70"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "scene": "mk_p3",
+    "theme": "dawn",
+    "sequence": [
+     {
+      "narrate": "18:71"
+     },
+     {
+      "recite": "18:72-73"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "scene": "mk_p4",
+    "theme": "dawn",
+    "sequence": [
+     {
+      "narrate": "18:74"
+     },
+     {
+      "recite": "18:75-76"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "scene": "mk_p5",
+    "theme": "ivory",
+    "sequence": [
+     {
+      "narrate": "18:77"
+     },
+     {
+      "recite": "18:78"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "scene": "mk_p6",
+    "theme": "night",
+    "sequence": [
+     {
+      "recite": "18:79"
+     },
+     {
+      "narrate": "18:80"
+     },
+     {
+      "narrate": "18:81"
+     },
+     {
+      "recite": "18:82"
+     }
+    ]
+   }
+  ]
+ }
 }
