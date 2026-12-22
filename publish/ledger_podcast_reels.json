@@ -264,6 +264,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxvwg4th02ih0utjrpsrk7iy",
   "video_sha256": "f53d487bd579f45218235c6c3c1e52475722d8a30ef5d0887c69b7f1732e84f9"
  },
+ "c12@v3": {
+  "creative": "علاقات - التقبل لا الاستسلام - c12 - v3",
+  "import_id": "cmxz0gz6602tb3dqbowb71uw3",
+  "published_at": "2026-12-22T18:03:45+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz0i5ww039w0utjhd8gy4gi",
+  "video_sha256": "6918f44827926d3846f3f08d78859d7d24d778002198a358fe5b124268016e99"
+ },
  "c13": {
   "creative": "علاقات - الأسرة مصدر الأمان - c13",
   "import_id": "cmxtggjl200243dqb6fm7jf5u",
@@ -789,6 +797,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxz032ik03980utjb1isjzii",
   "video_sha256": "5e3917591a72f19a63e86267c4cb09280bbee47c956e14f74e3f97701fd91bf0"
  },
+ "f14": {
+  "creative": "تذوق العبادات - أبواب الملوك - f14",
+  "import_id": "cmxz0gz6602tb3dqbowb71uw3",
+  "published_at": "2026-12-22T18:03:45+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz0iaqs03a70utjc5miwr6e",
+  "video_sha256": "43da7879f117df9f4bc3a10d4f13c105583a4797d815da63136ffd9c010f6137"
+ },
  "f15": {
   "creative": "تذوق العبادات - مائة خطوة - f15",
   "import_id": "cmxz01dfo02ri3dqbz6lkn7f1",
@@ -796,5 +812,29 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxz03bja039j0utjqy9iigcc",
   "video_sha256": "989cac392cbdbdd64863f5ec005548f0bfc66abfbd26d85643a2177887397180"
+ },
+ "f16": {
+  "creative": "تذوق العبادات - مروحة القلب - f16",
+  "import_id": "cmxz0gz6602tb3dqbowb71uw3",
+  "published_at": "2026-12-22T18:03:45+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz0ij8d03ai0utjc6nklsoo",
+  "video_sha256": "c974e665118b2a8057477af51a32106d69f0b3ce4fcffee535a338fea4d521b8"
+ },
+ "f17": {
+  "creative": "تذوق العبادات - لا تنتظر النداء - f17",
+  "import_id": "cmxz0gz6602tb3dqbowb71uw3",
+  "published_at": "2026-12-22T18:03:45+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz0imk403at0utj0l12zwe6",
+  "video_sha256": "2f816206d1a26d5bae97cdce1dfb233c136967d734de710e707b360c69862d02"
+ },
+ "f19": {
+  "creative": "تذوق العبادات - تكبيرة صادقة - f19",
+  "import_id": "cmxz0gz6602tb3dqbowb71uw3",
+  "published_at": "2026-12-22T18:03:45+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz0irgu03b40utjzgja06ng",
+  "video_sha256": "1ef519782d0a0371af0f719db61108420f3115a34e00dd439bfa68e7ee03f981"
  }
 }

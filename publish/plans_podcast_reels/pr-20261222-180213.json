@@ -1,0 +1,295 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261222-180213.zip",
+ "badges": [
+  {
+   "name": "علاقات",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "خط يدوي",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "تذوق العبادات",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "رق الحكايات",
+   "color": "#B08A43"
+  },
+  {
+   "name": "ألوان مسطحة",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "علاقات - التقبل لا الاستسلام - c12 - v3",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/علاقات/خط يدوي",
+   "badges": [
+    "علاقات",
+    "خط يدوي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«التقبل لا الاستسلام» · سلسلة علاقات\nياسر الحزيمي · بودكاست فنجان\nكيف تنجح العلاقات مع ياسر الحزيمي | بودكاست فنجان\nEpisode time 3048.7–3109.2 s · Accepting yourself is not the same as resigning yourself: an overweight man can accept his body, joke about it and still refuse to stay that way, and going to the gym from self-acceptance feels like a goal and a journey, while going from self-disgust feels like a burden.\n\nAudio rights: Owned by Thmanyah. Owner's decision (2026-12-18): private use only, drafts in Creative Hub and local copies; NOT for YouTube or any public upload. The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-277",
+    "doodle",
+    "c12"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "c12 · fanjan_277 · video sha256 6918f4482792",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c12/pub/alaqat_c12.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c12/pub/alaqat_c12_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c12/pub/alaqat_c12_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/c12/pub/alaqat_c12_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "تذوق العبادات - أبواب الملوك - f14",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تذوق العبادات/رق الحكايات",
+   "badges": [
+    "تذوق العبادات",
+    "رق الحكايات",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«أبواب الملوك» · سلسلة تذوق العبادات\nد. أحمد العربي · فاهم بودكاست\nفاهم 36 | سلسلة تذوق العبادات - (1) الصلاة | مع د. أحمد العربي\nEpisode time 4239.8–4271.2 s · To meet a worldly king you need connections and intermediaries, yet the King of kings has made it easy to come to Him; we just have not used that ease and entered properly.\n\nAudio rights: Owned by Fahem Podcast. Owner's request 2026-12-22: same treatment as Fanjan 277 (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fahem-36",
+    "parchment",
+    "f14"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "f14 · fahem_36 · video sha256 43da7879f117",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f14/pub/alaqat_f14.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f14/pub/alaqat_f14_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f14/pub/alaqat_f14_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f14/pub/alaqat_f14_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "تذوق العبادات - مروحة القلب - f16",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تذوق العبادات/ألوان مسطحة",
+   "badges": [
+    "تذوق العبادات",
+    "ألوان مسطحة",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«مروحة القلب» · سلسلة تذوق العبادات\nد. أحمد العربي · فاهم بودكاست\nفاهم 36 | سلسلة تذوق العبادات - (1) الصلاة | مع د. أحمد العربي\nEpisode time 4403.8–4448.5 s · A running fan does not stop the instant you press the switch; likewise the 'fan of the world' spinning in our hearts needs time and preparation before the iqama, so arriving early and preparing lets you come to Allah with a calm heart.\n\nAudio rights: Owned by Fahem Podcast. Owner's request 2026-12-22: same treatment as Fanjan 277 (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fahem-36",
+    "flat",
+    "f16"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "f16 · fahem_36 · video sha256 c974e665118b",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f16/pub/alaqat_f16.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f16/pub/alaqat_f16_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f16/pub/alaqat_f16_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f16/pub/alaqat_f16_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "تذوق العبادات - لا تنتظر النداء - f17",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تذوق العبادات/رق الحكايات",
+   "badges": [
+    "تذوق العبادات",
+    "رق الحكايات",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«لا تنتظر النداء» · سلسلة تذوق العبادات\nد. أحمد العربي · فاهم بودكاست\nفاهم 36 | سلسلة تذوق العبادات - (1) الصلاة | مع د. أحمد العربي\nEpisode time 4509.1–4569.5 s · Out of good manners with Allah, at least sometimes go to the mosque before the call instead of waiting to be called, like the old man who told Ibn al-Jawzi he would not wait for Allah to call him before coming.\n\nAudio rights: Owned by Fahem Podcast. Owner's request 2026-12-22: same treatment as Fanjan 277 (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fahem-36",
+    "parchment",
+    "f17"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "f17 · fahem_36 · video sha256 2f816206d1a2",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f17/pub/alaqat_f17.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f17/pub/alaqat_f17_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f17/pub/alaqat_f17_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f17/pub/alaqat_f17_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "تذوق العبادات - تكبيرة صادقة - f19",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تذوق العبادات/خط يدوي",
+   "badges": [
+    "تذوق العبادات",
+    "خط يدوي",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«تكبيرة صادقة» · سلسلة تذوق العبادات\nد. أحمد العربي · فاهم بودكاست\nفاهم 36 | سلسلة تذوق العبادات - (1) الصلاة | مع د. أحمد العربي\nEpisode time 4821.8–4863.3 s · Many of us, the speaker included, start the prayer with a lie: we say 'Allah is greater' while the world, money or desires are bigger in our hearts; the takbir should mean nothing in your heart is greater than Allah.\n\nAudio rights: Owned by Fahem Podcast. Owner's request 2026-12-22: same treatment as Fanjan 277 (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fahem-36",
+    "doodle",
+    "f19"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "f19 · fahem_36 · video sha256 1ef519782d0a",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f19/pub/alaqat_f19.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f19/pub/alaqat_f19_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f19/pub/alaqat_f19_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f19/pub/alaqat_f19_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "c12@v3",
+  "f14",
+  "f16",
+  "f17",
+  "f19"
+ ],
+ "_video_sha256": {
+  "c12@v3": "6918f44827926d3846f3f08d78859d7d24d778002198a358fe5b124268016e99",
+  "f14": "43da7879f117df9f4bc3a10d4f13c105583a4797d815da63136ffd9c010f6137",
+  "f16": "c974e665118b2a8057477af51a32106d69f0b3ce4fcffee535a338fea4d521b8",
+  "f17": "2f816206d1a26d5bae97cdce1dfb233c136967d734de710e707b360c69862d02",
+  "f19": "1ef519782d0a0371af0f719db61108420f3115a34e00dd439bfa68e7ee03f981"
+ }
+}

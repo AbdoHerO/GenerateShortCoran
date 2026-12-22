@@ -1,8 +1,8 @@
-# Podcast reels (fahem_36): progress (generated 2026-12-22 17:51 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fahem_36): progress (generated 2026-12-22 18:03 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 28 · storyboards 28 · gate passed 28 · pass-2 words 28 · built 14 · published 13
+**Totals:** clips 28 · storyboards 28 · gate passed 28 · pass-2 words 28 · built 17 · published 17
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -19,12 +19,12 @@
 | f11 | الوقت لا يكفيه | 62 s | night | yes | PASSED | yes | yes | draft |
 | f12 | الفرش المبللة | 70 s | painterly | yes | PASSED | yes | yes | draft |
 | f13 | حين تذوب الهموم | 54 s | painterly | yes | PASSED | yes | yes | draft |
-| f14 | أبواب الملوك | 31 s | parchment | yes | PASSED | yes | yes | - |
+| f14 | أبواب الملوك | 31 s | parchment | yes | PASSED | yes | yes | draft |
 | f15 | مائة خطوة | 61 s | flat | yes | PASSED | yes | yes | draft |
-| f16 | مروحة القلب | 45 s | flat | yes | PASSED | yes | - | - |
-| f17 | لا تنتظر النداء | 60 s | parchment | yes | PASSED | yes | yes | - |
-| f18 | حياة مضيئة | 57 s | night | yes | PASSED | yes | - | - |
-| f19 | تكبيرة صادقة | 42 s | doodle | yes | PASSED | yes | - | - |
+| f16 | مروحة القلب | 45 s | flat | yes | PASSED | yes | yes | draft |
+| f17 | لا تنتظر النداء | 60 s | parchment | yes | PASSED | yes | yes | draft |
+| f18 | حياة مضيئة | 57 s | night | yes | PASSED | yes | yes | - |
+| f19 | تكبيرة صادقة | 42 s | doodle | yes | PASSED | yes | yes | draft |
 | f20 | منبه القلب | 64 s | doodle | yes | PASSED | yes | - | - |
 | f21 | من الجرثومة إلى المجرة | 48 s | night | yes | PASSED | yes | - | - |
 | f22 | هبة لا تشترى | 58 s | painterly | yes | PASSED | yes | - | - |
