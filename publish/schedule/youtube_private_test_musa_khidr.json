@@ -193,7 +193,23 @@
     "studio": "https://studio.youtube.com/video/H_REjdfsm9I/edit",
     "uploaded": "2026-12-22"
    }
+  },
+  {
+   "id": "musa_khidr_part6_r6",
+   "creative_id": "cmxz0tpby03bi0utjsh636p2f",
+   "at": "2026-12-22T18:27:00+00:00",
+   "post_ids": [
+    "cmxz0urxj02uw3dqbcmh3ozd7"
+   ],
+   "reciter": "Mahmoud Khalil Al-Husary (QF 6)"
   }
  ],
- "result": "all 6 uploaded as private on 2026-12-22 17:08-17:18 UTC; copyright claim status to be read by the owner in YouTube Studio"
+ "result": "all 6 uploaded as private on 2026-12-22 17:08-17:18 UTC; copyright claim status to be read by the owner in YouTube Studio",
+ "findings": [
+  {
+   "date": "2026-12-22",
+   "part6_ad_dussary": "blocked worldwide by Content ID (claim: Al-Kahf, Yasser Al-Dosari, audio; claimed content exceeds the rights holder's duration limit for Shorts)",
+   "parts2_5_ad_dussary": "not blocked (9.6-21.8 s of recitation each)"
+  }
+ ]
 }

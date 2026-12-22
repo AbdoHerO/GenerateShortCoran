@@ -1222,7 +1222,10 @@ function drawQuran(t) {
     q._lay = { fs, font, sp, pages };
   }
   const { fs, font, sp, pages } = q._lay;
-  let cur = q.words.findIndex((w) => t < w.e); if (cur < 0) cur = q.words.length - 1;
+  // a word the reciter repeats keeps one place; its later readings (w.reps) bring the highlight back to it
+  const inRep = (w) => (w.reps || []).some(([s, e]) => t >= s && t < e);
+  let cur = q.words.findIndex(inRep);
+  if (cur < 0) { cur = q.words.findIndex((w) => t < w.e); if (cur < 0) cur = q.words.length - 1; }
   const pi = Math.max(0, pages.findIndex((pg) => pg.some((ln) => ln.some((w) => w.i === cur))));
   const page = pages[pi], lh = fs * 1.75, h = page.length * lh + 120, top = STORY_BOX.bottom - h;
   storyBox(top, h, a, true);
@@ -1237,7 +1240,7 @@ function drawQuran(t) {
     const y = top + 74 + (k + 0.78) * lh;
     ctx.textAlign = 'right';
     for (const w of ln) {
-      const said = t >= w.s, now = t >= w.s && t < w.e;
+      const said = t >= w.s, now = (t >= w.s && t < w.e) || inRep(w);
       if (now) { ctx.save(); ctx.globalAlpha = a * 0.55; ctx.drawImage(glowSprite('#ffd98a'), x - w.w - 18, y - fs * 1.25, w.w + 36, fs * 1.7); ctx.restore(); }
       ctx.fillStyle = now ? PAL.gold : said ? PAL.cream : rgba(PAL.cream, 0.55);
       ctx.fillText(w.text, x, y);
