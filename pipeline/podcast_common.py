@@ -138,7 +138,9 @@ def quran_mask(words, n=3):
             j = i
             while j < len(mask) and mask[j]:
                 j += 1
-            if tuple(nw[i:j]) in EVERYDAY:
+            run = nw[i:j]
+            takbir = j - i == 3 and any(run[k:k + 2] == ["الله", "اكبر"] for k in range(2))   # «الله أكبر» + one word
+            if tuple(run) in EVERYDAY or takbir:
                 for k in range(i, j):
                     mask[k] = False
             i = j
