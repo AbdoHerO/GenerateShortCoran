@@ -1,0 +1,96 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/story-20261222-181057.zip",
+ "badges": [
+  {
+   "name": "قصص الأنبياء",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "موسى والخضر",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "YouTube test",
+   "color": "#7C3AED"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Story - موسى والخضر - 6-6 حكمة الأفعال الثلاثة - الحصري - musa_khidr_part6_r6",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/musa_khidr",
+   "badges": [
+    "قصص الأنبياء",
+    "موسى والخضر",
+    "Reel 9:16",
+    "Needs review",
+    "YouTube test"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "موسى والخضر · الجزء ٦ من ٦: حكمة الأفعال الثلاثة\nسورة الكهف · الآيات ٧٩–٨٢\n\nالقصة من التفسير الميسر، والتلاوة بصوت القارئ محمود خليل الحصري\n\n\nMusa and al-Khidr · part 6/6: The wisdom of the three deeds\nSurah Al-Kahf 79–82 · narration: Tafsir Al-Muyassar · recitation: Mahmoud Khalil Al-Husary\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء #القرآن_الكريم"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Musa and al-Khidr (Surah Al-Kahf 79-82). An AI Arabic voice reads the Al-Muyassar tafsir and Mahmoud Khalil Al-Husary recites the verses, shown word by word. Prophets appear only as labelled light figures; no other people."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version of part 6 (owner request 2026-12-22): ad-Dussary's recitation was blocked worldwide by Content ID, so the verses are recited here by Mahmoud Khalil Al-Husary (Quran Foundation audio). Uploaded private first to see whether YouTube claims it."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "musa_khidr",
+    "status-needs-review",
+    "youtube-reciter-test"
+   ],
+   "keywords": [
+    "quran",
+    "prophets",
+    "story"
+   ],
+   "description": "[NEEDS REVIEW] musa_khidr_part6_r6 · recitation: Mahmoud Khalil Al-Husary (QF 6) · narration: Al-Muyassar (verbatim slices) · video sha256 f7eed71dc024",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part6_r6.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part6_r6_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part6_r6_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part6_r6_thumbnail.jpg",
+     "label": "Thumbnail"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part6_r6_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "musa_khidr_part6_r6"
+ ],
+ "_video_sha256": {
+  "musa_khidr_part6_r6": "f7eed71dc0248efc8e8ac6ad6296ab0a7cacec6cd0a9fe544813b0a3f748b44d"
+ }
+}
