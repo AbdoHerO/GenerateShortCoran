@@ -446,8 +446,9 @@ def cmd_publish(story, upload=False, out=None, movie=False):
     print(f"plan {plan_path.relative_to(ROOT)}: {len(items)} creative(s)")
     if not upload:
         return
+    env = dict(os.environ, NODE_USE_ENV_PROXY="1")  # Node's fetch uses the environment proxy only with this
     r = subprocess.run(["node", str(TOOLS / "creative-hub-agent.mjs"), "import", str(zip_path), "--confirm"],
-                       capture_output=True, text=True, encoding="utf-8")
+                       capture_output=True, text=True, encoding="utf-8", env=env)
     sys.stderr.write(r.stderr[-1500:])
     res = json.loads(r.stdout)
     if r.returncode != 0 or res.get("status") != "COMPLETED":
