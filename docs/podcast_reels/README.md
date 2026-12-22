@@ -196,7 +196,7 @@ The live state is in **`podcast/fanjan_277/PROGRESS.md`**: one row per clip. Reg
   and reviewed (3 dropped for accuracy), cuts snapped, pass 2, 28 storyboards by five agents (5 styles), gate, build in
   four lanes, all 28 uploaded as drafts with bilingual captions. Review points: `podcast/fahem_36/REVIEW.md`.
   - Found and fixed: the build dropped the first word of each clip from the captions (Fanjan c27 lost the negation
-    «ما»); Quran phrases were captioned in Fanjan c03 and c25. Every Fanjan reel was rebuilt; 32 got a new version
+    «ما»); Quran phrases were captioned in Fanjan c03 and c25. Every Fanjan reel was rebuilt; 36 got a new version
     (c11 and c24 came out identical); the future calendar slots now post the newest versions
     (`podcast_reschedule.py`). c01 (21 Dec) and c02 (22 Dec) had already been posted with the old captions.
 - **2026-12-18:**
