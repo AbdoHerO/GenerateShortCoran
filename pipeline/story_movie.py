@@ -13,6 +13,8 @@ recited. A recitation never starts or ends at a JOINED boundary (audit_surah.py:
   python pipeline/story_movie.py sheet   pipeline/story/<id>.json <part>   -> out/wip/<id>_p<part>_sheet.png
   python pipeline/story_movie.py long    pipeline/story/<id>.json          -> out/story_movie/<id>/<id>_long.mp4
   python pipeline/story_movie.py publish pipeline/story/<id>.json [--upload] Creative Hub drafts (own ledger)
+  python pipeline/story_movie.py publish  pipeline/story/<id>.json --yt [--upload]     the YouTube version's drafts
+  python pipeline/story_movie.py schedule pipeline/story/<id>.json --yt --from <date> [--dry]   YouTube only, public
 
 Another reciter (owner, 2026-12-22: YouTube blocks long ad-Dussary recitations by Content ID): add `--reciter <id>` to
 passages / prepare / sheet / render. `passages` builds the part's recitation passages for that reciter (fetch from the
@@ -20,6 +22,11 @@ API, the reviewed storyboard with the reciter's id and no ad-Dussary timing corr
 prepare.py); the JOINED boundaries come from that reciter's audit (audit_surah.py <ch> --reciter <id>, run first).
 Outputs carry the suffix _r<id> (data/story_movie/<id>_p<n>_r<id>/, out/story_movie/<id>/<id>_part<n>_r<id>.mp4).
   python pipeline/story_movie.py passages pipeline/story/<id>.json <part> --reciter 6
+
+Narration-only version for YouTube (owner, 2026-12-22: the Quran version goes to the other platforms, this one to
+YouTube): add `--yt` to prepare / sheet / render / long. Every recitation slot is narrated from Al-Muyassar instead
+(verses in story["youtube"]["skip"] stay silent), no verse is shown or recited, and the part's reviewed film is replayed
+on a time map (render_data "timewarp") so each shot plays while its verse is told. Needs the Quran version prepared.
 """
 import json
 import os
@@ -32,10 +39,12 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 import story_build as SB  # noqa: E402
 
 HOOK_S, LEAD, GAP, TAIL, OUTRO_S = 3.6, 0.2, 0.55, 0.9, 4.6
+MAX_RATE = 1.5                              # narration-only version: the film never plays faster than this
 JOINED_AFTER = {"18:65", "18:80"}          # audit_surah.py 18 (ad-Dussary): never cut a recitation right after these verses
 AR_DIGITS = SB.AR_DIGITS
 RECITER = int(sys.argv[sys.argv.index("--reciter") + 1]) if "--reciter" in sys.argv else 97
-TAG = "" if RECITER == 97 else f"_r{RECITER}"
+YT = "--yt" in sys.argv
+TAG = "_yt" if YT else ("" if RECITER == 97 else f"_r{RECITER}")
 
 
 def rpass(p):
@@ -89,6 +98,8 @@ def run(cmd, what, env=None):
 
 
 def cmd_prepare(story, n):
+    if YT:
+        return cmd_prepare_yt(story, n)
     mv = next(p for p in story["movie"]["parts"] if p["n"] == n)
     part = next(p for p in story["parts"] if p["n"] == n)
     nparts = len(story["parts"])
@@ -184,6 +195,94 @@ def cmd_prepare(story, n):
     print(f"{d.relative_to(ROOT)}: {dur:.1f} s | " + " | ".join(f"{x['kind']} {','.join(x['verses'])} {x['start']:.1f}-{x['end']:.1f}" for x in timeline))
 
 
+def pieces_by_verse(story):
+    """Every voiced narration piece of the story, by verse (keys of story_build.py voice: p<part>_<index>)."""
+    out = {}
+    for pt in story["parts"]:
+        for i, pc in enumerate(pt["narration"]):
+            out.setdefault(pc["verse"], []).append({**pc, "key": f"p{pt['n']}_{i + 1:02d}"})
+    return out
+
+
+def cmd_prepare_yt(story, n):
+    mv = next(p for p in story["movie"]["parts"] if p["n"] == n)
+    old = SB.load(ROOT / "data" / "story_movie" / f"{story['id']}_p{n}" / "render_data.json")   # the Quran version
+    meta = SB.load(ROOT / "data" / "story" / story["id"] / "vo" / "vo.json")
+    by_verse, skip = pieces_by_verse(story), set((story.get("youtube") or {}).get("skip", []))
+    d = ROOT / "data" / "story_movie" / f"{story['id']}_p{n}_yt"
+    vdir = d / "vo"
+    vdir.mkdir(parents=True, exist_ok=True)
+    cur = HOOK_S + 0.3
+    narration, timeline, segs, cues, knots = [], [], [], [], [(0.0, 0.0)]
+    if len(old["story"]["timeline"]) != len(mv["sequence"]):
+        raise SystemExit("the Quran version's timeline does not match the part's sequence: prepare it again first")
+    for item, o in zip(mv["sequence"], old["story"]["timeline"]):
+        if "narrate" in item:
+            verses = [item["narrate"]]
+        else:
+            ch, rng = item["recite"].split(":")
+            a, b = (int(x) for x in (rng.split("-") + [rng])[:2])
+            verses = [f"{ch}:{v}" for v in range(a, b + 1)]
+        told = [v for v in verses if v not in skip and by_verse.get(v)]
+        if not told:
+            raise SystemExit(f"{item}: nothing can be told there (all its verses are skipped)")
+        t0 = cur
+        for vk in told:
+            for pc in by_verse[vk]:
+                pm = meta["pieces"][pc["key"]]
+                at = cur + LEAD
+                narration.append({"start": round(at, 3), "end": round(at + pm["duration"], 3), "text": pc["text"],
+                                  "source": story["narration_source"], "verse": vk, "key": pc["key"]})
+                segs.append({"wav": str(ROOT / "data" / "story" / story["id"] / "vo" / pm["wav"]), "part": "narration",
+                             "text": pc["text"], "duration": pm["duration"]})
+                cues.append({"seg": len(segs) - 1, "part": "narration", "at": round(at, 3), "end": round(at + pm["duration"], 3)})
+                cur = at + pm["duration"] + GAP
+        t1 = cur - GAP
+        if (o["end"] - o["start"]) / (t1 - t0) > MAX_RATE:   # never fast-forward the film: hold the scene in silence
+            t1 = t0 + (o["end"] - o["start"]) / MAX_RATE
+            cur = t1 + GAP
+        timeline.append({"kind": "narrate", "verses": told, "start": round(t0, 3), "end": round(t1, 3)})
+        knots += [(round(t0, 3), o["start"]), (round(t1, 3), o["end"])]
+    end_story = cur - GAP + TAIL
+    dur = round(end_story + OUTRO_S, 2)
+    knots += [(round(end_story, 3), old["story"]["story_end"]), (dur, old["duration"])]
+    for (a0, b0), (a1, b1) in zip(knots, knots[1:]):
+        if a1 <= a0 or b1 <= b0:
+            raise SystemExit(f"time map not increasing at {a0}->{a1} / {b0}->{b1}")
+    rates = [round((b1 - b0) / (a1 - a0), 2) for (a0, b0), (a1, b1) in zip(knots, knots[1:])]
+
+    def inv(x):                                           # Quran-version time -> this video's time
+        for (a0, b0), (a1, b1) in zip(knots, knots[1:]):
+            if x <= b1:
+                return round(a0 + (a1 - a0) * (x - b0) / (b1 - b0), 3) if x >= b0 else round(a0, 3)
+        return round(knots[-1][0] + (x - knots[-1][1]), 3)
+    sfx = []
+    for e in mv.get("sfx", []):
+        e2 = dict(e)
+        for k in ("start", "end", "at", "offset"):
+            if k in e2:
+                e2[k] = [inv(float(x)) for x in e2[k]] if isinstance(e2[k], list) else inv(float(e2[k]))
+        sfx.append(e2)
+    allv = sorted({int(v.split(":")[1]) for x in timeline for v in x["verses"]})
+    SB.dump(vdir / "vo.json", {"engine": f"ElevenLabs eleven_multilingual_v2, voice {story['voice']} (narration only, no Quran)",
+                               "segments": segs, "flagged": [k for k in meta.get("flagged", [])]})
+    rd = {"kind": "parable", "id": f"{story['id']}_p{n}_yt", "fps": 30, "W": 1080, "H": 1920, "duration": dur,
+          "scene": old["scene"], "style": old.get("style"), "theme": old.get("theme"), "brand": old["brand"], "cover": old["cover"],
+          "cards": [{"type": "hook", "ar": old["cards"][0]["ar"], "en": old["cards"][0]["en"], "start": 0.0, "end": HOOK_S},
+                    {"type": "outro", "start": round(end_story, 2), "end": dur}],
+          "labels": [], "pages": [], "source": None, "sfx": sfx, "narration": narration, "quran": [],
+          "story": {"id": story["id"], "part": n, "parts": old["story"]["parts"], "timeline": timeline, "verses": allv,
+                    "story_end": round(end_story, 2), "youtube": True},
+          "vo": {"dir": "vo", "cues": cues, "gain": 1.0, "bed": mv.get("bed", 0.32),
+                 "flagged": sorted({pc["key"] for pc in narration} & set(meta.get("flagged", [])))},
+          "timewarp": [list(k) for k in knots], "scene_data": old, "audio": {"file": "audio_master.wav"}}
+    SB.dump(d / "render_data.json", rd)
+    import sfx as SFX
+    SFX.build(d / "render_data.json")
+    print(f"{d.relative_to(ROOT)}: {dur:.1f} s (Quran version {old['duration']:.1f} s), film speed {min(rates)}-{max(rates)} | "
+          + " | ".join(f"{','.join(x['verses'])} {x['start']:.1f}-{x['end']:.1f}" for x in timeline))
+
+
 def chrome_env():
     return {**os.environ, "CHROME_PATH": os.environ.get("CHROME_PATH", "/usr/bin/google-chrome")}
 
@@ -257,12 +356,12 @@ def cmd_long(story, _n=None):
     parts = sorted(p["n"] for p in story["movie"]["parts"])
     ins, fc = [], []
     for i, n in enumerate(parts):
-        rd = SB.load(ROOT / "data" / "story_movie" / f"{story['id']}_p{n}" / "render_data.json")
+        rd = SB.load(ROOT / "data" / "story_movie" / f"{story['id']}_p{n}{TAG}" / "render_data.json")
         cut = None if n == parts[-1] else rd["story"]["story_end"] + 0.3
-        ins += (["-to", f"{cut:.2f}"] if cut else []) + ["-i", out / f"{story['id']}_part{n}.mp4"]
+        ins += (["-to", f"{cut:.2f}"] if cut else []) + ["-i", out / f"{story['id']}_part{n}{TAG}.mp4"]
         fc.append(f"[{i}:v]fps=30,scale=1080:1920,setsar=1[v{i}];[{i}:a]aresample=48000,aformat=channel_layouts=stereo[a{i}]")
     fc.append("".join(f"[v{i}][a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[v][a]")
-    long = out / f"{story['id']}_long.mp4"
+    long = out / f"{story['id']}_long{TAG}.mp4"
     run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-c:v", "libx264",
          "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", long], "long version")
     print(f"long: {SB.probe_dur(long):.1f} s -> {long.relative_to(ROOT)}")
@@ -272,9 +371,123 @@ def cmd_publish(story, _n=None):
     SB.cmd_publish(story, upload="--upload" in sys.argv, out=ROOT / "out" / "story_movie" / story["id"], movie=True)
 
 
+def cmd_publish_yt(story, _n=None):
+    """The narration-only version as Creative Hub drafts for YouTube (6 Shorts + the long film), own ledger keys *_yt."""
+    import datetime
+    from publish_hub import TOOLS, sha256
+    out = ROOT / "out" / "story_movie" / story["id"]
+    ledger_p = ROOT / "publish" / "ledger_stories.json"
+    ledger = SB.load(ledger_p) if ledger_p.exists() else {}
+    meta = SB.load(ROOT / "data" / "story" / story["id"] / "vo" / "vo.json")
+    nparts = len(story["parts"])
+    ar_ = lambda x: str(x).translate(AR_DIGITS)                                  # noqa: E731
+    items = []
+    for part in story["parts"] + [None]:
+        key = f"{story['id']}_part{part['n']}_yt" if part else f"{story['id']}_long_yt"
+        vid = out / (f"{story['id']}_part{part['n']}_yt.mp4" if part else f"{story['id']}_long_yt.mp4")
+        sha = sha256(vid)
+        if key in ledger and ledger[key]["video_sha256"] == sha:
+            continue
+        cover, preview, pdf = vid.with_name(vid.stem + "_cover.jpg"), vid.with_name(vid.stem + "_preview.mp4"), vid.with_name(vid.stem + "_review.pdf")
+        run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-frames:v", "1", "-q:v", "2", cover], "cover")
+        run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-vf", "scale=720:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "27",
+             "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", preview], "720p preview")
+        SB.review_pdf(vid, pdf)
+        ns = [part["n"]] if part else [pp["n"] for pp in story["parts"]]
+        rds = [SB.load(ROOT / "data" / "story_movie" / f"{story['id']}_p{x}_yt" / "render_data.json") for x in ns]
+        allv = [v for rd in rds for v in rd["story"]["verses"]]
+        used = {x["key"] for rd in rds for x in rd["narration"]}
+        flagged = sorted(used & set(meta.get("flagged", [])))
+        head = (f"{story['story_ar']} · الجزء {ar_(part['n'])} من {ar_(nparts)}: {part['title_ar']}" if part
+                else f"{story['story_ar']} · القصة كاملة")
+        head_en = f"{story['story_en']} · " + (f"part {part['n']}/{nparts}: {part['title_en']}" if part else "the full story")
+        desc = "\n".join([head, f"من سورة الكهف · الآيات {ar_(min(allv))}–{ar_(max(allv))}", "",
+                          "القصة بصوت الراوي من التفسير الميسر",
+                          "تابع الجزء التالي 👇" if part and part["n"] < nparts else "", "",
+                          head_en, f"From Surah Al-Kahf {min(allv)}–{max(allv)} · narration: Tafsir Al-Muyassar (text: Quran Foundation, quran.com)", "",
+                          "📲 تابعنا على إنستغرام: @without_riya2", "",
+                          "#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء" + (" #Shorts" if part else "")]).strip()
+        title = (f"{head} | {story['series_ar']}")[:100]
+        name = f"Story YouTube - {story['story_ar']} - " + (f"{part['n']}-{nparts} {part['title_ar']}" if part else "full") + f" - {key}"
+        badges = ["قصص الأنبياء", story["story_ar"], "Reel 9:16" if part else "Long video", "YouTube version", "Needs review"] + (["Voice flagged"] if flagged else [])
+        items.append((key, sha, {
+            "name": name[:190], "category": "MARKETING_VIDEO", "folder": f"stories/{story['id']}", "badges": badges, "channels": ["YOUTUBE"],
+            "copies": [{"label": "YouTube title", "text": title}, {"label": "YouTube description", "text": desc[:4900]},
+                       {"label": "Instagram caption", "text": desc[:2200]},
+                       {"label": "Alt text", "text": f"Vertical animated film: the story of {story['story_en']} (from Surah Al-Kahf {min(allv)}-{max(allv)}), "
+                                                     "told by an AI Arabic voice reading the Al-Muyassar tafsir. No Quran recitation and no verse text. "
+                                                     "Prophets appear only as labelled light figures; other people are faceless."},
+                       {"label": "Note", "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). "
+                                                 "Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it)."
+                                                 + (f" Voice pieces to listen to: {', '.join(flagged)}." if flagged else "")}],
+            "tags": ["prophet-stories", story["id"], "youtube-version", "status-needs-review"], "keywords": ["prophets", "story", "tafsir"],
+            "description": f"[NEEDS REVIEW] {key} · narration only (Al-Muyassar verbatim slices) · video sha256 {sha[:12]}",
+            "files": [{"source": str(vid)}, {"source": str(preview), "versionType": "PREVIEW"},
+                      {"source": str(cover), "label": "Cover"}, {"source": str(pdf), "label": "Review sheet"}]}))
+    if not items:
+        print("nothing new to publish"); return
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S")
+    colors = ["#1F4D3F", "#B08A43", "#0F766E", "#7C3AED", "#CA8A04", "#BE185D", "#1F4D3F"]
+    names = list(dict.fromkeys(b for _, _, c in items for b in c["badges"]))
+    zip_path = ROOT / "out" / "_publish" / f"story-{stamp}.zip"
+    plan = {"platform": "without_riyaa", "zip": str(zip_path), "badges": [{"name": b, "color": colors[i % len(colors)]} for i, b in enumerate(names)],
+            "creatives": [c for _, _, c in items], "_ids": [k for k, _, _ in items], "_video_sha256": {k: x for k, x, _ in items}}
+    plan_path = ROOT / "publish" / "plans_stories" / f"story-{stamp}.json"
+    SB.dump(plan_path, plan)
+    r = subprocess.run([sys.executable, str(TOOLS / "build_creative_zip.py"), str(plan_path)], capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        raise SystemExit("the Creative Hub ZIP did not validate:\n" + r.stdout[-800:] + r.stderr[-800:])
+    print(f"plan {plan_path.relative_to(ROOT)}: {len(items)} creative(s)")
+    if "--upload" not in sys.argv:
+        return
+    r = subprocess.run(["node", str(TOOLS / "creative-hub-agent.mjs"), "import", str(zip_path), "--confirm"], capture_output=True, text=True,
+                       encoding="utf-8", env=dict(os.environ, NODE_USE_ENV_PROXY="1"))
+    sys.stderr.write(r.stderr[-1200:])
+    res = json.loads(r.stdout)
+    if r.returncode or res.get("status") != "COMPLETED":
+        raise SystemExit(f"import did not complete: {res.get('status')} {res.get('importId')}")
+    urls = {c.get("name"): c.get("url") for c in res.get("creatives", []) if isinstance(c, dict)}
+    for key, sha, c in items:
+        ledger[key] = {"creative": c["name"], "url": urls.get(c["name"]), "import_id": res.get("importId"), "video_sha256": sha,
+                       "uploaded": datetime.date.today().isoformat(), "version": "youtube (narration only)"}
+    SB.dump(ledger_p, ledger)
+    print(f"uploaded {len(items)}: " + ", ".join(f"{k} {ledger[k]['url']}" for k, _, _ in items))
+
+
+def cmd_schedule_yt(story, _n=None):
+    """YouTube only: the Shorts one a day at 12:00 UTC from --from, the long film at 20:00 UTC on the last day (public)."""
+    import datetime as dt
+    import hub_schedule as H
+    d0 = dt.date.fromisoformat(sys.argv[sys.argv.index("--from") + 1])
+    ledger = SB.load(ROOT / "publish" / "ledger_stories.json")
+    plan, nparts = [], len(story["parts"])
+    for pt in story["parts"]:
+        plan.append((f"{story['id']}_part{pt['n']}_yt", "YT_SHORT", H.iso(d0 + dt.timedelta(days=pt["n"] - 1), "12:00")))
+    plan.append((f"{story['id']}_long_yt", "YT_VIDEO", H.iso(d0 + dt.timedelta(days=nparts - 1), "20:00")))
+    rec_p = ROOT / "publish" / "schedule" / f"youtube_{story['id']}.json"
+    rec = SB.load(rec_p) if rec_p.exists() else {"note": "narration-only version on YouTube (owner 2026-12-22)", "items": {}}
+    tpl = {"titleLabel": "YouTube title", "descriptionLabel": "YouTube description", "categoryId": "27", "privacy": "public"}
+    for key, kind, at in plan:
+        if rec["items"].get(key, {}).get("done"):
+            continue
+        cid = H.cid_of(ledger[key]["url"])
+        tg = [{"accountId": H.YT, "kind": kind, "template": dict(tpl)}]
+        chk = H.api("POST", f"/creatives/{cid}/plan", {"when": {"mode": "at", "at": at}, "targets": tg, "checkOnly": True})
+        bad = [(r["kindLabel"], r["errors"]) for r in chk["results"] if not r["ok"]]
+        if bad:
+            print(f"  {key} {kind} {at[:16]}: check failed {bad}"); rec["items"][key] = {"done": False, "error": str(bad)[:300]}; continue
+        if "--dry" in sys.argv:
+            print(f"  {key} {kind} {at[:16]}: ok (dry)"); continue
+        res = H.api("POST", f"/creatives/{cid}/plan", {"when": {"mode": "at", "at": at}, "targets": tg})
+        rec["items"][key] = {"done": bool(res.get("created")), "kind": kind, "at": at, "post_ids": res.get("postIds"), "creative_id": cid}
+        print(f"  {key} {kind} {at[:16]}: {'planned' if res.get('created') else res}")
+        SB.dump(rec_p, rec)
+    SB.dump(rec_p, rec)
+
+
 if __name__ == "__main__":
     cmd, path = sys.argv[1], sys.argv[2]
     n = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3].isdigit() else None
     st = SB.resolve(SB.load(path))
-    {"prepare": cmd_prepare, "render": cmd_render, "sheet": cmd_sheet, "long": cmd_long, "publish": cmd_publish,
-     "passages": cmd_passages}[cmd](st, n)
+    {"prepare": cmd_prepare, "render": cmd_render, "sheet": cmd_sheet, "long": cmd_long,
+     "publish": cmd_publish_yt if YT else cmd_publish, "passages": cmd_passages, "schedule": cmd_schedule_yt}[cmd](st, n)

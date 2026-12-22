@@ -865,7 +865,7 @@ export function counter(ctx, cx, cy, value, { size = 84, col = '#f6d48c', a = 1,
 }
 
 // ================================================================ text (all strings from render_data)
-let D, cv, ctx, SCENE, K;
+let D, V, cv, ctx, SCENE, K;   // D: the data the scene is drawn from; V: the video's own data (the same unless time-warped)
 let LOGO = null;   // the owner's brand badge (render_data brand.logo), drawn on the cover, the corner mark and the end card
 const MC = new Map();
 const fnt = (size, fam, wt) => `${wt ? wt + ' ' : ''}${+size.toFixed(1)}px ${fam}`;
@@ -1092,7 +1092,7 @@ function drawScrim(top, bottom, a) {
   g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(0.18, `rgba(${c},${a})`); g.addColorStop(0.8, `rgba(${c},${a})`); g.addColorStop(1, `rgba(${c},0)`);
   ctx.fillStyle = g; ctx.fillRect(0, top - 160, W, bottom - top + 360);
 }
-function drawText(t) {
+function drawText(t, tv = t) {
   // cover + hook: fully visible from t = 0 (the cover frame), out at the hook's end
   const hk = TX.hookT, outA = 1 - ease.inCubic(prog(t, hk.end - 0.6, hk.end));
   if (outA > 0.004) {
@@ -1128,8 +1128,11 @@ function drawText(t) {
     drawBlock(b, cx, top, a, () => ({ p: 1, a: 1 }));
   }
   // prophet stories: the narrator's subtitle and the recited verse (never both at once)
-  if (D.narration) drawNarration(t);
-  if (D.quran) drawQuran(t);
+  if (V.timewarp) { if (V.narration) drawNarration(tv, V.narration); }      // narration-only version: no verse box
+  else {
+    if (D.narration) drawNarration(t);
+    if (D.quran) drawQuran(t);
+  }
   // end: hadith pages, source, brand
   const outro = TX.outro, endA = outro ? 1 - ease.inOutSine(prog(t, outro.start - 0.2, outro.start + 0.5)) : 1;
   for (const b of TX.pages) {
@@ -1172,8 +1175,8 @@ function storyBox(top, h, a, gold) {
   ctx.beginPath(); ctx.roundRect(STORY_BOX.x0 + 8, top + 8, STORY_BOX.x1 - STORY_BOX.x0 - 16, h - 16, 22); ctx.stroke();
   ctx.restore();
 }
-function drawNarration(t) {
-  const n = D.narration.find((x) => t >= x.start - 0.35 && t < x.end + 0.45);
+function drawNarration(t, list = D.narration) {
+  const n = list.find((x) => t >= x.start - 0.35 && t < x.end + 0.45);
   if (!n) return;
   const a = env(t, n.start - 0.35, n.end + 0.45, 0.35, 0.4);
   if (a <= 0.004) return;
@@ -1342,9 +1345,21 @@ function drawEndCard(t, outro) {
 }
 
 // ================================================================ runtime
-const R = (window.R = { ready: false, fontsOk: {}, warnings: [], init, renderAt, get duration() { return D?.duration; } });
+const R = (window.R = { ready: false, fontsOk: {}, warnings: [], init, renderAt, get duration() { return V?.duration; } });
+// A time-warped video (prophet stories, narration-only YouTube version): the film of another render_data
+// (data.scene_data) is replayed on a piecewise-linear clock (data.timewarp: [[video t, scene t], ...]) so its shots follow
+// the new narration; the narrator's subtitles (data.narration) and the sound are the video's own; no verse is shown.
+function warp(t) {
+  const k = V.timewarp;
+  if (t <= k[0][0]) return k[0][1];
+  for (let i = 1; i < k.length; i++) {
+    if (t <= k[i][0]) { const [a0, b0] = k[i - 1], [a1, b1] = k[i]; return b0 + (b1 - b0) * (t - a0) / Math.max(1e-6, a1 - a0); }
+  }
+  const [a, b] = k[k.length - 1]; return b + (t - a);
+}
 async function init(data) {
-  D = data;
+  V = data;
+  D = data.timewarp ? data.scene_data : data;
   if (D.kind !== 'parable') throw new Error('parable.html renders render_data of kind "parable" only');
   if (!/^[a-z0-9_]+$/.test(D.scene || '')) throw new Error('render_data.scene must name renderer/js/parables/<scene>.js');
   cv = document.getElementById('c'); ctx = cv.getContext('2d');
@@ -1394,9 +1409,10 @@ function makeK() {
 function renderAt(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-  SCENE.draw(ctx, t, K);
+  const ts = V.timewarp ? warp(t) : t;
+  SCENE.draw(ctx, ts, K);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   vignette(ctx, SCENE.vignette ?? 0.55);
-  drawText(t);
+  drawText(ts, t);
   grain(ctx, t, SCENE.grain ?? 0.045);
 }
