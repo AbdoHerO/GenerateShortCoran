@@ -347,8 +347,118 @@ def cmd_assemble(story):
     print(f"  long: {probe_dur(long):.1f} s -> {long.relative_to(ROOT)}")
 
 
+# ---------------------------------------------------------------- publish (Creative Hub drafts)
+PLATFORM = "without_riyaa"
+LEDGER = ROOT / "publish" / "ledger_stories.json"
+
+
+def review_pdf(video, pdf, n=12, cols=4):
+    """The review sheet: n frames of the reel in a grid (one PDF page)."""
+    from PIL import Image
+    dur = probe_dur(video)
+    tmp = pdf.with_suffix("")
+    tmp.mkdir(parents=True, exist_ok=True)
+    frames = []
+    for i in range(n):
+        t = 0.5 + (dur - 1.0) * i / (n - 1)
+        f = tmp / f"f{i:02d}.png"
+        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", video, "-frames:v", "1", "-vf", "scale=360:-2", f], "frame")
+        frames.append(Image.open(f).convert("RGB"))
+    w, h = frames[0].size
+    rows = (n + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * w + (cols + 1) * 16, rows * h + (rows + 1) * 16), (240, 236, 228))
+    for i, im in enumerate(frames):
+        sheet.paste(im, (16 + (i % cols) * (w + 16), 16 + (i // cols) * (h + 16)))
+    sheet.save(pdf, "PDF", resolution=100)
+
+
+def cmd_publish(story, upload=False):
+    import datetime
+    from publish_hub import TOOLS, sha256
+    out = ROOT / "out" / "story" / story["id"]
+    meta = load(ROOT / "data" / "story" / story["id"] / "vo" / "vo.json")
+    ledger = load(LEDGER) if LEDGER.exists() else {}
+    nparts = len(story["parts"])
+    items = []
+    for part in story["parts"] + [None]:
+        vid = out / (f"{story['id']}_part{part['n']}.mp4" if part else f"{story['id']}_long.mp4")
+        key = f"{story['id']}_part{part['n']}" if part else f"{story['id']}_long"
+        sha = sha256(vid)
+        if key in ledger and ledger[key]["video_sha256"] == sha:
+            continue
+        if key in ledger:
+            key = f"{key}@v{sum(1 for k in ledger if k.split('@')[0] == key) + 1}"
+        cover, preview, pdf = vid.with_name(vid.stem + "_cover.jpg"), vid.with_name(vid.stem + "_preview.mp4"), vid.with_name(vid.stem + "_review.pdf")
+        run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-frames:v", "1", "-q:v", "2", cover], "cover")
+        run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-vf", "scale=720:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "27",
+             "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", preview], "720p preview")
+        review_pdf(vid, pdf)
+        verses = sorted({int(p["verse"].split(":")[1]) for pt in ([part] if part else story["parts"]) for p in pt["narration"]})
+        allv = [n for pt in ([part] if part else story["parts"]) for ps in pt["passages"] for n in (v["verse_number"] for v in source_of(ps)["verses"])]
+        v0, v1 = str(min(allv)).translate(AR_DIGITS), str(max(allv)).translate(AR_DIGITS)
+        flagged = [k for k in meta.get("flagged", []) if not part or k.startswith(f"p{part['n']}_")]
+        head = (f"{story['story_ar']} · الجزء {str(part['n']).translate(AR_DIGITS)} من {str(nparts).translate(AR_DIGITS)}: {part['title_ar']}"
+                if part else f"{story['story_ar']} · القصة كاملة")
+        caption = "\n".join([head, f"سورة الكهف · الآيات {v0}–{v1}", "",
+                             "القصة من التفسير الميسر، والتلاوة بصوت القارئ ياسر الدوسري",
+                             "تابع الجزء التالي 👇" if part and part["n"] < nparts else "", "",
+                             f"{story['story_en']} · " + (f"part {part['n']}/{nparts}: {part['title_en']}" if part else "the full story"),
+                             f"Surah Al-Kahf {min(allv)}–{max(allv)} · narration: Tafsir Al-Muyassar · recitation: Yasser ad-Dussary", "",
+                             "📲 تابعنا على إنستغرام: @without_riya2", "",
+                             "#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء #القرآن_الكريم"]).strip()
+        name = f"Story - {story['story_ar']} - " + (f"{part['n']}-{nparts} {part['title_ar']}" if part else "full") + f" - {key.split('@')[0]}" + (f" - v{key.split('@v')[1]}" if "@v" in key else "")
+        badges = ["قصص الأنبياء", story["story_ar"], "Reel 9:16" if part else "Long video", "Needs review"] + (["Voice flagged"] if flagged else [])
+        items.append((key, sha, {
+            "name": name[:190], "category": "MARKETING_VIDEO", "folder": f"stories/{story['id']}", "badges": badges,
+            "channels": ["INSTAGRAM", "FACEBOOK", "TIKTOK"],
+            "copies": [{"label": "Instagram caption", "text": caption[:2200]},
+                       {"label": "Alt text", "text": f"Vertical video: the story of {story['story_en']} (Surah Al-Kahf {min(allv)}-{max(allv)}): "
+                                                     "an AI Arabic voice reads the Al-Muyassar tafsir over animated scenes, then the verses are recited "
+                                                     "by Yasser ad-Dussary with the Arabic text and an English translation. Prophets appear only as labelled light drops."},
+                       {"label": "Note", "text": "Contains Quran recitation: do not publish to YouTube (copyright)." +
+                                                 (f" Voice pieces to listen to: {', '.join(flagged)}." if flagged else "")}],
+            "tags": ["prophet-stories", story["id"], "status-needs-review"],
+            "keywords": ["quran", "prophets", "story"],
+            "description": f"[NEEDS REVIEW] {key} · narration: Al-Muyassar (verbatim slices, verses {', '.join(map(str, verses))}) · video sha256 {sha[:12]}",
+            "files": [{"source": str(vid)}, {"source": str(preview), "versionType": "PREVIEW"},
+                      {"source": str(cover), "label": "Cover"}, {"source": str(pdf), "label": "Review sheet"}]}))
+    if not items:
+        print("nothing new to publish"); return
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S")
+    colors = ["#1F4D3F", "#B08A43", "#0F766E", "#CA8A04", "#BE185D"]
+    badge_names = list(dict.fromkeys(b for _, _, c in items for b in c["badges"]))
+    zip_path = ROOT / "out" / "_publish" / f"story-{stamp}.zip"
+    zip_path.parent.mkdir(parents=True, exist_ok=True)
+    plan = {"platform": PLATFORM, "zip": str(zip_path), "badges": [{"name": b, "color": colors[i % len(colors)]} for i, b in enumerate(badge_names)],
+            "creatives": [c for _, _, c in items], "_ids": [k for k, _, _ in items], "_video_sha256": {k: s for k, s, _ in items}}
+    plan_path = ROOT / "publish" / "plans_stories" / f"story-{stamp}.json"
+    dump(plan_path, plan)
+    r = subprocess.run([sys.executable, str(TOOLS / "build_creative_zip.py"), str(plan_path)], capture_output=True, text=True, encoding="utf-8")
+    print(r.stdout[-800:])
+    if r.returncode:
+        raise SystemExit("the Creative Hub ZIP did not validate")
+    print(f"plan {plan_path.relative_to(ROOT)}: {len(items)} creative(s)")
+    if not upload:
+        return
+    r = subprocess.run(["node", str(TOOLS / "creative-hub-agent.mjs"), "import", str(zip_path), "--confirm"],
+                       capture_output=True, text=True, encoding="utf-8")
+    sys.stderr.write(r.stderr[-1500:])
+    res = json.loads(r.stdout)
+    if r.returncode != 0 or res.get("status") != "COMPLETED":
+        raise SystemExit(f"import did not complete: {res.get('status')} {res.get('importId')}")
+    urls = {c.get("name"): c.get("url") for c in res.get("creatives", []) if isinstance(c, dict)}
+    now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    for key, sha, c in items:
+        ledger[key] = {"creative": c["name"], "url": urls.get(c["name"]), "import_id": res.get("importId"), "video_sha256": sha,
+                       "status": "DRAFT (needs human review)", "published_at": now}
+    dump(LEDGER, dict(sorted(ledger.items())))
+    zip_path.unlink(missing_ok=True)
+    print(json.dumps({"importId": res.get("importId"), "status": res.get("status"), "counts": res.get("counts")}, ensure_ascii=False))
+
+
 if __name__ == "__main__":
     cmd, path = sys.argv[1], sys.argv[2]
     st = resolve(load(path))
     {"check": lambda s: sys.exit(0 if cmd_check(s) else 1), "voice": cmd_voice, "prepare": cmd_prepare,
-     "render": cmd_render, "assemble": cmd_assemble}[cmd](st)
+     "render": cmd_render, "assemble": cmd_assemble,
+     "publish": lambda s: cmd_publish(s, upload="--upload" in sys.argv)}[cmd](st)
