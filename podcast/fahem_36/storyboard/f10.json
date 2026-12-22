@@ -1,0 +1,208 @@
+{
+  "clip": "f10",
+  "style": "flat",
+  "title": "حالة طوارئ يومية",
+  "summary": "A man stands beside a beating heart (prayer is a state), and spinning gears with a cross say it is more than motions performed. In a busy street the call to prayer is an emergency: the screen jolts, a car stops, the man lowers his phone and his friend closes his laptop, and both turn toward the mosque. At home his heart lights up as he repeats the call, he steps out through a door and comes back glowing, then friends meet in the mosque courtyard and walk in together as visitors while the lantern lights and the camera rises to the dome. At night a young man stays on his sofa with his phone as the clock spins past dawn; in the winter snow the camera looks down on a mosque hall with two old men and empty rows, asking how many young men it would find.",
+  "emphasis": ["حال", "الطوارئ", "أكبر", "جماعة", "الشباب"],
+  "no_captions": [[39.3, 42.0]],
+  "thumb_at": 10.2,
+  "cast": {
+    "A": {"kind": "man", "look": 1},
+    "B": {"kind": "man", "look": 3},
+    "C": {"kind": "man", "look": 2},
+    "Y": {"kind": "man", "look": 4},
+    "E": {"kind": "elder", "look": 1},
+    "G": {"kind": "elder", "look": 3}
+  },
+  "scenes": [
+    {
+      "at": 0.0, "set": "abstract", "mood": "day", "transition": "zoom",
+      "cast": {"A": {"x": 330, "dir": 1}},
+      "props": [
+        {"id": "hr1", "kind": "heart", "x": 640, "y": 380, "s": 0.8, "state": 0, "hidden": true},
+        {"id": "gr1", "kind": "gears", "x": 700, "y": 80, "s": 0.9, "state": 3, "hidden": true}
+      ],
+      "camera": {"z": 1.3, "x": 420},
+      "extras": 0,
+      "beats": [
+        {"at": 0.1, "do": "camera", "z": 1.1, "x": 520, "dur": 2.0},
+        {"at": 0.4, "do": "show", "id": "hr1", "dur": 0.4},
+        {"at": 0.6, "do": "gesture", "who": "A", "g": "chest", "dur": 1.4},
+        {"at": 0.85, "do": "label", "text": "حال", "x": 640, "y": 820, "dur": 1.3},
+        {"at": 2.3, "do": "hide", "id": "hr1", "dur": 0.3},
+        {"at": 2.5, "do": "show", "id": "gr1", "dur": 0.3},
+        {"at": 2.7, "do": "mood", "to": "gray", "dur": 0.6},
+        {"at": 3.0, "do": "gesture", "who": "A", "g": "shake_head", "dur": 1.2},
+        {"at": 3.8, "do": "bubble", "who": "A", "icon": "cross", "dur": 1.2},
+        {"at": 4.6, "do": "camera", "z": 1.25, "x": 620, "dur": 0.8}
+      ]
+    },
+    {
+      "at": 5.4, "set": "street", "mood": "day", "transition": "wipe",
+      "cast": {"A": {"x": 180, "dir": 1}, "B": {"x": 820, "dir": -1, "pose": "sit"}},
+      "props": [
+        {"id": "ph1", "kind": "phone", "held_by": "A", "state": 1},
+        {"id": "tb1", "kind": "table", "x": 680},
+        {"id": "lp1", "kind": "laptop", "x": 690, "y": 150, "state": 1},
+        {"id": "ch1", "kind": "chair", "x": 820, "dir": -1},
+        {"id": "car1", "kind": "car", "x": -350, "state": 1}
+      ],
+      "camera": {"z": 1.0, "x": 540},
+      "extras": 3,
+      "beats": [
+        {"at": 5.5, "do": "walk_to", "who": "A", "x": 420, "dur": 2.4},
+        {"at": 5.6, "do": "gesture", "who": "A", "g": "phone", "dur": 2.6},
+        {"at": 5.7, "do": "move", "id": "car1", "x": 110, "dur": 3.2},
+        {"at": 6.0, "do": "gesture", "who": "B", "g": "type", "dur": 2.6},
+        {"at": 7.1, "do": "camera", "z": 1.1, "x": 520, "dur": 1.8},
+        {"at": 8.9, "do": "shake_screen", "dur": 0.35},
+        {"at": 8.95, "do": "prop", "id": "car1", "state": 0, "dur": 0.3},
+        {"at": 9.1, "do": "bubble", "who": "A", "icon": "exclaim", "dur": 1.2},
+        {"at": 9.3, "do": "bubble", "who": "B", "icon": "exclaim", "dur": 1.2},
+        {"at": 10.5, "do": "label", "text": "حالة الطوارئ", "x": 540, "y": 760, "dur": 1.7},
+        {"at": 10.8, "do": "camera", "z": 1.25, "x": 560, "dur": 1.5},
+        {"at": 12.5, "do": "prop", "id": "ph1", "state": 0, "dur": 0.4},
+        {"at": 12.8, "do": "hide", "id": "ph1", "dur": 0.4},
+        {"at": 13.4, "do": "pose", "who": "B", "p": "stand"},
+        {"at": 14.1, "do": "label", "text": "أكبر", "x": 540, "y": 760, "dur": 1.3},
+        {"at": 14.6, "do": "prop", "id": "lp1", "state": 0, "dur": 0.6},
+        {"at": 15.7, "do": "gesture", "who": "A", "g": "nod", "dur": 1.0},
+        {"at": 16.8, "do": "turn", "who": "B"},
+        {"at": 17.1, "do": "walk_to", "who": "A", "x": 1000, "dur": 1.6},
+        {"at": 17.3, "do": "walk_to", "who": "B", "x": 1120, "dur": 1.4},
+        {"at": 17.4, "do": "camera", "z": 1.05, "x": 700, "dur": 1.3}
+      ]
+    },
+    {
+      "at": 18.8, "set": "home", "mood": "dawn", "transition": "slide",
+      "cast": {"A": {"x": 520, "dir": 1}},
+      "props": [
+        {"id": "hr2", "kind": "heart", "x": 740, "y": 380, "s": 0.6, "state": 0, "hidden": true},
+        {"id": "dr1", "kind": "door", "x": 1010, "state": 0},
+        {"id": "lb1", "kind": "lamp", "x": 120, "state": 0.3}
+      ],
+      "camera": {"z": 1.2, "x": 600},
+      "extras": 0,
+      "beats": [
+        {"at": 18.9, "do": "gesture", "who": "A", "g": "talk", "dur": 2.0},
+        {"at": 19.0, "do": "camera", "z": 1.3, "x": 620, "dur": 2.5},
+        {"at": 21.2, "do": "show", "id": "hr2", "dur": 0.5},
+        {"at": 22.2, "do": "bubble", "who": "A", "icon": "heart", "dur": 1.2},
+        {"at": 22.7, "do": "gesture", "who": "A", "g": "chest", "dur": 1.4},
+        {"at": 23.3, "do": "fx", "kind": "sparkle", "dur": 1.2},
+        {"at": 24.5, "do": "hide", "id": "hr2", "dur": 0.4},
+        {"at": 24.7, "do": "prop", "id": "dr1", "state": 1, "dur": 0.6},
+        {"at": 24.9, "do": "walk_to", "who": "A", "x": 1000, "dur": 1.0},
+        {"at": 25.6, "do": "hide", "who": "A", "dur": 0.3},
+        {"at": 25.7, "do": "camera", "z": 1.15, "x": 760, "dur": 1.0},
+        {"at": 26.5, "do": "show", "who": "A", "dur": 0.4},
+        {"at": 26.6, "do": "fx", "kind": "glow", "dur": 2.0},
+        {"at": 26.7, "do": "prop", "id": "lb1", "state": 1, "dur": 0.8},
+        {"at": 27.0, "do": "mood", "to": "warm", "dur": 1.0},
+        {"at": 27.6, "do": "walk_to", "who": "A", "x": 640, "dur": 1.0},
+        {"at": 28.6, "do": "bubble", "who": "A", "icon": "sun", "dur": 0.9},
+        {"at": 29.2, "do": "exit", "who": "A", "to": "left"}
+      ]
+    },
+    {
+      "at": 30.2, "set": "mosque_out", "mood": "warm", "transition": "fade",
+      "cast": {"A": {"x": -150, "dir": 1, "hidden": true}},
+      "props": [
+        {"id": "lt1", "kind": "lantern", "x": 660, "y": 330, "state": 0.3},
+        {"id": "tr1", "kind": "tree", "x": 990, "state": 1}
+      ],
+      "camera": {"z": 1.1, "x": 480},
+      "extras": 1,
+      "beats": [
+        {"at": 30.3, "do": "enter", "who": "A", "from": "left", "x": 330, "dur": 1.8},
+        {"at": 30.4, "do": "camera", "z": 1.15, "x": 520, "dur": 2.5},
+        {"at": 31.9, "do": "bubble", "who": "A", "icon": "check", "dur": 1.0},
+        {"at": 33.2, "do": "enter", "who": "B", "from": "right", "x": 520, "dur": 1.3},
+        {"at": 33.5, "do": "enter", "who": "C", "from": "right", "x": 690, "dur": 1.5},
+        {"at": 34.6, "do": "gesture", "who": "A", "g": "shake", "dur": 1.2},
+        {"at": 34.7, "do": "gesture", "who": "B", "g": "shake", "dur": 1.2},
+        {"at": 35.2, "do": "label", "text": "جماعة", "x": 540, "y": 760, "dur": 1.3},
+        {"at": 36.2, "do": "gesture", "who": "C", "g": "point", "dur": 1.0},
+        {"at": 36.6, "do": "walk_to", "who": "A", "x": 480, "dur": 1.2},
+        {"at": 36.9, "do": "turn", "who": "B"},
+        {"at": 37.0, "do": "prop", "id": "lt1", "state": 1, "dur": 1.0},
+        {"at": 37.1, "do": "walk_to", "who": "B", "x": 545, "dur": 0.6},
+        {"at": 37.4, "do": "turn", "who": "C"},
+        {"at": 37.5, "do": "walk_to", "who": "C", "x": 600, "dur": 0.8},
+        {"at": 38.2, "do": "hide", "who": "B", "dur": 0.4},
+        {"at": 38.5, "do": "walk_to", "who": "A", "x": 540, "dur": 0.5},
+        {"at": 38.8, "do": "hide", "who": "C", "dur": 0.4},
+        {"at": 39.1, "do": "hide", "who": "A", "dur": 0.4},
+        {"at": 39.4, "do": "camera", "z": 0.95, "x": 540, "dur": 2.8},
+        {"at": 39.6, "do": "fx", "kind": "motes", "dur": 2.6},
+        {"at": 40.9, "do": "mood", "to": "dusk", "dur": 1.3}
+      ]
+    },
+    {
+      "at": 42.2, "set": "home", "mood": "night", "transition": "fade",
+      "cast": {"Y": {"x": 300, "dir": 1, "pose": "sit"}},
+      "props": [
+        {"id": "ph2", "kind": "phone", "held_by": "Y", "state": 1},
+        {"id": "ck1", "kind": "clock", "x": 760, "y": 620, "state": 1},
+        {"id": "mn1", "kind": "moon", "x": 740, "y": 450, "s": 0.6}
+      ],
+      "camera": {"z": 1.2, "x": 440},
+      "extras": 0,
+      "beats": [
+        {"at": 42.3, "do": "gesture", "who": "Y", "g": "phone", "dur": 3.0},
+        {"at": 42.4, "do": "camera", "z": 1.3, "x": 380, "dur": 2.5},
+        {"at": 43.6, "do": "label", "text": "الشباب", "x": 380, "y": 780, "dur": 1.3},
+        {"at": 44.3, "do": "mood", "to": "gray", "dur": 1.0},
+        {"at": 45.5, "do": "bubble", "who": "Y", "icon": "phone", "dur": 1.0},
+        {"at": 46.7, "do": "prop", "id": "ck1", "state": 8, "dur": 0.6},
+        {"at": 47.6, "do": "bubble", "who": "Y", "icon": "zzz", "dur": 1.2},
+        {"at": 47.9, "do": "gesture", "who": "Y", "g": "sad", "dur": 1.0},
+        {"at": 48.3, "do": "camera", "z": 1.1, "x": 560, "dur": 0.7}
+      ]
+    },
+    {
+      "at": 49.0, "set": "mosque_out", "mood": "cold", "transition": "wipe",
+      "cast": {},
+      "props": [
+        {"id": "lt2", "kind": "lantern", "x": 660, "y": 330, "state": 1},
+        {"id": "tr2", "kind": "tree", "x": 990, "state": 0.2}
+      ],
+      "camera": {"z": 1.3, "x": 540},
+      "extras": 1,
+      "beats": [
+        {"at": 49.1, "do": "fx", "kind": "snow", "dur": 5.0},
+        {"at": 49.2, "do": "camera", "z": 1.15, "x": 540, "dur": 2.0},
+        {"at": 50.4, "do": "label", "text": "الشتاء", "x": 540, "y": 760, "dur": 1.3},
+        {"at": 51.6, "do": "camera", "z": 0.9, "x": 540, "dur": 2.5},
+        {"at": 52.9, "do": "prop", "id": "lt2", "state": 0.5, "dur": 0.6},
+        {"at": 53.6, "do": "prop", "id": "tr2", "state": 0.05, "dur": 0.6}
+      ]
+    },
+    {
+      "at": 54.3, "set": "mosque_in", "mood": "dawn", "transition": "iris",
+      "cast": {
+        "E": {"x": 260, "dir": 1, "pose": "sit"},
+        "G": {"x": 820, "dir": -1, "pose": "sit"}
+      },
+      "props": [
+        {"id": "ms1", "kind": "misbaha", "held_by": "E"},
+        {"id": "bs1", "kind": "book_stand", "x": 930, "state": 0.4},
+        {"id": "pr1", "kind": "prayer_rug", "x": 540, "state": 1},
+        {"id": "lt3", "kind": "lantern", "x": 540, "y": 560, "state": 0.6}
+      ],
+      "camera": {"z": 1.3, "x": 540},
+      "extras": 0,
+      "beats": [
+        {"at": 54.4, "do": "camera", "z": 0.9, "x": 540, "dur": 3.3},
+        {"at": 55.6, "do": "gesture", "who": "G", "g": "read", "dur": 2.0},
+        {"at": 57.0, "do": "prop", "id": "lt3", "state": 1, "dur": 1.0},
+        {"at": 58.0, "do": "bubble", "who": "E", "icon": "question", "dur": 1.6},
+        {"at": 58.2, "do": "gesture", "who": "E", "g": "think", "dur": 1.4},
+        {"at": 59.6, "do": "turn", "who": "E"},
+        {"at": 60.3, "do": "bubble", "who": "G", "icon": "question", "dur": 1.4},
+        {"at": 61.2, "do": "camera", "z": 0.95, "x": 500, "dur": 2.2},
+        {"at": 62.0, "do": "gesture", "who": "E", "g": "nod", "dur": 1.0}
+      ]
+    }
+  ]
+}

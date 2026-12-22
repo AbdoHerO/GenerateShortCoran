@@ -3,6 +3,31 @@
 Separate project from the Quran series and « بدون رياء ». Started 2026-12-18 at the owner's request.
 **Read this whole file before working on it.** Current state and next step: section 6.
 
+## 0. Projects (one folder per podcast episode)
+The tools serve several episodes. Each lives in `podcast/<project>/` with its own `source.json` (episode facts,
+audio, transcription settings, plus `clip_prefix`, `series`, `credit` and optional gate `rules`), `clips.json`,
+`storyboard/<id>.json`, `captions.json` and `PROGRESS.md`. Clip ids are unique across projects, so `out/podcast/<id>/`
+and `publish/ledger_podcast_reels.json` stay flat; every script finds the project from the clip id
+(`pipeline/podcast_common.py`).
+
+| Project | Episode | Clips | Series | State |
+|---|---|---|---|---|
+| `fanjan_277` | Fanjan 277, «كيف تنجح العلاقات مع ياسر الحزيمي» (Thmanyah) | `c01`–`c38` | «علاقات» | 38 published, branded « - v2 »; c03 and c25 « - v3 » (Quran phrase hidden) |
+| `fahem_36` | Fahem Podcast 36, «سلسلة تذوق العبادات - (1) الصلاة» with Dr Ahmed Al-Arabi (Egyptian dialect) | `f01`… | «تذوق العبادات» | owner request 2026-12-22: same treatment, drafts with the brand; see `podcast/fahem_36/PROGRESS.md` |
+
+- New episode: create `podcast/<project>/source.json` (copy `fahem_36`), download the audio (section 5), run pass 1,
+  pick clips, then follow the same steps. Build one project only with `PREFIX=f bash scripts/podcast_queue.sh`.
+- **Quran phrases are never captioned** (owner rule 1, CLAUDE.md). The build hides every word of a run of 3 or more
+  words that also appears in the Quran text (from the API, cached in `data/quran_simple_clean.json`): the voice is
+  heard, the caption is not. Hadith quotes are hidden by hand with the storyboard field `"no_captions": [[a, b], …]`
+  (seconds in the clip). The review sheet shows hidden words in ⟦…⟧. The gate refuses labels that look like Quran
+  wording.
+- **Worship episodes (`fahem_36`):** no act of worship is acted out: nobody prays, makes ablution or raises hands on
+  screen; `source.json` rules forbid `kneel` and `hands_up`, and keep `mosque_in`/`mosque_out` calm (no celebration,
+  clapping, confetti or hearts). Companions, the Prophet ﷺ and the early scholars' acts of worship are told with places
+  and objects (the mosque, a lantern, a closed book on a stand, prayer beads, a prayer rug lying on the floor), never
+  with a figure praying.
+
 ## 1. Owner decisions (2026-12-18)
 - **Source:** Fanjan podcast (Thmanyah), episode 277, «كيف تنجح العلاقات مع ياسر الحزيمي», YouTube `pJ0auP7dbcY`,
   November 2022, about 3 h 3 min. Facts in `podcast/fanjan_277/source.json`.

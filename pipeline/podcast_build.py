@@ -65,8 +65,10 @@ def prepare(cid, project):
         raise SystemExit(f"FAILED: no pass-2 words for {cid} (run podcast_transcribe.py {project} --clip {cid})")
     W = json.loads(wf.read_text(encoding="utf-8"))
     dur = round(clip["end"] - clip["start"], 3)
-    words = [{"w": w["w"], "s": round(w["s"] - clip["start"], 2), "e": round(w["e"] - clip["start"], 2)}
-             for s in W["segments"] for w in s["words"] if 0.02 <= w["s"] - clip["start"] < dur - 0.05]
+    # every word heard inside the clip: a first word Whisper times at 0.0 belongs to the clip (dropping it once lost a
+    # negation from the captions), so keep any word that ends after the clip starts and starts before it ends
+    words = [{"w": w["w"], "s": round(max(0.0, w["s"] - clip["start"]), 2), "e": round(w["e"] - clip["start"], 2)}
+             for s in W["segments"] for w in s["words"] if w["e"] - clip["start"] > 0.08 and w["s"] - clip["start"] < dur - 0.05]
     # Quran quotes in the guest's speech: the voice stays, the caption is hidden (never type Quran text on screen),
     # plus any hand-marked no_captions ranges (hadith quotes) from the storyboard
     qm = PC.quran_mask([w["w"] for w in words])
@@ -151,7 +153,8 @@ def main():
     review_pdf(rd, clip, sb, out)
     rel = {"id": cid, "title": rd["title"], "style": rd["style"], "duration": rd["duration"], "built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
            "video": "video.mp4", "video_sha256": sha256(out / "video.mp4"), "preview": "preview.mp4", "cover": "cover.jpg", "review": "review_sheet.pdf",
-           "storyboard_sha256": sha256(ROOT / "podcast" / project / "storyboard" / f"{cid}.json"), "engine_sha256": eng}
+           "storyboard_sha256": sha256(ROOT / "podcast" / project / "storyboard" / f"{cid}.json"), "engine_sha256": eng,
+           "words_rule": 2}   # 2: a first word timed at 0.0 is captioned (2026-12-22)
     (out / "release.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
     # owner request 2026-12-20: logo + @without_riya2 on every frame and the brand end card (updates release.json)
     run(PY + [ROOT / "pipeline" / "podcast_brand.py", cid], "brand", env=env)

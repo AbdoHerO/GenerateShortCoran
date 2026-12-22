@@ -1,0 +1,610 @@
+{
+ "clip": "f02",
+ "style": "parchment",
+ "title": "الدراهم المعطرة",
+ "summary": "A man walks into a quiet mosque hall and sits by a closed book on its stand as the lanterns light one by one: in worship we deal with the Greatest. At home he picks up a shabby sack to offer, the colours go gray, he shakes his head and drops it; then, rewound, he lifts a wrapped gift with both hands while a plant grows a little more at every 'best' and flowers, and the gift opens in light. In an old arcade, objects only: a perfume bottle rises over a stack of coins and sprays them in sparkles, the coins slide on their own to a house door that opens on two poor men, who receive them gratefully as the camera pulls out.",
+ "emphasis": [
+  "أعظم",
+  "ندرك",
+  "أحسن",
+  "أتقنه",
+  "الدراهم"
+ ],
+ "thumb_at": 28.8,
+ "cast": {
+  "A": {
+   "kind": "man",
+   "look": 1
+  },
+  "P": {
+   "kind": "elder",
+   "look": 4
+  },
+  "Q": {
+   "kind": "man",
+   "look": 2
+  }
+ },
+ "scenes": [
+  {
+   "at": 0.0,
+   "set": "mosque_in",
+   "mood": "dim",
+   "transition": "fade",
+   "cast": {
+    "A": {
+     "x": -150,
+     "dir": 1,
+     "hidden": true
+    }
+   },
+   "props": [
+    {
+     "id": "bs1",
+     "kind": "book_stand",
+     "x": 560,
+     "state": 0.2
+    },
+    {
+     "id": "lt1",
+     "kind": "lantern",
+     "x": 380,
+     "y": 520,
+     "state": 0.2
+    },
+    {
+     "id": "lt2",
+     "kind": "lantern",
+     "x": 760,
+     "y": 560,
+     "state": 0.2
+    }
+   ],
+   "camera": {
+    "z": 1.25,
+    "x": 420
+   },
+   "extras": 0,
+   "beats": [
+    {
+     "at": 0.1,
+     "do": "enter",
+     "who": "A",
+     "from": "left",
+     "x": 380,
+     "dur": 1.6
+    },
+    {
+     "at": 0.2,
+     "do": "camera",
+     "z": 1.15,
+     "x": 480,
+     "dur": 3.0
+    },
+    {
+     "at": 1.9,
+     "do": "pose",
+     "who": "A",
+     "p": "sit"
+    },
+    {
+     "at": 2.7,
+     "do": "prop",
+     "id": "lt1",
+     "state": 1,
+     "dur": 0.8
+    },
+    {
+     "at": 2.75,
+     "do": "label",
+     "text": "أعظم",
+     "x": 540,
+     "y": 800,
+     "dur": 1.4
+    },
+    {
+     "at": 3.5,
+     "do": "prop",
+     "id": "lt2",
+     "state": 1,
+     "dur": 0.8
+    },
+    {
+     "at": 4.4,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 3.0
+    },
+    {
+     "at": 5.5,
+     "do": "gesture",
+     "who": "A",
+     "g": "chest",
+     "dur": 1.4
+    },
+    {
+     "at": 6.8,
+     "do": "camera",
+     "z": 1.3,
+     "x": 460,
+     "dur": 2.0
+    },
+    {
+     "at": 8.05,
+     "do": "bubble",
+     "who": "A",
+     "icon": "idea",
+     "dur": 1.2
+    },
+    {
+     "at": 8.6,
+     "do": "gesture",
+     "who": "A",
+     "g": "think",
+     "dur": 1.2
+    },
+    {
+     "at": 9.3,
+     "do": "prop",
+     "id": "bs1",
+     "state": 0.8,
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "at": 9.9,
+   "set": "home",
+   "mood": "day",
+   "transition": "slide",
+   "cast": {
+    "A": {
+     "x": 280,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "tb1",
+     "kind": "table",
+     "x": 620
+    },
+    {
+     "id": "bg1",
+     "kind": "bag",
+     "x": 560,
+     "y": 150,
+     "s": 0.6,
+     "state": 0.1
+    },
+    {
+     "id": "gf1",
+     "kind": "gift",
+     "x": 670,
+     "y": 150,
+     "s": 0.6,
+     "state": 0
+    },
+    {
+     "id": "tc1",
+     "kind": "trashbin",
+     "x": 920
+    }
+   ],
+   "camera": {
+    "z": 1.15,
+    "x": 520
+   },
+   "extras": 0,
+   "beats": [
+    {
+     "at": 10.0,
+     "do": "walk_to",
+     "who": "A",
+     "x": 460,
+     "dur": 1.0
+    },
+    {
+     "at": 10.1,
+     "do": "camera",
+     "z": 1.25,
+     "x": 560,
+     "dur": 2.0
+    },
+    {
+     "at": 11.1,
+     "do": "gesture",
+     "who": "A",
+     "g": "think",
+     "dur": 1.0
+    },
+    {
+     "at": 12.3,
+     "do": "hold",
+     "who": "A",
+     "id": "bg1"
+    },
+    {
+     "at": 12.9,
+     "do": "mood",
+     "to": "gray",
+     "dur": 0.8
+    },
+    {
+     "at": 13.2,
+     "do": "gesture",
+     "who": "A",
+     "g": "give",
+     "dur": 1.0
+    },
+    {
+     "at": 14.4,
+     "do": "bubble",
+     "who": "A",
+     "icon": "cross",
+     "dur": 1.2
+    },
+    {
+     "at": 14.6,
+     "do": "gesture",
+     "who": "A",
+     "g": "shake_head",
+     "dur": 0.9
+    },
+    {
+     "at": 15.3,
+     "do": "drop",
+     "who": "A",
+     "id": "bg1",
+     "x": 380
+    }
+   ]
+  },
+  {
+   "at": 15.8,
+   "set": "home",
+   "mood": "warm",
+   "transition": "rewind",
+   "cast": {
+    "A": {
+     "x": 460,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "tb2",
+     "kind": "table",
+     "x": 620
+    },
+    {
+     "id": "gf2",
+     "kind": "gift",
+     "x": 640,
+     "y": 150,
+     "s": 0.6,
+     "state": 0
+    },
+    {
+     "id": "pl1",
+     "kind": "plant",
+     "x": 880,
+     "state": 0.2
+    }
+   ],
+   "camera": {
+    "z": 1.25,
+    "x": 560
+   },
+   "extras": 0,
+   "beats": [
+    {
+     "at": 15.9,
+     "do": "hold",
+     "who": "A",
+     "id": "gf2"
+    },
+    {
+     "at": 16.0,
+     "do": "camera",
+     "z": 1.15,
+     "x": 640,
+     "dur": 2.0
+    },
+    {
+     "at": 16.4,
+     "do": "gesture",
+     "who": "A",
+     "g": "carry",
+     "dur": 1.4
+    },
+    {
+     "at": 17.7,
+     "do": "prop",
+     "id": "pl1",
+     "state": 0.45,
+     "dur": 0.6
+    },
+    {
+     "at": 17.8,
+     "do": "bubble",
+     "who": "A",
+     "icon": "star",
+     "dur": 0.8
+    },
+    {
+     "at": 18.4,
+     "do": "prop",
+     "id": "pl1",
+     "state": 0.6,
+     "dur": 0.5
+    },
+    {
+     "at": 19.5,
+     "do": "prop",
+     "id": "pl1",
+     "state": 0.75,
+     "dur": 0.5
+    },
+    {
+     "at": 19.6,
+     "do": "fx",
+     "kind": "sparkle",
+     "dur": 1.0
+    },
+    {
+     "at": 20.6,
+     "do": "prop",
+     "id": "pl1",
+     "state": 0.9,
+     "dur": 0.5
+    },
+    {
+     "at": 21.4,
+     "do": "prop",
+     "id": "pl1",
+     "state": 1,
+     "dur": 0.5
+    },
+    {
+     "at": 21.5,
+     "do": "camera",
+     "z": 1.35,
+     "x": 600,
+     "dur": 1.5
+    },
+    {
+     "at": 22.9,
+     "do": "gesture",
+     "who": "A",
+     "g": "chest",
+     "dur": 1.2
+    },
+    {
+     "at": 23.0,
+     "do": "label",
+     "text": "أتقنه",
+     "x": 560,
+     "y": 800,
+     "dur": 1.4
+    },
+    {
+     "at": 23.6,
+     "do": "prop",
+     "id": "gf2",
+     "state": 1,
+     "dur": 0.8
+    },
+    {
+     "at": 25.0,
+     "do": "fx",
+     "kind": "sparkle",
+     "dur": 1.2
+    },
+    {
+     "at": 25.1,
+     "do": "bubble",
+     "who": "A",
+     "icon": "heart",
+     "dur": 1.0
+    },
+    {
+     "at": 25.8,
+     "do": "camera",
+     "z": 1.1,
+     "x": 560,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "at": 26.6,
+   "set": "arcade",
+   "mood": "warm",
+   "transition": "page",
+   "cast": {
+    "P": {
+     "x": 860,
+     "dir": -1,
+     "hidden": true
+    },
+    "Q": {
+     "x": 990,
+     "dir": -1,
+     "hidden": true
+    }
+   },
+   "props": [
+    {
+     "id": "tb3",
+     "kind": "table",
+     "x": 380
+    },
+    {
+     "id": "mo1",
+     "kind": "money",
+     "x": 350,
+     "y": 150,
+     "s": 0.8
+    },
+    {
+     "id": "bt1",
+     "kind": "bottle",
+     "x": 450,
+     "y": 150,
+     "s": 0.55
+    },
+    {
+     "id": "dr1",
+     "kind": "door",
+     "x": 860,
+     "state": 0
+    }
+   ],
+   "camera": {
+    "z": 1.35,
+    "x": 400
+   },
+   "extras": 0,
+   "beats": [
+    {
+     "at": 26.7,
+     "do": "camera",
+     "z": 1.3,
+     "x": 380,
+     "dur": 1.5
+    },
+    {
+     "at": 27.6,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 2.4
+    },
+    {
+     "at": 28.1,
+     "do": "move",
+     "id": "bt1",
+     "x": 370,
+     "y": 270,
+     "dur": 0.5
+    },
+    {
+     "at": 28.6,
+     "do": "fx",
+     "kind": "sparkle",
+     "dur": 1.2
+    },
+    {
+     "at": 28.9,
+     "do": "move",
+     "id": "bt1",
+     "x": 330,
+     "y": 290,
+     "dur": 0.4
+    },
+    {
+     "at": 29.0,
+     "do": "label",
+     "text": "الدراهم",
+     "x": 380,
+     "y": 800,
+     "dur": 1.3
+    },
+    {
+     "at": 29.4,
+     "do": "move",
+     "id": "bt1",
+     "x": 460,
+     "y": 150,
+     "dur": 0.5
+    },
+    {
+     "at": 29.9,
+     "do": "camera",
+     "z": 1.05,
+     "x": 600,
+     "dur": 1.8
+    },
+    {
+     "at": 30.2,
+     "do": "move",
+     "id": "mo1",
+     "x": 770,
+     "y": 120,
+     "dur": 1.2
+    },
+    {
+     "at": 30.5,
+     "do": "prop",
+     "id": "dr1",
+     "state": 1,
+     "dur": 0.6
+    },
+    {
+     "at": 30.9,
+     "do": "show",
+     "who": "P"
+    },
+    {
+     "at": 31.3,
+     "do": "show",
+     "who": "Q"
+    },
+    {
+     "at": 31.6,
+     "do": "hold",
+     "who": "P",
+     "id": "mo1"
+    },
+    {
+     "at": 32.0,
+     "do": "gesture",
+     "who": "P",
+     "g": "chest",
+     "dur": 1.4
+    },
+    {
+     "at": 32.3,
+     "do": "bubble",
+     "who": "Q",
+     "icon": "heart",
+     "dur": 1.2
+    },
+    {
+     "at": 33.5,
+     "do": "camera",
+     "z": 0.95,
+     "x": 560,
+     "dur": 3.6
+    },
+    {
+     "at": 34.0,
+     "do": "gesture",
+     "who": "Q",
+     "g": "nod",
+     "dur": 1.0
+    },
+    {
+     "at": 35.4,
+     "do": "bubble",
+     "who": "P",
+     "icon": "heart",
+     "dur": 1.0
+    },
+    {
+     "at": 36.4,
+     "do": "gesture",
+     "who": "P",
+     "g": "nod",
+     "dur": 0.7
+    }
+   ]
+  }
+ ],
+ "no_captions": [
+  [
+   33.0,
+   37.2
+  ]
+ ]
+}

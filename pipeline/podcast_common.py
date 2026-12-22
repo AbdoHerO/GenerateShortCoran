@@ -76,6 +76,10 @@ def quran_ngrams(n=3):
     return grams
 
 
+# everyday formulas that are speech, not a quotation, when they stand alone (a longer Quran run stays hidden)
+EVERYDAY = {("ان", "شاء", "الله"), ("ما", "شاء", "الله")}
+
+
 def quran_mask(words, n=3):
     """words: [str]. Returns a list of booleans, True where a word belongs to a Quran-matching run of >= n words."""
     g = quran_ngrams(n)
@@ -85,4 +89,16 @@ def quran_mask(words, n=3):
         if all(nw[i:i + n]) and tuple(nw[i:i + n]) in g:
             for k in range(i, i + n):
                 mask[k] = True
+    i = 0
+    while i < len(mask):                       # unmask a run that is exactly one everyday formula
+        if mask[i]:
+            j = i
+            while j < len(mask) and mask[j]:
+                j += 1
+            if tuple(nw[i:j]) in EVERYDAY:
+                for k in range(i, j):
+                    mask[k] = False
+            i = j
+        else:
+            i += 1
     return mask

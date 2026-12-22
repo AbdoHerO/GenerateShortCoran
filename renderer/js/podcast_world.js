@@ -388,7 +388,7 @@ export const SETS = {
     shape(() => { C.moveTo(330, P.gy - 520); C.quadraticCurveTo(330, P.gy - 790, 540, P.gy - 820); C.quadraticCurveTo(750, P.gy - 790, 750, P.gy - 520); C.closePath(); }, dome, 1702);
     stroke(() => { C.moveTo(540, P.gy - 820); C.lineTo(540, P.gy - 880); }, P.line || P.trim, 6, 1703);
     circ(540, P.gy - 890, 12, P.hi, 1704);
-    for (const mx of [-60, 1100]) {                                    // two minarets
+    for (const mx of [46, 1034]) {                                    // two minarets
       rect(mx - 34, P.gy - 900, 68, 900, wall, 1710 + mx); rect(mx - 46, P.gy - 760, 92, 22, P.wallShade, 1711 + mx, 6);
       shape(() => { C.moveTo(mx - 34, P.gy - 900); C.lineTo(mx, P.gy - 990); C.lineTo(mx + 34, P.gy - 900); C.closePath(); }, dome, 1712 + mx);
       if (P.silhouette) glow(mx, P.gy - 770, 60, P.lamp, 0.4);
@@ -610,7 +610,7 @@ const PROPS = {
   prayer_rug(st) { const o = clamp(st ?? 1); C.save(); C.scale(1, 0.32 + 0.68 * o);
     rect(-140, -26, 280, 26, P.silhouette ? '#3a2340' : '#8a2f3a', 2501, 6); rect(-126, -22, 252, 18, P.silhouette ? '#4a2c50' : '#a84050', 2502, 4);
     for (let i = 0; i < 9; i++) rect(-118 + i * 28, -18, 10, 10, P.hi, 0); C.restore(); },
-  misbaha(st) { for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; circ(Math.cos(a) * 30, -60 + Math.sin(a) * 40, 6, P.silhouette ? '#6b4a2e' : '#7a4a2a', 0); } rect(-4, -18, 8, 22, '#7a4a2a', 2510, 3); },
+  misbaha(st) { for (let i = 0; i < 20; i++) { const a = i / 20 * TAU; circ(Math.sin(a) * 11, 22 - Math.cos(a) * 17, 3.6, P.silhouette ? '#8a6440' : '#7a4a2a', 0); } rect(-2.5, 38, 5, 14, '#7a4a2a', 2510, 2); },
   lantern(st) { const on = clamp(st ?? 1); stroke(() => { C.moveTo(0, -260); C.lineTo(0, -200); }, P.line || '#7a5a3a', 3, 2520); glow(0, -150, 120, P.lamp, 0.5 * on);
     shape(() => { C.moveTo(-30, -200); C.lineTo(30, -200); C.lineTo(40, -130); C.lineTo(0, -100); C.lineTo(-40, -130); C.closePath(); }, on > 0.3 ? P.lamp : '#c9b79a', 2521); },
   book_stand(st) { stroke(() => { C.moveTo(-70, 0); C.lineTo(50, -110); C.moveTo(70, 0); C.lineTo(-50, -110); }, P.woodShade, 10, 2530);

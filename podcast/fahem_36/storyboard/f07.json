@@ -1,0 +1,143 @@
+{
+  "clip": "f07",
+  "style": "parchment",
+  "title": "أربعون عاما من الحضور",
+  "summary": "Before dawn a man of the early generations walks under the stars to the mosque and goes in before the call; the lantern lights, the dawn glows and calendar pages fly through the years outside the door. Inside, a row of prayer rugs unrolls and glows while he waits in front holding his beads: always the first row. Under a stone arcade an old man tells a young one he never missed the opening takbir in forty years except once, and the young man asks which; in a dim, quiet house the old man sits with his head bowed as the lantern sinks: the day his mother died. Then he walks calmly to the mosque and goes in to join the congregation, and the camera pulls back on the warm doorway.",
+  "emphasis": ["أربعين", "المسجد", "صف", "واحدة", "امي"],
+  "thumb_at": 1.2,
+  "cast": {
+    "S": {"kind": "man", "look": 3},
+    "M": {"kind": "elder", "look": 1},
+    "B": {"kind": "man", "look": 2}
+  },
+  "scenes": [
+    {
+      "at": 0.0, "set": "mosque_out", "mood": "night", "transition": "fade",
+      "cast": {"S": {"x": 140, "dir": 1}},
+      "props": [
+        {"id": "ln1", "kind": "lantern", "x": 300, "y": 620, "state": 0.4},
+        {"id": "cal1", "kind": "calendar", "x": 880, "y": 620, "state": 0},
+        {"id": "sn1", "kind": "sun", "x": 900, "y": 900, "hidden": true}
+      ],
+      "camera": {"z": 1.15, "x": 420},
+      "extras": 0,
+      "beats": [
+        {"at": 0.1, "do": "walk_to", "who": "S", "x": 540, "dur": 2.2},
+        {"at": 0.2, "do": "camera", "z": 1.05, "x": 540, "dur": 2.5},
+        {"at": 1.0, "do": "fx", "kind": "stars", "dur": 2.2},
+        {"at": 2.4, "do": "hide", "who": "S", "dur": 0.5},
+        {"at": 2.6, "do": "prop", "id": "ln1", "state": 1, "dur": 1.0},
+        {"at": 3.4, "do": "camera", "z": 1.3, "x": 540, "dur": 1.2},
+        {"at": 4.5, "do": "mood", "to": "dawn", "dur": 1.5},
+        {"at": 5.0, "do": "fx", "kind": "glow", "dur": 3.0},
+        {"at": 6.2, "do": "show", "id": "sn1", "dur": 0.8},
+        {"at": 7.3, "do": "prop", "id": "cal1", "state": 8, "dur": 3.0},
+        {"at": 7.4, "do": "camera", "z": 1.0, "x": 640, "dur": 2.0},
+        {"at": 8.8, "do": "fx", "kind": "motes", "dur": 2.4},
+        {"at": 10.4, "do": "mood", "to": "day", "dur": 0.8}
+      ]
+    },
+    {
+      "at": 11.4, "set": "mosque_in", "mood": "warm", "transition": "iris",
+      "cast": {"S": {"x": 170, "dir": 1, "pose": "sit"}},
+      "props": [
+        {"id": "pr1", "kind": "prayer_rug", "x": 340, "state": 0},
+        {"id": "pr2", "kind": "prayer_rug", "x": 560, "state": 0},
+        {"id": "pr3", "kind": "prayer_rug", "x": 780, "state": 0},
+        {"id": "mb1", "kind": "misbaha", "held_by": "S"}
+      ],
+      "camera": {"z": 1.2, "x": 460},
+      "extras": 0,
+      "beats": [
+        {"at": 11.5, "do": "camera", "z": 1.05, "x": 540, "dur": 2.5},
+        {"at": 12.0, "do": "prop", "id": "pr1", "state": 1, "dur": 0.6},
+        {"at": 12.3, "do": "prop", "id": "pr2", "state": 1, "dur": 0.6},
+        {"at": 12.6, "do": "prop", "id": "pr3", "state": 1, "dur": 0.6},
+        {"at": 13.4, "do": "bubble", "who": "S", "icon": "eye_off", "dur": 1.2},
+        {"at": 14.6, "do": "fx", "kind": "glow", "dur": 3.0},
+        {"at": 16.0, "do": "prop", "id": "pr2", "state": 0.9, "dur": 0.4},
+        {"at": 16.4, "do": "prop", "id": "pr2", "state": 1, "dur": 0.4},
+        {"at": 17.66, "do": "label", "text": "صف أول", "x": 540, "y": 780, "dur": 1.6},
+        {"at": 18.2, "do": "camera", "z": 0.95, "x": 520, "dur": 2.5},
+        {"at": 19.0, "do": "fx", "kind": "motes", "dur": 2.4},
+        {"at": 20.3, "do": "gesture", "who": "S", "g": "chest", "dur": 0.9}
+      ]
+    },
+    {
+      "at": 21.5, "set": "arcade", "mood": "day", "transition": "page",
+      "cast": {"M": {"x": 380, "dir": 1}, "B": {"x": 1200, "dir": -1, "hidden": true}},
+      "props": [
+        {"id": "cal2", "kind": "calendar", "x": 900, "y": 620, "state": 0},
+        {"id": "ck1", "kind": "clock", "x": 180, "y": 620, "state": 1},
+        {"id": "mb2", "kind": "misbaha", "held_by": "M"}
+      ],
+      "camera": {"z": 1.15, "x": 460},
+      "extras": 1,
+      "beats": [
+        {"at": 21.6, "do": "enter", "who": "B", "from": "right", "x": 620},
+        {"at": 22.0, "do": "camera", "z": 1.1, "x": 500, "dur": 2.0},
+        {"at": 22.5, "do": "gesture", "who": "B", "g": "wave_small", "dur": 0.8},
+        {"at": 23.3, "do": "gesture", "who": "M", "g": "nod", "dur": 0.8},
+        {"at": 24.1, "do": "talk", "who": "M", "dur": 1.4},
+        {"at": 25.6, "do": "gesture", "who": "B", "g": "think", "dur": 0.9},
+        {"at": 26.0, "do": "camera", "z": 1.2, "x": 480, "dur": 1.5},
+        {"at": 27.5, "do": "talk", "who": "M", "dur": 1.4},
+        {"at": 28.1, "do": "bubble", "who": "M", "icon": "clock", "dur": 1.0},
+        {"at": 29.3, "do": "prop", "id": "cal2", "state": 6, "dur": 2.0},
+        {"at": 29.92, "do": "counter", "n": 40, "dur": 1.2},
+        {"at": 31.12, "do": "counter", "n": 1, "dur": 1.2},
+        {"at": 31.3, "do": "gesture", "who": "M", "g": "point", "dur": 0.8},
+        {"at": 32.2, "do": "bubble", "who": "B", "icon": "question", "dur": 1.0},
+        {"at": 33.0, "do": "gesture", "who": "B", "g": "shrug", "dur": 0.8},
+        {"at": 33.7, "do": "camera", "z": 1.0, "x": 540, "dur": 0.6}
+      ]
+    },
+    {
+      "at": 34.3, "set": "home", "mood": "dim", "transition": "fade",
+      "cast": {"M": {"x": 260, "dir": 1, "pose": "sit"}},
+      "props": [
+        {"id": "dr1", "kind": "door", "x": 980, "state": 0},
+        {"id": "ln3", "kind": "lantern", "x": 660, "y": 640, "state": 0.8},
+        {"id": "ck2", "kind": "clock", "x": 520, "y": 660, "state": 1},
+        {"id": "fr1", "kind": "frame", "x": 820, "y": 600}
+      ],
+      "camera": {"z": 1.1, "x": 480},
+      "extras": 0,
+      "beats": [
+        {"at": 34.4, "do": "mood", "to": "gray", "dur": 1.0},
+        {"at": 34.6, "do": "gesture", "who": "M", "g": "sad", "dur": 1.4},
+        {"at": 35.2, "do": "prop", "id": "ln3", "state": 0.3, "dur": 1.5},
+        {"at": 36.0, "do": "camera", "z": 1.25, "x": 360, "dur": 2.5},
+        {"at": 37.6, "do": "gesture", "who": "M", "g": "head_in_hands", "dur": 1.4},
+        {"at": 38.4, "do": "bubble", "who": "M", "icon": "heart", "dur": 1.0},
+        {"at": 39.3, "do": "prop", "id": "ck2", "state": 3, "dur": 0.8},
+        {"at": 39.6, "do": "bubble", "who": "M", "icon": "clock", "dur": 0.7}
+      ]
+    },
+    {
+      "at": 40.3, "set": "mosque_out", "mood": "day", "transition": "slide",
+      "cast": {"M": {"x": 100, "dir": 1}},
+      "props": [
+        {"id": "ck3", "kind": "clock", "x": 860, "y": 520, "state": 1},
+        {"id": "ln4", "kind": "lantern", "x": 260, "y": 620, "state": 1},
+        {"id": "pl1", "kind": "plant", "x": 980, "state": 0.8}
+      ],
+      "camera": {"z": 1.15, "x": 400},
+      "extras": 0,
+      "beats": [
+        {"at": 40.4, "do": "walk_to", "who": "M", "x": 400, "dur": 2.0},
+        {"at": 40.6, "do": "camera", "z": 1.1, "x": 440, "dur": 2.0},
+        {"at": 41.2, "do": "bubble", "who": "M", "icon": "clock", "dur": 1.0},
+        {"at": 42.5, "do": "camera", "z": 1.05, "x": 540, "dur": 1.5},
+        {"at": 43.3, "do": "label", "text": "صلاة الجماعة", "x": 540, "y": 780, "dur": 1.4},
+        {"at": 43.5, "do": "bubble", "who": "M", "icon": "check", "dur": 1.0},
+        {"at": 44.8, "do": "walk_to", "who": "M", "x": 540, "dur": 1.2},
+        {"at": 45.8, "do": "fx", "kind": "glow", "dur": 3.9},
+        {"at": 46.2, "do": "hide", "who": "M", "dur": 0.5},
+        {"at": 46.7, "do": "mood", "to": "warm", "dur": 1.5},
+        {"at": 47.2, "do": "camera", "z": 0.9, "x": 540, "dur": 2.4},
+        {"at": 48.0, "do": "fx", "kind": "motes", "dur": 1.7}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261222-165822.zip",
+ "badges": [
+  {
+   "name": "تذوق العبادات",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "ألوان مسطحة",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "تذوق العبادات - عبادة على عجل - f01",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تذوق العبادات/ألوان مسطحة",
+   "badges": [
+    "تذوق العبادات",
+    "ألوان مسطحة",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«عبادة على عجل» · سلسلة تذوق العبادات\nد. أحمد العربي · فاهم بودكاست\nفاهم 36 | سلسلة تذوق العبادات - (1) الصلاة | مع د. أحمد العربي\nEpisode time 485.4–545.5 s · We often rush our daily worship just to tick it off before work; it is still rewarded, but it could be a flood of feelings if we tried to taste it.\n\nAudio rights: Owned by Fahem Podcast. Owner's request 2026-12-22: same treatment as Fanjan 277 (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fahem-36",
+    "flat",
+    "f01"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "f01 · fahem_36 · video sha256 328d0a2d16fb",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f01/pub/alaqat_f01.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f01/pub/alaqat_f01_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f01/pub/alaqat_f01_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/f01/pub/alaqat_f01_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "f01"
+ ],
+ "_video_sha256": {
+  "f01": "328d0a2d16fb91d29b89eef9c5c6bb90fb6be90ca2fbfa5887a13e4d567e796d"
+ }
+}

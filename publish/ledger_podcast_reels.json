@@ -55,6 +55,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxyvo99j02zf0utjo3sk86ox",
   "video_sha256": "0ea57f517e51742e99b1cb6547d6f7bfa9a778673fd1546b31135481557e36b6"
  },
+ "c03@v4": {
+  "creative": "علاقات - العفو قبل فوات الأوان - c03 - v4",
+  "import_id": "cmxyy641x02lk3dqb8gm7498r",
+  "published_at": "2026-12-22T16:58:04+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxyy6c0103300utj4rxcpglk",
+  "video_sha256": "0a1f80a6e9dd7a84ce7be791302ce031cd329f78e08aab4aa627061934c608d2"
+ },
  "c04": {
   "creative": "علاقات - أمير وأسير ونظير - c04",
   "import_id": "cmxtg26fv001z3dqb472dspej",
@@ -628,5 +636,13 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxvwn8r902ps0utj6hdlrkm9",
   "video_sha256": "e9d234dae83dd4abd3820b365f6a46c11a61bd0beb56695ce2eeca68c4db3297"
+ },
+ "f01": {
+  "creative": "تذوق العبادات - عبادة على عجل - f01",
+  "import_id": "cmxyy6uog02lp3dqblbdm8fwf",
+  "published_at": "2026-12-22T16:58:38+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxyy72w2033f0utjulgmzsqb",
+  "video_sha256": "328d0a2d16fb91d29b89eef9c5c6bb90fb6be90ca2fbfa5887a13e4d567e796d"
  }
 }

@@ -65,7 +65,7 @@ def cmd_plan(ids=None, mx=10):
     ledger = load_ledger()
     plan_clips = {c["id"]: c for _, c in PC.all_clips()}
     rels = []
-    for d in sorted(OUT.glob("c*")):
+    for d in sorted(p for p in OUT.iterdir() if p.name in plan_clips):
         rf = d / "release.json"
         if not rf.exists() or (ids and d.name not in ids) or (d / "HOLD").exists():
             continue
