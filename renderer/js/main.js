@@ -903,6 +903,78 @@ function drawOutro(t) {
   ctx.restore();
 }
 
+// ---- narration mode (prophet stories, pipeline/story_build.py): the passage's scenes play on the narrator's timeline,
+// and the narrator's line - a verbatim slice of a tafsir, never Quran text - takes the place of the verse card ----
+const narrLayout = new Map();
+function narrPages(n) {
+  if (narrLayout.has(n)) return narrLayout.get(n);
+  let fs = 50, lines;
+  for (; fs >= 40; fs -= 2) { lines = wrapAr(n.text, `700 ${fs}px ${UIF}`, 900); if (lines.length <= 4) break; }
+  const pages = [];
+  for (let i = 0; i < lines.length; i += 4) pages.push(lines.slice(i, i + 4));
+  // each page is on screen for its share of the characters (the voice reads at an even pace)
+  const tot = lines.reduce((s, l) => s + l.length + 1, 0);
+  let acc = 0;
+  const spans = pages.map((p) => { const s = acc / tot; acc += p.reduce((x, l) => x + l.length + 1, 0); return [s, acc / tot]; });
+  const r = { fs, pages, spans };
+  narrLayout.set(n, r);
+  return r;
+}
+function drawNarration(t, uiA) {
+  const N = D.narration;
+  if (!N?.length) return;
+  const n = N.find((x) => t >= x.start - 0.3 && t < x.end + 0.4);
+  if (!n) return;
+  const a = Math.min(ease.outCubic(prog(t, n.start - 0.3, n.start)), 1 - ease.inOutSine(prog(t, n.end + 0.05, n.end + 0.4))) * uiA;
+  if (a <= 0.01) return;
+  const L = narrPages(n), fs = L.fs, lh = fs * 1.6;
+  const f = clamp((t - n.start) / Math.max(0.1, n.end - n.start), 0, 1);
+  let pi = L.spans.findIndex(([, e]) => f < e);
+  if (pi < 0) pi = L.pages.length - 1;
+  const lines = L.pages[pi], [ps, pe] = L.spans[pi];
+  const pf = clamp((f - ps) / Math.max(0.01, pe - ps), 0, 1);
+  const pageA = L.pages.length > 1 ? Math.min(1, prog(f, ps, ps + 0.03) + (pi === 0 ? 1 : 0)) : 1;
+  const boxH = lines.length * lh + 140, y0 = 1232, x0 = 70, bw = W - 140;
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.translate(0, (1 - ease.outCubic(prog(t, n.start - 0.3, n.start + 0.1))) * 26);
+  ctx.save();
+  ctx.shadowColor = 'rgba(70,50,30,0.16)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 8;
+  ctx.fillStyle = 'rgba(255,253,248,0.97)';
+  ctx.beginPath(); ctx.roundRect(x0, y0, bw, boxH, 34); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = rgba(GOLD, 0.55); ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(x0 + 10, y0 + 10, bw - 20, boxH - 20, 26); ctx.stroke();
+  // the words fill with ink as the narrator reads them (right to left, line by line)
+  ctx.globalAlpha = a * pageA;
+  ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.font = `700 ${fs}px ${UIF}`;
+  const tot = lines.reduce((s, l) => s + l.length + 1, 0);
+  let acc = 0;
+  lines.forEach((ln, k) => {
+    const y = y0 + 64 + (k + 0.62) * lh;
+    const lw = ctx.measureText(ln).width, right = W / 2 + lw / 2;
+    const lp = clamp((pf * tot - acc) / (ln.length + 1), 0, 1);
+    acc += ln.length + 1;
+    ctx.fillStyle = '#b9b2a4'; ctx.fillText(ln, W / 2, y);
+    if (lp > 0) {
+      ctx.save(); ctx.beginPath(); ctx.rect(right - lw * lp - 4, y - fs * 1.2, lw * lp + 8, fs * 1.8); ctx.clip();
+      ctx.fillStyle = NAVY; ctx.fillText(ln, W / 2, y); ctx.restore();
+    }
+  });
+  // where the words come from, always shown under them
+  ctx.globalAlpha = a;
+  ctx.font = `800 30px ${UIF}`; ctx.fillStyle = '#a5762a';
+  ctx.fillText(n.source || '', W / 2, y0 + boxH - 34);
+  if (L.pages.length > 1) {
+    for (let k = 0; k < L.pages.length; k++) {
+      ctx.fillStyle = k === pi ? GOLD : '#d9d1c1';
+      ctx.beginPath(); ctx.arc(W / 2 + (k - (L.pages.length - 1) / 2) * 22, y0 + boxH + 30, 6, 0, TAU); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
 function renderAt(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1; ctx.shadowColor = 'transparent';
@@ -912,10 +984,14 @@ function renderAt(t) {
   drawLogo(t, cd ? 1 : ease.outCubic(prog(t, 0, 0.5)));
   drawTitle(t, uiA);
   drawFrame(t);
-  drawGlosses(t, uiA);
-  const card = drawCard(t, uiA);
-  drawTranslation(t, uiA, card.bottom);
-  drawDots(t, ease.outCubic(prog(t, cd + 0.3, cd + 0.8)));
+  if (D.narration) {
+    drawNarration(t, uiA);
+  } else {
+    drawGlosses(t, uiA);
+    const card = drawCard(t, uiA);
+    drawTranslation(t, uiA, card.bottom);
+    drawDots(t, ease.outCubic(prog(t, cd + 0.3, cd + 0.8)));
+  }
   drawCover(t);
   drawOutro(t);
 }

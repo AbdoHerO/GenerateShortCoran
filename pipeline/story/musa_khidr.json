@@ -1,0 +1,155 @@
+{
+ "id": "musa_khidr",
+ "series_ar": "قصص الأنبياء",
+ "series_en": "Stories of the Prophets",
+ "story_ar": "موسى والخضر",
+ "story_en": "Musa and al-Khidr",
+ "voice": "Mazen",
+ "narration_source": "التفسير الميسر",
+ "notes": [
+  "Narration pieces name only plain-letter search keys (from / to, inclusive); story_build.py cuts the exact text from the API data. No religious text is typed here.",
+  "Narration pieces are exact slices of Al-Muyassar (tafsir 16) for their verse, read by an AI voice; the Quran is only recited (ad-Dussary).",
+  "A piece never holds 4 or more consecutive Quran words (story_build.py checks it). Verses 69, 75 and 76 are left to the recitation for that reason, and clauses of 62, 65 and 82 are left out.",
+  "18:65: the clause «وهو نبي من أنبياء الله توفاه الله» is left out: al-Khidr's status is disputed and the rules never take a side."
+ ],
+ "parts": [
+  {
+   "n": 1,
+   "title_ar": "رحلة ملتقى البحرين",
+   "title_en": "Journey to the junction of the two seas",
+   "passages": [
+    "18_60-64_r97"
+   ],
+   "narration": [
+    {
+     "verse": "18:60"
+    },
+    {
+     "verse": "18:61"
+    },
+    {
+     "verse": "18:62",
+     "to": "غداءنا"
+    },
+    {
+     "verse": "18:63"
+    },
+    {
+     "verse": "18:64"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title_ar": "شرط الصبر",
+   "title_en": "The condition of patience",
+   "passages": [
+    "18_65-70_r97"
+   ],
+   "narration": [
+    {
+     "verse": "18:65",
+     "to": "عليه السلام"
+    },
+    {
+     "verse": "18:66"
+    },
+    {
+     "verse": "18:67"
+    },
+    {
+     "verse": "18:68"
+    },
+    {
+     "verse": "18:70"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title_ar": "خرق السفينة",
+   "title_en": "The ship",
+   "passages": [
+    "18_71-73_r97"
+   ],
+   "narration": [
+    {
+     "verse": "18:71"
+    },
+    {
+     "verse": "18:72"
+    },
+    {
+     "verse": "18:73"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title_ar": "الغلام",
+   "title_en": "The boy",
+   "passages": [
+    "18_74-76_r97"
+   ],
+   "narration": [
+    {
+     "verse": "18:74"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title_ar": "الجدار والفراق",
+   "title_en": "The wall and the parting",
+   "passages": [
+    "18_77-78_r97"
+   ],
+   "narration": [
+    {
+     "verse": "18:77"
+    },
+    {
+     "verse": "18:78"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title_ar": "حكمة الأفعال الثلاثة",
+   "title_en": "The wisdom of the three deeds",
+   "passages": [
+    "18_79-81_r97",
+    "18_82-82_r97"
+   ],
+   "narration": [
+    {
+     "verse": "18:79"
+    },
+    {
+     "verse": "18:80"
+    },
+    {
+     "verse": "18:81"
+    },
+    {
+     "verse": "18:82",
+     "to": "فيها الجدار"
+    },
+    {
+     "verse": "18:82",
+     "from": "وكان أبوهما",
+     "to": "رجلا صالحا"
+    },
+    {
+     "verse": "18:82",
+     "from": "وما فعلت يا موسى",
+     "to": "عن أمر الله"
+    },
+    {
+     "verse": "18:82",
+     "from": "ذلك الذي بينت"
+    }
+   ]
+  }
+ ]
+}
