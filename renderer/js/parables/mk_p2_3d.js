@@ -24,15 +24,15 @@ async function setup(k, d) {
   SHOTS = [
     { a: 0, b: cutA, id: 's1', x: 0.7, cam: (u) => ({ x: K.lerp(0, 0.8, u), z: K.lerp(0, 3.4, u), y: K.lerp(0, -0.5, u), pitch: -0.4 * u }), cast: (t, u) => [
       fig('musa', [K.lerp(24.5, 28, u), K.lerp(-0.2, 0.7, u)], { h: 2.5, walk: 1 }), fig('yusha', [K.lerp(22.6, 26.2, u), K.lerp(-2.0, -1.1, u)], { h: 2.5, walk: 1 }), fig('khidr', [37, 3.0], { h: 2.5 })] },
-    { a: cutA, b: cutB, id: 's2', x: 0.45, cam: (u) => { const e = K.ease.inOutCubic(K.clamp(u * 1.12)); return { yaw: K.lerp(-9, 1.6, e), x: K.lerp(-0.3, 1.0, e), z: K.lerp(0, 0.9, u), pitch: -0.5 }; }, cast: (t, u) => {
+    { a: cutA, b: cutB, id: 's2', x: 0.45, cam: (u) => { const e = K.ease.inOutCubic(K.clamp(u * 1.12)); return { yaw: K.lerp(-9, 1.4, e), x: K.lerp(-0.1, 0.35, e), z: K.lerp(0, 0.5, u), pitch: -2.0, zoom: 1.03 }; }, cast: (t, u) => {
       const e = K.ease.outCubic(K.clamp(u / 0.8)), w = 1 - K.sstep(0.55, 0.8, u);
-      return [fig('musa', [K.lerp(7.6, 11.0, e), K.lerp(-3.1, -0.55, e)], { walk: w }), fig('yusha', [K.lerp(6.6, 9.8, e), K.lerp(-4.3, -2.35, e)], { walk: w, seed: 4 }), fig('khidr', [15.0, 1.7], { seed: 7, h: 1.9 })]; } },
+      return [fig('musa', [K.lerp(7.2, 8.4, e), K.lerp(-2.5, -0.35, e)], { walk: w }), fig('yusha', [K.lerp(7.4, 8.3, e), K.lerp(-3.8, -1.55, e)], { walk: w, seed: 4 }), fig('khidr', [15.0, 1.7], { seed: 7, h: 1.9 })]; } },
     { a: cutB, b: cutC, id: 's3', x: 0.4, cam: (u) => ({ x: K.lerp(-0.16, 0.20, u), z: K.lerp(0.1, 0.85, K.ease.inOutSine(u)), y: K.lerp(0.04, -0.12, u), zoom: 1.04 }), cast: (t) => {
       const sp = talk(t, n2.start + 0.2, cutC + 9), bow = Math.sin(Math.PI * K.prog(t, n2.start, n2.start + 1.3));   // «فسلّم عليه موسى»
       return [fig('musa', [6.4, -0.76 + 0.10 * K.sstep(cutB, cutB + 1.2, t)], { say: sp, tilt: 0.05 + 0.13 * bow, dip: 14 * bow }), fig('khidr', [6.5, 0.92], { seed: 7, tilt: -0.02 }), fig('yusha', [11.2, -2.5], { seed: 4 })]; } },
-    { a: cutC, b: cutD, id: 's4', x: 0.4, cam: (u) => ({ x: K.lerp(0.32, -0.12, u), z: K.lerp(0, 0.5, u) }), cast: (t) => [
-      fig('khidr', [6.6, 0.42], { seed: 7, say: 0.12 }), fig('musa', [3.3, -0.92], { say: talk(t, cutC, n2.end), blur: 7 })] },
-    { a: cutD, b: 1e9, id: 's3', x: 0, cam: (u, t) => { const e = K.ease.inOutSine(K.prog(t, cutD, T.end + 1)); return { x: K.lerp(0.62, 0.34, e), z: K.lerp(1.9, 1.15, e), y: K.lerp(-0.25, -0.1, e), yaw: K.lerp(2.4, 0.8, e), pitch: -0.6 }; }, cast: (t) => [
+    { a: cutC, b: cutD, id: 's4', x: 0.4, cam: (u) => ({ x: K.lerp(0.14, -0.14, u), z: K.lerp(0.12, 0.6, u), zoom: 1.04 }), cast: (t) => [
+      fig('khidr', [6.8, 0.86], { seed: 7, say: 0.12 }), fig('musa', [4.7, -0.74], { say: talk(t, cutC, n2.end), blur: 4 })] },
+    { a: cutD, b: 1e9, id: 's3', x: 0, cam: (u, t) => { const e = K.ease.inOutSine(K.prog(t, cutD, T.end + 1)); return { x: K.lerp(0.20, 0.10, e), z: K.lerp(1.30, 0.75, e), y: K.lerp(-0.22, -0.08, e), pitch: -0.4 }; }, cast: (t) => [
       fig('musa', [6.4, -0.66], { tilt: 0.03 }), fig('khidr', [6.5, 0.92], { seed: 7, say: word(t), tilt: -0.05 }), fig('yusha', [11.2, -2.5], { seed: 4 })] },
   ];
 }
@@ -79,11 +79,9 @@ function shot(c, S, t) {
   const u = K.clamp((t - S.a) / (Math.min(S.b, T.end + 2) - S.a)), cam = SET.camera(S.id, S.cam(u, t));
   c.globalAlpha = 1; c.clearRect(0, 0, W, H);
   c.drawImage(SET.render(S.id, cam, t, ['sky']), 0, 0); gulls(c, t, S.id, cam);
-  c.drawImage(SET.render(S.id, cam, t, ['back', 'rock']), 0, 0);
+  c.drawImage(SET.render(S.id, cam, t, ['back', 'rock', 'front']), 0, 0);      // the grass stays behind the lights: a name is never covered
   const cast = S.cast(t, u).sort((a, b) => b.spot[0] - a.spot[0]);
-  for (const f of cast) if (!f.blur) drawFig(c, cam, f, S.id, t);
-  c.drawImage(SET.render(S.id, cam, t, ['front']), 0, 0);
-  for (const f of cast) if (f.blur) drawFig(c, cam, f, S.id, t);
+  for (const f of cast) drawFig(c, cam, f, S.id, t);
   K.motes(c, t, { n: 16, y0: 700, y1: 1500, a: 0.35, r: [1.2, 3], col: '#fff0cf', seed: 12 });
 }
 
@@ -95,9 +93,16 @@ function draw(ctx, t) {
   } else ctx.drawImage(BUF, 0, 0);
 }
 
+// for tests: share of the lower 55 % of the frame where the camera sees past the edge of the plate (must be 0)
+function empty(t) {
+  const i = Math.max(0, SHOTS.findIndex((s) => t < s.b)), S = SHOTS[i], u = K.clamp((t - S.a) / (Math.min(S.b, T.end + 2) - S.a));
+  const [c, x] = K.mk(135, 240); x.drawImage(SET.render(S.id, SET.camera(S.id, S.cam(u, t)), t, ['back']), 0, 0, 135, 240);
+  const p = x.getImageData(0, 108, 135, 132).data; let n = 0; for (let k = 3; k < p.length; k += 4) if (p[k] < 250) n++; return n / (135 * 132);
+}
+
 export default {
-  style: 'story', setup, draw,
+  style: 'story', setup, draw, empty,
   hookRegion: { top: 250, bottom: 690 }, hookBias: 0.12,
   endRegion: { top: 220, bottom: 1180 }, endBias: 0.2,
-  scrim: 0.34, vignette: 0.30, grain: 0.02,
+  scrim: 0.27, vignette: 0.30, grain: 0.02,
 };
