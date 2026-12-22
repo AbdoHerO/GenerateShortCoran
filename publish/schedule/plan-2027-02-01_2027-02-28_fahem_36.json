@@ -1,0 +1,297 @@
+{
+ "summary": {
+  "from": "2027-02-01",
+  "to": "2027-02-28",
+  "slots_utc": {
+   "podcast": "16:00"
+  },
+  "project": "fahem_36",
+  "series": "تذوق العبادات",
+  "counts": {
+   "podcast": 28
+  },
+  "note": "Owner request 2026-12-22: the «تذوق العبادات» reels after the Fanjan reels (c38 on 2027-01-27), one a day at the podcast slot; nothing else moved."
+ },
+ "items": [
+  {
+   "at": "2027-02-01T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f01",
+   "ledger_key": "f01",
+   "creative_id": "cmxyy72w2033f0utjulgmzsqb",
+   "name": "تذوق العبادات - عبادة على عجل - f01",
+   "title": "عبادة على عجل"
+  },
+  {
+   "at": "2027-02-02T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f02",
+   "ledger_key": "f02",
+   "creative_id": "cmxyynsp8034f0utj5h5d3shf",
+   "name": "تذوق العبادات - الدراهم المعطرة - f02",
+   "title": "الدراهم المعطرة"
+  },
+  {
+   "at": "2027-02-03T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f03",
+   "ledger_key": "f03",
+   "creative_id": "cmxz2cezt03i30utjnr35cbzd",
+   "name": "تذوق العبادات - دواء في متناول اليد - f03",
+   "title": "دواء في متناول اليد"
+  },
+  {
+   "at": "2027-02-04T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f04",
+   "ledger_key": "f04",
+   "creative_id": "cmxyz4o9e035i0utjgot8cwnx",
+   "name": "تذوق العبادات - مقياس التدين الحقيقي - f04",
+   "title": "مقياس التدين الحقيقي"
+  },
+  {
+   "at": "2027-02-05T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f05",
+   "ledger_key": "f05",
+   "creative_id": "cmxyynvxd034q0utjog3d21a7",
+   "name": "تذوق العبادات - ليست شريطا مسجلا - f05",
+   "title": "ليست شريطا مسجلا"
+  },
+  {
+   "at": "2027-02-06T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f06",
+   "ledger_key": "f06@v2",
+   "creative_id": "cmxz2ssy403kg0utjtpiyp6ex",
+   "name": "تذوق العبادات - كأنها المرة الأخيرة - f06 - v2",
+   "title": "كأنها المرة الأخيرة"
+  },
+  {
+   "at": "2027-02-07T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f07",
+   "ledger_key": "f07",
+   "creative_id": "cmxyz4y5v03640utjp69p7t9o",
+   "name": "تذوق العبادات - أربعون عاما من الحضور - f07",
+   "title": "أربعون عاما من الحضور"
+  },
+  {
+   "at": "2027-02-08T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f08",
+   "ledger_key": "f08",
+   "creative_id": "cmxyzn7qg037d0utjyucrdlwq",
+   "name": "تذوق العبادات - هيبة اللقاء - f08",
+   "title": "هيبة اللقاء"
+  },
+  {
+   "at": "2027-02-09T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f09",
+   "ledger_key": "f09",
+   "creative_id": "cmxyz53mv036f0utjux7yh5j6",
+   "name": "تذوق العبادات - مطرقة الحداد - f09",
+   "title": "مطرقة الحداد"
+  },
+  {
+   "at": "2027-02-10T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f10",
+   "ledger_key": "f10",
+   "creative_id": "cmxyznfsn037o0utju401l2tb",
+   "name": "تذوق العبادات - حالة طوارئ يومية - f10",
+   "title": "حالة طوارئ يومية"
+  },
+  {
+   "at": "2027-02-11T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f11",
+   "ledger_key": "f11",
+   "creative_id": "cmxyznorb037z0utj0yjpp69x",
+   "name": "تذوق العبادات - الوقت لا يكفيه - f11",
+   "title": "الوقت لا يكفيه"
+  },
+  {
+   "at": "2027-02-12T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f12",
+   "ledger_key": "f12",
+   "creative_id": "cmxz02vls038x0utjz5usej78",
+   "name": "تذوق العبادات - الفرش المبللة - f12",
+   "title": "الفرش المبللة"
+  },
+  {
+   "at": "2027-02-13T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f13",
+   "ledger_key": "f13",
+   "creative_id": "cmxz032ik03980utjb1isjzii",
+   "name": "تذوق العبادات - حين تذوب الهموم - f13",
+   "title": "حين تذوب الهموم"
+  },
+  {
+   "at": "2027-02-14T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f14",
+   "ledger_key": "f14",
+   "creative_id": "cmxz0iaqs03a70utjc5miwr6e",
+   "name": "تذوق العبادات - أبواب الملوك - f14",
+   "title": "أبواب الملوك"
+  },
+  {
+   "at": "2027-02-15T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f15",
+   "ledger_key": "f15",
+   "creative_id": "cmxz03bja039j0utjqy9iigcc",
+   "name": "تذوق العبادات - مائة خطوة - f15",
+   "title": "مائة خطوة"
+  },
+  {
+   "at": "2027-02-16T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f16",
+   "ledger_key": "f16",
+   "creative_id": "cmxz0ij8d03ai0utjc6nklsoo",
+   "name": "تذوق العبادات - مروحة القلب - f16",
+   "title": "مروحة القلب"
+  },
+  {
+   "at": "2027-02-17T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f17",
+   "ledger_key": "f17",
+   "creative_id": "cmxz0imk403at0utj0l12zwe6",
+   "name": "تذوق العبادات - لا تنتظر النداء - f17",
+   "title": "لا تنتظر النداء"
+  },
+  {
+   "at": "2027-02-18T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f18",
+   "ledger_key": "f18",
+   "creative_id": "cmxz11ax403cv0utj5yujvqcn",
+   "name": "تذوق العبادات - حياة مضيئة - f18",
+   "title": "حياة مضيئة"
+  },
+  {
+   "at": "2027-02-19T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f19",
+   "ledger_key": "f19",
+   "creative_id": "cmxz0irgu03b40utjzgja06ng",
+   "name": "تذوق العبادات - تكبيرة صادقة - f19",
+   "title": "تكبيرة صادقة"
+  },
+  {
+   "at": "2027-02-20T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f20",
+   "ledger_key": "f20",
+   "creative_id": "cmxz11fni03d60utjixtwd2vd",
+   "name": "تذوق العبادات - منبه القلب - f20",
+   "title": "منبه القلب"
+  },
+  {
+   "at": "2027-02-21T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f21",
+   "ledger_key": "f21",
+   "creative_id": "cmxz11n9n03dh0utjrkfm0jpz",
+   "name": "تذوق العبادات - من الجرثومة إلى المجرة - f21",
+   "title": "من الجرثومة إلى المجرة"
+  },
+  {
+   "at": "2027-02-22T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f22",
+   "ledger_key": "f22",
+   "creative_id": "cmxz1hax803eq0utjphc8r7i5",
+   "name": "تذوق العبادات - هبة لا تشترى - f22",
+   "title": "هبة لا تشترى"
+  },
+  {
+   "at": "2027-02-23T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f23",
+   "ledger_key": "f23",
+   "creative_id": "cmxz1hh6m03f10utj44lkco6s",
+   "name": "تذوق العبادات - لن تصل وحدك - f23",
+   "title": "لن تصل وحدك"
+  },
+  {
+   "at": "2027-02-24T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f24",
+   "ledger_key": "f24",
+   "creative_id": "cmxz1wx0r03gu0utjqfgxwnmm",
+   "name": "تذوق العبادات - ماذا قرأت اليوم - f24",
+   "title": "ماذا قرأت اليوم"
+  },
+  {
+   "at": "2027-02-25T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f25",
+   "ledger_key": "f25",
+   "creative_id": "cmxz1hn4z03fc0utjdn0xm0nu",
+   "name": "تذوق العبادات - لمن تنحني - f25",
+   "title": "لمن تنحني"
+  },
+  {
+   "at": "2027-02-26T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f26",
+   "ledger_key": "f26",
+   "creative_id": "cmxz2clcm03ie0utjdp96imx4",
+   "name": "تذوق العبادات - من العادة إلى الثمرة - f26",
+   "title": "من العادة إلى الثمرة"
+  },
+  {
+   "at": "2027-02-27T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f27",
+   "ledger_key": "f27",
+   "creative_id": "cmxz1x1bk03h50utjlgty7sk5",
+   "name": "تذوق العبادات - الجلسة الثمينة - f27",
+   "title": "الجلسة الثمينة"
+  },
+  {
+   "at": "2027-02-28T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "f28",
+   "ledger_key": "f28",
+   "creative_id": "cmxz2cr3a03ip0utjnw591vhj",
+   "name": "تذوق العبادات - خطوة بعد خطوة - f28",
+   "title": "خطوة بعد خطوة"
+  }
+ ]
+}

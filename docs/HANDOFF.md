@@ -281,6 +281,10 @@ works, the 5 styles).
   version; `pipeline/podcast_reschedule.py <plan>` moved each future calendar slot to the newest version (c01 and c02
   had already been posted).
 - Build one project: `PREFIX=f SHARD=0 NSHARD=2 bash scripts/podcast_queue.sh` (and `SHARD=1`).
+- **Calendar (owner, 2026-12-22):** the 28 «تذوق العبادات» reels post one a day at 16:00 UTC from 1 to 28 Feb 2027,
+  after the Fanjan reels (c38 on 27 Jan), on Facebook, Instagram, TikTok and YouTube (title «<reel title> | تذوق
+  العبادات»). `pipeline/podcast_schedule.py <project> --from <date>` planned them; plan and state:
+  `publish/schedule/plan-2027-02-01_2027-02-28_fahem_36.json`. Nothing else in the calendar was moved.
 
 ### 8.1 What it is
 - **Source:** Fanjan podcast (Thmanyah) episode 277, «كيف تنجح العلاقات مع ياسر الحزيمي», YouTube `pJ0auP7dbcY`,

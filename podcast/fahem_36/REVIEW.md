@@ -1,6 +1,7 @@
 # Fahem 36 «تذوق العبادات»: points for the owner's review (2026-12-22)
 
-All 28 reels are Creative Hub drafts (folder `reels/تذوق العبادات/<style>`), each with its review sheet PDF. The
+All 28 reels are Creative Hub drafts (folder `reels/تذوق العبادات/<style>`), each with its review sheet PDF, and are
+planned one a day at 16:00 UTC from 1 to 28 Feb 2027 (Facebook, Instagram, TikTok, YouTube). The
 sheet lists every caption; words in ⟦…⟧ are heard in the guest's voice but never shown (Quran, hadith, unverified
 sayings, misheard words that would change the meaning). Captions come from Whisper (Egyptian dialect): check them by
 ear. Nobody prays, bows, kneels, raises hands or makes ablution on screen; no Prophet, Companion or angel is drawn.
