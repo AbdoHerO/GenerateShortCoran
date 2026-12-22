@@ -1,8 +1,8 @@
-# Podcast reels (fahem_36): progress (generated 2026-12-22 17:39 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fahem_36): progress (generated 2026-12-22 17:51 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 28 · storyboards 28 · gate passed 26 · pass-2 words 25 · built 10 · published 10
+**Totals:** clips 28 · storyboards 28 · gate passed 28 · pass-2 words 28 · built 14 · published 13
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -17,12 +17,12 @@
 | f09 | مطرقة الحداد | 44 s | parchment | yes | PASSED | yes | yes | draft |
 | f10 | حالة طوارئ يومية | 64 s | flat | yes | PASSED | yes | yes | draft |
 | f11 | الوقت لا يكفيه | 62 s | night | yes | PASSED | yes | yes | draft |
-| f12 | الفرش المبللة | 70 s | painterly | yes | PASSED | yes | - | - |
-| f13 | حين تذوب الهموم | 54 s | painterly | yes | PASSED | yes | yes | - |
-| f14 | أبواب الملوك | 31 s | parchment | yes | PASSED | yes | - | - |
-| f15 | مائة خطوة | 61 s | flat | yes | PASSED | yes | - | - |
+| f12 | الفرش المبللة | 70 s | painterly | yes | PASSED | yes | yes | draft |
+| f13 | حين تذوب الهموم | 54 s | painterly | yes | PASSED | yes | yes | draft |
+| f14 | أبواب الملوك | 31 s | parchment | yes | PASSED | yes | yes | - |
+| f15 | مائة خطوة | 61 s | flat | yes | PASSED | yes | yes | draft |
 | f16 | مروحة القلب | 45 s | flat | yes | PASSED | yes | - | - |
-| f17 | لا تنتظر النداء | 60 s | parchment | yes | PASSED | yes | - | - |
+| f17 | لا تنتظر النداء | 60 s | parchment | yes | PASSED | yes | yes | - |
 | f18 | حياة مضيئة | 57 s | night | yes | PASSED | yes | - | - |
 | f19 | تكبيرة صادقة | 42 s | doodle | yes | PASSED | yes | - | - |
 | f20 | منبه القلب | 64 s | doodle | yes | PASSED | yes | - | - |
@@ -31,6 +31,6 @@
 | f23 | لن تصل وحدك | 48 s | painterly | yes | PASSED | yes | - | - |
 | f24 | ماذا قرأت اليوم | 69 s | flat | yes | PASSED | yes | - | - |
 | f25 | لمن تنحني | 41 s | doodle | yes | PASSED | yes | - | - |
-| f26 | شريط التسجيل | 72 s | parchment | yes | 1 errors | - | - | - |
-| f27 | الجلسة الثمينة | 45 s | night | yes | PASSED | - | - | - |
-| f28 | خطوة بعد خطوة | 71 s | flat | yes | 2 errors | - | - | - |
+| f26 | شريط التسجيل | 72 s | parchment | yes | PASSED | yes | - | - |
+| f27 | الجلسة الثمينة | 45 s | night | yes | PASSED | yes | - | - |
+| f28 | خطوة بعد خطوة | 71 s | flat | yes | PASSED | yes | - | - |

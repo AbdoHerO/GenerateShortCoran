@@ -199,6 +199,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxvwfm6802hn0utjbe9uh7cw",
   "video_sha256": "73e9bb7b6ab7a8b22f0b1c9ca5c7e913de83cc88fa649e28cf190744754dd3d0"
  },
+ "c09@v3": {
+  "creative": "علاقات - حين نختبئ ليبحثوا عنا - c09 - v3",
+  "import_id": "cmxz01dfo02ri3dqbz6lkn7f1",
+  "published_at": "2026-12-22T17:51:49+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz02mmt038c0utjt1myj3sj",
+  "video_sha256": "a1d809395a0c0f21ec2c831cdf7e6b708408bfdc8d30748d7b5424b1820f0e16"
+ },
  "c10": {
   "creative": "علاقات - حجم الناس في عينيك - c10",
   "import_id": "cmxtav1ci001g3dqbumrdf4pi",
@@ -214,6 +222,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxvwfso102hx0utjqm1ya54d",
   "video_sha256": "fa916359ef66a86ce1942e1f151018fa0d9ca5b58b7fc1025fe2604a265b6fe5"
+ },
+ "c10@v3": {
+  "creative": "علاقات - حجم الناس في عينيك - c10 - v3",
+  "import_id": "cmxz01dfo02ri3dqbz6lkn7f1",
+  "published_at": "2026-12-22T17:51:49+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz02r0y038m0utje2lm4b7d",
+  "video_sha256": "c4f3caf957c9f5987fbdb5cffdf308341e406111a51418e91fe25949fdff8533"
  },
  "c11": {
   "creative": "علاقات - بالون المديح الخارجي - c11",
@@ -756,5 +772,29 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxyznorb037z0utj0yjpp69x",
   "video_sha256": "90e9b6a6532a239d31da3c28353a5e1b103b9592aca46babd80e261bfce056f1"
+ },
+ "f12": {
+  "creative": "تذوق العبادات - الفرش المبللة - f12",
+  "import_id": "cmxz01dfo02ri3dqbz6lkn7f1",
+  "published_at": "2026-12-22T17:51:49+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz02vls038x0utjz5usej78",
+  "video_sha256": "19e1250028a3096f61e086f6776051d761b3fcf864a0f9a6da6a0933ec4448ea"
+ },
+ "f13": {
+  "creative": "تذوق العبادات - حين تذوب الهموم - f13",
+  "import_id": "cmxz01dfo02ri3dqbz6lkn7f1",
+  "published_at": "2026-12-22T17:51:49+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz032ik03980utjb1isjzii",
+  "video_sha256": "5e3917591a72f19a63e86267c4cb09280bbee47c956e14f74e3f97701fd91bf0"
+ },
+ "f15": {
+  "creative": "تذوق العبادات - مائة خطوة - f15",
+  "import_id": "cmxz01dfo02ri3dqbz6lkn7f1",
+  "published_at": "2026-12-22T17:51:49+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxz03bja039j0utjqy9iigcc",
+  "video_sha256": "989cac392cbdbdd64863f5ec005548f0bfc66abfbd26d85643a2177887397180"
  }
 }
