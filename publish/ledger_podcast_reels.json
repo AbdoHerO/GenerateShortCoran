@@ -79,6 +79,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxvweywj02g90utjis7o3g2z",
   "video_sha256": "7ae908fd953f421d9371a5644deb75e8d8797d7e3fc28f898e30d0e7d77a4a41"
  },
+ "c04@v3": {
+  "creative": "علاقات - أمير وأسير ونظير - c04 - v3",
+  "import_id": "cmxyymbk902mi3dqb3tncdjwp",
+  "published_at": "2026-12-22T17:11:46+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxyyni17033u0utj5h5c31lg",
+  "video_sha256": "7cf3289529da5c663cbf91b7ba5aaaacd64fd01d93bafdde136bfb9478330801"
+ },
  "c05": {
   "creative": "علاقات - الفجوة بين حقيقتك ومظهرك - c05",
   "import_id": "cmxtg26fv001z3dqb472dspej",
@@ -94,6 +102,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxvwf31x02gj0utjvxwdyb46",
   "video_sha256": "3bc979bd16625e30e5f15202cd6a91d9dc26fa1b40f29cab4653c20c74e920df"
+ },
+ "c05@v3": {
+  "creative": "علاقات - الفجوة بين حقيقتك ومظهرك - c05 - v3",
+  "import_id": "cmxyymbk902mi3dqb3tncdjwp",
+  "published_at": "2026-12-22T17:11:46+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxyynnre03440utjrvjz62tp",
+  "video_sha256": "15b3764e8c0a953af9f2cf130c631d6375447e40488832afabd588242129edd2"
  },
  "c06": {
   "creative": "علاقات - ارتباك اليوم الأول - c06",
@@ -644,5 +660,21 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxyy72w2033f0utjulgmzsqb",
   "video_sha256": "328d0a2d16fb91d29b89eef9c5c6bb90fb6be90ca2fbfa5887a13e4d567e796d"
+ },
+ "f02": {
+  "creative": "تذوق العبادات - الدراهم المعطرة - f02",
+  "import_id": "cmxyymbk902mi3dqb3tncdjwp",
+  "published_at": "2026-12-22T17:11:46+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxyynsp8034f0utj5h5d3shf",
+  "video_sha256": "52d3a43bbfa7743eb1234db53db8b99ce7f2f5ae4585ffd47a6462000b57666e"
+ },
+ "f05": {
+  "creative": "تذوق العبادات - ليست شريطا مسجلا - f05",
+  "import_id": "cmxyymbk902mi3dqb3tncdjwp",
+  "published_at": "2026-12-22T17:11:46+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxyynvxd034q0utjog3d21a7",
+  "video_sha256": "fdacac77dcf37525cb58e5a5cc050c49a0b3d60a7aa74c98f587c25e332023cd"
  }
 }

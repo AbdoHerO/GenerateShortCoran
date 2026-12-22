@@ -1,18 +1,18 @@
-# Podcast reels (fahem_36): progress (generated 2026-12-22 16:58 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fahem_36): progress (generated 2026-12-22 17:11 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 28 · storyboards 28 · gate passed 25 · pass-2 words 16 · built 1 · published 1
+**Totals:** clips 28 · storyboards 28 · gate passed 26 · pass-2 words 21 · built 5 · published 3
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
 | f01 | عبادة على عجل | 60 s | flat | yes | PASSED | yes | yes | draft |
-| f02 | الدراهم المعطرة | 37 s | parchment | yes | PASSED | yes | - | - |
+| f02 | الدراهم المعطرة | 37 s | parchment | yes | PASSED | yes | yes | draft |
 | f03 | دواء في متناول اليد | 72 s | painterly | yes | PASSED | yes | - | - |
-| f04 | مقياس التدين الحقيقي | 62 s | doodle | yes | PASSED | yes | - | - |
-| f05 | ليست شريطا مسجلا | 54 s | doodle | yes | PASSED | yes | - | - |
+| f04 | مقياس التدين الحقيقي | 62 s | doodle | yes | PASSED | yes | yes | - |
+| f05 | ليست شريطا مسجلا | 54 s | doodle | yes | PASSED | yes | yes | draft |
 | f06 | كأنها المرة الأخيرة | 46 s | night | yes | PASSED | yes | - | - |
-| f07 | أربعون عاما من الحضور | 50 s | parchment | yes | PASSED | yes | - | - |
+| f07 | أربعون عاما من الحضور | 50 s | parchment | yes | PASSED | yes | yes | - |
 | f08 | هيبة اللقاء | 44 s | painterly | yes | PASSED | yes | - | - |
 | f09 | مطرقة الحداد | 44 s | parchment | yes | PASSED | yes | - | - |
 | f10 | حالة طوارئ يومية | 64 s | flat | yes | PASSED | yes | - | - |
@@ -22,11 +22,11 @@
 | f14 | أبواب الملوك | 31 s | parchment | yes | PASSED | yes | - | - |
 | f15 | مائة خطوة | 61 s | flat | yes | PASSED | yes | - | - |
 | f16 | مروحة القلب | 45 s | flat | yes | PASSED | yes | - | - |
-| f17 | لا تنتظر النداء | 60 s | parchment | yes | PASSED | - | - | - |
-| f18 | حياة مضيئة | 57 s | night | yes | PASSED | - | - | - |
-| f19 | تكبيرة صادقة | 42 s | doodle | yes | PASSED | - | - | - |
-| f20 | منبه القلب | 64 s | doodle | yes | 3 errors | - | - | - |
-| f21 | من الجرثومة إلى المجرة | 48 s | night | yes | PASSED | - | - | - |
+| f17 | لا تنتظر النداء | 60 s | parchment | yes | PASSED | yes | - | - |
+| f18 | حياة مضيئة | 57 s | night | yes | PASSED | yes | - | - |
+| f19 | تكبيرة صادقة | 42 s | doodle | yes | PASSED | yes | - | - |
+| f20 | منبه القلب | 64 s | doodle | yes | PASSED | yes | - | - |
+| f21 | من الجرثومة إلى المجرة | 48 s | night | yes | PASSED | yes | - | - |
 | f22 | هبة لا تشترى | 58 s | painterly | yes | PASSED | - | - | - |
 | f23 | لن تصل وحدك | 48 s | painterly | yes | PASSED | - | - | - |
 | f24 | ماذا قرأت اليوم | 69 s | flat | yes | PASSED | - | - | - |
