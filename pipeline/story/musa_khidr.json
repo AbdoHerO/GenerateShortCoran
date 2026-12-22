@@ -603,6 +603,121 @@
      {
       "recite": "18:72-73"
      }
+    ],
+    "sfx": [
+     {
+      "type": "waves",
+      "start": 0.0,
+      "end": 47.34,
+      "gain": 0.2
+     },
+     {
+      "type": "wind",
+      "start": 11.93,
+      "end": 47.34,
+      "gain": 0.22
+     },
+     {
+      "type": "steps",
+      "start": 0.0,
+      "end": 3.95,
+      "period": 1.0,
+      "offset": 0.15,
+      "gain": 0.13
+     },
+     {
+      "type": "steps",
+      "start": 3.45,
+      "end": 9.33,
+      "period": 0.5,
+      "offset": 3.9,
+      "gain": 0.17
+     },
+     {
+      "type": "steps",
+      "start": 3.45,
+      "end": 9.53,
+      "period": 0.5,
+      "offset": 4.02,
+      "gain": 0.12
+     },
+     {
+      "type": "swish",
+      "start": 11.93,
+      "end": 12.43,
+      "at": [
+       11.93
+      ],
+      "gain": 0.24
+     },
+     {
+      "type": "creak",
+      "start": 12.5,
+      "end": 45.0,
+      "at": [
+       12.73,
+       17.99,
+       21.4,
+       23.02,
+       29.2,
+       33.1,
+       38.458,
+       44.0
+      ],
+      "gain": 0.12
+     },
+     {
+      "type": "knock",
+      "start": 14.254,
+      "end": 14.954,
+      "period": 0.3,
+      "offset": 14.304,
+      "gain": 0.26
+     },
+     {
+      "type": "hits",
+      "kind": "thud",
+      "start": 15.498,
+      "end": 15.998,
+      "at": [
+       15.498
+      ],
+      "gain": 0.14
+     },
+     {
+      "type": "splash",
+      "start": 15.898,
+      "end": 17.298,
+      "gain": 0.3
+     },
+     {
+      "type": "brook",
+      "start": 16.99,
+      "end": 20.9,
+      "gain": 0.09
+     },
+     {
+      "type": "brook",
+      "start": 24.58,
+      "end": 27.698,
+      "gain": 0.09
+     },
+     {
+      "type": "swell",
+      "start": 17.19,
+      "end": 18.59,
+      "period": 1.4,
+      "offset": 17.19,
+      "gain": 0.16
+     },
+     {
+      "type": "swell",
+      "start": 24.88,
+      "end": 26.48,
+      "period": 1.6,
+      "offset": 24.88,
+      "gain": 0.2
+     }
     ]
    },
    {
@@ -747,6 +862,164 @@
      },
      {
       "recite": "18:78"
+     }
+    ],
+    "sfx": [
+     {
+      "type": "wind",
+      "start": 0.0,
+      "end": 45.83,
+      "gain": 0.12
+     },
+     {
+      "type": "wind",
+      "start": 29.553,
+      "end": 41.83,
+      "gain": 0.2
+     },
+     {
+      "type": "crickets",
+      "start": 20.402,
+      "end": 45.83,
+      "gain": 0.08
+     },
+     {
+      "type": "steps",
+      "start": 0.0,
+      "end": 3.75,
+      "period": 0.55,
+      "offset": 0.25,
+      "gain": 0.13
+     },
+     {
+      "type": "steps",
+      "start": 0.0,
+      "end": 3.75,
+      "period": 0.55,
+      "offset": 0.0,
+      "gain": 0.1
+     },
+     {
+      "type": "steps",
+      "start": 3.75,
+      "end": 7.45,
+      "period": 0.467,
+      "offset": 1.35,
+      "gain": 0.17
+     },
+     {
+      "type": "steps",
+      "start": 3.75,
+      "end": 7.45,
+      "period": 0.467,
+      "offset": 1.55,
+      "gain": 0.12
+     },
+     {
+      "type": "steps",
+      "start": 7.45,
+      "end": 8.65,
+      "period": 0.467,
+      "offset": 5.6,
+      "gain": 0.17
+     },
+     {
+      "type": "steps",
+      "start": 7.45,
+      "end": 8.85,
+      "period": 0.467,
+      "offset": 5.8,
+      "gain": 0.12
+     },
+     {
+      "type": "steps",
+      "start": 14.74,
+      "end": 15.69,
+      "period": 0.486,
+      "offset": 13.24,
+      "gain": 0.15
+     },
+     {
+      "type": "steps",
+      "start": 14.74,
+      "end": 15.89,
+      "period": 0.486,
+      "offset": 13.44,
+      "gain": 0.11
+     },
+     {
+      "type": "steps",
+      "start": 17.39,
+      "end": 18.09,
+      "period": 0.42,
+      "offset": 17.39,
+      "gain": 0.12
+     },
+     {
+      "type": "creak",
+      "start": 12.001,
+      "end": 14.501,
+      "at": [
+       12.001,
+       13.391,
+       13.751
+      ],
+      "gain": 0.12
+     },
+     {
+      "type": "hits",
+      "kind": "thud",
+      "start": 12.351,
+      "end": 14.301,
+      "at": [
+       12.411,
+       13.801,
+       14.161
+      ],
+      "gain": 0.2
+     },
+     {
+      "type": "hits",
+      "kind": "thud",
+      "start": 16.94,
+      "end": 18.14,
+      "at": [
+       17.01,
+       17.86
+      ],
+      "gain": 0.09
+     },
+     {
+      "type": "swell",
+      "start": 18.19,
+      "end": 19.94,
+      "period": 1.75,
+      "offset": 18.19,
+      "gain": 0.14
+     },
+     {
+      "type": "scrape",
+      "start": 18.29,
+      "end": 19.94,
+      "gain": 0.06
+     },
+     {
+      "type": "swish",
+      "start": 12.431,
+      "end": 26.489,
+      "at": [
+       12.461,
+       26.019
+      ],
+      "gain": 0.22
+     },
+     {
+      "type": "swell",
+      "start": 33.563,
+      "end": 35.963,
+      "period": 2.4,
+      "offset": 33.563,
+      "gain": 0.1
      }
     ]
    },
