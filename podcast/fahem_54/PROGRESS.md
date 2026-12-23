@@ -1,8 +1,8 @@
-# Podcast reels (fahem_54): progress (generated 2026-12-23 16:00 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fahem_54): progress (generated 2026-12-23 16:18 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 17 · storyboards 17 · gate passed 17 · pass-2 words 17 · built 5 · published 5
+**Totals:** clips 17 · storyboards 17 · gate passed 17 · pass-2 words 17 · built 6 · published 6
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@
 | g09 | استيقظ أولا | 46 s | cinematic_25d | yes | PASSED | yes | - | - |
 | g10 | رشفة كتبت لك | 50 s | cinematic_25d | yes | PASSED | yes | yes | draft |
 | g11 | سؤال على الوسادة | 36 s | cinematic_25d | yes | PASSED | yes | - | - |
-| g12 | ما فاتك ولم تعلم | 61 s | diorama_3d | yes | PASSED | yes | - | - |
+| g12 | ما فاتك ولم تعلم | 61 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | g13 | ربح يخفي خسارة | 54 s | diorama_3d | yes | PASSED | yes | - | - |
 | g14 | صابون أم عطر | 66 s | shadow_play | yes | PASSED | yes | - | - |
 | g15 | ثروة من بالونات | 48 s | diorama_3d | yes | PASSED | yes | - | - |
