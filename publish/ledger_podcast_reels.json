@@ -1301,6 +1301,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy08fav704a10utjpyujgtn8",
   "video_sha256": "b918d200678b5f74134347587dcfb5bd7954b4bc3a47d9403cf2424efd37c579"
  },
+ "g03": {
+  "creative": "التحرر من الغفلة - حين يأمر المال - g03",
+  "import_id": "cmy0exjzd04cw3dqbhomk4w2o",
+  "published_at": "2026-12-23T17:36:24+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0ez2vq04e80utj41zyacxz",
+  "video_sha256": "31be81e2ca2eaa7918efd230c119ce5b7676b34ff7c6e327d1dde9c50df8856c"
+ },
  "g04": {
   "creative": "التحرر من الغفلة - ساعتان بلا ندم - g04",
   "import_id": "cmy09ra6y04af3dqbr3711jli",
@@ -1492,6 +1500,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0e9kwi04dt0utj5qbkmicn",
   "video_sha256": "147f7ad953db19dffa4aa4dcd021f950ec1e92e005658ffc88a8eb9a25d37a97"
+ },
+ "n04": {
+  "creative": "القوة النفسية - من بقي في الصورة - n04",
+  "import_id": "cmy0exjzd04cw3dqbhomk4w2o",
+  "published_at": "2026-12-23T17:36:24+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0ezc6q04ej0utj5x6o458z",
+  "video_sha256": "d1ce72b3ca0c147fa1d987fb626d2ccc25c04e2a362bf8fafb6ddb73985ef092"
  },
  "q01": {
   "creative": "صفاء القلب - حين يصفق الجميع - q01",

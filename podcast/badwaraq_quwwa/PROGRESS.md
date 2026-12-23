@@ -1,15 +1,15 @@
-# Podcast reels (badwaraq_quwwa): progress (generated 2026-12-23 17:16 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (badwaraq_quwwa): progress (generated 2026-12-23 17:36 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 17 · storyboards 17 · gate passed 17 · pass-2 words 17 · built 2 · published 1
+**Totals:** clips 17 · storyboards 17 · gate passed 17 · pass-2 words 17 · built 2 · published 2
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
 | n01 | تطفئ شمعة وتوقد جمرا | 58 s | shadow_play | yes | PASSED | yes | - | - |
 | n02 | طابور بلا تأفف | 52 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | n03 | نفسك تعرج فارفق بها | 58 s | shadow_play | yes | PASSED | yes | - | - |
-| n04 | من بقي في الصورة | 44 s | shadow_play | yes | PASSED | yes | yes | - |
+| n04 | من بقي في الصورة | 44 s | shadow_play | yes | PASSED | yes | yes | draft |
 | n05 | أعطال على الطريق | 65 s | diorama_3d | yes | PASSED | yes | - | - |
 | n06 | أربع نجوم لا تكفي | 70 s | diorama_3d | yes | PASSED | yes | - | - |
 | n07 | لماذا ضحك التاجر | 74 s | shadow_play | yes | PASSED | yes | - | - |
