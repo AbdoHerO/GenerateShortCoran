@@ -4,7 +4,7 @@
  "title": "أضواء بعيدة في البر",
  "summary": "Three friends lost in the desert at night share the last drop of water and sit down one after the other. Two small lights appear at the edge of the dark: nothing else has changed, yet they stand up, walk and run. In the middle of the film a tired father with his bills is given a glass by his boy and goes out again at dawn; it ends on the three small runners and the light far ahead.",
  "emphasis": ["البعيد", "وضاعوا", "نشاط؟", "امل", "الاحتساب", "يضيع"],
- "thumb_at": 18.9,
+ "thumb_at": 37.2,
  "no_captions": [[26.5, 27.9], [37.5, 38.9], [40.1, 40.4], [51.9, 52.1]],
  "caption_fix": {"هطاه": "عطاه", "احطاه": "اعطاه", "ديجيك": "تجيك", "الانوار": "انوار"},
  "cast": {"A": {"kind": "man", "look": 2}, "B": {"kind": "man", "look": 4}, "D": {"kind": "man", "look": 1}, "F": {"kind": "man", "look": 3}, "K": {"kind": "boy", "look": 3}},
@@ -106,10 +106,9 @@
     {"at": 35.3, "do": "run_to", "who": "B", "x": 540, "dur": 3.6},
     {"at": 35.4, "do": "run_to", "who": "D", "x": 320, "dur": 3.6},
     {"at": 35.4, "do": "fx", "kind": "dust", "dur": 4},
-    {"at": 36.6, "do": "shot", "shot": "full", "on": ["A", "B"], "side": 0.2, "drift": "in"},
-    {"at": 37.4, "do": "mood", "to": "dusk", "dur": 1.4},
-    {"at": 38.0, "do": "slow", "dur": 1.0},
-    {"at": 38.9, "do": "light", "to": 1.15, "dur": 0.8}]},
+    {"at": 36.6, "do": "shot", "shot": "full", "on": ["A", "h1"], "side": 0.1, "drift": "in"},
+    {"at": 38.0, "do": "light", "to": 1.2, "dur": 1.2},
+    {"at": 38.1, "do": "fx", "kind": "glow", "dur": 1.4}]},
   {"at": 39.5, "set": "home", "mood": "cold", "transition": "light", "camera": {"shot": "wide", "side": 0.2, "drift": "in"}, "cast": {"F": {"x": 300, "dir": 1, "pose": "sit"}, "K": {"x": 1200, "dir": -1}},
    "props": [
     {"id": "ch", "kind": "chair", "x": 300},
@@ -150,8 +149,8 @@
     {"at": 55.6, "do": "gesture", "who": "A", "g": "point", "dur": 0.6},
     {"at": 55.8, "do": "light", "to": 1.1, "dur": 2},
     {"at": 56.0, "do": "shot", "shot": "wide", "side": 0.1, "drift": "out"},
-    {"at": 56.2, "do": "run_to", "who": "A", "x": 760, "dur": 2.6},
-    {"at": 56.2, "do": "run_to", "who": "B", "x": 590, "dur": 2.6},
-    {"at": 56.3, "do": "run_to", "who": "D", "x": 430, "dur": 2.6}]}
+    {"at": 56.2, "do": "run_to", "who": "A", "x": 690, "dur": 2.6},
+    {"at": 56.2, "do": "run_to", "who": "B", "x": 500, "dur": 2.6},
+    {"at": 56.3, "do": "run_to", "who": "D", "x": 320, "dur": 2.6}]}
  ]
 }

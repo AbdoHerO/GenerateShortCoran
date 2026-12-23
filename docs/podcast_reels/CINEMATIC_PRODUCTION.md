@@ -45,7 +45,7 @@ Updated 2026-12-23 16:55 UTC. Live numbers: `podcast/<project>/PROGRESS.md`.
 | Project | Clips | Storyboards | Captions | Builds and uploads |
 |---|---|---|---|---|
 | `fahem_54` | 17 | 17, all PASSED | 17 | running |
-| `badwaraq_quwwa` | 17 | n01 to n09 PASSED; n10 to n17 being written | n01 to n09 | running |
+| `badwaraq_quwwa` | 17 | 17, all PASSED | 17 | running |
 | `fanjan_hadara` | 16 | wait for the accurate words | - | - |
 | `fanjan_design` | 16 | wait for the accurate words | - | - |
 | `harami_qadar` | first transcription running | - | - | - |
