@@ -1,0 +1,79 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-081028.zip",
+ "badges": [
+  {
+   "name": "حياة هادئة",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "حياة هادئة - وهم الأمان بالمال - h11",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حياة هادئة/سينما بعمق",
+   "badges": [
+    "حياة هادئة",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«وهم الأمان بالمال» · سلسلة حياة هادئة\nمحمد جودت · بودكاست جلاس روم\nكيف تعيش حياة هادئة؟ | محمد جودت في بودكاست جلاس روم | Mo Gawdat\nEpisode time 4620.2–4679.4 s · With a thousand you need ten, with ten you need a million; the only real safety is to stay light on your feet and able to move when life turns on you.\n\nAudio rights: Owned by the Glassroom podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "glassroom-calm",
+    "cinematic_25d",
+    "h11"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "h11 · glassroom_calm · video sha256 ba75676749aa",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h11/pub/alaqat_h11.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h11/pub/alaqat_h11_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h11/pub/alaqat_h11_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h11/pub/alaqat_h11_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h11"
+ ],
+ "_video_sha256": {
+  "h11": "ba75676749aaaf1e5ac0afb5916781ace88f6731499cba4bdc851c0dbb23f53e"
+ }
+}
