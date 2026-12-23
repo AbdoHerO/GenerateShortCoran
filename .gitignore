@@ -27,3 +27,6 @@ agent-handoff/
 
 # podcast reels: source audio and video never committed (rights: private use only)
 media/
+
+# temporary copies of the Part 3 and 5 scenes with the people on (tests of people3d.js)
+renderer/js/parables/people3d_p*t.js
