@@ -78,7 +78,7 @@ def seen(x, y, size=5.0):
 # ------------------------------------------------------------------ materials
 def hill_mat(tint):
     """Dry earth with broken rock, darker where shrubs stand."""
-    mat = bpy.data.materials.new("hillside"); N, L = nodes(mat); b = N["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.98; b.inputs["Specular IOR Level"].default_value = 0.08
+    mat = bpy.data.materials.new("ridge"); N, L = nodes(mat); b = N["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.98; b.inputs["Specular IOR Level"].default_value = 0.08
     bw = N.new("ShaderNodeRGBToBW"); L.new(v._box(N, L, "rocky_terrain_02_diff.jpg", 0.060), bw.inputs[0]); g = ramp(N, L, bw.outputs[0], [(0.05, (0.42, 0.42, 0.42)), (0.32, (1.0, 1.0, 1.0)), (0.65, (1.55, 1.55, 1.55))])
     base = ramp(N, L, attr(N, "tone"), [(0.0, (0.150, 0.118, 0.088)), (0.45, (0.300, 0.235, 0.165)), (1.0, (0.430, 0.350, 0.255))]); col = mixc(N, L, 1.0, mixc(N, L, 1.0, g, base, "MULTIPLY"), (*tint, 1), "MULTIPLY")
     col = mixc(N, L, v._rng(N, L, v._noise(N, L, 0.42, 6), 0.55, 0.66, 0.0, 0.62), col, (0.105, 0.100, 0.055, 1)); L.new(col, b.inputs["Base Color"])
@@ -199,6 +199,11 @@ def land(s, tint, far, glow):
     for k, (dist, hgt) in enumerate(((1250, 15), (2000, 36))):
         a, r = np.linspace(-math.pi, math.pi, 1100), np.linspace(0, 1, 14); A, RR = np.meshgrid(a, r, indexing="ij"); tp = hgt * (0.15 + 1.15 * fbm(np.cos(A) * 4.5 + 31 * k + 9, np.sin(A) * 4.5 + 7 * k + 6, 5)); R = dist * (1 + 0.16 * RR)
         o = lib3d.mesh_grid(f"farhill{k}", np.sin(A) * R, np.cos(A) * R, tp * np.sin(np.pi * RR) - 2); o.data.materials.append(mat); s.add(o, "back")
+
+
+def tip(deg):
+    """After s.light(): tip the sky photo about the x axis, so that its bright band comes down to these hills (minus: in the east, plus: in the west)."""
+    m = next(q for q in bpy.context.scene.world.node_tree.nodes if q.type == "MAPPING"); r = m.inputs["Rotation"].default_value; m.inputs["Rotation"].default_value = (math.radians(deg), r[1], r[2])
 
 
 #        x, y, length, depth, turn (0: its open side looks to -y), bays, lit

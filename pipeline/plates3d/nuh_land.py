@@ -21,7 +21,7 @@ SEA = False
 W0, HULL_Z = -26.0, -.35                                                         # the height of the still water; the underside of the keel
 GRID = (-40, -40)
 SPUR = [(20, -9, 1.5), (6, -20, 3.6), (-3, -27, 2.8), (-8, -44, -10), (-12, -62, -24)]
-EAST = [(52, 20, 24), (66, -30, 19), (64, -74, 13), (50, -108, -2), (40, -132, -20), (36, -150, -34)]
+EAST = [(56, 24, 34), (76, -30, 34), (77, -76, 29), (66, -112, 21), (52, -140, 11), (36, -164, -5), (20, -184, -27), (12, -198, -42)]
 ss = lambda q: np.clip(q, 0, 1) ** 2 * (3 - 2 * np.clip(q, 0, 1))             # noqa: E731
 
 
@@ -36,8 +36,8 @@ def crest(x, y, P):
 def terrain(x, y):
     x, y = np.asarray(x, float), np.asarray(y, float); r = lambda f, o, k=5: 1 - np.abs(2 * fbm(x * f + 7 + o, y * f + 3 + 2 * o, k) - 1)      # noqa: E731
     big, mid, fine = r(.012, 5), r(.045, 9), r(.17, 2); up = np.maximum(y - 34, 0); down = np.maximum(-13 - y, 0)
-    h = 92 * (1 - np.exp(-up / 95)) - .60 * down ** 1.0 - .0022 * np.maximum(np.abs(x) - 60, 0) ** 1.75 * (y > -400); amp = 1 - np.exp(-(up + down + np.maximum(np.abs(x) - 36, 0)) / 26)
-    h = h + amp * (26 * (big - .62) + 9.5 * (mid - .60) * (.5 + big) + 2.6 * (fine - .55))
+    h = 128 * (1 - np.exp(-up / 105)) - .60 * down ** 1.0 - .0022 * np.maximum(np.abs(x) - 60, 0) ** 1.75 * (y > -400); amp = 1 - np.exp(-(up + down + np.maximum(np.abs(x) - 36, 0)) / 26)
+    h = h + amp * (30 * (big - .62) + 12.5 * (mid - .60) * (.5 + big) + 4.6 * (fine - .55) * (.4 + mid))
     for P, s, w in ((SPUR, 1.15, 2.0), (EAST, .80, 4.0)):
         d, z = crest(x, y, P); q = z - s * np.maximum(d - w, 0) - .05 * d + (1 - np.exp(-d / 5)) * (5 * (mid - .6) + 2.0 * (fine - .5)) + 1.3 * (fine - .55); h = np.maximum(h, q)
     k = ss((36 - np.abs(x)) / 9) * ss((y + 16.5) / 5) * ss((37 - y) / 9); return h * (1 - k) + k * (.30 * (fbm(x * .16 + 2, y * .16 + 8, 4) - .5) + .10 * (fbm(x * .9, y * .9 + 5, 3) - .5))
@@ -63,10 +63,10 @@ def rock(wet=None, tint=(1.0, 1.0, 1.0), k=1.0):
         t = tex(N, lib3d.ASSETS / f, data); t.projection = "BOX"; t.projection_blend = .3; mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (sc,) * 3; L.new(co, mp.inputs[0]); L.new(mp.outputs[0], t.inputs[0]); return t.outputs[0]
     def grey(q, a, c):
         bw = N.new("ShaderNodeRGBToBW"); L.new(q, bw.inputs[0]); return ramp(N, L, bw.outputs[0], [(.05, (a,) * 3), (.35, (1, 1, 1)), (.7, (c,) * 3)])
-    far, near = grey(box("rocky_terrain_02_diff.jpg", .045 * k), .40, 1.6), box("rocky_terrain_02_diff.jpg", .30 * k); nb = N.new("ShaderNodeRGBToBW"); L.new(near, nb.inputs[0]); near = mixc(N, L, .70, near, mixc(N, L, 1.0, nb.outputs[0], (1.10, .98, .84, 1), "MULTIPLY"))
-    col = mixc(N, L, 1.0, mixc(N, L, 1.0, near, far, "MULTIPLY"), (1.45 * tint[0], 1.34 * tint[1], 1.18 * tint[2], 1), "MULTIPLY"); col = mixc(N, L, 1.0, col, ramp(N, L, attr(N, "cav"), [(0, (.58, .58, .60)), (1, (1.14, 1.12, 1.08))]), "MULTIPLY"); w = attr(N, "wet")
+    far, near = grey(box("rocky_terrain_02_diff.jpg", .045 * k), .40, 1.6), box("rocky_terrain_02_diff.jpg", .30 * k); nb = N.new("ShaderNodeRGBToBW"); L.new(near, nb.inputs[0]); near = mixc(N, L, .84, near, mixc(N, L, 1.0, nb.outputs[0], (1.10, .98, .86, 1), "MULTIPLY"))
+    col = mixc(N, L, 1.0, mixc(N, L, 1.0, near, far, "MULTIPLY"), (1.62 * tint[0], 1.40 * tint[1], 1.30 * tint[2], 1), "MULTIPLY"); col = mixc(N, L, 1.0, col, ramp(N, L, attr(N, "cav"), [(0, (.58, .58, .60)), (1, (1.14, 1.12, 1.08))]), "MULTIPLY"); w = attr(N, "wet")
     col = mixc(N, L, w, col, mixc(N, L, 1.0, col, (.50, .47, .45, 1), "MULTIPLY")); L.new(col, b.inputs["Base Color"]); L.new(ramp(N, L, w, [(0, (.92,) * 3), (1, (.38,) * 3)]), b.inputs["Roughness"]); b.inputs["Specular IOR Level"].default_value = .35
-    b1, b2 = N.new("ShaderNodeBump"), N.new("ShaderNodeBump"); b1.inputs["Strength"].default_value, b1.inputs["Distance"].default_value = .8, 2.4; b2.inputs["Strength"].default_value, b2.inputs["Distance"].default_value = .6, .14; L.new(box("rocky_terrain_02_disp.jpg", .045 * k, True), b1.inputs["Height"]); L.new(box("rocky_terrain_02_disp.jpg", .30 * k, True), b2.inputs["Height"]); L.new(b1.outputs[0], b2.inputs["Normal"]); L.new(b2.outputs[0], b.inputs["Normal"]); return mat
+    b1, b2 = N.new("ShaderNodeBump"), N.new("ShaderNodeBump"); b1.inputs["Strength"].default_value, b1.inputs["Distance"].default_value = 1.0, 3.6; b2.inputs["Strength"].default_value, b2.inputs["Distance"].default_value = .6, .14; L.new(box("rocky_terrain_02_disp.jpg", .045 * k, True), b1.inputs["Height"]); L.new(box("rocky_terrain_02_disp.jpg", .30 * k, True), b2.inputs["Height"]); L.new(b1.outputs[0], b2.inputs["Normal"]); L.new(b2.outputs[0], b.inputs["Normal"]); return mat
 
 
 def wetness(x, y, z, line):
@@ -89,8 +89,8 @@ def patch(x, y):
     e = 1 - np.abs(2 * fbm(x * .75 + 3, y * .75 + 11, 5) - 1); return .46 * (e - .6) + .16 * (fbm(x * 2.6, y * 2.6 + 3, 4) - .5) + .05 * (fbm(x * 8, y * 8 + 7, 3) - .5)
 
 
-def boulders(s, spots, tint=(.40, .36, .31, 1), layer="land"):
-    a, b = s.load("namaqualand_boulder_04")[0], s.load("namaqualand_boulder_05")[0]; recolor([a, b], .75, tint, .95); rg = np.random.default_rng(5)
+def boulders(s, spots, tint=(.225, .20, .175, 1), layer="land"):
+    a, b = s.load("namaqualand_boulder_04")[0], s.load("namaqualand_boulder_05")[0]; recolor([a, b], .92, tint, .95); rg = np.random.default_rng(5)
     for x, y, h in spots:
         o = a if h > 1.2 else b; s.put(o, x, y, h / o["size"][2], rg.uniform(0, 6.3), h * .34, (rg.normal(0, .16), rg.normal(0, .16)), layer, z=_t(x, y))
 

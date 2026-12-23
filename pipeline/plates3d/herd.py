@@ -291,8 +291,8 @@ def look(out, jobs):
             t0 = time.time(); was.step(q); was.shoot(out / f"herd_{name}_{vw}_{q}.png", box, 12); print(name, vw, q, box, round(time.time() - t0, 1), "s", flush=True)
 
 
-if __name__ == "__main__" and not lib3d._GATES:                     # wait for our turn, then run the file as it is by then
+if __name__ == "__main__":                    # wait for our turn, then run the file as it is by then
     import runpy
-    lib3d.gate("plate" if sys.argv[1] == "build" else "look", 2.5); runpy.run_path(__file__, run_name="__main__")
-elif __name__ == "__main__":
+    lib3d.gate("plate" if sys.argv[1] == "build" else "look", 2.5); runpy.run_path(__file__, run_name="herd_now")
+elif __name__ == "herd_now":
     look(Path(sys.argv[2]), sys.argv[3:]) if sys.argv[1] == "look" else build(sys.argv[2:], sys.argv[1] == "draft")
