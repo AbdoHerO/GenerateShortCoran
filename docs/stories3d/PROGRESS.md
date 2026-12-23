@@ -6,9 +6,9 @@
 | 1 | 7 plates in the queue | mk_p1_3d complete on drafts; to do: keep «وما أنسانيه» sharp (no focus loss), then the three checks | | | | |
 | 2 | done | mk_p2_3d final after the review, both checks passed | lead and independent reviewer: yes | in the queue | in the queue | |
 | 3 | 8 plates, last in the queue | mk_p3_3d written; sailors off (`CREW = false`) until the owner approves | | | | |
-| 4 | done | mk_p4_3d: review fixes running (one place for 18:74-76, even grey sky, names); title now «السؤال الثاني» | reviewer: doctrine clean, fixes asked | | | |
+| 4 | done (after any new render: `heal.py all`) | mk_p4_3d final after the review, both checks passed | lead and independent reviewer: yes | in the queue | in the queue | |
 | 5 | village3d approved on looks; 7 plates in the queue | mk_p5_3d on stand-ins; villagers wait for the owner | | | | |
-| 6 | harbour, house, cut-away approved on looks; 9 plates in the queue | mk_p6_3d on stand-ins | | | | |
+| 6 | done | mk_p6_3d: final look on the real plates running | | | | |
 
 - People (sailors, villagers): new look (no cord, earthy cloth, relaxed shoulders) and movement strips sent to the owner on 2026-12-23; full sequences wait for the answer.
 - Then: new versions on Creative Hub (drafts), both versions, and ask the owner for the dates.

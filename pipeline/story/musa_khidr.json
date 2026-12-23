@@ -850,14 +850,14 @@
      {
       "type": "waves",
       "start": 0.0,
-      "end": 28.395,
+      "end": 46.995,
       "gain": 0.2
      },
      {
       "type": "waves",
-      "start": 27.995,
+      "start": 46.695,
       "end": 52.6,
-      "gain": 0.1
+      "gain": 0.07
      },
      {
       "type": "creak",
@@ -913,21 +913,15 @@
      },
      {
       "type": "wind",
-      "start": 11.17,
-      "end": 28.595,
-      "gain": 0.22
+      "start": 10.77,
+      "end": 46.895,
+      "gain": 0.16
      },
      {
       "type": "wind",
       "start": 24.63,
-      "end": 28.695,
-      "gain": 0.34
-     },
-     {
-      "type": "wind",
-      "start": 28.195,
-      "end": 44.925,
-      "gain": 0.18
+      "end": 28.395,
+      "gain": 0.24
      },
      {
       "type": "swell",
@@ -935,7 +929,7 @@
       "end": 16.18,
       "period": 1.2,
       "offset": 14.98,
-      "gain": 0.22
+      "gain": 0.18
      },
      {
       "type": "swell",
@@ -943,36 +937,33 @@
       "end": 26.0,
       "period": 1.2,
       "offset": 24.8,
-      "gain": 0.22
+      "gain": 0.18
      },
      {
-      "type": "swish",
-      "start": 27.595,
-      "end": 28.195,
-      "at": [
-       27.645
-      ],
-      "gain": 0.24
+      "type": "wind",
+      "start": 46.495,
+      "end": 52.6,
+      "gain": 0.12
      },
      {
       "type": "steps",
-      "start": 44.275,
-      "end": 50.7,
+      "start": 46.595,
+      "end": 51.4,
       "period": 0.604,
-      "offset": 44.569,
-      "gain": 0.13
+      "offset": 46.986,
+      "gain": 0.14
      },
      {
       "type": "steps",
-      "start": 44.825,
-      "end": 50.7,
+      "start": 46.595,
+      "end": 51.4,
       "period": 0.604,
-      "offset": 45.311,
-      "gain": 0.1
+      "offset": 47.124,
+      "gain": 0.11
      },
      {
       "type": "crickets",
-      "start": 48.1,
+      "start": 48.4,
       "end": 52.6,
       "gain": 0.08
      }
@@ -1165,15 +1156,6 @@
       "start": 0.0,
       "end": 5.7,
       "gain": 0.09
-     },
-     {
-      "type": "swish",
-      "start": 4.9,
-      "end": 5.4,
-      "at": [
-       4.95
-      ],
-      "gain": 0.12
      },
      {
       "type": "waves",
