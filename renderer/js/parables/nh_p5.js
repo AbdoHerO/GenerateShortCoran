@@ -34,7 +34,7 @@ async function setup(K_, D) {
   // ---- the plain: rain, then water out of the ground. The level is the height of the water over the ground
   const film0 = ocean({ seed: 7, waves: [[5.5, 0.014, 0], [2.9, 0.011, 40], [1.7, 0.008, -50]], chop: 0.16, wind: 60 });
   const WELLS = [[0.6, 0.6, 0.23, 0.80, 0.0], [-2.5, 3.6, 0.21, 0.72, 0.5], [3.6, 4.2, 0.24, 0.86, 0.2], [0.9, 8.4, 0.25, 0.95, 0.7], [-5.4, 10.2, 0.26, 1.0, 0.3], [6.6, 11.6, 0.27, 1.1, 0.9], [-0.9, 16.5, 0.32, 1.3, 0.6], [10.5, 20.0, 0.36, 1.5, 0.4]];
-  const level = (t) => t < T.wells ? -0.6 : L(-0.105, -0.045, io(P(t, T.wells, T.meet))) + 0.125 * io(P(t, T.meet - 0.2, T.wood + 0.4));
+  const level = (t) => t < T.wells ? -0.6 : L(-0.105, -0.045, io(P(t, T.wells, T.meet))) + 0.165 * io(P(t, T.meet - 0.4, T.meet + 4.6));
   const wells = (t) => WELLS.map(([x, y, h, r, d]) => [x, y, h * (0.80 + 0.14 * Math.sin(own(t) * 2.3 + d * 9) + 0.06 * Math.sin(own(t) * 5.1 + d * 4)), r]);
   const pools = (t) => film0.at(own(t) + 40, { springs: wells(t), rain: 1, deep: '#6f6552', crest: '#8b8068', body: 0.2, sky: { dir: [-0.35, 0.8, 0.42], dark: '#5a6a72', low: '#8c9aa0', light: '#c4d2d6', k: 0.25 }, foam: '#d5dcdc', foamK: 0.75, mist: '#7f8d92', haze: 0.010, ripple: 0.35 });
   const gz = (x, y) => O('nuh_rain').groundZ('g1', x, y);
@@ -42,8 +42,9 @@ async function setup(K_, D) {
 
   // ---- the flood
   const W = flood(), LOW = flood({ seed: 21, waves: [[84, 1.7, 0], [47, 0.9, 20], [30, 0.5, -25]], chop: 0.75 }), HIGH = flood({ seed: 4, waves: [[104, 6.4, 0], [66, 3.0, 15], [41, 1.5, -22]], chop: 1.1 });
-  const CLOCK = { cover: 210, wood: 40, sail: 96, call: 300, mount: 300, deny: 152, answer: 300, wave: 300, ...(D.clock || {}) };
-  const now = (t) => own(t) + (t < T.rain ? CLOCK.cover : t < T.sail ? CLOCK.wood : t < T.call ? CLOCK.sail : t < T.mount ? CLOCK.call : t < T.deny ? CLOCK.mount : t < T.answer ? CLOCK.deny : t < T.wave ? CLOCK.answer : CLOCK.wave);
+  // every shot looks at the sea at its own moment, counted from its first picture: the same waves in both versions, at their real speed
+  const CLOCK = [[0, 396], [T.wood, 261.7], [T.sail, 91.6], [T.call, 337], [T.deny, 314.2], [T.answer, 361], [T.wave, D.clockWave ?? 376]];
+  const now = (t) => { let a = CLOCK[0]; for (const q of CLOCK) if (t >= q[0]) a = q; return a[1] + own(t) - own(a[0]); };
   const lean = (id, r) => ({ roll: r.pitch, r: O('nuh_flood').meta(id).r, pivot: -Z0 });
   const ship = (sea, id, x) => ({ move: (t) => { const r = sea.ride(now(t), x(t)); return { ship: { x: x(t), z: r.z, roll: r.pitch, pivot: [0, 0, 0] } }; }, water: (t) => { const r = sea.ride(now(t), x(t)); return sea.at(now(t), { hull: { kind: 'nuh', x: x(t), heading: 0, z: r.z + Z0, foam: 0.9, lean: lean(id, r) } }); } });
   // a camera that floats: h metres straight up in the world
@@ -52,11 +53,12 @@ async function setup(K_, D) {
 
   // ---- on deck. The camera stands on board; the sea, the sky and the mountain swing beyond the rail
   const SWELL = (t) => { const g = P(t, T.wave - 0.6, T.gone + 2.6), at = L(74, -52, g), w = 14; return { dir: -73, at, w, h: 14 * ss(T.wave - 0.6, T.hid - 0.7, t) }; };
-  const wave = (t) => (t < T.wave - 0.6 || t > T.gone + 2.6 ? null : SWELL(t)), lift = (t) => { const s = wave(t); return s ? 0.9 * s.h * Math.exp(-((s.at / (s.w + 3)) ** 2)) : 0; }, heel = (t) => { const s = wave(t); return s ? 7.5 * (s.at / s.w) * Math.exp(-((s.at / (s.w + 3)) ** 2)) : 0; };
-  const sway = (t) => { const r = W.ride(now(t)); return { z: r.z + lift(t), pitch: 20 * r.roll + heel(t), roll: 24 * r.pitch }; };
-  const deckSea = (t) => W.at(now(t), { hull: { kind: 'nuh', heading: 0, z: W.ride(now(t)).z + lift(t) + Z0, foam: 0.6 }, swell: wave(t) });
+  const wave = (t) => (t < T.wave - 0.6 || t > T.gone + 2.6 ? null : SWELL(t)), lift = (t) => { const s = wave(t); return s ? 0.94 * s.h * Math.exp(-((s.at / (s.w + 1.5)) ** 2)) : 0; }, heel = (t) => { const s = wave(t); return s ? 7.5 * (s.at / s.w) * Math.exp(-((s.at / (s.w + 3)) ** 2)) : 0; };
+  const below = (t) => (t < T.wave ? W : LOW), sway = (t) => { const r = below(t).ride(now(t));      // the last sea is lower, so that the one great wave stands alone
+    return { z: r.z + lift(t), pitch: 20 * r.roll + heel(t), roll: 24 * r.pitch }; };
+  const deckSea = (t) => below(t).at(now(t), { hull: { kind: 'nuh', heading: 0, z: below(t).ride(now(t)).z + lift(t) + Z0, foam: 0.6 }, swell: wave(t), ...(wave(t) ? { crest: '#40585f' } : {}) });
   const far = (t) => { const m = O('nuh_flood').meta('d1'), w = sway(t), d = 1100; return { mount: { z: -d * Math.tan(w.pitch * Math.PI / 180) - w.z, roll: -w.roll * Math.PI / 180, pivot: [m.p[0] + d * m.f[0], m.p[1] + d * m.f[1], m.p[2] + d * m.f[2]] } }; };
-  const HIM = [-0.35, -3.0], LAST = [5.3, -3.7], spot = (p) => [p[0], p[1], deckZ(p[0])];
+  const HIM = [-0.35, -3.0], LAST = [-0.55, -3.75], spot = (p) => [p[0], p[1], deckZ(p[0])];
   const planks = (c, api, t) => patter(K, c, api, own(t), { box: [-7, 8, -5.4, 3.6], z: (x) => deckZ(x) + 0.01, n: 420, size: 1.2, a: 0.55 });
   const gloss = (c, api, p, a) => { const q = api.project(spot(p)), R = 1.5 * q.k, g = c.createRadialGradient(0, 0, 0, 0, 0, R); g.addColorStop(0, `rgba(150,210,255,${0.34 * a})`); g.addColorStop(0.5, `rgba(111,192,255,${0.13 * a})`); g.addColorStop(1, 'rgba(111,192,255,0)'); c.save(); c.translate(q.x, q.y); c.scale(0.62, 0.55); c.fillStyle = g; c.fillRect(-R, -R, 2 * R, 2 * R); c.restore(); };    // his light on the wet planks
   const deck = (a, b, cam, o = {}) => ({ a, b, set: 'nuh_flood', id: 'd1', layers: ['water', ...(o.bare ? [] : ['mount']), 'ship'], grade: WET, drift: 0.0014, world: sway, move: far, water: deckSea, cam, focus: o.focus,

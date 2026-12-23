@@ -108,3 +108,7 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   fewer if one plate can give two views. Both writers go to Yunus Parts 5 and 6 by themselves as soon as the queue log shows their last plate.
 - 17:32: **Yunus Part 6 accepted** (SET3D OK, weakest motion 10.3 %, both versions; sheets looked at, sound not heard). Independent picture review of Yunus 1, 2, 3, 4, 6 started (Part 5 later).
   **Queue order changed:** the ten Musa films first (`videoyt 5`, `videoyt 2`, `video 2`, `video 4`, `videoyt 4`, `6`, `1`, `video 3`, `videoyt 3`), then the last five plates of Yunus Part 5, then Nuh's plates. Plates take up to 30 min now.
+- 17:50: **Independent picture review of Yunus 1, 2, 3, 4, 6 back.** One thing to correct before publishing: Part 4, 68:49, his light must not stand on the bare land during the condition «لولا ...» (sea writer). Improvements given to both
+  writers: men not countable (6, 1), one site for the town, torn edges in the lane, glow only on his own words and no drawn fish outline (3), night deck and join 1 to 2, direction on the cover of 1. Texts and titles: nothing found.
+  For the owner to know: Part 6 follows the order of the verses (return, then how his people believed); no picture says when. Exports of Yunus wait for these fixes; Part 5 gets its own review.
+- Nuh sprites: 10 to 12 actions only, after the Musa films and the last Yunus plates.
