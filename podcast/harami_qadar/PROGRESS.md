@@ -1,8 +1,8 @@
-# Podcast reels (harami_qadar): progress (generated 2026-12-23 23:39 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (harami_qadar): progress (generated 2026-12-23 23:41 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 15 · storyboards 15 · gate passed 15 · pass-2 words 15 · built 4 · published 1
+**Totals:** clips 15 · storyboards 15 · gate passed 15 · pass-2 words 15 · built 4 · published 4
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -16,8 +16,8 @@
 | d08 | قبل الموعد بنصف ساعة | 39 s | diorama_3d | yes | PASSED | yes | - | - |
 | d09 | طائر رفع رجليه | 35 s | shadow_play | yes | PASSED | yes | - | - |
 | d10 | لص تذكر الوليمة | 52 s | shadow_play | yes | PASSED | yes | - | - |
-| d11 | خدش يؤلم صاحبه | 32 s | cinematic_25d | yes | PASSED | yes | yes | - |
+| d11 | خدش يؤلم صاحبه | 32 s | cinematic_25d | yes | PASSED | yes | yes | draft |
 | d12 | حزن يحمله اثنان | 48 s | cinematic_25d | yes | PASSED | yes | - | - |
-| d13 | كلمات صنعتنا | 46 s | shadow_play | yes | PASSED | yes | yes | - |
+| d13 | كلمات صنعتنا | 46 s | shadow_play | yes | PASSED | yes | yes | draft |
 | d14 | تذكرة من أجل مريض | 44 s | diorama_3d | yes | PASSED | yes | - | - |
-| d15 | تاجر صار بوابا | 53 s | diorama_3d | yes | PASSED | yes | yes | - |
+| d15 | تاجر صار بوابا | 53 s | diorama_3d | yes | PASSED | yes | yes | draft |

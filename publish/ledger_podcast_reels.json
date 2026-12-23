@@ -31,6 +31,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0ob1i304qr0utjrcbioefn",
   "video_sha256": "efdbfb7f2c0f85806011ea2a8942029cf4983504df19c0cecb0610c3a49fd50c"
  },
+ "a05": {
+  "creative": "حكاية العلم - حين يلين الذهب - a05",
+  "import_id": "cmy0ry1lh04oq3dqbxiao2vj4",
+  "published_at": "2026-12-23T23:41:21+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0rzwf004xb0utj37rg3dnh",
+  "video_sha256": "11b7b50f7d027cf8a82c6f1f512ee0837771a0ad9dca4d920b27662503281250"
+ },
  "a06": {
   "creative": "حكاية العلم - دفاتر بلغتين - a06",
   "import_id": "cmy0o92p804kp3dqb7gz0p6bs",
@@ -46,6 +54,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0qj07804uw0utj5cxu0msl",
   "video_sha256": "59a5cfd56d3462568cbbb7e8cada985f97e7214223c5a68090db12f411fdd26a"
+ },
+ "a07": {
+  "creative": "حكاية العلم - كلمة حيرت الكاتب - a07",
+  "import_id": "cmy0ry1lh04oq3dqbxiao2vj4",
+  "published_at": "2026-12-23T23:41:21+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0s01oh04xm0utjgha69c9o",
+  "video_sha256": "f04e5912f8c14d006e3e73f9b59a30eacb59f4acf3daf691b7076cbf805030dc"
  },
  "a08": {
   "creative": "حكاية العلم - كاتب فقد وظيفته - a08",
@@ -1148,6 +1164,30 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0qjjn704vk0utj3orkmjyh",
   "video_sha256": "4bf99e14355dbe1165d9794bd03f623f1298dc160e3d3df315e1f14cecd0b0fc"
+ },
+ "d11": {
+  "creative": "القضاء والقدر - خدش يؤلم صاحبه - d11",
+  "import_id": "cmy0ry1lh04oq3dqbxiao2vj4",
+  "published_at": "2026-12-23T23:41:21+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0s0ao404xx0utj048t1nsr",
+  "video_sha256": "8dd6b37f03bfb104656744464c5476829decd665948a1523f1ac066330579f1d"
+ },
+ "d13": {
+  "creative": "القضاء والقدر - كلمات صنعتنا - d13",
+  "import_id": "cmy0ry1lh04oq3dqbxiao2vj4",
+  "published_at": "2026-12-23T23:41:21+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0s0j1m04y90utjz8elgzkt",
+  "video_sha256": "6fb43638674e5ad848a351593d8c130421703447cf8357b69571cbad9273ee92"
+ },
+ "d15": {
+  "creative": "القضاء والقدر - تاجر صار بوابا - d15",
+  "import_id": "cmy0ry1lh04oq3dqbxiao2vj4",
+  "published_at": "2026-12-23T23:41:21+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0s0q6i04yk0utja2rdg328",
+  "video_sha256": "f8ec92c3f150486616dfc0862ee38ccb1ba53227261881a7728e01771ded921c"
  },
  "f01": {
   "creative": "تذوق العبادات - عبادة على عجل - f01",
