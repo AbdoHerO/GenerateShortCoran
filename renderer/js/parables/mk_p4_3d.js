@@ -19,7 +19,7 @@
 //   musa   «كيف قتلت نفسا طاهرة»         Musa over al-Khidr's shoulder, the sea side
 //   khidr  «ولم تقتل نفسا»              al-Khidr, calm, over Musa's shoulder, the rocks behind
 //   wide   «لقد فعلت أمرا منكرا عظيما»   small on the beach; the camera draws back and up; wind; a gust of sand closes the view
-//   slope  18:75 «قال ألم أقل لك»        the gust clears: the slope above the sea; crane down; the two face each other
+//   slope  18:75 «قال ألم أقل لك»        the gust clears: the slope above the sea; the view sinks from the clouds to the two, face to face
 //   reply  «إنك لن تستطيع معي صبرا»      over Musa's shoulder on al-Khidr
 //   ask    18:76 «قال إن سألتك»         the other way, the path behind: close on Musa; he sinks
 //   dip    «فلا تصاحبني قد بلغت»         wide: Musa low; al-Khidr turns to the path
@@ -48,12 +48,14 @@ async function setup(K_, D) {
   // ---- the ship: aground, it only breathes on the water; its near side stands in front of the lights on deck
   const PIV = [-3.2, 8.6, 0], rock = (t) => { const o = { roll: 0.0035 * Math.sin(t * 1.15 + 0.6), z: 0.018 * Math.sin(t * 1.55), pivot: PIV }; return { ship: o, near: o }; };
   const nearSide = (c2, api, t) => c2.drawImage(api.set.render(api.id, api.cam, t, ['near'], { ...DAY, move: rock(t) }), 0, 0);
+  const deckLens = (t) => ({ dist: L(5.9, 5.6, io(P(t, T.deck + 0.9, T.deck + 1.5))), k: 2.4 });
   const onDeck = (lx, ly) => [-3.2 + 0.9397 * lx + 0.3420 * ly, 8.6 - 0.3420 * lx + 0.9397 * ly];
   const plank = walkway([[0.264, 5.690], [4.3, -0.5], [6.8, -4.0]]);
   // ---- the slope
-  const wayK = walkway([[-0.13, -2.80], [5, -2.95], [14, -5.25], [24, -6.2]]), wayM = walkway([[-2.76, -1.23], [1, -1.45], [5, -2.0], [14, -4.3]]);
-  const seaCam = (t) => { const p = io(P(t, T.shore, T.calm + 0.4)), e = io(P(t, T.calm - 0.6, T.object + 0.4)); return { x: L(0.20, -0.10, p), yaw: L(1.6, -4.2, p), z: L(0, 1.0, e), y: L(-0.05, 0.10, e), pitch: L(-0.3, 0.2, e) }; };
-  const pathCam = (t) => { const e = io(P(t, T.dip, T.away + 0.8)), f = io(P(t, T.away - 0.4, dur)); return { x: L(0.14, -0.08, e), z: L(0.0, 1.05, e), y: L(-0.05, 0.12, e) + 0.45 * f, pitch: L(-0.4, 0.2, e) + 4.2 * f, yaw: L(0, -4.2, io(P(t, T.walk + 1.4, out + 0.2))) + 4.2 * io(P(t, out + 0.8, dur)) }; };
+  const wayK = walkway([[-0.13, -2.80], [5, -2.75], [14, -5.05], [24, -6.0]]), wayM = walkway([[-2.76, -1.23], [1, -1.60], [5, -2.2], [14, -4.45]]);
+  // the lens only turns and closes in here, it never travels: behind the rocks in the water there is nothing to show
+  const seaCam = (t) => { const p = io(P(t, T.shore, T.calm + 0.4)), e = io(P(t, T.calm - 0.2, T.object + 0.4)); return { yaw: L(1.6, -5.0, p) + 0.9 * e, pitch: L(-0.3, -0.1, e), zoom: 1 + 0.085 * e }; };
+  const pathCam = (t) => { const e = io(P(t, T.dip, T.away + 0.8)), f = io(P(t, T.away - 0.4, dur)); return { x: L(0.14, -0.08, e), z: L(0.0, 1.05, e), y: L(-0.05, 0.10, e) + 0.45 * f, pitch: L(-0.4, 0.2, e) + 4.2 * f, yaw: L(0, -5.0, io(P(t, T.walk + 1.2, out - 0.2))) + 5.0 * io(P(t, out + 0.2, dur - 1.2)) }; };
   // up the path: al-Khidr first, Musa after him; one clock for the golden light and the dusk
   const gone = (t, a, v) => { const s = Math.max(0, t - a); return v * (s < 0.5 ? s * s : 0.25 + (s - 0.5)); }, kGo = T.walk + 0.25, mGo = kGo + 0.55;
   const onward = (t) => { const up = ss(mGo - 0.35, mGo + 0.25, t);
@@ -61,31 +63,31 @@ async function setup(K_, D) {
   const steps = (x, api, t) => { const a = gone(t, kGo + 0.1, 1.5), b = gone(t, mGo + 0.1, 1.55); if (a > 0.3) prints(x, K, api, wayK, 0, a, { seed: 5, sun: [-0.6, 0.6], a: 0.7 }); if (b > 0.3) prints(x, K, api, wayM, 0, b, { seed: 9, sun: [-0.6, 0.6], a: 0.7 }); };
 
   const shots = [
-    { a: 0, b: T.deck, set: 'cove', id: 'c1', gulls: 5, grade: DAY, move: rock, over: nearSide, cam: (u) => { const e = io(u); return { x: L(-0.25, 0.25, e), z: L(0, 1.25, e), y: L(0.12, -0.06, e), yaw: L(2.5, 2.9, e), pitch: -4.0 }; },
+    { a: 0, b: T.deck, set: 'cove', id: 'c1', gulls: 5, grade: DAY, move: rock, over: nearSide, cam: (u) => { const e = io(u); return { x: L(-0.05, 0.07, e), z: L(0, 0.45, e), y: L(0.03, 0, e), yaw: L(2.3, 2.9, e), pitch: -4.0, zoom: L(1, 1.055, e) }; },
       cast: (t) => [light('musa', [0, 0], { at: onDeck(1.05, -0.45), h: 2.4, lift: 0.52, tilt: 0.03 }), light('khidr', [0, 0], { at: onDeck(3.30, -0.45), h: 2.4, lift: 0.52, tilt: -0.02 - 0.05 * ss(1.0, 2.2, t) })] },
     // ---- 18:74
     { a: T.deck, b: T.ashore, x: 0.55, set: 'cove', id: 'd1', gulls: 3, grade: DAY, cam: (u) => { const e = io(u); return { x: L(0.16, -0.10, e), z: L(0.05, 0.70, e), y: L(0.06, -0.06, e), pitch: -0.6 }; },
-      focus: (u, t) => ({ dist: L(5.9, 5.6, io(P(t, T.deck + 0.9, T.deck + 1.5))), k: 2.4 }),
+      focus: (u, t) => deckLens(t), under: (x, api, t) => x.drawImage(api.set.render(api.id, api.cam, t, ['ship', 'near'], { ...DAY, focus: deckLens(t) }), 0, 0),     // twice: closes the hairline between the two layers
       cast: (t) => { const nod = Math.sin(Math.PI * P(t, c[0] + 0.15, c[0] + 1.15)), up = ss(c[0] + 0.75, c[0] + 1.6, t);
         return [light('khidr', [6.25, 1.05], { h: 1.7, say: 0.55 * nod, tilt: -0.05 - 0.10 * ss(T.deck + 0.2, c[0] + 0.5, t), dip: 9 * nod }), light('musa', [6.10, -1.05], { h: 1.7, dip: 20 * (1 - up), tilt: 0.09 * (1 - up) + 0.02, say: 0.42 * up })]; } },
-    { a: T.ashore, b: T.shore, x: 0.35, set: 'cove', id: 'c1', gulls: 3, grade: DAY, move: rock, cam: (u) => { const e = io(u); return { x: L(-0.28, 0.24, e), z: L(0.6, 1.4, e), y: L(0.20, -0.05, e), yaw: L(0.2, 1.2, e), pitch: L(-8.4, -9.0, e), zoom: 1.27 }; },
+    { a: T.ashore, b: T.shore, x: 0.35, set: 'cove', id: 'c1', gulls: 3, grade: DAY, move: rock, cam: (u) => { const e = io(u); return { x: L(-0.05, 0.06, e), z: L(0.10, 0.40, e), y: L(0.04, 0, e), yaw: L(-0.6, 0.9, e), pitch: L(-7.6, -8.6, e), zoom: L(1.29, 1.38, e) }; },
       cast: (t) => { const s = t - T.ashore, dk = 2.95 + 1.10 * s, dm = 0.10 + 1.08 * Math.max(0, s - 0.10); return [light('musa', [0, 0], { at: plank.at(dm).p, walk: 1, tilt: 0.04, h: 1.9 }), light('khidr', [0, 0], { at: plank.at(dk).p, walk: 1, tilt: 0.04, h: 1.9 })]; } },
     // they walk out of the frame; from «إذ أبصرا» on nobody and nothing is on the beach: only the sea, the sky, the light going grey
     { a: T.shore, b: T.gray, set: 'cove', id: 'c4', grade: DAY, cam: (u, t) => seaCam(t),
-      cast: (t) => { if (t >= c[3] - 0.03) return []; const s = 1.66 * (t - T.shore); return [light('khidr', [10.2, -0.05 + s], { h: 1.85, walk: 1, tilt: 0.04 }), light('musa', [9.8, -1.70 + s], { h: 1.85, walk: 1, tilt: 0.06 })]; } },
+      cast: (t) => { if (t >= c[3] - 0.03) return []; const s = 1.80 * (t - T.shore); return [light('khidr', [10.2, 0.30 + s], { h: 1.85, walk: 1, tilt: 0.04 }), light('musa', [9.8, -1.40 + s], { h: 1.85, walk: 1, tilt: 0.06 })]; } },
     { a: T.gray, b: T.object, x: 2.9, set: 'cove_gray', id: 'c4', grade: GRAY, cam: (u, t) => seaCam(t), drift: 0.0024 },
     { a: T.object, b: T.musa, set: 'cove_gray', id: 'g1', grade: GRAY, drift: 0.0024, cam: (u, t) => { const s = oc(P(t, c[5] + 0.10, c[5] + 0.42)), e = io(u); return { x: L(0.10, -0.10, e), z: 0.95 * s + 0.35 * e, y: -0.10 * s, zoom: 1 + 0.03 * s, pitch: -0.4 }; },
       cast: (t) => { const v = turn(t, c[5] + 0.18); return [light('khidr', [6.75, 0.98], { tilt: -0.02 }), light('musa', [6.55, -0.92 + 0.10 * v], { say: Math.max(0.95 * Math.exp(-Math.max(0, t - c[5] - 0.2) * 1.5) * ss(c[5] + 0.05, c[5] + 0.2, t), 0.30 * ss(c[5] + 0.4, c[5] + 1, t)), tilt: 0.13 * v, dip: -5 * v })]; },
       over: (x, api, t) => drift(x, K, api, t, { at: [27.5, -3.5], wind: [1, 0.25], n: 46, a: 0.20 }) },
     { a: T.musa, b: T.khidr, x: 0.35, set: 'cove_gray', id: 'g1', grade: GRAY, drift: 0.0024, focus: (u) => ({ dist: L(5.9, 5.3, u), k: 3.2 }), cam: (u) => { const e = io(u); return { x: L(0.22, 0.02, e), z: L(0.30, 0.95, e), yaw: L(-7.2, -6.6, e), y: -0.08, zoom: 1.06, pitch: -0.7 }; },
-      cast: (t) => [light('musa', [6.2, -1.25], { say: says(t), tilt: 0.09 + 0.02 * says(t) }), light('khidr', [4.45, 0.34], { tilt: -0.02 })] },
+      cast: (t) => [light('musa', [6.2, -1.25], { say: says(t), tilt: 0.09 + 0.02 * says(t) }), light('khidr', [4.45, 0.22], { tilt: -0.02 })] },
     { a: T.khidr, b: T.wide, x: 0.35, set: 'cove_gray', id: 'g1', grade: GRAY, drift: 0.0024, focus: (u) => ({ dist: L(6.3, 5.7, u), k: 3.2 }), cam: (u) => { const e = io(u); return { x: L(-0.24, -0.10, e), z: L(0.15, 0.70, e), yaw: L(6.2, 6.4, e), y: L(0.02, -0.08, e), zoom: 1.05, pitch: -0.6 }; },
       cast: (t) => [light('khidr', [6.5, 1.32], { say: 0.10, tilt: -0.02 }), light('musa', [4.6, -0.26], { say: says(t), tilt: 0.08 })] },
-    { a: T.wide, b: T.slope, x: 0.3, set: 'cove_gray', id: 'g1', grade: GRAY, drift: 0.0024, cam: (u) => { const e = io(u); return { x: L(0.25, -0.25, e), z: L(1.5, 0.0, e), y: L(-0.75, 0.45, e), pitch: L(-0.6, 0.6, e), zoom: L(1.16, 1.0, e) }; },
+    { a: T.wide, b: T.slope, x: 0.3, set: 'cove_gray', id: 'g1', grade: GRAY, drift: 0.0024, cam: (u) => { const e = io(u); return { x: L(0.25, -0.25, e), z: L(1.3, 0.0, e), y: L(-0.45, 0.10, e), pitch: L(-0.3, 0.4, e), zoom: L(1.16, 1.0, e) }; },
       cast: (t) => { const v = turn(t, mw[15] + 0.12); return [light('khidr', [12.6, 1.15], { h: 1.9, tilt: -0.02 }), light('musa', [12.6, -1.15 + 0.18 * v], { h: 1.9, say: Math.max(says(t), 0.8 * Math.exp(-Math.max(0, t - mw[15]) * 0.9)), tilt: 0.12 * v })]; },
       over: (x, api, t) => { drift(x, K, api, t, { at: [27, -4], wind: [1, 0.25], span: 26, wide: 22, n: 110, speed: 6, a: 0.34, h: 0.8 }); } },
     // ---- 18:75
-    { a: T.slope, b: T.reply, set: 'slope', id: 'h1', grade: GRAY, drift: 0.0024, cam: (u) => { const e = oc(u); return { x: L(-0.30, 0.0, e), y: L(1.05, 0.05, e), z: L(-0.0, 0.35, e), pitch: L(-3.4, -0.3, e) }; },
+    { a: T.slope, b: T.reply, set: 'slope', id: 'h1', grade: GRAY, drift: 0.0024, cam: (u) => { const e = oc(u); return { x: L(-0.30, 0.0, e), y: L(0.16, 0.0, e), z: L(-0.0, 0.40, e), pitch: L(3.2, -0.3, e) }; },
       cast: (t) => [light('musa', [6.55, -1.05], { tilt: 0.05 }), light('khidr', [6.75, 1.05], { say: sayK(t), tilt: -0.05 - 0.05 * ss(kw[0] - 0.3, kw[0] + 0.3, t) })],
       over: (x, api, t) => drift(x, K, api, t, { at: [-0.5, -2], wind: [1, 0.1], n: 40, a: 0.22, speed: 4 }) },
     { a: T.reply, b: T.ask, x: 0.45, set: 'slope', id: 'h1', grade: GRAY, drift: 0.0024, focus: (u) => ({ dist: L(6.5, 5.7, io(u)), k: 3.2 }), cam: (u) => { const e = io(u); return { x: L(-0.14, 0.06, e), z: L(0.15, 0.75, e), y: L(0.0, -0.10, e), yaw: L(1.6, 1.0, e), pitch: -0.7, zoom: 1.03 }; },
