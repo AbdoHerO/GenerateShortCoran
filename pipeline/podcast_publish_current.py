@@ -13,7 +13,7 @@ import podcast_build as B  # noqa: E402
 import podcast_common as PC  # noqa: E402
 
 PY = [str(ROOT / ".venv" / "bin" / "python"), "-I", "-X", "utf8"]
-eng = B.engine_sha()
+eng = {}
 led = json.loads((ROOT / "publish" / "ledger_podcast_reels.json").read_text(encoding="utf-8"))
 ready = []
 for proj, cl in PC.all_clips():
@@ -29,7 +29,10 @@ for proj, cl in PC.all_clips():
     if not sbp.exists():
         continue
     sb = hashlib.sha256(sbp.read_bytes()).hexdigest()
-    if r.get("engine_sha256") == eng and r.get("storyboard_sha256") == sb:
+    st = r.get("style") if r.get("style") in PC.CINE else None
+    if st not in eng:
+        eng[st] = B.engine_sha(st)
+    if r.get("engine_sha256") == eng[st] and r.get("storyboard_sha256") == sb:
         ready.append(c)
 print("ready:", ",".join(ready) or "none")
 if ready and "--dry" not in sys.argv:

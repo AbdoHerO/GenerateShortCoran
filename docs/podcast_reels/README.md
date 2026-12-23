@@ -14,6 +14,7 @@ and `publish/ledger_podcast_reels.json` stay flat; every script finds the projec
 |---|---|---|---|---|
 | `fanjan_277` | Fanjan 277, «كيف تنجح العلاقات مع ياسر الحزيمي» (Thmanyah) | `c01`–`c38` | «علاقات» | 38 published, branded « - v2 »; c03 and c25 « - v3 » (Quran phrase hidden) |
 | `fahem_36` | Fahem Podcast 36, «سلسلة تذوق العبادات - (1) الصلاة» with Dr Ahmed Al-Arabi (Egyptian dialect) | `f01`… | «تذوق العبادات» | owner request 2026-12-22: same treatment, drafts with the brand; see `podcast/fahem_36/PROGRESS.md` |
+| `badwaraq_qalb`, `glassroom_calm`, `badwaraq_compass` | three episodes given on 2026-12-23 | `q…`, `h…`, `b…` | «صفاء القلب», «حياة هادئة», «تربية النفس» | in production in the **cinematic styles**: `CINEMATIC_PRODUCTION.md` |
 
 - New episode: create `podcast/<project>/source.json` (copy `fahem_36`), download the audio (section 5), run pass 1,
   pick clips, then follow the same steps. Build one project only with `PREFIX=f bash scripts/podcast_queue.sh`.

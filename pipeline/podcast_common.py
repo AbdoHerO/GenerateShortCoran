@@ -12,6 +12,27 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULTS = {"series": "علاقات", "credit": "ياسر الحزيمي · بودكاست فنجان", "clip_prefix": "c"}
 
 
+# drawing engines: the five cartoon styles share podcast.html; each cinematic style has its own backend (a change in one
+# backend never makes the reels of another style look out of date)
+_OLD = ["renderer/js/podcast.js", "renderer/js/podcast_world.js", "renderer/js/puppet.js", "renderer/podcast.html"]
+CINE = {"cinematic_25d": "style_25d", "shadow_play": "style_shadow", "diorama_3d": "style_3d"}
+
+
+def engine_files(style=None):
+    if style not in CINE:
+        return [ROOT / f for f in _OLD]
+    d = ROOT / "renderer" / "js" / "cine"
+    return [ROOT / "renderer" / "cine.html", d / "core.js", *sorted(d.glob(CINE[style] + "*.js"))]
+
+
+def engine_sha(style=None):
+    import hashlib
+    h = hashlib.sha256()
+    for f in engine_files(style):
+        h.update(f.read_bytes())
+    return h.hexdigest()
+
+
 def projects():
     return sorted(p.parent.name for p in (ROOT / "podcast").glob("*/source.json"))
 

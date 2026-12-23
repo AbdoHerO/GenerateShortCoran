@@ -29,12 +29,13 @@ def brand(cid):
     film_end = rd["cover"] + rd["clip_duration"] + 0.05   # drop the old «علاقات» outro: the brand card replaces it
     wm = BR.watermark(ROOT / "out" / "brand" / f"watermark_v{BR.BRAND['version']}.png")
     card = BR.end_card({"title_ar": rel["title"], "title_en": ""}, ROOT / "out" / "brand" / f"podcast_{cid}")
-    fc = (f"[0:v]trim=0:{film_end:.3f},setpts=PTS-STARTPTS,fps=30,setsar=1[v0];[v0][1:v]overlay=(W-w)/2:46:format=auto[vb];"
+    fps = rd.get("fps", 30)
+    fc = (f"[0:v]trim=0:{film_end:.3f},setpts=PTS-STARTPTS,fps={fps},setsar=1[v0];[v0][1:v]overlay=(W-w)/2:46:format=auto[vb];"
           f"[0:a]atrim=0:{film_end:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo[a0];"
-          f"[2:v]fps=30,scale=1080:1920,setsar=1[vc];[2:a]aresample=48000,aformat=channel_layouts=stereo[ac];"
+          f"[2:v]fps={fps},scale=1080:1920,setsar=1[vc];[2:a]aresample=48000,aformat=channel_layouts=stereo[ac];"
           f"[vb][a0][vc][ac]concat=n=2:v=1:a=1[v][a]")
     BR.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-i", wm, "-i", card, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "21" if fps == 24 else "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
             "-movflags", "+faststart", video], "brand compose")
     BR.run(["ffmpeg", "-v", "error", "-y", "-ss", "0.5", "-i", video, "-frames:v", "1", "-q:v", "2", d / rel["cover"]], "cover")
     BR.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-vf", "scale=720:1280", "-c:v", "libx264", "-crf", "28", "-preset", "veryfast",
