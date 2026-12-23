@@ -118,7 +118,8 @@ export async function loadSet3d(base, shots, W, H) {
   };
   const S = {};
   for (const id of shots) {
-    const m = await (await fetch(`${base}/${id}/meta.json`)).json(), L = {};
+    const mr = await fetch(`${base}/${id}/meta.json`); if (!mr.ok) throw new Error(`set3d: ${base}/${id} is not rendered yet (no meta.json)`);
+    const m = await mr.json(), L = {};
     for (const k of m.layers || ['back', 'rock', 'front']) {
       const [c, d] = await Promise.all([bmp(`${base}/${id}/${k}.png`, 'premultiply'), bmp(`${base}/${id}/${k}_d.png`, 'none')]);
       L[k] = { c: tex(c, true), d: tex(d, false) }; c.close(); d.close();
