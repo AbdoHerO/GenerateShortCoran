@@ -1,0 +1,164 @@
+// cinematic_25d: painted multiplane sets, one painted person, light that belongs to the place.
+// Files: style_25d_paint.js (brushes, motifs), _sets.js (the planes of the 17 sets), _people.js, _props.js; this file has
+// the moods, the camera, the light bake, focus, shadows and the frame. Contract: docs/podcast_reels/CINEMATIC_ENGINE.md.
+//   camera : a real one. depth d is a distance (6.25 units from lens to actors in a wide shot); a zoom is part lens, part
+//            dolly, `side` moves the camera sideways, `pitch` lowers or raises the eye. X/Y/k(d) place everything.
+//   planes : painted once as albedo, then BAKED per mood: light map (ambient + the set's lights), air, sun edges, blur levels.
+//   ground : one painted floor drawn in strips, each strip with its own parallax and focus.
+import { TAU, clamp, lerp, FLOOR_B, D0, HOR, EYE, X0, X1, k0, base, at, rng, cv, rgba, mixc, L3, addL, css, blob, grainOver, shadow } from './style_25d_paint.js';
+import { SETS } from './style_25d_sets.js';
+import { person } from './style_25d_people.js';
+import { sprite, held, lampOf, rim } from './style_25d_props.js';
+import { idlePose, walkPose } from '../puppet.js';
+
+let K;
+// ---------------------------------------------------------------- the hour: sky, sun, ambient (outdoors, indoors), key, window light, lamps, air
+const MOOD = {
+  day: { top: '#3f84ba', mid: '#8dbedb', hor: '#f3e9d2', sun: [850, 130], sunC: '#fff7e0', sunA: 0.7, disc: 0, stars: 0, ambO: [0.6, 0.65, 0.74], ambI: [0.5, 0.51, 0.55], key: '#ffeccb', keyA: 0.56, win: '#fff0d2', winA: 0.86, lamp: 0, air: '#d5e3e8', hz: 0.62, edge: '#fff4dc', edgeA: 0.6, sh: 0.4 },
+  warm: { top: '#6b8ea3', mid: '#e0bd8e', hor: '#ffe0a4', sun: [250, 400], sunC: '#ffe9b4', sunA: 1, disc: 44, stars: 0, ambO: [0.56, 0.47, 0.42], ambI: [0.42, 0.34, 0.29], key: '#ffc878', keyA: 0.74, win: '#ffc97e', winA: 0.82, lamp: 0.55, air: '#f0cf9c', hz: 0.62, edge: '#ffe2a2', edgeA: 0.95, sh: 0.46 },
+  cold: { top: '#4b687f', mid: '#8ea9ba', hor: '#cfdee4', sun: [240, 240], sunC: '#e9f3f8', sunA: 0.35, disc: 0, stars: 0, ambO: [0.4, 0.5, 0.61], ambI: [0.28, 0.36, 0.46], key: '#cfe4f4', keyA: 0.34, win: '#b9d8ee', winA: 0.56, lamp: 0, air: '#b9cdd9', hz: 0.8, edge: '#e3f1fa', edgeA: 0.45, sh: 0.3, sat: 0.45 },
+  night: { top: '#0a1230', mid: '#182a55', hor: '#3a5080', sun: [300, 250], sunC: '#e8eeff', sunA: 0.42, disc: 40, moon: 1, stars: 1, ambO: [0.2, 0.25, 0.42], ambI: [0.16, 0.18, 0.31], key: '#8fb2f2', keyA: 0.36, win: '#86a9ea', winA: 0.38, lamp: 1, air: '#2b3e6b', hz: 0.72, edge: '#a9c4ff', edgeA: 0.6, sh: 0.42 },
+  dim: { top: '#15131f', mid: '#2f2a38', hor: '#5a4646', sun: [820, 520], sunC: '#d99a6a', sunA: 0.3, disc: 0, stars: 0.35, ambO: [0.24, 0.21, 0.26], ambI: [0.23, 0.2, 0.25], key: '#c9936a', keyA: 0.28, win: '#6a7796', winA: 0.2, lamp: 0.72, air: '#3a3340', hz: 0.72, edge: '#e0a878', edgeA: 0.5, sh: 0.4 },
+  dusk: { top: '#1a2c44', mid: '#6a5f7e', hor: '#ffb56e', sun: [830, 520], sunC: '#ffd79a', sunA: 1, disc: 46, stars: 0.25, ambO: [0.36, 0.32, 0.45], ambI: [0.27, 0.23, 0.31], key: '#ff9a52', keyA: 0.72, win: '#ff9c58', winA: 0.74, lamp: 0.75, air: '#c98f80', hz: 0.64, edge: '#ffbf7a', edgeA: 1, sh: 0.5 },
+  dawn: { top: '#3c5a86', mid: '#c19bb0', hor: '#ffd9ae', sun: [260, 510], sunC: '#ffeccb', sunA: 1, disc: 42, stars: 0.06, ambO: [0.47, 0.45, 0.57], ambI: [0.36, 0.34, 0.42], key: '#ffc096', keyA: 0.68, win: '#ffc7a2', winA: 0.78, lamp: 0.2, air: '#eac3b4', hz: 0.72, edge: '#ffdcb4', edgeA: 0.95, sh: 0.44 },
+  gray: { top: '#717a81', mid: '#9ba3a7', hor: '#c6c9c7', sun: [540, 160], sunC: '#dfe2e2', sunA: 0.25, disc: 0, stars: 0, ambO: [0.52, 0.54, 0.56], ambI: [0.4, 0.415, 0.43], key: '#d9dcdc', keyA: 0.2, win: '#cdd4d8', winA: 0.42, lamp: 0, air: '#bcc3c6', hz: 0.95, edge: '#e6e9ea', edgeA: 0.25, sh: 0.26, sat: 0.7 } };
+for (const [n, m] of Object.entries(MOOD)) m.name = n;
+const weights = (mood) => { const l = Object.entries(mood).filter((e) => e[1] > 0.012 && MOOD[e[0]]).sort((a, b) => b[1] - a[1]).slice(0, 3); if (!l.length) return [['day', 1]]; const s = l.reduce((a, e) => a + e[1], 0); return l.map((e) => [e[0], e[1] / s]); };
+
+// ---------------------------------------------------------------- camera
+const DOL = 0.4, SIDE = 260;
+function camera(v) {
+  const c = v.cam, z = c.z, D = D0 * z ** -DOL, f = z ** (1 - DOL) * D0, half = 540 / z, cx = half * 2 > X1 - X0 ? 540 : clamp(c.x, X0 + half, X1 - half), eye = EYE + (c.pitch < 0 ? c.pitch * 150 : c.pitch * 230), yh = K.VIEW_CY - (eye - c.y) * z;
+  const k = (d) => f / Math.max(0.75, D + d);
+  return { z, D, f, eye, yh, cx, k, X: (x, d) => 540 + (x - cx) * k(d) + c.side * SIDE * (z - k(d)), Y: (y, d) => yh + (eye - y) * k(d),
+    tf(d) { const kk = k(d), r = kk / k0(d); return [r, 540 - 540 * r - (cx - 540) * kk + c.side * SIDE * (z - kk), yh + eye * kk - base(d) * r]; } };
+}
+// blur in screen px of something at depth d
+const focusFn = (v, C) => { const kf = C.k(v.focus.depth), a = 2.6 + 40 * v.focus.k; return (d) => { const c = Math.abs(C.k(d) / kf - 1); return Math.min(30, a * c); }; };
+
+// ---------------------------------------------------------------- baking the planes
+const CACHE = new Map();
+function getSet(name) {
+  let s = CACHE.get(name); if (s) { CACHE.delete(name); CACHE.set(name, s); return s; }
+  const def = (SETS[name] || SETS.void)(); s = { name, def, L: {} };
+  def.floorPl = { ...def.floor, d: 0, b: [X0, Math.floor(base(def.floor.far)) - 2, X1, FLOOR_B], isFloor: 1, seed: 77 };
+  def.planes.forEach((p, i) => (p.seed ??= 101 + i * 37)); CACHE.set(name, s); while (CACHE.size > 4) CACHE.delete(CACHE.keys().next().value); return s;
+}
+const lights = (S, m) => (S.L[m] ??= S.def.lights(MOOD[m]));
+function bake(S, pl, mn) {
+  const M = MOOD[mn], [ax, ay, bx, by] = pl.b, w = bx - ax, h = by - ay, res = pl.res ?? 1, mk = () => { const c = cv(w * res, h * res), x = c.getContext('2d'); x.setTransform(res, 0, 0, res, -ax * res, -ay * res); return [c, x]; }, [c, x] = mk(), full = () => x.setTransform(res, 0, 0, res, -ax * res, -ay * res), out = !S.def.indoor;
+  if (pl.sky) { pl.mood(x, rng(pl.seed), M); const n = cv(c.width / 3, c.height / 3), z = n.getContext('2d'); z.filter = `blur(${(4 * res).toFixed(1)}px)`; z.drawImage(c, 0, 0, n.width, n.height); return [c, n]; }
+  if (!pl.alb) { const [a, y] = mk(); pl.em = []; pl.paint(y, rng(pl.seed), pl.em); grainOver(y, [ax, ay, w, h], pl.fg ? 0.6 : 0.85); if (pl.fg) { y.globalCompositeOperation = 'destination-out'; const f = y.createLinearGradient(0, 1330, 0, by - 20); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, 'rgba(0,0,0,1)'); y.fillStyle = f; y.fillRect(ax, 1330, w, by - 1330); } pl.alb = a; }
+  x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(pl.alb, 0, 0);
+  // the light map: ambient, then every light of the set, multiplied over the paint
+  const q = 0.1, lm = cv(w * q, h * q), y = lm.getContext('2d'), dim = pl.fg ? 0.42 : 1, isView = pl.d > 10 && S.def.indoor, amb = isView ? M.ambO.map((v) => v * 1.25) : out ? M.ambO : M.ambI; y.fillStyle = css(amb.map((u) => u / 2), 1); y.fillRect(0, 0, lm.width, lm.height); y.setTransform(q, 0, 0, q, -ax * q, -ay * q); y.globalCompositeOperation = 'lighter';
+  for (const [lx, ly, r, col, a] of isView ? [[M.sun[0], M.sun[1], 1600, M.key, M.keyA]] : lights(S, mn)) { if (a < 0.02) continue; const g = y.createRadialGradient(lx, ly, 0, lx, ly, r), v = L3(col, a / 2); g.addColorStop(0, css(v)); g.addColorStop(0.18, css(v.map((u) => u * 0.8))); g.addColorStop(0.45, css(v.map((u) => u * 0.42))); g.addColorStop(0.75, css(v.map((u) => u * 0.12))); g.addColorStop(1, css([0, 0, 0])); y.fillStyle = g; y.fillRect(ax, ay, w, h); }
+  y.setTransform(1, 0, 0, 1, 0, 0); const im = y.getImageData(0, 0, lm.width, lm.height), D = im.data; for (let i = 0; i < D.length; i += 4) { const r = D[i] / 127.5, G = D[i + 1] / 127.5, B = D[i + 2] / 127.5, m = Math.max(r, G, B), s = (m > 0.8 ? (0.8 + 0.2 * (1 - Math.exp(-(m - 0.8) / 0.2))) / m : 1) * 255 * dim; D[i] = r * s; D[i + 1] = G * s; D[i + 2] = B * s; } y.putImageData(im, 0, 0);
+  x.globalCompositeOperation = 'multiply'; x.imageSmoothingQuality = 'high'; x.drawImage(lm, 0, 0, c.width, c.height);
+  if (M.sat) { x.globalCompositeOperation = 'saturation'; x.globalAlpha = M.sat; x.fillStyle = '#808080'; x.fillRect(0, 0, c.width, c.height); x.globalAlpha = 1; }
+  x.globalCompositeOperation = 'source-over'; full();
+  const air = (d) => (out || isView ? M.hz * (1 - Math.exp(-d / 13)) * (pl.hz ?? 1) : 0.03 * d * M.hz);
+  if (pl.isFloor) { const F = S.def.floor.far, g = x.createLinearGradient(0, ay, 0, 1090); for (let i = 0; i <= 8; i++) { const Y = lerp(ay, 1090, i / 8), d = Math.max(0, D0 * (EYE / (Y - HOR) - 1)); g.addColorStop(i / 8, rgba(M.air, Math.min(0.9, air(Math.min(d, F))))); } x.fillStyle = g; x.fillRect(ax, ay, w, 1090 - ay); } else if (!pl.fg) { x.fillStyle = rgba(M.air, Math.min(0.88, air(pl.d))); x.fillRect(ax, ay, w, h); }
+  if (pl.em?.length && M.lamp > 0.05) for (const [X, Y, ww, hh, s] of pl.em) { if (s > M.lamp * 0.62) continue; x.fillStyle = rgba(s * 97 % 1 < 0.3 ? '#ffe2ae' : '#ffc476', 0.55 + 0.4 * M.lamp); x.fillRect(X, Y, ww, hh); blob(x, X + ww / 2, Y + hh / 2, ww * 1.8 + 8, hh * 1.4 + 8, '#ffb35c', 0.3 * M.lamp); }
+  pl.emit?.(x, M, pl.em); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(pl.alb, 0, 0); x.globalCompositeOperation = 'source-over';
+  if (pl.edge && M.edgeA > 0.1) { const s = M.sun[0] > 560 ? 1 : M.sun[0] < 520 ? -1 : 0, e = 3.2 * res; rim(c, x, [[-s * e, e, M.edge, M.edgeA * 0.62, 0.9]]); }
+  const lv = pl.fg ? [[11, 0.5]] : [[0, 1], [4, 0.5], [11, 0.32]];
+  return lv.map(([b, r]) => { if (!b) return c; const n = cv(c.width * r, c.height * r), z = n.getContext('2d'); z.filter = `blur(${(b * res * r).toFixed(2)}px)`; z.drawImage(c, 0, 0, n.width, n.height); return n; });
+}
+function image(S, pl, m) { pl.im ??= new Map(); let i = pl.im.get(m); if (!i) { i = bake(S, pl, m); pl.im.set(m, i); while (pl.im.size > 3) pl.im.delete(pl.im.keys().next().value); } return i; }
+// every mood that weighs something, cross-faded; every blur level between two baked ones, cross-faded
+function levels(S, pl, W, blurPx, fn) {
+  let cum = 0; for (const [m, w] of W) { cum += w; const lv = image(S, pl, m), a = w / cum, f = lv.length < 2 ? 0 : clamp(blurPx < 4 ? blurPx / 4 : 1 + (blurPx - 4) / 7, 0, lv.length - 1), i = Math.floor(f), r = f - i; if (r > 0.88 && lv[i + 1]) fn(lv[i + 1], a); else { fn(lv[i], a); if (r > 0.12 && lv[i + 1]) fn(lv[i + 1], a * r); } }
+}
+function drawPlane(g, S, pl, C, W, foc, tau) {
+  const al = pl.fg ? clamp((2.15 - C.z) / 0.5) : 1; if (al <= 0.01) return; const [r, tx, ty] = C.tf(pl.d), [ax, ay, bx, by] = pl.b, w = bx - ax, h = by - ay; if (tx + bx * r < 0 || tx + ax * r > 1080 || ty + ay * r > 1920 || ty + by * r < 0) return;
+  const sw = (pl.sway || 0) * (Math.sin(tau * 0.9 + pl.d * 3) + 0.4 * Math.sin(tau * 1.9 + pl.d)), foot = pl.sway < 0 ? ay : by; g.save(); g.setTransform(r, 0, -sw * r, r, tx + sw * foot * r, ty);
+  levels(S, pl, W, pl.fg ? 0 : foc(pl.d) / r / (pl.sky ? 2 : 1), (im, a) => { g.globalAlpha = a * al; if (pl.drift) { const o = (tau * pl.drift) % w; g.drawImage(im, ax + o, ay, w, h); g.drawImage(im, ax + o - w, ay, w, h); } else g.drawImage(im, ax, ay, w, h); }); g.restore();
+}
+function drawFloor(g, S, C, W, foc) {
+  const pl = S.def.floorPl, F = S.def.floor.far, [ax, ay, bx] = pl.b, w = bx - ax, y0 = C.yh + C.eye * C.k(F), dAt = (y) => (C.f * C.eye) / Math.max(1, y - C.yh) - C.D, sy = (d) => Math.min(FLOOR_B - 2, HOR + EYE * k0(Math.max(-4.5, d)));
+  let y = y0; g.save(); if (y0 < -400) y = Math.max(y0, -40);
+  while (y < 1920) {
+    const h = clamp((y - C.yh) * 0.02, 4, y > 1400 ? 24 : 11), y2 = Math.min(1921, y + h), da = Math.min(F, dAt(y)), db = dAt(y2), sa = sy(da), sb = sy(db); if (sb - sa < 0.4) { if (sa < FLOOR_B - 6) { y = y2; continue; } const [r, tx] = C.tf(-4.4), q = image(S, pl, W[0][0])[0]; g.globalAlpha = 1; g.setTransform(r, 0, 0, 1, tx, y); g.drawImage(q, 0, q.height - 130, q.width, 128, ax, -1, w, 1922 - y); break; }
+    if (y2 > -2) { const [ra, ta] = C.tf(da), [rb, tb] = C.tf(db), xm = clamp((540 - ta) / ra, ax, bx), rm = (ra + rb) / 2, xa = ra * xm + ta, xb = rb * xm + tb, dd = (y2 - y) / (sb - sa), c = (xb - xa) / (sb - sa), e = xa - rm * xm - c * sa, f = y - dd * sa, over = 1.6 / dd, sh = Math.min(FLOOR_B - sa, sb - sa + over);
+      g.setTransform(rm, 0, c, dd, e, f); levels(S, pl, W, foc((da + db) / 2) / rm, (im, a) => { const q = im.width / w, put = () => g.drawImage(im, 0, (sa - ay) * q, im.width, Math.max(0.5, sh * q), ax, sa, w, sh); g.globalAlpha = a; put();
+        for (const E of [ax, bx]) { const s = rm * E + c * sa + e, s2 = rm * E + c * sb + e; if (E === ax ? Math.max(s, s2) > 0 : Math.min(s, s2) < 1080) { g.save(); g.transform(-1, 0, 0, 1, 2 * E + (E === ax ? 32 : -32), 0); put(); g.restore(); } } }); }  // past the painted edge the floor is mirrored
+    y = y2;
+  }
+  g.restore();
+}
+
+// ---------------------------------------------------------------- the light on people and props
+const lum = (c) => 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
+function lightAt(S, W, v, xw, yw, d, self, dir = 1) {
+  const [cx, cy] = at(xw, yw, d); let A = [0, 0, 0], l = [0, 0, 0], r = [0, 0, 0], ea = 0, ec = [0, 0, 0], sh = 0, es = 0;
+  for (const [m, w] of W) { const M = MOOD[m], out = !S.def.indoor; A = addL(A, out ? M.ambO : M.ambI, w * 1.04); sh += M.sh * w; if (out) { ea += M.edgeA * w; ec = addL(ec, L3(M.edge), w); es += (M.sun[0] > 540 ? 1 : -1) * w; }
+    for (const [lx, ly, rr, col, a] of lights(S, m)) { const u = Math.hypot(lx - cx, (ly - cy) * 0.6) / rr; if (u >= 1 || a < 0.02) continue; const f = (1 - u) ** 1.3 * a * w, s = clamp(0.5 + (lx - cx) / 520), c = L3(col); r = addL(r, c, f * s); l = addL(l, c, f * (1 - s)); } }
+  const dark = clamp(1.25 - lum(A) * 1.35, 0.25, 1);
+  for (const p of v.props) { if (p === self) continue; const q = lampOf(p); if (!q || q[3] < 0.02) continue; const h = p.holder ? v.byId[p.holder] : null, px = h ? h.x + h.dir * 56 * h.ks : p.x, py = h ? 320 * h.ks : p.y + q[0], u = Math.hypot(px - xw, (py - yw) * 0.6, (p.depth - d) * 120) / q[1]; if (u >= 1) continue; const f = (1 - u) ** 1.2 * q[3] * dark * 1.1, s = clamp(0.5 + (px - xw) / 160), c = L3(q[2]); r = addL(r, c, f * s); l = addL(l, c, f * (1 - s)); }
+  if (S.def.stage) A = A.map((q) => Math.max(q, 0.34)); const sl = lum(l), sr = lum(r), nr = (c, k) => { const m = Math.max(0.001, ...c); return css(c.map((q) => lerp(q / m, 1, 0.25)), k); }, R = {
+    l: addL(addL(A, l, 1.12), r, 0.12), r: addL(addL(A, r, 1.12), l, 0.12), m: addL(addL(A, l, 0.52), r, 0.52), s: addL(addL(A.map((q) => q * 0.72), l, 0.22), r, 0.22), rl: [nr(l, 1), clamp(sl * 1.5 + 0.1)], rr: [nr(r, 1), clamp(sr * 1.5 + 0.1)], bal: (sr - sl) / Math.max(0.05, sr + sl), sh, dark };
+  if (ea > 0) { const c = css(ec); if (es > 0) R.rr = [c, clamp(ea * 0.95)]; else R.rl = [c, clamp(ea * 0.95)]; } return R;
+}
+const swap = (L) => ({ ...L, l: L.r, r: L.l, rl: L.rr, rr: L.rl });
+
+// ---------------------------------------------------------------- one person on the floor
+function drawActor(g, S, v, a, C, W, blurPx, tau, extra) {
+  const k = C.k(a.depth), X = C.X(a.x, a.depth), Y = C.Y(0, a.depth), s = (a.h / 290) * k, fl = Math.abs(a.flip) < 0.16 ? (a.flip < 0 ? -0.16 : 0.16) : a.flip, big = a.held.some((p) => p.kind === 'balloon') ? 720 : a.held.length ? 400 : 350, wd = a.held.length ? 210 : 150;
+  const x0 = Math.max(-70, Math.floor(X - wd * s)), x1 = Math.min(1150, Math.ceil(X + wd * s)), y0 = Math.max(-70, Math.floor(Y - big * s)), y1 = Math.min(1990, Math.ceil(Y + 24 * s)); if (x1 - x0 < 6 || y1 - y0 < 6) return;
+  const L = lightAt(S, W, v, a.x, 330 * a.ks, a.depth), c = cv(x1 - x0, y1 - y0), x = c.getContext('2d'); x.setTransform(s * fl, 0, 0, s, X - x0, Y - y0);
+  const hold = a.held.length ? (y, P) => { for (const p of a.held) held(K, y, P, p, v.tau, s * (p.s || 1), fl < 0 ? swap(L) : L); } : null; person(x, a, fl < 0 ? swap(L) : L, tau, hold);
+  const e = clamp(1.5 * s, 1, 7), top = S.def.indoor ? 0.4 : 0.8; rim(c, x, extra ? [] : [[e, e * top, L.rl[0], L.rl[1] * 0.85, e > 2.4 ? 0.9 : 0], [-e, e * top, L.rr[0], L.rr[1] * 0.85, e > 2.4 ? 0.9 : 0]]);
+  // the shadow it throws (its own silhouette laid on the floor) and the contact under the feet
+  g.save(); g.globalAlpha = a.alpha; const sit = a.sit || 0; if (!extra && Y < 1960) { const q = 0.2, n = cv(c.width * q, c.height * q), z = n.getContext('2d'); z.filter = 'blur(1.6px)'; z.drawImage(c, 0, 0, n.width, n.height); z.filter = 'none'; z.globalCompositeOperation = 'source-in'; z.fillStyle = '#0b0713'; z.fillRect(0, 0, n.width, n.height); const sx = -L.bal * 0.8, sy = 0.17, h0 = y0 - Y; g.globalAlpha = a.alpha * L.sh * (0.6 + 0.4 * Math.abs(L.bal)); g.setTransform(1 / q, 0, -sx / q, -sy / q, x0 - sx * h0, Y - 3 * s - sy * h0); g.drawImage(n, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a.alpha; }
+  shadow(g, X + sit * 40 * s * Math.sign(fl), Y + 1 * s, (34 + 26 * sit + 12 * a.walking) * s, 7.5 * s, extra ? 0.4 : 0.62); if (blurPx > 1.3) g.filter = `blur(${blurPx.toFixed(1)}px)`; g.drawImage(c, x0, y0); g.restore();
+}
+function drawProp(g, S, v, p, C, W, blurPx) {
+  if (p.kind === 'rope') { const a = [C.X(p.x, p.depth), C.Y(p.y, p.depth)], b = [C.X(p.x2 ?? p.x + 200, p.depth), C.Y(p.y2 ?? p.y, p.depth)], k = C.k(p.depth), L = lightAt(S, W, v, p.x, p.y, p.depth), sag = 26 * k * (1 + 0.1 * Math.sin(v.tau * 1.4)); g.save(); g.globalAlpha = p.alpha; g.lineCap = 'round'; for (const [w, col, o] of [[13, '#3a2417', 0], [10, '#a77d4c', 0], [4, '#dcb67e', -2]]) { g.strokeStyle = css(L3(col).map((q, i) => q * L.m[i] * 1.15)); g.lineWidth = w * k; g.beginPath(); g.moveTo(a[0], a[1] + o * k); g.quadraticCurveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + sag + o * k, b[0], b[1] + o * k); g.stroke(); } g.setLineDash([3 * k, 9 * k]); g.strokeStyle = 'rgba(50,28,16,0.55)'; g.lineWidth = 9 * k; g.stroke(); g.restore(); return; }
+  if (p.kind === 'bars') { const L = lightAt(S, W, v, 540, 400, p.depth), k = C.k(p.depth); g.save(); g.globalAlpha = p.alpha; const col = (h) => css(L3(h).map((q, i) => q * L.m[i] * 1.2)); for (let i = -9; i <= 9; i++) { const X = C.X(540 + i * 124, p.depth), w = 20 * k; if (X < -w || X > 1080 + w) continue; const q = g.createLinearGradient(X - w / 2, 0, X + w / 2, 0); q.addColorStop(0, col('#141219')); q.addColorStop(0.3, col('#8b8792')); q.addColorStop(0.55, col('#4b4853')); q.addColorStop(1, col('#131118')); g.fillStyle = q; g.fillRect(X - w / 2, -10, w, C.Y(0, p.depth) + 10); } for (const y of [60, 760]) { const Y = C.Y(y, p.depth); g.fillStyle = col('#55515c'); g.fillRect(-10, Y, 1100, 26 * k); g.fillStyle = col('#9a95a2'); g.fillRect(-10, Y, 1100, 5 * k); } g.restore(); return; }
+  const k = C.k(p.depth) * p.s, X = C.X(p.x, p.depth), Y = C.Y(p.y, p.depth), L0 = lightAt(S, W, v, p.x, p.y + 120, p.depth, p), L = p.dir < 0 ? swap(L0) : L0, y0 = C.Y(0, p.depth);
+  g.save(); g.globalAlpha = p.alpha; const wide = { bed: 300, car: 330, bull: 260, table: 130, desk: 190, bench: 180, door: 160, stairs: 260, bridge: 380, seesaw: 90, tree: 90, mirror: 110, plant: 60, chair: 66, lamp: 50, gift: 66, bag: 74, laptop: 100 }[p.kind] ?? 70;
+  const flat = ['clock', 'frame', 'window', 'lantern', 'cloud', 'sun', 'moon', 'heart', 'circles', 'balloon', 'lightbulb', 'prayer_rug'].includes(p.kind), hgt = clamp(1 - p.y / 500); if (!(p.kind === 'clock' || p.kind === 'frame' || p.kind === 'window')) shadow(g, X - L.bal * p.y * 0.12, p.y > 90 && p.y < 260 && !flat ? Y : y0, wide * k * (flat ? 0.8 : 1), wide * k * 0.13 + 3, (flat ? 0.3 : 0.6) * (p.y > 90 && !flat ? 0.7 : hgt));
+  else { g.globalAlpha = p.alpha * 0.4; shadow(g, X + 10 * k, Y - 58 * k, 82 * k, 84 * k, 0.8); g.globalAlpha = p.alpha; }
+  if (p.kind === 'door' && p.state > 0.01) { let col = [0, 0, 0], a = 0; for (const [m, w] of W) { col = addL(col, L3(mixc(MOOD[m].hor, MOOD[m].win, 0.5)), w); a += w * (0.45 + MOOD[m].winA * 0.6); } a = clamp(a); const o = clamp(p.state * 1.2), q = g.createLinearGradient(0, Y - 610 * k, 0, Y); q.addColorStop(0, css(col.map((c) => c * (0.35 + 0.55 * a)))); q.addColorStop(1, css(col.map((c) => c * (0.5 + 0.5 * a)))); g.fillStyle = q; g.fillRect(X - 125 * k, Y - 612 * k, 250 * k, 612 * k);
+    g.globalCompositeOperation = 'screen'; const f = g.createLinearGradient(0, Y, 0, Y + 210 * k); f.addColorStop(0, css(col, 0.55 * o * a)); f.addColorStop(1, css(col, 0)); g.fillStyle = f; g.beginPath(); g.moveTo(X - 124 * k, Y); g.lineTo(X + 124 * k, Y); g.lineTo(X + 270 * k, Y + 210 * k); g.lineTo(X - 200 * k, Y + 210 * k); g.fill(); g.globalCompositeOperation = 'source-over'; K.glow(g, X, Y - 300 * k, 520 * k, css2hex(col), 0.34 * o * a); }
+  const sp = sprite(K, p.kind, p.state, v.tau, k, L, { y: p.y }); g.translate(X, Y); g.scale(k * (p.dir < 0 ? -1 : 1), k); if (blurPx > 1.3) g.filter = `blur(${blurPx.toFixed(1)}px)`; g.drawImage(sp.c, sp.x0, sp.y0, sp.w, sp.h); g.restore();
+  const q = lampOf(p); if (q && q[3] > 0.03) { const fl = 0.93 + 0.07 * K.n1(v.tau * 6, p.id.charCodeAt(0)); K.glow(g, X, C.Y(p.y + q[0], p.depth), q[1] * 0.62 * C.k(p.depth), q[2], q[3] * 0.72 * fl * (0.35 + 0.65 * L.dark) * p.alpha); }
+}
+const css2hex = (c) => '#' + c.map((q) => clamp(Math.round(q * 255), 0, 255).toString(16).padStart(2, '0')).join('');
+
+// ---------------------------------------------------------------- shafts of light: one soft sprite, tinted, laid between two points
+let BEAM = null; const TINT = new Map();
+function beam(g, a, b, w0, w1, col, al, tau) {
+  if (al < 0.02) return; if (!BEAM) { const c = cv(128, 256), x = c.getContext('2d'), im = x.createImageData(128, 256); for (let j = 0; j < 256; j++) for (let i = 0; i < 128; i++) { const u = j / 255, hw = lerp(0.17, 0.46, u), e = Math.abs(i / 127 - 0.5) / hw, s = clamp((1 - e) * 1.55), o = (j * 128 + i) * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = 255; im.data[o + 3] = 255 * s * s * (3 - 2 * s) * Math.min(1, u * 9 + 0.25) * (1 - u) ** 0.85; } x.putImageData(im, 0, 0); BEAM = c; }
+  let t = TINT.get(col); if (!t) { t = cv(128, 256); const x = t.getContext('2d'); x.drawImage(BEAM, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, 128, 256); TINT.set(col, t); if (TINT.size > 40) TINT.delete(TINT.keys().next().value); }
+  const dx = b[0] - a[0], dy = b[1] - a[1], W2 = w1 / 0.92, n = Math.hypot(dx, dy) || 1; g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = clamp(al * (0.93 + 0.07 * Math.sin(tau * 0.7))); g.setTransform(W2 / 128, 0, dx / 256, dy / 256, a[0] - W2 / 2, a[1]); g.drawImage(t, 0, 0); g.restore();
+  g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = col; for (let i = 0; i < 20; i++) { const u = (K.rnd(i, 7) + tau * 0.012 * (0.5 + K.rnd(i, 8))) % 1, s = (K.rnd(i, 9) - 0.5) * lerp(w0, w1, u) * 0.8 + Math.sin(tau * 0.4 + i) * 12; g.globalAlpha = al * 1.3 * Math.sin(u * Math.PI) * (0.35 + 0.65 * K.n1(tau * 0.7 + i, 4)); g.beginPath(); g.arc(a[0] + dx * u + s, a[1] + dy * u, 1.4 + 2.2 * K.rnd(i, 5), 0, TAU); g.fill(); } g.restore();
+}
+
+export default {
+  sets: Object.keys(SETS),
+  LOOK: { accent: '#ffb866', ink: '#fff4e2', plate: 'rgba(24,14,22,0.68)', call: '#ffe2ab', mote: '#ffe3b0', bird: '#2a2733', sweep: '#0d0a11', cover: '#0e0a12', good: '#b5dc9c', bad: '#ff8f73' },
+  CAP: { ink: '#fff4e2', key: '#ffc470', plate: 'rgba(16,10,17,0.56)', radius: 28 },
+  POST: { grain: 0.05, vignette: 0.5 },
+  capPlate(x, cx, cy, w, h, a) { x.save(); x.globalAlpha *= a; const g = x.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0); g.addColorStop(0, 'rgba(16,10,17,0.3)'); g.addColorStop(0.16, 'rgba(16,10,17,0.62)'); g.addColorStop(0.84, 'rgba(16,10,17,0.62)'); g.addColorStop(1, 'rgba(16,10,17,0.3)'); x.fillStyle = g; x.beginPath(); x.roundRect(cx - w / 2, cy - h / 2, w, h, 28); x.fill(); x.restore(); },
+  async init(k) { K = k; },
+  project(v, x, y, d) { const C = camera(v); return { x: C.X(x, d), y: C.Y(y, d), k: C.k(d) }; },
+  draw(g, SC, v) {
+    const S = getSet(v.set), C = camera(v), W = weights(v.mood), foc = focusFn(v, C), F = S.def.floor.far, M0 = MOOD[W[0][0]], items = []; g.fillStyle = '#0b080d'; g.fillRect(0, 0, 1080, 1920);
+    const add = (d, f) => items.push([d, items.length, f]);
+    for (const p of S.def.planes) if (!p.twin || !v.props.some((q) => q.kind === p.twin && !q.holder)) add(p.d, () => drawPlane(g, S, p, C, W, foc, v.tau)); add(F - 0.001, () => drawFloor(g, S, C, W, foc)); if (S.def.live) add(Math.min(F - 0.002, S.def.live.name === 'sea' ? 3.45 : 2.3), () => S.def.live(g, C, v, M0, K));
+    const tf = (X, Y, d) => { const [r, tx, ty] = C.tf(d); return [X * r + tx, Y * r + ty, r]; };
+    for (const [m, w] of W) { const M = MOOD[m];
+      for (const [x0, y0, x1, y1, w0, w1, d, col, a] of S.def.beams?.(M) || []) add(d, () => { const p = tf(x0, y0, 2.9), q = tf(x1, y1, 0.4); beam(g, p, q, w0 * p[2], w1 * q[2], col, a * w * Math.min(1.1, v.light), v.tau); });
+      for (const [X, Y, d, r, col, a, fl] of S.def.glows?.(M) || []) if (a > 0.02) add(d - 0.01, () => { const p = tf(X, Y, d); K.glow(g, p[0], p[1], r * p[2], col, a * w * Math.min(1.15, v.light) * (fl ? 0.92 + 0.08 * K.n1(v.tau * 5, X) : 1)); }); }
+    if (S.def.walk && v.extras) for (let i = 0; i < Math.min(4, v.extras); i++) { const d = lerp(S.def.walk[0], S.def.walk[1], i / 3), dir = i % 2 ? -1 : 1, sp = 52 + 9 * i, x = ((((K.rnd(i, 61) * 2300 + dir * v.tau * sp) % 2300) + 2300) % 2300) - 610, ph = (v.tau * sp) / 34, a = { id: 'x' + i, kind: ['man', 'woman', 'man', 'elder'][i], look: 1 + ((i * 2 + 1) % 4), ks: 1, h: 540, seed: i * 2.1, x, depth: d, dir, flip: dir, walking: 1, run: 0, phase: ph, sit: 0, pose: walkPose(idlePose(v.tau, i), ph, 1, 0), alpha: 1, held: [] }; add(d, () => drawActor(g, S, v, a, C, W, foc(d), v.tau, true)); }
+    for (const p of v.props) if (!p.holder) add(p.depth + (['door', 'frame', 'clock', 'window', 'bed', 'mirror', 'tree', 'lamp', 'chair', 'bench', 'prayer_rug', 'stairs', 'circles', 'sun', 'moon', 'cloud'].includes(p.kind) ? 0.06 : -0.02), () => drawProp(g, S, v, p, C, W, foc(p.depth)));
+    // pools of lamp light on the floor, under everything that stands there
+    for (const p of v.props) { const q = lampOf(p); if (q && q[3] > 0.05 && q[1] > 300) { const h = p.holder && v.byId[p.holder]; add(p.depth + 0.4, () => { const k = C.k(p.depth); K.glow(g, C.X(h ? h.x + h.dir * 50 : p.x, p.depth), C.Y(0, p.depth) + 8, q[1] * 0.9 * k, q[2], 0.42 * q[3] * clamp(1.3 - lum(S.def.indoor ? M0.ambI : M0.ambO) * 1.6, 0.15, 1), 'screen', 0.24); }); } }
+    for (const a of v.actors) add(a.depth, () => drawActor(g, S, v, a, C, W, foc(a.depth), v.tau));
+    items.sort((a, b) => b[0] - a[0] || a[1] - b[1]); for (const i of items) i[2]();
+    if (v.light < 0.985) { const c = clamp(v.light); g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = css([lerp(0.17, 1, c), lerp(0.17, 1, c), lerp(0.25, 1, c)]); g.fillRect(0, 0, 1080, 1920); g.restore(); } else if (v.light > 1.02) K.glow(g, 540, 640, 1100, M0.win, (v.light - 1) * 0.6);
+    const q = g.createLinearGradient(0, 1230, 0, 1920); q.addColorStop(0, 'rgba(10,6,11,0)'); q.addColorStop(0.35, 'rgba(10,6,11,0.3)'); q.addColorStop(1, 'rgba(10,6,11,0.8)'); g.fillStyle = q; g.fillRect(0, 1230, 1080, 690);
+  },
+};
