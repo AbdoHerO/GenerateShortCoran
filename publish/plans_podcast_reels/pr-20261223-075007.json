@@ -1,0 +1,185 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-075007.zip",
+ "badges": [
+  {
+   "name": "حياة هادئة",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "حياة هادئة - لو محونا أصعب يوم - h06",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حياة هادئة/سينما بعمق",
+   "badges": [
+    "حياة هادئة",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«لو محونا أصعب يوم» · سلسلة حياة هادئة\nمحمد جودت · بودكاست جلاس روم\nكيف تعيش حياة هادئة؟ | محمد جودت في بودكاست جلاس روم | Mo Gawdat\nEpisode time 2798.4–2869.5 s · Everyone wants to erase their hardest experience, until they hear the condition: everything that came because of it is erased too.\n\nAudio rights: Owned by the Glassroom podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "glassroom-calm",
+    "cinematic_25d",
+    "h06"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "h06 · glassroom_calm · video sha256 541452b29c62",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h06/pub/alaqat_h06.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h06/pub/alaqat_h06_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h06/pub/alaqat_h06_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h06/pub/alaqat_h06_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "حياة هادئة - كلنا نحمل ألما - h07",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حياة هادئة/سينما بعمق",
+   "badges": [
+    "حياة هادئة",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«كلنا نحمل ألما» · سلسلة حياة هادئة\nمحمد جودت · بودكاست جلاس روم\nكيف تعيش حياة هادئة؟ | محمد جودت في بودكاست جلاس روم | Mo Gawdat\nEpisode time 2943.4–2988.9 s · Nobody wakes without some pain, whatever social media shows; banging your head on the wall will not end it, lowering your head and doing what you can may ease it.\n\nAudio rights: Owned by the Glassroom podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "glassroom-calm",
+    "cinematic_25d",
+    "h07"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "h07 · glassroom_calm · video sha256 f9342638149b",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h07/pub/alaqat_h07.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h07/pub/alaqat_h07_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h07/pub/alaqat_h07_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h07/pub/alaqat_h07_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "حياة هادئة - لست مضطرا للتقليد - h09",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حياة هادئة/خيال الظل",
+   "badges": [
+    "حياة هادئة",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«لست مضطرا للتقليد» · سلسلة حياة هادئة\nمحمد جودت · بودكاست جلاس روم\nكيف تعيش حياة هادئة؟ | محمد جودت في بودكاست جلاس روم | Mo Gawdat\nEpisode time 3765.8–3805.2 s · He planned to entertain his boss every evening like his charming friend does; his wife told him: you are bad at that, they love you for your work, stay where you are good.\n\nAudio rights: Owned by the Glassroom podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "glassroom-calm",
+    "shadow_play",
+    "h09"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "h09 · glassroom_calm · video sha256 a2fb319aaf9c",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h09/pub/alaqat_h09.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h09/pub/alaqat_h09_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h09/pub/alaqat_h09_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h09/pub/alaqat_h09_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h06",
+  "h07",
+  "h09"
+ ],
+ "_video_sha256": {
+  "h06": "541452b29c62f3510b79f552d63aa1714f8900504c8e3211688e6fe33cb47a70",
+  "h07": "f9342638149b8ec6c7557841cd8918df72b7d12557df3477ddd922d286290856",
+  "h09": "a2fb319aaf9c7e4b30db5d312ae4b041a07457beeab31a3d4948465695cd3c79"
+ }
+}
