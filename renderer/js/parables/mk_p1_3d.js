@@ -14,7 +14,7 @@
 //          one long climb in the dunes while the light goes through day, dusk, night and dawn (one lens, the same steps)
 //   18:61  hurry  whip: low and fast beside them, sand thrown up  |  reveal «وصلا ملتقى البحرين» the camera rises from the
 //          sand to the two seas  |  rest «جلسا عند صخرة» they settle, the basket is set down, focus goes to it  |  basket
-//          «ونسيا حوتهما ... في مكتل» close  |  leap «فإذا الحوت يصبح حيا وينحدر في البحر»  |  way «طريقا مفتوحا» out to the horizon:
+//          «ونسيا حوتهما ... في مكتل» close  |  leap «فإذا الحوت يصبح حيا وينحدر في البحر»  |  way «طريقا مفتوحا»: the fish slips off, the water stays open a little way behind it:
 //          only the basket, the sea and the fish's narrow way: Musa did not know of it (18:63 «نسيت أن أخبرك»)
 //   18:62  pass «جاوزا» sunset, they leave the rock behind | lapse «قال لفتاه» the far beach at sunset and by night |
 //          stop «غداءنا» early morning: they stop, tired | empty «من سفرنا هذا نصبا» the camera rises over the basket: empty
@@ -71,7 +71,7 @@ async function setup(K_, D) {
     under: (c, api, t) => { const s = t - tJ; if (s > 0 && s < fly) { const f = P.leap.frames[Math.min(P.leap.n - 1, P.leap.stir + Math.round(s * P.leap.fps))], z = api.set.groundZ('c1', f.p[0], f.p[1]), h = f.p[2] - z, q = api.project([f.p[0] + 0.55 * h, f.p[1] + 0.2 * h, Math.max(0, z)]);
       c.fillStyle = `rgba(40,26,14,${0.30 * Math.max(0, 1 - h / 1.6)})`; c.filter = 'blur(5px)'; c.beginPath(); c.ellipse(q.x, q.y, 0.20 * q.k, 0.07 * q.k, 0, 0, 7); c.fill(); } if (o.old) aged(c); },       // its shadow slides over the sand
     over: (c, api, t) => { const s = t - tJ; if (s < fly) fishFrame(c, api, P, (s + stir) * P.leap.fps, [o.filter || '', 'saturate(1.12) contrast(1.06) brightness(1.05)'].join(' ').trim()); splash(c, K, api, s - fly + 0.05, land, { col: o.col }); } });
-  const WAY = (cam, head, o = {}) => ({ set: 'coast_p1', id: 'v1', grade: o.grade, cam, under: (c, api, t, u) => (openWay(c, K, api, t, 'v1w', head(t), { cam: cam(u, t), grade: o.grade, foam: o.foam }), o.old && aged(c)) });      // over the empty basket: the sea, and the way of the fish
+  const WAY = (cam, since, o = {}) => ({ set: 'coast_p1', id: 'v1', grade: o.grade, cam, under: (c, api, t, u) => (openWay(c, K, api, t, since(t), { foam: o.foam, deep: o.deep }), o.old && aged(c)) });      // over the empty basket: the sea, and the way of the fish
 
   const shots = [
     // ---- the cover: first light over the two seas
@@ -98,7 +98,7 @@ async function setup(K_, D) {
         return [light('musa', [0, 0], { at: [L(-0.9, 0.35, go), L(19.6, 22.4, go)], h: L(1.95, 1.72, sit), walk: wk, dip: 16 * sit }), light('yusha', [0, 0], { at: [L(-2.0, -1.15, go), L(20.4, 22.7, go)], h: L(1.95, 1.72, sy), walk: wk, dip: 16 * sy })]; } },
     { a: T.basket, b: T.leap, ...close(T.jump), cam: (u) => { const e = io(u); return { x: L(-0.06, 0.05, e), z: L(0.05, 0.42, e), y: L(0.10, -0.04, e), yaw: L(0.4, 1.2, e), pitch: L(-3.2, -2.8, e) }; }, focus: (u) => ({ dist: L(3.6, 2.35, io(K.clamp(u / 0.4))), k: 2.6 }) },
     { a: T.leap, b: T.way, ...close(T.jump), cam: (u, t) => { const j = K.sstep(T.jump - 0.1, T.jump + fly, t); return { x: L(0.12, -0.05, j), z: L(0.52, 0.30, j), y: L(-0.06, 0.06, j), yaw: L(1.6, -4.2, j), pitch: L(-2.8, 0.2, j), zoom: L(1.10, 1.0, j) }; }, focus: (u, t) => ({ dist: L(2.3, 4.6, K.sstep(T.jump, T.jump + fly, t)), k: 2.4 }) },
-    { a: T.way, b: T.pass, gulls: 3, ...WAY((u) => { const e = io(u); return { x: L(-0.25, -0.05, e), z: L(0.0, 1.2, e), y: L(-0.25, 0.15, e), yaw: L(-1.0, 0.4, e), pitch: L(0.6, -0.4, e) }; }, (t) => 1.0 + 110 * K.prog(t, T.way - 0.2, T.way + 2.8) ** 2.2) },
+    { a: T.way, b: T.pass, gulls: 3, ...WAY((u) => { const e = io(u); return { x: L(0.0, -0.25, e), z: L(0.0, 0.9, e), y: L(-0.25, 0.10, e), yaw: L(-3.0, -3.8, e), pitch: L(0.6, -0.4, e) }; }, (t) => t - T.way + 0.12) },
     // ---- 18:62
     { a: T.pass, b: T.lapse, set: 'coast_eve', id: 'b1', grade: EVE, gulls: 3, under: (c) => lowSun(c, 1), cam: (u) => ({ x: L(0.2, -0.2, u), z: L(1.2, 0.3, io(u)), y: L(-0.12, 0.05, u), yaw: L(0.8, -0.8, u), pitch: -0.9 }),
       cast: (t, u) => withB(pair([L(13.2, 8.3, u), L(1.0, 0.92, u)], [L(14.6, 9.4, u), L(-0.75, -0.85, u)]), t, { full: 0, side: -0.82, filter: DUSK }) },
@@ -111,7 +111,7 @@ async function setup(K_, D) {
     { a: T.mem, b: T.forget, set: 'coast_p1', id: 'k1', layers: ['back', 'rock', 'basket'], grade: SEP, under: aged, cam: (u) => { const e = io(u); return { x: L(-0.22, 0.24, e), z: L(1.5, 0.5, e), yaw: L(-1.4, 0, e) }; }, cast: () => [light('musa', [0, 0], { at: [0.35, 22.4], h: 1.72, dip: 16 }), light('yusha', [0, 0], { at: [-1.15, 22.7], h: 1.72, dip: 16 })] },
     { a: T.forget, b: T.mleap, set: 'coast_eve', id: 'b2', grade: MORN, gulls: 4, cam: (u) => { const e = L(u, io(u), 0.5); return { x: L(-0.34, 0.20, e), z: L(0.45, 0.85, e), y: L(0.12, 0.20, e), yaw: L(1.8, -1.1, e), pitch: L(-5.0, -5.6, e) }; }, under: (c, api) => beach(c, api, 1.14, -1.16), cast: (t) => talkCast(t) },
     { a: T.mleap, b: T.mway, ...close(T.mjump, { grade: SEP, old: 1, filter: SF, col: '248,240,220' }), cam: (u, t) => { const j = K.sstep(T.mjump - 0.1, T.mjump + fly, t), e = io(K.prog(t, T.mleap - 0.5, T.mjump)); return { x: L(L(0.16, -0.14, e), 0.04, j), z: L(L(0.02, 0.34, e), 0.12, j), y: 0.02, yaw: L(0.6, -4.2, j), pitch: L(-1.6, 0.2, j), zoom: L(1.06, 1.0, j) }; }, focus: (u, t) => ({ dist: L(2.35, 4.6, K.sstep(T.mjump, T.mjump + fly, t)), k: 2.4 }) },
-    { a: T.mway, b: T.back, ...WAY((u) => { const e = io(u); return { x: L(0.15, -0.05, e), z: L(0.9, 0.2, e), y: L(0.1, -0.1, e), yaw: L(3.4, 2.6, e), pitch: L(-1.6, -1.0, e) }; }, (t) => 2 + 110 * K.prog(t, T.mway - 0.2, T.mway + 1.9) ** 2.2, { grade: SEP, old: 1, foam: '250,242,222' }), cast: () => [light('yusha', [9.3, 1.85], { h: 1.75, tilt: -0.05 })] },
+    { a: T.mway, b: T.back, ...WAY((u) => { const e = io(u); return { x: L(0.12, -0.08, e), z: L(0.4, 0.0, e), y: L(0.1, 0.0, e), yaw: L(0.4, -0.2, e), pitch: L(-1.4, -1.0, e), zoom: 0.91 }; }, (t) => t - T.mway + 0.12, { grade: SEP, old: 1, foam: '250,242,222', deep: '132,116,86' }), cast: () => [light('yusha', [9.4, 1.80], { h: 1.75, tilt: -0.05 })] },
     { a: T.back, b: T.said, set: 'coast_eve', id: 'b2', grade: MORN, gulls: 4, cam: (u) => { const e = io(u); return { x: L(0.0, 0.10, e), z: L(0.62, 0.3, e), y: L(-0.12, 0, e), yaw: L(-0.1, 0.2, e), pitch: -3.2 }; }, under: (c, api) => beach(c, api, 1.14, -1.16), cast: (t) => talkCast(t) },
     // ---- 18:64: Musa answers where they are; only after «نبغ» they turn back
     { a: T.said, b: T.ret, set: 'coast_eve', id: 'b2', grade: MORN, gulls: 4, cam: (u) => { const e = L(u, io(u), 0.4); return { x: L(0.36, 0.06, e), z: L(0.30, 0.55, e), y: L(-0.10, 0.02, e), yaw: L(-1.7, -0.2, e), pitch: L(-3.4, -3.6, e) }; }, under: (c, api) => beach(c, api, 1.14, -1.16), cast: (t) => talkCast(t) },
@@ -145,7 +145,7 @@ async function setup(K_, D) {
     for (const [a, s, sd] of [[am, sm, 5], [ay, sy, 9]]) { const S = (r) => { const p = api.set.spot(id, a, r); return [p[0], p[1]]; }, way = walkway([S(-9), S(s)]); prints(c, K, api, way, 0, way.len - 0.12, { seed: sd, sun, a: 1.1 }); }
   }
   CUTS = [{ t: T.pass, kind: 'dip' }, { t: T.morn, kind: 'dip', d: 0.22 }, { t: T.dunes, kind: 'whip', dir: 1 }, { t: T.hurry, kind: 'whip', dir: 1 }, { t: T.ret, kind: 'whip', dir: -1 }];
-  F = await film(K, D, { sets: { coast: ['s1'], coast_dawn: ['d1'], coast_morn: ['m1', 'c2'], coast_p1: ['k1', 'c1', 'v1', 'v1w'], coast_p2: ['b1', 'w1'], coast_eve: ['b1', 'b2', 'e1'], dunes: ['du2'], dunes_eve: ['du2'] }, shots: ripples(K, shots, [T.mem, T.forget, T.mleap, T.back]) });
+  F = await film(K, D, { sets: { coast: ['s1'], coast_dawn: ['d1'], coast_morn: ['m1', 'c2'], coast_p1: ['k1', 'c1', 'v1'], coast_p2: ['b1', 'w1'], coast_eve: ['b1', 'b2', 'e1'], dunes: ['du2'], dunes_eve: ['du2'] }, shots: ripples(K, shots, [T.mem, T.forget, T.mleap, T.back]) });
 }
 
 export default {
