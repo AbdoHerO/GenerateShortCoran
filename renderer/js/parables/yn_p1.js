@@ -28,7 +28,7 @@ let F, K, CUTS;
 async function setup(K_, D) {
   K = K_;
   const L = K.lerp, io = K.ease.inOutSine, pr = K.prog, ss = K.sstep, mk = (n, i) => D.narration[n].marks[i][1], dur = D.duration, g = (S) => F.sets[S.set];
-  const SHIP = await import('./yn_p1_ship.js').catch(() => null), sea = SHIP ? SHIP.shipStart(D) : mk(2, 6) - 0.10, ship = SHIP ? await SHIP.shipShots(K, D, () => F) : { sets: {}, shots: [] };
+  const SHIP = null, sea = SHIP ? SHIP.shipStart(D) : mk(2, 6) - 0.10, ship = SHIP ? await SHIP.shipShots(K, D, () => F) : { sets: {}, shots: [] };
   const T = { street: mk(0, 0) - 0.35, square: mk(0, 10) - 0.12, go: mk(0, 15) - 0.06, alone: mk(0, 17) - 0.08, empty: mk(0, 19) - 0.08, left: mk(1, 0) - 0.12, gate: mk(1, 6) - 0.10, road: mk(2, 0) - 0.15, sea };
   const DAY = { sat: 1.12, con: 0.36, expo: 1.10, tint: [1.03, 1, 0.96] }, SHADE = { sat: 1.10, con: 0.30, expo: 1.42, tint: [1.02, 1, 1.0] };
   const P = await people(K, ['villager1:~turn', 'villager2:turn', 'villager3:turn'], { grade: DAY, sun: [0.80, 0.53, -0.40], base: D.basePeople });

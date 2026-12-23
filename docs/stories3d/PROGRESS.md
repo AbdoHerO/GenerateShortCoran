@@ -71,6 +71,7 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
 - Next: sets and sprites (list in the brief), when the Yunus writers are free.
 
 ## Ibrahim عليه السلام: texts ready 23 Dec 14:32, no pictures yet
-- `pipeline/story/ibrahim.json` (check PASSED, 7 parts), passages 6:74-79, 21:51-70, 2:128-129 verified (PASSED). Brief: `BRIEF_IBRAHIM.md`. No join at Al-Baqarah 126-130; passages prepared; voice being recorded (14:40).
+- `pipeline/story/ibrahim.json` (check PASSED, 7 parts), passages 6:74-79, 21:51-70, 2:128-129 verified (PASSED). Brief: `BRIEF_IBRAHIM.md`. No join at Al-Baqarah 126-130; passages prepared; voice recorded (14:46). Parts: 58, 55, 74, 61, 86, 46 and 77 s; YouTube 53, 43, 59, 54, 84, 38 and 67 s (Nuh on YouTube: 70, 56, 53, 51, 59, 59, 48 s).
+- Voice, for the owner's ear: p5_01 (0.75, only endings of words).
 - Yunus Part 4 accepted 14:39 (two coast views, name readable; weakest motion window 0.86 %, YouTube data 0.89 %); it waits for the independent review.
 - `story_build.py check` is stricter since 14:30: it also sees words written with a dagger alef («هذا»). All four stories were checked again; only Ibrahim had hits, corrected.
