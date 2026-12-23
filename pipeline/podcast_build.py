@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PY = [str(ROOT / ".venv" / "bin" / "python"), "-I", "-X", "utf8"]
 COVER, OUTRO = 1.0, 1.6
+LOUD, LOUD_MIN = -14.0, -17.0          # LUFS: the target for a quiet recording; from LOUD_MIN up the sound is left as it is
 sys.path.insert(0, str(ROOT / "pipeline"))
 import podcast_common as PC  # noqa: E402
 
@@ -77,6 +78,30 @@ def caption_words(cid, project, clip, sb):
     return words
 
 
+def loudness(path, af="anull"):
+    """Integrated loudness (LUFS) of an audio or video file after the filter chain `af`."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-map", "0:a", "-af", f"{af},ebur128", "-f", "null", "-"], capture_output=True, text=True)
+    v = [ln.split()[1] for ln in r.stderr.splitlines() if ln.strip().startswith("I:")]
+    return float(v[-1])
+
+
+def loud_filter(path):
+    """A quiet recording is lifted to -14 LUFS (what the platforms play) with a peak limiter; a clip that is already loud
+    enough is left exactly as it is (None)."""
+    now = loudness(path)
+    if now >= LOUD_MIN:
+        return None
+    gain, lim = LOUD - now, "alimiter=limit=0.82:attack=5:release=90:level=disabled"
+    for _ in range(3):                                   # the limiter takes a little back: correct the gain
+        af = f"volume={gain:.2f}dB,{lim}"
+        got = loudness(path, af)
+        if abs(got - LOUD) < 0.4:
+            break
+        gain += LOUD - got
+    print(f"  sound: {now:.1f} -> {got:.1f} LUFS (gain {gain:.1f} dB, limited)", flush=True)
+    return af
+
+
 def prepare(cid, project):
     plan = json.loads((ROOT / "podcast" / project / "clips.json").read_text(encoding="utf-8"))
     clip = next(c for c in plan["clips"] if c["id"] == cid)
@@ -91,6 +116,11 @@ def prepare(cid, project):
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{clip['start']:.3f}", "-t", f"{dur:.3f}", "-i", ROOT / src["audio"]["path"], "-map", "0:a",
          "-af", f"afade=t=in:d=0.04,afade=t=out:st={dur - 0.12:.3f}:d=0.12,adelay={int(COVER * 1000)}|{int(COVER * 1000)},apad=pad_dur={OUTRO}",
          "-ac", "2", "-ar", "48000", out / "audio.wav"], "audio")
+    af = loud_filter(out / "audio.wav")
+    if af:
+        (out / "audio.wav").rename(out / "audio_raw.wav")
+        run(["ffmpeg", "-v", "error", "-y", "-i", out / "audio_raw.wav", "-af", af, "-ac", "2", "-ar", "48000", out / "audio.wav"], "loudness")
+        (out / "audio_raw.wav").unlink()
     rd = {"kind": "podcast", "id": cid, "style": sb["style"], "fps": 24 if cine else 30, "W": 1080, "H": 1920, "thumb_at": thumb_time(sb, dur),
           "cover": COVER, "clip_duration": dur, "duration": round(COVER + dur + OUTRO, 3),
           "title": sb["title"], "series": PC.source(project)["series"], "credit": PC.source(project)["credit"], "emphasis": sb.get("emphasis", []),
@@ -141,7 +171,26 @@ body{{font:11px/1.45 sans-serif;margin:16px;color:#1f2b2b}} h1{{font-size:15px;m
     hp.unlink()
 
 
+def fix_sound(cid):
+    """--loud <clip>: lift the sound of a finished reel without drawing it again (the picture is copied)."""
+    out = ROOT / "out" / "podcast" / cid
+    rel = json.loads((out / "release.json").read_text(encoding="utf-8"))
+    af = loud_filter(out / "video.mp4")
+    if not af:
+        print(f"{cid}: already loud enough"); return
+    for name in ("video.mp4", "video_unbranded.mp4", "preview.mp4"):
+        if (out / name).exists():
+            tmp = out / f"loud_{name}"
+            run(["ffmpeg", "-v", "error", "-y", "-i", out / name, "-map", "0", "-c", "copy", "-af", af, "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", tmp], "sound")
+            tmp.replace(out / name)
+    rel["video_sha256"] = sha256(out / "video.mp4")
+    (out / "release.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"SOUND OK {cid}: {loudness(out / 'video.mp4'):.1f} LUFS")
+
+
 def main():
+    if sys.argv[1] == "--loud":
+        fix_sound(sys.argv[2]); return
     if sys.argv[1] == "--engine-sha":                  # for scripts/podcast_queue.sh
         print(engine_sha(sys.argv[2] if len(sys.argv) > 2 else None)); return
     cid = sys.argv[1]

@@ -41,4 +41,6 @@ What to do next:
    `podcast_clips.py <p> snap`, `podcast_transcribe.py <p> --clip all`, check the edges, storyboards, captions.
 3. If the accurate transcription turns a dialect into MSA, run that clip again with
    `podcast_transcribe.py <p> --clip <id> --prompt "<a sentence in the dialect>"`, then fix its `caption_fix` list.
-4. Notes for the human reviewer: `podcast/<project>/REVIEW.md`.
+4. Sound: the build lifts a quiet recording to -14 LUFS by itself; `podcast_build.py --loud <clip>` does it for a reel that is
+   already rendered (nothing changes if it is loud enough).
+5. Notes for the human reviewer: `podcast/<project>/REVIEW.md`.
