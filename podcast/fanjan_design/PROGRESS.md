@@ -1,8 +1,8 @@
-# Podcast reels (fanjan_design): progress (generated 2026-12-23 19:55 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fanjan_design): progress (generated 2026-12-23 20:15 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 2 · published 2
+**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 3 · published 3
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -11,7 +11,7 @@
 | l03 | دفتر يعرف مكانك | 63 s | cinematic_25d | yes | PASSED | yes | - | - |
 | l04 | تمشي ببوصلة غيرك | 61 s | shadow_play | yes | PASSED | yes | yes | draft |
 | l05 | شجرة الأهل والأصدقاء | 37 s | shadow_play | yes | PASSED | yes | - | - |
-| l06 | خريطة وسط الرمال | 71 s | cinematic_25d | yes | PASSED | yes | - | - |
+| l06 | خريطة وسط الرمال | 71 s | cinematic_25d | yes | PASSED | yes | yes | draft |
 | l07 | صباح بعد عشر سنوات | 49 s | cinematic_25d | yes | PASSED | yes | - | - |
 | l08 | عشرة مطاعم وحياة واحدة | 50 s | diorama_3d | yes | PASSED | yes | - | - |
 | l09 | قوة العمر القصير | 55 s | cinematic_25d | yes | PASSED | yes | - | - |
