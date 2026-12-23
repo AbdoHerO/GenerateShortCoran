@@ -3,7 +3,7 @@
 ## «موسى والخضر» remake (owner 2026-12-23: remake all six parts, publish only when complete)
 | Part | Sets | Scene | Reviewed | Video | YouTube video | Drafts |
 |---|---|---|---|---|---|---|
-| 1 | done | mk_p1_3d: final look on the real plates running | | | | |
+| 1 | done (heal_p1.py after any new render of coast_p1 c1 k1, coast_morn c2 m1) | mk_p1_3d on the real plates, both checks passed | lead: yes, but in 18:64 the words must come before the walk back; independent review running | | | |
 | 2 | done | mk_p2_3d final after the review, both checks passed | lead and independent reviewer: yes | in the queue | in the queue | |
 | 3 | 8 plates, last in the queue | mk_p3_3d written; sailors off (`CREW = false`) until the owner approves | | | | |
 | 4 | done (after any new render: `heal.py all`) | mk_p4_3d final after the review, both checks passed | lead and independent reviewer: yes | in the queue | in the queue | |
