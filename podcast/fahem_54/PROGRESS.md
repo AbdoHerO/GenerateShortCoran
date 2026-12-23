@@ -1,8 +1,8 @@
-# Podcast reels (fahem_54): progress (generated 2026-12-23 19:14 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fahem_54): progress (generated 2026-12-23 19:15 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 17 · storyboards 17 · gate passed 17 · pass-2 words 17 · built 16 · published 15
+**Totals:** clips 17 · storyboards 17 · gate passed 17 · pass-2 words 17 · built 16 · published 16
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -20,6 +20,6 @@
 | g12 | ما فاتك ولم تعلم | 61 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | g13 | ربح يخفي خسارة | 54 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | g14 | صابون أم عطر | 66 s | shadow_play | yes | PASSED | yes | yes | draft |
-| g15 | ثروة من بالونات | 48 s | diorama_3d | yes | PASSED | yes | yes | - |
+| g15 | ثروة من بالونات | 48 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | g16 | الأنظف في الوحل | 41 s | shadow_play | yes | PASSED | yes | yes | draft |
 | g17 | درس بلا كلام | 45 s | cinematic_25d | yes | PASSED | yes | - | - |
