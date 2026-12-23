@@ -13,6 +13,7 @@ import ship3d
 from coast import hill_mat, sand_mat, sea_mat
 from lib3d import fbm, mesh_grid, mixc, nodes, ramp, recolor, tex
 
+lib3d.SAMPLES = 16                             # enough after the denoiser; a third less time
 SEA = True
 GRID = (-32, -34)
 SHIP = (-3.2, 8.6, -20)                                       # x, y, heading of the ship aground

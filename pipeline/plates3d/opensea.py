@@ -5,11 +5,13 @@ Bright morning; opensea_gold.py: golden afternoon. No person, no figure.
 """
 import numpy as np
 
+import lib3d
 import ship3d
 from coast import hill_mat, sea_mat
 from cove import haze, lacy
 from lib3d import fbm, mesh_grid
 
+lib3d.SAMPLES = 16                             # enough after the denoiser; a third less time
 SEA = True
 GRID = (-40, -40)
 SHIP = (0.0, 0.0, 0.0)
@@ -17,9 +19,9 @@ SHOTS = {
     "o1": ((10.2, -23.6, 3.2), (0.3, 0.0, 1.30), 54, (1.24, 1.14)),            # the ship under full sail, from ahead of the beam
     "o2": ((3.1, -5.6, 1.45), (1.77, -1.7, 0.02), 46, (1.30, 1.16)),         # the waterline and the plank
     "k1": ((5.6, 0.9, 2.85), (-2.2, -0.30, 1.40), 58, (1.26, 1.16)),         # the deck from the bow: mast, hatch, stern
-    "k2": ((0.85, 1.80, 3.05), (5.1, -1.50, 1.80), 56, (1.36, 1.16)),         # across the fore deck to the starboard rail and the sea
+    "k2": ((0.45, 2.05, 2.74), (4.8, -1.30, 1.42), 56, (1.36, 1.16)),         # across the fore deck to the starboard rail and the sea
 }
-MARKS = {"o1": [(24.2, 1.6), (24.0, 0.1)], "k1": [(6.0, -.9), (6.0, .9)], "k2": [(4.7, -.8), (4.9, .7)]}
+MARKS = {"o1": [(24.2, 1.6), (24.0, 0.1)], "k1": [(6.0, -.9), (6.0, .9)], "k2": [(4.9, -.9), (4.6, .62)]}
 
 
 def ground(x, y):

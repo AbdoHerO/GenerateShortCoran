@@ -127,9 +127,9 @@ async function setup(K_, D) {
       cast: (t) => { const v = turn(t, c[9] + 0.04); return [light('khidr', [5.2, 0.98], { h: 1.4, tilt: -0.02 }), light('musa', [4.7, -0.88 + 0.08 * v], { h: 1.4, tilt: 0.05 + 0.10 * v, dip: -5 * v, say: Math.max(1.0 * Math.exp(-Math.max(0, t - c[9] - 0.1) * 0.9) * ss(c[9] - 0.08, c[9] + 0.08, t), 0.7 * talkM(t) * (1 - ss(ce[9] - 0.2, ce[9] + 0.3, t))) })]; } },
     // ---- 18:72
     { a: T.rail1, b: T.rail2, x: 0.6, set: 'opensea', id: 'k2', layers: HOLED, gulls: 4, grade: DAY, cam: (u) => { const e = io(u); return { x: L(-0.26, 0.14, e), z: L(-0.0, 0.45, e), y: L(0.10, -0.04, e), pitch: -0.3 }; },
-      cast: (t) => [light('musa', [4.75, -0.92], { h: 1.55, tilt: 0.04 }), light('khidr', [4.95, 0.78], { h: 1.55, say: sayK(t), tilt: -0.05 - 0.04 * ss(w(q1, 1) - 0.3, w(q1, 1) + 0.3, t) })] },
-    { a: T.rail2, b: T.musa, x: 0.45, set: 'opensea', id: 'k2', layers: HOLED, gulls: 3, grade: DAY, focus: (u) => ({ dist: L(4.9, 4.3, io(u)), k: 3.0 }), cam: (u) => { const e = io(u); return { x: L(0.18, -0.16, e), z: L(0.30, 0.95, e), y: -0.06, yaw: L(3.0, 3.6, e), zoom: 1.02 }; },
-      cast: (t) => [light('khidr', [5.1, 0.95], { h: 1.55, say: sayK(t), tilt: -0.05 }), light('musa', [3.8, -0.70], { h: 1.55, tilt: 0.05, dip: 5 * ss(w(q1, 5), w(q1, 7), t) })] },
+      cast: (t) => [light('musa', [4.9, -0.88], { h: 1.5, tilt: 0.04 }), light('khidr', [4.5, 0.55], { h: 1.5, say: sayK(t), tilt: -0.05 - 0.04 * ss(w(q1, 1) - 0.3, w(q1, 1) + 0.3, t) })] },
+    { a: T.rail2, b: T.musa, x: 0.45, set: 'opensea', id: 'k2', layers: HOLED, gulls: 3, grade: DAY, focus: (u) => ({ dist: L(4.9, 4.3, io(u)), k: 3.0 }), cam: (u) => { const e = io(u); return { x: L(0.18, -0.16, e), z: L(0.25, 0.80, e), y: -0.06, yaw: L(2.2, 2.6, e), zoom: 1.02 }; },
+      cast: (t) => [light('khidr', [4.65, 0.60], { h: 1.5, say: sayK(t), tilt: -0.05 }), light('musa', [3.7, -0.62], { h: 1.5, tilt: 0.05, dip: 5 * ss(w(q1, 5), w(q1, 7), t) })] },
     // ---- 18:73
     { a: T.musa, b: T.crane, set: 'opensea', id: 'k1', layers: HOLED, grade: DAY, focus: { dist: 4.3, k: 3.2 }, cam: (u) => { const e = io(u); return { x: L(0.20, -0.10, e), z: L(0.35, 0.95, e), y: -0.05, yaw: L(-2.2, -1.6, e), zoom: 1.04 }; },
       under: (x, api, t) => crew(x, { ...api, setName: 'opensea' }, t, SEA, [['sailor3', 'oar', -4.75, -0.85, {}]], {}, SEA),

@@ -4,10 +4,12 @@ side. The ship of ship3d.py at 1.75 x (a hold high enough for the lights), bow t
 import numpy as np
 
 import coast
+import lib3d
 import ship3d
 from cove import lacy
 from lib3d import mesh_grid
 
+lib3d.SAMPLES = 16                             # enough after the denoiser; a third less time
 SEA = True
 GRID = (-40, -40)
 K = 1.75
@@ -27,4 +29,4 @@ def build(s):
         s.layers["back"].remove(o); o.visible_camera = False
     u = np.linspace(0, 1, 260); X, Y = np.meshgrid(np.linspace(-70, 70, 420), -2.17 * K - 420 * u ** 3, indexing="ij")
     w = mesh_grid("sea", X, Y, 0 * X, {"side": 0 * X + .05, "depth": 0 * X + .7, "foam": 0 * X}); w.data.materials.append(lacy(coast.sea_mat())); s.add(w, "back")
-    s.light(turn=121, sun=8.0, sun_col=(1.0, .84, .64), sun_dir=(.30, .74, -.52), exposure=.55); ship3d.inside_light(s, 0, 0, 0, K)
+    s.light(turn=121, sun=8.0, sun_col=(1.0, .84, .64), sun_dir=(.30, .74, -.52), exposure=.55); ship3d.inside_light(s, 0, 0, 0, K, hatch=2600, hole=260, fill=420)

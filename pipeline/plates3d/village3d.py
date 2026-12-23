@@ -570,7 +570,7 @@ def haze(col, dist, most=0.8, start=6.0):
 HOURS = {   # light options, hills colour, haze (colour, distance, most), lamp power in the windows
     "gold": dict(light=dict(hdr="evening_road_01_puresky", turn=60, seen=1.0, fill=0.40, sun=9.0, sun_col=(1.0, 0.70, 0.44), sun_dir=(0.74, 0.60, -0.30), exposure=0.0), hills=(0.62, 0.46, 0.46), haze=((0.90, 0.64, 0.44), 150, 0.55), lamp=0.0),
     "dusk": dict(light=dict(hdr="qwantani_dusk_2_puresky", turn=100, seen=0.9, fill=0.75, sun=0.9, sun_col=(1.0, 0.50, 0.34), sun_dir=(0.80, 0.55, -0.22), exposure=0.1), hills=(0.36, 0.28, 0.46), haze=((0.48, 0.34, 0.46), 110, 0.6), lamp=5.0),
-    "night": dict(light=dict(sun=1.05, sun_col=(0.50, 0.68, 1.0), sun_dir=(0.45, 0.62, -0.62), exposure=0.85), night=dict(fill=1.7, seen=0.80), hills=(0.055, 0.075, 0.16), haze=((0.050, 0.075, 0.17), 80, 0.7), lamp=7.0),
+    "night": dict(light=dict(sun=1.5, sun_col=(0.34, 0.58, 1.0), sun_dir=(0.45, 0.62, -0.62), exposure=0.85), night=dict(fill=1.7, seen=0.80), hills=(0.055, 0.075, 0.16), haze=((0.050, 0.075, 0.17), 80, 0.7), lamp=7.0),
     "morning": dict(light=dict(hdr="kloofendal_48d_partly_cloudy_puresky", turn=200, seen=1.0, fill=0.45, sun=6.4, sun_col=(1.0, 0.84, 0.62), sun_dir=(-0.72, 0.52, -0.52), exposure=0.15), hills=(0.52, 0.56, 0.70), haze=((0.80, 0.80, 0.82), 150, 0.55), lamp=0.0),
     "afternoon": dict(light=dict(hdr="kloofendal_48d_partly_cloudy_puresky", turn=20, seen=1.0, fill=0.45, sun=6.2, sun_col=(1.0, 0.76, 0.50), sun_dir=(0.76, 0.50, -0.42), exposure=0.15), hills=(0.58, 0.54, 0.62), haze=((0.88, 0.76, 0.66), 150, 0.55), lamp=0.0),
 }

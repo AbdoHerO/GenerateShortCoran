@@ -80,6 +80,8 @@ const roadX = (y) => -19.0 + 0.34 * (y + 30) + 1.6 * Math.sin((y + 30) / 9.0);  
 // a line beside a way, s metres to its right
 const beside = (w, s) => ({ len: w.len, at: (d) => { const { p, a } = w.at(d); return { p: [p[0] + Math.sin(a) * s, p[1] - Math.cos(a) * s], a }; } });
 
+// layers are drawn from far to near: a soft edge pixel then blends with what stands behind it, not with the sky
+const RANK = { back: 0, far: 1, fleet: 1, houses: 2, house: 2, ship: 2, gear: 3, yard: 3, wall: 4, front: 9 }, order = (l) => [...l].sort((a, b) => (RANK[a] ?? 3) - (RANK[b] ?? 3));
 // the camera that shows the world point q at (sx, sy) of the screen: base = { x, y, z, zoom } -> with yaw and pitch
 function aim(st, id, q, sx, sy, base = {}) {
   let yaw = 0, pitch = 0; const T0 = st.camera(id, base).tan, D = 180 / Math.PI;
@@ -93,13 +95,13 @@ async function setup(K_, D) {
   const n = D.narration[0], q = D.quran[0].words, L = K.lerp, io = K.ease.inOutSine, at = (t, x, y) => io(K.clamp((t - x) / (y - x))), nf = (f) => L(n.start, n.end, f), dur = D.duration, w = (i) => q[i].s, hook = K.card('hook').end, out = K.card('outro').start;
   const C = [0, 0.1417, 0.2689, 0.3834, 0.5212, 0.5905, 0.6614, 0.7168, 0.842, 0.9385].map(nf);
   T = { road: hook + 0.15, ask: C[1] - 0.25, no: C[2] - 0.05, doors: C[2] + 1.75, dusk: C[2] + 2.85, wall: C[3] + 0.90, right: C[4] - 0.10, up0: C[4] + 0.95, up1: C[4] + 2.75, night: C[6], close: C[7] + 0.55, shut: C[8] + 0.75, part: D.story.timeline[1].start - 0.05, tell: w(5) - 0.10, wide: w(7) - 0.10, end: out - 0.40 };
-  const GOLD = { sat: 1.14, con: 0.38, expo: 1.06, tint: [1.02, 1, 0.98] }, DUSK = { sat: 1.18, con: 0.36, expo: 1.10, tint: [1.02, 0.99, 1.04] }, NIGHT = { sat: 1.12, con: 0.30, expo: 1.18, tint: [0.92, 1.0, 1.12] }, LATE = { sat: 0.92, con: 0.30, expo: 0.66, tint: [0.98, 0.88, 1.22] }, SUNW = [-0.78, -0.62];
+  const GOLD = { sat: 1.14, con: 0.38, expo: 1.06, tint: [1.02, 1, 0.98] }, DUSK = { sat: 1.18, con: 0.36, expo: 1.10, tint: [1.02, 0.99, 1.04] }, NIGHT = { sat: 1.10, con: 0.28, expo: 1.20, tint: [0.90, 1.0, 1.14] }, LATE = { sat: 0.92, con: 0.30, expo: 0.66, tint: [0.98, 0.88, 1.22] }, SUNW = [-0.78, -0.62];
 
   // ---- the leaning wall: the plate has it upright; it is rolled round the middle of its foot. Radians, minus = to the right
   const LEAN = -0.128, tilt = (t) => LEAN * (1 - K.ease.inOutSine(K.prog(t, T.up0, T.up1))) + 0.0022 * Math.sin(t * 2.1) * (t < T.up0 ? 1 : 0), roll = (r) => ({ wall: { roll: r, pivot: [0, 0, 0.42] } });
   // the doors: when each one shuts
   const SHUT = { 1: [T.no + 0.98, T.no + 1.52], 2: [T.doors + 0.30, T.doors + 0.80], 3: [T.doors + 0.66, T.doors + 1.14] }, open = (k, t) => 1 - io(K.prog(t, ...SHUT[k]));
-  const doorLayers = (S, st, id, t) => { S.layers = st.layers(id).filter((k) => !k.startsWith('door') || open(+k.slice(4), t) <= 0.001); };   // a shut leaf belongs to the plate again
+  const doorLayers = (S, st, id, t) => { S.layers = order(st.layers(id)).filter((k) => !k.startsWith('door') || open(+k.slice(4), t) <= 0.001); };   // a shut leaf belongs to the plate again
   const street = (c, api, t, ks) => { for (const k of ks) { const o = open(k, t); if (o > 0.001) leaf(c, api, t, k, o, GOLD); } };
 
   const road = walkway(Array.from({ length: 60 }, (_, i) => { const y = -34 + i * 0.5; return [roadX(y), y]; })), inTown = walkway([[-24.0, -8.6], [-22.6, -5.2], [-21.6, -2.6]]);
@@ -158,6 +160,7 @@ async function setup(K_, D) {
   const alone = (t) => { const s = at(t, SHUT[3][1], SHUT[3][1] + 0.6); return [light('musa', [7.6, -0.15], { dip: 11 * s, tilt: 0.03 }), light('khidr', [8.2, 0.98], { dip: 4 * s, tilt: -0.05 * at(t, T.dusk + 0.2, T.dusk + 0.9) })]; };
   CUTS = [{ t: T.doors, kind: 'whip', dir: 1 }, { t: T.shut, kind: 'whip', dir: -1 }];
   F = await film(K, D, { sets: { village_gold: ['g1', 'g2', 'g3', 'l1'], village_dusk: ['d1'], village_night: ['n1', 'n3'] }, shots, base: D.plates });
+  for (const S of shots) S.layers = order(F.sets[S.set].layers(S.id)).filter((k) => !k.startsWith('door') || S.set !== 'village_gold' || S.id === 'g1' || S.id === 'g2');
 }
 
 export default {

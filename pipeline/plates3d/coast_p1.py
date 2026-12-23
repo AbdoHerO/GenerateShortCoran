@@ -14,7 +14,7 @@ SEA = True
 BASKET = (-2.4, 22.8, 0.5)                                                # where Yusha' sets it down: x, y, turn
 SHOTS = {
     "k1": ((-6.5, 8.0, 2.9), (0.2, 20.2, 0.5), 57, (1.30, 1.18)),        # the rock, the two beside it, the basket near the water
-    "c1": ((-1.374, 19.98, 1.55), (-2.642, 22.70, 0.62), 50, (1.26, 1.18)),  # close: the basket and the fish, the first sea behind
+    "c1": ((-1.374, 19.98, 1.55), (-2.498, 22.762, 0.62), 50, (1.36, 1.18)),  # close: the basket and the fish, the first sea behind
     "h1": ((2.4, 5.6, 10.5), (-6.6, 34.0, -1.5), 56, (1.24, 1.16)),       # high over the spit: the sea before the way opens
     "h1w": ((2.4, 5.6, 10.5), (-6.6, 34.0, -1.5), 56, (1.24, 1.16)),
 }

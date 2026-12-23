@@ -12,6 +12,7 @@ from coast import hill_mat, sea_mat
 from cove import haze, lacy
 from lib3d import attr, fbm, mesh_grid, mixc, nodes, ramp, recolor, tex
 
+lib3d.SAMPLES = 16                             # enough after the denoiser; a third less time
 SEA = True
 GRID = (-14, -40)
 PATH = np.array([(-30, -6), (-14, -3.2), (-4, -1.6), (6, -2.4), (15, -5.6), (24, -6.4), (33, -3.4), (42, -2.6), (52, -8), (63, -13), (76, -12), (90, -4), (106, -4), (125, -14), (150, -18)], float)

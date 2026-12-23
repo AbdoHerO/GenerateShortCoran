@@ -50,7 +50,7 @@ unit = lambda a: a / max(1e-9, float(np.linalg.norm(a)))   # noqa: E731
 ARM = unit(V(0.52, 0, -0.854))                  # the arms of the rest shape: half lowered
 J = {"pelvis": V(0, 0, 0.92), "spine": V(0, 0, 1.03), "chest": V(0, 0, 1.16), "neck": V(0, 0.008, 1.435), "head": V(0, 0.0, 1.50)}
 for _s, _k in ((1, "L"), (-1, "R")):
-    _m = V(_s, 1, 1); _sh = V(0.206, 0, 1.352)
+    _m = V(_s, 1, 1); _sh = V(0.199, 0, 1.350)
     J["uarm" + _k] = _sh * _m; J["farm" + _k] = (_sh + 0.275 * ARM) * _m; J["hand" + _k] = (_sh + 0.525 * ARM) * _m
     J["thigh" + _k] = V(0.09, 0, 0.90) * _m; J["shin" + _k] = V(0.095, -0.012, 0.49) * _m; J["foot" + _k] = V(0.095, 0.012, 0.085) * _m
 SEG = {"pelvis": (V(0, 0, 0.84), V(0, 0, 0.98), 0.16), "spine": (V(0, 0, 1.02), V(0, 0, 1.12), 0.15), "chest": (V(0, 0, 1.17), V(0, 0, 1.36), 0.17),
@@ -85,8 +85,8 @@ REST = dict(pel=V(0, 0, 0), pelR=V(0, 0, 0), spi=V(0, 0, 0), che=V(0, 0, 0), hed
             HL=J["handL"].copy(), HR=J["handR"].copy(), cL=V(1), cR=V(1), PL=V(0.2, 1, 0.2), PR=V(-0.2, 1, 0.2),
             FL=ARM.copy(), FR=ARM * V(-1, 1, 1), NL=V(ARM[2], 0, -ARM[0]), NR=V(-ARM[2], 0, -ARM[0]),
             AL=J["footL"].copy(), AR=J["footR"].copy(), foL=V(0, 0, 0), foR=V(0, 0, 0))
-STAND = {**REST, **dict(pel=V(0.012, 0.0, -0.006), pelR=V(0, 0, 1.6), spi=V(0, 1.0, -1.2), che=V(1.5, 1.5, -1.0), hed=V(-2, 1.5, 1.2),
-                        HL=V(0.292, -0.055, 0.874), HR=V(-0.286, -0.035, 0.868), PL=V(0.55, 1, 0.1), PR=V(-0.6, 1, 0.1),
+STAND = {**REST, **dict(pel=V(0.017, 0.0, -0.007), pelR=V(0, 0, 2.0), spi=V(0, 2.0, -1.6), che=V(1.5, 2.5, -1.2), hed=V(-2, -.5, 1.4), shL=V(-.004, -.004, -.017), shR=V(.004, -.002, -.013),
+                        HL=V(0.256, -0.085, 0.866), HR=V(-0.252, -0.050, 0.856), PL=V(0.24, 1, 0.1), PR=V(-0.26, 1, 0.1),
                         FL=V(-0.02, -0.20, -1), FR=V(0.02, -0.14, -1), NL=V(-1, 0.25, 0), NR=V(1, 0.30, 0),
                         AL=V(0.112, -0.035, 0.085), AR=V(-0.112, 0.045, 0.085), foL=V(14, 0, 0), foR=V(-18, 0, 0))}
 
@@ -269,7 +269,7 @@ def ripple(th, seed, n, jitter=0.35):
 
 
 # ------------------------------------------------------------------ the body (hidden under the cloth, only for the simulation) and its skin
-TORSO = ((0.80, .150, .125), (0.92, .165, .135), (1.02, .164, .128), (1.12, .178, .130), (1.24, .204, .136), (1.33, .204, .122), (1.38, .168, .099), (1.425, .078, .074), (1.47, .060, .061))
+TORSO = ((0.80, .150, .125), (0.92, .165, .135), (1.02, .164, .128), (1.12, .178, .130), (1.24, .200, .136), (1.33, .197, .122), (1.38, .156, .098), (1.425, .078, .074), (1.47, .060, .061))
 BB = ["pelvis", "spine", "chest", "neck", "uarmL", "farmL", "uarmR", "farmR", "thighL", "shinL", "thighR", "shinR"]
 
 
@@ -341,7 +341,7 @@ def coat_lines():
 
 def on_arm(v, s):
     """How far along the arm (metres from the shoulder) a point of the sleeve is; below 0 elsewhere."""
-    d = ARM * V(s, 1, 1); q = v - J["uarmL" if s > 0 else "uarmR"]; t = q @ d; return np.where((np.linalg.norm(q - t[:, None] * d, axis=1) < .125) & (v[:, 0] * s > .205), t, -.1)
+    d = ARM * V(s, 1, 1); q = v - J["uarmL" if s > 0 else "uarmR"]; t = q @ d; return np.where((np.linalg.norm(q - t[:, None] * d, axis=1) < .125) & (v[:, 0] * s > .198), t, -.1)
 
 
 def robe(w):
@@ -349,7 +349,7 @@ def robe(w):
     g, hem = w["girth"], w["hem"]; th = np.linspace(0, 2 * np.pi, 200, endpoint=False); sash = w.get("sash")
     Z = [hem - .06, hem, .60, .78, .88, .945, .975, 1.035, 1.075, 1.16, 1.26, 1.335, 1.375, 1.408, 1.44, 1.50]
     wa = (.200, .182, .182, .198) if sash else (.212, .212, .213, .215); fl = w["flare"]
-    A = [fl, fl, .5 * fl + .105, .214, .208, *wa, .217, .228, .220, .182, .126, .087, .080]
+    A = [fl, fl, .5 * fl + .105, .214, .208, *wa, .215, .223, .211, .168, .120, .087, .080]
     wb = (.170, .144, .144, .156) if sash else (.182, .178, .176, .170); fb = fl * .90
     B = [fb, fb, .5 * fb + .10, .188, .180, *wb, .162, .160, .140, .114, .096, .084, .080]
     z = np.linspace(hem - .06, 1.50, 130); a, b = np.interp(z, Z, A), np.interp(z, Z, B); k = np.where(z < 1.36, g, 1 + (g - 1) * (1.45 - z).clip(0) / .09)
@@ -375,48 +375,65 @@ def robe(w):
 
 
 HC, HX = V(0, .003, 1.622), V(.1085, .1285, .1465)     # the cloth on the skull: centre and half-axes
-cord_at = lambda ap: np.radians(56) + np.radians(27) * sm(.3, 2.9, ap)   # noqa: E731  the cord sits higher in front
+hold_at = lambda ap: np.radians(56) + np.radians(27) * sm(.3, 2.9, ap)   # noqa: E731  above this line the cloth rests on the head
+
+
+def on_skull(psi, ph, out=0.0):
+    """A point of the cloth's skull (angle from the crown, angle from the front) and the direction outwards."""
+    n = np.stack([np.sin(psi) * np.sin(ph) / HX[0], -np.sin(psi) * np.cos(ph) / HX[1], np.cos(psi) / HX[2]], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    p = HC + np.stack([HX[0] * np.sin(psi) * np.sin(ph), -HX[1] * np.sin(psi) * np.cos(ph), HX[2] * np.cos(psi)], -1); return p + np.asarray(out)[..., None] * n, n
 
 
 def head_cloth(w):
-    """A plain cloth laid over the head under a thin cord: its front edge at the hair line, falling beside the cheeks to the
-    shoulders and the back. The cord and the edge stay on the head, above the forehead."""
-    h = w["head"]; nphi, nr = 150, 44; ph = np.linspace(-np.pi, np.pi, nphi, endpoint=False); ap = np.abs(ph); a0, a1 = np.radians(h.get("open", (34, 72)))
-    front, side, back = h.get("front", .146), h.get("side", .43), h.get("back", .50)
-    L = front + (side - front) * sm(a0, a1, ap) + (back - side) * sm(np.radians(100), np.radians(160), ap)
-    psi = np.linspace(0, np.pi / 2, 200); arc = np.concatenate([[0], np.cumsum(np.hypot(np.diff(np.sin(psi)) * .118, np.diff(np.cos(psi)) * HX[2]))]); s1 = arc[-1]; sc = np.interp(cord_at(ap), psi, arc)[None]
-    fr = (np.linspace(0, 1, nr) ** 0.92)[1:]; s = fr[:, None] * L[None]; q = np.interp(np.minimum(s, s1), arc, psi); down = np.maximum(0, s - s1)
-    rp = ripple(ph, w["seed"] + 9, 12) * .55 + ripple(ph, w["seed"] + 12, 6) * .75; free = sm(0, .10, s - sc); amp = .013 * free * sm(.45, .8, ap) + .012 * sm(0, .2, down) + .0040 * sm(.03, .10, s); rad = 1 + .06 * free * sm(.45, .8, ap) + .95 * down
-    X = HC[0] + (HX[0] * np.sin(q) * rad + amp * rp) * np.sin(ph); Y = HC[1] - (HX[1] * np.sin(q) * rad + amp * rp) * np.cos(ph); Zz = HC[2] + HX[2] * np.cos(q) - down
+    """A plain cloth laid loosely over the head: its front edge at the hair line, its sides falling beside the cheeks (or thrown
+    back behind the shoulder) to the shoulders and the back. Nothing lies on the face."""
+    h = w["head"]; nphi, nr = 150, 44; ph = np.linspace(-np.pi, np.pi, nphi, endpoint=False); ap = np.abs(ph); L_, R_ = h.get("open", (34, 72)), h.get("open_r", h.get("open", (34, 72)))
+    front, side, back = h.get("front", .146), h.get("side", .43), h.get("back", .50); lift = np.where(ph > 0, sm(*np.radians(L_), ap), sm(*np.radians(R_), ap)); hemL = side + (back - side) * sm(np.radians(100), np.radians(160), ap)
+    L = front + (hemL - front) * lift; psi = np.linspace(0, np.pi / 2, 200); arc = np.concatenate([[0], np.cumsum(np.hypot(np.diff(np.sin(psi)) * .118, np.diff(np.cos(psi)) * HX[2]))]); s1 = arc[-1]; sc = np.interp(hold_at(ap), psi, arc)[None]
+    fr = (np.linspace(0, 1, nr) ** 0.92)[1:]; s = fr[:, None] * L[None]; q = np.interp(np.minimum(s, s1), arc, psi); down = np.maximum(0, s - s1); near = sm(.030, .004, L[None] - s)
+    rp = ripple(ph, w["seed"] + 9, 12) * .55 + ripple(ph, w["seed"] + 12, 6) * .75; free = sm(0, .10, s - sc); side_ = sm(.45, .8, ap); amp = .013 * free * side_ + .012 * sm(0, .2, down) + .0055 * sm(.02, .10, s); rad = 1 + .06 * free * side_ + .95 * down
+    sag = .0045 * np.sin(3 * ph + 7 * s / .15 + w["seed"]) * sm(.02, .08, s) * (1 - sm(.15, .22, s)) + .007 * near * (1 - side_)      # slack folds over the crown, a rolled front edge
+    X = HC[0] + (HX[0] * np.sin(q) * rad + amp * rp + sag) * np.sin(ph); Y = HC[1] - (HX[1] * np.sin(q) * rad + amp * rp + sag) * np.cos(ph); Zz = HC[2] + (HX[2] + np.abs(sag)) * np.cos(q) - down
     m = nr - 1; v = np.concatenate([np.stack([X, Y, Zz], -1).reshape(-1, 3), [HC + V(0, 0, HX[2])]]); i = np.arange(m * nphi).reshape(m, nphi); j = np.roll(i, -1, 1)
     f = np.stack([i[:-1], i[1:], j[1:], j[:-1]], -1).reshape(-1, 4).tolist() + [[m * nphi, int(a), int(b)] for a, b in zip(i[0], j[0])]
-    pin = np.concatenate([np.maximum(1 - sm(.0, .055, s - sc), 1 - sm(.75, 1.05, np.broadcast_to(ap, s.shape))).ravel(), [1]]); edge = np.concatenate([(L[None] - s).ravel(), [1]])
-    return dict(v=v, f=f, pin=pin, at={"trim": np.concatenate([np.where(ap[None] > 1.5, np.abs(L[None] - s - .032) - .008, .05).ravel(), [.05]]), "u": (s * np.sin(ph)).ravel().tolist() + [0], "low": 0 * edge})
+    pin = np.concatenate([np.maximum(1 - sm(.0, .055, s - sc), 1 - sm(.75, 1.05, np.broadcast_to(ap, s.shape))).ravel(), [1]]); stripe = np.abs(s - hemL[None] + .036) - .007
+    return dict(v=v, f=f, pin=pin, at={"trim": np.concatenate([stripe.ravel(), [1]]), "u": (s * np.sin(ph)).ravel().tolist() + [0], "low": 0 * pin})
 
 
-def cord_mesh():
-    """A thin twisted cord around the head cloth."""
-    ph = np.linspace(-np.pi, np.pi, 121); q = cord_at(np.abs((ph + np.pi) % (2 * np.pi) - np.pi)); P = []
-    for dz, k in ((0, 1.0),):
-        P.append(HC + np.stack([(HX[0] * np.sin(q) + .0085) * k * np.sin(ph), -(HX[1] * np.sin(q) + .0085) * k * np.cos(ph), HX[2] * np.cos(q) + dz], -1))
-    return join([rope(c, .0062, .035) for c in P])
+def wound_cloth(w):
+    """A long plain cloth wound low and loosely around the head: a slack crown and a few uneven turns that cross above the
+    forehead, with a short loose end behind the ear. Its lowest turn stays above the hair line, never on the face."""
+    g = np.random.default_rng(w["seed"]); ph = np.linspace(-np.pi, np.pi, 97)[:-1]; m = 22; t = np.linspace(0, 2 * np.pi, m, endpoint=False); parts = []
+    q = np.linspace(0, np.radians(66), 22); P, _ = on_skull(np.repeat(q[1:, None], 96, 1), np.repeat(ph[None], 21, 0), .004 + .0035 * ripple(ph, w["seed"] + 3, 7)[None] * np.sin(q[1:, None] * 1.3)); low = HC + (P[-1] - HC) * V(.72, .72, 1)
+    r_ = np.concatenate([P.reshape(-1, 3), low, [HC + V(0, 0, HX[2] + .004)], [low.mean(0)]]); i = np.arange(22 * 96).reshape(22, 96); j = np.roll(i, -1, 1); top, bot = 22 * 96, 22 * 96 + 1
+    parts.append((r_, np.stack([i[:-1], j[:-1], j[1:], i[1:]], -1).reshape(-1, 4).tolist() + [[top, int(b), int(a)] for a, b in zip(i[0], j[0])] + [[bot, int(a), int(b)] for a, b in zip(i[-1], j[-1])]))
+    for k, (pf, pb, roll, out, hw) in enumerate(((49, 95, 4, .006, .024), (47, 86, -7, .0135, .025), (39, 80, 8, .013, .023), (33, 71, -5, .0150, .022), (26, 60, 6, .009, .020))):
+        c = np.radians((pf + pb) / 2 - (pb - pf) / 2 * np.cos(ph) + roll * np.sin(ph) + 1.6 * np.sin(2 * ph + g.uniform(0, 6))); o = out + .0025 * np.sin(3 * ph + g.uniform(0, 6)); P, n = on_skull(c, ph, o)
+        T = np.gradient(np.concatenate([P[-1:], P, P[:1]]), axis=0)[1:-1]; T /= np.linalg.norm(T, axis=1, keepdims=True); B = np.cross(n, T); wd = hw * (1 + .16 * np.sin(2 * ph + g.uniform(0, 6))); fold = 1 + .22 * np.cos(4 * t[None] + 2.2 * np.sin(ph + k)[:, None] + k)
+        X = P[:, None] + (wd[:, None] * np.sin(t)[None])[..., None] * B[:, None] + (.0098 * np.cos(t)[None] * fold)[..., None] * n[:, None]; ii = np.arange(96 * m).reshape(96, m); jj = np.roll(ii, -1, 0)
+        parts.append((X.reshape(-1, 3), np.stack([ii, jj, np.roll(jj, -1, 1), np.roll(ii, -1, 1)], -1).reshape(-1, 4).tolist()))
+    v, f = union(parts, .0038, 3); low = HC[2] + HX[2] * math.cos(math.radians(62.5)); k = sm(.030, -.075, v[:, 1]); v[:, 2] = np.where(v[:, 2] < low, v[:, 2] + k * .8 * (low - v[:, 2]), v[:, 2]); v = smooth(v, f, 3)      # the front stays above the hair line
+    # the loose end
+    s = np.linspace(0, 1, 26); a = np.radians(w["head"].get("end", 158)); P0, n0 = on_skull(np.radians(84), a, .012); ln = w["head"].get("tail", .13); C = P0 + s[:, None] * V(0, 0, -ln) + (.002 + .006 * np.sin(np.pi * s * .8) - .012 * s ** 2)[:, None] * n0 * V(1, 1, 0); side = unit(np.cross(n0, V(0, 0, 1))); y = np.linspace(-1, 1, 15)
+    X = C[:, None] + ((.020 + .014 * s)[:, None] * y[None])[..., None] * side + (.0055 * np.cos(y * 5.5 + 1)[None] * (1 - .3 * s)[:, None])[..., None] * n0; ii = np.arange(26 * 15).reshape(26, 15)
+    return (v, f), (X.reshape(-1, 3), np.stack([ii[:-1, :-1], ii[:-1, 1:], ii[1:, 1:], ii[1:, :-1]], -1).reshape(-1, 4).tolist())
 
 
 def cap_mesh(w):
-    """A plain close cap of cloth with a narrow sewn rim, on the head above the forehead."""
-    c = w["head"]; e = np.radians(68); q = np.linspace(0, e, 26); H = V(0, .004, 1.628); ax = V(.1025, .1215, c.get("tall", .142)); n = 72; th = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    """A plain close cap of smooth cloth with a narrow flat hem, on the head above the forehead."""
+    c = w["head"]; e = np.radians(68); q = np.linspace(0, e, 26); H = V(0, .004, 1.628); ax = V(.1025, .1215, c.get("tall", .139)); n = 72; th = np.linspace(0, 2 * np.pi, n, endpoint=False)
     wob = 1 + .008 * ripple(th, w["seed"] + 3, 5)[None] * np.sin(q)[:, None]; pw = np.sin(q)[:, None] ** .82                          # a little squarer than the skull
     pts = np.stack([ax[0] * pw * np.cos(th) * wob, ax[1] * pw * np.sin(th) * wob, ax[2] * np.cos(q)[:, None] + 0 * th], -1)[::-1]
     v = np.concatenate([pts.reshape(-1, 3), [V(0, 0, ax[2])]]); m = len(q); i = np.arange(m * n).reshape(m, n); j = np.roll(i, -1, 1)
     f = np.stack([i[:-1], j[:-1], j[1:], i[1:]], -1).reshape(-1, 4).tolist() + [[m * n, int(a), int(b)] for a, b in zip(i[-1], j[-1])]
     k = np.sin(e) ** .82; P = np.c_[ax[0] * k * np.cos(th), ax[1] * k * np.sin(th), 0 * th + ax[2] * np.cos(e) + .004]; R = np.c_[np.cos(th), np.sin(th), 0 * th]; t2 = np.linspace(0, 2 * np.pi, 16, endpoint=False)
-    ring = P[:, None] + (-.0005 + .0030 * np.cos(t2))[None, :, None] * R[:, None] + .013 * np.sin(t2)[None, :, None] * V(0, 0, 1); ii = np.arange(n * 16).reshape(n, 16); a, b = ii, np.roll(ii, -1, 0)
+    ring = P[:, None] + (-.0002 + .0021 * np.cos(t2))[None, :, None] * R[:, None] + .0085 * np.sin(t2)[None, :, None] * V(0, 0, 1); ii = np.arange(n * 16).reshape(n, 16); a, b = ii, np.roll(ii, -1, 0)
     g = np.stack([a, b, np.roll(b, -1, 1), np.roll(a, -1, 1)], -1).reshape(-1, 4).tolist(); v, f = join([(v, f), (ring.reshape(-1, 3), g)]); return v @ rot(0, c.get("tip", -10), 0).T + H, f
 
 
 def hair_mesh(hv, hf):
     """Short dark hair under the cap: a thin shell over the back and the sides of the skull, well behind the face."""
-    y, z = hv[:, 1], hv[:, 2]; edge = np.interp(z, [1.49, 1.53, 1.56, 1.60, 1.64, 1.70], [.075, .050, .030, .004, -.012, -.020]); m = sm(-.006, .012, y - edge) * sm(1.49, 1.515, z); keep = m > .01
+    y, z = hv[:, 1], hv[:, 2]; edge = np.interp(z, [1.49, 1.515, 1.54, 1.57, 1.60, 1.64, 1.70], [.052, .044, .036, .022, .004, -.012, -.020]); m = sm(-.006, .012, y - edge) * sm(1.500, 1.518, z); keep = m > .01
     f = [q for q in hf if all(keep[i] for i in q)]; use = np.unique(np.array([i for q in f for i in q])); idx = -np.ones(len(hv), int); idx[use] = np.arange(len(use))
     d = hv - V(0, .005, 1.62); d /= np.linalg.norm(d, axis=1, keepdims=True); v = hv + d * (.0085 * m - .0015)[:, None]; return v[use], [[int(idx[i]) for i in q] for q in f]
 
@@ -484,7 +501,7 @@ def simulate(man, action, times=None, tag=None):
     pre = 22 + A.get("settle", 11); lead = A.get("lead", 0.0); n = pre + int(round((max(ts) + lead) * FPS)) + 1; want = [pre + int(round((t + lead) * FPS)) for t in ts]
     poses = [A["pose"](max(0.0, (k - pre) / FPS - lead) if lead == 0 else (k - pre) / FPS - lead, w) if k >= pre else mix(REST, A["pose"](-lead, w), float(sm(0, 22, k))) for k in range(n)]
     M = [solve(p) for p in poses]; SIM.mkdir(parents=True, exist_ok=True); shape = {k: v for k, v in w.items() if k in ("girth", "hem", "flare", "cuff", "sleeve", "seed", "pleats", "voxel", "bend")}
-    key = json.dumps([shape, "sash" in w, "coat" in w, "legs" in w, "cloth" in w["head"], [w["head"].get(k) for k in ("side", "back", "front", "open")], want]) + hashlib.md5(np.array([np.c_[m[b][0], m[b][1]] for m in M for b in m]).round(5).tobytes()).hexdigest() + SOURCE
+    key = json.dumps([shape, "sash" in w, "coat" in w, "legs" in w, "cloth" in w["head"], [w["head"].get(k) for k in ("side", "back", "front", "open", "open_r")], want]) + hashlib.md5(np.array([np.c_[m[b][0], m[b][1]] for m in M for b in m]).round(5).tobytes()).hexdigest() + SOURCE
     if f_.exists():
         d = np.load(f_, allow_pickle=True)
         if str(d["key"]) == key:
@@ -628,7 +645,7 @@ COIL = V(.150, -.330, 1.075)                     # the left hand that holds the 
 
 def a_coil(t, w):
     """The left hand holds the coil; the right one draws a length out and lays it on."""
-    c = (t / 1.6) % 1; a = 2 * math.pi * c; p = P_(che=V(5, 5, 0), spi=V(0, 3, 0), hed=V(4 + 4 * math.cos(a), 13, 0)); out = .5 - .5 * math.cos(a); p = dict(p)
+    c = (t / 1.6) % 1; a = 2 * math.pi * c; p = P_(che=V(5, 5, 0), spi=V(0, 3, 0), hed=V(4 + 4 * math.cos(a), 7, 0)); out = .5 - .5 * math.cos(a); p = dict(p)
     at = COIL + V(-.09 - .30 * out, -.03 - .02 * math.sin(a), .035 - .13 * out + .075 * math.sin(a)); p["che"] = p["che"] + V(-5 * out, 0, -1.5 * out)
     p = grip(p, "L", COIL + V(0, 0, .008 * math.sin(a)), V(-.35, -1, .0), V(.5, 0, .8)); p = grip(p, "R", at, V(1, -.25, .25), V(-.35, -.7, .55)); p["PL"], p["PR"] = V(.8, .55, -.9), V(-1, .5, -.7); return p
 
@@ -646,7 +663,7 @@ def a_oar(t, w):
 
 def a_shake(t, w):
     """No: the head turns from side to side, calmly; the hands stay at rest."""
-    a = 2 * math.pi * t / 1.5; p = dict(P_()); p["hed"] = p["hed"] + V(21 * math.sin(a), 1.5 + 1.5 * math.cos(2 * a), 1.5 * math.sin(a)); p["che"] = p["che"] + V(2.5 * math.sin(a - .5), -1, 0); return p
+    a = 2 * math.pi * t / 1.5; p = dict(P_()); p["hed"] = p["hed"] + V(25 * math.sin(a), 1.5 + 1.5 * math.cos(2 * a), 1.5 * math.sin(a)); p["che"] = p["che"] + V(2.5 * math.sin(a - .5), -1, 0); return p
 
 
 def turn_body(p, yaw):
@@ -668,7 +685,7 @@ def walk_pose(a):
     for s, k, o in ((1, "L", 0.0), (-1, "R", 0.5)):
         c = (a + o) % 1; st = c < .58; y = -h + 2 * h * (c / .58) if st else h - 2 * h * float(sm(.58, 1, c)); up = 0 if st else .065 * math.sin(math.pi * (c - .58) / .42)
         p["A" + k] = V(.085 * s, y, .085 + up); p["fo" + k] = V(5 * s, 22 * float(sm(.42, .60, c)) * (1 - float(sm(.60, .86, c))) - 9 * float(sm(.86, .98, c)) * 1.0 - 9 * (1 - float(sm(0, .10, c))) * (c < .2), 0)
-        q = math.cos(2 * math.pi * (a + o + .5)); p["H" + k] = V(.284 * s, -.03 - .11 * q, .875 + .012 * abs(q)); p["F" + k] = V(0, -.18 - .30 * q, -1)
+        q = math.cos(2 * math.pi * (a + o + .5)); p["H" + k] = V(.268 * s, -.03 - .11 * q, .875 + .012 * abs(q)); p["F" + k] = V(0, -.18 - .30 * q, -1)
     p["pel"] = V(.012 * math.sin(w), 0, -.016 - .010 * math.cos(2 * w)); p["pelR"] = V(-4 * math.cos(w), 1, 0); p["che"] = V(6 * math.cos(w), 2, 0); p["hed"] = V(-2 * math.cos(w), 1, 0); return p
 
 
@@ -705,12 +722,12 @@ SAILOR, VILLAGER = ("stand", "beckon", "chest", "haul", "coil", "oar"), ("stand"
 # the men: told apart by the colours and the cut of their clothes. hem: metres above the ground; head: {"cloth": colour} or {"cap": colour}
 MEN = {
     "sailor1": dict(does=SAILOR, tall=1.00, girth=1.00, skin="#ad8468", seed=11, base="#d9c6a0", trim="#8d3b2a", hem=.44, flare=.245, cuff=.062, sash=dict(col="#93392a"), legs="#6e5138",
-                    head=dict(cloth="#b0603c", trim="#e6d3a8", cord="#4a2f20", side=.40, back=.47, open=(40, 84))),
+                    head=dict(cloth="#9a5a44", trim="#6f3a2c", side=.41, back=.47, open=(40, 80), open_r=(62, 118))),
     "sailor2": dict(does=SAILOR, tall=.965, girth=1.13, skin="#93694f", seed=23, base="#98523a", trim="#e0c48e", hem=.42, flare=.262, cuff=.064, sash=dict(col="#4b3222"), legs="#b9a27c", head=dict(cap="#6d4a30")),
-    "sailor3": dict(does=SAILOR, tall=1.045, girth=.96, skin="#b9947a", seed=37, base="#5a473c", trim="#c99a4a", hem=.40, flare=.240, cuff=.066, sash=dict(col="#d9a441"), legs="#d8cbb0", head=dict(cloth="#e9dfca", trim="#8d5a3a", cord="#5b3a26", side=.43, back=.49)),
-    "villager1": dict(does=VILLAGER, tall=1.02, girth=1.05, skin="#a67d64", seed=41, base="#7a3b36", trim="#d8b26a", hem=.12, flare=.258, cuff=.085, sash=dict(col="#3f2a20"), head=dict(cloth="#d8cdb8", trim="#6a2f28", cord="#4a3020", side=.43, back=.46)),
-    "villager2": dict(does=VILLAGER, tall=.985, girth=1.12, skin="#966e56", seed=53, base="#cdb891", trim="#6a4a33", hem=.12, flare=.262, cuff=.082, coat=dict(col="#6b4a35", stripe=("#8f6a45", .060)), head=dict(cap="#e6d8ba")),
-    "villager3": dict(does=VILLAGER, tall=1.00, girth=.97, skin="#b68f74", seed=67, base="#6a5a4e", trim="#d0b98e", hem=.13, flare=.250, cuff=.070, sash=dict(col="#94442f"), head=dict(cloth="#efe6d4", trim="#9a4a2e", cord="#7a4a2c", side=.41, back=.44)),
+    "sailor3": dict(does=SAILOR, tall=1.045, girth=.96, skin="#b9947a", seed=37, base="#5a473c", trim="#c99a4a", hem=.40, flare=.240, cuff=.066, sash=dict(col="#d9a441"), legs="#d8cbb0", head=dict(wound="#c2a273")),
+    "villager1": dict(does=VILLAGER, tall=1.02, girth=1.05, skin="#a67d64", seed=41, base="#7a3b36", trim="#d8b26a", hem=.12, flare=.258, cuff=.085, sash=dict(col="#3f2a20"), head=dict(wound="#9c7440", end=-152, tail=.12)),
+    "villager2": dict(does=VILLAGER, tall=.985, girth=1.12, skin="#966e56", seed=53, base="#cdb891", trim="#6a4a33", hem=.12, flare=.262, cuff=.082, coat=dict(col="#6b4a35", stripe=("#8f6a45", .060)), head=dict(cap="#a98a5e")),
+    "villager3": dict(does=VILLAGER, tall=1.00, girth=.97, skin="#b68f74", seed=67, base="#6a5a4e", trim="#d0b98e", hem=.13, flare=.250, cuff=.070, sash=dict(col="#94442f"), head=dict(wound="#b3a07e", end=150, tail=.10)),
 }
 SOURCE = ""                                       # set in main: the simulation is redone when the shapes change
 
@@ -726,13 +743,16 @@ class Man:
         g = mesh_ob("floor", [(-9, -9, 0), (9, -9, 0), (9, 9, 0), (-9, 9, 0)], [[0, 1, 2, 3]]); g.visible_camera = False; m = bpy.data.materials.new("floor"); N, _ = nodes(m)      # the sand throws its light back
         N["Principled BSDF"].inputs["Base Color"].default_value = srgb("#c79f6c"); N["Principled BSDF"].inputs["Roughness"].default_value = 1; g.data.materials.append(m); self.floor = g
         sk = skin_mat(w["skin"]); R = self.R = robe(w); rm = cloth_mat("robe", w["base"], w["trim"], w.get("stripe"))
-        self.put("robe", R["v"], R["f"], rm, thick=.0045, at=R["at"]); cap = "cap" in w["head"]; hv, hf = head_mesh(cap); self.hW = weights(hv, ["neck", "head"], 7); self.hW[hv[:, 2] > 1.56] = (0, 1); self.put("face", hv, hf, sk)
-        if cap:
-            v, f = cap_mesh(w); self.put("cap", v, f, cloth_mat("cap", w["head"]["cap"], weave=9, tone=.10, tx="wool_boucle"), at={"trim": 0 * v[:, 0] + 1, "low": 0 * v[:, 0]}, thick=.003); v, f = hair_mesh(hv, hf); self.put("hair", v, f, flat_mat("hair", "#2a1a12", .75))
+        self.put("robe", R["v"], R["f"], rm, thick=.0045, at=R["at"]); bare = "cloth" not in w["head"]; hv, hf = head_mesh(bare); self.hW = weights(hv, ["neck", "head"], 7); self.hW[hv[:, 2] > 1.56] = (0, 1); self.put("face", hv, hf, sk)
+        none = lambda v: {"trim": 0 * v[:, 0] + 1, "low": 0 * v[:, 0]}                               # noqa: E731
+        if bare:                                                   # a cap or a wound cloth; short hair shows under it
+            if "cap" in w["head"]:
+                v, f = cap_mesh(w); self.put("cap", v, f, cloth_mat("cap", w["head"]["cap"], weave=8, tone=.06), at=none(v), thick=.003)
+            else:
+                (v, f), (v2, f2) = wound_cloth(w); wm = cloth_mat("wound", w["head"]["wound"], weave=6, tone=.11); self.put("wound", v, f, wm, at=none(v)); self.put("tail", v2, f2, wm, at=none(v2), thick=.004)
+            v, f = hair_mesh(hv, hf); self.put("hair", v, f, flat_mat("hair", "#2a1a12", .75))
         else:
-            C = self.C = head_cloth(w); self.put("hcloth", C["v"], C["f"], cloth_mat("hcloth", w["head"]["cloth"], w["head"].get("trim"), w["head"].get("stripe"), tone=.10), thick=.0035, at=C["at"])
-            if "cord" in w["head"]:
-                v, f = cord_mesh(); self.put("cord", v, f, flat_mat("cord", w["head"]["cord"], .9))
+            C = self.C = head_cloth(w); self.put("hcloth", C["v"], C["f"], cloth_mat("hcloth", w["head"]["cloth"], w["head"].get("trim"), tone=.12), thick=.0045, at=C["at"])
         if "sash" in w:
             v, f = sash_mesh(w); self.sm = cloth_mat("sash", w["sash"]["col"], tone=.14, weave=7); self.put("sash", v, f, self.sm, at={"trim": 0 * v[:, 0] + 1, "low": 0 * v[:, 0]}); self.sW = weights(v, ["pelvis", "spine"])
         if "coat" in w:
@@ -773,15 +793,13 @@ class Man:
         """Put every part where the simulation and the bones say; the man is scaled to his own height at the end."""
         k = self.w["tall"]; S = lambda v: v * k; rv = np.asarray(rv, float); rv = smooth(rv, self.R["f"], 2, .4); q = self.R["v"]; q = (sm(1.26, 1.32, q[:, 2]) * sm(.10, .14, np.abs(q[:, 0])))[:, None]; rv = rv * (1 - q) + smooth(rv, self.R["f"], 12) * q; self.move("robe", S(rv))                      # noqa: E731
         fv = skin(self.rest["face"], self.hW, ["neck", "head"], M); self.move("face", S(fv)); self.fv = fv * k
-        for n in ("cap", "hair"):
+        for n in ("cap", "wound", "tail", "hair"):
             if n in self.o:
                 self.move(n, S(rigid(self.rest[n], "head", M)))
         if hs is not None:
             self.move("hcloth", S(smooth(np.asarray(hs, float), self.C["f"], 2, .4)))
         if "sash" in self.o:
             sv = skin(self.rest["sash"], self.sW, ["pelvis", "spine"], M); self.move("sash", S(sv))
-        if "cord" in self.o:
-            self.move("cord", S(rigid(self.rest["cord"], "head", M)))
         if "legs" in self.o:
             self.move("legs", S(skin(self.rest["legs"], self.tW, ["thighL", "shinL", "thighR", "shinR"], M)))
         if "coat" in self.o:
@@ -903,14 +921,14 @@ def look(out, jobs, samples=16):
             m.view(ACTIONS[a]["yaw"] if yaw is None else yaw, False); m.pose(a, rs[0], None if hs is None else hs[0], Ms[0], ps[0], t); t0 = time.time(); m.shoot(out / f"{man}_{a}_{t}_{int(yaw or 0)}.png", (640, 860), samples=samples); print(f"{man} {a} {t}: {time.time() - t0:.1f}s", flush=True)
 
 
-def poses(out, man, actions, n=6):
+def poses(out, man, actions, n=7):
     """Quick strips of an action without the cloth simulation: only to judge the movement."""
     from PIL import Image
     out.mkdir(parents=True, exist_ok=True); m = Man(man); hd = m.o.get("hcloth")
     for a in actions:
         A = ACTIONS[a]; T = A["t"]; ts = [T[round(i * (len(T) - 1) / (n - 1))] for i in range(n)]; m.view(A["yaw"], False); ims = []
         for i, t in enumerate(ts):
-            p = A["pose"](t, m.w); M = solve(p); m.pose(a, skin(m.R["v"], m.R["W"], BB, M), None if hd is None else rigid(m.C["v"], "head", M), M, p, t); f = out / f"_{a}_{i}.png"; bpy.context.scene.render.resolution_percentage = 50; m.shoot(f, (800, 860), samples=4); ims.append(Image.open(f).convert("RGBA"))
+            p = A["pose"](t, m.w); M = solve(p); m.pose(a, skin(m.R["v"], m.R["W"], BB, M), None if hd is None else rigid(m.C["v"], "head", M), M, p, t); f = out / f"_{a}_{i}.png"; bpy.context.scene.render.resolution_percentage = 50; m.shoot(f, (800, 860), (60, 0, 740, 860), samples=4); ims.append(Image.open(f).convert("RGBA"))
         s = Image.new("RGB", (sum(i.width for i in ims), ims[0].height), (196, 170, 132)); x = 0
         for i in ims:
             s.paste(i, (x, 0), i); x += i.width

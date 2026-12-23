@@ -62,6 +62,8 @@ function earth(c, y0, y1, seed = 0) {
   c.save(); c.filter = 'blur(5px)'; c.beginPath(); c.moveTo(-20, y0); e(y0, 1); c.lineTo(W + 20, y0); c.lineTo(W + 20, y1); e(y1, -1); c.lineTo(-20, y1); c.closePath(); c.clip(); c.filter = 'blur(3px) brightness(0.34) saturate(0.9)'; const k = W / SOIL.width * 1.25, h = SOIL.height * k; for (let y = y0 % h - h; y < y1; y += h) if (y + h > y0 - 60) c.drawImage(SOIL, -60, y, W + 120, h); c.restore();
 }
 
+// layers are drawn from far to near: a soft edge pixel then blends with what stands behind it, not with the sky
+const RANK = { back: 0, far: 1, fleet: 1, houses: 2, house: 2, ship: 2, gear: 3, yard: 3, wall: 4, front: 9 }, order = (l) => [...l].sort((a, b) => (RANK[a] ?? 3) - (RANK[b] ?? 3));
 // the camera that shows the world point q at (sx, sy) of the screen: base = { x, y, z, zoom } -> with yaw and pitch
 function aim(st, id, q, sx, sy, base = {}) {
   let yaw = 0, pitch = 0; const T0 = st.camera(id, base).tan, D = 180 / Math.PI;
@@ -81,7 +83,7 @@ async function setup(K_, D) {
 
   const rock = (t) => ({ ship: { z: 0.035 * Math.sin(t * 1.05), roll: 0.008 * Math.sin(t * 0.8 + 0.6), pivot: [3.2, 14, 0] } });
   const sail = (t, x0 = 0) => ({ ...rock(t), fleet: { x: x0 + 4.2 * (t - T.sea), z: 0.10 * Math.sin(t * 0.9) } });
-  const DAWN = { sat: 1.16, con: 0.34, expo: 1.04, tint: [1.03, 1, 0.97] }, BLUE = { sat: 1.18, con: 0.36, expo: 1.10, tint: [0.96, 1.0, 1.07] }, DAY = { sat: 1.12, con: 0.36, expo: 1.06, tint: [1.01, 1, 0.98] }, NIGHT = { sat: 1.12, con: 0.30, expo: 1.18, tint: [0.92, 1.0, 1.12] }, EVE = { sat: 1.24, con: 0.42, expo: 1.06, tint: [1.05, 1, 0.96] };
+  const DAWN = { sat: 1.16, con: 0.34, expo: 1.04, tint: [1.03, 1, 0.97] }, BLUE = { sat: 1.18, con: 0.36, expo: 1.10, tint: [0.96, 1.0, 1.07] }, DAY = { sat: 1.12, con: 0.36, expo: 1.06, tint: [1.01, 1, 0.98] }, NIGHT = { sat: 1.10, con: 0.28, expo: 1.20, tint: [0.90, 1.0, 1.14] }, EVE = { sat: 1.24, con: 0.42, expo: 1.06, tint: [1.05, 1, 0.96] };
 
   // ---- the house: one camera; its framings are aimed at the window, the tree, the door (world points of home3d.py)
   const DAWNG = { sat: 1.02, con: 0.30, expo: 0.60, tint: [1.18, 0.86, 0.94] }, ho = (q, sx, sy, base) => aim(F.sets.home3d, 'h', q, sx, sy, base);
@@ -90,11 +92,15 @@ async function setup(K_, D) {
   const CUTCAM = (t) => { const e = at(t, T.out, T.out + 2.2); return { z: L(2.2, 0, e), y: L(-0.35, 0, e), pitch: L(-1.2, 0, e) }; };
   const lapse = (() => { const s = (T.calm + 0.35 - T.lapse) / 5.6, p = [0, 1.0, 2.15, 3.05, 4.0, 5.1].map((q) => T.lapse + q * s); return { p, s }; })();
   const cloud = (S, t, a0, a1, o0, o1) => { S.drift = L(o0, o1, K.clamp((t - a0) / (a1 - a0))) / t; };          // the clouds run while the days pass
-  const DUSKG = { sat: 1.30, con: 0.42, expo: 0.90, tint: [1.20, 0.90, 0.72] }, NIGHTG = { sat: 0.40, con: 0.34, expo: 0.62, tint: [0.62, 0.86, 1.50] };
+  const DUSKG = { sat: 1.04, con: 0.38, expo: 0.92, tint: [1.17, 0.91, 0.76] }, NIGHTG = { sat: 0.80, con: 0.28, expo: 0.90, tint: [0.42, 0.88, 2.10] };
   // night: the same place in moonlight, with the starry sky of village_night behind it
-  const night = (S) => (c, api, t) => { const st = F.sets.village_night, cam = st.camera('n1', { yaw: 7.5, pitch: 5.5 }); c.clearRect(0, 0, W, H); c.drawImage(st.render('n1', cam, t, ['sky'], { ...NIGHT, drift: S.drift }), 0, 0); c.drawImage(api.set.render('u1', api.cam, t, api.set.layers('u1'), NIGHTG), 0, 0);
-    c.globalCompositeOperation = 'screen'; for (const [x, y, z, q] of [[-6.05, 0.9, 1.9, 0.9], [8.7, 12.4, 1.8, 1.1]]) { const p = api.project([x, y, z]), R = p.k * q, g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, R); g.addColorStop(0, 'rgba(255,156,66,0.75)'); g.addColorStop(0.22, 'rgba(255,130,44,0.32)'); g.addColorStop(1, 'rgba(255,110,30,0)'); c.fillStyle = g; c.fillRect(p.x - R, p.y - R, 2 * R, 2 * R); } c.globalCompositeOperation = 'source-over'; };
-  const day = (i, grade, x) => { const S = { a: lapse.p[i], b: i < 5 ? lapse.p[i + 1] : T.part, x, set: 'village_cut', id: 'u1', grade, cam: (u, t) => { if (i < 5) cloud(S, t, S.a, S.b + 0.8, -0.05, 0.075); else cloud(S, t, S.a, T.part + 2, -0.03, 0.03); return CUTCAM(t); }, over: (c, api, t) => { if (i === 5) birds(c, t, { n: 5, y: 330, x0: 1140, v: -128, s: 9, from: T.calm - 0.2, seed: 4 }); glint(c, api, t); } }; if (grade === NIGHT) S.under = night(S); return S; };
+  const night = (S) => (c, api, t) => { const st = F.sets.village_night, cam = st.camera('n1', { yaw: 7.5, pitch: 5.5 }); c.clearRect(0, 0, W, H); c.drawImage(st.render('n1', cam, t, ['sky'], { ...NIGHT, drift: S.drift }), 0, 0); c.drawImage(api.set.render('u1', api.cam, t, order(api.set.layers('u1')), NIGHTG), 0, 0);
+    c.globalCompositeOperation = 'screen'; const [x, y, z] = [-4.80, 10.98, 1.87], a = api.project([x - 0.25, y, z + 0.27]), b2 = api.project([x + 0.25, y, z - 0.27]), p = api.project([x, y, z]), R = p.k * 1.25, g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, R);        // a lamp behind the window of the house beyond
+    c.fillStyle = '#ff9a3c'; c.fillRect(a.x, a.y, b2.x - a.x, b2.y - a.y); g.addColorStop(0, 'rgba(255,156,66,0.55)'); g.addColorStop(0.3, 'rgba(255,130,44,0.22)'); g.addColorStop(1, 'rgba(255,110,30,0)'); c.fillStyle = g; c.fillRect(p.x - R, p.y - R, 2 * R, 2 * R); c.globalCompositeOperation = 'source-over'; };
+  // the light of a day goes round: shade on the left side in the morning, on the right side towards the evening (above the ground)
+  const shade = (c, api, t) => { const d = [[-9, lapse.p[1] + 0.35 * lapse.s], [lapse.p[2] - 0.2 * lapse.s, lapse.p[4] + 0.3 * lapse.s], [lapse.p[5] - 0.2 * lapse.s, 1e6]].find((q) => t >= q[0] && t < q[1]); if (!d) return; const x = d[0] < 0 ? K.prog(t, T.lapse - 0.3, d[1]) : d[1] > 1e5 ? 0.5 * K.prog(t, d[0], T.part) : K.prog(t, ...d), y = api.project([0, -0.6, 0]).y; if (t < T.lapse - 0.3) return;
+    c.save(); c.globalCompositeOperation = 'multiply'; for (const [a, x0, x1] of [[0.62 * (1 - x) ** 1.5, 0, 0.75], [0.62 * x ** 1.5, 1, 0.25]]) { const g = c.createLinearGradient(x0 * W, 0, x1 * W, 0); g.addColorStop(0, `rgba(58,44,70,${a * (t > T.calm ? 0.5 : 1)})`); g.addColorStop(1, 'rgba(58,44,70,0)'); c.fillStyle = g; c.fillRect(0, 0, W, y); } c.restore(); };
+  const day = (i, grade, x) => { const S = { a: lapse.p[i], b: i < 5 ? lapse.p[i + 1] : T.part, x, set: 'village_cut', id: 'u1', grade, cam: (u, t) => { if (i < 5) cloud(S, t, S.a, S.b + 0.8, -0.05, 0.075); else cloud(S, t, S.a, T.part + 2, -0.03, 0.03); return CUTCAM(t); }, over: (c, api, t) => { if (grade !== NIGHT) shade(c, api, t); if (i === 5) birds(c, t, { n: 5, y: 330, x0: 1140, v: -128, s: 9, from: T.calm - 0.2, seed: 4 }); glint(c, api, t); } }; if (grade === NIGHT) S.under = night(S); return S; };
   // light on the bronze of the chest: a few small points, never a glow of the earth
   const PTS = [[-0.36, -0.57, -2.14], [0.03, -0.57, -2.11], [0.38, -0.57, -2.02], [-0.02, -0.57, -2.33], [0.45, -0.57, -2.47]];
   const glint = (c, api, t, big = 1) => { PTS.forEach((q, i) => { const f = Math.max(0, Math.sin(t * (1.1 + 0.23 * i) + i * 1.9)) ** 9; if (f < 0.03) return; const p = api.project(q), r = p.k * 0.075 * f * big; c.save(); c.globalCompositeOperation = 'screen'; c.translate(p.x, p.y); c.fillStyle = `rgba(255,232,178,${0.85 * f})`; for (let k = 0; k < 2; k++) { c.beginPath(); c.moveTo(0, -r); c.quadraticCurveTo(r * 0.09, -r * 0.09, r, 0); c.quadraticCurveTo(r * 0.09, r * 0.09, 0, r); c.quadraticCurveTo(-r * 0.09, r * 0.09, -r, 0); c.quadraticCurveTo(-r * 0.09, -r * 0.09, 0, -r); c.fill(); } c.restore(); }); };
@@ -133,6 +139,7 @@ async function setup(K_, D) {
   ];
   CUTS = [{ t: T.sea, kind: 'whip', dir: 1 }, { t: T.house, kind: 'dip', d: 0.32 }, { t: T.roofs, kind: 'dip', d: 0.2 }, { t: T.part, kind: 'dip', d: 0.28 }];
   F = await film(K, D, { sets: { village_night: ['n1'], harbour3d: ['h1', 'h2', 'h3'], home3d: ['h'], home_morn: ['h'], village_morn: ['w1'], village_cut: ['u1', 'c1'], coast_eve: ['b1'], coast_end: ['z2'] }, shots, base: D.plates });
+  for (const S of shots) S.layers = order(F.sets[S.set].layers(S.id));
 }
 
 export default {
