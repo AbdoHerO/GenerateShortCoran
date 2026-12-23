@@ -17,10 +17,10 @@ Owner request 2026-12-23: new podcasts in the first three cinematic styles (`cin
   the far background), negative = nearer than the actors (blurred foreground).
 - `v.cam = {x, y, z, side, pitch, depth}`: the point looked at, the zoom (`wide` 1, `full` 1.22, `medium` 1.62, `close`
   2.35, `detail` 3), `side` −1..1 (a sideways camera offset: use it for parallax or for the yaw), `pitch` −1 low angle,
-  1 high angle. In a wide shot the floor is at screen y 1090.
+  1 high angle. In a wide shot the floor is at screen y about 1200 (`DROP` lowers every framing by 112 px).
 - `K.project(v, x, y, depth)` is the flat projection. A backend with its own camera exports `project(v, x, y, depth)`
   returning `{x, y, k}` in screen px, so that icons stay on the heads.
-- **Captions are drawn by the core at y 1136–1256.** Below y 1300 the apps put their buttons: fill it with ground,
+- **Captions are drawn by the core at y 1244–1364.** Below y 1400 the apps put names, captions and buttons: fill it with ground,
   foreground shapes and darkness, never with something the viewer must see.
 
 ## 2. Backend contract
