@@ -63,7 +63,7 @@
   {"at": 44.2, "set": "desert", "mood": "dim", "transition": "dip", "camera": {"shot": "full", "on": ["H", "d"], "side": 0.2, "drift": "in"}, "cast": {"H": {"x": 520, "dir": 1}}, "props": [{"id": "d", "kind": "door", "x": 800, "state": 1, "depth": 1}, {"id": "ph", "kind": "phone", "held_by": "H", "state": 0.4}],
    "beats": [
     {"at": 44.4, "do": "gesture", "who": "H", "g": "reach", "dur": 1.8},
-    {"at": 45.0, "do": "light", "to": 0.7, "dur": 0.6},
+    {"at": 45.0, "do": "light", "to": 0.9, "dur": 0.6},
     {"at": 45.3, "do": "prop", "id": "ph", "state": 0, "dur": 0.4},
     {"at": 45.6, "do": "shot", "shot": "wide", "side": -0.2, "drift": "in"},
     {"at": 45.8, "do": "hide", "id": "d"},
