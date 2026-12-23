@@ -1,0 +1,503 @@
+{
+ "id": "nuh",
+ "series_ar": "قصص الأنبياء",
+ "series_en": "Stories of the Prophets",
+ "story_ar": "نوح عليه السلام",
+ "story_en": "Nuh (peace be upon him)",
+ "voice": "Mazen",
+ "narration_source": "التفسير الميسر",
+ "notes": "Narration pieces are search keys into the tafsir (Al-Muyassar, or As-Sa'di where \"tafsir\" is 91): never typed text. The recitation joins Hud 41-45 and 48-49 (no clean cut) and 71:7 has doubtful word timings: these are told, and Al-Qamar 11-14, Al-Ankabut 15 and As-Saffat 75-79 are recited for the same events.",
+ "parts": [
+  {
+   "n": 1,
+   "title_ar": "دعوة طويلة",
+   "title_en": "A long call",
+   "passages": [
+    "71_1-12_r97"
+   ],
+   "narration": [
+    {
+     "verse": "71:2",
+     "from": "إنا بعثنا",
+     "to": "إلى قومه"
+    },
+    {
+     "verse": "71:2",
+     "from": "قال نوح: يا قومي",
+     "to": "وأنهاكم عنه"
+    },
+    {
+     "verse": "71:5",
+     "from": "إني دعوت قومي",
+     "to": "وإعراضا عنه"
+    },
+    {
+     "verse": "71:7",
+     "from": "وإني كلما دعوتهم",
+     "to": "كي لا يروني"
+    },
+    {
+     "verse": "71:8",
+     "from": "ثم إني دعوتهم إلى الإيمان",
+     "to": "في غير خفاء"
+    },
+    {
+     "verse": "71:9",
+     "tafsir": "91",
+     "from": "كل هذا حرص",
+     "to": "المقصود"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title_ar": "جواب القوم",
+   "title_en": "His people's answer",
+   "passages": [
+    "11_25-47_r97"
+   ],
+   "narration": [
+    {
+     "verse": "11:27",
+     "from": "فقال رؤساء",
+     "to": "من دوننا"
+    },
+    {
+     "verse": "11:29",
+     "from": "قال نوح عليه السلام",
+     "to": "المؤمنين"
+    },
+    {
+     "verse": "11:32",
+     "from": "قالوا: يا نوح",
+     "to": "جدالنا"
+    },
+    {
+     "verse": "11:32",
+     "tafsir": "91",
+     "from": "ولهذا عدلوا",
+     "to": "بالعذاب"
+    },
+    {
+     "verse": "11:33",
+     "from": "قال نوح لقومه",
+     "to": "أن يعذبكم"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title_ar": "بناء السفينة",
+   "title_en": "Building the ship",
+   "passages": [
+    "11_25-47_r97"
+   ],
+   "narration": [
+    {
+     "verse": "11:36",
+     "from": "وأوحى الله",
+     "to": "العذاب"
+    },
+    {
+     "verse": "11:36",
+     "from": "فلا تحزن يا نوح"
+    },
+    {
+     "verse": "11:37",
+     "from": "واصنع السفينة",
+     "to": "وكلاءتنا"
+    },
+    {
+     "verse": "11:38",
+     "tafsir": "91",
+     "from": "فامتثل أمر ربه",
+     "to": "الفلك"
+    },
+    {
+     "verse": "11:38",
+     "from": "وكلما مر عليه جماعة",
+     "to": "سخروا منه"
+    },
+    {
+     "verse": "11:38",
+     "from": "قال لهم نوح"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title_ar": "الاستعداد للرحيل",
+   "title_en": "Ready to leave",
+   "passages": [
+    "11_25-47_r97"
+   ],
+   "narration": [
+    {
+     "verse": "11:40",
+     "from": "ونبع الماء",
+     "to": "العذاب"
+    },
+    {
+     "verse": "11:40",
+     "from": "قلنا لنوح",
+     "to": "من قومك"
+    },
+    {
+     "verse": "11:41",
+     "from": "وقال نوح لمن آمن معه",
+     "to": "ورسوها"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title_ar": "وسط الطوفان",
+   "title_en": "In the flood",
+   "passages": [
+    "54_9-16_r97",
+    "11_25-47_r97"
+   ],
+   "narration": [
+    {
+     "verse": "54:12",
+     "tafsir": "91",
+     "from": "فجعلت السماء",
+     "to": "الأرض كلها"
+    },
+    {
+     "verse": "54:14",
+     "tafsir": "91",
+     "from": "تجري بنوح",
+     "to": "وحفظ"
+    },
+    {
+     "verse": "11:42",
+     "from": "ونادى نوح ابنه",
+     "to": "ابنه"
+    },
+    {
+     "verse": "11:42",
+     "from": "فقال له",
+     "to": "في السفينة"
+    },
+    {
+     "verse": "11:43",
+     "from": "قال ابن نوح",
+     "to": "من الغرق"
+    },
+    {
+     "verse": "11:43",
+     "tafsir": "91",
+     "from": "فلا يعصم أحدا",
+     "to": "ينجه الله"
+    },
+    {
+     "verse": "11:43",
+     "from": "وحال الموج",
+     "to": "وابنه"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title_ar": "سكون الماء",
+   "title_en": "The water calms",
+   "passages": [
+    "11_25-47_r97"
+   ],
+   "narration": [
+    {
+     "verse": "11:44",
+     "from": "وقال الله للأرض",
+     "to": "ونضب"
+    },
+    {
+     "verse": "11:44",
+     "from": "ورست السفينة",
+     "to": "الجودي"
+    },
+    {
+     "verse": "11:45",
+     "from": "ونادى نوح ربه",
+     "to": "ربه"
+    },
+    {
+     "verse": "11:45",
+     "from": "رب إنك وعدتني",
+     "to": "من أهلي"
+    },
+    {
+     "verse": "11:46",
+     "from": "قال الله: يا نوح",
+     "to": "غير صالح"
+    },
+    {
+     "verse": "11:47",
+     "from": "قال نوح: يا رب",
+     "to": "وأستجير بك"
+    },
+    {
+     "verse": "11:47",
+     "from": "وإن لم تغفر لي"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title_ar": "أرض جديدة",
+   "title_en": "A new land",
+   "passages": [
+    "11_48-49_r97",
+    "29_14-15_r97",
+    "37_75-79_r97"
+   ],
+   "narration": [
+    {
+     "verse": "11:48",
+     "from": "قال الله: يا نوح",
+     "to": "منا"
+    },
+    {
+     "verse": "11:48",
+     "tafsir": "91",
+     "from": "فبارك الله في الجميع",
+     "to": "ونواحيها"
+    },
+    {
+     "verse": "29:15"
+    },
+    {
+     "verse": "37:78"
+    },
+    {
+     "verse": "37:79"
+    }
+   ]
+  }
+ ],
+ "movie": {
+  "note": "3D film, seven parts (plan: docs/stories3d/PLAN_PROPHETS.md, section 6). The reciter joins Hud 38-39: recited together.",
+  "review_notes": {},
+  "parts": [
+   {
+    "n": 1,
+    "scene": "nh_p1",
+    "theme": "dawn",
+    "sequence": [
+     {
+      "narrate": "71:2",
+      "pieces": [
+       "p1_01",
+       "p1_02"
+      ]
+     },
+     {
+      "recite": "71:5-6",
+      "yt_pieces": [
+       "p1_03"
+      ]
+     },
+     {
+      "narrate": "71:7",
+      "pieces": [
+       "p1_04"
+      ]
+     },
+     {
+      "recite": "71:8-9",
+      "yt_pieces": [
+       "p1_05"
+      ]
+     },
+     {
+      "narrate": "71:9",
+      "pieces": [
+       "p1_06"
+      ]
+     }
+    ],
+    "sfx": []
+   },
+   {
+    "n": 2,
+    "scene": "nh_p2",
+    "theme": "ivory",
+    "sequence": [
+     {
+      "narrate": "11:27",
+      "pieces": [
+       "p2_01"
+      ]
+     },
+     {
+      "narrate": "11:29",
+      "pieces": [
+       "p2_02"
+      ]
+     },
+     {
+      "recite": "11:32-33",
+      "yt_pieces": [
+       "p2_03",
+       "p2_04",
+       "p2_05"
+      ]
+     }
+    ],
+    "sfx": []
+   },
+   {
+    "n": 3,
+    "scene": "nh_p3",
+    "theme": "dawn",
+    "sequence": [
+     {
+      "narrate": "11:36",
+      "pieces": [
+       "p3_01",
+       "p3_02"
+      ]
+     },
+     {
+      "narrate": "11:37",
+      "pieces": [
+       "p3_03"
+      ]
+     },
+     {
+      "narrate": "11:38",
+      "pieces": [
+       "p3_04"
+      ]
+     },
+     {
+      "recite": "11:38-39",
+      "yt_pieces": [
+       "p3_05",
+       "p3_06"
+      ]
+     }
+    ],
+    "sfx": []
+   },
+   {
+    "n": 4,
+    "scene": "nh_p4",
+    "theme": "dawn",
+    "sequence": [
+     {
+      "narrate": "11:40",
+      "pieces": [
+       "p4_01"
+      ]
+     },
+     {
+      "recite": "11:40",
+      "yt_pieces": [
+       "p4_02"
+      ]
+     },
+     {
+      "narrate": "11:41",
+      "pieces": [
+       "p4_03"
+      ]
+     }
+    ],
+    "sfx": []
+   },
+   {
+    "n": 5,
+    "scene": "nh_p5",
+    "theme": "night",
+    "sequence": [
+     {
+      "recite": "54:11-14",
+      "yt_pieces": [
+       "p5_01",
+       "p5_02"
+      ]
+     },
+     {
+      "narrate": "11:42",
+      "pieces": [
+       "p5_03",
+       "p5_04"
+      ]
+     },
+     {
+      "narrate": "11:43",
+      "pieces": [
+       "p5_05",
+       "p5_06",
+       "p5_07"
+      ]
+     }
+    ],
+    "sfx": []
+   },
+   {
+    "n": 6,
+    "scene": "nh_p6",
+    "theme": "night",
+    "sequence": [
+     {
+      "narrate": "11:44",
+      "pieces": [
+       "p6_01",
+       "p6_02"
+      ]
+     },
+     {
+      "narrate": "11:45",
+      "pieces": [
+       "p6_03",
+       "p6_04"
+      ]
+     },
+     {
+      "recite": "11:46-47",
+      "yt_pieces": [
+       "p6_05",
+       "p6_06",
+       "p6_07"
+      ]
+     }
+    ],
+    "sfx": []
+   },
+   {
+    "n": 7,
+    "scene": "nh_p7",
+    "theme": "ivory",
+    "sequence": [
+     {
+      "narrate": "11:48",
+      "pieces": [
+       "p7_01",
+       "p7_02"
+      ]
+     },
+     {
+      "recite": "29:15",
+      "yt_pieces": [
+       "p7_03"
+      ]
+     },
+     {
+      "recite": "37:75-79",
+      "yt_pieces": [
+       "p7_04",
+       "p7_05"
+      ]
+     }
+    ],
+    "sfx": []
+   }
+  ]
+ },
+ "youtube": {
+  "note": "Narration-only version for YouTube: every recitation slot is told with the pieces named in yt_pieces, slices of the two tafsirs.",
+  "skip": []
+ }
+}

@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
-from verify import skel  # noqa: E402
+from verify import skel, word_variants  # noqa: E402
 from parable_prepare import find_span  # noqa: E402  (plain-letter keys, tolerant to diacritics)
 
 TAFSIR = "16"                      # Al-Muyassar; a narration piece may name another one: "tafsir": "91" (As-Sa'di)
@@ -76,10 +76,12 @@ def source_label(story, piece):
 def verse_words(src):
     out = {}
     for v in src["verses"]:
-        toks = []
+        toks = []     # per word: every plain spelling a writer may use («هذا» for a word written with a dagger alef)
         for w in v["words"]:
             if w.get("char_type_name", "word") == "word":
-                toks += skel(w.get("text_uthmani") or w.get("text") or "")
+                t = w.get("text_uthmani") or w.get("text") or ""
+                base, variants = skel(t), word_variants(t)
+                toks += [{x[i] for x in variants if len(x) == len(base)} | {b} for i, b in enumerate(base)]
         out[v["verse_key"]] = toks
     return out
 
@@ -93,7 +95,7 @@ def runs(text, verse_toks, n=MAX_RUN):
         for i in range(len(ts)):
             for j in range(len(vt)):
                 k = 0
-                while i + k < len(ts) and j + k < len(vt) and ts[i + k] and ts[i + k] == vt[j + k]:
+                while i + k < len(ts) and j + k < len(vt) and ts[i + k] and ts[i + k] in vt[j + k]:
                     k += 1
                 if k >= n:
                     hits.append(" ".join(words[i:i + k]))

@@ -10,7 +10,7 @@
 //   wash: how far its blue fills the whole water (1; less = darker and greener around it)
 //   veil 0..1: fine clouds in the water that drift through the glow of the light
 //   surface { k, col, dark, murk, slope }: the surface seen from below, calm, without a ray or a disc: k its brightness, col the sky through it, murk how fast it is lost with the distance
-//   w.specks(c, api, t, { at, amb, n, blur }): what floats in the water, lit by the light at `at` (2D, in under()); blur: metres the lens moves while a frame is open
+//   w.specks(c, api, t, { at, amb, n, blur, flow }): what floats in the water, lit by the light at `at` (2D, in under()); flow: how fast it drifts (1); blur: metres the lens moves while a frame is open
 const NOISE = `
 float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
@@ -113,8 +113,8 @@ export function deep({ length = 46 } = {}) {
   });
   // the fine things that float in the water: brighter near the light, each with its own size and depth
   const rnd = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }, wrap = (v, n) => ((v % n) + n) % n;
-  const specks = (c, api, t, { at: g = [0, 0, 1e4], amb = 0.1, n = 190, k = 1, blur = [0, 0, 0], box = [13, 17, 15] } = {}) => { c.save(); c.lineCap = 'round'; const p0 = api.cam.p;
-    for (let i = 0; i < n; i++) { const x = p0[0] - box[0] / 2 + wrap(rnd(i, 1) * box[0] + 0.10 * t * (rnd(i, 5) - 0.5) - p0[0], box[0]), y = p0[1] + 0.7 + wrap(rnd(i, 2) * box[1] - p0[1], box[1]), z = p0[2] - box[2] / 2 + wrap(rnd(i, 3) * box[2] + 0.10 * t * (rnd(i, 6) - 0.35) - p0[2], box[2]), p = api.project([x, y, z]); if (p.z < 0.7 || p.x < -30 || p.x > 1110 || p.y < -200 || p.y > 2100) continue;
+  const specks = (c, api, t, { at: g = [0, 0, 1e4], amb = 0.1, n = 190, k = 1, blur = [0, 0, 0], box = [13, 17, 15], flow = 1 } = {}) => { c.save(); c.lineCap = 'round'; const p0 = api.cam.p;
+    for (let i = 0; i < n; i++) { const x = p0[0] - box[0] / 2 + wrap(rnd(i, 1) * box[0] + 0.10 * flow * t * (rnd(i, 5) - 0.5) - p0[0], box[0]), y = p0[1] + 0.7 + wrap(rnd(i, 2) * box[1] - p0[1], box[1]), z = p0[2] - box[2] / 2 + wrap(rnd(i, 3) * box[2] + 0.10 * flow * t * (rnd(i, 6) - 0.35) - p0[2], box[2]), p = api.project([x, y, z]); if (p.z < 0.7 || p.x < -30 || p.x > 1110 || p.y < -200 || p.y > 2100) continue;
       const d = Math.hypot(x - g[0], y - g[1], z - g[2]), b = k * 0.9 / (1 + d * d * 0.30), a = Math.min(0.85, (amb + b) * Math.min(1, (p.z - 0.7) * 1.5) * Math.min(1, (box[1] - (y - p0[1])) * 0.4)), w = Math.min(7, (0.006 + 0.012 * rnd(i, 4) ** 2) * p.k); if (a < 0.012) continue;
       const q = api.project([x + blur[0], y + blur[1], z + blur[2]]), len = Math.hypot(q.x - p.x, q.y - p.y); c.strokeStyle = c.fillStyle = `rgba(150,${Math.round(176 + 38 * Math.min(1, b))},${Math.round(172 + 83 * Math.min(1, b))},${(a / (1 + len / (6 * w + 1))).toFixed(3)})`;
       if (len > 1.5) { c.lineWidth = 2 * w; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke(); } else { c.beginPath(); c.arc(p.x, p.y, w, 0, 7); c.fill(); } }

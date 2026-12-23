@@ -221,7 +221,140 @@
       ]
      }
     ],
-    "sfx": []
+    "sfx": [
+     {
+      "type": "wind",
+      "start": 0.0,
+      "end": 26.9,
+      "gain": 0.12
+     },
+     {
+      "type": "waves",
+      "start": 0.0,
+      "end": 4.0,
+      "gain": 0.1
+     },
+     {
+      "type": "waves",
+      "start": 23.9,
+      "end": 26.9,
+      "gain": 0.14
+     },
+     {
+      "type": "steps",
+      "start": 11.25,
+      "end": 12.2,
+      "period": 0.58,
+      "offset": 11.3,
+      "gain": 0.09
+     },
+     {
+      "type": "steps",
+      "start": 11.6,
+      "end": 12.3,
+      "period": 0.61,
+      "offset": 11.7,
+      "gain": 0.07
+     },
+     {
+      "type": "steps",
+      "start": 14.05,
+      "end": 16.0,
+      "period": 0.58,
+      "offset": 14.1,
+      "gain": 0.09
+     },
+     {
+      "type": "steps",
+      "start": 14.4,
+      "end": 16.1,
+      "period": 0.62,
+      "offset": 14.5,
+      "gain": 0.06
+     },
+     {
+      "type": "waves",
+      "start": 26.6,
+      "end": 40.3,
+      "gain": 0.3
+     },
+     {
+      "type": "wind",
+      "start": 26.6,
+      "end": 40.3,
+      "gain": 0.12
+     },
+     {
+      "type": "creak",
+      "start": 27.6,
+      "end": 31.0,
+      "at": [
+       27.75,
+       28.75,
+       29.8
+      ],
+      "gain": 0.4
+     },
+     {
+      "type": "rope",
+      "start": 28.2,
+      "end": 40.0,
+      "at": [
+       29.1,
+       31.9,
+       34.2,
+       36.6,
+       38.9
+      ],
+      "gain": 0.3
+     },
+     {
+      "type": "creak",
+      "start": 31.0,
+      "end": 40.0,
+      "at": [
+       32.6,
+       35.9,
+       38.2
+      ],
+      "gain": 0.35
+     },
+     {
+      "type": "sea",
+      "start": 39.9,
+      "end": 49.45,
+      "gain": 0.5
+     },
+     {
+      "type": "wind",
+      "start": 39.9,
+      "end": 49.45,
+      "gain": 0.24
+     },
+     {
+      "type": "creak",
+      "start": 40.1,
+      "end": 49.0,
+      "at": [
+       40.9,
+       43.1,
+       45.6,
+       47.8
+      ],
+      "gain": 0.5
+     },
+     {
+      "type": "rope",
+      "start": 40.1,
+      "end": 49.0,
+      "at": [
+       41.8,
+       44.4,
+       46.9
+      ],
+      "gain": 0.32
+     }
+    ]
    },
    {
     "n": 2,
@@ -507,7 +640,20 @@
       ]
      }
     ],
-    "sfx": []
+    "sfx": [
+     {
+      "type": "wind",
+      "start": 0.0,
+      "end": 43.83,
+      "gain": 0.16
+     },
+     {
+      "type": "waves",
+      "start": 3.6,
+      "end": 18.0,
+      "gain": 0.12
+     }
+    ]
    },
    {
     "n": 6,
@@ -535,7 +681,65 @@
       ]
      }
     ],
-    "sfx": []
+    "sfx": [
+     {
+      "type": "wind",
+      "start": 0.0,
+      "end": 34.0,
+      "gain": 0.1
+     },
+     {
+      "type": "waves",
+      "start": 0.0,
+      "end": 6.6,
+      "gain": 0.08
+     },
+     {
+      "type": "creak",
+      "start": 15.2,
+      "end": 20.6,
+      "at": [
+       15.35,
+       18.05,
+       19.25
+      ],
+      "gain": 0.14
+     },
+     {
+      "type": "hits",
+      "kind": "thud",
+      "start": 16.2,
+      "end": 20.6,
+      "at": [
+       16.4,
+       19.05,
+       20.25
+      ],
+      "gain": 0.05
+     },
+     {
+      "type": "steps",
+      "start": 28.4,
+      "end": 30.5,
+      "period": 0.58,
+      "offset": 28.45,
+      "gain": 0.08
+     },
+     {
+      "type": "steps",
+      "start": 28.4,
+      "end": 30.5,
+      "period": 0.63,
+      "offset": 28.7,
+      "gain": 0.06
+     },
+     {
+      "type": "waves",
+      "start": 33.0,
+      "end": 49.4,
+      "gain": 0.24
+     }
+    ]
    }
   ]
  },

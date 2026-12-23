@@ -1,0 +1,488 @@
+{
+ "id": "ibrahim",
+ "series_ar": "قصص الأنبياء",
+ "series_en": "Stories of the Prophets",
+ "story_ar": "إبراهيم عليه السلام",
+ "story_en": "Ibrahim (peace be upon him)",
+ "voice": "Mazen",
+ "narration_source": "التفسير الميسر",
+ "notes": "Narration pieces are search keys into the tafsir (Al-Muyassar, or As-Sa'di where \"tafsir\" is 91): never typed text. «هذا ربي» never comes without the tafsir's explanation (a debate with his people, to bind them to tawhid) in the same part. 2:127 is told, not recited: the API writes the name with another small-yeh mark than the second source, so the check does not pass it.",
+ "parts": [
+  {
+   "n": 1,
+   "title_ar": "ليلة النجوم",
+   "title_en": "The night of the stars",
+   "passages": [
+    "6_74-79_r97"
+   ],
+   "narration": [
+    {
+     "verse": "6:76",
+     "from": "فلما أظلم",
+     "to": "يعبدون النجوم"
+    },
+    {
+     "verse": "6:76",
+     "from": "رأى إبراهيم",
+     "to": "التي تغيب"
+    },
+    {
+     "verse": "6:77",
+     "from": "فلما رأى إبراهيم القمر",
+     "to": "فلما غاب"
+    },
+    {
+     "verse": "6:77",
+     "tafsir": "91",
+     "from": "فافتقر غاية الافتقار",
+     "to": "فلا هادي له"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title_ar": "طلوع الشمس",
+   "title_en": "The rising sun",
+   "passages": [
+    "6_74-79_r97"
+   ],
+   "narration": [
+    {
+     "verse": "6:79",
+     "tafsir": "91",
+     "from": "المقام مقام مناظرة",
+     "to": "وغيرها"
+    },
+    {
+     "verse": "6:78",
+     "from": "فلما رأى الشمس",
+     "to": "هذا ربي"
+    },
+    {
+     "verse": "6:79",
+     "tafsir": "91",
+     "from": "فتبرأ من الشرك",
+     "to": "ذلك البرهان"
+    },
+    {
+     "verse": "6:79",
+     "from": "إني توجهت",
+     "to": "إلى التوحيد"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title_ar": "سؤال عن الأصنام",
+   "title_en": "A question about the idols",
+   "passages": [
+    "21_51-70_r97"
+   ],
+   "narration": [
+    {
+     "verse": "21:51"
+    },
+    {
+     "verse": "21:52",
+     "tafsir": "91",
+     "from": "فهذا من أكبر العجائب",
+     "to": "ما تنحتون"
+    },
+    {
+     "verse": "21:53"
+    },
+    {
+     "verse": "21:54",
+     "tafsir": "91",
+     "from": "فليس ما قلتم",
+     "to": "لكل أحد"
+    },
+    {
+     "verse": "21:55"
+    },
+    {
+     "verse": "21:56",
+     "from": "قال لهم إبراهيم",
+     "to": "رب السموات والأرض"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title_ar": "الأصنام المحطمة",
+   "title_en": "The broken idols",
+   "passages": [
+    "21_51-70_r97"
+   ],
+   "narration": [
+    {
+     "verse": "21:57",
+     "tafsir": "91",
+     "from": "ولما بين أن أصنامهم",
+     "to": "وعدم انتصارها"
+    },
+    {
+     "verse": "21:58",
+     "tafsir": "91",
+     "from": "فلما تولوا مدبرين",
+     "to": "بخفية"
+    },
+    {
+     "verse": "21:58",
+     "from": "فحطم إبراهيم",
+     "to": "كبيرها"
+    },
+    {
+     "verse": "21:58",
+     "tafsir": "91",
+     "from": "ترك إبراهيم تكسير",
+     "to": "ويلتفتوا إليها"
+    },
+    {
+     "verse": "21:59",
+     "from": "ورجع القوم",
+     "to": "بعضا"
+    },
+    {
+     "verse": "21:60"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title_ar": "أمام الناس",
+   "title_en": "Before the people",
+   "passages": [
+    "21_51-70_r97"
+   ],
+   "narration": [
+    {
+     "verse": "21:61",
+     "from": "قال رؤساؤهم",
+     "to": "من الناس"
+    },
+    {
+     "verse": "21:62",
+     "from": "وجيء بإبراهيم",
+     "to": "آلهتنا"
+    },
+    {
+     "verse": "21:63"
+    },
+    {
+     "verse": "21:63",
+     "tafsir": "91",
+     "from": "وهذا الكلام من إبراهيم",
+     "to": "وإقامة الحجة عليه"
+    },
+    {
+     "verse": "21:64",
+     "from": "وبدا لهم ضلالهم",
+     "to": "سائلها"
+    },
+    {
+     "verse": "21:65"
+    },
+    {
+     "verse": "21:66",
+     "from": "قال إبراهيم محقرا",
+     "to": "إذا تركت"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title_ar": "نار عظيمة",
+   "title_en": "A great fire",
+   "passages": [
+    "21_51-70_r97"
+   ],
+   "narration": [
+    {
+     "verse": "21:68",
+     "from": "لما بطلت حجتهم",
+     "to": "سلطانهم"
+    },
+    {
+     "verse": "21:68",
+     "from": "فأشعلوا نارا عظيمة",
+     "to": "لرسوله"
+    },
+    {
+     "verse": "21:69",
+     "tafsir": "91",
+     "from": "لم ينله فيها أذى",
+     "to": "بمكروه"
+    },
+    {
+     "verse": "21:70",
+     "from": "وأراد القوم",
+     "to": "كيدهم"
+    },
+    {
+     "verse": "21:70",
+     "tafsir": "91",
+     "from": "جعل الله خليله",
+     "to": "المفلحين"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title_ar": "بناء الكعبة",
+   "title_en": "Building the Kaaba",
+   "passages": [
+    "2_128-129_r97",
+    "2_127-127_r97"
+   ],
+   "narration": [
+    {
+     "verse": "2:127",
+     "from": "حين رفع",
+     "to": "في خشوع"
+    },
+    {
+     "verse": "2:127",
+     "from": "ربنا تقبل"
+    },
+    {
+     "verse": "2:128"
+    },
+    {
+     "verse": "2:129",
+     "from": "ربنا وابعث",
+     "to": "وسوء الأخلاق"
+    },
+    {
+     "verse": "2:129",
+     "tafsir": "91",
+     "from": "فاستجاب الله لهما",
+     "to": "وسائر الخلق عامة"
+    }
+   ]
+  }
+ ],
+ "movie": {
+  "note": "3D film, seven parts (plan: docs/stories3d/PLAN_PROPHETS.md, section 7). The reciter joins 6:76-77, 21:63-64 and 21:68-69: recited together.",
+  "review_notes": {},
+  "parts": [
+   {
+    "n": 1,
+    "scene": "ib_p1",
+    "theme": "night",
+    "sequence": [
+     {
+      "narrate": "6:76",
+      "pieces": [
+       "p1_01"
+      ]
+     },
+     {
+      "recite": "6:76-77",
+      "yt_pieces": [
+       "p1_02",
+       "p1_03",
+       "p1_04"
+      ]
+     }
+    ],
+    "sfx": []
+   },
+   {
+    "n": 2,
+    "scene": "ib_p2",
+    "theme": "dawn",
+    "sequence": [
+     {
+      "narrate": "6:79",
+      "pieces": [
+       "p2_01"
+      ]
+     },
+     {
+      "recite": "6:78-79",
+      "yt_pieces": [
+       "p2_02",
+       "p2_03",
+       "p2_04"
+      ]
+     }
+    ],
+    "sfx": []
+   },
+   {
+    "n": 3,
+    "scene": "ib_p3",
+    "theme": "ivory",
+    "sequence": [
+     {
+      "narrate": "21:51",
+      "pieces": [
+       "p3_01"
+      ]
+     },
+     {
+      "recite": "21:52-54",
+      "yt_pieces": [
+       "p3_02",
+       "p3_03",
+       "p3_04"
+      ]
+     },
+     {
+      "narrate": "21:55",
+      "pieces": [
+       "p3_05"
+      ]
+     },
+     {
+      "recite": "21:56",
+      "yt_pieces": [
+       "p3_06"
+      ]
+     }
+    ],
+    "sfx": []
+   },
+   {
+    "n": 4,
+    "scene": "ib_p4",
+    "theme": "ivory",
+    "sequence": [
+     {
+      "narrate": "21:57",
+      "pieces": [
+       "p4_01"
+      ]
+     },
+     {
+      "recite": "21:57-58",
+      "yt_pieces": [
+       "p4_02",
+       "p4_03"
+      ]
+     },
+     {
+      "narrate": "21:58",
+      "pieces": [
+       "p4_04"
+      ]
+     },
+     {
+      "recite": "21:59-60",
+      "yt_pieces": [
+       "p4_05",
+       "p4_06"
+      ]
+     }
+    ],
+    "sfx": []
+   },
+   {
+    "n": 5,
+    "scene": "ib_p5",
+    "theme": "dawn",
+    "sequence": [
+     {
+      "narrate": "21:61",
+      "pieces": [
+       "p5_01"
+      ]
+     },
+     {
+      "recite": "21:62-64",
+      "yt_pieces": [
+       "p5_02",
+       "p5_03",
+       "p5_05"
+      ]
+     },
+     {
+      "narrate": "21:63",
+      "pieces": [
+       "p5_04"
+      ]
+     },
+     {
+      "narrate": "21:65",
+      "pieces": [
+       "p5_06"
+      ]
+     },
+     {
+      "recite": "21:66-67",
+      "yt_pieces": [
+       "p5_07"
+      ]
+     }
+    ],
+    "sfx": []
+   },
+   {
+    "n": 6,
+    "scene": "ib_p6",
+    "theme": "night",
+    "sequence": [
+     {
+      "narrate": "21:68",
+      "pieces": [
+       "p6_01"
+      ]
+     },
+     {
+      "recite": "21:68-69",
+      "yt_pieces": [
+       "p6_02",
+       "p6_03"
+      ]
+     },
+     {
+      "recite": "21:70",
+      "yt_pieces": [
+       "p6_04"
+      ]
+     },
+     {
+      "narrate": "21:70",
+      "pieces": [
+       "p6_05"
+      ]
+     }
+    ],
+    "sfx": []
+   },
+   {
+    "n": 7,
+    "scene": "ib_p7",
+    "theme": "dawn",
+    "sequence": [
+     {
+      "narrate": "2:127",
+      "pieces": [
+       "p7_01",
+       "p7_02"
+      ]
+     },
+     {
+      "recite": "2:128-129",
+      "yt_pieces": [
+       "p7_03",
+       "p7_04"
+      ]
+     },
+     {
+      "narrate": "2:129",
+      "pieces": [
+       "p7_05"
+      ]
+     }
+    ],
+    "sfx": []
+   }
+  ]
+ },
+ "youtube": {
+  "note": "Narration-only version for YouTube: every recitation slot is told with the pieces named in yt_pieces, slices of the two tafsirs.",
+  "skip": []
+ }
+}
