@@ -64,10 +64,10 @@ def view(c, to, hz, fov, over):
 CAMS = {
     "w": view((0.6, -9.8, 2.05), (1.0, 6.0), 0.385, 56, (1.74, 1.20)),          # to the west: the gathering, the hill where they go down, the houses on the left, open land on the right
     "e": view((-0.5, 9.6, 1.95), (-0.9, -6.0), 0.385, 56, (1.62, 1.20)),        # the other way, to the east: the saddle where moon and sun come up, the houses on the right
-    "c": view((6.6, -1.7, 1.45), (-6.0, 1.3), 0.35, 52, (1.46, 1.18)),          # from the side, low: the lamp, the men, the old wall behind them
+    "c": view((6.6, -1.7, 1.45), (-6.0, 2.5), 0.35, 52, (1.50, 1.18)),          # from the side, low: the lamp, the men, the old wall behind them
 }
 FOLD = {"w": {"front": "back", "far": "back"}, "e": {"front": "back", "far": "back"}, "c": {"front": "back", "far": "back"}}      # two layers each: the land with the far houses, the wall with the lamp
-MARKS = {"w": [(10.4, 0.3)], "e": [(9.0, -0.9)], "c": [(6.6, 1.2)]}
+MARKS = {"w": [(10.4, 0.3)], "e": [(9.0, -0.9)], "c": [(5.7, 0.5)]}
 WANT = [k for k in CAMS if k in sys.argv] or list(CAMS)
 ROUGH = 1.0 if "plate" in sys.argv and not os.environ.get("ROUGH3D") else 2.0                                    # looks and drafts: coarser meshes, fewer things, smaller photos (memory)
 

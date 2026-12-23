@@ -25,7 +25,7 @@ from people import V, limb, loft, mesh_ob, pipe, sm, union, unit  # noqa: E402
 
 ROOT = P.ROOT
 SLOPE = 19.1                                                                    # degrees, nuh_yard_ramp.py
-N = 16                                                                          # drawings of one full step
+N = 16                                                                          # drawings of one full step (24 in the close view `by`)
 # yaw: 0 = it walks away from the lens, 90 = to the right; dist, eye: how far the lens is and how high above the place where it walks; ppm: pixels of a metre
 VIEWS = {"up": dict(yaw=37, dist=14.0, eye=-1.9, ppm=230), "by": dict(yaw=90, dist=3.5, eye=.38, ppm=430)}
 
@@ -274,7 +274,7 @@ def build(kinds, lo):
             d = out / name / vw
             if (d / "meta.json").exists() and not (lo and kinds):              # a draft of a named kind is always drawn again
                 continue
-            t0 = time.time(); B = B or Beast(name, lo); shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True); B.view(vw, .5 if lo else 1); n = 12 if lo else N; box = B.frame([i / n for i in range(n)])
+            t0 = time.time(); B = B or Beast(name, lo); shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True); B.view(vw, .5 if lo else 1); n = 24 if vw == "by" else 12 if lo else N; box = B.frame([i / n for i in range(n)])
             for i in range(n):
                 B.step(i / n); B.shoot(d / f"{i:02d}.png", box, 5 if lo else 10)
             z = B.k["size"]; (d / "meta.json").write_text(json.dumps({"kind": name, "view": vw, "n": n, "T": B.k["T"] * z ** .5, "stride": round(B.k["stride"] * z, 4), "ppm": B.ppm, "w": box[2] - box[0], "h": box[3] - box[1], "foot": [-box[0], -box[1]], "tall": round(B.k["w"] * z, 3)})); print(name, vw, n, "drawings", box[2] - box[0], "x", box[3] - box[1], round(time.time() - t0), "s", flush=True)
