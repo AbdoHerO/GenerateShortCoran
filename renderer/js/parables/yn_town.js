@@ -5,7 +5,7 @@ const W = 1080, H = 1920;
 
 // the road from the square through the gate and round the corner of the town down to the sea: STREET and smooth() of town3d.py
 const STREET = [[0, 40], [0, 26], [0, 12], [0, 0], [-0.4, -8], [-2.8, -16.5], [-8, -24], [-14, -26.5], [-20, -21.5], [-24.5, -9], [-32, 9], [-46, 29], [-62, 44], [-90, 75]];
-const smooth = (pts, n = 12) => { const e = (a, b) => [2 * a[0] - b[0], 2 * a[1] - b[1]], P = [e(pts[0], pts[1]), ...pts, e(pts[pts.length - 1], pts[pts.length - 2])], out = []; for (let i = 1; i < P.length - 2; i++) for (let k = 0; k < n; k++) { const t = k / n, [a, b, c, d] = P.slice(i - 1, i + 3); out.push([0, 1].map((j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3))); } return [...out, pts[pts.length - 1]]; };
+export const smooth = (pts, n = 12) => { const e = (a, b) => [2 * a[0] - b[0], 2 * a[1] - b[1]], P = [e(pts[0], pts[1]), ...pts, e(pts[pts.length - 1], pts[pts.length - 2])], out = []; for (let i = 1; i < P.length - 2; i++) for (let k = 0; k < n; k++) { const t = k / n, [a, b, c, d] = P.slice(i - 1, i + 3); out.push([0, 1].map((j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3))); } return [...out, pts[pts.length - 1]]; };
 export const ROAD = walkway(smooth(STREET));
 export const along = (p) => { let best = 0, m = 1e9; for (let d = 0; d < ROAD.len; d += 0.25) { const q = ROAD.at(d).p, e = Math.hypot(q[0] - p[0], q[1] - p[1]); if (e < m) { m = e; best = d; } } return best; };   // metres of the road to its point nearest to p
 

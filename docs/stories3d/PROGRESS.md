@@ -98,3 +98,7 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
 - 16:05: `musa_khidr` YouTube 4, 5, 6 pass SET3D and MOTION on the corrected texts, pictures under the new sentences looked at (the chest shows at «تحته كنز لهما»): all three back in the queue.
   **Yunus Part 3 accepted** (sheets looked at; YouTube: new key `"yt_rate": 2.0` for the quiet slot, 52.2 s, checks to be run once more by the sea writer). Part 5 is re-timed and waits for its plates up to `bare3d r1`.
   Sea writer meanwhile: **Nuh Parts 3 and 5** (hull in three states, `nuh_yard`, `nuh_flood`, files `nh_ship.js`, `nh_p3.js`, `nh_p5.js`).
+- 16:09: **Nuh and Ibrahim: timing of all 14 parts ready in both versions**, marks everywhere except Nuh p5_04 (3 words, lit evenly). Lengths with recitation: Nuh 82, 74, 78, 61, 87, 93, 60 s;
+  Ibrahim 71, 55, 73, 61, 108, 46, 77 s. YouTube: Nuh 80, 68, 59, 51, 78, 89, 48 s; Ibrahim 69, 43, 79, 54, 97, 38, 63 s. No `sfx` lines yet (the scene writers add them).
+- 16:12: Yunus Part 3 passes SET3D and MOTION in both versions with the shorter quiet slot; Part 2 SET3D OK in both (run MOTION once more before its export). New in `parable_core.js`: `K.warp` = the time map of the YouTube
+  version for the scene (null in the Quran version): haze, rain and waves can keep real time where the film runs faster or slower.

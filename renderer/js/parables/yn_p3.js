@@ -27,6 +27,8 @@ let F;
 async function setup(K, D) {
   const L = K.lerp, io = K.ease.inOutSine, P = K.prog, ss = K.sstep, mk = (n, i) => D.narration[n].marks[i][1], W = D.quran[0].words, A = D.quran[1].words, out = K.card('outro').start, dur = D.duration;
   const T = { long: K.card('hook').end + 0.15, far: mk(0, 14) - 0.12, night: mk(0, 18) - 0.08, sea: mk(0, 23) - 0.06, belly: mk(0, 24), call: W[0].s, said: W[W.length - 1].e, saved: A[4].e + 0.05, rest: A[A.length - 1].e + 0.4, end: out };
+  // the YouTube version plays the film faster in the recited slots: what lives by itself (haze, the rhythm of the light) keeps the clock on the wall
+  const own = (t) => { const w = K.warp; if (!w) return t; const i = Math.max(1, w.findIndex(([, f], k) => k && t <= f)), [a0, f0] = w[i - 1], [a1, f1] = w[i]; return a0 + (t - f0) * (a1 - a0) / (f1 - f0); };
   const sea = ocean({ seed: 5, slow: 0.75, waves: [[88, 2.5, 0], [57, 1.3, 14], [39, 0.75, -20]], chop: 1.0 }), calm = ocean({ seed: 5, slow: 0.7, waves: [[88, 0.9, 0], [57, 0.6, 14], [39, 0.4, -20]], chop: 0.8 }), under = deep({ length: 32 }), NOW = D.clock?.night ?? 210;
   const NIGHT = { sat: 1.0, con: 0.30, expo: 1.30, tint: [1, 1, 1] }, DEEP = { sat: 1.0, con: 0.28, expo: 1.0, tint: [1, 1, 1] };
   const SKY = { dir: [0.10, 0.90, 0.30], dark: '#161f22', light: '#8fa6a9', k: 0.32 };
@@ -36,11 +38,11 @@ async function setup(K, D) {
   const HIM = [0, 0, -15], d1 = () => F.sets.deep3d, from = (x, y, z) => { const m = d1().meta('d1'), o = [x - m.p[0], y - m.p[1], z - m.p[2]], q = (v) => o[0] * v[0] + o[1] * v[1] + o[2] * v[2]; return { x: q(m.r), y: q(m.u), z: q(m.f) }; };
   // the way of the lens: distance to the light, half a circle around it, height above its foot
   const near = (t) => L(Math.log(16.5), Math.log(6.3), 0.36 * Math.sin(Math.PI / 2 * P(t, T.belly, T.call + 2.5)) + 0.64 * (P(t, T.belly, T.end) * 0.55 + 0.45 * io(P(t, T.belly, T.end))));
-  const haze = (t) => t + 9 * (P(t, T.belly - 0.5, T.call + 3) - 0.18 * Math.sin(2 * Math.PI * P(t, T.belly - 0.5, T.call + 3)) / 2);                        // the haze drifts faster while the words of the tafsir are spoken
+  const haze = (t) => { const v = own(t), p = P(v, own(T.belly - 0.5), own(T.call + 3)); return v + 8 * (p - 0.09 * Math.sin(2 * Math.PI * p)); };                        // the haze drifts faster while the words of the tafsir are spoken
   const sunk = (t) => io(P(t, T.sea - 0.55, T.belly + 1.2));
   const eye = (t) => { const low = io(P(t, T.saved, T.end + 0.3)), d = Math.exp(near(t)) + 1.6 * low, a = L(-0.42, 0.42, io(P(t, T.belly, T.end))), z = L(-0.9, HIM[2] + L(1.5, 0.5, P(t, T.belly, T.said)), sunk(t)) - 3.4 * low;
-    return [d * Math.sin(a), -d * Math.cos(a), z + 0.05 * Math.sin(t * 0.7)]; };
-  const deepCam = (t) => { const e = eye(t), up = io(P(t, T.rest + 0.25, T.end + 0.5)), k = sunk(t), a = aim(d1(), 'd1', from(...e), HIM, 540, L(1075, 1800, up)); return { ...a, yaw: a.yaw - 27 * (1 - io(P(t, T.belly - 0.25, T.belly + 1.9))), pitch: L(17, a.pitch, io(k)), roll: 0.8 * Math.sin(t * 0.23) }; };
+    return [d * Math.sin(a), -d * Math.cos(a), z + 0.05 * Math.sin(own(t) * 0.7)]; };
+  const deepCam = (t) => { const e = eye(t), up = io(P(t, T.rest + 0.25, T.end + 0.5)), k = sunk(t), a = aim(d1(), 'd1', from(...e), HIM, 540, L(1075, 1800, up)); return { ...a, yaw: a.yaw - 27 * (1 - io(P(t, T.belly - 0.25, T.belly + 1.9))), pitch: L(17, a.pitch, io(k)), roll: 0.8 * Math.sin(own(t) * 0.23) }; };
   const coverCam = (t) => { const u = P(t, 0, T.long); return aim(d1(), 'd1', from(L(-1.0, 0.6, u), L(-11.8, -10.8, u), HIM[2] - 1.0), HIM, 540, 1130); };
   // ---- the long take: over the calm sea, slowly up and nearer; he is under the surface, a little ahead of the lens
   const SPOT = [-4.4, -8.8], below = (t) => calm.height(...SPOT, NOW + t, 4) - 2.5;
@@ -50,9 +52,10 @@ async function setup(K, D) {
   const farCam = (t) => { const u = P(t, T.far, T.night); return aim(d1(), 'd1', from(L(-2.6, -1.2, u), L(-19.5, -17.2, u), HIM[2] - 2.2), HIM, L(470, 500, u), 1090); };
   const shadow = (t) => { const s = t - T.far, cam = d1().camera('d1', farCam(t)), x = L(0.42, 0.10, P(t, T.far, T.night)) * cam.tan[0], y = 0.42 * cam.tan[1], d = 70; return { p: [0, 1, 2].map((i) => cam.p[i] + d * (cam.f[i] + x * cam.r[i] + y * cam.u[i])), head: 192, swim: 2 + s * 1.5 }; };
   // the light breathes with the recited words: up in a quarter of a second, slowly down again
-  const breath = (t) => W.reduce((v, w) => Math.max(v, ss(w.s - 0.12, w.s + 0.25, t) * Math.exp(-Math.max(0, t - w.s - 0.25) * 1.0)), 0) * (1 - ss(T.said, T.said + 0.8, t));
+  // (told, not recited, on YouTube: there it only breathes, slowly)
+  const breath = (t) => K.warp ? 0.55 * (0.5 - 0.5 * Math.cos((own(t) - own(T.call)) * 1.45)) * ss(T.call, T.call + 0.8, t) * (1 - ss(T.said, T.said + 0.8, t)) : W.reduce((v, w) => Math.max(v, ss(w.s - 0.12, w.s + 0.25, t) * Math.exp(-Math.max(0, t - w.s - 0.25) * 1.0)), 0) * (1 - ss(T.said, T.said + 0.8, t));
   const speed = (t) => { const a = eye(t - 0.012), b = eye(t + 0.012); return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; };
-  const him = (t, o = {}) => light('yunus', 0, { at: HIM, float: true, say: 0.55 * breath(t), tilt: 0.04 * Math.sin(t * 0.9), ...o });
+  const him = (t, o = {}) => light('yunus', 0, { at: HIM, float: true, say: 0.55 * breath(t), tilt: 0.04 * Math.sin(own(t) * 0.9), ...o });
   // air around the lens as it goes under
   const air = (c, t) => { const s = t - T.sea; if (s < 0 || s > 1.4) return; c.save(); for (let i = 0; i < 120; i++) { const r = (k) => K.rnd(i, k + 40), t0 = 0.55 * r(1) * r(1), g = s - t0; if (g < 0 || g > 0.9) continue; const R = 3 + 26 * r(2) ** 3, x = 1080 * r(3) + 24 * Math.sin(g * 11 + i), y = 1950 - 2300 * r(4) ** 0.7 * g - 420 * g * g - 900 * r(5) * (0.3 + g), a = Math.min(1, g * 9) * (1 - g / 0.9);
     c.strokeStyle = `rgba(150,182,180,${(0.55 * a).toFixed(3)})`; c.lineWidth = Math.max(0.8, R * 0.14); c.fillStyle = `rgba(110,150,148,${(0.10 * a).toFixed(3)})`; c.beginPath(); c.arc(x, y, R, 0, 7); c.fill(); c.stroke(); c.fillStyle = `rgba(214,232,230,${(0.6 * a).toFixed(3)})`; c.beginPath(); c.arc(x - R * 0.35, y - R * 0.35, Math.max(0.6, R * 0.16), 0, 7); c.fill(); } c.restore(); };
@@ -78,7 +81,7 @@ async function setup(K, D) {
       over: (c, api, t) => close(c, io(P(t, T.sea - 0.36, T.sea)), t) },
     { a: T.sea, b: dur + 1, set: 'deep3d', id: 'd1', layers: ['water'], grade: DEEP, cam: (u, t) => deepCam(t),
       water: (t) => { const day = ss(T.saved, T.end + 1.8, t), dawn = day > 0;
-        return under.at(haze(t), { light: { p: [HIM[0], HIM[1], HIM[2] + 0.8], k: (0.9 + 0.06 * Math.sin(t * 1.3) + 0.55 * breath(t)) * L(1, 0.8, day) }, veil: 2.2, wash: 0.45, top: L(0.75, 1.25, day), dark: L(ss(T.sea + 0.3, T.belly + 0.7, t), 0.30, day), topC: dawn ? '#5d8079' : undefined,
+        return under.at(haze(t), { light: { p: [HIM[0], HIM[1], HIM[2] + 0.8], k: (0.9 + 0.06 * Math.sin(own(t) * 1.3) + 0.55 * breath(t)) * L(1, 0.8, day) }, veil: 2.2, wash: 0.45, top: L(0.75, 1.25, day), dark: L(ss(T.sea + 0.3, T.belly + 0.7, t), 0.30, day), topC: dawn ? '#5d8079' : undefined,
           surface: dawn ? { k: day, col: '#8fa09c', dark: '#1a3a39', murk: 0.024, slope: 0.62 } : { ...NIGHTSKY, k: 1 - ss(T.belly - 0.1, T.belly + 0.7, t) } }); },
       under: (c, api, t) => under.specks(c, api, haze(t), { n: 260, at: [0, 0, HIM[2] + 0.8], amb: L(0.10 * (1 - ss(T.belly, T.belly + 0.8, t)) + 0.025, 0.12, ss(T.saved, T.end, t)), k: 1 + 0.4 * breath(t), blur: speed(t) }),
       over: (c, api, t) => air(c, t), cast: (t) => [him(t)] },
