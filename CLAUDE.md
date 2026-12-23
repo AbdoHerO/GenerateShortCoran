@@ -120,6 +120,18 @@ The owner wants the production to run without stopping and without their action:
   - never wait for the owner.
   - Progress is in `podcast/fanjan_277/PROGRESS.md`.
 
+## Cinematic styles and the three new podcasts (owner request 2026-12-23)
+- **Remember the four cinematic styles** (skill `cinematic-reels`, craft in `docs/CINEMATIC_STORY_SKILLS.md`):
+  1 `cinematic_25d`, 2 `shadow_play`, 3 `diorama_3d`, 4 `ink_watercolor`. New podcasts use **the first three**; each clip
+  takes the one that fits it.
+- **Three podcasts to do in full, like the previous ones** (clips, storyboards, builds, Creative Hub drafts, captions):
+  - `badwaraq_qalb` (ids `q…`): Dr Ahmed Al-Arabi, Bidoon Waraq podcast; series «صفاء القلب»;
+  - `glassroom_calm` (ids `h…`): Mo Gawdat, Glassroom podcast; series «حياة هادئة»;
+  - `badwaraq_compass` (ids `b…`): Dr Nayef bin Nahar, Bidoon Waraq 159; series «تربية النفس».
+- State, plan and how to resume: `docs/podcast_reels/CINEMATIC_PRODUCTION.md`.
+- When a usage window is nearly used up (95 %), stop the token work and schedule the next resume at its reset + 1 minute
+  (5-hour window, or the weekly one if that is the limit reached). Keep one pending resume until all three are done.
+
 ## Side project: « بدون رياء » hadith reels (owner requests 2026-12-18)
 - A separate series, published as Creative Hub **drafts** on the platform **`without_riyaa`**. Its ledger is
   `publish/ledger_without_riyaa.json`.

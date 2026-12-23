@@ -1,0 +1,65 @@
+{
+  "project": "badwaraq_compass",
+  "clip_prefix": "b",
+  "series": "تربية النفس",
+  "credit": "د. نايف بن نهار · بودكاست بدون ورق",
+  "title": "البوصلة القرآنية في تربية النفس | د. نايف بن نهار | 159",
+  "show": "بودكاست بدون ورق (Bidoon Waraq), episode 159",
+  "youtube_id": "Pfj4niPP0DY",
+  "speakers": {
+    "guest": "د. نايف بن نهار"
+  },
+  "look": "cinematic",
+  "styles": [
+    "cinematic_25d",
+    "shadow_play",
+    "diorama_3d"
+  ],
+  "rights": "Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.",
+  "audio": {
+    "path": "media/podcast/badwaraq_compass.mp3",
+    "format": "mp3 192 kbps 44.1 kHz",
+    "duration_seconds": 10772.610612,
+    "bytes": 258595129,
+    "sha256": "e55b37615b212608cc017f2918189faa6cc84d8f9fec9a302a37438d84b916c4",
+    "where": "Owner's Google Drive (link kept out of this public repo: ask the owner for it)"
+  },
+  "transcribe": {
+    "pass1": {
+      "model": "large-v3-turbo",
+      "compute_type": "int8",
+      "beam_size": 1,
+      "chunk_seconds": 600
+    },
+    "pass2": {
+      "model": "large-v3",
+      "compute_type": "int8",
+      "beam_size": 5
+    }
+  },
+  "rules": {
+    "_why": "A worship episode (prayer): no act of worship is acted out (docs/podcast_reels/STORYBOARD.md rule 4). Kneeling and raised hands read as prayer or takbir; the mosque stays calm.",
+    "forbid_poses": [
+      "kneel"
+    ],
+    "forbid_gestures": [
+      "hands_up"
+    ],
+    "calm_sets": [
+      "mosque_in",
+      "mosque_out"
+    ],
+    "calm_forbid_gestures": [
+      "celebrate",
+      "clap",
+      "wave_big",
+      "push",
+      "pull"
+    ],
+    "calm_forbid_fx": [
+      "confetti",
+      "hearts",
+      "speedlines"
+    ]
+  }
+}
