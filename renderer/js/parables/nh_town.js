@@ -30,9 +30,9 @@ export const men = (P, t, list, g, o = {}) => list.map(([man, flip, a, r, goes, 
 export const back = (P, man, spot, o = {}) => P.man(man, 'turn', spot, { still: 16, shade: 0.66, ...o });                       // near the lens, his back to us, cut by the frame
 
 // What a film is cut on. The reel: the recited verses (rec) and the narrator's sentences. YouTube: only sentences, the ones that are told there
-// (K.told, in the video's own time); their times are turned into the clock of the film. said('words') -> when these words are said.
+// (K.told, in the video's own time); their times are turned into the clock of the film. said('words', d) -> d seconds after these words are said.
 export function speech(K, D) {
-  if (!K.told) return { rec: (D.quran || []).filter((q) => q.words?.length), said: sayings(D) };
+  if (!K.told) return { rec: (D.quran || []).filter((q) => q.words?.length), said: ((s) => (x, d = 0) => s(x) + d)(sayings(D)) };
   const w = K.warp, film = (v) => { const i = Math.max(1, w.findIndex(([a], k) => k && v <= a)), [a0, f0] = w[i - 1], [a1, f1] = w[i]; return f0 + (v - a0) * (f1 - f0) / (a1 - a0); }, s = sayings({ narration: K.told });
-  return { rec: [], said: (x) => film(s(x)), film };
+  return { rec: [], said: (x, d = 0) => film(s(x) + d) };
 }

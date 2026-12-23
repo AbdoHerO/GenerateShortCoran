@@ -32,7 +32,7 @@ async function setup(K_, D) {
   const Q = rec.flatMap((q) => q.words), word = (v, i) => rec.find((q) => (q.verse || q.key || '') === v).words[i].s;
   const at = (v, i, x, d = 0) => (rec.length ? word(v, i) : said(x)) - d;                          // recited (the reel) or told (YouTube)
   const T = { talk: hook + 0.12, grey: said('وبيان بطلان') - 0.12, rise: at('6:78', 0, 'فلما رأى الشمس', 0.30), great: at('6:78', 4, 'قال لقومه: هذا ربي', 0.10), set: at('6:78', 9, 'فلما غابت', 0.25), say: at('6:78', 11, 'قال لقومه', 0.04), wide: at('6:79', 0, 'فهو الذي خلق', 0.12), end: out - 0.50 };
-  if (!rec.length) { T.rise -= 0.6; T.set = said('فلما غابت') - 1.0; T.say = said('، قال لقومه') + 0.1; }         // short sentences there: the sun gets the pauses round them too
+  if (!rec.length) { T.rise = said('فلما رأى الشمس', -0.7); T.set = said('فلما غابت', -0.75); T.say = said('، قال لقومه', 0.2); }         // short sentences there: the sun gets the pauses round them too
   T.free = rec.length ? word('6:78', 14) + 0.9 : said('إني توج') + 1.9; T.last = rec.length ? word('6:79', 7) - 0.15 : said('مائلا عن') + 3.4;
   const P = await people(K, ['seated1:sit,listen', 'seated2:sit,listen'], { grade: DAY, sun: [0.34, 0.62, -0.72], base: D.basePeople });
   const him = (t, o = {}) => light('ibrahim', 0, { at: HIM, tilt: 0.02 * Math.sin(t * 1.3), ...o }), st = (h) => F.sets[SETS[h]], head = (h, id) => [HIM[0], HIM[1], st(h).groundZ(id, ...HIM) + 0.9];

@@ -37,6 +37,7 @@ async function setup(K_, D) {
   const at = (v, i, x, d = 0) => (rec.length ? word(v, i) : said(x)) - d;                                    // recited (the reel) or told (YouTube)
   const T = { dark: hook + 0.12, debate: said('ناظر قومه') - 0.12, star: said('وكانوا يعبدون') - 0.12, say: at('6:76', 6, 'فقال -مستدرجا', 0.10), set: at('6:76', 9, 'فلما غاب الكوكب', 0.20), love: at('6:76', 11, 'قال: لا أحب', 0.06),
     moon: at('6:77', 0, 'فلما رأى إبراهيم القمر', 0.34), set2: at('6:77', 7, 'فلما غاب، قال', 0.20), ask: at('6:77', 9, 'قال -مفتقرا', 0.06), ask2: at('6:77', 14, 'إن لم يهده', 0.12), worth: said('المعبود لا بد') - 0.40, last: said('فأما الذي يمضي') - 0.12, end: out - 0.50 };
+  if (!rec.length) { T.set2 = said('فلما غاب، قال', -1.5); T.ask = said('قال -مفتقرا', 0.9); }                              // short words there: the moon gets the time to go down
   const P = await people(K, ['seated1:sit,listen', 'seated2:sit,listen'], { grade: NIGHT, sun: null, base: D.basePeople });
   const st = () => F.sets.ib_night, him = (t, o = {}) => light('ibrahim', 0, { at: HIM, tilt: 0.02 * Math.sin(t * 1.3), ...o }), head = () => [HIM[0], HIM[1], st().groundZ('w', ...HIM) + 0.9];
   const says = (t, a, b, k = 0.42) => k * talk(K, t, a, b), reads = (t, k = 0.38) => (rec.length ? k * onWords(Q, t) : 0), men = (id) => round(P, st(), id, 'night');
