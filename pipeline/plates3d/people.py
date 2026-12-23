@@ -719,7 +719,7 @@ TURN = -140                                       # to his right: he ends with h
 def a_turn(t, w):
     """He turns his back and walks in: the turn takes 1.0 s, then the walk goes on in place (the scene moves him)."""
     if t < 1.0:
-        u = float(sm(0, .95, t)); p = turn_body(P_(), TURN * u); q = float(sm(.0, .85, t)); hd = -30 * math.sin(math.pi * min(1, t / .95))            # the head leads
+        u = float(sm(0, .95, t)); p = turn_body(P_(), TURN * u); q = float(sm(.0, .85, t)); hd = -30 * math.sin(math.pi * min(1, max(0, t) / .95))            # the head leads
         for k, (a, b) in {"R": (.05, .50), "L": (.40, .95)}.items():
             y = float(sm(a, b, t)) * TURN; lift = math.sin(math.pi * np.clip((t - a) / (b - a), 0, 1)); f = rot(y) @ STAND["A" + k]; p["A" + k] = V(f[0], f[1], .085 + .05 * lift); p["fo" + k] = STAND["fo" + k] + V(y, 10 * lift, 0)
         p["hed"] = p["hed"] + V(hd, 0, 0); p["spi"] = p["spi"] + V(-8 * math.sin(math.pi * q), 0, 0); return p
@@ -736,17 +736,17 @@ def swing(t0, T, n):
 
 
 # t: the moments drawn; fps: how fast they are played; loop: [first, last] frame that repeats; mode: "pingpong" (swing: seconds one way)
-# or "cycle"; yaw: + = his left. Fast movements have closer drawings: the player melts one into the next, wide steps would show double
+# or "cycle"; lead: seconds of the simulation before the first drawing (the robe takes about 3 s to hang still); yaw: + = his left. Fast movements have closer drawings: the player melts one into the next, wide steps would show double
 ACTIONS = {
-    "stand": dict(pose=a_stand, t=[1.8 * i / 7 for i in range(8)], fps=3.9, loop=[0, 7], mode="pingpong", swing=2.4, yaw=-30),
-    "beckon": dict(pose=a_beckon, t=[.50 * i / 12 for i in range(12)] + swing(.50, .55, 8), fps=24, loop=[12, 20], mode="pingpong", swing=.55, yaw=-30),
-    "chest": dict(pose=a_chest, t=[.62 * i / 14 for i in range(15)] + [.80, 1.0, 1.3, 1.6, 1.9], fps=14 / .62, loop=[16, 19], mode="pingpong", swing=1.5, yaw=-30),
+    "stand": dict(pose=a_stand, lead=3.0, t=[1.8 * i / 7 for i in range(8)], fps=3.9, loop=[0, 7], mode="pingpong", swing=2.4, yaw=-30),
+    "beckon": dict(pose=a_beckon, lead=3.0, t=[.50 * i / 12 for i in range(12)] + swing(.50, .55, 8), fps=24, loop=[12, 20], mode="pingpong", swing=.55, yaw=-30),
+    "chest": dict(pose=a_chest, lead=3.0, t=[.62 * i / 14 for i in range(15)] + [.80, 1.0, 1.3, 1.6, 1.9], fps=14 / .62, loop=[16, 19], mode="pingpong", swing=1.5, yaw=-30),
     "haul": dict(pose=a_haul, t=loop(0, 1.5, 24), lead=1.5, fps=24 / 1.5, loop=[0, 23], mode="cycle", yaw=-66, prop="haul"),
     "coil": dict(pose=a_coil, t=loop(0, 1.6, 24), lead=1.6, fps=24 / 1.6, loop=[0, 23], mode="cycle", yaw=-34, prop="coil"),
     "oar": dict(pose=a_oar, t=loop(0, 3.2, 14), lead=1.6, fps=14 / 3.2, loop=[0, 13], mode="cycle", yaw=-58, prop="oar"),
     "shake": dict(pose=a_shake, t=loop(0, 1.5, 20), lead=1.5, fps=20 / 1.5, loop=[0, 19], mode="cycle", yaw=-30),
     # the turn (10 drawings, 0.67 s), the first step (4), then the walk in place (15): `speed` is his way on the ground as it is played
-    "turn": dict(pose=a_turn, t=[.96 * i / 9 for i in range(10)] + [1.035, 1.11, 1.185, 1.26] + loop(1.335, 2 * STEP_T, 15), fps=15, loop=[14, 28], mode="cycle", yaw=-30, go=.667, speed=STRIDE / .58, heading=TURN - 30),
+    "turn": dict(pose=a_turn, lead=3.0, t=[.96 * i / 9 for i in range(10)] + [1.035, 1.11, 1.185, 1.26] + loop(1.335, 2 * STEP_T, 15), fps=15, loop=[14, 28], mode="cycle", yaw=-30, go=.667, speed=STRIDE / .58, heading=TURN - 30),
 }
 SAILOR, VILLAGER = ("stand", "beckon", "chest", "haul", "coil", "oar"), ("stand", "shake", "turn")
 
