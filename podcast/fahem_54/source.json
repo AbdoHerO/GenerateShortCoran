@@ -1,0 +1,65 @@
+{
+  "project": "fahem_54",
+  "clip_prefix": "g",
+  "series": "التحرر من الغفلة",
+  "credit": "الشيخ أمجد سمير · فاهم بودكاست",
+  "title": "فاهم 54 | سلسلة لازم تتحرر - (1) التحرر من الغفلة | مع الشيخ أمجد سمير",
+  "show": "فاهم بودكاست (Fahem Podcast), episode 54, series «لازم تتحرر» part 1",
+  "youtube_id": "agFMbV32JIc",
+  "speakers": {
+    "guest": "الشيخ أمجد سمير"
+  },
+  "look": "cinematic",
+  "styles": [
+    "cinematic_25d",
+    "shadow_play",
+    "diorama_3d"
+  ],
+  "rights": "Owned by Fahem Podcast. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.",
+  "audio": {
+    "path": "media/podcast/fahem_54.mp3",
+    "format": "mp3 192 kbps",
+    "duration_seconds": 5947.167333,
+    "bytes": 142732061,
+    "sha256": "2e4ce4e48918cc99dd7ba6455d406fd62f6ca609fca16dab330513eced41cccd",
+    "where": "Owner's Google Drive (link kept out of this public repo: ask the owner for it)"
+  },
+  "transcribe": {
+    "pass1": {
+      "model": "large-v3-turbo",
+      "compute_type": "int8",
+      "beam_size": 1,
+      "chunk_seconds": 600
+    },
+    "pass2": {
+      "model": "large-v3",
+      "compute_type": "int8",
+      "beam_size": 5
+    }
+  },
+  "rules": {
+    "_why": "A worship episode (prayer): no act of worship is acted out (docs/podcast_reels/STORYBOARD.md rule 4). Kneeling and raised hands read as prayer or takbir; the mosque stays calm.",
+    "forbid_poses": [
+      "kneel"
+    ],
+    "forbid_gestures": [
+      "hands_up"
+    ],
+    "calm_sets": [
+      "mosque_in",
+      "mosque_out"
+    ],
+    "calm_forbid_gestures": [
+      "celebrate",
+      "clap",
+      "wave_big",
+      "push",
+      "pull"
+    ],
+    "calm_forbid_fx": [
+      "confetti",
+      "hearts",
+      "speedlines"
+    ]
+  }
+}

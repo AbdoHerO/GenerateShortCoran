@@ -1,4 +1,4 @@
-# Production: three podcasts in the cinematic styles (owner request 2026-12-23)
+# Production: podcasts in the cinematic styles (owner requests 2026-12-23)
 
 **Task:** like the previous podcasts, in full: clips, storyboards, builds, branded Creative Hub **drafts**, bilingual captions.
 Styles: the first three (`cinematic_25d`, `shadow_play`, `diorama_3d`); each clip takes the one that fits it.
@@ -8,6 +8,20 @@ Styles: the first three (`cinematic_25d`, `shadow_play`, `diorama_3d`); each cli
 | `badwaraq_qalb` | `q01`… | كيف نصل إلى القلب السليم؟, Dr Ahmed Al-Arabi, Bidoon Waraq | 101 min | «صفاء القلب» |
 | `glassroom_calm` | `h01`… | كيف تعيش حياة هادئة؟, Mo Gawdat, Glassroom | 147 min | «حياة هادئة» |
 | `badwaraq_compass` | `b01`… | البوصلة القرآنية في تربية النفس, Dr Nayef bin Nahar, Bidoon Waraq 159 | 180 min | «تربية النفس» |
+
+**Second batch (owner request 2026-12-23, 12:30 UTC): five more, treated the same way.**
+
+| Project | Ids | Episode | Length | Series |
+|---|---|---|---|---|
+| `fahem_54` | `g01`… | لازم تتحرر (1): التحرر من الغفلة, Sheikh Amjad Samir, Fahem 54 | 99 min | «التحرر من الغفلة» |
+| `badwaraq_quwwa` | `n01`… | بناء القوة النفسية, Dr Khalid bin Hamad Al-Jaber, Bidoon Waraq 112 | 120 min | «القوة النفسية» |
+| `fanjan_design` | `l01`… | كيف تصمم حياتك وتعيش راضيًا, Al-Baraa Al-Ohali, Fanjan 295 | 134 min | «صمم حياتك» |
+| `fanjan_hadara` | `a01`… | لماذا خسر المسلمون الحضارة العربية, Dr George Saliba, Fanjan 287 | 127 min | «حكاية العلم» |
+| `harami_qadar` | `d01`… | القضاء والقدر: بين الإيمان والعمل, Dr Abdulrahman Al-Harami, Mahfoof 113 | 150 min | «القضاء والقدر» |
+
+Care: `harami_qadar` is about creed (divine decree): choose only what is clear and agreed, nothing where scholars or schools
+differ, and nothing is ever drawn for Allah or the unseen. `fanjan_hadara` is history: no claim about living people, states or
+religious groups, and facts are checked before a caption repeats them.
 
 The audio is on the owner's Google Drive (links not in this public repo; check `audio.sha256` in each `source.json`).
 
@@ -20,11 +34,15 @@ accuracy, then `podcast_clips.py <project> snap`. 3. Pass 2: `podcast_transcribe
 The engine: `CINEMATIC_ENGINE.md`. Test films without voice: `pipeline/cine_test.py`.
 
 ## Limits
-The 5-hour and the weekly usage windows are shared with the other session. At 95 % of either: stop the token work, leave
+The 5-hour and the weekly usage windows are shared with the other session. For the second batch the owner asked to be told at
+**99 %**, so that they can use a free reset from Anthropic: tell them at once, then stop the token work, leave
 transcription and builds running, schedule the resume at that window's reset + 1 minute. The weekly window resets on Saturday
 26 Dec 2026, 17:00 UTC. Keep the writers' reading short and give one writer 8–10 clips.
 
-## State
+## State of the second batch
+Updated 2026-12-23 12:40 UTC: audio downloaded, first transcription running (two lanes, `ASR_THREADS=2`). Next: choose the clips.
+
+## State of the first batch
 Updated 2026-12-23 11:55 UTC: **all three podcasts are finished** (52 reels, checked on Creative Hub: 52 drafts, both
 captions on each, same video as the local build). The engine (core and the three drawing styles) is finished; every framing was lowered by
 112 px on 23 December, and all reels are built with that version.

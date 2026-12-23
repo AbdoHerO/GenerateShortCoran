@@ -1,0 +1,65 @@
+{
+  "project": "fanjan_hadara",
+  "clip_prefix": "a",
+  "series": "حكاية العلم",
+  "credit": "د. جورج صليبا · بودكاست فنجان",
+  "title": "لماذا خسر المسلمون الحضارة العربية | بودكاست فنجان",
+  "show": "بودكاست فنجان (Fanjan, Thmanyah), episode 287",
+  "youtube_id": "",
+  "speakers": {
+    "guest": "د. جورج صليبا"
+  },
+  "look": "cinematic",
+  "styles": [
+    "cinematic_25d",
+    "shadow_play",
+    "diorama_3d"
+  ],
+  "rights": "Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.",
+  "audio": {
+    "path": "media/podcast/fanjan_hadara.mp3",
+    "format": "mp3 192 kbps",
+    "duration_seconds": 7620.022833,
+    "bytes": 182880593,
+    "sha256": "e12fdcae5564d5b83142c2e27a5d437e625ccd524301d9b43a95adf87ddae5a7",
+    "where": "Owner's Google Drive (link kept out of this public repo: ask the owner for it)"
+  },
+  "transcribe": {
+    "pass1": {
+      "model": "large-v3-turbo",
+      "compute_type": "int8",
+      "beam_size": 1,
+      "chunk_seconds": 600
+    },
+    "pass2": {
+      "model": "large-v3",
+      "compute_type": "int8",
+      "beam_size": 5
+    }
+  },
+  "rules": {
+    "_why": "A worship episode (prayer): no act of worship is acted out (docs/podcast_reels/STORYBOARD.md rule 4). Kneeling and raised hands read as prayer or takbir; the mosque stays calm.",
+    "forbid_poses": [
+      "kneel"
+    ],
+    "forbid_gestures": [
+      "hands_up"
+    ],
+    "calm_sets": [
+      "mosque_in",
+      "mosque_out"
+    ],
+    "calm_forbid_gestures": [
+      "celebrate",
+      "clap",
+      "wave_big",
+      "push",
+      "pull"
+    ],
+    "calm_forbid_fx": [
+      "confetti",
+      "hearts",
+      "speedlines"
+    ]
+  }
+}

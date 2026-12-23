@@ -54,7 +54,7 @@ def run(model, audio, start, dur, beam, prompt=None):
 def model_for(cfg):
     from faster_whisper import WhisperModel
     return WhisperModel(cfg["model"], device="cpu", compute_type=cfg.get("compute_type", "int8"),
-                        cpu_threads=os.cpu_count() or 4)
+                        cpu_threads=int(os.environ.get("ASR_THREADS") or os.cpu_count() or 4))   # ASR_THREADS=2 to run two lanes
 
 
 def pass1(project, src, audio):
