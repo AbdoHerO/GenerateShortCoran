@@ -1,0 +1,183 @@
+{
+ "_doc": "Instagram / Facebook captions for the «تربية النفس» reels (Bidoon Waraq podcast 159, Dr Nayef bin Nahar), owner request 2026-12-23: Arabic first, then English. Written from each film; no Quran or hadith text is quoted. Sent by pipeline/podcast_copy.py --project badwaraq_compass.",
+ "meta": {
+  "credit_ar": "🎙️ د. نايف بن نهار · بودكاست بدون ورق",
+  "credit_en": "🎙️ Dr. Nayef bin Nahar · Bidoon Waraq Podcast",
+  "series_ar": "تربية النفس",
+  "series_en": "Training the Self",
+  "tags_ar": [
+   "#تربية_النفس",
+   "#نايف_بن_نهار",
+   "#بودكاست_بدون_ورق",
+   "#قصص_قصيرة"
+  ],
+  "tags_en": [
+   "#SelfDiscipline",
+   "#PersonalGrowth",
+   "#Podcast",
+   "#Storytelling"
+  ]
+ },
+ "clips": {
+  "b01": {
+   "ar": [
+    "⚖️ مع والديك… ضع الميزان جانبًا",
+    "يزن للناس بضاعتهم بالعدل، ويسامح من نقصه حقه.\nثم عاد إلى البيت وفي يده ورقة حساب، فتركها تسقط وصبّ الشاي لأبيه 🍵\nالعدل حق للجميع، ومع الوالدين هناك ما هو أجمل: البر.",
+    "ما الشيء الصغير الذي يفرح والديك؟ 🤍"
+   ],
+   "en": [
+    "⚖️ With your parents… put the scale aside",
+    "He weighs his customers' goods fairly and forgives what they owe him.\nThen he went home with a paper of accounts, let it fall, and poured his father's tea 🍵\nJustice is due to everyone; with parents there is something more beautiful: kindness.",
+    "What small thing makes your parents happy? 🤍"
+   ],
+   "tags_ar": [
+    "#بر_الوالدين",
+    "#العائلة"
+   ],
+   "tags_en": [
+    "#Parents",
+    "#Kindness"
+   ]
+  },
+  "b02": {
+   "ar": [
+    "🛞 يوقف العجلة… لأن اسمه ليس عليها",
+    "مشروع خير يدور، والجميع يدفعه، وهو يضع العصا فيه.\nلماذا؟ لأن النجاح لم يأتِ من عنده 🙃\nمن أراد الخير فرح به، ولو جاء على يد غيره.",
+    "هل تفرح بنجاح غيرك كما تفرح بنجاحك؟ 👇"
+   ],
+   "en": [
+    "🛞 He stops the wheel… because his name is not on it",
+    "A good project is turning, everyone is pushing, and he jams a stick in it.\nWhy? Because the success did not come from him 🙃\nWhoever wants good is happy to see it, even through someone else.",
+    "Are you as happy for others' success as for your own? 👇"
+   ],
+   "tags_ar": [
+    "#العمل_الجماعي",
+    "#التعاون"
+   ],
+   "tags_en": [
+    "#Teamwork",
+    "#ShareTheWin"
+   ]
+  },
+  "b04": {
+   "ar": [
+    "⛰️ لا أحد يولد على القمة… ولا في القاع",
+    "كلنا نبدأ من منتصف طريق جبلي.\nواحد يختار النزول لأنه أسهل، وآخر يصعد والريح في وجهه 🌬️\nالخيار أمامك كل يوم.",
+    "في أي اتجاه كانت خطوتك اليوم؟ 👇"
+   ],
+   "en": [
+    "⛰️ Nobody is born on the summit… or at the bottom",
+    "We all start halfway up a mountain road.\nOne chooses the way down because it is easier; another climbs with the wind in his face 🌬️\nThe choice is there every day.",
+    "Which way was your step today? 👇"
+   ],
+   "tags_ar": [
+    "#جهاد_النفس",
+    "#اختيارك"
+   ],
+   "tags_en": [
+    "#KeepClimbing",
+    "#YourChoice"
+   ]
+  },
+  "b05": {
+   "ar": [
+    "💭 بدأت بفكرة صغيرة… عن حق أخته",
+    "نصيبها على الطاولة أمامه، حقها كما شرعه الله. ثم همست له نفسه: أنت من ينفق عليها أصلًا.\nعذر بعد عذر، والطريق ينزل 🌑\nأوقف الفكرة من أولها، فالنزول سهل.",
+    "كيف توقف الفكرة السيئة قبل أن تكبر؟ 👇"
+   ],
+   "en": [
+    "💭 It began with a small thought… about his sister's share",
+    "Her share of the inheritance lay on the table, hers by right. Then came the whisper: you are the one who supports her anyway.\nExcuse after excuse, and the road goes down 🌑\nStop the thought at its start, because going down is easy.",
+    "How do you stop a bad thought before it grows? 👇"
+   ],
+   "tags_ar": [
+    "#حق_الأخت",
+    "#الميراث"
+   ],
+   "tags_en": [
+    "#Honesty",
+    "#StopItEarly"
+   ]
+  },
+  "b06": {
+   "ar": [
+    "🤝 عند الفراق… تذكّر أول يوم",
+    "اقتسما المحل، وبدأ كل واحد يعدّ أخطاء الآخر.\nثم نظرا إلى اللوحة التي علّقاها معًا يوم الافتتاح 🖼️\nللفراق أخلاق أيضًا: أن تستحضر ما كان بينكما من خير.",
+    "هل تذكر خيرًا لشخص افترقت عنه؟ 🤍"
+   ],
+   "en": [
+    "🤝 When you part… remember the first day",
+    "They divided the shop, and each began to count the other's mistakes.\nThen they looked at the picture they had hung together on opening day 🖼️\nParting has its manners too: bring back the good that was between you.",
+    "Can you recall something good about someone you parted from? 🤍"
+   ],
+   "tags_ar": [
+    "#الشراكة",
+    "#أخلاق_الفراق"
+   ],
+   "tags_en": [
+    "#PartWithGrace",
+    "#Partnership"
+   ]
+  },
+  "b07": {
+   "ar": [
+    "🌴 زرع نخلة… وينتظر تفاحًا",
+    "الولد لا يفعل ما نقوله له، بل ما يرانا نفعله.\nردّ الأب جاره بقسوة، فكبر الابن وردّ الناس بالطريقة نفسها 👦\nالمعلومة تُعوَّض في أي عمر، والتربية تبدأ من اليوم.",
+    "ما الخلق الذي تحب أن يراه أولادك فيك؟ 🌱"
+   ],
+   "en": [
+    "🌴 He planted a palm… and waits for apples",
+    "A child does not do what we say; he does what he sees us do.\nThe father turned a neighbour away harshly, and the grown son did the same to others 👦\nInformation can be learned at any age; upbringing starts today.",
+    "Which quality do you want your children to see in you? 🌱"
+   ],
+   "tags_ar": [
+    "#تربية_الأبناء",
+    "#القدوة"
+   ],
+   "tags_en": [
+    "#Parenting",
+    "#LeadByExample"
+   ]
+  },
+  "b08": {
+   "ar": [
+    "⚽ تريد أن تعرف أخلاق ابنك؟ العب معه كرة",
+    "هنا يظهر من لا يمرر الكرة، ومن ينسى من ساعده، ومن يستسلم عند أول هدف.\nوالجميل أن الملعب يكشف الخطأ ويصلحه في الوقت نفسه 🥅\nتربية لا تحتاج إلى سبورة.",
+    "أي لاعب كنت وأنت صغير؟ 😄"
+   ],
+   "en": [
+    "⚽ Want to know your son's character? Play football with him",
+    "Here you see who never passes, who forgets the one who helped him, and who gives up at the first goal.\nAnd the pitch shows the mistake and mends it at the same time 🥅\nA lesson that needs no blackboard.",
+    "Which player were you as a child? 😄"
+   ],
+   "tags_ar": [
+    "#تربية_الأطفال",
+    "#كرة_القدم"
+   ],
+   "tags_en": [
+    "#Football",
+    "#RaisingKids"
+   ]
+  },
+  "b09": {
+   "ar": [
+    "🌙 دورة تدريبية… كل سنة",
+    "بائع الماء يسقي الناس طول النهار، ولا يشرب حتى تغيب الشمس.\nإن استطعت أن تترك الماء، فستستطيع أن تترك ما تظن أنك لا تقدر عليه 💧\nرمضان يدرّب النفس على الالتزام، ويعلمها التقوى.",
+    "ما العادة التي ستتركها في رمضان القادم؟ 👇"
+   ],
+   "en": [
+    "🌙 A training course… every year",
+    "The water seller gives water to people all day and does not drink until sunset.\nIf you can leave water, you can leave what you think you cannot 💧\nRamadan trains the self in commitment and teaches it mindfulness of God.",
+    "Which habit will you leave next Ramadan? 👇"
+   ],
+   "tags_ar": [
+    "#رمضان",
+    "#الصيام"
+   ],
+   "tags_en": [
+    "#Ramadan",
+    "#Fasting"
+   ]
+  }
+ }
+}
