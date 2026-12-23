@@ -8,8 +8,9 @@ import { TAU, clamp, lerp, prog, ease, hash, rgba, env, hex2rgb, mixHex } from '
 import { idlePose, walkPose, blendPose, gestureOver, seatLegs, keyed, distance, hands, TWO_HANDS, BONE, POSE } from '../puppet.js';
 import * as PW from '../podcast_world.js';
 
-export const W = 1080, H = 1920, CAP_CY = 1196;          // captions end above y 1248: clear of the buttons of every app
-export const CHAR_H = 540, VIEW_CY = 760, FLOOR_WIDE = 1090; // a standing man, the optical centre, the floor's screen y in a wide shot
+export const W = 1080, H = 1920, CAP_CY = 1304;          // captions end near y 1365: above the name, the caption and the buttons of the apps
+export const CHAR_H = 540, VIEW_CY = 760, FLOOR_WIDE = 1090, DROP = 112; // (DROP: every framing is lowered by this many screen px, so the picture fills the frame)
+// a standing man, the optical centre, the floor's screen y in a wide shot
 const BACKENDS = { cinematic_25d: './style_25d.js', shadow_play: './style_shadow.js', diorama_3d: './style_3d.js', cine_debug: './style_debug.js' };
 const R = (window.R = { ready: false, fontsOk: {}, warnings: [], init, renderAt, get duration() { return D?.duration; } });
 const sm = (u) => u * u * (3 - 2 * u);
@@ -190,7 +191,7 @@ function shotState(S, s, t, acts, props) {
   if (s.drift === 'left') x -= 60 * (u - 0.5); if (s.drift === 'right') x += 60 * (u - 0.5);
   const pitch = { eye: 0, low: -1, high: 1, top: 2 }[s.angle] ?? 0;
   if (pitch < 0) y += 30; if (pitch > 0) y -= 20;
-  return { x, y, z, side, pitch, depth };
+  return { x, y: y + DROP / z, z, side, pitch, depth };
 }
 const mixCam = (a, b, u) => { const o = {}; for (const k of Object.keys(b)) o[k] = k === 'z' ? Math.exp(lerp(Math.log(a.z), Math.log(b.z), u)) : lerp(a[k], b[k], u); return o; };
 export function view(S, t) {
@@ -354,13 +355,13 @@ function drawCounters(S, t) {
 }
 function drawCover(t) {
   const a = t < D.cover ? 1 : 1 - (t - D.cover) / 0.45; if (a <= 0) return; const c = CAP(), dk = B.LOOK?.cover || '#0c0910';
-  ctx.save(); ctx.globalAlpha = a; const g = ctx.createLinearGradient(0, 1000, 0, H); g.addColorStop(0, rgba(dk, 0)); g.addColorStop(0.26, rgba(dk, 0.82)); g.addColorStop(1, rgba(dk, 0.96)); ctx.fillStyle = g; ctx.fillRect(0, 1000, W, H - 1000);
+  ctx.save(); ctx.globalAlpha = a; const g = ctx.createLinearGradient(0, 1080, 0, H); g.addColorStop(0, rgba(dk, 0)); g.addColorStop(0.26, rgba(dk, 0.82)); g.addColorStop(1, rgba(dk, 0.96)); ctx.fillStyle = g; ctx.fillRect(0, 1080, W, H - 1080);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
-  ctx.font = '700 52px "Tajawal"'; ctx.fillStyle = c.key; ctx.fillText(D.series, 540, 1208); const sw = ctx.measureText(D.series).width / 2 + 34;
-  ctx.strokeStyle = rgba(c.key, 0.7); ctx.lineWidth = 2.5; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(540 + s * sw, 1208); ctx.lineTo(540 + s * (sw + 96), 1208); ctx.stroke(); }
+  ctx.font = '700 52px "Tajawal"'; ctx.fillStyle = c.key; ctx.fillText(D.series, 540, 1300); const sw = ctx.measureText(D.series).width / 2 + 34;
+  ctx.strokeStyle = rgba(c.key, 0.7); ctx.lineWidth = 2.5; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(540 + s * sw, 1300); ctx.lineTo(540 + s * (sw + 96), 1300); ctx.stroke(); }
   let px = 158; ctx.font = `700 ${px}px "Aref Ruqaa"`; const w = ctx.measureText(D.title).width; if (w > 930) { px = Math.floor(px * 930 / w); ctx.font = `700 ${px}px "Aref Ruqaa"`; }
-  ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 26; ctx.fillStyle = c.ink; ctx.fillText(D.title, 540, 1398); ctx.shadowBlur = 0;
-  ctx.font = '700 38px "Tajawal"'; ctx.fillStyle = rgba(c.ink, 0.82); ctx.fillText(D.credit, 540, 1538); ctx.restore();
+  ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 26; ctx.fillStyle = c.ink; ctx.fillText(D.title, 540, 1474); ctx.shadowBlur = 0;
+  ctx.font = '700 38px "Tajawal"'; ctx.fillStyle = rgba(c.ink, 0.82); ctx.fillText(D.credit, 540, 1604); ctx.restore();
 }
 
 // ================================================================ film finish
