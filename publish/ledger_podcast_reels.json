@@ -1549,6 +1549,30 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxzwx4mk043d0utjzfiesusx",
   "video_sha256": "7f8d20f8aa8ee18ad31d313e168dea1bc65252dcbd6c82a74de0bb816071cadb"
  },
+ "l02": {
+  "creative": "صمم حياتك - لعبة المطرقة - l02",
+  "import_id": "cmy0jvqae04gp3dqb566qgphd",
+  "published_at": "2026-12-23T19:55:54+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0jxsi704jt0utju0bgtewo",
+  "video_sha256": "3e6cd22ea169fe80410145d4b08d651ec99bc6436f30196b0ff5943ac25b1ee7"
+ },
+ "l04": {
+  "creative": "صمم حياتك - تمشي ببوصلة غيرك - l04",
+  "import_id": "cmy0jvqae04gp3dqb566qgphd",
+  "published_at": "2026-12-23T19:55:54+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0jy0yp04k40utj4vtwnco3",
+  "video_sha256": "a3e2cd916b95d2ebc13c4fa96edf09cf784b1af2d7e496f94f0bcc0d9070d5cb"
+ },
+ "n01": {
+  "creative": "القوة النفسية - تطفئ شمعة وتوقد جمرا - n01",
+  "import_id": "cmy0jvqae04gp3dqb566qgphd",
+  "published_at": "2026-12-23T19:55:54+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0jyc0m04kg0utjwzcf3ear",
+  "video_sha256": "c2f1b7330e6e6a05276cc0c9be56c32c8341566dc18d3aeb54ebda21fe509282"
+ },
  "n02": {
   "creative": "القوة النفسية - طابور بلا تأفف - n02",
   "import_id": "cmy0e8akb04cf3dqbgmhwexkk",
@@ -1556,6 +1580,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0e9kwi04dt0utj5qbkmicn",
   "video_sha256": "147f7ad953db19dffa4aa4dcd021f950ec1e92e005658ffc88a8eb9a25d37a97"
+ },
+ "n03": {
+  "creative": "القوة النفسية - نفسك تعرج فارفق بها - n03",
+  "import_id": "cmy0jvqae04gp3dqb566qgphd",
+  "published_at": "2026-12-23T19:55:54+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0jyof304kr0utjjz47avmr",
+  "video_sha256": "97870db80fc81fb10890b02ff49fbea6017fad368d0467288b8b9904e3c6bcc4"
  },
  "n04": {
   "creative": "القوة النفسية - من بقي في الصورة - n04",

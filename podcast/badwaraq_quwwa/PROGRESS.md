@@ -1,14 +1,14 @@
-# Podcast reels (badwaraq_quwwa): progress (generated 2026-12-23 19:35 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (badwaraq_quwwa): progress (generated 2026-12-23 19:55 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 17 · storyboards 17 · gate passed 17 · pass-2 words 17 · built 8 · published 8
+**Totals:** clips 17 · storyboards 17 · gate passed 17 · pass-2 words 17 · built 10 · published 10
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
-| n01 | تطفئ شمعة وتوقد جمرا | 58 s | shadow_play | yes | PASSED | yes | - | - |
+| n01 | تطفئ شمعة وتوقد جمرا | 58 s | shadow_play | yes | PASSED | yes | yes | draft |
 | n02 | طابور بلا تأفف | 52 s | diorama_3d | yes | PASSED | yes | yes | draft |
-| n03 | نفسك تعرج فارفق بها | 58 s | shadow_play | yes | PASSED | yes | - | - |
+| n03 | نفسك تعرج فارفق بها | 58 s | shadow_play | yes | PASSED | yes | yes | draft |
 | n04 | من بقي في الصورة | 44 s | shadow_play | yes | PASSED | yes | yes | draft |
 | n05 | أعطال على الطريق | 65 s | diorama_3d | yes | PASSED | yes | - | - |
 | n06 | أربع نجوم لا تكفي | 70 s | diorama_3d | yes | PASSED | yes | yes | draft |
