@@ -119,23 +119,17 @@ export function splash(c, K, api, s, at, { a = 1, size = 1, col = '226,240,244' 
     c.strokeStyle = `rgba(${col},${a * (0.30 + 0.50 * K.rnd(i, 55)) * Math.min(1, 1.5 - s)})`; c.lineWidth = Math.max(1, k0 * (0.006 + 0.016 * K.rnd(i, 54) ** 3)); c.beginPath(); c.moveTo(b.x, b.y); c.lineTo(q.x, q.y); c.stroke(); }
   c.restore();
 }
-// the fish's way in the sea, about half a metre wide: the plate with the way (`open`) shown along its middle line up to `u` (0..1); WAY = coast_more.py
-const WAY = [[-4.30, 24.20], [-5.3, 25.3], [-6.6, 27.4], [-8.0, 30.8], [-10.2, 36.0], [-14.0, 44.0], [-19.0, 54.0], [-24.0, 66.0]];      // it begins where the fish went in
-const curve = (() => { const P = WAY, g = [], out = [], at = (i) => P[i] || (i < 0 ? [2 * P[0][0] - P[1][0], 2 * P[0][1] - P[1][1]] : [2 * P[7][0] - P[6][0], 2 * P[7][1] - P[6][1]]);
-  for (let i = 0; i < 7; i++) for (let k = 0; k < 40; k++) { const f = k / 40, [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)]; g.push([0, 1].map((j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * f + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * f * f + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * f ** 3))); }
-  g.push(P[7]); let s = 0; const S = g.map((p, i) => (s += i ? Math.hypot(p[0] - g[i - 1][0], p[1] - g[i - 1][1]) : 0)); for (let n = 0, i = 0; n <= 200; n++) { const q = (n / 200) * s; while (i < g.length - 2 && S[i + 1] < q) i++; const f = (q - S[i]) / (S[i + 1] - S[i]); out.push([g[i][0] + (g[i + 1][0] - g[i][0]) * f, g[i][1] + (g[i + 1][1] - g[i][1]) * f]); }
-  return { P: out, len: s }; })();
-export function openWay(c, K, api, t, open, u, o = {}) {
-  if (u <= 0) return; u = Math.min(1, u); const st = api.set, n = Math.max(2, Math.round(u * 200)), A = [], B2 = [], M = [], w0 = 0.62;
-  for (let i = 0; i <= n; i++) { const p = curve.P[i], q = curve.P[Math.min(200, i + 1)], r = curve.P[Math.max(0, i - 1)], l = Math.hypot(q[0] - r[0], q[1] - r[1]) || 1, nx = -(q[1] - r[1]) / l, ny = (q[0] - r[0]) / l, w = u >= 1 ? w0 : w0 * Math.min(1, ((n - i) / 6) ** 0.6 + 0.02);
-    A.push(st.project(api.cam, [p[0] + nx * w, p[1] + ny * w, 0])); B2.push(st.project(api.cam, [p[0] - nx * w, p[1] - ny * w, 0])); M.push(st.project(api.cam, [p[0], p[1], 0.02])); }
-  const im = st.render(open, st.camera(open, o.cam || {}), t, ['back'], { ...(o.grade || {}), focus: o.focus }); c.save(); c.beginPath(); A.forEach((p, i) => (i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y))); for (let i = n; i >= 0; i--) c.lineTo(B2[i].x, B2[i].y); c.closePath(); c.clip(); c.drawImage(im, 0, 0); c.restore();
-  // a few flecks of foam running along its sides, and the water stirred at its head
-  c.save(); c.filter = 'blur(1px)'; const fm = o.foam || '236,244,248';
-  for (let i = 0; i < 44; i++) { const f = (K.rnd(i, 61) + t * 0.05 * (0.6 + K.rnd(i, 62))) % 1, k = Math.round(f * 200); if (k > n - 2 || k < 3) continue; const e = i % 2 ? A : B2, m = M[k], g = 0.62 + 0.16 * K.rnd(i, 63), p = { x: m.x + (e[k].x - m.x) * g, y: m.y + (e[k].y - m.y) * g }, r = m.k * (0.02 + 0.045 * K.rnd(i, 64));
-    c.fillStyle = `rgba(${fm},${0.42 * Math.max(0, Math.sin(t * (1.6 + K.rnd(i, 65)) + i)) * (o.a ?? 1)})`; c.beginPath(); c.ellipse(p.x, p.y, r * 1.8, r * 0.55, 0, 0, 7); c.fill(); }
-  if (u < 1) { const m = M[n]; for (let i = 0; i < 12; i++) { const h = K.rnd(i, 71) * 6.283, d = (0.08 + 0.34 * K.rnd(i, 72)) * (0.75 + 0.25 * Math.sin(t * 9 + i)), r = m.k * (0.04 + 0.08 * K.rnd(i, 73)); c.fillStyle = `rgba(${fm},${0.20 * Math.min(1, (1 - u) * 8)})`; c.beginPath(); c.ellipse(m.x + Math.cos(h) * d * m.k, m.y + Math.sin(h) * d * m.k * 0.4, r * 1.4, r * 0.55, 0, 0, 7); c.fill(); } }
-  c.restore();
+// the fish's way in the sea (coast_more.open_way): the plate with the open furrow is laid over the same plate with the sea closed, from
+// where the fish went in out to `head` metres; both hold the same water, so only the furrow differs. No glow, a little foam at its head.
+const LAND = [-4.30, 24.20], OUT = [-0.15, 0.98869];                       // coast_more.LAND, TO
+let WM, WX;
+export function openWay(c, K, api, t, open, head, { cam = {}, grade = {}, focus, foam = '236,244,248', far = 100 } = {}) {
+  const st = api.set, D = Math.min(head, far); if (D <= 0.05) return; if (!WM) [WM, WX] = K.mk(W, H); clean(WX);
+  const at = (m, g) => st.project(api.cam, [LAND[0] + OUT[0] * m + OUT[1] * g, LAND[1] + OUT[1] * m - OUT[0] * g, 0]), n = 40, ms = [-0.9, ...Array.from({ length: n + 1 }, (_, i) => D * (i / n) ** 2)];
+  WX.filter = 'blur(4px)'; WX.beginPath(); ms.forEach((m, i) => { const q = at(m, -0.85); i ? WX.lineTo(q.x, q.y) : WX.moveTo(q.x, q.y); }); [...ms].reverse().forEach((m) => { const q = at(m, 0.85); WX.lineTo(q.x, q.y); }); WX.closePath();
+  const y0 = at(D, 0).y, y1 = at(Math.max(0, D - (head < far ? 0.8 + 0.10 * D : 0.5 * D)), 0).y + 1, G = WX.createLinearGradient(0, y0, 0, y1); G.addColorStop(0, 'rgba(0,0,0,0)'); G.addColorStop(1, 'rgba(0,0,0,1)'); WX.fillStyle = G; WX.fill();            // it closes softly at its head
+  WX.filter = 'none'; WX.globalCompositeOperation = 'source-in'; WX.drawImage(st.render(open, st.camera(open, cam), t, ['back'], { ...grade, focus }), 0, 0); WX.globalCompositeOperation = 'source-over'; c.drawImage(WM, 0, 0);
+  if (head < far) { const m = at(D, 0); c.save(); c.filter = 'blur(1px)'; for (let i = 0; i < 14; i++) { const h = K.rnd(i, 71) * 6.283, d = (0.08 + 0.34 * K.rnd(i, 72)) * (0.75 + 0.25 * Math.sin(t * 9 + i)), r = m.k * (0.04 + 0.08 * K.rnd(i, 73)); c.fillStyle = `rgba(${foam},0.20)`; c.beginPath(); c.ellipse(m.x + Math.cos(h) * d * m.k, m.y + Math.sin(h) * d * m.k * 0.4, r * 1.4, r * 0.55, 0, 0, 7); c.fill(); } c.restore(); }
 }
 
 // ---- transitions around a cut of the film: F.draw(ctx, t) is redrawn, so they stay pure functions of t

@@ -91,42 +91,34 @@ def sky_colours(s, stops):
 
 
 # ------------------------------------------------------------------ the fish's way in the sea (18:61, 63): a narrow open way
-WAY = [(-4.30, 24.20), (-5.3, 25.3), (-6.6, 27.4), (-8.0, 30.8), (-10.2, 36.0), (-14.0, 44.0), (-19.0, 54.0), (-24.0, 66.0)]   # from where the fish enters (leap3d.LAND)
+LAND, TO = (-4.30, 24.20), -0.15                                         # where the fish enters (leap3d.LAND); x of its heading out to sea
 
 
-def way_curve(n=900):
-    """The middle line of the way, evenly spaced: (n, 2) points from the fish's entry out to sea."""
-    P = np.array(WAY, float); t = np.arange(len(P)); u = np.linspace(0, len(P) - 1, 4000); out = []
-    for k in range(2):                                                                                  # Catmull-Rom
-        p = np.concatenate([[2 * P[0, k] - P[1, k]], P[:, k], [2 * P[-1, k] - P[-2, k]]]); i = np.clip(np.floor(u).astype(int), 0, len(t) - 2); f = u - i
-        a, b, c, d = p[i], p[i + 1], p[i + 2], p[i + 3]
-        out.append(0.5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f ** 2 + (3 * b - a - 3 * c + d) * f ** 3))
-    C = np.stack(out, -1); s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(C, axis=0).T))]); q = np.linspace(0, s[-1], n)
-    return np.stack([np.interp(q, s, C[:, k]) for k in range(2)], -1), q
-
-
-def open_way(s, half=0.18):
-    """The way of one fish: a furrow about half a metre wide that stays open in the sea, dark water inside, hardly any foam."""
-    sea = next(o for o in s.layers["back"] if o.name.startswith("sea")); me = sea.data; C, q = way_curve(); wide = 2.3
-    n0 = 44; d0 = (C[0] - C[4]) / np.linalg.norm(C[0] - C[4]); back = np.linspace(wide, wide / n0, n0)   # still water behind its beginning closes the mesh
-    C = np.concatenate([C[0] + d0 * back[:, None], C]); q = np.concatenate([-back, q])
-    T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; Nn = np.stack([T[:, 1], -T[:, 0]], -1)
-    v = np.zeros(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", v); v = v.reshape(-1, 3)
-    near = (v[:, 0] > -34) & (v[:, 0] < 4) & (v[:, 1] > 18) & (v[:, 1] < 72); idx = np.where(near)[0]; D = np.full(len(v), 99.0)
-    for a in range(0, len(idx), 4000):
-        k = idx[a:a + 4000]; D[k] = np.hypot(v[k, None, 0] - C[None, :, 0], v[k, None, 1] - C[None, :, 1]).min(1)
+def open_way(s, half=0.13, length=120.0):
+    """The way of one fish: a furrow about half a metre wide that stays open in the water, straight out to sea, dark water inside,
+    uneven sides, only a few streaks of foam."""
+    sea = next(o for o in s.layers["back"] if o.name.startswith("sea")); me = sea.data; wide = 2.3; h = np.array([TO, math.sqrt(1 - TO * TO)]); nn = np.array([h[1], -h[0]])
+    u = np.linspace(0, 1, 1500); q = np.concatenate([np.linspace(-wide, 0, 47)[:-1], length * (0.22 * u + 0.78 * u ** 2.6)])                    # fine near the lens
+    v = np.zeros(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", v); v = v.reshape(-1, 3); rel = v[:, :2] - np.array(LAND)
+    al, ac = rel @ h, np.abs(rel @ nn); gone = np.where((al > -wide + 0.45) & (al < length - 0.45) & (ac < wide - 0.45))[0]
     import bmesh
     bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
-    bmesh.ops.delete(bm, geom=[bm.verts[int(i)] for i in np.where(D < wide - 0.45)[0]], context="VERTS"); bm.to_mesh(me); bm.free()
-    lat = np.concatenate([np.linspace(-wide, -0.8, 20)[:-1], np.linspace(-0.8, 0.8, 101), np.linspace(0.8, wide, 20)[1:]])
-    S_, W_ = np.meshgrid(q, lat, indexing="ij"); L = q[-1]; k = np.clip(S_ / 0.7, 0, 1); on = k * k * (3 - 2 * k)      # 0 before its beginning
-    hw = half * (0.92 + 0.20 * np.clip(S_ / 30, 0, 1)) * (1 + 0.14 * (fbm(S_ * 0.9, W_ * 0 + 3, 3) - 0.5) * 2) * np.sqrt(np.clip(S_ / 0.8, 0, 1)) * np.clip((L - S_) / 5, 0, 1) ** 0.5 + 0.012
-    X = C[:, None, 0] + Nn[:, None, 0] * W_; Y = C[:, None, 1] + Nn[:, None, 1] * W_; g = ground(X, Y); a = np.abs(W_)
-    e = np.clip((a - hw) / 0.15, 0, 1); wall = 1 - (1 - e) ** 2.0                                        # 0 in the way, 1 in the standing water
-    deep = np.maximum(-0.30 + 0.07 * (fbm(X * 2.1 + 7, Y * 2.1, 3) - 0.5), g + 0.03)                     # water at a lower level, never the sand
-    lip = 0.030 * np.exp(-((a - hw - 0.17) / 0.06) ** 2) * (0.5 + fbm(S_ * 1.7 + 9, W_ * 2.0, 3)) * np.clip(-g / 0.12, 0, 1)
+    bmesh.ops.delete(bm, geom=[bm.verts[int(i)] for i in gone], context="VERTS"); bm.to_mesh(me); bm.free()
+    lat = np.concatenate([np.linspace(-wide, -0.9, 20)[:-1], np.linspace(-0.9, 0.9, 121), np.linspace(0.9, wide, 20)[1:]])
+    S_, W_ = np.meshgrid(q, lat, indexing="ij"); k = np.clip(S_ / 0.6, 0, 1); on = k * k * (3 - 2 * k); sg = (W_ > 0) * 40.0                 # on: 0 before its beginning
+    hw = half * (0.50 + 0.95 * fbm(S_ * 0.7 + sg, S_ * 0 + 3, 2)) * np.sqrt(np.clip(S_ / 0.7, 0, 1)) * np.clip((length - S_) / 60, 0, 1) ** 0.5 + 0.008
+    X = LAND[0] + h[0] * S_ + nn[0] * W_; Y = LAND[1] + h[1] * S_ + nn[1] * W_; g = ground(X, Y); a = np.abs(W_); d = np.clip(-g / 2.6, 0, 1) ** 0.8
+    e = np.clip((a - hw) / 0.19, 0, 1); wall = e * e * (3 - 2 * e)                                      # 0 in the way, 1 in the standing water: a soft shoulder
+    deep = np.maximum(-0.34 + 0.05 * (fbm(X * 2.1 + 7, Y * 2.1, 3) - 0.5), g + 0.02)                    # water at a lower level, never the sand
+    lip = 0.035 * np.exp(-((a - hw - 0.22) / 0.08) ** 2) * fbm(S_ * 0.9 + sg, W_ * 1.5, 3) * np.clip(-g / 0.12, 0, 1)
     Z = (deep * (1 - wall) + lip * wall) * on - 0.003
-    d = np.clip(-g / 2.6, 0, 1) ** 0.8; n1 = fbm(X * 2.6, Y * 2.6, 4)
-    foam = np.exp(-((a - hw - 0.17) / 0.045) ** 2) * np.clip((n1 - 0.44) / 0.16, 0, 1) * 0.70 * on * np.clip((L - S_) / 9, 0, 1)
-    depth = d + (np.where(e > 0.02, 0.45 + 0.60 * (1 - e) ** 1.2, 1.15) - d) * np.where(wall < 0.985, on, 0)                 # dark inside, its sides in their own shade
-    m = mesh_grid("sea_way", X, Y, Z, {"side": 0 * X, "depth": depth, "foam": np.clip(foam, 0, 1)}); m.data.materials.append(me.materials[0]); s.add(m, "back")
+    n1, n2 = fbm(X * 0.9, Y * 0.9, 4), fbm(X * 0.35 + 9, Y * 0.35, 3); dd = -g                          # the foam lines of the shore go on up to its edge (coast.build)
+    shore = np.clip(1 - np.abs(dd - 0.045 - 0.05 * n2) / 0.05, 0, 1) + 0.75 * np.clip(1 - np.abs(dd - 0.24 - 0.14 * n2) / 0.05, 0, 1) * (n1 > 0.46)
+    loose = np.exp(-((a - hw - 0.20) / 0.04) ** 2) * np.clip((fbm(S_ * 0.45 + sg, W_ * 0 + 21, 3) - 0.56) / 0.10, 0, 1) * np.clip((fbm(X * 5, Y * 5, 2) - 0.30) / 0.3, 0, 1) * np.clip(1.2 - S_ / 60, 0, 1)
+    foam = np.clip(shore * (dd < 2) * np.where(e < 1, wall, 1) + 0.8 * loose * on, 0, 1)
+    inner = np.minimum(d + 0.62, 1.15)
+    depth = d + (inner - d) * (1 - wall) * on
+    m = mesh_grid("sea_way", X, Y, Z, {"side": 0 * X, "depth": depth, "foam": foam, "calm": (1 - wall) * on})
+    mat = me.materials[0].copy(); N, L = mat.node_tree.nodes, mat.node_tree.links; ro = N["Principled BSDF"].inputs["Roughness"]; src = ro.links[0].from_socket      # no mirror of the sky inside: plain dark water
+    at = N.new("ShaderNodeAttribute"); at.attribute_name = "calm"; ma = N.new("ShaderNodeMath"); ma.operation = "MULTIPLY_ADD"; ma.inputs[1].default_value = 0.55
+    L.new(at.outputs["Fac"], ma.inputs[0]); L.new(src, ma.inputs[2]); L.new(ma.outputs[0], ro); m.data.materials.append(mat); s.add(m, "back")
