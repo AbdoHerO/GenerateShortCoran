@@ -117,3 +117,6 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
 - 18:50: **`musa_khidr_part2_yt.mp4` exported and checked** (52.5 s, voice heard back 99 to 100 %, no black or frozen frames, sheet looked at). Next in the queue: `video 2`, `video 4`, `videoyt 4`, `6`, `1`, `video 3`, `videoyt 3`.
   **Yunus Parts 1 and 6: review fixes accepted** (`out/wip/yn3d_fixes_town.png`). Part 1 can be exported. Part 6 waits for the plate `town_lane v2` (in the queue after the other Yunus plates); then `heal.py town_lane v2`
   (starts by itself: scratchpad `heal_v2.sh`), SET3D and MOTION again on the real plate, then its export. Weekly usage 97 % at 18:40.
+- 19:02: **Yunus Parts 2, 3, 4: review fixes accepted** (`out/wip/yn3d_fixes_sea.png`; SET3D and MOTION OK in both versions): 68:49 shows the empty coast from far, his light only from 68:50 on calm water. They can be exported.
+  **Part 1 held:** a grey band on the horizon through the gate (6.3 s, 20.5 s), from `heal.py` on the `town_aft` plate; the town writer repairs it, then SET3D and MOTION again.
+  Lesson: SET3D does not see a plate's end where live sea or sky fills the hole: look at the edges by eye. One browser at a time per writer (out of memory at 18:00).
