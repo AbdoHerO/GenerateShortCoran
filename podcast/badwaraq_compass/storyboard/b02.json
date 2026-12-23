@@ -31,7 +31,7 @@
     {"at": 6.4, "do": "gesture", "who": "K", "g": "read", "dur": 1.4},
     {"at": 7.9, "do": "gesture", "who": "K", "g": "shake_head", "dur": 0.8}
    ]},
-  {"at": 8.8, "set": "market", "mood": "warm", "transition": "whip", "camera": {"shot": "full", "on": ["K", "g1"], "side": 0.2, "drift": "in"}, "cast": {"K": {"x": 860, "dir": -1}, "A": {"x": 200, "dir": 1}, "B": {"x": 390, "dir": 1}}, "props": [{"id": "g1", "kind": "gears", "state": 1, "s": 1.2, "x": 620, "y": 0}, {"id": "bg", "kind": "bag", "state": 0.9, "x": 1000}, {"id": "w", "kind": "contract", "held_by": "K"}, {"id": "ln", "kind": "lantern", "state": 1, "x": 760, "y": 760}],
+  {"at": 8.8, "set": "market", "mood": "warm", "transition": "whip", "camera": {"shot": "full", "on": ["K", "g1"], "side": 0.2, "drift": "in"}, "cast": {"K": {"x": 870, "dir": -1}, "A": {"x": 130, "dir": 1}, "B": {"x": 390, "dir": 1}}, "props": [{"id": "g1", "kind": "gears", "state": 1, "s": 1.2, "x": 620, "y": 0}, {"id": "bg", "kind": "bag", "state": 0.9, "x": 1000}, {"id": "w", "kind": "contract", "held_by": "K"}, {"id": "ln", "kind": "lantern", "state": 1, "x": 760, "y": 760}],
    "beats": [
     {"at": 8.9, "do": "gesture", "who": "A", "g": "push", "dur": 1.8},
     {"at": 9.0, "do": "gesture", "who": "B", "g": "push", "dur": 1.8},

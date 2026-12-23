@@ -50,9 +50,9 @@
     {"at": 23.6, "do": "shot", "shot": "full", "on": ["O", "A"], "side": 0.2, "drift": "in"},
     {"at": 23.8, "do": "gesture", "who": "A", "g": "nod", "dur": 1.2}
    ]},
-  {"at": 25.3, "set": "mountain", "mood": "dawn", "transition": "push", "camera": {"shot": "full", "on": ["A", "ps"], "side": -0.3, "drift": "in"}, "cast": {"A": {"x": 400, "dir": 1}, "Y": {"x": 760, "dir": 1}}, "props": [{"id": "ps", "kind": "signpost", "s": 1.1, "x": 580, "y": 0}, {"id": "st", "kind": "stones", "x": 960}, {"id": "pl", "kind": "plant", "state": 0.4, "x": 200}, {"id": "bg", "kind": "bag", "held_by": "A", "state": 0.3}],
+  {"at": 25.3, "set": "mountain", "mood": "dawn", "transition": "push", "camera": {"shot": "full", "on": ["A", "ps"], "side": -0.3, "drift": "in"}, "cast": {"A": {"x": 340, "dir": 1}, "Y": {"x": 110, "dir": 1}}, "props": [{"id": "ps", "kind": "signpost", "s": 1.1, "x": 590, "y": 0}, {"id": "st", "kind": "stones", "d": 1, "x": 1010}, {"id": "pl", "kind": "plant", "state": 0.4, "d": 2, "x": 900}, {"id": "bg", "kind": "bag", "held_by": "A", "state": 0.3}],
    "beats": [
-    {"at": 25.6, "do": "walk_to", "who": "A", "x": 440, "dur": 0.8},
+    {"at": 25.6, "do": "walk_to", "who": "A", "x": 390, "dur": 0.8},
     {"at": 27.0, "do": "gesture", "who": "A", "g": "think", "dur": 1.4},
     {"at": 28.4, "do": "shot", "shot": "medium", "on": "A", "side": 0.3, "drift": "in"},
     {"at": 29.6, "do": "gesture", "who": "A", "g": "point", "dur": 1.3},
@@ -65,11 +65,11 @@
     {"at": 34.8, "do": "walk_to", "who": "A", "x": 800, "dur": 2.0},
     {"at": 35.0, "do": "gesture", "who": "Y", "g": "wave_small", "dur": 1.0},
     {"at": 36.5, "do": "shot", "shot": "wide", "side": -0.3, "drift": "left"},
-    {"at": 36.8, "do": "run_to", "who": "Y", "x": -80, "dur": 2.2},
+    {"at": 36.8, "do": "run_to", "who": "Y", "x": -160, "dur": 1.8},
     {"at": 38.2, "do": "fx", "kind": "dust", "dur": 1.6},
     {"at": 39.0, "do": "gesture", "who": "A", "g": "think", "dur": 1.0}
    ]},
-  {"at": 40.1, "set": "mountain", "mood": "dusk", "transition": "whip", "camera": {"shot": "medium", "on": "A", "side": -0.3, "drift": "in"}, "cast": {"A": {"x": 460, "dir": 1}}, "props": [{"id": "st", "kind": "stones", "x": 700}, {"id": "tr", "kind": "tree", "state": 0.6, "d": 2, "x": 960}, {"id": "bg", "kind": "bag", "held_by": "A", "state": 0.8}, {"id": "ln", "kind": "lantern", "state": 0, "x": 1000, "y": 640}],
+  {"at": 40.1, "set": "mountain", "mood": "dusk", "transition": "whip", "camera": {"shot": "medium", "on": "A", "side": -0.3, "drift": "in"}, "cast": {"A": {"x": 460, "dir": 1}}, "props": [{"id": "st", "kind": "stones", "x": 840}, {"id": "tr", "kind": "tree", "state": 0.6, "d": 2, "x": 960}, {"id": "bg", "kind": "bag", "held_by": "A", "state": 0.8}, {"id": "ln", "kind": "lantern", "state": 0, "x": 1000, "y": 640}],
    "beats": [
     {"at": 40.3, "do": "gesture", "who": "A", "g": "open", "dur": 1.2},
     {"at": 42.7, "do": "shot", "shot": "wide", "side": 0.2, "drift": "in"},

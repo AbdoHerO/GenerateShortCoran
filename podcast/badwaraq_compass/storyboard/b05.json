@@ -12,10 +12,10 @@
   {"at": 0, "set": "home", "mood": "night", "transition": "cut", "camera": {"shot": "wide", "side": -0.3, "drift": "in"}, "cast": {"A": {"x": 330, "dir": 1, "pose": "sit"}}, "props": [{"id": "ch", "kind": "chair", "x": 330}, {"id": "t", "kind": "table", "s": 1.3, "x": 560}, {"id": "m1", "kind": "money", "s": 0.8, "x": 480, "y": 190}, {"id": "m2", "kind": "money", "s": 0.8, "x": 660, "y": 190}, {"id": "l", "kind": "lamp", "state": 1, "x": 960}, {"id": "ch2", "kind": "chair", "dir": -1, "x": 830}, {"id": "d", "kind": "door", "state": 0, "d": 3, "x": 1010}],
    "beats": [
     {"at": 0.1, "do": "prop", "id": "l", "state": 0.25, "dur": 0.3},
-    {"at": 0.3, "do": "light", "to": 0.6, "dur": 0.5},
+    {"at": 0.3, "do": "light", "to": 0.8, "dur": 0.5},
     {"at": 0.6, "do": "gesture", "who": "A", "g": "think", "dur": 2},
     {"at": 1.4, "do": "prop", "id": "l", "state": 1, "dur": 0.5},
-    {"at": 1.6, "do": "light", "to": 1, "dur": 0.6},
+    {"at": 1.6, "do": "light", "to": 1.15, "dur": 0.6},
     {"at": 2.4, "do": "shot", "shot": "medium", "on": "A", "side": 0.3, "drift": "in"},
     {"at": 3.1, "do": "gesture", "who": "A", "g": "shake_head", "dur": 1.2},
     {"at": 4.4, "do": "gesture", "who": "A", "g": "shrug", "dur": 1.2},
@@ -81,13 +81,13 @@
     {"at": 41.3, "do": "shot", "shot": "wide", "side": -0.3, "drift": "left"},
     {"at": 41.5, "do": "run_to", "who": "A", "x": 900, "dur": 1.2},
     {"at": 42.3, "do": "prop", "id": "l3", "state": 0, "dur": 0.5},
-    {"at": 42.9, "do": "light", "to": 0.6, "dur": 0.8},
+    {"at": 42.9, "do": "light", "to": 0.85, "dur": 0.8},
     {"at": 43.4, "do": "shot", "shot": "full", "on": "A", "side": 0.3, "drift": "in"},
     {"at": 43.6, "do": "gesture", "who": "A", "g": "head_in_hands", "dur": 1.2},
     {"at": 44.6, "do": "shot", "shot": "wide", "side": -0.2, "drift": "out"},
     {"at": 44.8, "do": "turn", "who": "A"},
     {"at": 45.0, "do": "prop", "id": "l1", "state": 1, "dur": 0.8},
-    {"at": 45.4, "do": "light", "to": 0.85, "dur": 0.8},
+    {"at": 45.4, "do": "light", "to": 1.1, "dur": 0.8},
     {"at": 45.8, "do": "walk_to", "who": "A", "x": 760, "dur": 0.9}
    ]}
  ]

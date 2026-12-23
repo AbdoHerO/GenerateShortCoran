@@ -35,8 +35,8 @@
    "beats": [
     {"at": 15.4, "do": "walk_to", "who": "M", "x": 380, "dur": 3.4},
     {"at": 17.4, "do": "fx", "kind": "birds", "dur": 3},
-    {"at": 18.7, "do": "shot", "shot": "full", "on": "M", "side": -0.3, "drift": "in"},
-    {"at": 19.0, "do": "gesture", "who": "M", "g": "read", "dur": 2.6},
+    {"at": 18.7, "do": "shot", "shot": "full", "on": ["tr", "pl"], "side": -0.3, "drift": "in"},
+    {"at": 19.0, "do": "prop", "id": "pl", "state": 0.6, "dur": 1.8},
     {"at": 21.2, "do": "shot", "shot": "wide", "side": -0.2, "drift": "in"},
     {"at": 21.4, "do": "prop", "id": "ln", "state": 1, "dur": 1.2},
     {"at": 22.0, "do": "mood", "to": "night", "dur": 3},

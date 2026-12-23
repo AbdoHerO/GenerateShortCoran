@@ -3,89 +3,795 @@
  "style": "diorama_3d",
  "title": "ذاكرة لحظة الانفصال",
  "summary": "Two partners close their small shop and split it object by object, each one stirring an old complaint. When one of them lifts the photo of the opening day, the empty shop fills again with the evening they built it; they part with a handshake, and the photo stays lit between them.",
- "emphasis": ["الانفصال", "التجارة", "إيجابية", "السلبية", "الذاكرة", "ثقافة"],
+ "emphasis": [
+  "الانفصال",
+  "التجارة",
+  "إيجابية",
+  "السلبية",
+  "الذاكرة",
+  "ثقافة"
+ ],
  "thumb_at": 32.6,
- "no_captions": [[20.85, 23.95], [25.5, 25.75], [40.3, 41.0]],
- "caption_fix": {"ويك": "وياك", "فلسعة": "فلسفة"},
- "cast": {"P": {"kind": "man", "look": 1}, "Q": {"kind": "man", "look": 3}},
+ "no_captions": [
+  [
+   20.85,
+   23.95
+  ],
+  [
+   25.26,
+   25.3
+  ],
+  [
+   25.5,
+   25.75
+  ],
+  [
+   40.3,
+   41.0
+  ]
+ ],
+ "caption_fix": {
+  "ويك": "وياك",
+  "فلسعة": "فلسفة"
+ },
+ "cast": {
+  "P": {
+   "kind": "man",
+   "look": 1
+  },
+  "Q": {
+   "kind": "man",
+   "look": 3
+  }
+ },
  "scenes": [
-  {"at": 0, "set": "market", "mood": "dusk", "transition": "cut", "camera": {"shot": "wide", "side": -0.3, "drift": "in"}, "cast": {"P": {"x": 270, "dir": 1}, "Q": {"x": 830, "dir": -1}}, "props": [{"id": "t", "kind": "table", "s": 1.2, "x": 550}, {"id": "tb", "kind": "toolbox", "s": 0.9, "x": 480, "y": 175}, {"id": "da", "kind": "dallah", "x": 640, "y": 175}, {"id": "fr", "kind": "frame", "d": 2, "s": 1.2, "x": 550, "y": 560}, {"id": "l1", "kind": "lantern", "state": 1, "x": 260, "y": 700}, {"id": "l2", "kind": "lantern", "state": 1, "x": 850, "y": 700}],
+  {
+   "at": 0,
+   "set": "market",
+   "mood": "dusk",
+   "transition": "cut",
+   "camera": {
+    "shot": "wide",
+    "side": -0.3,
+    "drift": "in"
+   },
+   "cast": {
+    "P": {
+     "x": 270,
+     "dir": 1
+    },
+    "Q": {
+     "x": 830,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "t",
+     "kind": "table",
+     "s": 1.2,
+     "x": 550
+    },
+    {
+     "id": "tb",
+     "kind": "toolbox",
+     "s": 0.9,
+     "x": 480,
+     "y": 175
+    },
+    {
+     "id": "da",
+     "kind": "dallah",
+     "x": 640,
+     "y": 175
+    },
+    {
+     "id": "fr",
+     "kind": "frame",
+     "d": 2,
+     "s": 1.2,
+     "x": 550,
+     "y": 560
+    },
+    {
+     "id": "l1",
+     "kind": "lantern",
+     "state": 1,
+     "x": 260,
+     "y": 700
+    },
+    {
+     "id": "l2",
+     "kind": "lantern",
+     "state": 1,
+     "x": 850,
+     "y": 700
+    }
+   ],
    "beats": [
-    {"at": 0.1, "do": "prop", "id": "l1", "state": 0, "dur": 0.5},
-    {"at": 0.2, "do": "shake_screen", "dur": 0.4},
-    {"at": 0.8, "do": "gesture", "who": "P", "g": "open", "dur": 1.4},
-    {"at": 1.8, "do": "shot", "shot": "full", "on": ["P", "Q"], "side": 0.3, "drift": "in"},
-    {"at": 2.2, "do": "gesture", "who": "Q", "g": "nod", "dur": 1.2},
-    {"at": 3.7, "do": "prop", "id": "l2", "state": 0, "dur": 0.5},
-    {"at": 3.8, "do": "gesture", "who": "Q", "g": "cross_arms", "dur": 1.6},
-    {"at": 5.0, "do": "shot", "shot": "wide", "side": 0.2, "drift": "in"},
-    {"at": 5.4, "do": "gesture", "who": "P", "g": "reach", "dur": 1.2},
-    {"at": 5.6, "do": "move", "id": "tb", "x": 330, "y": 175, "dur": 0.8},
-    {"at": 6.6, "do": "gesture", "who": "Q", "g": "reach", "dur": 1.2},
-    {"at": 6.9, "do": "move", "id": "da", "x": 770, "y": 175, "dur": 0.8},
-    {"at": 7.6, "do": "shot", "shot": "detail", "on": "fr", "drift": "in"},
-    {"at": 8.4, "do": "fx", "kind": "motes", "dur": 2.4},
-    {"at": 9.4, "do": "shot", "shot": "full", "on": ["P", "Q"], "side": -0.2, "drift": "in"},
-    {"at": 9.7, "do": "gesture", "who": "P", "g": "think", "dur": 1.0}
-   ]},
-  {"at": 10.7, "set": "market", "mood": "gray", "transition": "whip", "camera": {"shot": "medium", "on": "P", "side": -0.3, "drift": "in"}, "cast": {"P": {"x": 270, "dir": 1}, "Q": {"x": 830, "dir": -1}}, "props": [{"id": "t", "kind": "table", "s": 1.2, "x": 550}, {"id": "tb", "kind": "toolbox", "s": 0.9, "x": 420, "y": 175}, {"id": "da", "kind": "dallah", "x": 680, "y": 175}, {"id": "l1", "kind": "lantern", "state": 0, "x": 260, "y": 700}, {"id": "l2", "kind": "lantern", "state": 0, "x": 850, "y": 700}],
+    {
+     "at": 0.1,
+     "do": "prop",
+     "id": "l1",
+     "state": 0,
+     "dur": 0.5
+    },
+    {
+     "at": 0.2,
+     "do": "shake_screen",
+     "dur": 0.4
+    },
+    {
+     "at": 0.8,
+     "do": "gesture",
+     "who": "P",
+     "g": "open",
+     "dur": 1.4
+    },
+    {
+     "at": 1.8,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "P",
+      "Q"
+     ],
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 2.2,
+     "do": "gesture",
+     "who": "Q",
+     "g": "nod",
+     "dur": 1.2
+    },
+    {
+     "at": 3.7,
+     "do": "prop",
+     "id": "l2",
+     "state": 0,
+     "dur": 0.5
+    },
+    {
+     "at": 3.8,
+     "do": "gesture",
+     "who": "Q",
+     "g": "cross_arms",
+     "dur": 1.6
+    },
+    {
+     "at": 5.0,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.2,
+     "drift": "in"
+    },
+    {
+     "at": 5.4,
+     "do": "gesture",
+     "who": "P",
+     "g": "reach",
+     "dur": 1.2
+    },
+    {
+     "at": 5.6,
+     "do": "move",
+     "id": "tb",
+     "x": 330,
+     "y": 175,
+     "dur": 0.8
+    },
+    {
+     "at": 6.6,
+     "do": "gesture",
+     "who": "Q",
+     "g": "reach",
+     "dur": 1.2
+    },
+    {
+     "at": 6.9,
+     "do": "move",
+     "id": "da",
+     "x": 770,
+     "y": 175,
+     "dur": 0.8
+    },
+    {
+     "at": 7.6,
+     "do": "shot",
+     "shot": "detail",
+     "on": "fr",
+     "drift": "in"
+    },
+    {
+     "at": 8.4,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 2.4
+    },
+    {
+     "at": 9.4,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "P",
+      "Q"
+     ],
+     "side": -0.2,
+     "drift": "in"
+    },
+    {
+     "at": 9.7,
+     "do": "gesture",
+     "who": "P",
+     "g": "think",
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": 10.7,
+   "set": "market",
+   "mood": "gray",
+   "transition": "whip",
+   "camera": {
+    "shot": "medium",
+    "on": "P",
+    "side": -0.3,
+    "drift": "in"
+   },
+   "cast": {
+    "P": {
+     "x": 270,
+     "dir": 1
+    },
+    "Q": {
+     "x": 830,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "t",
+     "kind": "table",
+     "s": 1.2,
+     "x": 550
+    },
+    {
+     "id": "tb",
+     "kind": "toolbox",
+     "s": 0.9,
+     "x": 420,
+     "y": 175
+    },
+    {
+     "id": "da",
+     "kind": "dallah",
+     "x": 680,
+     "y": 175
+    },
+    {
+     "id": "l1",
+     "kind": "lantern",
+     "state": 0,
+     "x": 260,
+     "y": 700
+    },
+    {
+     "id": "l2",
+     "kind": "lantern",
+     "state": 0,
+     "x": 850,
+     "y": 700
+    }
+   ],
    "beats": [
-    {"at": 11.0, "do": "gesture", "who": "P", "g": "point", "dur": 1.4},
-    {"at": 12.4, "do": "shot", "shot": "medium", "on": "Q", "side": 0.3, "drift": "in"},
-    {"at": 12.7, "do": "gesture", "who": "Q", "g": "shake_head", "dur": 1.2},
-    {"at": 14.0, "do": "shot", "shot": "full", "on": ["P", "Q"], "side": -0.2, "drift": "in"},
-    {"at": 14.3, "do": "gesture", "who": "P", "g": "talk", "dur": 1.6},
-    {"at": 15.6, "do": "gesture", "who": "Q", "g": "point", "dur": 1.6},
-    {"at": 16.9, "do": "shot", "shot": "detail", "on": "da", "drift": "in"},
-    {"at": 17.4, "do": "move", "id": "da", "x": 760, "y": 175, "dur": 0.6},
-    {"at": 18.3, "do": "shot", "shot": "full", "on": ["P", "Q"], "side": 0.3, "drift": "in"},
-    {"at": 18.6, "do": "gesture", "who": "P", "g": "stop", "dur": 1.4},
-    {"at": 19.8, "do": "gesture", "who": "Q", "g": "shrug", "dur": 1.4},
-    {"at": 20.9, "do": "mood", "to": "cold", "dur": 1.2},
-    {"at": 21.4, "do": "walk_to", "who": "P", "x": 200, "dur": 1.0},
-    {"at": 21.8, "do": "walk_to", "who": "Q", "x": 920, "dur": 1.0},
-    {"at": 22.4, "do": "shot", "shot": "wide", "side": -0.2, "drift": "out"},
-    {"at": 22.9, "do": "face", "who": "P", "dir": -1},
-    {"at": 23.1, "do": "face", "who": "Q", "dir": 1}
-   ]},
-  {"at": 24.2, "set": "market", "mood": "dawn", "transition": "rewind", "camera": {"shot": "full", "on": ["P", "t"], "side": 0.3, "drift": "in"}, "cast": {"P": {"x": 270, "dir": 1}, "Q": {"x": 1160, "dir": -1, "hidden": true}}, "props": [{"id": "t", "kind": "table", "s": 1.2, "x": 550}, {"id": "pl", "kind": "plant", "state": 0.2, "x": 960}, {"id": "tb", "kind": "toolbox", "s": 0.9, "x": 500, "y": 175}, {"id": "l1", "kind": "lantern", "state": 0, "x": 300, "y": 700}, {"id": "l2", "kind": "lantern", "state": 0, "x": 830, "y": 700}, {"id": "c1", "kind": "cup", "hidden": true, "x": 430, "y": 175}, {"id": "c2", "kind": "cup", "hidden": true, "x": 660, "y": 175}],
+    {
+     "at": 11.0,
+     "do": "gesture",
+     "who": "P",
+     "g": "point",
+     "dur": 1.4
+    },
+    {
+     "at": 12.4,
+     "do": "shot",
+     "shot": "medium",
+     "on": "Q",
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 12.7,
+     "do": "gesture",
+     "who": "Q",
+     "g": "shake_head",
+     "dur": 1.2
+    },
+    {
+     "at": 14.0,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "P",
+      "Q"
+     ],
+     "side": -0.2,
+     "drift": "in"
+    },
+    {
+     "at": 14.3,
+     "do": "gesture",
+     "who": "P",
+     "g": "talk",
+     "dur": 1.6
+    },
+    {
+     "at": 15.6,
+     "do": "gesture",
+     "who": "Q",
+     "g": "point",
+     "dur": 1.6
+    },
+    {
+     "at": 16.9,
+     "do": "shot",
+     "shot": "detail",
+     "on": "da",
+     "drift": "in"
+    },
+    {
+     "at": 17.4,
+     "do": "move",
+     "id": "da",
+     "x": 760,
+     "y": 175,
+     "dur": 0.6
+    },
+    {
+     "at": 18.3,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "P",
+      "Q"
+     ],
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 18.6,
+     "do": "gesture",
+     "who": "P",
+     "g": "stop",
+     "dur": 1.4
+    },
+    {
+     "at": 19.8,
+     "do": "gesture",
+     "who": "Q",
+     "g": "shrug",
+     "dur": 1.4
+    },
+    {
+     "at": 20.9,
+     "do": "mood",
+     "to": "cold",
+     "dur": 1.2
+    },
+    {
+     "at": 21.4,
+     "do": "walk_to",
+     "who": "P",
+     "x": 200,
+     "dur": 1.0
+    },
+    {
+     "at": 21.8,
+     "do": "walk_to",
+     "who": "Q",
+     "x": 920,
+     "dur": 1.0
+    },
+    {
+     "at": 22.4,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.2,
+     "drift": "out"
+    },
+    {
+     "at": 22.9,
+     "do": "face",
+     "who": "P",
+     "dir": -1
+    },
+    {
+     "at": 23.1,
+     "do": "face",
+     "who": "Q",
+     "dir": 1
+    }
+   ]
+  },
+  {
+   "at": 24.2,
+   "set": "market",
+   "mood": "dawn",
+   "transition": "rewind",
+   "camera": {
+    "shot": "full",
+    "on": [
+     "P",
+     "t"
+    ],
+    "side": 0.3,
+    "drift": "in"
+   },
+   "cast": {
+    "P": {
+     "x": 270,
+     "dir": 1
+    },
+    "Q": {
+     "x": 1160,
+     "dir": -1,
+     "hidden": true
+    }
+   },
+   "props": [
+    {
+     "id": "t",
+     "kind": "table",
+     "s": 1.2,
+     "x": 550
+    },
+    {
+     "id": "pl",
+     "kind": "plant",
+     "state": 0.2,
+     "x": 960
+    },
+    {
+     "id": "tb",
+     "kind": "toolbox",
+     "s": 0.9,
+     "x": 500,
+     "y": 175
+    },
+    {
+     "id": "l1",
+     "kind": "lantern",
+     "state": 0,
+     "x": 300,
+     "y": 700
+    },
+    {
+     "id": "l2",
+     "kind": "lantern",
+     "state": 0,
+     "x": 830,
+     "y": 700
+    },
+    {
+     "id": "c1",
+     "kind": "cup",
+     "hidden": true,
+     "x": 430,
+     "y": 175
+    },
+    {
+     "id": "c2",
+     "kind": "cup",
+     "hidden": true,
+     "x": 660,
+     "y": 175
+    }
+   ],
    "beats": [
-    {"at": 24.5, "do": "show", "who": "Q"},
-    {"at": 24.5, "do": "enter", "who": "Q", "from": "right", "x": 800, "dur": 1.2},
-    {"at": 25.2, "do": "gesture", "who": "P", "g": "wave_big", "dur": 1.4},
-    {"at": 26.4, "do": "shot", "shot": "wide", "side": -0.3, "drift": "in"},
-    {"at": 26.6, "do": "mood", "to": "warm", "dur": 1.4},
-    {"at": 26.8, "do": "prop", "id": "l1", "state": 1, "dur": 0.5},
-    {"at": 27.4, "do": "prop", "id": "l2", "state": 1, "dur": 0.5},
-    {"at": 27.6, "do": "gesture", "who": "Q", "g": "clap", "dur": 1.4},
-    {"at": 28.0, "do": "prop", "id": "pl", "state": 1, "dur": 1.8},
-    {"at": 28.8, "do": "show", "id": "c1"},
-    {"at": 28.8, "do": "show", "id": "c2"},
-    {"at": 28.9, "do": "hide", "id": "tb"},
-    {"at": 29.1, "do": "shot", "shot": "full", "on": ["P", "Q"], "side": 0.2, "drift": "in"},
-    {"at": 29.4, "do": "gesture", "who": "P", "g": "celebrate", "dur": 1.2},
-    {"at": 30.0, "do": "gesture", "who": "Q", "g": "open", "dur": 1.2}
-   ]},
-  {"at": 31.3, "set": "market", "mood": "dusk", "transition": "light", "camera": {"shot": "full", "on": ["P", "Q"], "side": -0.2, "drift": "in"}, "cast": {"P": {"x": 390, "dir": 1}, "Q": {"x": 690, "dir": -1}}, "props": [{"id": "fr", "kind": "frame", "d": 2, "s": 1.2, "x": 540, "y": 600}, {"id": "tb", "kind": "toolbox", "x": 170, "y": 0}, {"id": "da", "kind": "dallah", "s": 1.2, "x": 930, "y": 0}, {"id": "t", "kind": "table", "d": 2, "x": 960}, {"id": "l1", "kind": "lantern", "state": 0.6, "x": 260, "y": 700}, {"id": "l2", "kind": "lantern", "state": 0.6, "x": 850, "y": 700}, {"id": "pl", "kind": "plant", "state": 1, "x": 1010}],
+    {
+     "at": 24.5,
+     "do": "show",
+     "who": "Q"
+    },
+    {
+     "at": 24.5,
+     "do": "enter",
+     "who": "Q",
+     "from": "right",
+     "x": 800,
+     "dur": 1.2
+    },
+    {
+     "at": 25.2,
+     "do": "gesture",
+     "who": "P",
+     "g": "wave_big",
+     "dur": 1.4
+    },
+    {
+     "at": 26.4,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.3,
+     "drift": "in"
+    },
+    {
+     "at": 26.6,
+     "do": "mood",
+     "to": "warm",
+     "dur": 1.4
+    },
+    {
+     "at": 26.8,
+     "do": "prop",
+     "id": "l1",
+     "state": 1,
+     "dur": 0.5
+    },
+    {
+     "at": 27.4,
+     "do": "prop",
+     "id": "l2",
+     "state": 1,
+     "dur": 0.5
+    },
+    {
+     "at": 27.6,
+     "do": "gesture",
+     "who": "Q",
+     "g": "clap",
+     "dur": 1.4
+    },
+    {
+     "at": 28.0,
+     "do": "prop",
+     "id": "pl",
+     "state": 1,
+     "dur": 1.8
+    },
+    {
+     "at": 28.8,
+     "do": "show",
+     "id": "c1"
+    },
+    {
+     "at": 28.8,
+     "do": "show",
+     "id": "c2"
+    },
+    {
+     "at": 28.9,
+     "do": "hide",
+     "id": "tb"
+    },
+    {
+     "at": 29.1,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "P",
+      "Q"
+     ],
+     "side": 0.2,
+     "drift": "in"
+    },
+    {
+     "at": 29.4,
+     "do": "gesture",
+     "who": "P",
+     "g": "celebrate",
+     "dur": 1.2
+    },
+    {
+     "at": 30.0,
+     "do": "gesture",
+     "who": "Q",
+     "g": "open",
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": 31.3,
+   "set": "market",
+   "mood": "dusk",
+   "transition": "light",
+   "camera": {
+    "shot": "full",
+    "on": [
+     "P",
+     "Q"
+    ],
+    "side": -0.2,
+    "drift": "in"
+   },
+   "cast": {
+    "P": {
+     "x": 390,
+     "dir": 1
+    },
+    "Q": {
+     "x": 690,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "fr",
+     "kind": "frame",
+     "d": 2,
+     "s": 1.2,
+     "x": 540,
+     "y": 720
+    },
+    {
+     "id": "tb",
+     "kind": "toolbox",
+     "x": 100,
+     "y": 0
+    },
+    {
+     "id": "da",
+     "kind": "dallah",
+     "d": 1,
+     "s": 1.1,
+     "x": 1000,
+     "y": 175
+    },
+    {
+     "id": "t",
+     "kind": "table",
+     "d": 1,
+     "x": 1000
+    },
+    {
+     "id": "l1",
+     "kind": "lantern",
+     "state": 0.6,
+     "x": 260,
+     "y": 700
+    },
+    {
+     "id": "l2",
+     "kind": "lantern",
+     "state": 0.6,
+     "x": 850,
+     "y": 700
+    },
+    {
+     "id": "pl",
+     "kind": "plant",
+     "state": 1,
+     "x": 1010
+    }
+   ],
    "beats": [
-    {"at": 31.6, "do": "gesture", "who": "P", "g": "shake", "dur": 2},
-    {"at": 31.6, "do": "gesture", "who": "Q", "g": "shake", "dur": 2},
-    {"at": 33.6, "do": "fx", "kind": "sparkle", "dur": 1.2},
-    {"at": 34.0, "do": "shot", "shot": "detail", "on": "fr", "drift": "in"},
-    {"at": 34.4, "do": "fx", "kind": "motes", "dur": 2},
-    {"at": 35.6, "do": "shot", "shot": "medium", "on": "Q", "side": 0.3, "drift": "in"},
-    {"at": 35.9, "do": "gesture", "who": "Q", "g": "chest", "dur": 1.4},
-    {"at": 37.2, "do": "shot", "shot": "wide", "side": 0.2, "drift": "in"},
-    {"at": 37.4, "do": "walk_to", "who": "P", "x": 180, "dur": 1.0},
-    {"at": 37.6, "do": "walk_to", "who": "Q", "x": 900, "dur": 1.0},
-    {"at": 38.7, "do": "face", "who": "P", "dir": 1},
-    {"at": 38.8, "do": "face", "who": "Q", "dir": -1},
-    {"at": 39.0, "do": "gesture", "who": "P", "g": "wave_small", "dur": 1.6},
-    {"at": 39.4, "do": "gesture", "who": "Q", "g": "wave_small", "dur": 1.6},
-    {"at": 40.4, "do": "shot", "shot": "wide", "side": -0.2, "drift": "out"},
-    {"at": 40.8, "do": "prop", "id": "l1", "state": 1, "dur": 0.8},
-    {"at": 41.0, "do": "prop", "id": "l2", "state": 1, "dur": 0.8},
-    {"at": 41.3, "do": "gesture", "who": "P", "g": "chest", "dur": 1}
-   ]}
+    {
+     "at": 31.6,
+     "do": "gesture",
+     "who": "P",
+     "g": "shake",
+     "dur": 2
+    },
+    {
+     "at": 31.6,
+     "do": "gesture",
+     "who": "Q",
+     "g": "shake",
+     "dur": 2
+    },
+    {
+     "at": 33.6,
+     "do": "fx",
+     "kind": "sparkle",
+     "dur": 1.2
+    },
+    {
+     "at": 34.0,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 34.4,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 2
+    },
+    {
+     "at": 35.6,
+     "do": "shot",
+     "shot": "medium",
+     "on": "Q",
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 35.9,
+     "do": "gesture",
+     "who": "Q",
+     "g": "chest",
+     "dur": 1.4
+    },
+    {
+     "at": 37.2,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.2,
+     "drift": "in"
+    },
+    {
+     "at": 37.4,
+     "do": "walk_to",
+     "who": "P",
+     "x": 250,
+     "dur": 1.0
+    },
+    {
+     "at": 37.6,
+     "do": "walk_to",
+     "who": "Q",
+     "x": 830,
+     "dur": 1.0
+    },
+    {
+     "at": 38.7,
+     "do": "face",
+     "who": "P",
+     "dir": 1
+    },
+    {
+     "at": 38.8,
+     "do": "face",
+     "who": "Q",
+     "dir": -1
+    },
+    {
+     "at": 39.0,
+     "do": "gesture",
+     "who": "P",
+     "g": "wave_small",
+     "dur": 1.6
+    },
+    {
+     "at": 39.4,
+     "do": "gesture",
+     "who": "Q",
+     "g": "wave_small",
+     "dur": 1.6
+    },
+    {
+     "at": 40.4,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.2,
+     "drift": "out"
+    },
+    {
+     "at": 40.8,
+     "do": "prop",
+     "id": "l1",
+     "state": 1,
+     "dur": 0.8
+    },
+    {
+     "at": 41.0,
+     "do": "prop",
+     "id": "l2",
+     "state": 1,
+     "dur": 0.8
+    },
+    {
+     "at": 41.3,
+     "do": "gesture",
+     "who": "P",
+     "g": "chest",
+     "dur": 1
+    }
+   ]
+  }
  ]
 }
