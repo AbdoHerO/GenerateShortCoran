@@ -175,6 +175,8 @@ def wood(name, tint=(1, 1, 1), lo=.62, hi=1.18, wet=False, paint=None, bump=1.0)
         w = ramp(N, L, q.outputs[0], [(.60, (0, 0, 0)), (.70, (1, 1, 1))]); pv = mixc(N, L, .55, paint, mixc(N, L, 1.0, paint, d.outputs[0], "OVERLAY")); col = mixc(N, L, w, pv, col)
     if wet:                                                                      # the wet foot of the hull, a little weed at the waterline
         sx = N.new("ShaderNodeSeparateXYZ"); L.new(co, sx.inputs[0]); j = N.new("ShaderNodeMath"); j.operation = "MULTIPLY_ADD"; L.new(no.outputs[0], j.inputs[0]); j.inputs[1].default_value = -.35; L.new(sx.outputs[2], j.inputs[2])
+        if wet is not True:                                                      # a number: the height of the waterline in the object
+            h = N.new("ShaderNodeMath"); h.operation = "SUBTRACT"; L.new(sx.outputs[2], h.inputs[0]); h.inputs[1].default_value = float(wet); L.new(h.outputs[0], j.inputs[2])
         w = ramp(N, L, j.outputs[0], [(0.0, (1, 1, 1)), (.10, (0, 0, 0))]); col = mixc(N, L, w, col, mixc(N, L, 1.0, col, (.42, .46, .38, 1), "MULTIPLY"))
         ro = N.new("ShaderNodeMapRange"); L.new(w, ro.inputs[0]); ro.inputs[3].default_value, ro.inputs[4].default_value = .72, .30; L.new(ro.outputs[0], b.inputs["Roughness"])
     else:

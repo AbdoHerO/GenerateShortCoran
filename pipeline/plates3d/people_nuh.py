@@ -93,9 +93,9 @@ MEN = {
     "settler2": dict(does=SETTLER, tall=.975, girth=1.10, skin="#93694f", seed=83, base="#6f5340", trim="#b99667", hem=.20, flare=.256, cuff=.078, sash=dict(col="#a5713f"), head=dict(wound="#b59a72", end=152, tail=.10)),
     "settler3": dict(does=("stand", "turn"), tall=1.03, girth=.98, skin="#b38c72", seed=89, base="#b8a07a", trim="#6d4a30", hem=.22, flare=.248, cuff=.072, coat=dict(col="#6d5038", trim="#3a271b"), head=dict(kerchief="#a5713f")),
     # in a cloak: a wide cloth over the head and the shoulders, one hand holds it at the breast
-    "cloak1": dict(does=("stand", "cover"), cloak=True, tall=1.03, girth=1.02, skin="#a67d64", seed=97, base="#8d5a3c", trim="#3f2a20", hem=.18, flare=.250, cuff=.072, sash=dict(col="#4a3325"), head=dict(cloth="#c0a279", trim="#6b4a33", side=.80, back=.98)),
+    "cloak1": dict(does=("stand", "cover"), cloak=True, tall=1.03, girth=1.02, skin="#a67d64", seed=97, base="#b29468", trim="#6b4a33", hem=.18, flare=.250, cuff=.072, sash=dict(col="#4a3325"), head=dict(cloth="#76533a", side=.80, back=.98)),
     # the chiefs: long robes of finer cloth with broad woven borders, a coat, a fuller wound cloth
-    "elder1": dict(does=ELDER, tall=1.03, girth=1.13, skin="#a67d64", seed=101, base="#d6c19a", trim="#8c3b2c", trim_w=.045, hem=.085, flare=.275, cuff=.098, coat=dict(col="#7c2f28", trim="#d3a860"), head=dict(wound="#dcc79e", end=-152, tail=.16)),
+    "elder1": dict(does=ELDER, tall=1.03, girth=1.13, skin="#a67d64", seed=101, base="#cbb48c", trim="#7a4230", trim_w=.045, hem=.085, flare=.275, cuff=.098, coat=dict(col="#6c382b", trim="#b88f54"), head=dict(wound="#dcc79e", end=-152, tail=.16)),
     "elder2": dict(does=ELDER, tall=1.00, girth=1.17, skin="#93694f", seed=113, base="#a4572f", trim="#e2c68a", trim_w=.050, hem=.085, flare=.272, cuff=.100, sash=dict(col="#e0bd78"), head=dict(wound="#7a4a30", end=150, tail=.15)),
     "elder3": dict(does=ELDER, tall=1.05, girth=1.04, skin="#b38c72", seed=127, base="#5a3a3f", trim="#d9b36c", trim_w=.048, hem=.085, flare=.268, cuff=.098, coat=dict(col="#c79a5a", stripe=("#a87a42", .055), trim="#5a3a22"), head=dict(wound="#c9ab78", end=-150, tail=.15)),
     # simple men who sit with their backs to us
@@ -124,11 +124,17 @@ def cloak(w, e):
 _simulate = P.simulate
 
 
+def on_floor(rs, seed):
+    """A sitting man: the cloth that hangs below the ground lies on it, spread around him in soft folds."""
+    rs = np.array(rs, float); z = rs[..., 2]; d = np.maximum(0, .035 - z); c = rs[..., :2].mean(1, keepdims=True); q = rs[..., :2] - c; a = np.arctan2(q[..., 1], q[..., 0]); n = q / np.maximum(np.linalg.norm(q, axis=-1, keepdims=True), 1e-6)
+    f = .30 + .10 * np.sin(5 * a + seed) + .06 * np.sin(9 * a + 2 * seed); rs[..., :2] += n * (np.minimum(d, .55) * f)[..., None]; rs[..., 2] = np.where(d > 0, .012 + .045 * np.exp(-d / .10) + .022 * np.exp(-d / .4) * (1 + np.sin(11 * a + seed)), z); return rs
+
+
 def simulate(man, action, times=None, tag=None):
     """As in people.py; the cloak of a cloaked man falls on his clothed body while its edge is drawn (the cloth slides over the head)."""
     w = P.MEN[man]
     if "cloth" not in w["head"]:
-        return _simulate(man, action, times, tag)
+        rs, hs, MS, PS = _simulate(man, action, times, tag); return (on_floor(rs, w["seed"]) if action == "sit" else rs), hs, MS, PS
     ts = list(times if times is not None else P.ACTIONS[action]["t"]); fps = P.FPS; pre, lead = 20, 1.6; at = [pre + (t + lead) * fps for t in ts]; n = int(max(at)) + 2; T = [(k - pre) / fps - lead for k in range(n)]
     head = w["head"]; w["head"] = {"cap": "#8a6a48"}; rv, *_ = _simulate(man, action, T[pre:], f"{tag or action}_robe"); w["head"] = head                                  # the robe alone, at every moment
     rv = np.concatenate([np.repeat(rv[:1], pre, 0), rv]); rs = np.array([rv[int(x)] * (1 - x % 1) + rv[int(x) + 1] * (x % 1) for x in at]); pose = P.ACTIONS[action]["pose"]; PS = [pose(t, w) for t in ts]; MS = [P.solve(p) for p in PS]

@@ -1,5 +1,6 @@
 // The settlement of Nuh's people in Parts 1 and 2: what both films share (places of pipeline/plates3d/nuh_town.py, men of people_nuh.py).
-import { aim, dust, birds, band, goer, mirrored, sayings, together } from './yn_town.js';
+import { aim, dust, birds, band, goer, mirrored, sayings, smooth, together } from './yn_town.js';
+import { walkway } from '../shore_fx.js';
 export { aim, dust, birds, band, goer, mirrored, sayings, together };
 
 // layers from far to near (nuh_town.py)
@@ -15,3 +16,12 @@ export function glow(c, api, t, at, r = 0.9, a = 0.30, seed = 0) {
   const p = api.project(at); if (p.z < 1) return; const R = p.k * r, k = a * (0.90 + 0.07 * Math.sin(t * 5.1 + seed) + 0.05 * Math.sin(t * 8.7 + 2 * seed)), g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, R);
   g.addColorStop(0, `rgba(255,178,92,${k})`); g.addColorStop(0.4, `rgba(255,150,70,${k * 0.35})`); g.addColorStop(1, 'rgba(255,140,60,0)'); c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = g; c.fillRect(p.x - R, p.y - R, 2 * R, 2 * R); c.restore();
 }
+
+// the track from the plain to the square: TRACK of nuh_town.py, walked towards the settlement
+const TRACK = [[-6, -90], [0, -66], [-1.5, -54], [-5.0, -45], [-7.0, -37], [-5.5, -29], [-1.5, -20], [0.6, -12], [1.0, -6]];
+export const WAY = walkway(smooth(TRACK));
+export const nearest = (p) => { let best = 0, m = 1e9; for (let d = 0; d < WAY.len; d += 0.25) { const q = WAY.at(d).p, e = Math.hypot(q[0] - p[0], q[1] - p[1]); if (e < m) { m = e; best = d; } } return best; };
+
+// the men of the settlement: [man, he looks to the right, metres ahead, metres to the right, when he turns round and goes]
+export const men = (P, t, list, o = {}) => list.map(([man, flip, a, r, goes = 1e6]) => goer(P, man, [a, r], { t, goes, flip: !!flip, ...o }));
+export const back = (P, man, spot, o = {}) => P.man(man, 'turn', spot, { still: 16, shade: 0.66, ...o });                       // near the lens, his back to us, cut by the frame

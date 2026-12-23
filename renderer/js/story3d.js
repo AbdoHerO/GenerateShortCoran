@@ -13,8 +13,8 @@
 import { loadSet3d } from './set3d.js';
 
 const W = 1080, H = 1920, AR = '"Scheherazade New"', BASE = '../data/plates3d';
-export const NAMES = { yunus: ['يونس', 'عليه السلام'], musa: ['موسى', 'عليه السلام'], khidr: ['الخضر'], yusha: ['يوشع', 'بن نون'] };
-const KIND = { yunus: 'prophet', musa: 'prophet', khidr: 'honored', yusha: 'honored' };          // blue / green labelled lights, never people
+export const NAMES = { yunus: ['يونس', 'عليه السلام'], musa: ['موسى', 'عليه السلام'], nuh: ['نوح', 'عليه السلام'], ibrahim: ['إبراهيم', 'عليه السلام'], ismail: ['إسماعيل', 'عليه السلام'], khidr: ['الخضر'], yusha: ['يوشع', 'بن نون'] };
+const KIND = { yunus: 'prophet', musa: 'prophet', nuh: 'prophet', ibrahim: 'prophet', ismail: 'prophet', khidr: 'honored', yusha: 'honored' };          // blue / green labelled lights, never people
 const GLOW = { prophet: ['#6fc0ff', '#0d3f86'], honored: ['#7df0a0', '#0c4a26'] };
 const img = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error('missing ' + url); return createImageBitmap(await r.blob()); };
 
@@ -22,7 +22,7 @@ const img = async (url) => { const r = await fetch(url); if (!r.ok) throw new Er
 //   float: true in the water: no floor under it, no glow and no shadow on the ground; at: [x, y, z] puts its foot there
 //   name: 0..1 its name is drawn sharp, at this strength, however soft the light itself is (a light that lies under water)
 //   h: height in metres; walk 0..1; say 0..1 (its light swells while it speaks); tilt (rad); dip; blur (px); alpha; lift (m)
-export const light = (who, spot, o = {}) => ({ who, spot, h: 1.75, seed: { yunus: 0, musa: 0, khidr: 7, yusha: 4 }[who], say: 0, walk: 0, tilt: 0, dip: 0, blur: 0, alpha: 1, lift: 0, ...o });
+export const light = (who, spot, o = {}) => ({ who, spot, h: 1.75, seed: { yunus: 0, musa: 0, nuh: 0, ibrahim: 0, ismail: 5, khidr: 7, yusha: 4 }[who], say: 0, walk: 0, tilt: 0, dip: 0, blur: 0, alpha: 1, lift: 0, ...o });
 
 export async function film(K, D, { sets, shots, base = BASE }) {
   const SET = {}, SPR = {};
