@@ -25,7 +25,10 @@ def brand(cid):
         print(f"{cid}: already branded"); return False
     rd = json.loads((d / "render_data.json").read_text(encoding="utf-8"))
     video, raw = d / rel["video"], d / "video_unbranded.mp4"
-    shutil.move(video, raw)                        # release.json without "brand" = video.mp4 is a fresh clean render
+    # release.json without "brand" = video.mp4 is a fresh clean render, unless this step was interrupted after the move:
+    # then the clean render is already the raw file, and video.mp4 is a fragment
+    if not (raw.exists() and BR.sha256(raw) == rel["video_sha256"]):
+        shutil.move(video, raw)
     film_end = rd["cover"] + rd["clip_duration"] + 0.05   # drop the old «علاقات» outro: the brand card replaces it
     wm = BR.watermark(ROOT / "out" / "brand" / f"watermark_v{BR.BRAND['version']}.png")
     card = BR.end_card({"title_ar": rel["title"], "title_en": ""}, ROOT / "out" / "brand" / f"podcast_{cid}")

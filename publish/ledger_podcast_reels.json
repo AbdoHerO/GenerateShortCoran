@@ -1149,6 +1149,22 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxz2cr3a03ip0utjnw591vhj",
   "video_sha256": "d644614669d5bc9c8c9f1e92c6ea8401b1afade2ecca9f677a45024a772bf1d1"
  },
+ "h01": {
+  "creative": "حياة هادئة - حين ينصهر المحرك - h01",
+  "import_id": "cmxzsl3ui03ph3dqbxpvld1pr",
+  "published_at": "2026-12-23T07:10:40+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxzsmauf03x60utjvwlivbll",
+  "video_sha256": "3c65e640695c7f5f2ab29c8961dba069e3497fd01d3ffff647d1fbd262a868cc"
+ },
+ "h03": {
+  "creative": "حياة هادئة - ما يبقى بعد الوظيفة - h03",
+  "import_id": "cmxzsl3ui03ph3dqbxpvld1pr",
+  "published_at": "2026-12-23T07:10:40+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxzsmgpg03xh0utjmpz70g2i",
+  "video_sha256": "a0d6d746cfd1649faf54cafbc13ad0af36a331b0492270e1feb17396089d1f4a"
+ },
  "q02": {
   "creative": "صفاء القلب - العبرة بالداخل - q02",
   "import_id": "cmxzp1cp703mm3dqbt2kiipw4",
@@ -1276,6 +1292,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxzps9li03tx0utj6h0m32p2",
   "video_sha256": "06c572ca7173f5df5de7e39ccce6508d55103b9bf424bd130c1576d2046ab024"
+ },
+ "q18": {
+  "creative": "صفاء القلب - هاتف بأزرار - q18",
+  "import_id": "cmxzsl3ui03ph3dqbxpvld1pr",
+  "published_at": "2026-12-23T07:10:40+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxzsmnph03xs0utjvifalqnk",
+  "video_sha256": "336bf7592678a1db2e99640a79d601290b0b361abbdac994367e98746f6d884a"
  },
  "q19": {
   "creative": "صفاء القلب - لا تتأخر في العودة - q19",

@@ -19,7 +19,10 @@ while true; do
     rel=out/podcast/$c/release.json
     sha=$(sha256sum "$sb" | cut -d' ' -f1)
     st=$(grep -oE '"style": *"[a-z0-9_]+"' "$sb" | head -1 | sed -E 's/.*"([a-z0-9_]+)"$/\1/'); eng=${ENG[$st]:-${ENG[old]}}
-    if [ -f "$rel" ] && grep -q "$sha" "$rel" && grep -q "$eng" "$rel" && grep -q '"words_rule": 2' "$rel"; then continue; fi
+    if [ -f "$rel" ] && grep -q "$sha" "$rel" && grep -q "$eng" "$rel" && grep -q '"words_rule": 2' "$rel"; then
+      grep -q '"brand"' "$rel" && continue
+      $PY pipeline/podcast_brand.py "$c" >> $LOG 2>&1 && echo "$(date -u +%H:%M:%S) OK $c (brand step finished)" >> $LOG; did=1; continue   # the lane was stopped during the brand step
+    fi
     proj=$(basename "$(dirname "$(dirname "$sb")")")
     [ -f data/podcast/$proj/clips/$c.words.json ] || continue
     [ -f out/podcast/$c/HOLD ] && continue
