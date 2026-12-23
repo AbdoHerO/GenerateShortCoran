@@ -13,7 +13,7 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent.parent / "data" / "plates3d" / "_assets"
 STANDARD = ["model:namaqualand_boulder_04", "model:namaqualand_boulder_05", "model:namaqualand_stones_01", "model:grass_medium_01",
-            "hdri:kloofendal_48d_partly_cloudy_puresky", "hdri:belfast_sunset_puresky", "tex:coast_sand_01", "tex:damp_beach_sand"]
+            "hdri:kloofendal_48d_partly_cloudy_puresky", "hdri:belfast_sunset_puresky", "tex:coast_sand_01", "tex:damp_beach_sand", "tex:wood_planks"]
 MAPS = (("Diffuse", "diff"), ("nor_gl", "nor"), ("Rough", "rough"), ("Displacement", "disp"))
 
 
