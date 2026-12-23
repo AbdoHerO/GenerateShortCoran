@@ -1175,10 +1175,24 @@ function storyBox(top, h, a, gold) {
   ctx.beginPath(); ctx.roundRect(STORY_BOX.x0 + 8, top + 8, STORY_BOX.x1 - STORY_BOX.x0 - 16, h - 16, 22); ctx.stroke();
   ctx.restore();
 }
+// When a text is on screen: it fades in just before its first word and out after its last one, but the next text never
+// waits for it: a verse must be on screen when the reciter begins it, and two boxes never lie on each other.
+let TWIN = null;
+function textWindow(item) {
+  if (!TWIN) {
+    TWIN = new Map(); const all = (V.timewarp ? [...(V.narration || [])] : [...(D.narration || []), ...(D.quran || [])]).sort((a, b) => a.start - b.start);
+    all.forEach((x, i) => {
+      const nx = all[i + 1], pv = i ? TWIN.get(all[i - 1])[1] : -1e9, q = !!x.words;
+      TWIN.set(x, [Math.max(x.start - (q ? 0.4 : 0.35), pv), Math.max(x.end, Math.min(x.end + (q ? 0.5 : 0.45), nx ? nx.start - 0.12 : 1e9))]);
+    });
+  }
+  return TWIN.get(item) || [item.start - 0.35, item.end + 0.45];
+}
+const textAlpha = (t, [a, b], up, down) => { const l = b - a; return env(t, a, b, Math.min(up, l / 3), Math.min(down, l / 3)); };
 function drawNarration(t, list = D.narration) {
-  const n = list.find((x) => t >= x.start - 0.35 && t < x.end + 0.45);
+  const n = list.find((x) => { const w = textWindow(x); return t >= w[0] && t < w[1]; });
   if (!n) return;
-  const a = env(t, n.start - 0.35, n.end + 0.45, 0.35, 0.4);
+  const w = textWindow(n), a = textAlpha(t, w, Math.min(0.35, Math.max(0.08, n.start - w[0])), Math.min(0.4, Math.max(0.08, w[1] - n.end)));
   if (a <= 0.004) return;
   let L = NLAY.get(n);
   if (!L) {
@@ -1207,9 +1221,9 @@ function drawNarration(t, list = D.narration) {
   ctx.restore();
 }
 function drawQuran(t) {
-  const q = D.quran.find((x) => t >= x.start - 0.4 && t < x.end + 0.5);
+  const q = D.quran.find((x) => { const w = textWindow(x); return t >= w[0] && t < w[1]; });
   if (!q) return;
-  const a = env(t, q.start - 0.4, q.end + 0.5, 0.4, 0.45);
+  const w = textWindow(q), a = textAlpha(t, w, Math.min(0.4, Math.max(0.08, q.start - w[0])), Math.min(0.45, Math.max(0.08, w[1] - q.end)));   // fully there at its first word
   if (a <= 0.004) return;
   // the verse in lines of the API words; the page holding the word being recited is shown, that word lit
   if (!q._lay) {

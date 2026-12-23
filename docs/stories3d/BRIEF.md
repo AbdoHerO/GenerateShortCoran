@@ -66,6 +66,17 @@ Two lights in a two-shot: 6–7 m from a 56° camera. The lower part of the fram
 - One held moment at most, never on a miracle.
 - Things in the air make depth: sand blown off a crest, dust, spray, birds.
 
+## From the independent review of Parts 2 and 4 (2026-12-23), for every part
+- A name may be cut by the frame only when its light is already soft: before a light walks out, pull the focus away from it.
+- One light never covers another light's name while both are sharp. The text box never rises over a name.
+- Two places: hard cut, whip, match or light change; never a dissolve in which one light lies on another.
+- During a dissolve both shots use the same movement of the lights, so that a name is not doubled.
+- Prints on the ground: soft, plain ovals, a little darker than the sand, no bright rim, no foot shape.
+- A light swells only while its owner speaks; accepting, listening or agreeing is shown by leaning or rising.
+- One continuous exchange of words stays in one place and one hour. No dark cloud, sunbeam or gold light on a word that could be read
+  as a verdict from the sky: weather changes slowly and between sentences.
+- Look at grass and stones near a light at full size: broken pieces can look like a blade or an object.
+
 ## Hours and places
 | Part | Hour | Places (set) |
 |---|---|---|
