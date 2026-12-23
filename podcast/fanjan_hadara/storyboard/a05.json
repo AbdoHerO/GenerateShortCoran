@@ -5,7 +5,7 @@
  "summary": "A goldsmith shows his boy that a strip of pure gold folds between the fingers, and a coin that passes from hand to hand comes back smaller. A piece of copper goes into the pot, the strip springs back, the new coin rings on the table. Above the market a coin sinks a little and everything goes gray; it rises a little and the market lives again.",
  "emphasis": ["خالص", "ينطوي", "بالنحاس", "صلب", "الاقتصادي"],
  "thumb_at": 5.9,
- "no_captions": [[14.5, 14.9], [23.1, 30.6]],
+ "no_captions": [[23.1, 30.6]],
  "caption_fix": {"يذوق": "يذوب", "هالمقييس": "هالمقاييس"},
  "cast": {"E": {"kind": "elder", "look": 3}, "B": {"kind": "boy", "look": 3}, "M": {"kind": "man", "look": 3}, "N": {"kind": "man", "look": 1}, "V": {"kind": "elder", "look": 2}},
  "scenes": [
