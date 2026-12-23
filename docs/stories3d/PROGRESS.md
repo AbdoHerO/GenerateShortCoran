@@ -75,3 +75,13 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
 - Voice, for the owner's ear: p5_01 (0.75, only endings of words).
 - Yunus Part 4 accepted 14:39 (two coast views, name readable; weakest motion window 0.86 %, YouTube data 0.89 %); it waits for the independent review.
 - `story_build.py check` is stricter since 14:30: it also sees words written with a dagger alef («هذا»). All four stories were checked again; only Ibrahim had hits, corrected.
+
+## Independent text review of Nuh and Ibrahim (23 Dec 14:55)
+- 17 findings on the texts, 2 titles, 6 on the picture plans: all applied the same hour (see the last lines of the two briefs). New sentences are being recorded; then `story_movie.py prepare` for
+  all parts, both versions. The same reviewer now reads the texts of Yunus and Musa (YouTube version above all) before their exports.
+- `story_build.py check`: sees dagger-alef words and verbs with a silent alif; NOTE lines show verse wording across two neighbouring pieces.
+- Same reviewer, texts of Yunus and Musa (15:00): the recited version of Musa is clean, so its exports go on. **Held** (`_queue_later.txt`): `videoyt musa_khidr 4, 5, 6`. Corrected in the story files:
+  Musa YouTube P4 (who speaks), P5 (the condition of the parting), P6 (the treasure, the father's goodness, the will of his Lord); Yunus P3 (explanation of «فظن أن لن نقدر عليه» and of his
+  "wrongdoing", both versions), P5 (Allah made the plant grow; doubtful word of the API text left out), P6 (10:98 told with its exception; 21:88 before «وهذا وعد وبشارة»; whom he was sent to).
+  Order now: voice, `prepare` both versions, writers re-time Yunus P3, P5, P6, then the three YouTube films of Musa go back into the queue.
+- The old 2D YouTube versions of Musa (22 Dec) have the same gaps: all their planned posts are CANCELLED in the Creative Hub (checked 15:00); they must not be published. The 3D version replaces them.

@@ -81,7 +81,7 @@ def verse_words(src):
             if w.get("char_type_name", "word") == "word":
                 t = w.get("text_uthmani") or w.get("text") or ""
                 base, variants = skel(t), word_variants(t)
-                toks += [{x[i] for x in variants if len(x) == len(base)} | {b} for i, b in enumerate(base)]
+                toks += [{x[i] for x in variants if len(x) == len(base)} | {b} | ({b[:-1]} if b.endswith("وا") else set()) for i, b in enumerate(base)]
         out[v["verse_key"]] = toks
     return out
 
@@ -144,6 +144,18 @@ def cmd_check(story):
                 bad += 1; print(f"  FAIL part {part['n']} piece {i + 1} ({piece['verse']}): Quran wording {sorted(set(hits))}")
             if re.search(r"[{}﴿﴾]", piece["text"]):
                 bad += 1; print(f"  FAIL part {part['n']} piece {i + 1}: a quotation mark of the Quran")
+    text_of = {f"p{pt['n']}_{i + 1:02d}": pc["text"] for pt in story["parts"] for i, pc in enumerate(pt["narration"])}
+    for mv in (story.get("movie") or {}).get("parts", []):      # two pieces told one after the other may not make a verse together
+        for key in ("pieces", "yt_pieces"):
+            told = []
+            for it in mv["sequence"]:
+                told += it.get(key, it.get("pieces", [])) if key == "yt_pieces" else (it.get("pieces", []) if "narrate" in it else [None])
+            for x, y in zip(told, told[1:]):
+                if x and y and x in text_of and y in text_of:
+                    alone = set(runs(text_of[x], all_toks.values())) | set(runs(text_of[y], all_toks.values()))
+                    both = sorted(set(runs(text_of[x] + " " + text_of[y], all_toks.values())) - alone)
+                    if both:
+                        print(f"  NOTE part {mv['n']} {x} + {y}: Quran wording across the pause {both}")
     print("PASSED" if not bad else f"FAILED ({bad})")
     return not bad
 
