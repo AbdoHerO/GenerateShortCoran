@@ -8,6 +8,8 @@ hidden  Inside a rock or a hull that stands in the sea no light reaches the wate
         (water from water, land from land). A hull also loses what is far under the water.
 dark    Black holes in the water under an overhang become plain shaded water.
 black   Black torn pieces of a scan (its open back, buried feet) and the small crumbs left of it are taken out of a layer.
+shore   "hidden" leaves dark dashes on the far hills and the horizon: everything above the first rows of water is taken back from
+        the render.
 clone   A stone is covered with the sand beside it: (x, y, radius, from dx, from dy) in pixels of the plate.
 sky     The sky becomes even: no single dark or bright bank of cloud (nothing that reads as a sign from the sky).
 """
@@ -22,11 +24,11 @@ from scipy import ndimage as nd
 D = Path(__file__).resolve().parent.parent.parent / "data" / "plates3d"
 BARE = [("clone", 737, 1712, 74, 190, 24), ("clone", 934, 1460, 62, -170, 6), ("clone", 668, 1933, 46, -150, 0)]
 RECIPE = {
-    "cove/c1": [("hidden", "ship", "near")],
-    "cove/c4": [("hidden", "rock"), *BARE],
-    "cove_gray/c4": [("hidden", "rock"), *BARE, ("sky", 1.0, .55)],
+    "cove/c1": [("hidden", "ship", "near"), ("shore",)],
+    "cove/c4": [("hidden", "rock"), ("shore",), *BARE],
+    "cove_gray/c4": [("hidden", "rock"), ("shore",), *BARE, ("sky", 1.0, .55)],
     "cove_gray/g1": [("hidden", "rock"), ("dark", 34, .62), ("sky", .9, .85)],
-    "cove_gray/g2": [("hidden", "ship", "near", "rock"), ("sky", .9, .85)],
+    "cove_gray/g2": [("hidden", "ship", "near", "rock"), ("shore",), ("sky", .9, .85)],
     "slope_gold/h2": [("black", "rock")],
     "cove_ask/b2": [("hidden", "ship", "near", "rock")],
     "cove_sail/b1": [("hidden", "rock")],
@@ -80,6 +82,11 @@ def hidden(s, *names):
         for k in range(1, 13):                                     # keep a strip under the waterline: the ship rises and falls a little
             near[k:] |= seen[:-k] & (np.abs(q[k:] / np.maximum(q[:-k], 1) - 1) < 0.03)
         a[under & ~near] = 0
+
+
+def shore(s):
+    im = s.get("back.png"); raw = np.asarray(Image.open(s.d / "back_raw.png").convert("RGBA")); water = (s.depth("back")[..., 2] > 100) & (raw[..., 3] > 250); h, w = water.shape; first = np.where(water.any(0), water.argmax(0), 0); edge = int(np.percentile(first[first > 0], 5))
+    Y = np.mgrid[0:h, 0:w][0]; k = np.clip((edge + 14 - Y) / 6, 0, 1) * (nd.minimum_filter(np.where(raw[..., 3] > 250, lum(raw), 255), size=5) > 40); k = k[..., None]; im[:] = np.clip(im * (1 - k) + raw * k, 0, 255).astype(np.uint8); print("  far shore as rendered, above row", edge + 14)
 
 
 def dark(s, limit, shade):

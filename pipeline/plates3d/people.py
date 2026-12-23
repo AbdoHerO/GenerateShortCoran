@@ -36,8 +36,8 @@ import lib3d  # noqa: E402
 from lib3d import attr, mixc, nodes, srgb, tex  # noqa: E402
 
 ASSETS = ROOT / "data" / "plates3d" / "_assets"
-OUT = ROOT / "data" / "plates3d" / "people"
-SIM = OUT / "_sim"
+SIM = ROOT / "data" / "plates3d" / "people" / "_sim"
+OUT = Path(os.environ.get("PEOPLE_OUT") or SIM.parent)         # PEOPLE_OUT: build a finished action again beside the one in use
 FPS = 24                                        # of the cloth simulation
 PPM = 400                                       # sprite pixels per metre: a man is about 700 px high
 ELEV, DIST = 10.0, 9.0                          # the sprite camera looks down like the cameras of the sets
@@ -744,7 +744,7 @@ ACTIONS = {
     "chest": dict(pose=a_chest, lead=3.0, t=[.62 * i / 14 for i in range(15)] + [.80, 1.0, 1.3, 1.6, 1.9], fps=14 / .62, loop=[16, 19], mode="pingpong", swing=1.5, yaw=-30),
     "haul": dict(pose=a_haul, t=loop(0, 1.5, 24), lead=1.5, fps=24 / 1.5, loop=[0, 23], mode="cycle", yaw=-66, prop="haul"),
     "coil": dict(pose=a_coil, t=loop(0, 1.6, 24), lead=1.6, fps=24 / 1.6, loop=[0, 23], mode="cycle", yaw=-34, prop="coil"),
-    "oar": dict(pose=a_oar, t=loop(0, 3.2, 14), lead=1.6, fps=14 / 3.2, loop=[0, 13], mode="cycle", yaw=-58, prop="oar"),
+    "oar": dict(pose=a_oar, t=loop(0, 3.2, 32), lead=1.6, fps=10, loop=[0, 31], mode="cycle", yaw=-58, prop="oar"),
     "shake": dict(pose=a_shake, t=loop(0, 1.5, 20), lead=1.5, fps=20 / 1.5, loop=[0, 19], mode="cycle", yaw=-30),
     # the turn (10 drawings, 0.67 s), the first steps (9, the robe comes to rest), then the walk in place (15): `speed` is his way on the ground as it is played
     "turn": dict(pose=a_turn, lead=3.0, t=[.96 * i / 9 for i in range(10)] + [1.035 + .0747 * i for i in range(9)] + loop(1.707, 2 * STEP_T, 15), fps=15, loop=[19, 33], ease=2, mode="cycle", yaw=-30, go=.667, speed=STRIDE / .58, heading=TURN - 30),

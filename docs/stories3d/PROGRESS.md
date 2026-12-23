@@ -38,6 +38,9 @@ Parallel export measured on Part 1: 2698 frames in about 30 minutes with 3 brows
 The last sailor is drawn, so the held exports run in `_queue.txt`: Part 5 (both), then YouTube 2 and 4, 2, YouTube 6, 4, YouTube 1. Still in
 `_queue_later.txt`: Part 3 (both, after its independent review) and the uncut film (both). Then drafts in the Creative Hub.
 
+Part 4 before its new exports: dark dashes on the far hills (seen at 7.5 s in the video of 23 Dec 07:54) removed with the step `shore`, now in `heal.py`
+(cove c1 c4, cove_gray c4 g2). Part 3: sailors placed (13:12), stills accepted; both checks and the 40-frame sheet run in the lock, then the independent review.
+
 ## Yunus test scene: sent to the owner 23 Dec 13:05
 `out/story_movie/yunus/yunus_part2.mp4` (27.7 s, -14.4 LUFS, narration heard 100 %/100 %, no black or frozen frames). **Wait for the owner's opinion
 before building the other five parts.** Nobody has listened to it at normal speed: the owner judges sea against voice.
