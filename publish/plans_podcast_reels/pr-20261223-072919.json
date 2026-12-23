@@ -1,0 +1,244 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-072919.zip",
+ "badges": [
+  {
+   "name": "حياة هادئة",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  },
+  {
+   "name": "صفاء القلب",
+   "color": "#7A2B2B"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "حياة هادئة - لم أصل وحدي - h02",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حياة هادئة/خيال الظل",
+   "badges": [
+    "حياة هادئة",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«لم أصل وحدي» · سلسلة حياة هادئة\nمحمد جودت · بودكاست جلاس روم\nكيف تعيش حياة هادئة؟ | محمد جودت في بودكاست جلاس روم | Mo Gawdat\nEpisode time 1590.5–1638.9 s · Successful people say \"I did it all myself\"; he swears that he worked as hard as he could, and that it was all still a gift from God.\n\nAudio rights: Owned by the Glassroom podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "glassroom-calm",
+    "shadow_play",
+    "h02"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "h02 · glassroom_calm · video sha256 55b1b79a7d84",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h02/pub/alaqat_h02.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h02/pub/alaqat_h02_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h02/pub/alaqat_h02_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h02/pub/alaqat_h02_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "حياة هادئة - كن حاضرا هنا - h04",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حياة هادئة/عالم مصغر",
+   "badges": [
+    "حياة هادئة",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«كن حاضرا هنا» · سلسلة حياة هادئة\nمحمد جودت · بودكاست جلاس روم\nكيف تعيش حياة هادئة؟ | محمد جودت في بودكاست جلاس روم | Mo Gawdat\nEpisode time 2215.8–2253.7 s · The secret of life: wherever you are put, even for two words with the doorman, give that place and that person the best you have.\n\nAudio rights: Owned by the Glassroom podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "glassroom-calm",
+    "diorama_3d",
+    "h04"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "h04 · glassroom_calm · video sha256 9d3de159b22e",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h04/pub/alaqat_h04.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h04/pub/alaqat_h04_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h04/pub/alaqat_h04_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h04/pub/alaqat_h04_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "حياة هادئة - خلف الوجوه الأنيقة - h05",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حياة هادئة/سينما بعمق",
+   "badges": [
+    "حياة هادئة",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«خلف الوجوه الأنيقة» · سلسلة حياة هادئة\nمحمد جودت · بودكاست جلاس روم\nكيف تعيش حياة هادئة؟ | محمد جودت في بودكاست جلاس روم | Mo Gawdat\nEpisode time 2545.5–2606.7 s · In a room full of rich people every raised hand told a disaster: before they open their mouths you would swear they had no problems at all.\n\nAudio rights: Owned by the Glassroom podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "glassroom-calm",
+    "cinematic_25d",
+    "h05"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "h05 · glassroom_calm · video sha256 291668d27a96",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h05/pub/alaqat_h05.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h05/pub/alaqat_h05_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h05/pub/alaqat_h05_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h05/pub/alaqat_h05_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صفاء القلب - حين يصفق الجميع - q01",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صفاء القلب/خيال الظل",
+   "badges": [
+    "صفاء القلب",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«حين يصفق الجميع» · سلسلة صفاء القلب\nد. أحمد العربي · بودكاست بدون ورق\nكيف نصل إلى القلب السليم؟ | د. أحمد العربي | بودكاست بدون ورق\nEpisode time 857.1–911.2 s · Everybody praising you does not mean God is pleased with you; praise is only good news when the deed was already done for God.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-qalb",
+    "shadow_play",
+    "q01"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "q01 · badwaraq_qalb · video sha256 0657e585e917",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q01/pub/alaqat_q01.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q01/pub/alaqat_q01_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q01/pub/alaqat_q01_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q01/pub/alaqat_q01_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h02",
+  "h04",
+  "h05",
+  "q01"
+ ],
+ "_video_sha256": {
+  "h02": "55b1b79a7d84fef12054ef54a22949a7a13dde58dbdbc6ec5d1438c1d2712177",
+  "h04": "9d3de159b22ee1eaeeba0c41b278ffc421eeb06e7f6e34cc7aa07171270395f8",
+  "h05": "291668d27a9622fd883fe4baa127b632b11268fcd3472a1011b619a77c59c775",
+  "q01": "0657e585e917af8882820840439366b2c4e536dd321f9e3ce5753cc40a90222c"
+ }
+}

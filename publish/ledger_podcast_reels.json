@@ -1157,6 +1157,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxzsmauf03x60utjvwlivbll",
   "video_sha256": "3c65e640695c7f5f2ab29c8961dba069e3497fd01d3ffff647d1fbd262a868cc"
  },
+ "h02": {
+  "creative": "حياة هادئة - لم أصل وحدي - h02",
+  "import_id": "cmxztawn303q43dqbgizab5jy",
+  "published_at": "2026-12-23T07:31:29+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxztcl1t03y70utjii09yaan",
+  "video_sha256": "55b1b79a7d84fef12054ef54a22949a7a13dde58dbdbc6ec5d1438c1d2712177"
+ },
  "h03": {
   "creative": "حياة هادئة - ما يبقى بعد الوظيفة - h03",
   "import_id": "cmxzsl3ui03ph3dqbxpvld1pr",
@@ -1164,6 +1172,30 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxzsmgpg03xh0utjmpz70g2i",
   "video_sha256": "a0d6d746cfd1649faf54cafbc13ad0af36a331b0492270e1feb17396089d1f4a"
+ },
+ "h04": {
+  "creative": "حياة هادئة - كن حاضرا هنا - h04",
+  "import_id": "cmxztawn303q43dqbgizab5jy",
+  "published_at": "2026-12-23T07:31:29+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxztcv6v03yi0utjmzjuo1xg",
+  "video_sha256": "9d3de159b22ee1eaeeba0c41b278ffc421eeb06e7f6e34cc7aa07171270395f8"
+ },
+ "h05": {
+  "creative": "حياة هادئة - خلف الوجوه الأنيقة - h05",
+  "import_id": "cmxztawn303q43dqbgizab5jy",
+  "published_at": "2026-12-23T07:31:29+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxztd6c103yu0utjwjapikc2",
+  "video_sha256": "291668d27a9622fd883fe4baa127b632b11268fcd3472a1011b619a77c59c775"
+ },
+ "q01": {
+  "creative": "صفاء القلب - حين يصفق الجميع - q01",
+  "import_id": "cmxztawn303q43dqbgizab5jy",
+  "published_at": "2026-12-23T07:31:29+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxztdea603z50utjvd4jdxhx",
+  "video_sha256": "0657e585e917af8882820840439366b2c4e536dd321f9e3ce5753cc40a90222c"
  },
  "q02": {
   "creative": "صفاء القلب - العبرة بالداخل - q02",
