@@ -43,12 +43,13 @@ def view(c, to, hz, fov, over):
 
 CAMS = {
     "c1": view((-9.0, -54.0, 4.2), (-2.0, -8.0), 0.41, 56, (1.60, 1.16)),       # from the plain: the wide settlement, the track
-    "q1": view((-0.8, -15.5, 2.05), (0.6, 9.0), 0.36, 56, (1.50, 1.16)),        # the open square
+    "q1": view((-0.8, -12.0, 2.05), (0.9, 9.0), 0.36, 56, (1.56, 1.16)),        # the open square
     "l1": view((25.9, -9.5, 1.95), (25.4, 6.7), 0.36, 56, (1.34, 1.14)),        # the lane with one door
     "t1": view((0.6, -2.6, 1.80), (4.2, 9.4), 0.38, 56, (1.56, 1.16)),          # the steps of the chiefs' house, bare ground on the left
+    "w1": view((5.2, 7.4, 2.45), (-4.6, -11.5), 0.38, 56, (1.40, 1.15)),       # the other way, from the steps: the bare ground and the open plain
     "u1": view((3.6, -8.0, 1.95), (-6.6, 3.4), 0.36, 56, (1.40, 1.14)),         # the low wall in the shade
 }
-MARKS = {"c1": [(17, 0.4)], "q1": [(10.2, -0.5), (12.6, -2.3), (13.4, 2.0), (15, 0.6)], "l1": [(12.5, 0.2)], "t1": [(8.0, -1.5)], "u1": [(9.0, 0.9), (11.6, -1.3)]}
+MARKS = {"c1": [(17, 0.4)], "q1": [(10.2, -0.5), (11.6, 2.1)], "l1": [(12.5, 0.2)], "t1": [(8.0, -1.5)], "w1": [(9.5, 0.2)], "u1": [(9.0, 0.9), (11.6, -1.3)]}
 WANT = [k for k in CAMS if k in sys.argv] or list(CAMS)
 
 
@@ -68,7 +69,8 @@ def field_stone():
     if "field" in v._M:
         return v._M["field"]
     mat = bpy.data.materials.new("fieldstone"); N, L = nodes(mat); b = N["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.95; b.inputs["Specular IOR Level"].default_value = 0.12
-    col = mixc(N, L, 1.0, v._box(N, L, "rocky_terrain_02_diff.jpg", 0.55), ramp(N, L, attr(N, "tone"), [(0.0, (0.82, 0.70, 0.58)), (0.35, (1.20, 1.00, 0.78)), (0.7, (1.55, 1.30, 1.02)), (1.0, (1.95, 1.70, 1.40))]), "MULTIPLY")
+    bw = N.new("ShaderNodeRGBToBW"); L.new(v._box(N, L, "rocky_terrain_02_diff.jpg", 0.55), bw.inputs[0]); g = ramp(N, L, bw.outputs[0], [(0.05, (0.45, 0.45, 0.45)), (0.30, (1.0, 1.0, 1.0)), (0.65, (1.5, 1.5, 1.5))])      # only its light and dark: the photo has green moss
+    col = mixc(N, L, 1.0, g, ramp(N, L, attr(N, "tone"), [(0.0, (0.175, 0.135, 0.100)), (0.35, (0.270, 0.205, 0.145)), (0.7, (0.360, 0.285, 0.205)), (1.0, (0.440, 0.370, 0.290))]), "MULTIPLY")
     col = mixc(N, L, v._rng(N, L, v._noise(N, L, 2.2, 5), 0.48, 0.70, 0.0, 0.45), col, (0.40, 0.29, 0.185, 1)); col = mixc(N, L, attr(N, "dark"), col, (0.03, 0.02, 0.012, 1)); L.new(col, b.inputs["Base Color"])
     L.new(v._bump(N, L, v._noise(N, L, 9, 7), 0.7, 0.03, v._bump(N, L, v._box(N, L, "rocky_terrain_02_disp.jpg", 0.55, True), 0.6, 0.03)), b.inputs["Normal"]); v._M["field"] = mat
     return mat
@@ -245,7 +247,7 @@ def land(s, tint, hills, glow, haze=0.66):
     at = {"st": 1.0 - 0.28 * np.clip((fbm(X * 0.11 + 5, Y * 0.13, 5) - 0.40) / 0.25, 0, 1) + 0.30 * (fbm(X * 0.9, Y * 0.9 + 11, 4) - 0.5)}
     e = _path(X, Y, smooth(TRACK)); sq = np.maximum(np.hypot((X - 0.5) / 1.05, (Y + 0.5) * 0.98) - 9.5, 0); ln = np.maximum(np.abs(X - 25.5) - 1.2, 0) + np.maximum(np.abs(Y + 2) - 10, 0); w = np.minimum(np.minimum(e, sq), ln) + 1.1 * (fbm(X * 0.45, Y * 0.45 + 40, 3) - 0.5); at["road"] = 0.85 * np.clip((1.9 - w) / 1.3, 0, 1); at["st"] = at["st"] * (0.80 + 0.24 * at["road"])
     at["rut"] = 0.45 * np.exp(-((e - 0.6) / 0.16) ** 2) * np.clip(fbm(X * 0.8, Y * 0.5, 3) * 2 - 0.6, 0, 1) * (Y < -13)
-    g = lib3d.mesh_grid("land", X, Y, ground(X, Y) - 0.03 * at["rut"], at); g.data.materials.append(v.dirt_mat(True, 0.14, tint)); s.add(g, "back")
+    g = lib3d.mesh_grid("land", X, Y, ground(X, Y) - 0.03 * at["rut"], at); g.data.materials.append(v.dirt_mat(True, 0.0, tint)); s.add(g, "back")
     mat = bpy.data.materials.new("hills"); N, L = nodes(mat); b = N["Principled BSDF"]; b.inputs["Base Color"].default_value = (*[c * 0.8 for c in hills], 1); b.inputs["Roughness"].default_value = 1; em = N.new("ShaderNodeEmission"); em.inputs[0].default_value = (*hills, 1); em.inputs[1].default_value = glow; m = N.new("ShaderNodeMixShader"); m.inputs[0].default_value = haze; L.new(b.outputs[0], m.inputs[1]); L.new(em.outputs[0], m.inputs[2]); L.new(m.outputs[0], N["Material Output"].inputs[0])
     for k, (dist, hgt) in enumerate(((1300, 14), (2000, 34))):
         a, r = np.linspace(-1.7, 1.7, 500), np.linspace(0, 1, 18); A, RR = np.meshgrid(a, r, indexing="ij"); tp = hgt * (0.2 + 1.1 * fbm(A * 3.5 + 31 * k + 6, A * 0 + 2.2 * k + 1, 4)); R = dist * (1 + 0.16 * RR)

@@ -1424,6 +1424,7 @@ function makeK() {
   const sfx = (type) => (D.sfx || []).find((s) => s.type === type);
   return {
     D, W, H, FONTS, SAFE, card, label, sfx,
+    warp: V.timewarp || null,                                                    // [[video t, scene t], ...] in the YouTube version of a story: for what must keep the clock on the wall
     // noise / colour / canvas
     rnd, rr, smooth, sstep, vn1, fbm1, vn2, fbm2, rgba, mix, shade, stopsAt, palAt, variantAt, mk, TEX, brushOver, dab, tint,
     clamp, lerp, prog, ease, keys, env, TAU,

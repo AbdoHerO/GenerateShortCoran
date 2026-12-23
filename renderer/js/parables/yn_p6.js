@@ -32,7 +32,7 @@ let F, K;
 const DOOR = { 1: { x: 25.0, y: 29.6, z: 20.994, rz: 0.62, d: 5.6, o: 0.7, w: 1.15, h: 2.1 }, 2: { x: 35.4, y: 31.0, z: 21.001, rz: -0.66, d: 5.8, o: -0.9, w: 1.15, h: 2.1 }, 3: { x: 30.2, y: 44.0, z: 21.874, rz: 0.05, d: 6.0, o: -0.7, w: 1.2, h: 2.15 } };
 // a point of door n: u metres from its middle, `out` metres out of the house face, z metres up
 const doorAt = (n, u, out, z) => { const q = DOOR[n], lx = q.o + u, ly = -q.d / 2 - out + 0.028 * z, c = Math.cos(q.rz), s = Math.sin(q.rz); return [q.x + lx * c - ly * s, q.y + lx * s + ly * c, q.z + z]; };
-const doorway = (c, api, n, out) => { const h = DOOR[n].w / 2 - 0.02; c.beginPath(); [[-h, 0], [-h, DOOR[n].h - 0.01], [h, DOOR[n].h - 0.01], [h, 0]].forEach(([u, z], i) => { const p = api.project(doorAt(n, u, out, z)); i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); }); c.closePath(); };
+const doorway = (c, api, n, out, post = 0) => { const h = DOOR[n].w / 2 - 0.02; c.beginPath(); [[-h, 0], [-h, DOOR[n].h - 0.01], [h - post, DOOR[n].h - 0.01], [h - post, 0]].forEach(([u, z], i) => { const p = api.project(doorAt(n, u, out, z)); i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); }); c.closePath(); };
 // the leaf of door n on its way: open 0 (shut) .. 1 (back against the inner wall), hinge on the left. im: the plate's own shut leaves
 function leaf(c, api, n, open, im) {
   if (open >= 0.995) return;
@@ -67,7 +67,8 @@ async function setup(K_, D) {
   const inDoor = (c, api, t) => {
     const im = api.set.render(api.id, api.cam, t, ['doors'], { ...MORN, focus: api.focus });
     for (const [n, man, k, flip, side] of HOME) {
-      const e = open(n, t), q = doorAt(n, side, -0.34, 0), lit = 0.80 * ss(0.30, 1, e);
+      const e = open(n, t), q = doorAt(n, side, -0.40, 0), lit = (n === 2 ? 0.52 : 0.80) * ss(0.30, 1, e);                       // door 2 is in the shade
+      if (e > 0.02) { c.save(); doorway(c, api, n, -0.03, 0.085); const y0 = api.project(doorAt(n, 0, 0, 1.0)).y, y1 = api.project(doorAt(n, 0, 0, 0)).y, g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, '#0a0705'); g.addColorStop(1, '#22170e'); c.fillStyle = g; c.fill(); c.restore(); }          // the dark room behind: its edges stay straight
       if (e > 0.12) { const f = mirrored(P.man(man, 'stand', { at: q }, { flip: !!flip, grade: cloth(MORN, k), shadow: 0, lit: (x, o) => { const d = x.createLinearGradient(0, o.y - 1.8 * o.ppm, 0, o.y), a = (v) => `rgba(20,13,8,${v.toFixed(3)})`; d.addColorStop(0, a(1 - lit)); d.addColorStop(1, a(Math.min(1, 1.22 - lit))); x.fillStyle = d; x.fillRect(0, 0, 1400, 1100); } })); c.save(); doorway(c, api, n, -0.02); c.clip(); f.draw(c, api, f); c.restore(); }
       leaf(c, api, n, e, im);
     }
