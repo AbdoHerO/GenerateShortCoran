@@ -5,7 +5,7 @@
  "summary": "The lantern of a shopkeeper goes out, and he points at his boss and sits down relieved in the dark; the lantern falls and nothing works. The boss comes again with a sharp remark, and this time he takes his tools, repairs the lantern and hangs it: his shop is the one that shines.",
  "emphasis": ["اسهل", "واتعب", "واتغير", "رديت", "الاختبار", "تعلم"],
  "thumb_at": 21.0,
- "no_captions": [[20.35, 20.6], [22.2, 22.9], [24.55, 25.0], [26.6, 27.4], [41.75, 41.95]],
+ "no_captions": [[9.25, 9.85], [20.35, 20.6], [22.2, 22.9], [24.55, 25.0], [26.6, 27.4], [41.75, 41.95]],
  "caption_fix": {"قلوم": "بلوم", "اعمش": "مش", "اسغر": "اصغر", "اسكى": "اذكى", "حاس": "حاسس", "تصح": "تصحصح"},
  "cast": {"M": {"kind": "man", "look": 2}, "B": {"kind": "man", "look": 3}},
  "scenes": [
