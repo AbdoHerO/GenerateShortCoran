@@ -132,6 +132,10 @@ The owner wants the production to run without stopping and without their action:
 - When a usage window is nearly used up (95 %), stop the token work and schedule the next resume at its reset + 1 minute
   (5-hour window, or the weekly one if that is the limit reached). Keep one pending resume until all three are done.
 
+- **Second batch (owner request 2026-12-23): five more podcasts, same treatment:** `fahem_54` (`g…`), `badwaraq_quwwa` (`n…`),
+  `fanjan_design` (`l…`), `fanjan_hadara` (`a…`), `harami_qadar` (`d…`). For this batch the owner wants to be **told at 99 %**
+  of a usage window, so that they can use a free reset; then stop the token work and keep one pending resume.
+
 ## Side project: « بدون رياء » hadith reels (owner requests 2026-12-18)
 - A separate series, published as Creative Hub **drafts** on the platform **`without_riyaa`**. Its ledger is
   `publish/ledger_without_riyaa.json`.

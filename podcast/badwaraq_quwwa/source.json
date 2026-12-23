@@ -1,0 +1,65 @@
+{
+  "project": "badwaraq_quwwa",
+  "clip_prefix": "n",
+  "series": "القوة النفسية",
+  "credit": "د. خالد بن حمد الجابر · بودكاست بدون ورق",
+  "title": "بناء القوة النفسية | بدون ورق 112 | د.خالد بن حمد الجابر",
+  "show": "بودكاست بدون ورق (Bidoon Waraq), episode 112",
+  "youtube_id": "-i1uF3pa0oI",
+  "speakers": {
+    "guest": "د. خالد بن حمد الجابر"
+  },
+  "look": "cinematic",
+  "styles": [
+    "cinematic_25d",
+    "shadow_play",
+    "diorama_3d"
+  ],
+  "rights": "Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.",
+  "audio": {
+    "path": "media/podcast/badwaraq_quwwa.mp3",
+    "format": "mp3 192 kbps",
+    "duration_seconds": 7173.01551,
+    "bytes": 172211407,
+    "sha256": "128cb8708a46221686d2f8aa52644f3bf0763055aa3360be30dee6e94bcebc97",
+    "where": "Owner's Google Drive (link kept out of this public repo: ask the owner for it)"
+  },
+  "transcribe": {
+    "pass1": {
+      "model": "large-v3-turbo",
+      "compute_type": "int8",
+      "beam_size": 1,
+      "chunk_seconds": 600
+    },
+    "pass2": {
+      "model": "large-v3",
+      "compute_type": "int8",
+      "beam_size": 5
+    }
+  },
+  "rules": {
+    "_why": "A worship episode (prayer): no act of worship is acted out (docs/podcast_reels/STORYBOARD.md rule 4). Kneeling and raised hands read as prayer or takbir; the mosque stays calm.",
+    "forbid_poses": [
+      "kneel"
+    ],
+    "forbid_gestures": [
+      "hands_up"
+    ],
+    "calm_sets": [
+      "mosque_in",
+      "mosque_out"
+    ],
+    "calm_forbid_gestures": [
+      "celebrate",
+      "clap",
+      "wave_big",
+      "push",
+      "pull"
+    ],
+    "calm_forbid_fx": [
+      "confetti",
+      "hearts",
+      "speedlines"
+    ]
+  }
+}
