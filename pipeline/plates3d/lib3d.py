@@ -115,6 +115,52 @@ def srgb(h):
     return (*(v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c), 1.0)
 
 
+_GATES = []
+
+
+def free_gb():
+    """Free memory in GB: the smaller of the machine's figure and the container's own limit (13.3 GB for all of us)."""
+    free = int(next(x for x in open("/proc/meminfo") if x.startswith("MemAvailable")).split()[1]) / 2 ** 20
+    for line in open("/proc/self/cgroup"):
+        _, ctl, rel = line.strip().split(":", 2)
+        v1 = "memory" in ctl.split(",")
+        if not v1 and ctl:
+            continue
+        root = Path("/sys/fs/cgroup/memory" if v1 else "/sys/fs/cgroup"); d = root / rel.strip("/")
+        names = ("memory.limit_in_bytes", "memory.usage_in_bytes", "total_") if v1 else ("memory.max", "memory.current", "")
+        while True:                                            # the tightest limit up the tree
+            try:
+                top = (d / names[0]).read_text().strip()
+                if top != "max" and int(top) < 2 ** 50:
+                    st = dict(x.split() for x in (d / "memory.stat").read_text().splitlines())
+                    cache = sum(int(st.get(names[2] + k, 0)) for k in ("inactive_file", "active_file"))
+                    free = min(free, (int(top) - int((d / names[1]).read_text()) + cache) / 2 ** 30)
+            except OSError:
+                pass
+            if d == root or d == d.parent:
+                break
+            d = d.parent
+    return free
+
+
+def gate(kind, need_gb=5.0):
+    """Wait for our turn: one process per kind (plate | look) and enough free memory. Blender takes 3.5-5 GB and this
+    machine has 15: several at once were killed without a word (2026-12-23). Held until the process ends."""
+    import fcntl
+    import os
+    f = open(f"/tmp/lib3d_{kind}.gate", "w"); fcntl.flock(f, fcntl.LOCK_EX); _GATES.append(f)
+    if kind != "look":
+        os.nice(5)                                             # quick looks go first
+    said = False
+    while True:
+        free = free_gb()
+        if free >= need_gb:
+            return
+        if not said:
+            print(f"waiting for memory ({free:.1f} GB free, {need_gb} needed)", flush=True); said = True
+        time.sleep(3)
+
+
 class Set:
     def __init__(self, module, assets):
         self.m, self.A, self.layers, self.hidden = module, Path(assets), {}, []

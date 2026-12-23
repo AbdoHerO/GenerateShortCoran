@@ -21,6 +21,12 @@ if __name__ == "__main__":
     mode, name, rest = sys.argv[1], sys.argv[2], sys.argv[3:]
     out = Path(rest.pop(0)) if mode == "look" else ROOT / "data" / "plates3d" / name
     out.mkdir(parents=True, exist_ok=True)
+    lib3d.gate(mode)
     t0 = time.time(); m = importlib.import_module(name); s = lib3d.Set(m, lib3d.ASSETS); print(f"built {time.time() - t0:.1f}s", flush=True)
+    bad = []
     for shot in rest or m.SHOTS:
         t0 = time.time(); s.look(shot, out) if mode == "look" else s.plate(shot, out); print(f"{shot} done {time.time() - t0:.0f}s", flush=True)
+        if mode == "plate" and not (out / shot / "meta.json").exists():
+            bad.append(shot)
+    if bad:
+        raise SystemExit(f"INCOMPLETE: {bad}")
