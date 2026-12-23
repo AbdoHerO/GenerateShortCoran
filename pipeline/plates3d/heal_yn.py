@@ -4,6 +4,7 @@
 
 flat    storm3d/s2: the lens rises and falls with the waves, and ropes, sail, oar and bales of the ship lie at different depths: the mesh
         between them tears. The whole ship is laid on one upright plane a little before its middle, the lamp that swings at the mast just before it.
+seams, level   storm_deck: the gaps between the planks and the small steps at their ends tear in the same way (heal_p3.py).
 """
 import sys
 from pathlib import Path
@@ -12,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import heal  # noqa: E402
 import heal_p3  # noqa: E402
 
-RECIPE = {"storm3d/s2": [("flat", -1.2, "ship"), ("flat", -1.5, "lamp")]}
+RECIPE = {"storm3d/s2": [("flat", -1.2, "ship"), ("flat", -1.5, "lamp")], "storm_deck/k1": [("seams", 25), ("level", 60)], "storm_deck/k2": [("seams", 25), ("level", 60)]}
 if __name__ == "__main__":
     for name in sys.argv[1:] or RECIPE:
         s = heal.Shot(name)
