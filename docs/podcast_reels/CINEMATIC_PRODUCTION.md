@@ -25,5 +25,20 @@ transcription and builds running, schedule the resume at that window's reset + 1
 26 Dec 2026, 17:00 UTC. Keep the writers' reading short and give one writer 8–10 clips.
 
 ## State
-- 2026-12-23 02:50 UTC: audio downloaded, pass 1 running for the three episodes, core, catalogue, gate, build and queue
-  ready; the three drawing backends are being built by sub-agents.
+Updated 2026-12-23 06:35 UTC. The engine (core and the three drawing styles) is finished; every framing was lowered by
+112 px on 23 December, and all reels are built with that version.
+
+| Project | Clips | Storyboards | Captions | Builds and uploads |
+|---|---|---|---|---|
+| `badwaraq_qalb` | 19 | 19, all PASSED | 19 | in progress: see `podcast/badwaraq_qalb/PROGRESS.md` |
+| `glassroom_calm` | 16 | 16, all PASSED | 16 | queued: see `podcast/glassroom_calm/PROGRESS.md` |
+| `badwaraq_compass` | not chosen yet | – | – | first transcription running |
+
+What to do next:
+1. Keep two build lanes running (`scripts/podcast_queue.sh` with `SHARD=0` and `SHARD=1`, `NSHARD=2`), and publish what is
+   finished with `pipeline/podcast_publish_current.py`, then `pipeline/podcast_copy.py --project <p> --ids <ids>`.
+2. When `data/podcast/badwaraq_compass/transcript.json` exists: `podcast_text.py`, choose clips, `podcast_assemble.py`,
+   `podcast_clips.py <p> snap`, `podcast_transcribe.py <p> --clip all`, check the edges, storyboards, captions.
+3. If the accurate transcription turns a dialect into MSA, run that clip again with
+   `podcast_transcribe.py <p> --clip <id> --prompt "<a sentence in the dialect>"`, then fix its `caption_fix` list.
+4. Notes for the human reviewer: `podcast/<project>/REVIEW.md`.
