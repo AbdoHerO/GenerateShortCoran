@@ -1285,6 +1285,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxz2cr3a03ip0utjnw591vhj",
   "video_sha256": "d644614669d5bc9c8c9f1e92c6ea8401b1afade2ecca9f677a45024a772bf1d1"
  },
+ "g01": {
+  "creative": "التحرر من الغفلة - يوم يقاس بالأنفاس - g01",
+  "import_id": "cmy0e8akb04cf3dqbgmhwexkk",
+  "published_at": "2026-12-23T17:16:22+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0e999r04dh0utjdwc2775b",
+  "video_sha256": "9c5fc8fdff39cb8e63871014d33b424371d74f071234121d0996884c2f5f2758"
+ },
  "g02": {
   "creative": "التحرر من الغفلة - ارسم إنسانا حرا - g02",
   "import_id": "cmy08enns04a43dqbkznfs8n2",
@@ -1476,6 +1484,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxzwx4mk043d0utjzfiesusx",
   "video_sha256": "7f8d20f8aa8ee18ad31d313e168dea1bc65252dcbd6c82a74de0bb816071cadb"
+ },
+ "n02": {
+  "creative": "القوة النفسية - طابور بلا تأفف - n02",
+  "import_id": "cmy0e8akb04cf3dqbgmhwexkk",
+  "published_at": "2026-12-23T17:16:22+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0e9kwi04dt0utj5qbkmicn",
+  "video_sha256": "147f7ad953db19dffa4aa4dcd021f950ec1e92e005658ffc88a8eb9a25d37a97"
  },
  "q01": {
   "creative": "صفاء القلب - حين يصفق الجميع - q01",
