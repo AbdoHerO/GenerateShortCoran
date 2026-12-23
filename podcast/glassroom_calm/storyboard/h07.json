@@ -1,0 +1,91 @@
+{
+ "clip": "h07",
+ "style": "cinematic_25d",
+ "title": "كلنا نحمل ألما",
+ "summary": "A man wakes and finds a heavy sack beside his bed, as he does every morning. On his phone everybody laughs with empty hands; then the picture opens and their sacks were only out of the frame. He sits and complains while the seasons pass and nothing gets lighter, then lowers his head, takes the stones out one by one, and walks on with a smaller load.",
+ "emphasis": ["اختبار", "ألم", "متخيلين", "ببساطة", "واركز", "يتحسن"],
+ "thumb_at": 22.4,
+ "cast": {"A": {"kind": "man", "look": 4}, "P": {"kind": "man", "look": 1}, "Q": {"kind": "man", "look": 2}, "O": {"kind": "elder", "look": 2}, "K": {"kind": "woman", "look": 4}},
+ "scenes": [
+  {"at": 0, "set": "bedroom", "mood": "cold", "transition": "cut", "camera": {"shot": "wide", "side": 0.3, "drift": "in"}, "cast": {"A": {"x": 660, "dir": -1, "pose": "sit"}}, "props": [{"id": "bg", "kind": "bag", "x": 430, "state": 1, "s": 1.25}, {"id": "l", "kind": "lamp", "x": 180, "state": 0}],
+   "beats": [
+    {"at": 0.1, "do": "prop", "id": "l", "state": 1, "dur": 0.4},
+    {"at": 0.4, "do": "gesture", "who": "A", "g": "head_in_hands", "dur": 1.4},
+    {"at": 1.9, "do": "shot", "shot": "detail", "on": "bg", "drift": "in"},
+    {"at": 3.6, "do": "shot", "shot": "full", "on": ["A", "bg"], "side": -0.2, "drift": "in"},
+    {"at": 3.8, "do": "pose", "who": "A", "p": "stand"},
+    {"at": 4.5, "do": "walk_to", "who": "A", "x": 560, "dur": 0.7},
+    {"at": 5.4, "do": "hold", "who": "A", "id": "bg"}
+   ]},
+  {"at": 6.6, "set": "home", "mood": "dim", "transition": "dip", "camera": {"shot": "full", "on": "A", "side": 0.2, "drift": "in"}, "cast": {"A": {"x": 420, "dir": 1, "pose": "sit"}}, "props": [{"id": "c", "kind": "chair", "x": 420}, {"id": "bg", "kind": "bag", "x": 200, "state": 1, "s": 1.25}, {"id": "ph", "kind": "phone", "held_by": "A", "state": 1}, {"id": "l", "kind": "lamp", "x": 960, "state": 0.3}],
+   "beats": [
+    {"at": 6.8, "do": "gesture", "who": "A", "g": "phone", "dur": 3},
+    {"at": 8.6, "do": "shot", "shot": "medium", "on": "A", "side": -0.3, "drift": "in"},
+    {"at": 9.6, "do": "gesture", "who": "A", "g": "phone", "dur": 2.6},
+    {"at": 11.0, "do": "shot", "shot": "close", "on": "A", "side": 0.3, "drift": "in"},
+    {"at": 11.4, "do": "gesture", "who": "A", "g": "sad", "dur": 1}
+   ]},
+  {"at": 12.5, "set": "rooftop", "mood": "warm", "transition": "push", "camera": {"shot": "full", "on": ["P", "Q"], "side": 0.1, "drift": "in"}, "cast": {"P": {"x": 450, "dir": 1}, "Q": {"x": 670, "dir": -1}}, "props": [{"id": "b1", "kind": "bag", "x": 60, "state": 1, "s": 1.35}, {"id": "b2", "kind": "bag", "x": 1020, "state": 1, "s": 1.35}, {"id": "bl", "kind": "balloon", "held_by": "P", "state": 1}, {"id": "cu", "kind": "cup", "held_by": "Q"}],
+   "beats": [
+    {"at": 12.6, "do": "fx", "kind": "sparkle", "dur": 2.4},
+    {"at": 12.7, "do": "gesture", "who": "P", "g": "wave_small", "dur": 1.4},
+    {"at": 13.6, "do": "gesture", "who": "Q", "g": "celebrate", "dur": 1.4},
+    {"at": 14.8, "do": "shot", "shot": "medium", "on": "P", "side": 0.2, "drift": "in"},
+    {"at": 15.0, "do": "gesture", "who": "P", "g": "wave_small", "dur": 1},
+    {"at": 16.0, "do": "shot", "shot": "wide", "side": 0, "dur": 1.2, "drift": "out"},
+    {"at": 16.6, "do": "mood", "to": "dusk", "dur": 1.4},
+    {"at": 17.2, "do": "face", "who": "P", "dir": -1},
+    {"at": 17.4, "do": "face", "who": "Q", "dir": 1},
+    {"at": 17.6, "do": "gesture", "who": "Q", "g": "sad", "dur": 1.2}
+   ]},
+  {"at": 18.6, "set": "street", "mood": "dawn", "transition": "sweep", "camera": {"shot": "wide", "side": 0.2, "drift": "in"}, "cast": {"A": {"x": 100, "dir": 1}, "O": {"x": 560, "dir": 1}, "K": {"x": 940, "dir": -1}}, "props": [{"id": "b1", "kind": "bag", "held_by": "A", "state": 0.9}, {"id": "b2", "kind": "bag", "held_by": "O", "state": 0.6}, {"id": "b3", "kind": "bag", "held_by": "K", "state": 0.7}, {"id": "bn", "kind": "bench", "x": 800, "depth": 1}],
+   "beats": [
+    {"at": 18.8, "do": "walk_to", "who": "A", "x": 330, "dur": 1.8},
+    {"at": 20.4, "do": "walk_to", "who": "O", "x": 620, "dur": 1},
+    {"at": 21.0, "do": "shot", "shot": "full", "on": ["A", "O"], "side": -0.2, "drift": "in"},
+    {"at": 21.3, "do": "face", "who": "O", "dir": -1},
+    {"at": 21.6, "do": "gesture", "who": "O", "g": "nod", "dur": 1.2},
+    {"at": 22.8, "do": "shot", "shot": "full", "on": ["O", "K"], "side": -0.2, "drift": "in"},
+    {"at": 23.2, "do": "gesture", "who": "K", "g": "nod", "dur": 1.2},
+    {"at": 24.6, "do": "shot", "shot": "full", "on": ["A", "O"], "side": 0.2, "drift": "in"},
+    {"at": 24.9, "do": "drop", "who": "A", "id": "b1", "x": 180},
+    {"at": 25.2, "do": "gesture", "who": "A", "g": "chest", "dur": 1.2},
+    {"at": 26.8, "do": "mood", "to": "warm", "dur": 1},
+    {"at": 27.2, "do": "shot", "shot": "medium", "on": "A", "side": -0.3, "drift": "in"},
+    {"at": 27.5, "do": "gesture", "who": "A", "g": "nod", "dur": 1.2},
+    {"at": 29.0, "do": "gesture", "who": "A", "g": "open", "dur": 1.1}
+   ]},
+  {"at": 30.4, "set": "street", "mood": "gray", "transition": "whip", "camera": {"shot": "full", "on": "A", "side": 0.2, "drift": "in"}, "cast": {"A": {"x": 460, "dir": -1, "pose": "sit"}}, "props": [{"id": "bn", "kind": "bench", "x": 460}, {"id": "bg", "kind": "bag", "x": 230, "state": 1, "s": 1.35}, {"id": "ck", "kind": "clock", "x": 700, "y": 470, "depth": 1, "state": 12}, {"id": "tr", "kind": "tree", "x": 900, "state": 1, "depth": 1}],
+   "beats": [
+    {"at": 30.6, "do": "gesture", "who": "A", "g": "head_in_hands", "dur": 1.4},
+    {"at": 31.8, "do": "fx", "kind": "leaves", "dur": 2.2},
+    {"at": 32.0, "do": "prop", "id": "tr", "state": 0, "dur": 1.4},
+    {"at": 32.3, "do": "shot", "shot": "wide", "side": -0.2, "drift": "in"},
+    {"at": 32.6, "do": "gesture", "who": "A", "g": "talk", "dur": 1.4},
+    {"at": 33.8, "do": "fx", "kind": "snow", "dur": 3},
+    {"at": 34.1, "do": "mood", "to": "cold", "dur": 0.8},
+    {"at": 34.4, "do": "shot", "shot": "medium", "on": "A", "side": 0.3, "drift": "in"},
+    {"at": 34.6, "do": "gesture", "who": "A", "g": "shake_head", "dur": 1.4},
+    {"at": 36.0, "do": "gesture", "who": "A", "g": "sad", "dur": 0.8}
+   ]},
+  {"at": 36.9, "set": "street", "mood": "dawn", "transition": "light", "camera": {"shot": "full", "on": ["A", "bg"], "side": 0.2, "drift": "in"}, "cast": {"A": {"x": 460, "dir": -1}}, "props": [{"id": "bg", "kind": "bag", "x": 230, "state": 1, "s": 1.35}, {"id": "st", "kind": "stones", "x": 740, "hidden": true, "s": 0.7}, {"id": "s2", "kind": "stones", "x": 930, "hidden": true, "s": 0.7}, {"id": "b3", "kind": "bag", "x": 230, "state": 0.2, "s": 0.8, "hidden": true}],
+   "beats": [
+    {"at": 37.4, "do": "walk_to", "who": "A", "x": 380, "dur": 0.6},
+    {"at": 38.4, "do": "shot", "shot": "detail", "on": "bg", "drift": "in"},
+    {"at": 38.9, "do": "prop", "id": "bg", "state": 0.5, "dur": 1.6},
+    {"at": 39.4, "do": "gesture", "who": "A", "g": "reach", "dur": 1.4},
+    {"at": 40.9, "do": "shot", "shot": "full", "on": ["A", "bg"], "side": -0.3, "drift": "in"},
+    {"at": 41.0, "do": "show", "id": "st"},
+    {"at": 41.3, "do": "gesture", "who": "A", "g": "pull", "dur": 1},
+    {"at": 41.8, "do": "show", "id": "s2"},
+    {"at": 42.0, "do": "prop", "id": "bg", "state": 0.15, "dur": 0.8},
+    {"at": 42.5, "do": "hide", "id": "bg"},
+    {"at": 42.5, "do": "show", "id": "b3"},
+    {"at": 42.6, "do": "hold", "who": "A", "id": "b3"},
+    {"at": 42.9, "do": "shot", "shot": "wide", "side": -0.1, "drift": "out"},
+    {"at": 43.2, "do": "face", "who": "A", "dir": 1},
+    {"at": 43.4, "do": "walk_to", "who": "A", "x": 570, "dur": 1.8},
+    {"at": 44.4, "do": "mood", "to": "warm", "dur": 0.8}
+   ]}
+ ]
+}

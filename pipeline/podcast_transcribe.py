@@ -95,7 +95,7 @@ def pass1(project, src, audio):
     print(f"TRANSCRIPT OK: {len(merged)} segments, {sum(len(s['words']) for s in merged)} words -> {work}")
 
 
-def pass2(project, src, audio, clip_id, model=None):
+def pass2(project, src, audio, clip_id, model=None, prompt=None):
     """clip_id may be "all": every clip without words yet, one model load."""
     cfg = src["transcribe"]["pass2"]
     plan = json.loads((ROOT / "podcast" / project / "clips.json").read_text(encoding="utf-8"))
@@ -111,7 +111,7 @@ def pass2(project, src, audio, clip_id, model=None):
         sys.exit(f"no clip {clip_id} in podcast/{project}/clips.json")
     start, end = clip["start"], clip["end"]
     t0 = time.time()
-    segs = run(model or model_for(cfg), audio, start, end - start, cfg.get("beam_size", 5))
+    segs = run(model or model_for(cfg), audio, start, end - start, cfg.get("beam_size", 5), prompt)
     out = ROOT / "data" / "podcast" / project / "clips" / f"{clip_id}.words.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"clip": clip_id, "start": start, "end": end, "model": cfg["model"], "segments": segs},
@@ -123,6 +123,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("project")
     ap.add_argument("--clip")
+    ap.add_argument("--prompt", help="with --clip <id>: a dialect hint, for when the recogniser turns a dialect into MSA")
     a = ap.parse_args()
     src, audio = load_source(a.project)
-    pass2(a.project, src, audio, a.clip) if a.clip else pass1(a.project, src, audio)
+    pass2(a.project, src, audio, a.clip, prompt=a.prompt) if a.clip else pass1(a.project, src, audio)
