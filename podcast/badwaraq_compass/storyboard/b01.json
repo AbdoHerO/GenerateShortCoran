@@ -1,0 +1,99 @@
+{
+ "clip": "b01",
+ "style": "cinematic_25d",
+ "title": "لا تحاسب والدك",
+ "summary": "A young shopkeeper weighs every order in full and waves away the coins a customer cannot pay. He walks home, still carrying the shop's scale and a paper of what his father owes him; at the old man's side he puts the scale away, lets the paper fall and pours him tea.",
+ "emphasis": ["البر", "ويغفر", "الوالدين", "تتجاوز", "عدل", "والدك"],
+ "thumb_at": 59.4,
+ "no_captions": [[3.15, 4.7], [23.3, 23.5], [57.85, 58.9]],
+ "cast": {"M": {"kind": "man", "look": 2}, "C": {"kind": "man", "look": 4}, "F": {"kind": "elder", "look": 1}},
+ "scenes": [
+  {"at": 0, "set": "market", "mood": "dusk", "transition": "cut", "camera": {"shot": "wide", "side": -0.3, "drift": "in"}, "cast": {"M": {"x": 300, "dir": 1}, "C": {"x": 1200, "dir": -1, "hidden": true}}, "props": [{"id": "t", "kind": "table", "x": 540}, {"id": "sc", "kind": "scale", "state": -0.9, "s": 0.6, "x": 480, "y": 150}, {"id": "bg", "kind": "bag", "held_by": "M", "state": 0.7, "hidden": true}, {"id": "mo", "kind": "money", "s": 0.7, "hidden": true, "x": 650, "y": 150}, {"id": "ln", "kind": "lantern", "state": 1, "x": 760, "y": 760}],
+   "beats": [
+    {"at": 0.15, "do": "prop", "id": "sc", "state": 0.7, "dur": 0.8},
+    {"at": 0.3, "do": "gesture", "who": "M", "g": "reach", "dur": 1.2},
+    {"at": 0.9, "do": "show", "who": "C"},
+    {"at": 1.0, "do": "enter", "who": "C", "from": "right", "x": 860, "dur": 1.6},
+    {"at": 2.6, "do": "shot", "shot": "detail", "on": "sc", "drift": "in"},
+    {"at": 2.8, "do": "prop", "id": "sc", "state": 0, "dur": 1.4},
+    {"at": 4.6, "do": "shot", "shot": "full", "on": ["M", "C"], "side": 0.2, "drift": "in"},
+    {"at": 5.0, "do": "gesture", "who": "M", "g": "open", "dur": 1.4},
+    {"at": 6.8, "do": "gesture", "who": "C", "g": "shrug", "dur": 1.4},
+    {"at": 8.4, "do": "shot", "shot": "full", "on": ["M", "C"], "side": -0.3, "drift": "in"},
+    {"at": 8.6, "do": "gesture", "who": "M", "g": "give", "dur": 1.4},
+    {"at": 8.6, "do": "show", "id": "bg"},
+    {"at": 9.4, "do": "give", "from": "M", "to": "C", "id": "bg"},
+    {"at": 10.6, "do": "shot", "shot": "medium", "on": "C", "side": 0.2},
+    {"at": 11.1, "do": "show", "id": "mo"},
+    {"at": 11.2, "do": "gesture", "who": "C", "g": "reach", "dur": 1.4},
+    {"at": 12.6, "do": "shot", "shot": "close", "on": "M", "drift": "in"},
+    {"at": 12.8, "do": "gesture", "who": "M", "g": "chest", "dur": 1.8},
+    {"at": 14.2, "do": "shot", "shot": "wide", "side": 0.2, "drift": "out"},
+    {"at": 14.4, "do": "gesture", "who": "C", "g": "wave_small", "dur": 0.9}
+   ]},
+  {"at": 15.3, "set": "street", "mood": "dusk", "transition": "dip", "camera": {"shot": "wide", "side": 0.3, "drift": "right"}, "cast": {"M": {"x": -60, "dir": 1}}, "props": [{"id": "w", "kind": "contract", "held_by": "M"}, {"id": "tr", "kind": "tree", "state": 1, "d": 2, "x": 930}, {"id": "ln", "kind": "lantern", "state": 0, "x": 640, "y": 620}, {"id": "pl", "kind": "plant", "state": 0.4, "x": 860}],
+   "beats": [
+    {"at": 15.4, "do": "walk_to", "who": "M", "x": 380, "dur": 3.4},
+    {"at": 17.4, "do": "fx", "kind": "birds", "dur": 3},
+    {"at": 18.7, "do": "shot", "shot": "full", "on": "M", "side": -0.3, "drift": "in"},
+    {"at": 19.0, "do": "gesture", "who": "M", "g": "read", "dur": 2.6},
+    {"at": 21.2, "do": "shot", "shot": "wide", "side": -0.2, "drift": "in"},
+    {"at": 21.4, "do": "prop", "id": "ln", "state": 1, "dur": 1.2},
+    {"at": 22.0, "do": "mood", "to": "night", "dur": 3},
+    {"at": 23.6, "do": "walk_to", "who": "M", "x": 700, "dur": 2.0},
+    {"at": 25.6, "do": "shot", "shot": "full", "on": ["pl", "M"], "side": 0.3, "drift": "in"},
+    {"at": 26.0, "do": "prop", "id": "pl", "state": 1, "dur": 2.4},
+    {"at": 26.4, "do": "fx", "kind": "sparkle", "dur": 1.6}
+   ]},
+  {"at": 28.4, "set": "garden", "mood": "night", "transition": "sweep", "camera": {"shot": "wide", "side": -0.2, "drift": "in"}, "cast": {"M": {"x": -100, "dir": 1, "hidden": true}}, "props": [{"id": "tr", "kind": "tree", "state": 0.3, "x": 330}, {"id": "pl", "kind": "plant", "state": 0.2, "x": 700}, {"id": "ln", "kind": "lantern", "state": 1, "x": 880, "y": 600}],
+   "beats": [
+    {"at": 28.6, "do": "fx", "kind": "rain", "dur": 4.6},
+    {"at": 29.0, "do": "prop", "id": "tr", "state": 1, "dur": 4},
+    {"at": 30.6, "do": "shot", "shot": "full", "on": ["tr", "pl"], "side": 0.2, "drift": "in"},
+    {"at": 31.0, "do": "prop", "id": "pl", "state": 1, "dur": 2},
+    {"at": 32.4, "do": "shot", "shot": "detail", "on": "pl", "drift": "in"},
+    {"at": 33.6, "do": "mood", "to": "dawn", "dur": 2.4},
+    {"at": 34.2, "do": "fx", "kind": "motes", "dur": 2},
+    {"at": 34.6, "do": "shot", "shot": "wide", "side": 0.2, "drift": "out"}
+   ]},
+  {"at": 36.4, "set": "home", "mood": "warm", "transition": "push", "camera": {"shot": "wide", "side": -0.3, "drift": "in"}, "cast": {"F": {"x": 300, "dir": 1, "pose": "sit"}, "M": {"x": 1000, "dir": -1, "hidden": true}}, "props": [{"id": "ch", "kind": "chair", "x": 300}, {"id": "t", "kind": "table", "x": 520}, {"id": "d", "kind": "door", "state": 0, "d": 1, "x": 960}, {"id": "sc", "kind": "scale", "state": 0, "s": 0.55, "x": 520, "y": 150}, {"id": "w", "kind": "contract", "held_by": "M", "hidden": true}, {"id": "l", "kind": "lamp", "state": 1, "x": 110}],
+   "beats": [
+    {"at": 36.6, "do": "prop", "id": "d", "state": 1, "dur": 0.7},
+    {"at": 37.2, "do": "show", "who": "M"},
+    {"at": 37.2, "do": "show", "id": "w"},
+    {"at": 37.3, "do": "walk_to", "who": "M", "x": 800, "dur": 1.2},
+    {"at": 38.9, "do": "shot", "shot": "medium", "on": "F", "side": 0.3, "drift": "in"},
+    {"at": 39.7, "do": "gesture", "who": "F", "g": "wave_small", "dur": 1.4},
+    {"at": 41.1, "do": "shot", "shot": "full", "on": ["F", "M"], "side": -0.2, "drift": "in"},
+    {"at": 41.4, "do": "gesture", "who": "M", "g": "read", "dur": 1.8},
+    {"at": 42.4, "do": "prop", "id": "sc", "state": -0.8, "dur": 1.0},
+    {"at": 43.2, "do": "shot", "shot": "detail", "on": "sc", "drift": "in"},
+    {"at": 44.6, "do": "prop", "id": "sc", "state": 0.3, "dur": 1.0},
+    {"at": 45.4, "do": "shot", "shot": "medium", "on": "M", "side": -0.3, "drift": "in"},
+    {"at": 45.8, "do": "gesture", "who": "M", "g": "think", "dur": 1.2},
+    {"at": 46.9, "do": "drop", "who": "M", "id": "w", "x": 900},
+    {"at": 47.4, "do": "gesture", "who": "M", "g": "chest", "dur": 1.4}
+   ]},
+  {"at": 48.6, "set": "home", "mood": "warm", "transition": "dip", "camera": {"shot": "full", "on": ["F", "M"], "side": 0.2, "drift": "in"}, "cast": {"F": {"x": 300, "dir": 1, "pose": "sit"}, "M": {"x": 620, "dir": -1}}, "props": [{"id": "ch", "kind": "chair", "x": 300}, {"id": "t", "kind": "table", "x": 850}, {"id": "sc", "kind": "scale", "state": 0, "s": 0.55, "x": 850, "y": 150}, {"id": "cu", "kind": "cup", "held_by": "M"}, {"id": "l", "kind": "lamp", "state": 1, "x": 110}, {"id": "w", "kind": "contract", "x": 960, "y": 0}],
+   "beats": [
+    {"at": 49.0, "do": "light", "to": 0.8, "dur": 1},
+    {"at": 50.4, "do": "shot", "shot": "medium", "on": "F", "side": 0.3, "drift": "in"},
+    {"at": 50.8, "do": "gesture", "who": "F", "g": "nod", "dur": 1.2},
+    {"at": 51.3, "do": "shot", "shot": "full", "on": ["F", "M"], "side": -0.2},
+    {"at": 51.6, "do": "give", "from": "M", "to": "F", "id": "cu"},
+    {"at": 52.8, "do": "gesture", "who": "F", "g": "drink", "dur": 1.4}
+   ]},
+  {"at": 54.1, "set": "home", "mood": "gray", "transition": "rewind", "camera": {"shot": "full", "on": ["F", "M"], "side": -0.3, "drift": "in"}, "cast": {"F": {"x": 300, "dir": -1, "pose": "sit"}, "M": {"x": 760, "dir": 1}}, "props": [{"id": "ch", "kind": "chair", "x": 300}, {"id": "t", "kind": "table", "x": 540}, {"id": "sc", "kind": "scale", "state": 0.9, "s": 0.55, "x": 520, "y": 150}, {"id": "w", "kind": "contract", "held_by": "M"}, {"id": "l", "kind": "lamp", "state": 0, "x": 110}],
+   "beats": [
+    {"at": 54.4, "do": "gesture", "who": "M", "g": "cross_arms", "dur": 2},
+    {"at": 56.2, "do": "shot", "shot": "close", "on": "M", "side": 0.3, "drift": "in"},
+    {"at": 57.3, "do": "gesture", "who": "M", "g": "shake_head", "dur": 1.2}
+   ]},
+  {"at": 58.2, "set": "home", "mood": "warm", "transition": "light", "camera": {"shot": "full", "on": ["F", "M"], "side": 0.2, "drift": "in"}, "cast": {"F": {"x": 300, "dir": 1, "pose": "sit"}, "M": {"x": 590, "dir": -1, "pose": "sit"}}, "props": [{"id": "ch", "kind": "chair", "x": 300}, {"id": "ch2", "kind": "chair", "dir": -1, "x": 590}, {"id": "cu", "kind": "cup", "held_by": "F"}, {"id": "da", "kind": "dallah", "held_by": "M"}, {"id": "l", "kind": "lamp", "state": 1, "x": 110}, {"id": "sc", "kind": "scale", "state": 0, "s": 0.6, "d": 2, "x": 980, "y": 0}, {"id": "pl", "kind": "plant", "state": 1, "x": 850}],
+   "beats": [
+    {"at": 58.4, "do": "gesture", "who": "M", "g": "give", "dur": 1.4},
+    {"at": 59.3, "do": "shot", "shot": "wide", "side": 0.2, "drift": "out"},
+    {"at": 59.6, "do": "gesture", "who": "F", "g": "drink", "dur": 1.4}
+   ]}
+ ]
+}
