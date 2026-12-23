@@ -1,8 +1,8 @@
-# Podcast reels (fanjan_design): progress (generated 2026-12-23 19:15 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fanjan_design): progress (generated 2026-12-23 19:35 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 16 · storyboards 6 · gate passed 6 · pass-2 words 14 · built 0 · published 0
+**Totals:** clips 16 · storyboards 11 · gate passed 11 · pass-2 words 16 · built 0 · published 0
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -12,13 +12,13 @@
 | l04 | تمشي ببوصلة غيرك | 61 s | shadow_play | yes | PASSED | yes | - | - |
 | l05 | شجرة الأهل والأصدقاء | 37 s | shadow_play | yes | PASSED | yes | - | - |
 | l06 | خريطة وسط الرمال | 71 s | cinematic_25d | yes | PASSED | yes | - | - |
-| l07 | صباح بعد عشر سنوات | 49 s | - | - | - | yes | - | - |
-| l08 | عشرة مطاعم وحياة واحدة | 50 s | - | - | - | yes | - | - |
-| l09 | قوة العمر القصير | 55 s | - | - | - | yes | - | - |
-| l10 | بداية بعد التقاعد | 61 s | - | - | - | yes | - | - |
-| l11 | ظل يخالف صاحبه | 51 s | - | - | - | yes | - | - |
+| l07 | صباح بعد عشر سنوات | 49 s | cinematic_25d | yes | PASSED | yes | - | - |
+| l08 | عشرة مطاعم وحياة واحدة | 50 s | diorama_3d | yes | PASSED | yes | - | - |
+| l09 | قوة العمر القصير | 55 s | cinematic_25d | yes | PASSED | yes | - | - |
+| l10 | بداية بعد التقاعد | 61 s | cinematic_25d | yes | PASSED | yes | - | - |
+| l11 | ظل يخالف صاحبه | 51 s | shadow_play | yes | PASSED | yes | - | - |
 | l12 | رحلة على المسطرة | 63 s | - | - | - | yes | - | - |
 | l13 | مربع في رأس الصفحة | 59 s | - | - | - | yes | - | - |
 | l14 | اجتماع من أجل العشاء | 68 s | - | - | - | yes | - | - |
-| l15 | إشارة حمراء بلا حادث | 64 s | - | - | - | - | - | - |
-| l16 | جرس كل ربع ساعة | 47 s | - | - | - | - | - | - |
+| l15 | إشارة حمراء بلا حادث | 64 s | - | - | - | yes | - | - |
+| l16 | جرس كل ربع ساعة | 47 s | - | - | - | yes | - | - |
