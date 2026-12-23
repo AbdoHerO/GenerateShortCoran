@@ -48,7 +48,7 @@ async function setup(K_, D) {
 
   // ---- his way: down the street and out of the gate; then the road round the town
   const outAt = (t) => [0.10 * Math.sin((t - T.gate) * 0.8), 4.4 - 1.62 * Math.max(0, t - T.gate) - 0.06 * Math.max(0, t - T.gate - 2) ** 2];
-  const R0 = along([-11.6, -25.9]), roadAt = (t) => ROAD.at(R0 + 1.7 * (t - T.road)).p, C0 = along([-8.8, -24.6]), coverAt = (t) => ROAD.at(C0 + 1.9 - 1.05 * t).p;                      // on the cover he goes up to the gate
+  const R0 = along([-11.6, -25.9]), roadAt = (t) => ROAD.at(R0 + 1.7 * (t - T.road)).p, C0 = along([-8.8, -24.6]), coverAt = (t) => ROAD.at(C0 + 1.9 - 0.85 * t).p;                      // on the cover he goes up to the gate
   const S = { sq: { set: 'town_aft', id: 's1', grade: DAY }, st: { set: 'town_aft', id: 'g1', grade: SHADE }, rd: { set: 'town_aft', id: 'r1', grade: DAY } };
   const lay = (id) => order(F.sets.town_aft.layers(id));
 
