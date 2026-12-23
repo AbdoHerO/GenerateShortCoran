@@ -198,8 +198,9 @@ def cmd_voice(story):
             if only and key not in only:
                 continue
             old = meta["pieces"].get(key)
-            if old and old["text"] == piece["text"] and (vdir / old["wav"]).exists() and old.get("match", 0) >= 0.85:
-                continue
+            if old and old["text"] == piece["text"] and (vdir / old["wav"]).exists() and (
+                    old.get("match", 0) >= 0.85 or (old.get("tried", 3) >= 3 and not only and "--retry" not in sys.argv)):
+                continue                                         # a take already used stays, even a flagged one: scenes and films are timed on it
             todo.append((key, piece["text"]))
     for attempt, seed in enumerate((11, 202, 303)):
         if not todo:
@@ -217,6 +218,7 @@ def cmd_voice(story):
             if not best or best["text"] != t or m > best.get("match", 0):
                 meta["pieces"][k] = {"text": t, "wav": Path(it["wav"]).name, "heard": heard[it["wav"]], "match": m, "seed": seed,
                                      "duration": float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", it["wav"]], "duration"))}
+            meta["pieces"][k]["tried"] = attempt + 1
             if meta["pieces"][k]["match"] < 0.85:
                 left.append((k, t))
         todo = left

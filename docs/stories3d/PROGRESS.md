@@ -85,3 +85,7 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   "wrongdoing", both versions), P5 (Allah made the plant grow; doubtful word of the API text left out), P6 (10:98 told with its exception; 21:88 before «وهذا وعد وبشارة»; whom he was sent to).
   Order now: voice, `prepare` both versions, writers re-time Yunus P3, P5, P6, then the three YouTube films of Musa go back into the queue.
 - The old 2D YouTube versions of Musa (22 Dec) have the same gaps: all their planned posts are CANCELLED in the Creative Hub (checked 15:00); they must not be published. The 3D version replaces them.
+- 15:30, repair: when the pieces are renamed (new texts), `words.json` must move with the recordings (the scenes read `narration[n].marks`; `prepare` prints WARNING lines when they are missing: read them).
+  Carried over for Yunus and Musa; `story_words.py` hears only the new sentences, then `prepare` again: Yunus 2, 3, 5, 6 and Musa 1, YouTube 1, 4, 5, 6. `story_build.py voice` no longer records a flagged sentence
+  again by itself (only with `--only` or `--retry`): films and scenes are timed on the take in use. Four Musa and four Nuh takes were restored from the previous folder.
+- For the owner's ear, new sentences: Musa YouTube p5_03 («شرطتَ»), p6_05 («والفضة»).
