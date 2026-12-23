@@ -89,3 +89,5 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   Carried over for Yunus and Musa; `story_words.py` hears only the new sentences, then `prepare` again: Yunus 2, 3, 5, 6 and Musa 1, YouTube 1, 4, 5, 6. `story_build.py voice` no longer records a flagged sentence
   again by itself (only with `--only` or `--retry`): films and scenes are timed on the take in use. Four Musa and four Nuh takes were restored from the previous folder.
 - For the owner's ear, new sentences: Musa YouTube p5_03 («شرطتَ»), p6_05 («والفضة»).
+- 15:34: Yunus and Musa data repaired, marks in every piece (Musa YouTube 2 and 3 never had them: prepared again now). **Yunus Part 1 ship shots accepted** (sheets looked at; the whole part still needs
+  motion, SET3D and the town half's sheet, town writer). Sea writer: Part 3, then 5. Running after each other: checks of `musa_khidr` YouTube 5, 6, 4 (then back into the queue), word times and data of Nuh and Ibrahim.
