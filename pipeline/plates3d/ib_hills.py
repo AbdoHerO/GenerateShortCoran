@@ -82,7 +82,7 @@ def hill_mat(tint):
     bw = N.new("ShaderNodeRGBToBW"); L.new(v._box(N, L, "rocky_terrain_02_diff.jpg", 0.060), bw.inputs[0]); g = ramp(N, L, bw.outputs[0], [(0.05, (0.42, 0.42, 0.42)), (0.32, (1.0, 1.0, 1.0)), (0.65, (1.55, 1.55, 1.55))])
     base = ramp(N, L, attr(N, "tone"), [(0.0, (0.150, 0.118, 0.088)), (0.45, (0.300, 0.235, 0.165)), (1.0, (0.430, 0.350, 0.255))]); col = mixc(N, L, 1.0, mixc(N, L, 1.0, g, base, "MULTIPLY"), (*tint, 1), "MULTIPLY")
     col = mixc(N, L, v._rng(N, L, v._noise(N, L, 0.42, 6), 0.55, 0.66, 0.0, 0.62), col, (0.105, 0.100, 0.055, 1)); L.new(col, b.inputs["Base Color"])
-    L.new(v._bump(N, L, v._noise(N, L, 0.9, 8), 0.8, 0.5, v._bump(N, L, v._box(N, L, "rocky_terrain_02_disp.jpg", 0.060, True), 0.7, 0.25)), b.inputs["Normal"])
+    L.new(v._bump(N, L, v._noise(N, L, 0.9, 8), 0.8, 0.5, v._bump(N, L, v._box(N, L, "rocky_terrain_02_disp.jpg", 0.060, True), 0.7, 0.25)), b.inputs["Normal"]); v._M["hillside"] = mat
     return mat
 
 
@@ -151,7 +151,7 @@ def tent(s, x, y, w=8.0, d=4.4, rz=0.0, seed=0, layer="tents", lit=0.0, bays=3, 
         rope(-W2, b, -W2 - 1.5, b * 1.25); rope(W2, b, W2 + 1.5, b * 1.25)
     tubes(s, f"tpoles{seed}", P, layer, wood); tubes(s, f"ropes{seed}", R, layer, wool, 0.92)
     if lit:
-        a, b = -0.20 * w, 0.15 * d; o = s.lamp((x + a * c - b * sn, y + a * sn + b * c, g0 + 0.75), 34 * lit, (1.0, 0.56, 0.24), 0.10); o.data.use_custom_distance = False
+        a, b = -0.20 * w, 0.15 * d; o = s.lamp((x + a * c - b * sn, y + a * sn + b * c, g0 + 0.75), 11 * lit, (1.0, 0.64, 0.32), 0.10); o.data.use_custom_distance = False
 
 
 def lamp(s, x, y, lit, layer="gear"):
@@ -162,6 +162,16 @@ def lamp(s, x, y, lit, layer="gear"):
     if lit:
         f = v.lathe("flame", [(0.0, 0), (0.010, 0.006), (0.015, 0.022), (0.010, 0.045), (0.0, 0.070)], v.glow_mat(150.0, (1.0, 0.62, 0.25)), 14); f.location = (x + 0.085, y, g + 0.198); s.add(f, layer)
         s.lamp((x + 0.06, y - 0.02, g + 0.46), 26 * lit, (1.0, 0.60, 0.28), 0.10)
+
+
+def rock(s, x, y, size, seed, layer="back", mat=None, sink=0.28):
+    """A rough broken stone of the hills: uneven, flat, half in the ground."""
+    k = seed % 5
+    if ("rock", k) not in v._M:
+        a, b = np.meshgrid(np.linspace(0, math.pi, 22), np.linspace(0, 2 * math.pi, 34, endpoint=False), indexing="ij"); D = np.stack([np.sin(a) * np.cos(b), np.sin(a) * np.sin(b), np.cos(a)], -1)
+        f = 1 + 0.75 * (fbm(D[..., 0] * 1.5 + 7 * k + 4, D[..., 1] * 1.5 + D[..., 2] * 1.3 + 5, 4) - 0.5) * 2; f = np.minimum(f, 0.98 + 0.12 * np.cos(3 * b + k)); P = D * f[..., None] * [0.62, 0.44, 0.36]
+        v._M["rock", k] = v.mesh(f"rock{k}", P.reshape(-1, 3), v.quads(22, 34, True), {"tone": np.clip(0.42 + 0.5 * (fbm(D[..., 0] * 3 + k, D[..., 2] * 3, 3) - 0.5), 0, 1).ravel()}, mat or v._M["hillside"], smooth=False)
+    o = v._M["rock", k].copy(); o.location = (x, y, s.gz(x, y) + (0.36 - 2 * sink * 0.5) * size * 0.5); o.scale = (size * 0.8, size * 0.8, size * (0.55 + 0.09 * (seed % 7))); o.rotation_euler = (0.25 * math.sin(seed), 0.2 * math.cos(3 * seed), seed * 1.7); s.add(o, layer)
 
 
 def bush(s, x, y, h, seed, layer="back"):
@@ -178,7 +188,7 @@ def land(s, tint, far, glow):
     for h in HILLS:
         m = np.maximum(m, ss(_hill(X, Y, h)[1] * 6))
     r = np.hypot(X / 1.1, Y) + 1.6 * (fbm(X * 0.4, Y * 0.4 + 40, 3) - 0.5); at = {"st": 1.0 - 0.30 * np.clip((fbm(X * 0.10 + 5, Y * 0.12, 5) - 0.42) / 0.25, 0, 1) + 0.28 * (fbm(X * 0.9, Y * 0.9 + 11, 4) - 0.5), "road": 0.75 * np.clip((5.2 - r) / 2.4, 0, 1), "rut": 0}
-    g = lib3d.mesh_grid("land", X, Y, Z - 3.0 * m, {k: np.broadcast_to(np.asarray(a, float), X.shape) for k, a in at.items()}); g.data.materials.append(v.dirt_mat(True, 0.34, tint)); s.add(g, "back"); mat = hill_mat(tuple(c / 1.30 for c in tint))
+    g = lib3d.mesh_grid("land", X, Y, Z - 3.0 * m, {k: np.broadcast_to(np.asarray(a, float), X.shape) for k, a in at.items()}); g.data.materials.append(v.dirt_mat(True, 0.0, tint)); s.add(g, "back"); mat = hill_mat(tuple(c / 1.30 for c in tint))
     for k, h in enumerate(HILLS):
         if seen(h[0], h[1], h[2]) > 1e8:
             continue
@@ -206,9 +216,9 @@ def camp(s, lit=0.0, tint=(1.36, 1.20, 0.96), far=(0.55, 0.52, 0.56), glow=0.6):
     for x, y, h, sd in ((-8.4, 2.9, 0.62, 3), (-8.1, 3.6, 0.46, 5), (-9.4, -7.6, 0.6, 7)):
         if seen(x, y, 1) < 60:
             v.jar(s, x, y, h, sd, "tents")
-    b2, b4 = s.load("namaqualand_boulder_02"), s.load("namaqualand_boulder_05"); lib3d.recolor(b2 + b4, 0.35, (0.36, 0.28, 0.20, 1), 1.0); rg = np.random.default_rng(61)
-    for x, y, q, sd in ((4.8, 6.4, 0.9, 0), (7.2, 11.5, 1.3, 1), (-5.6, 14.0, 1.1, 1), (3.9, -5.6, 0.8, 0), (8.6, -9.0, 1.4, 1), (5.4, -15.0, 1.0, 0), (-4.8, -16.5, 0.9, 1), (12.5, 2.0, 1.2, 0)):      # a few big stones round the open ground
-        o = (b2, b4)[sd][0]; s.put(o, x, y, q / max(o["size"]), rg.uniform(0, 6.3), 0.10 * q)
+    rg = np.random.default_rng(61)
+    for x, y, q, sd in ((4.8, 6.4, 0.9, 0), (5.6, 6.9, 0.5, 3), (7.2, 11.5, 1.3, 1), (-5.6, 14.0, 1.1, 2), (3.9, -5.6, 0.7, 4), (8.6, -9.0, 1.4, 6), (5.4, -15.0, 1.0, 5), (-4.8, -16.5, 0.9, 8), (12.5, 2.0, 1.2, 9)):      # a few stones round the open ground
+        rock(s, x, y, q, sd)
     for h in HILLS:                                                                                             # rocks and shrubs on the hills
         if seen(h[0], h[1], h[2]) > 1e8:
             continue
@@ -218,7 +228,7 @@ def camp(s, lit=0.0, tint=(1.36, 1.20, 0.96), far=(0.55, 0.52, 0.56), glow=0.6):
             if np.hypot(p, r) > 1.1:
                 continue
             if e < 0.42:
-                o = (b2, b4)[int(e * 100) % 2][0]; s.put(o, x, y, rg.uniform(1.0, 3.4) / max(o["size"]), rg.uniform(0, 6.3), 0.5)
+                rock(s, x, y, rg.uniform(1.2, 4.2), int(e * 1000))
             else:
                 bush(s, x, y, rg.uniform(0.7, 1.7), int(e * 1000))
     for _ in range(int(150 / ROUGH)):                                                                                        # low shrubs, far apart, over the land

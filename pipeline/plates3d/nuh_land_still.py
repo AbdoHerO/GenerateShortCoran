@@ -11,7 +11,7 @@ from lib3d import bpy
 
 A = (-46.0, -60.0)                                                                # where the lens stands on the slope at the edge of the water
 SHOTS = {
-    "m1": ((-70.0, -122.0, ld.W0 + 4.2), (3.0, 0.0, 2.0), 50, (1.34, 1.24)),    # from the water, below and far: the hull on the shoulder, one end behind the rock (cover)
+    "m1": ((-70.0, -122.0, ld.W0 + 4.2), (-5.0, 0.0, 1.0), 50, (1.34, 1.24)),    # from the water, below and far: the hull on the shoulder, one end behind the rock (cover)
 }
 MARKS = {}
 
@@ -21,7 +21,7 @@ def _shore():
     y = np.linspace(-30, -110, 1600); z = ld.terrain(0 * y + A[0], y); i = int(np.argmax(z < ld.W0 + .75)); return (A[0], float(y[i]))
 
 
-a = _shore(); SHOTS["s1"] = ((a[0], a[1], ld.W0 + .75 + 1.70), (a[0] - 9.0, a[1] + .7, ld.W0 + .30), 56, (1.40, 1.18))
+a = _shore(); SHOTS["s1"] = ((a[0], a[1], ld.W0 + .75 + 1.70), (a[0] - 9.0, a[1] + 3.0, ld.W0 + .10), 56, (1.40, 1.18))
 
 
 def build(s):
