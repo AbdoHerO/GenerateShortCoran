@@ -709,7 +709,7 @@
    },
    {
     "n": 3,
-    "scene": "mk_p3",
+    "scene": "mk_p3_3d",
     "theme": "dawn",
     "sequence": [
      {
@@ -730,54 +730,53 @@
       "type": "wind",
       "start": 11.93,
       "end": 47.34,
-      "gain": 0.22
+      "gain": 0.2
      },
      {
       "type": "steps",
       "start": 0.0,
-      "end": 3.95,
-      "period": 1.0,
-      "offset": 0.15,
-      "gain": 0.13
+      "end": 8.63,
+      "period": 0.604,
+      "offset": 0.466,
+      "gain": 0.15
      },
      {
       "type": "steps",
-      "start": 3.45,
-      "end": 9.33,
-      "period": 0.5,
-      "offset": 3.9,
-      "gain": 0.17
+      "start": 0.0,
+      "end": 8.63,
+      "period": 0.604,
+      "offset": 0.0,
+      "gain": 0.11
      },
      {
-      "type": "steps",
-      "start": 3.45,
-      "end": 9.53,
-      "period": 0.5,
-      "offset": 4.02,
-      "gain": 0.12
+      "type": "brook",
+      "start": 6.74,
+      "end": 9.23,
+      "gain": 0.07
      },
      {
       "type": "swish",
       "start": 11.93,
-      "end": 12.43,
+      "end": 12.53,
       "at": [
        11.93
       ],
-      "gain": 0.24
+      "gain": 0.22
      },
      {
       "type": "creak",
-      "start": 12.5,
-      "end": 45.0,
+      "start": 6.94,
+      "end": 41.658,
       "at": [
+       7.24,
        12.73,
-       17.99,
-       21.4,
-       23.02,
-       29.2,
-       33.1,
-       38.458,
-       44.0
+       17.74,
+       21.15,
+       22.9,
+       28.898,
+       32.458,
+       36.338,
+       40.058
       ],
       "gain": 0.12
      },
@@ -801,43 +800,43 @@
      },
      {
       "type": "splash",
-      "start": 15.898,
-      "end": 17.298,
+      "start": 15.798,
+      "end": 17.198,
       "gain": 0.3
      },
      {
       "type": "brook",
-      "start": 16.99,
-      "end": 20.9,
+      "start": 17.04,
+      "end": 20.95,
       "gain": 0.09
      },
      {
       "type": "brook",
-      "start": 24.58,
+      "start": 24.68,
       "end": 27.698,
       "gain": 0.09
      },
      {
       "type": "swell",
-      "start": 17.19,
-      "end": 18.59,
+      "start": 19.17,
+      "end": 20.57,
       "period": 1.4,
-      "offset": 17.19,
-      "gain": 0.16
+      "offset": 19.17,
+      "gain": 0.18
      },
      {
       "type": "swell",
-      "start": 24.88,
-      "end": 26.48,
+      "start": 24.83,
+      "end": 26.43,
       "period": 1.6,
-      "offset": 24.88,
-      "gain": 0.2
+      "offset": 24.83,
+      "gain": 0.22
      }
     ]
    },
    {
     "n": 4,
-    "scene": "mk_p4",
+    "scene": "mk_p4_3d",
     "theme": "dawn",
     "sequence": [
      {
@@ -851,69 +850,84 @@
      {
       "type": "waves",
       "start": 0.0,
-      "end": 28.4,
+      "end": 28.395,
       "gain": 0.2
      },
      {
       "type": "waves",
-      "start": 28.0,
+      "start": 27.995,
       "end": 52.6,
       "gain": 0.1
      },
      {
       "type": "creak",
       "start": 0.5,
-      "end": 5.6,
+      "end": 6.75,
       "at": [
        0.5,
-       2.6,
-       4.9
+       2.3,
+       4.75
       ],
       "gain": 0.08
      },
      {
       "type": "hits",
       "kind": "thud",
-      "start": 6.15,
-      "end": 7.95,
+      "start": 5.75,
+      "end": 7.78,
       "at": [
-       6.15,
-       6.375,
-       6.6,
-       6.825,
-       6.95,
-       7.05,
-       7.19,
-       7.43,
-       7.66,
-       7.9
+       5.904,
+       6.042,
+       6.508,
+       6.646,
+       7.112,
+       7.25,
+       7.716
       ],
       "gain": 0.1
      },
      {
       "type": "swish",
-      "start": 7.55,
-      "end": 8.05,
+      "start": 7.58,
+      "end": 8.18,
       "at": [
-       7.55
+       7.58
       ],
       "gain": 0.2
      },
      {
       "type": "steps",
-      "start": 7.05,
-      "end": 10.3,
-      "period": 0.48,
-      "offset": 7.2,
+      "start": 7.78,
+      "end": 10.42,
+      "period": 0.604,
+      "offset": 8.32,
       "gain": 0.16
      },
      {
       "type": "steps",
-      "start": 7.9,
-      "end": 10.3,
-      "period": 0.5,
-      "offset": 8.05,
+      "start": 7.78,
+      "end": 10.42,
+      "period": 0.604,
+      "offset": 7.854,
       "gain": 0.12
+     },
+     {
+      "type": "wind",
+      "start": 11.17,
+      "end": 28.595,
+      "gain": 0.22
+     },
+     {
+      "type": "wind",
+      "start": 24.63,
+      "end": 28.695,
+      "gain": 0.34
+     },
+     {
+      "type": "wind",
+      "start": 28.195,
+      "end": 44.925,
+      "gain": 0.18
      },
      {
       "type": "swell",
@@ -925,43 +939,40 @@
      },
      {
       "type": "swell",
-      "start": 24.73,
-      "end": 25.93,
+      "start": 24.8,
+      "end": 26.0,
       "period": 1.2,
-      "offset": 24.73,
+      "offset": 24.8,
       "gain": 0.22
      },
      {
-      "type": "wind",
-      "start": 14.8,
-      "end": 28.6,
-      "gain": 0.26
-     },
-     {
-      "type": "wind",
-      "start": 28.2,
-      "end": 47.0,
-      "gain": 0.2
+      "type": "swish",
+      "start": 27.595,
+      "end": 28.195,
+      "at": [
+       27.645
+      ],
+      "gain": 0.24
      },
      {
       "type": "steps",
-      "start": 44.2,
-      "end": 47.6,
-      "period": 0.467,
-      "offset": 44.375,
+      "start": 44.275,
+      "end": 50.7,
+      "period": 0.604,
+      "offset": 44.569,
       "gain": 0.13
      },
      {
       "type": "steps",
-      "start": 44.7,
-      "end": 47.6,
-      "period": 0.405,
-      "offset": 44.875,
+      "start": 44.825,
+      "end": 50.7,
+      "period": 0.604,
+      "offset": 45.311,
       "gain": 0.1
      },
      {
       "type": "crickets",
-      "start": 47.2,
+      "start": 48.1,
       "end": 52.6,
       "gain": 0.08
      }
