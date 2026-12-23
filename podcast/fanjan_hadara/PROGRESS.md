@@ -1,8 +1,8 @@
-# Podcast reels (fanjan_hadara): progress (generated 2026-12-23 22:18 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fanjan_hadara): progress (generated 2026-12-23 22:39 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 4 · published 5
+**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 6 · published 7
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -17,8 +17,8 @@
 | a09 | مثلث على كرة | 52 s | diorama_3d | yes | PASSED | yes | - | - |
 | a10 | قمر لم يره أحد | 57 s | cinematic_25d | yes | PASSED | yes | yes | draft |
 | a11 | كواكب لا تقرر مصيرك | 60 s | shadow_play | yes | PASSED | yes | - | - |
-| a12 | دائرتان ترسمان خطا | 60 s | diorama_3d | yes | PASSED | yes | - | - |
+| a12 | دائرتان ترسمان خطا | 60 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | a13 | طريق هجرته القوافل | 68 s | cinematic_25d | yes | PASSED | yes | - | - |
-| a14 | اختراع خلف الزجاج | 40 s | diorama_3d | yes | PASSED | yes | - | - |
+| a14 | اختراع خلف الزجاج | 40 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | a15 | تخصص اختاره الأهل | 37 s | diorama_3d | yes | PASSED | yes | - | - |
 | a16 | معرفة تعبر الأسوار | 54 s | cinematic_25d | yes | PASSED | yes | - | - |

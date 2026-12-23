@@ -1,0 +1,240 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-223712.zip",
+ "badges": [
+  {
+   "name": "حكاية العلم",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "صمم حياتك",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "حكاية العلم - دائرتان ترسمان خطا - a12",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حكاية العلم/عالم مصغر",
+   "badges": [
+    "حكاية العلم",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«دائرتان ترسمان خطا» · سلسلة حكاية العلم\nد. جورج صليبا · بودكاست فنجان\nلماذا خسر المسلمون الحضارة العربية | بودكاست فنجان\nEpisode time 4797.1–4857.6 s · Al-Tusi showed that two circles turning against each other can make a point travel in a perfectly straight line.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-hadara",
+    "diorama_3d",
+    "a12"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "a12 · fanjan_hadara · video sha256 c562ca823a7a",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a12/pub/alaqat_a12.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a12/pub/alaqat_a12_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a12/pub/alaqat_a12_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a12/pub/alaqat_a12_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "حكاية العلم - اختراع خلف الزجاج - a14",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حكاية العلم/عالم مصغر",
+   "badges": [
+    "حكاية العلم",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«اختراع خلف الزجاج» · سلسلة حكاية العلم\nد. جورج صليبا · بودكاست فنجان\nلماذا خسر المسلمون الحضارة العربية | بودكاست فنجان\nEpisode time 5934.0–5974.0 s · A patent rewards whoever invents a better screwdriver, but it turns harmful when it keeps everyone else from the benefit.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-hadara",
+    "diorama_3d",
+    "a14"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "a14 · fanjan_hadara · video sha256 605eba7f2c3c",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a14/pub/alaqat_a14.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a14/pub/alaqat_a14_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a14/pub/alaqat_a14_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a14/pub/alaqat_a14_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صمم حياتك - ظل يخالف صاحبه - l11",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صمم حياتك/خيال الظل",
+   "badges": [
+    "صمم حياتك",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«ظل يخالف صاحبه» · سلسلة صمم حياتك\nالبراء العوهلي · بودكاست فنجان\nكيف تصمم حياتك وتعيش راضيًا | بودكاست فنجان\nEpisode time 5552.1–5603.4 s · A well-designed life is one where convictions and actions agree; who flatters too much or cannot do what he believes in must change one of the two.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-design",
+    "shadow_play",
+    "l11"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "l11 · fanjan_design · video sha256 cac6e059db16",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l11/pub/alaqat_l11.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l11/pub/alaqat_l11_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l11/pub/alaqat_l11_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l11/pub/alaqat_l11_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صمم حياتك - مربع في رأس الصفحة - l13",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صمم حياتك/عالم مصغر",
+   "badges": [
+    "صمم حياتك",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«مربع في رأس الصفحة» · سلسلة صمم حياتك\nالبراء العوهلي · بودكاست فنجان\nكيف تصمم حياتك وتعيش راضيًا | بودكاست فنجان\nEpisode time 6032.8–6091.5 s · Each day he draws one small box for the single most important thing; whatever sits below it may wait until tomorrow.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-design",
+    "diorama_3d",
+    "l13"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "l13 · fanjan_design · video sha256 59e0a8a6e7ee",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l13/pub/alaqat_l13.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l13/pub/alaqat_l13_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l13/pub/alaqat_l13_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l13/pub/alaqat_l13_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "a12",
+  "a14",
+  "l11",
+  "l13"
+ ],
+ "_video_sha256": {
+  "a12": "c562ca823a7a93c82eab6d309cc9af4a7af917234ebc03f23144df4e6a7e0b29",
+  "a14": "605eba7f2c3c58c423fa67b7b7da53b44b3092325a5607ff1ad6459d2bb4f5d2",
+  "l11": "cac6e059db16dac2b480d840557d5e2b84340a88a4278fb9225aaca4d9242114",
+  "l13": "59e0a8a6e7eeddcbc10eb3429824ede269e9cab85fc83c11c9f42599102b0612"
+ }
+}
