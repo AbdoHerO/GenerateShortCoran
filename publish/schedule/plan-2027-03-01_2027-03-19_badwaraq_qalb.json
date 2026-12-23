@@ -1,0 +1,207 @@
+{
+ "summary": {
+  "from": "2027-03-01",
+  "to": "2027-03-19",
+  "slots_utc": {
+   "podcast": "16:00"
+  },
+  "project": "badwaraq_qalb",
+  "series": "صفاء القلب",
+  "counts": {
+   "podcast": 19
+  },
+  "note": "«صفاء القلب» reels, one a day at 16:00 UTC, added at the owner's request; nothing else moved."
+ },
+ "items": [
+  {
+   "at": "2027-03-01T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q01",
+   "ledger_key": "q01",
+   "creative_id": "cmxztdea603z50utjvd4jdxhx",
+   "name": "صفاء القلب - حين يصفق الجميع - q01",
+   "title": "حين يصفق الجميع"
+  },
+  {
+   "at": "2027-03-02T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q02",
+   "ledger_key": "q02",
+   "creative_id": "cmxzp2n8o03sk0utj9rjz1ddu",
+   "name": "صفاء القلب - العبرة بالداخل - q02",
+   "title": "العبرة بالداخل"
+  },
+  {
+   "at": "2027-03-03T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q03",
+   "ledger_key": "q03",
+   "creative_id": "cmxzr6guu03v30utjwpdjcycx",
+   "name": "صفاء القلب - حين يتمدد الكره - q03",
+   "title": "حين يتمدد الكره"
+  },
+  {
+   "at": "2027-03-04T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q04",
+   "ledger_key": "q04",
+   "creative_id": "cmxzps46a03tm0utjfrh16z81",
+   "name": "صفاء القلب - اربح صديقك لا النقاش - q04",
+   "title": "اربح صديقك لا النقاش"
+  },
+  {
+   "at": "2027-03-05T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q05",
+   "ledger_key": "q05",
+   "creative_id": "cmxzr6mvl03ve0utj116egi1c",
+   "name": "صفاء القلب - ناقل السهم - q05",
+   "title": "ناقل السهم"
+  },
+  {
+   "at": "2027-03-06T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q06",
+   "ledger_key": "q06",
+   "creative_id": "cmxzqh7ww03uc0utjxfm3zohm",
+   "name": "صفاء القلب - لا تلاحق كلام الناس - q06",
+   "title": "لا تلاحق كلام الناس"
+  },
+  {
+   "at": "2027-03-07T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q07",
+   "ledger_key": "q07",
+   "creative_id": "cmxzrvz8f03w40utj0nb8dzgn",
+   "name": "صفاء القلب - على عتبة الباب - q07",
+   "title": "على عتبة الباب"
+  },
+  {
+   "at": "2027-03-08T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q08",
+   "ledger_key": "q08",
+   "creative_id": "cmxzr6tmb03vp0utjl95ht5w5",
+   "name": "صفاء القلب - وقت لتجديد القلب - q08",
+   "title": "وقت لتجديد القلب"
+  },
+  {
+   "at": "2027-03-09T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q09",
+   "ledger_key": "q09",
+   "creative_id": "cmxzoco5v03r40utj99zx933v",
+   "name": "صفاء القلب - حين يبهت الإيمان - q09",
+   "title": "حين يبهت الإيمان"
+  },
+  {
+   "at": "2027-03-10T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q10",
+   "ledger_key": "q10",
+   "creative_id": "cmxzocwq503rg0utjvs456j9w",
+   "name": "صفاء القلب - محبوب بلا سبب ظاهر - q10",
+   "title": "محبوب بلا سبب ظاهر"
+  },
+  {
+   "at": "2027-03-11T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q11",
+   "ledger_key": "q11",
+   "creative_id": "cmxzod4o003rs0utjnz4vhq34",
+   "name": "صفاء القلب - صغير يقود الجميع - q11",
+   "title": "صغير يقود الجميع"
+  },
+  {
+   "at": "2027-03-12T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q12",
+   "ledger_key": "q12",
+   "creative_id": "cmxzodarv03s40utjmm9mmghh",
+   "name": "صفاء القلب - الكوب المقلوب - q12",
+   "title": "الكوب المقلوب"
+  },
+  {
+   "at": "2027-03-13T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q13",
+   "ledger_key": "q13",
+   "creative_id": "cmxzp2tv303sv0utjvly3mx4a",
+   "name": "صفاء القلب - أجمل ما فاتهم - q13",
+   "title": "أجمل ما فاتهم"
+  },
+  {
+   "at": "2027-03-14T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q14",
+   "ledger_key": "q14",
+   "creative_id": "cmxzrw6hz03wf0utjhxjbf8re",
+   "name": "صفاء القلب - ثياب الصالحين لا تكفي - q14",
+   "title": "ثياب الصالحين لا تكفي"
+  },
+  {
+   "at": "2027-03-15T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q15",
+   "ledger_key": "q15",
+   "creative_id": "cmxzp34zy03t60utj5lqr6rmh",
+   "name": "صفاء القلب - إصلاح في ليلة - q15",
+   "title": "إصلاح في ليلة"
+  },
+  {
+   "at": "2027-03-16T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q16",
+   "ledger_key": "q16",
+   "creative_id": "cmxzrwgb703wr0utjgg59ar6e",
+   "name": "صفاء القلب - أصعبها أول دفعة - q16",
+   "title": "أصعبها أول دفعة"
+  },
+  {
+   "at": "2027-03-17T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q17",
+   "ledger_key": "q17",
+   "creative_id": "cmxzps9li03tx0utj6h0m32p2",
+   "name": "صفاء القلب - أسهل مما تظن - q17",
+   "title": "أسهل مما تظن"
+  },
+  {
+   "at": "2027-03-18T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q18",
+   "ledger_key": "q18",
+   "creative_id": "cmxzsmnph03xs0utjvifalqnk",
+   "name": "صفاء القلب - هاتف بأزرار - q18",
+   "title": "هاتف بأزرار"
+  },
+  {
+   "at": "2027-03-19T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "q19",
+   "ledger_key": "q19",
+   "creative_id": "cmxzqhgml03uo0utj5t99ctzj",
+   "name": "صفاء القلب - لا تتأخر في العودة - q19",
+   "title": "لا تتأخر في العودة"
+  }
+ ]
+}

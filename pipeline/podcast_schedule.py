@@ -1,12 +1,13 @@
 """Put a podcast project's reels in the daily publishing calendar, one a day at the podcast slot (16:00 UTC).
 
-  CREATIVE_HUB_URL=… CREATIVE_HUB_TOKEN=… podcast_schedule.py <project> --from 2027-02-01 [--slot 16:00] [--dry]
+  CREATIVE_HUB_URL=… CREATIVE_HUB_TOKEN=… podcast_schedule.py <project> --from 2027-02-01 [--slot 16:00] [--only ids | --skip ids] [--dry]
 
 Each clip (in clips.json order) gets the newest version in publish/ledger_podcast_reels.json, planned on Facebook
 Reels, Instagram Reels, TikTok and YouTube Shorts with the same targets as hub_schedule.targets() (owner decision
 2026-12-20: podcast reels also go to YouTube), except the YouTube title, which is «<reel title> | <series>». Every
 post is checked first (checkOnly). The plan and its state go to publish/schedule/plan-<from>_<to>_<project>.json;
-re-running skips what is already done. Nothing already in the calendar is moved.
+re-running skips what is already done. Nothing already in the calendar is moved. `--only` and `--skip` take clip ids
+separated by commas (a reel tied to a date, such as b09 for Ramadan, gets its own run).
 """
 import datetime as dt, json, re, sys
 from pathlib import Path
@@ -37,7 +38,9 @@ def main():
     dry = "--dry" in sys.argv
     series = PC.source(project)["series"]
     led = json.loads((ROOT / "publish" / "ledger_podcast_reels.json").read_text(encoding="utf-8"))
-    clips = [c for c in PC.clips(project) if newest(led, c["id"])]
+    pick = {a: sys.argv[sys.argv.index(a) + 1].split(",") for a in ("--only", "--skip") if a in sys.argv}
+    clips = [c for c in PC.clips(project) if newest(led, c["id"]) and c["id"] not in pick.get("--skip", [])
+             and ("--only" not in pick or c["id"] in pick["--only"])]
     d1 = d0 + dt.timedelta(days=len(clips) - 1)
     planf = ROOT / "publish" / "schedule" / f"plan-{d0}_{d1}_{project}.json"
     statef = planf.with_name(planf.name.replace("plan-", "state-"))
@@ -51,7 +54,7 @@ def main():
                       "name": led[key]["creative"], "title": sb["title"]})
     summary = {"from": str(d0), "to": str(d1), "slots_utc": {"podcast": slot}, "project": project, "series": series,
                "counts": {"podcast": len(items)},
-               "note": "Owner request 2026-12-22: the «%s» reels after the Fanjan reels (c38 on 2027-01-27), one a day at the podcast slot; nothing else moved." % series}
+               "note": "«%s» reels, one a day at %s UTC, added at the owner's request; nothing else moved." % (series, slot)}
     if not dry:
         planf.write_text(json.dumps({"summary": summary, "items": items}, ensure_ascii=False, indent=1), encoding="utf-8")
     now = dt.datetime.now(dt.timezone.utc)
