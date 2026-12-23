@@ -34,6 +34,10 @@ Parallel export measured on Part 1: 2698 frames in about 30 minutes with 3 brows
   (with the recitation; narration only for YouTube): `story_movie.py long`. For Musa and al-Khidr, Yunus, Nuh, Ibrahim and any later story.
 - **Tell the owner when everything is finished.**
 
+## Yunus test scene: sent to the owner 23 Dec 13:05
+`out/story_movie/yunus/yunus_part2.mp4` (27.7 s, -14.4 LUFS, narration heard 100 %/100 %, no black or frozen frames). **Wait for the owner's opinion
+before building the other five parts.** Nobody has listened to it at normal speed: the owner judges sea against voice.
+
 ## How the work runs
 - Plates: `pipeline/plates3d/queue.sh` works through `data/plates3d/_queue.txt` alone (log `_queue.log`). The writers (sub-agents) are
   stopped while they wait; the lead wakes each one when its plates are done.
