@@ -20,19 +20,18 @@ export function walkway(pts) {
   return { len, at(d) { const s = seg.find((q) => d <= q.s + q.l) || seg[seg.length - 1], u = (d - s.s) / s.l;   // straight on past both ends
     return { p: [s.a[0] + (s.b[0] - s.a[0]) * u, s.a[1] + (s.b[1] - s.a[1]) * u], a: Math.atan2(s.b[1] - s.a[1], s.b[0] - s.a[0]) }; } };
 }
-// prints along a walkway from distance d0 to d1 (metres): soft dents, lit on the side away from the sun. sun = [x, y] towards it
-export function prints(c, K, api, way, d0, d1, { step = 0.62, gap = 0.12, len = 0.27, wid = 0.115, seed = 0, a = 1, sun = [-0.9, -0.3], dark = '70,40,16', lit = '255,232,196' } = {}) {
+// prints along a walkway from distance d0 to d1 (metres): soft plain ovals, a little darker than the sand, no rim, no foot shape
+export function prints(c, K, api, way, d0, d1, { step = 0.62, gap = 0.12, len = 0.27, wid = 0.115, seed = 0, a = 1, dark = '66,36,20' } = {}) {
   const st = api.set, id = api.id, n0 = Math.ceil(d0 / step), n1 = Math.floor(d1 / step);
   for (let i = n0; i <= n1; i++) {
     const { p, a: h } = way.at(i * step + 0.05 * (K.rnd(i, seed) - 0.5)), side = (i % 2 ? 1 : -1) * gap, f = [Math.cos(h), Math.sin(h)], r = [f[1], -f[0]];
     const ox = p[0] + r[0] * side, oy = p[1] + r[1] * side, oz = st.groundZ(id, ox, oy) + 0.01, q0 = st.project(api.cam, [ox, oy, oz]);
     if (q0.z < 1.2 || q0.x < -200 || q0.x > W + 200 || q0.y > H + 200) continue;
-    const poly = (dx, dy, k) => { c.beginPath(); for (let j = 0; j < 14; j++) { const t = (j / 14) * Math.PI * 2, u = Math.cos(t) * len * 0.5 * k, v = Math.sin(t) * wid * 0.5 * k * (1 + 0.22 * Math.cos(t));
+    const poly = (dx, dy, k) => { c.beginPath(); for (let j = 0; j < 14; j++) { const t = (j / 14) * Math.PI * 2, u = Math.cos(t) * len * 0.5 * k, v = Math.sin(t) * wid * 0.5 * k;
       const q = st.project(api.cam, [ox + dx + f[0] * u + r[0] * v, oy + dy + f[1] * u + r[1] * v, oz]); j ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y); } c.closePath(); };
     const al = a * Math.min(1, 26 / q0.z), fz = st.coc(q0.z, api.focus); c.save(); if (fz > 0.05) c.filter = `blur(${(7 * fz).toFixed(1)}px)`;
-    c.fillStyle = `rgba(${lit},${0.34 * al})`; poly(-sun[0] * 0.035, -sun[1] * 0.035, 1.12); c.fill();                // the far lip catches the light
-    c.fillStyle = `rgba(${dark},${0.40 * al})`; poly(0, 0, 1); c.fill();
-    c.fillStyle = `rgba(${dark},${0.26 * al})`; poly(sun[0] * 0.018, sun[1] * 0.018, 0.72); c.fill(); c.restore();     // the near wall is in the shade
+    for (const [k, q] of [[1.34, 0.10], [1.12, 0.12], [0.90, 0.13], [0.62, 0.12]]) { c.fillStyle = `rgba(${dark},${q * al})`; poly(0, 0, k); c.fill(); }     // a plain oval that fades at its edge
+    c.restore();
   }
 }
 // sand running low over the ground: thin streaks in a box of the world around `at` [x, y], along the wind
@@ -146,10 +145,10 @@ const clean = (x, w = W) => { x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 
 export function drawWithCuts(ctx, K, F, t, cuts) {
   const c = cuts.find((q) => Math.abs(t - q.t) < (q.d ?? 0.18)); if (!c) return F.draw(ctx, t);
   const d = c.d ?? 0.18, v = (t - c.t) / d, k = 1 - Math.abs(v);                                       // -1 .. 0 (cut) .. 1
-  if (c.kind === 'ripple') {                                                                            // into a memory or out of it (over a dissolve)
-    const x = buf(K); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, W, H); F.draw(x, t); const e = K.ease.inOutSine(k), n = 96, h = H / n, m = 30 * e;
+  if (c.kind === 'ripple') {                                                                            // into a memory or out of it: the picture ripples, a warm veil hides the cut
+    const x = buf(K); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, W, H); F.draw(x, t); const e = K.ease.inOutSine(k), n = 96, h = H / n, m = 34 * e;
     for (let i = 0; i < n; i++) ctx.drawImage(B, m, i * h, W - 2 * m, h, m * Math.sin(i * 0.19 + t * 5) - m, i * h, W + 2 * m, h + 1);
-    ctx.fillStyle = `rgba(246,226,188,${(0.20 * e).toFixed(3)})`; return ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = `rgba(246,226,188,${(0.62 * e * e).toFixed(3)})`; return ctx.fillRect(0, 0, W, H);
   }
   if (c.kind === 'dip') { F.draw(ctx, t); ctx.fillStyle = `rgba(10,7,4,${(0.62 * K.ease.inOutSine(k)).toFixed(3)})`; return ctx.fillRect(0, 0, W, H); }
   // the two views stand side by side and the lens runs from one to the other; both hold still for these few frames
