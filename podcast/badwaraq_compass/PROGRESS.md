@@ -1,15 +1,15 @@
-# Podcast reels (badwaraq_compass): progress (generated 2026-12-23 09:10 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (badwaraq_compass): progress (generated 2026-12-23 09:30 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 17 · storyboards 14 · gate passed 14 · pass-2 words 15 · built 0 · published 0
+**Totals:** clips 17 · storyboards 17 · gate passed 17 · pass-2 words 17 · built 3 · published 2
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
-| b01 | لا تحاسب والدك | 62 s | cinematic_25d | yes | PASSED | yes | - | - |
-| b02 | عصا في العجلة | 49 s | shadow_play | yes | PASSED | yes | - | - |
-| b03 | باب تفتحه وباب تغلقه | 60 s | - | - | - | yes | - | - |
-| b04 | ولدت في منتصف الجبل | 53 s | cinematic_25d | yes | PASSED | yes | - | - |
+| b01 | لا تحاسب والدك | 62 s | cinematic_25d | yes | PASSED | yes | yes | draft |
+| b02 | عصا في العجلة | 49 s | shadow_play | yes | PASSED | yes | yes | draft |
+| b03 | باب تفتحه وباب تغلقه | 58 s | diorama_3d | yes | PASSED | yes | - | - |
+| b04 | ولدت في منتصف الجبل | 53 s | cinematic_25d | yes | PASSED | yes | yes | - |
 | b05 | تبدأ بخاطرة | 47 s | cinematic_25d | yes | PASSED | yes | - | - |
 | b06 | ذاكرة لحظة الانفصال | 42 s | diorama_3d | yes | PASSED | yes | - | - |
 | b07 | نخلة لا تثمر تفاحا | 51 s | shadow_play | yes | PASSED | yes | - | - |
@@ -21,5 +21,5 @@
 | b13 | شهادات بلا بوصلة | 58 s | diorama_3d | yes | PASSED | yes | - | - |
 | b14 | التفاتك وقودهم | 51 s | diorama_3d | yes | PASSED | yes | - | - |
 | b15 | معارك تسرق العمر | 54 s | shadow_play | yes | PASSED | yes | - | - |
-| b16 | من يصلحني إن رحلتم | 58 s | - | - | - | - | - | - |
-| b17 | ما أدهش الضيف | 58 s | - | - | - | - | - | - |
+| b16 | من يصلحني إن رحلتم | 58 s | cinematic_25d | yes | PASSED | yes | - | - |
+| b17 | ما أدهش الضيف | 58 s | diorama_3d | yes | PASSED | yes | - | - |
