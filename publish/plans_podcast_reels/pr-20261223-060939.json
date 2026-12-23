@@ -1,0 +1,130 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-060939.zip",
+ "badges": [
+  {
+   "name": "صفاء القلب",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "صفاء القلب - لا تلاحق كلام الناس - q06",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صفاء القلب/سينما بعمق",
+   "badges": [
+    "صفاء القلب",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«لا تلاحق كلام الناس» · سلسلة صفاء القلب\nد. أحمد العربي · بودكاست بدون ورق\nكيف نصل إلى القلب السليم؟ | د. أحمد العربي | بودكاست بدون ورق\nEpisode time 3030.4–3066.4 s · If you chase everything said about you, you ruin your own heart; work for one face and it will suffice you for all the others.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-qalb",
+    "cinematic_25d",
+    "q06"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "q06 · badwaraq_qalb · video sha256 8b6322074cc2",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q06/pub/alaqat_q06.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q06/pub/alaqat_q06_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q06/pub/alaqat_q06_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q06/pub/alaqat_q06_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صفاء القلب - لا تتأخر في العودة - q19",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صفاء القلب/سينما بعمق",
+   "badges": [
+    "صفاء القلب",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«لا تتأخر في العودة» · سلسلة صفاء القلب\nد. أحمد العربي · بودكاست بدون ورق\nكيف نصل إلى القلب السليم؟ | د. أحمد العربي | بودكاست بدون ورق\nEpisode time 5884.3–5924.1 s · Everyone slips; the real problem is not the fall but how long you wait before you come back.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-qalb",
+    "cinematic_25d",
+    "q19"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "q19 · badwaraq_qalb · video sha256 29f65fa5a6bb",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q19/pub/alaqat_q19.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q19/pub/alaqat_q19_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q19/pub/alaqat_q19_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q19/pub/alaqat_q19_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "q06",
+  "q19"
+ ],
+ "_video_sha256": {
+  "q06": "8b6322074cc2dfa9a02944b675a4b422e493652845cad5d0c68c40b7d5d49472",
+  "q19": "29f65fa5a6bb13a321bd081b9aae1abb3950f7e9ae0dd454b76263060e7c925c"
+ }
+}
