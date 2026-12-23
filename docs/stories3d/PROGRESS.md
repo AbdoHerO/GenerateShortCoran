@@ -93,3 +93,5 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   motion, SET3D and the town half's sheet, town writer). Sea writer: Part 3, then 5. Running after each other: checks of `musa_khidr` YouTube 5, 6, 4 (then back into the queue), word times and data of Nuh and Ibrahim.
 - 15:50: **Yunus Part 1 accepted** (whole part, both versions: SET3D OK, weakest motion 2.87 %; sheets looked at; sound not heard). Part 6 staged on the new texts, waits for `town_lane st`, `v1`, `town_shore b1`.
   `musa_khidr` YouTube 5: SET3D OK, weakest motion 8.06 % → back in the queue before `videoyt musa_khidr 2`; 6 and 4 being checked.
+- 15:55: Yunus Part 6 waits for its last plates (the writer is woken when `town_shore b1` is done). Meanwhile the town writer starts **Nuh Parts 1 and 2** (set `nuh_town`, files `nh_p1.js`, `nh_p2.js`, `nh_town.js`); previews first,
+  full plates at the end of the queue. The shared `yn_town.js` got new helpers after Part 1 was accepted: look at Part 1 once more (SET3D, a few stills) before its export.
