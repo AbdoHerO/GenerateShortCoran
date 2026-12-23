@@ -1,8 +1,8 @@
-# Podcast reels (badwaraq_compass): progress (generated 2026-12-23 10:48 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (badwaraq_compass): progress (generated 2026-12-23 11:07 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 17 · storyboards 17 · gate passed 17 · pass-2 words 17 · built 15 · published 15
+**Totals:** clips 17 · storyboards 17 · gate passed 17 · pass-2 words 17 · built 17 · published 17
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -21,5 +21,5 @@
 | b13 | شهادات بلا بوصلة | 58 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | b14 | التفاتك وقودهم | 51 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | b15 | معارك تسرق العمر | 54 s | shadow_play | yes | PASSED | yes | yes | draft |
-| b16 | من يصلحني إن رحلتم | 58 s | cinematic_25d | yes | PASSED | yes | - | - |
-| b17 | ما أدهش الضيف | 58 s | diorama_3d | yes | PASSED | yes | - | - |
+| b16 | من يصلحني إن رحلتم | 58 s | cinematic_25d | yes | PASSED | yes | yes | draft |
+| b17 | ما أدهش الضيف | 58 s | diorama_3d | yes | PASSED | yes | yes | draft |
