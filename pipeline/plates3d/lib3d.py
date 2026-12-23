@@ -154,7 +154,8 @@ def gate(kind, need_gb=5.0):
     said = False
     while True:
         free = free_gb()
-        if free >= need_gb:
+        beside = os.system("pgrep -f 'render.mjs video' >/dev/null") == 0        # an export still grows: leave it room
+        if free >= need_gb + (2.5 if beside else 0):
             return
         if not said:
             print(f"waiting for memory ({free:.1f} GB free, {need_gb} needed)", flush=True); said = True

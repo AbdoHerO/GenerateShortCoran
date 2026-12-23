@@ -318,7 +318,7 @@ def cmd_render(story, n):
     out.parent.mkdir(parents=True, exist_ok=True)
     print(run(["node", "renderer/tests/motion_check.mjs", "--page", "parable.html", "--data", f"{d}/render_data.json"], "motion check", env=chrome_env()).strip().splitlines()[-1])
     run(["node", "renderer/render.mjs", "video", "--page", "parable.html", "--data", f"{d}/render_data.json", "--crf", "18",
-         "--workers", os.environ.get("RENDER_WORKERS", "3"),       # 3 browsers at once: about 6 GB, so never beside a Blender render
+         "--workers", os.environ.get("RENDER_WORKERS", "2"),       # about 2 GB each: 2 leave room for a quick Blender look (3 + a look: killed)
          "--out", out.relative_to(ROOT).as_posix()], "render", env=chrome_env())
     run(["ffmpeg", "-v", "error", "-y", "-i", out, "-frames:v", "1", "-q:v", "2", out.with_name(out.stem + "_cover.jpg")], "cover")
     print(f"rendered {out.relative_to(ROOT)}")
@@ -402,7 +402,7 @@ def cmd_long(story, _n=None):
         run(["node", "renderer/render.mjs", "video", "--page", "parable.html", "--data", var.relative_to(ROOT).as_posix(), "--crf", "16", "--frame0", f0,
              "--frame1", f1, "--segment", clip, "--out", work / f"_{name}{n}.mp4"], f"{name} of part {n}", env=chrome_env())
         return (n, name), (clip, f0, f1)
-    with ThreadPoolExecutor(int(os.environ.get("RENDER_WORKERS", "3"))) as ex:
+    with ThreadPoolExecutor(int(os.environ.get("RENDER_WORKERS", "2"))) as ex:
         clips = dict(ex.map(draw, long_plan(story)))
     ins, fc, k = [], [], 0
     vf = "fps=30,scale=1080:1920,setsar=1,format=yuv420p"

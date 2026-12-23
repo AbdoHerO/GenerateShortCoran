@@ -37,20 +37,21 @@ Parallel export measured on Part 1: 2698 frames in about 30 minutes with 3 brows
 ## Exports released 23 Dec 13:08
 The last sailor is drawn, so the held exports run in `_queue.txt`: Part 5 (both), then YouTube 2 and 4, 2, YouTube 6, 4, YouTube 1. Still in
 `_queue_later.txt`: Part 3 (both, after its independent review) and the uncut film (both). Then drafts in the Creative Hub.
+Exports use 2 browsers since 13:44 (a Blender look beside 3 browsers used up the memory and stopped one export; it runs again by itself).
+Musa Part 3 with the sailors: SET3D OK, MOTION OK (weakest window 32 %); independent review running (sent 13:50, stills `out/wip/p3/`). People writer: all men built and checked (13:46).
 
 Part 4 before its new exports: dark dashes on the far hills (seen at 7.5 s in the video of 23 Dec 07:54) removed with the step `shore`, now in `heal.py`
 (cove c1 c4, cove_gray c4 g2). Part 3: sailors placed (13:12), stills accepted; both checks and the 40-frame sheet run in the lock, then the independent review.
 
 ## Yunus: approved by the owner 23 Dec 13:15 («ابن بقية قصة يونس»)
 Rules, staging and who builds what: `BRIEF_YUNUS.md`. All 24 voice pieces made and heard back (no flag; to listen: p5_01, last word «البدن»).
-Recitations: 37:139-148 and 68:48-50 and 21:87 PASSED. **21:88 is not recited**: the API writes «ننجي» with a tatweel under the small noon, the second
-source without it, so `verify.py` stops (rule 2: the check is not touched); the narrator tells its Al-Muyassar text. If the owner accepts that spelling
-as equal, 21:88 can be recited: passage `21_87-88_r97`.
+Recitations: 37:139-148, 68:48-50 and 21:87-88, all PASSED. 21:88: the API writes «ننجي» with a tatweel under the small noon, the second source without
+it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVALENCES` in `verify.py`; an altered letter still fails).
 | Part | Length | Writer | Scene | Reviewed | Video | YouTube |
 |---|---|---|---|---|---|---|
 | 1 رحيل إلى البحر | 49.5 s | town + sea writer | in work | | | |
 | 2 وسط الأمواج | 27.7 s | sea writer | done | lead, owner | done 13:02 | |
-| 3 دعاء في الأعماق | 50.8 s | sea writer | in work | | | |
+| 3 دعاء في الأعماق | 56.2 s | sea writer | done with 21:88 recited, both checks passed (13:43), word «ننجي» seen at full size; export after the independent review of the story | lead: yes | | |
 | 4 نجاة من الشدة | 52.0 s | sea writer | | | | |
 | 5 ظل في أرض خالية | 43.8 s | sea writer | | | | |
 | 6 العودة إلى قومه | 49.4 s | town writer | | | | |

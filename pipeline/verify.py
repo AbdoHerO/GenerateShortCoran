@@ -26,6 +26,11 @@ EQUIVALENCES = [
     ("ـَٔ", "ءَ", "tatweel+hamza-above+fatha == standalone hamza + fatha"),
     (" ۜ", "ۜ", "sakt sign (U+06DC small high seen) after a space (Tanzil) == the same sign attached to the word (QF); e.g. 18:1"),
 ]
+# One verse only, accepted by the owner (2026-12-23): the QF text of 21:88 carries the small high noon (U+06E8) on a tatweel (U+0640), Tanzil writes
+# the same noon without that line. Letters, marks and sound are the same. No other verse uses this pair, and every other difference still fails.
+VERSE_EQUIVALENCES = {
+    "21:88": ("\u0640\u06e8", "\u06e8", "tatweel + small high noon == small high noon (21:88 only, owner's decision 2026-12-23)"),
+}
 
 CATALOG = json.loads((ROOT / "renderer" / "js" / "scene_catalog.json").read_text(encoding="utf-8"))
 # hand-made scenes only work for the passage they were drawn for (their timings reference specific words)
@@ -452,6 +457,11 @@ def check(sb, src, data_dir):
                 i = first_diff(sp(joined), sp(v["text_uthmani"]))
                 fail("text", f"{ch}:{n} QF word-level and verse-level text differ at char {i} beyond known marks")
         a, b = canon(joined), canon(tanzil[n])
+        if f"{ch}:{n}" in VERSE_EQUIVALENCES:
+            x, y, why = VERSE_EQUIVALENCES[f"{ch}:{n}"]
+            if x in a:
+                a = a.replace(x, y)
+                used_eq.add(why)
         if a == b:
             for x, y, why in EQUIVALENCES:
                 if nfc(x) in nfc(joined):
