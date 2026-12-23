@@ -15,3 +15,4 @@ MARKS = {"g1": [(13, -1.2), (14, 0)], "g2": [(7.4, -0.6), (7.6, 0.9)], "g3": [(7
 
 def build(s):
     v.village(s, 0.0, lean=7.5, door_layers=True, field=True, hills=v.HOURS["gold"]["hills"]); v.hour(s, "gold"); v.finer(1.20, 12, ("g3",))
+    d = {f"door{k}": "houses" for k in (1, 2, 3)}; v.fold(s, {"g1": {**d, "front": "back"}, "g2": {**d, "wall": "far"}, "g3": {"door3": "houses", "wall": "far", "front": "back"}, "l1": {"door1": "houses", "wall": "far", "front": "back"}})

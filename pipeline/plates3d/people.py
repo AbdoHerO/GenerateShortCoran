@@ -419,6 +419,21 @@ def wound_cloth(w):
     return (v, f), (X.reshape(-1, 3), np.stack([ii[:-1, :-1], ii[:-1, 1:], ii[1:, 1:], ii[1:, :-1]], -1).reshape(-1, 4).tolist())
 
 
+def kerchief(w):
+    """A square of plain cloth tied at the nape: its edge at the hair line, over the tops of the ears, with a small knot and two
+    short ends behind."""
+    g = np.random.default_rng(w["seed"]); n, m = 132, 44; ph = np.linspace(-np.pi, np.pi, n, endpoint=False); ap = np.abs(ph); u = np.linspace(0, 1, m)[1:, None]
+    edge = np.radians(60 + 25 * sm(.35, 1.45, ap) + 19 * sm(1.6, 2.9, ap)); q = u * edge[None]; back = sm(.6, 2.6, ap)[None]                # the folds run back to the knot
+    fold = .0042 * np.sin(u * 17 + 2.4 * ap[None] + g.uniform(0, 6)) * back * np.sin(np.pi * u) ** .5 + .0030 * np.sin(u * 9 - 1.7 * ph[None] + 1) * np.sin(np.pi * u) + .0030 * ripple(ph, w["seed"] + 3, 6)[None] * u * (1 - back)
+    P, _ = on_skull(q, np.repeat(ph[None], m - 1, 0), .003 + .010 * np.sin(np.pi * u) * (.5 + .5 * back) + fold + .0035 * sm(.90, 1, u)); v = np.concatenate([P.reshape(-1, 3), [HC + V(0, 0, HX[2] + .006)]])
+    i = np.arange((m - 1) * n).reshape(m - 1, n); j = np.roll(i, -1, 1); f = np.stack([i[:-1], i[1:], j[1:], j[:-1]], -1).reshape(-1, 4).tolist() + [[(m - 1) * n, int(a), int(b)] for a, b in zip(i[0], j[0])]
+    K, k = on_skull(np.radians(101), np.pi, .012); t = np.linspace(0, np.pi, 9); a = K + V(0, 0, 1) * (-.017 * np.cos(t))[:, None]; knot = loft(a, .025 * np.sin(t) + .001, .017 * np.sin(t) + .001, V(1, 0, 0), V(0, 1, 0), 18); ends = []
+    for s_, ln in ((1, .125), (-1, .095)):
+        s = np.linspace(0, 1, 22); C = K + V(.010 * s_, .004, -.006) + s[:, None] * V(.030 * s_, .004, -ln); y = np.linspace(-1, 1, 11); X = C[:, None] + ((.011 + .017 * s)[:, None] * y[None])[..., None] * V(1, 0, .25 * s_) + (.004 * np.cos(y * 5 + s_)[None] * (1 - .3 * s)[:, None])[..., None] * V(0, 1, 0)
+        ii = np.arange(22 * 11).reshape(22, 11); ends.append((X.reshape(-1, 3), np.stack([ii[:-1, :-1], ii[:-1, 1:], ii[1:, 1:], ii[1:, :-1]], -1).reshape(-1, 4).tolist()))
+    return (v, f), join([knot] + ends)
+
+
 def cap_mesh(w):
     """A plain close cap of smooth cloth with a narrow flat hem, on the head above the forehead."""
     c = w["head"]; e = np.radians(68); q = np.linspace(0, e, 26); H = V(0, .004, 1.628); ax = V(.1025, .1215, c.get("tall", .139)); n = 72; th = np.linspace(0, 2 * np.pi, n, endpoint=False)
@@ -722,12 +737,12 @@ SAILOR, VILLAGER = ("stand", "beckon", "chest", "haul", "coil", "oar"), ("stand"
 # the men: told apart by the colours and the cut of their clothes. hem: metres above the ground; head: {"cloth": colour} or {"cap": colour}
 MEN = {
     "sailor1": dict(does=SAILOR, tall=1.00, girth=1.00, skin="#ad8468", seed=11, base="#d9c6a0", trim="#8d3b2a", hem=.44, flare=.245, cuff=.062, sash=dict(col="#93392a"), legs="#6e5138",
-                    head=dict(cloth="#9a5a44", trim="#6f3a2c", side=.41, back=.47, open=(40, 80), open_r=(62, 118))),
+                    head=dict(kerchief="#c0a070")),
     "sailor2": dict(does=SAILOR, tall=.965, girth=1.13, skin="#93694f", seed=23, base="#98523a", trim="#e0c48e", hem=.42, flare=.262, cuff=.064, sash=dict(col="#4b3222"), legs="#b9a27c", head=dict(cap="#6d4a30")),
     "sailor3": dict(does=SAILOR, tall=1.045, girth=.96, skin="#b9947a", seed=37, base="#5a473c", trim="#c99a4a", hem=.40, flare=.240, cuff=.066, sash=dict(col="#d9a441"), legs="#d8cbb0", head=dict(wound="#c2a273")),
     "villager1": dict(does=VILLAGER, tall=1.02, girth=1.05, skin="#a67d64", seed=41, base="#7a3b36", trim="#d8b26a", hem=.12, flare=.258, cuff=.085, sash=dict(col="#3f2a20"), head=dict(wound="#9c7440", end=-152, tail=.12)),
     "villager2": dict(does=VILLAGER, tall=.985, girth=1.12, skin="#966e56", seed=53, base="#cdb891", trim="#6a4a33", hem=.12, flare=.262, cuff=.082, coat=dict(col="#6b4a35", stripe=("#8f6a45", .060)), head=dict(cap="#a98a5e")),
-    "villager3": dict(does=VILLAGER, tall=1.00, girth=.97, skin="#b68f74", seed=67, base="#6a5a4e", trim="#d0b98e", hem=.13, flare=.250, cuff=.070, sash=dict(col="#94442f"), head=dict(wound="#b3a07e", end=150, tail=.10)),
+    "villager3": dict(does=VILLAGER, tall=1.00, girth=.97, skin="#b68f74", seed=67, base="#6d5254", trim="#d0b98e", hem=.13, flare=.250, cuff=.070, sash=dict(col="#b08a4c"), head=dict(wound="#b3a07e", end=150, tail=.10)),
 }
 SOURCE = ""                                       # set in main: the simulation is redone when the shapes change
 
@@ -749,7 +764,8 @@ class Man:
             if "cap" in w["head"]:
                 v, f = cap_mesh(w); self.put("cap", v, f, cloth_mat("cap", w["head"]["cap"], weave=8, tone=.06), at=none(v), thick=.003)
             else:
-                (v, f), (v2, f2) = wound_cloth(w); wm = cloth_mat("wound", w["head"]["wound"], weave=6, tone=.11); self.put("wound", v, f, wm, at=none(v)); self.put("tail", v2, f2, wm, at=none(v2), thick=.004)
+                k = "wound" if "wound" in w["head"] else "kerchief"; (v, f), (v2, f2) = (wound_cloth if k == "wound" else kerchief)(w); wm = cloth_mat("wound", w["head"][k], weave=6, tone=.11)
+                self.put("wound", v, f, wm, at=none(v), thick=0 if k == "wound" else .0055); self.put("tail", v2, f2, wm, at=none(v2), thick=.004)
             v, f = hair_mesh(hv, hf); self.put("hair", v, f, flat_mat("hair", "#2a1a12", .75))
         else:
             C = self.C = head_cloth(w); self.put("hcloth", C["v"], C["f"], cloth_mat("hcloth", w["head"]["cloth"], w["head"].get("trim"), tone=.12), thick=.0045, at=C["at"])

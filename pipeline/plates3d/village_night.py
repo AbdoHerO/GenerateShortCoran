@@ -14,3 +14,4 @@ def build(s):
     for x, y, e in ((-9.75, 0.10, 22), (-5.55, 0.10, 22), (-15.5, 1.15, 14), (-22.9, -0.2, 16)):       # the lamplight falls on the street
         s.lamp((x, y, g + 1.95), e, (1.0, 0.52, 0.20), 0.25)
     v.hour(s, "night"); v.finer(1.10, 14, ("n1",))
+    v.fold(s, {"n1": {"front": "back"}, "n3": {"front": "back", "houses": "far"}})

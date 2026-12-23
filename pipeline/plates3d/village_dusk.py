@@ -12,3 +12,4 @@ MARKS = {"d1": [(6.6, -1.0), (7.0, 0.6)]}
 
 def build(s):
     v.village(s, 4.0, field=True, hills=v.HOURS["dusk"]["hills"]); v.hour(s, "dusk")
+    v.fold(s, {"d1": {"front": "back", "houses": "far"}})

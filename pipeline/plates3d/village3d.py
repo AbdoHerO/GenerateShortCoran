@@ -553,6 +553,17 @@ def finer(density, samples, shots=()):
         lib3d.DENSITY, lib3d.SAMPLES = density, samples
 
 
+def fold(s, plan):
+    """Fewer layers for a shot that does not need them all (each layer is one more render): {shot: {layer: into}}. Only when the
+    call renders that single shot (render3d.py plate <set> <shot>)."""
+    import sys
+    now = [q for q in sys.argv if q in s.m.SHOTS]
+    if len(now) == 1 and "plate" in sys.argv:
+        for a, b in plan.get(now[0], {}).items():
+            if a in s.layers:
+                s.layers.setdefault(b, []).extend(s.layers.pop(a))
+
+
 def haze(col, dist, most=0.8, start=6.0):
     """Air between the camera and things: every material fades to `col` with distance (camera rays only). Call it last."""
     c = bpy.context.scene.cycles; c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces = 2, 2, 2; c.adaptive_threshold = 0.03; lib3d.SAMPLES = 18      # enough for these open places

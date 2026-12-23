@@ -53,12 +53,12 @@ async function setup(K_, D) {
     { a: wide, b: rev, set: 'coast_p2', id: 'w1', gulls: 6, cam: (u) => { const e = io(u); return { x: L(0.30, -0.18, e), z: L(1.9, 0.0, e), y: L(-0.95, 0.10, e), pitch: L(-1.6, 0.4, e) }; }, cast: (t) => [
       light('musa', [15.2, 0.15], { h: 1.95, tilt: 0.05, dip: 5 * K.sstep(q68.start, q68.start + 1.6, t) }), light('khidr', [15.0, 1.75], { h: 1.95, say: onWords(q68.words, t), tilt: -0.06 }), light('yusha', [19.0, -1.75], { h: 1.95 })] },
     // ---- 18:69
-    { a: rev, b: side, set: 'coast_p2', id: 'r1', cam: (u, t) => { const e = io(K.prog(t, rev, side + 0.4)); return { x: L(0.14, 0.0, e), z: L(0, 0.62, e), y: L(0.05, -0.08, e), yaw: L(0.6, -0.1, e), pitch: -1.2 }; },
+    { a: rev, b: side, set: 'coast_p2', id: 'r1', cam: (u, t) => { const e = io(K.prog(t, rev, side + 0.4)); return { x: L(0.14, 0.0, e), z: L(0, 0.62, e), y: L(0.05, -0.08, e), yaw: L(0.6, 0.9, e), pitch: -1.5 }; },
       focus: (u, t) => ({ dist: L(4.7, 6.5, io(K.prog(t, rev + 0.25, rev + 1.15))), k: 3.2 }),
-      under: (c, api, t) => { plume(c, K, api, t, CREST, { dir: 1, a: 0.34, len: 150 }); drift(c, K, api, t, { at: [0.2, 5.0], wind: [-0.9, -0.5], a: 0.26, n: 60 }); },
+      under: (c, api, t) => { plume(c, K, api, t, CREST, { dir: 1, a: 0.26, len: 130 }); drift(c, K, api, t, { at: [0.2, 5.0], wind: [-0.9, -0.5], a: 0.26, n: 60 }); },
       cast: (t) => { const p = K.sstep(rev + 0.1, rev + 0.55, t) * (1 - K.sstep(rev + 0.55, rev + 1.1, t));                        // he gathers, then comes a step forward
-        return [light('khidr', [4.85, 1.02], { tilt: 0.02 }), light('musa', [L(6.75, 6.45, K.ease.outCubic(K.prog(t, rev + 0.5, rev + 1.5))), -0.72], { say: sayM(t), dip: 9 * p, tilt: 0.02 + 0.05 * K.sstep(rev + 0.5, rev + 1.3, t) }), light('yusha', [11.4, -2.55])]; } },
-    { a: side, b: nod, x: 0.45, set: 'coast_p2', id: 'r2', cam: (u) => { const e = io(u); return { x: L(-0.10, 0.08, e), z: L(0.10, -0.02, e), y: L(-0.14, -0.06, e), yaw: L(2.8, 2.3, e), pitch: -0.7, zoom: L(1.12, 1.03, e) }; },
+        return [light('khidr', [4.95, 0.98], { tilt: 0.02 }), light('musa', [L(6.75, 6.45, K.ease.outCubic(K.prog(t, rev + 0.5, rev + 1.5))), -0.72], { say: sayM(t), dip: 9 * p, tilt: 0.02 + 0.05 * K.sstep(rev + 0.5, rev + 1.3, t) }), light('yusha', [11.4, -2.55])]; } },
+    { a: side, b: nod, x: 0.45, set: 'coast_p2', id: 'r2', cam: (u) => { const e = io(u); return { x: L(-0.10, 0.08, e), z: L(0.06, -0.04, e), y: L(-0.15, -0.09, e), yaw: L(2.6, 2.1, e), pitch: -0.7, zoom: L(1.12, 1.03, e) }; },
       focus: (u, t) => ({ dist: L(6.1, 7.2, io(K.prog(t, q69.end - 0.1, q69.end + 0.45))), k: 3.0 }),
       cast: (t) => { const e = K.sstep(w69(7) - 0.2, w69(9) + 0.3, t); return [light('musa', [6.0, -0.50], { say: sayM(t), dip: 13 * e, tilt: 0.09 * e }), light('khidr', [6.9, 1.32], { say: 0.10 + 0.20 * K.sstep(q69.end, q69.end + 0.5, t), tilt: -0.04 })]; } },
     // ---- 18:70
@@ -80,7 +80,7 @@ async function setup(K_, D) {
 // a line beside the walkway, `s` metres to the right of the way; a point on it
 const off = (w, d, s) => { const { p, a } = w.at(d); return [p[0] + Math.sin(a) * s, p[1] - Math.cos(a) * s]; };
 const lane = (w, s) => ({ len: w.len, at: (d) => ({ p: off(w, d, s), a: w.at(d).a }) });
-const CREST = [[-6, -34, 5.2], [-14, -34, 5.4], [-22, -36, 5.0]];
+const CREST = [[-6, -34, 4.7], [-14, -34, 4.9], [-22, -36, 4.6]];                  // the top of the dune behind Musa
 
 export default {
   style: 'story', setup, draw: (c, t) => drawWithCuts(c, K, F, t, CUTS), empty: (t) => F.empty(t),
