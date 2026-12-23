@@ -77,7 +77,7 @@ async function setup(K_, D) {
       cast: (t) => { const nod = Math.sin(Math.PI * P(t, c[0] + 0.05, c[0] + 1.05)), up = ss(c[0] + 0.65, c[0] + 1.4, t);           // nobody speaks: he leans, the other rises
         return [light('khidr', [6.25, 1.05], { h: 1.7, tilt: -0.05 - 0.10 * ss(T.deck + 0.1, c[0] + 0.4, t), dip: 9 * nod }), light('musa', [6.10, -1.05], { h: 1.7, dip: 22 * (1 - up), tilt: 0.09 * (1 - up) + 0.02 })]; } },
     { a: T.ashore, b: T.shore, set: 'cove', id: 'c1', gulls: 3, grade: DAY, move: rock, cam: (u) => { const e = io(u); return { x: L(-0.05, 0.06, e), z: L(0.10, 0.40, e), y: L(0.04, 0, e), yaw: L(-0.6, 0.9, e), pitch: L(-7.6, -8.6, e), zoom: L(1.29, 1.38, e) }; },
-      cast: (t) => { const s = t - T.ashore, dk = 2.95 + 1.10 * s, dm = 0.10 + 1.08 * Math.max(0, s - 0.10); return [light('musa', [0, 0], { at: plank.at(dm).p, walk: 1, tilt: 0.04, h: 1.9 }), light('khidr', [0, 0], { at: plank.at(dk).p, walk: 1, tilt: 0.04, h: 1.9 })]; } },
+      cast: (t) => { const s = t - T.ashore, dk = 3.35 + 1.10 * s, dm = 0.10 + 1.08 * Math.max(0, s - 0.10); return [light('musa', [0, 0], { at: plank.at(dm).p, walk: 1, tilt: 0.04, h: 1.9 }), light('khidr', [0, 0], { at: plank.at(dk).p, walk: 1, tilt: 0.04, h: 1.9 })]; } },
     // they walk out of the frame; from «إذ أبصرا» on nobody and nothing is on the beach: only the sea, the sky, the light going grey
     { a: T.shore, b: T.gray, set: 'cove', id: 'c4', grade: DAY, cam: (u, t) => seaCam(t), focus: (u, t) => seaLens(t),
       cast: (t) => { if (t >= c[3] - 0.03) return []; const s = 1.80 * (t - T.shore); return [light('khidr', [10.2, 0.30 + s], { h: 1.85, walk: 1, tilt: 0.04 }), light('musa', [9.8, -1.40 + s], { h: 1.85, walk: 1, tilt: 0.06 })]; } },
