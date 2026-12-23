@@ -1,0 +1,185 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-062908.zip",
+ "badges": [
+  {
+   "name": "صفاء القلب",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "صفاء القلب - حين يتمدد الكره - q03",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صفاء القلب/عالم مصغر",
+   "badges": [
+    "صفاء القلب",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«حين يتمدد الكره» · سلسلة صفاء القلب\nد. أحمد العربي · بودكاست بدون ورق\nكيف نصل إلى القلب السليم؟ | د. أحمد العربي | بودكاست بدون ورق\nEpisode time 2777.8–2822.1 s · Disliking the one who wronged you is natural; the danger is letting it spread to his family, his people and everyone who reminds you of him.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-qalb",
+    "diorama_3d",
+    "q03"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "q03 · badwaraq_qalb · video sha256 0fa14afdfb7d",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q03/pub/alaqat_q03.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q03/pub/alaqat_q03_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q03/pub/alaqat_q03_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q03/pub/alaqat_q03_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صفاء القلب - ناقل السهم - q05",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صفاء القلب/خيال الظل",
+   "badges": [
+    "صفاء القلب",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«ناقل السهم» · سلسلة صفاء القلب\nد. أحمد العربي · بودكاست بدون ورق\nكيف نصل إلى القلب السليم؟ | د. أحمد العربي | بودكاست بدون ورق\nEpisode time 2985.6–3021.4 s · The one who carries hurtful words to you does what the speaker could not: he picks up the arrow that missed and plants it in your heart.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-qalb",
+    "shadow_play",
+    "q05"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "q05 · badwaraq_qalb · video sha256 1cffb149e314",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q05/pub/alaqat_q05.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q05/pub/alaqat_q05_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q05/pub/alaqat_q05_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q05/pub/alaqat_q05_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صفاء القلب - وقت لتجديد القلب - q08",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صفاء القلب/عالم مصغر",
+   "badges": [
+    "صفاء القلب",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«وقت لتجديد القلب» · سلسلة صفاء القلب\nد. أحمد العربي · بودكاست بدون ورق\nكيف نصل إلى القلب السليم؟ | د. أحمد العربي | بودكاست بدون ورق\nEpisode time 3416.3–3453.0 s · Work, trade and family must take their hour, but keep another hour that refills your faith whenever it runs low.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-qalb",
+    "diorama_3d",
+    "q08"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "q08 · badwaraq_qalb · video sha256 164377d8666d",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q08/pub/alaqat_q08.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q08/pub/alaqat_q08_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q08/pub/alaqat_q08_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q08/pub/alaqat_q08_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "q03",
+  "q05",
+  "q08"
+ ],
+ "_video_sha256": {
+  "q03": "0fa14afdfb7db65b77844676ee247d511889f038a202c33fd0654597fe6696da",
+  "q05": "1cffb149e31476b2a455180836cd64942de57f5c3f499aac7fb05f59b19038e1",
+  "q08": "164377d8666d30cbe26a91e312d014caec428006616c17b75cadbc9d0fa066ac"
+ }
+}
