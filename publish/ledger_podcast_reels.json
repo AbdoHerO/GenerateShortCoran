@@ -1333,6 +1333,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy09sd2104ar0utjomlnammg",
   "video_sha256": "4547948effe79b32680b8d69cf77e298526973939be4fdb91c9656db514ea078"
  },
+ "g07": {
+  "creative": "التحرر من الغفلة - كبرت أم نقصت - g07",
+  "import_id": "cmy0gdhvj04e13dqberdbwpyo",
+  "published_at": "2026-12-23T18:16:20+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0gecme04fs0utj9ak8gofz",
+  "video_sha256": "4df0f1de5ade139628125e749263218e531cff022ab6801147d18a0050ee96b9"
+ },
  "g08": {
   "creative": "التحرر من الغفلة - ساعة تحت البلاطة - g08",
   "import_id": "cmy0agnro04aw3dqbe2f6thvv",
@@ -1524,6 +1532,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0fpjgc04fe0utjtmnkfv3o",
   "video_sha256": "4e2f8558fb4dee1051bcb60e3bd826e3ba38dd663ea9587b0d91841bc13c5d84"
+ },
+ "n08": {
+  "creative": "القوة النفسية - ما علمها ابنها - n08",
+  "import_id": "cmy0gdhvj04e13dqberdbwpyo",
+  "published_at": "2026-12-23T18:16:20+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0geix104g30utjai72luuk",
+  "video_sha256": "a6000a2c5b964251b18eb0caf0025b4d89642f1e244712c4c462e5bca9141b9b"
  },
  "q01": {
   "creative": "صفاء القلب - حين يصفق الجميع - q01",
