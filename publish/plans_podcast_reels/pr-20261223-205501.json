@@ -1,0 +1,189 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-205501.zip",
+ "badges": [
+  {
+   "name": "صمم حياتك",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "القوة النفسية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "صمم حياتك - رحلة على المسطرة - l12",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صمم حياتك/خيال الظل",
+   "badges": [
+    "صمم حياتك",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«رحلة على المسطرة» · سلسلة صمم حياتك\nالبراء العوهلي · بودكاست فنجان\nكيف تصمم حياتك وتعيش راضيًا | بودكاست فنجان\nEpisode time 5749.4–5812.4 s · He planned his travels hour by hour until they became stress for him and whoever came along; now he sets a frame and leaves room for ease.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-design",
+    "shadow_play",
+    "l12"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "l12 · fanjan_design · video sha256 d6bc2983d79a",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l12/pub/alaqat_l12.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l12/pub/alaqat_l12_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l12/pub/alaqat_l12_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l12/pub/alaqat_l12_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القوة النفسية - أضواء بعيدة في البر - n11",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القوة النفسية/سينما بعمق",
+   "badges": [
+    "القوة النفسية",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«أضواء بعيدة في البر» · سلسلة القوة النفسية\nد. خالد بن حمد الجابر · بودكاست بدون ورق\nبناء القوة النفسية | بدون ورق 112 | د.خالد بن حمد الجابر\nEpisode time 4116.9–4175.3 s · Lost and exhausted people find new strength the moment they see far lights: that is what counting on a later reward does.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-quwwa",
+    "cinematic_25d",
+    "n11"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "n11 · badwaraq_quwwa · video sha256 515555d210e5",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n11/pub/alaqat_n11.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n11/pub/alaqat_n11_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n11/pub/alaqat_n11_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n11/pub/alaqat_n11_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القوة النفسية - لم يفت الأوان بعد - n13",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القوة النفسية/سينما بعمق",
+   "badges": [
+    "القوة النفسية",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«لم يفت الأوان بعد» · سلسلة القوة النفسية\nد. خالد بن حمد الجابر · بودكاست بدون ورق\nبناء القوة النفسية | بدون ورق 112 | د.خالد بن حمد الجابر\nEpisode time 4663.4–4719.8 s · People say \"I am different, I cannot change\"; he says a person can change at any age, and that he is still working on himself.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-quwwa",
+    "cinematic_25d",
+    "n13"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "n13 · badwaraq_quwwa · video sha256 2a17bbba88cc",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n13/pub/alaqat_n13.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n13/pub/alaqat_n13_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n13/pub/alaqat_n13_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n13/pub/alaqat_n13_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "l12",
+  "n11",
+  "n13"
+ ],
+ "_video_sha256": {
+  "l12": "d6bc2983d79a178b7b9b4f254734d8843522be7c41a99fc1a94736767858fb61",
+  "n11": "515555d210e5b33998c928bfda664af2fad787e9b43f4c3b882dd674d02c9242",
+  "n13": "2a17bbba88cc026124992baaf37aeebdca22bd64ad57526c8321d4550c01d6b3"
+ }
+}

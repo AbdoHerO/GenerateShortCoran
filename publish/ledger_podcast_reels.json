@@ -1589,6 +1589,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0le9kc04mi0utjycj7hr2e",
   "video_sha256": "066426e2cec58dba3cd994ade402369d2aabbe686cdcdc7cfec83d4a04977474"
  },
+ "l12": {
+  "creative": "صمم حياتك - رحلة على المسطرة - l12",
+  "import_id": "cmy0m31c804is3dqbf9r390al",
+  "published_at": "2026-12-23T20:56:55+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0m4l6v04nl0utjf3iwathz",
+  "video_sha256": "d6bc2983d79a178b7b9b4f254734d8843522be7c41a99fc1a94736767858fb61"
+ },
  "n01": {
   "creative": "القوة النفسية - تطفئ شمعة وتوقد جمرا - n01",
   "import_id": "cmy0jvqae04gp3dqb566qgphd",
@@ -1669,6 +1677,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0h4hgl04h40utj8xlkm3dt",
   "video_sha256": "e6d5dae8e0c70825aa50f14819bb0a80d0f3703d4b7435137aacfc8f38b92793"
  },
+ "n11": {
+  "creative": "القوة النفسية - أضواء بعيدة في البر - n11",
+  "import_id": "cmy0m31c804is3dqbf9r390al",
+  "published_at": "2026-12-23T20:56:55+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0m4v2a04nw0utj0e5kzpzh",
+  "video_sha256": "515555d210e5b33998c928bfda664af2fad787e9b43f4c3b882dd674d02c9242"
+ },
  "n12": {
   "creative": "القوة النفسية - هدوء حمل البيت - n12",
   "import_id": "cmy0hsghc04f53dqbwy04c2s9",
@@ -1676,6 +1692,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0hsxz404hk0utjdx4j1n0o",
   "video_sha256": "17a4adea298ae5319664d3c941b4db13e2479a35ae106b07a95bec4a65bda58c"
+ },
+ "n13": {
+  "creative": "القوة النفسية - لم يفت الأوان بعد - n13",
+  "import_id": "cmy0m31c804is3dqbf9r390al",
+  "published_at": "2026-12-23T20:56:55+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0m54vo04o80utjv5c933vr",
+  "video_sha256": "2a17bbba88cc026124992baaf37aeebdca22bd64ad57526c8321d4550c01d6b3"
  },
  "n14": {
   "creative": "القوة النفسية - تمرن على الهدوء - n14",
