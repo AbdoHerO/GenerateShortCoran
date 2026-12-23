@@ -7,6 +7,8 @@ froth   The foam along the hull is one hard white strip in the render: beside a 
 hidden  (heal.py) the black water behind the hull takes the colour of the water beside it.
 ropes   A thin rope that hangs in front of the sail lies at another depth: when the camera travels, the mesh between them tears into
         zigzags. Where there is sail all around the rope, the rope is laid on the sail.
+seams   The gaps between the deck planks lie deeper than the planks: the mesh tears there into ragged cracks. Thin gaps get the depth of the wood.
+level   Planks that stand a few millimetres higher than their neighbours tear at their ends: small steps are smoothed out of the deck.
 flat    A ship that sails past is moved many metres away from where it was rendered; its ropes, mast and sail lie at different depths and
         would tear. The whole ship is laid on one upright plane along its near side (y = side, world metres).
 grass   One long dark blade stands alone right under a light, and buried tips are black: both are taken out of the tufts.
@@ -39,6 +41,19 @@ def ropes(s, width):
     dep[..., 0][thin] = (flat[thin] >> 8).astype(dep.dtype); dep[..., 1][thin] = (flat[thin] & 255).astype(dep.dtype); print("  ropes laid on the sail:", int(thin.sum()), "pixels")
 
 
+def seams(s, width, name="ship"):
+    a = s.get(f"{name}.png"); dep = s.get(f"{name}_d.png"); q = heal.far(dep); full = nd.binary_erosion(a[..., 3] > 250, np.ones((3, 3)), iterations=2)
+    up = nd.grey_erosion(nd.grey_dilation(q, size=(width, width)), size=(width, width)); thin = full & (up > q); dep[..., 0][thin] = (up[thin] >> 8).astype(dep.dtype); dep[..., 1][thin] = (up[thin] & 255).astype(dep.dtype)
+    print("  seams levelled:", int((thin & (up > q * 1.01)).sum()), "pixels")
+
+
+def level(s, width, limit=.022, name="ship"):
+    a = s.get(f"{name}.png"); dep = s.get(f"{name}_d.png"); q = heal.far(dep).astype(np.float32); h, w = q.shape; full = nd.binary_erosion(a[..., 3] > 250, np.ones((3, 3)), iterations=2)
+    small = nd.median_filter(q[::4, ::4], size=width // 4 | 1); mid = nd.gaussian_filter(nd.zoom(small, (h / small.shape[0], w / small.shape[1]), order=1), 5); d = np.abs(q - mid) / np.maximum(mid, 1)
+    k = np.clip((limit - d) / (limit * .6), 0, 1) * full; k = nd.minimum_filter(k, size=3); out = np.clip(q + (mid - q) * k, 0, 65535).astype(np.uint16); dep[..., 0][full] = (out >> 8)[full].astype(dep.dtype); dep[..., 1][full] = (out & 255)[full].astype(dep.dtype)
+    print("  steps smoothed:", int((k > .5).sum()), "pixels")
+
+
 def flat(s, side, *names):
     m = json.loads((s.d / "meta.json").read_text()); f, r, u, p = (np.array(m[k], float) for k in "frup")
     for i, n in enumerate(names):
@@ -52,6 +67,8 @@ def grass(s, x0, y0, x1, y1):
 
 
 RECIPE = {
+    "seadeck/k1": [("seams", 25)],
+    "seadeck/k2": [("seams", 25), ("level", 60)],
     "cove_ask/b2": [("hidden", "ship", "near", "rock"), ("ropes", 21)],
     "cove_sail/b1": [("hidden", "rock"), ("flat", 15.95, "ship", "near"), ("grass", 750, 1130, 815, 1240)],
     "opensea/o1": [("froth", 60), ("hidden", "ship", "near", "plank"), ("ropes", 23)],

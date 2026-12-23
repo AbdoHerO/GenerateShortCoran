@@ -3,7 +3,7 @@
   data/plates3d/_bvenv/bin/python -I pipeline/plates3d/heal_yn.py [set/shot ...]
 
 flat    storm3d/s2: the lens rises and falls with the waves, and ropes, sail, oar and bales of the ship lie at different depths: the mesh
-        between them tears. The whole ship is laid on one upright plane along its middle, just behind the lamp that swings before the mast.
+        between them tears. The whole ship is laid on one upright plane a little before its middle, the lamp that swings at the mast just before it.
 """
 import sys
 from pathlib import Path
@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import heal  # noqa: E402
 import heal_p3  # noqa: E402
 
-RECIPE = {"storm3d/s2": [("flat", .35, "ship")]}
+RECIPE = {"storm3d/s2": [("flat", -1.2, "ship"), ("flat", -1.5, "lamp")]}
 if __name__ == "__main__":
     for name in sys.argv[1:] or RECIPE:
         s = heal.Shot(name)

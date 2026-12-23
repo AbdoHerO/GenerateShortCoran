@@ -718,19 +718,25 @@
       "type": "waves",
       "start": 0.0,
       "end": 12.23,
-      "gain": 0.2
+      "gain": 0.55
      },
      {
       "type": "waves",
       "start": 11.93,
       "end": 47.34,
-      "gain": 0.13
+      "gain": 0.45
      },
      {
       "type": "wind",
       "start": 11.73,
       "end": 47.34,
-      "gain": 0.18
+      "gain": 0.3
+     },
+     {
+      "type": "waves",
+      "start": 41.268,
+      "end": 47.34,
+      "gain": 0.6
      },
      {
       "type": "steps",
