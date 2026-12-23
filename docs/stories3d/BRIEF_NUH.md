@@ -35,7 +35,7 @@ states, ramp, oven court). 3. `nuh_flood` (procedural sea like `sail_eve`, highe
 
 ## For the reviewer and the owner
 - The reciter joins Hud 41-45 and gives no clean cut at 48: these events are told from the tafsir; Al-Qamar 11-14, Al-Ankabut 15 and As-Saffat 75-79 are recited.
-- 71:7 (two very short word timings) is told, not recited. 11:36 is told without its middle clause, because Al-Muyassar repeats the wording of the verse there.
+- 71:7 (two very short word timings) is told, not recited. 11:36-37 are recited together; on YouTube 11:36 is told without its middle clause, because Al-Muyassar repeats the wording of the verse there.
 - Independent text review 23 Dec 14:55 (all findings applied): the son's place apart, Nuh's answer and the end of the son are told; As-Sa'di's explanation of the request (11:45) is in Part 6 in both
   versions; 11:36-37 are recited; the chiefs' demand about the believers is told before his answer (11:29); Part 7 starts with the rescue (29:15) and has the title «بعد الطوفان».
 - `story_build.py check` notes two places in Part 3 (YouTube) where two neighbouring sentences of Al-Muyassar touch the wording of 11:38 across a pause: left, they are two sentences of the tafsir.
