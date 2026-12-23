@@ -206,7 +206,8 @@ export function view(S, t) {
   let shx = 0, shy = 0; for (const s of S.ui.shakes) { const e = env(t, s.t0, s.t1, 0.04, 0.25); shx += Math.sin(t * 61) * 9 * e; shy += Math.cos(t * 73) * 7 * e; }
   cam.x += (shx + (n1(t * 0.35, S.i + 3) - 0.5) * 7) / cam.z; cam.y += (shy + (n1(t * 0.3, S.i + 9) - 0.5) * 6) / cam.z;     // a hand on the camera, barely
   let fd = cam.depth; for (const f of S.focus) if (t >= f.t0) { const o = acts[f.on] || props[f.on], to = o ? o.depth : f.on === 'set' ? 3 : cam.depth; fd = lerp(fd, to, ease.inOutCubic(prog(t, f.t0, f.t0 + f.dur))); }
-  const mood = {}; for (const m of MOODS) mood[m] = clamp(keyed(D.moodKeys[m], t, sm));
+  // during a transition the leaving scene keeps its own mood (the mood keys belong to the whole film)
+  const tm = clamp(t, S.t0 + 0.02, S.t1 - 0.002), mood = {}; for (const m of MOODS) mood[m] = clamp(keyed(D.moodKeys[m], tm, sm));
   const v = { t, tau, S, set: S.set, variant: S.variant || {}, cam, shot: cur.shot, focus: { depth: fd, k: clamp((cam.z - 0.9) / 1.4) }, light: keyed(S.lights, t, sm), mood, extras: S.extras | 0,
     actors: Object.values(acts).filter((a) => a.alpha > 0.01).sort((p, q) => q.depth - p.depth), props: Object.values(props).filter((p) => p.alpha > 0.01).sort((p, q) => q.depth - p.depth), byId: { ...props, ...acts },
     waves: S.ui.waves.map((w) => ({ ...w, k: t - w.t0 })).filter((w) => w.k > 0 && w.k < 4) };

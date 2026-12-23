@@ -104,3 +104,18 @@ Never boring, never a slide show: 3–6 scenes in 40–75 s (2 are enough under 
   stones, suitcase, signpost, calendar (page), trophy, crown, money, gift, bed, chair, bench, table, desk, window, frame.
 - **In a hand** (`held_by`, `hold`, `give`): phone, book, cup, money, gift, contract, key, ball, bag, balloon, lightbulb, heart,
   crown, glass, toolbox, dallah, laptop, stones, calendar, hourglass, trophy, magnet, puzzle, lock, chain, misbaha.
+
+## 5. What each style does best (measured on its test sheets)
+**Everywhere:** people who sit get a `chair` or `bench` prop at their `x` (the sofas and beds stand at different places in
+each style). A man and a woman stay at least 260 px apart. Two people doing `give`, `push`, `pull` or `reach`: about 300 px
+apart, not less. Small things (phone, cup, key, ball, money, misbaha) are invisible in a wide shot: cut to `close` or
+`detail` when they matter. One held prop per person at a time. `nod` and `shake_head` need a `medium` or `close` shot. Do
+not animate the `state` of `clock` or `gears` (it is a speed: set it once). `light` below 0.3 is almost black.
+
+| Style | Best sets and moods | Best props and gestures | Avoid |
+|---|---|---|---|
+| `cinematic_25d` | street, market, majlis, home, mosque_out, mosque_in, rooftop, shore, desert; dusk, dawn, warm, night | door, lamp, lantern, plant, laptop, phone, clock, gift, mirror, bag, book, tree; talk, open, point, chest, read, drink, type, head_in_hands, wave_big | car, bull, gears, stairs, bridge, magnet, puzzle, battery as heroes; `void` in night or dim; raised arms for elders |
+| `shadow_play` | street, market, mosque_out, mosque_in, majlis, home, rooftop, desert, shore; dusk, night, warm | door, lamp, lantern, scale, heart, mirror, clock, gift, car, cage, hourglass, plant; open, point, give, reach, wave_big, celebrate, head_in_hands, read, drink | mountain by day, road; stones, trashbin, device, thermometer, battery, bridge; a `lamp` near x 960 in home |
+| `diorama_3d` | street, market, home, majlis, rooftop, mosque_out, garden, shore, office; dusk, night, dawn, day | door, lamp, lantern, gift, balloon, clock, heart, scale, gears, plant, laptop; open, point, celebrate, head_in_hands, cross_arms, give, push, type, read | `bars` in front of a face, a lit bulb near a face, the car beside other props (it is 690 px long), `dim` outdoors |
+
+In `diorama_3d`, wall things (clock, frame, window) look best with `"depth": 3`: that is the back wall of a room.
