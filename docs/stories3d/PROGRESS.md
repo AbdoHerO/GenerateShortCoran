@@ -10,7 +10,7 @@
 | 5 | village3d approved on looks; 7 plates in the queue | mk_p5_3d on stand-ins; villagers wait for the owner | | | | |
 | 6 | done (after any new render: delete the shot's `*_raw`, then retouch_p6.py) | mk_p6_3d final after the review, both checks passed | lead and independent reviewer: yes (all findings fixed) | done 23 Dec 09:02 (86 s, -16 LUFS, file checked, sent to the owner) | in the queue | |
 
-- People (sailors, villagers): new look (no cord, earthy cloth, relaxed shoulders) and movement strips sent to the owner on 2026-12-23; full sequences wait for the answer.
+- People (sailors, villagers): **approved by the owner on 2026-12-23 (09:28 UTC)**, the look and the movements of the pictures sent. The full sequences are being built (villagers first, then sailors); then `VILLAGERS` (mk_p5_3d) and `CREW` (mk_p3_3d) go on.
 - Then: new versions on Creative Hub (drafts), both versions, and ask the owner for the dates.
 
 ## Next (owner 2026-12-23, after the remake)
