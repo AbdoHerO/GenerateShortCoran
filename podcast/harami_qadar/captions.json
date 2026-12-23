@@ -1,0 +1,183 @@
+{
+ "_doc": "Instagram / Facebook captions for the «القوة النفسية» reels (Bidoon Waraq podcast 112, Dr Khalid bin Hamad Al-Jaber), owner request 2026-12-23: Arabic first, then English. Written from each film; no Quran or hadith text is quoted, no medical advice. Sent by pipeline/podcast_copy.py --project badwaraq_quwwa.",
+ "meta": {
+  "credit_ar": "🎙️ د. عبدالرحمن الحرمي · بودكاست محفوف",
+  "credit_en": "🎙️ Dr Abdulrahman Al-Harami · Mahfoof Podcast",
+  "series_ar": "القضاء والقدر",
+  "series_en": "Divine Decree",
+  "tags_ar": [
+   "#القضاء_والقدر",
+   "#عبدالرحمن_الحرمي",
+   "#بودكاست_محفوف",
+   "#قصص_قصيرة"
+  ],
+  "tags_en": [
+   "#DivineDecree",
+   "#Podcast",
+   "#Storytelling",
+   "#Faith"
+  ]
+ },
+ "clips": {
+  "d01": {
+   "ar": [
+    "🎁 يبارك لكل بيت… فأين يدخل الحسد؟",
+    "يبدأ صباحه بالحمد على ما أعطاه الله لغيره: زوجة، ومال، وعافية، وستر.\nيفرح لكل صاحب نعمة، ويشيل الهم مع كل مهموم 🤍\nوبهذه النية لا يبقى في القلب مكان للحسد.",
+    "لمن تبارك اليوم من قلبك؟ 👇"
+   ],
+   "en": [
+    "🎁 He is glad for every house… so where could envy enter?",
+    "He starts his morning thanking Allah for what others were given: a wife, wealth, health, protection.\nHe is happy for everyone who is blessed, and shares the load of everyone who is worried 🤍\nWith that intention, the heart has no room left for envy.",
+    "Who will you be sincerely happy for today? 👇"
+   ],
+   "tags_ar": [
+    "#الحسد",
+    "#الحمد_لله"
+   ],
+   "tags_en": [
+    "#Gratitude",
+    "#NoEnvy"
+   ]
+  },
+  "d02": {
+   "ar": [
+    "☕ كلمة قالها قبل سنوات… وما زالت تمشي بين الناس",
+    "كان صغيرا يشارك في البرنامج، واليوم يسمعه مع أولاده في السيارة.\nالكلمة رزق، وقد تكون لغيرك: لواحد خرج في الصباح مهموما 🚗\nفلا تستصغر كلمة طيبة.",
+    "ما الكلمة التي بقيت معك سنوات؟ 👇"
+   ],
+   "en": [
+    "☕ A word he said years ago… is still passing from person to person",
+    "As a boy he took part in the programme. Today he listens to it with his own children in the car.\nA word is a gift, and it may be meant for someone else: a person who left home worried this morning 🚗\nSo never think a kind word is small.",
+    "Which word has stayed with you for years? 👇"
+   ],
+   "tags_ar": [
+    "#الكلمة_الطيبة",
+    "#أثر"
+   ],
+   "tags_en": [
+    "#KindWords",
+    "#Impact"
+   ]
+  },
+  "d03": {
+   "ar": [
+    "🏜️ سأل الأرض: لمن أنت؟ فجاء الجواب مفاجئا",
+    "رجلان يتنازعان على قطعة أرض، ومع كل واحد شاهد ويمين.\nفقال الحكيم: دعوني أسأل الأرض! 🚪\nوعاد إليهما بجواب لم يتوقعه أحد منهما.",
+    "ما الشيء الذي تتعب في النزاع عليه وهو لا يستحق؟ 👇"
+   ],
+   "en": [
+    "🏜️ He asked the land: whose are you? The answer was a surprise",
+    "Two men quarrel over a plot, each with a witness and an oath.\nThe wise man said: let me ask the land itself! 🚪\nAnd he came back with an answer neither of them expected.",
+    "What are you fighting over that isn't worth it? 👇"
+   ],
+   "tags_ar": [
+    "#حكمة",
+    "#الدنيا"
+   ],
+   "tags_en": [
+    "#Wisdom",
+    "#Perspective"
+   ]
+  },
+  "d04": {
+   "ar": [
+    "🍲 فتح مطعما بلا طباخ ولا دعاية… وقال: متوكل",
+    "الرضا بالنصيب يأتي بعد أن تطرق كل باب، لا قبل ذلك.\nأما أن تجلس من البداية ولا تعمل شيئا فهذا يسميه الدكتور: التواكل 🚪\nخذ بالأسباب الصغيرة والكبيرة، ثم ارض بالنتيجة.",
+    "ما الباب الذي لم تطرقه بعد؟ 👇"
+   ],
+   "en": [
+    "🍲 He opened a restaurant with no cook and no advertising… and said: I trust in Allah",
+    "Contentment with your share comes after you have knocked on every door, not before.\nTo sit from the start and do nothing is what the guest calls neglect, not trust 🚪\nTake every means, small and big, then accept the result.",
+    "Which door haven't you knocked on yet? 👇"
+   ],
+   "tags_ar": [
+    "#التوكل",
+    "#الأخذ_بالأسباب"
+   ],
+   "tags_en": [
+    "#TrustInAllah",
+    "#TakeAction"
+   ]
+  },
+  "d05": {
+   "ar": [
+    "🥛 الدنيا ثلاثة أيام… وواحد منها فقط في يدك",
+    "سألوه: لماذا لا يمر بك الضيق؟\nفقال: أمس راح بحلوه ومره، وغدا لا نعرف ما فيه، فلم يبق إلا اليوم 🌤️\nجواب بسيط من رجل وراء القضبان.",
+    "في أي الأيام الثلاثة تعيش أكثر؟ 👇"
+   ],
+   "en": [
+    "🥛 Life is three days… and only one of them is in your hand",
+    "They asked him: why does sadness never reach you?\nHe said: yesterday is gone with its sweet and bitter, nobody knows what tomorrow holds, so only today is left 🌤️\nA simple answer from a man behind bars.",
+    "In which of the three days do you live the most? 👇"
+   ],
+   "tags_ar": [
+    "#عش_يومك",
+    "#الرضا"
+   ],
+   "tags_en": [
+    "#LiveToday",
+    "#Contentment"
+   ]
+  },
+  "d06": {
+   "ar": [
+    "🚗 سيارة بنصف مليون… وبداية الكبر",
+    "رأى بجانبه سيارة قديمة فقال: ابتعد!\nهكذا يفتح الكبر بابه: بكلمة صغيرة وسيارة لامعة ✨\nوما في يدك أمانة استخلفك الله فيها، وملكنا في الدنيا ناقص.",
+    "ما الشيء الذي تخاف أن يغيرك إن ملكته؟ 👇"
+   ],
+   "en": [
+    "🚗 A half-million car… and the beginning of arrogance",
+    "He saw an old car beside him and said: out of my way!\nThat is how arrogance opens its door: with one small word and a shiny car ✨\nWhat you hold is a trust from Allah, and what we own in this life is never fully ours.",
+    "What are you afraid would change you if you owned it? 👇"
+   ],
+   "tags_ar": [
+    "#الكبر",
+    "#التواضع"
+   ],
+   "tags_en": [
+    "#Humility",
+    "#Arrogance"
+   ]
+  },
+  "d07": {
+   "ar": [
+    "📗 كان في جيبه علبة سجائر… فماذا وضع مكانها؟",
+    "شاب تاجر، كانت العلبة لا تفارقه.\nثم استبدل بها مصحفا للجيب، واستبدل بالسيجارة سواكا 🌿\nلم يترك العادة فقط، بل وضع في مكانها شيئا أحسن.",
+    "ما العادة التي تريد أن تستبدلها؟ وبماذا؟ 👇"
+   ],
+   "en": [
+    "📗 He always had a cigarette pack in his pocket… what took its place?",
+    "A young trader who never went without it.\nThen he put a pocket copy of the Quran in its place, and a tooth stick instead of the cigarette 🌿\nHe didn't just drop the habit: he put something better where it had been.",
+    "Which habit do you want to replace, and with what? 👇"
+   ],
+   "tags_ar": [
+    "#ترك_التدخين",
+    "#عادة_جديدة"
+   ],
+   "tags_en": [
+    "#QuitSmoking",
+    "#NewHabit"
+   ]
+  },
+  "d08": {
+   "ar": [
+    "⏰ «إن كانت مكتوبة لك ستأتيك… فلماذا تذهب؟»",
+    "هذا ما قاله له صاحبه قبل مقابلة العمل.\nلكنه استيقظ في السادسة والنصف، ولبس، ووقف عند باب الشركة قبل الموعد بنصف ساعة 💼\nفي رزقنا نسعى ولا ننتظر.",
+    "ما الشيء الذي تنتظره وهو ينتظر أن تسعى إليه؟ 👇"
+   ],
+   "en": [
+    "⏰ \"If it is written for you it will come… so why go?\"",
+    "That is what his friend told him before the job interview.\nBut he was up at half past six, dressed, and at the company door half an hour early 💼\nWhen it comes to our living, we go after it, we don't just wait.",
+    "What are you waiting for that is waiting for you to move? 👇"
+   ],
+   "tags_ar": [
+    "#السعي",
+    "#مقابلة_عمل"
+   ],
+   "tags_en": [
+    "#MakeAnEffort",
+    "#JobInterview"
+   ]
+  }
+ }
+}

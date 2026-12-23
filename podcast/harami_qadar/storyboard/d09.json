@@ -3,10 +3,10 @@
  "style": "shadow_play",
  "title": "طائر رفع رجليه",
  "summary": "A heavy dark cloud rolls over a small farm and the farmer drops his sack. A tiny bird throws itself on its back and holds up two thin legs: that is what it can do, and it does its part. The farmer laughs, then thinks, picks up his sack again, and soon each person on the farm waters one small plant beside the bird that still has its legs in the air.",
- "emphasis": ["طائر", "رافع", "أمسك", "وسعي", "إمكانياتي"],
- "thumb_at": 17.9,
+ "emphasis": ["بطائر", "رافع", "أمسك", "وسعي", "إمكانياتي"],
+ "thumb_at": 14.5,
  "no_captions": [[21.8, 22.3], [31.1, 33.3]],
- "caption_fix": {"سماسة": "سماء", "تسقط": "ستسقط", "رجله": "رجليه", "رجلك": "رجليك", "أساها": "عساها"},
+ "caption_fix": {"سماسة": "سماء", "تسقط": "ستسقط", "رجله": "رجليه", "رجلك": "رجليك؟", "خير": "خير؟", "أساها": "عساها"},
  "cast": {"A": {"kind": "man", "look": 1}, "K": {"kind": "boy", "look": 2}, "G": {"kind": "girl", "look": 3}, "M": {"kind": "elder", "look": 2}},
  "scenes": [
   {"at": 0, "set": "desert", "mood": "day", "transition": "cut", "camera": {"shot": "wide", "side": 0.1, "drift": "in"}, "cast": {"A": {"x": 300, "dir": 1}},
