@@ -9,13 +9,13 @@
 // words from the `marks` of speech recognition (said), the verse's words from the recitation (w).
 // The plates g2, l1 and d1 are retouched by pipeline/plates3d/heal_p5.py: run it again after a new render of one of them.
 //
-// >>> VILLAGERS: the owner has approved the men (look and movements); their picture sequences are still being built. false: the film runs
-// >>> without them (the doors still shut one after the other). Set it to true when the lead says so: places in VILLAGE, times in NO.
+// VILLAGERS: the owner has approved the men (look and movements). Places in VILLAGE, times in NO. false: the film runs without them (the
+// first door then shuts on screen; it needs its two sounds back in sfx).
 //
 // SHOTS   cover  the village at the end of the road, the tall wall that leans; the two come up the road
 //   road   «فذهب موسى والخضر»     beside them along the field wall: palms, the roofs ahead
 //   ask    «فطلبا منهم طعاما»      the street: they stop before the first open door and lean towards the man
-//   no     «فامتنع أهل القرية»    closer: he shakes his head and turns to go in (without the men: the door shuts)
+//   no     «فامتنع أهل القرية»    closer: he shakes his head and turns to go in
 //   doors  (whip)                 the second and the third door shut; the daylight goes: the two alone in the empty street, one camera
 //   wall   «فوجدا فيها حائطا»      up along the leaning wall: cracks, dust that trickles, two crumbs of mud
 //   right  «فعدل الخضر ميله»       al-Khidr's light goes to the wall and up along it while the wall slowly comes upright
@@ -28,7 +28,7 @@ import { film, light, talk, onWords } from '../story3d.js';
 import { drawWithCuts, prints, walkway } from '../shore_fx.js';
 import { people } from '../people3d.js';
 
-const VILLAGERS = false;
+const VILLAGERS = true;
 const W = 1080, H = 1920;
 let F, K, CUTS, T, P;
 
