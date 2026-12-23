@@ -23,6 +23,11 @@ def shore(s, reach, inset, calm=1.0):
 
 
 RECIPE = {"coast_p1/c1": (40, 4, 0.72), "coast_morn/c2": (60, 5, 0.30), "coast_morn/m1": (24, 3, 0.75), "coast_p1/k1": (12, 2)}
+# k1 is played without its grass layer (a torn tuft read as a blade): its shadow is covered with the sand beside it (heal.clone)
+COVER = {"coast_p1/k1": [(515, 1530, 100, 420, 60), (600, 1455, 84, 430, 20), (690, 1418, 74, 380, 30), (775, 1378, 62, 330, 60), (850, 1330, 46, 300, 100)]}
 if __name__ == "__main__":
     for name, a in RECIPE.items():
-        s = heal.Shot(name); shore(s, *a); s.save(); print(name, "retouched:", ", ".join(s.im))
+        s = heal.Shot(name); shore(s, *a)
+        for c in COVER.get(name, []):
+            heal.clone(s, *c)
+        s.save(); print(name, "retouched:", ", ".join(s.im))
