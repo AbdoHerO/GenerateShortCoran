@@ -1,0 +1,203 @@
+{
+ "_doc": "Instagram / Facebook captions for the «القوة النفسية» reels (Bidoon Waraq podcast 112, Dr Khalid bin Hamad Al-Jaber), owner request 2026-12-23: Arabic first, then English. Written from each film; no Quran or hadith text is quoted, no medical advice. Sent by pipeline/podcast_copy.py --project badwaraq_quwwa.",
+ "meta": {
+  "credit_ar": "🎙️ د. خالد بن حمد الجابر · بودكاست بدون ورق",
+  "credit_en": "🎙️ Dr Khalid bin Hamad Al-Jaber · Bidoon Waraq Podcast",
+  "series_ar": "القوة النفسية",
+  "series_en": "Inner Strength",
+  "tags_ar": [
+   "#القوة_النفسية",
+   "#خالد_الجابر",
+   "#بدون_ورق",
+   "#قصص_قصيرة"
+  ],
+  "tags_en": [
+   "#InnerStrength",
+   "#Podcast",
+   "#Storytelling",
+   "#Mindset"
+  ]
+ },
+ "clips": {
+  "n01": {
+   "ar": [
+    "🔥 الريح نفسها تطفئ شمعة وتوقد جمرا",
+    "مرّت ليلة عاصفة على جارين.\nانطفأ فانوس الأول، واشتعل جمر الثاني 🌬️\nثم عبر الثاني الشارع وأضاء فانوس جاره.\nالأزمة واحدة، لكننا لا نخرج منها متشابهين.",
+    "ما الأزمة التي خرجت منها أقوى؟ 👇"
+   ],
+   "en": [
+    "🔥 The same wind puts out a candle and kindles embers",
+    "One stormy night passed over two neighbours.\nThe first one's lantern went out; the second one's coals caught fire 🌬️\nThen he crossed the street and lit his neighbour's lantern.\nThe crisis is the same, but we don't come out of it the same.",
+    "Which crisis made you stronger? 👇"
+   ],
+   "tags_ar": [
+    "#الأزمات",
+    "#الثبات"
+   ],
+   "tags_en": [
+    "#Resilience",
+    "#HardTimes"
+   ]
+  },
+  "n02": {
+   "ar": [
+    "🧍 الصبر يظهر في الطابور",
+    "طابور طويل جدًا، والكل يتأفف ويصرخ: تأخرتم علينا!\nورجل واحد هادئ، حمل حقيبة شيخ كبير وأعطاه مكانه 🤍\nالصبر ليس ضعفًا، بل قوة من الداخل.",
+    "كيف تتصرف أنت في الانتظار الطويل؟ بصراحة 😅👇"
+   ],
+   "en": [
+    "🧍 Patience shows in a queue",
+    "A very long queue, and everyone is sighing and shouting: hurry up!\nOne calm man carries an old man's bag and gives him his seat 🤍\nPatience is not weakness. It is strength from the inside.",
+    "How do you behave in a long wait? Honestly 😅👇"
+   ],
+   "tags_ar": [
+    "#الصبر",
+    "#ضبط_النفس"
+   ],
+   "tags_en": [
+    "#Patience",
+    "#SelfControl"
+   ]
+  },
+  "n03": {
+   "ar": [
+    "🌧️ لا تدفع حزنك… اجلس بجانبه",
+    "كلما دفع الغيمة كبرت، وحين جلس بجانبها هدأت.\nلو رأيت رجلًا يعرج، هل تصرخ عليه: اركض؟ 🩹\nفنفسك أولى بهذا الرفق.\n(الكلام عن مشاعر الأيام العادية؛ وإن طال التعب فاستشر مختصًا.)",
+    "ما الكلمة الطيبة التي تحتاج أن تقولها لنفسك اليوم؟ 🤍"
+   ],
+   "en": [
+    "🌧️ Don't push your sadness… sit beside it",
+    "The more he pushed the cloud, the bigger it grew; when he sat beside it, it calmed down.\nIf you saw a man limping, would you shout \"run\" at him? 🩹\nYour own soul deserves that kindness first.\n(This is about everyday feelings; if it lasts, please see a specialist.)",
+    "Which kind word do you need to tell yourself today? 🤍"
+   ],
+   "tags_ar": [
+    "#الرفق",
+    "#المشاعر"
+   ],
+   "tags_en": [
+    "#BeKindToYourself",
+    "#Feelings"
+   ]
+  },
+  "n04": {
+   "ar": [
+    "🖼️ حذفهم كلهم… فمن بقي في الصورة؟",
+    "يقولون: كل من يؤذيك احذفه.\nحذف واحدًا، ثم ثانيًا، ثم ثالثًا، حتى بقي وحده في الإطار 😶\nهناك أذى حقيقي قد يكون البعد عنه أفضل، والضيف يقول ذلك بوضوح. أما الكلمة العابرة فتستحق فرصة أخرى.",
+    "من الذي تريد أن تعيده إلى الصورة؟ 👇"
+   ],
+   "en": [
+    "🖼️ He deleted them all… so who is left in the picture?",
+    "They say: remove everyone who hurts you.\nHe removed one, then a second, then a third, until he stood alone in the frame 😶\nThere is real harm where leaving can be better, and the guest says so clearly. But a passing word deserves another chance.",
+    "Who do you want to bring back into the picture? 👇"
+   ],
+   "tags_ar": [
+    "#العلاقات",
+    "#التسامح"
+   ],
+   "tags_en": [
+    "#Relationships",
+    "#SecondChance"
+   ]
+  },
+  "n05": {
+   "ar": [
+    "🚗 تعطلت السيارة… لكنه لم ينس الوجهة",
+    "إطار، ثم بطارية، ثم حرارة، ثم انتهى الوقود.\nلكنه يعرف إلى أين يذهب، فصار كل عطل محطة في الطريق 🛣️\nحين تكون الغاية واضحة، تهون الصعوبات.",
+    "ما الغاية التي تهوّن عليك تعب الطريق؟ 👇"
+   ],
+   "en": [
+    "🚗 The car broke down… but he never forgot where he was going",
+    "A tyre, then the battery, then the radiator, then no fuel.\nBut he knows his destination, so every breakdown became a stop on the way 🛣️\nWhen the goal is clear, the hard parts get lighter.",
+    "Which goal makes the hard road lighter for you? 👇"
+   ],
+   "tags_ar": [
+    "#الهدف",
+    "#الطريق"
+   ],
+   "tags_en": [
+    "#Purpose",
+    "#KeepGoing"
+   ]
+  },
+  "n06": {
+   "ar": [
+    "⭐ أربع نجوم… ولم يعجبه الفندق",
+    "قبل سنتين كان يقفز فرحًا في فندق بثلاث نجوم.\nجرّب الخمس، فصارت الأربع لا تعجبه 😅\nكلما ارتفع سقف الراحة، أُغلقت أبواب كانت تفرحنا.",
+    "ما الشيء البسيط الذي كان يفرحك ثم نسيته؟ 👇"
+   ],
+   "en": [
+    "⭐ Four stars… and he didn't like the hotel",
+    "Two years ago he was jumping for joy in a three-star room.\nThen he tried five stars, and four were no longer enough 😅\nEach time comfort goes up, doors that used to make us happy close behind us.",
+    "Which simple thing used to make you happy? 👇"
+   ],
+   "tags_ar": [
+    "#القناعة",
+    "#السعادة"
+   ],
+   "tags_en": [
+    "#Contentment",
+    "#Happiness"
+   ]
+  },
+  "n07": {
+   "ar": [
+    "🚢 قالوا له: غرقت سفينتك… فضحك!",
+    "وصل الخبر الأول: السفينة غرقت.\nووصل معه خبر ثان: صفقة أكبر منها في الطريق 📜\nلو سمع الأول وحده لكانت كارثة.\nحين تعرف أن في المصيبة خيرًا آتيًا، يتغير وجهك كله.",
+    "هل مرّت بك خسارة عرفت خيرها لاحقًا؟ 👇"
+   ],
+   "en": [
+    "🚢 They told him: your ship has sunk… and he laughed!",
+    "The first news arrived: the ship is gone.\nWith it came a second one: a bigger deal is on its way 📜\nIf he had heard only the first, it would have been a disaster.\nWhen you know that good is coming with the hardship, your whole face changes.",
+    "Have you had a loss whose good side you saw later? 👇"
+   ],
+   "tags_ar": [
+    "#حسن_الظن_بالله",
+    "#الرضا"
+   ],
+   "tags_en": [
+    "#TrustGod",
+    "#Hope"
+   ]
+  },
+  "n08": {
+   "ar": [
+    "🤍 أشفق عليها… فعلّمته هي",
+    "دخلت أم تعتني بابنها منذ اثنتي عشرة سنة.\nقال لها كلام المواساة المعتاد، فقالت: لا، هذا الولد خير.\nجاءت إليه، فخرج هو التلميذ 📖",
+    "اكتب دعوة لكل أم تعتني بابنها 🤲"
+   ],
+   "en": [
+    "🤍 He pitied her… and she taught him",
+    "A mother walked in who had been caring for her son for twelve years.\nHe offered the usual words of comfort, and she said: no, this boy is a blessing.\nShe came to see him, and he was the one who learned 📖",
+    "Leave a prayer for every mother caring for her child 🤲"
+   ],
+   "tags_ar": [
+    "#الأم",
+    "#الرضا"
+   ],
+   "tags_en": [
+    "#Mothers",
+    "#Acceptance"
+   ]
+  },
+  "n09": {
+   "ar": [
+    "🌩️ العاصفة لم تهدم بيتك… كشفت شقوقه",
+    "بعد الأزمة وقف أمام المرآة يصرخ على نفسه، فاتسع الشق.\nثم جاء جاره بالجص، فأصلحاه قطعة قطعة 🧱\nأنت تحتاج أن تحاسب نفسك وتعمل عليها، لا أن تجلدها.",
+    "ما الشق الذي ستبدأ بإصلاحه؟ 👇"
+   ],
+   "en": [
+    "🌩️ The storm didn't destroy your house… it showed the cracks",
+    "After the crisis he stood shouting at himself in the mirror, and the crack grew.\nThen his neighbour came with plaster, and they repaired it piece by piece 🧱\nYou need to hold yourself to account and work on it, not to whip yourself.",
+    "Which crack will you repair first? 👇"
+   ],
+   "tags_ar": [
+    "#محاسبة_النفس",
+    "#تطوير_الذات"
+   ],
+   "tags_en": [
+    "#SelfGrowth",
+    "#StartAgain"
+   ]
+  }
+ }
+}

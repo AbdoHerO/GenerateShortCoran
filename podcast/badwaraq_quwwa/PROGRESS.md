@@ -1,8 +1,8 @@
-# Podcast reels (badwaraq_quwwa): progress (generated 2026-12-23 15:49 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (badwaraq_quwwa): progress (generated 2026-12-23 16:00 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 17 · storyboards 6 · gate passed 6 · pass-2 words 11 · built 0 · published 0
+**Totals:** clips 17 · storyboards 9 · gate passed 9 · pass-2 words 11 · built 0 · published 0
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -12,9 +12,9 @@
 | n04 | من بقي في الصورة | 44 s | shadow_play | yes | PASSED | yes | - | - |
 | n05 | أعطال على الطريق | 65 s | diorama_3d | yes | PASSED | yes | - | - |
 | n06 | أربع نجوم لا تكفي | 70 s | diorama_3d | yes | PASSED | yes | - | - |
-| n07 | لماذا ضحك التاجر | 74 s | - | - | - | yes | - | - |
-| n08 | ما علمها ابنها | 66 s | - | - | - | yes | - | - |
-| n09 | شقوق كشفتها العاصفة | 60 s | - | - | - | yes | - | - |
+| n07 | لماذا ضحك التاجر | 74 s | shadow_play | yes | PASSED | yes | - | - |
+| n08 | ما علمها ابنها | 66 s | cinematic_25d | yes | PASSED | yes | - | - |
+| n09 | شقوق كشفتها العاصفة | 60 s | cinematic_25d | yes | PASSED | yes | - | - |
 | n10 | حقيبة تهتز في الريح | 65 s | - | - | - | yes | - | - |
 | n11 | أضواء بعيدة في البر | 58 s | - | - | - | yes | - | - |
 | n12 | هدوء حمل البيت | 58 s | - | - | - | - | - | - |
