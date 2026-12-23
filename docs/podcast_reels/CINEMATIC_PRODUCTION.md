@@ -40,15 +40,18 @@ transcription and builds running, schedule the resume at that window's reset + 1
 26 Dec 2026, 17:00 UTC. Keep the writers' reading short and give one writer 8–10 clips.
 
 ## State of the second batch
-Updated 2026-12-23 14:15 UTC.
+Updated 2026-12-23 16:55 UTC. Live numbers: `podcast/<project>/PROGRESS.md`.
 
 | Project | Clips | Storyboards | Captions | Builds and uploads |
 |---|---|---|---|---|
-| `fahem_54` | 17 | g01 to g08 PASSED; g09 waits for new accurate words | g01 to g08 | first builds starting |
-| `badwaraq_quwwa` | 17 | not started | - | - |
-| `fanjan_hadara`, `fanjan_design` | first transcription running | - | - | - |
-| `harami_qadar` | starts when one of those two ends | - | - | - |
+| `fahem_54` | 17 | 17, all PASSED | 17 | running |
+| `badwaraq_quwwa` | 17 | 17, all PASSED | 17 | running |
+| `fanjan_hadara` | 16 | wait for the accurate words | - | - |
+| `fanjan_design` | 16 | wait for the accurate words | - | - |
+| `harami_qadar` | first transcription running | - | - | - |
 
+- After each writer: print the captions, view the previews, write `captions.json` (Arabic first) and `REVIEW.md`, commit.
+- `fanjan_hadara`: the facts were checked outside (notes in each clip's `review`); a caption must give his own theories as his.
 - Egyptian speech (`fahem_54`): the accurate pass gives cleaner sentences with a hint in dialect (`--prompt`), but it broke
   g09 (22 s of mixed scripts). After every accurate pass, look for Latin or Chinese letters and a mean probability under
   0.8, and run such a clip again without the hint.
