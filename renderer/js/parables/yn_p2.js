@@ -76,10 +76,12 @@ async function setup(K_, D) {
     for (const [w0, w1, a] of [[0.15, 0.30, 0.5], [0.22, 0.50, 0.42]]) { const P0 = [q(-0.08, -w0), q(-0.08, w0), q(len, w1), q(len, -w1)], a0 = q(0, 0), a1 = q(len, 0); if (P0.some((p) => p.z < 0.7)) continue; c.filter = `blur(${Math.min(22, 0.05 * a0.k).toFixed(1)}px)`;
       const g = c.createLinearGradient(a0.x, a0.y, a1.x, a1.y); g.addColorStop(0, `rgba(16,9,6,${a})`); g.addColorStop(0.55, `rgba(16,9,6,${a * 0.55})`); g.addColorStop(1, 'rgba(16,9,6,0)'); c.fillStyle = g; c.beginPath(); P0.forEach((p, i) => (i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y))); c.fill(); } } c.restore(); };
   const HIM = at(-0.30, -0.10);
-  const deckCam = (t) => { const g = io(P(t, T.alone - 0.5, T.held + 0.7)), u = io(P(t, T.deck, T.alone)), r = ride(t); return { x: L(-0.10, 0.06, u) + 0.02 * Math.sin(t * 1.1), y: 0.02, z: L(-0.25, 0.20, u) + 1.05 * g, pitch: L(-2.5, -2.7, u) - 1.6 * g, zoom: 1 + 0.10 * g, roll: 14 * r.roll }; };
+  const deckCam = (t) => { const g = io(P(t, T.alone - 0.5, T.held + 0.7)), u = io(P(t, T.deck, T.alone)), r = ride(t); return { x: L(-0.04, 0.06, u) + 0.02 * Math.sin(t * 1.1), y: 0.02, z: L(-0.10, 0.22, u) + 1.05 * g, pitch: L(-2.5, -2.7, u) - 1.6 * g, zoom: 1 + 0.10 * g, roll: 11 * r.roll }; };
+  // its openings glow in the colour of the flame, not white
+  const flame = (c, api) => { const v = tau(api.t), a = swing(v) + 0.4 * ride(api.t).roll, m = F.sets.storm_deck.meta('k1'), q = api.project([hook[0] + 0.52 * Math.sin(a) * m.r[0], hook[1] + 0.52 * Math.sin(a) * m.r[1], hook[2] - 0.52 * Math.cos(a)]), w = 0.34 * q.k, g = c.createRadialGradient(q.x, q.y, 0, q.x, q.y, w); g.addColorStop(0, 'rgba(255,196,112,0.9)'); g.addColorStop(0.45, 'rgba(255,196,112,0.8)'); g.addColorStop(1, 'rgba(255,196,112,0)'); c.save(); c.globalCompositeOperation = 'multiply'; c.fillStyle = g; c.fillRect(q.x - w, q.y - w, 2 * w, 2 * w); c.restore(); };
   const board = (t) => { const r = ride(t); return { z: r.z, pitch: 26 * r.pitch, roll: 26 * r.roll }; };
   const deckLens = (u, t) => { const g = io(P(t, T.alone - 0.1, T.alone + 0.8)); return { dist: L(5.6, 4.7, g), k: L(1.5, 3.6, g) }; };
-  const deckShot = (a, b) => ({ a, b, set: 'storm_deck', id: 'k1', layers: ['water', 'ship', 'lamp'], grade: NIGHT, water: storm(1.4), world: board, drift: 0.0016, focus: deckLens, cam: (u, t) => deckCam(t), under: shades,
+  const deckShot = (a, b) => ({ a, b, set: 'storm_deck', id: 'k1', layers: ['water', 'ship', 'lamp'], grade: NIGHT, water: storm(1.4), world: board, drift: 0.0016, focus: deckLens, cam: (u, t) => deckCam(t), under: (c, api, t) => { flame(c, api); shades(c, api, t); },
     move: (t) => ({ lamp: { roll: swing(tau(t)) + 0.4 * ride(t).roll, pivot: hook } }),
     cast: (t) => { const g = ss(T.alone, T.alone + 1.4, t), v = tau(t); return [...CREW.map((m) => passenger(m, 1 - 0.30 * g)), light('yunus', 0, { at: HIM, h: 1.75, dip: 13 * g, alpha: 1, say: -0.16 * g, tilt: 0.03 * Math.sin(v * 1.3) })]; } });
   const O = (n) => F.sets[n];
@@ -108,7 +110,7 @@ async function setup(K_, D) {
       over: (c, api, t) => { halo(c, api, t, 0.7); sea.spray(c, api, now(t), { at: [-6, -10], span: 46, n: 900, size: 1.0, a: 0.55 }); swell(c, 1 - K.ease.inOutSine(P(t, T.waves, T.waves + 0.5)), t, 1); } },
     deckShot(T.deck, T.load),
     { a: T.load, b: T.fear, set: 'storm_deck', id: 'k2', layers: ['water', 'ship'], grade: NIGHT, water: storm(1.4), world: board, drift: 0.0016, focus: (u) => ({ dist: L(4.3, 4.0, u), k: 1.4 }),
-      cam: (u, t) => ({ x: L(-0.14, 0.12, u), z: L(0.06, -0.06, u), yaw: L(-1.2, 1.0, u), zoom: L(1.0, 1.05, u), roll: 14 * ride(t).roll }) },
+      cam: (u, t) => ({ x: L(-0.05, 0.12, u), z: L(0.20, 0.10, u), yaw: L(-0.8, 1.0, u), zoom: L(1.03, 1.07, u), roll: 11 * ride(t).roll }) },
     deckShot(T.fear, T.water),
     { a: T.water, b: T.dive, set: 'storm3d', id: 'w1', layers: ['water', 'ship'], grade: NIGHT, move: afloat('w1'),
       water: (t) => { const r = ride(t), h = wash(...SPOT, t); return sea.at(now(t), { hull: { heading: 0, scale: S, z: r.z + Z0, foam: 0.8, lean: lean('w1', t) }, lamp: LAMP(r, 0.35), sky: SKY, mist: MIST, ring: { p: SPOT, t0: now(T.water) - 0.75, k: 0.55 }, ripple: 0.8, under: { p: [...SPOT, h + fallen(t) + 0.7], k: 0.9 } }); },

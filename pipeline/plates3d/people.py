@@ -820,6 +820,9 @@ class Man:
     def move(self, name, v):
         me = self.o[name].data; me.vertices.foreach_set("co", np.asarray(v, np.float32).ravel()); me.update()
 
+    def at(self, name):
+        me = self.o[name].data; v = np.zeros(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", v); return v.reshape(-1, 3).astype(float)
+
     def normals(self, name):
         me = self.o[name].data; n = np.zeros(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("normal", n); return n.reshape(-1, 3).astype(float)
 
@@ -840,6 +843,9 @@ class Man:
             n = self.normals("robe")[self.cu]; c = smooth(rv[self.cu] + n * .012, self.cf, 5, .5, None); c = smooth_edge(c + n * .004, self.cf, 12); self.move("coat", S(c))
         for s in "LR":
             self.move("fore" + s, S(rigid(self.rest["fore" + s], "farm" + s, M))); fv = self.rest["foot" + s]; u = sm(.105, .165, fv[:, 2]); self.move("foot" + s, S(skin(fv, np.c_[1 - u, u], ["foot" + s, "shin" + s], M))) if "legs" in self.o else self.move("foot" + s, S(self.under_hem(skin(fv, np.c_[1 - u, u], ["foot" + s, "shin" + s], M), rv, M["foot" + s][1], M["shin" + s][1]))); self.move("sole" + s, S(rigid(self.rest["sole" + s], "foot" + s, M)))
+            if action == "turn":
+                for n in ("foot", "sole"):
+                    self.move(n + s, S(self.tuck(self.at(n + s) / k, rv)))
             use = "hold" if action == "oar" else "grip" if ACTIONS[action].get("prop") else "open" if (action, s) in (("beckon", "R"), ("chest", "R")) and t > .15 else "rest"
             for kind in ("rest", "open", "grip", "hold"):
                 o = self.o[f"hand{s}_{kind}"]; o.hide_render = kind != use
@@ -849,6 +855,14 @@ class Man:
             bpy.data.objects.remove(o)
         self.props = []; self.pts = {}
         hold = {s: (M["hand" + s][0] @ (GRIP["hold" if action == "oar" else "grip"] * V(1 if s == "L" else -1, 1, 1)) + M["hand" + s][1]) for s in "LR"}; getattr(self, "prop_" + ACTIONS[action].get("prop", "none"))(hold, M, t, k)
+
+    def tuck(self, v, rv):
+        """Seen from the back: the tip of the front foot does not peep out beside the cloth above the hem (it read as a speck)."""
+        _, _f, r, u = self.cv; x, y = v @ r, v @ u; rx, ry = rv @ r, rv @ u; b = np.floor(ry / .025).astype(int); h = self.hem; v = v.copy()
+        for sg in (-1, 1):
+            e = h[np.argmax(sg * rx[h])]; row = {k: (sg * rx[b == k]).max() for k in np.unique(b[(ry < ry[e] + .30)])}; lim = np.array([min(row.get(k, 9), row.get(k + 1, 9), row.get(k - 1, 9)) for k in np.floor(y / .025).astype(int)]) - .012
+            q = (y > ry[e] - .004) & (sg * x > lim); v[q] += ((sg * lim - x)[q])[:, None] * r
+        return v
 
     def under_hem(self, v, rv, an, kn):
         """A bare leg ends at the hem as the camera sees it, so that no calf ever shows through the cloth."""
@@ -924,6 +938,17 @@ def has(man, a, part):
     p = OUT / man / a / "meta.json"; return p.exists() and part in json.loads(p.read_text())
 
 
+def way(a, w):
+    """How far he has come on the ground at each drawing (metres, for a man of size 1), so that the foot he stands on does not slide."""
+    A = ACTIONS[a]
+    if "go" not in A:
+        return []
+    D = rot(TURN) @ V(0, -1, 0); P = [A["pose"](t, w) for t in A["t"]]; s = [0.0]
+    for p, q in zip(P, P[1:]):
+        d = [float((p["A" + k] - q["A" + k]) @ D) for k in "LR" if max(p["A" + k][2], q["A" + k][2]) < .088]; s.append(s[-1] + (max(0.0, sum(d) / len(d)) if d else 0.0))
+    return s
+
+
 def build(man, actions, mirror=False, only=None):
     """All frames of the actions that are not there yet (only: these drawings of a finished action once more); mirror: the man turned the other way in the same sun ('~action')."""
     from PIL import Image
@@ -939,6 +964,8 @@ def build(man, actions, mirror=False, only=None):
             for v, _ in m.cloud():
                 x, y = _px_many(m, v); box = [min(box[0], x.min()), min(box[1], y.min()), max(box[2], x.max()), max(box[3], y.max())]
         c = [int(max(0, box[0] - 8)), int(max(0, box[1] - 8)), int(min(SIZE[0], box[2] + 8)), int(min(SIZE[1], box[3] + 8))]; w, h = c[2] - c[0], c[3] - c[1]
+        if only and [w, h] != (o := [json.loads((d / "meta.json").read_text())[part][q] for q in "wh"]):
+            raise SystemExit(f"{man} {a}: the frame would be {w}x{h}, the finished drawings are {o}: build the action again")
         for i in only or range(n):
             put(i); f = d / f"{'r' if mirror else ''}{i:02d}.png"; m.shoot(f, SIZE, c); m.shadow(d / f"{'t' if mirror else 's'}{i:02d}.png", mirror)
             pts.append({k: [round(float(q), 4) for q in rot(A["yaw"]) @ v] for k, v in m.pts.items()}); im = Image.open(f); (im.transpose(Image.FLIP_LEFT_RIGHT) if mirror else im.copy()).save(f, optimize=True)
@@ -946,7 +973,7 @@ def build(man, actions, mirror=False, only=None):
             print(f"{man} {'~' if mirror else ''}{a}: drawings {only} once more, {time.time() - t0:.0f}s", flush=True); continue
         fx, fy = _px_many(m, np.zeros((1, 3))); foot = [round(float(fx[0]) - c[0], 1), round(float(fy[0]) - c[1], 1)]; foot = [round(w - foot[0], 1), foot[1]] if mirror else foot; q = d / "meta.json"
         meta = json.loads(q.read_text()) if q.exists() else {}
-        meta.update({"man": man, "action": a, "n": n, "fps": round(A["fps"], 3), "loop": A["loop"], "mode": A["mode"], "ppm": PPM, "tall": round(1.755 * MEN[man]["tall"], 3), "speed": round(A.get("speed", 0) * MEN[man]["tall"], 3), "heading": A.get("heading", 0), "go": A.get("go", 0), "swing": A.get("swing", 0),
+        meta.update({"man": man, "action": a, "n": n, "fps": round(A["fps"], 3), "loop": A["loop"], "mode": A["mode"], "ppm": PPM, "tall": round(1.755 * MEN[man]["tall"], 3), "speed": round(A.get("speed", 0) * MEN[man]["tall"], 3), "heading": A.get("heading", 0), "go": A.get("go", 0), "way": [round(x * MEN[man]["tall"], 4) for x in way(a, MEN[man])], "swing": A.get("swing", 0),
                      "elev": ELEV, "yaw": A["yaw"], "sun": list(SUN), "shadow": {"w": 300, "h": 250, "ppm": 100, "foot": [150, 235]}, "points": pts, part: {"w": w, "h": h, "foot": foot}})
         q.write_text(json.dumps(meta)); print(f"{man} {'~' if mirror else ''}{a}: {n} frames of {w}x{h}, {time.time() - t0:.0f}s", flush=True)
 

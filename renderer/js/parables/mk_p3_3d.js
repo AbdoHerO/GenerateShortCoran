@@ -5,8 +5,8 @@
 //   inside the hull brown dark #2a1a10 with daylight #ffe9c8 from the hatch and #bcd8ff through the hole; the end: gold #e0a366.
 // PICTURE RULES as in mk_p3.js: Musa (peace be upon him) is only the blue labelled light, al-Khidr only the green one with his
 // name alone. The ship's people: three faceless adult men (people3d.js), calm at their work, never hurt, nothing paid; no other
-// person. The plank is loosened by al-Khidr's light touching it (no tool, no hand); the hole lets in a trickle, the ship does not
-// sink. Nothing for Allah: no rays, no sun disk; nothing of the unseen.
+// person. The plank is loosened by al-Khidr's light touching it (no tool, no hand); no water comes in through the hole (nothing
+// of the sources says so), the ship does not sink. Nothing for Allah: no rays, no sun disk; nothing of the unseen.
 // Every time comes from render_data: the narrator's words (marks), the recited words, the cards.
 //
 // SHOTS   cover the two on the wet sand, the ship under sail far out
@@ -16,7 +16,7 @@
 //   touch   «قلع الخضر لوحا»                     cut: inside the hull: al-Khidr's light goes to the plank, it works loose
 //   plank   «من السفينة فخرقها»                  match cut outside: the plank comes out, falls and floats away; the small hole
 //   object  «فقال له موسى: أخرقت السفينة»         cut: on deck, and there the whole exchange of words stays, in one hour: Musa turns to al-Khidr
-//   leak    «لتغرق أهلها»                        what he means: the hole from inside, a trickle, nobody
+//   hole    «لتغرق أهلها»                        what he fears: the open hole from inside, the sea close below its edge, its light on the planks; no drop comes in
 //   carry   «وقد حملونا بغير أجر»                 the ship from outside, both on deck [sailors at work]
 //   flare   «لقد فعلت أمرا منكرا»                 on deck, close: Musa; al-Khidr calm behind him
 //   rail1   18:72 «قال ألم أقل»                  at the rail: al-Khidr speaks
@@ -37,7 +37,7 @@ async function setup(K_, D) {
   const L = K.lerp, io = K.ease.inOutSine, oc = K.ease.outCubic, P = K.prog, ss = K.sstep, env = K.env, n = D.narration[0], [q1, q2] = D.quran, tl = D.story.timeline;
   const mk = (i) => n.marks[i][1], c = [0, 4, 7, 13, 15, 21, 24, 26, 28, 32].map(mk), ce2 = mk(13) - 0.3, ce9 = mk(36);      // the clauses: walked, passed, asked, boarded, pulled out, said, holed, drown, carried, done
   const w = (q, i) => q.words[i].s, out = K.card('outro').start, dur = D.duration, touch = mk(15) + 0.45, pop = mk(20) - 0.02;
-  const T = { shore: K.card('hook').end + 0.15, ask: c[2] - 0.12, aboard: c[3] - 0.1, touch: c[4] - 0.12, plank: pop - 0.22, object: c[5] - 0.12, leak: c[7] - 0.12, carry: c[8] - 0.1, flare: c[9] - 0.12,
+  const T = { shore: K.card('hook').end + 0.15, ask: c[2] - 0.12, aboard: c[3] - 0.1, touch: c[4] - 0.12, plank: pop - 0.22, object: c[5] - 0.12, hole: c[7] - 0.12, carry: c[8] - 0.1, flare: c[9] - 0.12,
     rail1: tl[1].start - 0.2, rail2: w(q1, 4) - 0.05, musa: w(q2, 0) - 0.1, two: w(q2, 5) - 0.05, sail: q2.end + 0.18 };
   const DAY = { sat: 1.16, con: 0.36, expo: 1.10, tint: [1.02, 1, 0.98] }, DARK = { sat: 1.10, con: 0.34, expo: 0.98, tint: [1.02, 1, 0.98] }, GOLD = { sat: 1.18, con: 0.40, expo: 1.06, tint: [1.03, 1, 0.97] };
   const turn = (t, a) => -0.35 * ss(a - 0.16, a - 0.02, t) * (1 - ss(a - 0.02, a + 0.12, t)) + ss(a - 0.02, a + 0.14, t) * (1 + 0.55 * Math.exp(-Math.max(0, t - a - 0.14) * 5) * Math.cos(Math.max(0, t - a - 0.14) * 9));
@@ -76,16 +76,22 @@ async function setup(K_, D) {
   const HOLE = [[2.242, -2.842, 0.227], [3.882, -2.666, 0.287], [3.998, -2.912, 0.783], [2.309, -3.105, 0.709]], FLOOR = -0.62 * 1.75;
   const plankIn = (t) => { const j = [0, 0.3, 0.6].reduce((a, d) => a + Math.sin((t - touch - 0.1 - d) * 40) * env(t, touch + 0.1 + d, touch + 0.26 + d, 0.02, 0.1), 0), o = ss(pop - 0.4, pop, t); return { x: 0, y: -0.20 * o + 0.012 * j, z: 0.012 * j, roll: 0.02 * o + 0.006 * j, pivot: [3.1, -2.88, 0.50] }; };
   const glowPlank = (x, api, a) => { if (a <= 0.01) return; const q = HOLE.map((p) => api.project(p)); x.save(); x.globalCompositeOperation = 'screen'; x.filter = 'blur(20px)'; x.strokeStyle = `rgba(160,246,190,${0.34 * a})`; x.lineWidth = 16; x.beginPath(); q.forEach((p, i) => (i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y))); x.closePath(); x.stroke(); x.fillStyle = `rgba(150,240,185,${0.16 * a})`; x.fill(); x.restore(); };
-  // a thin trickle over the sill of the hole, a small wet patch on the floor: the ship stays afloat
-  const trickle = (x, api, t, a) => { if (a <= 0.01) return; x.save(); const foot = [3.15, -1.42, FLOOR + 0.01], fp = api.project(foot);
-    const fw = api.project([3.15, -0.82, FLOOR + 0.01]), fl = Math.max(0.12, Math.abs(fp.y - fw.y) / (0.6 * fp.k)), R = fp.k * 0.62 * a, g = x.createRadialGradient(0, 0, 0, 0, 0, R); g.addColorStop(0, 'rgba(176,206,232,0.42)'); g.addColorStop(0.7, 'rgba(120,156,190,0.26)'); g.addColorStop(1, 'rgba(120,156,190,0)');
-    x.save(); x.translate(fp.x, fp.y); x.scale(1, fl); x.fillStyle = g; x.fillRect(-R, -R, 2 * R, 2 * R); for (let k = 0; k < 3; k++) { const u = (t * 0.8 + k / 3) % 1; x.strokeStyle = `rgba(226,240,252,${0.40 * (1 - u) * a})`; x.lineWidth = 3; x.beginPath(); x.ellipse(0, 0, R * (0.15 + 0.75 * u), R * (0.15 + 0.75 * u), 0, 0, 7); x.stroke(); } x.restore();
-    const wall = (px, u) => api.project([px, -2.72 + 0.65 * u + 0.45 * u * u, L(0.25, FLOOR + 0.01, u)]);
-    x.save(); x.globalCompositeOperation = 'multiply'; x.filter = 'blur(9px)'; x.fillStyle = `rgba(74,50,36,${0.62 * a})`; x.beginPath(); for (let k = 0; k <= 14; k++) { const q = wall(2.62 - 0.05 * Math.sin(k * 1.9) + 0.012 * k, k / 14); k ? x.lineTo(q.x, q.y) : x.moveTo(q.x, q.y); } for (let k = 14; k >= 0; k--) { const q = wall(3.62 + 0.07 * Math.sin(k * 1.3 + 1) - 0.030 * k, k / 14); x.lineTo(q.x, q.y); } x.closePath(); x.fill(); x.restore();
-    x.lineCap = 'round'; for (let i = 0; i < 4; i++) { const px = [2.80, 2.93, 3.16, 3.38][i], path = (u) => wall(px + 0.05 * (i - 1.4) * u * u + 0.010 * Math.sin(u * 6 + i * 2.1), u), run = 0.5 + 0.5 * Math.sin(t * 1.9 + i * 1.7) ** 2, kk = fp.k * [0.046, 0.018, 0.034, 0.014][i];
-      x.save(); x.filter = 'blur(4px)'; for (let k = 0; k < 22; k++) { const q = path(k / 22), e = path((k + 1) / 22), u = k / 22; x.strokeStyle = `rgba(178,206,226,${(0.24 * a * run * (0.35 + 0.65 * K.vn1(u * 5 - t * 1.5, 31 + i))).toFixed(3)})`; x.lineWidth = kk * (0.55 + 0.9 * u); x.beginPath(); x.moveTo(q.x, q.y); x.lineTo(e.x, e.y); x.stroke(); } x.restore();
-      for (let j = 0; j < 6; j++) { const h = (t * (0.75 + 0.25 * K.rnd(i, 57)) + K.rnd(i * 9 + j, 58)) % 1, u0 = h * h, u1 = Math.min(1, u0 + 0.05 + 0.10 * h); x.strokeStyle = `rgba(232,243,250,${0.55 * a * run * Math.sin(Math.PI * h) ** 0.5})`; x.lineWidth = kk * 0.20 * (0.6 + 0.8 * K.rnd(i * 9 + j, 59)); x.beginPath(); for (let k = 0; k <= 5; k++) { const q = path(L(u0, u1, k / 5)); k ? x.lineTo(q.x, q.y) : x.moveTo(q.x, q.y); } x.stroke(); } }
-    for (let i = 0; i < 16; i++) { const u = (t * 1.6 + K.rnd(i, 53)) % 1, q = api.project([3.15 + (K.rnd(i, 54) - 0.5) * 1.1 * u, -1.50 + (K.rnd(i, 55) - 0.2) * 0.8 * u, FLOOR + 0.34 * Math.sin(Math.PI * u) * K.rnd(i, 56)]); x.fillStyle = `rgba(232,243,252,${0.6 * a * (1 - u)})`; x.beginPath(); x.arc(q.x, q.y, Math.max(1.2, q.k * 0.010), 0, 7); x.fill(); } x.restore(); };
+  // the open hole from inside: the ship rolls, and the sea stands close below the edge outside. It never comes in: no drop, no wet wood.
+  const inHole = (api, u, v) => { const [p0, p1, p2, p3] = HOLE; return api.project([0, 1, 2].map((i) => L(L(p0[i], p1[i], u), L(p3[i], p2[i], u), v))); };
+  const seaOutside = (x, api, t, grade) => { const O = F.sets.opensea, cam = O.camera('o1', { x: 0, z: 0 }), hy = O.project(cam, [cam.p[0] + 4000 * cam.f[0], cam.p[1] + 4000 * cam.f[1], cam.p[2]]).y, src = O.render('o1', cam, t, ['back'], { grade: { ...DAY, expo: 0.98 }, move: seaMove(t) });
+    const N = 48, U = (i) => -0.15 + 1.3 * i / N, roll = 0.36 + 0.11 * Math.sin(t * 1.25 + 0.6), hz = (u) => roll + 0.05 * (u - 0.5) * Math.sin(t * 0.9), below = (f) => { x.beginPath(); for (let i = 0; i <= N; i++) { const q = inHole(api, U(i), f(U(i))); i ? x.lineTo(q.x, q.y) : x.moveTo(q.x, q.y); } for (const u of [1.15, -0.15]) { const q = inHole(api, u, -0.35); x.lineTo(q.x, q.y); } x.closePath(); };
+    const l = inHole(api, 0, hz(0)), r = inHole(api, 1, hz(1)), w = Math.abs(r.x - l.x), x0 = Math.min(l.x, r.x), y0 = Math.min(l.y, r.y) - 6;
+    x.save(); below(hz); x.clip(); x.drawImage(src, 60, hy + 58, 560, 420, x0 - 0.12 * w, y0, 1.24 * w, 0.93 * w); x.restore();                                    // the far sea
+    for (const [d, amp, k, sp, sy, dark] of [[0.55, 0.030, 6, 1.5, 420, 0.10], [0.90, 0.055, 3.6, 2.0, 640, 0.26]]) { const f = (u) => roll * (1 - d) + 0.04 + amp * (Math.sin(u * k - t * sp * 2) + 0.4 * Math.sin(u * k * 2.7 + t * sp * 1.4)), top = inHole(api, 0.5, f(0.5)).y;   // the swell beside the hull
+      x.save(); below(f); x.clip(); x.drawImage(src, 40, hy + sy, 700, 330, x0 - 0.12 * w, top - 30, 1.24 * w, 0.58 * w); const g = x.createLinearGradient(0, top - 14, 0, top + 46); g.addColorStop(0, 'rgba(196,222,236,0.26)'); g.addColorStop(0.35, `rgba(10,44,74,${dark})`); g.addColorStop(1, `rgba(8,34,60,${dark + 0.22})`); x.fillStyle = g; x.fillRect(x0 - 0.2 * w, top - 40, 1.4 * w, 200); x.restore(); }
+    x.drawImage(api.set.render(api.id, api.cam, t, ['back'], { grade }), 0, 0); };                                                                              // the hull again, over the sea: its own edge cuts it
+  // the sea's light comes up through the hole and plays on the planks above and beside it: a net of light, as under a bridge
+  const NW = 120, NH = 150, net = document.createElement('canvas'), nx = ((net.width = NW), (net.height = NH), net.getContext('2d')), img = nx.createImageData(NW, NH);
+  const ripples = (x, api, t) => { const U0 = -0.75, U1 = 1.75, V0 = 1.04, V1 = 4.6, T1 = t * 0.62 + 23;
+    for (let j = 0; j < NH; j++) for (let i = 0; i < NW; i++) { const u = L(U0, U1, i / NW), v = L(V1, V0, j / NH), fall = Math.exp(-(((u - 0.5) / 0.72) ** 2)) * Math.exp(-(((v - 1) / 1.75) ** 2)) * K.clamp((v - V0) * 5), k = (j * NW + i) * 4; let val = 0;
+      if (fall > 0.015) { const px = u * 5.2 - 250, py = v * 2.5 - 250; let ix = px, iy = py, c = 1; for (let n1 = 0; n1 < 4; n1++) { const q = T1 * (1 - 3.5 / (n1 + 1)), jx = px + Math.cos(q - ix) + Math.sin(q + iy), jy = py + Math.sin(q - iy) + Math.cos(q + ix); ix = jx; iy = jy; c += 1 / Math.hypot(px / (Math.sin(ix + q) / 0.005), py / (Math.cos(iy + q) / 0.005)); } val = Math.min(1, Math.abs(1.17 - (c / 4) ** 1.4) ** 8); }
+      img.data[k] = 255; img.data[k + 1] = 226; img.data[k + 2] = 178; img.data[k + 3] = 255 * Math.min(1, 1.0 * fall * val); }
+    nx.putImageData(img, 0, 0); x.save(); x.globalCompositeOperation = 'screen'; x.filter = 'blur(1.5px)'; for (let j = 0; j < NH; j++) { const v = L(V1, V0, j / NH), v2 = L(V1, V0, (j + 1.25) / NH), A = inHole(api, U0, v), B = inHole(api, U1, v), C = inHole(api, U0, v2); x.save(); x.transform((B.x - A.x) / NW, (B.y - A.y) / NW, C.x - A.x, C.y - A.y, A.x, A.y); x.drawImage(net, 0, j, NW, 1, 0, 0, NW, 1); x.restore(); } x.restore(); };
   // daylight through the hole lies on the floor and floats as dust
   const motes = (x, api, t) => { for (let i = 0; i < 34; i++) { const q = api.project([1.0 + 4.6 * K.rnd(i, 61) + 0.15 * Math.sin(t * 0.5 + i), -3 + 3.4 * K.rnd(i, 62), FLOOR + 0.2 + 2.2 * ((K.rnd(i, 63) + t * 0.018) % 1)]); if (q.z < 1.2) continue; x.fillStyle = `rgba(255,236,206,${0.10 + 0.22 * Math.sin(t * 0.9 + i * 2.1) ** 2})`; x.beginPath(); x.arc(q.x, q.y, 1.4 + 2.2 * K.rnd(i, 64), 0, 7); x.fill(); } };
 
@@ -130,9 +136,9 @@ async function setup(K_, D) {
     { a: T.plank, b: T.object, set: 'opensea', id: 'o2', layers: WHOLE, grade: DAY, move: (t) => { const m = seaMove(t, 0.25); return { ...m, plank: fall(t) }; }, cam: (u) => { const e = oc(u); return { x: L(0.14, -0.14, e), z: L(0.45, 0.05, e), y: L(-0.05, 0.06, e) }; },
       under: (x, api, t) => { flow(x, api, t, 1.6, { n: 44, x0: -2, x1: 6, y0: -3.4, y1: -1.85, a: 0.13, size: 0.26 }); holeGlow(x, api, ss(pop - 0.05, pop + 0.35, t), rock(t, 0.25)); drops(x, api, t); } },
     // the exchange of words begins: on deck, by day, until the last word of 18:73
-    { a: T.object, b: T.leak, set: 'seadeck', id: 'k2', layers: DECK, gulls: 3, grade: DAY, cam: (u, t) => { const e = io(u), s = oc(P(t, c[6] - 0.05, c[6] + 0.35)); return { x: L(0.03, -0.06, e), z: L(-0.10, 0.10, e) + 0.35 * s, y: 0.02, yaw: L(0.6, 0.0, e), pitch: -0.3 }; },
+    { a: T.object, b: T.hole, set: 'seadeck', id: 'k2', layers: DECK, gulls: 3, grade: DAY, cam: (u, t) => { const e = io(u), s = oc(P(t, c[6] - 0.05, c[6] + 0.35)); return { x: L(0.03, -0.06, e), z: L(-0.10, 0.10, e) + 0.35 * s, y: 0.02, yaw: L(0.6, 0.0, e), pitch: -0.3 }; },
       cast: (t) => { const v = turn(t, mk(22)), hit = ss(c[6] - 0.1, c[6] + 0.05, t); return [light('khidr', K2.k, { h: 1.5, tilt: -0.02 }), light('musa', [K2.m[0], K2.m[1] + 0.10 * v], { h: 1.5, tilt: 0.11 * v, dip: -5 * v * hit, say: Math.max(0.8 * Math.exp(-Math.max(0, t - c[6]) * 1.4) * hit, 0.8 * talkM(t) * hit) })]; } },
-    { a: T.leak, b: T.carry, set: 'hold3d', id: 'i1', layers: ['back'], grade: DARK, cam: (u) => { const e = io(u); return { x: L(-0.10, 0.12, e), z: L(0.45, 1.15, e), y: L(-0.02, -0.10, e), yaw: L(-0.8, 0.4, e) }; }, under: (x, api, t) => { motes(x, api, t); trickle(x, api, t, 1); } },
+    { a: T.hole, b: T.carry, set: 'hold3d', id: 'i1', layers: ['back'], grade: DARK, cam: (u) => { const e = io(u); return { x: L(-0.10, 0.12, e), z: L(0.45, 1.15, e), y: L(-0.02, -0.10, e), yaw: L(-0.8, 0.4, e) }; }, under: (x, api, t) => { seaOutside(x, api, t, DARK); ripples(x, api, t); motes(x, api, t); } },
     { a: T.carry, b: T.flare, set: 'opensea', id: 'o1', layers: HOLED, gulls: 4, grade: DAY, move: (t) => seaMove(t), cam: (u) => { const e = io(u); return { x: L(-0.30, 0.10, e), z: L(0.9, 2.8, e), y: L(0.0, -0.30, e), yaw: L(0.2, 0.6, e), pitch: L(-0.8, -1.5, e), zoom: L(1.08, 1.28, e) }; },
       cast: (t) => [deck('opensea', 'o1', t, SEA, 1.35, -0.55, rock(t), 'musa', { h: 2.3, say: 0.7 * talkM(t), tilt: 0.06 }), deck('opensea', 'o1', t, SEA, 3.35, -0.55, rock(t), 'khidr', { h: 2.3, tilt: -0.02 })],
       under: (x, api, t) => { flow(x, api, t, 3.4); crew(x, { ...api, setName: 'opensea' }, t, SEA, WORK(SEA), rock(t), SEA); }, over: (x, api, t) => near(x, api, t, DAY, seaMove(t)) },
