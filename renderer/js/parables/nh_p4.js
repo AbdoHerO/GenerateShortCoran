@@ -60,7 +60,7 @@ async function setup(K_, D) {
   const shots = [
     { a: 0, b: T.near, ...O, ...pool(), cam: (u) => ({ x: L(-0.12, 0.12, u), y: 0, z: L(0.0, 0.25, io(u)), yaw: 0, pitch: L(-3.4, -3.6, u), zoom: 1.12 }) },
     { a: T.near, b: T.floor, ...O, ...pool(), cam: (u) => ({ x: L(0.35, -0.10, io(u)), y: L(-0.10, 0.10, io(u)), z: L(0.5, 1.15, io(u)), yaw: L(-3.0, 1.0, io(u)), pitch: L(-3.4, -5.4, io(u)), zoom: L(1.18, 1.26, io(u)) }) },
-    { a: T.floor, b: T.pour, ...O, ...pool(), cam: (u) => ({ x: L(-0.35, 0.10, io(u)), y: L(-0.72, -0.62, io(u)), z: L(0.34, 0.58, u), yaw: L(2.4, 0.0, io(u)), pitch: L(5.0, 4.0, io(u)), zoom: L(1.07, 1.10, u) }) },
+    { a: T.floor, b: T.pour, ...O, ...pool(), cam: (u) => ({ x: L(-0.22, 0.10, io(u)), y: L(-0.70, -0.62, io(u)), z: L(0.46, 0.64, u), yaw: L(1.5, 0.0, io(u)), pitch: L(5.0, 4.0, io(u)), zoom: L(1.07, 1.10, u) }) },
     { a: T.pour, b: T.load, ...O, ...pool(), cam: (u) => ({ x: L(0.10, -0.25, u), y: L(0.05, 0.2, io(u)), z: L(0.0, 0.5, io(u)), yaw: L(0.6, 2.2, io(u)), pitch: L(-2.6, -3.4, io(u)), zoom: L(1.06, 1.14, io(u)) }) },
     { a: T.load, b: T.by, ...R, id: 'b1', cam: (u) => ({ x: L(-0.3, 0.3, u), z: L(0, 0.8, io(u)), yaw: L(-1.0, 0.6, u), pitch: L(1.2, 1.8, u), zoom: L(1.10, 1.16, u) }), cast: walk('up', T.load, UP) },
     { a: T.by, b: T.hull, ...R, id: 'b2', focus: { dist: 3.5, k: 1.0 }, cam: (u) => ({ x: L(-0.12, 0.12, u), y: 0, yaw: L(-0.8, 0.8, u), pitch: L(-1.0, -0.6, u), zoom: 1.02 }), cast: walk('by', T.by, BY) },

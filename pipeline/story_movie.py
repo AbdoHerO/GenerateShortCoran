@@ -184,7 +184,7 @@ def cmd_prepare(story, n):
           "labels": [], "pages": [], "source": None,
           "cards": [{"type": "hook", "ar": part["title_ar"], "en": part["title_en"], "start": 0.0, "end": HOOK_S},
                     {"type": "outro", "start": round(end_story, 2), "end": dur}],
-          "sfx": mv.get("sfx", []),
+          "sfx": [{k: v for k, v in e.items() if k != "yt"} for e in mv.get("sfx", [])],
           "narration": narration, "quran": quran,
           "story": {"id": story["id"], "part": n, "parts": nparts, "timeline": timeline, "verses": allv,
                     "story_end": round(end_story, 2)},
@@ -278,6 +278,7 @@ def cmd_prepare_yt(story, n):
         for k in ("start", "end", "at", "offset"):
             if k in e2:
                 e2[k] = [inv(float(x)) for x in e2[k]] if isinstance(e2[k], list) else inv(float(e2[k]))
+        e2.update(e2.pop("yt", {}))                       # own times of this version (seconds of the YouTube film)
         sfx.append(e2)
     allv = sorted({int(v.split(":")[1]) for x in timeline for v in x["verses"]})
     SB.dump(vdir / "vo.json", {"engine": f"ElevenLabs eleven_multilingual_v2, voice {story['voice']} (narration only, no Quran)",

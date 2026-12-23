@@ -7,6 +7,7 @@ New movements, each one from the verses or the tafsir of the story:
   cover   a man in a cloak draws its edge across his face and holds it there (71:7: "they covered themselves with their clothes")
   talk    a chief speaks: one open hand at the height of the belt, small and calm (11:27, 11:32)
   sit     a simple man sits on the ground, seen from behind only (11:29: the believers; soft in the picture, never countable)
+  listen  the same two men seen from the front, their hands in their lap, no face: the people of Ibrahim who listen to him (6:76-79)
 """
 import hashlib
 import sys

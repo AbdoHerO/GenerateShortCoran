@@ -45,7 +45,7 @@ async function setup(K_, D) {
 
   // the star from the first picture to its setting: one slow straight way down behind the right shoulder of the hill; the moon up in the east, down in the west
   const low1 = (t) => { const u = t / (T.love - 0.10); return [L(-14, -2.0, u), 10.8 - 6.95 * Math.pow(Math.max(0, u), 1.7)]; }, theStar = (c, api, t) => { if (t < T.love + 1) star(c, api, t, ...low1(t)); };
-  const rise = (c, api, t) => moon(c, api, L(178.0, 178.9, pr(t, T.moon, T.set2)), L(0.3, 6.3, pr(t, T.moon + 0.3, T.set2))), sink = (c, api, t) => { const u = (t - T.set2) / (T.ask - 0.05 - T.set2); if (u < 1.3) moon(c, api, L(9.2, 10.6, u), L(5.0, 1.5, u)); };
+  const rise = (c, api, t) => moon(c, api, L(178.0, 178.9, pr(t, T.moon, T.set2)), L(0.3, 6.3, pr(t, T.moon + 0.3, T.set2))), sink = (c, api, t) => { const u = (t - T.set2) / (T.ask - 0.05 - T.set2); if (u < 1.3) moon(c, api, L(10.4, 11.8, u), L(5.0, 1.65, u)); };
   const cast = (id, f) => (t) => together([him(t, f(t)), ...men(id)]);
 
   const shots = [

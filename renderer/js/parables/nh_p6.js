@@ -33,7 +33,7 @@ async function setup(K_, D) {
   // ---- the still water below the mountain, W0 + level high
   const lake = flood({ seed: 33, waves: [[26, 0.030, 0], [15, 0.020, 30], [8.5, 0.012, -40]], chop: 0.10, wind: 215 }), far = flood({ seed: 5, waves: [[70, 0.12, 0], [44, 0.07, 25], [27, 0.04, -30]], chop: 0.08, wind: 200 });
   const GREYSKY = { sky: { dir: [-0.35, 0.80, 0.42], dark: '#4b585e', low: '#94a1a6', light: '#c2ced2', k: 0.30 }, deep: '#33434a', crest: '#5a7074', body: 0.3, mist: '#8b979b', haze: 0.0030, foamK: 0.12, ripple: 0.30, rain: 0 };
-  const LOW = { ...GREYSKY, ripple: 0.14, sky: { ...GREYSKY.sky, low: '#76858b', light: '#93a2a8' } };                       // seen flat, from far
+  const LOW = { ...GREYSKY, ripple: 0.14, mist: '#76838a', sky: { ...GREYSKY.sky, low: '#5b696f', light: '#718087' } };                       // seen flat, from far
   const DAWN = { sky: { dir: [0.10, -0.96, 0.10], dark: '#4d5666', low: '#b3a7a6', light: '#e6cdb6', k: 0.34 }, deep: '#35424c', crest: '#5d6d72', body: 0.3, mist: '#a59da0', haze: 0.0022, foamK: 0.06, ripple: 0.45, rain: 0 };
   const level = (t) => L(1.02, -0.05, P(t, T.down - 0.3, T.rest + 0.3));
   const base = (o) => ({ drift: 0.0012, ...o });
