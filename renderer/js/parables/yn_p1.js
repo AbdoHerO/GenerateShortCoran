@@ -22,13 +22,14 @@ import { film, light, talk } from '../story3d.js';
 import { drawWithCuts } from '../shore_fx.js';
 import { people } from '../people3d.js';
 import { ROAD, along, aim, order, dust, birds, band, cloth, goer } from './yn_town.js';
+import { shipStart, shipShots } from './yn_p1_ship.js';
 
 let F, K, CUTS;
 
 async function setup(K_, D) {
   K = K_;
   const L = K.lerp, io = K.ease.inOutSine, pr = K.prog, ss = K.sstep, mk = (n, i) => D.narration[n].marks[i][1], dur = D.duration, g = (S) => F.sets[S.set];
-  const SHIP = null, sea = SHIP ? SHIP.shipStart(D) : mk(2, 6) - 0.10, ship = SHIP ? await SHIP.shipShots(K, D, () => F) : { sets: {}, shots: [] };
+  const sea = shipStart(D), ship = await shipShots(K, D, () => F);
   const T = { street: mk(0, 0) - 0.35, square: mk(0, 10) - 0.12, go: mk(0, 15) - 0.06, alone: mk(0, 17) - 0.08, empty: mk(0, 19) - 0.08, left: mk(1, 0) - 0.12, gate: mk(1, 6) - 0.10, road: mk(2, 0) - 0.15, sea };
   const DAY = { sat: 1.12, con: 0.36, expo: 1.10, tint: [1.03, 1, 0.96] }, SHADE = { sat: 1.0, con: 0.14, expo: 1.30, tint: [1.01, 1, 1.0] };
   const P = await people(K, ['villager1:~turn', 'villager2:turn', 'villager3:turn'], { grade: DAY, sun: [0.80, 0.53, -0.40], base: D.basePeople });
@@ -54,9 +55,9 @@ async function setup(K_, D) {
     { a: 0, b: T.street, ...S.rd, cam: (u) => ({ x: L(0.25, -0.25, u), z: L(0, 1.3, io(u)), yaw: L(-1.2, -2.6, io(u)) }),
       over: (c, api, t) => { band(c, 1 - ss(T.street - 0.75, T.street - 0.15, t), [168, 184, 208]); birds(c, K, t, { n: 5, y: 520, v: -58, x0: 760, s: 8 }); }, under: (c, api, t) => haze(c, api, t, [-12, -18, 17.5]),
       cast: (t) => [light('yunus', 0, { at: coverAt(t), h: 2.0, walk: 1 })] },
-    { a: T.street, b: T.square, ...S.st, cam: (u) => { const e = L(u, io(u), 0.5); return { x: L(0.18, -0.18, e), z: L(0.05, 1.5, e), y: L(-0.05, 0.06, e), yaw: L(0.7, -0.9, e) }; }, focus: (u) => ({ dist: L(12.6, 7.4, u), k: 1.3 }),
+    { a: T.street, b: T.square, ...S.st, cam: (u) => { const e = L(u, io(u), 0.5); return { x: L(0.18, -0.18, e), z: L(0.05, 1.25, e), y: L(-0.05, 0.06, e), yaw: L(0.7, -0.9, e) }; }, focus: (u) => ({ dist: L(12.6, 7.4, u), k: 1.3 }),
       under: (c, api, t) => haze(c, api, t, [0, 3, 21.2], { spread: [1.6, 5], n: 70, a: 0.13 }), over: (c, api, t) => birds(c, K, t, { n: 4, y: 640, v: 40, x0: 470, s: 6, from: T.street, col: 'rgba(70,60,60,0.6)' }),
-      cast: (t) => { const e = pr(t, T.street, T.square), y = L(3.6, 8.9, e * (1.12 - 0.12 * e)); return [light('yunus', 0, { at: [L(-0.25, 0.10, e), y], walk: 0.9, say: 0 })]; } },
+      cast: (t) => { const e = pr(t, T.street, T.square), y = L(3.6, 8.3, e * (1.12 - 0.12 * e)); return [light('yunus', 0, { at: [L(-0.25, 0.10, e), y], walk: 0.9, say: 0 })]; } },
     { a: T.square, b: T.go, ...S.sq, cam: (u) => ({ x: L(-0.30, 0.18, io(u)), z: L(-0.2, 0.75, io(u)), yaw: L(-1.0, 0.4, io(u)) }), focus: { dist: 10.8, k: 1.1 }, under: (c, api, t) => haze(c, api, t, [0, 36, 21.2]),
       cast: (t) => { const e = K.ease.outCubic(pr(t, T.square - 0.8, T.square + 0.9)); return [him(t, { spot: [YOU[0] - 0.9 * (1 - e), YOU[1] - 0.35 * (1 - e)], walk: 1 - ss(T.square + 0.3, T.square + 0.9, t), say: 0.42 * talk(K, t, mk(0, 14) - 0.05, T.go + 0.2) }), ...men(t, [0, 1, 2, 3]), back(t, 'villager2', 'd', [6.7, 2.02])]; } },
     { a: T.go, b: T.alone, ...S.sq, cam: (u) => aim(F.sets.town_aft, 's1', F.sets.town_aft.spot('s1', 11.6, 0.55).map((v, i) => v + (i === 2 ? 1.0 : 0)), L(610, 560, io(u)), 800, { x: L(0.15, 0.40, u), z: 1.2, zoom: 1.10 }), focus: { dist: 10.8, k: 1.6 }, under: (c, api, t) => haze(c, api, t, [0, 36, 21.2]),
@@ -72,7 +73,6 @@ async function setup(K_, D) {
     { a: T.road, b: T.sea, ...S.rd, cam: (u, t) => { const e = io(pr(t, T.road - 0.1, T.sea + 0.1)); return { x: L(0.1, -0.3, e), z: L(0.2, 1.4, e), yaw: L(-1.5, -8.4, e) }; }, over: (c, api, t) => birds(c, K, t, { n: 5, y: 560, v: -120, x0: 900, s: 9, from: T.road, seed: 7 }), under: (c, api, t) => haze(c, api, t, [-16, -20, 16.5]),
       cast: (t) => [light('yunus', 0, { at: roadAt(t), walk: 1, tilt: -0.03 })] },
   ];
-  if (!SHIP) shots.push({ a: T.sea, b: dur + 1, ...S.rd, cam: () => ({ yaw: -8.4 }), cast: () => [] });                              // until yn_p1_ship.js is there
   for (const s of shots) Object.defineProperty(s, 'layers', { get: () => lay(s.id) });
   F = await film(K, D, { base: D.base3d, sets: { town_aft: ['r1', 'g1', 's1'], ...ship.sets }, shots: [...shots, ...ship.shots] });
   CUTS = [...(ship.cuts || [])];

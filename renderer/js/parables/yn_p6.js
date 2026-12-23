@@ -12,17 +12,20 @@
 //   above  «... أو يزيدون»              over the roofs: how wide the town is; nobody is counted
 //   square 37:148                       the square of Part 1: men stand and listen, and stay
 //   near   «... إلى حين»                closer: his light and two of them
+//   town   10:98                        the quiet town from outside, nobody on the road
 //   lane   «فإنهم لما أيقنوا»           a quiet lane, shut doors; the first door opens, a man stands in it
 //   doors  «تابوا إلى الله»             the second and the third door
 //   still  «فلما تبين منهم الصدق» ... «كشف الله عنهم» ... «اقترب منهم»   the whole lane, one long quiet view; nothing in it changes
 //   day    «وتركهم في الدنيا»           the square: a few men go their way
 //   roofs  «يستمتعون»                   the whole town in the morning, open shutters, birds, the sea
-//   shore  21:88 «وهذا وعد وبشارة»      from the town on its hill to the open sea; his light comes to the water
-//   calm   «أن الله سينجيه منها»        he stands before the wide horizon
+//   shore  21:88 «فاستجبنا له دعاءه»     the calm sea in the morning, his light by the water; nothing changes at these words
+//   hill   «وكذلك ننجي»                 the same place, and the town on its hill
+//   calm   «وهذا وعد وبشارة»            nearer: he stands before the open sea
+//   wide   «أن الله سينجيه منها»         the wide horizon
 //   end card                            the sea, the sky, his light below
 import { film, light, onWords } from '../story3d.js';
 import { people } from '../people3d.js';
-import { ROAD, along, aim, order, dust, birds, band, cloth, goer, mirrored } from './yn_town.js';
+import { ROAD, along, aim, order, dust, birds, band, cloth, goer, mirrored, sayings } from './yn_town.js';
 
 let F, K;
 // the three doors of the lane (town3d.py): middle of the house, the height of its ground, turn and depth, the door's offset, width and height
@@ -45,8 +48,9 @@ function leaf(c, api, n, open, im) {
 
 async function setup(K_, D) {
   K = K_;
-  const L = K.lerp, io = K.ease.inOutSine, pr = K.prog, ss = K.sstep, mk = (n, i) => D.narration[n].marks[i][1], Q = D.quran[0].words, B = D.quran[1]?.words, w = (i) => (i < Q.length ? Q[i] : B[i - Q.length]).s, dur = D.duration, hook = K.card('hook').end, out = K.card('outro').start;
-  const T = { road: hook + 0.15, above: w(3) - 0.10, square: w(6) - 0.06, near: w(8) - 0.10, lane: mk(0, 0) - 0.20, doors: mk(0, 7) - 0.10, still: mk(0, 13) - 0.10, day: mk(0, 28) - 0.08, roofs: mk(0, 32) - 0.10, shore: mk(1, 0) - 0.30, calm: mk(1, 8) - 0.15, end: out - 0.55 };
+  const L = K.lerp, io = K.ease.inOutSine, pr = K.prog, ss = K.sstep, Q = D.quran[0].words, B = D.quran[1]?.words, w = (i) => (i < Q.length ? Q[i] : B[i - Q.length]).s, dur = D.duration, hook = K.card('hook').end, out = K.card('outro').start;
+  const said = sayings(D), of = (v) => D.narration.filter((n) => n.verse === v), told = of('10:98')[0], call = of('21:88')[0];
+  const T = { road: hook + 0.15, above: w(3) - 0.10, square: w(6) - 0.06, near: w(8) - 0.10, town: told.start - 0.30, lane: said('فإنهم') - 0.15, doors: said('تابوا') - 0.10, still: said('فلما تبي') - 0.10, day: said('وتركهم') - 0.10, roofs: said('إلى وقت') - 0.10, shore: call.start - 0.30, hill: said('وكذلك') - 0.12, calm: said('وهذا وعد') - 0.15, wide: said('أن الله تعالى سينج') - 0.15, end: out - 0.55 };
   const MORN = { sat: 1.10, con: 0.30, expo: 1.16, tint: [1.02, 1, 0.98] }, SEA = { sat: 1.08, con: 0.28, expo: 1.14, tint: [1.02, 1, 0.99] };
   const P = await people(K, ['villager1:~turn', 'villager2:turn', 'villager3:turn'], { grade: MORN, sun: [-0.80, 0.30, -0.52], base: D.basePeople });
   const YOU = [10.2, -0.62], him = (t, o = {}) => light('yunus', YOU, { tilt: 0.02 * Math.sin(t * 1.3), ...o });
@@ -57,7 +61,7 @@ async function setup(K_, D) {
   const men = (t, list, o = {}) => list.map(([man, k, flip, a, r, goes]) => goer(P, man, [a, r], { t, goes, flip: !!flip, mirror: true, grade: cloth(MORN, k), ...o }));
 
   // ---- the lane: when each door opens, and who stands in it: [door, man, cloth, he looks to the left, metres beside the middle]
-  const OPEN = { 1: [mk(0, 2) - 0.15, mk(0, 2) + 0.95], 3: [T.doors + 0.10, T.doors + 1.15], 2: [mk(0, 11) - 0.25, mk(0, 11) + 0.80] }, open = (n, t) => io(pr(t, ...OPEN[n]));
+  const at = said('أيقنوا'), more = said('توبة'), OPEN = { 1: [at - 0.15, at + 0.95], 3: [T.doors + 0.10, T.doors + 1.15], 2: [more - 0.25, more + 0.80] }, open = (n, t) => io(pr(t, ...OPEN[n]));
   const HOME = [[3, 'villager3', 'b', 0, 0.06], [1, 'villager2', 'a', 0, 0.10], [2, 'villager1', 'c', 1, -0.04]];
   // the daylight falls on the man in the doorway while the leaf goes back; he stays there, half in the shade of the house
   const inDoor = (c, api, t) => {
@@ -71,6 +75,7 @@ async function setup(K_, D) {
   const lane = { set: 'town_lane', id: 'st', grade: MORN }, door = (n, up = 1.1) => doorAt(n, 0, 0, up), ST = () => F.sets.town_lane;
   const sq = { set: 'town_morn', id: 's1', grade: MORN }, rd = { set: 'town_morn', id: 'r1', grade: MORN }, roofs = { set: 'town_lane', id: 'v1', grade: MORN }, sh = { set: 'town_shore', id: 'b1', grade: SEA };
   const R0 = along([-10.6, -25.4]), roadAt = (t) => ROAD.at(R0 - 1.25 * t).p;                                                          // up the road, from the cover on
+  const SHORE = [13.0, -1.15], stand = (t) => light('yunus', SHORE, { tilt: 0.02 * Math.sin(t * 1.1) });                       // by the water: he does not move
   const top = (n, f = 0) => (c, api, t) => birds(c, K, t, { n, y: 430, v: 74, x0: 60, s: 8, from: f, seed: n, col: 'rgba(60,60,70,0.7)' });
 
   const shots = [
@@ -79,15 +84,17 @@ async function setup(K_, D) {
     { a: T.above, b: T.square, ...roofs, cam: (u) => { const e = L(u, io(u), 0.5); return { x: L(-1.1, 1.1, e), y: L(0.3, -0.2, e), z: L(-0.4, 0.8, e), yaw: L(-2.0, 1.0, e) }; }, over: (c, api, t) => birds(c, K, t, { n: 7, y: 760, v: 120, x0: 40, s: 9, from: T.above, seed: 2, col: 'rgba(250,246,238,0.85)' }), cast: () => [] },
     { a: T.square, b: T.near, ...sq, cam: (u) => ({ x: L(0.30, -0.12, io(u)), z: L(-0.2, 0.6, io(u)), yaw: L(0.6, -0.8, io(u)) }), focus: { dist: 10.8, k: 1.1 }, under: (c, api, t) => haze(c, api, t, [0, 36, 21.2]),
       cast: (t) => { const e = K.ease.outCubic(pr(t, T.square - 0.8, T.square + 0.9)); return [him(t, { spot: [YOU[0] - 0.9 * (1 - e), YOU[1] - 0.35 * (1 - e)], walk: 1 - ss(T.square + 0.3, T.square + 0.9, t) }), ...men(t, FEW), P.man('villager3', 'turn', [6.8, -2.15], { still: 16, grade: cloth(MORN, 'd'), shade: 0.72 })]; } },
-    { a: T.near, b: T.lane, ...sq, cam: (u) => aim(F.sets.town_morn, 's1', F.sets.town_morn.spot('s1', 10.6, 0.15).map((v, i) => v + (i === 2 ? 0.95 : 0)), L(520, 560, io(u)), 860, { x: L(0.30, -0.05, io(u)), z: L(1.2, 1.9, io(u)), zoom: 1.08 }), focus: { dist: 9.6, k: 1.7 }, under: (c, api, t) => haze(c, api, t, [0, 36, 21.2]), cast: (t) => [him(t), ...men(t, FEW)] },
+    { a: T.near, b: T.town, ...sq, cam: (u) => aim(F.sets.town_morn, 's1', F.sets.town_morn.spot('s1', 10.6, 0.15).map((v, i) => v + (i === 2 ? 0.95 : 0)), L(520, 560, io(u)), 860, { x: L(0.30, -0.05, io(u)), z: L(1.2, 1.9, io(u)), zoom: 1.08 }), focus: { dist: 9.6, k: 1.7 }, under: (c, api, t) => haze(c, api, t, [0, 36, 21.2]), cast: (t) => [him(t), ...men(t, FEW)] },
+    { a: T.town, b: T.lane, ...rd, cam: (u) => { const e = L(u, io(u), 0.4); return { x: L(-0.35, 0.30, e), z: L(0.3, 2.6, e), y: L(0.10, 0.40, e), yaw: L(-6.0, 3.2, e) }; }, over: (c, api, t) => birds(c, K, t, { n: 6, y: 470, v: 82, x0: -60, s: 9, from: T.town, seed: 8, col: 'rgba(60,60,70,0.7)' }), under: (c, api, t) => haze(c, api, t, [-10, -18, 17.5]) },
     { a: T.lane, b: T.doors, ...lane, cam: (u) => aim(ST(), 'st', door(1), L(380, 430, io(u)), 850, { x: L(0.5, 0.2, io(u)), z: L(0.8, 1.7, io(u)), zoom: 1.10 }), focus: { dist: 11.5, k: 1.5 }, under: (c, api, t) => { inDoor(c, api, t); haze(c, api, t, [30, 30, 21.2]); } },
     { a: T.doors, b: T.still, ...lane, cam: (u) => aim(ST(), 'st', doorAt(3, 1.6, 0, 1.2), L(560, 520, io(u)), 790, { x: L(-0.35, 0.10, io(u)), z: L(1.6, 2.6, io(u)), zoom: 1.12 }), focus: { dist: 21, k: 0.7 }, under: (c, api, t) => { inDoor(c, api, t); haze(c, api, t, [30, 30, 21.2]); } },
     { a: T.still, b: T.day, ...lane, cam: (u) => ({ x: L(-0.30, 0.30, u), z: L(-0.1, 0.9, u), y: L(0, 0.12, u), yaw: L(-1.0, 1.0, u) }), focus: { dist: 14, k: 0.7 }, under: (c, api, t) => { inDoor(c, api, t); haze(c, api, t, [30, 30, 21.2], { a: 0.11 }); }, over: (c, api, t) => birds(c, K, t, { n: 6, y: 300, v: 95, x0: -30, s: 9, from: T.still, seed: 4, col: 'rgba(60,54,54,0.7)' }) },
     { a: T.day, b: T.roofs, ...sq, cam: (u) => ({ x: L(-0.30, 0.15, u), z: L(0.1, 0.9, u), yaw: L(-1.2, 0.2, u) }), focus: { dist: 12, k: 0.9 }, under: (c, api, t) => haze(c, api, t, [0, 36, 21.2]), cast: (t) => men(t, WAY) },
     { a: T.roofs, b: T.shore, ...roofs, cam: (u) => { const e = L(u, io(u), 0.5); return { x: L(1.2, -0.9, e), y: L(-0.2, 0.5, e), z: L(1.0, -0.3, e), yaw: L(1.4, -1.6, e) }; }, over: (c, api, t) => birds(c, K, t, { n: 9, y: 700, v: -130, x0: 1040, s: 10, from: T.roofs, seed: 6, col: 'rgba(250,246,238,0.85)' }) },
-    { a: T.shore, b: T.calm, ...sh, gulls: 4, cam: (u) => { const e = io(u); return { x: L(0.25, -0.25, e), z: L(-0.2, 0.9, e), yaw: L(8.2, -4.5, e) }; },
-      cast: (t) => { const e = pr(t, T.shore - 0.4, T.calm + 0.2), s = e * (1.4 - 0.4 * e); return [light('yunus', [L(14.6, 13.0, s), L(3.4, -1.15, s)], { walk: 1 - ss(T.calm - 0.7, T.calm, t), tilt: -0.03 })]; } },
-    { a: T.calm, b: T.end, ...sh, gulls: 4, cam: (u) => aim(F.sets.town_shore, 'b1', F.sets.town_shore.spot('b1', 13.0, -1.15).map((v, i) => v + (i === 2 ? 0.8 : 0)), L(660, 610, io(u)), 880, { x: L(0.45, -0.30, io(u)), z: L(2.6, 4.2, io(u)), y: L(0.10, -0.15, io(u)) }), cast: (t) => [light('yunus', [13.0, -1.15], { tilt: 0.02 * Math.sin(t * 1.1) })] },
+    { a: T.shore, b: T.hill, ...sh, gulls: 4, cam: (u) => ({ x: L(-0.12, 0.12, u), z: L(0, 0.7, u), yaw: L(-3.4, -3.9, u) }), cast: (t) => [stand(t)] },
+    { a: T.hill, b: T.calm, ...sh, gulls: 4, cam: (u) => { const e = io(u); return { x: L(0.25, -0.05, e), z: L(-0.1, 0.8, e), yaw: L(-1.5, 7.6, e) }; }, cast: (t) => [stand(t)] },
+    { a: T.calm, b: T.wide, ...sh, gulls: 4, cam: (u) => aim(F.sets.town_shore, 'b1', F.sets.town_shore.spot('b1', ...SHORE).map((v, i) => v + (i === 2 ? 0.8 : 0)), L(690, 640, io(u)), 880, { x: L(0.45, -0.30, io(u)), z: L(2.6, 4.2, io(u)), y: L(0.10, -0.15, io(u)) }), cast: (t) => [stand(t)] },
+    { a: T.wide, b: T.end, ...sh, gulls: 5, cam: (u) => ({ x: L(0.30, -0.25, u), z: L(1.6, 0.2, io(u)), y: L(-0.1, 0.35, io(u)), yaw: L(-5.6, -4.4, io(u)) }), cast: (t) => [stand(t)] },
     { a: T.end, b: dur + 1, ...sh, gulls: 5, cam: (u, t) => { const e = io(pr(t, T.end, dur)); return { x: L(0.05, -0.20, e), z: L(0.5, 0, e), y: L(0, 0.25, e), yaw: L(-3.0, -4.2, e), pitch: L(1.5, 3.4, e) }; }, cast: (t) => [light('yunus', [6.6, -0.42], { tilt: 0.02 * Math.sin(t * 1.1) })] },
   ];
   for (const s of shots) Object.defineProperty(s, 'layers', { get: () => order(F.sets[s.set].layers(s.id)).filter((l) => l !== 'doors') });

@@ -72,14 +72,14 @@ export async function shipShots(K, D, film) {
   const flame = (c, api) => { const a = swing(api.t) + 0.4 * nr(api.t).roll, m = O('storm_deck').meta('k1'), q = api.project([hook[0] + 0.52 * Math.sin(a) * m.r[0], hook[1] + 0.52 * Math.sin(a) * m.r[1], hook[2] - 0.52 * Math.cos(a)]), w = 0.34 * q.k, g = c.createRadialGradient(q.x, q.y, 0, q.x, q.y, w); g.addColorStop(0, 'rgba(255,196,112,0.9)'); g.addColorStop(0.45, 'rgba(255,196,112,0.8)'); g.addColorStop(1, 'rgba(255,196,112,0)'); c.save(); c.globalCompositeOperation = 'multiply'; c.fillStyle = g; c.fillRect(q.x - w, q.y - w, 2 * w, 2 * w); c.restore(); };
   const HIM = at(0.45, -1.02);
 
-  const RIM = (t) => -0.35 + 0.15 * (t - T.leave), AWAY = (t) => -1.4 + 0.62 * (t - T.rim), AFT = at(-0.55, -0.35), HIGH = 0.62;                           // behind the rail his light stands a little higher than the deck: the name is never cut
+  const RIM = (t) => -0.22 + 0.10 * (t - T.leave), AWAY = (t) => -1.4 + 0.62 * (t - T.rim), AFT = at(-0.55, -0.35), HIGH = 0.62;                           // behind the rail his light stands a little higher than the deck: the name is never cut
   const shots = [
     { a: T.board, b: T.leave, set: 'port_eve', id: 'b1', layers: ['water', 'back', 'ship', 'near', 'board'], grade: EVE, drift: 0.0008, move: still, water: (t) => eveSea(t, 0, { foamK: 0 }),
       cam: (u, t) => { const e = io(u); return { x: L(-0.10, 0.14, e), z: L(0, 1.0, e), yaw: L(-0.5, 0.2, e), pitch: L(-1.7, -1.3, e) }; },
       under: (c, api, t) => { aboard(RIDERS, null, still, ['near', 'board'])(c, api, t); spill(c, api, climb(t), 1); },
       cast: (t) => [light('yunus', 0, { at: climb(t), float: true, walk: 0.9 * (1 - P(t, T.leave - 0.35, T.leave)), tilt: -0.05 })] },
     { a: T.leave, b: T.rim, set: 'sail_eve', id: 'm1', layers: ['water', 'back', 'ship', 'near'], grade: EVE, drift: 0.0008, move: (t) => goes(RIM(t), t), water: (t) => eveSea(t, RIM(t)),
-      cam: (u, t) => { const e = io(u); return { x: L(-0.5, 0.4, e), y: 0.05 * Math.sin(t * 0.9), z: L(-0.3, 0.6, e), yaw: L(-0.8, 0.6, e) }; },
+      cam: (u, t) => { const e = io(u); return { x: L(-0.22, 0.30, e), y: 0.05 * Math.sin(t * 0.9), z: L(-0.1, 0.6, e), yaw: L(-0.4, 0.5, e) }; },
       under: (c, api, t) => { wake(c, api, t, RIM(t), 2.2, 620, 0.42); aboard(RIDERS, () => ({ at: [...AFT, deckZ(-0.55) + HIGH] }), (v) => goes(RIM(v), v), ['near'])(c, api, t); } },
     { a: T.rim, b: T.night, set: 'sail_eve', id: 's1', layers: ['water', 'back', 'ship', 'near'], grade: EVE, drift: 0.0008, move: (t) => goes(AWAY(t), t), water: (t) => eveSea(t, AWAY(t)),
       cam: (u, t) => { const e = 0.5 * u + 0.5 * io(u); return { x: L(-0.8, 0.8, e), y: 0.10 * Math.sin(t * 0.8), z: L(3.0, 0.4, e), zoom: L(1.34, 1.08, e), yaw: L(-0.4, 0.5, e), pitch: -1.6 }; },
@@ -88,7 +88,7 @@ export async function shipShots(K, D, film) {
       water: (t) => { const r = nr(t); return swell.at(t + 120, { hull: { heading: 0, scale: S, z: r.z + Z0, foam: 0.7 }, lamp: { p: [0.1, 0, hook[2] - 0.5 + r.z], k: 1.4 }, sky: { dir: [-0.65, 0.70, 0.32], dark: '#161f22', light: '#8fa6a9', k: 0.30 }, mist: '#1c2729', foamK: 0.4 }); },
       world: (t) => { const r = nr(t); return { z: r.z, pitch: 26 * r.pitch, roll: 26 * r.roll }; }, move: (t) => ({ lamp: { roll: swing(t) + 0.4 * nr(t).roll, pivot: hook } }),
       focus: (u, t) => { const g = io(P(t, T.lost - 0.2, T.lost + 0.9)); return { dist: L(7.1, 7.0, g), k: L(1.4, 4.2, g) }; },
-      cam: (u, t) => { const e = io(P(t, T.night, T.out + 1)), g = io(P(t, T.out, dur)); return { x: L(-0.10, 0.05, e) + 0.015 * Math.sin(t), y: 0.02, z: L(-0.10, 0.50, e) + 0.10 * g, pitch: -2.4, yaw: L(0.5, -0.3, e) - 0.35 * io(P(t, T.out - 0.5, T.out + 0.7)), zoom: L(1.0, 1.05, e), roll: 9 * nr(t).roll }; },
+      cam: (u, t) => { const e = io(P(t, T.night, T.out + 1)), g = io(P(t, T.out, dur)); return { x: L(-0.10, 0.05, e) + 0.015 * Math.sin(t), y: 0.02, z: L(-0.10, 0.50, e) + 0.10 * g, pitch: -2.4, yaw: L(0.5, -0.3, e) + 0.6 * io(P(t, T.out - 0.5, T.out + 0.7)), zoom: L(1.0, 1.05, e), roll: 9 * nr(t).roll }; },
       under: (c, api) => { flame(c, api); shades(c, api); },
       cast: (t) => { const g = ss(T.lost, T.lost + 1.4, t); return [...CREW.map((m) => rider(m, 1 - 0.30 * g)), light('yunus', 0, { at: HIM, dip: 11 * g, say: -0.13 * g, tilt: 0.02 * Math.sin(t * 1.3) })]; } },
   ];
