@@ -134,3 +134,4 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   Musa 1 and 6 (recitation) looked at again: good.
 - 20:10: **Nuh Parts 1 and 2 run on draft plates and stand-in men in both versions**, SET3D and MOTION OK, sheet `out/wip/nh_town_standins.png` looked at and accepted. Open: 11 sprites (after the uncut Musa films: `point`, `laugh` first), the seven plates (last in the queue),
   `prepare` with the new sounds (town writer, now). **Ibrahim started:** the town writer builds the set `ib_hills` and Parts 1 and 2 on drafts. The upload rehearsal of Musa 1 and 4 passed (ZIP valid, nothing uploaded).
+- 20:08: **`musa_khidr_part4_yt.mp4` exported and checked** (46.3 s, voice 98 to 100 %, no black or frozen frames, sheet looked at): 8 of 12 Musa films. Left: `videoyt 6` (runs since 20:04), `videoyt 1`, `video 3`, `videoyt 3`, then the two uncut films.
