@@ -1,0 +1,240 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-082944.zip",
+ "badges": [
+  {
+   "name": "حياة هادئة",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "حياة هادئة - آخر قطرتين - h08",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حياة هادئة/عالم مصغر",
+   "badges": [
+    "حياة هادئة",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«آخر قطرتين» · سلسلة حياة هادئة\nمحمد جودت · بودكاست جلاس روم\nكيف تعيش حياة هادئة؟ | محمد جودت في بودكاست جلاس روم | Mo Gawdat\nEpisode time 3540.2–3603.1 s · A boss can press people for two more drops from the same lemon, or stop and ask: what about another lemon, a bigger one, or no lemon at all?\n\nAudio rights: Owned by the Glassroom podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "glassroom-calm",
+    "diorama_3d",
+    "h08"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "h08 · glassroom_calm · video sha256 141736d3c34e",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h08/pub/alaqat_h08.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h08/pub/alaqat_h08_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h08/pub/alaqat_h08_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h08/pub/alaqat_h08_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "حياة هادئة - راحة اللوم الكاذبة - h10",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حياة هادئة/خيال الظل",
+   "badges": [
+    "حياة هادئة",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«راحة اللوم الكاذبة» · سلسلة حياة هادئة\nمحمد جودت · بودكاست جلاس روم\nكيف تعيش حياة هادئة؟ | محمد جودت في بودكاست جلاس روم | Mo Gawdat\nEpisode time 3912.6–3958.4 s · Calling the other person a fool is easier than working on yourself; you feel relieved and nothing changes. Every hard word is a test: change, or learn.\n\nAudio rights: Owned by the Glassroom podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "glassroom-calm",
+    "shadow_play",
+    "h10"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "h10 · glassroom_calm · video sha256 cc1ff0dd3c6d",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h10/pub/alaqat_h10.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h10/pub/alaqat_h10_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h10/pub/alaqat_h10_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h10/pub/alaqat_h10_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "حياة هادئة - ادخل المرحلة الصعبة - h13",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حياة هادئة/عالم مصغر",
+   "badges": [
+    "حياة هادئة",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«ادخل المرحلة الصعبة» · سلسلة حياة هادئة\nمحمد جودت · بودكاست جلاس روم\nكيف تعيش حياة هادئة؟ | محمد جودت في بودكاست جلاس روم | Mo Gawdat\nEpisode time 5066.4–5123.1 s · The smoke and trouble in a game are the very place where we enjoy it, solve and learn; the only way to get better is to go in and play.\n\nAudio rights: Owned by the Glassroom podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "glassroom-calm",
+    "diorama_3d",
+    "h13"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "h13 · glassroom_calm · video sha256 7852d3fc94c6",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h13/pub/alaqat_h13.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h13/pub/alaqat_h13_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h13/pub/alaqat_h13_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h13/pub/alaqat_h13_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "حياة هادئة - مقارنة بصورة وهمية - h15",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حياة هادئة/سينما بعمق",
+   "badges": [
+    "حياة هادئة",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«مقارنة بصورة وهمية» · سلسلة حياة هادئة\nمحمد جودت · بودكاست جلاس روم\nكيف تعيش حياة هادئة؟ | محمد جودت في بودكاست جلاس روم | Mo Gawdat\nEpisode time 6320.3–6370.5 s · The device that picks your next video knows you better than you know yourself; little by little you compare your real spouse with something that does not exist.\n\nAudio rights: Owned by the Glassroom podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "glassroom-calm",
+    "cinematic_25d",
+    "h15"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "h15 · glassroom_calm · video sha256 ef53ffebe2f7",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h15/pub/alaqat_h15.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h15/pub/alaqat_h15_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h15/pub/alaqat_h15_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h15/pub/alaqat_h15_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h08",
+  "h10",
+  "h13",
+  "h15"
+ ],
+ "_video_sha256": {
+  "h08": "141736d3c34e01a58128b7322ce2868e6bf3f4759f3744aae105552ca2d29cc2",
+  "h10": "cc1ff0dd3c6d9be813da5ec1fa60a9fad426e5f015eb61d3ff40f56e6e0dd689",
+  "h13": "7852d3fc94c671e99744b8b583d8884cb341ae3bc9b23c750839dfa200e6452b",
+  "h15": "ef53ffebe2f78cc82ad910f166b26659b06a4769ffb43dd28aa2821d8fc883e5"
+ }
+}

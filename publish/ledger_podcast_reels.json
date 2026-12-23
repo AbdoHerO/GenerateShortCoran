@@ -1205,6 +1205,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxzu37hc03zw0utj3mni58hn",
   "video_sha256": "f9342638149b8ec6c7557841cd8918df72b7d12557df3477ddd922d286290856"
  },
+ "h08": {
+  "creative": "حياة هادئة - آخر قطرتين - h08",
+  "import_id": "cmxzvgl9f03rv3dqbsgov41vv",
+  "published_at": "2026-12-23T08:31:48+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxzvi7cc041b0utj7uqz0igw",
+  "video_sha256": "141736d3c34e01a58128b7322ce2868e6bf3f4759f3744aae105552ca2d29cc2"
+ },
  "h09": {
   "creative": "حياة هادئة - لست مضطرا للتقليد - h09",
   "import_id": "cmxzu1nij03qx3dqbcjcm0wej",
@@ -1213,6 +1221,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxzu3gzy04070utjoszqjr4a",
   "video_sha256": "a2fb319aaf9c7e4b30db5d312ae4b041a07457beeab31a3d4948465695cd3c79"
  },
+ "h10": {
+  "creative": "حياة هادئة - راحة اللوم الكاذبة - h10",
+  "import_id": "cmxzvgl9f03rv3dqbsgov41vv",
+  "published_at": "2026-12-23T08:31:48+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxzvietr041m0utj0qir5ukd",
+  "video_sha256": "cc1ff0dd3c6d9be813da5ec1fa60a9fad426e5f015eb61d3ff40f56e6e0dd689"
+ },
  "h11": {
   "creative": "حياة هادئة - وهم الأمان بالمال - h11",
   "import_id": "cmxzursys03rk3dqb8abhb0hq",
@@ -1220,6 +1236,22 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxzusfpn040w0utjiw1m5utu",
   "video_sha256": "ba75676749aaaf1e5ac0afb5916781ace88f6731499cba4bdc851c0dbb23f53e"
+ },
+ "h13": {
+  "creative": "حياة هادئة - ادخل المرحلة الصعبة - h13",
+  "import_id": "cmxzvgl9f03rv3dqbsgov41vv",
+  "published_at": "2026-12-23T08:31:48+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxzvirqs041x0utjyqf58ig3",
+  "video_sha256": "7852d3fc94c671e99744b8b583d8884cb341ae3bc9b23c750839dfa200e6452b"
+ },
+ "h15": {
+  "creative": "حياة هادئة - مقارنة بصورة وهمية - h15",
+  "import_id": "cmxzvgl9f03rv3dqbsgov41vv",
+  "published_at": "2026-12-23T08:31:48+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxzvj00v04290utj4zolherh",
+  "video_sha256": "ef53ffebe2f78cc82ad910f166b26659b06a4769ffb43dd28aa2821d8fc883e5"
  },
  "q01": {
   "creative": "صفاء القلب - حين يصفق الجميع - q01",
