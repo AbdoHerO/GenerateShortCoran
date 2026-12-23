@@ -1,0 +1,79 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-185449.zip",
+ "badges": [
+  {
+   "name": "القوة النفسية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "القوة النفسية - هدوء حمل البيت - n12",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القوة النفسية/سينما بعمق",
+   "badges": [
+    "القوة النفسية",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«هدوء حمل البيت» · سلسلة القوة النفسية\nد. خالد بن حمد الجابر · بودكاست بدون ورق\nبناء القوة النفسية | بدون ورق 112 | د.خالد بن حمد الجابر\nEpisode time 4528.3–4586.2 s · He learned what calm means from his father, who carried the whole house quietly through its hardest years.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-quwwa",
+    "cinematic_25d",
+    "n12"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "n12 · badwaraq_quwwa · video sha256 17a4adea298a",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n12/pub/alaqat_n12.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n12/pub/alaqat_n12_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n12/pub/alaqat_n12_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n12/pub/alaqat_n12_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "n12"
+ ],
+ "_video_sha256": {
+  "n12": "17a4adea298ae5319664d3c941b4db13e2479a35ae106b07a95bec4a65bda58c"
+ }
+}
