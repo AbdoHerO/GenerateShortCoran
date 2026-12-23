@@ -112,7 +112,7 @@ async function setup(K_, D) {
   const shots = [
     // ---- the cover: night, the wall stands
     { a: 0, b: T.harb, set: 'village_night', id: 'n1', grade: NIGHT, cam: (u, t) => { const e = at(t, 0, T.harb), l = K.ease.inCubic(K.prog(t, T.harb - 0.7, T.harb + 0.2)); return { x: L(-0.14, 0.12, e), z: L(0.05, 0.70, e), y: L(0, 0.05, e) + 0.12 * l, pitch: 2.4 * l }; },
-      cast: (t) => { const k = at(t, 0.5, 1.4), s = K.env(t, 1.5, T.harb, 0.5, 0.5); return [light('musa', [7.9, -1.0], { tilt: 0.05 * at(t, 1.2, 2.2), say: 0.05 }), light('khidr', [8.1, L(1.12, 0.96, k)], { tilt: L(0.05, -0.08, k), say: s * (0.25 + 0.35 * K.vn1(t * 2.7, 3)), dip: 4 * Math.sin(Math.PI * K.prog(t, 0.6, 1.5)) })]; } },
+      cast: (t) => { const k = at(t, 0.5, 1.4); return [light('musa', [7.9, -1.0], { tilt: 0.05 * at(t, 1.2, 2.2)}), light('khidr', [8.1, L(1.12, 0.96, k)], { tilt: L(0.05, -0.08, k), say: onWords(a, t), dip: 4 * Math.sin(Math.PI * K.prog(t, 0.6, 1.5)) })]; } },
     // ---- 18:79
     { a: T.harb, b: T.nets, set: 'harbour3d', id: 'h1', gulls: 6, grade: DAWN, move: (t) => sail(t, -14), cam: (u, t) => { const e = K.ease.outCubic(K.prog(t, T.harb - 0.1, T.nets - 0.1)); return { y: L(1.5, 0, e), pitch: L(7.5, 0, e), z: 0.7 * u, x: L(-0.25, 0.1, e) }; } },
     { a: T.nets, b: T.hull, set: 'harbour3d', id: 'h2', gulls: 3, grade: DAWN, move: (t) => sail(t, -14), cam: (u) => ({ x: L(-0.26, 0.26, io(u)), z: L(0.1, 0.35, u), yaw: L(-1.2, 1.4, io(u)), y: -0.05 }), focus: (u) => ({ dist: L(4.6, 16, io(K.clamp((u - 0.32) / 0.4))), k: L(2.8, 2.0, u) }) },
@@ -135,7 +135,7 @@ async function setup(K_, D) {
     // ---- the parting
     { a: T.part, b: T.away, set: 'coast_eve', id: 'b1', gulls: 3, grade: EVE, cam: (u) => { const e = io(u); return { x: L(0.24, -0.10, e), z: L(0.05, 0.7, e), y: L(0.08, -0.06, e) }; }, focus: (u, t) => ({ dist: L(8.2, 8.5, at(t, T.tawil + 0.4, T.tawil + 1.2)), k: 2.6 }),
       cast: (t) => { const low = at(t, T.amri - 0.1, T.amri + 0.9) * (1 - at(t, T.tawil - 0.2, T.tawil + 0.5)), g = K.ease.inOutSine(K.prog(t, T.tawil + 0.55, T.away + 0.9)), k = Math.min(1, g * 8) * (t > T.tawil + 0.55 ? 1 : 0);
-        return [light('khidr', [L(8.35, 8.0, g), L(1.0, 3.9, g)], { say: onWords(b, t, 24, 34), dip: 13 * low, blur: 9 * K.sstep(0.11, 0.30, g), tilt: -0.05 + 0.13 * at(t, T.tawil + 0.1, T.tawil + 0.7), walk: k }), light('musa', [8.5, -0.98], { tilt: L(0.05, 0.02, at(t, T.tawil + 1.2, T.away)), dip: 9 * at(t, T.tawil + 0.9, T.away), say: 0.04 })]; } },
+        return [light('khidr', [L(8.35, 8.0, g), L(1.0, 3.9, g)], { say: onWords(b, t, 24, 34), dip: 13 * low, blur: 9 * K.sstep(0.11, 0.30, g), tilt: -0.05 + 0.13 * at(t, T.tawil + 0.1, T.tawil + 0.7), walk: k }), light('musa', [8.5, -0.98], { tilt: L(0.05, 0.02, at(t, T.tawil + 1.2, T.away)), dip: 9 * at(t, T.tawil + 0.9, T.away)})]; } },
     { a: T.away, b: dur + 1, set: 'coast_end', id: 'z2', gulls: 3, grade: EVE, cam: (u, t) => { const e = K.ease.inOutSine(K.prog(t, w(b, 34) + 1.0, T.end + 1.0)); return { x: L(-0.15, 0.10, K.prog(t, T.away, dur)), z: L(0.6, 0.1, K.prog(t, T.away, dur)), y: L(0, 0.45, e), pitch: L(-0.6, 14, e) }; }, focus: { dist: 16, k: 1.5 },
       under: (c, api, t) => { const d = GO(t); prints(c, K, api, way, 0.2, d - 0.1, { seed: 5, sun: [0.93, -0.37], a: 1.0 }); },
       cast: (t) => { const d = GO(t), p = way.at(d).p; return [light('khidr', [0, 0], { at: p, walk: 1, say: 0.5 * onWords(b, t, 32, 34), alpha: 1 - K.sstep(T.end - 1.3, T.end - 0.1, t) }), light('musa', [0, 0], { at: [4.9, 10.4], tilt: 0.04, dip: 5 })]; } },

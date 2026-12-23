@@ -5,7 +5,7 @@
 const VS = `#version 300 es
 precision highp float; precision highp int;
 in vec2 a; uniform sampler2D uD, uG; uniform vec2 uSize, uTan; uniform vec3 P, F, R, U, cP, cF, cR, cU; uniform vec2 cTan;
-uniform float near, t, sway; uniform vec2 gO; uniform vec4 mv; uniform vec4 pv; out vec2 uv; out vec3 wp; out float vz;
+uniform float near, t, sway; uniform vec2 gO; uniform vec4 mv; uniform vec4 pv; centroid out vec2 uv; centroid out vec3 wp; out float vz;
 float gz(vec2 p) { vec2 q = clamp(p - gO, 0.0, 79.999); ivec2 i = ivec2(q); vec2 f = fract(q);
   #define G(dx, dy) texelFetch(uG, ivec2(i.y + dy, i.x + dx), 0).r
   return mix(mix(G(0,0), G(1,0), f.x), mix(G(0,1), G(1,1), f.x), f.y); }
@@ -29,7 +29,8 @@ uniform float sat, con, expo; uniform vec3 tint;
 vec3 grade(vec3 c) { c *= expo * tint; float l = dot(c, vec3(0.299, 0.587, 0.114)); c = mix(vec3(l), c, sat); c = clamp(c, 0.0, 1.0);
   return mix(c, c * c * (3.0 - 2.0 * c), con); }`;
 const FS = `#version 300 es
-precision highp float; in vec2 uv; in vec3 wp; in float vz; uniform sampler2D uC, uD; uniform float t, sea; uniform vec3 cP; uniform vec2 uTan; out vec4 o;${NOISE}${GRADE}
+precision highp float; centroid in vec2 uv; centroid in vec3 wp; in float vz;   // centroid: never read the texture outside a triangle (hairlines in the sky)
+ uniform sampler2D uC, uD; uniform float t, sea; uniform vec3 cP; uniform vec2 uTan; out vec4 o;${NOISE}${GRADE}
 void main() {
   vec4 c = texture(uC, uv); vec3 g = vec3(0.0);
   if (sea > 0.5) {
