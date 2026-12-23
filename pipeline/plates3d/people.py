@@ -4,6 +4,7 @@
   <bpy python> -I pipeline/plates3d/people.py still <dir> [man ...]                      one standing sprite of each man, for people(K, .., { base })
   <bpy python> -I pipeline/plates3d/people.py pose  <out_dir> <man> [action ...]         strips of the movement, without the cloth
   <bpy python> -I pipeline/plates3d/people.py build [man | man:action | man:~action ...] all sprites (through heavy.sh)
+  <bpy python> -I pipeline/plates3d/people.py redo  man:[~]action:3,4 ...                single drawings of a finished action once more
   -> data/plates3d/people/<man>/<action>/NN.png (sun from the left), rNN.png (the mirrored man in the same sun: `flip`),
      sNN.png / tNN.png (their shadows as seen from the sun) and meta.json.   Played by renderer/js/people3d.js.
 Finished actions are kept: delete data/plates3d/people/<man>/<action>/ to redo one (and people/_sim/ to redo its cloth).
@@ -851,9 +852,10 @@ class Man:
 
     def under_hem(self, v, rv, an, kn):
         """A bare leg ends at the hem as the camera sees it, so that no calf ever shows through the cloth."""
-        h = rv[self.hem]; _, f, r, _u = self.cv; q = an + (kn - an) * (float(h[:, 2].mean()) - an[2]) / (kn[2] - an[2]); near = np.abs((h - q) @ r) < .045
+        h = rv[self.hem]; _, f, r, _u = self.cv; q = an + (kn - an) * (float(h[:, 2].mean()) - an[2]) / (kn[2] - an[2]); x = (h - q) @ r; near = np.abs(x) < .075
         if near.any():
-            h = h[near]; d = h @ f; v = v.copy(); v[:, 2] = np.minimum(v[:, 2], max(an[2] + .03, h[d < d.min() + .04][:, 2].max() + .004))
+            h, x = h[near], x[near]; d = h @ f; k = d < d.min() + .04; h, x = h[k], x[k]; o = np.argsort(x)                # the hem in front, left to right
+            v = v.copy(); v[:, 2] = np.minimum(v[:, 2], np.maximum(an[2] + .03, np.interp((v - q) @ r, x[o], h[o, 2]) + .003))
         return v
 
     def solid(self, vf, mat, k):
@@ -922,10 +924,10 @@ def has(man, a, part):
     p = OUT / man / a / "meta.json"; return p.exists() and part in json.loads(p.read_text())
 
 
-def build(man, actions, mirror=False):
-    """All frames of the actions that are not there yet; mirror: the man turned the other way in the same sun ('~action')."""
+def build(man, actions, mirror=False, only=None):
+    """All frames of the actions that are not there yet (only: these drawings of a finished action once more); mirror: the man turned the other way in the same sun ('~action')."""
     from PIL import Image
-    part = "flip" if mirror else "main"; todo = [a for a in actions if not has(man, a, part)]; sims = {a: simulate(man, a) for a in todo}
+    part = "flip" if mirror else "main"; todo = [a for a in actions if only or not has(man, a, part)]; sims = {a: simulate(man, a) for a in todo}
     if not todo:
         return
     m = Man(man)
@@ -937,9 +939,11 @@ def build(man, actions, mirror=False):
             for v, _ in m.cloud():
                 x, y = _px_many(m, v); box = [min(box[0], x.min()), min(box[1], y.min()), max(box[2], x.max()), max(box[3], y.max())]
         c = [int(max(0, box[0] - 8)), int(max(0, box[1] - 8)), int(min(SIZE[0], box[2] + 8)), int(min(SIZE[1], box[3] + 8))]; w, h = c[2] - c[0], c[3] - c[1]
-        for i in range(n):
+        for i in only or range(n):
             put(i); f = d / f"{'r' if mirror else ''}{i:02d}.png"; m.shoot(f, SIZE, c); m.shadow(d / f"{'t' if mirror else 's'}{i:02d}.png", mirror)
             pts.append({k: [round(float(q), 4) for q in rot(A["yaw"]) @ v] for k, v in m.pts.items()}); im = Image.open(f); (im.transpose(Image.FLIP_LEFT_RIGHT) if mirror else im.copy()).save(f, optimize=True)
+        if only:
+            print(f"{man} {'~' if mirror else ''}{a}: drawings {only} once more, {time.time() - t0:.0f}s", flush=True); continue
         fx, fy = _px_many(m, np.zeros((1, 3))); foot = [round(float(fx[0]) - c[0], 1), round(float(fy[0]) - c[1], 1)]; foot = [round(w - foot[0], 1), foot[1]] if mirror else foot; q = d / "meta.json"
         meta = json.loads(q.read_text()) if q.exists() else {}
         meta.update({"man": man, "action": a, "n": n, "fps": round(A["fps"], 3), "loop": A["loop"], "mode": A["mode"], "ppm": PPM, "tall": round(1.755 * MEN[man]["tall"], 3), "speed": round(A.get("speed", 0) * MEN[man]["tall"], 3), "heading": A.get("heading", 0), "go": A.get("go", 0), "swing": A.get("swing", 0),
@@ -979,7 +983,7 @@ def poses(out, man, actions, n=7):
 
 if __name__ == "__main__" and not lib3d._GATES:                     # wait for our turn, then run the file as it is by then
     import runpy
-    lib3d.gate("plate" if sys.argv[1] == "build" else "look"); runpy.run_path(__file__, run_name="__main__")
+    lib3d.gate("plate" if sys.argv[1] in ("build", "redo") else "look"); runpy.run_path(__file__, run_name="__main__")
 elif __name__ == "__main__":
     src = Path(__file__).read_text(); SOURCE = hashlib.md5("".join(src[src.index(a):src.index(b)] for a, b in (("ARM =", "def head_mesh"), ("def robe", "def cap_mesh"), ("# ----- simulation".replace("-----", "-" * 66), "# ---- materials".replace("----", "-" * 66)))).encode()).hexdigest()
     mode, rest = sys.argv[1], sys.argv[2:]
@@ -991,6 +995,9 @@ elif __name__ == "__main__":
         look(Path(rest[0]), rest[1:] or [f"{m}:stand" for m in MEN])
     elif mode == "pose":
         poses(Path(rest[0]), rest[1], rest[2:] or MEN[rest[1]]["does"])
+    elif mode == "redo":                                             # redo man:[~]action:3,4 ...: single drawings
+        for j in rest:
+            man, a, k = j.split(":"); build(man, [a.strip("~")], a[0] == "~", [int(i) for i in k.split(",")])
     else:
         for man in MEN:
             for mirror in (False, True):

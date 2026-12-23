@@ -114,6 +114,12 @@ always `coast.py`.
 - **Report** (short): shot list (time, what we see, camera, transition), LOOK line, sfx, sheet path, everything you were unsure
   about in the picture rules, and what is not done.
 
+## A consequence that no source tells
+Before a picture shows what an act led to (water in the ship, a crowd that came, a thing that broke), look for it in the verse and the two
+tafsirs; if it is not there, look in the wider tafsirs (`https://api.quran.com/api/v4/tafsirs/<id>/by_ayah/<s:v>`: 14 Ibn Kathir, 15 at-Tabari,
+90 al-Qurtubi, 93 al-Wasit, 94 al-Baghawi). Not told, or a report says the opposite: do not draw it. Example: the water through the hole of the
+ship (al-Baghawi 18:71: «لم يدخلها الماء»). What a speaker fears or asks is not an event.
+
 ## Export speed
 `render.mjs video --workers 3` draws the film in three browsers at once and joins the pieces without encoding again; the frames are the
 same as in a single run (checked, 48 dB). `story_movie.py render` uses it by default (`RENDER_WORKERS=1` for one browser). It needs about

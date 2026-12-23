@@ -140,7 +140,7 @@ async function setup(K_, D) {
       under: (x, api, t) => crew(x, { ...api, setName: 'seadeck' }, t, SEA, [['sailor3', 'oar', -4.75, -0.85, {}]], {}, SEA),
       cast: (t) => { const v = turn(t, c[9] + 0.04); return [light('khidr', [6.8, 0.98], { h: 1.55, tilt: -0.02 }), light('musa', [5.0, -0.92 + 0.08 * v], { h: 1.55, tilt: 0.05 + 0.10 * v, dip: -5 * v, say: Math.max(1.0 * Math.exp(-Math.max(0, t - c[9] - 0.1) * 0.9) * ss(c[9] - 0.08, c[9] + 0.08, t), 0.7 * talkM(t)) * (1 - ss(ce9 - 0.1, ce9 + 0.4, t)) })]; } },
     // ---- 18:72
-    { a: T.rail1, b: T.rail2, set: 'seadeck', id: 'k2', layers: DECK, gulls: 4, grade: DAY, cam: (u) => { const e = io(u); return { x: L(-0.26, 0.10, e), z: L(-0.0, 0.40, e), y: L(0.10, -0.02, e), pitch: -0.3, yaw: L(0, -0.4, e) }; },
+    { a: T.rail1, b: T.rail2, set: 'seadeck', id: 'k2', layers: DECK, gulls: 4, grade: DAY, cam: (u) => { const e = io(u); return { x: L(-0.10, 0.03, e), z: L(0.10, 0.40, e), y: L(0.04, -0.02, e), pitch: -0.3, yaw: L(0, -0.4, e) }; },
       cast: (t) => [light('musa', K2.m, { h: 1.5, tilt: 0.04 }), light('khidr', K2.k, { h: 1.5, say: sayK(t), tilt: -0.05 - 0.04 * ss(w(q1, 1) - 0.3, w(q1, 1) + 0.3, t) })] },
     { a: T.rail2, b: T.musa, set: 'seadeck', id: 'k2', layers: DECK, gulls: 3, grade: DAY, focus: (u) => ({ dist: L(4.75, 4.3, io(u)), k: 2.8 }), cam: (u) => { const e = io(u); return { x: L(0.30, 0.12, e), z: L(0.35, 0.80, e), y: -0.04, yaw: L(1.6, 2.4, e), zoom: 1.04 }; },
       cast: (t) => [light('khidr', [4.65, 0.90], { h: 1.5, say: sayK(t), tilt: -0.05 }), light('musa', [4.30, -0.28], { h: 1.5, tilt: 0.05, dip: 5 * ss(w(q1, 5), w(q1, 7), t) })] },
@@ -148,7 +148,7 @@ async function setup(K_, D) {
     { a: T.musa, b: T.two, set: 'seadeck', id: 'k1', layers: DECK, grade: DAY, focus: { dist: 4.6, k: 3.0 }, cam: (u) => { const e = io(u); return { x: L(0.20, -0.10, e), z: L(0.30, 0.68, e), y: -0.05, yaw: L(-2.2, -1.6, e), pitch: 0.55, zoom: 1.10 }; },
       under: (x, api, t) => crew(x, { ...api, setName: 'seadeck' }, t, SEA, [['sailor3', 'oar', -4.75, -0.85, {}]], {}, SEA),
       cast: (t) => { const lo = ss(w(q2, 2) - 0.2, w(q2, 4) + 0.3, t); return [light('khidr', [6.9, 1.00], { h: 1.55, tilt: -0.04 }), light('musa', [5.2, -0.90], { h: 1.55, say: sayM(t), dip: 13 * lo, tilt: 0.03 + 0.07 * lo })]; } },
-    { a: T.two, b: T.sail, set: 'seadeck', id: 'k2', layers: DECK, gulls: 3, grade: DAY, cam: (u) => { const e = io(u); return { x: L(-0.02, -0.18, e), z: L(0.30, -0.08, e), y: L(-0.02, 0.06, e), pitch: -0.3, yaw: L(0.2, 0, e) }; },
+    { a: T.two, b: T.sail, set: 'seadeck', id: 'k2', layers: DECK, gulls: 3, grade: DAY, cam: (u) => { const e = io(u); return { x: L(0.0, -0.08, e), z: L(0.34, 0.08, e), y: L(-0.02, 0.03, e), pitch: -0.3, yaw: L(0.2, 0, e) }; },
       cast: (t) => { const n1 = ss(w(q2, 7), w(q2, 9), t); return [light('musa', K2.m, { h: 1.5, say: sayM(t), dip: 12 * (1 - 0.5 * n1), tilt: 0.09 }), light('khidr', K2.k, { h: 1.5, tilt: -0.03 - 0.07 * n1 })]; } },
     { a: T.sail, b: dur + 1, set: 'opensea_gold', id: 'o1', layers: HOLED, gulls: 3, grade: GOLD, move: (t) => seaMove(t), cam: (u, t) => goldCam(t),
       cast: (t) => [deck('opensea_gold', 'o1', t, SEA, 1.35, -0.55, rock(t), 'musa', { h: 2.3 }), deck('opensea_gold', 'o1', t, SEA, 3.35, -0.55, rock(t), 'khidr', { h: 2.3, tilt: -0.03 })],
