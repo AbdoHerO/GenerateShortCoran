@@ -37,6 +37,8 @@ Parallel export measured on Part 1: 2698 frames in about 30 minutes with 3 brows
 ## Exports released 23 Dec 13:08
 The last sailor is drawn, so the held exports run in `_queue.txt`: Part 5 (both), then YouTube 2 and 4, 2, YouTube 6, 4, YouTube 1. Still in
 `_queue_later.txt`: Part 3 (both, after its independent review) and the uncut film (both). Then drafts in the Creative Hub.
+Exports use 2 browsers since 13:44 (a Blender look beside 3 browsers used up the memory and stopped one export; it runs again by itself).
+Musa Part 3 with the sailors: SET3D OK, MOTION OK (weakest window 32 %); independent review next. People writer: all men built and checked (13:46).
 
 Part 4 before its new exports: dark dashes on the far hills (seen at 7.5 s in the video of 23 Dec 07:54) removed with the step `shore`, now in `heal.py`
 (cove c1 c4, cove_gray c4 g2). Part 3: sailors placed (13:12), stills accepted; both checks and the 40-frame sheet run in the lock, then the independent review.
@@ -49,7 +51,7 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
 |---|---|---|---|---|---|---|
 | 1 رحيل إلى البحر | 49.5 s | town + sea writer | in work | | | |
 | 2 وسط الأمواج | 27.7 s | sea writer | done | lead, owner | done 13:02 | |
-| 3 دعاء في الأعماق | 56.2 s | sea writer | accepted (13:35); its end is retimed because 21:88 is now recited | lead: yes | | |
+| 3 دعاء في الأعماق | 56.2 s | sea writer | done with 21:88 recited, both checks passed (13:43), word «ننجي» seen at full size; export after the independent review of the story | lead: yes | | |
 | 4 نجاة من الشدة | 52.0 s | sea writer | | | | |
 | 5 ظل في أرض خالية | 43.8 s | sea writer | | | | |
 | 6 العودة إلى قومه | 49.4 s | town writer | | | | |

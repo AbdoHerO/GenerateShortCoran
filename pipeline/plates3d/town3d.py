@@ -11,6 +11,7 @@ from the road on the left of the town, from inside through the gate, from above 
 (2, -23) and goes down past the west wall to the shore. Afternoon sun from the sea side, morning sun from the land side.
 """
 import math
+import sys
 
 import numpy as np
 
@@ -55,6 +56,19 @@ CAMS = {
     "v1": view((41.0, 88.0, 11.0), (6.0, 30.0), 0.30, 52, (1.36, 1.18)),       # over the roofs to the sea
 }
 MARKS = {"r1": [(16.0, 0.0), (28, -4.5)], "g1": [(8.5, 0), (13, 0.2), (26, 0.6)], "s1": [(9.4, 0.1), (11.0, -2.2), (12.2, 2.3), (14, -1.0)], "st": [(10.5, -1.4), (12, 1.6)]}
+WANT = [k for k in CAMS if k in sys.argv] or list(CAMS)                       # only what these shots need is built, and in the detail they need
+
+
+def seen(x, y, size=5.0):
+    """How near the closest camera of WANT is that sees the place (or its shadow); 1e9: no one does."""
+    best = 1e9
+    for k in WANT:
+        (cx, cy, _), (tx, ty, _), fov, over = CAMS[k]; a = math.atan2(ty - cy, tx - cx); f = (x - cx) * math.cos(a) + (y - cy) * math.sin(a); r = abs((x - cx) * math.sin(a) - (y - cy) * math.cos(a)); q = math.hypot(x - cx, y - cy)
+        if q < 24 + size or (f > 0 and r < f * math.tan(math.radians(fov / 2)) * 0.5625 * over[0] + size + 11):
+            best = min(best, q)
+    return best
+
+
 STREET = [(0, 40), (0, 26), (0, 12), (0, 0), (0.4, -9), (-0.8, -19), (-5.5, -27.5), (-12.0, -30), (-16.4, -24), (-18.2, -14), (-20.5, 0), (-26, 18), (-40, 40), (-64, 66), (-100, 104)]
 
 
@@ -75,8 +89,12 @@ def sticks(s, name, C, H, layer, rz=None, tint=(0.80, 0.58, 0.38), seed=0, r=0.0
     rg = np.random.default_rng(seed); k = len(C); return s.add(v.blocks(name, C, H, rg.normal(0, 0.012, (k, 3)) if tilt is None else tilt, v.wood_mat("stick", tint, 0.8), r=r, rough=0.006, tone=rg.random(k), rz=rz, seed=seed), layer)
 
 
-def big(s, x, y, w, d, h, rz, layer, seed, tint, doors=(), windows=(), pil=0, room=None, beams=0.0, step=0.06, worn=0.25, door_layer=None, skip=(), shutters=False):
+def big(s, x, y, w, d, h, rz, layer, seed, tint, doors=(), windows=(), pil=0, room=None, beams=0.0, worn=0.25, door_layer=None, skip=(), shutters=False):
     """A tall house: pilasters on its front (pil: metres between them), a band under the roof, a smaller room on top."""
+    q = seen(x, y, w * 0.7)
+    if q > 1e8:
+        return lambda sd, o, out, zz: ((lambda f, lx, ly: (x + lx * math.cos(rz) - ly * math.sin(rz), y + lx * math.sin(rz) + ly * math.cos(rz), s.gz(x, y) + zz))(0, o, -d / 2 - out), rz)
+    step = float(np.clip(0.0026 * q, 0.05, 0.26)); roof(s, x, y, w, d, s.gz(x, y) + h - 0.40, rz, layer)
     at = v.house(s, x, y, w, d, h, rz, doors, windows, layer, seed, step, tint, worn, beams, door_layer=door_layer, bars=False, shutters=shutters); C, H, R = [], [], []
     if pil:
         n = max(2, int(round(w / pil)) + 1)
@@ -89,8 +107,15 @@ def big(s, x, y, w, d, h, rz, layer, seed, tint, doors=(), windows=(), pil=0, ro
         boxes(s, f"pil{seed}", C, H, tint, layer, R, seed)
     if room:
         o, ww, hh = room; c, sn = math.cos(rz), math.sin(rz); lx, ly = o, d * 0.12; zz = s.gz(x, y) + h - 0.45
-        v.house(s, x + lx * c - ly * sn, y + lx * sn + ly * c, ww, d * 0.62, hh, rz, [(0, -ww * 0.12, 0.9, 1.85, "open")] if ww > 2.8 else [], [(0, ww * 0.27, 1.2, 0.45, 0.5, 0)], layer, seed + 60, step * 1.3, tint, worn, 0, z=zz, bars=False)
+        v.house(s, x + lx * c - ly * sn, y + lx * sn + ly * c, ww, d * 0.62, hh, rz, [(0, -ww * 0.12, 0.9, 1.85, "open")] if ww > 2.8 else [], [(0, ww * 0.27, 1.2, 0.45, 0.5, 0)], layer, seed + 60, step * 1.3, tint, worn, 0, z=zz, bars=False); roof(s, x + lx * c - ly * sn, y + lx * sn + ly * c, ww, d * 0.62, zz + hh - 0.40, rz, layer)
     return at
+
+
+def roof(s, x, y, w, d, z, rz, layer):
+    """The flat roof of beaten earth inside the parapet."""
+    if "roof" not in v._M:
+        v._M["roof"] = v.dirt_mat(False, 0.0, (1.20, 1.02, 0.80))
+    c, sn = math.cos(rz), math.sin(rz); w, d = w / 2 - 0.24, d / 2 - 0.24; s.add(v.mesh("roof", [(x + a * c - b * sn, y + a * sn + b * c, z) for a, b in ((-w, -d), (w, -d), (w, d), (-w, d))], [[0, 1, 2, 3]], {"st": 0.92}, v._M["roof"]), layer)
 
 
 def stairs(s, at, side, o0, h, layer, tint, seed, n=13, run=0.30, wide=0.95, way=1):
@@ -149,6 +174,8 @@ def _tree(seed):
 
 def tree(s, x, y, h=4.4, seed=0, layer="far", z=None):
     k = seed % 2
+    if seen(x, y, 3) > 1e8:
+        return
     if ("tree", k) not in v._M:
         v._M["tree", k] = _tree(k)
     for o in v._M["tree", k]:
@@ -221,7 +248,7 @@ def land(s, tint, hills, glow, centre=(-2, 4), fine=62, grass=0.0):
     at["rut"] = 0.75 * np.exp(-((e - 0.68) / 0.13) ** 2) * np.clip(fbm(X * 0.8, Y * 0.5, 3) * 2 - 0.5, 0, 1) * (Y < -1.5)
     g = lib3d.mesh_grid("land", X, Y, ground(X, Y) - 0.035 * at["rut"], at); g.data.materials.append(v.dirt_mat(True, grass, tint)); s.add(g, "back")
     q = np.sign(u) * (300 * np.abs(u) + 9000 * np.abs(u) ** 7); X, Y = np.meshgrid(q - 150, q, indexing="ij"); d = -inland(np.clip(X, -900, 900), np.clip(Y, -900, 900)); n1, n2 = fbm(X * 0.12, Y * 0.12, 4), fbm(X * 0.05 + 9, Y * 0.05, 3)
-    foam = np.clip(1 - np.abs(d - 1.2 - 1.6 * n2) / 1.0, 0, 1) * (n1 > 0.38) + 0.7 * np.clip(1 - np.abs(d - 7 - 5 * n2) / 0.9, 0, 1) * (n1 > 0.50)
+    foam = 0.75 * np.clip(1 - np.abs(d - 1.0 - 2.4 * n2) / 1.3, 0, 1) * np.clip((n1 - 0.30) / 0.2, 0, 1) 
     w = lib3d.mesh_grid("sea", X, Y, np.zeros_like(X), {"depth": np.clip(d / 90, 0, 1) ** 0.7, "foam": np.clip(foam, 0, 1)}); w.data.materials.append(sea_mat()); s.add(w, "back")
     mat = bpy.data.materials.new("hills"); N, L = nodes(mat); b = N["Principled BSDF"]; b.inputs["Base Color"].default_value = (*[c * 0.8 for c in hills], 1); b.inputs["Roughness"].default_value = 1; em = N.new("ShaderNodeEmission"); em.inputs[0].default_value = (*hills, 1); em.inputs[1].default_value = glow; m = N.new("ShaderNodeMixShader"); m.inputs[0].default_value = 0.66; L.new(b.outputs[0], m.inputs[1]); L.new(em.outputs[0], m.inputs[2]); L.new(m.outputs[0], N["Material Output"].inputs[0])
     for k, (dist, hgt) in enumerate(((1000, 60), (1700, 130))):                                                 # far hills, only over the land
@@ -272,8 +299,8 @@ def town(s, morning=False, doors=False, tint=(1.36, 1.20, 0.98), hills=(0.55, 0.
             px, py = x + rg.normal(0, 0.7) + 3.0 * ((y // 8.2) % 2), y + rg.normal(0, 0.6); w, d, h = rg.uniform(5.4, 7.0), rg.uniform(5.0, 6.0), rg.uniform(3.3, 6.4); r1, r2, r3 = rg.random(3)
             if not keep(px, py):
                 continue
-            near = 0.12 if py < 60 else 0.17; big(s, px, py, w, d, h, rg.normal(0, 0.07) + (0 if y < 62 else (0 if r3 < 0.6 else math.pi)), "far", k, T[k % 4], [(0, 1.2, 1.05, 2.0, "shut")] if r1 < 0.6 else [], [(0, -1.3, 1.7, 0.5, 0.6, 0), (0, 0.4, h - 1.35, 0.42, 0.55, 0), (2, 0.8, h - 1.4, 0.45, 0.6, 0), (2, -1.2, 1.7, 0.5, 0.6, 0), (3, 0.3, h - 1.4, 0.45, 0.55, 0)], pil=1.7 if r2 < 0.45 else 0, room=((rg.uniform(-1, 1), rg.uniform(2.9, 3.6), 2.4) if r3 < 0.42 else None), beams=(h - 0.7) if r2 > 0.55 else 0, step=near)
-            if r2 > 0.80 and r3 > 0.42:
+            big(s, px, py, w, d, h, rg.normal(0, 0.07) + (0 if y < 62 else (0 if r3 < 0.6 else math.pi)), "far", k, T[k % 4], [(0, 1.2, 1.05, 2.0, "shut")] if r1 < 0.6 else [], [(0, -1.3, 1.7, 0.5, 0.6, 0), (0, 0.4, h - 1.35, 0.42, 0.55, 0), (2, 0.8, h - 1.4, 0.45, 0.6, 0), (2, -1.2, 1.7, 0.5, 0.6, 0), (3, 0.3, h - 1.4, 0.45, 0.55, 0)], pil=1.7 if r2 < 0.45 else 0, room=((rg.uniform(-1, 1), rg.uniform(2.9, 3.6), 2.4) if r3 < 0.42 else None), beams=(h - 0.7) if r2 > 0.55 else 0)
+            if r2 > 0.80 and r3 > 0.42 and seen(px, py) < 1e8:
                 canopy(s, px, py, s.gz(px, py) + h - 0.4, 2.6, 2.4, 2.0, 0.0, "far", k)
             k += 1
     for k, (x, y, h) in enumerate(((13.5, 29, 5.0), (15.6, 52, 4.6), (-10.2, 26.8, 4.8), (15.8, 40, 5.2), (46.5, 46, 4.8), (12.5, 60.5, 4.6), (29, 64, 4.8), (3.5, 70, 4.8), (22, 82, 4.6), (47, 30, 5.0))):
@@ -281,6 +308,8 @@ def town(s, morning=False, doors=False, tint=(1.36, 1.20, 0.98), hills=(0.55, 0.
     # outside: olive trees, a low field wall, dry grass, stones
     for k, (x, y, h) in enumerate(((-9.4, -9.5, 4.2), (-14.8, 9.5, 4.6), (-27.5, -16.0, 4.4), (13.5, -7.5, 4.4), (19.5, -11.0, 4.9), (-31, 6, 4.8), (-35.5, 26, 4.6), (-20, 34, 5.0), (12.0, -14.5, 3.8), (-58, 40, 5.2), (-52, 74, 5.0), (-70, 52, 4.8))):
         tree(s, x, y, h, k, "far")
+    for k in range(26):                                                                                         # an olive grove between the town and the sea
+        x, y = -52 + 13.5 * (k % 6) + rg.normal(0, 3.0), -62 - 13 * (k // 6) + rg.normal(0, 3.0); tree(s, x, y, rg.uniform(4.0, 5.2), k, "far")
     v.low_wall(s, [(6.4, -4.2), (6.0, -10.5), (7.6, -17.0), (12.5, -20.5), (20.0, -21.0)], 0.85, seed=4, layer="far")
     v.tufts(s, [(6.0, -23.0), (-4.6, -16.5), (-5.6, -34.4), (-9.0, -25.5), (-18.6, -30), (-21.5, -21.5), (3.6, -9.2), (-3.2, -7.5), (-8.8, -4.0), (-13.8, -10.5), (-16, 3), (8.5, -28), (-9.5, -33.5)], 5, (9, 16), 0.5, (0.25, 0.55))
     v.pebbles(s, 260, (-34, 20, -42, -3), 4, (0.05, 0.24), keep=lambda x, y: float(_path(np.array(x), np.array(y), smooth(STREET))) > 1.5 and math.hypot(x + 14, y + 46) > 5.0)

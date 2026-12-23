@@ -3,8 +3,9 @@
 // LOOK: black-green #050b0d, water #0d3138, night clouds #161f22, dawn grey #8fa09c; the blue light #6fc0ff is the only light.
 // PICTURE RULES: Yunus (peace be upon him) is only the blue labelled light, in the middle of the dark. The fish is not seen any more: inside it there is
 // only darkness and his light. His call is Quran: only the reciter says it, over ONE long quiet shot; the light breathes with the recited words.
-// What Allah does has no picture: at the words of the answer nothing changes. The hour changes after them (Al-Muyassar on 21:88 speaks of the rescue
-// from the distress): the same water, the surface above it in the first grey of a day; no ray, no disc, no glow from above, and he does not move.
+// What Allah does has no picture: at the words of the answer and of the rescue (21:88, words 1-5) nothing changes, not even the breathing of the light.
+// The hour changes after them, very slowly: the same water, the surface above it in the first grey of a day; no ray, no disc, no glow from above,
+// and he does not move.
 // Every time comes from render_data (narration marks, recited words, cards).
 //
 // SHOTS   cover   the light alone in the deep, the night surface far above it
@@ -12,8 +13,8 @@
 //   deep   «والبحر»                          under the surface: we sink, it is lost above us
 //          «وبطن الحوت»                      nothing but the dark; the light comes up into the picture from below, far away
 //          21:87                             the same take: nearer, very slowly, half a circle around the light
-//          «فاستجبنا له دعاءه»                unchanged
-//          «وخلصناه من غم هذه الشدة»          the dark grows a little less; the lens looks up along the light: the calm surface, grey
+//          21:88, words 1-5                  unchanged
+//          21:88, from word 6                the dark grows a little less; the lens looks up along the light: the calm surface, grey
 //   end card                                 the grey surface from below, the light at the foot of the picture
 import { film, light } from '../story3d.js';
 import { ocean } from '../ocean3d.js';
@@ -22,8 +23,8 @@ import { deep } from '../deep3d.js';
 let F;
 
 async function setup(K, D) {
-  const L = K.lerp, io = K.ease.inOutSine, P = K.prog, ss = K.sstep, mk = (n, i) => D.narration[n].marks[i][1], W = D.quran[0].words, out = K.card('outro').start, dur = D.duration;
-  const T = { night: K.card('hook').end + 0.15, sea: mk(0, 5) - 0.06, belly: mk(0, 6), call: W[0].s, said: W[W.length - 1].e, saved: mk(1, 3), rest: D.narration[1].end, end: out };
+  const L = K.lerp, io = K.ease.inOutSine, P = K.prog, ss = K.sstep, mk = (n, i) => D.narration[n].marks[i][1], W = D.quran[0].words, A = D.quran[1].words, out = K.card('outro').start, dur = D.duration;
+  const T = { night: K.card('hook').end + 0.15, sea: mk(0, 5) - 0.06, belly: mk(0, 6), call: W[0].s, said: W[W.length - 1].e, saved: A[4].e + 0.05, rest: A[A.length - 1].e + 0.4, end: out };
   const sea = ocean({ seed: 5, slow: 0.75, waves: [[88, 2.5, 0], [57, 1.3, 14], [39, 0.75, -20]], chop: 1.0 }), under = deep({ length: 32 }), NOW = D.clock?.night ?? 210;
   const NIGHT = { sat: 1.0, con: 0.30, expo: 1.30, tint: [1, 1, 1] }, DEEP = { sat: 1.0, con: 0.28, expo: 1.0, tint: [1, 1, 1] };
   const SKY = { dir: [0.10, 0.90, 0.30], dark: '#161f22', light: '#8fa6a9', k: 0.32 };
@@ -34,9 +35,9 @@ async function setup(K, D) {
   // the way of the lens: distance to the light, half a circle around it, height above its foot
   const near = (t) => L(Math.log(15.5), Math.log(6.3), P(t, T.belly, T.end) * 0.55 + 0.45 * io(P(t, T.belly, T.end)));
   const sunk = (t) => io(P(t, T.sea - 0.55, T.belly + 1.2));
-  const eye = (t) => { const low = io(P(t, T.saved - 0.1, T.end - 0.1)), d = Math.exp(near(t)) + 1.6 * low, a = L(-0.42, 0.42, io(P(t, T.belly, T.end))), z = L(-0.9, HIM[2] + L(1.5, 0.5, P(t, T.belly, T.said)), sunk(t)) - 3.4 * low;
+  const eye = (t) => { const low = io(P(t, T.saved, T.end + 0.3)), d = Math.exp(near(t)) + 1.6 * low, a = L(-0.42, 0.42, io(P(t, T.belly, T.end))), z = L(-0.9, HIM[2] + L(1.5, 0.5, P(t, T.belly, T.said)), sunk(t)) - 3.4 * low;
     return [d * Math.sin(a), -d * Math.cos(a), z + 0.05 * Math.sin(t * 0.7)]; };
-  const deepCam = (t) => { const e = eye(t), up = io(P(t, T.rest + 0.25, T.end + 0.45)), k = sunk(t), a = aim(d1(), 'd1', from(...e), HIM, 540, L(1075, 1800, up)); return { ...a, yaw: a.yaw - 27 * (1 - io(P(t, T.belly - 0.25, T.belly + 1.9))), pitch: L(17, a.pitch, io(k)), roll: 0.8 * Math.sin(t * 0.23) }; };
+  const deepCam = (t) => { const e = eye(t), up = io(P(t, T.rest + 0.25, T.end + 0.5)), k = sunk(t), a = aim(d1(), 'd1', from(...e), HIM, 540, L(1075, 1800, up)); return { ...a, yaw: a.yaw - 27 * (1 - io(P(t, T.belly - 0.25, T.belly + 1.9))), pitch: L(17, a.pitch, io(k)), roll: 0.8 * Math.sin(t * 0.23) }; };
   const coverCam = (t) => { const u = P(t, 0, T.night); return aim(d1(), 'd1', from(L(-1.0, 0.6, u), L(-11.8, -10.8, u), HIM[2] - 1.0), HIM, 540, 1130); };
   // the light breathes with the recited words: up in a quarter of a second, slowly down again
   const breath = (t) => W.reduce((v, w) => Math.max(v, ss(w.s - 0.12, w.s + 0.25, t) * Math.exp(-Math.max(0, t - w.s - 0.25) * 1.0)), 0) * (1 - ss(T.said, T.said + 0.8, t));
@@ -60,9 +61,9 @@ async function setup(K, D) {
       cam: (u, t) => { const go = 3.0 * (t - T.night), x = -18 + 0.52 * go, y = -31 + 0.85 * go, w = Math.max(0.6 * sea.height(x, y, NOW + t, 4), sea.clear(x, y, 19, 31, NOW + t) - 1.7), d = K.ease.inCubic(P(t, T.sea - 0.55, T.sea)); return rise('s2', { z: go, pitch: L(-3.4, -5.0, u) - 3 * d, roll: 1.4 * Math.sin(t * 0.8) }, w - 3.0 * d); },
       over: (c, api, t) => close(c, io(P(t, T.sea - 0.36, T.sea)), t) },
     { a: T.sea, b: dur + 1, set: 'deep3d', id: 'd1', layers: ['water'], grade: DEEP, cam: (u, t) => deepCam(t),
-      water: (t) => { const day = ss(T.saved, T.end + 1.4, t), dawn = day > 0;
+      water: (t) => { const day = ss(T.saved, T.end + 1.8, t), dawn = day > 0;
         return under.at(t, { light: { p: [HIM[0], HIM[1], HIM[2] + 0.8], k: (0.9 + 0.06 * Math.sin(t * 1.3) + 0.55 * breath(t)) * L(1, 0.8, day) }, veil: 2.2, wash: 0.45, top: L(0.75, 1.25, day), dark: L(ss(T.sea + 0.3, T.belly + 0.7, t), 0.30, day), topC: dawn ? '#5d8079' : undefined,
-          surface: dawn ? { k: day, col: '#8fa09c', dark: '#1a3a39', murk: 0.020, slope: 0.85 } : { ...NIGHTSKY, k: 1 - ss(T.belly - 0.1, T.belly + 0.7, t) } }); },
+          surface: dawn ? { k: day, col: '#8fa09c', dark: '#1a3a39', murk: 0.024, slope: 0.62 } : { ...NIGHTSKY, k: 1 - ss(T.belly - 0.1, T.belly + 0.7, t) } }); },
       under: (c, api, t) => under.specks(c, api, t, { at: [0, 0, HIM[2] + 0.8], amb: L(0.10 * (1 - ss(T.belly, T.belly + 0.8, t)) + 0.025, 0.12, ss(T.saved, T.end, t)), k: 1 + 0.4 * breath(t), blur: speed(t) }),
       over: (c, api, t) => air(c, t), cast: (t) => [him(t)] },
   ];

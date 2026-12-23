@@ -9,6 +9,8 @@
 //   sea.spray(c, api, t, { at: [x,y], span, n })   drops and mist torn off the crests (drawn in 2D, in over())
 // Options of at(): lamp { p: [x,y,z], k }: a warm light over the water; hull { x, y, z, heading, scale, lean { roll, r, pivot } }: no water inside the ship, foam along it (lean: the layer's roll, the picture's right, its pivot above z);
 //   ring { p: [x,y], t0, k }: rings that widen; under { p: [x,y,z], k, col }: a light below the surface; sky { dark, light, dir, k }; deep, crest, foam (colours)
+//   shore { line: [a, l, p, a, l, p], slope, sand, k }: land at y > a sin(x/l + p) + a sin(x/l + p): the waves die towards it, the sand shows through the last water, a thin foam line comes and goes
+//   sky { low }: the colour of the sky near the horizon, for a calm sea that mirrors it (default: dark)
 const rad = Math.PI / 180, rnd = (s) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const NW = 26;                                                                 // waves in the normals; the first NV of them also move the surface
 const NV = 17;
@@ -22,20 +24,21 @@ float fb(vec2 p) { return 0.55 * vn(p) + 0.3 * vn(p * 2.1 + 7.3) + 0.15 * vn(p *
 vec2 dn(vec2 p) { vec2 i = floor(p), f = fract(p), u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0), d = 30.0 * f * f * (f * (f - 2.0) + 1.0);      // slope of a smooth noise
   float a = h21(i), b = h21(i + vec2(1, 0)), c = h21(i + vec2(0, 1)), e = h21(i + vec2(1, 1)); return d * vec2(b - a + (a - b - c + e) * u.y, c - a + (a - b - c + e) * u.x); }`;
 const VS = `#version 300 es
-precision highp float; in vec2 a; uniform vec3 cP, cF, cR, cU; uniform vec2 cTan, span, org; uniform float yaw; out vec2 p0; out vec3 wp; out float amp;${COMMON}
+precision highp float; in vec2 a; uniform vec3 cP, cF, cR, cU; uniform vec2 cTan, span, org; uniform float yaw, shoreK; uniform vec3 shA, shB; out vec2 p0; out vec3 wp; out float amp;${COMMON}
 void main() {
   float an = yaw + (a.x - 0.5) * span.x, r = 0.45 * exp(a.y * log(7000.0 / 0.45)); p0 = org + r * vec2(cos(an), sin(an)); float gap = max(r * 0.0186, r * span.x / 400.0);
-  vec3 w = vec3(p0, 0.0);
+  vec3 w = vec3(p0, 0.0); float die = shoreK > 0.0 ? mix(1.0, 0.12 + 0.88 * smoothstep(0.0, 34.0, shA.x * sin(p0.x / shA.y + shA.z) + shB.x * sin(p0.x / shB.y + shB.z) - p0.y), shoreK) : 1.0;
   for (int i = 0; i < ${NV}; i++) { float f = smoothstep(2.0, 4.5, wq[i].z / gap) * exp(-r / (wq[i].z * 26.0)); float th = dot(wv[i].xy, p0) + wv[i].w, s = sin(th), c = cos(th);
     w.z += wv[i].z * f * c; w.xy -= wv[i].xy / wq[i].y * wq[i].x * wv[i].z * f * s; }
-  wp = w; vec3 q = w - cP; float c = dot(q, cF); gl_Position = vec4(dot(q, cR) / cTan.x, dot(q, cU) / cTan.y, c * 1.0000667 - 0.4000133, c);
+  if (shoreK > 0.0) { w.z *= die; w.xy = mix(p0, w.xy, die); } wp = w; vec3 q = w - cP; float c = dot(q, cF); gl_Position = vec4(dot(q, cR) / cTan.x, dot(q, cU) / cTan.y, c * 1.0000667 - 0.4000133, c);
 }`;
 const FS = `#version 300 es
 precision highp float; in vec2 p0; in vec3 wp; out vec4 o;${COMMON}
 uniform vec3 cP, lampP, lampC, skyD, skyL, skyV, deep, crest, foamC, mist, underP, underC; uniform vec4 hull, hull2, lean, ring; uniform vec2 wind; uniform float t, skyK, foamK, px, haze, body, ripple;
+uniform float shoreK, slope; uniform vec3 shA, shB, sandC, skyLow;
 uniform float sat, con, expo; uniform vec3 tint;
 vec3 grade(vec3 c) { c *= expo * tint; float l = dot(c, vec3(0.299, 0.587, 0.114)); c = mix(vec3(l), c, sat); c = clamp(c, 0.0, 1.0); return mix(c, c * c * (3.0 - 2.0 * c), con); }
-vec3 sky(vec3 d) { float h = max(d.z, 0.0); vec3 c = mix(skyD * 1.25, skyD * 0.70, smoothstep(0.0, 0.6, h)); float g = max(dot(d, skyV), 0.0); return c + skyL * skyK * (0.75 * pow(g, 5.0) + 0.55 * pow(g, 40.0)) ; }
+vec3 sky(vec3 d) { float h = max(d.z, 0.0); vec3 c = mix(skyD * 1.25, skyD * 0.70, smoothstep(0.0, 0.6, h)); if (skyLow.r >= 0.0) c = mix(skyLow, c, smoothstep(0.02, 0.42, h)); float g = max(dot(d, skyV), 0.0); return c + skyL * skyK * (0.75 * pow(g, 5.0) + 0.55 * pow(g, 40.0)) ; }
 float side(vec3 w, out float lx) {                                             // metres outside the hull at this height of the water
   vec3 g = vec3(w.xy - hull.xy, w.z - hull2.y - hull2.w); float q = dot(g.xy, lean.xy); g = vec3(g.xy + lean.xy * (q * (lean.w - 1.0) + g.z * lean.z), g.z * lean.w - q * lean.z + hull2.w);   // the hull leans with its picture
   vec2 d = g.xy / hull2.x; lx = dot(d, hull.zw); float ly = -d.x * hull.w + d.y * hull.z, v = clamp((g.z / hull2.x + 1.0) / 2.72, 0.02, 1.0);
@@ -64,6 +67,10 @@ void main() {
   vec3 l = lampP - wp; float ld = length(l); l /= ld; vec3 hv = normalize(l + v); float nh = max(dot(n, hv), 0.0), at = 1.0 / (1.0 + ld * ld * 0.018), ll = max(dot(n, l), 0.0); vec3 warm = lampC * at; c += warm * (1.3 * pow(nh, 260.0) + 0.16 * pow(nh, 40.0) + 0.012 * ll);
   // a light below the surface: it glows through the water, bent by the waves
   if (underC.b > 0.0) { vec3 to = underP - wp, dr = normalize(vec3(-v.xy - n.xy * 0.30, -v.z)); float dd = length(to), q = length(cross(to, dr)), w2 = 0.40 + 0.10 * dd * dd; c += underC * (0.62 * exp(-q * q / w2) + 0.20 * exp(-q / (0.7 + 0.25 * dd))) * exp(-dd * 0.24) * (1.0 - fr); }
+  float inshore = 0.0;
+  if (shoreK > 0.0) { float off = shA.x * sin(wp.x / shA.y + shA.z) + shB.x * sin(wp.x / shB.y + shB.z) - wp.y, dep = max(off, 0.0) * slope; c = mix(c, sandC * (0.55 + 0.45 * exp(-dep * 3.0)) * (0.8 + 0.4 * n.z), shoreK * 0.85 * exp(-dep * 5.5) * (1.0 - fr));
+    float wob = fb(vec2(wp.x * 0.16, t * 0.05)) * 2.4 + 0.5 * fb(wp.xy * 0.9), T = t * 0.16; for (int i = 0; i < 3; i++) { float ph = fract(T + float(i) / 3.0 + 0.25 * vn(vec2(wp.x * 0.05, float(i) * 7.0))), at = mix(7.5, -0.7, 1.0 - (1.0 - ph) * (1.0 - ph)) + 1.2 - wob; float a = smoothstep(0.0, 0.25, ph) * (1.0 - smoothstep(0.75, 1.0, ph)); inshore = max(inshore, a * exp(-pow((off - at) / (0.16 + 0.35 * ph), 2.0)) + 0.35 * a * (1.0 - smoothstep(0.0, 1.6, off - at)) * step(at, off)); }
+    inshore *= shoreK; }
   // foam: it breaks where the surface is squeezed at a crest, tears into lace behind it, streaks with the wind, boils along the hull.
   // cov = how much of the water is covered here; the bubbles (a fine noise) decide where exactly
   float big = fb(p0 * 0.30 + 3.0), up = 0.045 * clamp(wp.z, -2.0, 5.0), d1 = smoothstep(1.1, 0.25, foot), d2 = smoothstep(0.30, 0.05, foot);
@@ -72,7 +79,7 @@ void main() {
   float grain = 0.55 * smoothstep(0.22, 0.78, bub) + 0.45 * smoothstep(0.25, 0.75, mic), strk = smoothstep(0.50, 0.80, fb(vec2(dot(p0, wind) * 0.09, dot(p0, wx) * 0.9))) * 0.34;
   if (hull2.x > 0.0) { float w = max(out_, 0.0); brk = max(brk, exp(-w / 0.50) * 0.95 * hull2.z); old = max(old, exp(-w / 2.4) * 0.60 * hull2.z); c *= 1.0 - 0.45 * exp(-w / 0.9); }
   float f1 = smoothstep(1.00 - brk, 1.42 - brk, 0.18 + 0.95 * grain * (0.55 + 0.9 * tuft)), f2 = smoothstep(1.0 - max(old, strk), 1.25 - max(old, strk), 0.62 * net * net + 0.42 * grain);
-  float f = clamp(max(f1, f2 * 0.80) * foamK, 0.0, 1.0) * (0.45 + 0.75 * grain) * smoothstep(420.0, 60.0, dist); f = min(f, 1.0);
+  float f = clamp(max(max(f1, f2 * 0.80) * foamK, inshore * (0.35 + 0.8 * net)), 0.0, 1.0) * (0.45 + 0.75 * grain) * smoothstep(420.0, 60.0, dist); f = min(f, 1.0);
   vec3 fl = foamC * (skyD * 2.0 + skyL * skyK * 0.62 * max(dot(n, normalize(skyV + vec3(0, 0, 0.6))), 0.0) + warm * (0.05 + 0.34 * ll) * (0.5 + 0.8 * grain)); c = mix(c, fl, f * 0.88);
   c = mix(mist, c, exp(-dist * haze)); o = vec4(grade(pow(max(c, 0.0), vec3(1.0 / 2.2))), 1.0);
 }`;
@@ -127,7 +134,7 @@ export function ocean({ seed = 1, slow = 0.82, wind = 200, waves = [[74, 3.1, 0]
       for (const [i, j] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [-1, 0], [1, 0]]) { const d = [0, 1].map((c) => cam.f[c] + cam.r[c] * i * cam.tan[0] + cam.u[c] * j * cam.tan[1]), a1 = Math.atan2(d[1], d[0]) - yaw; half = Math.max(half, Math.abs(Math.atan2(Math.sin(a1), Math.cos(a1)))); }
       half = pit - Math.atan(cam.tan[1]) < -1.15 ? Math.PI : Math.min(Math.PI, half + 0.40); const h = o.hull, r = (h?.heading || 0) * rad, sv = s.dir || [-0.5, 0.8, 0.28], sl = Math.hypot(...sv);
       for (const [n, v] of Object.entries({ cP: cam.p, cF: cam.f, cR: cam.r, cU: cam.u, cTan: cam.tan, span: [half * 2, 0], org: stands(cam.p[0] - 0.8 * cam.f[0], cam.p[1] - 0.8 * cam.f[1], t, NV, 9).slice(0, 2), yaw, t, px: 2 * cam.tan[1] / sh, wind: [Math.cos(wind * rad), Math.sin(wind * rad)],
-        lampP: o.lamp?.p || [0, 0, 50], lampC: lin(o.lamp?.col || '#ffb45e').map((v) => v * (o.lamp?.k ?? 0)), skyD: lin(s.dark || '#26363c'), skyL: lin(s.light || '#a9c0c6'), skyV: sv.map((v) => v / sl), skyK: s.k ?? 0.5, deep, crest: lin(o.crest || '#2f5a4c'), body: o.body ?? 1, ripple: o.ripple ?? 1, foamC: lin(o.foam || '#b9c6c8'), foamK: o.foamK ?? 1, mist: lin(o.mist || '#2a3a40'), haze: o.haze ?? 0.0045,
+        lampP: o.lamp?.p || [0, 0, 50], lampC: lin(o.lamp?.col || '#ffb45e').map((v) => v * (o.lamp?.k ?? 0)), skyD: lin(s.dark || '#26363c'), skyL: lin(s.light || '#a9c0c6'), skyLow: s.low ? lin(s.low) : [-1, 0, 0], shoreK: o.shore ? o.shore.k ?? 1 : 0, slope: o.shore?.slope ?? 0.075, shA: (o.shore?.line || [0, 1, 0, 0, 1, 0]).slice(0, 3), shB: (o.shore?.line || [0, 1, 0, 0, 1, 0]).slice(3), sandC: lin(o.shore?.sand || '#a08a68'), skyV: sv.map((v) => v / sl), skyK: s.k ?? 0.5, deep, crest: lin(o.crest || '#2f5a4c'), body: o.body ?? 1, ripple: o.ripple ?? 1, foamC: lin(o.foam || '#b9c6c8'), foamK: o.foamK ?? 1, mist: lin(o.mist || '#2a3a40'), haze: o.haze ?? 0.0045,
         hull: h ? [h.x || 0, h.y || 0, Math.cos(r), Math.sin(r)] : [0, 0, 1, 0], hull2: h ? [h.scale || 1, h.z || 0, h.foam ?? 1, h.lean ? h.lean.pivot || 0 : 0] : [0, 0, 0, 0], lean: h?.lean ? [h.lean.r[0], h.lean.r[1], Math.sin(h.lean.roll), Math.cos(h.lean.roll)] : [0, 0, 0, 1], ring: o.ring ? [...o.ring.p, Math.max(0, t - o.ring.t0), o.ring.k ?? 0.6] : [0, 0, 0, 0], underP: o.under?.p || [0, 0, -9], underC: o.under ? lin(o.under.col || '#4aa6f0').map((v) => v * (o.under.k ?? 1)) : [0, 0, 0],
         sat: grade.sat ?? 1.18, con: grade.con ?? 0.35, expo: grade.expo ?? 1.08, tint: grade.tint ?? [1.02, 1, 0.97] })) set(n, v);
       gl.enable(gl.DEPTH_TEST); gl.drawElements(gl.TRIANGLES, P.n, gl.UNSIGNED_INT, 0);
