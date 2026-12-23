@@ -31,10 +31,11 @@ export function birds(c, K, t, { n = 5, y = 420, x0 = -80, v = 150, s = 11, col 
   for (let i = 0; i < n; i++) { const r = (k) => K.rnd(i + seed * 31, k), x = x0 - 95 * i * (0.7 + 0.6 * r(1)) * Math.sign(v) + v * (t - from) * (0.9 + 0.16 * r(2)), yy = y + 120 * (r(3) - 0.5) + 20 * Math.sin(t * 1.3 + i * 2), f = Math.sin(t * (9 + 3 * r(4)) + i * 2), k = s * (0.8 + 0.5 * r(5)); if (x < -60 || x > W + 60) continue;
     c.strokeStyle = col; c.lineWidth = k * 0.2; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - k, yy - k * 0.7 * f); c.quadraticCurveTo(x - k * 0.4, yy - k * 0.45 * f - 1, x, yy); c.quadraticCurveTo(x + k * 0.4, yy - k * 0.45 * f - 1, x + k, yy - k * 0.7 * f); c.stroke(); }
 }
-// a soft band of haze behind the title, darker than the sky: long edges above and below; col = what the sky is multiplied by
+// the sky behind the title a little deeper: full at the top edge of the picture, gone at the horizon, so that no band and no cloud is seen;
+// col = what the sky is multiplied by
 export function band(c, a, col = [150, 150, 160]) {
-  if (a < 0.01) return; const g = c.createLinearGradient(0, 40, 0, 800), w = (k) => `rgb(${col.map((v) => Math.round(255 - (255 - v) * k * a))})`; [[0, 0], [0.16, 0.22], [0.34, 0.85], [0.46, 1], [0.66, 0.9], [0.84, 0.3], [1, 0]].forEach(([p, k]) => g.addColorStop(p, w(k)));
-  c.save(); c.globalCompositeOperation = 'multiply'; c.fillStyle = g; c.fillRect(0, 40, W, 760); c.restore();
+  if (a < 0.01) return; const g = c.createLinearGradient(0, 0, 0, 800), w = (k) => `rgb(${col.map((v) => Math.round(255 - (255 - v) * k * a))})`; [[0, 1], [0.55, 0.96], [0.72, 0.74], [0.88, 0.24], [1, 0]].forEach(([p, k]) => g.addColorStop(p, w(k)));
+  c.save(); c.globalCompositeOperation = 'multiply'; c.fillStyle = g; c.fillRect(0, 0, W, 800); c.restore();
 }
 
 // ---- the men of the town: the sprites of people3d.js in other cloth colours, so that they are not the men of Musa's village. The colours go

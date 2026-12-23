@@ -53,7 +53,7 @@ async function setup(K_, D) {
 
   const shots = [
     { a: 0, b: T.street, ...S.rd, cam: (u) => ({ x: L(0.25, -0.25, u), z: L(0, 1.3, io(u)), yaw: L(-1.2, -2.6, io(u)) }),
-      over: (c, api, t) => { band(c, 1 - ss(T.street - 0.75, T.street - 0.15, t), [190, 201, 218]); birds(c, K, t, { n: 5, y: 520, v: -58, x0: 760, s: 8 }); }, under: (c, api, t) => haze(c, api, t, [-12, -18, 17.5]),
+      over: (c, api, t) => { band(c, 1 - ss(T.street - 0.75, T.street - 0.15, t), [146, 162, 192]); birds(c, K, t, { n: 5, y: 520, v: -58, x0: 760, s: 8 }); }, under: (c, api, t) => haze(c, api, t, [-12, -18, 17.5]),
       cast: (t) => [light('yunus', 0, { at: coverAt(t), h: 2.0, walk: 1 })] },
     { a: T.street, b: T.square, ...S.st, cam: (u) => { const e = L(u, io(u), 0.5); return { x: L(0.18, -0.18, e), z: L(0.05, 1.25, e), y: L(-0.05, 0.06, e), yaw: L(0.7, -0.9, e) }; }, focus: (u) => ({ dist: L(12.6, 7.4, u), k: 1.3 }),
       under: (c, api, t) => haze(c, api, t, [0, 3, 21.2], { spread: [1.6, 5], n: 70, a: 0.13 }), over: (c, api, t) => birds(c, K, t, { n: 4, y: 640, v: 40, x0: 470, s: 6, from: T.street, col: 'rgba(70,60,60,0.6)' }),
@@ -81,5 +81,5 @@ async function setup(K_, D) {
 export default {
   style: 'story', setup, draw: (c, t) => (CUTS.length ? drawWithCuts(c, K, F, t, CUTS) : F.draw(c, t)), empty: (t) => F.empty(t),
   hookRegion: { top: 250, bottom: 690 }, hookBias: 0.12, endRegion: { top: 220, bottom: 1180 }, endBias: 0.2,
-  scrim: 0.22, hookShimmer: 0, vignette: 0.28, grain: 0.02,
+  scrim: 0.22, hookScrim: 0.05, hookShimmer: 0, vignette: 0.28, grain: 0.02,
 };

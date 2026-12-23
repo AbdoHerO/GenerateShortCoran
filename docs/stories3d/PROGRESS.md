@@ -91,3 +91,5 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
 - For the owner's ear, new sentences: Musa YouTube p5_03 («شرطتَ»), p6_05 («والفضة»).
 - 15:34: Yunus and Musa data repaired, marks in every piece (Musa YouTube 2 and 3 never had them: prepared again now). **Yunus Part 1 ship shots accepted** (sheets looked at; the whole part still needs
   motion, SET3D and the town half's sheet, town writer). Sea writer: Part 3, then 5. Running after each other: checks of `musa_khidr` YouTube 5, 6, 4 (then back into the queue), word times and data of Nuh and Ibrahim.
+- 15:50: **Yunus Part 1 accepted** (whole part, both versions: SET3D OK, weakest motion 2.87 %; sheets looked at; sound not heard). Part 6 staged on the new texts, waits for `town_lane st`, `v1`, `town_shore b1`.
+  `musa_khidr` YouTube 5: SET3D OK, weakest motion 8.06 % → back in the queue before `videoyt musa_khidr 2`; 6 and 4 being checked.
