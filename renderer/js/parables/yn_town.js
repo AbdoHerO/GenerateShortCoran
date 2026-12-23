@@ -49,3 +49,9 @@ export function goer(P, man, spot, { goes = 1e6, flip = false, mirror = false, p
 // a man seen in a mirror: the sprites are lit from the left, so in the morning, with the sun on the right, his picture is turned over; the shadow
 // that the sun throws on the ground is not (it is drawn first, as it is).
 export const mirrored = (f) => { const d = f.draw; return { ...f, draw(c, api, q) { if (!q.done) q.ground(c, api, q); const p = api.project(q.at ? [q.at[0], q.at[1], q.at[2] ?? api.set.groundZ(api.id, q.at[0], q.at[1])] : api.set.spot(api.id, ...q.spot)); c.save(); c.translate(p.x, 0); c.scale(-1, 1); c.translate(-p.x, 0); d(c, api, q); c.restore(); } }; };
+
+// when the narrator says a word: its place among the letters of the piece -> the nearest mark of the speech recognition ([share of the letters, time])
+export const sayings = (D) => (x) => {
+  for (const n of D.narration) { const txt = n.text.replace(/[\u064B-\u0652\u0670]/g, ''), i = txt.indexOf(x); if (i < 0) continue; const q = i / txt.length, m = n.marks.reduce((a, b) => (Math.abs(b[0] - q) < Math.abs(a[0] - q) ? b : a)); if (Math.abs(m[0] - q) > 0.03) throw new Error('no word time for a clause of ' + n.verse); return m[1]; }
+  throw new Error('a clause of the narration is missing');
+};
