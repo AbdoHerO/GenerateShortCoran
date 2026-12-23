@@ -82,8 +82,8 @@ def sack(seed, h, mat, rope):
     t = np.linspace(0, 4 * math.pi, 40); return [g, ship3d.ropes(f"neck{seed}", [(np.stack([.085 * h * np.cos(t) + .075 * h, .085 * h * np.sin(t), .865 * h + .012 * t / 6], -1), .012)], rope, Matrix.Identity(4))]
 
 
-def cargo(s, near="ship"):
-    """The goods along both sides; the middle of the deck stays free."""
+def cargo(s, near="ship", stern=True):
+    """The goods along both sides; the middle of the deck stays free. stern=False: nothing at the very stern, where the deck camera stands."""
     rope = ship3d.plain("cargo_rope", srgb("#7a5f3c")); m1, m2, m3 = cloth_mat("hess1", (1.15, .95, .70)), cloth_mat("hess2", (.80, .62, .46)), cloth_mat("hess3", (.95, .55, .36))
     def put(obs, lx, ly, rz, up=0.0, layer="ship", tilt=0.0):
         for o in obs:
@@ -94,6 +94,8 @@ def cargo(s, near="ship"):
          (4.05, .25, 88, .95, .60, .52, m1, 0), (-1.1, 1.32, 3, .95, .6, .5, m2, 0), (2.72, .95, -4, .86, .58, .46, m2, .98), (3.18, -.82, 6, .84, .56, .44, m3, .95), (-3.95, .10, 90, 1.0, .62, .56, m2, 0), (-3.98, -.02, 84, .92, .58, .48, m1, .54), (-3.92, .06, 96, .84, .54, .42, m3, 1.00),
          (.35, 1.28, -3, .92, .58, .48, m1, .96), (-.62, 1.30, 4, .84, .54, .44, m3, .50), (.02, -1.30, 3, .90, .58, .48, m3, .54), (.10, -1.28, -5, .84, .54, .44, m1, 1.01), (2.30, 1.0, 5, .80, .54, .42, m1, 1.0), (3.45, -.80, -6, .80, .54, .42, m2, 1.37)]
     for i, (lx, ly, rz, l, w, h, m, up) in enumerate(B):
+        if lx < -3.8 and not stern:
+            continue
         put(bale(i, l, w, h, m, rope), lx, ly, rz, up)
     for i, (lx, ly, h, m, ti) in enumerate([(1.35, 1.22, .78, m1, 5), (1.72, 1.12, .70, m2, -6), (1.25, -1.26, .74, m3, 4), (1.66, -1.16, .80, m1, -5), (2.10, -1.12, .68, m2, 6), (-1.55, -1.24, .72, m1, 5), (-1.95, -1.22, .64, m3, -4)]):
         put(sack(i, h, m, rope), lx, ly, 40 * i, 0, "ship", ti)
@@ -107,8 +109,8 @@ def cargo(s, near="ship"):
             x, y, z = deck(lx, ly); s.put(o, x, y, k / max(o["size"][:2]), rz, layer="ship" if lx > -2.5 else near, z=z)
     # lashings over the goods, rail to rail
     L = []; rl = lambda lx, sd: np.array(world(*(ship3d.hull(np.interp(lx, ship3d.X(np.linspace(-1, 1, 99), 1.0), np.linspace(-1, 1, 99)), 1.0) * (1, sd, 1))))      # noqa: E731
-    for lx, sd, tops in ((2.62, 1, [(1.30, 1.04), (.70, 1.02)]), (.15, 1, [(1.55, .99), (1.05, 1.0)]), (3.2, -1, [(1.15, .99), (.60, .95)])):
-        p = [rl(lx, sd)] + [np.array(deck(lx, sd * a, b)) for a, b in tops] + [np.array(deck(lx + .05, sd * (tops[-1][0] - .12), .03))]; L.append((np.array(p), .016))
+    for lx, sd, tops in ((2.62, 1, [(1.17, 1.43), (.85, 1.42)]), (.36, 1, [(1.44, 1.46), (1.11, 1.45)]), (3.2, -1, [(1.05, 1.42), (.74, 1.40)])):
+        p = [rl(lx, sd)] + [np.array(deck(lx, sd * a, b)) for a, b in tops] + [np.array(deck(lx + .05, sd * (tops[-1][0] - .06), .03))]; L.append((np.array(p), .016))
     s.add(ship3d.ropes("lashings", L, rope, Matrix.Identity(4)), "ship")
 
 
@@ -127,9 +129,9 @@ def lamp(s, power):
     return c
 
 
-def build(s, shots=None, power=620, near="ship", cool=2.4, seen=.045, fill=.09, exposure=.6):
+def build(s, shots=None, power=620, near="ship", cool=2.4, seen=.045, fill=.09, exposure=.6, stern=True):
     v._M.clear()
     ship3d.ship(s, 0, 0, 0, sail="reefed", layer="ship", scale=S, z=Z0, brace=66, band="#a8622c", cloth=(.80, .73, .66), rope=.014)
-    cargo(s, near); lamp(s, power)
+    cargo(s, near, stern); lamp(s, power)
     s.light(hdr="overcast_soil_puresky", turn=180, sun=cool, sun_col=(.62, .82, .88), sun_dir=(.62, -.60, -.50), sky_tint=(.72, .96, .96), seen=seen, fill=fill, exposure=exposure, look="AgX - Medium High Contrast")
     bpy.data.objects["sun"].data.angle = math.radians(40)                      # the light behind the clouds: broad and soft

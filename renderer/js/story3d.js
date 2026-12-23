@@ -85,9 +85,9 @@ export async function film(K, D, { sets, shots, base = BASE }) {
     // for renderer/tests/set3d_check.mjs: share of the frame where the camera sees past a plate (must be 0). Outdoors only
     // what lies below the horizon counts (above it an empty pixel is sky); a set without a sky (interior) counts whole.
     empty(t) {
-      const S = shots[at(t)], u = prog(S, t), st = SET[S.set], cam = st.camera(S.id, S.cam ? S.cam(u, t) : {}), [c, x] = K.mk(135, 240);
-      x.drawImage(st.render(S.id, cam, t, S.layers || st.layers(S.id), { move: S.move?.(t, u), water: S.water?.(t, u), world: S.world?.(t, u) }), 0, 0, 135, 240);
-      const hz = st.project(cam, [cam.p[0] + cam.f[0] * 1e4, cam.p[1] + cam.f[1] * 1e4, cam.p[2]]).y / 8, y0 = st.hasSky(S.id) ? Math.min(238, Math.max(0, Math.ceil(hz + 5))) : 0;
+      const S = shots[at(t)], u = prog(S, t), st = SET[S.set], cam = st.camera(S.id, S.cam ? S.cam(u, t) : {}), [c, x] = K.mk(135, 240), wd = S.world?.(t, u);
+      x.drawImage(st.render(S.id, cam, t, S.layers || st.layers(S.id), { move: S.move?.(t, u), water: S.water?.(t, u), world: wd }), 0, 0, 135, 240);
+      const hz = st.project(cam, [cam.p[0] + cam.f[0] * 1e4, cam.p[1] + cam.f[1] * 1e4, cam.p[2]]).y / 8, y0 = st.hasSky(S.id) ? Math.min(238, Math.max(0, Math.ceil(hz + 5 + (wd ? (120 * Math.abs(wd.pitch || 0) / cam.tan[1] + 68 * Math.abs(wd.roll || 0)) / 57.3 : 0)))) : 0;      // on board: the sea leans
       const p = x.getImageData(0, y0, 135, 240 - y0).data; let n = 0; for (let k = 3; k < p.length; k += 4) if (p[k] < 250) n++; return n / (135 * 240);
     },
   };
