@@ -1,4 +1,12 @@
 {
+ "a02": {
+  "creative": "حكاية العلم - أسد أفزع الغزلان - a02",
+  "import_id": "cmy0nispn04jw3dqbdaeobt7e",
+  "published_at": "2026-12-23T21:37:15+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0nkd4004pe0utjeagakqqw",
+  "video_sha256": "39a0d3bfcc5b5056fc67fc395c4a91e66db0000da9b5c74f8598aa90485cf5a6"
+ },
  "b01": {
   "creative": "تربية النفس - لا تحاسب والدك - b01",
   "import_id": "cmxzxl9hm03tg3dqbuq84z56x",
@@ -1549,6 +1557,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxzwx4mk043d0utjzfiesusx",
   "video_sha256": "7f8d20f8aa8ee18ad31d313e168dea1bc65252dcbd6c82a74de0bb816071cadb"
  },
+ "l01": {
+  "creative": "صمم حياتك - بيت يكبر معك - l01",
+  "import_id": "cmy0nispn04jw3dqbdaeobt7e",
+  "published_at": "2026-12-23T21:37:15+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0nkl4k04pp0utj6si1wlem",
+  "video_sha256": "52040b7541a584689749b524a000cc7c99973e408f39b10e600af05d393af72d"
+ },
  "l02": {
   "creative": "صمم حياتك - لعبة المطرقة - l02",
   "import_id": "cmy0jvqae04gp3dqb566qgphd",
@@ -1604,6 +1620,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0muiaw04on0utjd8w4iwq0",
   "video_sha256": "7efb063ba346c2e7cdcfeb81fc007522ce8f9eaa5608812223ae9e2affdb0f8b"
+ },
+ "l16": {
+  "creative": "صمم حياتك - جرس كل ربع ساعة - l16",
+  "import_id": "cmy0nispn04jw3dqbdaeobt7e",
+  "published_at": "2026-12-23T21:37:15+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0nkvl504q10utjf99pl3dr",
+  "video_sha256": "402b4d80c4f904b5d396485f8db3a6ddb80962c5fa8763f2a1a7fde0a6557421"
  },
  "n01": {
   "creative": "القوة النفسية - تطفئ شمعة وتوقد جمرا - n01",
@@ -1732,6 +1756,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0j7tpg04jd0utjbtn6gdko",
   "video_sha256": "7cfda765c18ab2faf82e14f3d723580a021f8a26deba6892b64cfa3e4d45d2dd"
+ },
+ "n17": {
+  "creative": "القوة النفسية - غضب المكتب في البيت - n17",
+  "import_id": "cmy0nispn04jw3dqbdaeobt7e",
+  "published_at": "2026-12-23T21:37:15+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0nl38t04qc0utjqbpzg8fj",
+  "video_sha256": "2f69eac9cfdd438dbf5bdbf26b8b68b5f96746c3ed87ec88127750cc0ceb1f4a"
  },
  "q01": {
   "creative": "صفاء القلب - حين يصفق الجميع - q01",

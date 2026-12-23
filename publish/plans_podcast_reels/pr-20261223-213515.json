@@ -1,0 +1,244 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-213515.zip",
+ "badges": [
+  {
+   "name": "حكاية العلم",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "صمم حياتك",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  },
+  {
+   "name": "القوة النفسية",
+   "color": "#7A2B2B"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "حكاية العلم - أسد أفزع الغزلان - a02",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حكاية العلم/خيال الظل",
+   "badges": [
+    "حكاية العلم",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«أسد أفزع الغزلان» · سلسلة حكاية العلم\nد. جورج صليبا · بودكاست فنجان\nلماذا خسر المسلمون الحضارة العربية | بودكاست فنجان\nEpisode time 1469.1–1528.7 s · The desert Arabs read a story in the sky: a sleeping lion struck the ground with its tail and the gazelles leapt three times.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-hadara",
+    "shadow_play",
+    "a02"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "a02 · fanjan_hadara · video sha256 39a0d3bfcc5b",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a02/pub/alaqat_a02.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a02/pub/alaqat_a02_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a02/pub/alaqat_a02_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a02/pub/alaqat_a02_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صمم حياتك - بيت يكبر معك - l01",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صمم حياتك/عالم مصغر",
+   "badges": [
+    "صمم حياتك",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«بيت يكبر معك» · سلسلة صمم حياتك\nالبراء العوهلي · بودكاست فنجان\nكيف تصمم حياتك وتعيش راضيًا | بودكاست فنجان\nEpisode time 1523.7–1567.8 s · No house is ideal for everyone, and even the one you built for yourself stops fitting after twenty years; a life needs the same remodelling.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-design",
+    "diorama_3d",
+    "l01"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "l01 · fanjan_design · video sha256 52040b7541a5",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l01/pub/alaqat_l01.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l01/pub/alaqat_l01_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l01/pub/alaqat_l01_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l01/pub/alaqat_l01_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صمم حياتك - جرس كل ربع ساعة - l16",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صمم حياتك/عالم مصغر",
+   "badges": [
+    "صمم حياتك",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«جرس كل ربع ساعة» · سلسلة صمم حياتك\nالبراء العوهلي · بودكاست فنجان\nكيف تصمم حياتك وتعيش راضيًا | بودكاست فنجان\nEpisode time 7730.5–7777.2 s · His trick against distraction: a repeating fifteen-minute timer that asks him whether he is still on the task or lost.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-design",
+    "diorama_3d",
+    "l16"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "l16 · fanjan_design · video sha256 402b4d80c4f9",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l16/pub/alaqat_l16.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l16/pub/alaqat_l16_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l16/pub/alaqat_l16_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l16/pub/alaqat_l16_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القوة النفسية - غضب المكتب في البيت - n17",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القوة النفسية/عالم مصغر",
+   "badges": [
+    "القوة النفسية",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«غضب المكتب في البيت» · سلسلة القوة النفسية\nد. خالد بن حمد الجابر · بودكاست بدون ورق\nبناء القوة النفسية | بدون ورق 112 | د.خالد بن حمد الجابر\nEpisode time 5605.9–5664.3 s · Home is not where you dump the day; it deserves your best, and problems at work must be solved at work.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-quwwa",
+    "diorama_3d",
+    "n17"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "n17 · badwaraq_quwwa · video sha256 2f69eac9cfdd",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n17/pub/alaqat_n17.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n17/pub/alaqat_n17_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n17/pub/alaqat_n17_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n17/pub/alaqat_n17_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "a02",
+  "l01",
+  "l16",
+  "n17"
+ ],
+ "_video_sha256": {
+  "a02": "39a0d3bfcc5b5056fc67fc395c4a91e66db0000da9b5c74f8598aa90485cf5a6",
+  "l01": "52040b7541a584689749b524a000cc7c99973e408f39b10e600af05d393af72d",
+  "l16": "402b4d80c4f904b5d396485f8db3a6ddb80962c5fa8763f2a1a7fde0a6557421",
+  "n17": "2f69eac9cfdd438dbf5bdbf26b8b68b5f96746c3ed87ec88127750cc0ceb1f4a"
+ }
+}
