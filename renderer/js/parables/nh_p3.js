@@ -20,8 +20,8 @@
 //   end card                        the same picture
 import { film, light, onWords, talk } from '../story3d.js';
 import { people } from '../people3d.js';
-import { aim, birds, goer, mirrored, together, wool } from './nh_town.js';
-import { real } from './nh_ship.js';
+import { birds, goer, mirrored, together, wool } from './nh_town.js';
+import { aim, real, toScene } from './nh_ship.js';
 
 let F, K;
 
@@ -30,6 +30,7 @@ async function setup(K_, D) {
   const L = K.lerp, io = K.ease.inOutSine, P = K.prog, ss = K.sstep, dur = D.duration, N = D.narration, Q = D.quran, end = (q) => q.words[q.words.length - 1].e, mid = (a, b) => (a + b) / 2, own = real(K);
   const T = { eve: K.card('hook').end + 0.15, wood: mid(end(Q[0]), Q[1].words[0].s), calm: Q[1].words[4].s - 0.06, keel: mid(end(Q[1]), N[0].start), ribs: N[0].marks[3][1] - 0.08, planks: Q[2].words[0].s - 0.10, pass: Q[2].words[2].s - 0.06, mock: Q[2].words[8].s,
     answer: Q[2].words[10].s - 0.10, go: Q[2].words[14].s, stands: mid(end(Q[2]), Q[3].words[0].s), out: K.card('outro').start };
+  if (K.told?.length === 6) { const V = K.told, at = toScene(K), w = (n, i) => V[n].marks[i][1]; Object.assign(T, { wood: at(mid(V[1].end, V[2].start)), calm: at(w(2, 7) - 0.1), mock: at(w(4, 7)), answer: at(mid(V[4].end, V[5].start)) }); }
   const O = (n, id, k) => ({ set: `nuh_yard_${n}`, id, grade: k, drift: 0.0010 }), st = (n) => F.sets[`nuh_yard_${n}`];
   const EVE = { sat: 1.00, con: 0.28, expo: 1.06, tint: [1.02, 1, 0.98] }, DAY = { sat: 1.00, con: 0.28, expo: 1.06, tint: [1.01, 1, 0.99] };
   // dust that the wind carries low over the ground, far and wide; a lighter breath near the lens
@@ -41,26 +42,27 @@ async function setup(K_, D) {
   const him = (spot, t, o = {}) => light('nuh', spot, { tilt: 0.012 * Math.sin(own(t) * 1.1), ...o });
 
   // ---- the chiefs: [man, metres ahead, metres to the right]
+  // they stand left of his light and point left, at the hull behind them: never towards him
   // two of them as in Part 2; a third is the first one turned over, in other cloth. D.stub: stand-in sprites without `point` and `laugh`
   const G = { sat: 1.02, con: 0.30, expo: 1.04, tint: [1.02, 1, 0.97] }, THIRD = { grade: wool(G, 'c'), mirror: true };
   const men = await people(K, D.stub ? ['elder1:stand,turn', 'elder2:stand,turn'] : ['elder1:stand,turn,point', 'elder2:stand,turn,laugh'], { grade: G, sun: [-0.46, 0.70, -0.54], base: D.basePeople });
   const act = (man, a, spot, from, to) => men.man(man, D.stub ? 'stand' : a, spot, D.stub ? {} : { from, to });
-  const PASS = [[9.7, -2.55], [10.6, -1.45], [11.4, -3.35]], GO = [[12.5, -3.2], [13.6, -2.1], [14.6, -4.0]];
+  const PASS = [[9.7, -1.55], [10.6, -0.55], [11.4, -2.55]], GO = [[12.5, -3.2], [13.6, -2.1], [14.6, -4.0]];
 
-  const YARD = [8.3, 1.55], WHOLE = [13.0, 0.9], SIDE = [12.6, 5.0], CLOSE = [9.6, 0.2];
+  const YARD = [8.6, 1.35], WHOLE = [13.0, 0.9], SIDE = [12.4, 3.1], CLOSE = [9.6, 0.2];
   const shots = [
     { a: 0, b: T.eve, ...O('ribs', 'r1', DAY), cam: (u) => ({ x: L(0.35, -0.25, u), z: L(0.5, 0.1, io(u)), yaw: L(-3.2, -4.4, u), pitch: L(0.6, 0.2, u), zoom: 1.04 }), under: air(0.8), over: over(0.8), cast: (t) => [him([10.0, 0.75], t)] },
-    { a: T.eve, b: T.wood, ...O('eve', 'e1', EVE), cam: (u) => ({ x: L(-0.5, 0.5, u), y: L(-0.25, 0.10, io(u)), z: L(-0.6, 1.6, u), yaw: L(-1.4, 1.2, u), pitch: L(-0.8, -1.6, u), zoom: L(1.0, 1.10, u) }), under: air(1.1, { birds: { n: 5, y: 470, x0: -60, v: 62, s: 8, from: own(T.eve) } }), over: over(1), cast: (t) => [him(CLOSE, t)] },
-    { a: T.wood, b: T.calm, ...O('eve', 'e2', EVE), cam: (u) => ({ x: L(-0.32, 0.30, io(u)), y: L(0.10, 0, u), z: L(0, 0.35, u), yaw: L(-3.0, 1.6, io(u)), pitch: L(-2.4, -1.0, io(u)), zoom: 1.03 }), focus: { dist: 4.8, k: 1.0 }, under: air(0.8), over: over(1), cast: (t) => [him([9.6, 1.5], t)] },
-    { a: T.calm, b: T.keel, ...O('eve', 'e1', EVE), cam: (u) => { const c = { x: L(0.55, -0.35, u), y: L(-0.10, 0.20, u), z: L(2.3, 0.7, u), zoom: L(1.42, 1.22, u) }; return aim(st('eve'), 'e1', c, over_(CLOSE, 'eve', 'e1', 0.9), L(640, 500, u), L(890, 860, u)); }, under: air(1), over: over(1), cast: (t) => [him(CLOSE, t)] },
+    { a: T.eve, b: T.wood, ...O('eve', 'e1', EVE), cam: (u) => ({ x: L(-0.22, 0.34, u), y: L(0.02, 0.12, io(u)), z: L(0.3, 2.0, u), yaw: L(-1.2, 1.2, u), pitch: L(-0.6, -1.6, u), zoom: L(1.03, 1.10, u) }), under: air(1.1, { birds: { n: 5, y: 470, x0: -60, v: 62, s: 8, from: own(T.eve) } }), over: over(1), cast: (t) => [him(CLOSE, t)] },
+    { a: T.wood, b: T.calm, ...O('eve', 'e2', EVE), cam: (u) => ({ x: L(-0.10, 0.30, io(u)), y: L(0.10, 0, u), z: L(0.05, 0.40, u), yaw: L(-0.8, 2.0, io(u)), pitch: L(-2.4, -1.0, io(u)), zoom: 1.03 }), focus: { dist: 4.8, k: 1.0 }, under: air(0.8), over: over(1), cast: (t) => [him([9.6, 1.05], t)] },
+    { a: T.calm, b: T.keel, ...O('eve', 'e1', EVE), cam: (u) => { const c = { x: L(0.55, -0.35, u), y: L(-0.10, 0.20, u), z: L(1.8, 0.6, u), zoom: L(1.34, 1.20, u) }; return aim(st('eve'), 'e1', c, over_(CLOSE, 'eve', 'e1', 0.9), L(640, 500, u), L(890, 860, u)); }, under: air(1), over: over(1), cast: (t) => [him(CLOSE, t)] },
     { a: T.keel, b: T.ribs, ...O('keel', 'k1', DAY), cam: (u) => ({ x: L(-0.15, 0.15, u), z: L(0, 0.6, u), yaw: L(-0.6, 0.8, u), pitch: L(-0.4, 0, u) }), under: air(0.8), over: over(0.7), cast: (t) => [him([10.5, -1.6], t)] },
     { a: T.ribs, b: T.planks, ...O('ribs', 'r1', DAY), cam: (u) => ({ x: L(-0.3, 0.45, u), z: L(0.3, 1.1, u), yaw: L(2.2, 5.2, u), pitch: L(0.4, 1.2, u), zoom: 1.06 }), under: air(0.8), over: over(0.7), cast: (t) => [him([10.5, 2.6], t)] },
-    { a: T.planks, b: T.pass, ...O('planks', 'p1', DAY), cam: (u) => ({ x: L(0.2, 0.05, u), z: L(1.0, 1.4, u), yaw: L(3.6, 2.8, u), pitch: L(1.8, 1.2, u), zoom: 1.12 }), under: air(0.6), over: over(0.7), cast: (t) => [him(YARD, t)] },
-    { a: T.pass, b: T.answer, ...O('planks', 'p1', DAY), cam: (u) => ({ x: L(0.15, -0.20, u), z: L(-0.3, 0.6, io(u)), yaw: L(-1.0, -2.2, io(u)), pitch: L(0.2, 0.4, u) }), under: air(0.6), over: over(0.7),
+    { a: T.planks, b: T.pass, ...O('planks', 'p1', DAY), cam: (u) => ({ x: L(0.2, 0.05, u), z: L(0.3, 0.8, u), yaw: L(3.0, 2.2, u), pitch: L(-1.2, -1.4, u), zoom: 1.06 }), under: air(0.6), over: over(0.7), cast: (t) => [him(YARD, t)] },
+    { a: T.pass, b: T.answer, ...O('planks', 'p1', DAY), cam: (u) => ({ x: L(0.12, 0.0, u), z: L(-0.1, 0.5, io(u)), yaw: L(-1.0, -0.6, io(u)), pitch: L(0.2, 0.4, u) }), under: air(0.6), over: over(0.7),
       cast: (t) => together([mirrored(men.man('elder1', 'stand', PASS[2], { grade: THIRD.grade })), act('elder2', 'laugh', PASS[1], T.mock + 0.1, T.answer + 9), act('elder1', 'point', PASS[0], T.mock - 0.9, T.answer + 9), him(YARD, t)]) },
     { a: T.answer, b: T.stands, ...O('whole', 'w1', DAY), cam: (u) => ({ x: L(-0.35, 0.30, u), z: L(0.2, 1.7, io(u)), yaw: L(-3.6, -1.4, io(u)), pitch: L(-0.6, -0.2, u), zoom: L(1.04, 1.14, u) }), under: air(0.9), over: over(0.8),
-      cast: (t) => { const go = (man, i, d, o) => goer(men, man, GO[i], { t: own(t) - own(T.go), goes: d, ...o }); return together([go('elder1', 2, 0.1, THIRD), go('elder2', 1, 0.8), go('elder1', 0, 0.4), him(WHOLE, t, { say: 0.75 * onWords(Q[2].words, t, 10) })]); } },
-    { a: T.stands, b: dur + 1, ...O('whole', 'w1', DAY), cam: (u, t) => { const e = P(t, T.stands, T.out + 0.5), g = io(P(t, T.out - 0.3, dur)); return { x: L(0.5, -0.4, e), y: L(-0.10, 0.12, e), z: L(1.6, 0.4, e) + 0.3 * g, yaw: L(9.0, 5.6, io(e)) - 0.6 * g, pitch: L(1.2, -0.4, e), zoom: L(1.22, 1.08, io(e)) }; }, under: air(1, { birds: { n: 4, y: 360, x0: 1200, v: -58, s: 8, from: own(T.stands) + 2, seed: 3 } }), over: over(0.9), cast: (t) => [him(SIDE, t)] },
+      cast: (t) => { const go = (man, i, d, o) => goer(men, man, GO[i], { t: own(t) - own(T.go), goes: d, ...o }); return together([go('elder1', 2, 0.1, THIRD), go('elder2', 1, 0.8), go('elder1', 0, 0.4), him(WHOLE, t, { say: 0.35 * onWords(Q[2].words, t, 10) })]); } },
+    { a: T.stands, b: dur + 1, ...O('whole', 'w1', DAY), cam: (u, t) => { const e = P(t, T.stands, T.out + 0.5), g = io(P(t, T.out - 0.3, dur)); const c = { x: L(0.45, -0.35, e), y: L(-0.05, 0.12, e), z: L(1.9, 0.5, e) + 0.3 * g, zoom: L(1.20, 1.08, io(e)) }; return aim(st('whole'), 'w1', c, over_(SIDE, 'whole', 'w1', 0.9), L(L(640, 760, io(e)), 895, g), L(900, 905, e)); }, under: air(1, { birds: { n: 4, y: 360, x0: 1200, v: -58, s: 8, from: own(T.stands) + 2, seed: 3 } }), over: over(0.9), cast: (t) => [him(SIDE, t)] },
   ];
   function over_(spot, n, id, h) { const p = st(n).spot(id, ...spot); return [p[0], p[1], p[2] + h]; }
   F = await film(K, D, { base: D.base3d, sets: { nuh_yard_eve: ['e1', 'e2'], nuh_yard_keel: ['k1'], nuh_yard_ribs: ['r1'], nuh_yard_planks: ['p1'], nuh_yard_whole: ['w1'] }, shots });

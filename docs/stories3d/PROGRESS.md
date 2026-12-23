@@ -120,3 +120,7 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
 - 19:02: **Yunus Parts 2, 3, 4: review fixes accepted** (`out/wip/yn3d_fixes_sea.png`; SET3D and MOTION OK in both versions): 68:49 shows the empty coast from far, his light only from 68:50 on calm water. They can be exported.
   **Part 1 held:** a grey band on the horizon through the gate (6.3 s, 20.5 s), from `heal.py` on the `town_aft` plate; the town writer repairs it, then SET3D and MOTION again.
   Lesson: SET3D does not see a plate's end where live sea or sky fills the hole: look at the edges by eye. One browser at a time per writer (out of memory at 18:00).
+- 19:18: **Nuh Parts 3 and 5 run on stand-in plates in both versions** (sheets `out/wip/nuh_p3_stub.png`, `nuh_p5_stub.png`, looked at: right story, nobody in the water, no son drawn, the chiefs never point at his light).
+  To do on the final plates (tenth plate `nuh_yard_ribs r1`, the cover of Part 3, now right after `nuh_yard_whole w1` in the queue): final men with `point` and `laugh`, `prepare` both versions (new sounds in `nuh.json`), the YouTube sounds of Part 5
+  (springs about 2 s late, ship's waves 1.4 s early), SET3D of Part 5, MOTION of both. The sea writer waits for the plates of Yunus Part 5 (wake it when `bare3d r1` is done). The town writer repairs the gate of Yunus Part 1.
+  New in the shared code: `K.told` (the sentences of the YouTube version, null in the Quran version). Weekly usage 98 %.
