@@ -66,9 +66,43 @@ async function frame(page, t, type = 'png') {
   return page.screenshot({ type, quality: type === 'jpeg' ? 95 : undefined, clip: { x: 0, y: 0, width: 1080, height: 1920 } });
 }
 
+// Video in several browsers at once (--workers N): one browser keeps only about one processor core busy. Every worker draws
+// an exact range of frames (the same times as a single run); the pieces are joined without encoding them again.
+async function videoParallel(n) {
+  const from = Number(opt('from', 0)), to = Number(opt('to', data.duration)), out = path.resolve(ROOT, opt('out', 'out/pilot.mp4'));
+  ensureDir(path.dirname(path.relative(ROOT, out)));
+  const total = Math.round((to - from) * FPS), t0 = Date.now(), silent = out.replace(/\.mp4$/, '.silent.tmp.mp4'), done = Array(n).fill(0), kids = [];
+  const cut = [...Array(n + 1).keys()].map((k) => Math.round((total * k) / n)), seg = (k) => out.replace(/\.mp4$/, `.seg${k}.tmp.mp4`);
+  let shown = 0;
+  const one = (k) => new Promise((ok, bad) => {
+    const c = spawn(process.execPath, [fileURLToPath(import.meta.url), ...process.argv.slice(2).filter((x, i, a) => x !== '--workers' && a[i - 1] !== '--workers'), '--frame0', String(cut[k]), '--frame1', String(cut[k + 1]), '--segment', seg(k)], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
+    kids.push(c); let err = '';
+    c.stderr.on('data', (x) => { err += x; });
+    c.stdout.on('data', (x) => { for (const m of String(x).matchAll(/"done":(\d+)/g)) done[k] = Number(m[1]);
+      const d = done.reduce((a, b) => a + b, 0); if (d - shown >= 90) { shown = d; const el = (Date.now() - t0) / 1000; console.log('@@ ' + JSON.stringify({ step: 'render', done: d, total, eta_s: Math.round((el / d) * (total - d)) })); } });
+    c.on('close', (code) => (code ? bad(new Error(`worker ${k}: ${err.trim().slice(-600) || 'stopped with code ' + code}`)) : ok()));
+  });
+  const list = out.replace(/\.mp4$/, '.segs.tmp.txt');
+  try {
+    await Promise.all([...Array(n).keys()].map(one));
+    fs.writeFileSync(list, [...Array(n).keys()].map((k) => `file '${seg(k)}'`).join('\n') + '\n');
+    const j = spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', silent], { encoding: 'utf8' }); if (j.status) throw new Error(j.stderr);
+    addAudio(silent, out, from, to);
+    console.log(`done: ${out}  (${total} frames in ${((Date.now() - t0) / 60000).toFixed(1)} min, ${n} workers)`);
+  } catch (e) { for (const c of kids) c.kill(); throw e; } finally { for (const f of [list, ...[...Array(n).keys()].map(seg)]) fs.rmSync(f, { force: true }); }
+}
+function addAudio(silent, out, from, to) {
+  const audio = path.join(ROOT, path.dirname(DATA), data.audio.file);
+  const m = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', silent, '-ss', String(from), '-t', String(to - from), '-i', audio,
+    '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out], { encoding: 'utf8' });
+  if (m.status) throw new Error(m.stderr);
+  fs.unlinkSync(silent);
+}
+
 function ensureDir(d) { const p = path.resolve(ROOT, d); if (!fs.existsSync(p)) fs.mkdirSync(p, { recursive: true }); return p; }
 
 async function main() {
+  if (mode === 'video' && Number(opt('workers', 1)) > 1 && !opt('segment')) return videoParallel(Number(opt('workers')));
   const srv = await serve(mode === 'serve' ? Number(opt('port', 5173)) : 0);
   if (mode === 'serve') {
     console.log(`preview: http://127.0.0.1:${srv.address().port}/renderer/${PAGE}?data=${DATA}`);
@@ -121,15 +155,15 @@ async function main() {
       const from = Number(opt('from', 0)), to = Number(opt('to', data.duration));
       const out = path.resolve(ROOT, opt('out', 'out/pilot.mp4'));
       ensureDir(path.dirname(path.relative(ROOT, out)));
-      const silent = out.replace(/\.mp4$/, '.silent.tmp.mp4');
-      const nFrames = Math.round((to - from) * FPS);
+      const silent = opt('segment') || out.replace(/\.mp4$/, '.silent.tmp.mp4');
+      const f0 = Number(opt('frame0', 0)), nFrames = Number(opt('frame1', Math.round((to - from) * FPS))) - f0;
       const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-',
         '-c:v', 'libx264', '-preset', opt('preset', 'medium'), '-crf', opt('crf', '16'), '-pix_fmt', 'yuv420p',
         '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
         silent], { stdio: ['pipe', 'inherit', 'inherit'] });
       const t0 = Date.now();
       for (let i = 0; i < nFrames; i++) {
-        const buf = await frame(page, from + i / FPS, 'jpeg');
+        const buf = await frame(page, from + (f0 + i) / FPS, 'jpeg');
         if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
         if (i % 15 === 0 && i > 0) {
           const el = (Date.now() - t0) / 1000;
@@ -143,11 +177,7 @@ async function main() {
       }
       ff.stdin.end();
       await new Promise((r) => ff.on('close', r));
-      const audio = path.join(ROOT, path.dirname(DATA), data.audio.file);
-      const m = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', silent, '-ss', String(from), '-t', String(to - from), '-i', audio,
-        '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out], { encoding: 'utf8' });
-      if (m.status) throw new Error(m.stderr);
-      fs.unlinkSync(silent);
+      if (!opt('segment')) addAudio(silent, out, from, to);
       console.log(`done: ${out}  (${nFrames} frames in ${((Date.now() - t0) / 60000).toFixed(1)} min)`);
     }
   } finally {

@@ -113,3 +113,8 @@ always `coast.py`.
 - Do not render the full video: the lead does.
 - **Report** (short): shot list (time, what we see, camera, transition), LOOK line, sfx, sheet path, everything you were unsure
   about in the picture rules, and what is not done.
+
+## Export speed
+`render.mjs video --workers 3` draws the film in three browsers at once and joins the pieces without encoding again; the frames are the
+same as in a single run (checked, 48 dB). `story_movie.py render` uses it by default (`RENDER_WORKERS=1` for one browser). It needs about
+6 GB and three cores, so run it only through the queue, never beside a Blender render.

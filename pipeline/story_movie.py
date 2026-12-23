@@ -316,6 +316,7 @@ def cmd_render(story, n):
     out.parent.mkdir(parents=True, exist_ok=True)
     print(run(["node", "renderer/tests/motion_check.mjs", "--page", "parable.html", "--data", f"{d}/render_data.json"], "motion check", env=chrome_env()).strip().splitlines()[-1])
     run(["node", "renderer/render.mjs", "video", "--page", "parable.html", "--data", f"{d}/render_data.json", "--crf", "18",
+         "--workers", os.environ.get("RENDER_WORKERS", "3"),       # 3 browsers at once: about 6 GB, so never beside a Blender render
          "--out", out.relative_to(ROOT).as_posix()], "render", env=chrome_env())
     run(["ffmpeg", "-v", "error", "-y", "-i", out, "-frames:v", "1", "-q:v", "2", out.with_name(out.stem + "_cover.jpg")], "cover")
     print(f"rendered {out.relative_to(ROOT)}")
