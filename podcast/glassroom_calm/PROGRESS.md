@@ -1,8 +1,8 @@
-# Podcast reels (glassroom_calm): progress (generated 2026-12-23 08:31 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (glassroom_calm): progress (generated 2026-12-23 08:51 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 14 · published 13
+**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 15 · published 15
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -17,8 +17,8 @@
 | h09 | لست مضطرا للتقليد | 39 s | shadow_play | yes | PASSED | yes | yes | draft |
 | h10 | راحة اللوم الكاذبة | 46 s | shadow_play | yes | PASSED | yes | yes | draft |
 | h11 | وهم الأمان بالمال | 59 s | cinematic_25d | yes | PASSED | yes | yes | draft |
-| h12 | بين الأمس والغد | 51 s | cinematic_25d | yes | PASSED | yes | yes | - |
+| h12 | بين الأمس والغد | 51 s | cinematic_25d | yes | PASSED | yes | yes | draft |
 | h13 | ادخل المرحلة الصعبة | 57 s | diorama_3d | yes | PASSED | yes | yes | draft |
-| h14 | ماذا تكسب بالغضب | 50 s | diorama_3d | yes | PASSED | yes | - | - |
+| h14 | ماذا تكسب بالغضب | 50 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | h15 | مقارنة بصورة وهمية | 50 s | cinematic_25d | yes | PASSED | yes | yes | draft |
 | h16 | طفل يحب المعادلات | 57 s | diorama_3d | yes | PASSED | yes | - | - |

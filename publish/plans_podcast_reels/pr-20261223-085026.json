@@ -1,0 +1,134 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-085026.zip",
+ "badges": [
+  {
+   "name": "حياة هادئة",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "حياة هادئة - بين الأمس والغد - h12",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حياة هادئة/سينما بعمق",
+   "badges": [
+    "حياة هادئة",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«بين الأمس والغد» · سلسلة حياة هادئة\nمحمد جودت · بودكاست جلاس روم\nكيف تعيش حياة هادئة؟ | محمد جودت في بودكاست جلاس روم | Mo Gawdat\nEpisode time 4794.1–4844.9 s · Worrying about tomorrow is not living, neither is going back over yesterday; in the end you want some love, people you trust, and that God may be pleased with you.\n\nAudio rights: Owned by the Glassroom podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "glassroom-calm",
+    "cinematic_25d",
+    "h12"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "h12 · glassroom_calm · video sha256 d122cd27459a",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h12/pub/alaqat_h12.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h12/pub/alaqat_h12_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h12/pub/alaqat_h12_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h12/pub/alaqat_h12_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "حياة هادئة - ماذا تكسب بالغضب - h14",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حياة هادئة/عالم مصغر",
+   "badges": [
+    "حياة هادئة",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«ماذا تكسب بالغضب» · سلسلة حياة هادئة\nمحمد جودت · بودكاست جلاس روم\nكيف تعيش حياة هادئة؟ | محمد جودت في بودكاست جلاس روم | Mo Gawdat\nEpisode time 5167.1–5216.9 s · A taxi cuts you off: laugh and it is over in a second, or fight and lose six hours. Ask yourself: do I want to shout, or do I want to arrive?\n\nAudio rights: Owned by the Glassroom podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "glassroom-calm",
+    "diorama_3d",
+    "h14"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "h14 · glassroom_calm · video sha256 97c5d9e385fe",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h14/pub/alaqat_h14.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h14/pub/alaqat_h14_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h14/pub/alaqat_h14_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/h14/pub/alaqat_h14_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "h12",
+  "h14"
+ ],
+ "_video_sha256": {
+  "h12": "d122cd27459ab473a47d50c376f0ba5fcd12da88277889764ba544c5aa43c58f",
+  "h14": "97c5d9e385fe7522894a27206f37e3b742d02c97ae35949cb8f35dcd164e6bcf"
+ }
+}
