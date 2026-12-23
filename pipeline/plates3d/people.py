@@ -398,7 +398,7 @@ def cord_mesh():
     """A thin twisted cord around the head cloth."""
     ph = np.linspace(-np.pi, np.pi, 121); q = cord_at(np.abs((ph + np.pi) % (2 * np.pi) - np.pi)); P = []
     for dz, k in ((0, 1.0),):
-        P.append(HC + np.stack([(HX[0] * np.sin(q) + .0045) * k * np.sin(ph), -(HX[1] * np.sin(q) + .0045) * k * np.cos(ph), HX[2] * np.cos(q) + dz], -1))
+        P.append(HC + np.stack([(HX[0] * np.sin(q) + .0085) * k * np.sin(ph), -(HX[1] * np.sin(q) + .0085) * k * np.cos(ph), HX[2] * np.cos(q) + dz], -1))
     return join([rope(c, .0062, .035) for c in P])
 
 
