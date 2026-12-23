@@ -1,12 +1,12 @@
-# Podcast reels (badwaraq_qalb): progress (generated 2026-12-23 07:10 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (badwaraq_qalb): progress (generated 2026-12-23 07:31 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 19 · storyboards 19 · gate passed 19 · pass-2 words 19 · built 19 · published 18
+**Totals:** clips 19 · storyboards 19 · gate passed 19 · pass-2 words 19 · built 19 · published 19
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
-| q01 | حين يصفق الجميع | 54 s | shadow_play | yes | PASSED | yes | yes | - |
+| q01 | حين يصفق الجميع | 54 s | shadow_play | yes | PASSED | yes | yes | draft |
 | q02 | العبرة بالداخل | 52 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | q03 | حين يتمدد الكره | 44 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | q04 | اربح صديقك لا النقاش | 36 s | diorama_3d | yes | PASSED | yes | yes | draft |
