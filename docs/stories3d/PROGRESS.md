@@ -8,7 +8,7 @@
 | 3 | 8 plates, last in the queue | mk_p3_3d written; sailors off (`CREW = false`) until the owner approves | | | | |
 | 4 | done (after any new render: `heal.py all`) | mk_p4_3d final after the review, both checks passed | lead and independent reviewer: yes | done 23 Dec 07:54 (53 s, -15 LUFS, file checked, sent to the owner); once more at the end of the queue (a step on the plank, so that no light touches a name) | in the queue | |
 | 5 | village3d approved on looks; 7 plates in the queue | mk_p5_3d on stand-ins; villagers wait for the owner | | | | |
-| 6 | done (after any new render: delete the shot's `*_raw`, then retouch_p6.py) | mk_p6_3d final after the review, both checks passed | lead and independent reviewer: yes (all findings fixed) | in the queue | in the queue | |
+| 6 | done (after any new render: delete the shot's `*_raw`, then retouch_p6.py) | mk_p6_3d final after the review, both checks passed | lead and independent reviewer: yes (all findings fixed) | done 23 Dec 09:02 (86 s, -16 LUFS, file checked, sent to the owner) | in the queue | |
 
 - People (sailors, villagers): new look (no cord, earthy cloth, relaxed shoulders) and movement strips sent to the owner on 2026-12-23; full sequences wait for the answer.
 - Then: new versions on Creative Hub (drafts), both versions, and ask the owner for the dates.
