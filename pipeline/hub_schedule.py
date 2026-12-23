@@ -16,6 +16,11 @@ and the videos named in docs/progress/DECISIONS_NEEDED.md left out). Hadith reel
   python pipeline/hub_schedule.py insert publish/schedule/plan-….json publish/ledger_stories.json \
          --ids musa_khidr_part1,… --from 2026-12-24 [--dry]        # a story series, one part a day in the 12:00 slot
 
+  python pipeline/hub_schedule.py postpone publish/schedule/plan-….json publish/ledger_stories.json --prefix musa_khidr [--dry]
+
+`postpone` undoes an `insert` whose story is held back: every queued post of the story's creatives (YouTube version
+included) is cancelled, the drafts stay, and each hadith reel goes back to the slot it had left.
+
 `insert` (prophet stories, owner request 2026-12-22): each part takes the 12:00 slot of one day; the hadith reel that
 held it is not cancelled but moved (its queued posts) to the first free 12:00 slot after the plan. Stories contain
 Quran recitation, so they never go to YouTube (Facebook Reel + Instagram Reel + TikTok, like the Quran reels).
@@ -333,6 +338,48 @@ def cmd_insert(path, ledger_path, ids, d0, dry=False):
     print(f"inserted {len(stories)} stories, moved {len(moves)} hadith reels; {path}")
 
 
+def cmd_postpone(path, ledger_path, prefix, dry=False):
+    plan = json.loads(Path(path).read_text(encoding="utf-8"))
+    sf = Path(path).with_name(Path(path).name.replace("plan-", "state-"))
+    state = json.loads(sf.read_text(encoding="utf-8")) if sf.exists() else {}
+    led = json.loads(Path(ledger_path).read_text(encoding="utf-8"))
+    cids = {cid_of(e["url"]): k for k, e in led.items() if k.startswith(prefix) and e.get("url")}
+    posts, soon = all_posts(), dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=15)
+    mine = [p for p in posts if p.get("creative") and p["creative"]["id"] in cids and p["status"] == "QUEUED"]
+    stories = [it for it in plan["items"] if it["series"] == "story" and it["creative_id"] in cids]
+    freed = {it["at"] for it in stories}
+    back = [it for it in plan["items"] if it["series"] == "hadith" and it.get("moved_from") in freed]
+    for p in sorted(mine, key=lambda p: p["scheduledFor"]):
+        print(f"  cancel {p['scheduledFor'][:16]} {p['kind']:<13} {cids[p['creative']['id']]}")
+        if not dry:
+            api("POST", f"/posts/{p['id']}/cancel", {})
+    for it in back:
+        old, new = it["at"], it["moved_from"]
+        q = [p for p in posts if p.get("creative") and p["creative"]["id"] == it["creative_id"] and p["status"] == "QUEUED"
+             and (p.get("scheduledFor") or "")[:16] == old[:16]]
+        if dt.datetime.fromisoformat(new) <= soon:
+            print(f"  {it.get('reel')} stays on {old[:16]}: its slot {new[:16]} has passed"); continue
+        print(f"  back   {old[:16]} -> {new[:16]} {it.get('reel')} ({len(q)} posts)")
+        if dry:
+            continue
+        for p in q:
+            api("PATCH", f"/posts/{p['id']}", {"scheduledFor": new})
+        state.pop(f"{old}|{it['creative_id']}", None)
+        state[f"{new}|{it['creative_id']}"] = {"done": True, "moved": [p["id"] for p in q], "from": old}
+        it["at"] = new; it.pop("moved_from")
+    if dry:
+        return
+    for it in stories:
+        state.pop(f"{it['at']}|{it['creative_id']}", None)
+    plan["items"] = sorted((it for it in plan["items"] if it not in stories), key=lambda it: it["at"])
+    plan["summary"]["counts"]["story"] = sum(1 for it in plan["items"] if it["series"] == "story")
+    plan["summary"].setdefault("postponed", []).append({"prefix": prefix, "on": dt.date.today().isoformat(), "slots": sorted(freed),
+                                                        "cancelled_posts": len(mine)})
+    Path(path).write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+    sf.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"postponed {len(stories)} stories, cancelled {len(mine)} posts, {len(back)} hadith reels back in place")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "plan":
@@ -342,6 +389,8 @@ if __name__ == "__main__":
         cmd_apply(sys.argv[2])
     elif cmd == "check":
         cmd_check(sys.argv[2])
+    elif cmd == "postpone":
+        cmd_postpone(sys.argv[2], sys.argv[3], sys.argv[sys.argv.index("--prefix") + 1], dry="--dry" in sys.argv)
     elif cmd == "insert":
         f = sys.argv.index("--from")
         cmd_insert(sys.argv[2], sys.argv[3], sys.argv[sys.argv.index("--ids") + 1].split(","),

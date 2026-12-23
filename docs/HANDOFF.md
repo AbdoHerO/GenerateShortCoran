@@ -458,9 +458,10 @@ works, the 5 styles).
     time map). Reason: Content ID blocks every ad-Dussary (and Husary) passage longer than about 20 s in a Short.
   - Prophet stories (owner, 2026-12-22): `hub_schedule.py insert <plan> publish/ledger_stories.json --ids … --from …`
     puts one part a day in the 12:00 slot. The hadith reel that held the slot is moved (not cancelled) to the first
-    free 12:00 slot after the plan. Stories hold Quran recitation, so they **never go to YouTube**. Musa and al-Khidr
-    parts 1–6: 24–29 Dec 2026; the six hadith reels they replaced moved to 1–6 Feb 2027 (the next plan must start
-    after them).
+    free 12:00 slot after the plan. Stories hold Quran recitation, so they **never go to YouTube**. Musa and al-Khidr:
+    **postponed on 2026-12-23** (owner: the whole story is remade with 3D sets first, `docs/stories3d/BRIEF.md`).
+    `hub_schedule.py postpone` cancelled its 25 queued posts and put the six hadith reels back on 24–29 Dec. The 2D
+    versions stay on the hub as drafts: do not schedule them.
 - **Problems:**
   - 401: the token is wrong. Stop and tell the owner.
   - 403: not allowed. Report what was refused.

@@ -2,67 +2,75 @@
  "note": "narration-only version on YouTube (owner 2026-12-22)",
  "items": {
   "musa_khidr_part1_yt": {
-   "done": true,
+   "done": false,
    "kind": "YT_SHORT",
    "at": "2026-12-24T12:00:00+00:00",
    "post_ids": [
     "cmxz8pq8w03kk3dqbjl3ttjpw"
    ],
-   "creative_id": "cmxz8l13q03o10utjp54qrvuv"
+   "creative_id": "cmxz8l13q03o10utjp54qrvuv",
+   "cancelled": true
   },
   "musa_khidr_part2_yt": {
-   "done": true,
+   "done": false,
    "kind": "YT_SHORT",
    "at": "2026-12-25T12:00:00+00:00",
    "post_ids": [
     "cmxz8pqtl03kn3dqb7xrrpkqe"
    ],
-   "creative_id": "cmxz8lkph03of0utjeqmq9m02"
+   "creative_id": "cmxz8lkph03of0utjeqmq9m02",
+   "cancelled": true
   },
   "musa_khidr_part3_yt": {
-   "done": true,
+   "done": false,
    "kind": "YT_SHORT",
    "at": "2026-12-26T12:00:00+00:00",
    "post_ids": [
     "cmxz8pral03kq3dqbl7nixt3s"
    ],
-   "creative_id": "cmxz8lzvj03ot0utjgc69vggk"
+   "creative_id": "cmxz8lzvj03ot0utjgc69vggk",
+   "cancelled": true
   },
   "musa_khidr_part4_yt": {
-   "done": true,
+   "done": false,
    "kind": "YT_SHORT",
    "at": "2026-12-27T12:00:00+00:00",
    "post_ids": [
     "cmxz8prs503kt3dqbevthtiu8"
    ],
-   "creative_id": "cmxz8ma1403p70utj7u7pftd6"
+   "creative_id": "cmxz8ma1403p70utj7u7pftd6",
+   "cancelled": true
   },
   "musa_khidr_part5_yt": {
-   "done": true,
+   "done": false,
    "kind": "YT_SHORT",
    "at": "2026-12-28T12:00:00+00:00",
    "post_ids": [
     "cmxz8ps6h03kw3dqbpra6qmst"
    ],
-   "creative_id": "cmxz8mn1f03pm0utjzhdbcfun"
+   "creative_id": "cmxz8mn1f03pm0utjzhdbcfun",
+   "cancelled": true
   },
   "musa_khidr_part6_yt": {
-   "done": true,
+   "done": false,
    "kind": "YT_SHORT",
    "at": "2026-12-29T12:00:00+00:00",
    "post_ids": [
     "cmxz8pslo03kz3dqbmv2ghag0"
    ],
-   "creative_id": "cmxz8n25m03q00utj7fmh5gjn"
+   "creative_id": "cmxz8n25m03q00utj7fmh5gjn",
+   "cancelled": true
   },
   "musa_khidr_long_yt": {
-   "done": true,
+   "done": false,
    "kind": "YT_VIDEO",
    "at": "2026-12-29T20:00:00+00:00",
    "post_ids": [
     "cmxz8pt0203l23dqbq268equy"
    ],
-   "creative_id": "cmxz8niva03qf0utjwren3ccg"
+   "creative_id": "cmxz8niva03qf0utjwren3ccg",
+   "cancelled": true
   }
- }
+ },
+ "postponed": "2026-12-23: all posts cancelled (owner: the story is remade in 3D first)"
 }
