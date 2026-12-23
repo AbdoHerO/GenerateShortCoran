@@ -63,11 +63,15 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   opening), the hours of the long walk shown by light only.
 
 ## Nuh عليه السلام: texts ready 23 Dec 14:20, no pictures yet
-- `pipeline/story/nuh.json` (check PASSED, 7 parts); six passages fetched, the five recited ones verified (PASSED) and prepared; voice being recorded. Brief: `BRIEF_NUH.md`.
+- `pipeline/story/nuh.json` (check PASSED, 7 parts); six passages fetched, the five recited ones verified (PASSED) and prepared; voice recorded (14:36), parts prepared: 78, 66, 64, 61, 70, 71 and 60 s. Brief: `BRIEF_NUH.md`.
+- Voice, for the owner's ear: p5_03 «ونادى نوح ابنه» (never recognised: the two words run together); also under the threshold, only long vowels: p3_02, p3_03, p3_05, p3_06, p4_02, p6_03, p6_07, p7_04.
+  Very short sentences are clearer at speed 0.8.
 - The reciter joins Hud 41-45 (and no clean cut at 48; 48 has a word without timing): these verses are told from the tafsir. Al-Qamar 11-14, Al-Ankabut 15 and
   As-Saffat 75-79 are recited for the same events. 71:7 has two very short word timings: told, not recited. `11_48-49_r97` is a text source only.
 - Next: sets and sprites (list in the brief), when the Yunus writers are free.
 
 ## Ibrahim عليه السلام: texts ready 23 Dec 14:32, no pictures yet
-- `pipeline/story/ibrahim.json` (check PASSED, 7 parts), passages 6:74-79, 21:51-70, 2:128-129 verified (PASSED). Brief: `BRIEF_IBRAHIM.md`. To do: joins of Al-Baqarah 126-130 (audit running), prepare, voice.
+- `pipeline/story/ibrahim.json` (check PASSED, 7 parts), passages 6:74-79, 21:51-70, 2:128-129 verified (PASSED). Brief: `BRIEF_IBRAHIM.md`. No join at Al-Baqarah 126-130; passages prepared; voice recorded (14:46). Parts: 58, 55, 74, 61, 86, 46 and 77 s; YouTube 53, 43, 59, 54, 84, 38 and 67 s (Nuh on YouTube: 70, 56, 53, 51, 59, 59, 48 s).
+- Voice, for the owner's ear: p5_01 (0.75, only endings of words).
+- Yunus Part 4 accepted 14:39 (two coast views, name readable; weakest motion window 0.86 %, YouTube data 0.89 %); it waits for the independent review.
 - `story_build.py check` is stricter since 14:30: it also sees words written with a dagger alef («هذا»). All four stories were checked again; only Ibrahim had hits, corrected.
