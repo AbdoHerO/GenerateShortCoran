@@ -15,8 +15,9 @@
 //                       film; before and after it he stands). Without them he is in the action all the time
 //   speed               1 = natural; blur (px), alpha, lift (m), shade (1 = as lit, 0.8 = darker), shadow (0..1), grade as above
 //   rope                'haul' needs it: the world point [x, y, z] the rope comes from (a ring, the yard, the ship); sag (metres)
-// P.walk(man, flip)     [ahead, right] metres per second of his walk away ('turn': add it to `spot` from `from` + 1.0 s, so the feet do
-//                       not slide)
+// P.walk(man, flip)     [ahead, right] metres per second of his walk away ('turn')
+// P.walked(man, s)      how many metres he has walked s seconds after the `from` of 'turn' (0 while he still turns, about 0.7 s): move him
+//                       along the direction of P.walk by just this much and his feet do not slide (with `speed`: walked(man, s * speed))
 //
 // Sailors:   stand, beckon (come aboard), chest (welcome), haul (a rope), coil (a rope), oar (the steering oar).
 // Villagers: stand, shake (a calm no), turn (turns his back and walks in).           Pure functions of t.
@@ -56,7 +57,7 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
   // where the action is at time t: [[frame, share], [next frame, share]]
   const at = (m, s) => {
     const [i0, i1] = m.loop, n = i1 - i0; let x = s * m.fps; if (m.n < 2) return [[0, 1]];
-    if (m.mode === 'pingpong') { if (x > i0) { const c = (x - i0) / n % 2, u = c > 1 ? 2 - c : c; x = i0 + n * (0.5 - 0.5 * Math.cos(Math.PI * u)); } } else if (x > i0) { x = i0 + (x - i0) % (n + 1); }
+    if (m.mode === 'pingpong') { if (x > i0) { const c = (s - i0 / m.fps) / (m.swing || n / m.fps) % 2, u = c > 1 ? 2 - c : c; x = i0 + n * (0.5 - 0.5 * Math.cos(Math.PI * u)); } } else if (x > i0) { x = i0 + (x - i0) % (n + 1); }
     x = Math.max(0, x); const a = Math.floor(x), u = x - a, b = a + 1 > i1 && m.mode === 'cycle' ? i0 : Math.min(a + 1, m.n - 1); return u < 1e-3 || a === b ? [[a, 1]] : [[a, 1 - u], [b, u]];
   };
   // everything that is shown at time t: [sheet, frame, share] (an action melts into the standing pose at both ends)
@@ -69,7 +70,7 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
     if (f.to != null) {
       if (m.mode === 'cycle') { const end = from + Math.ceil((f.to - from) * f.speed / T - 1e-6) * T / f.speed; w *= 1 - sstep(-0.02, BLEND, t - end); if (f.action === 'turn') w = f.from == null ? 1 : sstep(-BLEND, 0.02, t - from); }
       else {
-        const i0 = m.loop[0], a = i0 / m.fps, per = 2 * (m.loop[1] - i0) / m.fps, e = from + (a + Math.max(0, Math.round(((f.to - from) * f.speed - a) / per)) * per) / f.speed;      // he ends the gesture he is in
+        const i0 = m.loop[0], a = i0 / m.fps, per = 2 * (m.swing || (m.loop[1] - i0) / m.fps), e = from + (a + Math.max(0, Math.round(((f.to - from) * f.speed - a) / per)) * per) / f.speed;      // he ends the gesture he is in
         if (t > e) { q = Math.max(0, i0 - (t - e) * m.fps * f.speed) / m.fps; w *= 1 - sstep(a / f.speed - BLEND, a / f.speed, t - e); }
       }
     }
@@ -141,6 +142,7 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
   }
 
   return {
+    walked(man, s) { const m = (LIB[`${man}/turn`] || LIB[`${man}/~turn`]).m, x = s - (m.go || 0.7), r = 0.25; return x <= 0 ? 0 : m.speed * (x < r ? x * x / (2 * r) : x - r / 2); },
     walk(man, flip = false) { const { speed, heading } = sheet(man, 'turn', flip).m, a = heading * Math.PI / 180; return [-Math.cos(a) * speed, Math.sin(a) * speed * (flip ? -1 : 1)]; },
     man(man, action, spot, o = {}) {
       const S = sheet(man, action, !!o.flip), f = { man, action, h: S.m.tall, flip: false, speed: 1, blur: 0, alpha: 1, lift: 0, shade: 1, shadow: 0.55, sag: 0.25, ...o, draw, ground };

@@ -5,24 +5,25 @@
 // PICTURE RULES as in mk_p5.js: Musa is only the blue labelled light, al-Khidr only the green one. The villagers are three faceless
 // adult men of people3d.js, who refuse calmly (a shake of the head, a turned back, a shut door): nothing hostile. Nothing for Allah,
 // no light from the sky, a plain round moon. The wall is set upright by al-Khidr's light that moves up along it, one calm motion,
-// no burst, no magic sign; it is NOT the held moment. No text but the two names. Every time comes from render_data; the narrator's
-// clauses are fractions of his piece, measured on the voice (mk_p5.js).
+// no burst, no magic sign; it is NOT the held moment. No text but the two names. Every time comes from render_data: the narrator's
+// words from the `marks` of speech recognition (said), the verse's words from the recitation (w).
+// The plates g2, l1 and d1 are retouched by pipeline/plates3d/heal_p5.py: run it again after a new render of one of them.
 //
-// >>> VILLAGERS: people3d.js may be used only after the owner has approved the sample. VILLAGERS = false: the film runs without them
-// >>> (the doors still shut one after the other). Set it to true when the lead says so; their places are in VILLAGE below.
+// >>> VILLAGERS: the owner has approved the men (look and movements); their picture sequences are still being built. false: the film runs
+// >>> without them (the doors still shut one after the other). Set it to true when the lead says so: places in VILLAGE, times in NO.
 //
 // SHOTS   cover  the village at the end of the road, the tall wall that leans; the two come up the road
 //   road   «فذهب موسى والخضر»     beside them along the field wall: palms, the roofs ahead
 //   ask    «فطلبا منهم طعاما»      the street: they stop before the first open door and lean towards the man
-//   no     «فامتنع أهل القرية»    closer: he shakes his head, goes in, the door shuts
-//   doors  (whip)                 the second and the third door shut; the daylight goes: the two alone in the empty street
+//   no     «فامتنع أهل القرية»    closer: he shakes his head and turns to go in (without the men: the door shuts)
+//   doors  (whip)                 the second and the third door shut; the daylight goes: the two alone in the empty street, one camera
 //   wall   «فوجدا فيها حائطا»      up along the leaning wall: cracks, dust that trickles, two crumbs of mud
 //   right  «فعدل الخضر ميله»       al-Khidr's light goes to the wall and up along it while the wall slowly comes upright
 //   say    «قال له موسى»           evening has become night: Musa turns to him | closer, the focus goes from Musa to al-Khidr
 //   shut   «حيث لم يضيفونا»        whip back: the shut doors, the lamps behind the windows
 //   part   18:78 «هذا فراق»        the two face each other by the wall under the stars; the space between them grows
-//   tell   «سأنبئك»               close to al-Khidr | wide: back and up from the two, the street, the wall, the stars; then the
-//                                 street without them under the end card: the quiet village, the wall upright
+//   tell   «سأنبئك»               close to al-Khidr | wide: back and up from the two, the street, the wall, the stars
+//   end    (dip)                  the upright wall alone, large, under the end card
 import { film, light, talk, onWords } from '../story3d.js';
 import { drawWithCuts, prints, walkway } from '../shore_fx.js';
 import { people } from '../people3d.js';
@@ -33,8 +34,9 @@ let F, K, CUTS, T, P;
 
 // the three doors: middle of the house, its turn and depth, the door's offset, width and height (village3d.py)
 const DOOR = { 1: { x: -21.4, y: 3.2, rz: 0.04, d: 5.8, o: 0.8, w: 1.20, h: 2.10 }, 2: { x: -14.6, y: 4.6, rz: -0.03, d: 6.0, o: 1.2, w: 1.10, h: 2.05 }, 3: { x: -8.0, y: 3.4, rz: 0, d: 5.6, o: 0.8, w: 1.16, h: 2.06 } };
-// where the villagers stand: metres out of the door, metres to its side; which of the three men; his answer
-const VILLAGE = { 1: { man: 'villager1', out: 0.75, side: -0.10, does: 'shake' }, 2: { man: 'villager2', out: 0.55, side: 0.10, does: 'turn' }, 3: { man: 'villager3', out: 0.60, side: -0.05, does: 'shake' } };
+// where the villagers stand: metres out of the door, metres to its side; which of the three men; he looks to the right (towards the two)
+const VILLAGE = { 1: { man: 'villager1', out: 0.34, side: -0.14, flip: true }, 2: { man: 'villager2', out: 0.55, side: 0 }, 3: { man: 'villager3', out: 0.50, side: 0 } };
+const PACE = 1.25;                                                      // how fast they move (1 = the natural speed of people.py)
 
 // a point of door n: u metres from its middle, `out` metres out of the house face, z metres up
 function doorAt(api, n, u, out, z) {
@@ -53,10 +55,11 @@ function leaf(c, api, t, n, open, grade) {
   }
   c.restore();
 }
-// a villager of VILLAGE: he stands before his door, answers from `from`, goes in at `goes` (drawn inside the dark doorway then)
-function villager(api, t, n, { from, goes, facing = {} }) {
-  if (!P) return null; const v = VILLAGE[n], u = K.clamp((t - goes) / 1.0), out = v.out - 1.5 * K.ease.inOutSine(u), q = doorAt(api, n, v.side * (1 - u), out, 0);
-  return { inside: out < 0.05, f: P.man(v.man, t > goes - 0.6 ? 'turn' : v.does, { at: [q[0], q[1]] }, { from: t > goes - 0.6 ? goes - 0.6 : from, to: goes, shade: out < 0.05 ? K.lerp(1, 0.35, K.clamp(-out)) : 1, shadow: out < 0.05 ? 0 : 1, ...facing }) };
+// a villager of VILLAGE: he stands before his door, shakes his head from `no` (one calm no: 1.5 s / PACE), turns his back at `goes`
+// and walks in (people3d.js says how far, so that his feet do not slide); past the threshold he is drawn inside the dark doorway, behind the leaf
+function villager(api, t, n, { no = 1e6, goes = 1e6, ...o } = {}) {
+  if (!P) return null; const v = VILLAGE[n], turns = t > goes - 0.18, [ahead, right] = P.walk(v.man, !!v.flip), m = P.walked(v.man, (t - goes) * PACE) / Math.hypot(ahead, right), out = v.out - m * ahead, q = doorAt(api, n, v.side + m * right, out, 0), deep = K.clamp(-out / 0.7);
+  return { inside: out < 0.05, f: P.man(v.man, turns ? 'turn' : no < 1e5 ? 'shake' : 'stand', { at: [q[0], q[1]] }, { from: turns ? goes : no, to: turns ? 1e6 : no + 1.4 / PACE, speed: PACE, flip: !!v.flip, shade: K.lerp(1, 0.05, deep), shadow: out < 0.05 ? 0 : 0.55, ...o }) };
 }
 // soft dust: puffs that rise a little and drift off, from the world point `at`, born between t0 and t1
 function dust(c, api, t, { at, t0, t1, n = 16, spread = [1.6, 0.3], rise = 0.5, wind = 0.35, size = 0.42, a = 0.30, life = 2.2, col = '222,190,150', seed = 0 }) {
@@ -91,74 +94,81 @@ function aim(st, id, q, sx, sy, base = {}) {
 const mixc = (a, b, u) => { const o = {}; for (const k of ['x', 'y', 'z', 'yaw', 'pitch']) o[k] = (a[k] || 0) + ((b[k] || 0) - (a[k] || 0)) * u; o.zoom = Math.exp(Math.log(a.zoom || 1) * (1 - u) + Math.log(b.zoom || 1) * u); return o; };
 
 async function setup(K_, D) {
-  K = K_; P = VILLAGERS ? await people(K, ['villager1:shake,turn', 'villager2:turn', 'villager3:shake,turn'], { sun: [0.74, 0.60, -0.30] }) : null;
-  const n = D.narration[0], q = D.quran[0].words, L = K.lerp, io = K.ease.inOutSine, at = (t, x, y) => io(K.clamp((t - x) / (y - x))), nf = (f) => L(n.start, n.end, f), dur = D.duration, w = (i) => q[i].s, hook = K.card('hook').end, out = K.card('outro').start;
-  const C = [0, 0.1417, 0.2689, 0.3834, 0.5212, 0.5905, 0.6614, 0.7168, 0.842, 0.9385].map(nf);
-  T = { road: hook + 0.15, ask: C[1] - 0.25, no: C[2] - 0.05, doors: C[2] + 1.75, dusk: C[2] + 2.85, wall: C[3] + 0.90, right: C[4] - 0.10, up0: C[4] + 0.95, up1: C[4] + 2.75, night: C[6], close: C[7] + 0.55, shut: C[8] + 0.75, part: D.story.timeline[1].start - 0.05, tell: w(5) - 0.10, wide: w(7) - 0.10, end: out - 0.40 };
-  const GOLD = { sat: 1.14, con: 0.38, expo: 1.06, tint: [1.02, 1, 0.98] }, DUSK = { sat: 1.18, con: 0.36, expo: 1.10, tint: [1.02, 0.99, 1.04] }, NIGHT = { sat: 1.10, con: 0.28, expo: 1.20, tint: [0.90, 1.0, 1.14] }, LATE = { sat: 0.92, con: 0.30, expo: 0.66, tint: [0.98, 0.88, 1.22] }, SUNW = [-0.78, -0.62];
+  K = K_; P = VILLAGERS ? await people(K, ['villager1:~shake,~turn', 'villager2:turn', 'villager3:turn'], { sun: [0.74, 0.60, -0.30] }) : null;
+  const n = D.narration[0], q = D.quran[0].words, L = K.lerp, io = K.ease.inOutSine, at = (t, x, y) => io(K.clamp((t - x) / (y - x))), dur = D.duration, w = (i) => q[i].s, hook = K.card('hook').end, out = K.card('outro').start;
+  const words = n.text.replace(/[\u064B-\u0652]/g, '').split(/\s+/).filter(Boolean), said = (x) => { const i = words.findIndex((y) => y.startsWith(x)); if (i < 0 || n.marks?.length !== words.length + 1) throw new Error('no word time for a clause of 18:77'); return n.marks[i][1]; };
+  const S1 = said('لو'), S2 = n.marks[words.length][1];                                                        // Musa's words, from the first to the last
+  T = { road: hook + 0.15, ask: said('فطلبا') - 0.10, lean: said('طعام') - 0.35, no: said('فامتنع') - 0.08, doors: said('عن') - 0.03, dusk: said('فوجدا') + 0.15, wall: said('حائط') - 0.08, loose: said('يوشك') + 0.10, right: said('فعد') - 0.08, up0: said('ميل') - 0.10, up1: said('مستوي') + 0.35, night: said('قال') + 0.12, close: said('أجر') - 0.10, shut: said('حيث') - 0.06, part: D.story.timeline[1].start - 0.05, tell: w(5) - 0.10, wide: w(7) - 0.10, end: out - 0.62 };
+  const GOLD = { sat: 1.14, con: 0.38, expo: 1.06, tint: [1.02, 1, 0.98] }, DUSK = { sat: 1.14, con: 0.36, expo: 1.10, tint: [1.02, 0.99, 1.02] }, NIGHT = { sat: 1.10, con: 0.28, expo: 1.20, tint: [0.90, 1.0, 1.14] }, LATE = { sat: 0.90, con: 0.30, expo: 0.84, tint: [1.0, 0.88, 1.10] }, SUNW = [-0.78, -0.62];
 
-  // ---- the leaning wall: the plate has it upright; it is rolled round the middle of its foot. Radians, minus = to the right
-  const LEAN = -0.128, tilt = (t) => LEAN * (1 - K.ease.inOutSine(K.prog(t, T.up0, T.up1))) + 0.0022 * Math.sin(t * 2.1) * (t < T.up0 ? 1 : 0), roll = (r) => ({ wall: { roll: r, pivot: [0, 0, 0.42] } });
-  // the doors: when each one shuts
-  const SHUT = { 1: [T.no + 0.98, T.no + 1.52], 2: [T.doors + 0.30, T.doors + 0.80], 3: [T.doors + 0.66, T.doors + 1.14] }, open = (k, t) => 1 - io(K.prog(t, ...SHUT[k]));
+  // ---- the leaning wall: the dusk plate has it upright; it is rolled round the middle of its foot. Radians, minus = to the right
+  const LEAN = -0.128, tilt = (t) => LEAN * (1 - K.ease.inOutSine(K.prog(t, T.up0, T.up1))) + 0.0022 * Math.sin(t * 2.1) * (1 - K.sstep(T.up0 - 0.3, T.up0, t)), roll = (r) => ({ wall: { roll: r, pivot: [0, 0, 0.42] } });
+  // the doors: when each one shuts. The first man is seen refusing and turning his back; his door shuts on screen only while there are no men
+  const SHUT = { 1: VILLAGERS ? [1e6, 1e6 + 1] : [T.no + 0.70, T.no + 1.20], 2: [T.doors + 0.55, T.doors + 1.00], 3: [T.doors + 0.92, T.doors + 1.36] }, open = (k, t) => 1 - io(K.prog(t, ...SHUT[k]));
+  const NO = { 1: { no: T.no + 0.04, goes: T.no + 1.42 }, 2: { goes: T.doors - 1.10 }, 3: { goes: T.doors - 0.70 } };
   const doorLayers = (S, st, id, t) => { S.layers = order(st.layers(id)).filter((k) => !k.startsWith('door') || open(+k.slice(4), t) <= 0.001); };   // a shut leaf belongs to the plate again
   const street = (c, api, t, ks) => { for (const k of ks) { const o = open(k, t); if (o > 0.001) leaf(c, api, t, k, o, GOLD); } };
+  const men = (S, t, ks) => ks.map((k) => villager({ set: g(S), id: S.id }, t, k, { ...NO[k], grade: GOLD })).filter(Boolean), outside = (S, t, ks) => men(S, t, ks).filter((v) => !v.inside).map((v) => v.f), inside = (S, c, api, t, ks) => { for (const k of ks) { if (open(k, t) <= 0.001) continue; for (const v of men(S, t, [k])) if (v.inside) { const h = DOOR[k].w / 2 - 0.02; c.save(); c.beginPath(); [[-h, 0], [-h, DOOR[k].h], [h, DOOR[k].h], [h, 0]].forEach(([u, z], i) => { const p = api.project(doorAt(api, k, u, -0.02, z)); i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); }); c.closePath(); c.clip(); v.f.draw(c, api, v.f); c.restore(); } } };   // only through the open doorway
+  const thump = (c, api, t, k) => dust(c, api, t, { at: doorAt(api, k, 0, 0.05, 0), t0: SHUT[k][1] - 0.05, t1: SHUT[k][1] + 0.05, n: 10, spread: [0.5, 0.15], rise: 0.25, size: 0.30, a: 0.34, life: 1.1, seed: k });
 
-  const road = walkway(Array.from({ length: 60 }, (_, i) => { const y = -34 + i * 0.5; return [roadX(y), y]; })), inTown = walkway([[-24.0, -8.6], [-22.6, -5.2], [-21.6, -2.6]]);
+  const road = walkway(Array.from({ length: 60 }, (_, i) => { const y = -34 + i * 0.5; return [roadX(y), y]; }));
   const lampGlow = (c, api, t, list) => { c.save(); c.globalCompositeOperation = 'screen'; list.forEach(([x, y, z, r], i) => { const p = api.project([x, y, z]), R = p.k * r, f = 0.80 + 0.20 * K.vn1(t * 2.2 + i * 7, 3), g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, R); g.addColorStop(0, `rgba(255,150,60,${0.34 * f})`); g.addColorStop(0.4, `rgba(255,120,40,${0.12 * f})`); g.addColorStop(1, 'rgba(255,110,30,0)'); c.fillStyle = g; c.fillRect(p.x - R, p.y - R, 2 * R, 2 * R); }); c.restore(); };
   const LAMPS = [[-9.75, 0.6, 2.1, 1.5], [-5.55, 0.6, 2.1, 1.5], [-15.5, 1.7, 2.05, 1.4]];
   const g = (S) => F.sets[S.set];
 
-  // the last view: back and up from the street; it goes on, very slowly, under the end card
-  const WIDE = (t) => { const e = io(K.prog(t, T.wide, T.end + 0.8)), h = K.prog(t, T.end, dur); return { y: L(-0.10, 0.70, e), z: L(1.0, -0.4, e), pitch: L(0, 1.0, e) + 0.6 * h, x: L(0.10, -0.10, e) - 0.08 * h, zoom: L(1.08, 0.88, e) }; };
+  // the last view with the two: back and up from the street; then, after a cut, the upright wall alone under the end card
+  const WIDE = (t) => { const e = io(K.prog(t, T.wide, T.end + 0.5)); return { y: L(-0.10, 0.60, e), z: L(1.0, -0.2, e), pitch: L(0, -0.6, e), yaw: L(0, 2.2, e), x: L(0.10, 0.05, e), zoom: L(1.08, 0.97, e) }; };
   const haze = (c, api, t) => dust(c, api, t, { at: [-3, -5, 0.05], t0: T.wide - 2, t1: dur, n: 34, spread: [6, 2.5], rise: 0.25, wind: 1.4, size: 0.8, a: 0.09, life: 3, col: '150,160,190' });
-  const one = (v) => (v ? [v.f] : []);
+  // the walk along the road: metres since the beginning of the path; al-Khidr goes a little ahead
+  const D1 = (t) => 17.7 + 0.85 * (t - T.road), step = (d) => ({ musa: beside(road, -0.55).at(d).p, khidr: beside(road, 0.55).at(d + 1.1).p });
+  const ASKED = { khidr: [8.4, -0.22], musa: [8.15, 0.88] };                                                   // where they stand before the first door
   const shots = [
-    { a: 0, b: T.road, set: 'village_gold', id: 'g1', grade: GOLD, cam: (u) => ({ z: 1.8 * u, x: L(-0.1, 0.25, u), y: -0.15 * u }), over: (c, api, t) => birds(c, t, { n: 5, y: 470, v: 62, x0: 330, s: 8 }),
+    { a: 0, b: T.road, set: 'village_gold', id: 'g1', grade: GOLD, move: () => roll(LEAN), cam: (u) => ({ z: 1.8 * u, x: L(-0.1, 0.25, u), y: -0.15 * u }), over: (c, api, t) => birds(c, t, { n: 5, y: 470, v: 62, x0: 330, s: 8 }),
       under: (c, api, t) => { const d = 10.2 + 1.15 * t; prints(c, K, api, beside(road, -0.62), 0.5, d - 0.2, { sun: SUNW, seed: 3 }); prints(c, K, api, beside(road, 0.62), 0.5, d + 0.5, { sun: SUNW, seed: 7 }); },
       cast: (t) => { const d = 10.2 + 1.15 * t; return [light('musa', [0, 0], { at: beside(road, -0.62).at(d).p, h: 2.05, walk: 1 }), light('khidr', [0, 0], { at: beside(road, 0.62).at(d + 0.7).p, h: 2.05, walk: 1 })]; } },
-    { a: T.road, b: T.ask, set: 'village_gold', id: 'g2', grade: GOLD, cam: (u) => ({ yaw: L(-6.0, 7.2, L(u, io(u), 0.4)), x: L(-0.25, 0.35, u), z: 0.4 * u }), over: (c, api, t) => birds(c, t, { n: 6, y: 380, v: 105, x0: 120, s: 10, from: T.road, seed: 2 }),
-      under: (c, api, t) => { const d = 15.4 + 1.62 * (t - T.road); prints(c, K, api, beside(road, -0.55), 8, d - 0.2, { sun: SUNW, seed: 3 }); prints(c, K, api, beside(road, 0.55), 8, d + 0.6, { sun: SUNW, seed: 7 }); },
-      cast: (t) => { const d = 15.4 + 1.62 * (t - T.road); return [light('musa', [0, 0], { at: beside(road, -0.55).at(d).p, walk: 1, tilt: 0.04 }), light('khidr', [0, 0], { at: beside(road, 0.55).at(d + 1.25).p, walk: 1, tilt: 0.05 })]; } },
-    { a: T.ask, b: T.no, set: 'village_gold', id: 'g3', grade: GOLD, cam: (u, t) => { const S = shots[2]; doorLayers(S, g(S), 'g3', t); return { x: L(-0.20, 0.22, io(u)), z: L(0.1, 0.9, io(u)), yaw: L(-0.3, 0.6, io(u)) }; }, focus: (u) => ({ dist: L(7.4, 9.2, io(K.clamp((u - 0.45) / 0.3))), k: 2.0 }),
-      under: (c, api, t) => { prints(c, K, api, beside(inTown, -0.6), 0, Math.min(inTown.len, 1.0 + 2.9 * at(t, T.ask - 0.6, T.ask + 1.6)), { sun: SUNW, seed: 3 }); },
-      cast: (t) => { const e = K.ease.outCubic(K.prog(t, T.ask - 0.4, T.ask + 1.25)), walk = 1 - K.sstep(T.ask + 0.7, T.ask + 1.25, t), lean = at(t, T.ask + 1.45, T.ask + 2.2);
-        return [light('khidr', [L(5.6, 7.6, e), L(-2.3, -0.80, e)], { walk, tilt: -0.10 * lean }), light('musa', [L(4.4, 6.7, e), L(-0.9, 0.60, e)], { walk, tilt: -0.16 * lean, dip: 7 * lean, say: 0.6 * talk(K, t, T.ask + 1.5, T.no) }), ...one(villager({ set: g(shots[2]), id: 'g3' }, t, 1, { from: 1e6, goes: 1e6 })), ...one(villager({ set: g(shots[2]), id: 'g3' }, t, 2, { from: 1e6, goes: 1e6 }))]; } },
-    { a: T.no, b: T.doors, set: 'village_gold', id: 'g3', grade: GOLD, cam: (u, t) => { const S = shots[3], st = g(S); doorLayers(S, st, 'g3', t); return aim(st, 'g3', [-20.6, 0.4, 1.05], L(290, 320, io(u)), 740, { zoom: 1.34, z: L(0.7, 1.1, io(u)), x: L(-0.10, 0.18, io(u)) }); }, focus: { dist: 8.2, k: 2.2 },
-      under: (c, api, t) => { const v = villager(api, t, 1, { from: T.no - 0.1, goes: T.no + 0.75 }); if (v?.inside) v.f.draw(c, api, v.f); street(c, api, t, [1]); dust(c, api, t, { at: doorAt(api, 1, 0, 0.05, 0), t0: SHUT[1][1] - 0.05, t1: SHUT[1][1] + 0.05, n: 10, spread: [0.5, 0.15], rise: 0.25, size: 0.30, a: 0.4, life: 1.1 }); },
-      cast: (t) => { const v = villager({ set: g(shots[3]), id: 'g3' }, t, 1, { from: T.no - 0.1, goes: T.no + 0.75 }), b = at(t, SHUT[1][1] - 0.1, SHUT[1][1] + 0.35); return [light('khidr', [8.7, -0.74], { tilt: L(-0.08, -0.02, b), dip: 4 * at(t, SHUT[1][1] + 0.1, SHUT[1][1] + 0.6) }), light('musa', [8.3, 0.36], { tilt: L(-0.12, 0.0, b), dip: 9 * b }), ...(v && !v.inside ? [v.f] : [])]; } },
+    { a: T.road, b: T.ask, set: 'village_gold', id: 'g2', grade: GOLD, cam: (u) => { const e = L(u, io(u), 0.4); return { yaw: L(-3.5, 6.9, e), x: L(-0.25, 0.12, e), z: 0.15 * u }; }, over: (c, api, t) => birds(c, t, { n: 6, y: 380, v: 105, x0: 120, s: 10, from: T.road, seed: 2 }),
+      under: (c, api, t) => { const d = D1(t); prints(c, K, api, beside(road, -0.55), 8, d - 0.2, { sun: SUNW, seed: 3 }); prints(c, K, api, beside(road, 0.55), 8, d + 0.9, { sun: SUNW, seed: 7 }); },
+      cast: (t) => { const p = step(D1(t)); return [light('musa', [0, 0], { at: p.musa, walk: 1, tilt: 0.04 }), light('khidr', [0, 0], { at: p.khidr, walk: 1, tilt: 0.05 })]; } },
+    { a: T.ask, b: T.no, set: 'village_gold', id: 'g3', grade: GOLD, cam: (u, t) => { const S = shots[2]; doorLayers(S, g(S), 'g3', t); return { x: L(-0.12, 0.20, io(u)), z: L(0.1, 0.75, io(u)), yaw: L(-3.2, -4.2, io(u)) }; }, focus: (u) => ({ dist: L(7.4, 8.6, io(K.clamp((u - 0.45) / 0.3))), k: 2.0 }),
+      cast: (t) => { const e = K.ease.outCubic(K.prog(t, T.ask - 0.5, T.ask + 1.0)), e2 = K.ease.outCubic(K.prog(t, T.ask - 0.35, T.ask + 1.2)), walk = (b) => 1 - K.sstep(b - 0.55, b, t), lean = at(t, T.lean, T.lean + 0.7), lean2 = at(t, T.lean + 0.35, T.lean + 1.1);
+        return [light('khidr', [L(6.9, ASKED.khidr[0], e), L(0.05, ASKED.khidr[1], e)], { walk: walk(T.ask + 1.0), tilt: -0.09 * lean2 }), light('musa', [L(6.7, ASKED.musa[0], e2), L(1.10, ASKED.musa[1], e2)], { walk: walk(T.ask + 1.2), tilt: -0.14 * lean, dip: 6 * lean, say: 0.6 * talk(K, t, T.lean, T.no - 0.1) }), ...outside(shots[2], t, [1])]; } },
+    { a: T.no, b: T.doors, set: 'village_gold', id: 'g3', grade: GOLD, cam: (u, t) => { const S = shots[3], st = g(S); doorLayers(S, st, 'g3', t); return aim(st, 'g3', [-20.6, 0.4, 1.05], L(270, 246, io(u)), 770, { zoom: 1.13, z: L(0.55, 0.85, io(u)), x: L(-0.06, 0.12, io(u)) }); }, focus: { dist: 8.0, k: 2.2 },
+      under: (c, api, t) => { inside(shots[3], c, api, t, [1]); street(c, api, t, [1]); if (!VILLAGERS) thump(c, api, t, 1); },
+      cast: (t) => { const x = T.no + 1.0, b = at(t, x, x + 0.5), b2 = at(t, x + 0.18, x + 0.75); return [light('khidr', ASKED.khidr, { tilt: L(-0.09, -0.01, b2), dip: 3 * b2 }), light('musa', ASKED.musa, { tilt: L(-0.14, 0, b), dip: L(6, 9, b) }), ...outside(shots[3], t, [1])]; } },
     { a: T.doors, b: T.dusk, set: 'village_gold', id: 'l1', grade: GOLD, cam: (u, t) => { const S = shots[4]; doorLayers(S, g(S), 'l1', t); return lane(t); },
-      under: (c, api, t) => { for (const k of [2, 3]) { const v = villager(api, t, k, { from: T.doors - 0.4, goes: SHUT[k][0] - 0.1 }); if (v?.inside) v.f.draw(c, api, v.f); } street(c, api, t, [2, 3]); },
-      cast: (t) => [...alone(t), ...[2, 3].map((k) => villager({ set: g(shots[4]), id: 'l1' }, t, k, { from: T.doors - 0.4, goes: SHUT[k][0] - 0.1 })).filter((v) => v && !v.inside).map((v) => v.f)] },
+      under: (c, api, t) => { inside(shots[4], c, api, t, [2, 3]); street(c, api, t, [2, 3]); thump(c, api, t, 2); thump(c, api, t, 3); },
+      cast: (t) => [...alone(t), ...outside(shots[4], t, [2, 3])] },
     { a: T.dusk, b: T.wall, x: 0.8, set: 'village_gold', id: 'l1', grade: LATE, cam: (u, t) => { const S = shots[5]; doorLayers(S, g(S), 'l1', t); return lane(t); }, cast: (t) => alone(t) },
     // ---- the wall
-    { a: T.wall, b: T.right, set: 'village_dusk', id: 'd1', grade: DUSK, move: (t) => roll(tilt(t)), cam: (u, t) => { const e = io(K.prog(t, T.wall - 0.2, T.wall + 1.75)); return { y: L(1.10, 0, e), x: L(0.22, 0.10, e), z: L(0.75, 0, e), pitch: L(6.5, 0, e) }; },
-      over: (c, api, t) => { dust(c, api, t, { at: [0.9, -0.55, 3.2], t0: T.wall - 0.5, t1: T.right + 0.5, n: 20, spread: [0.8, 0.1], rise: -2.2, wind: 0.10, size: 0.16, a: 0.34, life: 1.9 }); crumbs(c, api, t, [[C[3] + 2.25, 1.55, -0.55, 4.5, 0.055], [C[3] + 2.33, 1.35, -0.5, 4.4, 0.028], [C[3] + 3.1, 2.1, -0.45, 3.9, 0.045]]); },
-      cast: (t) => { const e = K.ease.outCubic(K.prog(t, T.wall + 1.15, T.right + 0.05)), walk = 1 - K.sstep(0.6, 1, K.prog(t, T.wall + 1.15, T.right)); return t < T.wall + 1.1 ? [] : [light('khidr', [10.2, L(-4.4, -1.35, e)], { walk, tilt: 0.05 }), light('musa', [10.3, L(-5.6, -2.45, e)], { walk, tilt: 0.05 })]; } },
-    { a: T.right, b: T.night, set: 'village_dusk', id: 'd1', grade: DUSK, move: (t) => roll(tilt(t)), cam: (u) => ({ x: L(0.10, -0.12, io(u)), z: L(0, 0.55, io(u)), y: L(0, -0.05, u) }),
-      under: (c, api, t) => { dust(c, api, t, { at: [0.2, -0.75, 0.1], t0: T.up0, t1: T.up1 + 0.2, n: 34, spread: [2.3, 0.35], rise: 0.7, size: 0.5, a: 0.30, life: 2.6 }); },
+    { a: T.wall, b: T.right, set: 'village_dusk', id: 'd1', grade: DUSK, move: (t) => roll(tilt(t)), cam: (u, t) => { const e = K.ease.outCubic(K.prog(t, T.wall - 0.1, T.right + 0.1)); return { x: L(0.42, 0.10, e), z: L(-0.10, 0.20, e), pitch: L(1.6, 0, e), yaw: L(-2.2, -3.6, e) }; },
+      over: (c, api, t) => { dust(c, api, t, { at: [0.9, -0.55, 3.2], t0: T.wall - 0.5, t1: T.right + 0.5, n: 20, spread: [0.8, 0.1], rise: -2.2, wind: 0.10, size: 0.16, a: 0.34, life: 1.9 }); }, under: (c, api, t) => crumbs(c, api, t, CRUMBS),
+      cast: (t) => { const e = K.ease.outCubic(K.prog(t, T.wall - 0.4, T.wall + 0.8)), e2 = K.ease.outCubic(K.prog(t, T.wall - 0.3, T.wall + 1.0)), walk = (b) => 1 - K.sstep(b - 0.5, b, t); return [light('khidr', [10.2, L(-1.75, -1.35, e)], { walk: walk(T.wall + 0.8), tilt: 0.04 }), light('musa', [10.3, L(-2.78, -2.45, e2)], { walk: walk(T.wall + 1.0), tilt: 0.04 })]; } },
+    { a: T.right, b: T.night, set: 'village_dusk', id: 'd1', grade: DUSK, move: (t) => roll(tilt(t)), cam: (u) => ({ x: L(0.10, -0.08, io(u)), z: L(0.20, 0.60, io(u)), yaw: L(-3.6, -3.3, io(u)) }),
+      under: (c, api, t) => { crumbs(c, api, t, CRUMBS); dust(c, api, t, { at: [0.2, -0.75, 0.1], t0: T.up0, t1: T.up1 + 0.2, n: 34, spread: [2.3, 0.35], rise: 0.7, size: 0.5, a: 0.30, life: 2.6 }); },
       over: (c, api, t) => { dust(c, api, t, { at: [0.6, -0.5, 3.8], t0: T.up0, t1: T.up1, n: 20, spread: [1.3, 0.1], rise: -2.6, wind: 0.1, size: 0.17, a: 0.30, life: 1.8, seed: 5 }); },
-      cast: (t) => { const e = K.ease.inOutCubic(K.prog(t, T.right + 0.05, T.up0)), r = K.prog(t, T.up0 - 0.1, T.up1), b = K.ease.inOutCubic(K.prog(t, T.up1 + 0.15, T.night + 0.1)), y = 2.5 * Math.sin(Math.PI / 2 * io(r)) * (1 - io(K.prog(t, T.up1 - 0.05, T.up1 + 0.75))), move = (q) => (q > 0.02 && q < 0.98 ? 0.8 : 0);
-        return [light('khidr', [L(L(10.2, 10.5, e), 8.6, b), L(L(-1.35, 2.15 - 0.55 * io(r), e), 0.95, b)], { lift: y, walk: Math.max(move(e), move(b)), tilt: L(0.07, 0, e) - 0.06 * Math.sin(Math.PI * r) }), light('musa', [L(10.3, 8.4, b), L(-2.45, -1.05, b)], { tilt: 0.05 + 0.05 * at(t, T.up0 - 0.4, T.up0 + 0.3) - 0.05 * b, walk: 0.7 * move(b) })]; } },
+      cast: (t) => { const e = K.ease.inOutCubic(K.prog(t, T.right + 0.05, T.up0 - 0.05)), r = K.prog(t, T.up0 - 0.05, T.up1 - 0.30), y = 2.3 * io(r) * (1 - io(K.prog(t, T.up1 - 0.32, T.night - 0.14))), go = e > 0.02 && e < 0.98 ? 0.8 : 0;
+        return [light('khidr', [L(10.2, 10.5, e), L(-1.35, 1.72, e) - 0.55 * io(r)], { lift: y, walk: go, tilt: L(0.07, 0, e) - 0.06 * Math.sin(Math.PI * r) }), light('musa', [10.3, -2.45], { tilt: 0.04 + 0.05 * at(t, T.up0 - 0.4, T.up0 + 0.3) - 0.05 * at(t, T.up1 - 0.2, T.up1 + 0.3) })]; } },
     // ---- the wall is upright; night
-    { a: T.night, b: T.close, set: 'village_night', id: 'n1', grade: NIGHT, cam: (u) => ({ x: L(0.20, 0.02, io(u)), z: L(0.25, 0.65, io(u)), y: 0.05 }), over: (c, api, t) => lampGlow(c, api, t, LAMPS),
-      cast: (t) => [light('musa', [8.0, -0.98], { tilt: 0.05 + 0.08 * at(t, T.night + 0.1, T.night + 0.8), say: talk(K, t, C[6], C[8]) }), light('khidr', [8.3, 1.02], { tilt: -0.02 })] },
+    { a: T.night, b: T.close, set: 'village_night', id: 'n1', grade: NIGHT, cam: (u) => ({ x: L(0.20, 0.02, io(u)), z: L(0.25, 0.75, io(u)), y: 0.05, pitch: -0.8 }), over: (c, api, t) => lampGlow(c, api, t, LAMPS),
+      cast: (t) => [light('musa', [8.0, -0.98], { tilt: 0.05 + 0.08 * at(t, T.night + 0.2, T.night + 0.9), say: talk(K, t, S1, S2) }), light('khidr', [8.3, 1.02], { tilt: -0.02 })] },
     { a: T.close, b: T.shut, set: 'village_night', id: 'n3', grade: NIGHT, cam: (u) => ({ x: L(-0.22, 0.10, io(u)), z: L(0.1, 0.55, io(u)), y: -0.05, zoom: 1.04 }), focus: (u, t) => ({ dist: L(6.2, 7.2, at(t, T.shut - 0.95, T.shut - 0.25)), k: 3.0 }),
-      cast: (t) => [light('musa', [6.6, -0.86], { tilt: 0.11, say: talk(K, t, C[6], C[9]) }), light('khidr', [7.6, 1.02], { tilt: -0.03 })] },
+      cast: (t) => [light('musa', [6.6, -0.86], { tilt: 0.11, say: talk(K, t, S1, S2) }), light('khidr', [7.6, 1.02], { tilt: -0.03 - 0.03 * at(t, T.shut - 0.9, T.shut - 0.2) })] },
     { a: T.shut, b: T.part, set: 'village_night', id: 'n1', grade: NIGHT, cam: (u) => aim(g({ set: 'village_night' }), 'n1', [-6.6, 0.6, 1.5], L(240, 400, K.ease.outCubic(u)), 800, { zoom: 1.50, z: L(0.8, 1.5, u), x: L(0.2, 0, u) }), over: (c, api, t) => lampGlow(c, api, t, LAMPS), under: (c, api, t) => dust(c, api, t, { at: [-7.5, -2.5, 0.05], t0: T.shut - 2, t1: T.part, n: 18, spread: [4, 1.2], rise: 0.25, wind: 1.3, size: 0.7, a: 0.10, life: 2.6, col: '150,160,190' }) },
     // ---- 18:78
     { a: T.part, b: T.tell, set: 'village_night', id: 'n3', grade: NIGHT, cam: (u) => ({ x: L(0.20, -0.10, io(u)), z: L(0.75, 0.25, io(u)), y: L(-0.06, 0.02, u) }),
-      cast: (t) => { const s = at(t, w(2) + 0.1, w(4) + 0.5); return [light('khidr', [7.0, L(0.78, 1.14, s)], { say: onWords(q, t), tilt: L(-0.07, 0.04, s) }), light('musa', [6.9, L(-0.76, -1.04, at(t, w(3) + 0.2, w(4) + 0.9))], { dip: 13 * at(t, w(2) + 0.3, w(4)), tilt: L(0.06, 0.0, s) })]; } },
+      cast: (t) => { const s = at(t, w(2) + 0.1, w(4) + 0.5); return [light('khidr', [7.0, L(0.78, 1.10, s)], { say: onWords(q, t), tilt: L(-0.07, 0.04, s) }), light('musa', [6.9, L(-0.76, -1.04, at(t, w(3) + 0.2, w(4) + 0.9))], { dip: 13 * at(t, w(2) + 0.3, w(4)), tilt: L(0.06, 0.0, s) })]; } },
     { a: T.tell, b: T.wide, set: 'village_night', id: 'n3', grade: NIGHT, focus: { dist: 6.4, k: 3.0 }, cam: (u) => ({ x: L(0.28, 0.12, io(u)), z: L(0.5, 0.9, io(u)), y: L(-0.10, -0.05, u), yaw: 2.0, zoom: 1.12 }),
       cast: (t) => [light('khidr', [7.3, 0.80], { say: onWords(q, t), tilt: -0.05 }), light('musa', [9.2, -0.70], { dip: 10, tilt: 0.02 })] },
     { a: T.wide, b: T.end, set: 'village_night', id: 'n1', grade: NIGHT, cam: (u, t) => WIDE(t), over: (c, api, t) => lampGlow(c, api, t, LAMPS), under: (c, api, t) => haze(c, api, t),
       cast: (t) => [light('khidr', [8.8, 1.25], { say: onWords(q, t), tilt: -0.03 }), light('musa', [8.5, -1.05], { dip: 6, tilt: 0.02 })] },
-    { a: T.end, b: dur + 1, x: 0.9, set: 'village_night', id: 'n1', grade: NIGHT, cam: (u, t) => WIDE(t), over: (c, api, t) => lampGlow(c, api, t, LAMPS), under: (c, api, t) => haze(c, api, t) },
+    { a: T.end, b: dur + 1, set: 'village_night', id: 'n1', grade: NIGHT, cam: (u) => aim(g({ set: 'village_night' }), 'n1', [0.1, -0.4, 2.7], L(575, 505, u), L(800, 880, u), { zoom: L(1.42, 1.34, u), z: L(0.9, 0.5, u) }), over: (c, api, t) => haze(c, api, t) },
   ];
-  // the street with doors 2 and 3: one camera while the light goes
-  const lane = (t) => { const e = K.ease.outCubic(K.prog(t, T.doors, T.doors + 1.3)), b = at(t, T.dusk - 0.2, T.wall + 0.5); return { yaw: L(-3.4, 1.6, e), x: L(-0.30, 0.10, e), z: L(1.1, 0.0, b), y: 0.05 * b }; };
-  const alone = (t) => { const s = at(t, SHUT[3][1], SHUT[3][1] + 0.6); return [light('musa', [7.6, -0.15], { dip: 11 * s, tilt: 0.03 }), light('khidr', [8.2, 0.98], { dip: 4 * s, tilt: -0.05 * at(t, T.dusk + 0.2, T.dusk + 0.9) })]; };
-  CUTS = [{ t: T.road, kind: 'dip', d: 0.25 }, { t: T.doors, kind: 'whip', dir: 1 }, { t: T.night, kind: 'dip', d: 0.5 }, { t: T.shut, kind: 'whip', dir: -1 }];
+  // two crumbs of mud fall while the wall is said to be about to fall: [birth, x, y, z, size]
+  const CRUMBS = [[T.loose, 1.55, -0.55, 4.5, 0.055], [T.loose + 0.09, 1.35, -0.5, 4.4, 0.028], [T.loose + 0.72, 2.1, -0.45, 3.9, 0.045]];
+  // the street with doors 2 and 3, the two between them: one camera while the light goes
+  const lane = (t) => { const e = K.ease.outCubic(K.prog(t, T.doors, T.doors + 1.3)), b = at(t, T.dusk - 0.2, T.wall + 0.5); return { yaw: L(-3.6, -1.3, e), x: L(-0.12, 0.04, e), z: L(0.7, 0.0, L(0.5 * e, 1, b)), y: 0.05 * b }; };
+  const alone = (t) => { const s = at(t, SHUT[3][1] - 0.1, SHUT[3][1] + 0.5); return [light('musa', [7.6, -0.32], { dip: 10 * s, tilt: 0.03 + 0.05 * at(t, T.dusk + 0.35, T.wall) }), light('khidr', [8.2, 0.78], { dip: 3 * s, tilt: 0.06 * at(t, T.dusk + 0.15, T.dusk + 0.8) })]; };
+  CUTS = [{ t: T.road, kind: 'dip', d: 0.25 }, { t: T.doors, kind: 'whip', dir: 1 }, { t: T.night, kind: 'dip', d: 0.35 }, { t: T.shut, kind: 'whip', dir: -1 }, { t: T.end, kind: 'dip', d: 0.3 }];
   F = await film(K, D, { sets: { village_gold: ['g1', 'g2', 'g3', 'l1'], village_dusk: ['d1'], village_night: ['n1', 'n3'] }, shots, base: D.plates });
   for (const S of shots) S.layers = order(F.sets[S.set].layers(S.id)).filter((k) => !k.startsWith('door') || S.set !== 'village_gold' || S.id === 'g1' || S.id === 'g2');
 }

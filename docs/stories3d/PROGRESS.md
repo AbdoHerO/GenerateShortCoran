@@ -7,7 +7,7 @@
 | 2 | done | mk_p2_3d final after the review, both checks passed | lead and independent reviewer: yes | done 23 Dec 06:54 and sent to the owner; exported once more at the end of the queue (lit text follows the voice) | in the queue | |
 | 3 | 8 plates, last in the queue | mk_p3_3d written; sailors off (`CREW = false`) until the owner approves | | | | |
 | 4 | done (after any new render: `heal.py all`) | mk_p4_3d final after the review, both checks passed | lead and independent reviewer: yes | done 23 Dec 07:54 (53 s, -15 LUFS, file checked, sent to the owner); once more at the end of the queue (a step on the plank, so that no light touches a name) | in the queue | |
-| 5 | village3d approved on looks; 7 plates in the queue | mk_p5_3d on stand-ins; villagers wait for the owner | | | | |
+| 5 | done (`heal_p5.py` after any new render of village_gold g2 l1, village_dusk d1) | mk_p5_3d final on the real plates, both checks passed; next: `VILLAGERS = true`, take the first door's sounds out of `sfx` (creak 11.12, thud 11.62), look at 7-14 s, both checks again, then the independent review | lead: yes, without the villagers | | | |
 | 6 | done (after any new render: delete the shot's `*_raw`, then retouch_p6.py) | mk_p6_3d final after the review, both checks passed | lead and independent reviewer: yes (all findings fixed) | done 23 Dec 09:02 (86 s, -16 LUFS, file checked, sent to the owner) | in the queue | |
 
 - People (sailors, villagers): **approved by the owner on 2026-12-23 (09:28 UTC)**, the look and the movements of the pictures sent. The full sequences are being built (villagers first, then sailors); then `VILLAGERS` (mk_p5_3d) and `CREW` (mk_p3_3d) go on.
