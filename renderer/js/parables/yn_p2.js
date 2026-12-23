@@ -105,7 +105,7 @@ async function setup(K_, D) {
     deckShot(T.fear, T.water),
     { a: T.water, b: T.dive, set: 'storm3d', id: 'w1', layers: ['water', 'ship'], grade: NIGHT, move: afloat,
       water: (t) => { const r = ride(t), h = wash(...SPOT, t); return sea.at(now(t), { hull: { heading: 0, scale: S, z: r.z + Z0, foam: 0.8 }, lamp: LAMP(r, 0.35), sky: SKY, mist: MIST, ring: { p: SPOT, t0: now(T.water) - 0.75, k: 0.55 }, ripple: 0.8, under: { p: [...SPOT, h + fallen(t) + 0.7], k: 0.9 } }); },
-      cam: (u, t) => { const h = wash(...SPOT, t), d = K.ease.inCubic(P(t, T.dive - 0.42, T.dive)); return rise(O('storm3d'), 'w1', { ...aim(O('storm3d'), 'w1', { zoom: L(1, 1.08, io(u)) }, [SPOT[0], SPOT[1], fallen(t) + 0.8], L(500, 560, u), 850) }, h - 4.55 * d); },
+      cam: (u, t) => { const h = wash(...SPOT, t), d = K.ease.inCubic(P(t, T.dive - 0.42, T.dive)); return rise(O('storm3d'), 'w1', { ...aim(O('storm3d'), 'w1', { zoom: L(1, 1.08, io(u)) }, [SPOT[0], SPOT[1], fallen(t) + 0.8], L(500, 560, u), 850) }, h - 4.30 * d); },
       cast: (t) => [light('yunus', 0, { at: [...SPOT, wash(...SPOT, t) + fallen(t)], float: true, blur: L(3, 9, P(t, T.water, T.dive)), alpha: L(0.80, 0.45, P(t, T.water, T.dive)), tilt: 0.06 * Math.sin(t * 4) })] },
     { a: T.dive, b: dur + 1, set: 'deep3d', id: 'd1', layers: ['water'], grade: DEEP, cam: (u, t) => deepCam(t),
       water: (t) => { const f = fishAt(t); return under.at(t, { fish: { ...f, k: 1 - ss(T.dark + 0.4, T.end + 0.5, t) }, back: { p: f.p, k: 0.24 * ss(T.dive, T.dive + 0.7, t), wide: 11 }, light: { p: [0, 0, sink(t) + 0.8], k: 1 + 0.10 * Math.sin(t * 1.7) }, top: 0.85, dark: ss(T.near + 0.5, T.end + 0.1, t) }); },
