@@ -1148,5 +1148,37 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxz2cr3a03ip0utjnw591vhj",
   "video_sha256": "d644614669d5bc9c8c9f1e92c6ea8401b1afade2ecca9f677a45024a772bf1d1"
+ },
+ "q09": {
+  "creative": "صفاء القلب - حين يبهت الإيمان - q09",
+  "import_id": "cmxzob8ff03lt3dqbwykzypwr",
+  "published_at": "2026-12-23T05:11:22+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxzoco5v03r40utj99zx933v",
+  "video_sha256": "0c5a862626a17433497e78eb79b1bee1b63ac74a21e4b05a704ae00e5484cacb"
+ },
+ "q10": {
+  "creative": "صفاء القلب - محبوب بلا سبب ظاهر - q10",
+  "import_id": "cmxzob8ff03lt3dqbwykzypwr",
+  "published_at": "2026-12-23T05:11:22+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxzocwq503rg0utjvs456j9w",
+  "video_sha256": "3729df98c761e7aa452b4dedbc732c78aa3250d3a4c7b38aeb39f6ed75e7ee3a"
+ },
+ "q11": {
+  "creative": "صفاء القلب - صغير يقود الجميع - q11",
+  "import_id": "cmxzob8ff03lt3dqbwykzypwr",
+  "published_at": "2026-12-23T05:11:22+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxzod4o003rs0utjnz4vhq34",
+  "video_sha256": "996c0e114d921c632887a76d952aabbc616e26f0fac19a50ec2701f8f78ae9e9"
+ },
+ "q12": {
+  "creative": "صفاء القلب - الكوب المقلوب - q12",
+  "import_id": "cmxzob8ff03lt3dqbwykzypwr",
+  "published_at": "2026-12-23T05:11:22+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxzodarv03s40utjmm9mmghh",
+  "video_sha256": "f3dc458c2e6a07cf98a595a5129a8a6430c241d4498cfdb5c1c3fb881d70957a"
  }
 }

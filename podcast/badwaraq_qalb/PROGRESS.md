@@ -1,8 +1,8 @@
-# Podcast reels (badwaraq_qalb): progress (generated 2026-12-23 05:08 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (badwaraq_qalb): progress (generated 2026-12-23 05:11 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 19 · storyboards 19 · gate passed 19 · pass-2 words 19 · built 11 · published 0
+**Totals:** clips 19 · storyboards 19 · gate passed 19 · pass-2 words 19 · built 12 · published 4
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -14,11 +14,11 @@
 | q06 | لا تلاحق كلام الناس | 36 s | cinematic_25d | yes | PASSED | yes | yes | - |
 | q07 | على عتبة الباب | 66 s | cinematic_25d | yes | PASSED | yes | yes | - |
 | q08 | وقت لتجديد القلب | 37 s | diorama_3d | yes | PASSED | yes | yes | - |
-| q09 | حين يبهت الإيمان | 44 s | shadow_play | yes | PASSED | yes | yes | - |
-| q10 | محبوب بلا سبب ظاهر | 42 s | cinematic_25d | yes | PASSED | yes | yes | - |
-| q11 | صغير يقود الجميع | 42 s | shadow_play | yes | PASSED | yes | yes | - |
-| q12 | الكوب المقلوب | 49 s | diorama_3d | yes | PASSED | yes | yes | - |
-| q13 | أجمل ما فاتهم | 43 s | shadow_play | yes | PASSED | yes | - | - |
+| q09 | حين يبهت الإيمان | 44 s | shadow_play | yes | PASSED | yes | yes | draft |
+| q10 | محبوب بلا سبب ظاهر | 42 s | cinematic_25d | yes | PASSED | yes | yes | draft |
+| q11 | صغير يقود الجميع | 42 s | shadow_play | yes | PASSED | yes | yes | draft |
+| q12 | الكوب المقلوب | 49 s | diorama_3d | yes | PASSED | yes | yes | draft |
+| q13 | أجمل ما فاتهم | 43 s | shadow_play | yes | PASSED | yes | yes | - |
 | q14 | ثياب الصالحين لا تكفي | 39 s | diorama_3d | yes | PASSED | yes | - | - |
 | q15 | إصلاح في ليلة | 46 s | cinematic_25d | yes | PASSED | yes | - | - |
 | q16 | أصعبها أول دفعة | 45 s | diorama_3d | yes | PASSED | yes | - | - |
