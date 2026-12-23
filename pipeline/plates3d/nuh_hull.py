@@ -108,7 +108,7 @@ def _planks(m, h, side, rg, upto, ragged=False):
             P2, N2 = (P + N * lift) * q, N * q
             if side < 0:
                 P2, N2 = P2[:, ::-1], N2[:, ::-1]
-            sh.patch(m, P2, N2, .085, wd, span=7.5)
+            sh.patch(m[int(rg.choice(3, p=(.5, .28, .22)))], P2, N2, .085, wd, span=7.5)
             f = [c for c in FR if a + .004 < c < b - .004] + [a + .006, b - .006]
             for c in f:
                 vv = np.array([lo + (hi - lo) * .24, lo + (hi - lo) * .76]) + rg.normal(0, .0012, 2); p = shell(np.full(2, c), vv); nn = normal(np.full(2, c), np.maximum(vv, .01)); _heads(h, (p + nn * (.086 + lift)) * q, nn * q, rg)
@@ -166,14 +166,14 @@ def _shores(m, state, rg, heights=(.52, .72)):
             for y in (-1, 1):
                 p = np.array([X(e, .55), 0, 4.6]); g = np.array([e * 17.6, y * 3.3, -.5]); sh.spar(m, g, p + [0, y * .14, 0], .105, .080)
         return
-    for x in np.arange(-15, 15.1, 5.0):
+    for x in np.arange(-15, 15.1, 7.5):
         for y in (-1, 1):
             u = x / 21.0; v0 = heights[int(abs(x)) % 2]; p = shell(u, v0); n = normal(u, v0); p = p + n * .20; g = np.array([p[0] + rg.normal(0, .25), p[1] + 2.5 + .5 * rg.random(), -.5]); sh.spar(m, g * [1, y, 1], p * [1, y, 1], .115, .085)
 
 
 def hull(s, x, y, heading, state="whole", z=0.0, near="ship", far=None, shores=True, wet=False, seed=5, cut=None):
     rg = np.random.default_rng(seed); sh.rng = np.random.default_rng(seed + 60); M = _matrix(x, y, heading, z); far = far or near
-    new = sh.wood("nh_new", tint=(1.95, 1.58, 1.12), lo=.78, hi=1.14, wet=wet); rib = sh.wood("nh_rib", tint=(1.70, 1.34, .94), lo=.70, hi=1.08, wet=wet); nail = sh.plain("nh_nail", srgb("#2c2724"), .55); pole = sh.wood("nh_pole", tint=(1.30, 1.10, .86), lo=.65, hi=1.0)
+    kinds = [sh.wood(f"nh_new{i}", tint=c, lo=.66, hi=1.16, wet=wet) for i, c in enumerate(((1.66, 1.52, 1.24), (1.46, 1.30, 1.03), (1.84, 1.74, 1.50)))]; new = kinds[0]; rib = sh.wood("nh_rib", tint=(1.50, 1.30, 1.02), lo=.68, hi=1.10, wet=wet); nail = sh.plain("nh_nail", srgb("#2c2724"), .55); pole = sh.wood("nh_pole", tint=(1.24, 1.10, .92), lo=.65, hi=1.0)
     b = nail.node_tree.nodes["Principled BSDF"]; b.inputs["Metallic"].default_value = .55
     m = sh.Mesh(); _keel(m, rg); s.add(m.object("nh_keel", rib, M), near)
     if shores:
@@ -191,7 +191,7 @@ def hull(s, x, y, heading, state="whole", z=0.0, near="ship", far=None, shores=T
                 _batten(t, side, v0)
             s.add(t.object(f"nh_batten{side}", new, M), layer)
         if state in ("planks", "whole"):
-            p, h = sh.Mesh(), sh.Mesh(); _planks(p, h, side, rg, len(V) - 1 if state == "whole" else UP["planks"], state == "planks"); s.add(p.object(f"nh_planks{side}", new, M), layer); s.add(h.object(f"nh_nails{side}", nail, M), layer)
+            p, h = [sh.Mesh() for _ in kinds], sh.Mesh(); _planks(p, h, side, rg, len(V) - 1 if state == "whole" else UP["planks"], state == "planks"); [s.add(q.object(f"nh_planks{side}{i}", k, M), layer) for i, (q, k) in enumerate(zip(p, kinds))]; s.add(h.object(f"nh_nails{side}", nail, M), layer)
         if state == "whole":
             d = sh.Mesh(); _wale(d, side); _deck(d, side, rg); s.add(d.object(f"nh_deck{side}", new, M), layer)
     if state == "whole":

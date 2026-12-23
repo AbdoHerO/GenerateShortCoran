@@ -42,7 +42,7 @@ def view(c, to, hz, fov, over):
 
 
 CAMS = {
-    "c1": view((-9.2, -43.5, 3.2), (-1.0, -4.0), 0.41, 56, (1.56, 1.16)),       # from the plain: the wide settlement, the track
+    "c1": view((-7.6, -35.0, 3.0), (-0.4, -2.0), 0.41, 56, (1.56, 1.16)),       # from the plain: the wide settlement, the track
     "q1": view((-0.8, -12.0, 2.05), (0.9, 9.0), 0.36, 56, (1.56, 1.16)),        # the open square
     "l1": view((25.9, -9.5, 1.95), (25.4, 6.7), 0.36, 56, (1.34, 1.14)),        # the lane with one door
     "t1": view((0.6, 0.8, 1.80), (4.2, 9.4), 0.38, 56, (1.52, 1.16)),          # the steps of the chiefs' house, bare ground on the left
@@ -297,7 +297,7 @@ def town(s, lamp=0.0, door_layer=None, tint=(1.34, 1.12, 0.86), hills=(0.55, 0.5
         for x in np.arange(-52, 66, 12.0):
             far.append((x + rg.normal(0, 1.8) + 5 * ((y // 10.5) % 2), y + rg.normal(0, 1.6), rg.normal(0, 0.28) + (math.pi / 2 if rg.random() < 0.2 else 0)))
     for k, (x, y, rz) in enumerate(far):
-        w, d, h = rg.uniform(6.4, 9.2), rg.uniform(4.4, 5.2), rg.uniform(2.2, 2.7); r = rg.random(2); cot(s, x, y, w, d, h, rz, "far", 100 + k, T[k % 3], [(0, 1.3, 1.05, 1.9, "shut")] if r[0] < 0.6 else [], [w0(0, -1.4, 1.25, 0.5, 0.5, on=0.8 if r[1] < 0.35 or (-9 < x < 3 and y < 50) else 0)], stone=(0.8, 1.2, 9)[k % 3])
+        w, d, h = rg.uniform(6.4, 9.2), rg.uniform(4.4, 5.2), rg.uniform(2.2, 2.7); r = rg.random(2); cot(s, x, y, w, d, h, rz, "far", 100 + k, T[k % 3], [(0, 1.3, 1.05, 1.9, "shut")] if r[0] < 0.6 else [], [w0(0, -1.4, 1.25, 0.5, 0.5, on=0.8 if r[1] < 0.35 or (-9 < x < 3 and y < 50) else 0)] + ([w0(0, 0.15, 1.30, 0.40, 0.42, on=0.8), w0(0, 2.7, 1.30, 0.40, 0.42, on=0.7)] if -9 < x < 4 and 15 < y < 60 else []), stone=(0.8, 1.2, 9)[k % 3])
     for k, (x, y, h) in enumerate(((1.6, 21.5, 4.6), (15.6, 8.6, 4.4), (-17.0, 17.5, 5.0), (-19.5, -3.0, 4.6), (19.0, -21.5, 4.8), (-30, -14, 4.6), (12.5, 30, 5.0), (-6, 34, 4.6), (33, 24, 5.0), (46, 10, 4.6), (-44, 12, 4.8), (30, -24, 4.4))):
         thorn(s, x, y, h * 0.80, k, "far")
     for k, p in enumerate((((-24, -17), (-17.5, -18.5), (-13.0, -17.0), (-12.4, -12.5)), ((9.5, -13.5), (10.6, -18.5), (15.5, -20.0), (24, -19.0)), ((-33, -12), (-27, -14.5), (-24, -17)))):

@@ -106,3 +106,5 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   `town_lane` st and v1 done, `town_shore b1` rendering: then Yunus Part 6 is finished first.
 - 16:32: Nuh Parts 3 and 5: 15 previews of the ship (keel, ribs, planks, finished), yard, flood and deck looked at and approved with small changes (`out/wip/nuh_previews.png`); full plates at the end of the queue,
   fewer if one plate can give two views. Both writers go to Yunus Parts 5 and 6 by themselves as soon as the queue log shows their last plate.
+- 17:32: **Yunus Part 6 accepted** (SET3D OK, weakest motion 10.3 %, both versions; sheets looked at, sound not heard). Independent picture review of Yunus 1, 2, 3, 4, 6 started (Part 5 later).
+  **Queue order changed:** the ten Musa films first (`videoyt 5`, `videoyt 2`, `video 2`, `video 4`, `videoyt 4`, `6`, `1`, `video 3`, `videoyt 3`), then the last five plates of Yunus Part 5, then Nuh's plates. Plates take up to 30 min now.

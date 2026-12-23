@@ -24,7 +24,8 @@
 //
 // Sailors:   stand, beckon (come aboard), chest (welcome), haul (a rope), coil (a rope), oar (the steering oar).
 // Villagers: stand, shake (a calm no), turn (turns his back and walks in).           Pure functions of t.
-const BASE = '../data/plates3d/people', DOES = { sailor: ['stand', 'beckon', 'chest', 'haul', 'coil', 'oar'], villager: ['stand', 'shake', 'turn'] };
+const BASE = '../data/plates3d/people', DOES = { sailor: ['stand', 'beckon', 'chest', 'haul', 'coil', 'oar'], villager: ['stand', 'shake', 'turn'],
+  settler: ['stand', 'ears', 'turn'], cloak: ['stand', 'cover'], elder: ['stand', 'talk', 'shake', 'turn', 'point', 'laugh'], seated: ['sit'] };      // people_nuh.py
 const GRADE = { sat: 1.18, con: 0.35, expo: 1.08, tint: [1.02, 1, 0.97] }, SUN = [0.86, 0.30, -0.46], BLEND = 0.18;
 const get = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error('people3d: missing ' + url); return r; };
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, u) => a + (b - a) * u, sstep = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
@@ -35,7 +36,7 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
   for (const n of names) {
     const [man, list] = n.split(':'), all = DOES[man.replace(/\d+$/, '')]; if (!all) throw new Error('people3d: no man called ' + man);
     const want = list ? list.split(',').map((a) => a.trim()) : all.flatMap((a) => [a, '~' + a]);
-    for (const a of want) { if (!all.includes(a.replace('~', ''))) throw new Error(`people3d: ${man} has no action ${a}`); jobs.add(`${man}/${a}`); if (/^~?(beckon|chest|shake|turn)$/.test(a)) jobs.add(`${man}/${a[0] === '~' ? '~' : ''}stand`); }
+    for (const a of want) { if (!all.includes(a.replace('~', ''))) throw new Error(`people3d: ${man} has no action ${a}`); jobs.add(`${man}/${a}`); if (/^~?(beckon|chest|shake|turn|ears|cover|talk|point|laugh)$/.test(a)) jobs.add(`${man}/${a[0] === '~' ? '~' : ''}stand`); }
   }
   // the same colour grade as the set's shader, on the sprite's own colours
   const graded = (bm, g) => {
