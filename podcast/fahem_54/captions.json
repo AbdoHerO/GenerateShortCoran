@@ -1,0 +1,183 @@
+{
+ "_doc": "Instagram / Facebook captions for the «التحرر من الغفلة» reels (Fahem podcast 54, Sheikh Amjad Samir), owner request 2026-12-23: Arabic first, then English. Written from each film; no Quran or hadith text is quoted. Sent by pipeline/podcast_copy.py --project fahem_54.",
+ "meta": {
+  "credit_ar": "🎙️ الشيخ أمجد سمير · فاهم بودكاست",
+  "credit_en": "🎙️ Sheikh Amjad Samir · Fahem Podcast",
+  "series_ar": "التحرر من الغفلة",
+  "series_en": "Waking Up",
+  "tags_ar": [
+   "#التحرر_من_الغفلة",
+   "#أمجد_سمير",
+   "#فاهم_بودكاست",
+   "#قصص_قصيرة"
+  ],
+  "tags_en": [
+   "#WakeUp",
+   "#Podcast",
+   "#Storytelling",
+   "#SelfImprovement"
+  ]
+ },
+ "clips": {
+  "g01": {
+   "ar": [
+    "🌬️ كم نفسًا ضاع منك اليوم؟",
+    "نقيس يومنا بالدقائق والساعات، وكان من قبلنا يقيسونه بالأنفاس.\nتخيّل صديقًا يقول لك: «أنا متضايق، ضيعت اليوم ألف نفس» 😮\nلو حسبناها هكذا، لاختلف يومنا كله.",
+    "ما أول شيء ستغيّره في يومك لو حسبته بالأنفاس؟ 👇"
+   ],
+   "en": [
+    "🌬️ How many breaths did you waste today?",
+    "We measure the day in minutes and hours; people before us measured it in breaths.\nImagine a friend telling you: \"I'm upset, I wasted a thousand breaths today\" 😮\nIf we counted like that, our whole day would change.",
+    "What would you change first if you counted your day in breaths? 👇"
+   ],
+   "tags_ar": [
+    "#قيمة_الوقت",
+    "#لحظة"
+   ],
+   "tags_en": [
+    "#ValueOfTime",
+    "#Mindful"
+   ]
+  },
+  "g02": {
+   "ar": [
+    "🎨 ارسم لي إنسانًا حرًا",
+    "اطلب هذا من أي رسام، وستجد يده تتجه إلى أعلى.\nالحر ليس من يملك أكثر، بل من تخلّص من القيد الذي يشدّه إلى الأرض ⛓️\nترك كيسه خلفه ومشى خفيفًا.",
+    "ما القيد الذي تريد أن تتخلص منه؟ 👇"
+   ],
+   "en": [
+    "🎨 Draw me a free person",
+    "Ask any painter, and the hand will go upwards.\nA free person is not the one who owns more, but the one who let go of what ties him to the ground ⛓️\nHe left his sack behind and walked on, light.",
+    "Which tie do you want to cut? 👇"
+   ],
+   "tags_ar": [
+    "#الحرية",
+    "#تحرر"
+   ],
+   "tags_en": [
+    "#Freedom",
+    "#LetGo"
+   ]
+  },
+  "g03": {
+   "ar": [
+    "💵 من يأمر الآخر: أنت أم المال؟",
+    "لا أحد ينحني للنقود، لكن بعضنا يطيعها.\nتقول له: خذني ولو من حرام، فيأخذ. وتقول له: لا تنفق على أهلك، فيمسك 😔\nمن تطيعه هو من يقودك.",
+    "متى قلت «لا» لمال جاءك؟ 👇"
+   ],
+   "en": [
+    "💵 Who gives the orders: you or the money?",
+    "Nobody bows to banknotes, yet some of us obey them.\nThey say: take me, even if it is wrong, and he takes. They say: don't spend on your family, and he holds back 😔\nWhoever you obey is the one who leads you.",
+    "When did you last say \"no\" to money? 👇"
+   ],
+   "tags_ar": [
+    "#المال",
+    "#القناعة"
+   ],
+   "tags_en": [
+    "#Money",
+    "#Contentment"
+   ]
+  },
+  "g04": {
+   "ar": [
+    "📱 ساعتان ضاعتا… ولم يندم",
+    "في آخر النهار ندم على كلمة قاسية قالها لجاره.\nلكنه لم ينتبه إلى ساعتين قضاهما على الهاتف، وابنه ينتظره بالكرة ⚽\nبعض الخسائر لا نشعر بها، وهذا أصعب ما فيها.",
+    "كم ساعة أخذها منك الهاتف اليوم؟ 👇"
+   ],
+   "en": [
+    "📱 Two hours gone… and no regret",
+    "At the end of the day he regretted a harsh word to his neighbour.\nBut he never noticed the two hours on his phone, while his son waited with the ball ⚽\nSome losses we don't even feel, and that is the hardest part.",
+    "How many hours did your phone take today? 👇"
+   ],
+   "tags_ar": [
+    "#إدمان_الهاتف",
+    "#وقت_العائلة"
+   ],
+   "tags_en": [
+    "#ScreenTime",
+    "#FamilyTime"
+   ]
+  },
+  "g05": {
+   "ar": [
+    "🖊️ قلم أبي… بكم تبيعه؟",
+    "عرضوا عليه مالًا كثيرًا ليبيع القلم، فأعاده إليهم.\nهو هدية من والده رحمه الله، فليس له ثمن 🤍\nوكذلك وقتك: لا قيمة له، أي لا شيء يكفي ثمنًا له.",
+    "ما الشيء الذي لا تبيعه بأي ثمن؟ 🤍"
+   ],
+   "en": [
+    "🖊️ My father's pen… how much for it?",
+    "They offered him a lot of money for the pen, and he pushed it back.\nIt was a gift from his late father, so it has no price 🤍\nYour time is the same: nothing is enough to pay for it.",
+    "What would you never sell at any price? 🤍"
+   ],
+   "tags_ar": [
+    "#قيمة_الوقت",
+    "#ذكرى"
+   ],
+   "tags_en": [
+    "#Priceless",
+    "#ValueOfTime"
+   ]
+  },
+  "g06": {
+   "ar": [
+    "🏮 هذا اليوم لن يعود",
+    "المال يذهب ويأتي غيره.\nأما هذا المساء الذي مرّ وأنت تتصفح هاتفك، فلن يأتي مرة أخرى 🌙\nفي اليوم التالي استيقظ مع الفجر، ومعه أدوات عمله.",
+    "ماذا ستفعل بما بقي من يومك؟ 👇"
+   ],
+   "en": [
+    "🏮 This day will not come back",
+    "Money goes, and other money comes.\nBut the evening that passed while you were scrolling will never come again 🌙\nThe next day he was up at dawn, with his tools in his hand.",
+    "What will you do with the rest of your day? 👇"
+   ],
+   "tags_ar": [
+    "#اغتنم_يومك",
+    "#الوقت"
+   ],
+   "tags_en": [
+    "#SeizeTheDay",
+    "#Time"
+   ]
+  },
+  "g07": {
+   "ar": [
+    "🌳 كبرت سنة… أم نقصت سنة؟",
+    "إن صرفت سبعمئة ألف من مليون، قلت: نقص مالي.\nفلماذا إذا مرّت سنة من عمرك قلت: زدت سنة؟ 🍂\n(الكلام هنا عن العمر، لا عن حكم الاحتفال بيوم الميلاد.)",
+    "ماذا تريد أن تنجز في سنتك القادمة؟ 👇"
+   ],
+   "en": [
+    "🌳 Did you gain a year… or spend one?",
+    "If you spend 700,000 out of a million, you say: my money went down.\nSo why, when a year of your life passes, do you say you gained one? 🍂\n(This is about our lifetime, not a ruling on birthdays.)",
+    "What do you want to achieve in your next year? 👇"
+   ],
+   "tags_ar": [
+    "#العمر",
+    "#محاسبة_النفس"
+   ],
+   "tags_en": [
+    "#LifeIsShort",
+    "#Reflection"
+   ]
+  },
+  "g08": {
+   "ar": [
+    "⏳ أين تخبئ ساعة فارغة؟",
+    "المال الزائد تخبئه تحت البلاطة إلى وقت الحاجة.\nأما الساعة، فإن لم تعشها الآن ذهبت 🕰️\nلذلك قضى ساعته التالية مع والده.",
+    "لو أُعطيت ساعة إضافية اليوم، مع من تقضيها؟ 🤍"
+   ],
+   "en": [
+    "⏳ Where do you hide a free hour?",
+    "Spare money can be hidden under a floor tile until you need it.\nAn hour cannot: if you don't live it now, it is gone 🕰️\nSo he spent his next hour with his father.",
+    "If you were given one extra hour today, who would you spend it with? 🤍"
+   ],
+   "tags_ar": [
+    "#الوقت",
+    "#بر_الوالدين"
+   ],
+   "tags_en": [
+    "#TimeIsNow",
+    "#Parents"
+   ]
+  }
+ }
+}
