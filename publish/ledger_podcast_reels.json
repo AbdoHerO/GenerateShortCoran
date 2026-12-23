@@ -1165,6 +1165,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxzps46a03tm0utjfrh16z81",
   "video_sha256": "6776de49ceb66ccc89664b26cd630a94d48e70d9ac39fe6f2f01efc31cdf236d"
  },
+ "q06": {
+  "creative": "صفاء القلب - لا تلاحق كلام الناس - q06",
+  "import_id": "cmxzqgfyb03nq3dqbsdkjczvv",
+  "published_at": "2026-12-23T06:10:36+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxzqh7ww03uc0utjxfm3zohm",
+  "video_sha256": "8b6322074cc2dfa9a02944b675a4b422e493652845cad5d0c68c40b7d5d49472"
+ },
  "q09": {
   "creative": "صفاء القلب - حين يبهت الإيمان - q09",
   "import_id": "cmxzob8ff03lt3dqbwykzypwr",
@@ -1220,5 +1228,13 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxzps9li03tx0utj6h0m32p2",
   "video_sha256": "06c572ca7173f5df5de7e39ccce6508d55103b9bf424bd130c1576d2046ab024"
+ },
+ "q19": {
+  "creative": "صفاء القلب - لا تتأخر في العودة - q19",
+  "import_id": "cmxzqgfyb03nq3dqbsdkjczvv",
+  "published_at": "2026-12-23T06:10:36+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxzqhgml03uo0utj5t99ctzj",
+  "video_sha256": "29f65fa5a6bb13a321bd081b9aae1abb3950f7e9ae0dd454b76263060e7c925c"
  }
 }
