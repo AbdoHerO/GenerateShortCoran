@@ -67,6 +67,7 @@ def grass(s, x0, y0, x1, y1):
 
 
 RECIPE = {
+    "hold3d/i1": [("seams", 31, "back")],
     "seadeck/k1": [("seams", 25)],
     "seadeck/k2": [("seams", 25), ("level", 60)],
     "cove_ask/b2": [("hidden", "ship", "near", "rock"), ("ropes", 21)],

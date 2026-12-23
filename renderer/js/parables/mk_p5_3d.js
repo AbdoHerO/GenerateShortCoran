@@ -35,7 +35,7 @@ let F, K, CUTS, T, P;
 // the three doors: middle of the house, its turn and depth, the door's offset, width and height (village3d.py)
 const DOOR = { 1: { x: -21.4, y: 3.2, rz: 0.04, d: 5.8, o: 0.8, w: 1.20, h: 2.10 }, 2: { x: -14.6, y: 4.6, rz: -0.03, d: 6.0, o: 1.2, w: 1.10, h: 2.05 }, 3: { x: -8.0, y: 3.4, rz: 0, d: 5.6, o: 0.8, w: 1.16, h: 2.06 } };
 // where the villagers stand: metres out of the door, metres to its side; which of the three men; he looks to the right (towards the two)
-const VILLAGE = { 1: { man: 'villager1', out: 0.34, side: -0.14, flip: true }, 2: { man: 'villager2', out: 0.55, side: 0 }, 3: { man: 'villager3', out: 0.50, side: 0 } };
+const VILLAGE = { 1: { man: 'villager1', out: 0.34, side: -0.14, flip: true }, 2: { man: 'villager2', out: 0.55, side: 0.13 }, 3: { man: 'villager3', out: 0.50, side: 0.19 } };
 const PACE = 1.25;                                                      // how fast they move (1 = the natural speed of people.py)
 
 // a point of door n: u metres from its middle, `out` metres out of the house face, z metres up
@@ -58,8 +58,8 @@ function leaf(c, api, t, n, open, grade) {
 // a villager of VILLAGE: he stands before his door, shakes his head from `no` (one calm no: 1.5 s / PACE), turns his back at `goes`
 // and walks in (people3d.js says how far, so that his feet do not slide); past the threshold he is drawn inside the dark doorway, behind the leaf
 function villager(api, t, n, { no = 1e6, goes = 1e6, ...o } = {}) {
-  if (!P) return null; const v = VILLAGE[n], turns = t > goes - 0.18, [ahead, right] = P.walk(v.man, !!v.flip), m = P.walked(v.man, (t - goes) * PACE) / Math.hypot(ahead, right), out = v.out - m * ahead, q = doorAt(api, n, v.side + m * right, out, 0), deep = K.clamp(-out / 0.7);
-  return { inside: out < 0.05, f: P.man(v.man, turns ? 'turn' : no < 1e5 ? 'shake' : 'stand', { at: [q[0], q[1]] }, { from: turns ? goes : no, to: turns ? 1e6 : no + 1.4 / PACE, speed: PACE, flip: !!v.flip, shade: K.lerp(1, 0.05, deep), shadow: out < 0.05 ? 0 : 0.55, ...o }) };
+  if (!P) return null; const v = VILLAGE[n], turns = t > goes - 0.18, [ahead, right] = P.walk(v.man, !!v.flip), m = P.walked(v.man, (t - goes) * PACE) / Math.hypot(ahead, right), out = v.out - m * ahead, q = doorAt(api, n, v.side + m * right, out, 0), deep = K.clamp(-out / 0.5);
+  return { inside: out < 0.05, f: P.man(v.man, turns ? 'turn' : no < 1e5 ? 'shake' : 'stand', { at: [q[0], q[1]] }, { from: turns ? goes : no, to: turns ? 1e6 : no + 1.4 / PACE, speed: PACE, flip: !!v.flip, lit: (x) => { x.fillStyle = `rgba(8,5,3,${0.94 * deep})`; x.fillRect(0, 0, 1400, 1100); }, shadow: out < 0.05 ? 0 : 0.55, ...o }) };
 }
 // soft dust: puffs that rise a little and drift off, from the world point `at`, born between t0 and t1
 function dust(c, api, t, { at, t0, t1, n = 16, spread = [1.6, 0.3], rise = 0.5, wind = 0.35, size = 0.42, a = 0.30, life = 2.2, col = '222,190,150', seed = 0 }) {
@@ -98,14 +98,14 @@ async function setup(K_, D) {
   const n = D.narration[0], q = D.quran[0].words, L = K.lerp, io = K.ease.inOutSine, at = (t, x, y) => io(K.clamp((t - x) / (y - x))), dur = D.duration, w = (i) => q[i].s, hook = K.card('hook').end, out = K.card('outro').start;
   const words = n.text.replace(/[\u064B-\u0652]/g, '').split(/\s+/).filter(Boolean), said = (x) => { const i = words.findIndex((y) => y.startsWith(x)); if (i < 0 || n.marks?.length !== words.length + 1) throw new Error('no word time for a clause of 18:77'); return n.marks[i][1]; };
   const S1 = said('لو'), S2 = n.marks[words.length][1];                                                        // Musa's words, from the first to the last
-  T = { road: hook + 0.15, ask: said('فطلبا') - 0.10, lean: said('طعام') - 0.35, no: said('فامتنع') - 0.08, doors: said('عن') - 0.03, dusk: said('فوجدا') + 0.15, wall: said('حائط') - 0.08, loose: said('يوشك') + 0.10, right: said('فعد') - 0.08, up0: said('ميل') - 0.10, up1: said('مستوي') + 0.35, night: said('قال') + 0.12, close: said('أجر') - 0.10, shut: said('حيث') - 0.06, part: D.story.timeline[1].start - 0.05, tell: w(5) - 0.10, wide: w(7) - 0.10, end: out - 0.62 };
+  T = { road: hook + 0.15, ask: said('فطلبا') - 0.10, lean: said('طعام') - 0.35, no: said('فامتنع') - 0.08, doors: said('ضيافتهما') - 0.07, dusk: said('فوجدا') + 0.15, wall: said('حائط') - 0.08, loose: said('يوشك') + 0.10, right: said('فعد') - 0.08, up0: said('ميل') - 0.10, up1: said('مستوي') + 0.35, night: said('قال') + 0.12, close: said('أجر') - 0.10, shut: said('حيث') - 0.06, part: D.story.timeline[1].start - 0.05, tell: w(5) - 0.10, wide: w(7) - 0.10, end: out - 0.62 };
   const GOLD = { sat: 1.14, con: 0.38, expo: 1.06, tint: [1.02, 1, 0.98] }, DUSK = { sat: 1.14, con: 0.36, expo: 1.10, tint: [1.02, 0.99, 1.02] }, NIGHT = { sat: 1.10, con: 0.28, expo: 1.20, tint: [0.90, 1.0, 1.14] }, LATE = { sat: 0.90, con: 0.30, expo: 0.84, tint: [1.0, 0.88, 1.10] }, SUNW = [-0.78, -0.62];
 
   // ---- the leaning wall: the dusk plate has it upright; it is rolled round the middle of its foot. Radians, minus = to the right
   const LEAN = -0.128, tilt = (t) => LEAN * (1 - K.ease.inOutSine(K.prog(t, T.up0, T.up1))) + 0.0022 * Math.sin(t * 2.1) * (1 - K.sstep(T.up0 - 0.3, T.up0, t)), roll = (r) => ({ wall: { roll: r, pivot: [0, 0, 0.42] } });
   // the doors: when each one shuts. The first man is seen refusing and turning his back; his door shuts on screen only while there are no men
-  const SHUT = { 1: VILLAGERS ? [1e6, 1e6 + 1] : [T.no + 0.70, T.no + 1.20], 2: [T.doors + 0.55, T.doors + 1.00], 3: [T.doors + 0.92, T.doors + 1.36] }, open = (k, t) => 1 - io(K.prog(t, ...SHUT[k]));
-  const NO = { 1: { no: T.no + 0.04, goes: T.no + 1.42 }, 2: { goes: T.doors - 1.10 }, 3: { goes: T.doors - 0.70 } };
+  const SHUT = { 1: VILLAGERS ? [1e6, 1e6 + 1] : [T.no + 0.70, T.no + 1.20], 2: [T.doors + 0.36, T.doors + 0.78], 3: [T.doors + 0.70, T.doors + 1.14] }, open = (k, t) => 1 - io(K.prog(t, ...SHUT[k]));
+  const NO = { 1: { no: T.no + 0.04, goes: T.no + 1.42 }, 2: { goes: T.doors - 1.02 }, 3: { goes: T.doors - 0.66 } };
   const doorLayers = (S, st, id, t) => { S.layers = order(st.layers(id)).filter((k) => !k.startsWith('door') || open(+k.slice(4), t) <= 0.001); };   // a shut leaf belongs to the plate again
   const street = (c, api, t, ks) => { for (const k of ks) { const o = open(k, t); if (o > 0.001) leaf(c, api, t, k, o, GOLD); } };
   const men = (S, t, ks) => ks.map((k) => villager({ set: g(S), id: S.id }, t, k, { ...NO[k], grade: GOLD })).filter(Boolean), outside = (S, t, ks) => men(S, t, ks).filter((v) => !v.inside).map((v) => v.f), inside = (S, c, api, t, ks) => { for (const k of ks) { if (open(k, t) <= 0.001) continue; for (const v of men(S, t, [k])) if (v.inside) { const h = DOOR[k].w / 2 - 0.02; c.save(); c.beginPath(); [[-h, 0], [-h, DOOR[k].h], [h, DOOR[k].h], [h, 0]].forEach(([u, z], i) => { const p = api.project(doorAt(api, k, u, -0.02, z)); i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); }); c.closePath(); c.clip(); v.f.draw(c, api, v.f); c.restore(); } } };   // only through the open doorway
@@ -177,5 +177,5 @@ export default {
   style: 'story', setup, draw: (c, t) => drawWithCuts(c, K, F, t, CUTS), empty: (t) => F.empty(t),
   hookRegion: { top: 250, bottom: 690 }, hookBias: 0.12,
   endRegion: { top: 220, bottom: 1180 }, endBias: 0.2,
-  scrim: 0.30, vignette: 0.32, grain: 0.02,
+  scrim: 0.30, hookScrim: 0.42, hookScrimCol: '44,34,40', hookLabel: '#ffeec2', vignette: 0.32, grain: 0.02,
 };
