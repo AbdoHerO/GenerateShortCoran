@@ -1254,7 +1254,16 @@
      }
     ]
    }
-  ]
+  ],
+  "review_notes": {
+   "1": [
+    "المبيت بعد الصخرة (١٨:٦٢) غير مذكور في التفسير الميسر ولا في تفسير السعدي. مصدره الحديث الذي أورده ابن كثير في تفسير الآية ١٨:٦٥: «فانطلقا بقية يومهما وليلتهما ، حتى إذا كان من الغد قال موسى لفتاه».",
+    "عند الصخرة يظهر النهار، وعبارة السعدي في ١٨:٦٣ «حين آوانا الليل إلى تلك الصخرة». المطلوب رأي المراجع: هل يبقى المشهد نهارا؟"
+   ],
+   "6": [
+    "في ١٨:٨٢ يقول السعدي على لسان الخضر «هدمت الجدار، واستخرجت ما تحته من كنزهما، وأعدته مجانا». الفيلم يعرض الجدار قائما والكنز تحته، ولا يصور هدما ولا استخراجا."
+   ]
+  }
  },
  "youtube": {
   "note": "Narration-only version for YouTube (owner 2026-12-22): every recitation slot is narrated from Al-Muyassar instead (story_movie.py --yt). Verses 69 and 75 stay silent: their tafsir is Quran wording, and cutting it would drop a condition (69) or leave nothing (75). 18:76 uses its clean clause «قد بلغت … صبرا».",
