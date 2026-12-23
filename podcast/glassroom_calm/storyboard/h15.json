@@ -1,0 +1,83 @@
+{
+ "clip": "h15",
+ "style": "cinematic_25d",
+ "title": "مقارنة بصورة وهمية",
+ "summary": "A phone lights up in a dark house and its light leads a man past his wife's table, past his own door and out to a glowing door that stands alone in the desert. Behind that door there is nothing; at home the lamp still burns over two cups, and he turns his phone off.",
+ "emphasis": ["يفهمك", "عارفك", "يضحك", "تقارن", "بوهم", "موجود"],
+ "thumb_at": 41.8,
+ "no_captions": [[7.2, 9.25], [49.4, 50.3]],
+ "caption_fix": {"ويتحك": "ويضحك"},
+ "cast": {"H": {"kind": "man", "look": 4}, "W": {"kind": "woman", "look": 3}},
+ "scenes": [
+  {"at": 0, "set": "home", "mood": "night", "transition": "cut", "light": 0.75, "camera": {"shot": "medium", "on": "H", "side": 0.3, "drift": "in"}, "cast": {"H": {"x": 780, "dir": 1, "pose": "sit"}, "W": {"x": -300, "dir": 1, "hidden": true}}, "props": [{"id": "ch", "kind": "chair", "x": 780}, {"id": "ph", "kind": "phone", "held_by": "H", "state": 0}, {"id": "tb", "kind": "table", "x": 330}, {"id": "cp", "kind": "cup", "x": 280, "y": 150}, {"id": "cq", "kind": "cup", "x": 400, "y": 150}, {"id": "ln", "kind": "lantern", "x": 330, "y": 560, "state": 0.6, "depth": 1}],
+   "beats": [
+    {"at": 0.1, "do": "prop", "id": "ph", "state": 1, "dur": 0.3},
+    {"at": 0.4, "do": "gesture", "who": "H", "g": "phone", "dur": 6.6},
+    {"at": 2.6, "do": "shot", "shot": "close", "on": "H", "side": -0.3, "drift": "in"},
+    {"at": 4.6, "do": "shot", "shot": "detail", "on": "ph", "side": 0.2, "drift": "in"},
+    {"at": 7.2, "do": "shot", "shot": "wide", "side": 0.2, "drift": "in"},
+    {"at": 7.3, "do": "enter", "who": "W", "from": "left", "x": 150, "dur": 1.4},
+    {"at": 8.9, "do": "gesture", "who": "W", "g": "beckon", "dur": 1.6},
+    {"at": 9.4, "do": "gesture", "who": "H", "g": "phone", "dur": 3.6},
+    {"at": 11.0, "do": "shot", "shot": "medium", "on": "H", "side": 0.3, "drift": "in"},
+    {"at": 11.2, "do": "gesture", "who": "H", "g": "nod", "dur": 1.4}
+   ]},
+  {"at": 13.2, "set": "street", "mood": "night", "transition": "push", "camera": {"shot": "wide", "side": -0.3, "drift": "in"}, "cast": {"H": {"x": 120, "dir": 1}, "W": {"x": 330, "dir": 1, "depth": 1, "hidden": true}}, "props": [{"id": "d", "kind": "door", "x": 330, "state": 0.2, "depth": 1.5}, {"id": "ph", "kind": "phone", "held_by": "H", "state": 1}, {"id": "ln", "kind": "lantern", "x": 560, "y": 560, "state": 1, "depth": 1.5}],
+   "beats": [
+    {"at": 13.3, "do": "gesture", "who": "H", "g": "phone", "dur": 7.5},
+    {"at": 13.4, "do": "walk_to", "who": "H", "x": 430, "dur": 2.6},
+    {"at": 16.2, "do": "shot", "shot": "medium", "on": "H", "side": -0.3, "drift": "in"},
+    {"at": 17.6, "do": "prop", "id": "d", "state": 1, "dur": 0.7},
+    {"at": 17.9, "do": "show", "who": "W"},
+    {"at": 18.4, "do": "shot", "shot": "wide", "side": 0.3, "drift": "in"},
+    {"at": 18.6, "do": "walk_to", "who": "H", "x": 900, "dur": 3.2},
+    {"at": 20.4, "do": "gesture", "who": "W", "g": "beckon", "dur": 1.6},
+    {"at": 21.9, "do": "shot", "shot": "full", "on": "H", "side": -0.2, "drift": "in"},
+    {"at": 22.0, "do": "gesture", "who": "H", "g": "phone", "dur": 1.6}
+   ]},
+  {"at": 23.6, "set": "desert", "mood": "night", "transition": "sweep", "camera": {"shot": "wide", "side": 0.3, "drift": "in"}, "cast": {"H": {"x": 60, "dir": 1}}, "props": [{"id": "d", "kind": "door", "x": 800, "state": 0.25, "depth": 1}, {"id": "ph", "kind": "phone", "held_by": "H", "state": 1}],
+   "beats": [
+    {"at": 23.7, "do": "fx", "kind": "stars", "dur": 8},
+    {"at": 23.7, "do": "gesture", "who": "H", "g": "phone", "dur": 2.6},
+    {"at": 23.8, "do": "walk_to", "who": "H", "x": 330, "dur": 2.8},
+    {"at": 26.4, "do": "shot", "shot": "medium", "on": "H", "side": -0.3, "drift": "in"},
+    {"at": 26.7, "do": "gesture", "who": "H", "g": "think", "dur": 1.6},
+    {"at": 28.8, "do": "shot", "shot": "detail", "on": "d", "side": 0.2, "drift": "in"},
+    {"at": 29.0, "do": "prop", "id": "d", "state": 0.6, "dur": 1.4},
+    {"at": 31.2, "do": "shot", "shot": "wide", "side": -0.3, "drift": "in"},
+    {"at": 31.9, "do": "walk_to", "who": "H", "x": 520, "dur": 1.6},
+    {"at": 33.8, "do": "shot", "shot": "full", "on": ["H", "d"], "side": 0.2, "drift": "in"},
+    {"at": 34.2, "do": "gesture", "who": "H", "g": "reach", "dur": 1.8},
+    {"at": 36.2, "do": "prop", "id": "d", "state": 1, "dur": 0.8},
+    {"at": 36.4, "do": "fx", "kind": "glow", "dur": 1.5}
+   ]},
+  {"at": 37.9, "set": "home", "mood": "cold", "transition": "light", "camera": {"shot": "wide", "side": -0.2, "drift": "in"}, "cast": {"W": {"x": 190, "dir": 1, "pose": "sit"}, "H": {"x": 820, "dir": 1, "pose": "sit"}}, "props": [{"id": "c1", "kind": "chair", "x": 190}, {"id": "c2", "kind": "chair", "x": 820}, {"id": "tb", "kind": "table", "x": 450}, {"id": "cp", "kind": "cup", "x": 390, "y": 150}, {"id": "cq", "kind": "cup", "x": 520, "y": 150}, {"id": "ln", "kind": "lantern", "x": 450, "y": 560, "state": 1, "depth": 1}, {"id": "ph", "kind": "phone", "held_by": "H", "state": 1}],
+   "beats": [
+    {"at": 38.0, "do": "gesture", "who": "H", "g": "phone", "dur": 2.4},
+    {"at": 40.0, "do": "shot", "shot": "full", "on": ["W", "H"], "side": 0.2, "drift": "in"},
+    {"at": 40.5, "do": "face", "who": "H", "dir": -1},
+    {"at": 41.2, "do": "gesture", "who": "H", "g": "cross_arms", "dur": 1.5},
+    {"at": 42.7, "do": "shot", "shot": "medium", "on": "W", "side": 0.3, "drift": "in"},
+    {"at": 43.0, "do": "gesture", "who": "W", "g": "sad", "dur": 1.2}
+   ]},
+  {"at": 44.2, "set": "desert", "mood": "dim", "transition": "dip", "camera": {"shot": "full", "on": ["H", "d"], "side": 0.2, "drift": "in"}, "cast": {"H": {"x": 520, "dir": 1}}, "props": [{"id": "d", "kind": "door", "x": 800, "state": 1, "depth": 1}, {"id": "ph", "kind": "phone", "held_by": "H", "state": 0.4}],
+   "beats": [
+    {"at": 44.4, "do": "gesture", "who": "H", "g": "reach", "dur": 1.8},
+    {"at": 45.0, "do": "light", "to": 0.7, "dur": 0.6},
+    {"at": 45.3, "do": "prop", "id": "ph", "state": 0, "dur": 0.4},
+    {"at": 45.6, "do": "shot", "shot": "wide", "side": -0.2, "drift": "in"},
+    {"at": 45.8, "do": "hide", "id": "d"},
+    {"at": 45.9, "do": "fx", "kind": "dust", "dur": 1.5},
+    {"at": 46.2, "do": "gesture", "who": "H", "g": "shrug", "dur": 0.9}
+   ]},
+  {"at": 47.1, "set": "home", "mood": "warm", "transition": "push", "camera": {"shot": "full", "on": ["W", "H"], "side": 0.2, "drift": "in"}, "cast": {"W": {"x": 190, "dir": 1, "pose": "sit"}, "H": {"x": 820, "dir": 1, "pose": "sit"}}, "props": [{"id": "c1", "kind": "chair", "x": 190}, {"id": "c2", "kind": "chair", "x": 820}, {"id": "tb", "kind": "table", "x": 450}, {"id": "cp", "kind": "cup", "x": 390, "y": 150}, {"id": "cq", "kind": "cup", "x": 520, "y": 150}, {"id": "ln", "kind": "lantern", "x": 450, "y": 560, "state": 1, "depth": 1}, {"id": "ph", "kind": "phone", "held_by": "H", "state": 0.6}],
+   "beats": [
+    {"at": 47.4, "do": "prop", "id": "ph", "state": 0, "dur": 0.4},
+    {"at": 47.8, "do": "drop", "who": "H", "id": "ph", "x": 980},
+    {"at": 48.0, "do": "face", "who": "H", "dir": -1},
+    {"at": 48.2, "do": "shot", "shot": "wide", "side": 0.2, "drift": "out"},
+    {"at": 48.3, "do": "gesture", "who": "H", "g": "chest", "dur": 1.5},
+    {"at": 48.9, "do": "gesture", "who": "W", "g": "nod", "dur": 1.0}
+   ]}
+ ]
+}
