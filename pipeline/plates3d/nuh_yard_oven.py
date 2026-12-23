@@ -8,10 +8,12 @@ of drawings made here with the same lens and light:
 """
 import math
 import sys
+from pathlib import Path
 
 import numpy as np
 
-import lib3d
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lib3d  # noqa: E402
 import nuh_town as n
 import nuh_yard as y
 import nuh_yard_ramp as rp
@@ -43,13 +45,13 @@ def oven(s, layer="oven"):
     m, a = 120, np.linspace(0, 2 * np.pi, 120, endpoint=False); lump = 1 + .030 * (fbm(np.cos(a)[None] * 2.2 + 5, g[:, 1:] * 2.6 + np.sin(a)[None] * 2.2 + 5, 4) - .5) * 2 * (g[:, 1:] > .12); r = g[:, :1] * lump; Z = g[:, 1:] + .012 * (fbm(np.cos(a)[None] * 1.7 + 9, np.sin(a)[None] * 1.7 + 0 * g[:, 1:] + 3, 3) - .5) * (g[:, 1:] > .8)
     V = np.stack([OVEN[0] + r * np.cos(a), OVEN[1] + r * np.sin(a), float(ground(*OVEN)) + Z], -1).reshape(-1, 3); inner = np.repeat(q > len(OUT) - .4, m); hz = np.repeat(g[:, 1], m); up = np.clip((hz - .62) / .4, 0, 1)
     soot = np.where(inner, .80, .55 * up ** 1.5 * np.clip(fbm(np.tile(a, len(g)) * 2.2, hz * 5, 4) * 2.4 - .55, 0, 1)); wet = .60 + .22 * np.clip(fbm(np.tile(np.cos(a) * 5, len(g)) + 3, np.tile(np.sin(a) * 5, len(g)) + hz * .6, 4) * 2 - .5, 0, 1)
-    mat = v.clay_mat("oven", (1.42, 1.02, .74)).copy(); b = nodes(mat)[0]["Principled BSDF"]; b.inputs["Roughness"].default_value = .42; b.inputs["Specular IOR Level"].default_value = .45                # the clay is wet
+    mat = v.clay_mat("oven", (1.46, 1.02, .76)).copy(); b = nodes(mat)[0]["Principled BSDF"]; b.inputs["Roughness"].default_value = .42; b.inputs["Specular IOR Level"].default_value = .45                # the clay is wet
     s.add(v.mesh("oven", V, v.quads(len(g), m, True), {"st": wet, "hole": 0, "dark": np.clip(soot, 0, .9)}, mat), layer)
 
 
 def court(s):
     u, w = np.meshgrid(np.linspace(-4.7, 4.5, 260), np.linspace(-7.6, 4.0, 300), indexing="ij"); st = .92 + .30 * (fbm(u * .9 + 4, w * .9 + 7, 5) - .5) - .26 * np.exp(-((np.hypot(u, w) / 1.5) ** 2))
-    g = lib3d.mesh_grid("floor", u, w, ground(u, w) + .004, {"st": st, "hole": 0 * u, "dark": 0 * u}); g.data.materials.append(v.clay_mat("floor", (1.36, 1.10, .82))); s.add(g, "back")
+    g = lib3d.mesh_grid("floor", u, w, ground(u, w) + .004, {"st": st, "hole": 0 * u, "dark": 0 * u}); g.data.materials.append(v.clay_mat("floor", (1.24, 1.05, .84))); s.add(g, "back")
     v.low_wall(s, [(-6.4, 3.0), (-3.0, 3.45), (.6, 3.35), (4.2, 3.7)], 1.12, .34, "wall", 3); v.low_wall(s, [(4.2, 3.9), (4.35, 1.0), (4.6, -2.6)], 1.05, .34, "wall", 5)
     at = lambda side, o, d, z: ((2.45 + o, 2.95 - d, z + .04), 0.06)             # noqa: E731
     n.logs(s, at, 0, 0.0); v.jar(s, -2.35, 2.35, .66, 2, "wall"); v._M.pop("jar", 0)
@@ -86,18 +88,18 @@ def sheets(t):
     q = np.concatenate([np.linspace(0, 1, 34, endpoint=False), np.linspace(1, 2, 150, endpoint=False), np.linspace(2, 3, 60)]); A, Q = np.meshgrid(a, q, indexing="ij"); C, S = np.cos(A), np.sin(A)
     d, f, o = np.clip(Q, 0, 1), np.clip(Q - 1, 0, 1), np.clip(Q - 2, 0, 1); z0 = 1.0 - 1.0 * f
     ph = 1.25 * (.30 * d + .62 * f ** .72 + .55 * o ** .8)                                             # it falls faster and faster, then slows on the floor
-    streak = loop(lambda p: fbm(C * 9 + 3 + S * 2, S * 9 + 7 + p * 2.6 * 1.0, 4), ph - t); fine = loop(lambda p: fbm(A * 14 + 40, p * 7 + C * 3, 4), ph * 1.0 - t); big = loop(lambda p: fbm(C * 1.5 + 11 + p * 1.6, S * 1.5 + 4, 3), .5 * ph - t)
-    lobes = np.clip((fbm(C * 1.9 + 30, S * 1.9 + 31, 3) - .30) / .22, 0, 1); lobes = .22 + .78 * lobes                             # where the rim is lower more comes over
-    th = (.010 + .030 * lobes) * (1 - .40 * f) * (.35 + 1.5 * np.clip(streak - .18, 0, 1) + .5 * (big - .5)); hide = lobes * (.55 + .9 * streak) - .30 - .16 * f; th = np.where(hide > 0, th, 0); edge = np.clip(hide / .16, 0, 1)
-    r_out = _wall(z0) + th + .10 * f * (1 - f) * lobes * .35; r_dome = .30 * d; dome = (.085 + .060 * big) * (1 - d ** 2.4) + .050 * (fine - .5) * (1 - d ** 6) + .018 * (loop(lambda p: fbm(d * 7 * C + 3, d * 7 * S + p * 3, 4), -t) - .5)
-    r_fl = .545 + .95 * o; R = np.where(Q < 1, r_dome, np.where(Q < 2, r_out, r_fl + .02 * (streak - .5))); Z = np.where(Q < 1, 1.0 + .012 + dome, np.where(Q < 2, z0 + .012 * (1 - f) + .010 * np.sin(np.pi * np.clip(f * 4, 0, 1)), .030 + .055 * np.exp(-(o / .16) ** 2) * (.4 + 1.2 * streak) + .020 * (fine - .4) * np.exp(-o * 3.2)))
-    foam = np.where(Q < 1, .20 + 1.6 * np.clip(fine - .50, 0, 1) + .5 * d ** 6, np.where(Q < 2, 1.9 * np.clip(fine * .5 + streak * .6 - .52, 0, 1) + .25 * np.exp(-f * 14) + .5 * f ** 5, 1.1 * np.exp(-o * 5.0) * (.35 + 1.1 * fine) + 1.2 * np.clip(fine - .55, 0, 1) * np.exp(-o * 2.4)))
-    al = np.where(Q < 1, .94, np.where(Q < 2, (.42 + .30 * np.clip(streak * 1.6 - .3, 0, 1)) * edge, (.80 * np.exp(-(o / .34) ** 2.0)) * (.55 + .7 * streak) * (.55 + .45 * lobes)))
-    fade = np.clip((A - a[0]) / .12, 0, 1) * np.clip((a[-1] - A) / .12, 0, 1) if False else 1.0; g = float(ground(*OVEN)); return A, OVEN[0] + R * C, OVEN[1] + R * S, g + Z, np.clip(foam, 0, 1), np.clip(al * fade, 0, 1)
+    streak = loop(lambda p: fbm(C * 9 + 3 + S * 2, S * 9 + 7 + p * 2.6, 4), ph - t); fine = loop(lambda p: fbm(A * 14 + 40, p * 7 + C * 3, 4), ph - t); big = loop(lambda p: fbm(C * 1.5 + 11 + p * 1.6, S * 1.5 + 4, 3), .5 * ph - t)
+    dx, dy = d * C, d * S; boil = loop(lambda p: fbm(dx * 2.6 + 5 + p * 1.1, dy * 2.6 + 2 - p * .7, 4), 0 * d - t); chop = loop(lambda p: fbm(dx * 7 + 25, dy * 7 + 9 + p * 2.4, 4), 0 * d - t + .37); u = np.clip((d - .62) / .38, 0, 1); fine = np.where(Q < 1, chop * (1 - u) + fine * u, fine)      # in the mouth it boils up, no rays
+    lobes = np.clip((fbm(C * 1.9 + 30, S * 1.9 + 31, 3) - .36) / .20, 0, 1); lobes = .10 + .90 * lobes                             # where the rim is lower more comes over
+    hide = lobes * (.55 + .9 * streak) - .36 - .10 * f; edge = np.clip(hide / .22, 0, 1); th = np.where(hide > 0, (.008 + .024 * lobes) * (1 - .40 * f) * (.35 + 1.4 * np.clip(streak - .18, 0, 1) + .5 * (big - .5)), 0)
+    r_out = _wall(z0) + th + .030 * f * (1 - f) * lobes; dome = (.055 + .050 * (big - .5) * u + .16 * np.clip(boil - .34, 0, 1)) * (1 - d ** 2.4) + .060 * (fine - .5) * (1 - d ** 6)
+    r_fl = .545 + .95 * o; R = np.where(Q < 1, .30 * d, np.where(Q < 2, r_out, r_fl + .03 * (streak - .5))); Z = np.where(Q < 1, 1.0 + .012 + dome, np.where(Q < 2, z0 + .012 * (1 - f) + .010 * np.sin(np.pi * np.clip(f * 4, 0, 1)), .020 + .034 * np.exp(-(o / .13) ** 2) * (.2 + 1.5 * streak) * lobes + .020 * (fine - .4) * np.exp(-o * 3.2)))
+    foam = np.where(Q < 1, .12 + 1.7 * np.clip(fine - .52, 0, 1) + .35 * d ** 6, np.where(Q < 2, 1.8 * np.clip(fine * .5 + streak * .6 - .56, 0, 1) + .25 * np.exp(-f * 14) + .30 * f ** 6, .75 * np.exp(-o * 4.0) * (.10 + 1.3 * fine) * (.35 + .65 * lobes) + 1.2 * np.clip(fine - .55, 0, 1) * np.exp(-o * 2.4)))
+    al = np.where(Q < 1, .95, np.where(Q < 2, (.34 + .42 * np.clip(streak * 1.7 - .35, 0, 1)) * edge, .62 * np.exp(-(o / .36) ** 2.0) * (.25 + 1.1 * streak) * (.30 + .70 * lobes) * np.clip(o / .035 + .25, 0, 1))); g = float(ground(*OVEN)); return A, OVEN[0] + R * C, OVEN[1] + R * S, g + Z, np.clip(foam, 0, 1), np.clip(al, 0, 1)
 
 
 def water_mat():
-    m = bpy.data.materials.new("water"); N_, L = nodes(m); b = N_["Principled BSDF"]; fo = attr(N_, "foam"); L.new(mixc(N_, L, ramp(N_, L, fo, [(.05, (0, 0, 0)), (.75, (1, 1, 1))]), srgb("#6d7a78"), srgb("#e2e9ea")), b.inputs["Base Color"]); L.new(ramp(N_, L, fo, [(.0, (.07, .07, .07)), (.6, (.55, .55, .55))]), b.inputs["Roughness"]); b.inputs["Specular IOR Level"].default_value = .75
+    m = bpy.data.materials.new("water"); N_, L = nodes(m); b = N_["Principled BSDF"]; fo = attr(N_, "foam"); L.new(mixc(N_, L, ramp(N_, L, fo, [(.05, (0, 0, 0)), (.75, (1, 1, 1))]), srgb("#77766c"), srgb("#d8dad4")), b.inputs["Base Color"]); L.new(ramp(N_, L, fo, [(.0, (.07, .07, .07)), (.6, (.55, .55, .55))]), b.inputs["Roughness"]); b.inputs["Specular IOR Level"].default_value = .75
     q = N_.new("ShaderNodeMath"); q.operation = "MAXIMUM"; L.new(attr(N_, "al"), q.inputs[0]); w = N_.new("ShaderNodeMath"); w.operation = "MULTIPLY"; L.new(fo, w.inputs[0]); L.new(attr(N_, "al"), w.inputs[1]); w2 = N_.new("ShaderNodeMath"); w2.operation = "MULTIPLY_ADD"; L.new(w.outputs[0], w2.inputs[0]); w2.inputs[1].default_value = .55; L.new(attr(N_, "al"), w2.inputs[2]); L.new(w2.outputs[0], q.inputs[1]); L.new(q.outputs[0], b.inputs["Alpha"]); return m
 
 
@@ -124,6 +126,5 @@ def sprites(out, lo=False, only=None):
 
 
 if __name__ == "__main__":
-    from pathlib import Path
-    R = Path(__file__).resolve().parents[2]; lib3d.ASSETS = R / "data/plates3d/_assets"; mode = sys.argv[1]; lib3d.gate("plate" if mode == "build" else "look")
+    R = Path(__file__).resolve().parents[2]; lib3d.ASSETS = R / "data/plates3d/_assets"; mode = sys.argv[1]; lib3d.gate("plate" if mode == "build" else "look", 2.5)
     sprites(Path(sys.argv[2]), True, [3]) if mode == "look" else sprites(R / ("data/plates3d/_lo/herd/oven/o1" if mode == "draft" else "data/plates3d/herd/oven/o1"), mode == "draft")

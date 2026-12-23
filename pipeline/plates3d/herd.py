@@ -25,9 +25,9 @@ from people import V, limb, loft, mesh_ob, pipe, sm, union, unit  # noqa: E402
 
 ROOT = P.ROOT
 SLOPE = 19.1                                                                    # degrees, nuh_yard_ramp.py
-N = 24                                                                          # drawings of one full step
+N = 16                                                                          # drawings of one full step
 # yaw: 0 = it walks away from the lens, 90 = to the right; dist, eye: how far the lens is and how high above the place where it walks; ppm: pixels of a metre
-VIEWS = {"up": dict(yaw=37, dist=14.0, eye=-1.9, ppm=260), "by": dict(yaw=90, dist=3.5, eye=.38, ppm=560)}
+VIEWS = {"up": dict(yaw=37, dist=14.0, eye=-1.9, ppm=230), "by": dict(yaw=90, dist=3.5, eye=.38, ppm=430)}
 
 
 # ------------------------------------------------------------------ the kinds
@@ -190,7 +190,7 @@ def horns(k, at):
         if o == "ram":                                                                        # one turn beside the cheek
             t = 4.4 * q; R = .075 * (1 - .35 * q); c = b[None] + np.outer(R * np.sin(t) * -1.0, d) + np.outer(R * (1 - np.cos(t)) * -.9 + .045 * np.sin(np.pi * np.minimum(q * 2, 1)), u) + np.outer(.012 + .075 * q, y); w = .023 * (1 - .82 * q)
         elif o in ("long", "short"):
-            h = .26 if o == "long" else .12; c = b[None] + np.outer(h * .95 * np.sin(q * 1.75) * .72, u) + np.outer(-h * .95 * (1 - np.cos(q * 1.75)) * .80 - .10 * h * q, d) + np.outer(.34 * h * q ** 1.3, y); w = (.018 if o == "long" else .013) * (1 - .85 * q)
+            h = .20 if o == "long" else .11; c = b[None] + np.outer(h * .95 * np.sin(q * 1.75) * .72, u) + np.outer(-h * .95 * (1 - np.cos(q * 1.75)) * .80 - .10 * h * q, d) + np.outer(.34 * h * q ** 1.3, y); w = (.018 if o == "long" else .013) * (1 - .85 * q)
         else:
             h = .27 if o == "bull" else .22; c = b[None] + np.outer(h * .92 * np.sin(q * 1.5) + .03, y) + np.outer(h * .52 * q ** 2.0, u) + np.outer(.34 * h * q ** 1.5, d); w = (.034 if o == "bull" else .025) * (1 - .84 * q)
         out.append((pipe(c, np.maximum(w, .003), 14), "head", "#57483a"))
@@ -276,7 +276,7 @@ def build(kinds, lo):
                 continue
             t0 = time.time(); B = B or Beast(name, lo); shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True); B.view(vw, .5 if lo else 1); n = 12 if lo else N; box = B.frame([i / n for i in range(n)])
             for i in range(n):
-                B.step(i / n); B.shoot(d / f"{i:02d}.png", box, 5 if lo else 24)
+                B.step(i / n); B.shoot(d / f"{i:02d}.png", box, 5 if lo else 16)
             z = B.k["size"]; (d / "meta.json").write_text(json.dumps({"kind": name, "view": vw, "n": n, "T": B.k["T"] * z ** .5, "stride": round(B.k["stride"] * z, 4), "ppm": B.ppm, "w": box[2] - box[0], "h": box[3] - box[1], "foot": [-box[0], -box[1]], "tall": round(B.k["w"] * z, 3)})); print(name, vw, n, "drawings", box[2] - box[0], "x", box[3] - box[1], round(time.time() - t0), "s", flush=True)
 
 
@@ -293,6 +293,6 @@ def look(out, jobs):
 
 if __name__ == "__main__" and not lib3d._GATES:                     # wait for our turn, then run the file as it is by then
     import runpy
-    lib3d.gate("plate" if sys.argv[1] == "build" else "look"); runpy.run_path(__file__, run_name="__main__")
+    lib3d.gate("plate" if sys.argv[1] == "build" else "look", 2.5); runpy.run_path(__file__, run_name="__main__")
 elif __name__ == "__main__":
     look(Path(sys.argv[2]), sys.argv[3:]) if sys.argv[1] == "look" else build(sys.argv[2:], sys.argv[1] == "draft")
