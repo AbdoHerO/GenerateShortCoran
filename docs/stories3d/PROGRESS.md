@@ -4,7 +4,7 @@
 | Part | Sets | Scene | Reviewed | Video | YouTube video | Drafts |
 |---|---|---|---|---|---|---|
 | 1 | done (heal_p1.py after any new render of coast_p1 c1 k1, coast_morn c2 m1) | mk_p1_3d on the real plates, both checks passed | lead: yes, but in 18:64 the words must come before the walk back; independent review running | | | |
-| 2 | done | mk_p2_3d final after the review, both checks passed | lead and independent reviewer: yes | in the queue | in the queue | |
+| 2 | done | mk_p2_3d final after the review, both checks passed | lead and independent reviewer: yes | done 23 Dec 06:54 (60 s, -15 LUFS, file checked, sent to the owner) | in the queue | |
 | 3 | 8 plates, last in the queue | mk_p3_3d written; sailors off (`CREW = false`) until the owner approves | | | | |
 | 4 | done (after any new render: `heal.py all`) | mk_p4_3d final after the review, both checks passed | lead and independent reviewer: yes | in the queue | in the queue | |
 | 5 | village3d approved on looks; 7 plates in the queue | mk_p5_3d on stand-ins; villagers wait for the owner | | | | |
