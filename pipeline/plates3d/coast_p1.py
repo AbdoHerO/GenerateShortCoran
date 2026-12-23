@@ -15,12 +15,12 @@ BASKET = (-2.4, 22.8, 0.5)                                                # wher
 SHOTS = {
     "k1": ((-6.5, 8.0, 2.9), (0.2, 20.2, 0.5), 57, (1.30, 1.18)),        # the rock, the two beside it, the basket near the water
     "c1": ((-1.374, 19.98, 1.55), (-2.498, 22.762, 0.62), 50, (1.36, 1.18)),  # close: the basket and the fish, the first sea behind
-    "h1": ((2.4, 5.6, 10.5), (-6.6, 34.0, -1.5), 56, (1.24, 1.16)),       # high over the spit: the sea before the way opens
-    "h1w": ((2.4, 5.6, 10.5), (-6.6, 34.0, -1.5), 56, (1.24, 1.16)),
+    "v1": ((-1.6, 14.6, 3.4), (-3.6, 24.4, 0.55), 52, (1.30, 1.18)),       # from the beach over the basket: the sea before the way opens
+    "v1w": ((-1.6, 14.6, 3.4), (-3.6, 24.4, 0.55), 52, (1.30, 1.18)),
 }
 MARKS = {"k1": [(15.4, -0.3), (15.1, -2.1)]}
 NEAR = 0.6
-SKY = sys.argv[-1] != "h1w"                                             # the open way is laid over "h1": it needs no sky of its own
+SKY = sys.argv[-1] != "v1w"                                             # the open way is laid over "v1": it needs no sky of its own
 
 
 def fish(s, layer="fish"):
@@ -42,6 +42,6 @@ def build(s, way=None):
     basket(s)
     if plate in ("", "k1"):                                               # in c1 the fish is leap3d.py's frames; later it is gone
         fish(s, "basket" if plate else "fish")
-    if plate == "h1w" or "h1w" in sys.argv:                               # its own run: the sea is cut open
+    if plate == "v1w" or "v1w" in sys.argv:                               # its own run: the sea is cut open
         coast_more.open_way(s)
-    coast_more.slim(s, {"k1": ("rock", "basket", "front"), "c1": ("basket",), "h1": (), "h1w": ()})
+    coast_more.slim(s, {"k1": ("rock", "basket", "front"), "c1": ("basket",), "v1": (), "v1w": ()})
