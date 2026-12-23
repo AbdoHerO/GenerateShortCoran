@@ -8,7 +8,7 @@
 | 3 | 8 plates, last in the queue | mk_p3_3d written; sailors off (`CREW = false`) until the owner approves | | | | |
 | 4 | done (after any new render: `heal.py all`) | mk_p4_3d final after the review, both checks passed | lead and independent reviewer: yes | in the queue | in the queue | |
 | 5 | village3d approved on looks; 7 plates in the queue | mk_p5_3d on stand-ins; villagers wait for the owner | | | | |
-| 6 | done (retouch_p6.py after any new render) | mk_p6_3d on the real plates, both checks passed | lead: yes (softer evening light asked); independent review running | | | |
+| 6 | five to render again (harbour3d h1 h2 h3 without fortress and net, home3d h and home_morn h without moon and blossom) | mk_p6_3d: review fixes running; the end is now in the night street, not at the rock | reviewer: nobody pictured; two must-fix, others decided | | | |
 
 - People (sailors, villagers): new look (no cord, earthy cloth, relaxed shoulders) and movement strips sent to the owner on 2026-12-23; full sequences wait for the answer.
 - Then: new versions on Creative Hub (drafts), both versions, and ask the owner for the dates.

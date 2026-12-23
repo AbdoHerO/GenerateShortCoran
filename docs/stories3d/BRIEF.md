@@ -76,6 +76,10 @@ Two lights in a two-shot: 6–7 m from a 56° camera. The lower part of the fram
 - One continuous exchange of words stays in one place and one hour. No dark cloud, sunbeam or gold light on a word that could be read
   as a verdict from the sky: weather changes slowly and between sentences.
 - Look at grass and stones near a light at full size: broken pieces can look like a blade or an object.
+- From the review of Part 6: a light never fades out where it stands (it reads as a person vanishing): it walks out, passes behind
+  something, or the end card covers it. The picture stays unchanged until His Name is completely recited: check the word's end time.
+- No building, tool or season that states more than the text: a king is not a fortress, "they work at sea" is not a fishing net, a wish
+  («فأردنا أن ...») is not shown as already fulfilled. No moon with a halo, no sparkle and no `shimmer` sound near a Name.
 
 ## Hours and places
 | Part | Hour | Places (set) |
