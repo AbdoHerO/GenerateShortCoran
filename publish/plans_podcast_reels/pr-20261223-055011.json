@@ -1,0 +1,134 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-055011.zip",
+ "badges": [
+  {
+   "name": "صفاء القلب",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "صفاء القلب - اربح صديقك لا النقاش - q04",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صفاء القلب/عالم مصغر",
+   "badges": [
+    "صفاء القلب",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«اربح صديقك لا النقاش» · سلسلة صفاء القلب\nد. أحمد العربي · بودكاست بدون ورق\nكيف نصل إلى القلب السليم؟ | د. أحمد العربي | بودكاست بدون ورق\nEpisode time 2949.4–2985.7 s · Leaving an argument even when you are right protects your friend's affection and your own heart.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-qalb",
+    "diorama_3d",
+    "q04"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "q04 · badwaraq_qalb · video sha256 6776de49ceb6",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q04/pub/alaqat_q04.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q04/pub/alaqat_q04_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q04/pub/alaqat_q04_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q04/pub/alaqat_q04_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صفاء القلب - أسهل مما تظن - q17",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صفاء القلب/سينما بعمق",
+   "badges": [
+    "صفاء القلب",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«أسهل مما تظن» · سلسلة صفاء القلب\nد. أحمد العربي · بودكاست بدون ورق\nكيف نصل إلى القلب السليم؟ | د. أحمد العربي | بودكاست بدون ورق\nEpisode time 5620.4–5670.8 s · No one should despair: the way back does not ask for impossible numbers, it asks for a little work and a sincere heart.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-qalb",
+    "cinematic_25d",
+    "q17"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "q17 · badwaraq_qalb · video sha256 06c572ca7173",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q17/pub/alaqat_q17.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q17/pub/alaqat_q17_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q17/pub/alaqat_q17_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q17/pub/alaqat_q17_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "q04",
+  "q17"
+ ],
+ "_video_sha256": {
+  "q04": "6776de49ceb66ccc89664b26cd630a94d48e70d9ac39fe6f2f01efc31cdf236d",
+  "q17": "06c572ca7173f5df5de7e39ccce6508d55103b9bf424bd130c1576d2046ab024"
+ }
+}

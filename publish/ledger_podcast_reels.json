@@ -1157,6 +1157,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxzp2n8o03sk0utj9rjz1ddu",
   "video_sha256": "bc785015b4bf3963fbed1cb48ac771b4c5c1e66e1a639c91dfdde180f5852c2f"
  },
+ "q04": {
+  "creative": "صفاء القلب - اربح صديقك لا النقاش - q04",
+  "import_id": "cmxzprera03n93dqb0kg6xky6",
+  "published_at": "2026-12-23T05:51:07+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxzps46a03tm0utjfrh16z81",
+  "video_sha256": "6776de49ceb66ccc89664b26cd630a94d48e70d9ac39fe6f2f01efc31cdf236d"
+ },
  "q09": {
   "creative": "صفاء القلب - حين يبهت الإيمان - q09",
   "import_id": "cmxzob8ff03lt3dqbwykzypwr",
@@ -1204,5 +1212,13 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxzp34zy03t60utj5lqr6rmh",
   "video_sha256": "9a8ea8f59a428ee6e2eb16463ec12ebd059f43340e4a31cabb2e0bc649a9013c"
+ },
+ "q17": {
+  "creative": "صفاء القلب - أسهل مما تظن - q17",
+  "import_id": "cmxzprera03n93dqb0kg6xky6",
+  "published_at": "2026-12-23T05:51:07+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxzps9li03tx0utj6h0m32p2",
+  "video_sha256": "06c572ca7173f5df5de7e39ccce6508d55103b9bf424bd130c1576d2046ab024"
  }
 }
