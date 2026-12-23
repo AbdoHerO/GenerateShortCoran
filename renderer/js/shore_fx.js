@@ -29,7 +29,7 @@ export function prints(c, K, api, way, d0, d1, { step = 0.62, gap = 0.12, len = 
     if (q0.z < 1.2 || q0.x < -200 || q0.x > W + 200 || q0.y > H + 200) continue;
     const poly = (dx, dy, k) => { c.beginPath(); for (let j = 0; j < 14; j++) { const t = (j / 14) * Math.PI * 2, u = Math.cos(t) * len * 0.5 * k, v = Math.sin(t) * wid * 0.5 * k;
       const q = st.project(api.cam, [ox + dx + f[0] * u + r[0] * v, oy + dy + f[1] * u + r[1] * v, oz]); j ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y); } c.closePath(); };
-    const al = a * Math.min(1, 26 / q0.z), fz = st.coc(q0.z, api.focus); c.save(); if (fz > 0.05) c.filter = `blur(${(7 * fz).toFixed(1)}px)`;
+    const al = a * Math.min(1, 26 / q0.z) * Math.min(1, Math.max(0.35, (q0.z - 1.2) / 4.5)), fz = st.coc(q0.z, api.focus); c.save(); if (fz > 0.05) c.filter = `blur(${(7 * fz).toFixed(1)}px)`;
     for (const [k, q] of [[1.34, 0.10], [1.12, 0.12], [0.90, 0.13], [0.62, 0.12]]) { c.fillStyle = `rgba(${dark},${q * al})`; poly(0, 0, k); c.fill(); }     // a plain oval that fades at its edge
     c.restore();
   }
@@ -92,7 +92,7 @@ export async function loadProps(base = '../data/plates3d/coast_p1') {
   P.frames = []; await Promise.all(P.leap.keep.map(async (i) => { P.frames[i] = await im(`leap/${String(i).padStart(3, '0')}.png`); })); return P;
 }
 // carried beside a light (an actor for a shot's cast): `side` metres right of it on the screen, `lift` metres above the ground
-export const carried = (P, f, { full = 1, side = 0.66, lift = 0.34, t = 0, ahead = -0.12, w = 0.62, filter = '', shadow = 1 } = {}) => ({ ...f, spot: f.at ? f.spot : [f.spot[0] + ahead, f.spot[1] + side], draw(c, api) {
+export const carried = (P, f, { full = 1, side = 0.82, lift = 0.34, t = 0, ahead = -0.12, w = 0.62, filter = '', shadow = 1 } = {}) => ({ ...f, spot: f.at ? f.spot : [f.spot[0] + ahead, f.spot[1] + side], draw(c, api) {
   const st = api.set, s = this, q0 = s.at ? [s.at[0] + api.cam.r[0] * side, s.at[1] + api.cam.r[1] * side] : st.spot(api.id, ...s.spot), g = [q0[0], q0[1], st.groundZ(api.id, q0[0], q0[1])], p = st.project(api.cam, g);
   if (p.z < 0.6) return; const bob = f.walk * 0.05 * Math.abs(Math.sin(t * 5.2 + f.seed + 0.35)), W0 = 0.80 * p.k * (w / 0.62), H0 = W0 * 560 / 640, y = p.y - (lift + bob) * p.k, z = st.coc(p.z, api.focus) * 9, im = full ? P.fish : P.empty;
   c.save(); c.globalAlpha = f.alpha; const k = Math.max(0.25, 1 - lift * 1.1) * shadow, r = 0.42 * p.k * (w / 0.62); c.save(); c.translate(p.x, p.y); c.scale(1, 0.30); const gr = c.createRadialGradient(0, 0, 0, 0, 0, r);
@@ -105,17 +105,18 @@ export function fishFrame(c, api, P, i, filter = 'saturate(1.12) contrast(1.06) 
   c.drawImage(P.frames[n], q.x + (f.box[0] - f.at[0]) * s, q.y + (f.box[1] - f.at[1]) * s, f.box[2] * s, f.box[3] * s); c.restore();
 }
 // water thrown up where it enters the sea (world point, s = seconds since it touched the water)
-export function splash(c, K, api, s, at, { a = 1, size = 1, col = '240,250,255' } = {}) {
-  if (s < 0 || s > 2.2) return; const st = api.set, P = (x, y, z) => st.project(api.cam, [at[0] + x * size, at[1] + y * size, z * size]), k0 = P(0, 0, 0).k * size; c.save(); c.lineCap = 'round';
-  for (let k = 0; k < 4; k++) { const u = (s - 0.16 * k) / 1.6; if (u <= 0 || u >= 1) continue; const r = 0.12 + 1.5 * u ** 0.7 * (1 - 0.16 * k);                                   // rings running out, broken, thin
-    for (let j = 0; j < 44; j++) { if (K.rnd(j, 91 + k) < 0.28 + 0.5 * u) continue; const h0 = (j / 44) * 6.283, h1 = ((j + 1.1) / 44) * 6.283, w = (h) => r * (1 + 0.05 * Math.sin(h * 5 + k * 2) + 0.03 * Math.sin(h * 11)), p = P(Math.cos(h0) * w(h0), Math.sin(h0) * w(h0), 0.01), q = P(Math.cos(h1) * w(h1), Math.sin(h1) * w(h1), 0.01);
-      c.strokeStyle = `rgba(${col},${a * 0.62 * (1 - u) ** 1.3})`; c.lineWidth = k0 * (0.010 + 0.022 * K.rnd(j, 95 + k)) * (1 - 0.5 * u); c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke(); } }
+export function splash(c, K, api, s, at, { a = 1, size = 1, col = '226,240,244' } = {}) {
+  if (s < 0 || s > 2.2) return; const st = api.set, P = (x, y, z) => st.project(api.cam, [at[0] + x * size, at[1] + y * size, z * size]), k0 = P(0, 0, 0).k * size; c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+  c.save(); c.filter = 'blur(2.5px)';
+  for (let k = 0; k < 3; k++) { const u = (s - 0.20 * k) / 1.7; if (u <= 0 || u >= 1) continue; const r = 0.14 + 1.35 * u ** 0.7 * (1 - 0.2 * k); c.beginPath();                                       // soft rings of foam running out
+    for (let j = 0; j <= 48; j++) { const h = (j / 48) * 6.2832, w = r * (1 + 0.06 * Math.sin(h * 3 + k * 2) + 0.04 * Math.sin(h * 7 + k)), q = P(Math.cos(h) * w, Math.sin(h) * w, 0.01); j ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y); }
+    c.strokeStyle = `rgba(${col},${a * 0.42 * (1 - u) ** 1.3})`; c.lineWidth = k0 * (0.045 - 0.022 * u); c.stroke(); }
+  c.restore();
   const blob = (x, y, z, rx, ry, al) => { const q = P(x, y, z), R = q.k * size * rx, g = c.createRadialGradient(0, 0, 0, 0, 0, R); g.addColorStop(0, `rgba(${col},${al})`); g.addColorStop(0.55, `rgba(${col},${al * 0.45})`); g.addColorStop(1, `rgba(${col},0)`); c.save(); c.translate(q.x, q.y); c.scale(1, ry / rx); c.fillStyle = g; c.fillRect(-R, -R, 2 * R, 2 * R); c.restore(); };
-  const u0 = Math.min(1, s / 1.1), up = Math.max(0, 2.3 * s - 4.9 * s * s); blob(0, 0, 0.02, 0.32 + 0.45 * u0, 0.14 + 0.18 * u0, 0.8 * a * (1 - u0) ** 1.3);              // foam, and the soft body of the spray
-  for (let i = 0; i < 9; i++) { const h = K.rnd(i, 96) * 6.283, d = (0.06 + 0.32 * s) * K.rnd(i, 97); blob(Math.cos(h) * d, Math.sin(h) * d, up * (0.25 + 0.7 * K.rnd(i, 98)), 0.10 + 0.10 * K.rnd(i, 99), 0.14 + 0.12 * K.rnd(i, 99), 0.42 * a * Math.max(0, 1 - s / 0.62)); }
-  for (let i = 0; i < 190; i++) { const h = K.rnd(i, 51) * 6.283, crown = i < 120, v = crown ? 0.35 + 0.75 * K.rnd(i, 52) : 0.08 + 0.35 * K.rnd(i, 52), w = (crown ? 1.9 : 3.0) * (0.35 + 0.75 * K.rnd(i, 53)), z = w * s - 4.9 * s * s; if (z < 0) continue;
-    const d = 0.08 + v * s, dt = 0.022, q = P(Math.cos(h) * d, Math.sin(h) * d, z), b = P(Math.cos(h) * (d - v * dt), Math.sin(h) * (d - v * dt), z - (w - 9.8 * s) * dt);
-    c.strokeStyle = `rgba(${col},${a * (0.35 + 0.6 * K.rnd(i, 55)) * Math.min(1, 1.6 - s)})`; c.lineWidth = Math.max(1, k0 * (0.005 + 0.013 * K.rnd(i, 54) ** 2)); c.beginPath(); c.moveTo(b.x, b.y); c.lineTo(q.x, q.y); c.stroke(); }
+  const u0 = Math.min(1, s / 1.1); blob(0, 0, 0.01, 0.30 + 0.45 * u0, 0.10 + 0.14 * u0, 0.42 * a * (1 - u0) ** 1.2);                                                          // foam lying on the water
+  for (let i = 0; i < 230; i++) { const h = K.rnd(i, 51) * 6.2832, out = 0.20 + 0.85 * K.rnd(i, 52) ** 1.4, w = 0.7 + 1.9 * K.rnd(i, 53) ** 1.6, z = w * s - 4.9 * s * s; if (z < 0) continue;       // single drops on their arcs, thrown on in the direction of the leap
+    const vx = Math.cos(h) * out - 0.42, vy = Math.sin(h) * out + 0.28, d0 = 0.10 * K.rnd(i, 56), dt = 0.012, q = P(Math.cos(h) * d0 + vx * s, Math.sin(h) * d0 + vy * s, z), b = P(Math.cos(h) * d0 + vx * (s - dt), Math.sin(h) * d0 + vy * (s - dt), z - (w - 9.8 * s) * dt);
+    c.strokeStyle = `rgba(${col},${a * (0.30 + 0.50 * K.rnd(i, 55)) * Math.min(1, 1.5 - s)})`; c.lineWidth = Math.max(1, k0 * (0.006 + 0.016 * K.rnd(i, 54) ** 3)); c.beginPath(); c.moveTo(b.x, b.y); c.lineTo(q.x, q.y); c.stroke(); }
   c.restore();
 }
 // the fish's way in the sea: the plate with the channel (`open`) shown along its middle line up to `u` (0..1); WAY = coast_more.py
@@ -133,7 +134,7 @@ export function openWay(c, K, api, t, open, u, o = {}) {
   c.save(); c.filter = 'blur(1.5px)';
   for (let i = 0; i < 90; i++) { const f = (K.rnd(i, 61) + t * 0.05 * (0.6 + K.rnd(i, 62))) % 1, k = Math.round(f * 200); if (k > n - 2) continue; const e = i % 2 ? A : B2, m = M[k], p = { x: m.x + (e[k].x - m.x) * (0.60 + 0.10 * K.rnd(i, 63)), y: m.y + (e[k].y - m.y) * (0.60 + 0.10 * K.rnd(i, 63)) }, r = m.k * (0.06 + 0.10 * K.rnd(i, 64));
     c.fillStyle = `rgba(${o.foam || '244,250,252'},${0.55 * Math.max(0, Math.sin(t * (1.6 + K.rnd(i, 65)) + i)) * (o.a ?? 1)})`; c.beginPath(); c.ellipse(p.x, p.y, r * 1.7, r * 0.5, 0, 0, 7); c.fill(); }
-  if (u < 1) { const m = M[n]; for (let i = 0; i < 26; i++) { const h = K.rnd(i, 71) * 6.283, d = (0.2 + 1.1 * K.rnd(i, 72)) * (0.75 + 0.25 * Math.sin(t * 9 + i)), r = m.k * (0.10 + 0.20 * K.rnd(i, 73)); c.fillStyle = `rgba(${o.foam || '244,250,252'},${0.5 * Math.min(1, (1 - u) * 8)})`; c.beginPath(); c.ellipse(m.x + Math.cos(h) * d * m.k, m.y + Math.sin(h) * d * m.k * 0.4 - m.k * 0.12 * K.rnd(i, 74), r * 1.4, r * 0.55, 0, 0, 7); c.fill(); } }
+  if (u < 1) { const m = M[n]; for (let i = 0; i < 26; i++) { const h = K.rnd(i, 71) * 6.283, d = (0.2 + 1.1 * K.rnd(i, 72)) * (0.75 + 0.25 * Math.sin(t * 9 + i)), r = m.k * (0.10 + 0.20 * K.rnd(i, 73)); c.fillStyle = `rgba(${o.foam || '226,240,244'},${0.24 * Math.min(1, (1 - u) * 8)})`; c.beginPath(); c.ellipse(m.x + Math.cos(h) * d * m.k, m.y + Math.sin(h) * d * m.k * 0.4 - m.k * 0.12 * K.rnd(i, 74), r * 1.4, r * 0.55, 0, 0, 7); c.fill(); } }
   c.restore();
 }
 
