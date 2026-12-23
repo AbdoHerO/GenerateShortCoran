@@ -12,5 +12,9 @@ Guest: Al-Baraa Al-Ohali (Saudi Arabic), Fanjan podcast. Nothing was checked by 
 | l06 | «واليهود» is a mishearing of «ووين هي»: hidden, check that it never appears. |
 | l07 | «عمو مثالي» written «مو مثالي» (adds a negation): by ear. «2033» is said by him. |
 | l08 | He names himself in the captions; the figure is generic. |
+| l09 | The insect is drawn with two tiny crescents and a light: check that it reads as an insect. «لو بقي لك شهر» stays. |
+| l10 | «وقعت فيها» written «وقعدت فيها»: by ear at 37 s. |
+| l11 | «قناعتك» = an opinion about how to live, not faith: the post says so. «عنده إيمان بس» is hidden. |
+| l12 | English words (micromanagement, stressed) are heard, not written. |
 
 Left out when choosing: «خطة تنكسر كل يوم» (cut before its best line), «سنة رسمها الخيال» (he calls it unrealistic himself).

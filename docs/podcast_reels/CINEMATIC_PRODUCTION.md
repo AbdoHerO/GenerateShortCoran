@@ -47,7 +47,7 @@ Updated 2026-12-23 18:56 UTC. Live numbers: `podcast/<project>/PROGRESS.md`.
 | `fahem_54` | 17 | 17, all PASSED | 17 | running |
 | `badwaraq_quwwa` | 17 | 17, all PASSED | 17 | running |
 | `fanjan_hadara` | 16 | 16, all PASSED | 16 | after `badwaraq_quwwa` |
-| `fanjan_design` | 16 | l01 to l08 PASSED; l09 to l16 have their words | l01 to l08 | after `fanjan_hadara` |
+| `fanjan_design` | 16 | l01 to l12 PASSED; l13 to l16 have their words | l01 to l12 | after `fanjan_hadara` |
 | `harami_qadar` | 15 | wait for the accurate words | - | - |
 
 - After each writer: print the captions, view the previews, write `captions.json` (Arabic first) and `REVIEW.md`, commit.
