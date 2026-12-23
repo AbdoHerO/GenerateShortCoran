@@ -1573,6 +1573,22 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0knrwy04lh0utj68ts4lmq",
   "video_sha256": "86946a486ed2e7f73ce065e6156b5a07493572519fe32c1d3d2a770229704e48"
  },
+ "l08": {
+  "creative": "صمم حياتك - عشرة مطاعم وحياة واحدة - l08",
+  "import_id": "cmy0lc3fe04hz3dqbt7pf8gbe",
+  "published_at": "2026-12-23T20:36:34+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0le3t304m70utjm3v67w6n",
+  "video_sha256": "111f95b47ab53f589d64e84459145decec77955c03c6ca01ee87b630214179cb"
+ },
+ "l10": {
+  "creative": "صمم حياتك - بداية بعد التقاعد - l10",
+  "import_id": "cmy0lc3fe04hz3dqbt7pf8gbe",
+  "published_at": "2026-12-23T20:36:34+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0le9kc04mi0utjycj7hr2e",
+  "video_sha256": "066426e2cec58dba3cd994ade402369d2aabbe686cdcdc7cfec83d4a04977474"
+ },
  "n01": {
   "creative": "القوة النفسية - تطفئ شمعة وتوقد جمرا - n01",
   "import_id": "cmy0jvqae04gp3dqb566qgphd",
@@ -1621,6 +1637,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0fpjgc04fe0utjtmnkfv3o",
   "video_sha256": "4e2f8558fb4dee1051bcb60e3bd826e3ba38dd663ea9587b0d91841bc13c5d84"
  },
+ "n07": {
+  "creative": "القوة النفسية - لماذا ضحك التاجر - n07",
+  "import_id": "cmy0lc3fe04hz3dqbt7pf8gbe",
+  "published_at": "2026-12-23T20:36:34+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0lekuh04mt0utj40kkcdr5",
+  "video_sha256": "a9d2529dcd108a4497f1a3931be36a027acba5d50577e12c750a64bc5d0974a4"
+ },
  "n08": {
   "creative": "القوة النفسية - ما علمها ابنها - n08",
   "import_id": "cmy0gdhvj04e13dqberdbwpyo",
@@ -1628,6 +1652,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0geix104g30utjai72luuk",
   "video_sha256": "a6000a2c5b964251b18eb0caf0025b4d89642f1e244712c4c462e5bca9141b9b"
+ },
+ "n09": {
+  "creative": "القوة النفسية - شقوق كشفتها العاصفة - n09",
+  "import_id": "cmy0lc3fe04hz3dqbt7pf8gbe",
+  "published_at": "2026-12-23T20:36:34+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0lexvv04n50utj25ebtb1s",
+  "video_sha256": "8932532ed22d21703206ccea6e0b708e9efac374437f79f693516a6357c05395"
  },
  "n10": {
   "creative": "القوة النفسية - حقيبة تهتز في الريح - n10",
