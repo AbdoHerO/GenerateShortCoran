@@ -9,7 +9,8 @@
 Finished actions are kept: delete data/plates3d/people/<man>/<action>/ to redo one (and people/_sim/ to redo its cloth).
 
 PICTURE RULES (CLAUDE.md, docs/CINEMATIC_STORY_SKILLS.md sections 3, 7, 8): ordinary adult men only, never a prophet or an
-honoured person. The face is one plain smooth skin shape: nothing on it, nothing across it; the head cloth sits on the head.
+honoured person. The face is one plain smooth skin shape: nothing on it, nothing across it. On the head a low wound cloth, a
+tied kerchief or a smooth cap in undyed earthy cloth, never a cord and never plain white (it reads as a modern ghutra).
 Cloth sleeves, soft hands without detailed fingers. No pose that looks like prayer: no raised pair of hands, no hand beside
 the head, no deep bend. No blue and no green clothes (those are the colours of the light figures).
 
@@ -734,7 +735,8 @@ ACTIONS = {
 }
 SAILOR, VILLAGER = ("stand", "beckon", "chest", "haul", "coil", "oar"), ("stand", "shake", "turn")
 
-# the men: told apart by the colours and the cut of their clothes. hem: metres above the ground; head: {"cloth": colour} or {"cap": colour}
+# the men: told apart by the colours and the cut of their clothes. hem: metres above the ground; head: one of wound, kerchief, cap or cloth
+# (a cloth laid loosely over the head: it reads as long hair without a cord, so nobody wears it now), with its colour
 MEN = {
     "sailor1": dict(does=SAILOR, tall=1.00, girth=1.00, skin="#ad8468", seed=11, base="#d9c6a0", trim="#8d3b2a", hem=.44, flare=.245, cuff=.062, sash=dict(col="#93392a"), legs="#6e5138",
                     head=dict(kerchief="#c0a070")),

@@ -2,6 +2,17 @@
 // by the wind, and the camera transitions (whip pan, dip cut, soft ripple into a memory). Pure functions of t.
 const W = 1080, H = 1920;
 
+// a graduated filter for a low sun outside the frame: the land on its side (1 right, -1 left) warmer, the far side deeper and cooler
+export function lowSun(c, side = 1, { warm = '255,150,62', cool = '58,48,104', a = 0.55, b = 0.42 } = {}) {
+  const x0 = side > 0 ? W : 0, x1 = W - x0; c.save(); c.filter = 'none'; c.globalAlpha = 1;
+  let g = c.createRadialGradient(x0, H * 0.42, 0, x0, H * 0.42, W * 1.25); g.addColorStop(0, `rgba(${warm},${a})`); g.addColorStop(0.5, `rgba(${warm},${a * 0.32})`); g.addColorStop(1, `rgba(${warm},0)`); c.globalCompositeOperation = 'soft-light'; c.fillStyle = g; c.fillRect(0, 0, W, H);
+  g = c.createRadialGradient(x1, H * 0.36, 0, x1, H * 0.36, W * 1.35); g.addColorStop(0, `rgba(${cool},${b})`); g.addColorStop(0.55, `rgba(${cool},${b * 0.36})`); g.addColorStop(1, `rgba(${cool},0)`); c.globalCompositeOperation = 'multiply'; c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore();
+}
+// the far water deeper than the sky above it: the horizon stays a clear line (for a sea in haze; nothing but water may cross it)
+export function seaLine(c, api, { col = '74,46,92', a = 0.5, h = 190 } = {}) {
+  const p = api.cam.p, f = api.cam.f, y = api.project([p[0] + f[0] * 1e4, p[1] + f[1] * 1e4, 0]).y, g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(0.35, `rgba(${col},${a * 0.5})`); g.addColorStop(1, `rgba(${col},0)`);
+  c.save(); c.globalCompositeOperation = 'multiply'; c.fillStyle = g; c.fillRect(0, y, W, h); c.restore();
+}
 // a walk between world points: pts = [[x, y], ...]; returns { len, at(d) -> { p: [x, y], a: heading } }
 export function walkway(pts) {
   const seg = []; let len = 0;
