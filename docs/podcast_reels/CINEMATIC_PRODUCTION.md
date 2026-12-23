@@ -30,9 +30,9 @@ Updated 2026-12-23 06:35 UTC. The engine (core and the three drawing styles) is 
 
 | Project | Clips | Storyboards | Captions | Builds and uploads |
 |---|---|---|---|---|
-| `badwaraq_qalb` | 19 | 19, all PASSED | 19 | in progress: see `podcast/badwaraq_qalb/PROGRESS.md` |
-| `glassroom_calm` | 16 | 16, all PASSED | 16 | queued: see `podcast/glassroom_calm/PROGRESS.md` |
-| `badwaraq_compass` | not chosen yet | – | – | first transcription running |
+| `badwaraq_qalb` | 19 | 19, all PASSED | 19 | **done, all 19 uploaded**: see `podcast/badwaraq_qalb/PROGRESS.md` |
+| `glassroom_calm` | 16 | 16, all PASSED | 16 | in progress: see `podcast/glassroom_calm/PROGRESS.md` |
+| `badwaraq_compass` | 17 | to write | to write | accurate transcription running |
 
 What to do next:
 1. Keep two build lanes running (`scripts/podcast_queue.sh` with `SHARD=0` and `SHARD=1`, `NSHARD=2`), and publish what is
