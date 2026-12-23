@@ -103,7 +103,7 @@ export async function loadSet3d(base, shots, W, H) {
     const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    if (smooth) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
+    if (smooth) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameterf(gl.TEXTURE_2D, gl.TEXTURE_MAX_LOD, 2); }   // smaller copies mix the land with the empty sky
     else { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); }
     return t;
   };
@@ -118,8 +118,11 @@ export async function loadSet3d(base, shots, W, H) {
   };
   const S = {};
   for (const id of shots) {
-    const m = await (await fetch(`${base}/${id}/meta.json`)).json(), L = {};
-    for (const k of m.layers || ['back', 'rock', 'front']) {
+    const mr = await fetch(`${base}/${id}/meta.json`); if (!mr.ok) throw new Error(`set3d: ${base}/${id} is not rendered yet (no meta.json)`);
+    const m = await mr.json(), L = {};
+    // the floor first, the grass last: the soft edge of an object must find the floor already behind it
+    const rank = (k) => (k === 'back' ? 0 : k === 'front' ? 2 : 1);
+    for (const k of [...(m.layers || ['back', 'rock', 'front'])].sort((a, b) => rank(a) - rank(b))) {
       const [c, d] = await Promise.all([bmp(`${base}/${id}/${k}.png`, 'premultiply'), bmp(`${base}/${id}/${k}_d.png`, 'none')]);
       L[k] = { c: tex(c, true), d: tex(d, false) }; c.close(); d.close();
     }

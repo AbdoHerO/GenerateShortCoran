@@ -13,6 +13,7 @@ import ship3d
 from coast import hill_mat, sand_mat, sea_mat
 from lib3d import fbm, mesh_grid, mixc, nodes, ramp, recolor, tex
 
+lib3d.SAMPLES = 16                             # enough after the denoiser; a third less time
 SEA = True
 GRID = (-32, -34)
 SHIP = (-3.2, 8.6, -20)                                       # x, y, heading of the ship aground
@@ -20,17 +21,12 @@ SH = lambda *p: ship3d.world(*p, *SHIP)                       # noqa: E731   shi
 RAMP = (SH(4.25, -1.55, 2.02), (4.3, -0.5, 0.42))            # the plank from the rail down to the sand
 
 SHOTS = {
-    "c1": ((5.6, -10.6, 3.4), (0.9, 7.0, 3.75), 56, (1.24, 1.14)),
-    "d1": (SH(6.9, -0.25, 3.25), SH(-1.0, 0.25, 1.55), 56, (1.22, 1.14)),
-    "c2": ((10.6, -7.4, 2.5), (2.4, 4.6, 1.75), 54, (1.24, 1.14)),
-    "c3": ((9.0, -13.5, 2.9), (21.5, 4.0, 2.0), 56, (1.70, 1.16)),
-    "c4": ((17.0, -5.2, 3.2), (17.6, 30.0, -1.3), 52, (1.24, 1.16)),
-    "g1": ((22.0, -10.0, 2.7), (31.0, 1.0, 1.35), 56, (1.30, 1.16)),
-    "g2": ((33.0, -7.6, 2.7), (22.0, -1.0, 1.45), 54, (1.30, 1.16)),
-    "g3": ((17.0, -19.0, 7.4), (28.0, 3.0, 2.6), 58, (1.26, 1.18)),
+    "c1": ((5.6, -10.6, 3.4), (0.9, 7.0, 3.75), 56, (1.24, 1.27)),                      # the ship aground and its plank
+    "d1": (SH(6.9, -0.25, 3.25), SH(-1.0, 0.25, 1.55), 56, (1.22, 1.14)),              # on deck, from the bow
+    "c4": ((17.0, -11.6, 2.72), (17.9, 13.0, -0.75), 54, (1.46, 1.15)),                 # the beach, the open sea, the far hills
+    "g1": ((21.0, -11.4, 2.42), (29.2, 1.6, 0.22), 56, (1.56, 1.18)),                  # towards the headland
 }
-MARKS = {"c1": [(12.4, -1.6), (12.2, -0.1)], "d1": [(5.6, -.85), (5.6, .85)], "c2": [(7.6, -.9), (8.6, 1.0)], "c3": [(8.2, -.4), (8.4, 1.7)],
-         "g1": [(6.6, -.9), (6.6, 1.0)], "g2": [(6.6, 1.0), (6.6, -.9)], "g3": [(17, -1.4), (17, 1.0)]}
+MARKS = {"c1": [(12.4, -1.6), (12.2, -0.1)], "d1": [(5.6, -.85), (5.6, .85)], "c4": [(10.0, -1.5), (10.2, .3)], "g1": [(6.6, -.9), (6.6, 1.0), (13, -1.0), (13, .9)]}
 
 
 def shore(x):
@@ -149,13 +145,13 @@ def build(s, shots=None, ship=True, dull=1.0, air=None, sail=None, **light):
     for x, y, h, rz in ((19.4, 2.2, .8, .4), (20.9, 3.4, 1.25, 2.0), (22.3, 2.6, .55, 4.2), (17.6, 4.4, .4, 1.0)):           # rocks at the water's edge
         s.put(b5, x, y, h / b5["size"][2], rz, h * .25, layer="rock", z=float(terrain(x, y)) * .5)
     # stones and grass on the sand
-    stones = s.load("namaqualand_stones_01"); grass = s.load("grass_medium_01"); recolor(grass, 0.62, (0.60, 0.50, 0.16, 1), 1.15); n = 0
+    stones = s.load("namaqualand_stones_01"); grass = s.load("grass_medium_01"); recolor(grass, 0.62, (0.60, 0.50, 0.16, 1), 1.15); recolor(stones, .9, (.44, .37, .30, 1), 1.0); n = 0     # plain grey-brown stones: nothing red on this beach
     while n < 170:
         x, y = rng.uniform(-24, 46), rng.uniform(-30, 2)
         if inside(np.array([x]), np.array([y]))[0] < 1.0:
             continue
         o = stones[rng.integers(len(stones))]; n += 1; s.put(o, x, y, rng.uniform(.08, .30) / max(o["size"]), rng.uniform(0, 6.3), .03, layer="back", z=float(terrain(x, y)))
-    for cx, cy in ((-6, -8), (-12, -10), (1.0, -9.5), (17.4, -3.2), (9.4, -4.6), (18, -9), (28.2, -1.9), (33.5, -12.5), (24.5, -14.5), (35.5, -4), (21, -17), (12, -17), (32, -16), (3, -16), (-9, -17), (38, -12), (28.5, -21), (19, -23), (36, -22)):
+    for cx, cy in ((-6, -8), (-12, -10), (1.0, -9.5), (9.4, -4.6), (22.4, -4.9), (28.6, -2.2), (33.5, -12.5), (35.5, -4), (21, -17), (12, -17), (32, -16), (3, -16), (-9, -17), (38, -12), (28.5, -21), (19, -23), (36, -22)):
         for _ in range(rng.integers(14, 26)):
             x, y = cx + rng.normal(0, 1.2), cy + rng.normal(0, 1.0)
             if inside(np.array([x]), np.array([y]))[0] < 3.0 or min(math.hypot(x - c[0][0], y - c[0][1]) for c in cams) < 3.4 or float(head(np.array([x]), np.array([y]))[0]) > -1:

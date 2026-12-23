@@ -1,5 +1,5 @@
 """The rocky slope above the sea and the path that climbs into the hills (Part 4, 18:75-76), under clouds.
-+y = out to sea (0 m; the ledge is 11 m above it), +x = up the slope. slope_gold.py and slope_dusk.py: later hours.
++y = out to sea (0 m; the ledge is 11 m above it), +x = up the slope. slope_gold.py: the end of the day.
 Only a place: no person, no figure, no footprint.
 """
 import math
@@ -12,16 +12,16 @@ from coast import hill_mat, sea_mat
 from cove import haze, lacy
 from lib3d import attr, fbm, mesh_grid, mixc, nodes, ramp, recolor, tex
 
+lib3d.SAMPLES = 16                             # enough after the denoiser; a third less time
 SEA = True
 GRID = (-14, -40)
 PATH = np.array([(-30, -6), (-14, -3.2), (-4, -1.6), (6, -2.4), (15, -5.6), (24, -6.4), (33, -3.4), (42, -2.6), (52, -8), (63, -13), (76, -12), (90, -4), (106, -4), (125, -14), (150, -18)], float)
 
 SHOTS = {
-    "h1": ((-1.6, -8.6, 13.75), (1.2, 8.0, 11.7), 54, (1.42, 1.16)),
-    "h2": ((-9.4, -2.9, 13.9), (6.0, -0.9, 12.05), 54, (1.36, 1.16)),
-    "p1": ((3.5, -5.2, 16.6), (28.0, -4.6, 13.2), 54, (1.24, 1.16)),
+    "h1": ((-1.6, -8.6, 12.45), (1.2, 8.0, 10.10), 54, (1.42, 1.18)),
+    "h2": ((-9.4, -2.9, 12.55), (6.0, -0.9, 10.40), 54, (1.36, 1.18)),
 }
-MARKS = {"h1": [(6.6, -.95), (6.6, .95)], "h2": [(6.8, -.8), (8.6, 1.0)], "p1": [(13, 0), (15.5, .4)]}
+MARKS = {"h1": [(6.6, -.95), (6.6, .95)], "h2": [(6.8, -.8), (8.6, 1.0)]}
 
 
 def edge(x):
@@ -74,7 +74,7 @@ def build(s, shots=None, dull=.25, air=((.36, .41, .50), .34), **light):
         y = float(edge(np.array(float(x)))); s.put(c2, x, y + 2.3, k, math.pi + rng.normal(0, .15), 0, layer="rock", z=float(ground(x, y - 1)) - 7.2 * k - 1.1 + dz * .4)
     for x, y, h, rz in ((4.6, 2.7, 1.5, .5), (6.6, 3.3, 2.3, 2.2), (3.0, 3.7, .7, 4.0), (-7.4, 3.4, 1.0, 1.2), (12.8, 1.0, 1.4, 3.1), (18, -1.6, 1.9, .4), (22, -10.5, 2.4, 1.0), (31, .4, 2.2, 2.6), (13, -9.6, 1.2, 5.0), (39, -8, 2.6, 4.4), (56, -3, 3, .3), (70, -18, 3.4, 2.0)):
         o = b4 if h > 1.3 else b5; s.put(o, x, y, h / o["size"][2], rz, h * .28, (rng.normal(0, .1), rng.normal(0, .1)), "rock")
-    stones, grass = s.load("namaqualand_stones_01"), s.load("grass_medium_01"); recolor(grass, 0.62, (0.60, 0.50, 0.16, 1), 1.15); n = 0
+    stones, grass = s.load("namaqualand_stones_01"), s.load("grass_medium_01"); recolor(grass, 0.62, (0.60, 0.50, 0.16, 1), 1.15); recolor(stones, .9, (.44, .37, .30, 1), 1.0); n = 0
     while n < 420:
         x, y = rng.uniform(-14, 60), rng.uniform(-20, 5)
         if y > edge(np.array(x)) or on_path(np.array(x), np.array(y)) < rng.uniform(.3, 1.6):

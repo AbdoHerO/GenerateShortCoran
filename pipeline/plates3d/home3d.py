@@ -1,7 +1,7 @@
 """The quiet house with the young tree (18:80-81): blue hour, dawn, morning. Toolkit: village3d.py. Nobody is ever here.
 
-home3d = the blue hour (bare tree, a lamp in the window); home_dawn = first light (buds); home_morn = morning (blossom, flowers).
-The three have the same camera "h1", so the film can let the night pass into the morning.
+home3d = the blue hour (bare tree, a lamp in the window); home_morn = morning (blossom, flowers). Both have the same camera, so the
+film can let the night pass into the morning.
 """
 import math
 
@@ -17,11 +17,7 @@ FRONT = HY - HD / 2                                            # y of its face
 WIN = (HX - 1.55, 1.30, 0.86, 0.98)                            # window: x, sill, width, height
 DOOR = (HX + 1.35, 1.14, 2.06)                                 # door: x, width, height
 TREE = (-2.55, -0.45)
-SHOTS = {
-    "h1": ((-0.9, -15.4, 2.1), (0.95, 0.0, 0.05), 54, (1.22, 1.14)),
-    "h2": ((-0.1, -4.7, 1.78), (0.62, 1.4, 1.62), 52, (1.34, 1.14)),
-    "h3": ((-4.4, -7.6, 1.75), (0.6, 1.4, 0.85), 54, (1.62, 1.14)),
-}
+SHOTS = {"h": ((-4.3, -9.4, 1.85), (0.5, 1.4, 0.42), 56, (1.42, 1.14))}      # the tree, the window and the door in one view: it serves every shot of 18:80-81
 
 
 # ------------------------------------------------------------------ a young tree, the same branches in every hour
@@ -123,7 +119,7 @@ def yard(s, state="bare", lamp=5.0, green=0.75, tint=(1.18, 1.14, 0.92), hills=(
     # the path to the door: bare earth stones along it, a jar by the door
     v.jar(s, DOOR[0] + 1.02, FRONT - 0.30, 0.68, 5, "house"); v.jar(s, DOOR[0] + 1.42, FRONT - 0.42, 0.48, 6, "house")
     fence(s, TREE[0] - 1.35, TREE[0] + 1.35, TREE[1] - 0.95, TREE[1] + 1.05); tree(s, *TREE, state)
-    rg = np.random.default_rng(77); cams = [c[0] for c in SHOTS.values()] + [(-3.9, -3.3, 2.0)]; tpl = v.tuft_models(s); n = 0
+    rg = np.random.default_rng(77); cams = [c[0] for c in SHOTS.values()]; tpl = v.tuft_models(s); n = 0
     while n < 2100:
         x, y = rg.uniform(-7, 7.5), rg.uniform(-12.8, 6); q = abs(x - path_x(y)); near = min(math.hypot(x - c[0], y - c[1]) for c in cams)
         if (y < FRONT and q < 0.75) or near < 3.1 or (HX - HW / 2 - 0.1 < x < HX + HW / 2 + 0.1 and y > FRONT - 0.1) or fbm(np.array([x * 0.35]), np.array([y * 0.35 + 6]))[0] < 0.37:
@@ -142,4 +138,4 @@ def greener(k=0.6, col=(0.22, 0.36, 0.08, 1)):
 def build(s):
     yard(s)
     s.lamp((WIN[0], FRONT + 0.06, 1.95), 12, (1.0, 0.56, 0.24), 0.12); s.lamp((WIN[0], FRONT - 0.9, 1.75), 10, (1.0, 0.56, 0.24), 0.45)
-    s.light(hdr="qwantani_dusk_2_puresky", turn=100, seen=0.66, fill=0.62, sun=0, sky_tint=(0.66, 0.78, 1.16), exposure=0.30); v.add_moon((-0.10, 0.93, 0.262), 0.95); v.haze((0.22, 0.20, 0.36), 120, 0.6)
+    s.light(hdr="qwantani_dusk_2_puresky", turn=100, seen=0.66, fill=0.62, sun=0, sky_tint=(0.66, 0.78, 1.16), exposure=0.30); v.add_moon((0.52, 0.80, 0.262), 0.95); v.haze((0.22, 0.20, 0.36), 120, 0.6); v.finer(1.35, 10)      # the film goes close with this camera

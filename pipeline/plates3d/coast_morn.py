@@ -1,25 +1,19 @@
 """The same shore early in the morning for Part 1 (18:60, 62, 64): the long beaches on both sides of the spit.
-Way out along the first sea = to the right; the beach past the junction lies on the second sea. See coast_more.py."""
+The way out runs along the first sea, to the right; c2 is the stop on the far beach, on the second sea. See coast_more.py."""
 import math
 import sys
 
 import coast_more
 import fish3d
-from coast_eve import SHOTS as EVE
 from coast_more import ground  # noqa: F401
 
 SEA = True
 BASKET = (23.6, -19.3, 0.9)
 SHOTS = {
     "m1": ((-16.6, -16.4, 2.4), (-28.0, -14.6, 0.05), 54, (1.70, 1.16)),   # beside them on the first beach
-    "m2": ((-13.2, 4.0, 2.0), (-19.6, -12.0, 0.75), 54, (1.30, 1.16)),     # ahead of them, low: they come fast
-    "m3": ((16.6, -20.4, 2.3), (28.0, -18.4, 0.0), 54, (1.60, 1.16)),     # beside them on the far beach (second sea)
-    "c2": ((21.75, -20.25, 2.15), (24.1, -18.8, 0.10), 48, (1.26, 1.34)),  # over the basket: it is empty
-    "t1": ((25.6, -27.0, 3.3), (14.6, 8.0, 0.6), 54, (1.26, 1.18)),       # looking back: the rock far off, their prints
-    "f1": ((21.9, -18.2, 1.7), (20.6, -7.0, 0.45), 54, (1.30, 1.18)),     # low behind their prints on the way back
-    "e1": EVE["e1"],                                                      # the same lens as at sunset and at night
+    "c2": ((21.75, -20.25, 2.15), (23.529, -19.336, 0.411), 48, (1.26, 1.34)),  # over the basket: it is empty
 }
-MARKS = {"m1": [(7, 1), (7.2, -1)], "m2": [(6.6, -0.7), (7.4, 0.9)], "m3": [(7, 0.9), (7.2, -1)], "t1": [(9, 0.7), (9.4, -0.9)], "f1": [(5.6, -0.7), (6.6, 0.8)]}
+MARKS = {"m1": [(7, 1), (7.2, -1)]}
 A = math.radians(238); EL = 0.40
 
 

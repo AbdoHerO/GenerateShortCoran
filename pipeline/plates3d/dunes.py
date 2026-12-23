@@ -1,5 +1,5 @@
 """The desert the two cross on their long way (18:60 «أو أمضي حقبا»): a field of dunes, morning. No person, no figure.
-Variants (another hour, the same lens): dunes_eve.py, dunes_night.py, dunes_dawn.py. Toolkit: lib3d.py; sand: coast.py.
+Variant (dusk, the same lens): dunes_eve.py. Toolkit: lib3d.py; sand: coast.py.
 """
 import math
 
@@ -9,11 +9,9 @@ from coast_more import ridge
 from lib3d import fbm, mesh_grid, np
 
 SHOTS = {
-    "du1": ((-6.0, -20.0, 10.5), (3.0, 20.0, 1.5), 56, (1.30, 1.18)),      # wide: a long crest runs away through the field
     "du2": ((4.0, -13.0, 5.6), (-1.0, 14.0, 3.3), 54, (1.24, 1.18)),       # low, looking up to a crest against the sky
 }
-MARKS = {"du1": [(22, 0), (24, -1.4)], "du2": [(13, 0.8), (13.4, -0.8)]}
-HILLS = True
+MARKS = {"du2": [(13, 0.8), (13.4, -0.8)]}
 
 
 def ground(x, y):

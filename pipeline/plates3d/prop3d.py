@@ -23,7 +23,7 @@ def build(s):
 
 EL = math.radians(15); D = 8.0
 m = types.SimpleNamespace(SHOTS={"a": ((0, -D * math.cos(EL), 0.16 + D * math.sin(EL)), (0, 0, 0.16), 10, (1, 1))}, ground=lambda x, y: x * 0, build=build)
-s = lib3d.Set(m, lib3d.ASSETS); s.aim("a"); s.cam.data.type = "ORTHO"; s.cam.data.sensor_fit = "HORIZONTAL"; s.cam.data.ortho_scale = 0.80
+lib3d.gate("look", 4.0); s = lib3d.Set(m, lib3d.ASSETS); s.aim("a"); s.cam.data.type = "ORTHO"; s.cam.data.sensor_fit = "HORIZONTAL"; s.cam.data.ortho_scale = 0.80
 r = s.sc.render; r.resolution_x, r.resolution_y = 640, 560; r.film_transparent = True; s.sc.cycles.samples = 48; im = r.image_settings; im.media_type = "IMAGE"; im.file_format = "PNG"; im.color_mode = "RGBA"
 for n, ls in (("basket_fish", ("basket", "fish")), ("basket_empty", ("basket",))):
     for k, obs in s.layers.items():

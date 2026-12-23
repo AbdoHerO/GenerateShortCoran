@@ -15,7 +15,7 @@ CHEST = (0.0, -0.26, -2.53)                     # middle of the chest's foot
 GRID = (-40, -40)
 SHOTS = {
     "u1": ((0.0, -17.6, 0.95), (0.0, 0.0, -1.20), 46, (1.16, 1.34)),
-    "c1": ((-0.85, -3.90, -1.60), (0.05, -0.2, -2.22), 46, (1.20, 1.16)),
+    "c1": ((-0.85, -3.90, -1.60), (0.05, -0.2, -2.22), 46, (1.34, 1.24)),
 }
 
 
@@ -35,7 +35,7 @@ def niche(x, z):
 
 
 def soil(s):
-    x, z = np.linspace(-11, 11, 760), np.r_[np.linspace(-9.0, -4.2, 60)[:-1], np.linspace(-4.2, 0, 230)]; X, Z = np.meshgrid(x, z, indexing="ij"); top = ground(x, np.full_like(x, CUT)); Zw = np.where(Z > -1, Z + (top[:, None]) * (1 + Z), Z)
+    x, z = np.linspace(-11, 11, 760), np.r_[np.linspace(-14.0, -4.2, 90)[:-1], np.linspace(-4.2, 0, 230)]; X, Z = np.meshgrid(x, z, indexing="ij"); top = ground(x, np.full_like(x, CUT)); Zw = np.where(Z > -1, Z + (top[:, None]) * (1 + Z), Z)
     n = niche(X, Z); n = n * n * (3 - 2 * n); d = 0.16 * (fbm(X * 0.7, Z * 1.1 + 5, 5) - 0.5) + 0.05 * (fbm(X * 4, Z * 5 + 3, 3) - 0.5); Y = CUT + 0.02 + d * np.clip(-Z / 0.25, 0.1, 1) - 0.14 * np.clip(-Z / 3.0, 0, 1.4) + 1.02 * n
     deep = np.clip(-Z / 5.0 + 0.10 * (fbm(X * 0.35 + 2, Z * 0.9, 4) - 0.5), 0, 1); st = (1 + 0.5 * (fbm(X * 1.3, Z * 5.5, 4) - 0.5)) * (1 - 0.35 * n)
     s.add(v.mesh("cut", np.stack([X, Y, Zw], -1).reshape(-1, 3), v.quads(*X.shape)[:, ::-1], {"deep": deep.ravel(), "st": st.ravel()}, soil_mat()), "back")

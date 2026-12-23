@@ -16,6 +16,7 @@ USE in a set module (toolkit: lib3d.py; textures: fetch_assets.py standard list)
   brace           how far the yard is swung (degrees, 90 = along the ship); default 58, so the sail is seen from the side
   heel, z         a lean to port in degrees (a ship aground in the shallows), a lift in metres
   hatch           "closed" (default) or "open" (needed for the light inside); inside=True leaves out the dark inner floor
+                  ("wide": the floor goes on past the hull, for a camera that stands outside the port side)
   Returns the list of objects (already added to the layer).
 A ship that rocks or sails is moved in the scene: move: (t) => ({ ship: { x, z, roll, pivot: [x, y, 0] } }).
 
@@ -373,7 +374,7 @@ def ship(s, x, y, heading=0, sail="full", plank="whole", layer="ship", scale=1.0
     nails(q, np.array(P), np.tile((0., 0., 1.), (len(P), 1)), .011); put(q.object("deck_nails", iron, M, False))
     # floor inside: boards for the interior set, or a dark sheet that hides the water when it is only seen through the hole
     if inside:
-        m = Mesh(); rows(m, lambda q: np.full(np.shape(q), FLOOR), -4.6, 4.8, lambda q: half_beam(q, FLOOR) + .02, .23, .05); put(m.object("floor", wood("floor_wood", (.95, .84, .72), .65, 1.05), M))
+        m = Mesh(); rows(m, lambda q: np.full(np.shape(q), FLOOR), -4.6, 4.8, (lambda q: half_beam(q, FLOOR) + .02) if inside != "wide" else (lambda q: np.full(np.shape(q), 2.6)), .23, .05); put(m.object("floor", wood("floor_wood", (.95, .84, .72), .65, 1.05), M))
     else:
         u = np.linspace(-.97, .97, 60); p = hull(u, (.05 - ZK) / (zs(u) - ZK)); Q = np.stack([p * (1, .985, 1), p * (1, -.985, 1)], 1); m = Mesh(); m.add(Q, tube(60, 2, False), np.full((120, 2), .5), 0)
         put(m.object("dark_floor", plain("dark_floor", srgb("#120a05")), M))

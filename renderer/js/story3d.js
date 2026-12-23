@@ -79,10 +79,13 @@ export async function film(K, D, { sets, shots, base = BASE }) {
       const i = at(t), S = shots[i], P = shots[i - 1]; shot(BX, S, t); ctx.drawImage(BUF, 0, 0);
       if (P && S.x > 0 && t < S.a + S.x) { shot(BX, P, t); ctx.save(); ctx.globalAlpha = 1 - K.ease.inOutSine((t - S.a) / S.x); ctx.drawImage(BUF, 0, 0); ctx.restore(); }
     },
-    // for renderer/tests/set3d_check.mjs: share of the lower 55 % of the frame where the camera sees past a plate (must be 0)
+    // for renderer/tests/set3d_check.mjs: share of the frame where the camera sees past a plate (must be 0). Outdoors only
+    // what lies below the horizon counts (above it an empty pixel is sky); a set without a sky (interior) counts whole.
     empty(t) {
-      const S = shots[at(t)], st = SET[S.set], [c, x] = K.mk(135, 240); x.drawImage(st.render(S.id, st.camera(S.id, S.cam ? S.cam(prog(S, t), t) : {}), t, S.layers || st.layers(S.id)), 0, 0, 135, 240);
-      const p = x.getImageData(0, 108, 135, 132).data; let n = 0; for (let k = 3; k < p.length; k += 4) if (p[k] < 250) n++; return n / (135 * 132);
+      const S = shots[at(t)], u = prog(S, t), st = SET[S.set], cam = st.camera(S.id, S.cam ? S.cam(u, t) : {}), [c, x] = K.mk(135, 240);
+      x.drawImage(st.render(S.id, cam, t, S.layers || st.layers(S.id), { move: S.move?.(t, u) }), 0, 0, 135, 240);
+      const hz = st.project(cam, [cam.p[0] + cam.f[0] * 1e4, cam.p[1] + cam.f[1] * 1e4, cam.p[2]]).y / 8, y0 = st.hasSky(S.id) ? Math.min(238, Math.max(0, Math.ceil(hz + 5))) : 0;
+      const p = x.getImageData(0, y0, 135, 240 - y0).data; let n = 0; for (let k = 3; k < p.length; k += 4) if (p[k] < 250) n++; return n / (135 * 240);
     },
   };
 }

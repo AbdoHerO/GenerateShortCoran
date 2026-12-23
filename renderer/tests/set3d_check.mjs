@@ -9,9 +9,9 @@ const srv = http.createServer((q, r) => { const p = path.normalize(path.join(ROO
   r.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] ?? 'application/octet-stream' }); fs.createReadStream(p).pipe(r); }).listen(0, '127.0.0.1');
 await new Promise((r) => srv.on('listening', r));
 const d = JSON.parse(fs.readFileSync(path.join(ROOT, DATA), 'utf8')), b = await launchBrowser(), page = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-page.on('pageerror', (e) => console.log('page error', e.message));
+let died; const dead = new Promise((r) => (died = r)); page.on('pageerror', (e) => { console.log('page error: ' + e.message); died(true); });
 await page.goto(`http://127.0.0.1:${srv.address().port}/renderer/parable.html?export=1&data=${encodeURIComponent(DATA)}`);
-await page.waitForFunction('window.R && window.R.ready', null, { timeout: 30000 });
+if (await Promise.race([dead, page.waitForFunction('window.R && window.R.ready', null, { timeout: 45000 }).then(() => false, () => true)])) { console.log('SET3D FAILED: the scene did not start'); await b.close(); process.exit(1); }
 const bad = await page.evaluate(async ([scene, dur]) => { const m = (await import(`./js/parables/${scene}.js`)).default, out = [];
   for (let t = 0; t < dur; t += 0.2) { const e = m.empty(t); if (e > 0) out.push([+t.toFixed(2), +(e * 100).toFixed(2)]); } return out; }, [d.scene, d.duration]);
 await b.close(); srv.close();
