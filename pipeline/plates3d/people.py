@@ -513,15 +513,23 @@ def step(objs, n, want):
 
 def simulate(man, action, times=None, tag=None):
     """Cloth on the posed man at the action's sample times -> {part: (faces, [vertices per sample])} in his own space."""
-    w = MEN[man]; A = ACTIONS[action]; ts = list(times if times is not None else A["t"]); f_ = SIM / f"{man}_{tag or action}.npz"
-    pre = 22 + A.get("settle", 11); lead = A.get("lead", 0.0); n = pre + int(round((max(ts) + lead) * FPS)) + 1; want = [pre + int(round((t + lead) * FPS)) for t in ts]
+    w = MEN[man]; A = ACTIONS[action]; ts = list(times if times is not None else A["t"]); f_ = SIM / f"{man}_{tag or action}.npz"; m_ = len(ts); i0, i1 = A["loop"]; round_ = times is None and A["mode"] == "cycle"
+    if round_:                                                     # one more round of the loop: the cloth of the two rounds is mixed so that its end meets its start
+        ts += [t + (ts[i0 + 1] - ts[i0]) * (i1 + 1 - i0) for t in ts[i0:i1 + 1]]
+    pre = 22 + A.get("settle", 11); lead = A.get("lead", 0.0); at = [pre + (t + lead) * FPS for t in ts]; n = int(max(at)) + 2; want = sorted({k for x in at for k in (int(x), int(x) + 1)})
+    PS = [A["pose"](t, w) for t in ts[:m_]]; MS = [solve(p) for p in PS]
+    def cut_(q):                                                   # the cloth at the exact moments of the drawings  # noqa: E306
+        e = np.array([q[want.index(int(x))] * (1 - x % 1) + q[want.index(int(x) + 1)] * (x % 1) for x in at])
+        if round_:
+            u = (np.arange(i1 + 1 - i0) / (i1 + 1 - i0))[:, None, None]; e[i0:i1 + 1] = e[m_:] * (1 - u) + e[i0:i1 + 1] * u
+        return e[:m_]
     poses = [A["pose"](max(0.0, (k - pre) / FPS - lead) if lead == 0 else (k - pre) / FPS - lead, w) if k >= pre else mix(REST, A["pose"](-lead, w), float(sm(0, 22, k))) for k in range(n)]
     M = [solve(p) for p in poses]; SIM.mkdir(parents=True, exist_ok=True); shape = {k: v for k, v in w.items() if k in ("girth", "hem", "flare", "cuff", "sleeve", "seed", "pleats", "voxel", "bend")}
     key = json.dumps([shape, "sash" in w, "coat" in w, "legs" in w, "cloth" in w["head"], [w["head"].get(k) for k in ("side", "back", "front", "open", "open_r")], want]) + hashlib.md5(np.array([np.c_[m[b][0], m[b][1]] for m in M for b in m]).round(5).tobytes()).hexdigest() + SOURCE
     if f_.exists():
         d = np.load(f_, allow_pickle=True)
         if str(d["key"]) == key:
-            return d["robe"], (d["head"] if "head" in d else None), [M[k] for k in want], [poses[k] for k in want]
+            return d["robe"], (d["head"] if "head" in d else None), MS, PS
     t0 = time.time(); fresh(); bv, bf, bW = body(w); hv, hf = head_mesh(False); R = robe(w)
     hW = weights(hv, ["neck", "head"], 7); hW[hv[:, 2] > 1.56] = (0, 1)
     b = animated("body", bf, [skin(bv, bW, BB, m) for m in M]); collider(b, .007)
@@ -532,11 +540,11 @@ def simulate(man, action, times=None, tag=None):
         a = animated("shoulders", fk, [rv[k] for k in range(n)]); collider(a, .010, 5); h = animated("skull", hf, [skin(hv, hW, ["neck", "head"], m) for m in M]); collider(h, .004, 5)
         b = animated("body", bf, [skin(bv, bW, BB, m) for m in M]); collider(b, .016, 5)
         c = animated("hcloth", C["f"], [rigid(C["v"], "head", m) for m in M]); cloth(c, C["pin"], mass=.18, bend=.08, stiff=10, air=1.6); hs = np.array([v for _, v in sorted(step([c], n, want)["hcloth"].items())])
-        hs = hs[[sorted(set(want)).index(k) for k in want]]
+        hs = cut_(hs)
     for q in SIM.glob(f"{os.getpid()}_*.pc2"):
         q.unlink()
-    rs = np.array([rv[k] for k in want]); np.savez(f_, robe=rs.astype(np.float32), key=key, **({"head": hs.astype(np.float32)} if hs is not None else {}))
-    print(f"{man} {action}: cloth {n} steps, {rs.shape[1]} points, {time.time() - t0:.0f}s", flush=True); return rs, hs, [M[k] for k in want], [poses[k] for k in want]
+    rs = cut_(np.array([rv[k] for k in want])); np.savez(f_, robe=rs.astype(np.float32), key=key, **({"head": hs.astype(np.float32)} if hs is not None else {}))
+    print(f"{man} {action}: cloth {n} steps, {rs.shape[1]} points, {time.time() - t0:.0f}s", flush=True); return rs, hs, MS, PS
 
 
 # ------------------------------------------------------------------ materials
@@ -711,7 +719,7 @@ TURN = -140                                       # to his right: he ends with h
 def a_turn(t, w):
     """He turns his back and walks in: the turn takes 1.0 s, then the walk goes on in place (the scene moves him)."""
     if t < 1.0:
-        u = float(sm(0, .95, t)); p = turn_body(P_(), TURN * u); q = float(sm(.0, .85, t)); hd = -30 * math.sin(math.pi * min(1, t / .95))            # the head leads
+        u = float(sm(0, .95, t)); p = turn_body(P_(), TURN * u); q = float(sm(.0, .85, t)); hd = -30 * math.sin(math.pi * min(1, max(0, t) / .95))            # the head leads
         for k, (a, b) in {"R": (.05, .50), "L": (.40, .95)}.items():
             y = float(sm(a, b, t)) * TURN; lift = math.sin(math.pi * np.clip((t - a) / (b - a), 0, 1)); f = rot(y) @ STAND["A" + k]; p["A" + k] = V(f[0], f[1], .085 + .05 * lift); p["fo" + k] = STAND["fo" + k] + V(y, 10 * lift, 0)
         p["hed"] = p["hed"] + V(hd, 0, 0); p["spi"] = p["spi"] + V(-8 * math.sin(math.pi * q), 0, 0); return p
@@ -722,16 +730,23 @@ def loop(t0, T, n):
     return [t0 + T * i / n for i in range(n)]
 
 
-# t: the moments drawn; fps: how fast they are played; loop: [first, last] frame that repeats; mode: "pingpong" or "cycle"; yaw: + = his left
+def swing(t0, T, n):
+    """n steps of equal way (not of equal time) of a cosine swing: people3d.js moves through them with the cosine."""
+    return [t0 + T * math.acos(1 - 2 * i / n) / math.pi for i in range(n + 1)]
+
+
+# t: the moments drawn; fps: how fast they are played; loop: [first, last] frame that repeats; mode: "pingpong" (swing: seconds one way)
+# or "cycle"; lead: seconds of the simulation before the first drawing (the robe takes about 3 s to hang still); yaw: + = his left. Fast movements have closer drawings: the player melts one into the next, wide steps would show double
 ACTIONS = {
-    "stand": dict(pose=a_stand, t=[1.8 * i / 7 for i in range(8)], fps=3.9, loop=[0, 7], mode="pingpong", yaw=-30),
-    "beckon": dict(pose=a_beckon, t=[0, .10, .20, .30, .40, .50, .59, .68, .775, .87, .96, 1.05], fps=10.5, loop=[5, 11], mode="pingpong", yaw=-30),
-    "chest": dict(pose=a_chest, t=[0, .10, .20, .30, .40, .50, .60, .74, 1.0, 1.3, 1.6, 1.9], fps=9, loop=[8, 11], mode="pingpong", yaw=-30),
-    "haul": dict(pose=a_haul, t=loop(0, 1.5, 14), lead=1.5, fps=14 / 1.5, loop=[0, 13], mode="cycle", yaw=-66, prop="haul"),
-    "coil": dict(pose=a_coil, t=loop(0, 1.6, 14), lead=1.6, fps=14 / 1.6, loop=[0, 13], mode="cycle", yaw=-34, prop="coil"),
+    "stand": dict(pose=a_stand, lead=3.0, t=[1.8 * i / 7 for i in range(8)], fps=3.9, loop=[0, 7], mode="pingpong", swing=2.4, yaw=-30),
+    "beckon": dict(pose=a_beckon, lead=3.0, t=[.50 * i / 12 for i in range(12)] + swing(.50, .55, 8), fps=24, loop=[12, 20], mode="pingpong", swing=.55, yaw=-30),
+    "chest": dict(pose=a_chest, lead=3.0, t=[.62 * i / 14 for i in range(15)] + [.80, 1.0, 1.3, 1.6, 1.9], fps=14 / .62, loop=[16, 19], mode="pingpong", swing=1.5, yaw=-30),
+    "haul": dict(pose=a_haul, t=loop(0, 1.5, 24), lead=1.5, fps=24 / 1.5, loop=[0, 23], mode="cycle", yaw=-66, prop="haul"),
+    "coil": dict(pose=a_coil, t=loop(0, 1.6, 24), lead=1.6, fps=24 / 1.6, loop=[0, 23], mode="cycle", yaw=-34, prop="coil"),
     "oar": dict(pose=a_oar, t=loop(0, 3.2, 14), lead=1.6, fps=14 / 3.2, loop=[0, 13], mode="cycle", yaw=-58, prop="oar"),
-    "shake": dict(pose=a_shake, t=loop(0, 1.5, 14), lead=1.5, fps=14 / 1.5, loop=[0, 13], mode="cycle", yaw=-30),
-    "turn": dict(pose=a_turn, t=[0, .16, .32, .48, .64, .80, .96, *loop(1.12, 2 * STEP_T, 10)], fps=10, loop=[7, 16], mode="cycle", yaw=-30, speed=STRIDE / (.58 * 2 * STEP_T), heading=TURN - 30),
+    "shake": dict(pose=a_shake, t=loop(0, 1.5, 20), lead=1.5, fps=20 / 1.5, loop=[0, 19], mode="cycle", yaw=-30),
+    # the turn (10 drawings, 0.67 s), the first step (4), then the walk in place (15): `speed` is his way on the ground as it is played
+    "turn": dict(pose=a_turn, lead=3.0, t=[.96 * i / 9 for i in range(10)] + [1.035, 1.11, 1.185, 1.26] + loop(1.335, 2 * STEP_T, 15), fps=15, loop=[14, 28], mode="cycle", yaw=-30, go=.667, speed=STRIDE / .58, heading=TURN - 30),
 }
 SAILOR, VILLAGER = ("stand", "beckon", "chest", "haul", "coil", "oar"), ("stand", "shake", "turn")
 
@@ -760,7 +775,7 @@ class Man:
         g = mesh_ob("floor", [(-9, -9, 0), (9, -9, 0), (9, 9, 0), (-9, 9, 0)], [[0, 1, 2, 3]]); g.visible_camera = False; m = bpy.data.materials.new("floor"); N, _ = nodes(m)      # the sand throws its light back
         N["Principled BSDF"].inputs["Base Color"].default_value = srgb("#c79f6c"); N["Principled BSDF"].inputs["Roughness"].default_value = 1; g.data.materials.append(m); self.floor = g
         sk = skin_mat(w["skin"]); R = self.R = robe(w); rm = cloth_mat("robe", w["base"], w["trim"], w.get("stripe"))
-        self.put("robe", R["v"], R["f"], rm, thick=.0045, at=R["at"]); bare = "cloth" not in w["head"]; hv, hf = head_mesh(bare); self.hW = weights(hv, ["neck", "head"], 7); self.hW[hv[:, 2] > 1.56] = (0, 1); self.put("face", hv, hf, sk)
+        self.put("robe", R["v"], R["f"], rm, thick=.0045, at=R["at"]); bare = "cloth" not in w["head"]; hv, hf = head_mesh("cap" in w["head"]); self.hW = weights(hv, ["neck", "head"], 7); self.hW[hv[:, 2] > 1.56] = (0, 1); self.put("face", hv, hf, sk)
         none = lambda v: {"trim": 0 * v[:, 0] + 1, "low": 0 * v[:, 0]}                               # noqa: E731
         if bare:                                                   # a cap or a wound cloth; short hair shows under it
             if "cap" in w["head"]:
@@ -920,7 +935,7 @@ def build(man, actions, mirror=False):
             pts.append({k: [round(float(q), 4) for q in rot(A["yaw"]) @ v] for k, v in m.pts.items()}); im = Image.open(f); (im.transpose(Image.FLIP_LEFT_RIGHT) if mirror else im.copy()).save(f, optimize=True)
         fx, fy = _px_many(m, np.zeros((1, 3))); foot = [round(float(fx[0]) - c[0], 1), round(float(fy[0]) - c[1], 1)]; foot = [round(w - foot[0], 1), foot[1]] if mirror else foot; q = d / "meta.json"
         meta = json.loads(q.read_text()) if q.exists() else {}
-        meta.update({"man": man, "action": a, "n": n, "fps": round(A["fps"], 3), "loop": A["loop"], "mode": A["mode"], "ppm": PPM, "tall": round(1.755 * MEN[man]["tall"], 3), "speed": round(A.get("speed", 0) * MEN[man]["tall"], 3), "heading": A.get("heading", 0),
+        meta.update({"man": man, "action": a, "n": n, "fps": round(A["fps"], 3), "loop": A["loop"], "mode": A["mode"], "ppm": PPM, "tall": round(1.755 * MEN[man]["tall"], 3), "speed": round(A.get("speed", 0) * MEN[man]["tall"], 3), "heading": A.get("heading", 0), "go": A.get("go", 0), "swing": A.get("swing", 0),
                      "elev": ELEV, "yaw": A["yaw"], "sun": list(SUN), "shadow": {"w": 300, "h": 250, "ppm": 100, "foot": [150, 235]}, "points": pts, part: {"w": w, "h": h, "foot": foot}})
         q.write_text(json.dumps(meta)); print(f"{man} {'~' if mirror else ''}{a}: {n} frames of {w}x{h}, {time.time() - t0:.0f}s", flush=True)
 

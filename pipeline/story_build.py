@@ -31,7 +31,8 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 from verify import skel  # noqa: E402
 from parable_prepare import find_span  # noqa: E402  (plain-letter keys, tolerant to diacritics)
 
-TAFSIR = "16"                      # Al-Muyassar
+TAFSIR = "16"                      # Al-Muyassar; a narration piece may name another one: "tafsir": "91" (As-Sa'di)
+TAFSIR_AR = {"16": "التفسير الميسر", "91": "تفسير السعدي"}
 MAX_RUN = 4                        # consecutive Quran words a narration piece may never contain
 GAP, LEAD, SKIP_S = 0.5, 0.15, 1.4  # pause between pieces, scene lead-in, time given to a verse left to the recitation
 COVER_S = 1.0
@@ -62,9 +63,14 @@ def source_of(passage):
     return load(ROOT / "data" / passage / "source.json")
 
 
-def tafsir_text(src, vkey):
-    t = src["tafsirs"][TAFSIR][vkey]
+def tafsir_text(src, vkey, tid=TAFSIR):
+    t = src["tafsirs"][tid][vkey]
     return plain(t["text"] if isinstance(t, dict) else t)
+
+
+def source_label(story, piece):
+    """The tafsir named under the narrator's line."""
+    return TAFSIR_AR[piece["tafsir"]] if piece.get("tafsir") else story["narration_source"]
 
 
 def verse_words(src):
@@ -100,7 +106,7 @@ def resolve(story):
     for part in story["parts"]:
         srcs = {v["verse_key"]: source_of(p) for p in part["passages"] for v in source_of(p)["verses"]}
         for piece in part["narration"]:
-            full = tafsir_text(srcs[piece["verse"]], piece["verse"])
+            full = tafsir_text(srcs[piece["verse"]], piece["verse"], piece.get("tafsir", TAFSIR))
             a = find_span(full, piece["from"])[0] if piece.get("from") else 0
             b = find_span(full[a:], piece["to"])[1] + a if piece.get("to") else len(full)
             piece["text"] = full[a:b].strip()
@@ -128,9 +134,9 @@ def cmd_check(story):
     for part in story["parts"]:
         srcs = {v["verse_key"]: source_of(p) for p in part["passages"] for v in source_of(p)["verses"]}
         for i, piece in enumerate(part["narration"]):
-            full = tafsir_text(srcs[piece["verse"]], piece["verse"])
+            full = tafsir_text(srcs[piece["verse"]], piece["verse"], piece.get("tafsir", TAFSIR))
             if piece["text"] not in full:
-                bad += 1; print(f"  FAIL part {part['n']} piece {i + 1} ({piece['verse']}): not a verbatim slice of Al-Muyassar")
+                bad += 1; print(f"  FAIL part {part['n']} piece {i + 1} ({piece['verse']}): not a verbatim slice of {TAFSIR_AR[piece.get('tafsir', TAFSIR)]}")
             hits = runs(piece["text"], all_toks.values())
             if hits:
                 bad += 1; print(f"  FAIL part {part['n']} piece {i + 1} ({piece['verse']}): Quran wording {sorted(set(hits))}")
@@ -170,10 +176,13 @@ def cmd_voice(story):
     asr_py = os.environ.get("ASR_PY")
     if not asr_py:
         raise SystemExit("set ASR_PY to a python with faster-whisper")
+    only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None     # --only p3_01,p3_02
     todo = []
     for part in story["parts"]:
         for i, piece in enumerate(part["narration"]):
             key = f"p{part['n']}_{i + 1:02d}"
+            if only and key not in only:
+                continue
             old = meta["pieces"].get(key)
             if old and old["text"] == piece["text"] and (vdir / old["wav"]).exists() and old.get("match", 0) >= 0.85:
                 continue
@@ -236,7 +245,7 @@ def cmd_prepare(story):
             for p in mine:
                 pm = meta["pieces"][keys[id(p)]]
                 narr.append({"start": round(cur + LEAD, 3), "end": round(cur + LEAD + pm["duration"], 3), "text": p["text"],
-                             "source": story["narration_source"], "verse": p["verse"], "wav": pm["wav"]})
+                             "source": source_label(story, p), "verse": p["verse"], "wav": pm["wav"]})
                 cur += LEAD + pm["duration"] + GAP
             windows[v["n"]] = (os_, oe, ws, cur - GAP)
         dur = round(cur + 0.4, 2)
