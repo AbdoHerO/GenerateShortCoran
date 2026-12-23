@@ -1,0 +1,236 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-221629.zip",
+ "badges": [
+  {
+   "name": "حكاية العلم",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "صمم حياتك",
+   "color": "#7A2B2B"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "حكاية العلم - كاتب فقد وظيفته - a08",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حكاية العلم/سينما بعمق",
+   "badges": [
+    "حكاية العلم",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«كاتب فقد وظيفته» · سلسلة حكاية العلم\nد. جورج صليبا · بودكاست فنجان\nلماذا خسر المسلمون الحضارة العربية | بودكاست فنجان\nEpisode time 2715.0–2788.5 s · Clerks who lost their posts when the registers became Arabic sent their sons after higher sciences, and that rivalry, he says, fed the translation movement.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-hadara",
+    "cinematic_25d",
+    "a08"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "a08 · fanjan_hadara · video sha256 63223e43264a",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a08/pub/alaqat_a08.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a08/pub/alaqat_a08_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a08/pub/alaqat_a08_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a08/pub/alaqat_a08_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "حكاية العلم - قمر لم يره أحد - a10",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حكاية العلم/سينما بعمق",
+   "badges": [
+    "حكاية العلم",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«قمر لم يره أحد» · سلسلة حكاية العلم\nد. جورج صليبا · بودكاست فنجان\nلماذا خسر المسلمون الحضارة العربية | بودكاست فنجان\nEpisode time 4513.2–4570.0 s · The old Greek model made the half moon look twice the size of the full moon; Ibn al-Shatir simply looked up and said nobody has seen that.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-hadara",
+    "cinematic_25d",
+    "a10"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "a10 · fanjan_hadara · video sha256 e50e1455a170",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a10/pub/alaqat_a10.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a10/pub/alaqat_a10_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a10/pub/alaqat_a10_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a10/pub/alaqat_a10_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صمم حياتك - صباح بعد عشر سنوات - l07",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صمم حياتك/سينما بعمق",
+   "badges": [
+    "صمم حياتك",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«صباح بعد عشر سنوات» · سلسلة صمم حياتك\nالبراء العوهلي · بودكاست فنجان\nكيف تصمم حياتك وتعيش راضيًا | بودكاست فنجان\nEpisode time 4400.6–4449.9 s · An exercise: write one ordinary day of your life ten years from now, from the moment you open your eyes, and you will see the life you want.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-design",
+    "cinematic_25d",
+    "l07"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "l07 · fanjan_design · video sha256 aa638c290e7e",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l07/pub/alaqat_l07.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l07/pub/alaqat_l07_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l07/pub/alaqat_l07_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l07/pub/alaqat_l07_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صمم حياتك - قوة العمر القصير - l09",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صمم حياتك/سينما بعمق",
+   "badges": [
+    "صمم حياتك",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«قوة العمر القصير» · سلسلة صمم حياتك\nالبراء العوهلي · بودكاست فنجان\nكيف تصمم حياتك وتعيش راضيًا | بودكاست فنجان\nEpisode time 4921.0–4975.9 s · The thought of the mayfly made him leave a job and move: a deadline gives us sudden power, so treat every day as limited and make it count for you.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-design",
+    "cinematic_25d",
+    "l09"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "l09 · fanjan_design · video sha256 f2a670af5a63",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l09/pub/alaqat_l09.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l09/pub/alaqat_l09_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l09/pub/alaqat_l09_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l09/pub/alaqat_l09_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "a08",
+  "a10",
+  "l07",
+  "l09"
+ ],
+ "_video_sha256": {
+  "a08": "63223e43264ab38bc20ad9be0567358e23d6f0813744fb38f9728192664a8152",
+  "a10": "e50e1455a170360d1592864d649c0db69d07766a7e956cf0502b350c71ec219a",
+  "l07": "aa638c290e7eb8c3a5b9471795e6fb3ec4f7adaf49d878633da6d36a7993d28a",
+  "l09": "f2a670af5a63d17f3b90414ad9ec745087c8a5e2b5eebd01a4e1b69431f77979"
+ }
+}

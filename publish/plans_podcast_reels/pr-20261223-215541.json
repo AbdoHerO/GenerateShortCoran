@@ -1,0 +1,240 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-215541.zip",
+ "badges": [
+  {
+   "name": "حكاية العلم",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "صمم حياتك",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "حكاية العلم - مولد دينار جديد - a04",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حكاية العلم/خيال الظل",
+   "badges": [
+    "حكاية العلم",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«مولد دينار جديد» · سلسلة حكاية العلم\nد. جورج صليبا · بودكاست فنجان\nلماذا خسر المسلمون الحضارة العربية | بودكاست فنجان\nEpisode time 2084.6–2132.7 s · Threatened with losing the foreign coin his markets lived on, the state struck its own dinar, and examples still sit in museums.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-hadara",
+    "shadow_play",
+    "a04"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "a04 · fanjan_hadara · video sha256 efdbfb7f2c0f",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a04/pub/alaqat_a04.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a04/pub/alaqat_a04_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a04/pub/alaqat_a04_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a04/pub/alaqat_a04_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "حكاية العلم - دفاتر بلغتين - a06",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حكاية العلم/خيال الظل",
+   "badges": [
+    "حكاية العلم",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«دفاتر بلغتين» · سلسلة حكاية العلم\nد. جورج صليبا · بودكاست فنجان\nلماذا خسر المسلمون الحضارة العربية | بودكاست فنجان\nEpisode time 2313.5–2365.1 s · The state's accounts came in Persian from the east and in Greek from the west, and the ruler in the middle could read neither.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-hadara",
+    "shadow_play",
+    "a06"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "a06 · fanjan_hadara · video sha256 fb940967a684",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a06/pub/alaqat_a06.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a06/pub/alaqat_a06_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a06/pub/alaqat_a06_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a06/pub/alaqat_a06_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صمم حياتك - دفتر يعرف مكانك - l03",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صمم حياتك/سينما بعمق",
+   "badges": [
+    "صمم حياتك",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«دفتر يعرف مكانك» · سلسلة صمم حياتك\nالبراء العوهلي · بودكاست فنجان\nكيف تصمم حياتك وتعيش راضيًا | بودكاست فنجان\nEpisode time 2704.5–2767.2 s · A black leather notebook, filled morning and evening, works like a GPS: it tells him where he stands in his own life.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-design",
+    "cinematic_25d",
+    "l03"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "l03 · fanjan_design · video sha256 f95cbc5115c0",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l03/pub/alaqat_l03.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l03/pub/alaqat_l03_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l03/pub/alaqat_l03_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l03/pub/alaqat_l03_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صمم حياتك - شجرة الأهل والأصدقاء - l05",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صمم حياتك/خيال الظل",
+   "badges": [
+    "صمم حياتك",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«شجرة الأهل والأصدقاء» · سلسلة صمم حياتك\nالبراء العوهلي · بودكاست فنجان\nكيف تصمم حياتك وتعيش راضيًا | بودكاست فنجان\nEpisode time 3628.2–3665.1 s · He calls time with family and friends the tree: one person needs its shade an hour every day, another is full for three days after half an hour, and too much or too little both harm.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-design",
+    "shadow_play",
+    "l05"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "l05 · fanjan_design · video sha256 3e01319dc754",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l05/pub/alaqat_l05.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l05/pub/alaqat_l05_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l05/pub/alaqat_l05_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l05/pub/alaqat_l05_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "a04",
+  "a06",
+  "l03",
+  "l05"
+ ],
+ "_video_sha256": {
+  "a04": "efdbfb7f2c0f85806011ea2a8942029cf4983504df19c0cecb0610c3a49fd50c",
+  "a06": "fb940967a6849c69184681065366460e50220a1da19c67aa6b97bb87811a9942",
+  "l03": "f95cbc5115c0406fbdef8be6028028104f488269dfb35a0b8ffd297477e846a6",
+  "l05": "3e01319dc7545f04f46a8863e11e7a40735fb1b8847f6e354f12311d0fba6cf5"
+ }
+}

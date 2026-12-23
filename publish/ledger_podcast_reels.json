@@ -7,6 +7,38 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0nkd4004pe0utjeagakqqw",
   "video_sha256": "39a0d3bfcc5b5056fc67fc395c4a91e66db0000da9b5c74f8598aa90485cf5a6"
  },
+ "a04": {
+  "creative": "حكاية العلم - مولد دينار جديد - a04",
+  "import_id": "cmy0o92p804kp3dqb7gz0p6bs",
+  "published_at": "2026-12-23T21:58:06+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0ob1i304qr0utjrcbioefn",
+  "video_sha256": "efdbfb7f2c0f85806011ea2a8942029cf4983504df19c0cecb0610c3a49fd50c"
+ },
+ "a06": {
+  "creative": "حكاية العلم - دفاتر بلغتين - a06",
+  "import_id": "cmy0o92p804kp3dqb7gz0p6bs",
+  "published_at": "2026-12-23T21:58:06+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0ob9tj04r20utjzpxjmxu7",
+  "video_sha256": "fb940967a6849c69184681065366460e50220a1da19c67aa6b97bb87811a9942"
+ },
+ "a08": {
+  "creative": "حكاية العلم - كاتب فقد وظيفته - a08",
+  "import_id": "cmy0oztb804li3dqbev8eogu6",
+  "published_at": "2026-12-23T22:18:49+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0p1pbp04s60utjcfejb7qj",
+  "video_sha256": "63223e43264ab38bc20ad9be0567358e23d6f0813744fb38f9728192664a8152"
+ },
+ "a10": {
+  "creative": "حكاية العلم - قمر لم يره أحد - a10",
+  "import_id": "cmy0oztb804li3dqbev8eogu6",
+  "published_at": "2026-12-23T22:18:49+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0p1y9u04sh0utjwokv0r3u",
+  "video_sha256": "e50e1455a170360d1592864d649c0db69d07766a7e956cf0502b350c71ec219a"
+ },
  "b01": {
   "creative": "تربية النفس - لا تحاسب والدك - b01",
   "import_id": "cmxzxl9hm03tg3dqbuq84z56x",
@@ -1573,6 +1605,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0jxsi704jt0utju0bgtewo",
   "video_sha256": "3e6cd22ea169fe80410145d4b08d651ec99bc6436f30196b0ff5943ac25b1ee7"
  },
+ "l03": {
+  "creative": "صمم حياتك - دفتر يعرف مكانك - l03",
+  "import_id": "cmy0o92p804kp3dqb7gz0p6bs",
+  "published_at": "2026-12-23T21:58:06+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0oblfw04re0utja3apoxkj",
+  "video_sha256": "f95cbc5115c0406fbdef8be6028028104f488269dfb35a0b8ffd297477e846a6"
+ },
  "l04": {
   "creative": "صمم حياتك - تمشي ببوصلة غيرك - l04",
   "import_id": "cmy0jvqae04gp3dqb566qgphd",
@@ -1580,6 +1620,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0jy0yp04k40utj4vtwnco3",
   "video_sha256": "a3e2cd916b95d2ebc13c4fa96edf09cf784b1af2d7e496f94f0bcc0d9070d5cb"
+ },
+ "l05": {
+  "creative": "صمم حياتك - شجرة الأهل والأصدقاء - l05",
+  "import_id": "cmy0o92p804kp3dqb7gz0p6bs",
+  "published_at": "2026-12-23T21:58:06+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0obw2q04rp0utj04y2o07a",
+  "video_sha256": "3e01319dc7545f04f46a8863e11e7a40735fb1b8847f6e354f12311d0fba6cf5"
  },
  "l06": {
   "creative": "صمم حياتك - خريطة وسط الرمال - l06",
@@ -1589,6 +1637,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0knrwy04lh0utj68ts4lmq",
   "video_sha256": "86946a486ed2e7f73ce065e6156b5a07493572519fe32c1d3d2a770229704e48"
  },
+ "l07": {
+  "creative": "صمم حياتك - صباح بعد عشر سنوات - l07",
+  "import_id": "cmy0oztb804li3dqbev8eogu6",
+  "published_at": "2026-12-23T22:18:49+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0p2asv04st0utjrgfgtx22",
+  "video_sha256": "aa638c290e7eb8c3a5b9471795e6fb3ec4f7adaf49d878633da6d36a7993d28a"
+ },
  "l08": {
   "creative": "صمم حياتك - عشرة مطاعم وحياة واحدة - l08",
   "import_id": "cmy0lc3fe04hz3dqbt7pf8gbe",
@@ -1596,6 +1652,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0le3t304m70utjm3v67w6n",
   "video_sha256": "111f95b47ab53f589d64e84459145decec77955c03c6ca01ee87b630214179cb"
+ },
+ "l09": {
+  "creative": "صمم حياتك - قوة العمر القصير - l09",
+  "import_id": "cmy0oztb804li3dqbev8eogu6",
+  "published_at": "2026-12-23T22:18:49+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0p2gub04t40utjux2i6vn8",
+  "video_sha256": "f2a670af5a63d17f3b90414ad9ec745087c8a5e2b5eebd01a4e1b69431f77979"
  },
  "l10": {
   "creative": "صمم حياتك - بداية بعد التقاعد - l10",
