@@ -5,14 +5,16 @@
 const VS = `#version 300 es
 precision highp float; precision highp int;
 in vec2 a; uniform sampler2D uD, uG; uniform vec2 uSize, uTan; uniform vec3 P, F, R, U, cP, cF, cR, cU; uniform vec2 cTan;
-uniform float near, t, sway; out vec2 uv; out vec3 wp; out float vz;
-float gz(vec2 p) { vec2 q = clamp(p + 40.0, 0.0, 79.999); ivec2 i = ivec2(q); vec2 f = fract(q);
+uniform float near, t, sway; uniform vec2 gO; uniform vec4 mv; uniform vec4 pv; out vec2 uv; out vec3 wp; out float vz;
+float gz(vec2 p) { vec2 q = clamp(p - gO, 0.0, 79.999); ivec2 i = ivec2(q); vec2 f = fract(q);
   #define G(dx, dy) texelFetch(uG, ivec2(i.y + dy, i.x + dx), 0).r
   return mix(mix(G(0,0), G(1,0), f.x), mix(G(0,1), G(1,1), f.x), f.y); }
 void main() {
   uv = a; ivec2 p = clamp(ivec2(a * uSize), ivec2(0), ivec2(uSize) - 1); vec3 d = texelFetch(uD, p, 0).rgb;
   float inv = (floor(d.r * 255.0 + 0.5) * 256.0 + floor(d.g * 255.0 + 0.5)) / 65535.0, z = near / max(inv, 1.5e-5);
-  vec3 w = P + z * (F + (a.x * 2.0 - 1.0) * uTan.x * R + (1.0 - a.y * 2.0) * uTan.y * U); wp = w;
+  vec3 w = P + z * (F + (a.x * 2.0 - 1.0) * uTan.x * R + (1.0 - a.y * 2.0) * uTan.y * U); 
+  if (pv.w > 0.5) { vec3 c = w - pv.xyz; float a = dot(c, R), b = dot(c, U); w += (a * (cos(mv.w) - 1.0) - b * sin(mv.w)) * R + (a * sin(mv.w) + b * (cos(mv.w) - 1.0)) * U + mv.xyz; }
+  wp = w;
   if (sway > 0.0) { float h = clamp(w.z - gz(w.xy), 0.0, 1.2); w += R * sway * h * h * (0.10 * sin(t * 1.7 + w.x * 0.8 + w.y * 0.5) + 0.05 * sin(t * 3.9 + w.x * 2.3)); }
   vec3 q = w - cP; float c = dot(q, cF); vz = c;
   gl_Position = vec4(dot(q, cR) / cTan.x, dot(q, cU) / cTan.y, c * 1.0000667 - 0.4000133, c);
@@ -53,6 +55,17 @@ precision highp float; in vec2 s; uniform sampler2D uC; uniform vec3 F, R, U, cF
 void main() { vec3 d = cF + s.x * cTan.x * cR + s.y * cTan.y * cU; float z = dot(d, F);
   vec2 q = vec2(dot(d, R), dot(d, U)) / z / skyTan; o = vec4(grade(texture(uC, vec2(0.5 + 0.5 * q.x + drift, 0.5 - 0.5 * q.y)).rgb), 1.0); }`;
 
+// lens focus: a half-size blurred copy, mixed in by the circle of confusion of each pixel's real distance
+const QUAD = `#version 300 es
+in vec2 a; out vec2 uv; void main() { uv = a; gl_Position = vec4(a * 2.0 - 1.0, 0.0, 1.0); }`;
+const BLUR = `#version 300 es
+precision highp float; in vec2 uv; uniform sampler2D uC; uniform vec2 px; out vec4 o;
+void main() { vec4 c = vec4(0.0); float w = 0.0; for (int i = -5; i <= 5; i++) { float f = float(i), g = exp(-f * f / 14.0); c += g * texture(uC, uv + px * f); w += g; } o = c / w; }`;
+const FOCUS = `#version 300 es
+precision highp float; in vec2 uv; uniform sampler2D uC, uB, uZ; uniform float fd, fk; out vec4 o;
+void main() { float d = texture(uZ, uv).r * 2.0 - 1.0, z = 0.4000133 / max(1.0000667 - d, 1e-6), coc = abs(1.0 / fd - 1.0 / z) * fk * fd * 0.5;
+  float m = smoothstep(0.10, 0.95, coc) * (z > fd ? 0.80 : 1.0); o = mix(texture(uC, uv), texture(uB, uv), m); }`;
+
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
 const norm = (a) => { const l = Math.hypot(...a); return a.map((v) => v / l); };
@@ -73,7 +86,18 @@ export async function loadSet3d(base, shots, W, H) {
     const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); }
     return { p, u };
   };
-  const PM = prog(VS, FS), PS = prog(SKY_VS, SKY_FS);
+  const PM = prog(VS, FS), PS = prog(SKY_VS, SKY_FS), PB = prog(QUAD, BLUR), PF = prog(QUAD, FOCUS);
+  let FB = null;
+  const target = (w, h, depth) => {
+    const c = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, c); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, w, h);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, c, 0); let z = null;
+    if (depth) { z = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, z); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT32F, w, h);
+      for (const q of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, q, gl.NEAREST); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, z, 0); }
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('set3d framebuffer'); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return { c, f, z, w, h };
+  };
+  // the circle of confusion (0..1) at a distance, for things drawn in 2D on the same lens
+  const coc = (z, o) => { if (!o) return 0; const q = Math.abs(1 / o.dist - 1 / z) * o.k * o.dist * 0.5, u = Math.min(1, Math.max(0, (q - 0.10) / 0.85)); return u * u * (3 - 2 * u) * (z > o.dist ? 0.8 : 1); };
   const bmp = async (url, premultiplyAlpha) => { const r = await fetch(url); if (!r.ok) throw new Error('set3d: missing ' + url); return createImageBitmap(await r.blob(), { premultiplyAlpha, colorSpaceConversion: 'none' }); };
   const tex = (im, smooth) => {
     const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
@@ -95,11 +119,11 @@ export async function loadSet3d(base, shots, W, H) {
   const S = {};
   for (const id of shots) {
     const m = await (await fetch(`${base}/${id}/meta.json`)).json(), L = {};
-    for (const k of ['back', 'rock', 'front']) {
+    for (const k of m.layers || ['back', 'rock', 'front']) {
       const [c, d] = await Promise.all([bmp(`${base}/${id}/${k}.png`, 'premultiply'), bmp(`${base}/${id}/${k}_d.png`, 'none')]);
       L[k] = { c: tex(c, true), d: tex(d, false) }; c.close(); d.close();
     }
-    const sky = await bmp(`${base}/${id}/sky.jpg`, 'none'); L.sky = tex(sky, true); sky.close();
+    if (m.sky !== false) { const sky = await bmp(`${base}/${id}/sky.jpg`, 'none'); L.sky = tex(sky, true); sky.close(); }
     const g = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, g); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, m.ground.n, m.ground.n, 0, gl.RED, gl.FLOAT, new Float32Array(m.ground.z));
     for (const q of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, q, gl.NEAREST);
     S[id] = { m, L, g, mesh: grid(Math.round(m.w / 5), Math.round(m.h / 5)) };
@@ -116,16 +140,19 @@ export async function loadSet3d(base, shots, W, H) {
     return (z[i * n + j] * (1 - u) + z[(i + 1) * n + j] * u) * (1 - v) + (z[i * n + j + 1] * (1 - u) + z[(i + 1) * n + j + 1] * u) * v;
   };
   return {
-    camera, groundZ, canvas: cv,
+    coc, camera, groundZ, canvas: cv, layers: (id) => Object.keys(S[id].L).filter((k) => k !== 'sky'), hasSky: (id) => !!S[id].L.sky, meta: (id) => S[id].m,
     // a spot on the ground, given in metres ahead of / to the right of the plate's camera
     spot(id, ahead, right) {
       const { m } = S[id], f = norm([m.f[0], m.f[1], 0]), r = [f[1], -f[0], 0], q = add(add(m.p, f, ahead), r, right);
       return [q[0], q[1], groundZ(id, q[0], q[1])];
     },
     project(cam, q) { const d = add(q, cam.p, -1), z = dot(d, cam.f); return { x: W / 2 * (1 + dot(d, cam.r) / z / cam.tan[0]), y: H / 2 * (1 - dot(d, cam.u) / z / cam.tan[1]), k: H / 2 / cam.tan[1] / z, z }; },
+    // o.focus: { dist: metres in focus, k: 2 (gentle) .. 6 (miniature), size: 1.6 }: lens blur from the real depth
+    // o.move: { <layer>: { x, y, z: metres in the world, roll: radians in the picture plane, pivot: [x, y, z] } } (a ship that rocks and sails)
     render(id, cam, t, layers, o = {}) {
       const { m, L, g, mesh } = S[id];
-      gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      const lens = o.focus && layers.some((k) => k !== 'sky'); if (lens && !FB) FB = [target(W, H, true), target(W / 2, H / 2), target(W / 2, H / 2), grid(1, 1)];
+      gl.bindFramebuffer(gl.FRAMEBUFFER, lens ? FB[0].f : null); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthFunc(gl.LEQUAL);
       gl.bindVertexArray(mesh.vao);
       const common = (P) => { gl.useProgram(P.p); const s = (n, v) => { if (P.u[n]) gl[Array.isArray(v) ? `uniform${v.length}fv` : 'uniform1f'](P.u[n], v); };
@@ -134,14 +161,22 @@ export async function loadSet3d(base, shots, W, H) {
       // the ground hides whatever is buried in it (the foot of the rock, the roots of the grass)
       const mesh3 = (k, seen) => {
         gl.enable(gl.DEPTH_TEST); gl.colorMask(seen, seen, seen, seen); const s = common(PM);
-        for (const [n, v] of Object.entries({ uSize: [m.w, m.h], uTan: m.tan, P: m.p, cP: cam.p, near: m.near, sway: k === 'front' ? 1 : 0, sea: k === 'back' && seen ? 1 : 0 })) s(n, v);
+        for (const [n, v] of Object.entries({ uSize: [m.w, m.h], uTan: m.tan, P: m.p, cP: cam.p, near: m.near, sway: k === 'front' ? 1 : 0, sea: k === 'back' && seen ? 1 : 0, gO: [m.ground.x0, m.ground.y0] })) s(n, v);
+        const q = o.move?.[k]; s('mv', q ? [q.x || 0, q.y || 0, q.z || 0, q.roll || 0] : [0, 0, 0, 0]); s('pv', q ? [...(q.pivot || [0, 0, 0]), 1] : [0, 0, 0, 0]);
         bind(PM, 'uC', 0, L[k].c); bind(PM, 'uD', 1, L[k].d); bind(PM, 'uG', 2, g);
         gl.drawElements(gl.TRIANGLES, mesh.n, gl.UNSIGNED_INT, 0); gl.colorMask(true, true, true, true);
       };
       for (const k of layers) {
-        if (k !== 'sky') { if (k !== 'back' && !layers.includes('back')) mesh3('back', false); mesh3(k, true); continue; }
+        if (k !== 'sky') { if (k !== 'back' && !layers.includes('back')) mesh3('back', false); if (L[k]) mesh3(k, true); continue; }
+        if (!L.sky) continue;
         gl.disable(gl.DEPTH_TEST); const s = common(PS); s('skyTan', m.skyTan); s('drift', (o.drift ?? 0.0011) * t); bind(PS, 'uC', 0, L.sky);
         gl.drawElements(gl.TRIANGLES, mesh.n, gl.UNSIGNED_INT, 0);
+      }
+      if (lens) {
+        gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.bindVertexArray(FB[3].vao);
+        const pass = (P, to, w, h, tx, u) => { gl.useProgram(P.p); gl.bindFramebuffer(gl.FRAMEBUFFER, to); gl.viewport(0, 0, w, h); Object.entries(tx).forEach(([n, x], i) => bind(P, n, i, x)); u(P.u); gl.drawElements(gl.TRIANGLES, FB[3].n, gl.UNSIGNED_INT, 0); };
+        const q = o.focus.size ?? 1.6; pass(PB, FB[1].f, W / 2, H / 2, { uC: FB[0].c }, (u) => gl.uniform2f(u.px, q * 2 / W, 0)); pass(PB, FB[2].f, W / 2, H / 2, { uC: FB[1].c }, (u) => gl.uniform2f(u.px, 0, q * 2 / H));
+        pass(PF, null, W, H, { uC: FB[0].c, uB: FB[2].c, uZ: FB[0].z }, (u) => { gl.uniform1f(u.fd, o.focus.dist); gl.uniform1f(u.fk, o.focus.k ?? 3); });
       }
       const e = gl.getError(); if (e) throw new Error('set3d gl error ' + e);
       return cv;
