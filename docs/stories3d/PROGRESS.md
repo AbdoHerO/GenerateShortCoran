@@ -10,7 +10,7 @@
 | 5 | village3d approved on looks; 7 plates in the queue | mk_p5_3d on stand-ins; villagers wait for the owner | | | | |
 | 6 | harbour, house, cut-away approved on looks; 9 plates in the queue | mk_p6_3d on stand-ins | | | | |
 
-- People (sailors, villagers): stills shown to the owner on 2026-12-23, waiting for the answer; cords and white head cloths being removed.
+- People (sailors, villagers): new look (no cord, earthy cloth, relaxed shoulders) and movement strips sent to the owner on 2026-12-23; full sequences wait for the answer.
 - Then: new versions on Creative Hub (drafts), both versions, and ask the owner for the dates.
 
 ## Next (owner 2026-12-23, after the remake)

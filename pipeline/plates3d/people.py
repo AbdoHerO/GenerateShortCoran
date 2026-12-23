@@ -781,7 +781,7 @@ class Man:
         for s_, k in ((1, "L"), (-1, "R")):
             fl = lambda f: f if s_ > 0 else [q[::-1] for q in f]                                    # noqa: E731
             self.put("foot" + k, sv * V(s_, 1, 1) + J["foot" + k], fl(sf), sk); self.put("sole" + k, lv * V(s_, 1, 1) + J["foot" + k], fl(lf), lm)
-            v, f = pipe([J["farm" + k] * u + J["hand" + k] * (1 - u) for u in (.75, .5, .25, 0)], np.array([.039, .036, .031, .0285])); self.put("fore" + k, v, f, sk)
+            v, f = pipe([J["farm" + k] * u + J["hand" + k] * (1 - u) for u in (.36, .24, .12, 0)], np.array([.031, .031, .030, .0285])); self.put("fore" + k, v, f, sk)
             for kind in ("rest", "open", "grip", "hold"):
                 v, f = hand_mesh(kind); self.put(f"hand{k}_{kind}", v * V(s_, 1, 1) + J["hand" + k], fl(f), sk)
         self.props = []; self.pm = {"rope": flat_mat("rope", "#b9945c", .9), "wood": wood_mat()}
