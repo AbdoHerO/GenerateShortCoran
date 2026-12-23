@@ -1,13 +1,13 @@
-# Podcast reels (fahem_54): progress (generated 2026-12-23 14:11 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fahem_54): progress (generated 2026-12-23 14:32 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 17 · storyboards 8 · gate passed 8 · pass-2 words 11 · built 0 · published 0
+**Totals:** clips 17 · storyboards 8 · gate passed 8 · pass-2 words 17 · built 1 · published 1
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
 | g01 | يوم يقاس بالأنفاس | 71 s | cinematic_25d | yes | PASSED | yes | - | - |
-| g02 | ارسم إنسانا حرا | 63 s | shadow_play | yes | PASSED | yes | - | - |
+| g02 | ارسم إنسانا حرا | 63 s | shadow_play | yes | PASSED | yes | yes | draft |
 | g03 | حين يأمر المال | 55 s | shadow_play | yes | PASSED | yes | - | - |
 | g04 | ساعتان بلا ندم | 49 s | diorama_3d | yes | PASSED | yes | - | - |
 | g05 | قلم أبي | 49 s | cinematic_25d | yes | PASSED | yes | - | - |
@@ -17,9 +17,9 @@
 | g09 | استيقظ أولا | 46 s | - | - | - | yes | - | - |
 | g10 | رشفة كتبت لك | 50 s | - | - | - | yes | - | - |
 | g11 | سؤال على الوسادة | 36 s | - | - | - | yes | - | - |
-| g12 | ما فاتك ولم تعلم | 61 s | - | - | - | - | - | - |
-| g13 | ربح يخفي خسارة | 54 s | - | - | - | - | - | - |
-| g14 | صابون أم عطر | 66 s | - | - | - | - | - | - |
-| g15 | ثروة من بالونات | 48 s | - | - | - | - | - | - |
-| g16 | الأنظف في الوحل | 41 s | - | - | - | - | - | - |
-| g17 | درس بلا كلام | 45 s | - | - | - | - | - | - |
+| g12 | ما فاتك ولم تعلم | 61 s | - | - | - | yes | - | - |
+| g13 | ربح يخفي خسارة | 54 s | - | - | - | yes | - | - |
+| g14 | صابون أم عطر | 66 s | - | - | - | yes | - | - |
+| g15 | ثروة من بالونات | 48 s | - | - | - | yes | - | - |
+| g16 | الأنظف في الوحل | 41 s | - | - | - | yes | - | - |
+| g17 | درس بلا كلام | 45 s | - | - | - | yes | - | - |
