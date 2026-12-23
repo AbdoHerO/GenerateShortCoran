@@ -20,6 +20,7 @@ const img = async (url) => { const r = await fetch(url); if (!r.ok) throw new Er
 
 // a light figure at [metres ahead, metres to the right] of the plate's camera, or at world { at: [x, y] }
 //   float: true in the water: no floor under it, no glow and no shadow on the ground; at: [x, y, z] puts its foot there
+//   name: 0..1 its name is drawn sharp, at this strength, however soft the light itself is (a light that lies under water)
 //   h: height in metres; walk 0..1; say 0..1 (its light swells while it speaks); tilt (rad); dip; blur (px); alpha; lift (m)
 export const light = (who, spot, o = {}) => ({ who, spot, h: 1.75, seed: { yunus: 0, musa: 0, khidr: 7, yusha: 4 }[who], say: 0, walk: 0, tilt: 0, dip: 0, blur: 0, alpha: 1, lift: 0, ...o });
 
@@ -52,7 +53,7 @@ export async function film(K, D, { sets, shots, base = BASE }) {
     g.addColorStop(0, K.rgba(glow, 0.34 + 0.36 * say)); g.addColorStop(0.5, K.rgba(glow, 0.08 + 0.13 * say)); g.addColorStop(1, K.rgba(glow, 0)); c.fillStyle = g; c.fillRect(-r, cy - r, 2 * r, 2 * r);
     const ih = hp * 2.4 / 2.2, iw = ih * 0.7; c.drawImage(SPR[kind], -iw / 2, -hp / 2 - ih / 2, iw, ih);
     if (say > 0.02) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.30 * say * f.alpha; c.drawImage(SPR[kind], -iw / 2, -hp / 2 - ih / 2, iw, ih); c.globalAlpha = f.alpha; c.globalCompositeOperation = 'source-over'; }
-    const ln = NAMES[f.who], s = hp / 178; c.textAlign = 'center'; c.textBaseline = 'middle'; c.direction = 'rtl'; c.fillStyle = ink;
+    const ln = NAMES[f.who], s = hp / 178; c.textAlign = 'center'; c.textBaseline = 'middle'; c.direction = 'rtl'; c.fillStyle = ink; if (f.name != null) { c.filter = 'none'; c.globalAlpha = f.name; }
     ln.forEach((x, i) => { c.font = `700 ${(i ? 18 : 33) * s}px ${AR}`; c.fillText(x, 0, -hp * 0.36 + (i - (ln.length - 1) / 2) * 29 * s); });
     c.restore(); c.restore();
   }

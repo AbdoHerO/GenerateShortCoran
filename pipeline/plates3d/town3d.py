@@ -91,11 +91,25 @@ def sticks(s, name, C, H, layer, rz=None, tint=(0.80, 0.58, 0.38), seed=0, r=0.0
     rg = np.random.default_rng(seed); k = len(C); return s.add(v.blocks(name, C, H, rg.normal(0, 0.012, (k, 3)) if tilt is None else tilt, v.wood_mat("stick", tint, 0.8), r=r, rough=0.006, tone=rg.random(k), rz=rz, seed=seed), layer)
 
 
+def low(x, y, w, d, rz):
+    """The lowest ground under a house."""
+    a, b = np.meshgrid(np.linspace(-w / 2 - 0.2, w / 2 + 0.2, 24), np.linspace(-d / 2 - 0.2, d / 2 + 0.2, 8)); c, sn = math.cos(rz), math.sin(rz); return float(ground(x + a * c - b * sn, y + a * sn + b * c).min())
+
+
+def rampart(s, x, y, w, d, h, rz, seed, step, tint, worn, windows=()):
+    """A piece of the town wall: its top is level, its foot goes down as far as the ground does."""
+    if min(seen(x + o * w * math.cos(rz), y + o * w * math.sin(rz), 7) for o in np.linspace(-0.5, 0.5, 9)) < 1e8:
+        z = low(x, y, w, d, rz) - 0.1; up = _g(x, y) - z; v.house(s, x, y, w, d, h + up, rz, [], [(q[0], q[1], q[2] + up, *q[3:]) for q in windows], "gate", seed, step, tint, worn, 0, z=z, bars=False)
+
+
 def big(s, x, y, w, d, h, rz, layer, seed, tint, doors=(), windows=(), pil=0, room=None, beams=0.0, worn=0.25, door_layer=None, skip=(), shutters=False):
     """A tall house: pilasters on its front (pil: metres between them), a band under the roof, a smaller room on top."""
     q = seen(x, y, w * 0.7)
     if q > 1e8:
         return lambda sd, o, out, zz: ((lambda f, lx, ly: (x + lx * math.cos(rz) - ly * math.sin(rz), y + lx * math.sin(rz) + ly * math.cos(rz), s.gz(x, y) + zz))(0, o, -d / 2 - out), rz)
+    z0 = low(x, y, w, d, rz) - 0.35; g = s.gz(x, y)
+    if g - z0 > 0.6:                                                                                            # on a slope: a foot of clay under the house
+        boxes(s, f"foot{seed}", [(x, y, (z0 + g) / 2 + 0.1)], [(w / 2 + 0.03, d / 2 + 0.03, (g - z0) / 2 + 0.1)], tint, layer, [rz], seed, r=0.12, rough=0.05, n=17)
     step = float(np.clip(0.0030 * q, 0.06, 0.30)); roof(s, x, y, w, d, s.gz(x, y) + h - 0.40, rz, layer)
     at = v.house(s, x, y, w, d, h, rz, doors, windows, layer, seed, step, tint, worn, beams, door_layer=door_layer, bars=False, shutters=shutters); C, H, R = [], [], []
     if pil:
@@ -271,9 +285,9 @@ def town(s, morning=False, doors=False, beach=None, tint=(1.36, 1.20, 0.98), hil
     """Everything. morning: the shutters are open; doors: the leaves of the lane are a layer of their own ("doors"), dark openings behind them."""
     land(s, tint, hills, glow, **({"centre": beach, "beach": True} if beach else {})); T = TINT; sh = morning; H = "houses"
     # the wall and the gate
-    gate(s); v.house(s, -4.55, 0.0, 2.7, 3.5, 7.1, 0, [], [(0, 0, 4.7, 0.34, 0.8, 0)], "gate", 31, 0.06, T[0], 0.3, 0, bars=False); v.house(s, 4.55, 0.0, 2.7, 3.5, 7.1, 0, [], [(0, 0, 4.7, 0.34, 0.8, 0)], "gate", 32, 0.06, T[0], 0.3, 0, bars=False)
-    v.house(s, -9.2, 0.1, 6.8, 1.5, 3.0, 0, [], [], "gate", 33, 0.09, T[3], 0.4, 0); v.house(s, 35.0, 0.1, 58.5, 1.5, 3.0, 0, [], [], "gate", 34, 0.16, T[3], 0.4, 0)
-    v.house(s, -12.4, 0.2, 3.0, 3.0, 4.4, 0, [], [], "gate", 35, 0.07, T[0], 0.3, 0); v.house(s, -12.4, 45.0, 87.0, 1.5, 3.0, -math.pi / 2, [], [], "gate", 36, 0.16, T[3], 0.4, 0)
+    gate(s); rampart(s, -4.55, 0.0, 2.7, 3.5, 7.1, 0, 31, 0.06, T[0], 0.3, [(0, 0, 4.7, 0.34, 0.8, 0)]); rampart(s, 4.55, 0.0, 2.7, 3.5, 7.1, 0, 32, 0.06, T[0], 0.3, [(0, 0, 4.7, 0.34, 0.8, 0)])
+    rampart(s, -9.2, 0.1, 6.8, 1.5, 3.0, 0, 33, 0.09, T[3], 0.4); rampart(s, 35.0, 0.1, 58.5, 1.5, 3.0, 0, 34, 0.16, T[3], 0.4)
+    rampart(s, -12.4, 0.2, 3.0, 3.0, 4.4, 0, 35, 0.07, T[0], 0.3); rampart(s, -12.4, 45.0, 87.0, 1.5, 3.0, -math.pi / 2, 36, 0.16, T[3], 0.4)
     # the street from the gate to the square: fronts to the street (west side faces +x, east side -x)
     for k, (sg, y, w, h, tn) in enumerate(((-1, 6.8, 7.4, 4.4, 1), (-1, 14.6, 7.2, 6.2, 2), (-1, 22.0, 6.6, 4.9, 0), (1, 6.4, 6.8, 5.8, 3), (1, 13.8, 7.0, 4.3, 0), (1, 21.4, 7.2, 5.6, 1))):
         a = big(s, sg * (3.35 + 2.9), y, w, 5.8, h, -sg * math.pi / 2, H, 40 + k, T[tn], [(0, (-1.0, 1.3, 0.2, 1.2, -1.6, 0.6)[k], 1.1, 2.05, "shut")], [(0, (1.7, -1.6, -2.1, -1.4, 1.5, -2.0)[k], 1.75, 0.5, 0.6, 0), (0, (0.2, 1.4, 1.8, 0.2, 0.2, 2.2)[k], h - 1.5, 0.44, 0.6, 0)], pil=1.55 if k in (1, 3, 5) else 0, room=((0.8, 3.4, 2.5) if k in (0, 4) else None), beams=(h - 0.75) if k in (0, 2, 4) else 0, shutters=sh and k % 2 == 0)

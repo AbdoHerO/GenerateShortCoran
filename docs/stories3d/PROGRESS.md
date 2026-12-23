@@ -38,7 +38,7 @@ Parallel export measured on Part 1: 2698 frames in about 30 minutes with 3 brows
 The last sailor is drawn, so the held exports run in `_queue.txt`: Part 5 (both), then YouTube 2 and 4, 2, YouTube 6, 4, YouTube 1. Still in
 `_queue_later.txt`: Part 3 (both, after its independent review) and the uncut film (both). Then drafts in the Creative Hub.
 Exports use 2 browsers since 13:44 (a Blender look beside 3 browsers used up the memory and stopped one export; it runs again by itself).
-Musa Part 3 with the sailors: SET3D OK, MOTION OK (weakest window 32 %); independent review 13:56: nothing against the sources; findings 1-9 fixed 14:02 (dark gap round the plank until it opens, calmer grass, steersman before the tiller, foam at the waterline, one plank of wood, no shadow over a robe, softer swell, depth in the hole, men on the passing ship); both checks run again, then the two exports enter the queue by themselves. Left as reviewer notes: the far ship on the cover, a few bright specks in the seams of the hold. People writer: all men built and checked (13:46).
+Musa Part 3 with the sailors: SET3D OK, MOTION OK (weakest window 32 %); independent review 13:56: nothing against the sources; findings 1-9 fixed 14:02 (dark gap round the plank until it opens, calmer grass, steersman before the tiller, foam at the waterline, one plank of wood, no shadow over a robe, softer swell, depth in the hole, men on the passing ship); both checks passed again 14:09 (weakest window 30 %), the two exports are in the queue. Left as reviewer notes: the far ship on the cover, a few bright specks in the seams of the hold. People writer: all men built and checked (13:46).
 
 Part 4 before its new exports: dark dashes on the far hills (seen at 7.5 s in the video of 23 Dec 07:54) removed with the step `shore`, now in `heal.py`
 (cove c1 c4, cove_gray c4 g2). Part 3: sailors placed (13:12), stills accepted; both checks and the 40-frame sheet run in the lock, then the independent review.
@@ -61,3 +61,9 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   stopped while they wait; the lead wakes each one when its plates are done.
 - For the independent reviewer, Part 1: the fish's way (open channel, no glow), the basket beside Yusha' (none in Part 2's approved
   opening), the hours of the long walk shown by light only.
+
+## Nuh عليه السلام: preparation started 23 Dec 14:10 (texts only, no pictures yet)
+- Story file `pipeline/story/nuh.json` (draft). Audits (reciter 97): Nuh 71: every verse 1-12 can be cut; 71:7 has two very short word timings, so it is told, not
+  recited. **Hud 11: 41 is joined to 42, and there is no clean cut after 42, 43, 44 and 48; 48 has a word without timing.** So 11:41-45 and 11:48-49 cannot be
+  recited in parts: they are told from the tafsir, and other surahs give the recitation (As-Saffat 37:75-79 for the end: 78-79 joined, 79|80 clean; Al-Qamar 54 under audit).
+- Also joined: 11:36-37 and 11:38-39 (recite as pairs), 69:10-11.

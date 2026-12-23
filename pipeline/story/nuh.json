@@ -1,0 +1,260 @@
+{
+ "id": "nuh",
+ "series_ar": "قصص الأنبياء",
+ "series_en": "Stories of the Prophets",
+ "story_ar": "نوح عليه السلام",
+ "story_en": "Nuh (peace be upon him)",
+ "voice": "Mazen",
+ "narration_source": "التفسير الميسر",
+ "notes": "Narration pieces are search keys into the tafsir (Al-Muyassar, or As-Sa'di where \"tafsir\" is 91): never typed text. Nuh 5-9 (without 7: its word timing is doubtful, so it is told, not recited) and Hud 25-49 in the order of the two surahs.",
+ "parts": [
+  {
+   "n": 1,
+   "title_ar": "دعوة طويلة",
+   "title_en": "A long call",
+   "passages": [
+    "71_1-12_r97"
+   ],
+   "narration": [
+    {
+     "verse": "71:2",
+     "from": "إنا بعثنا",
+     "to": "إلى قومه"
+    },
+    {
+     "verse": "71:2",
+     "from": "قال نوح: يا قومي",
+     "to": "وأنهاكم عنه"
+    },
+    {
+     "verse": "71:5",
+     "from": "إني دعوت قومي",
+     "to": "وإعراضا عنه"
+    },
+    {
+     "verse": "71:7",
+     "from": "وإني كلما دعوتهم",
+     "to": "كي لا يروني"
+    },
+    {
+     "verse": "71:8",
+     "from": "ثم إني دعوتهم إلى الإيمان",
+     "to": "في غير خفاء"
+    },
+    {
+     "verse": "71:9",
+     "tafsir": "91",
+     "from": "كل هذا حرص",
+     "to": "المقصود"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title_ar": "جواب القوم",
+   "title_en": "His people's answer",
+   "passages": [
+    "11_25-49_r97"
+   ],
+   "narration": [
+    {
+     "verse": "11:27",
+     "from": "فقال رؤساء",
+     "to": "من دوننا"
+    },
+    {
+     "verse": "11:29",
+     "from": "لا أسألكم على دعوتكم",
+     "to": "المؤمنين"
+    },
+    {
+     "verse": "11:32",
+     "from": "قالوا: يا نوح",
+     "to": "من العذاب"
+    },
+    {
+     "verse": "11:33",
+     "from": "قال نوح لقومه",
+     "to": "إذا شاء"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title_ar": "بناء السفينة",
+   "title_en": "Building the ship",
+   "passages": [
+    "11_25-49_r97"
+   ],
+   "narration": [
+    {
+     "verse": "11:36",
+     "from": "فلا تحزن يا نوح"
+    },
+    {
+     "verse": "11:37",
+     "from": "واصنع السفينة",
+     "to": "وكلاءتنا"
+    },
+    {
+     "verse": "11:38",
+     "tafsir": "91",
+     "from": "فامتثل أمر ربه",
+     "to": "الفلك"
+    },
+    {
+     "verse": "11:38",
+     "from": "وكلما مر عليه جماعة",
+     "to": "سخروا منه"
+    },
+    {
+     "verse": "11:38",
+     "from": "قال لهم نوح"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title_ar": "الاستعداد للرحيل",
+   "title_en": "Ready to leave",
+   "passages": [
+    "11_25-49_r97"
+   ],
+   "narration": [
+    {
+     "verse": "11:40",
+     "from": "ونبع الماء",
+     "to": "العذاب"
+    },
+    {
+     "verse": "11:40",
+     "from": "قلنا لنوح",
+     "to": "من قومك"
+    },
+    {
+     "verse": "11:41",
+     "from": "وقال نوح لمن آمن معه",
+     "to": "ورسوها"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title_ar": "وسط الطوفان",
+   "title_en": "In the flood",
+   "passages": [
+    "11_25-49_r97"
+   ],
+   "narration": [
+    {
+     "verse": "11:42",
+     "from": "في موج يعلو",
+     "to": "في علوها"
+    },
+    {
+     "verse": "11:42",
+     "tafsir": "91",
+     "from": "والله حافظها",
+     "to": "أهلها"
+    },
+    {
+     "verse": "11:42",
+     "from": "ونادى نوح ابنه",
+     "to": "ابنه"
+    },
+    {
+     "verse": "11:42",
+     "from": "فقال له",
+     "to": "في السفينة"
+    },
+    {
+     "verse": "11:43",
+     "from": "قال ابن نوح",
+     "to": "من الغرق"
+    },
+    {
+     "verse": "11:43",
+     "tafsir": "91",
+     "from": "فلا يعصم أحدا",
+     "to": "ينجه الله"
+    },
+    {
+     "verse": "11:43",
+     "from": "وحال الموج",
+     "to": "وابنه"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title_ar": "سكون الماء",
+   "title_en": "The water calms",
+   "passages": [
+    "11_25-49_r97"
+   ],
+   "narration": [
+    {
+     "verse": "11:44",
+     "tafsir": "91",
+     "from": "فلما أغرقهم",
+     "to": "ومن معه"
+    },
+    {
+     "verse": "11:44",
+     "from": "وقال الله للأرض",
+     "to": "ونضب"
+    },
+    {
+     "verse": "11:44",
+     "tafsir": "91",
+     "from": "فابتلعت الأرض ماءها",
+     "to": "من الأرض"
+    },
+    {
+     "verse": "11:44",
+     "from": "ورست السفينة",
+     "to": "الجودي"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title_ar": "أرض جديدة",
+   "title_en": "A new land",
+   "passages": [
+    "11_25-49_r97"
+   ],
+   "narration": [
+    {
+     "verse": "11:45",
+     "from": "فقال: رب إنك",
+     "to": "وأعدلهم"
+    },
+    {
+     "verse": "11:46",
+     "from": "قال الله: يا نوح",
+     "to": "غير صالح"
+    },
+    {
+     "verse": "11:47",
+     "from": "يا رب إني أعتصم",
+     "to": "به علم"
+    },
+    {
+     "verse": "11:48",
+     "from": "اهبط من السفينة",
+     "to": "ممن معك"
+    },
+    {
+     "verse": "11:49",
+     "from": "تلك القصة",
+     "to": "السالفة"
+    },
+    {
+     "verse": "11:49",
+     "from": "إن العاقبة الطيبة"
+    }
+   ]
+  }
+ ]
+}
