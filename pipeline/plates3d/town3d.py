@@ -21,7 +21,7 @@ from lib3d import attr, bpy, fbm, mixc, nodes, ramp, tex
 SEA = True
 GRID = (-46, -40)
 _u = lambda a: (math.cos(math.radians(a)), math.sin(math.radians(a)))        # noqa: E731
-N1, D1, N2, D2 = _u(235), 225.0, _u(160), 190.0                               # the two straight shores that meet west of the town
+N1, D1, N2, D2 = _u(235), 225.0, _u(140), 165.0                               # the two straight shores that meet west of the town
 ss = lambda q: np.clip(q, 0, 1) ** 2 * (3 - 2 * np.clip(q, 0, 1))             # noqa: E731
 
 
@@ -31,9 +31,10 @@ def inland(x, y):
 
 
 def ground(x, y):
-    x, y = np.asarray(x, float), np.asarray(y, float); d = inland(x, y); t = np.clip(d, 0, None) / 180; t = -np.log(np.exp(-12 * t) + np.exp(-12.0)) / 12 + np.log(1 + math.exp(-12)) / 12
-    h = np.where(d > 0, 21 * np.clip(t, 0, 1) ** 1.6, d * 0.06)
-    h = h + 17 * ss((np.hypot(x * 0.8, y) - 45) / 66) * ss((x + 14) / 22) * (y > 0)
+    """The town on a flat top 21 m above the sea; the land falls evenly from its edge to the water; behind the square a hill rises."""
+    x, y = np.asarray(x, float), np.asarray(y, float); d = inland(x, y); e = np.hypot(np.maximum(np.maximum(-7 - x, x - 70), 0), np.maximum(np.maximum(-3 - y, y - 120), 0)); e = np.sqrt(e * e + 81) - 9
+    h = np.where(d > 0, 21 * np.clip(d, 0, None) / (np.clip(d, 1e-3, None) + e), d * 0.06)
+    h = h + 14 * ss((np.hypot(x * 0.8, y) - 45) / 66) * ss((x + 14) / 22) * (y > 0)
     return h + ss(d / 25) * (0.10 * (fbm(x * 0.13 + 7, y * 0.13 + 3, 3) - 0.5) + 0.03 * (fbm(x * 0.8, y * 0.8 + 9, 3) - 0.5) + 1.6 * (fbm(x * 0.03 + 1, y * 0.03, 3) - 0.5) * ss((np.hypot(x, y - 25) - 60) / 50))
 
 
@@ -47,14 +48,14 @@ def view(c, to, hz, fov, over):
 
 
 CAMS = {
-    "r1": view((10.0, -44.0, 3.0), (-9.3, -4.4), 0.385, 56, (1.62, 1.16)),     # the road: the gate on the right, the sea on the left
+    "r1": view((-14.0, -46.0, 3.0), (-9.1, -6.0), 0.40, 56, (1.62, 1.16)),     # the road: the gate on the right, the sea on the left
     "g1": view((0.5, 16.5, 2.0), (0.0, 1.0), 0.37, 56, (1.30, 1.14)),          # down the street to the gate, the road and the sea beyond
     "s1": view((2.4, 24.4, 2.1), (-0.4, 38.5), 0.36, 56, (1.46, 1.16)),        # the square
     "st": view((30.4, 18.2, 2.0), (30.0, 32.0), 0.36, 56, (1.40, 1.14)),       # a lane with doors
     "v1": view((41.0, 88.0, 11.0), (6.0, 30.0), 0.30, 52, (1.36, 1.18)),       # over the roofs to the sea
 }
-MARKS = {"r1": [(15.5, 0.0), (32, -3.0)], "g1": [(8.5, 0), (13, 0.2), (26, 0.6)], "s1": [(9.4, 0.1), (11.0, -2.2), (12.2, 2.3), (14, -1.0)], "st": [(10.5, -1.4), (12, 1.6)]}
-STREET = [(0, 40), (0, 26), (0, 12), (0, 0), (0.6, -10), (2.6, -20), (2.6, -28), (-3.2, -31.5), (-10.0, -25.5), (-17.5, -11), (-28, 12), (-50, 46), (-82, 84), (-142, 158)]
+MARKS = {"r1": [(16.0, 0.0), (28, -4.5)], "g1": [(8.5, 0), (13, 0.2), (26, 0.6)], "s1": [(9.4, 0.1), (11.0, -2.2), (12.2, 2.3), (14, -1.0)], "st": [(10.5, -1.4), (12, 1.6)]}
+STREET = [(0, 40), (0, 26), (0, 12), (0, 0), (0.4, -9), (-0.8, -19), (-5.5, -27.5), (-12.0, -30), (-16.4, -24), (-18.2, -14), (-20.5, 0), (-26, 18), (-40, 40), (-64, 66), (-100, 104)]
 
 
 # ------------------------------------------------------------------ materials and small builders
@@ -213,10 +214,10 @@ def smooth(pts, n=12):
     return out + [tuple(P[-2])]
 
 
-def land(s, tint, hills, glow, centre=(-2, 4), fine=62, grass=0.05):
+def land(s, tint, hills, glow, centre=(-2, 4), fine=62, grass=0.0):
     u = np.linspace(-1, 1, 760); q = np.sign(u) * (fine * np.abs(u) + 2600 * np.abs(u) ** 9); X, Y = np.meshgrid(q + centre[0], q + centre[1], indexing="ij"); d = inland(X, Y)
     at = {"st": 1.0 - 0.26 * np.clip((fbm(X * 0.11 + 5, Y * 0.13, 5) - 0.40) / 0.25, 0, 1) + 0.30 * (fbm(X * 0.9, Y * 0.9 + 11, 4) - 0.5)}
-    e = _path(X, Y, smooth(STREET)); town = np.maximum(np.maximum(-11 - X, X - 64), np.maximum(0.5 - Y, Y - 104)); w = np.minimum(e, np.maximum(town, 0)) + 0.9 * (fbm(X * 0.5, Y * 0.5 + 40, 3) - 0.5); at["road"] = np.clip((2.1 - w) / 1.0, 0, 1)
+    e = _path(X, Y, smooth(STREET)); town = np.maximum(np.maximum(-11 - X, X - 64), np.maximum(0.5 - Y, Y - 104)); w = np.minimum(e, np.maximum(town, 0)) + 0.9 * (fbm(X * 0.5, Y * 0.5 + 40, 3) - 0.5); at["road"] = np.clip((2.1 - w) / 1.0, 0, 1); at["st"] = at["st"] * (0.74 + 0.30 * at["road"])
     at["rut"] = 0.75 * np.exp(-((e - 0.68) / 0.13) ** 2) * np.clip(fbm(X * 0.8, Y * 0.5, 3) * 2 - 0.5, 0, 1) * (Y < -1.5)
     g = lib3d.mesh_grid("land", X, Y, ground(X, Y) - 0.035 * at["rut"], at); g.data.materials.append(v.dirt_mat(True, grass, tint)); s.add(g, "back")
     q = np.sign(u) * (300 * np.abs(u) + 9000 * np.abs(u) ** 7); X, Y = np.meshgrid(q - 150, q, indexing="ij"); d = -inland(np.clip(X, -900, 900), np.clip(Y, -900, 900)); n1, n2 = fbm(X * 0.12, Y * 0.12, 4), fbm(X * 0.05 + 9, Y * 0.05, 3)
@@ -278,8 +279,8 @@ def town(s, morning=False, doors=False, tint=(1.36, 1.20, 0.98), hills=(0.55, 0.
     for k, (x, y, h) in enumerate(((13.5, 29, 5.0), (15.6, 52, 4.6), (-10.2, 26.8, 4.8), (15.8, 40, 5.2), (46.5, 46, 4.8), (12.5, 60.5, 4.6), (29, 64, 4.8), (3.5, 70, 4.8), (22, 82, 4.6), (47, 30, 5.0))):
         tree(s, x, y, h, k, "far")
     # outside: olive trees, a low field wall, dry grass, stones
-    for k, (x, y, h) in enumerate(((-8.6, -8.5, 4.4), (-20.5, 6.5, 4.8), (-25.5, -13.5, 4.4), (13.5, -7.5, 4.4), (19.5, -11.0, 4.9), (-33, 8, 4.8), (-30.5, 30, 4.6), (-41, 22, 5.0), (12.0, -14.5, 3.8), (-58, 40, 5.2), (-52, 74, 5.0), (-70, 52, 4.8))):
+    for k, (x, y, h) in enumerate(((-9.4, -9.5, 4.2), (-14.8, 9.5, 4.6), (-27.5, -16.0, 4.4), (13.5, -7.5, 4.4), (19.5, -11.0, 4.9), (-31, 6, 4.8), (-35.5, 26, 4.6), (-20, 34, 5.0), (12.0, -14.5, 3.8), (-58, 40, 5.2), (-52, 74, 5.0), (-70, 52, 4.8))):
         tree(s, x, y, h, k, "far")
     v.low_wall(s, [(6.4, -4.2), (6.0, -10.5), (7.6, -17.0), (12.5, -20.5), (20.0, -21.0)], 0.85, seed=4, layer="far")
-    v.tufts(s, [(6.0, -23.0), (-2.6, -16.5), (-0.6, -35.4), (-6.0, -22.5), (3.6, -9.2), (-3.2, -7.5), (-8.8, -4.0), (-13.8, -10.5), (-19, 0), (8.5, -28), (-9.5, -31.5)], 5, (9, 16), 0.5, (0.25, 0.55))
-    v.pebbles(s, 260, (-34, 24, -41, -3), 4, (0.05, 0.24), keep=lambda x, y: float(_path(np.array(x), np.array(y), smooth(STREET))) > 1.5 and math.hypot(x - 10, y + 44) > 5.0)
+    v.tufts(s, [(6.0, -23.0), (-4.6, -16.5), (-5.6, -34.4), (-9.0, -25.5), (-18.6, -30), (-21.5, -21.5), (3.6, -9.2), (-3.2, -7.5), (-8.8, -4.0), (-13.8, -10.5), (-16, 3), (8.5, -28), (-9.5, -33.5)], 5, (9, 16), 0.5, (0.25, 0.55))
+    v.pebbles(s, 260, (-34, 20, -42, -3), 4, (0.05, 0.24), keep=lambda x, y: float(_path(np.array(x), np.array(y), smooth(STREET))) > 1.5 and math.hypot(x + 14, y + 46) > 5.0)

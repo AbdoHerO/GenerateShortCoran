@@ -8,5 +8,5 @@ SHOTS = {k: CAMS[k] for k in ("r1", "g1", "s1")}
 
 def build(s):
     t.town(s, hills=(0.60, 0.52, 0.54))
-    s.light(hdr="qwantani_late_afternoon_puresky", turn=110, seen=0.95, fill=0.60, sun=8.0, sun_col=(1.0, 0.74, 0.48), sun_dir=(0.80, 0.53, -0.40), exposure=0.05)
+    s.light(hdr="qwantani_late_afternoon_puresky", turn=110, seen=0.95, fill=0.85, sun=8.0, sun_col=(1.0, 0.74, 0.48), sun_dir=(0.80, 0.53, -0.40), exposure=0.05)
     v.haze((0.80, 0.72, 0.64), 520, 0.42); v.fold(s, {"r1": {"gear": "far", "front": "back", "houses": "far"}, "g1": {"gear": "far", "front": "back"}, "s1": {"gate": "far", "front": "back"}})

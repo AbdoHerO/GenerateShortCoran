@@ -6,14 +6,13 @@
  "story_en": "Yunus (peace be upon him)",
  "voice": "Mazen",
  "narration_source": "التفسير الميسر",
- "notes": "Narration pieces are search keys into the tafsir (Al-Muyassar, or As-Sa'di where \"tafsir\" is 91): never typed text. The recitation follows the order of As-Saffat 139-148; Al-Anbiya 87-88, Al-Qalam 49-50 and Yunus 98 complete it. The words of his call in the darkness are Quran: only the recitation says them. 21:88 is told by the narrator only: the API text and the second source write one word with and without a tatweel under the small noon, so verify.py stops the recitation of that verse.",
+ "notes": "Narration pieces are search keys into the tafsir (Al-Muyassar, or As-Sa'di where \"tafsir\" is 91): never typed text. The recitation follows the order of As-Saffat 139-148; Al-Anbiya 87-88, Al-Qalam 49-50 and Yunus 98 complete it. The words of his call in the darkness are Quran: only the recitation says them. 21:88: the API writes the small noon on a tatweel, the second source without it; accepted by the owner for this verse only (23 Dec 2026, verify.py VERSE_EQUIVALENCES).",
  "parts": [
   {
    "n": 1,
    "title_ar": "رحيل إلى البحر",
    "title_en": "Leaving for the sea",
    "passages": [
-    "21_87-87_r97",
     "21_87-88_r97",
     "37_139-148_r97"
    ],
@@ -66,7 +65,6 @@
    "title_ar": "دعاء في الأعماق",
    "title_en": "A prayer in the deep",
    "passages": [
-    "21_87-87_r97",
     "21_87-88_r97"
    ],
    "narration": [
@@ -363,8 +361,8 @@
       ]
      },
      {
-      "narrate": "21:88",
-      "pieces": [
+      "recite": "21:88",
+      "yt_pieces": [
        "p3_03"
       ]
      }
