@@ -253,8 +253,9 @@ def cmd_prepare_yt(story, n):
                 cues.append({"seg": len(segs) - 1, "part": "narration", "at": round(at, 3), "end": round(at + pm["duration"], 3)})
                 cur = at + pm["duration"] + GAP
         t1 = cur - GAP if told else t0
-        if not told or (o["end"] - o["start"]) / (t1 - t0) > MAX_RATE:   # never fast-forward the film: hold the scene in silence
-            t1 = t0 + (o["end"] - o["start"]) / MAX_RATE
+        top = item.get("yt_rate", MAX_RATE)                                      # "yt_rate": a slot of light, haze and water only may run faster
+        if not told or (o["end"] - o["start"]) / (t1 - t0) > top:        # never fast-forward the film: hold the scene in silence
+            t1 = t0 + (o["end"] - o["start"]) / top
             cur = t1 + GAP
         timeline.append({"kind": "narrate", "verses": told, "start": round(t0, 3), "end": round(t1, 3)})
         knots += [(round(t0, 3), o["start"]), (round(t1, 3), o["end"])]
