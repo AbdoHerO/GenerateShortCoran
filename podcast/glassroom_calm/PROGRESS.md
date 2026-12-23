@@ -1,8 +1,8 @@
-# Podcast reels (glassroom_calm): progress (generated 2026-12-23 08:51 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (glassroom_calm): progress (generated 2026-12-23 09:10 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 15 · published 15
+**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 16 · published 16
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -21,4 +21,4 @@
 | h13 | ادخل المرحلة الصعبة | 57 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | h14 | ماذا تكسب بالغضب | 50 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | h15 | مقارنة بصورة وهمية | 50 s | cinematic_25d | yes | PASSED | yes | yes | draft |
-| h16 | طفل يحب المعادلات | 57 s | diorama_3d | yes | PASSED | yes | - | - |
+| h16 | طفل يحب المعادلات | 57 s | diorama_3d | yes | PASSED | yes | yes | draft |
