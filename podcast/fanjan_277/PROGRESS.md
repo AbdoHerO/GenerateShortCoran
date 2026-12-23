@@ -1,4 +1,4 @@
-# Podcast reels (fanjan_277): progress (generated 2026-12-23 10:36 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fanjan_277): progress (generated 2026-12-23 10:48 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
