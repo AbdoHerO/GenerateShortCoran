@@ -1,0 +1,183 @@
+{
+ "_doc": "Instagram / Facebook captions for the «القوة النفسية» reels (Bidoon Waraq podcast 112, Dr Khalid bin Hamad Al-Jaber), owner request 2026-12-23: Arabic first, then English. Written from each film; no Quran or hadith text is quoted, no medical advice. Sent by pipeline/podcast_copy.py --project badwaraq_quwwa.",
+ "meta": {
+  "credit_ar": "🎙️ البراء العوهلي · بودكاست فنجان",
+  "credit_en": "🎙️ Al-Baraa Al-Ohali · Fanjan Podcast",
+  "series_ar": "صمم حياتك",
+  "series_en": "Design Your Life",
+  "tags_ar": [
+   "#صمم_حياتك",
+   "#البراء_العوهلي",
+   "#فنجان",
+   "#قصص_قصيرة"
+  ],
+  "tags_en": [
+   "#DesignYourLife",
+   "#Podcast",
+   "#Storytelling",
+   "#LifeDesign"
+  ]
+ },
+ "clips": {
+  "l01": {
+   "ar": [
+    "🏠 البيت الذي أحببته قبل عشرين سنة… ضاق عليك",
+    "بنى بيتا يناسب أطفاله، ثم كبروا وبقي الكرسي صغيرا.\nلا بيت مثاليا للجميع، وحتى بيتك يحتاج أن يتغير معك 🔧\nوكذلك حياتك: ما ناسبك أمس قد لا يناسبك اليوم.",
+    "ما الشيء في حياتك الذي يحتاج إلى توسعة؟ 👇"
+   ],
+   "en": [
+    "🏠 The house you loved twenty years ago… no longer fits",
+    "He built a home that suited his children. They grew up, and the chair stayed small.\nNo house is ideal for everyone, and even your own has to change with you 🔧\nSo does your life: what suited you yesterday may not suit you today.",
+    "Which part of your life needs more room? 👇"
+   ],
+   "tags_ar": [
+    "#التغيير",
+    "#البيت"
+   ],
+   "tags_en": [
+    "#Change",
+    "#Home"
+   ]
+  },
+  "l02": {
+   "ar": [
+    "🔨 تصلح العمل فتتعب الصحة… تصلح الصحة فيضيع الأهل",
+    "مثل لعبة المطرقة: تضغط على واحدة فتقفز أخرى.\nفي التصميم لها اسم: المشاكل المعقدة 🎯\nتوقف عن الركض بينها، وثبتها واحدة بعد أخرى.",
+    "ما الذي يقفز في حياتك كلما أصلحت غيره؟ 👇"
+   ],
+   "en": [
+    "🔨 Fix work and health slips… fix health and family slips",
+    "Like the hammer game: push one down and another pops up.\nDesigners have a name for these: wicked problems 🎯\nStop running between them, and steady them one by one.",
+    "What pops up in your life every time you fix something else? 👇"
+   ],
+   "tags_ar": [
+    "#التوازن",
+    "#ضغوط_الحياة"
+   ],
+   "tags_en": [
+    "#Balance",
+    "#WickedProblems"
+   ]
+  },
+  "l03": {
+   "ar": [
+    "📓 دفتر جلدي… يعرف أين أنت",
+    "في الصباح يكتب كيف يشعر، وفي المساء ماذا حدث.\nويسمي دفتره «الجي بي إس»، لأنه يخبره أين هو الآن 🧭\nقد ينقطع أحيانا، ثم يعود ويكتب.",
+    "لو كتبت سطرا واحدا عن يومك، ماذا سيكون؟ 👇"
+   ],
+   "en": [
+    "📓 A leather notebook… that knows where you are",
+    "In the morning he writes how he feels, in the evening what happened.\nHe calls it his GPS, because it tells him where he stands now 🧭\nSometimes he stops, then he comes back and writes.",
+    "If you wrote one line about today, what would it say? 👇"
+   ],
+   "tags_ar": [
+    "#التدوين_اليومي",
+    "#عادات"
+   ],
+   "tags_en": [
+    "#Journaling",
+    "#Habits"
+   ]
+  },
+  "l04": {
+   "ar": [
+    "🧭 لماذا أنت غير راض؟ انظر إلى بوصلتك",
+    "مشى طويلا ببوصلة استعارها من غيره.\nثم أخرج بوصلته: تشير إلى الشمال، وهو يمشي غربا!\nبوصلتك هي قيمك وما تؤمن به، فقارنها بطريقك.",
+    "هل تمشي اليوم على بوصلتك أم على بوصلة غيرك؟ 👇"
+   ],
+   "en": [
+    "🧭 Why aren't you satisfied? Look at your compass",
+    "He walked a long way with a compass borrowed from someone else.\nThen he took out his own: it pointed north, and he was walking west!\nYour compass is your values and what you believe in. Compare it with your road.",
+    "Are you following your own compass today? 👇"
+   ],
+   "tags_ar": [
+    "#القيم",
+    "#الرضا"
+   ],
+   "tags_en": [
+    "#Values",
+    "#Purpose"
+   ]
+  },
+  "l05": {
+   "ar": [
+    "🌳 كم تحتاج من ظل الأهل والأصدقاء؟",
+    "واحد يذبل إن لم يجلس مع أحبابه ساعة كل يوم.\nوآخر تكفيه نصف ساعة لثلاثة أيام 🍃\nكل واحد منا مختلف، فلا إفراط ولا تفريط.",
+    "وأنت: ساعة كل يوم أم نصف ساعة تكفيك؟ 👇"
+   ],
+   "en": [
+    "🌳 How much shade do you need from family and friends?",
+    "One person withers without an hour a day with loved ones.\nFor another, half an hour is enough for three days 🍃\nWe are all different: not too much, and not too little.",
+    "And you: an hour every day, or is half an hour enough? 👇"
+   ],
+   "tags_ar": [
+    "#الأهل",
+    "#الأصدقاء"
+   ],
+   "tags_en": [
+    "#Family",
+    "#Friends"
+   ]
+  },
+  "l06": {
+   "ar": [
+    "🏜️ لا تعرف نهاية الطريق؟ امش مع ذلك",
+    "كثيرون يقفون لأنهم لا يعرفون الوظيفة أو المكان أو الشخص المناسب.\nلكن الأهم نقطتان: أين أنت الآن، وإلى أين تشير بوصلتك 🧭\nوالباقي يوم بعد يوم.",
+    "ما الخطوة التي تستطيع أن تخطوها اليوم؟ 👇"
+   ],
+   "en": [
+    "🏜️ You don't know where the road ends? Walk anyway",
+    "Many people stand still because they don't know the right job, place or person.\nTwo points matter more: where you are now, and where your compass points 🧭\nThe rest comes day by day.",
+    "Which step can you take today? 👇"
+   ],
+   "tags_ar": [
+    "#التخطيط",
+    "#ابدأ_الآن"
+   ],
+   "tags_en": [
+    "#Planning",
+    "#KeepGoing"
+   ]
+  },
+  "l07": {
+   "ar": [
+    "🌅 اكتب صباحا واحدا من حياتك… بعد عشر سنوات",
+    "من لحظة فتح عينيك: ماذا ترى؟ من حولك؟ إلى أين تذهب؟\nكتب ذلك في الليل، فتحركت الكلمات حوله: ستارة، زرع، أولاد، بحر 🌿\nليس يوما مثاليا، لكنه شكل من الحياة التي يريدها.",
+    "ما أول شيء ستراه في ذلك الصباح؟ 👇"
+   ],
+   "en": [
+    "🌅 Write one morning of your life… ten years from now",
+    "From the moment you open your eyes: what do you see? Who is around you? Where do you go?\nHe wrote it at night, and the words came alive: a curtain, plants, children, the sea 🌿\nNot a perfect day, but a picture of the life he wants.",
+    "What is the first thing you see that morning? 👇"
+   ],
+   "tags_ar": [
+    "#تخيل_حياتك",
+    "#المستقبل"
+   ],
+   "tags_en": [
+    "#Future",
+    "#Vision"
+   ]
+  },
+  "l08": {
+   "ar": [
+    "🍽️ عشرة مطاعم ترضيك… فلماذا حياة واحدة؟",
+    "إن خرجتم للغداء فهناك عشرة أبواب تسعدكم كلها.\nوكذلك حياتك: معلم أو مهندس أو مسافر، وكلها نسخ مرضية 🚪\nلا تبحث عن الحياة المثالية الوحيدة، فلست أمام باب واحد.",
+    "ما النسخة الثانية من حياتك؟ 👇"
+   ],
+   "en": [
+    "🍽️ Ten restaurants would please you… so why only one life?",
+    "When you go out for lunch, ten doors would all make you happy.\nYour life is the same: teacher, engineer, traveller, all of them good versions 🚪\nDon't look for the one perfect life. You are not standing before a single door.",
+    "What is the second version of your life? 👇"
+   ],
+   "tags_ar": [
+    "#الخيارات",
+    "#المستقبل"
+   ],
+   "tags_en": [
+    "#Choices",
+    "#Possibilities"
+   ]
+  }
+ }
+}

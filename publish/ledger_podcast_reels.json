@@ -1381,6 +1381,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0c7lta04c90utjs6ag74kl",
   "video_sha256": "4f5d81fd17be3b336fef811a5baa268a9c605ec2eeb6820afcff8b6ae01528a6"
  },
+ "g13": {
+  "creative": "التحرر من الغفلة - ربح يخفي خسارة - g13",
+  "import_id": "cmy0igr4j04fg3dqbhydvehjh",
+  "published_at": "2026-12-23T19:14:47+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0ihlck04hz0utjt2veqpn6",
+  "video_sha256": "d60c009ddcc46e2ccd83d9c89761f7f1c60fbad82636224e1829e75d0be8a49e"
+ },
  "g14": {
   "creative": "التحرر من الغفلة - صابون أم عطر - g14",
   "import_id": "cmy0cvfzm04bt3dqbv0gh65he",
@@ -1389,6 +1397,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0cw4xu04cn0utjlnq2j7w5",
   "video_sha256": "2aa069ff30ef3ca8b194952e703519076fab6752eacf85dfdbbaa5e771954394"
  },
+ "g15": {
+  "creative": "التحرر من الغفلة - ثروة من بالونات - g15",
+  "import_id": "cmy0iiptm04fx3dqbc6vpv5vu",
+  "published_at": "2026-12-23T19:15:43+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0ij4a404io0utjjowk915e",
+  "video_sha256": "71462f35ba13327136497e8af50015249b30c49c864ec61d294972e1741b19cc"
+ },
  "g16": {
   "creative": "التحرر من الغفلة - الأنظف في الوحل - g16",
   "import_id": "cmy0dk2fz04c43dqb1fwjdmxu",
@@ -1396,6 +1412,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0dkh6f04d20utj8nuo30jh",
   "video_sha256": "069cf44b4df7558fc4eab1d0aa017ad0b39c3380eaffbe57c80a7b7657a3bfb6"
+ },
+ "g17": {
+  "creative": "التحرر من الغفلة - درس بلا كلام - g17",
+  "import_id": "cmy0j6tgf04g83dqbbmro9gvd",
+  "published_at": "2026-12-23T19:34:59+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0j7ocd04j20utjtyf23xal",
+  "video_sha256": "3f893679ece056cd01a8d42bdd3523a12dd0e4b099c45a553d3289116e2c6796"
  },
  "h01": {
   "creative": "حياة هادئة - حين ينصهر المحرك - h01",
@@ -1572,6 +1596,22 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0hsxz404hk0utjdx4j1n0o",
   "video_sha256": "17a4adea298ae5319664d3c941b4db13e2479a35ae106b07a95bec4a65bda58c"
+ },
+ "n14": {
+  "creative": "القوة النفسية - تمرن على الهدوء - n14",
+  "import_id": "cmy0igr4j04fg3dqbhydvehjh",
+  "published_at": "2026-12-23T19:14:47+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0ihre404ia0utjdyps3a5c",
+  "video_sha256": "9cb4f1160c1709705f674ace1d63f0290af6f5446bbac64ef076154ca477cfd4"
+ },
+ "n16": {
+  "creative": "القوة النفسية - ابتسامة للهاتف فقط - n16",
+  "import_id": "cmy0j6tgf04g83dqbbmro9gvd",
+  "published_at": "2026-12-23T19:34:59+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0j7tpg04jd0utjbtn6gdko",
+  "video_sha256": "7cfda765c18ab2faf82e14f3d723580a021f8a26deba6892b64cfa3e4d45d2dd"
  },
  "q01": {
   "creative": "صفاء القلب - حين يصفق الجميع - q01",
