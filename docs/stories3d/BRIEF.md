@@ -39,6 +39,10 @@ Blender python: `BP=data/plates3d/_bvenv/bin/python` (`bash pipeline/plates3d/se
 - **Full layers** (2–3 min a shot): `bash pipeline/plates3d/heavy.sh $BP -I pipeline/plates3d/render3d.py plate <set> [shot ...]`,
   in the background. ALWAYS through heavy.sh: others render on the same 4 cores. Finished layers are kept; delete
   `data/plates3d/<set>/<shot>/` to redo a shot.
+- **Memory**: Blender takes 3.5–5 GB of 15. `render3d.py` waits for its turn by itself (`lib3d.gate`: one plate and one look at a
+  time, and enough free memory); any other script that opens Blender must call `lib3d.gate("look")` or `lib3d.gate("plate")` before it
+  builds its scene. Render looks of several shots in ONE call (the set is built once). A shot is finished only when its `meta.json`
+  exists; run a killed plate again, finished layers are kept.
 - **More assets**: `python3 -I pipeline/plates3d/fetch_assets.py list model wood` / `model:<id> tex:<id> hdri:<id>`. Poly
   Haven only (CC0). Add what you use to STANDARD.
 - **The film**: `film(K, D, { sets, shots })` in `story3d.js`; read its header. `light()`, `talk()`, `onWords()`, `focus`,
