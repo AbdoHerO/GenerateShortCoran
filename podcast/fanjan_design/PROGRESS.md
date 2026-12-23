@@ -1,16 +1,16 @@
-# Podcast reels (fanjan_design): progress (generated 2026-12-23 21:37 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fanjan_design): progress (generated 2026-12-23 21:58 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 9 · published 9
+**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 11 · published 11
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
 | l01 | بيت يكبر معك | 44 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | l02 | لعبة المطرقة | 47 s | shadow_play | yes | PASSED | yes | yes | draft |
-| l03 | دفتر يعرف مكانك | 63 s | cinematic_25d | yes | PASSED | yes | - | - |
+| l03 | دفتر يعرف مكانك | 63 s | cinematic_25d | yes | PASSED | yes | yes | draft |
 | l04 | تمشي ببوصلة غيرك | 61 s | shadow_play | yes | PASSED | yes | yes | draft |
-| l05 | شجرة الأهل والأصدقاء | 37 s | shadow_play | yes | PASSED | yes | - | - |
+| l05 | شجرة الأهل والأصدقاء | 37 s | shadow_play | yes | PASSED | yes | yes | draft |
 | l06 | خريطة وسط الرمال | 71 s | cinematic_25d | yes | PASSED | yes | yes | draft |
 | l07 | صباح بعد عشر سنوات | 49 s | cinematic_25d | yes | PASSED | yes | - | - |
 | l08 | عشرة مطاعم وحياة واحدة | 50 s | diorama_3d | yes | PASSED | yes | yes | draft |
