@@ -21,10 +21,10 @@ from storm3d import S, Z0, deck
 lib3d.SAMPLES = 24
 SEA = False
 GRID = (-40, -58)
-BOARD = ((-2.6, -10.6), (-2.1, -3.22))                                         # the boarding plank: its foot on the sand, its head on the rail
-SHOTS = {"b1": ((4.2, -20.6, 2.35), (-1.7, -3.0, 2.45), 54, (1.26, 1.12))}
-MARKS = {"b1": [(11.5, 3.0), (11.8, -2.0)]}
-SUN = dict(hdr="qwantani_sunset_puresky", seen=.55, fill=.42, sun=6.5, sun_col=(1.0, .52, .24), sun_dir=(.88, .40, -.17), exposure=-.05, look="AgX - Medium High Contrast")
+BOARD = ((2.0, -10.9), (-1.7, -3.22))                                         # the boarding plank: its foot on the sand, its head on the rail
+SHOTS = {"b1": ((5.6, -20.4, 2.35), (0.0, -3.4, 2.40), 54, (1.26, 1.12))}
+MARKS = {"b1": [(10.2, 0.6)]}
+SUN = dict(hdr="qwantani_sunset_puresky", seen=.55, fill=.42, sun=5.6, sun_col=(1.0, .60, .33), sun_dir=(.88, .40, -.17), exposure=-.05, look="AgX - Medium High Contrast")
 GLOW = [(0, (1.30, .92, .66)), (.10, (1.24, .94, .72)), (.30, (1.02, .96, .92)), (1, (.80, .92, 1.05))]
 
 
@@ -53,11 +53,11 @@ def build(s):
         c = a + (b - a) * t + (0, 0, .05 - .06 * math.sin(math.pi * t)); ship3d.beam(m, [c - side * .44, c + side * .44], tuple(u), (0, 0, 1), .07, .045)
     s.add(m.object("boarding", wd, storm3d.Matrix.Identity(4)), "board")
     rope = ship3d.plain("shore_rope", srgb("#7a5f3c")); m1, m2 = storm3d.cloth_mat("sh1", (1.15, .95, .70)), storm3d.cloth_mat("sh2", (.95, .55, .36)); i = 40
-    for x, y, rz, l, w, h, mt, up in ((-5.3, -11.9, 12, 1.0, .62, .56, m1, 0), (-5.15, -11.8, 6, .9, .58, .46, m2, .55), (-6.4, -12.5, 48, .95, .6, .52, m2, 0), (6.9, -12.2, -20, 1.0, .62, .56, m1, 0)):      # the last goods, still on the sand
+    for x, y, rz, l, w, h, mt, up in ((-1.0, -11.7, 12, 1.0, .62, .56, m1, 0), (-.9, -11.65, 6, .9, .58, .46, m2, .55), (-2.0, -11.3, 48, .95, .6, .52, m2, 0), (4.6, -12.0, -20, 1.0, .62, .56, m1, 0)):      # the last goods, still on the sand
         for o in storm3d.bale(i, l, w, h, mt, rope):
             o.matrix_world = storm3d.Matrix.Translation((x, y, float(ground(x, y)) - .03 + up)) @ storm3d.Matrix.Rotation(math.radians(rz), 4, "Z"); s.add(o, "back")
         i += 1
-    for k, (x, y, h) in enumerate(((7.9, -12.7, .80), (8.4, -12.3, .68))):
+    for k, (x, y, h) in enumerate(((-2.0, -12.5, .80), (-2.5, -12.15, .68))):
         storm3d.v.jar(s, x, y, h, 60 + k, "back", (.04, .02), float(ground(x, y)) - .04)
     if "look" in sys.argv[:3]:
         bare3d.water(s); s.layers["back"][-1].location.y = 60

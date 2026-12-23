@@ -18,7 +18,7 @@ lib3d.SAMPLES = 24
 SEA = False
 SHOTS = {
     "s1": ((21.0, -33.0, 3.0), (.6, 0.0, 5.2), 52, (1.24, 1.12)),              # she comes away from the coast
-    "m1": ((3.4, -13.6, 3.25), (-1.9, -1.6, 2.30), 50, (1.24, 1.14)),          # close: the rim, the water under it, the goods, the hatch where he stands
+    "m1": ((3.2, -13.8, 3.95), (-2.0, -1.6, 2.25), 50, (1.24, 1.14)),          # close: the rim, the water under it, the goods, the hatch where he stands
 }
 MARKS = {"s1": [(38.0, 0.0)], "m1": [(13.0, 0.0)]}
 
