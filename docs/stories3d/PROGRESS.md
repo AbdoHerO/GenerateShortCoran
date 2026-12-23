@@ -132,3 +132,5 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   come from the prepared data; `movie.caption_notes` adds one line per part (Musa 3, 4, 5: the wisdom comes in Part 6); it refuses a film that is missing or older than its data (`--allow-old N` after checking).
   Musa: `video 1` is older than its data (prepared again at 15:29), but its sound is identical to today's mix (correlation 1.000 all along) and its scene did not change: use `--allow-old 1`.
   Musa 1 and 6 (recitation) looked at again: good.
+- 20:10: **Nuh Parts 1 and 2 run on draft plates and stand-in men in both versions**, SET3D and MOTION OK, sheet `out/wip/nh_town_standins.png` looked at and accepted. Open: 11 sprites (after the uncut Musa films: `point`, `laugh` first), the seven plates (last in the queue),
+  `prepare` with the new sounds (town writer, now). **Ibrahim started:** the town writer builds the set `ib_hills` and Parts 1 and 2 on drafts. The upload rehearsal of Musa 1 and 4 passed (ZIP valid, nothing uploaded).
