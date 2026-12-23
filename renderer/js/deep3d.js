@@ -7,12 +7,16 @@
 //   fish.p: the middle of its body; head: where it looks (degrees: 0 = +x, 180 = -x); swim: phase of its slow wave
 //   back { p: [x,y,z], k, wide }: the water behind the fish a little lighter, broad and soft, so that its whole outline can be read
 //   light: the blue light: it glows in the water and on what is near; top: strength of the light from above; dark 0..1: everything but the light goes out
+//   wash: how far its blue fills the whole water (1; less = darker and greener around it)
+//   veil 0..1: fine clouds in the water that drift through the glow of the light
+//   surface { k, col, dark, murk, slope }: the surface seen from below, calm, without a ray or a disc: k its brightness, col the sky through it, murk how fast it is lost with the distance
+//   w.specks(c, api, t, { at, amb, n, blur }): what floats in the water, lit by the light at `at` (2D, in under()); blur: metres the lens moves while a frame is open
 const NOISE = `
 float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
 float fb(vec2 p) { return 0.5 * vn(p) + 0.28 * vn(p * 2.1 + 7.3) + 0.15 * vn(p * 4.3 + 1.7) + 0.07 * vn(p * 8.9 + 4.1); }`;
 const WATER = `
-uniform vec3 cP, lP, lC, topC, deepC, bD; uniform vec2 bK; uniform float t, top, dark, clear; uniform float sat, con, expo; uniform vec3 tint;
+uniform vec3 cP, lP, lC, topC, deepC, bD; uniform vec2 bK; uniform float t, top, dark, clear, wash; uniform float sat, con, expo; uniform vec3 tint;
 vec3 grade(vec3 c) { c = pow(max(c, 0.0), vec3(1.0 / 2.2)) * expo * tint; float l = dot(c, vec3(0.299, 0.587, 0.114)); c = mix(vec3(l), c, sat); c = clamp(c, 0.0, 1.0); return mix(c, c * c * (3.0 - 2.0 * c), con); }
 // what the water itself shows along a ray up to a distance
 vec3 water(vec3 d, float far) {
@@ -21,13 +25,24 @@ vec3 water(vec3 d, float far) {
   float a = exp(-dep * 0.055) * (0.16 + 0.84 * smoothstep(-0.55, 0.95, up)) , b = up > 0.02 ? exp(-s * 0.075) * smoothstep(0.10, 0.55, up) * smoothstep(0.30, 0.78, wav) : 0.0;
   vec3 c = deepC * (1.0 - 0.45 * dark) * (0.55 + 0.45 * smoothstep(-0.8, 0.5, up)) + topC * top * (1.0 - dark) * (0.36 * a + 1.15 * b * step(s, far + 1.0)); c = mix(deepC * 0.35, c, 1.0 - exp(-far * 0.09));
   c += topC * (1.0 - dark) * bK.x * exp(-(1.0 - dot(d, bD)) * bK.y) * (1.0 - exp(-far * 0.02));
-  vec3 q = lP - cP; float m = clamp(dot(q, d), 0.0, far), h = length(q - d * m); c += lC * (0.050 / (0.10 + h * h * 0.30) + 0.016 * exp(-h * 0.28)) * exp(-length(q) * 0.030);
+  vec3 q = lP - cP; float m = clamp(dot(q, d), 0.0, far), h = length(q - d * m); c += lC * (0.050 / (0.10 + h * h * 0.30) + 0.016 * wash * exp(-h * 0.28)) * exp(-length(q) * 0.030);
   return c; }`;
 const BG_VS = `#version 300 es
 in vec2 a; uniform vec3 cF, cR, cU; uniform vec2 cTan; out vec3 d; void main() { vec2 s = vec2(a.x * 2.0 - 1.0, 1.0 - a.y * 2.0); d = cF + s.x * cTan.x * cR + s.y * cTan.y * cU; gl_Position = vec4(s, 0.9999, 1.0); }`;
 const BG_FS = `#version 300 es
-precision highp float; in vec3 d; out vec4 o;${NOISE}${WATER}
-void main() { vec3 c = water(normalize(d), 400.0); o = vec4(grade(c) + (h21(gl_FragCoord.xy + fract(t)) - 0.5) / 160.0, 1.0); }`;
+precision highp float; in vec3 d; out vec4 o; uniform vec4 srf; uniform vec3 srfC, srfD; uniform float px, veil;${NOISE}${WATER}
+vec2 dn(vec2 p) { vec2 i = floor(p), f = fract(p), u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0), e = 30.0 * f * f * (f * (f - 2.0) + 1.0);
+  float a = h21(i), b = h21(i + vec2(1, 0)), c = h21(i + vec2(0, 1)), g = h21(i + vec2(1, 1)); return e * vec2(b - a + (a - b - c + g) * u.y, c - a + (a - b - c + g) * u.x); }
+// the surface from below: inside the slope where light can leave the water the sky shows through, torn by the small waves; outside it mirrors the dark
+vec3 below(vec3 r, vec3 c) {
+  if (srf.x <= 0.0 || r.z < 0.02) return c; float s = -cP.z / r.z, foot = s * px / max(r.z, 0.08), l = 0.085; vec2 p = cP.xy + r.xy * s, g = vec2(0.0);
+  for (int i = 0; i < 7; i++) { float k = smoothstep(0.5, 2.4, 1.0 / l / foot); if (k < 0.01) break; float a = 0.75 * float(i % 3 - 1) + 0.35; vec2 e = vec2(cos(a), sin(a)), w = vec2(-e.y, e.x); vec2 q = dn(vec2(dot(p, e), dot(p, w) * 0.55) * l + vec2(t * 0.42 * sqrt(l), 0.05 * t) + float(i) * 13.7); g += k * srf.w * (i < 2 ? 0.30 : 0.24) * (e * q.x + 0.55 * w * q.y); l *= 1.86; }
+  vec3 n = normalize(vec3(-g, 1.0)); float ci = max(dot(r, n), 0.0), s2 = 1.77 * (1.0 - ci * ci), T = 1.0 - smoothstep(0.50, 1.16, s2); vec3 u = mix(srfD * (0.75 + 0.6 * n.y), srfC * (0.62 + 0.38 * sqrt(max(1.0 - s2, 0.0))), T);
+  return mix(c, u * srf.x, exp(-s * srf.z)); }
+void main() { vec3 r = normalize(d), c = water(r, 400.0); c = below(r, c);
+  if (veil > 0.0) { vec3 q = lP - cP; float m = dot(q, r), l = length(q), h = length(q - r * m); vec2 a = (cP + r * m - lP).xz, b = (cP + r * m * 0.62 - lP).xz; float v = fb(a * 0.42 + vec2(t * 0.045, -t * 0.03)) + 0.5 * fb(a * 1.25 - vec2(t * 0.07, t * 0.05)) + 0.6 * fb(b * 0.7 + vec2(-t * 0.05, t * 0.035) + 21.0);
+    c += lC * veil * smoothstep(0.80, 1.55, v) * (0.030 / (0.35 + h * h * 0.16) + 0.0045 * exp(-h * 0.20)) * exp(-l * 0.030); }
+  o = vec4(grade(c) + (h21(gl_FragCoord.xy + fract(t)) - 0.5) / 160.0, 1.0); }`;
 const F_VS = `#version 300 es
 in vec3 a; in vec3 an; in vec3 au; uniform vec3 cP, cF, cR, cU, fP; uniform vec2 cTan; uniform vec4 fd; out vec3 wp, n, uvw;      // fd: cos, sin of the heading, swim phase, length
 void main() {
@@ -85,15 +100,24 @@ function programs(gl, L) {
 }
 export function deep({ length = 46 } = {}) {
   const at = (t, o = {}) => ({
-    draw(gl, { cam, grade }) {
+    draw(gl, { cam, grade, H: sh = 1920 }) {
       const P = programs(gl, length), F = o.fish, r = (F?.head || 0) * Math.PI / 180;
       const vals = { cP: cam.p, cF: cam.f, cR: cam.r, cU: cam.u, cTan: cam.tan, lP: o.light?.p || [0, 0, 1e4], lC: lin(o.light?.col || '#58b2ff').map((v) => v * (o.light?.k ?? 0)), topC: lin(o.topC || '#48817d'), deepC: lin(o.deepC || '#07161a'), t, top: o.top ?? 1, dark: o.dark ?? 0, clear: o.clear ?? 0.014, bK: [o.back?.k ?? 0, o.back?.wide ?? 14], bD: (() => { const v = [0, 1, 2].map((i) => (o.back?.p?.[i] ?? 0) - cam.p[i]), l = Math.hypot(...v) || 1; return v.map((q) => q / l); })(),
-        sat: grade.sat ?? 1.18, con: grade.con ?? 0.35, expo: grade.expo ?? 1.08, tint: grade.tint ?? [1.02, 1, 0.97], fP: F?.p || [0, 0, 0], fd: [Math.cos(r), Math.sin(r), F?.swim || 0, length], skin: o.skin ?? 0.10, fishK: F?.k ?? 1 };
+        sat: grade.sat ?? 1.18, con: grade.con ?? 0.35, expo: grade.expo ?? 1.08, tint: grade.tint ?? [1.02, 1, 0.97], px: 2 * cam.tan[1] / sh, veil: o.veil ?? 0, wash: o.wash ?? 1, srf: o.surface ? [o.surface.k ?? 1, 0, o.surface.murk ?? 0.03, o.surface.slope ?? 1] : [0, 0, 0, 0], srfC: lin(o.surface?.col || '#8fa09c'), srfD: lin(o.surface?.dark || '#0d2b2c'),
+        fP: F?.p || [0, 0, 0], fd: [Math.cos(r), Math.sin(r), F?.swim || 0, length], skin: o.skin ?? 0.10, fishK: F?.k ?? 1 };
       const use = (p) => { gl.useProgram(p.p); for (const [n, v] of Object.entries(vals)) if (p.u[n]) gl[Array.isArray(v) ? `uniform${v.length}fv` : 'uniform1f'](p.u[n], v); };
       gl.disable(gl.CULL_FACE); gl.disable(gl.DEPTH_TEST); use(P.bg); gl.bindVertexArray(P.q); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       if (F) { gl.enable(gl.DEPTH_TEST); use(P.fish); gl.bindVertexArray(P.f); gl.drawElements(gl.TRIANGLES, P.n, gl.UNSIGNED_INT, 0); }
       gl.enable(gl.DEPTH_TEST); gl.bindVertexArray(null);
     },
   });
-  return { at, length };
+  // the fine things that float in the water: brighter near the light, each with its own size and depth
+  const rnd = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }, wrap = (v, n) => ((v % n) + n) % n;
+  const specks = (c, api, t, { at: g = [0, 0, 1e4], amb = 0.1, n = 190, k = 1, blur = [0, 0, 0], box = [13, 17, 15] } = {}) => { c.save(); c.lineCap = 'round'; const p0 = api.cam.p;
+    for (let i = 0; i < n; i++) { const x = p0[0] - box[0] / 2 + wrap(rnd(i, 1) * box[0] + 0.10 * t * (rnd(i, 5) - 0.5) - p0[0], box[0]), y = p0[1] + 0.7 + wrap(rnd(i, 2) * box[1] - p0[1], box[1]), z = p0[2] - box[2] / 2 + wrap(rnd(i, 3) * box[2] + 0.10 * t * (rnd(i, 6) - 0.35) - p0[2], box[2]), p = api.project([x, y, z]); if (p.z < 0.7 || p.x < -30 || p.x > 1110 || p.y < -200 || p.y > 2100) continue;
+      const d = Math.hypot(x - g[0], y - g[1], z - g[2]), b = k * 0.9 / (1 + d * d * 0.30), a = Math.min(0.85, (amb + b) * Math.min(1, (p.z - 0.7) * 1.5) * Math.min(1, (box[1] - (y - p0[1])) * 0.4)), w = Math.min(7, (0.006 + 0.012 * rnd(i, 4) ** 2) * p.k); if (a < 0.012) continue;
+      const q = api.project([x + blur[0], y + blur[1], z + blur[2]]), len = Math.hypot(q.x - p.x, q.y - p.y); c.strokeStyle = c.fillStyle = `rgba(150,${Math.round(176 + 38 * Math.min(1, b))},${Math.round(172 + 83 * Math.min(1, b))},${(a / (1 + len / (6 * w + 1))).toFixed(3)})`;
+      if (len > 1.5) { c.lineWidth = 2 * w; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke(); } else { c.beginPath(); c.arc(p.x, p.y, w, 0, 7); c.fill(); } }
+    c.restore(); };
+  return { at, length, specks };
 }

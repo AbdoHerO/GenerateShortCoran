@@ -50,7 +50,7 @@ as equal, 21:88 can be recited: passage `21_87-88_r97`.
 |---|---|---|---|---|---|---|
 | 1 رحيل إلى البحر | 49.5 s | town + sea writer | in work | | | |
 | 2 وسط الأمواج | 27.7 s | sea writer | done | lead, owner | done 13:02 | |
-| 3 دعاء في الأعماق | 50.8 s | sea writer | in work | | | |
+| 3 دعاء في الأعماق | 50.8 s | sea writer | done, both checks passed (13:33); export waits for the owner on 21:88 | lead: yes | | |
 | 4 نجاة من الشدة | 52.0 s | sea writer | | | | |
 | 5 ظل في أرض خالية | 43.8 s | sea writer | | | | |
 | 6 العودة إلى قومه | 49.4 s | town writer | | | | |
