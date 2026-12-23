@@ -22,6 +22,9 @@ const TRACK = [[-6, -90], [0, -66], [-1.5, -54], [-5.0, -45], [-7.0, -37], [-5.5
 export const WAY = walkway(smooth(TRACK));
 export const nearest = (p) => { let best = 0, m = 1e9; for (let d = 0; d < WAY.len; d += 0.25) { const q = WAY.at(d).p, e = Math.hypot(q[0] - p[0], q[1] - p[1]); if (e < m) { m = e; best = d; } } return best; };
 
-// the men of the settlement: [man, he looks to the right, metres ahead, metres to the right, when he turns round and goes]
-export const men = (P, t, list, o = {}) => list.map(([man, flip, a, r, goes = 1e6]) => goer(P, man, [a, r], { t, goes, flip: !!flip, ...o }));
+// the villagers of people.py in the wool of this settlement: other colours of the same cloth
+const WOOL = { a: { tint: [0.98, 0.90, 0.78], sat: 0.70, expo: 0.92 }, b: { tint: [1.05, 0.98, 0.84], sat: 0.62, expo: 0.80 }, c: { tint: [0.92, 0.86, 0.80], sat: 0.95, expo: 0.88 }, d: { tint: [1.06, 0.96, 0.80], sat: 0.55, expo: 1.02 } };
+export const wool = (g, k) => (k ? { ...g, sat: g.sat * WOOL[k].sat, expo: g.expo * WOOL[k].expo, tint: g.tint.map((v, i) => v * WOOL[k].tint[i]) } : g);
+// the men of the settlement: [man, he looks to the right, metres ahead, metres to the right, when he turns round and goes, his wool]
+export const men = (P, t, list, g, o = {}) => list.map(([man, flip, a, r, goes, k]) => goer(P, man, [a, r], { t, goes: goes ?? 1e6, flip: !!flip, grade: wool(g, k), ...o }));
 export const back = (P, man, spot, o = {}) => P.man(man, 'turn', spot, { still: 16, shade: 0.66, ...o });                       // near the lens, his back to us, cut by the frame

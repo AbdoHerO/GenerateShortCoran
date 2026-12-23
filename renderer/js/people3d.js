@@ -25,7 +25,7 @@
 // Sailors:   stand, beckon (come aboard), chest (welcome), haul (a rope), coil (a rope), oar (the steering oar).
 // Villagers: stand, shake (a calm no), turn (turns his back and walks in).           Pure functions of t.
 const BASE = '../data/plates3d/people', DOES = { sailor: ['stand', 'beckon', 'chest', 'haul', 'coil', 'oar'], villager: ['stand', 'shake', 'turn'],
-  settler: ['stand', 'ears', 'turn'], cloak: ['stand', 'cover'], elder: ['stand', 'talk', 'shake', 'turn', 'point', 'laugh'], seated: ['sit'] };      // people_nuh.py
+  settler: ['ears'], cloak: ['cover'], elder: ['stand', 'talk', 'turn', 'point', 'laugh'], seated: ['sit'] };      // people_nuh.py
 const GRADE = { sat: 1.18, con: 0.35, expo: 1.08, tint: [1.02, 1, 0.97] }, SUN = [0.86, 0.30, -0.46], BLEND = 0.18;
 const get = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error('people3d: missing ' + url); return r; };
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, u) => a + (b - a) * u, sstep = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
@@ -36,7 +36,7 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
   for (const n of names) {
     const [man, list] = n.split(':'), all = DOES[man.replace(/\d+$/, '')]; if (!all) throw new Error('people3d: no man called ' + man);
     const want = list ? list.split(',').map((a) => a.trim()) : all.flatMap((a) => [a, '~' + a]);
-    for (const a of want) { if (!all.includes(a.replace('~', ''))) throw new Error(`people3d: ${man} has no action ${a}`); jobs.add(`${man}/${a}`); if (/^~?(beckon|chest|shake|turn|ears|cover|talk|point|laugh)$/.test(a)) jobs.add(`${man}/${a[0] === '~' ? '~' : ''}stand`); }
+    for (const a of want) { if (!all.includes(a.replace('~', ''))) throw new Error(`people3d: ${man} has no action ${a}`); jobs.add(`${man}/${a}`); if (all.includes('stand') && /^~?(beckon|chest|shake|turn|talk|point|laugh)$/.test(a)) jobs.add(`${man}/${a[0] === '~' ? '~' : ''}stand`); }
   }
   // the same colour grade as the set's shader, on the sprite's own colours
   const graded = (bm, g) => {
@@ -68,7 +68,7 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
   const mix = (f, t) => {
     if (f.still != null) { const s = sheet(f.man, f.action, f.flip); return [[s, Math.min(f.still, s.m.n - 1), 1]]; }
     const S = sheet(f.man, f.action, f.flip), m = S.m, id = +f.man.replace(/\D/g, ''), one = (s, q) => { const p = at(s.m, q); return f.crisp ? [[s, p.reduce((a, b) => (b[1] > a[1] ? b : a))[0], 1]] : p.map(([i, w], k) => [s, i, w, s.v.lean && p[1] ? [s.v.lean[p[0][0]], k ? -p[0][1] : p[1][1]] : null]); };
-    const rest = () => one(sheet(f.man, 'stand', f.flip), t * (0.94 + 0.05 * id) + 1.3 * id + 40);
+    const rest = () => (!DOES[f.man.replace(/\d+$/, '')].includes('stand') ? [[S, 0, 1]] : one(sheet(f.man, 'stand', f.flip), t * (0.94 + 0.05 * id) + 1.3 * id + 40));                          // a man without a standing sheet rests in the first drawing of his action
     if (f.action === 'stand') return rest();
     const from = f.from ?? -1e3, s = (t - from) * f.speed, T = (m.loop[1] - m.loop[0] + 1) / m.fps; let w = f.from == null ? 1 : sstep(-BLEND, 0.02, t - from), q = Math.max(0, s);
     if (f.from == null) q = s + 1e3 * f.speed + 0.37 * T * id + T;                                       // always in the action, each man in his own time

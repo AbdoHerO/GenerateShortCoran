@@ -35,7 +35,7 @@ void main() {
   for (int i = 0; i < ${NV}; i++) { float f = smoothstep(2.0, 4.5, wq[i].z / gap) * exp(-r / (wq[i].z * 26.0)); float th = dot(wv[i].xy, p0) + wv[i].w, s = sin(th), c = cos(th);
     w.z += wv[i].z * f * c; w.xy -= wv[i].xy / wq[i].y * wq[i].x * wv[i].z * f * s; }
   for (int i = 0; i < 8; i++) { if (float(i) >= spN) break; vec2 d = (p0 - sp[i].xy) / sp[i].w; float e = exp(-dot(d, d)); if (e > 0.004) w.z += sp[i].z * (1.0 - pow(1.0 - e, 2.0)) * (0.86 + 0.28 * vn(p0 * 1.5 / sp[i].w + vec2(float(i) * 9.0, t * 2.8))); }
-  if (swH > 0.0) { float d = (dot(p0, sw.xy) - sw.z) / sw.w, e = exp(-d * d); w.z += swH * e; w.xy -= sw.xy * 0.62 * d * e * swH; }
+  if (swH > 0.0) { float d = (dot(p0, sw.xy) - sw.z) / sw.w, e = exp(-d * d); w.z += swH * e * (0.90 + 0.20 * vn(vec2(dot(p0, vec2(-sw.y, sw.x)) * 0.07, 3.5))); w.xy -= sw.xy * 0.62 * d * e * swH; }
   if (shoreK > 0.0) { w.z *= die; w.xy = mix(p0, w.xy, die); } wp = w; vec3 q = w - cP; float c = dot(q, cF); gl_Position = vec4(dot(q, cR) / cTan.x, dot(q, cU) / cTan.y, c * 1.0000667 - 0.4000133, c);
 }`;
 const FS = `#version 300 es
@@ -60,7 +60,7 @@ void main() {
   for (int i = 0; i < ${NW}; i++) { float f = smoothstep(1.2, 4.0, wq[i].z / foot * 1.0); if (f < 0.01) continue; float th = dot(wv[i].xy, p0) + wv[i].w, s = sin(th), c = cos(th), A = wv[i].z * f, q = wq[i].x * A / wq[i].y;
     xx -= q * wv[i].x * wv[i].x * c; yy -= q * wv[i].y * wv[i].y * c; xy -= q * wv[i].x * wv[i].y * c; sx -= A * wv[i].x * s; sy -= A * wv[i].y * s;
     lag -= q * wq[i].y * wq[i].y * cos(th + 0.55); }
-  float se = 0.0; if (swH > 0.0) { float d = (dot(p0, sw.xy) - sw.z) / sw.w, e = exp(-d * d), g1 = -2.0 * d * e * swH / sw.w; se = e * smoothstep(1.6, -0.5, d); sx += sw.x * g1; sy += sw.y * g1; }
+  float se = 0.0; if (swH > 0.0) { float d = (dot(p0, sw.xy) - sw.z) / sw.w, e = exp(-d * d), g1 = -2.0 * d * e * swH / sw.w; se = e * smoothstep(1.4, 0.15, d); sx += sw.x * g1; sy += sw.y * g1; }
   float well = 0.0; for (int i = 0; i < 8; i++) { if (float(i) >= spN) break; vec2 d = (p0 - sp[i].xy) / sp[i].w; float e = exp(-dot(d, d)); float m1 = 4.0 * e * (1.0 - e) * sp[i].z / sp[i].w, l1 = length(d); sx -= d.x * m1; sy -= d.y * m1; float rg1 = 0.16 * sin(l1 * 7.0 - t * 7.5) * exp(-l1 * 0.62) * smoothstep(0.5, 1.3, l1) * min(1.0, sp[i].z * 5.0); sx += rg1 * d.x / max(l1, 0.1); sy += rg1 * d.y / max(l1, 0.1); well = max(well, exp(-0.45 * dot(d, d)) * min(1.0, sp[i].z * 5.0)); }
   float J = xx * yy - xy * xy; vec3 n = normalize(cross(vec3(xx, xy, sx), vec3(xy, yy, sy)));
   // ripples blown by the wind: slopes of a noise that runs over the water, only as fine as a pixel can show
@@ -78,6 +78,8 @@ void main() {
   // the water itself: dark, greener where a crest is thin and the light behind the clouds comes through it
   float high = smoothstep(0.6, 5.2, wp.z - 0.55 * swH), thin = high * (0.35 + 0.65 * pow(max(dot(-v, normalize(vec3(skyV.xy, 0.12))), 0.0), 2.0)) * (0.5 + 0.5 * (1.0 - nv));
   vec3 c = deep * (0.75 + 0.5 * n.z * smoothstep(-5.0, 4.0, wp.z)) + crest * thin * body; c = mix(c, sky(r), fr);
+  if (swH > 0.0) { vec2 ax = vec2(-sw.y, sw.x); float al = dot(p0, ax), up1 = dot(p0, sw.xy), bend = 1.6 * fb(vec2(al * 0.12, up1 * 0.05)), ln = 0.62 * fb(vec2(al * 0.75 + bend, up1 * 0.11 + t * 0.20)) + 0.38 * fb(vec2(al * 2.3 + 2.0 * bend, up1 * 0.30 + t * 0.35)), w1 = smoothstep(0.05, 0.45, se);      // the face of the great wave: water drawn up into it, thin and light at the crest
+    vec3 body1 = mix(deep * 1.5, crest * 1.25, smoothstep(0.35, 1.0, se)); c = mix(c, body1 * (0.30 + 1.55 * smoothstep(0.24, 0.78, ln)) + 0.10 * sky(vec3(0.0, 0.0, 1.0)), 0.82 * w1); }
   // the lamp: a broken warm path on the slopes that face it, and its glow in the foam
   vec3 l = lampP - wp; float ld = length(l); l /= ld; vec3 hv = normalize(l + v); float nh = max(dot(n, hv), 0.0), at = 1.0 / (1.0 + ld * ld * 0.018), ll = max(dot(n, l), 0.0); vec3 warm = lampC * at; c += warm * (1.3 * pow(nh, 260.0) + 0.16 * pow(nh, 40.0) + 0.012 * ll);
   // a light below the surface: it glows through the water, bent by the waves
@@ -92,12 +94,12 @@ void main() {
   float tuft = fb(p0 * 0.95 + 41.0), brk = 0.90 * smoothstep(0.66, 0.16, J - up + 0.95 * (tuft - 0.5) + 0.35 * (big - 0.5)), old = smoothstep(0.98, 0.40, lag - up + 0.9 * (big - 0.5)) * 0.60;
   vec2 wq2 = p0 + 0.9 * vec2(fb(p0 * 0.8) - 0.5, fb(p0 * 0.8 + 31.0) - 0.5); float net = 1.0 - abs(2.0 * fb(wq2 * 1.05 + 5.0) - 1.0), bub = mix(0.5, fb(p0 * 5.2 + 9.0), d1), mic = mix(0.5, fb(p0 * 19.0), d2);
   float grain = 0.55 * smoothstep(0.22, 0.78, bub) + 0.45 * smoothstep(0.25, 0.75, mic), strk = smoothstep(0.50, 0.80, fb(vec2(dot(p0, wind) * 0.09, dot(p0, wx) * 0.9))) * 0.34;
-  if (swH > 0.0) { vec2 ax = vec2(-sw.y, sw.x); float st = fb(vec2(dot(p0, ax) * 0.55, dot(p0, sw.xy) * 0.10 + t * 0.25)), hi = se * smoothstep(0.10, 0.60, se); brk = mix(brk, 0.30 * brk, hi); old = mix(old, 0.0, hi); brk = max(brk, smoothstep(0.90 - 0.42 * smoothstep(0.42, 0.72, st), 1.0, se) * 0.92); old = max(old, 0.62 * smoothstep(0.52, 0.78, st) * smoothstep(0.35, 0.9, se)); }
+  if (swH > 0.0) { vec2 ax = vec2(-sw.y, sw.x); float st = fb(vec2(dot(p0, ax) * 0.55, dot(p0, sw.xy) * 0.10 + t * 0.25)), hi = se * smoothstep(0.10, 0.60, se); brk = mix(brk, 0.30 * brk, hi); old = mix(old, 0.0, hi); brk = max(brk, smoothstep(0.93 - 0.50 * smoothstep(0.38, 0.70, st), 1.0, se)); old = max(old, 0.60 * smoothstep(0.46, 0.74, st) * smoothstep(0.25, 0.85, se)); }
   if (well > 0.01) { brk = max(brk, 0.62 * smoothstep(0.55, 1.0, well)); old = max(old, 0.55 * well); }
   if (hull2.x > 0.0) { float w = max(out_, 0.0); brk = max(brk, exp(-w / 0.50) * 0.95 * hull2.z); old = max(old, exp(-w / 2.4) * 0.60 * hull2.z); c *= 1.0 - 0.45 * exp(-w / 0.9); }
   float f1 = smoothstep(1.00 - brk, 1.42 - brk, 0.18 + 0.95 * grain * (0.55 + 0.9 * tuft)), f2 = smoothstep(1.0 - max(old, strk), 1.25 - max(old, strk), 0.62 * net * net + 0.42 * grain);
   float f = clamp(max(max(f1, f2 * 0.80) * foamK, inshore * (0.35 + 0.8 * net)), 0.0, 1.0) * (0.45 + 0.75 * grain) * smoothstep(420.0, 60.0, dist); f = min(f, 1.0);
-  vec3 fl = foamC * (skyD * 2.0 + skyL * skyK * 0.62 * max(dot(n, normalize(skyV + vec3(0, 0, 0.6))), 0.0) + warm * (0.05 + 0.34 * ll) * (0.5 + 0.8 * grain)); c = mix(c, fl, f * 0.88);
+  vec3 fl = foamC * (skyD * 2.0 + skyL * skyK * 0.62 * max(dot(n, normalize(skyV + vec3(0, 0, 0.6))), 0.0) + warm * (0.05 + 0.34 * ll) * (0.5 + 0.8 * grain)); c = mix(c, fl, f * 0.88); if (swH > 0.0) c = mix(c, foamC * (0.50 + 0.45 * grain), f * smoothstep(0.30, 0.85, se) * 0.85);
   c += foamC * drop * 0.30 * rain; c = mix(mist, c, exp(-dist * haze)); o = vec4(grade(pow(max(c, 0.0), vec3(1.0 / 2.2))), 1.0);
 }`;
 const FILL_VS = `#version 300 es

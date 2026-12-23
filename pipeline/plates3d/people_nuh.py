@@ -93,31 +93,28 @@ def a_sit(t, w):
              AL=V(-.12, -.34, .10), AR=V(.12, -.30, .10), foL=V(58, 0, 0), foR=V(-58, 0, 0), shL=V(0, -.004, .004 * s), shR=V(0, -.004, .004 * s)); return mix(P_(), P_(**S), u)
 
 
-SETTLER, ELDER = ("stand", "ears", "turn"), ("stand", "talk", "shake", "turn", "point", "laugh")
+# Only what the villagers and sailors of people.py do not have: 11 actions. The rest of the crowd are villagers in other cloth colours; a second
+# man is the mirrored drawing of the first (yn_town.js: mirrored). Few drawings (people3d.js melts one into the next), and only as large as needed.
 P.ACTIONS["stand"] = {**P.ACTIONS["stand"], "pose": a_wait}
 P.ACTIONS.update({
-    "ears": dict(pose=a_ears, lead=3.0, t=[1.0 * i / 16 for i in range(17)] + [1.35, 1.7, 2.05, 2.4, 2.75], fps=16, loop=[16, 21], mode="pingpong", swing=1.7, yaw=-30),
-    "cover": dict(pose=a_cover, lead=3.0, t=[1.2 * i / 18 for i in range(19)] + [1.55, 1.9, 2.25, 2.6, 2.95], fps=15, loop=[18, 23], mode="pingpong", swing=1.8, yaw=-30),
-    "talk": dict(pose=a_talk, lead=3.0, t=[.70 * i / 12 for i in range(12)] + P.swing(.70, 1.3, 10), fps=12 / .70, loop=[12, 22], mode="pingpong", swing=1.3, yaw=-30),
-    "point": dict(pose=a_point, lead=3.0, t=[.80 * i / 13 for i in range(13)] + P.swing(.80, 1.4, 8), fps=13 / .80, loop=[13, 21], mode="pingpong", swing=1.4, yaw=-30),
-    "laugh": dict(pose=a_laugh, lead=3.0, t=[.60 * i / 10 for i in range(10)] + P.swing(.60, 1.25, 24), fps=10 / .60, loop=[10, 34], mode="pingpong", swing=1.25, yaw=-30),
-    "sit": dict(pose=a_sit, lead=4.0, t=[1.9 * i / 7 for i in range(8)], fps=3.7, loop=[0, 7], mode="pingpong", swing=2.6, yaw=-205),
+    "ears": dict(pose=a_ears, lead=3.0, t=[1.0 * i / 10 for i in range(11)] + [1.4, 1.85, 2.3, 2.75], fps=10, loop=[10, 14], mode="pingpong", swing=1.7, yaw=-30),
+    "cover": dict(pose=a_cover, lead=3.0, t=[1.2 * i / 13 for i in range(14)] + [1.65, 2.1, 2.55, 3.0], fps=13 / 1.2, loop=[13, 17], mode="pingpong", swing=1.8, yaw=-30),
+    "talk": dict(pose=a_talk, lead=3.0, t=[.70 * i / 7 for i in range(7)] + P.swing(.70, 1.3, 6), fps=7 / .70, loop=[7, 13], mode="pingpong", swing=1.3, yaw=-30),
+    "point": dict(pose=a_point, lead=3.0, t=[.80 * i / 8 for i in range(8)] + P.swing(.80, 1.4, 3), fps=8 / .80, loop=[8, 11], mode="pingpong", swing=1.4, yaw=-30),
+    "laugh": dict(pose=a_laugh, lead=3.0, t=[.60 * i / 6 for i in range(6)] + P.swing(.60, 1.25, 14), fps=6 / .60, loop=[6, 20], mode="pingpong", swing=1.25, yaw=-30),
+    "sit": dict(pose=a_sit, lead=4.0, t=[1.9 * i / 4 for i in range(5)], fps=2.1, loop=[0, 4], mode="pingpong", swing=2.6, yaw=-205),
 })
 MEN = {
     # Nuh's people: undyed and earth-dyed wool, shorter and plainer than the villagers
-    "settler1": dict(does=SETTLER, tall=1.01, girth=1.03, skin="#a37a60", seed=71, base="#a8794c", trim="#5d3d29", hem=.24, flare=.252, cuff=.074, sash=dict(col="#4a3325"), head=dict(kerchief="#8a6a48")),
-    "settler2": dict(does=SETTLER, tall=.975, girth=1.10, skin="#93694f", seed=83, base="#6f5340", trim="#b99667", hem=.20, flare=.256, cuff=.078, sash=dict(col="#a5713f"), head=dict(wound="#b59a72", end=152, tail=.10)),
-    "settler3": dict(does=("stand", "turn"), tall=1.03, girth=.98, skin="#b38c72", seed=89, base="#b8a07a", trim="#6d4a30", hem=.22, flare=.248, cuff=.072, coat=dict(col="#6d5038", trim="#3a271b"), head=dict(kerchief="#a5713f")),
+    "settler2": dict(does=("ears",), tall=.975, girth=1.10, skin="#93694f", seed=83, base="#6f5340", trim="#b99667", hem=.20, flare=.256, cuff=.078, sash=dict(col="#a5713f"), head=dict(wound="#b59a72", end=152, tail=.10)),
     # in a cloak: a wide cloth over the head and the shoulders, one hand holds it at the breast
-    "cloak1": dict(does=("stand", "cover"), cloak=True, tall=1.03, girth=1.02, skin="#a67d64", seed=97, base="#b29468", trim="#6b4a33", hem=.18, flare=.250, cuff=.072, sash=dict(col="#4a3325"), head=dict(cloth="#76533a", side=.80, back=.98)),
+    "cloak1": dict(does=("cover",), cloak=True, tall=1.03, girth=1.02, skin="#a67d64", seed=97, base="#b29468", trim="#6b4a33", hem=.18, flare=.250, cuff=.072, sash=dict(col="#4a3325"), head=dict(cloth="#76533a", side=.80, back=.98)),
     # the chiefs: long robes of finer cloth with broad woven borders, a coat, a fuller wound cloth
-    "elder1": dict(does=ELDER, tall=1.03, girth=1.13, skin="#a67d64", seed=101, base="#cbb48c", trim="#7a4230", trim_w=.045, hem=.085, flare=.275, cuff=.098, coat=dict(col="#6c382b", trim="#b88f54"), head=dict(wound="#dcc79e", end=-152, tail=.16)),
-    "elder2": dict(does=ELDER, tall=1.00, girth=1.17, skin="#93694f", seed=113, base="#a4572f", trim="#e2c68a", trim_w=.050, hem=.085, flare=.272, cuff=.100, sash=dict(col="#e0bd78"), head=dict(wound="#7a4a30", end=150, tail=.15)),
-    "elder3": dict(does=ELDER, tall=1.05, girth=1.04, skin="#b38c72", seed=127, base="#5a3a3f", trim="#d9b36c", trim_w=.048, hem=.085, flare=.268, cuff=.098, coat=dict(col="#c79a5a", stripe=("#a87a42", .055), trim="#5a3a22"), head=dict(wound="#c9ab78", end=-150, tail=.15)),
+    "elder1": dict(does=("stand", "talk", "turn", "point"), tall=1.03, girth=1.13, skin="#a67d64", seed=101, base="#cbb48c", trim="#7a4230", trim_w=.045, hem=.085, flare=.275, cuff=.098, coat=dict(col="#6c382b", trim="#b88f54"), head=dict(wound="#dcc79e", end=-152, tail=.16)),
+    "elder2": dict(does=("stand", "turn", "laugh"), tall=1.00, girth=1.17, skin="#93694f", seed=113, base="#a4572f", trim="#e2c68a", trim_w=.050, hem=.085, flare=.272, cuff=.100, sash=dict(col="#e0bd78"), head=dict(wound="#7a4a30", end=150, tail=.15)),
     # simple men who sit with their backs to us
     "seated1": dict(does=("sit",), tall=1.00, girth=1.05, skin="#a37a60", seed=131, base="#b39a74", trim="#8a7050", hem=.16, flare=.26, cuff=.074, head=dict(wound="#d0bb94", end=160, tail=.10)),
     "seated2": dict(does=("sit",), tall=.97, girth=1.10, skin="#93694f", seed=139, base="#8a6a4a", trim="#6a4e36", hem=.16, flare=.26, cuff=.074, head=dict(cap="#b79a6c")),
-    "seated3": dict(does=("sit",), tall=1.02, girth=1.00, skin="#b38c72", seed=149, base="#9c7b62", trim="#7a5c46", hem=.16, flare=.26, cuff=.074, head=dict(kerchief="#c9b48c")),
 }
 P.MEN.update(MEN)
 
@@ -194,6 +191,9 @@ class Man(P.Man):
         for s, k in ((1, "L"), (-1, "R")):
             self.put(f"hand{k}_point", v * V(s, 1, 1) + J["hand" + k], f if s > 0 else [q[::-1] for q in f], self.o["face"].data.materials[0])
 
+    def shoot(self, path, size, crop=None, samples=14):
+        super().shoot(path, size, crop, samples)
+
     def pose(self, action, rv, hs, M, p, t):
         super().pose(action, rv, hs, M, p, t); k = self.w["tall"]
         for s in "LR":
@@ -231,5 +231,5 @@ if __name__ == "__main__":
         for man in MEN:
             for mirror in (False, True):
                 k = "~" if mirror else ""; acts = [a for a in MEN[man]["does"] if f"{man}:{k}{a}" in rest or man in rest]
-                if acts:
-                    P.build(man, acts, mirror)
+                for a in acts:                                                                          # px per metre: the men with their fingers in their ears and the cloaked one stand near the lens
+                    P.PPM = 400 if a in ("ears", "cover") else 280; P.build(man, [a], mirror)
