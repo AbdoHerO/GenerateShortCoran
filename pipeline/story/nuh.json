@@ -410,7 +410,16 @@
       ]
      }
     ],
-    "sfx": []
+    "sfx": [
+     {"type": "wind", "start": 0, "end": 28.34, "gain": 0.1},
+     {"type": "crickets", "start": 28.34, "end": 35.03, "gain": 0.06},
+     {"type": "wind", "start": 35.03, "end": 66.13, "gain": 0.1},
+     {"type": "steps", "start": 35.33, "end": 41.02, "period": 0.56, "offset": 35.93, "gain": 0.07},
+     {"type": "steps", "start": 36.73, "end": 41.82, "period": 0.61, "offset": 37.33, "gain": 0.05},
+     {"type": "hits", "kind": "cloth", "start": 48.11, "end": 49.71, "at": [48.56, 49.16], "gain": 0.06},
+     {"type": "hits", "kind": "cloth", "start": 52.71, "end": 54.31, "at": [53.21, 53.66], "gain": 0.08},
+     {"type": "crickets", "start": 66.13, "end": 82.07, "gain": 0.06}
+    ]
    },
    {
     "n": 2,
@@ -441,7 +450,9 @@
       ]
      }
     ],
-    "sfx": []
+    "sfx": [
+     {"type": "wind", "start": 0, "end": 73.97, "gain": 0.11}
+    ]
    },
    {
     "n": 3,
@@ -470,7 +481,9 @@
       ]
      }
     ],
-    "sfx": []
+    "sfx": [
+     {"type": "wind", "start": 0.0, "end": 77.52, "gain": 0.15}
+    ]
    },
    {
     "n": 4,
@@ -532,7 +545,16 @@
       ]
      }
     ],
-    "sfx": []
+    "sfx": [
+     {"type": "rain", "start": 0.0, "end": 87.02, "gain": 0.45},
+     {"type": "wind", "start": 0.0, "end": 87.02, "gain": 0.12},
+     {"type": "brook", "start": 13.4, "end": 23.75, "gain": 0.45},
+     {"type": "waves", "start": 23.6, "end": 37.6, "gain": 0.35},
+     {"type": "creak", "start": 23.9, "end": 40.0, "at": [24.1, 26.4, 28.9, 31.6, 34.8, 38.2], "gain": 0.3},
+     {"type": "sea", "start": 37.2, "end": 76.1, "gain": 0.35},
+     {"type": "sea", "start": 75.6, "end": 83.0, "gain": 0.9},
+     {"type": "sea", "start": 82.6, "end": 87.02, "gain": 0.35}
+    ]
    },
    {
     "n": 6,

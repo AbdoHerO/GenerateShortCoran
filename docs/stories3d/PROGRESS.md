@@ -114,3 +114,6 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
 - Nuh sprites: 10 to 12 actions only, after the Musa films and the last Yunus plates.
 - 18:21: **`musa_khidr_part5_yt.mp4` exported and checked** (56.7 s, 46 MB, no black or frozen frames, -15.6 LUFS, voice heard back 86 to 99 %, sheet looked at). Finished Musa films: recitation 1, 5, 6; YouTube 5. Eight to go, about 35 min each
   while the writers work beside them. `check_video.sh` hears the voice with a longer limit now. Weekly usage 96 %.
+- 18:50: **`musa_khidr_part2_yt.mp4` exported and checked** (52.5 s, voice heard back 99 to 100 %, no black or frozen frames, sheet looked at). Next in the queue: `video 2`, `video 4`, `videoyt 4`, `6`, `1`, `video 3`, `videoyt 3`.
+  **Yunus Parts 1 and 6: review fixes accepted** (`out/wip/yn3d_fixes_town.png`). Part 1 can be exported. Part 6 waits for the plate `town_lane v2` (in the queue after the other Yunus plates); then `heal.py town_lane v2`
+  (starts by itself: scratchpad `heal_v2.sh`), SET3D and MOTION again on the real plate, then its export. Weekly usage 97 % at 18:40.

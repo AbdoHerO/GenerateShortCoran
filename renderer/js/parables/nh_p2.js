@@ -18,7 +18,7 @@
 //   dare   «فأتنا بما تعدنا»                   the chiefs, nearer
 //   behind «إن كنت من الصادقين»                over their shoulders: his light has not moved back
 //   answer 11:33 «قال إنما يأتيكم به الله»       his light before the open plain, one long quiet view
-//   last   «وما أنتم بمعجزين»                  the whole place, still
+//   last   «بمعجزين»                           the whole place, still
 //   end card                                  the evening sky over the plain, his light below
 import { film, light, onWords, talk } from '../story3d.js';
 import { people } from '../people3d.js';
@@ -31,24 +31,24 @@ async function setup(K_, D) {
   const L = K.lerp, io = K.ease.inOutSine, pr = K.prog, ss = K.sstep, dur = D.duration, said = sayings(D), hook = K.card('hook').end, out = K.card('outro').start;
   const rec = (D.quran || []).filter((q) => q.words?.length), Q = rec.flatMap((q) => q.words), at = (v, i, x, d = 0) => (rec.length ? rec.find((q) => q.verse === v).words[i].s : said(x)) - d;      // recited (the reel) or told (YouTube)
   const T = { chiefs: hook + 0.12, down: said('فكيف') - 0.12, ask: said('قال نوح عليه') - 0.35, reward: said('ولكن ثواب') - 0.12, weak: said('وكأنهم') - 0.35, stay: said('وليس من') - 0.35,
-    between: at('11:32', 0, 'قالوا', 0.35), dare: at('11:32', 6, 'ولم يردوا', 0.12), behind: at('11:32', 9, 'ولهذا عدلوا', 0.12), answer: at('11:33', 0, 'قال نوح لقومه', 0.20), last: at('11:33', 7, 'ولستم', 0.12), end: out - 0.50 };
+    between: at('11:32', 0, 'قالوا', 0.35), dare: at('11:32', 6, 'ولم يردوا', 0.12), behind: at('11:32', 9, 'ولهذا عدلوا', 0.12), answer: at('11:33', 0, 'قال نوح لقومه', 0.20), last: at('11:33', 8, 'ولستم', 0.10), end: out - 0.50 };
   const P = await people(K, ['elder1:stand,talk,turn', 'elder2:stand', 'seated1:sit', 'seated2:sit'], { grade: LATE, sun: [0.78, 0.46, -0.40], base: D.basePeople });
   const st = () => F.sets.nuh_late, haze = (c, api, t, q = [2, 4, 0.2], o = {}) => dust(c, K, api, t, { at: q, t0: -4, t1: dur, n: 110, spread: [8, 5], rise: 0.35, wind: 0.8, size: 0.9, a: 0.10, life: 5, col: '244,208,164', ...o });
   const t1 = { set: 'nuh_late', id: 't1', grade: LATE }, w1 = { set: 'nuh_late', id: 'w1', grade: LATE }, u1 = { set: 'nuh_late', id: 'u1', grade: LATE };
   const says = (t, a, b, k = 0.42) => k * talk(K, t, a, b), him = (id, spot, t, o = {}) => light('nuh', spot, { tilt: 0.02 * Math.sin(t * 1.3), ...o });
-  const YOU = [8.4, -1.35], OUT = [9.6, 0.15], SHADE = [9.4, 0.35];                                            // where he stands: before the steps, seen from the steps, by the low wall
+  const YOU = [8.4, -1.35], OUT = [11.0, 0.15], SHADE = [9.4, 0.35];                                            // where he stands: before the steps, seen from the steps, by the low wall
 
   // ---- the chiefs on the steps: a point of step k (0 the lowest, 4 the terrace) of nuh_town.py
   const step = (x, k) => [x, 9.2 - (4 - k) * 0.36 + (k === 4 ? 0.42 : 0.10), st().groundZ('t1', 5.6, 9.2) - 0.02 + (k + 1) * 0.19];
   const PLACE = { elder1: [4.35, 4], elder2: [5.55, 3], third: [6.80, 4] }, chief = (man, action, o = {}) => P.man(man, action, { at: step(...PLACE[man]) }, o);
   const third = () => mirrored(P.man('elder1', 'stand', { at: step(...PLACE.third) }, { grade: wool(LATE, 'c') }));                  // the third chief: the drawing of the first one turned over, in another cloth
-  const chiefs = (t, a = {}) => [third(), chief('elder1', ...(a.elder1 || ['stand'])), chief('elder2', ...(a.elder2 || ['stand']))];
+  const chiefs = (t, a = {}) => [third(), chief('elder1', ...(a.elder1 || ['stand'])), chief('elder2', (a.elder2 || ['stand'])[0], { grade: wool(LATE, 'b'), ...(a.elder2 || [])[1] })];
   const on = (man, up) => { const [x, y, z] = step(...PLACE[man]); return [x, y, z + up]; };
   // ---- the simple men by the wall: from behind, near the lens, soft, cut by the frame
   const sits = (t, list, o = {}) => list.map(([man, a, r, b, k, turned]) => { const f = P.man(man, 'sit', [a, r], { blur: b, shade: 0.80, grade: wool(LATE, k), ...o }); return turned ? mirrored(f) : f; });
 
   const shots = [
-    { a: 0, b: T.chiefs, ...t1, cam: (u) => ({ x: L(-0.25, 0.05, io(u)), z: L(-0.2, 0.4, io(u)), yaw: L(-3.4, -2.6, io(u)) }), focus: { dist: 8.4, k: 1.2 }, over: (c) => band(c, 0.8, [196, 184, 190]), under: (c, api, t) => haze(c, api, t), cast: (t) => together([...chiefs(t), him('t1', YOU, t)]) },
+    { a: 0, b: T.chiefs, ...t1, cam: (u) => ({ x: L(-0.10, 0.10, io(u)), z: L(0, 0.6, io(u)), yaw: L(-1.9, -2.3, io(u)), pitch: L(1.8, 1.2, io(u)) }), focus: { dist: 8.4, k: 1.2 }, over: (c) => band(c, 0.8, [196, 184, 190]), under: (c, api, t) => haze(c, api, t), cast: (t) => together([...chiefs(t), him('t1', YOU, t)]) },
     { a: T.chiefs, b: T.down, ...t1, cam: (u) => aim(st(), 't1', on('elder2', 0.55), L(560, 540, io(u)), 860, { x: L(0.30, 0.05, io(u)), z: L(1.8, 2.6, io(u)), y: L(-0.15, -0.05, u) }), focus: { dist: 9.4, k: 1.3 }, under: (c, api, t) => haze(c, api, t), cast: (t) => together(chiefs(t, { elder1: ['talk', { from: said('إنك لست') - 0.35, to: T.down }] })) },
     { a: T.down, b: T.ask, ...t1, cam: (u) => ({ x: L(0.15, -0.20, u), z: L(0.3, -0.1, u), yaw: L(-1.2, -2.2, u) }), focus: { dist: 9, k: 1.0 }, under: (c, api, t) => haze(c, api, t), cast: (t) => together([...chiefs(t, { elder1: ['talk', { from: T.down - 3, to: T.ask - 0.9 }] }), him('t1', YOU, t)]) },
     { a: T.ask, b: T.reward, ...w1, cam: (u) => ({ x: L(-0.25, 0.25, u), z: L(-0.2, 1.0, io(u)), yaw: L(-0.6, 0.6, u) }), focus: { dist: 9.6, k: 1.0 }, over: (c, api, t) => birds(c, K, t, { n: 5, y: 430, v: 70, x0: 40, s: 9, from: T.ask, seed: 2, col: 'rgba(80,56,48,0.7)' }), under: (c, api, t) => haze(c, api, t, [0, -4, 0.2]), cast: (t) => [him('w1', OUT, t, { say: says(t, T.ask + 0.4, T.reward) })] },
@@ -57,10 +57,10 @@ async function setup(K_, D) {
     { a: T.stay, b: T.between, ...u1, cam: (u) => aim(st(), 'u1', st().spot('u1', ...SHADE).map((v, i) => v + (i === 2 ? 0.8 : 0)), L(500, 540, io(u)), 880, { x: L(0.35, 0.10, io(u)), z: L(1.5, 2.3, io(u)) }), focus: { dist: 7.4, k: 2.0 }, under: (c, api, t) => haze(c, api, t, [-6, 2, 0.2]), cast: (t) => together([him('u1', SHADE, t, { say: says(t, T.stay + 0.3, T.between - 0.6) }), ...sits(t, [['seated1', 7.6, -1.55, 6, 'c', true], ['seated2', 5.4, 1.55, 9]])]) },
     { a: T.between, b: T.dare, ...t1, cam: (u) => ({ x: L(-0.25, 0.15, u), z: L(-0.3, 0.3, io(u)), yaw: L(-2.8, -1.8, u) }), focus: { dist: 9, k: 0.9 }, under: (c, api, t) => haze(c, api, t), cast: (t) => together([...chiefs(t, { elder1: ['talk', { from: T.between + 0.2, to: T.dare - 0.3 }] }), him('t1', YOU, t)]) },
     { a: T.dare, b: T.behind, ...t1, cam: (u) => aim(st(), 't1', on('elder2', 0.60), L(600, 570, io(u)), 850, { x: L(-0.30, 0.0, io(u)), z: L(2.2, 2.9, io(u)), y: L(-0.10, 0, u) }), focus: { dist: 9.4, k: 1.3 }, under: (c, api, t) => haze(c, api, t), cast: (t) => together(chiefs(t, rec.length ? { elder1: ['talk', { from: T.dare, to: T.behind }] } : {})) },
-    { a: T.behind, b: T.answer, ...w1, cam: (u) => ({ x: L(0.25, -0.15, u), z: L(-0.3, 0.3, io(u)), y: L(0.10, 0, u), yaw: L(0.7, -0.4, u) }), focus: { dist: 9.6, k: 1.1 }, under: (c, api, t) => haze(c, api, t, [0, -4, 0.2]), cast: (t) => together([him('w1', OUT, t), back(P, 'elder1', [3.9, 1.05], { blur: 5 })]) },
+    { a: T.behind, b: T.answer, ...w1, cam: (u) => ({ x: L(0.25, -0.15, u), z: L(-0.3, 0.3, io(u)), y: L(0.10, 0, u), yaw: L(0.7, -0.4, u) }), focus: { dist: 9.6, k: 1.1 }, under: (c, api, t) => haze(c, api, t, [0, -4, 0.2]), cast: (t) => together([him('w1', OUT, t), back(P, 'elder1', [3.6, 1.24], { blur: 6 })]) },
     { a: T.answer, b: T.last, ...w1, cam: (u) => ({ x: L(-0.20, 0.25, u), z: L(0.9, 1.9, io(u)), yaw: L(-0.4, 0.5, u) }), focus: { dist: 8.4, k: 1.2 }, over: (c, api, t) => birds(c, K, t, { n: 4, y: 400, v: 64, x0: 20, s: 9, from: T.answer, seed: 6, col: 'rgba(80,56,48,0.7)' }), under: (c, api, t) => haze(c, api, t, [0, -4, 0.2]), cast: (t) => [him('w1', OUT, t, { say: rec.length ? 0.4 * onWords(Q, t) : says(t, T.answer + 0.2, T.last) })] },
     { a: T.last, b: T.end, ...t1, cam: (u) => ({ x: L(0.30, -0.20, u), z: L(0.4, -0.4, io(u)), y: L(0, 0.3, u), yaw: L(-1.6, -2.8, u) }), focus: { dist: 9, k: 0.8 }, under: (c, api, t) => haze(c, api, t), cast: (t) => together([...chiefs(t), him('t1', YOU, t, { say: rec.length ? 0.4 * onWords(Q, t) : says(t, T.last, T.end - 0.6) })]) },
-    { a: T.end, b: dur + 1, ...w1, x: 0.5, cam: (u, t) => { const e = io(pr(t, T.end, dur)); return { x: L(0.10, -0.15, e), z: L(0.3, -0.2, e), y: L(0.1, 0.4, e), yaw: L(-0.5, 0.3, e), pitch: L(2.0, 4.2, e) }; }, over: (c, api, t) => birds(c, K, t, { n: 5, y: 1000, v: 60, x0: 60, s: 8, from: T.end, seed: 9, col: 'rgba(80,56,48,0.6)' }), under: (c, api, t) => haze(c, api, t, [0, -4, 0.2]), cast: (t) => [him('w1', [7.4, 0.05], t)] },
+    { a: T.end, b: dur + 1, ...w1, x: 0.5, cam: (u, t) => { const e = io(pr(t, T.end, dur)); return { x: L(0.10, -0.15, e), z: L(0.3, -0.2, e), y: L(0.1, 0.4, e), yaw: L(-0.5, 0.3, e), pitch: L(2.0, 4.2, e) }; }, over: (c, api, t) => birds(c, K, t, { n: 5, y: 1000, v: 60, x0: 60, s: 8, from: T.end, seed: 9, col: 'rgba(80,56,48,0.6)' }), under: (c, api, t) => haze(c, api, t, [0, -4, 0.2]), cast: (t) => [him('w1', [8.6, 1.78], t)] },
   ];
   for (const s of shots) Object.defineProperty(s, 'layers', { get: () => order(F.sets[s.set].layers(s.id)) });
   F = await film(K, D, { base: D.base3d, sets: { nuh_late: ['t1', 'w1', 'u1'] }, shots });
