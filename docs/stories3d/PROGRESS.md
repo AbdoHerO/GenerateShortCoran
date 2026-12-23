@@ -63,7 +63,9 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   opening), the hours of the long walk shown by light only.
 
 ## Nuh عليه السلام: texts ready 23 Dec 14:20, no pictures yet
-- `pipeline/story/nuh.json` (check PASSED, 7 parts); six passages fetched, the five recited ones verified (PASSED) and prepared; voice being recorded. Brief: `BRIEF_NUH.md`.
+- `pipeline/story/nuh.json` (check PASSED, 7 parts); six passages fetched, the five recited ones verified (PASSED) and prepared; voice recorded (14:36), parts prepared: 78, 66, 64, 61, 70, 71 and 60 s. Brief: `BRIEF_NUH.md`.
+- Voice, for the owner's ear: p5_03 «ونادى نوح ابنه» (never recognised: the two words run together); also under the threshold, only long vowels: p3_02, p3_03, p3_05, p3_06, p4_02, p6_03, p6_07, p7_04.
+  Very short sentences are clearer at speed 0.8.
 - The reciter joins Hud 41-45 (and no clean cut at 48; 48 has a word without timing): these verses are told from the tafsir. Al-Qamar 11-14, Al-Ankabut 15 and
   As-Saffat 75-79 are recited for the same events. 71:7 has two very short word timings: told, not recited. `11_48-49_r97` is a text source only.
 - Next: sets and sprites (list in the brief), when the Yunus writers are free.
