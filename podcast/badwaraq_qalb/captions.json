@@ -1,0 +1,403 @@
+{
+ "_doc": "Instagram / Facebook captions for the «صفاء القلب» reels (Bidoon Waraq podcast, Dr Ahmed Al-Arabi), owner request 2026-12-23: Arabic first, then English. Written from each film; no Quran or hadith text is quoted. Sent by pipeline/podcast_copy.py --project badwaraq_qalb.",
+ "meta": {
+  "credit_ar": "🎙️ د. أحمد العربي · بودكاست بدون ورق",
+  "credit_en": "🎙️ Dr. Ahmed Al-Arabi · Bidoon Waraq Podcast",
+  "series_ar": "صفاء القلب",
+  "series_en": "Clear Heart",
+  "tags_ar": [
+   "#صفاء_القلب",
+   "#أعمال_القلوب",
+   "#بودكاست_بدون_ورق",
+   "#قصص_قصيرة"
+  ],
+  "tags_en": [
+   "#ClearHeart",
+   "#HeartTalk",
+   "#Podcast",
+   "#Storytelling"
+  ]
+ },
+ "clips": {
+  "q01": {
+   "ar": [
+    "👏 ماذا لو صفّق لك الجميع… ولم يصفّق قلبك؟",
+    "أعطى أمام الناس فهتفوا له، ثم عاد إلى بيته ومصباحه مطفأ 🏮\nوفي ليلة أخرى ترك هديته عند باب ومضى، فأضاء قلبه.\nالثناء جميل، لكنه يأتي بعد العمل، لا قبله.",
+    "متى فعلت خيرًا ولم يعرف به أحد؟ 🤍"
+   ],
+   "en": [
+    "👏 What if everyone applauds you… except your own heart?",
+    "He gave in front of a crowd and they cheered, then he went home to a dark lamp 🏮\nAnother night he left a gift at a door and walked away, and his heart lit up.\nPraise is lovely when it follows the deed, not when it leads it.",
+    "When did you last do good that nobody knew about? 🤍"
+   ],
+   "tags_ar": [
+    "#الإخلاص",
+    "#عمل_الخير"
+   ],
+   "tags_en": [
+    "#Sincerity",
+    "#QuietKindness"
+   ]
+  },
+  "q02": {
+   "ar": [
+    "🎁 العمل الصالح ليس آلة تدفع لك المقابل",
+    "ساعد شيخًا ثم مدّ يده ينتظر الجائزة…\nوفي الليل رأى رجلًا يعطي في الخفاء ويمضي 🌙\nالمظهر يراه الناس، وما في الداخل هو الذي يصنع الفرق.",
+    "هل تسأل نفسك أحيانًا: لماذا أفعل هذا؟ 👇"
+   ],
+   "en": [
+    "🎁 A good deed is not a machine that pays you back",
+    "He helped an old man, then held out his hand for the prize…\nThat night he saw someone give in secret and walk away 🌙\nPeople see the outside; what is inside makes the difference.",
+    "Do you ever ask yourself: why am I doing this? 👇"
+   ],
+   "tags_ar": [
+    "#النية",
+    "#صدق"
+   ],
+   "tags_en": [
+    "#Intention",
+    "#InnerSelf"
+   ]
+  },
+  "q03": {
+   "ar": [
+    "🎈 غضبت من واحد… فلماذا تكره الجميع؟",
+    "أن تتألم ممن ظلمك أمر طبيعي.\nالخطر حين تكبر الضغينة حتى تصل إلى طفله وأهله وكل من يذكّرك به 💔\nانتبه للبالون قبل أن يملأ المكان.",
+    "هل حمّلت أحدًا يومًا ذنب غيره؟ 🌱"
+   ],
+   "en": [
+    "🎈 One person hurt you… so why dislike everyone?",
+    "Being hurt by someone who wronged you is natural.\nThe danger is letting the grudge grow until it reaches his child, his family and anyone who reminds you of him 💔\nWatch the balloon before it fills the room.",
+    "Have you ever blamed someone for another person's mistake? 🌱"
+   ],
+   "tags_ar": [
+    "#التسامح",
+    "#لا_للكراهية"
+   ],
+   "tags_en": [
+    "#LetItGo",
+    "#Forgive"
+   ]
+  },
+  "q04": {
+   "ar": [
+    "🧩 تكسب النقاش… وتخسر صديقك؟",
+    "كنت على حق، وكان يمكنك أن تثبت ذلك.\nلكنك أغلقت الكتاب وناولته فنجانه ☕\nبعض الانتصارات أن تترك الجدال ليبقى القلب صافيًا.",
+    "من الصديق الذي يستحق أن تتنازل من أجله؟ 🤝"
+   ],
+   "en": [
+    "🧩 Win the argument… and lose your friend?",
+    "You were right, and you could have proved it.\nInstead you closed the book and handed him his cup ☕\nSome victories are leaving the argument so the heart stays clear.",
+    "Which friend is worth letting go of an argument for? 🤝"
+   ],
+   "tags_ar": [
+    "#الصداقة",
+    "#ترك_الجدال"
+   ],
+   "tags_en": [
+    "#Friendship",
+    "#ChoosePeace"
+   ]
+  },
+  "q05": {
+   "ar": [
+    "🏹 من نقل إليك الكلام… هو من أصابك",
+    "قيل عنك كلام ولم يصل إليك، ومضى كأنه سهم سقط على الأرض.\nثم جاء من التقطه وغرسه في قلبك 💔\nلا تكن حامل السهم، ولا تفتح له بابك.",
+    "ماذا تقول لمن ينقل إليك كلام الناس؟ 🚪"
+   ],
+   "en": [
+    "🏹 The one who carried the words… is the one who hurt you",
+    "Something was said about you and never reached you, like an arrow that fell to the ground.\nThen someone picked it up and planted it in your heart 💔\nDo not carry the arrow, and do not open your door to it.",
+    "What do you say to someone who brings you gossip? 🚪"
+   ],
+   "tags_ar": [
+    "#النميمة",
+    "#كلام_الناس"
+   ],
+   "tags_en": [
+    "#Gossip",
+    "#GuardYourHeart"
+   ]
+  },
+  "q06": {
+   "ar": [
+    "📱 تلاحق ما يقال عنك… فتذبل حياتك",
+    "قضى ليله يسأل: ماذا قالوا عني؟\nوعاد فوجد نباتاته قد جفّت 🥀\nاعمل لوجه الله وحده، يكفك عناء إرضاء الجميع.",
+    "هل تعبت يومًا من ملاحقة كلام الناس؟ 🌙"
+   ],
+   "en": [
+    "📱 Chasing what people say… while your life dries up",
+    "He spent the night asking: what did they say about me?\nHe came home and found his plants had withered 🥀\nWork for God alone, and you are spared the effort of pleasing everyone.",
+    "Have you ever grown tired of chasing people's words? 🌙"
+   ],
+   "tags_ar": [
+    "#راحة_البال",
+    "#الإخلاص"
+   ],
+   "tags_en": [
+    "#PeaceOfMind",
+    "#LetThemTalk"
+   ]
+  },
+  "q07": {
+   "ar": [
+    "🚪 أُغلق الباب خلفه… فلم يجد في الدنيا غيره",
+    "مشى خطوات، ونظر يمينًا وشمالًا، فلم يجد أحدًا.\nفعاد وجلس على عتبة باب أمه 🌙\nقصة قصيرة عن العودة إلى من لا يحتويك سواه.",
+    "إلى أي باب تعود حين تضيق بك الدنيا؟ 🤍"
+   ],
+   "en": [
+    "🚪 The door closed behind him… and it was the only one he had",
+    "He walked a few steps, looked right and left, and found no one.\nSo he went back and sat on his mother's doorstep 🌙\nA short story about returning to the only one who can hold you.",
+    "Which door do you go back to when the world gets tight? 🤍"
+   ],
+   "tags_ar": [
+    "#العودة_إلى_الله",
+    "#قصة_مؤثرة"
+   ],
+   "tags_en": [
+    "#ComingBack",
+    "#ShortStory"
+   ]
+  },
+  "q08": {
+   "ar": [
+    "🔋 تشحن هاتفك كل ليلة… فمتى تشحن قلبك؟",
+    "العمل والبيت والأولاد لهم حقهم، وهذا من الخير 🏡\nلكن الإيمان يحتاج ساعة تجدده: صحبة صالحة، وكتاب، وخلوة هادئة 📖\nليست الدنيا خطأ، الخطأ أن تنسى الساعة الأخرى.",
+    "ما الشيء الذي يجدد قلبك؟ 🌿"
+   ],
+   "en": [
+    "🔋 You charge your phone every night… when do you charge your heart?",
+    "Work, home and children have their right, and that is part of what is good 🏡\nBut faith needs its own hour: good company, a book, some quiet 📖\nDaily life is not the mistake; forgetting the other hour is.",
+    "What refills your heart? 🌿"
+   ],
+   "tags_ar": [
+    "#تجديد_الإيمان",
+    "#توازن"
+   ],
+   "tags_en": [
+    "#Recharge",
+    "#Balance"
+   ]
+  },
+  "q09": {
+   "ar": [
+    "🍂 الإيمان يبهت كما تبهت الأشياء",
+    "لا تخف إن شعرت أن قلبك تغيّر، فهذا يحدث.\nالمهم ألا تتركه حتى يجف 🌳\nزر مريضًا، وتذكّر من رحل، واقترب خطوة… يعود الورق أخضر.",
+    "متى شعرت آخر مرة أن قلبك يحتاج إلى تجديد؟ 🤍"
+   ],
+   "en": [
+    "🍂 Faith fades, the way things fade",
+    "Do not be afraid if you feel your heart has changed; it happens.\nWhat matters is not leaving it until it dries out 🌳\nVisit someone who is ill, remember those who have gone, take one step closer… and the leaves return.",
+    "When did you last feel your heart needed renewing? 🤍"
+   ],
+   "tags_ar": [
+    "#الإيمان",
+    "#قسوة_القلب"
+   ],
+   "tags_en": [
+    "#Faith",
+    "#Renewal"
+   ]
+  },
+  "q10": {
+   "ar": [
+    "✨ لماذا نحب بعض الناس من أول لقاء؟",
+    "لا مال ولا شهرة، ومع ذلك يحبه الجميع.\nوراء ذلك وقت مع الله لا يراه أحد 🌙\nما تزرعه في الخفاء يظهر أثره في القلوب.",
+    "هل تعرف شخصًا يحبه الناس دون سبب ظاهر؟ 👇"
+   ],
+   "en": [
+    "✨ Why do we love some people the moment we meet them?",
+    "No money, no fame, and still everyone loves him.\nBehind it is time with God that nobody sees 🌙\nWhat you plant in private shows in people's hearts.",
+    "Do you know someone people love for no visible reason? 👇"
+   ],
+   "tags_ar": [
+    "#خلوة_مع_الله",
+    "#القبول"
+   ],
+   "tags_en": [
+    "#InnerLight",
+    "#QuietFaith"
+   ]
+  },
+  "q11": {
+   "ar": [
+    "🏮 صغير الحجم… ويقود الجميع",
+    "طفل صغير يحمل الضوء، والكبار يمشون خلفه.\nكذلك القلب: قطعة صغيرة، لكنها تقود كل ما فيك 🤍\nإذا عرف الطريق، مشى الباقي معه.",
+    "إلى أين يقودك قلبك هذه الأيام؟ 🧭"
+   ],
+   "en": [
+    "🏮 So small… and it leads everyone",
+    "A little boy carries the light, and the grown men walk behind him.\nThe heart is like that: a small piece that leads all of you 🤍\nWhen it knows the way, the rest follows.",
+    "Where is your heart leading you these days? 🧭"
+   ],
+   "tags_ar": [
+    "#القلب",
+    "#إصلاح_النفس"
+   ],
+   "tags_en": [
+    "#Heart",
+    "#InnerCompass"
+   ]
+  },
+  "q12": {
+   "ar": [
+    "☕ صبّ ما شئت… فالكوب مقلوب",
+    "نصيحة وكتاب وباب مفتوح، ولا شيء يدخل.\nليس العيب في القهوة، بل في الكوب المقلوب 🙃\nوالخبر الجميل: يكفي أن تعيده إلى وضعه.",
+    "هل رفضت يومًا نصيحة ثم فهمتها متأخرًا؟ 👇"
+   ],
+   "en": [
+    "☕ Pour whatever you like… the cup is upside down",
+    "Advice, a book, an open door, and nothing gets in.\nNothing is wrong with the coffee; the cup is turned over 🙃\nThe good news: you only have to turn it back.",
+    "Did you ever refuse advice and understand it too late? 👇"
+   ],
+   "tags_ar": [
+    "#النصيحة",
+    "#قلب_حي"
+   ],
+   "tags_en": [
+    "#OpenHeart",
+    "#GoodAdvice"
+   ]
+  },
+  "q13": {
+   "ar": [
+    "🎒 ركض طول اليوم… وفاته أجمل ما فيه",
+    "تاجر مستعجل يمر كل يوم بشيخ يعرض عليه أن يجلس.\nثم رأى رجلًا أغنى منه يترك كل حقائبه ويمضي 🚪\nأجمل ما في الدنيا ليس في الحقيبة: أنس بالله وذكره.",
+    "متى جلست آخر مرة بلا استعجال؟ 🌿"
+   ],
+   "en": [
+    "🎒 He ran all day… and missed the best part of it",
+    "A busy merchant passes an old man who invites him to sit, every day.\nThen he sees a richer man leave all his bags and go 🚪\nThe best thing in this world is not in the bag: it is closeness to God and remembering Him.",
+    "When did you last sit down without hurrying? 🌿"
+   ],
+   "tags_ar": [
+    "#ذكر_الله",
+    "#طمأنينة"
+   ],
+   "tags_en": [
+    "#SlowDown",
+    "#WhatMatters"
+   ]
+  },
+  "q14": {
+   "ar": [
+    "🧰 حقيبة لامعة… ولا يعرف كيف يصلح شيئًا",
+    "المظهر وحده لا يصنع شيئًا، ولا الأمنيات.\nالإيمان ما استقر في القلب وظهر في العمل 🌱\nمعنى مشهور عن الإمام الحسن البصري رحمه الله.",
+    "ما العمل الصغير الذي ستبدأ به اليوم؟ 👇"
+   ],
+   "en": [
+    "🧰 A shiny toolbox… and he cannot fix a thing",
+    "Looks alone make nothing, and neither do wishes.\nFaith is what settles in the heart and shows in what you do 🌱\nA meaning well known from Imam al-Hasan al-Basri.",
+    "Which small deed will you start with today? 👇"
+   ],
+   "tags_ar": [
+    "#الإيمان_عمل",
+    "#الحسن_البصري"
+   ],
+   "tags_en": [
+    "#FaithInAction",
+    "#BeReal"
+   ]
+  },
+  "q15": {
+   "ar": [
+    "🌧️ تعبت من إصلاح قلبك وحدك؟",
+    "غسل الشارع كأسًا بعد كأس، ولم ينتهِ.\nثم نزل المطر ليلة واحدة، فأصبح كل شيء نظيفًا ✨\nاطلب من الله أن يصلح قلبك، ثم اعمل وأنت مطمئن.",
+    "ما الدعاء الذي لا تتركه لقلبك؟ 🤲"
+   ],
+   "en": [
+    "🌧️ Tired of mending your heart on your own?",
+    "He washed the street glass by glass and never finished.\nThen it rained for one night, and everything was clean ✨\nAsk God to mend your heart, then do your part at peace.",
+    "Which prayer do you always make for your heart? 🤲"
+   ],
+   "tags_ar": [
+    "#الدعاء",
+    "#صلاح_القلب"
+   ],
+   "tags_en": [
+    "#Dua",
+    "#Hope"
+   ]
+  },
+  "q16": {
+   "ar": [
+    "🚗 أصعبها أول دفعة",
+    "سيارة لا تتحرك، وأول دفعة هي الأثقل.\nكذلك ترك العادة السيئة: صعب في البداية، ثم يعينك قلبك 💪\nلا تحكم على الطريق من أول خطوة.",
+    "ما العادة التي تريد أن تبدأ بتركها؟ 👇"
+   ],
+   "en": [
+    "🚗 The first push is the hardest",
+    "The car will not move, and the first push is the heaviest.\nLeaving a bad habit is the same: hard at first, then your heart helps you 💪\nDo not judge the road by its first step.",
+    "Which habit do you want to start leaving? 👇"
+   ],
+   "tags_ar": [
+    "#ترك_العادات",
+    "#مجاهدة_النفس"
+   ],
+   "tags_en": [
+    "#BreakTheHabit",
+    "#FirstStep"
+   ]
+  },
+  "q17": {
+   "ar": [
+    "🗝️ الباب ثقيل… والمفتاح صغير",
+    "ظن أن الرجوع يحتاج إلى المستحيل، فجلس يائسًا.\nوكان يكفيه أن يبدأ بقلب صادق وعمل قليل ✨\nلا يعني هذا ترك الواجبات، بل ألا تيأس قبل أن تبدأ.",
+    "هل أخّرك اليأس يومًا عن خطوة سهلة؟ 🤍"
+   ],
+   "en": [
+    "🗝️ A heavy door… and a small key",
+    "He thought coming back needed the impossible, so he sat down in despair.\nIt only needed a sincere heart and a little work to begin ✨\nThat does not mean leaving what is due; it means not giving up before you start.",
+    "Did despair ever keep you from an easy step? 🤍"
+   ],
+   "tags_ar": [
+    "#لا_تيأس",
+    "#التوبة"
+   ],
+   "tags_en": [
+    "#NeverDespair",
+    "#StartNow"
+   ]
+  },
+  "q18": {
+   "ar": [
+    "📵 هاتف بأزرار… وقلب أخف",
+    "إذا كان الباب الذي تتعب منه هو هاتفك، فأغلقه فترة.\nهاتف بسيط قد يريحك أكثر من أغلى جهاز 📱\nليس هروبًا، بل أن تختار قلبك أولًا.",
+    "هل تستطيع أن تترك هاتفك يومًا كاملًا؟ 👇"
+   ],
+   "en": [
+    "📵 A phone with buttons… and a lighter heart",
+    "If your phone is the door that wears you out, close it for a while.\nA simple phone may rest you more than the most expensive one 📱\nIt is not running away; it is choosing your heart first.",
+    "Could you leave your phone for a whole day? 👇"
+   ],
+   "tags_ar": [
+    "#غض_البصر",
+    "#ديتوكس_رقمي"
+   ],
+   "tags_en": [
+    "#DigitalDetox",
+    "#ProtectYourHeart"
+   ]
+  },
+  "q19": {
+   "ar": [
+    "🌅 المشكلة ليست أنك وقعت… بل كم تأخرت",
+    "كلنا نخطئ، ولا أحد يمشي بلا عثرة.\nلكن فرقًا كبيرًا بين من ينهض فورًا ومن يبقى على الأرض 🚶\nانهض، وأغلق الباب الذي أوقعك، وعد سريعًا.",
+    "ما الذي يساعدك على النهوض بسرعة؟ 🤍"
+   ],
+   "en": [
+    "🌅 The problem is not that you fell… but how long you stayed",
+    "We all make mistakes; nobody walks without stumbling.\nBut there is a big difference between rising at once and staying on the ground 🚶\nGet up, close the door that made you fall, and come back quickly.",
+    "What helps you get back up fast? 🤍"
+   ],
+   "tags_ar": [
+    "#التوبة",
+    "#بداية_جديدة"
+   ],
+   "tags_en": [
+    "#GetBackUp",
+    "#NewStart"
+   ]
+  }
+ }
+}
