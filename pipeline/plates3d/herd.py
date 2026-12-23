@@ -38,33 +38,33 @@ def quad(w, hind, fore, r, st, lift=.070, pace=False, T=1.3):
 
 
 SHEEP = dict(
-    quad(.74, [(-.30, .10, .54), (-.21, .115, .40), (-.375, .10, .245), (-.345, .10, .075), (-.315, .10, .012)], [(.32, .095, .47), (.21, .10, .39), (.225, .10, .215), (.225, .10, .072), (.255, .10, .012)], ((.12, .085, .032, .023, .026), (.10, .060, .030, .023, .026)), .62, T=1.12),
+    quad(.74, [(-.30, .10, .54), (-.21, .115, .40), (-.375, .10, .245), (-.345, .10, .075), (-.315, .10, .012)], [(.285, .080, .50), (.21, .095, .39), (.225, .10, .215), (.225, .10, .072), (.255, .10, .012)], ((.12, .085, .032, .023, .026), (.080, .056, .030, .023, .026)), .62, T=1.12),
     body=[(-.47, .57, .05, .06), (-.44, .57, .13, .14), (-.34, .56, .19, .19), (-.15, .54, .222, .212), (.05, .53, .222, .212), (.22, .54, .20, .205), (.33, .56, .165, .18), (.41, .58, .10, .12), (.45, .59, .03, .04)],
     neck=([(.24, .60), (.36, .68), (.445, .755)], (.155, .125, .085)), head=((.435, .795), (.665, .640)), hr=(.076, .068, .048, .038), ear=(.135, .050, -.50), tail=("fat", (-.485, .47), .105, .15),
     wool=.020, coat=("#d8c8a8", "#b39c78"), face="#5a3a26", legc="#8a6a4c", hoof="#2e241d")
 GOAT = dict(
-    quad(.76, [(-.31, .085, .57), (-.22, .10, .42), (-.385, .085, .265), (-.355, .085, .078), (-.325, .085, .012)], [(.31, .080, .50), (.20, .085, .41), (.215, .085, .230), (.215, .085, .075), (.245, .085, .012)], ((.095, .070, .029, .021, .025), (.085, .052, .028, .021, .025)), .66, T=1.08),
+    quad(.76, [(-.31, .085, .57), (-.22, .10, .42), (-.385, .085, .265), (-.355, .085, .078), (-.325, .085, .012)], [(.275, .066, .53), (.20, .080, .41), (.215, .085, .230), (.215, .085, .075), (.245, .085, .012)], ((.095, .070, .029, .021, .025), (.066, .048, .028, .021, .025)), .66, T=1.08),
     body=[(-.46, .62, .04, .05), (-.43, .61, .10, .12), (-.33, .59, .142, .165), (-.15, .565, .168, .185), (.05, .555, .166, .188), (.22, .57, .148, .180), (.33, .59, .115, .150), (.40, .61, .07, .09), (.43, .62, .02, .03)],
     neck=([(.27, .64), (.38, .78), (.455, .90)], (.115, .085, .062)), head=((.445, .935), (.67, .815)), hr=(.062, .056, .038, .030), ear=(.150, .036, -.95), tail=("up", (-.45, .68), .030, .13),
     wool=.007, coat=("#33261e", "#1f1713"), face="#2a1e18", legc="#2b2019", hoof="#211a16")
 CATTLE = dict(
-    quad(1.32, [(-.55, .17, .98), (-.39, .20, .74), (-.66, .165, .470), (-.60, .165, .145), (-.55, .165, .024)], [(.55, .15, .82), (.37, .165, .69), (.39, .160, .400), (.39, .160, .140), (.445, .160, .024)], ((.21, .145, .058, .040, .050), (.17, .100, .054, .040, .050)), 1.12, lift=.085, T=1.55),
+    quad(1.32, [(-.55, .17, .98), (-.39, .20, .74), (-.66, .165, .470), (-.60, .165, .145), (-.55, .165, .024)], [(.48, .12, .88), (.37, .155, .69), (.39, .160, .400), (.39, .160, .140), (.445, .160, .024)], ((.21, .145, .058, .040, .050), (.135, .094, .054, .040, .050)), 1.12, lift=.085, T=1.55),
     body=[(-.82, 1.10, .06, .07), (-.77, 1.07, .19, .19), (-.62, 1.03, .27, .275), (-.32, .96, .325, .345), (.03, .93, .335, .365), (.34, .95, .295, .360), (.56, .98, .215, .300), (.70, .99, .13, .19), (.76, .99, .04, .06)],
     neck=([(.50, 1.08), (.76, 1.20), (1.00, 1.30)], (.245, .190, .135)), head=((.98, 1.335), (1.37, 1.03)), hr=(.130, .118, .080, .070), ear=(.190, .060, -.10), tail=("long", (-.80, 1.17), .030, .78),
-    wool=.004, coat=("#8f5f3b", "#6d452a"), face="#6a4329", legc="#7d5436", hoof="#2b221c")
+    wool=.004, coat=("#8d6c4e", "#6d5139"), face="#6b5039", legc="#7d6048", hoof="#2b221c")
 CAMEL = dict(
-    quad(1.85, [(-.55, .15, 1.42), (-.40, .17, 1.08), (-.66, .145, .690), (-.60, .145, .170), (-.53, .145, .035)], [(.52, .14, 1.22), (.36, .15, 1.04), (.38, .145, .610), (.38, .145, .165), (.455, .145, .035)], ((.20, .130, .062, .045, .070), (.15, .092, .062, .045, .070)), 1.45, lift=.10, pace=True, T=1.90),
+    quad(1.85, [(-.55, .15, 1.42), (-.40, .17, 1.08), (-.66, .145, .690), (-.60, .145, .170), (-.53, .145, .035)], [(.46, .11, 1.27), (.36, .14, 1.04), (.38, .145, .610), (.38, .145, .165), (.455, .145, .035)], ((.20, .130, .062, .045, .070), (.125, .088, .062, .045, .070)), 1.45, lift=.10, pace=True, T=1.90),
     body=[(-.78, 1.52, .05, .07), (-.73, 1.48, .15, .18), (-.56, 1.46, .225, .255), (-.25, 1.43, .295, .330), (.08, 1.39, .310, .365), (.34, 1.37, .270, .370), (.55, 1.38, .195, .315), (.69, 1.40, .11, .18), (.74, 1.41, .03, .05)],
-    neck=([(.50, 1.46), (.78, 1.43), (1.04, 1.52), (1.24, 1.74), (1.36, 2.00)], (.235, .165, .130, .105, .090)), head=((1.335, 2.065), (1.76, 1.955)), hr=(.100, .090, .060, .058), ear=(.095, .040, .55), tail=("long", (-.77, 1.58), .028, .46),
-    hump=((-.10, 1.77), (.36, .19, .27)), wool=.012, coat=("#bd9562", "#94703f"), face="#ab8350", legc="#a98253", hoof="#6b5236")
+    neck=([(.50, 1.46), (.78, 1.43), (1.04, 1.52), (1.24, 1.74), (1.36, 2.00)], (.250, .195, .158, .132, .116)), head=((1.325, 2.060), (1.80, 1.930)), hr=(.122, .112, .078, .078), ear=(.095, .040, .55), tail=("long", (-.77, 1.58), .028, .46),
+    hump=(((-.10, 1.66), (.50, .215, .25)), ((-.12, 1.80), (.27, .145, .225))), wool=.012, coat=("#bd9562", "#94703f"), face="#ab8350", legc="#a98253", hoof="#6b5236")
 PARTRIDGE = dict(
-    w=.24, hind=[(-.005, .034, .150), (.030, .036, .120), (-.026, .034, .078), (.004, .034, .012), (.034, .034, .004)], fore=None, r=((.026, .018, .0065, .0055, .0050), None), stride=.20, lift=.030, ph=(0, None, .50, None), T=.62,
-    body=[(-.170, .158, .010, .008), (-.140, .162, .034, .020), (-.095, .166, .056, .046), (-.03, .168, .072, .064), (.035, .176, .072, .066), (.085, .192, .054, .052), (.115, .206, .034, .036), (.13, .214, .012, .014)],
-    neck=([(.080, .205), (.108, .245), (.122, .275)], (.042, .028, .023)), head=((.114, .284), (.162, .276)), hr=(.024, .022, .010, .005), ear=None, tail=None,
-    wool=.0015, coat=("#a58c6e", "#7f7365"), face="#c9b28e", legc="#a4452f", hoof="#a4452f")
+    w=.24, hind=[(-.005, .034, .128), (.026, .036, .104), (-.022, .034, .062), (.004, .034, .012), (.034, .034, .004)], fore=None, r=((.026, .018, .0065, .0055, .0050), None), stride=.20, lift=.030, ph=(0, None, .50, None), T=.62,
+    body=[(-.170, .132, .010, .008), (-.140, .136, .034, .020), (-.095, .140, .056, .046), (-.03, .142, .072, .064), (.035, .150, .072, .066), (.085, .166, .054, .052), (.115, .180, .034, .036), (.13, .188, .012, .014)],
+    neck=([(.080, .179), (.108, .219), (.122, .249)], (.042, .028, .023)), head=((.114, .258), (.158, .249)), hr=(.024, .022, .010, .005), ear=None, tail=None,
+    wool=.0015, coat=("#a58c6e", "#7f7365"), face="#c9b28e", legc="#8f4c3b", hoof="#8f4c3b")
 KINDS = {}
 for _n, _b, _m, _f in (("sheep", SHEEP, dict(horn="ram", size=1.06), dict(size=.97, coat=("#d2bf9c", "#a98f69"))), ("goat", GOAT, dict(horn="long", beard=1, size=1.06), dict(horn="short", size=.96, coat=("#4a3324", "#2f2018"), face="#3a281d", legc="#3d2a1e")),
-                       ("cattle", CATTLE, dict(horn="bull", size=1.05, hump=((.40, 1.27), (.20, .13, .16)), coat=("#6b4029", "#4a2b1b"), face="#4c2d1d", legc="#54331f"), dict(horn="cow", size=.98)), ("camel", CAMEL, dict(size=1.04), dict(size=.97, coat=("#c7a473", "#9f7c4c"))), ("partridge", PARTRIDGE, dict(size=1.05), dict(size=.95))):
+                       ("cattle", CATTLE, dict(horn="bull", size=1.05, hump=(((.40, 1.235), (.27, .14, .15)),), coat=("#5d4536", "#3f2d23"), face="#403026", legc="#493629"), dict(horn="cow", size=.98)), ("camel", CAMEL, dict(size=1.04), dict(size=.97, coat=("#c7a473", "#9f7c4c"))), ("partridge", PARTRIDGE, dict(size=1.05), dict(size=.95))):
     KINDS[_n + "_m"] = {**_b, **_m}; KINDS[_n + "_f"] = {**_b, **_f}
 LEGS = [("hind", 1, 0), ("fore", 1, 1), ("hind", -1, 2), ("fore", -1, 3)]          # left hind, left fore, right hind, right fore: the order of a walk
 
@@ -143,14 +143,14 @@ def shapes(k):
     """The skin at rest, and hard parts (horns, eyes, hooves) with the bone that carries them."""
     parts = [ring_loft(k["body"])]; p, r = k["neck"]; q = np.linspace(0, 1, 14); i = np.linspace(0, 1, len(p)); parts.append(pipe([(np.interp(c, i, [a[0] for a in p]), 0, np.interp(c, i, [a[1] for a in p])) for c in q], [np.interp(c, i, r) for c in q], 24)); hd, a, d, u, L = head(k); parts += hd; hard = []
     if k.get("hump"):
-        (x, z), (rx, ry, rz) = k["hump"]; parts.append(ball((x, 0, z), (rx, ry, rz)))
+        parts += [ball((x, 0, z), q) for (x, z), q in k["hump"]]
     if k["ear"]:
         le, we, an = k["ear"]
         for s in (1, -1):
-            o = a + d * .10 * L + u * k["hr"][0] * .42 + V(0, s * k["hr"][0] * .60, 0); e = unit(V(-.30, s * math.cos(an), math.sin(an))); n = unit(np.cross(e, V(1, 0, .2))); c = np.linspace(0, 1, 9); parts.append(loft([o + e * le * q for q in c], np.maximum(we * np.sin(np.pi * np.clip(.12 + .88 * c, 0, 1)) ** .7 * .55, .004), .010 + 0 * c, unit(np.cross(n, e)), n, 14))
-            hard.append((ball(a + d * .32 * L + u * k["hr"][0] * .30 + V(0, s * k["hr"][1] * .70, 0), (.012 * k["w"] / .74 ** 1,) * 3, 10), "head", "#120c09"))
+            o = a + d * .10 * L + u * k["hr"][0] * .42 + V(0, s * k["hr"][0] * .60, 0); le = le * 1.30; e = unit(V(-.20, s * math.cos(an), math.sin(an))); n = unit(np.cross(e, V(1, 0, .2))); c = np.linspace(0, 1, 9); parts.append(loft([o + e * le * q for q in c], np.maximum(we * np.sin(np.pi * np.clip(.12 + .88 * c, 0, 1)) ** .7 * .55, .004), .010 + 0 * c, unit(np.cross(n, e)), n, 14))
+            hard.append((ball(a + d * .32 * L + u * k["hr"][0] * .30 + V(0, s * k["hr"][1] * .66, 0), (.0062 * (k["w"] / .74) ** .6 + .002,) * 3, 10), "head", "#120c09"))
     else:
-        hard.append((pipe([a + d * L * .80, a + d * L * 1.35 - u * .004], (.0085, .0015), 10), "head", "#9c3b28"))
+        hard.append((pipe([a + d * L * .80, a + d * L * 1.22 - u * .004], (.0085, .0015), 10), "head", "#9c3b28"))
         for s in (1, -1):
             hard.append((ball(a + d * .22 * L + u * .004 + V(0, s * .0172, 0), (.0042,) * 3, 8), "head", "#17100c"))
     if k.get("beard"):
@@ -170,7 +170,7 @@ def shapes(k):
         J, r = np.array(k[kind]) * (1, side, 1), k["r"][0 if kind == "hind" else 1]; q = np.linspace(0, 3, 26); i = np.arange(4); c = np.stack([np.interp(q, i, J[:4, j]) for j in range(3)], -1); rr = np.interp(q, i, r[:4]) * (1 - .10 * np.sin(np.pi * np.clip(q - 1, 0, 1)) * (q < 2) - .14 * np.sin(np.pi * np.clip(q - 2, 0, 1)))
         parts.append(pipe(c, rr, 18))
         if kind == "hind" and k["w"] > .4:
-            parts.append(ball(J[0] * .62 + J[1] * .38 + V(-.02 * k["w"], -.02 * side, 0), (.155 * k["w"], .072 * k["w"], .20 * k["w"])))
+            parts.append(ball(J[0] * .66 + J[1] * .34 + V(-.015 * k["w"], -.045 * side * k["w"], 0), (.165 * k["w"], .070 * k["w"], .20 * k["w"])))
         if k["w"] > .4:                                                                          # a cloven hoof (the camel: a broad pad)
             f, t = J[3], J[4]; wd = r[4]
             parts.append(pipe([f, f * .45 + t * .55 + V(0, 0, .012 * k["w"])], (r[3], r[3] * 1.02), 14))
@@ -190,9 +190,9 @@ def horns(k, at):
         if o == "ram":                                                                        # one turn beside the cheek
             t = 4.4 * q; R = .075 * (1 - .35 * q); c = b[None] + np.outer(R * np.sin(t) * -1.0, d) + np.outer(R * (1 - np.cos(t)) * -.9 + .045 * np.sin(np.pi * np.minimum(q * 2, 1)), u) + np.outer(.012 + .075 * q, y); w = .023 * (1 - .82 * q)
         elif o in ("long", "short"):
-            h = .26 if o == "long" else .12; c = b[None] + np.outer(h * q, u * .85 - d * .25) + np.outer(-.45 * h * q ** 2, d) + np.outer(.30 * h * q ** 1.3, y); w = (.018 if o == "long" else .013) * (1 - .85 * q)
+            h = .26 if o == "long" else .12; c = b[None] + np.outer(h * .95 * np.sin(q * 1.75) * .72, u) + np.outer(-h * .95 * (1 - np.cos(q * 1.75)) * .80 - .10 * h * q, d) + np.outer(.34 * h * q ** 1.3, y); w = (.018 if o == "long" else .013) * (1 - .85 * q)
         else:
-            h = .27 if o == "bull" else .22; c = b[None] + np.outer(h * .92 * np.sin(q * 1.5) + .03, y) + np.outer(h * .75 * q ** 2.1, u) + np.outer(.16 * h * q, d); w = (.034 if o == "bull" else .025) * (1 - .84 * q)
+            h = .27 if o == "bull" else .22; c = b[None] + np.outer(h * .92 * np.sin(q * 1.5) + .03, y) + np.outer(h * .52 * q ** 2.0, u) + np.outer(.34 * h * q ** 1.5, d); w = (.034 if o == "bull" else .025) * (1 - .84 * q)
         out.append((pipe(c, np.maximum(w, .003), 14), "head", "#57483a"))
     return out
 
@@ -208,7 +208,7 @@ class Beast:
         parts, hard, at = shapes(k); v, f = union(parts, max(.0032, .0125 * k["w"] / .74) * (1.35 if lo else 1), 5); Q = self.Q = bones(k); self.B = list(Q); self.f = f
         W = []                                                                                 # each leg moves only its own side and end
         for b in self.B:
-            a, c, r = Q[b]; d = c - a; u = np.clip((v - a) @ d / (d @ d), 0, 1); e = (np.linalg.norm(v - a - u[:, None] * d, axis=1) / r + .05) ** -6.0
+            a, c, r = Q[b]; d = c - a; u = np.clip((v - a) @ d / (d @ d), 0, 1); e = (np.linalg.norm(v - a - u[:, None] * d, axis=1) / r + .08) ** -4.2
             if b[:4] in ("hind", "fore"):
                 sd = int(b[4:-1]); mid = .5 * (k["hind"][0][0] + (k["fore"][0][0] if k["fore"] else k["hind"][0][0] + .5)); e = e * (v[:, 1] * sd > -.004 * k["w"]) * ((v[:, 0] < mid) == (b[:4] == "hind"))
             W.append(e)
@@ -220,7 +220,7 @@ class Beast:
         c = lambda h: np.array(srgb(h)[:3]); g = np.clip((ns(3.2, 11) - .34) / .32, 0, 1)[:, None]; col = c(k["coat"][0]) * (1 - .75 * g) + c(k["coat"][1]) * .75 * g; ix = {b: i for i, b in enumerate(self.B)}
         hw = np.clip((self.W[:, ix["head"]] - .45) / .30, 0, 1)[:, None]; lw = np.clip((sum(self.W[:, i] for b, i in ix.items() if b[-1] in "123" and b[:4] in ("hind", "fore")) - .35) / .4, 0, 1)[:, None]; col = col * (1 - hw) + c(k["face"]) * hw; col = col * (1 - lw) + c(k["legc"]) * lw; col = col * (.86 + .30 * ns(14, 5))[:, None]
         if name.startswith("partridge"):                                                          # bars on its side
-            bar = np.clip(np.sin((v[:, 0] * 1.0 + v[:, 2] * .35) * 260) * 2.2, 0, 1) * np.clip((np.abs(v[:, 1]) - .036) / .015, 0, 1) * (np.abs(v[:, 2] - .165) < .040) * (np.abs(v[:, 0] - .005) < .07); col = col * (1 - .75 * bar[:, None]) + c("#33261d") * .75 * bar[:, None]
+            bar = np.clip(np.sin((v[:, 0] * 1.0 + v[:, 2] * .35) * 260) * 2.2, 0, 1) * np.clip((np.abs(v[:, 1]) - .036) / .015, 0, 1) * (np.abs(v[:, 2] - .139) < .040) * (np.abs(v[:, 0] - .005) < .07); col = col * (1 - .75 * bar[:, None]) + c("#33261d") * .75 * bar[:, None]
         o = mesh_ob("skin", self.v, f); q = o.data.attributes.new("col", "FLOAT_COLOR", "POINT"); q.data.foreach_set("color", np.concatenate([col, 0 * col[:, :1] + 1], 1).astype(np.float32).ravel()); P.rest_uv(o, v * (.74 / k["w"])); o.data.materials.append(self.coat(k)); self.o = o; self.hard = []
         for vf, b, h in hard + horns(k, at):
             ob = mesh_ob("hard", *vf); m = bpy.data.materials.new("hard"); bs = nodes(m)[0]["Principled BSDF"]; bs.inputs["Base Color"].default_value = srgb(h); bs.inputs["Roughness"].default_value = .55 if h != "#120c09" else .2; ob.data.materials.append(m); self.hard.append((ob, vf[0], b))
