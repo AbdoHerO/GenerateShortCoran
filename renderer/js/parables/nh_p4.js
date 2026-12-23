@@ -38,8 +38,8 @@ async function setup(K_, D) {
   const H = await herd(K, [...['sheep', 'goat', 'cattle', 'camel', 'partridge'].flatMap((k) => ['m', 'f'].map((s) => `${k}_${s}:${/camel|cattle_m/.test(k + '_' + s) ? 'up' : 'up,by'}`)), 'oven:o1'], { base: D.baseHerd, grade: { ...GREY, sat: 0.92, expo: 1.02 } });
 
   // ---- the oven. The level is the height of the water over the floor's mean
-  const film0 = ocean({ seed: 7, waves: [[2.6, 0.006, 0], [1.4, 0.004, 40], [0.9, 0.003, -50]], chop: 0.05, wind: 250 }), MUD = { deep: '#7b6c54', crest: '#93866c', body: 0.2, sky: { dir: [-0.35, 0.8, 0.42], dark: '#6b7579', low: '#a7b0b1', light: '#d2d9da', k: 0.25 }, foam: '#d8d8cf', foamK: 0.35, mist: '#a5adae', haze: 0.006, ripple: 0.22 };
-  const level = (t) => t < T.near ? 0.052 : t < T.floor ? L(0.018, 0.050, P(t, T.near, T.floor)) : t < T.pour ? L(0.036, 0.062, io(P(t, T.floor, T.pour))) : L(0.066, 0.085, P(t, T.pour, T.load));
+  const film0 = ocean({ seed: 7, waves: [[2.6, 0.0012, 0], [1.4, 0.0009, 40], [0.9, 0.0007, -50]], chop: 0, wind: 250 }), MUD = { deep: '#7b6c54', crest: '#93866c', body: 0.2, sky: { dir: [-0.35, 0.8, 0.42], dark: '#6b7579', low: '#a7b0b1', light: '#d2d9da', k: 0.25 }, foam: '#d8d8cf', foamK: 0.35, mist: '#a5adae', haze: 0.006, ripple: 0.34 };
+  const level = (t) => t < T.near ? 0.052 : t < T.floor ? L(0.018, 0.046, P(t, T.near, T.floor)) : t < T.pour ? L(0.048, 0.064, io(P(t, T.floor, T.pour))) : L(0.066, 0.085, P(t, T.pour, T.load));
   const O = { set: 'nuh_yard_oven', id: 'o1', grade: GREY, drift: 0.0010 }, MOUTH = 1.08;
   const oven = (t) => [H.beast('oven', 'o1', { at: [0, 0, st('nuh_yard_oven').groundZ('o1', 0, 0)], ph: own(t) / 1.25 })];
   const pool = (o = {}) => ({ layers: ['water', 'back', 'far', 'wall', 'oven', 'front'], world: (t) => ({ z: -level(t) }), water: (t) => film0.at(own(t) + 40, { ...MUD, springs: [[0, 0, 0.030, 0.62]], ...o }), cast: oven, over: (c, api, t) => boil(K, c, api, own(t), { at: [[0, 0, 0.16, 0.42], [0.1, -0.12, 0.10, 0.30]], level: MOUTH, a: 0.55, col: '226,230,226' }) });
@@ -60,16 +60,16 @@ async function setup(K_, D) {
   const shots = [
     { a: 0, b: T.near, ...O, ...pool(), cam: (u) => ({ x: L(-0.12, 0.12, u), y: 0, z: L(0.0, 0.25, io(u)), yaw: 0, pitch: L(-3.4, -3.6, u), zoom: 1.12 }) },
     { a: T.near, b: T.floor, ...O, ...pool(), cam: (u) => ({ x: L(0.35, -0.10, io(u)), y: L(-0.10, 0.10, io(u)), z: L(0.5, 1.15, io(u)), yaw: L(-3.0, 1.0, io(u)), pitch: L(-3.4, -5.4, io(u)), zoom: L(1.18, 1.26, io(u)) }) },
-    { a: T.floor, b: T.pour, ...O, ...pool(), cam: (u) => ({ x: L(-0.45, 0.10, io(u)), y: L(-0.95, -0.80, io(u)), z: L(-0.5, -0.1, u), yaw: L(3.0, 0.0, io(u)), pitch: L(2.6, 1.6, io(u)), zoom: L(1.0, 1.06, u) }) },
+    { a: T.floor, b: T.pour, ...O, ...pool(), cam: (u) => ({ x: L(-0.35, 0.10, io(u)), y: L(-0.72, -0.62, io(u)), z: L(0.34, 0.58, u), yaw: L(2.4, 0.0, io(u)), pitch: L(5.0, 4.0, io(u)), zoom: L(1.07, 1.10, u) }) },
     { a: T.pour, b: T.load, ...O, ...pool(), cam: (u) => ({ x: L(0.10, -0.25, u), y: L(0.05, 0.2, io(u)), z: L(0.0, 0.5, io(u)), yaw: L(0.6, 2.2, io(u)), pitch: L(-2.6, -3.4, io(u)), zoom: L(1.06, 1.14, io(u)) }) },
     { a: T.load, b: T.by, ...R, id: 'b1', cam: (u) => ({ x: L(-0.3, 0.3, u), z: L(0, 0.8, io(u)), yaw: L(-1.0, 0.6, u), pitch: L(1.2, 1.8, u), zoom: L(1.10, 1.16, u) }), cast: walk('up', T.load, UP) },
     { a: T.by, b: T.hull, ...R, id: 'b2', focus: { dist: 3.5, k: 1.0 }, cam: (u) => ({ x: L(-0.12, 0.12, u), y: 0, yaw: L(-0.8, 0.8, u), pitch: L(-1.0, -0.6, u), zoom: 1.02 }), cast: walk('by', T.by, BY) },
     { a: T.hull, b: T.men, ...R, id: 'b1', cam: (u) => ({ x: L(-0.2, 0.2, u), y: L(0, 0.5, io(u)), z: L(2.0, 3.4, io(u)), yaw: L(-5.0, -6.0, io(u)), pitch: L(6.0, 7.4, io(u)), zoom: L(1.40, 1.46, io(u)) }) },
-    { a: T.men, b: T.say, ...R, id: 'b1', focus: { dist: 13, k: 1.3 }, cam: (u) => ({ x: L(0.2, -0.1, u), z: L(-0.2, 0.6, io(u)), yaw: L(0.8, -0.8, u), pitch: L(-0.6, 0, u), zoom: 1.04 }), cast: (t) => together([back('villager2', [2.7, 0.98], t, T.men, { blur: 3 }), back('villager3', [1.1, -1.02], t, T.men, { blur: 4 }), back('villager1', [-2.0, 0.55], t, T.men, { flip: true, blur: 5 }), back('villager2', [-5.6, -0.72], t, T.men, { blur: 6 })]) },
-    { a: T.say, b: T.still, ...R, id: 'b1', cam: (u) => aim(st('nuh_yard_ramp'), 'b1', { x: L(0.2, 0, u), z: L(0.6, 1.2, io(u)), zoom: L(1.12, 1.18, io(u)) }, [HERE[0], HERE[1], 0.9], L(520, 470, u), 905),
-      cast: (t) => together([him(HERE, t, { say: 0.35 * talk(K, own(t), own(last.start), own(T.still)) }), back('villager3', [5.0, 2.05], t, T.say, { blur: 3 }), back('villager2', [6.0, 2.95], t, T.say, { blur: 3 })]) },
+    { a: T.men, b: T.say, ...R, id: 'b1', focus: { dist: 13, k: 1.3 }, cam: (u) => ({ x: L(0.2, -0.1, u), z: L(-0.2, 0.6, io(u)), yaw: L(0.8, -0.8, u), pitch: L(-0.6, 0, u), zoom: 1.04 }), cast: (t) => together([back('villager2', [2.7, 0.98], t, T.men, { blur: 4 }), back('villager3', [1.7, -0.72], t, T.men, { blur: 5 }), back('villager1', [-1.4, -0.35], t, T.men, { flip: true, blur: 6 }), back('villager2', [-4.8, 0.75], t, T.men, { blur: 7 })]) },
+    { a: T.say, b: T.still, ...R, id: 'b1', cam: (u) => aim(st('nuh_yard_ramp'), 'b1', { x: L(0.2, 0, u), z: L(0.6, 1.2, io(u)), zoom: L(1.12, 1.18, io(u)) }, [HERE[0], HERE[1], 0.9], L(400, 370, u), 905),
+      cast: (t) => together([him(HERE, t, { say: 0.35 * talk(K, own(t), own(last.start), own(T.still)) }), back('villager3', [4.6, 2.55], t, T.say, { blur: 4 }), back('villager2', [6.4, 3.30], t, T.say, { blur: 4 })]) },
     { a: T.still, b: dur + 1, ...R, id: 'b1', layers: ['water', 'back', 'far', 'shipb', 'ship', 'ramp', 'front'], world: (t) => ({ z: -tide(t) }), water: (t) => flat.at(own(t) + 90, { ...MUD, deep: '#6f6552', crest: '#8b8068', foamK: 0.5, ripple: 0.4 }),
-      cam: (u, t) => { const e = io(P(t, T.still, T.out + 0.4)), g = io(P(t, T.out - 0.2, dur)); return { x: L(-0.4, 0.3, e), y: 0, z: L(0.2, 1.6, e) + 0.3 * g, yaw: L(-2.6, -2.0, e), pitch: L(1.6, 1.0, e), zoom: L(1.22, 1.32, e) }; },
+      cam: (u, t) => { const e = io(P(t, T.still, T.out + 0.4)), g = io(P(t, T.out - 0.2, dur)); return aim(st('nuh_yard_ramp'), 'b1', { x: L(-0.4, 0.3, e), y: 0, z: L(0.2, 1.6, e) + 0.3 * g, zoom: L(1.16, 1.28, e) }, [HIGH[0], HIGH[1], HIGH[2] + 0.9], L(800, 868, e), L(400, 330, e)); },
       under: (c, api) => gloss(c, api, HIGH), cast: (t) => [him(HIGH, t, { float: true, name: 1 })] },
   ];
   F = await film(K, D, { base: D.base3d, sets: { nuh_yard_oven: ['o1'], nuh_yard_ramp: ['b1', 'b2'] }, shots });

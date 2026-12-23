@@ -276,7 +276,7 @@ def build(kinds, lo):
                 continue
             t0 = time.time(); B = B or Beast(name, lo); shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True); B.view(vw, .5 if lo else 1); n = 12 if lo else N; box = B.frame([i / n for i in range(n)])
             for i in range(n):
-                B.step(i / n); B.shoot(d / f"{i:02d}.png", box, 5 if lo else 16)
+                B.step(i / n); B.shoot(d / f"{i:02d}.png", box, 5 if lo else 10)
             z = B.k["size"]; (d / "meta.json").write_text(json.dumps({"kind": name, "view": vw, "n": n, "T": B.k["T"] * z ** .5, "stride": round(B.k["stride"] * z, 4), "ppm": B.ppm, "w": box[2] - box[0], "h": box[3] - box[1], "foot": [-box[0], -box[1]], "tall": round(B.k["w"] * z, 3)})); print(name, vw, n, "drawings", box[2] - box[0], "x", box[3] - box[1], round(time.time() - t0), "s", flush=True)
 
 

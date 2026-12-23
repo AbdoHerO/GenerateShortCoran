@@ -1,15 +1,21 @@
-"""The open land where Ibrahim (peace be upon him) debates with his people (6:76-79): a gathering place on bare ground, low rocky hills, a camp.
+"""The open land where Ibrahim (peace be upon him) debates with his people (6:76-79): a gathering place on bare ground at the edge of a small
+settlement, low rocky hills.
 
 Base set for render3d.py; the films use its hours: ib_night.py (Part 1), ib_dawn.py, ib_day.py and ib_dusk.py (Part 2). Another place
-than Nuh's plain (stone houses, reed roofs) and the town of Yunus: dark woven tents, open land, a few low hills. The tafsirs do not name
-the place, so nothing here points to a known one. Only places and objects: no person, no idol or shrine, nothing of a later time. No star,
-moon or sun is in the pictures: the film draws them as one quiet point or a small plain disc, and lets them go down behind these hills
-(they come up over the saddle in the east and go down on the right shoulder of the hill A).
+than Nuh's plain (field stone, reed roofs) and the clay town of Yunus: a few low plain houses of pale stone with flat roofs, far off, and a low
+old wall of the same stone beside the open ground. The tafsirs do not name the place, so nothing here points to a known one. Only places and
+objects: no person, no idol or shrine, nothing of a later time. No star, moon or sun is in the pictures: the film draws them as one quiet point
+or a small plain disc, and lets them go down behind these hills (they come up over the saddle in the east and go down on the right shoulder of
+the hill A).
+
+THE STONE (Parts 3 to 5: the hall is built from the same, `pale_stone()` and `COURSE`): pale dry limestone, sRGB about #9b8e7b (shade) - #baac98 -
+#cec2ae - #ded4c1 (light), linear colours in PALE; blocks laid in level rows 0.24-0.34 m high, 0.42-0.90 m long, joints narrow and dry, edges worn round (5 cm).
 
 Plan (metres; x right, y away = the west): men sit round a small lamp at (0, 0). West: the hill A, the hill B further off, then open land.
-East: the hills C and D with a low saddle between them. The camp lies on the left side (-x), the open plain on the right.
+East: the hills C and D with a low saddle between them. The old wall and the houses are on the left side (-x), the open plain on the right.
 """
 import math
+import os
 import sys
 
 import numpy as np
@@ -27,7 +33,7 @@ HILLS = [(-19.0, 142.0, 50.0, 30.0, 17.5, 0.10, 3, 1.0),                      # 
          (58.0, 262.0, 74.0, 44.0, 17.0, -0.15, 8, 0.8),                      # B, west, further off
          (-24.0, -131.0, 42.0, 28.0, 14.5, -0.12, 14, 1.0),                   # C, east
          (39.0, -196.0, 60.0, 36.0, 18.0, 0.14, 21, 0.9),                     # D, east; the saddle to its left is where moon and sun come up
-         (-226.0, 26.0, 46.0, 84.0, 17.0, 0.0, 30, 0.8)]                      # behind the camp
+         (-226.0, 26.0, 46.0, 84.0, 17.0, 0.0, 30, 0.8)]                      # seen from the side
 
 
 def _hill(x, y, h):
@@ -56,14 +62,14 @@ def view(c, to, hz, fov, over):
 
 
 CAMS = {
-    "w": view((0.6, -9.8, 2.05), (1.0, 6.0), 0.385, 56, (1.74, 1.20)),          # to the west: the gathering, the hill where they go down, open land on the right
-    "e": view((-0.5, 9.6, 1.95), (-0.9, -6.0), 0.385, 56, (1.62, 1.20)),        # the other way, to the east: the saddle where moon and sun come up, the camp on the right
-    "c": view((6.6, -1.7, 1.45), (-6.0, 1.3), 0.35, 52, (1.46, 1.18)),          # from the side, low: the lamp, the men, the tents behind them
+    "w": view((0.6, -9.8, 2.05), (1.0, 6.0), 0.385, 56, (1.74, 1.20)),          # to the west: the gathering, the hill where they go down, the houses on the left, open land on the right
+    "e": view((-0.5, 9.6, 1.95), (-0.9, -6.0), 0.385, 56, (1.62, 1.20)),        # the other way, to the east: the saddle where moon and sun come up, the houses on the right
+    "c": view((6.6, -1.7, 1.45), (-6.0, 1.3), 0.35, 52, (1.46, 1.18)),          # from the side, low: the lamp, the men, the old wall behind them
 }
-FOLD = {"w": {"front": "back", "far": "back", "tents": "back"}, "e": {"front": "back", "gear": "back", "tents": "far"}, "c": {"front": "back", "far": "tents"}}      # few layers: 2, 2 and 3
+FOLD = {"w": {"front": "back", "far": "back"}, "e": {"front": "back", "far": "back"}, "c": {"front": "back", "far": "back"}}      # two layers each: the land with the far houses, the wall with the lamp
 MARKS = {"w": [(10.4, 0.3)], "e": [(9.0, -0.9)], "c": [(6.6, 1.2)]}
 WANT = [k for k in CAMS if k in sys.argv] or list(CAMS)
-ROUGH = 1.0 if "plate" in sys.argv else 2.0                                    # looks and drafts: coarser meshes, fewer things, smaller photos (memory)
+ROUGH = 1.0 if "plate" in sys.argv and not os.environ.get("ROUGH3D") else 2.0                                    # looks and drafts: coarser meshes, fewer things, smaller photos (memory)
 
 
 def seen(x, y, size=5.0):
@@ -87,72 +93,73 @@ def hill_mat(tint):
     return mat
 
 
-def cloth_mat():
-    """Woven goat hair: dark brown strips with a few pale ones (`tone`), the weave across them."""
-    if "tent" in v._M:
-        return v._M["tent"]
-    mat = bpy.data.materials.new("tentcloth"); N, L = nodes(mat); b = N["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.95; b.inputs["Specular IOR Level"].default_value = 0.10
-    bw = N.new("ShaderNodeRGBToBW"); L.new(v._box(N, L, "hessian_230_diff.jpg", 1.1), bw.inputs[0]); g = ramp(N, L, bw.outputs[0], [(0.05, (0.55, 0.55, 0.55)), (0.35, (1.0, 1.0, 1.0)), (0.7, (1.45, 1.45, 1.45))])
-    col = mixc(N, L, 1.0, g, ramp(N, L, attr(N, "tone"), [(0.0, (0.050, 0.034, 0.024)), (0.45, (0.120, 0.080, 0.052)), (0.70, (0.215, 0.150, 0.098)), (1.0, (0.50, 0.41, 0.30))]), "MULTIPLY")
-    col = mixc(N, L, v._rng(N, L, v._noise(N, L, 1.6, 5), 0.48, 0.72, 0.0, 0.38), col, (0.23, 0.175, 0.12, 1)); L.new(col, b.inputs["Base Color"])
-    L.new(v._bump(N, L, v._box(N, L, "hessian_230_disp.jpg", 1.1, True), 0.5, 0.010, v._bump(N, L, v._noise(N, L, 3.2, 4), 0.35, 0.05)), b.inputs["Normal"]); v._M["tent"] = mat
+PALE = [(0.0, (0.330, 0.272, 0.198)), (0.4, (0.490, 0.415, 0.315)), (0.75, (0.620, 0.540, 0.425)), (1.0, (0.730, 0.655, 0.535))]      # the stone of the houses, the wall and the hall (linear)
+COURSE = dict(row=(0.24, 0.34), lo=0.42, hi=0.90)                              # height of the rows, length of the blocks (metres)
+
+
+def pale_stone():
+    """Old pale limestone, weathered: grey-brown stains, dust in the hollows."""
+    if "pale" in v._M:
+        return v._M["pale"]
+    mat = bpy.data.materials.new("palestone"); N, L = nodes(mat); b = N["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.94; b.inputs["Specular IOR Level"].default_value = 0.12
+    bw = N.new("ShaderNodeRGBToBW"); L.new(v._box(N, L, "rocky_terrain_02_diff.jpg", 0.75), bw.inputs[0]); g = ramp(N, L, bw.outputs[0], [(0.05, (0.62, 0.62, 0.62)), (0.32, (1.0, 1.0, 1.0)), (0.65, (1.28, 1.28, 1.28))])
+    col = mixc(N, L, 1.0, g, ramp(N, L, attr(N, "tone"), PALE), "MULTIPLY"); col = mixc(N, L, v._rng(N, L, v._noise(N, L, 1.3, 6), 0.50, 0.72, 0.0, 0.42), col, (0.25, 0.195, 0.135, 1)); col = mixc(N, L, attr(N, "dark"), col, (0.03, 0.02, 0.012, 1)); L.new(col, b.inputs["Base Color"])
+    L.new(v._bump(N, L, v._noise(N, L, 10, 7), 0.6, 0.02, v._bump(N, L, v._box(N, L, "rocky_terrain_02_disp.jpg", 0.75, True), 0.5, 0.025)), b.inputs["Normal"]); v._M["pale"] = mat
     return mat
 
 
 # ------------------------------------------------------------------ builders
-def tube(p, r, m=6):
-    p = np.asarray(p, float); k = len(p); a = np.linspace(0, 2 * np.pi, m, endpoint=False); t = np.gradient(p, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True) + 1e-9
-    e = np.cross(t, [0.31, 0.92, 0.17]); e /= np.linalg.norm(e, axis=1, keepdims=True); f = np.cross(t, e); return (p[:, None] + r * (np.cos(a)[None, :, None] * e[:, None] + np.sin(a)[None, :, None] * f[:, None])).reshape(-1, 3), v.quads(k, m, True)
+def stones(s, name, Q, layer, seed, rough=0.022, r=0.05):
+    """Q: (x, y, z, half x, half y, half z, turn)."""
+    rg = np.random.default_rng(seed); Q = np.array(Q, float); k = len(Q)
+    return s.add(v.blocks(name, Q[:, :3], Q[:, 3:6], rg.normal(0, 0.014, (k, 3)), pale_stone(), r=r, rough=rough, tone=np.clip(rg.normal(0.55, 0.22, k), 0, 1), rz=Q[:, 6], seed=seed), layer)
 
 
-def tubes(s, name, P, layer, mat, tone=0.3):
-    V, F, k = [], [], 0
-    for p, r in P:
-        a, f = tube(p, r); V.append(a); F.append(f + k); k += len(a)
-    s.add(v.mesh(name, np.concatenate(V), np.concatenate(F), {"tone": tone, "dark": 0}, mat), layer)
-
-
-def tent(s, x, y, w=8.0, d=4.4, rz=0.0, seed=0, layer="tents", lit=0.0, bays=3, shut=0.36, h=1.0):
-    """A long low woven tent on poles, open at its front (local -y). shut: the share of the front that hangs closed; lit: a small lamp inside."""
-    q = seen(x, y, w * 0.6)
-    if q > 1e8:
+def house(s, x, y, w=8.0, d=5.0, h=2.75, rz=0.0, seed=0, door=0.0, window=None, lit=0.0, layer="far"):
+    """A low plain house of pale stone blocks with a flat roof; its door is on the local -y side (door: where; window: where, a small square one)."""
+    if seen(x, y, w * 0.7) > 1e8:
         return
-    rg = np.random.default_rng(700 + seed); step = float(np.clip(0.005 * q, 0.06, 0.22)) * ROUGH ** 0.6; c, sn = math.cos(rz), math.sin(rz); W2, D2 = w / 2, d / 2; du = (w - 2.4) / bays; ex = W2 - 1.2; g0 = s.gz(x, y)
-    G = lambda a, b: ground(x + a * c - b * sn, y + a * sn + b * c)                                             # noqa: E731
-    out = lambda a, b, z: np.stack([x + a * c - b * sn, y + a * sn + b * c, z], -1)                             # noqa: E731
+    rg = np.random.default_rng(1500 + seed); g = float(min(s.gz(x + a, y + b) for a in (-w / 2, w / 2) for b in (-d / 2, d / 2))) - 0.05; c, sn = math.cos(rz), math.sin(rz); Q = []
 
-    def roof(a, b):
-        t = b / D2; p = np.interp(t, [-1, -0.55, -0.05, 0.45, 1], [1.72, 2.02, 2.30, 1.98, 1.18]) * h; a0 = np.abs(a); bay = np.sin(np.pi * (a + ex) / du) ** 2 * (a0 < ex) + ss((a0 - ex) / 1.2) * 0; row = np.sin(np.pi * np.clip((t + 1) / 0.95, 0, 1)) ** 2 * (t < -0.05) + np.sin(np.pi * np.clip((t + 0.05) / 1.05, 0, 1)) ** 2 * (t >= -0.05)
-        return p - 0.17 * bay * (0.75 + 0.25 * row) - 0.07 * row - 0.42 * p * ss((a0 - ex) / 1.25) + 0.035 * (fbm(a * 0.9 + seed, b * 0.9, 3) - 0.5) * 2
-    nu, nv = int(w / step), int(d / step * 1.15); A, B = np.meshgrid(np.linspace(-W2, W2, nu), np.linspace(-D2, D2, nv), indexing="ij"); B1 = B + 0.05 * np.sin(A * 1.7 + seed) * (np.abs(B) / D2) ** 4
-    strip = (B + D2) / 0.62; e = np.abs(strip % 1 - 0.5); idx = np.floor(strip).astype(int); pale = np.array([0.40, 0.98, 0.30, 0.46, 0.36, 0.92, 0.34, 0.44, 0.38])[(idx + seed) % 9]; narrow = np.where(pale > 0.9, np.where(e < 0.20, pale, 0.36), pale)
-    s.add(v.mesh(f"tent{seed}", out(A, B1, g0 + roof(A, B)).reshape(-1, 3), v.quads(nu, nv), {"tone": np.clip(narrow - 0.22 * (e > 0.465) + 0.05 * rg.normal(size=A.shape) * 0, 0, 1).ravel()}, cloth_mat()), layer)
-    # the curtains: back, both ends, a part of the front
-    U = []
-    lo, hi = -W2 + 0.05, W2 - 0.05; U.append((np.linspace(lo, hi, nu), None, D2 - 0.06)); U.append((None, np.linspace(-D2 + 0.05, D2 - 0.05, nv), lo)); U.append((None, np.linspace(-D2 + 0.05, D2 - 0.05, nv), hi))
-    if shut:
-        U.append((np.linspace(hi - shut * w, hi, max(6, int(nu * shut))), None, -D2 + 0.08))
-    for k, (ua, ub, at) in enumerate(U):
-        line = ua if ub is None else ub; r = np.linspace(0, 1, max(8, int(1.6 / step))); A, R = np.meshgrid(line, r, indexing="ij"); fold = (0.045 * np.sin(A * 7.3 + seed + k) + 0.030 * np.sin(A * 15.1 + 2 * k)) * (0.3 + 0.7 * R) + 0.10 * R ** 2
-        a, b = (A, at + (fold if at > 0 else -fold)) if ub is None else (at + (fold if at > 0 else -fold), A); tp = g0 + roof(np.clip(a, -W2, W2), np.clip(b, -D2, D2)); bt = G(a, b) - 0.04 + 0.05 * np.abs(np.sin(A * 2.1 + k)) * 0; z = tp * (1 - R) + bt * R
-        s.add(v.mesh(f"curtain{seed}{k}", out(a, b, z).reshape(-1, 3), v.quads(*A.shape), {"tone": np.where(np.abs(R - 0.30) < 0.05, 0.86, 0.40 - 0.10 * R).ravel()}, cloth_mat()), layer)
-    # poles, ropes and pegs
-    wood = v.wood_mat("tentpole", (0.80, 0.60, 0.42), 1.4) if "tentpole" not in v._M else v._M["tentpole"]; v._M["tentpole"] = wood; P, R = [], []; ax = [-ex + du * i for i in range(bays + 1)]
-    for a in ax:
-        for b in (-D2 + 0.04, -0.05 * D2, D2 - 0.10):
-            f = 0.05 * rg.normal(); top = float(roof(np.array([a]), np.array([b]))[0]); P.append((out(np.array([a + f, a]), np.array([b - f, b]), np.array([float(G(np.array([a + f]), np.array([b - f]))[0]) - 0.1, g0 + top + 0.03])), 0.042))
-    rr = max(0.010, 0.0009 * q); wool = cloth_mat()
+    def at(side, o, out, z):
+        a, b = {0: (o, -d / 2 - out), 1: (w / 2 + out, o), 2: (-o, d / 2 + out), 3: (-w / 2 - out, -o)}[side]; return x + a * c - b * sn, y + a * sn + b * c, g + z
+    face = lambda side: rz + (0 if side in (0, 2) else math.pi / 2)                                             # noqa: E731
+    holes = [(door - 0.55, door + 0.55, -1, 1.92)] + ([(window - 0.24, window + 0.24, 1.35, 1.85)] if window is not None else [])
+    for side in range(4):
+        ln = w if side in (0, 2) else d
+        for o, zz, hu, hz in n.laid(rg, -ln / 2 - 0.10, ln / 2 + 0.10, -0.10, h, COURSE["lo"], COURSE["hi"], COURSE["row"]):
+            parts = [(o - hu, o + hu)]
+            for a, b, z0, z1 in holes if side == 0 else ():                                                     # a block that meets the door or the window is cut
+                if zz + hz > z0 + 0.05 and zz - hz < z1 - 0.05:
+                    parts = [e for p, q in parts for e in ((p, min(q, a)), (max(p, b), q)) if e[1] - e[0] > 0.10]
+            Q += [(*at(side, (p + q) / 2, -0.13 + rg.normal(0, 0.010), zz), (q - p) / 2 - 0.004, 0.15, hz, face(side)) for p, q in parts]
+    u = -w / 2 - 0.12                                                                                           # one row round the edge of the roof
+    for side in range(4):
+        ln = w if side in (0, 2) else d; u = -ln / 2 - 0.12
+        while u < ln / 2 + 0.05:
+            q = min(rg.uniform(0.5, 0.95), ln / 2 + 0.12 - u); Q.append((*at(side, u + q / 2, -0.11, h + 0.11), q / 2 - 0.008, 0.17, 0.12, face(side))); u += q
+    stones(s, f"house{seed}", Q, layer, seed); core = lambda nm, C, H, mat, r=0.03, tone=0.3: s.add(v.blocks(nm, [C], [H], [(0, 0, 0)], mat, r=r, rough=0.01, tone=[tone], rz=[rz], seed=seed), layer)      # noqa: E731
+    core(f"core{seed}", (x, y, g + h / 2 - 0.1), (w / 2 - 0.36, d / 2 - 0.36, h / 2 + 0.05), pale_stone(), tone=0.1); core(f"roof{seed}", (x, y, g + h - 0.02), (w / 2 - 0.20, d / 2 - 0.20, 0.07), pale_stone(), tone=0.5)
+    wood = v.wood_mat("housewood", (0.62, 0.46, 0.33), 1.1) if "housewood" not in v._M else v._M["housewood"]; v._M["housewood"] = wood
+    core(f"door{seed}", at(0, door, -0.27, 0.93), (0.56, 0.05, 1.02), wood); core(f"lintel{seed}", at(0, door, -0.10, 2.02), (0.86, 0.17, 0.11), wood)
+    if window is not None:
+        core(f"window{seed}", at(0, window, -0.28, 1.60), (0.26, 0.03, 0.27), v.glow_mat(2.4 * lit, (1.0, 0.50, 0.17)) if lit else wood, r=0.005, tone=0.0)
 
-    def rope(a0, b0, a1, b1):
-        t = np.linspace(0, 1, 9); z0 = g0 + float(roof(np.array([a0]), np.array([b0]))[0]); z1 = float(G(np.array([a1]), np.array([b1]))[0]) + 0.10; R.append((out(a0 + (a1 - a0) * t, b0 + (b1 - b0) * t, z0 + (z1 - z0) * t - 0.10 * np.sin(np.pi * t)), rr))
-        P.append((out(np.array([a1 - 0.03 * (a1 - a0), a1 + 0.05 * (a1 - a0)]), np.array([b1 - 0.03 * (b1 - b0), b1 + 0.05 * (b1 - b0)]), np.array([z1 + 0.16, z1 - 0.2])), 0.028))
-    for a in ax:
-        rope(a, -D2, a * 1.05, -D2 - 2.1 - 0.2 * rg.random()); rope(a, D2, a * 1.05, D2 + 1.7 + 0.2 * rg.random())
-    for b in (-0.6 * D2, 0.55 * D2):
-        rope(-W2, b, -W2 - 1.5, b * 1.25); rope(W2, b, W2 + 1.5, b * 1.25)
-    tubes(s, f"tpoles{seed}", P, layer, wood); tubes(s, f"ropes{seed}", R, layer, wool, 0.92)
-    if lit:
-        a, b = -0.20 * w, 0.15 * d; o = s.lamp((x + a * c - b * sn, y + a * sn + b * c, g0 + 0.75), 11 * lit, (1.0, 0.64, 0.32), 0.10); o.data.use_custom_distance = False
+
+def old_wall(s, pts, h=0.95, seed=0, layer="gear", t=0.24):
+    """A low old wall of the same blocks, worn: its top is uneven, some blocks are gone, a few lie at its foot."""
+    rg = np.random.default_rng(2600 + seed); Q = []; u0 = 0.0
+    for (ax, ay), (bx, by) in zip(pts[:-1], pts[1:]):
+        ln = math.hypot(bx - ax, by - ay); a = math.atan2(by - ay, bx - ax)
+        for u, z, hu, hz in n.laid(rg, 0, ln, -0.10, h + 0.25, COURSE["lo"], COURSE["hi"], COURSE["row"]):
+            if z + hz > h * (0.74 + 0.55 * float(fbm(np.array([(u0 + u) * 0.42 + seed]), np.array([3.0]), 2)[0])):
+                continue
+            x, y = ax + (bx - ax) * u / ln, ay + (by - ay) * u / ln; Q.append((x + rg.normal(0, 0.014), y + rg.normal(0, 0.014), s.gz(x, y) + z, hu, t * rg.uniform(0.90, 1.06), hz, a + rg.normal(0, 0.02)))
+        u0 += ln
+    for (x, y, q, a) in ((pts[0][0] + 0.75, pts[0][1] + 0.7, 0.30, 0.6), (pts[-1][0] + 0.62, pts[-1][1] - 1.3, 0.26, 2.2), (pts[-1][0] + 0.2, pts[-1][1] + 0.65, 0.33, 1.1)):
+        Q.append((x, y, s.gz(x, y) + 0.09, q, 0.20, 0.13, a))
+    stones(s, f"oldwall{seed}", Q, layer, 300 + seed, rough=0.030, r=0.06)
+    I = np.array(Q[:-3], float); k = len(I); s.add(v.blocks(f"wallcore{seed}", I[:, :3], np.c_[I[:, 3] + 0.03, I[:, 4] * 0.62, I[:, 5] * 0.98 + 0.012], np.zeros((k, 3)), pale_stone(), r=0.02, rough=0.01, tone=np.full(k, 0.1), rz=I[:, 6], seed=seed), layer)      # earth and small stones in the joints: no light comes through
 
 
 def lamp(s, x, y, lit, layer="gear"):
@@ -207,21 +214,19 @@ def tip(deg):
     m = next(q for q in bpy.context.scene.world.node_tree.nodes if q.type == "MAPPING"); r = m.inputs["Rotation"].default_value; m.inputs["Rotation"].default_value = (math.radians(deg), r[1], r[2])
 
 
-#        x, y, length, depth, turn (0: its open side looks to -y), bays, lit
-TENTS = [(-11.6, 0.8, 8.6, 4.4, math.pi / 2 - 0.10, 3, 1.0), (-13.8, 11.6, 8.0, 4.2, 2.10, 3, 0.8), (-12.6, -11.2, 8.4, 4.4, 0.95, 3, 1.0), (-22.5, -4.0, 9.4, 4.6, 1.42, 4, 0.9), (-24.5, 8.5, 8.0, 4.2, 1.72, 3, 0.0),
-         (-9.6, -22.5, 8.2, 4.4, 2.9, 3, 0.9), (-20.5, -19.0, 9.0, 4.4, 2.55, 3, 0.0), (-17.5, 23.5, 8.6, 4.4, 0.45, 3, 0.8), (-35.0, 1.5, 9.0, 4.4, 1.5, 4, 0.8), (-33.5, -13.5, 8.4, 4.2, 1.9, 3, 0.0), (-36.5, 16.0, 8.6, 4.4, 1.3, 3, 0.7)]
+#         x, y, length, depth, height, turn (0: its door looks to -y), door, window, lit (night)
+HOUSES = [(-11.6, 35.0, 8.6, 5.2, 2.75, 0.16, -1.7, 1.5, 1.0), (-22.5, 49.0, 7.6, 5.0, 2.60, -0.10, -1.2, 1.5, 0.0),        # seen in `w`
+          (-11.4, -28.5, 8.2, 5.2, 2.75, math.pi - 0.22, 1.7, -1.5, 1.0), (-22.0, -42.0, 9.0, 5.4, 2.70, math.pi + 0.12, 1.4, -1.8, 0.0)]      # seen in `e`
 
 
-def camp(s, lit=0.0, tint=(1.36, 1.20, 0.96), far=(0.55, 0.52, 0.56), glow=0.6):
+def place(s, lit=0.0, tint=(1.36, 1.20, 0.96), far=(0.55, 0.52, 0.56), glow=0.6):
     """Everything. lit: the small lamps (night)."""
     if ROUGH > 1:
         s.sc.render.use_simplify = True; s.sc.cycles.texture_limit_render = "1024"
     land(s, tint, far, glow); lamp(s, 0.0, 0.0, lit)
-    for k, (x, y, w, d, rz, b, on) in enumerate(TENTS):
-        tent(s, x, y, w, d, rz, k, "tents" if k < 4 else "far", lit * on, b, 0.30 + 0.10 * (k % 3))
-    for x, y, h, sd in ((-8.4, 2.9, 0.62, 3), (-8.1, 3.6, 0.46, 5), (-9.4, -7.6, 0.6, 7)):
-        if seen(x, y, 1) < 60:
-            v.jar(s, x, y, h, sd, "tents")
+    for k, (x, y, w, d, hh, rz, door, window, on) in enumerate(HOUSES):
+        house(s, x, y, w, d, hh, rz, k, door, window, lit * on)
+    old_wall(s, [(-4.7, -5.4), (-5.05, -2.0), (-5.1, 1.6), (-4.8, 6.3)])
     rg = np.random.default_rng(61)
     for x, y, q, sd in ((4.8, 6.4, 0.9, 0), (5.6, 6.9, 0.5, 3), (7.2, 11.5, 1.3, 1), (-5.6, 14.0, 1.1, 2), (3.9, -5.6, 0.7, 4), (8.6, -9.0, 1.4, 6), (5.4, -15.0, 1.0, 5), (-4.8, -16.5, 0.9, 8), (12.5, 2.0, 1.2, 9)):      # a few stones round the open ground
         rock(s, x, y, q, sd)
@@ -239,7 +244,7 @@ def camp(s, lit=0.0, tint=(1.36, 1.20, 0.96), far=(0.55, 0.52, 0.56), glow=0.6):
                 bush(s, x, y, rg.uniform(0.7, 1.7), int(e * 1000))
     for _ in range(int(150 / ROUGH)):                                                                                        # low shrubs, far apart, over the land
         x, y = rg.uniform(-70, 70), rg.uniform(-80, 90)
-        if math.hypot(x, y) > 12 and not any(math.hypot(x - t[0], y - t[1]) < 7 for t in TENTS) and seen(x, y, 1) < 1e8:
+        if math.hypot(x, y) > 12 and not (-7.0 < x < -3.0 and -8.0 < y < 9.0) and not any(math.hypot(x - t[0], y - t[1]) < 7 for t in HOUSES) and seen(x, y, 1) < 1e8:
             bush(s, x, y, rg.uniform(0.35, 0.95), int(rg.integers(1000)))
     v.pebbles(s, int(260 / ROUGH), (-14, 16, -20, 22), 1, (0.03, 0.17), keep=lambda x, y: seen(x, y, 0.5) < 32 and math.hypot(x, y) > 1.2)
     v.tufts(s, [p for p in ((3.4, 3.6), (4.6, 5.8), (-3.8, 4.4), (-4.4, -4.6), (3.7, -5.0), (5.6, -2.6), (-6.4, 7.6), (1.9, 7.2), (-1.6, -7.4), (6.9, 10.9), (-5.2, 13.4), (2.6, 12.6), (-2.8, -13.0), (5.1, -14.2), (-7.2, -4.0), (8.8, 5.0)) if seen(*p, 1) < 1e8], 3, (6, 13), 0.55, (0.20, 0.46))

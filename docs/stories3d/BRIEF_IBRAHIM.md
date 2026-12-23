@@ -18,13 +18,18 @@ Texts and order: `pipeline/story/ibrahim.json`. Scenes `ib_p<N>.js`.
 ## Staging, part by part (times come from render_data.json, never typed)
 | Part | Hour, light | Words → picture |
 |---|---|---|
-| 1 «حوار تحت النجوم» | deep night, small lamps: #0f1b2e, sand #6b5a47 | cover: his light and a few men under a sky with one bright star · the explanation (men sit and listen) · the star, then it is gone behind the hill · the moon rises, then sets · last («المعبود لا بد أن يكون قائما ...», both versions): the empty sky, his light steady among the listening men |
+| 1 «حوار تحت النجوم» | deep night, small lamps: #0f1b2e, sand #6b5a47. Open land at the edge of a small settlement (set `ib_hills.py`): low rocky hills, a few low plain houses of pale stone with flat roofs far off, an old low wall; no tents: his people are settled («في بيت واحد») | cover: his light and a few men under a sky with one bright star · the explanation (men sit and listen) · the star, then it is gone behind the hill · the moon rises, then sets · last («المعبود لا بد أن يكون قائما ...», both versions): the empty sky, his light steady among the listening men |
 | 2 «الشمس تغيب أيضا» | first light, day, then dusk | «مقام مناظرة» the same circle of men at dawn · the sun rises behind the hills (soft, no big disc, no rays) · it sets · 6:79 his light on the open land, earth and sky wide |
-| 3 «سؤال عن الأصنام» | inside a stone hall, daylight from the door | rough stones in a row, men beside them · 21:52-54 his light in front of them · 21:55 the men look at one another · 21:56 cut to sky and earth outside |
+| 3 «سؤال عن الأصنام» | inside a stone hall, daylight from the door; the stone of `ib_hills.py` (below) | rough stones in a row, men beside them · 21:52-54 his light in front of them · 21:55 the men look at one another · 21:56 cut to sky and earth outside |
 | 4 «الأصنام المحطمة» | the same hall, empty, then men come back | the men leave by the door · the hall alone with his light · cut: broken pieces, the big stone whole · the men come back and stop at the door |
 | 5 «أمام الناس» | before the open door of the hall, bright day | men gather, soft and cut by the frame · his light in the middle; the stones stay inside («في بيت واحد»), the big one seen through the door · 21:64 the men fall silent and look at one another · 21:65 they turn back to face him (no bowing or lifting of heads: the verse says the reverse picture) · 21:66-67 his light, the stones small and dumb in the hall |
 | 6 «نار عظيمة» | evening, orange only from the fire | wood in a heap · the fire from far · his blue light calm in it · 21:70 night, embers, his light stays where it is, calm (no departure: not in these verses) |
 | 7 «بناء الكعبة» | clear morning in a dry valley: stone #b9a68a, sky #a7c1d0 | cover: two blue lights beside low stone walls · three stages by cuts · 2:128-129 one long quiet shot · «فاستجاب الله لهما» the valley at morning, unchanged. End |
+
+## The stone of Parts 1 to 5
+The houses and the old wall of Parts 1 and 2 and the hall of Parts 3 to 5 are built from the same pale dry limestone: `pale_stone()`, `PALE` and `COURSE` in
+`pipeline/plates3d/ib_hills.py`. Colour about #9b8e7b (shade), #baac98, #cec2ae, #ded4c1 (light); blocks in level rows 0.24-0.34 m high, 0.42-0.90 m long, worn round edges (5 cm),
+narrow dark joints. Roofs flat, one row of blocks round the edge, doors and lintels of plain dark wood.
 
 ## For the reviewer and the owner
 - The reciter joins 6:74-75, 6:76-77, 21:63-64 and 21:68-69: recited together or told.

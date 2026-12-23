@@ -37,7 +37,7 @@ def terrain(x, y):
     x, y = np.asarray(x, float), np.asarray(y, float); r = lambda f, o, k=5: 1 - np.abs(2 * fbm(x * f + 7 + o, y * f + 3 + 2 * o, k) - 1)      # noqa: E731
     big, mid, fine = r(.012, 5), r(.045, 9), r(.17, 2); up = np.maximum(y - 34, 0); down = np.maximum(-13 - y, 0); hi = np.clip(up / 30, 0, 1)
     h = 128 * (1 - np.exp(-up / 105)) - .60 * down ** 1.0 - .0022 * np.maximum(np.abs(x) - 60, 0) ** 1.75 * (y > -400); amp = 1 - np.exp(-(up + down + np.maximum(np.abs(x) - 36, 0)) / 26)
-    h = h + amp * ((26 + 4 * hi) * (big - .62) + (9.5 + 3.0 * hi) * (mid - .60) * (.5 + big) + (2.6 + 1.0 * hi) * (fine - .55))
+    h = h + amp * ((26 + 4 * hi) * (big - .62) + (9.5 + 3.0 * hi) * (mid - .60) * (.5 + big) + (2.6 - 1.3 * hi) * (fine - .55))
     for P, s, w in ((SPUR, 1.15, 2.0), (EAST, .80, 4.0)):
         d, z = crest(x, y, P); q = z - s * np.maximum(d - w, 0) - .05 * d + (1 - np.exp(-d / 5)) * (5 * (mid - .6) + 2.0 * (fine - .5)) + 1.3 * (fine - .55); h = np.maximum(h, q)
     k = ss((36 - np.abs(x)) / 9) * ss((y + 16.5) / 5) * ss((37 - y) / 9); return h * (1 - k) + k * (.30 * (fbm(x * .16 + 2, y * .16 + 8, 4) - .5) + .10 * (fbm(x * .9, y * .9 + 5, 3) - .5))
@@ -81,12 +81,21 @@ def mountain(s, line=W0 + .5, near=None, tint=(1, 1, 1), layer="land"):
         q = np.maximum(np.abs(X - near[0]), np.abs(Y - near[1])); Z = np.where(q < near[2] - .7, Z - .6, Z)
     g = lib3d.mesh_grid("mountain", X, Y, np.maximum(Z, W0 - 14), at(X, Y, Z)); g.data.materials.append(m); s.add(g, layer)
     if near:
-        q = np.linspace(-1, 1, 620); X, Y = np.meshgrid(near[0] + near[2] * q, near[1] + near[2] * q, indexing="ij"); Z = terrain(X, Y) + patch(X, Y); g = lib3d.mesh_grid("near", X, Y, Z, at(X, Y, Z)); g.data.materials.append(m); s.add(g, layer)
+        q = np.linspace(-1, 1, 620); X, Y = np.meshgrid(near[0] + near[2] * q, near[1] + near[2] * q, indexing="ij"); Z = no_tips(terrain(X, Y) + patch(X, Y), 2 * near[2] / 619); g = lib3d.mesh_grid("near", X, Y, Z, at(X, Y, Z)); g.data.materials.append(m); s.add(g, layer)
 
 
 def patch(x, y):
     """The small relief of the rock where one stands before it."""
     e = 1 - np.abs(2 * fbm(x * .75 + 3, y * .75 + 11, 5) - 1); return .46 * (e - .6) + .16 * (fbm(x * 2.6, y * 2.6 + 3, 4) - .5) + .05 * (fbm(x * 8, y * 8 + 7, 3) - .5)
+
+
+def no_tips(Z, step, area=9.0):
+    """While the water goes down no small tip of rock may stand alone in it (it would look like a thing that floats): tips smaller than area (m2) are cut off."""
+    from scipy import ndimage
+    Z = Z.copy()
+    for lv in np.arange(1.6, -.5, -.03) + W0:
+        lab, n = ndimage.label(Z > lv); big = np.bincount(lab.ravel()) * step * step >= area; big[0] = True; Z = np.where(big[lab], Z, np.minimum(Z, lv - .015))
+    return Z
 
 
 def boulders(s, spots, tint=(.225, .20, .175, 1), layer="land"):
