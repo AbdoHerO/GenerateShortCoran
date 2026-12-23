@@ -8,34 +8,103 @@
  "narration_source": "التفسير الميسر",
  "notes": "Narration pieces are search keys into the tafsir (Al-Muyassar, or As-Sa'di where \"tafsir\" is 91): never typed text. The recitation follows the order of As-Saffat 139-148; Al-Anbiya 87-88, Al-Qalam 49-50 and Yunus 98 complete it. The words of his call in the darkness are Quran: only the recitation says them.",
  "parts": [
-  {"n": 1, "title_ar": "مدينة لم تستجب", "title_en": "The city that did not answer", "passages": ["37_139-148_r97", "21_87-88_r97"], "narration": [
-   {"verse": "21:87", "to": "فلم ينيبوا"}]},
-  {"n": 2, "title_ar": "السفينة المثقلة", "title_en": "The laden ship", "passages": ["21_87-88_r97", "37_139-148_r97"], "narration": [
-   {"verse": "21:87", "from": "ولم يصبر", "to": "صدره بعصيانهم"},
-   {"verse": "37:140", "from": "إذ هرب", "to": "ركابا وأمتعة"}]},
-  {"n": 3, "title_ar": "وسط الأمواج", "title_en": "Among the waves", "passages": ["37_139-148_r97"], "narration": [
-   {"verse": "37:141"},
-   {"verse": "37:142", "to": "فابتلعه الحوت"}]},
-  {"n": 4, "title_ar": "دعاء في الأعماق", "title_en": "A prayer in the deep", "passages": ["21_87-88_r97"], "narration": [
-   {"verse": "21:87", "from": "فنادى ربه", "to": "معترفا بظلمه"},
-   {"verse": "21:87", "tafsir": "91", "from": "فأقر لله", "to": "نفسه وجنايته"},
-   {"verse": "21:88", "to": "هذه الشدة"}]},
-  {"n": 5, "title_ar": "نجاة من الشدة", "title_en": "Saved from the distress", "passages": ["37_139-148_r97", "68_48-50_r97"], "narration": [
-   {"verse": "37:144", "tafsir": "91", "from": "ولكن بسبب", "to": "في الشدائد"}]},
-  {"n": 6, "title_ar": "ظل في أرض خالية", "title_en": "Shade in an empty land", "passages": ["37_139-148_r97"], "narration": [
-   {"verse": "37:145"},
-   {"verse": "37:146", "from": "شجرة من القرع"},
-   {"verse": "37:146", "tafsir": "91", "from": "تظله بظلها", "to": "وبره"}]},
-  {"n": 7, "title_ar": "العودة إلى قومه", "title_en": "Back to his people", "passages": ["37_139-148_r97", "10_98-98_r97", "21_87-88_r97"], "narration": [
-   {"verse": "10:98", "from": "فإنهم لما أيقنوا", "to": "انهاء آجالهم"},
-   {"verse": "21:88", "tafsir": "91", "from": "وهذا وعد", "to": "لإيمانه"}]}
+  {
+   "n": 1,
+   "title_ar": "رحيل إلى البحر",
+   "title_en": "Leaving for the sea",
+   "passages": [
+    "21_87-88_r97",
+    "37_139-148_r97"
+   ],
+   "narration": [
+    {"verse": "21:87", "to": "فلم ينيبوا"},
+    {"verse": "21:87", "from": "ولم يصبر", "to": "صدره بعصيانهم"},
+    {"verse": "37:140", "from": "إذ هرب", "to": "ركابا وأمتعة"}
+   ]
+  },
+  {
+   "n": 2,
+   "title_ar": "وسط الأمواج",
+   "title_en": "Among the waves",
+   "passages": [
+    "37_139-148_r97"
+   ],
+   "narration": [
+    {"verse": "37:141"},
+    {"verse": "37:142", "to": "فابتلعه الحوت"}
+   ]
+  },
+  {
+   "n": 3,
+   "title_ar": "دعاء في الأعماق",
+   "title_en": "A prayer in the deep",
+   "passages": [
+    "21_87-88_r97"
+   ],
+   "narration": [
+    {"verse": "21:87", "from": "فنادى ربه", "to": "معترفا بظلمه"},
+    {"verse": "21:87", "tafsir": "91", "from": "فأقر لله", "to": "نفسه وجنايته"},
+    {"verse": "21:88", "to": "هذه الشدة"}
+   ]
+  },
+  {
+   "n": 4,
+   "title_ar": "نجاة من الشدة",
+   "title_en": "Saved from the distress",
+   "passages": [
+    "37_139-148_r97",
+    "68_48-50_r97"
+   ],
+   "narration": [
+    {"verse": "37:144", "tafsir": "91", "from": "ولكن بسبب", "to": "في الشدائد"}
+   ]
+  },
+  {
+   "n": 5,
+   "title_ar": "ظل في أرض خالية",
+   "title_en": "Shade in an empty land",
+   "passages": [
+    "37_139-148_r97"
+   ],
+   "narration": [
+    {"verse": "37:145"},
+    {"verse": "37:146", "from": "شجرة من القرع"},
+    {"verse": "37:146", "tafsir": "91", "from": "تظله بظلها", "to": "وبره"}
+   ]
+  },
+  {
+   "n": 6,
+   "title_ar": "العودة إلى قومه",
+   "title_en": "Back to his people",
+   "passages": [
+    "37_139-148_r97",
+    "10_98-98_r97",
+    "21_87-88_r97"
+   ],
+   "narration": [
+    {"verse": "10:98", "from": "فإنهم لما أيقنوا", "to": "انهاء آجالهم"},
+    {"verse": "21:88", "tafsir": "91", "from": "وهذا وعد", "to": "لإيمانه"}
+   ]
+  }
  ],
  "movie": {
-  "note": "3D film, seven parts (plan: docs/stories3d/PLAN_PROPHETS.md). Part 3 is the test scene.",
+  "note": "3D film, six parts (plan: docs/stories3d/PLAN_PROPHETS.md). Part 2 is the test scene. The reciter joins 37:139-140-141: they are recited together, at the end of Part 1.",
   "review_notes": {},
   "parts": [
-   {"n": 3, "scene": "yn_p3", "theme": "night", "sequence": [{"narrate": "37:141"}, {"recite": "37:141"}, {"narrate": "37:142"}, {"recite": "37:142"}], "sfx": []}
+   {
+    "n": 2,
+    "scene": "yn_p2",
+    "theme": "night",
+    "sequence": [
+     {"narrate": "37:141"},
+     {"narrate": "37:142"},
+     {"recite": "37:142"}
+    ],
+    "sfx": []
+   }
   ]
  },
- "youtube": {"skip": []}
+ "youtube": {
+  "skip": []
+ }
 }

@@ -15,9 +15,9 @@
 
 ## Next: Yunus, then Nuh, then Ibrahim (owner's choice, 2026-12-23)
 Plan (verses, parts, look, shot list, picture decisions): `docs/stories3d/PLAN_PROPHETS.md`, sent to the owner as a PDF. Story file:
-`pipeline/story/yunus.json` (seven parts; narration from Al-Muyassar and, in four places, As-Sa'di: `"tafsir": "91"`).
-- Gate: ONE test scene (Part 3 «وسط الأمواج», about 30 s) is shown to the owner before the rest is built.
-- State: the two pieces of Part 3 are voiced; the sets `storm3d.py` and `deep3d.py` are being designed by the writer of Musa's Part 3.
+`pipeline/story/yunus.json` (six parts; narration from Al-Muyassar and, in four places, As-Sa'di: `"tafsir": "91"`).
+- Gate: ONE test scene (Part 2 «وسط الأمواج», 28 s, voice and recitation ready in data/story_movie/yunus_p2) is shown to the owner before the rest is built.
+- State: ad-Dussary joins 37:139-140-141 (recited together, end of Part 1); the two pieces of Part 2 are voiced; the sets `storm3d.py` and `deep3d.py` are being designed by the writer of Musa's Part 3.
 - Before any other part: `audit_surah.py` for 37, 21, 68 (joined verses), then a verified storyboard of each passage for `prepare.py`.
 
 ## How the work runs
