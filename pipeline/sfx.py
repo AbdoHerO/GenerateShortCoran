@@ -126,6 +126,24 @@ def event_chains(e, D):
     if k == "brook":   # a small water channel running over the window: a soft gurgling hiss + rare bubbles (noise only, no tone)
         return [src(f"(2*random(46)-1)*{win}*(0.55+0.25*sin(2*PI*1.7*t)*sin(2*PI*0.63*t+1)+0.2*sin(2*PI*3.1*t))") + f",bandpass=f=1700:width_type=h:w=2200,volume={g:.3f}",
                 src(f"(2*random(47)-1)*{win}*gt(random(48),0.996)*2.5") + f",bandpass=f=900:width_type=h:w=700,volume={g * 0.6:.3f}"]
+    if k == "sea":     # the open sea in a storm: heavy slow swells, the slap of the water, thin spray (noise only)
+        return [src(f"(2*random(50)-1)*{win}*(0.45+0.55*pow(0.5+0.5*sin(2*PI*0.105*t+0.6),2))") + f",lowpass=f=260,highpass=f=34,volume={g * 2.0:.3f}",
+                src(f"(2*random(51)-1)*{win}*(0.25+0.75*pow(0.5+0.5*sin(2*PI*0.17*t+2.1),3)+0.3*pow(0.5+0.5*sin(2*PI*0.41*t),6))") + f",bandpass=f=620:width_type=h:w=760,volume={g * 0.8:.3f}",
+                src(f"(2*random(52)-1)*{win}*(0.15+0.85*pow(0.5+0.5*sin(2*PI*0.17*t+1.5),5))") + f",highpass=f=2600,lowpass=f=8000,volume={g * 0.16:.3f}"]
+    if k == "rope":    # a rope under load, at each time in "at": a dry fine rub, higher than the wood (noise only)
+        ats = [float(a) for a in e["at"]]
+        env = "+".join(f"between(t,{a},{a + 0.5:.3f})*pow(sin(PI*(t-{a})/0.5),2)" for a in ats)
+        return [src(f"(2*random(53)-1)*({env})*(0.25+0.75*gt(sin(2*PI*37*t)+0.5*sin(2*PI*13*t),0.35))") + f",bandpass=f=1250:width_type=h:w=700,volume={g * 1.6:.3f}"]
+    if k == "plunge":  # the lens goes under water at "start": the surface closes in a low rush that turns dull (noise only)
+        return [src(f"(2*random(54)-1)*between(t,{A},{B})*min(1,(t-{A})/0.05)*exp(-2.1*max(t-{A},0))") + f",lowpass=f=320,highpass=f=30,volume={g * 2.2:.3f}",
+                src(f"(2*random(55)-1)*between(t,{A},{B})*min(1,(t-{A})/0.02)*exp(-7*max(t-{A},0))") + f",bandpass=f=1300:width_type=h:w=1800,volume={g * 0.7:.3f}"]
+    if k == "deep":    # deep under water: almost silence, a very low slow pressure (noise only)
+        return [src(f"(2*random(56)-1)*{win}*(0.7+0.3*sin(2*PI*0.07*t))") + f",lowpass=f=95,lowpass=f=140,highpass=f=24,volume={g * 3.2:.3f}"]
+    if k == "bubbles": # air that rises under water, at each time in "at": small dull noise drops, higher as they go
+        out = []
+        for i, a in enumerate(float(x) for x in e["at"]):
+            out.append(src(f"(2*random({57 + i % 3})-1)*between(t,{a},{a + 0.16:.3f})*pow(sin(PI*(t-{a})/0.16),2)") + f",bandpass=f={420 + 90 * (i * 5 % 7)}:width_type=h:w=150,volume={g * 2.4:.3f}")
+        return out
     raise SystemExit(f"sfx: unknown event type {k!r}")
 
 
