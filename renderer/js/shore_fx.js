@@ -95,7 +95,7 @@ export async function loadProps(base = '../data/plates3d/coast_p1') {
 export const carried = (P, f, { full = 1, side = 0.82, lift = 0.34, t = 0, ahead = -0.12, w = 0.62, filter = '', shadow = 1 } = {}) => ({ ...f, spot: f.at ? f.spot : [f.spot[0] + ahead, f.spot[1] + side], draw(c, api) {
   const st = api.set, s = this, q0 = s.at ? [s.at[0] + api.cam.r[0] * side, s.at[1] + api.cam.r[1] * side] : st.spot(api.id, ...s.spot), g = [q0[0], q0[1], st.groundZ(api.id, q0[0], q0[1])], p = st.project(api.cam, g);
   if (p.z < 0.6) return; const bob = f.walk * 0.05 * Math.abs(Math.sin(t * 5.2 + f.seed + 0.35)), W0 = 0.80 * p.k * (w / 0.62), H0 = W0 * 560 / 640, y = p.y - (lift + bob) * p.k, z = st.coc(p.z, api.focus) * 9, im = full ? P.fish : P.empty;
-  c.save(); c.globalAlpha = f.alpha; const k = Math.max(0.25, 1 - lift * 1.1) * shadow, r = 0.42 * p.k * (w / 0.62); c.save(); c.translate(p.x, p.y); c.scale(1, 0.30); const gr = c.createRadialGradient(0, 0, 0, 0, 0, r);
+  c.save(); c.globalAlpha = s.alpha; const k = Math.max(0.25, 1 - lift * 1.1) * shadow, r = 0.42 * p.k * (w / 0.62); c.save(); c.translate(p.x, p.y); c.scale(1, 0.30); const gr = c.createRadialGradient(0, 0, 0, 0, 0, r);
   gr.addColorStop(0, `rgba(44,26,10,${0.6 * k})`); gr.addColorStop(0.6, `rgba(44,26,10,${0.24 * k})`); gr.addColorStop(1, 'rgba(44,26,10,0)'); c.fillStyle = gr; c.fillRect(-r, -r, 2 * r, 2 * r); c.restore();
   c.filter = [z > 0.4 ? `blur(${z.toFixed(1)}px)` : '', filter].join(' ').trim() || 'none'; c.translate(p.x, y); c.rotate(0.03 * f.walk * Math.sin(t * 5.2 + f.seed)); c.imageSmoothingQuality = 'high'; c.drawImage(im, -W0 / 2, -H0 * 0.785, W0, H0); c.restore(); } });
 
@@ -119,22 +119,22 @@ export function splash(c, K, api, s, at, { a = 1, size = 1, col = '226,240,244' 
     c.strokeStyle = `rgba(${col},${a * (0.30 + 0.50 * K.rnd(i, 55)) * Math.min(1, 1.5 - s)})`; c.lineWidth = Math.max(1, k0 * (0.006 + 0.016 * K.rnd(i, 54) ** 3)); c.beginPath(); c.moveTo(b.x, b.y); c.lineTo(q.x, q.y); c.stroke(); }
   c.restore();
 }
-// the fish's way in the sea: the plate with the channel (`open`) shown along its middle line up to `u` (0..1); WAY = coast_more.py
-const WAY = [[-3.0, 23.4], [-4.4, 24.3], [-6.4, 26.6], [-8.0, 30.5], [-10.4, 36.0], [-14.6, 44.0], [-20.0, 54.0], [-24.0, 66.0]];
+// the fish's way in the sea, about half a metre wide: the plate with the way (`open`) shown along its middle line up to `u` (0..1); WAY = coast_more.py
+const WAY = [[-4.30, 24.20], [-5.3, 25.3], [-6.6, 27.4], [-8.0, 30.8], [-10.2, 36.0], [-14.0, 44.0], [-19.0, 54.0], [-24.0, 66.0]];      // it begins where the fish went in
 const curve = (() => { const P = WAY, g = [], out = [], at = (i) => P[i] || (i < 0 ? [2 * P[0][0] - P[1][0], 2 * P[0][1] - P[1][1]] : [2 * P[7][0] - P[6][0], 2 * P[7][1] - P[6][1]]);
   for (let i = 0; i < 7; i++) for (let k = 0; k < 40; k++) { const f = k / 40, [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)]; g.push([0, 1].map((j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * f + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * f * f + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * f ** 3))); }
   g.push(P[7]); let s = 0; const S = g.map((p, i) => (s += i ? Math.hypot(p[0] - g[i - 1][0], p[1] - g[i - 1][1]) : 0)); for (let n = 0, i = 0; n <= 200; n++) { const q = (n / 200) * s; while (i < g.length - 2 && S[i + 1] < q) i++; const f = (q - S[i]) / (S[i + 1] - S[i]); out.push([g[i][0] + (g[i + 1][0] - g[i][0]) * f, g[i][1] + (g[i + 1][1] - g[i][1]) * f]); }
   return { P: out, len: s }; })();
 export function openWay(c, K, api, t, open, u, o = {}) {
-  if (u <= 0) return; u = Math.min(1, u); const st = api.set, n = Math.max(2, Math.round(u * 200)), A = [], B2 = [], M = [], w0 = 1.7;
-  for (let i = 0; i <= n; i++) { const p = curve.P[i], q = curve.P[Math.min(200, i + 1)], r = curve.P[Math.max(0, i - 1)], l = Math.hypot(q[0] - r[0], q[1] - r[1]) || 1, nx = -(q[1] - r[1]) / l, ny = (q[0] - r[0]) / l, w = u >= 1 ? w0 : w0 * Math.min(1, ((n - i) / 9) ** 0.6 + 0.02);
+  if (u <= 0) return; u = Math.min(1, u); const st = api.set, n = Math.max(2, Math.round(u * 200)), A = [], B2 = [], M = [], w0 = 0.62;
+  for (let i = 0; i <= n; i++) { const p = curve.P[i], q = curve.P[Math.min(200, i + 1)], r = curve.P[Math.max(0, i - 1)], l = Math.hypot(q[0] - r[0], q[1] - r[1]) || 1, nx = -(q[1] - r[1]) / l, ny = (q[0] - r[0]) / l, w = u >= 1 ? w0 : w0 * Math.min(1, ((n - i) / 6) ** 0.6 + 0.02);
     A.push(st.project(api.cam, [p[0] + nx * w, p[1] + ny * w, 0])); B2.push(st.project(api.cam, [p[0] - nx * w, p[1] - ny * w, 0])); M.push(st.project(api.cam, [p[0], p[1], 0.02])); }
   const im = st.render(open, st.camera(open, o.cam || {}), t, ['back'], { ...(o.grade || {}), focus: o.focus }); c.save(); c.beginPath(); A.forEach((p, i) => (i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y))); for (let i = n; i >= 0; i--) c.lineTo(B2[i].x, B2[i].y); c.closePath(); c.clip(); c.drawImage(im, 0, 0); c.restore();
-  // foam running along both sides, and the water parting at the head of the way
-  c.save(); c.filter = 'blur(1.5px)';
-  for (let i = 0; i < 90; i++) { const f = (K.rnd(i, 61) + t * 0.05 * (0.6 + K.rnd(i, 62))) % 1, k = Math.round(f * 200); if (k > n - 2) continue; const e = i % 2 ? A : B2, m = M[k], p = { x: m.x + (e[k].x - m.x) * (0.60 + 0.10 * K.rnd(i, 63)), y: m.y + (e[k].y - m.y) * (0.60 + 0.10 * K.rnd(i, 63)) }, r = m.k * (0.06 + 0.10 * K.rnd(i, 64));
-    c.fillStyle = `rgba(${o.foam || '244,250,252'},${0.55 * Math.max(0, Math.sin(t * (1.6 + K.rnd(i, 65)) + i)) * (o.a ?? 1)})`; c.beginPath(); c.ellipse(p.x, p.y, r * 1.7, r * 0.5, 0, 0, 7); c.fill(); }
-  if (u < 1) { const m = M[n]; for (let i = 0; i < 26; i++) { const h = K.rnd(i, 71) * 6.283, d = (0.2 + 1.1 * K.rnd(i, 72)) * (0.75 + 0.25 * Math.sin(t * 9 + i)), r = m.k * (0.10 + 0.20 * K.rnd(i, 73)); c.fillStyle = `rgba(${o.foam || '226,240,244'},${0.24 * Math.min(1, (1 - u) * 8)})`; c.beginPath(); c.ellipse(m.x + Math.cos(h) * d * m.k, m.y + Math.sin(h) * d * m.k * 0.4 - m.k * 0.12 * K.rnd(i, 74), r * 1.4, r * 0.55, 0, 0, 7); c.fill(); } }
+  // a few flecks of foam running along its sides, and the water stirred at its head
+  c.save(); c.filter = 'blur(1px)'; const fm = o.foam || '236,244,248';
+  for (let i = 0; i < 44; i++) { const f = (K.rnd(i, 61) + t * 0.05 * (0.6 + K.rnd(i, 62))) % 1, k = Math.round(f * 200); if (k > n - 2 || k < 3) continue; const e = i % 2 ? A : B2, m = M[k], g = 0.62 + 0.16 * K.rnd(i, 63), p = { x: m.x + (e[k].x - m.x) * g, y: m.y + (e[k].y - m.y) * g }, r = m.k * (0.02 + 0.045 * K.rnd(i, 64));
+    c.fillStyle = `rgba(${fm},${0.42 * Math.max(0, Math.sin(t * (1.6 + K.rnd(i, 65)) + i)) * (o.a ?? 1)})`; c.beginPath(); c.ellipse(p.x, p.y, r * 1.8, r * 0.55, 0, 0, 7); c.fill(); }
+  if (u < 1) { const m = M[n]; for (let i = 0; i < 12; i++) { const h = K.rnd(i, 71) * 6.283, d = (0.08 + 0.34 * K.rnd(i, 72)) * (0.75 + 0.25 * Math.sin(t * 9 + i)), r = m.k * (0.04 + 0.08 * K.rnd(i, 73)); c.fillStyle = `rgba(${fm},${0.20 * Math.min(1, (1 - u) * 8)})`; c.beginPath(); c.ellipse(m.x + Math.cos(h) * d * m.k, m.y + Math.sin(h) * d * m.k * 0.4, r * 1.4, r * 0.55, 0, 0, 7); c.fill(); } }
   c.restore();
 }
 
@@ -142,15 +142,21 @@ export function openWay(c, K, api, t, open, u, o = {}) {
 let B, BX, B2, BX2, S0, SX0, S1, SX1;
 const buf = (K) => { if (!B) { [B, BX] = K.mk(W, H); [B2, BX2] = K.mk(W, H); [S0, SX0] = K.mk(W / 2, H); [S1, SX1] = K.mk(W / 4, H); } return BX; };
 const clean = (x, w = W) => { x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.filter = 'none'; x.clearRect(0, 0, w, H); };
+// into a memory and out of it (times = the cuts between two shots, d = seconds on each side): the place ripples under a warm
+// veil while the lights stand unbent on top of it and fade out and in again. Wraps `under`, `over` and `cast` of the shots.
+export function ripples(K, shots, times, { d = 0.5, amp = 34, col = '246,226,188', veil = 0.62 } = {}) {
+  const near = (t) => { const q = times.reduce((m, x) => Math.min(m, Math.abs(t - x)), 9); return q < d ? 1 - q / d : 0; };
+  const bend = (c, t) => { const k = near(t); if (k <= 0) return; const e = K.ease.inOutSine(k), x = buf(K), n = 96, h = H / n, m = amp * e; clean(x); x.drawImage(c.canvas, 0, 0); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = 'none'; c.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < n; i++) c.drawImage(B, m, i * h, W - 2 * m, h, m * Math.sin(i * 0.19 + t * 5) - m, i * h, W + 2 * m, h + 1); c.fillStyle = `rgba(${col},${(veil * e * e).toFixed(3)})`; c.fillRect(0, 0, W, H); c.restore(); };
+  for (const S of shots) { if (!times.some((x) => x > S.a - d && x < S.b + d)) continue; const { under, over, cast } = S;
+    if (cast) { S.under = (c, api, t, u) => { under?.(c, api, t, u); c.filter = 'none'; bend(c, t); }; S.cast = (t, u) => { const k = near(t), al = 1 - K.ease.inOutSine(Math.min(1, k * 1.35)); return cast(t, u).map((f) => (k > 0 ? { ...f, alpha: f.alpha * al } : f)); }; }
+    else S.over = (c, api, t, u) => { over?.(c, api, t, u); bend(c, t); }; }
+  return shots;
+}
 // cuts = [{ t, kind: 'whip' | 'dip', dir, d }]: whip = the lens swings fast (dir 1: to the right), dip = 3 darker frames
 export function drawWithCuts(ctx, K, F, t, cuts) {
   const c = cuts.find((q) => Math.abs(t - q.t) < (q.d ?? 0.18)); if (!c) return F.draw(ctx, t);
   const d = c.d ?? 0.18, v = (t - c.t) / d, k = 1 - Math.abs(v);                                       // -1 .. 0 (cut) .. 1
-  if (c.kind === 'ripple') {                                                                            // into a memory or out of it: the picture ripples, a warm veil hides the cut
-    const x = buf(K); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, W, H); F.draw(x, t); const e = K.ease.inOutSine(k), n = 96, h = H / n, m = 34 * e;
-    for (let i = 0; i < n; i++) ctx.drawImage(B, m, i * h, W - 2 * m, h, m * Math.sin(i * 0.19 + t * 5) - m, i * h, W + 2 * m, h + 1);
-    ctx.fillStyle = `rgba(246,226,188,${(0.62 * e * e).toFixed(3)})`; return ctx.fillRect(0, 0, W, H);
-  }
   if (c.kind === 'dip') { F.draw(ctx, t); ctx.fillStyle = `rgba(10,7,4,${(0.62 * K.ease.inOutSine(k)).toFixed(3)})`; return ctx.fillRect(0, 0, W, H); }
   // the two views stand side by side and the lens runs from one to the other; both hold still for these few frames
   buf(K); clean(BX); clean(BX2); F.draw(BX, Math.min(t, c.t - 0.002)); F.draw(BX2, Math.max(t, c.t + 0.002));

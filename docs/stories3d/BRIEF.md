@@ -81,6 +81,12 @@ Two lights in a two-shot: 6–7 m from a 56° camera. The lower part of the fram
 - No building, tool or season that states more than the text: a king is not a fortress, "they work at sea" is not a fishing net, a wish
   («فأردنا أن ...») is not shown as already fulfilled. No moon with a halo, no sparkle and no `shimmer` sound near a Name.
 
+- The narration has real word times: `narration[i].marks` = [[share of letters before the word, time], ...], heard from the voice by
+  `pipeline/story_words.py` (run it once after the voices are made, before `prepare`). Time a picture by them, not by an even fraction
+  (that was up to 1.1 s off). The lit text follows them too, and its pages end at a pause of the sentence.
+- Who knows what must be right in the picture: a light that is told of something later was not beside it when it happened
+  (18:61-63: Musa does not see the fish's way). A thing that has gone does not come back (the fish, the basket).
+
 ## Hours and places
 | Part | Hour | Places (set) |
 |---|---|---|

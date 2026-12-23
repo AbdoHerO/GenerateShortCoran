@@ -126,7 +126,7 @@ def cmd_prepare(story, n):
                 pm = meta["pieces"][pc["key"]]
                 at = cur + LEAD
                 narration.append({"start": round(at, 3), "end": round(at + pm["duration"], 3), "text": pc["text"],
-                                  "source": story["narration_source"], "verse": vk})
+                                  "source": story["narration_source"], "verse": vk, "key": pc["key"]})
                 src = ROOT / "data" / "story" / story["id"] / "vo" / pm["wav"]
                 segs.append({"wav": str(src), "part": "narration", "text": pc["text"], "duration": pm["duration"]})
                 cues.append({"seg": len(segs) - 1, "part": "narration", "at": round(at, 3), "end": round(at + pm["duration"], 3)})
@@ -173,6 +173,7 @@ def cmd_prepare(story, n):
                "segments": segs, "flagged": [k for k in meta.get("flagged", [])]}
     SB.dump(vdir / "vo.json", dump_vo)
     allv = sorted({int(v.split(":")[1]) for x in timeline for v in x["verses"]})
+    add_marks(story, narration)
     rd = {"kind": "parable", "id": f"{story['id']}_p{n}{TAG}", "fps": 30, "W": 1080, "H": 1920, "duration": dur,
           "scene": mv["scene"], "style": mv.get("style", "story"), "theme": mv.get("theme", "dawn"),
           "brand": {"ar": "بدون رياء", "en": "WITHOUT RIYAA", "logo": "assets/brand/without_riyaa_logo.png",
@@ -193,6 +194,18 @@ def cmd_prepare(story, n):
     import sfx
     sfx.build(d / "render_data.json")
     print(f"{d.relative_to(ROOT)}: {dur:.1f} s | " + " | ".join(f"{x['kind']} {','.join(x['verses'])} {x['start']:.1f}-{x['end']:.1f}" for x in timeline))
+
+
+def add_marks(story, narration):
+    """The time of every heard word (story_words.py), so that the lit text and its pages follow the voice."""
+    p = ROOT / "data" / "story" / story["id"] / "vo" / "words.json"
+    words = SB.load(p) if p.exists() else {}
+    for n in narration:
+        w = words.get(n["key"])
+        if w and w["text"] == n["text"] and w["matched"] >= 0.6:
+            n["marks"] = [[f, round(n["start"] + t, 3)] for f, t in w["marks"]]
+        else:
+            print(f"WARNING {n['key']}: no word times (run pipeline/story_words.py): the text is lit evenly")
 
 
 def pieces_by_verse(story):
@@ -266,6 +279,7 @@ def cmd_prepare_yt(story, n):
     allv = sorted({int(v.split(":")[1]) for x in timeline for v in x["verses"]})
     SB.dump(vdir / "vo.json", {"engine": f"ElevenLabs eleven_multilingual_v2, voice {story['voice']} (narration only, no Quran)",
                                "segments": segs, "flagged": [k for k in meta.get("flagged", [])]})
+    add_marks(story, narration)
     rd = {"kind": "parable", "id": f"{story['id']}_p{n}_yt", "fps": 30, "W": 1080, "H": 1920, "duration": dur,
           "scene": old["scene"], "style": old.get("style"), "theme": old.get("theme"), "brand": old["brand"], "cover": old["cover"],
           "cards": [{"type": "hook", "ar": old["cards"][0]["ar"], "en": old["cards"][0]["en"], "start": 0.0, "end": HOOK_S},

@@ -1168,6 +1168,25 @@ function storyLines(text, font, maxW) {
   }
   return out;
 }
+// Pages of up to 3 lines that end at a pause of the sentence: the last ، ؛ . ؟ or : of the page, when that leaves at least two
+// lines (never a page that stops at «إلا» and drops the rest of its sentence).
+function sensePages(text, font, maxW) {
+  let ws = String(text).split(/\s+/).filter(Boolean); const pages = [];
+  while (ws.length) {
+    const all = storyLines(ws.join(' '), font, maxW);
+    if (all.length <= 3) { pages.push(all); break; }
+    const fit = all.slice(0, 3).join(' ').split(' ').length; let cut = fit;
+    for (let i = fit; i > 0; i--) if (/[،؛.؟:!]$/.test(ws[i - 1])) { if (storyLines(ws.slice(0, i).join(' '), font, maxW).length >= 2) cut = i; break; }
+    pages.push(storyLines(ws.slice(0, cut).join(' '), font, maxW)); ws = ws.slice(cut);
+  }
+  return pages;
+}
+// How far the voice has come in the text (share of its letters): from the times of the heard words (n.marks), else evenly.
+function spoken(n, t) {
+  const m = n.marks; if (!m) return clamp((t - n.start) / Math.max(0.1, n.end - n.start), 0, 1);
+  if (t <= m[0][1]) return 0; for (let i = 1; i < m.length; i++) if (t < m[i][1]) return m[i - 1][0] + (m[i][0] - m[i - 1][0]) * (t - m[i - 1][1]) / Math.max(0.01, m[i][1] - m[i - 1][1]);
+  return 1;
+}
 function storyBox(top, h, a, gold) {
   ctx.save(); ctx.globalAlpha = a;
   ctx.fillStyle = 'rgba(8,10,22,0.66)'; ctx.beginPath(); ctx.roundRect(STORY_BOX.x0, top, STORY_BOX.x1 - STORY_BOX.x0, h, 28); ctx.fill();
@@ -1196,13 +1215,14 @@ function drawNarration(t, list = D.narration) {
   if (a <= 0.004) return;
   let L = NLAY.get(n);
   if (!L) {
-    const fs = 50, lines = storyLines(n.text, `${fs}px ${AR}`, 860);   // large and paged (3 lines a page), never shrunk
-    const pages = []; for (let i = 0; i < lines.length; i += 3) pages.push(lines.slice(i, i + 3));
+    const fs = 50, font = `${fs}px ${AR}`, pages = [];   // large and paged (3 lines a page), never shrunk
+    if (n.marks) pages.push(...sensePages(n.text, font, 860)); else { const l = storyLines(n.text, font, 860); for (let i = 0; i < l.length; i += 3) pages.push(l.slice(i, i + 3)); }
+    const lines = pages.flat();
     const tot = lines.reduce((x, l) => x + l.length + 1, 0); let acc = 0;
     const spans = pages.map((pg) => { const s0 = acc / tot; acc += pg.reduce((x, l) => x + l.length + 1, 0); return [s0, acc / tot]; });
     L = { fs, pages, spans }; NLAY.set(n, L);
   }
-  const f = clamp((t - n.start) / Math.max(0.1, n.end - n.start), 0, 1);
+  const f = spoken(n, t);
   let pi = L.spans.findIndex(([, e]) => f < e); if (pi < 0) pi = L.pages.length - 1;
   const lines = L.pages[pi], [ps, pe] = L.spans[pi], pf = clamp((f - ps) / Math.max(0.01, pe - ps), 0, 1);
   const lh = L.fs * 1.62, h = lines.length * lh + 96, top = STORY_BOX.bottom - h;
