@@ -79,7 +79,7 @@ async function setup(K_, D) {
   const top = (n, f = 0) => (c, api, t) => birds(c, K, t, { n, y: 430, v: 74, x0: 60, s: 8, from: f, seed: n, col: 'rgba(60,60,70,0.7)' });
 
   const shots = [
-    { a: 0, b: T.road, ...rd, cam: (u) => ({ x: L(-0.25, 0.1, u), z: L(0, 1.0, io(u)), yaw: L(-2.6, -1.6, io(u)) }), over: (c, api, t) => { band(c, 1 - ss(hook - 0.6, hook, t), [150, 158, 172]); top(5)(c, api, t); }, under: (c, api, t) => haze(c, api, t, [-10, -18, 17.5]), cast: (t) => [light('yunus', 0, { at: roadAt(t), h: 2.0, walk: 1 })] },
+    { a: 0, b: T.road, ...rd, cam: (u) => ({ x: L(-0.25, 0.1, u), z: L(0, 1.0, io(u)), yaw: L(-2.6, -1.6, io(u)) }), over: (c, api, t) => { band(c, 1 - ss(hook - 0.6, hook, t), [146, 162, 192]); top(5)(c, api, t); }, under: (c, api, t) => haze(c, api, t, [-10, -18, 17.5]), cast: (t) => [light('yunus', 0, { at: roadAt(t), h: 2.0, walk: 1 })] },
     { a: T.road, b: T.above, ...rd, cam: (u) => { const e = io(u); return { x: L(0.1, 0.35, e), z: L(1.0, 2.6, e), y: L(0, 0.55, e), yaw: L(-1.6, 1.9, e) }; }, over: top(6), under: (c, api, t) => haze(c, api, t, [-10, -18, 17.5]), cast: (t) => [light('yunus', 0, { at: roadAt(t), h: 2.0 - 0.25 * pr(t, T.road, T.above), walk: 1, say: 0.3 * onWords(Q, t) })] },
     { a: T.above, b: T.square, ...roofs, cam: (u) => { const e = L(u, io(u), 0.5); return { x: L(-1.1, 1.1, e), y: L(0.3, -0.2, e), z: L(-0.4, 0.8, e), yaw: L(-2.0, 1.0, e) }; }, over: (c, api, t) => birds(c, K, t, { n: 7, y: 760, v: 120, x0: 40, s: 9, from: T.above, seed: 2, col: 'rgba(250,246,238,0.85)' }), cast: () => [] },
     { a: T.square, b: T.near, ...sq, cam: (u) => ({ x: L(0.30, -0.12, io(u)), z: L(-0.2, 0.6, io(u)), yaw: L(0.6, -0.8, io(u)) }), focus: { dist: 10.8, k: 1.1 }, under: (c, api, t) => haze(c, api, t, [0, 36, 21.2]),
@@ -104,5 +104,5 @@ async function setup(K_, D) {
 export default {
   style: 'story', setup, draw: (c, t) => F.draw(c, t), empty: (t) => F.empty(t),
   hookRegion: { top: 250, bottom: 690 }, hookBias: 0.12, endRegion: { top: 220, bottom: 1180 }, endBias: 0.2,
-  scrim: 0.22, hookShimmer: 0, vignette: 0.24, grain: 0.02,
+  scrim: 0.22, hookScrim: 0.05, hookShimmer: 0, vignette: 0.24, grain: 0.02,
 };
