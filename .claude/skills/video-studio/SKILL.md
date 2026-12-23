@@ -119,6 +119,9 @@ publish_reels.py upload …
 - Before touching `parable_core.js`, `parable_prepare.py`, `reel_build.py`, `vo.py` or `publish_reels.py`, check
   `git log origin/production` for a session still working on them.
 
+**Cinematic look, or a new prophet story:** read `docs/CINEMATIC_STORY_SKILLS.md` first (the craft with working code,
+what must change for a prophet story, the steps and the review checklist).
+
 **Podcast reels** («علاقات» = `fanjan_277`, «تذوق العبادات» = `fahem_36`; platform `podcast_reels`, ledger
 `publish/ledger_podcast_reels.json`). A new episode gets its own `podcast/<project>/source.json` (copy `fahem_36`:
 `clip_prefix`, `series`, `credit`, `rules`); see `docs/podcast_reels/README.md` §0 for the caption rules (Quran
