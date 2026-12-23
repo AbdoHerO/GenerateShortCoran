@@ -1,8 +1,8 @@
-# Podcast reels (harami_qadar): progress (generated 2026-12-23 23:00 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (harami_qadar): progress (generated 2026-12-23 23:20 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 15 · storyboards 15 · gate passed 15 · pass-2 words 15 · built 1 · published 1
+**Totals:** clips 15 · storyboards 15 · gate passed 15 · pass-2 words 15 · built 2 · published 1
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -20,4 +20,4 @@
 | d12 | حزن يحمله اثنان | 48 s | cinematic_25d | yes | PASSED | yes | - | - |
 | d13 | كلمات صنعتنا | 46 s | shadow_play | yes | PASSED | yes | - | - |
 | d14 | تذكرة من أجل مريض | 44 s | diorama_3d | yes | PASSED | yes | - | - |
-| d15 | تاجر صار بوابا | 53 s | diorama_3d | yes | PASSED | yes | - | - |
+| d15 | تاجر صار بوابا | 53 s | diorama_3d | yes | PASSED | yes | yes | - |

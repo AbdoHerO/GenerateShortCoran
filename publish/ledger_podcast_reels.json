@@ -1,4 +1,12 @@
 {
+ "a01": {
+  "creative": "حكاية العلم - يعد ولا يحسب - a01",
+  "import_id": "cmy0r82en04o03dqbv5l6u0vf",
+  "published_at": "2026-12-23T23:20:36+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0r9i5f04wb0utjluq5j6aq",
+  "video_sha256": "e6395f9e0bcedc39e7d3bf2988e8e84761ec7e24836d4d29e5337002e2c0d91a"
+ },
  "a02": {
   "creative": "حكاية العلم - أسد أفزع الغزلان - a02",
   "import_id": "cmy0nispn04jw3dqbdaeobt7e",
@@ -6,6 +14,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0nkd4004pe0utjeagakqqw",
   "video_sha256": "39a0d3bfcc5b5056fc67fc395c4a91e66db0000da9b5c74f8598aa90485cf5a6"
+ },
+ "a03": {
+  "creative": "حكاية العلم - أسماؤنا بين النجوم - a03",
+  "import_id": "cmy0r82en04o03dqbv5l6u0vf",
+  "published_at": "2026-12-23T23:20:36+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0r9qgj04wm0utjh9u1unek",
+  "video_sha256": "6c48425f247077038f6aeb0c3fc398902e301e7ff3d44fe22a2d0b333bcc317c"
  },
  "a04": {
   "creative": "حكاية العلم - مولد دينار جديد - a04",
@@ -1852,6 +1868,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0hsxz404hk0utjdx4j1n0o",
   "video_sha256": "17a4adea298ae5319664d3c941b4db13e2479a35ae106b07a95bec4a65bda58c"
+ },
+ "n12@v2": {
+  "creative": "القوة النفسية - هدوء حمل البيت - n12 - v2",
+  "import_id": "cmy0r82en04o03dqbv5l6u0vf",
+  "published_at": "2026-12-23T23:20:36+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0r9z9z04ww0utjs590sql7",
+  "video_sha256": "4f406e22ea01b667fb5865967f4fe95366346db8f19b273bd5e1012e0efffbca"
  },
  "n13": {
   "creative": "القوة النفسية - لم يفت الأوان بعد - n13",
