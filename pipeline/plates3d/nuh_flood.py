@@ -18,7 +18,7 @@ from lib3d import attr, bpy, fbm, mixc, nodes, ramp, srgb, tex
 SEA = False
 Z0 = -2.75                                                                      # how deep it lies
 GRID = (-40, -40)
-MOUNT = (150.0, -640.0)                                                         # far off, on the starboard side
+MOUNT = (250.0, -1090.0)                                                         # far off, on the starboard side
 
 
 def deck(lx, ly, up=0.0):
@@ -26,11 +26,9 @@ def deck(lx, ly, up=0.0):
 
 
 CAMS = {
-    "f1": ((46.0, -66.0, 4.6), (10.0, 0.0, 1.8), 50, (1.40, 1.12)),             # small between the waves, its stern outside the picture (cover)
-    "f2": ((-27.0, -23.0, 3.2), (-6.0, -2.0, 2.2), 54, (1.36, 1.20)),           # at the water, near its end
+    "f1": ((41.0, -52.0, 4.4), (9.0, 0.0, 1.8), 52, (1.60, 1.14)),             # between the waves, its stern outside the picture (cover); fine enough to go near
     "n1": ((7.5, -15.5, 2.3), (1.0, -4.6, 1.75), 52, (1.30, 1.18)),             # planks and nails, the water at the wood
-    "d1": (deck(-1.6, 4.4, 1.85), (1.9, -9.0, deck(0, 0)[2] - .25), 56, (1.40, 1.24)),   # on deck: he stands at the rail, the far mountain
-    "m1": (deck(2.0, -3.4, 2.05), (MOUNT[0] * .62, MOUNT[1] * .62, 16.0), 46, (1.30, 1.24)),   # over the rail to the mountain
+    "d1": (deck(-1.6, 4.4, 1.85), (1.9, -9.0, deck(0, 0)[2] - .25), 56, (1.60, 1.26)),   # on deck: he stands at the rail, the far mountain beyond it
 }
 SHOTS = CAMS
 MARKS = {"d1": [(7.4, -1.15)]}
@@ -40,7 +38,7 @@ def ground(x, y):
     return Z0 + nh.deck_z(np.asarray(x, float)) + 0 * np.asarray(y)
 
 
-def mountain(s, x=MOUNT[0], y=MOUNT[1], h=128.0, r=330.0, seed=3, layer="mount", tint=(.30, .33, .36), low=(.20, .23, .25)):
+def mountain(s, x=MOUNT[0], y=MOUNT[1], h=165.0, r=480.0, seed=3, layer="mount", tint=(.30, .33, .36), low=(.20, .23, .25)):
     """A bare mountain of rock: ridges that fall from one long top; its foot goes under the water."""
     u = np.linspace(-1, 1, 520); X, Y = np.meshgrid(u, u, indexing="ij"); a, d = np.arctan2(Y, X), np.hypot(X * .82, Y * 1.25)
     wx, wy = X + .10 * (fbm(X * 3 + 4, Y * 3 + 9, 4) - .5), Y + .10 * (fbm(X * 3 + 14, Y * 3 + 2, 4) - .5); rdg = lambda f, o: 1 - np.abs(2 * fbm(wx * f + seed * 7 + o, wy * f + seed * 3 + o, 5) - 1)      # noqa: E731
@@ -49,7 +47,7 @@ def mountain(s, x=MOUNT[0], y=MOUNT[1], h=128.0, r=330.0, seed=3, layer="mount",
     mat = bpy.data.materials.new("mountain"); N, L = nodes(mat); b = N["Principled BSDF"]; b.inputs["Roughness"].default_value = .82; co = N.new("ShaderNodeTexCoord").outputs["Object"]
 
     def box(f, k, data=False):
-        t = tex(N, lib3d.ASSETS / f, data); t.projection = "BOX"; t.projection_blend = .3; mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (k,) * 3; L.new(co, mp.inputs[0]); L.new(mp.outputs[0], t.inputs[0]); return t.outputs[0]
+        t = tex(N, lib3d.ASSETS / f, data); t.projection = "BOX"; t.projection_blend = .3; mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (k * .62,) * 3; L.new(co, mp.inputs[0]); L.new(mp.outputs[0], t.inputs[0]); return t.outputs[0]
     bw = N.new("ShaderNodeRGBToBW"); L.new(box("rocky_terrain_02_diff.jpg", .021), bw.inputs[0]); c = mixc(N, L, 1.0, ramp(N, L, bw.outputs[0], [(.05, (.35, .35, .35)), (.35, (1, 1, 1)), (.7, (1.7, 1.7, 1.7))]), (*tint, 1), "MULTIPLY"); c = mixc(N, L, attr(N, "low"), c, mixc(N, L, 1.0, c, (*[q / t_ for q, t_ in zip(low, tint)], 1), "MULTIPLY"))
     L.new(mixc(N, L, 1.0, c, ramp(N, L, attr(N, "cav"), [(0, (.62, .62, .64)), (1, (1.12, 1.12, 1.10))]), "MULTIPLY"), b.inputs["Base Color"]); bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = .9; bp.inputs["Distance"].default_value = 5.0; L.new(box("rocky_terrain_02_disp.jpg", .021, True), bp.inputs["Height"]); L.new(bp.outputs[0], b.inputs["Normal"])
     g.data.materials.append(mat); s.add(g, layer)
@@ -71,7 +69,7 @@ def flood(s, ship=True, exposure=-.05):
     if "look" in sys.argv:
         stand_in(s)
     s.light(hdr="overcast_soil_puresky", turn=150, sun=1.5, sun_col=(.80, .90, .96), sun_dir=(.30, .62, -.62), sky_tint=(.74, .88, .98), seen=.42, fill=.62, exposure=exposure, look="AgX - Medium High Contrast")
-    bpy.data.objects["sun"].data.angle = math.radians(50); v.haze((.195, .240, .270), 420, .84, 40)
+    bpy.data.objects["sun"].data.angle = math.radians(50); v.haze((.215, .262, .292), 560, .93, 40); v.finer(1.36, 12, ("f1",)); v.finer(1.15, 14, ("d1",))
 
 
 def build(s):

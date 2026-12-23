@@ -72,6 +72,20 @@ def a_talk(t, w):
     p = mix(P_(), mix(P_(**A), P_(**B), c), u); p["HR"] = p["HR"] + V(-.03, -.05, 0) * math.sin(math.pi * u); return breath(p, t, .6)
 
 
+def a_point(t, w):
+    """The right arm goes out and up to the side, the forefinger stretched, a little above the head; he looks along it and holds it."""
+    u, h = float(sm(0, .75, t)), float(sm(.05, .80, t)); s = math.sin(2 * math.pi * max(0, t - .75) / 2.8); d = unit(V(-.74, -.50, .44)); sh = V(-.185, -.01, 1.395)
+    A = dict(HR=sh + d * .535, cR=V(.7), PR=V(-.25, .55, -.80), FR=d, NR=unit(V(-.10, .55, .83)), che=V(-9, -2, -2), spi=V(-4, 0, 0), hed=V(-20, -7, 2), shR=V(-.012, -.010, .022), pel=V(.012, .004, -.008))
+    p = mix(P_(), P_(**A), h); q = STAND["HR"] * (1 - u) + (A["HR"] + V(0, 0, .012 * s)) * u + V(-.05, -.16, 0) * math.sin(math.pi * u); p["HR"] = q; p["hed"] = p["hed"] + V(1.5 * s * h, 0, 0); return breath(p, t, .5)
+
+
+def a_laugh(t, w):
+    """He laughs with the body only: the head a little back, one hand at the belly, the shoulders go up and down; calm."""
+    u = float(sm(0, .60, t)); x = max(0, t - .60); k = .5 - .5 * math.cos(2 * math.pi * x / .50); g = math.sin(math.pi * min(1, x / 1.25)) ** .7
+    A = dict(HR=V(-.030, -.205 - .10 * (w["girth"] - 1), 1.075), cR=V(.9), PR=V(-.92, .10, -.45), FR=unit(V(.93, -.20, -.10)), NR=V(-.15, -.97, .10), che=V(3, -4, 0), spi=V(0, -3, 0), hed=V(6, -10, 2), pel=V(0, -.006, -.006))
+    p = mix(P_(), P_(**A), u); up = V(0, -.004, .017 * k * g); p["shL"] = p["shL"] + up; p["shR"] = p["shR"] + up; p["che"] = p["che"] + V(0, 2.4 * k * g, 0); p["hed"] = p["hed"] + V(0, -1.8 * k * g, 0); p["HR"] = p["HR"] + V(-.03, -.07, 0) * math.sin(math.pi * u); return p
+
+
 def a_sit(t, w):
     """On the ground, the legs crossed before him, the hands in his lap; only his breath and a small move of the head."""
     u = float(sm(-3.4, -1.6, t)); s = math.sin(2 * math.pi * t / 3.8)
@@ -79,12 +93,14 @@ def a_sit(t, w):
              AL=V(-.12, -.34, .10), AR=V(.12, -.30, .10), foL=V(58, 0, 0), foR=V(-58, 0, 0), shL=V(0, -.004, .004 * s), shR=V(0, -.004, .004 * s)); return mix(P_(), P_(**S), u)
 
 
-SETTLER, ELDER = ("stand", "ears", "turn"), ("stand", "talk", "shake", "turn")
+SETTLER, ELDER = ("stand", "ears", "turn"), ("stand", "talk", "shake", "turn", "point", "laugh")
 P.ACTIONS["stand"] = {**P.ACTIONS["stand"], "pose": a_wait}
 P.ACTIONS.update({
     "ears": dict(pose=a_ears, lead=3.0, t=[1.0 * i / 16 for i in range(17)] + [1.35, 1.7, 2.05, 2.4, 2.75], fps=16, loop=[16, 21], mode="pingpong", swing=1.7, yaw=-30),
     "cover": dict(pose=a_cover, lead=3.0, t=[1.2 * i / 18 for i in range(19)] + [1.55, 1.9, 2.25, 2.6, 2.95], fps=15, loop=[18, 23], mode="pingpong", swing=1.8, yaw=-30),
     "talk": dict(pose=a_talk, lead=3.0, t=[.70 * i / 12 for i in range(12)] + P.swing(.70, 1.3, 10), fps=12 / .70, loop=[12, 22], mode="pingpong", swing=1.3, yaw=-30),
+    "point": dict(pose=a_point, lead=3.0, t=[.80 * i / 13 for i in range(13)] + P.swing(.80, 1.4, 8), fps=13 / .80, loop=[13, 21], mode="pingpong", swing=1.4, yaw=-30),
+    "laugh": dict(pose=a_laugh, lead=3.0, t=[.60 * i / 10 for i in range(10)] + P.swing(.60, 1.25, 24), fps=10 / .60, loop=[10, 34], mode="pingpong", swing=1.25, yaw=-30),
     "sit": dict(pose=a_sit, lead=4.0, t=[1.9 * i / 7 for i in range(8)], fps=3.7, loop=[0, 7], mode="pingpong", swing=2.6, yaw=-205),
 })
 MEN = {
@@ -106,6 +122,28 @@ MEN = {
 P.MEN.update(MEN)
 
 
+def on_floor(rs, seed):
+    """A sitting man, his legs folded: the cloth below the hips goes out over the knees (wide at the sides) and lies on the ground in soft folds."""
+    rs = np.array(rs, float); top = .17; z = rs[..., 2]; d = np.maximum(0, top - z); low = np.sum(d > 0, 1, keepdims=True).clip(1); c = np.sum(rs[..., :2] * (d > 0)[..., None], 1, keepdims=True) / low[..., None]
+    q = rs[..., :2] - c; r = np.maximum(np.linalg.norm(q, axis=-1), 1e-6); a = np.arctan2(q[..., 1], q[..., 0]); u = np.clip(d / .62, 0, 1); side = np.abs(np.cos(a)) ** 1.5
+    R = (.27 + .19 * side) * (1 + .05 * np.sin(5 * a + seed) + .035 * np.sin(11 * a + 2 * seed)); out = np.maximum(r, r + (R - r) * u ** .62); fold = .010 * np.sin(17 * a + seed) + .008 * np.sin(29 * a + 3 * seed)
+    h = top * (1 - u ** 1.7) + (.030 + .075 * side) * np.sin(np.pi * u ** .8) + fold * np.sin(np.pi * u) + .010; on = d > 0
+    rs[..., :2] = np.where(on[..., None], c + q / r[..., None] * out[..., None], rs[..., :2]); rs[..., 2] = np.where(on, np.maximum(h, .008), z); return rs
+
+
+def over(hs, rs, w, gap=.012, sink=.026):
+    """The cloak lies on the robe: a point of it that the cloth left under the robe comes out again, and the robe goes in a little wherever the cloak lies over it."""
+    from mathutils.bvhtree import BVHTree
+    F = [tuple(int(k) for k in q) for q in P.robe(w)["f"]]; C = [tuple(int(k) for k in q) for q in cloak(w, 0.0)["f"]]; Q = np.array([q if len(q) == 4 else (*q, q[-1]) for q in F]); hs, rs = np.array(hs, float), np.array(rs, float)
+    for h, r in zip(hs, rs):
+        nq = np.cross(r[Q[:, 2]] - r[Q[:, 0]], r[Q[:, 3]] - r[Q[:, 1]]); N = np.zeros_like(r); [np.add.at(N, Q[:, k], nq) for k in range(4)]; N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+        T = BVHTree.FromPolygons([tuple(v) for v in r], F); hit = [(k, *q[:3]) for k, v in enumerate(h) if (q := T.find_nearest(tuple(v), .07))[0] is not None]
+        ix = np.array([q[0] for q in hit]); L = np.array([q[1] for q in hit]); n = np.array([N[list(F[q[3]])].mean(0) for q in hit]); mid = r[r[:, 2] > .9][:, :2].mean(0); body = np.abs(L[:, 0] - mid[0]) < .12
+        sign = np.sign(np.median(np.sum((L[body, :2] - mid) * n[body, :2], 1))); n *= sign; N *= sign; g = np.sum((h[ix] - L) * n, 1); h[ix] += n * np.where(g < gap, gap - g, 0)[:, None]
+        K = BVHTree.FromPolygons([tuple(v) for v in h], C); up = np.nonzero(r[:, 2] > .80)[0]; cov = np.array([K.ray_cast(tuple(r[k] - N[k] * .004), tuple(N[k]), .09)[0] is not None for k in up], bool); r[up[cov]] -= N[up[cov]] * sink
+    return rs, hs
+
+
 # ------------------------------------------------------------------ the cloak
 def cloak(w, e):
     """The cloak in the rest pose, drawn e (0..1) across the face: a cloth from the crown that falls over the shoulders to the hips."""
@@ -124,12 +162,6 @@ def cloak(w, e):
 _simulate = P.simulate
 
 
-def on_floor(rs, seed):
-    """A sitting man: the cloth that hangs below the ground lies on it, spread around him in soft folds."""
-    rs = np.array(rs, float); z = rs[..., 2]; d = np.maximum(0, .035 - z); c = rs[..., :2].mean(1, keepdims=True); q = rs[..., :2] - c; a = np.arctan2(q[..., 1], q[..., 0]); n = q / np.maximum(np.linalg.norm(q, axis=-1, keepdims=True), 1e-6)
-    f = .30 + .10 * np.sin(5 * a + seed) + .06 * np.sin(9 * a + 2 * seed); rs[..., :2] += n * (np.minimum(d, .55) * f)[..., None]; rs[..., 2] = np.where(d > 0, .012 + .045 * np.exp(-d / .10) + .022 * np.exp(-d / .4) * (1 + np.sin(11 * a + seed)), z); return rs
-
-
 def simulate(man, action, times=None, tag=None):
     """As in people.py; the cloak of a cloaked man falls on his clothed body while its edge is drawn (the cloth slides over the head)."""
     w = P.MEN[man]
@@ -140,7 +172,7 @@ def simulate(man, action, times=None, tag=None):
     rv = np.concatenate([np.repeat(rv[:1], pre, 0), rv]); rs = np.array([rv[int(x)] * (1 - x % 1) + rv[int(x) + 1] * (x % 1) for x in at]); pose = P.ACTIONS[action]["pose"]; PS = [pose(t, w) for t in ts]; MS = [P.solve(p) for p in PS]
     f_ = P.SIM / f"{man}_{tag or action}_cloak.npz"; key = hashlib.md5(rs.round(4).tobytes() + str([ts, head]).encode() + Path(__file__).read_text().split("# " + "-" * 66 + " the cloak")[1].split("def look")[0].encode()).hexdigest()
     if f_.exists() and str((d := np.load(f_, allow_pickle=True))["key"]) == key:
-        return rs, d["head"], MS, PS
+        return *over(d["head"], rs, w), MS, PS
     want = sorted({k for x in at for k in (int(x), int(x) + 1)})
     M = [P.solve(pose(max(t, -lead), w)) for t in T]; fresh(); R = P.robe(w); hv, hf = P.head_mesh(False); hW = P.weights(hv, ["neck", "head"], 7); hW[hv[:, 2] > 1.56] = (0, 1); bv, bf, bW = P.body(w)
     keep = R["v"][:, 2] > .55; use = np.nonzero(keep)[0]; inv = -np.ones(len(keep), int); inv[use] = np.arange(len(use)); fk = [[int(inv[i]) for i in q] for q in R["f"] if all(keep[i] for i in q)]
@@ -150,7 +182,7 @@ def simulate(man, action, times=None, tag=None):
     m = cloth(c, pin, mass=.22, bend=.10, stiff=10, air=1.6, q=6); m.settings.use_dynamic_mesh = True; hs = step([c], n, want)["cloak"]
     for q in P.SIM.glob(f"{P.os.getpid()}_*.pc2"):
         q.unlink()
-    hs = np.array([hs[int(x)] * (1 - x % 1) + hs[int(x) + 1] * (x % 1) for x in at]); np.savez(f_, head=hs.astype(np.float32), key=key); print(f"{man} {action}: cloak {n} steps", flush=True); return rs, hs, MS, PS
+    hs = np.array([hs[int(x)] * (1 - x % 1) + hs[int(x) + 1] * (x % 1) for x in at]); np.savez(f_, head=hs.astype(np.float32), key=key); print(f"{man} {action}: cloak {n} steps", flush=True); return *over(hs, rs, w), MS, PS
 
 
 # ------------------------------------------------------------------ the drawn man
@@ -165,7 +197,7 @@ class Man(P.Man):
     def pose(self, action, rv, hs, M, p, t):
         super().pose(action, rv, hs, M, p, t); k = self.w["tall"]
         for s in "LR":
-            kind = {"ears": "point" if t > .12 else "rest", "cover": "hold" if s == "R" else "rest", "talk": "open" if s == "R" and t > .15 else "rest"}.get(action) or ("hold" if "cloth" in self.w["head"] and s == "R" else None)
+            kind = {"ears": "point" if t > .12 else "rest", "cover": "hold" if s == "R" else "rest", "talk": "open" if s == "R" and t > .15 else "rest", "point": "point" if s == "R" and t > .12 else "rest", "laugh": "open" if s == "R" and t > .15 else "rest"}.get(action) or ("hold" if "cloth" in self.w["head"] and s == "R" else None)
             for q in ("rest", "open", "grip", "hold", "point"):
                 o = self.o[f"hand{s}_{q}"]; o.hide_render = q != kind if kind else (o.hide_render or q == "point")
                 if q == kind:

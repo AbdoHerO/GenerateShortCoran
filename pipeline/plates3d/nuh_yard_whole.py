@@ -2,8 +2,8 @@
 import nuh_yard as y
 from nuh_yard import CAMS, GRID, MARKS, SEA, ground    # noqa: F401
 
-SHOTS = {k: CAMS[k] for k in ("w1", "w2")}
+SHOTS = {k: CAMS[k] for k in ("w1",)}
 
 
 def build(s):
-    y.make(s, "whole", "late", front=((-9.0, 2.4), (-4.4, 1.0), (7.0, 7.0)))
+    y.make(s, "whole", "late", front=((-27.6, 3.4), (-22.6, 1.6)))

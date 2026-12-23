@@ -40,13 +40,11 @@ CAMS = {
     "e1": view((-1.0, -9.0, 1.95), (1.2, 12.0), 0.37, 56, (1.40, 1.14)),        # evening: the wide plain, he stands alone
     "e2": view((-4.9, 4.9, 2.05), (-5.0, 11.0), 0.20, 50, (1.36, 1.14)),        # evening: the timber and what lies on it
     "k1": view((29.5, 11.2, 1.85), (10.0, 20.6), 0.40, 54, (1.36, 1.16)),         # morning: along the keel, the post at its end
-    "r1": view((-17.5, 6.0, 1.80), (-1.0, 21.5), 0.42, 56, (1.40, 1.16)),       # the ribs, from the left
-    "r2": view((-29.0, 13.2, 1.95), (-13.0, 21.4), 0.44, 54, (1.36, 1.16)),     # the ribs from the end, he stands before them (cover)
+    "r1": view((-28.0, 11.6, 1.95), (-9.0, 21.6), 0.43, 55, (1.74, 1.18)),      # the ribs: on the left the end post (cover), on the right along them
     "p1": view((9.0, 6.2, 1.80), (-2.0, 19.0), 0.40, 54, (1.40, 1.16)),         # noon: half of the planks are on
-    "w1": view((-29.5, -1.5, 1.90), (-13.5, 20.0), 0.40, 56, (1.50, 1.16)),       # the finished hull over the plain
-    "w2": view((9.5, 5.0, 1.75), (2.0, 18.0), 0.40, 54, (1.36, 1.16)),          # nearer: he stands at the foot of its side
+    "w1": view((-29.5, -1.5, 1.90), (-13.5, 20.0), 0.40, 56, (1.76, 1.18)),       # the finished hull over the plain, on the right along its side
 }
-MARKS = {"e1": [(13, 0.2)], "e2": [(9.6, 1.5)], "k1": [(10.5, -1.6)], "r1": [(11.5, -1.2)], "r2": [(9.0, 1.3)], "p1": [(8.2, -0.25)], "w1": [(14, 0.4)], "w2": [(8.5, 0.3)]}
+MARKS = {"e1": [(13, 0.2)], "e2": [(9.6, 1.5)], "k1": [(10.5, -1.6)], "r1": [(10.0, -0.6), (10.5, 2.6)], "p1": [(8.2, -0.25)], "w1": [(14, 0.4), (13, 5.2)]}
 
 
 # ------------------------------------------------------------------ what lies there
@@ -122,30 +120,30 @@ def grass(s, front, seed=3):
     v.tufts(s, sp, seed, (3, 6), .5, (.12, .32), "far"); v.tufts(s, front, seed + 1, (6, 12), .45, (.20, .46), "front")
 
 
-def yard(s, state=None, tint=(1.26, 1.10, .86), hills=(.55, .55, .60), glow=.6, front=()):
+def yard(s, state=None, tint=(1.34, 1.12, .86), hills=(.55, .55, .60), glow=.6, front=()):
     """state: None (before the work), keel, ribs, planks, whole."""
     s.state = state; n.seen = lambda *a, **k: 1.0; land(s, tint, hills, glow)
-    new, old, iron = sh.wood("y_new", (1.95, 1.58, 1.12), .78, 1.14), sh.wood("y_old", (1.50, 1.24, .92), .68, 1.05), sh.plain("y_iron", srgb("#3a3532"), .5); iron.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = .7
-    for k, (x, y, h) in enumerate(((-34, 46, 4.8), (24, 58, 4.6), (44, 40, 5.0), (-12, 78, 4.8), (62, 66, 4.6), (-60, 60, 5.0), (8, 104, 5.0))):
+    new, old, iron = sh.wood("y_new", (1.66, 1.52, 1.24), .70, 1.16), sh.wood("y_old", (1.34, 1.18, .96), .62, 1.05), sh.plain("y_iron", srgb("#3a3532"), .5); iron.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = .7
+    for k, (x, y, h) in enumerate(((-34, 46, 3.8), (24, 58, 3.5), (44, 40, 4.0), (-12, 78, 3.7), (62, 66, 3.6), (-60, 60, 4.0), (8, 104, 3.9))):
         n.thorn(s, x, y, h, k, "far")
     if state != "whole":
-        a, b = (-6.6, 9.6) if state is None else (-19.0, 7.6) if state != "keel" else (-13.0, 9.0), .16 if state else .42                                            # the timber
+        a, b = (-6.6, 9.6) if state is None else (-11.6, 8.2) if state != "keel" else (-13.0, 9.0), .16 if state else .42                                            # the timber
         top = timber(s, *a, b, (5, 4) if state != "planks" else (4,), 6.2, .30, .28, 1, mat=old); timber(s, a[0] - 1.0, a[1] + 3.6, b + .10, (4, 4, 3), 7.4, .26, .24, 2, mat=old)
         if state is None:                                                                                      # on top of it: the nails and the adze; boards on the ground
             c, d = math.cos(b), math.sin(b); loose(s, [(a[0] + .9, a[1] - 1.55, .02, b + .06, 4.6, .34, .07), (a[0] + 1.3, a[1] - 1.62, .09, b - .05, 4.0, .30, .07), (a[0] + 2.9, a[1] - 2.35, .02, b + .5, 3.2, .32, .07)], new, seed=1)
             adze(s, a[0] + 1.75 * c + .3 * d, a[1] + 1.75 * d - .3 * c, top + .004, b + 2.5, new, iron); nails(s, a[0] + .75 * c + .3 * d, a[1] + .75 * d - .3 * c, top + .004, 4, iron, 70, spread=.20); chips(s, 120, (a[0] - 1, a[0] + 5, a[1] - 3.6, a[1] - 1.2), 2)
     if state:
-        nh.hull(s, SHIP["x"], SHIP["y"], SHIP["heading"], state, z=.50, near="shipb", far="ship"); chips(s, 420, (-15, 15, 9.5, 15.5), 5)
+        nh.hull(s, SHIP["x"], SHIP["y"], SHIP["heading"], state, z=.50, near="shipb", far="ship"); chips(s, 200, (-18, 12, 9.0, 15.0), 5)
         if state in ("ribs", "planks"):
             timber(s, 13.6, 8.8, -.22, (6, 5, 5), 6.8, .30, .085, 6, mat=new, gap=.02); loose(s, [(4.6, 11.2, .02, .30, 5.2, .34, .08), (5.3, 11.6, .10, .12, 4.8, .32, .08), (-5.2, 11.0, .02, -.24, 5.6, .34, .08)], new, seed=2)
     grass(s, front); v.pebbles(s, 90, (-24, 24, -6, 12), 4, (.03, .12))
 
 
 HOURS = {
-    "eve": dict(light=dict(hdr="qwantani_late_afternoon_puresky", turn=70, seen=1.0, fill=.50, sun=5.6, sun_col=(1.0, .74, .50), sun_dir=(.80, .34, -.30), exposure=.42), hills=(.62, .52, .52), haze=((.86, .72, .60), 260, .5), tint=(1.22, 1.08, .90)),
-    "morn": dict(light=dict(hdr="kloofendal_38d_partly_cloudy_puresky", turn=60, seen=1.9, fill=.80, sun=7.0, sun_col=(1.0, .90, .76), sun_dir=(-.62, .50, -.46), exposure=.30), hills=(.56, .62, .70), haze=((.76, .80, .84), 240, .5), tint=(1.20, 1.10, .92)),
-    "noon": dict(light=dict(hdr="kloofendal_38d_partly_cloudy_puresky", turn=60, seen=1.8, fill=.72, sun=7.6, sun_col=(1.0, .92, .78), sun_dir=(-.34, .50, -.80), exposure=.22), hills=(.58, .60, .66), haze=((.80, .82, .82), 360, .45), tint=(1.28, 1.12, .88)),
-    "late": dict(light=dict(hdr="kloofendal_38d_partly_cloudy_puresky", turn=40, seen=1.8, fill=.70, sun=7.2, sun_col=(1.0, .86, .66), sun_dir=(.60, .56, -.56), exposure=.22), hills=(.58, .57, .62), haze=((.84, .78, .72), 320, .45), tint=(1.28, 1.10, .86)),
+    "eve": dict(light=dict(hdr="qwantani_late_afternoon_puresky", turn=70, seen=1.0, fill=.50, sun=5.6, sun_col=(1.0, .74, .50), sun_dir=(.80, .34, -.30), exposure=.42), hills=(.62, .52, .52), haze=((.86, .72, .60), 260, .5), tint=(1.30, 1.10, .87)),
+    "morn": dict(light=dict(hdr="kloofendal_38d_partly_cloudy_puresky", turn=60, seen=1.9, fill=.80, sun=7.0, sun_col=(1.0, .90, .76), sun_dir=(-.62, .50, -.46), exposure=.30), hills=(.56, .62, .70), haze=((.76, .80, .84), 240, .5), tint=(1.32, 1.12, .87)),
+    "noon": dict(light=dict(hdr="kloofendal_38d_partly_cloudy_puresky", turn=60, seen=1.8, fill=.72, sun=7.6, sun_col=(1.0, .92, .78), sun_dir=(-.46, .70, -.54), exposure=.20), hills=(.58, .60, .66), haze=((.80, .82, .82), 360, .45), tint=(1.34, 1.12, .86)),
+    "late": dict(light=dict(hdr="kloofendal_38d_partly_cloudy_puresky", turn=40, seen=1.8, fill=.70, sun=7.2, sun_col=(1.0, .86, .66), sun_dir=(.60, .56, -.56), exposure=.22), hills=(.58, .57, .62), haze=((.84, .78, .72), 320, .45), tint=(1.34, 1.12, .86)),
 }
 
 

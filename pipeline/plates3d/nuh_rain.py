@@ -6,12 +6,12 @@ import village3d as v
 from lib3d import bpy, nodes
 from nuh_yard import GRID, SEA, ground, view    # noqa: F401
 
-SHOTS = {"g1": view((-1.0, -9.0, 1.95), (1.2, 12.0), 0.34, 56, (1.40, 1.16)), "g2": view((2.0, -2.0, 1.15), (0.4, 8.0), 0.22, 50, (1.30, 1.16))}
+SHOTS = {"g1": view((-1.0, -9.0, 1.95), (1.2, 12.0), 0.32, 56, (1.56, 1.20))}
 MARKS = {}
 
 
 def build(s):
-    y.CAMS.update(SHOTS); y.yard(s, None, (.52, .48, .43), (.20, .235, .26), .30, ((-4.6, -3.6), (3.6, -3.4), (-1.4, 5.0), (2.6, 4.2)))
+    y.CAMS.update(SHOTS); y.yard(s, None, (.60, .50, .385), (.20, .235, .26), .30, ((-4.6, -3.6), (3.6, -3.4), (-1.4, 5.0), (2.6, 4.2)))
     for k in [k for k in s.layers if k == "gear"]:                                        # no timber any more: it became the ship
         for o in s.layers.pop(k):
             bpy.data.objects.remove(o)
