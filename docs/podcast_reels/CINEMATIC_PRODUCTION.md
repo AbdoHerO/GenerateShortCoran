@@ -46,7 +46,7 @@ Updated 2026-12-23 16:55 UTC. Live numbers: `podcast/<project>/PROGRESS.md`.
 |---|---|---|---|---|
 | `fahem_54` | 17 | 17, all PASSED | 17 | running |
 | `badwaraq_quwwa` | 17 | 17, all PASSED | 17 | running |
-| `fanjan_hadara` | 16 | a01 to a08 PASSED | a01 to a08 | after `badwaraq_quwwa` |
+| `fanjan_hadara` | 16 | 16, all PASSED | 16 | after `badwaraq_quwwa` |
 | `fanjan_design` | 16 | wait for the accurate words | - | - |
 | `harami_qadar` | first transcription running | - | - | - |
 

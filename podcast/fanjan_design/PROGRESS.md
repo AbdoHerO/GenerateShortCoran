@@ -1,15 +1,15 @@
-# Podcast reels (fanjan_design): progress (generated 2026-12-23 18:16 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fanjan_design): progress (generated 2026-12-23 18:34 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 16 · storyboards 0 · gate passed 0 · pass-2 words 2 · built 0 · published 0
+**Totals:** clips 16 · storyboards 0 · gate passed 0 · pass-2 words 4 · built 0 · published 0
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
 | l01 | بيت يكبر معك | 44 s | - | - | - | yes | - | - |
 | l02 | لعبة المطرقة | 47 s | - | - | - | yes | - | - |
-| l03 | دفتر يعرف مكانك | 63 s | - | - | - | - | - | - |
-| l04 | تمشي ببوصلة غيرك | 61 s | - | - | - | - | - | - |
+| l03 | دفتر يعرف مكانك | 63 s | - | - | - | yes | - | - |
+| l04 | تمشي ببوصلة غيرك | 61 s | - | - | - | yes | - | - |
 | l05 | شجرة الأهل والأصدقاء | 37 s | - | - | - | - | - | - |
 | l06 | خريطة وسط الرمال | 71 s | - | - | - | - | - | - |
 | l07 | صباح بعد عشر سنوات | 49 s | - | - | - | - | - | - |

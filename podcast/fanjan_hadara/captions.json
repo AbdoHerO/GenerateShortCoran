@@ -178,6 +178,166 @@
     "#Translation",
     "#Learning"
    ]
+  },
+  "a09": {
+   "ar": [
+    "🌍 مثلث على ورقة… لا يكفي لأرض كروية",
+    "كلما ابتعد المسافر عن مكة صار تحديد القبلة أصعب.\nالخط المستقيم على الورق لا ينفع على سطح كرة، فاحتاج العلماء إلى حساب مثلثات من نوع آخر 📐\nحاجة العبادة دفعتهم إلى علم جديد، كما يروي الدكتور جورج صليبا.",
+    "ما الحاجة التي دفعتك إلى تعلم شيء جديد؟ 👇"
+   ],
+   "en": [
+    "🌍 A triangle on paper… is not enough on a round Earth",
+    "The farther a traveller went from Makkah, the harder it was to find the direction of prayer.\nA straight line on paper fails on a sphere, so scholars needed another kind of trigonometry 📐\nA need of worship pushed them to new science, as Dr George Saliba tells it.",
+    "Which need pushed you to learn something new? 👇"
+   ],
+   "tags_ar": [
+    "#حساب_المثلثات",
+    "#تاريخ_العلوم"
+   ],
+   "tags_en": [
+    "#Trigonometry",
+    "#HistoryOfScience"
+   ]
+  },
+  "a10": {
+   "ar": [
+    "🌓 قال الكتاب إن نصف القمر أكبر… فرفع رأسه ونظر",
+    "بحسب الحسابات القديمة كان يجب أن يبدو نصف القمر ضعف البدر!\nقال ابن الشاطر، موقت الجامع الأموي: ما رأيته هكذا في حياتي 🔭\nومن هذه الملاحظة بدأ يراجع الفلك القديم، ثم نجد الفكرة نفسها عند كوبرنيك بعد نحو قرنين.",
+    "متى صدقت عينك وشككت في المكتوب؟ 👇"
+   ],
+   "en": [
+    "🌓 The book said that the half moon looks bigger… so he looked up",
+    "By the old calculations, the half moon should have looked twice the size of the full moon!\nIbn al-Shatir, timekeeper of the Umayyad Mosque, said: never in my life have I seen it so 🔭\nFrom there he began to revise the old astronomy, and about two centuries later we find the same idea in Copernicus.",
+    "When did you trust your eyes over the book? 👇"
+   ],
+   "tags_ar": [
+    "#ابن_الشاطر",
+    "#علم_الفلك"
+   ],
+   "tags_en": [
+    "#IbnAlShatir",
+    "#Astronomy"
+   ]
+  },
+  "a11": {
+   "ar": [
+    "🪐 الكواكب لا تقرر مصيرك",
+    "فرق العلماء بين علمين: وصف السماء كما هي، والقول إنها تتحكم في الناس.\nوأعطوا الأول اسما خاصا: «علم الهيئة» ✨\nنصف الكواكب ونقيسها، ولا نسألها عن حياتنا.",
+    "هل ما زال حولك من يصدق الأبراج؟ 👇"
+   ],
+   "en": [
+    "🪐 The planets don't decide your fate",
+    "Scholars separated two things: describing the sky as it is, and claiming that it rules people.\nThey gave the first its own name: “ilm al-hay'a”, the science of the sky's configuration ✨\nWe describe the planets and measure them. We don't ask them about our lives.",
+    "Does anyone around you still believe in horoscopes? 👇"
+   ],
+   "tags_ar": [
+    "#علم_الهيئة",
+    "#علم_الفلك"
+   ],
+   "tags_en": [
+    "#Astronomy",
+    "#Science"
+   ]
+  },
+  "a12": {
+   "ar": [
+    "⚙️ دائرتان تدوران… والنقطة تمشي في خط مستقيم!",
+    "دائرة صغيرة تدور داخل دائرة ضعف حجمها، فتتحرك نقطة منها في خط مستقيم تماما.\nاسمها «مزدوجة الطوسي»، من القرن السابع الهجري ✨\nويشبه الدكتور جورج صليبا هذه الفكرة بحركة البستون في السيارة.",
+    "هل كنت تتوقع أن يخرج الخط من الدائرة؟ 👇"
+   ],
+   "en": [
+    "⚙️ Two circles turn… and a point moves in a straight line!",
+    "A small circle rolls inside one twice its size, and a point on it travels in a perfectly straight line.\nIt is called the “Tusi couple”, from the 13th century ✨\nDr George Saliba compares the idea to the piston in a car.",
+    "Would you have expected a line to come out of a circle? 👇"
+   ],
+   "tags_ar": [
+    "#مزدوجة_الطوسي",
+    "#هندسة"
+   ],
+   "tags_en": [
+    "#TusiCouple",
+    "#Geometry"
+   ]
+  },
+  "a13": {
+   "ar": [
+    "🐪 تغير الطريق… فانطفأت مصابيح المدرسة",
+    "كانت القوافل تمر، فتعيش السوق وتعيش المدارس.\nثم سلكت التجارة طريقا آخر عبر البحر، فتوقف المال ثم تراجع العلم 🕯️\nهذا رأي الدكتور جورج صليبا، وللمؤرخين تفسيرات أخرى.",
+    "ما الذي يبقي العلم حيا في مدينتك؟ 👇"
+   ],
+   "en": [
+    "🐪 The road changed… and the school lamps went out",
+    "The caravans passed, and the market lived, and so did the schools.\nThen trade took another way, by sea. The money stopped, and learning declined 🕯️\nThis is Dr George Saliba's view. Historians offer other explanations too.",
+    "What keeps learning alive in your city? 👇"
+   ],
+   "tags_ar": [
+    "#طريق_الحرير",
+    "#تاريخ_العلوم"
+   ],
+   "tags_en": [
+    "#SilkRoad",
+    "#HistoryOfScience"
+   ]
+  },
+  "a14": {
+   "ar": [
+    "🔒 اختراع مفيد… خلف الزجاج",
+    "من يخترع شيئا جديدا يستحق أن يستفيد منه، وهذا يشجع غيره.\nلكن ماذا لو حرم منه كل من يحتاج إليه؟ 🔧\nبراءة الاختراع حافز، وقد تصير ضررا حين تمنع الناس من النفع.",
+    "أين تضع الحد بين الحق والمنع؟ 👇"
+   ],
+   "en": [
+    "🔒 A useful invention… behind glass",
+    "Whoever invents something new deserves to benefit from it, and that encourages others.\nBut what if everyone who needs it is shut out? 🔧\nA patent is an incentive, and it can become harmful when it keeps people from the benefit.",
+    "Where would you draw the line? 👇"
+   ],
+   "tags_ar": [
+    "#الاختراع",
+    "#الابتكار"
+   ],
+   "tags_en": [
+    "#Invention",
+    "#Innovation"
+   ]
+  },
+  "a15": {
+   "ar": [
+    "🚪 مهندس أم طبيب؟… وأين باب السؤال؟",
+    "أهله يحبونه، ويشيرون إلى البابين المضيئين.\nلكنه تذكر صفا كانت أسئلته تكبر فيه مثل نبتة 🌱\nالهندسة والطب بابان كريمان، والعلم لأجل العلم باب يستحق أن يبقى مفتوحا.",
+    "من اختار تخصصك: أنت أم أهلك؟ 👇"
+   ],
+   "en": [
+    "🚪 Engineer or doctor?… and where is the door of questions?",
+    "His family loves him, and they point to the two bright doors.\nBut he remembered a classroom where his questions grew like a plant 🌱\nEngineering and medicine are noble doors. Learning for its own sake deserves an open door too.",
+    "Who chose your field: you or your family? 👇"
+   ],
+   "tags_ar": [
+    "#التخصص_الجامعي",
+    "#حب_العلم"
+   ],
+   "tags_en": [
+    "#University",
+    "#LoveOfLearning"
+   ]
+  },
+  "a16": {
+   "ar": [
+    "🧱 كل جدار يجد الإنسان طريقا فوقه",
+    "انتظر تحت السور طويلا، ثم أشعل مصباحه بنفسه.\nومن فوق الجدار عبر كتاب ورسالة وبالون 🎈\nثق بأنك تستطيع أن تنتج، ولا تنتظر العطاء من أحد.",
+    "ما أول شيء ستبدؤه دون انتظار؟ 👇"
+   ],
+   "en": [
+    "🧱 People always find a way over the wall",
+    "He waited under the wall for a long time, then lit his own lamp.\nOver the top came a book, a letter and a balloon 🎈\nTrust that you can produce, and don't wait for others to give.",
+    "What will you start without waiting? 👇"
+   ],
+   "tags_ar": [
+    "#المعرفة",
+    "#الثقة_بالنفس"
+   ],
+   "tags_en": [
+    "#Knowledge",
+    "#Confidence"
+   ]
   }
  }
 }

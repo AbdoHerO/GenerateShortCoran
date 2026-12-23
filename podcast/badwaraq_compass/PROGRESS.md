@@ -1,4 +1,4 @@
-# Podcast reels (badwaraq_compass): progress (generated 2026-12-23 18:16 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (badwaraq_compass): progress (generated 2026-12-23 18:36 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
