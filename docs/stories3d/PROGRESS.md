@@ -126,3 +126,5 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   New in the shared code: `K.told` (the sentences of the YouTube version, null in the Quran version). Weekly usage 98 %.
 - 19:42: **`musa_khidr_part2.mp4` exported and checked** (recitation version, 59.9 s, voice 99 to 100 %, no black or frozen frames, sheet looked at): 6 of the 12 Musa films finished (recitation 1, 2, 5, 6; YouTube 2, 5). `video 4` runs since 19:19.
   **Yunus Part 1 accepted** (gate clean, stills looked at, SET3D and MOTION OK in both versions after the repair): both versions are in the queue after the uncut Musa films, before Yunus 2, 3, 4. Weekly usage 98 %.
+- 20:00: **`musa_khidr_part4.mp4` exported and checked** (recitation version, 52.6 s, voice 98 %, no black or frozen frames, sheet looked at): 7 of 12 Musa films. The owner's weekly window is reset (0 % at 19:50), the 5-hour window too (until 24 Dec 00:40).
+  Queue: Musa films, the two uncut films, then the plates of Yunus 5 and 6, then the films of Yunus 1 to 4. The sea writer starts Nuh Part 4 (ramp, oven court) and Part 6 on stand-in plates; the town writer goes on with Nuh 1 and 2.
