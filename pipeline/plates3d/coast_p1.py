@@ -15,12 +15,12 @@ BASKET = (-2.4, 22.8, 0.5)                                                # wher
 SHOTS = {
     "k1": ((-6.5, 8.0, 2.9), (0.2, 20.2, 0.5), 57, (1.30, 1.18)),        # the rock, the two beside it, the basket near the water
     "c1": ((-1.374, 19.98, 1.55), (-2.642, 22.70, 0.62), 50, (1.26, 1.18)),  # close: the basket and the fish, the first sea behind
-    "j1": ((-4.0, -52.0, 9.4), (0.6, 10.0, 2.2), 50, (1.24, 1.34)),       # over a dune crest: the junction, the rock, the two seas
     "h1": ((2.4, 5.6, 10.5), (-6.6, 34.0, -1.5), 56, (1.24, 1.16)),       # high over the spit: the sea before the way opens
     "h1w": ((2.4, 5.6, 10.5), (-6.6, 34.0, -1.5), 56, (1.24, 1.16)),
 }
 MARKS = {"k1": [(15.4, -0.3), (15.1, -2.1)]}
 NEAR = 0.6
+SKY = sys.argv[-1] != "h1w"                                             # the open way is laid over "h1": it needs no sky of its own
 
 
 def fish(s, layer="fish"):
@@ -39,10 +39,9 @@ def basket(s, at=BASKET, layer="basket"):
 def build(s, way=None):
     plate = sys.argv[-1] if sys.argv[1:2] == ["plate"] else ""
     coast_more.build(s, SHOTS, clear=4.4)
-    if plate != "j1":                                                     # when they arrive nothing stands there yet
-        basket(s)
-        if plate in ("", "k1"):                                           # in c1 the fish is leap3d.py's frames; later it is gone
-            fish(s, "basket" if plate else "fish")
+    basket(s)
+    if plate in ("", "k1"):                                               # in c1 the fish is leap3d.py's frames; later it is gone
+        fish(s, "basket" if plate else "fish")
     if plate == "h1w" or "h1w" in sys.argv:                               # its own run: the sea is cut open
         coast_more.open_way(s)
-    coast_more.slim(s, {"k1": ("rock", "basket", "front"), "c1": ("basket",), "h1": (), "h1w": (), "j1": ()})
+    coast_more.slim(s, {"k1": ("rock", "basket", "front"), "c1": ("basket",), "h1": (), "h1w": ()})

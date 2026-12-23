@@ -2,11 +2,8 @@
 import village3d as v
 from village3d import ground  # noqa: F401
 
-SHOTS = {
-    "w1": ((-13.6, -12.6, 7.6), (-1.2, 1.6, 2.05), 50, (1.30, 1.22)),
-    "w2": ((-3.9, -8.9, 1.75), (0.55, 0.6, 1.05), 54, (1.62, 1.18)),
-}
+SHOTS = {"w1": ((-13.6, -12.6, 7.2), (-0.8, 1.6, 1.9), 50, (1.34, 1.24))}
 
 
 def build(s):
-    v.village(s, 0.0, hills=v.HOURS["morning"]["hills"]); v.hour(s, "morning")
+    v.village(s, 0.0, hills=v.HOURS["morning"]["hills"]); v.hour(s, "morning"); v.finer(1.25, 11)      # the film goes close to the wall

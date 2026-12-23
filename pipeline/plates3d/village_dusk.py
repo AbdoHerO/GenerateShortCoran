@@ -2,15 +2,12 @@
 own layer); the film leans it by rolling the layer round PIVOT (set3d `move`), lean to the right = negative roll."""
 import village3d as v
 from village3d import ground  # noqa: F401
-from village_gold import SHOTS as GOLD
 
 PIVOT = (0.0, 0.0, 0.42)
 SHOTS = {
-    "l1": GOLD["l1"],
-    "d1": ((-3.6, -9.4, 2.3), (0.75, 1.0, 1.75), 54, (1.34, 1.34)),          # the wall from below, the camera climbs along it
-    "n1": ((-0.7, -14.2, 2.0), (-2.05, 0.0, -0.05), 56, (1.26, 1.30)),       # as in village_night: only the light changes
+    "d1": ((-3.9, -10.6, 2.2), (0.55, 1.0, 1.35), 56, (1.40, 1.42)),         # the wall: the camera climbs along it, then the wall comes upright
 }
-MARKS = {"d1": [(6.6, -1.0), (7.0, 0.6)], "n1": [(7.2, -0.95), (7.4, 0.95)]}
+MARKS = {"d1": [(6.6, -1.0), (7.0, 0.6)]}
 
 
 def build(s):

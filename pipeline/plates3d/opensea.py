@@ -14,14 +14,12 @@ SEA = True
 GRID = (-40, -40)
 SHIP = (0.0, 0.0, 0.0)
 SHOTS = {
-    "o1": ((8.6, -21.8, 3.4), (0.3, 0.0, 4.25), 54, (1.24, 1.12)),          # under full sail, from ahead of the beam
-    "o2": ((3.1, -5.3, 1.35), (1.75, -1.7, 0.30), 46, (1.30, 1.16)),         # the waterline and the plank
-    "o3": ((8.6, -13.2, 2.4), (0.4, -0.6, 2.35), 52, (1.30, 1.14)),          # the ship sails on with its small hole
-    "k1": ((5.6, 0.9, 3.35), (-2.2, -0.30, 1.75), 58, (1.26, 1.16)),         # the deck from the bow: mast, hatch, stern
-    "k2": ((0.85, 1.80, 3.05), (5.1, -1.50, 1.80), 56, (1.30, 1.16)),         # across the fore deck to the starboard rail and the sea
-    "k3": ((0.85, -1.70, 3.05), (5.1, 1.45, 1.80), 56, (1.30, 1.16)),         # the same to the port rail (the reverse side)
+    "o1": ((10.2, -23.6, 3.2), (0.3, 0.0, 1.30), 54, (1.24, 1.14)),            # the ship under full sail, from ahead of the beam
+    "o2": ((3.1, -5.6, 1.45), (1.77, -1.7, 0.02), 46, (1.30, 1.16)),         # the waterline and the plank
+    "k1": ((5.6, 0.9, 2.85), (-2.2, -0.30, 1.40), 58, (1.26, 1.16)),         # the deck from the bow: mast, hatch, stern
+    "k2": ((0.85, 1.80, 3.05), (5.1, -1.50, 1.80), 56, (1.36, 1.16)),         # across the fore deck to the starboard rail and the sea
 }
-MARKS = {"o1": [(20.2, 1.6), (20.0, 0.1)], "o3": [(14.5, -.9), (14.2, .8)], "k1": [(6.0, -.9), (6.0, .9)], "k2": [(4.7, -.8), (4.9, .7)], "k3": [(4.8, -.75), (4.8, .75)]}
+MARKS = {"o1": [(24.2, 1.6), (24.0, 0.1)], "k1": [(6.0, -.9), (6.0, .9)], "k2": [(4.7, -.8), (4.9, .7)]}
 
 
 def ground(x, y):

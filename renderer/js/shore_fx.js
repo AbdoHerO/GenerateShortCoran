@@ -10,7 +10,7 @@ export function walkway(pts) {
     return { p: [s.a[0] + (s.b[0] - s.a[0]) * u, s.a[1] + (s.b[1] - s.a[1]) * u], a: Math.atan2(s.b[1] - s.a[1], s.b[0] - s.a[0]) }; } };
 }
 // prints along a walkway from distance d0 to d1 (metres): soft dents, lit on the side away from the sun. sun = [x, y] towards it
-export function prints(c, K, api, way, d0, d1, { step = 0.62, gap = 0.13, len = 0.30, wid = 0.13, seed = 0, a = 1, sun = [-0.9, -0.3], dark = '70,40,16', lit = '255,232,196' } = {}) {
+export function prints(c, K, api, way, d0, d1, { step = 0.62, gap = 0.12, len = 0.27, wid = 0.115, seed = 0, a = 1, sun = [-0.9, -0.3], dark = '70,40,16', lit = '255,232,196' } = {}) {
   const st = api.set, id = api.id, n0 = Math.ceil(d0 / step), n1 = Math.floor(d1 / step);
   for (let i = n0; i <= n1; i++) {
     const { p, a: h } = way.at(i * step + 0.05 * (K.rnd(i, seed) - 0.5)), side = (i % 2 ? 1 : -1) * gap, f = [Math.cos(h), Math.sin(h)], r = [f[1], -f[0]];
@@ -19,7 +19,7 @@ export function prints(c, K, api, way, d0, d1, { step = 0.62, gap = 0.13, len = 
     const poly = (dx, dy, k) => { c.beginPath(); for (let j = 0; j < 14; j++) { const t = (j / 14) * Math.PI * 2, u = Math.cos(t) * len * 0.5 * k, v = Math.sin(t) * wid * 0.5 * k * (1 + 0.22 * Math.cos(t));
       const q = st.project(api.cam, [ox + dx + f[0] * u + r[0] * v, oy + dy + f[1] * u + r[1] * v, oz]); j ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y); } c.closePath(); };
     const al = a * Math.min(1, 26 / q0.z), fz = st.coc(q0.z, api.focus); c.save(); if (fz > 0.05) c.filter = `blur(${(7 * fz).toFixed(1)}px)`;
-    c.fillStyle = `rgba(${lit},${0.50 * al})`; poly(-sun[0] * 0.035, -sun[1] * 0.035, 1.12); c.fill();                // the far lip catches the light
+    c.fillStyle = `rgba(${lit},${0.34 * al})`; poly(-sun[0] * 0.035, -sun[1] * 0.035, 1.12); c.fill();                // the far lip catches the light
     c.fillStyle = `rgba(${dark},${0.40 * al})`; poly(0, 0, 1); c.fill();
     c.fillStyle = `rgba(${dark},${0.26 * al})`; poly(sun[0] * 0.018, sun[1] * 0.018, 0.72); c.fill(); c.restore();     // the near wall is in the shade
   }
@@ -69,11 +69,17 @@ export function cloudShadows(c, K, api, t, { at = [0, 30], span = 90, n = 7, win
   c.restore();
 }
 
+// ordinary stars over a sky graded to night, fading towards the horizon (y1); k = how many are out (0..1)
+export function stars(c, K, t, k = 1, { y1 = 560, n = 130 } = {}) {
+  for (let i = 0; i < n; i++) { const y = y1 * K.rnd(i, 81) ** 1.2, x = W * K.rnd(i, 82) + t * 1.5, a = k * (0.25 + 0.75 * K.rnd(i, 83) ** 2) * (0.75 + 0.25 * Math.sin(t * (1.5 + 2 * K.rnd(i, 84)) + i)) * Math.min(1, (y1 - y) / 180), r = 0.8 + 1.7 * K.rnd(i, 85) ** 3;
+    c.fillStyle = `rgba(226,234,255,${a})`; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
+}
+
 // ---- the basket (مكتل): a sprite of the 3D model (prop3d.py), 0.80 m wide, its foot at 78 % of the height
 export async function loadProps(base = '../data/plates3d/coast_p1') {
   const get = async (u) => { const r = await fetch(`${base}/${u}`); if (!r.ok) throw new Error('missing ' + u); return r; }, im = async (u) => createImageBitmap(await (await get(u)).blob());
   const P = { fish: await im('basket_fish.png'), empty: await im('basket_empty.png'), leap: await (await get('leap/leap.json')).json() };
-  P.frames = await Promise.all(P.leap.frames.map((_, i) => im(`leap/${String(i).padStart(3, '0')}.png`))); return P;
+  P.frames = []; await Promise.all(P.leap.keep.map(async (i) => { P.frames[i] = await im(`leap/${String(i).padStart(3, '0')}.png`); })); return P;
 }
 // carried beside a light (an actor for a shot's cast): `side` metres right of it on the screen, `lift` metres above the ground
 export const carried = (P, f, { full = 1, side = 0.66, lift = 0.34, t = 0, ahead = -0.12, w = 0.62, filter = '', shadow = 1 } = {}) => ({ ...f, spot: f.at ? f.spot : [f.spot[0] + ahead, f.spot[1] + side], draw(c, api) {
@@ -85,7 +91,7 @@ export const carried = (P, f, { full = 1, side = 0.66, lift = 0.34, t = 0, ahead
 
 // ---- the fish, frame by frame (leap3d.py): i = frame number (whole or not); drawn where the camera sees its world place now
 export function fishFrame(c, api, P, i, filter = 'saturate(1.12) contrast(1.06) brightness(1.05)') {
-  const L = P.leap, n = Math.max(0, Math.min(L.n - 1, Math.round(i))), f = L.frames[n], st = api.set, q = st.project(api.cam, f.p), s = q.k / f.k; c.save(); c.filter = filter;
+  const L = P.leap; let n = Math.max(0, Math.min(L.n - 1, Math.round(i))); if (!P.frames[n]) n--; const f = L.frames[n], st = api.set, q = st.project(api.cam, f.p), s = q.k / f.k; c.save(); c.filter = filter;
   c.drawImage(P.frames[n], q.x + (f.box[0] - f.at[0]) * s, q.y + (f.box[1] - f.at[1]) * s, f.box[2] * s, f.box[3] * s); c.restore();
 }
 // water thrown up where it enters the sea (world point, t since it touched the water)
@@ -120,8 +126,9 @@ export function openWay(c, K, api, t, open, u, o = {}) {
 }
 
 // ---- transitions around a cut of the film: F.draw(ctx, t) is redrawn, so they stay pure functions of t
-let B, BX;
-const buf = (K) => { if (!B) [B, BX] = K.mk(W, H); return BX; };
+let B, BX, B2, BX2, S0, SX0, S1, SX1;
+const buf = (K) => { if (!B) { [B, BX] = K.mk(W, H); [B2, BX2] = K.mk(W, H); [S0, SX0] = K.mk(W / 2, H); [S1, SX1] = K.mk(W / 4, H); } return BX; };
+const clean = (x, w = W) => { x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.filter = 'none'; x.clearRect(0, 0, w, H); };
 // cuts = [{ t, kind: 'whip' | 'dip', dir, d }]: whip = the lens swings fast (dir 1: to the right), dip = 3 darker frames
 export function drawWithCuts(ctx, K, F, t, cuts) {
   const c = cuts.find((q) => Math.abs(t - q.t) < (q.d ?? 0.18)); if (!c) return F.draw(ctx, t);
@@ -132,8 +139,12 @@ export function drawWithCuts(ctx, K, F, t, cuts) {
     ctx.fillStyle = `rgba(246,226,188,${(0.20 * e).toFixed(3)})`; return ctx.fillRect(0, 0, W, H);
   }
   if (c.kind === 'dip') { F.draw(ctx, t); ctx.fillStyle = `rgba(10,7,4,${(0.62 * K.ease.inOutSine(k)).toFixed(3)})`; return ctx.fillRect(0, 0, W, H); }
-  const x = buf(K); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, W, H); F.draw(x, t);
-  const dir = c.dir ?? 1, off = -dir * (v < 0 ? 1 : -1) * W * 0.95 * k ** 2.4, sm = 300 * k ** 1.3, n = Math.max(1, Math.round(sm / 13));   // it leaves one way, and the new view arrives the same way
-  const put = (o) => { for (const j of [-1, 0, 1]) { ctx.save(); ctx.translate(o + j * W, 0); if (j) { ctx.translate(W / 2, 0); ctx.scale(-1, 1); ctx.translate(-W / 2, 0); } ctx.drawImage(B, 0, 0); ctx.restore(); } };
-  for (let i = 0; i < n; i++) { ctx.globalAlpha = 1 / (i + 1); put(off + (i / n - 0.5) * sm); } ctx.globalAlpha = 1;
+  // the two views stand side by side and the lens runs from one to the other; both hold still for these few frames
+  buf(K); clean(BX); clean(BX2); F.draw(BX, Math.min(t, c.t - 0.002)); F.draw(BX2, Math.max(t, c.t + 0.002));
+  const dir = c.dir ?? 1, u = (v + 1) / 2, e = u * u * u * (u * (u * 6 - 15) + 10), sp = 30 * u * u * (1 - u) * (1 - u) / 1.875, sm = 360 * sp, X = -dir * e * W;
+  ctx.drawImage(B, X, 0); ctx.drawImage(B2, X + dir * W, 0); if (sm < 6) return;
+  clean(SX0, W / 2); SX0.drawImage(B, 0, 0, W / 4, H); SX0.drawImage(B2, W / 4, 0, W / 4, H); if (dir < 0) { clean(SX0, W / 2); SX0.drawImage(B2, 0, 0, W / 4, H); SX0.drawImage(B, W / 4, 0, W / 4, H); }
+  clean(SX1, W / 4); const at = (dir > 0 ? e : 1 - e) * W / 4, n = Math.ceil(sm / 5), lo = dir > 0 ? e : 1 - e;                 // the smear only reaches into the pair of views
+  for (let i = 0; i < n; i++) { SX1.globalAlpha = 1 / (i + 1); SX1.drawImage(S0, -(at + (i / n - lo) * sm / 4), 0); }
+  ctx.globalAlpha = Math.min(1, sm / 90); ctx.drawImage(S1, 0, 0, W, H); ctx.globalAlpha = 1;
 }

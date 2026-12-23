@@ -31,9 +31,9 @@ async function setup(K_, D) {
   const sayK70 = (t) => talk(K, t, nf(0.108), n3.end);
 
   // the walk along the beach: one clock for the morning and the evening light
-  const G = { cam: (t) => { const e = K.prog(t, go, eve); return { x: L(0.10, -0.12, e), z: L(1.35, 0, K.ease.outSine ? K.ease.outSine(e) : e), y: L(-0.10, 0.06, e), pitch: 0.2 }; }, cast: (t) => {
-    const e = K.prog(t, go - 0.3, eve + 0.2), a = L(15.2, 7.3, e); return [light('khidr', [a, L(0.70, 0.92, e)], { walk: 1, say: sayK70(t) }), light('musa', [a + 0.45, L(-0.62, -0.95, e)], { walk: 1, tilt: 0.03 })]; } };
-  const EVE = { sat: 1.24, con: 0.42, expo: 1.06, tint: [1.05, 1, 0.96] };
+  const G = { cam: (t) => { const e = K.prog(t, go, eve); return { x: L(0.10, -0.12, e), z: L(1.35, 0, K.ease.outSine ? K.ease.outSine(e) : e), y: L(-0.10, 0.06, e), pitch: L(0.2, -0.9, e) }; }, cast: (t) => {
+    const e = K.prog(t, go - 0.3, eve + 0.2), a = L(15.2, 7.9, e); return [light('khidr', [a, L(0.70, 0.92, e)], { walk: 1, say: sayK70(t) }), light('musa', [a + 0.45, L(-0.62, -0.95, e)], { walk: 1, tilt: 0.03 })]; } };
+  const EVE = { sat: 1.14, con: 0.38, expo: 1.08, tint: [1.04, 1, 0.97] };
   const along = walkway([[13.2, 1.0], [15.2, -5.6], [18.2, -12.6], [23.4, -23.6], [30, -36]]);          // their way down the beach
 
   const shots = [
@@ -58,7 +58,7 @@ async function setup(K_, D) {
       under: (c, api, t) => { plume(c, K, api, t, CREST, { dir: 1, a: 0.34, len: 150 }); drift(c, K, api, t, { at: [0.2, 5.0], wind: [-0.9, -0.5], a: 0.26, n: 60 }); },
       cast: (t) => { const p = K.sstep(rev + 0.1, rev + 0.55, t) * (1 - K.sstep(rev + 0.55, rev + 1.1, t));                        // he gathers, then comes a step forward
         return [light('khidr', [4.85, 1.02], { tilt: 0.02 }), light('musa', [L(6.75, 6.45, K.ease.outCubic(K.prog(t, rev + 0.5, rev + 1.5))), -0.72], { say: sayM(t), dip: 9 * p, tilt: 0.02 + 0.05 * K.sstep(rev + 0.5, rev + 1.3, t) }), light('yusha', [11.4, -2.55])]; } },
-    { a: side, b: nod, x: 0.45, set: 'coast_p2', id: 'r2', cam: (u) => { const e = io(u); return { x: L(-0.26, 0.24, e), z: L(0.7, 0.15, e), y: L(-0.12, 0.02, e), pitch: -0.6 }; },
+    { a: side, b: nod, x: 0.45, set: 'coast_p2', id: 'r2', cam: (u) => { const e = io(u); return { x: L(-0.26, 0.14, e), z: L(0.7, 0.2, e), y: L(-0.12, 0.02, e), yaw: L(0, -0.8, e), pitch: -0.6 }; },
       focus: (u, t) => ({ dist: L(6.4, 7.5, io(K.prog(t, q69.end - 0.1, q69.end + 0.45))), k: 3.0 }),
       cast: (t) => { const e = K.sstep(w69(7) - 0.2, w69(9) + 0.3, t); return [light('musa', [6.3, -0.86], { say: sayM(t), dip: 13 * e, tilt: 0.09 * e }), light('khidr', [7.4, 0.98], { say: 0.10 + 0.20 * K.sstep(q69.end, q69.end + 0.5, t), tilt: -0.04 })]; } },
     // ---- 18:70
@@ -66,10 +66,10 @@ async function setup(K_, D) {
       const y = Math.sin(Math.PI * K.prog(t, n3.start + 0.05, n3.start + 0.95)); return [light('khidr', [6.8, 0.80], { say: Math.max(0.25 * y, sayK70(t)), dip: 20 * y, tilt: -0.10 * y }), light('musa', [5.75, -0.98], { tilt: 0.04 })]; } },
     { a: go, b: dusk, x: 0.35, set: 'coast_p2', id: 'b1', gulls: 4, cam: (u, t) => G.cam(t), cast: (t) => G.cast(t) },
     { a: dusk, b: eve, x: 1.7, set: 'coast_eve', id: 'b1', gulls: 3, grade: EVE, cam: (u, t) => G.cam(t), cast: (t) => G.cast(t) },
-    { a: eve, b: away, set: 'coast_eve', id: 'b2', grade: EVE, cam: (u) => { const e = L(u, io(u), 0.5); return { yaw: L(-8.0, 7.6, e), x: L(-0.28, 0.28, e), z: L(0, 0.35, e), pitch: -0.8 }; },
-      focus: (u, t) => ({ dist: L(6.9, 7.3, u), k: 2.6 }),
-      cast: (t, u) => { const s = L(-1.55, 1.75, u); return [light('khidr', [6.9, s + 0.62], { walk: 1, say: sayK70(t), tilt: 0.03 }), light('musa', [7.3, s - 0.98], { walk: 1, tilt: 0.06 })]; },
-      under: (c, api, t, u) => { const st = api.set, m = st.meta('b2'), s = L(-1.55, 1.75, u); for (const [r0, ah, sd] of [[s + 0.62, 6.9, 5], [s - 0.98, 7.3, 9]]) { const p = st.spot('b2', ah, -9), q = st.spot('b2', ah, r0), w = walkway([[p[0], p[1]], [q[0], q[1]]]); prints(c, K, api, w, 0, w.len - 0.15, { seed: sd, sun: [0.93, -0.37], a: 1.1 }); } } },
+    { a: eve, b: away, set: 'coast_eve', id: 'b2', grade: EVE, cam: (u) => { const e = L(u, io(u), 0.5); return { yaw: L(-5.7, 5.6, e), x: L(-0.10, 0.10, e), z: L(0.2, 0.5, e), pitch: -2.7 }; },
+      focus: (u, t) => ({ dist: L(7.5, 7.7, u), k: 2.6 }),
+      cast: (t, u) => { const s = L(-1.18, 1.18, u); return [light('khidr', [7.5, s + 0.68], { walk: 1, say: sayK70(t), tilt: 0.03 }), light('musa', [7.9, s - 0.98], { walk: 1, tilt: 0.06 })]; },
+      under: (c, api, t, u) => { const st = api.set, s = L(-1.18, 1.18, u); for (const [r0, ah, sd] of [[s + 0.68, 7.5, 5], [s - 0.98, 7.9, 9]]) { const p = st.spot('b2', ah, -9), q = st.spot('b2', ah, r0), w = walkway([[p[0], p[1]], [q[0], q[1]]]); prints(c, K, api, w, 0, w.len - 0.15, { seed: sd, sun: [0.93, -0.37], a: 1.1 }); } } },
     { a: away, b: dur + 1, x: 0.5, set: 'coast_eve', id: 'e1', gulls: 3, grade: EVE, cam: (u, t) => { const e = io(K.prog(t, away, dur)); return { y: L(-0.75, 0.35, e), z: L(0.9, 0.2, e), pitch: L(-1.6, 0, e) }; },
       cast: (t) => { const d = 11.4 + 1.55 * (t - away); return [light('khidr', [0, 0], { at: off(along, d + 0.5, -0.62), walk: 1, h: 1.85 }), light('musa', [0, 0], { at: off(along, d, 0.68), walk: 1, h: 1.85 })]; },
       under: (c, api, t) => { const d = 11.4 + 1.55 * (t - away); prints(c, K, api, lane(along, -0.62), 0.5, d + 0.4, { seed: 5, sun: [0.93, -0.37], a: 1.15 }); prints(c, K, api, lane(along, 0.68), 0.5, d - 0.1, { seed: 9, sun: [0.93, -0.37], a: 1.15 }); } },

@@ -6,15 +6,17 @@
 //
 // people(K, names, o)   'man' loads all his actions; 'man:a,b' only these (lighter: one action is about 40 MB in memory);
 //                       '~a' the action drawn turned the other way (he looks to the right; the sun still comes from the left).
-//                       'stand' is always loaded with '~' when another action needs it.
+//                       'stand' comes with beckon, chest, shake and turn (they start and end in it).
 //   o.grade             { sat, con, expo, tint } of the shot, as in story3d.js (default: the same values as the sets)
 //   o.sun               where the sunlight goes in the world, for the cast shadow (default: lib3d.Set.light); null: no cast shadow
 // P.man(man, action, spot, o)   spot: [metres ahead, metres right] of the plate's camera, or { at: [x, y] or [x, y, z] } in the world
 //   h                   his height in metres (default: his own, about 1.7-1.83)      flip   he looks to the right
-//   from, to            when the action starts and when he goes back to rest (seconds of the film; before and after: he stands)
+//   from, to            when the action starts and when he goes back to rest, once the gesture he is in is finished (seconds of the
+//                       film; before and after it he stands). Without them he is in the action all the time
 //   speed               1 = natural; blur (px), alpha, lift (m), shade (1 = as lit, 0.8 = darker), shadow (0..1), grade as above
 //   rope                'haul' needs it: the world point [x, y, z] the rope comes from (a ring, the yard, the ship); sag (metres)
-// P.walk(man)           metres per second of his walk ('turn': move `spot` ahead by this from `from` + 1.0 s, so the feet do not slide)
+// P.walk(man, flip)     [ahead, right] metres per second of his walk away ('turn': add it to `spot` from `from` + 1.0 s, so the feet do
+//                       not slide)
 //
 // Sailors:   stand, beckon (come aboard), chest (welcome), haul (a rope), coil (a rope), oar (the steering oar).
 // Villagers: stand, shake (a calm no), turn (turns his back and walks in).           Pure functions of t.
@@ -29,7 +31,7 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
   for (const n of names) {
     const [man, list] = n.split(':'), all = DOES[man.replace(/\d+$/, '')]; if (!all) throw new Error('people3d: no man called ' + man);
     const want = list ? list.split(',').map((a) => a.trim()) : all.flatMap((a) => [a, '~' + a]);
-    for (const a of want) { if (!all.includes(a.replace('~', ''))) throw new Error(`people3d: ${man} has no action ${a}`); jobs.add(`${man}/${a}`); jobs.add(`${man}/${a[0] === '~' ? '~' : ''}stand`); }
+    for (const a of want) { if (!all.includes(a.replace('~', ''))) throw new Error(`people3d: ${man} has no action ${a}`); jobs.add(`${man}/${a}`); if (/^~?(beckon|chest|shake|turn)$/.test(a)) jobs.add(`${man}/${a[0] === '~' ? '~' : ''}stand`); }
   }
   // the same colour grade as the set's shader, on the sprite's own colours
   const graded = (bm, g) => {
@@ -53,7 +55,7 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
 
   // where the action is at time t: [[frame, share], [next frame, share]]
   const at = (m, s) => {
-    const [i0, i1] = m.loop, n = i1 - i0; let x = s * m.fps;
+    const [i0, i1] = m.loop, n = i1 - i0; let x = s * m.fps; if (m.n < 2) return [[0, 1]];
     if (m.mode === 'pingpong') { if (x > i0) { const c = (x - i0) / n % 2, u = c > 1 ? 2 - c : c; x = i0 + n * (0.5 - 0.5 * Math.cos(Math.PI * u)); } } else if (x > i0) { x = i0 + (x - i0) % (n + 1); }
     x = Math.max(0, x); const a = Math.floor(x), u = x - a, b = a + 1 > i1 && m.mode === 'cycle' ? i0 : Math.min(a + 1, m.n - 1); return u < 1e-3 || a === b ? [[a, 1]] : [[a, 1 - u], [b, u]];
   };
@@ -66,7 +68,10 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
     if (f.from == null) q = s + 1e3 * f.speed + 0.37 * T * id + T;                                       // always in the action, each man in his own time
     if (f.to != null) {
       if (m.mode === 'cycle') { const end = from + Math.ceil((f.to - from) * f.speed / T - 1e-6) * T / f.speed; w *= 1 - sstep(-0.02, BLEND, t - end); if (f.action === 'turn') w = f.from == null ? 1 : sstep(-BLEND, 0.02, t - from); }
-      else if (t > f.to) { const back = (t - f.to) * m.fps * f.speed, k = Math.min(m.loop[0], (f.to - from) * f.speed * m.fps); q = Math.max(0, k - back) / m.fps; w *= 1 - sstep(k / m.fps / f.speed - BLEND, k / m.fps / f.speed, t - f.to); if (back < 3 && (f.to - from) * f.speed * m.fps > m.loop[0]) { const u = back / 3, A = one(S, (f.to - from) * f.speed), B = one(S, q); return [...A.map(([a, i, v]) => [a, i, v * (1 - u)]), ...B.map(([a, i, v]) => [a, i, v * u])]; } }
+      else {
+        const i0 = m.loop[0], a = i0 / m.fps, per = 2 * (m.loop[1] - i0) / m.fps, e = from + (a + Math.max(0, Math.round(((f.to - from) * f.speed - a) / per)) * per) / f.speed;      // he ends the gesture he is in
+        if (t > e) { q = Math.max(0, i0 - (t - e) * m.fps * f.speed) / m.fps; w *= 1 - sstep(a / f.speed - BLEND, a / f.speed, t - e); }
+      }
     }
     const A = one(S, q); return w > 0.999 ? A : [...A.map(([a, i, v]) => [a, i, v * w]), ...rest().map(([a, i, v]) => [a, i, v * (1 - w)])];
   };
@@ -101,15 +106,24 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
     c.strokeStyle = 'rgba(80,52,26,0.75)'; let d = 0; for (let i = 1; i < P.length; i++) { const p = P[i - 1], q = P[i], l = Math.hypot(q.x - p.x, q.y - p.y), k = q.k, gap = Math.max(4, 0.045 * k), ux = (q.x - p.x) / l, uy = (q.y - p.y) / l; c.lineWidth = Math.max(0.7, 0.005 * k); for (; d < l; d += gap) { const x = p.x + ux * d, y = p.y + uy * d, e = 0.010 * k; c.beginPath(); c.moveTo(x - uy * e - ux * e, y + ux * e - uy * e); c.lineTo(x + uy * e + ux * e, y - ux * e + uy * e); c.stroke(); } d -= l; }
   }
 
-  function draw(c, api, f) {
-    const st = api.set, cam = api.cam; f.id = api.id;
-    const g = f.at ? [f.at[0], f.at[1], f.at[2] ?? st.groundZ(api.id, f.at[0], f.at[1])] : st.spot(api.id, ...f.spot), p = st.project(cam, g); if (p.z < 0.6 || f.alpha <= 0.01) return;
-    const parts = mix(f, api.t), m = parts[0][0].m, k = f.h / m.tall, s = p.k * k / m.ppm, gr = full(f.grade), blur = Math.max(f.blur, 9 * st.coc(p.z, api.focus));
-    // the soft contact shadow, then the shadow the sun throws
+  const stand = (api, f) => {                                                   // where he stands in the picture, or null
+    const st = api.set, g = f.at ? [f.at[0], f.at[1], f.at[2] ?? st.groundZ(api.id, f.at[0], f.at[1])] : st.spot(api.id, ...f.spot), p = st.project(api.cam, g);
+    return p.z < 0.6 || f.alpha <= 0.01 ? null : { st, cam: api.cam, g, p, parts: mix(f, api.t), blur: Math.max(f.blur, 9 * st.coc(p.z, api.focus)) };
+  };
+  // His shadows on the ground: the soft one at his feet and the one the sun throws. All the men of a shot throw theirs before the
+  // first of them is drawn, so that no shadow lies over another man. (A film that calls `ground` for every actor first does it itself.)
+  function ground(c, api, f) {
+    f.done = true; const q = stand(api, f); if (!q) return; const { st, cam, g, p, parts, blur } = q, k = f.h / parts[0][0].m.tall; f.id = api.id;
     const fw = st.project(cam, [g[0] + cam.f[0] * 0.8, g[1] + cam.f[1] * 0.8, g[2]]), fl = Math.max(0.10, Math.abs(p.y - fw.y) / (0.8 * p.k)), rr = p.k * 0.40 * k;
     c.save(); c.globalAlpha = f.alpha * Math.max(0, 1 - 1.4 * f.lift); if (blur > 0.4) c.filter = `blur(${blur.toFixed(1)}px)`; c.translate(p.x, p.y); c.scale(1, fl);
-    const q = c.createRadialGradient(0, 0, 0, 0, 0, rr); q.addColorStop(0, 'rgba(38,22,8,0.60)'); q.addColorStop(0.55, 'rgba(38,22,8,0.28)'); q.addColorStop(1, 'rgba(38,22,8,0)'); c.fillStyle = q; c.fillRect(-rr, -rr, 2 * rr, 2 * rr); c.restore();
+    const e = c.createRadialGradient(0, 0, 0, 0, 0, rr); e.addColorStop(0, 'rgba(38,22,8,0.60)'); e.addColorStop(0.55, 'rgba(38,22,8,0.28)'); e.addColorStop(1, 'rgba(38,22,8,0)'); c.fillStyle = e; c.fillRect(-rr, -rr, 2 * rr, 2 * rr); c.restore();
     if (sun && f.shadow > 0) castShadow(c, st, cam, g, f, parts, k, api.focus, blur);
+  }
+  let shown = [], busy = false;                                                  // the men of the shot that is being drawn
+
+  function draw(c, api, f) {
+    if (!f.done) { busy = true; for (const o of shown.includes(f) ? shown : [f]) if (!o.done) ground(c, api, o); } busy = true;
+    const q = stand(api, f); if (!q) return; const { st, cam, g, p, parts, blur } = q, m = parts[0][0].m, k = f.h / m.tall, s = p.k * k / m.ppm, gr = full(f.grade);
     // the rope beyond his front hand
     if (f.action === 'haul') {
       if (!f.rope) throw new Error("people3d: 'haul' needs rope: [x, y, z], the point the rope comes from");
@@ -127,10 +141,10 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
   }
 
   return {
-    walk: (man, flip = false) => sheet(man, 'turn', flip).m.speed,
+    walk(man, flip = false) { const { speed, heading } = sheet(man, 'turn', flip).m, a = heading * Math.PI / 180; return [-Math.cos(a) * speed, Math.sin(a) * speed * (flip ? -1 : 1)]; },
     man(man, action, spot, o = {}) {
-      const S = sheet(man, action, !!o.flip), f = { man, action, h: S.m.tall, flip: false, speed: 1, blur: 0, alpha: 1, lift: 0, shade: 1, shadow: 0.55, sag: 0.25, ...o, draw };
-      if (Array.isArray(spot)) f.spot = spot; else f.at = spot.at; return f;
+      const S = sheet(man, action, !!o.flip), f = { man, action, h: S.m.tall, flip: false, speed: 1, blur: 0, alpha: 1, lift: 0, shade: 1, shadow: 0.55, sag: 0.25, ...o, draw, ground };
+      if (Array.isArray(spot)) f.spot = spot; else f.at = spot.at; if (busy) { shown = []; busy = false; } shown.push(f); return f;
     },
   };
 }

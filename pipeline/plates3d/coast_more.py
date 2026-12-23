@@ -62,6 +62,7 @@ def build(s, shots, clear=3.6, hill=None, gloss=None, **light):
             o.data.vertices.foreach_set("co", v.ravel()); o.data.update()
             if hill:                                                      # their haze has the colour of the hour
                 e = next(n for n in o.data.materials[0].node_tree.nodes if n.type == "EMISSION"); e.inputs[0].default_value, e.inputs[1].default_value = hill
+    s.layers = {"back": s.layers.pop("back"), **s.layers}                 # the floor is drawn first: no holes round the rock
     # the dune field beyond the first ground mesh (it ends at y = -70), and beside it
     sand = next(o for o in s.layers["back"] if o.name.startswith("ground")).data.materials[0]
     for x0, x1, nx, y0, y1, ny in ((-330, 330, 560, -430, -69.5, 420), (-160, -61.7, 150, -70, -20, 90), (61.7, 160, 150, -70, -20, 90)):

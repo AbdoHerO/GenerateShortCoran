@@ -23,6 +23,7 @@ from mathutils import Euler, Quaternion, Vector  # noqa: E402
 OUT = ROOT / "data" / "plates3d" / "coast_p1" / "leap"
 FPS, STIR, FLY = 30, 58, 25                                               # frames: stirring in the basket, then the leap
 LAND = (-4.30, 24.20, -0.05)
+KEEP = [f for f in range(STIR + FLY) if f < 20 or f >= STIR - 2 or f % 2 == 0]        # the slow stirring needs only every second frame
 
 
 def pose(f, rest, q0):
@@ -47,7 +48,7 @@ def bpy_matrix(x, y, z):
 
 
 def main():
-    mode = sys.argv[1]; s = lib3d.Set(coast_p1, lib3d.ASSETS); sc = s.sc; fish = s.layers["fish"][0]
+    mode = sys.argv[1]; lib3d.gate("look", 4.0); s = lib3d.Set(coast_p1, lib3d.ASSETS); sc = s.sc; fish = s.layers["fish"][0]
     p, tg, fov, over = coast_p1.SHOTS["c1"]; W, H = (int(round(v * lib3d.DENSITY * o / 4)) * 4 for v, o in zip((1080, 1920), over)); s.aim("c1", over)
     rest = tuple(fish.location); q0 = Euler(fish.rotation_euler, "XYZ").to_quaternion(); fish.rotation_mode = "QUATERNION"
     s.show(("fish", "basket"), False)
@@ -61,9 +62,9 @@ def main():
     def px(q):
         d = Vector(q) - Vector(p); z = d.dot(f0); return (0.5 + 0.5 * d.dot(rt) / z / tx) * W, (0.5 - 0.5 * d.dot(up) / z / ty) * H, H / 2 / ty / z
     N = STIR + FLY; OUT.mkdir(parents=True, exist_ok=True); from PIL import Image
-    todo = range(N) if mode == "frames" else (0, 12, 32, 50, 57, 60, 64, 69, 75, 80); sheet = None
+    todo = KEEP if mode == "frames" else (0, 12, 32, 50, 57, 60, 64, 69, 75, 80); sheet = None
     if mode == "frames" and len(sys.argv) > 3:
-        todo = range(int(sys.argv[2]), int(sys.argv[3]))
+        todo = [f for f in KEEP if int(sys.argv[2]) <= f < int(sys.argv[3])]
     rec = {}
     for f in todo:
         q, rot, amp, ph, cur = pose(f, rest, q0); fish.location, fish.rotation_quaternion = q, rot; fish3d.bend(fish, amp, ph, cur)
@@ -79,7 +80,7 @@ def main():
     if mode == "look":
         sheet.save(sys.argv[2]); return
     j = OUT / "leap.json"; old = json.loads(j.read_text())["frames"] if j.exists() else [None] * N
-    json.dump({"fps": FPS, "stir": STIR, "n": N, "w": W, "h": H, "land": LAND, "frames": [rec.get(i, old[i]) for i in range(N)]}, open(j, "w")); print("leap done", flush=True)
+    json.dump({"fps": FPS, "stir": STIR, "n": N, "w": W, "h": H, "land": LAND, "keep": KEEP, "frames": [rec.get(i, old[i]) for i in range(N)]}, open(j, "w")); print("leap done", flush=True)
 
 
 main()

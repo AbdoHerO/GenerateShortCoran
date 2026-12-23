@@ -2,7 +2,7 @@
 import slope
 from slope import GRID, MARKS, SEA, ground    # noqa: F401
 
-SHOTS = {"h2": slope.SHOTS["h2"]}
+SHOTS = {"h2": (*slope.SHOTS["h2"][:3], (1.54, 1.28))}          # wider: the camera turns and rises under the end card
 
 
 def build(s):

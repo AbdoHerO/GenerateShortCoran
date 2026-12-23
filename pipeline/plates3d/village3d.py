@@ -1,6 +1,6 @@
 """The village of 18:77-82: mud-brick houses with flat roofs and wooden doors, date palms, a road, a street, THE WALL.
 
-A set module for render3d.py and the toolkit of its variants (village_*.py, home3d.py, under3d.py): house(), wall(), palm(),
+A set module for render3d.py and the toolkit of its variants (village_*.py, home3d.py): house(), wall(), palm(),
 jar(), rubble(), tufts(), land(), night_sky(), HOURS. Only places and objects: no person, and nothing of a later time (no dome,
 no tower, no crescent, no glass, no iron work).
 
@@ -453,7 +453,7 @@ def _palm(seed, h, fronds=44):
     return [mesh(f"trunk{seed}", trunk[0], trunk[1], {"tone": trunk[2], "dark": 0}, _M["trunk"]), mesh(f"crown{seed}", V, F[~fd], {"tone": T}, _M["frond"]), mesh(f"dry{seed}", V, F[fd], {"tone": T}, _M["dryfrond"])]
 
 
-def palm(s, x, y, h=6.5, seed=0, layer="palms", rz=0.0):
+def palm(s, x, y, h=6.5, seed=0, layer="far", rz=0.0):
     """A date palm about `h` metres to the crown (three models, reused)."""
     k = seed % 3; hh = (5.6, 7.0, 8.2)[k]
     if ("palm", k) not in _M:
@@ -545,17 +545,17 @@ def night_sky(moon=(-0.26, 0.86, 0.44), moon_r=1.15, top="#0b1a44", low="#33406e
     L.new(sky, bg.inputs[0]); m = next(n for n in N if n.type == "MAP_RANGE" and n.inputs[0].links and n.inputs[0].links[0].from_node.type == "LIGHT_PATH"); m.inputs[3].default_value, m.inputs[4].default_value = fill, seen
 
 
-def small_memory():
-    """Do not keep the scene of the layer before while the next one is built (it doubles the memory; the machine is shared)."""
-    def off(*_):
-        bpy.context.scene.render.use_persistent_data = False
-    bpy.app.handlers.render_init.append(off)
+def finer(density, samples, shots=()):
+    """More pixels (with fewer samples each) for a plate into which the film zooms; `shots`: only when one of them is rendered by
+    this call (render3d.py plate <set> <shot>). Call it after haze()."""
+    import sys
+    if not shots or any(q in sys.argv for q in shots):
+        lib3d.DENSITY, lib3d.SAMPLES = density, samples
 
 
 def haze(col, dist, most=0.8, start=6.0):
     """Air between the camera and things: every material fades to `col` with distance (camera rays only). Call it last."""
     c = bpy.context.scene.cycles; c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces = 2, 2, 2; c.adaptive_threshold = 0.03; lib3d.SAMPLES = 18      # enough for these open places
-    small_memory()
     for mat in bpy.data.materials:
         if not mat.use_nodes or mat.name.startswith(("lamplight", "hills")):
             continue
@@ -570,7 +570,7 @@ def haze(col, dist, most=0.8, start=6.0):
 HOURS = {   # light options, hills colour, haze (colour, distance, most), lamp power in the windows
     "gold": dict(light=dict(hdr="evening_road_01_puresky", turn=60, seen=1.0, fill=0.40, sun=9.0, sun_col=(1.0, 0.70, 0.44), sun_dir=(0.74, 0.60, -0.30), exposure=0.0), hills=(0.62, 0.46, 0.46), haze=((0.90, 0.64, 0.44), 150, 0.55), lamp=0.0),
     "dusk": dict(light=dict(hdr="qwantani_dusk_2_puresky", turn=100, seen=0.9, fill=0.75, sun=0.9, sun_col=(1.0, 0.50, 0.34), sun_dir=(0.80, 0.55, -0.22), exposure=0.1), hills=(0.36, 0.28, 0.46), haze=((0.48, 0.34, 0.46), 110, 0.6), lamp=5.0),
-    "night": dict(light=dict(sun=0.55, sun_col=(0.60, 0.74, 1.0), sun_dir=(0.45, 0.62, -0.62), exposure=0.35), night=dict(), hills=(0.055, 0.075, 0.16), haze=((0.050, 0.075, 0.17), 80, 0.7), lamp=7.0),
+    "night": dict(light=dict(sun=1.05, sun_col=(0.50, 0.68, 1.0), sun_dir=(0.45, 0.62, -0.62), exposure=0.85), night=dict(fill=1.7, seen=0.80), hills=(0.055, 0.075, 0.16), haze=((0.050, 0.075, 0.17), 80, 0.7), lamp=7.0),
     "morning": dict(light=dict(hdr="kloofendal_48d_partly_cloudy_puresky", turn=200, seen=1.0, fill=0.45, sun=6.4, sun_col=(1.0, 0.84, 0.62), sun_dir=(-0.72, 0.52, -0.52), exposure=0.15), hills=(0.52, 0.56, 0.70), haze=((0.80, 0.80, 0.82), 150, 0.55), lamp=0.0),
     "afternoon": dict(light=dict(hdr="kloofendal_48d_partly_cloudy_puresky", turn=20, seen=1.0, fill=0.45, sun=6.2, sun_col=(1.0, 0.76, 0.50), sun_dir=(0.76, 0.50, -0.42), exposure=0.15), hills=(0.58, 0.54, 0.62), haze=((0.88, 0.76, 0.66), 150, 0.55), lamp=0.0),
 }

@@ -305,4 +305,4 @@ class Set:
         th = math.tan(math.radians(fov) / 2)
         json.dump({"shot": shot, "p": list(p), "f": list(f), "r": list(r), "u": list(u), "th": th, "near": near, "w": W, "h": H, "layers": kept, "sky": has_sky,
                    "tan": [th * 1080 / 1920 * over[0], th * over[1]], "skyTan": [th * 1080 / 1920 * so[0], th * so[1]],
-                   "ground": {"x0": x0, "y0": y0, "n": 81, "z": [round(float(v), 3) for v in self.m.ground(GX, GY).ravel()]}}, open(d / "meta.json", "w"))
+                   "ground": {"x0": x0, "y0": y0, "n": 81, "z": [round(float(v), 3) for v in self.m.ground(GX, GY).ravel()]}}, open(d / "meta.tmp", "w")); (d / "meta.tmp").replace(d / "meta.json")

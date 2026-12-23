@@ -858,7 +858,7 @@
    },
    {
     "n": 5,
-    "scene": "mk_p5",
+    "scene": "mk_p5_3d",
     "theme": "ivory",
     "sequence": [
      {
@@ -879,7 +879,7 @@
       "type": "wind",
       "start": 29.553,
       "end": 41.83,
-      "gain": 0.2
+      "gain": 0.18
      },
      {
       "type": "crickets",
@@ -922,7 +922,7 @@
      {
       "type": "steps",
       "start": 7.45,
-      "end": 8.65,
+      "end": 8.6,
       "period": 0.467,
       "offset": 5.6,
       "gain": 0.17
@@ -930,99 +930,91 @@
      {
       "type": "steps",
       "start": 7.45,
-      "end": 8.85,
+      "end": 8.7,
       "period": 0.467,
       "offset": 5.8,
       "gain": 0.12
      },
      {
-      "type": "steps",
-      "start": 14.74,
-      "end": 15.69,
-      "period": 0.486,
-      "offset": 13.24,
-      "gain": 0.15
-     },
-     {
-      "type": "steps",
-      "start": 14.74,
-      "end": 15.89,
-      "period": 0.486,
-      "offset": 13.44,
-      "gain": 0.11
-     },
-     {
-      "type": "steps",
-      "start": 17.39,
-      "end": 18.09,
-      "period": 0.42,
-      "offset": 17.39,
-      "gain": 0.12
-     },
-     {
       "type": "creak",
-      "start": 12.001,
-      "end": 14.501,
+      "start": 11.8,
+      "end": 14.3,
       "at": [
-       12.001,
-       13.391,
-       13.751
+       11.86,
+       12.98,
+       13.34
       ],
       "gain": 0.12
      },
      {
       "type": "hits",
       "kind": "thud",
-      "start": 12.351,
-      "end": 14.301,
+      "start": 12.3,
+      "end": 14.0,
       "at": [
-       12.411,
-       13.801,
-       14.161
+       12.4,
+       13.48,
+       13.82
       ],
       "gain": 0.2
      },
      {
+      "type": "swish",
+      "start": 12.4,
+      "end": 26.6,
+      "at": [
+       12.52,
+       26.08
+      ],
+      "gain": 0.22
+     },
+     {
+      "type": "steps",
+      "start": 15.9,
+      "end": 17.1,
+      "period": 0.486,
+      "offset": 15.9,
+      "gain": 0.12
+     },
+     {
       "type": "hits",
       "kind": "thud",
-      "start": 16.94,
-      "end": 18.14,
+      "start": 16.8,
+      "end": 18.0,
       "at": [
-       17.01,
+       16.99,
        17.86
       ],
       "gain": 0.09
      },
      {
+      "type": "steps",
+      "start": 17.4,
+      "end": 18.2,
+      "period": 0.42,
+      "offset": 17.4,
+      "gain": 0.12
+     },
+     {
       "type": "swell",
       "start": 18.19,
-      "end": 19.94,
-      "period": 1.75,
+      "end": 20.09,
+      "period": 1.9,
       "offset": 18.19,
       "gain": 0.14
      },
      {
       "type": "scrape",
       "start": 18.29,
-      "end": 19.94,
+      "end": 20.09,
       "gain": 0.06
      },
      {
-      "type": "swish",
-      "start": 12.431,
-      "end": 26.489,
-      "at": [
-       12.461,
-       26.019
-      ],
-      "gain": 0.22
-     },
-     {
       "type": "swell",
-      "start": 33.563,
-      "end": 35.963,
+      "start": 36.3,
+      "end": 38.7,
       "period": 2.4,
-      "offset": 33.563,
+      "offset": 36.3,
       "gain": 0.1
      }
     ]
