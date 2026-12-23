@@ -27,6 +27,7 @@ while true; do
     [ -f data/podcast/$proj/clips/$c.words.json ] || continue
     [ -f out/podcast/$c/HOLD ] && continue
     [ -n "$(find "$sb" -mmin -${FRESH_MIN:-0})" ] && continue      # FRESH_MIN=12: leave a storyboard its writer may still be polishing
+    [ -n "${STOP_AT:-}" ] && [ "$(date +%s)" -ge "$STOP_AT" ] && { echo "$(date -u +%H:%M:%S) time stop" >> $LOG; exit 0; }   # STOP_AT=<epoch>: start no new reel after it, so that none is killed half drawn
     if $PY pipeline/podcast_verify.py "$c" > /tmp/qv_$c.txt 2>&1; then
       echo "$(date -u +%H:%M:%S) build $c" >> $LOG
       if $PY pipeline/podcast_build.py "$c" >> $LOG 2>&1; then echo "$(date -u +%H:%M:%S) OK $c" >> $LOG; else echo "$(date -u +%H:%M:%S) FAIL $c" >> $LOG; fi
