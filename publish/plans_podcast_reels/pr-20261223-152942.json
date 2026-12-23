@@ -1,0 +1,79 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-152942.zip",
+ "badges": [
+  {
+   "name": "التحرر من الغفلة",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "التحرر من الغفلة - ساعة تحت البلاطة - g08",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/التحرر من الغفلة/عالم مصغر",
+   "badges": [
+    "التحرر من الغفلة",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«ساعة تحت البلاطة» · سلسلة التحرر من الغفلة\nالشيخ أمجد سمير · فاهم بودكاست\nفاهم 54 | سلسلة لازم تتحرر - (1) التحرر من الغفلة | مع الشيخ أمجد سمير\nEpisode time 2996.2–3057.4 s · You can hide money under a floor tile for later, but there is no place to keep a free hour: it is spent now or it is gone.\n\nAudio rights: Owned by Fahem Podcast. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fahem-54",
+    "diorama_3d",
+    "g08"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "g08 · fahem_54 · video sha256 8a907a607838",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/g08/pub/alaqat_g08.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/g08/pub/alaqat_g08_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/g08/pub/alaqat_g08_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/g08/pub/alaqat_g08_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "g08"
+ ],
+ "_video_sha256": {
+  "g08": "8a907a6078384bfae99258cb7990ccc2a25635741668665300bc45dda80dab42"
+ }
+}
