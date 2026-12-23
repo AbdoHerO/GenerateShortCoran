@@ -140,3 +140,4 @@ def harbour(s, far=True):
 def build(s):
     harbour(s)
     s.light(hdr="qwantani_sunrise_puresky", turn=140, seen=0.95, fill=0.55, sun=6.5, sun_col=(1.0, 0.66, 0.42), sun_dir=(0.66, 0.70, -0.26), exposure=0.05); coast_more.sky_colours(s, [(0.0, (1.55, 1.04, 0.80)), (0.10, (1.40, 1.02, 0.90)), (0.30, (1.02, 0.94, 1.02)), (0.75, (0.74, 0.84, 1.12))]); v.haze((0.88, 0.70, 0.63), 420, 0.72, 20.0); v.finer(1.25, 11, ("h1",))
+    v.fold(s, {"h1": {"front": "back"}, "h2": {"front": "back"}, "h3": {"front": "back", "fleet": "back", "gear": "back"}})

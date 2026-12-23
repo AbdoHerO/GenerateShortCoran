@@ -162,7 +162,7 @@
   "parts": [
    {
     "n": 1,
-    "scene": "mk_p1",
+    "scene": "mk_p1_3d",
     "theme": "dawn",
     "sequence": [
      {
@@ -184,14 +184,14 @@
     "sfx": [
      {
       "type": "waves",
-      "start": 0.0,
-      "end": 8.79,
+      "start": 0,
+      "end": 8.52,
       "gain": 0.2
      },
      {
       "type": "wind",
-      "start": 8.14,
-      "end": 16.72,
+      "start": 8.22,
+      "end": 16.62,
       "gain": 0.26
      },
      {
@@ -202,240 +202,351 @@
      },
      {
       "type": "crickets",
-      "start": 13.46,
-      "end": 15.284,
+      "start": 13.06,
+      "end": 14.77,
       "gain": 0.1
      },
      {
       "type": "crickets",
-      "start": 40.972,
-      "end": 42.036,
+      "start": 40.682,
+      "end": 42.532,
       "gain": 0.08
      },
      {
       "type": "steps",
-      "start": 0.0,
-      "end": 4.15,
-      "period": 0.55,
-      "offset": 0.025,
+      "start": 0,
+      "end": 4.05,
+      "period": 0.604,
+      "offset": 0.0,
       "gain": 0.14
      },
      {
       "type": "steps",
-      "start": 3.35,
-      "end": 8.66,
-      "period": 0.5,
-      "offset": 1.7,
+      "start": 3.45,
+      "end": 8.42,
+      "period": 0.604,
+      "offset": 0.0,
       "gain": 0.18
      },
      {
       "type": "steps",
-      "start": 3.35,
-      "end": 8.66,
-      "period": 0.5,
-      "offset": 1.95,
-      "gain": 0.13
-     },
-     {
-      "type": "steps",
-      "start": 16.22,
-      "end": 18.489,
-      "period": 0.339,
-      "offset": 14.57,
-      "gain": 0.2
-     },
-     {
-      "type": "steps",
-      "start": 16.22,
-      "end": 18.489,
-      "period": 0.339,
-      "offset": 14.47,
-      "gain": 0.15
-     },
-     {
-      "type": "steps",
-      "start": 17.989,
-      "end": 20.838,
-      "period": 0.45,
-      "offset": 18.014,
-      "gain": 0.14
-     },
-     {
-      "type": "steps",
-      "start": 20.288,
-      "end": 21.938,
-      "period": 0.471,
-      "offset": 19.588,
-      "gain": 0.16
-     },
-     {
-      "type": "steps",
-      "start": 37.682,
-      "end": 40.152,
-      "period": 0.4,
-      "offset": 36.032,
-      "gain": 0.17
-     },
-     {
-      "type": "steps",
-      "start": 37.682,
-      "end": 40.152,
-      "period": 0.4,
-      "offset": 35.832,
+      "start": 8.22,
+      "end": 16.42,
+      "period": 0.604,
+      "offset": 0.0,
       "gain": 0.12
      },
      {
       "type": "steps",
-      "start": 42.352,
-      "end": 43.802,
-      "period": 0.653,
-      "offset": 40.852,
-      "gain": 0.15
+      "start": 16.22,
+      "end": 18.389,
+      "period": 0.604,
+      "offset": 0.0,
+      "gain": 0.22
      },
      {
       "type": "steps",
-      "start": 77.248,
-      "end": 78.518,
-      "period": 0.5,
-      "offset": 77.248,
+      "start": 18.089,
+      "end": 21.488,
+      "period": 0.604,
+      "offset": 0.0,
       "gain": 0.14
      },
      {
       "type": "steps",
-      "start": 78.078,
-      "end": 85.38,
-      "period": 0.471,
-      "offset": 76.448,
-      "gain": 0.18
+      "start": 37.732,
+      "end": 40.052,
+      "period": 0.604,
+      "offset": 0.0,
+      "gain": 0.16
      },
      {
       "type": "steps",
-      "start": 78.078,
-      "end": 85.38,
-      "period": 0.471,
-      "offset": 76.298,
+      "start": 39.752,
+      "end": 43.452,
+      "period": 0.604,
+      "offset": 0.0,
       "gain": 0.13
      },
      {
       "type": "steps",
-      "start": 84.48,
+      "start": 60.31,
+      "end": 64.014,
+      "period": 0.604,
+      "offset": 0.0,
+      "gain": 0.07
+     },
+     {
+      "type": "steps",
+      "start": 77.998,
+      "end": 78.398,
+      "period": 0.604,
+      "offset": 0.0,
+      "gain": 0.13
+     },
+     {
+      "type": "steps",
+      "start": 78.198,
+      "end": 81.408,
+      "period": 0.604,
+      "offset": 0.0,
+      "gain": 0.18
+     },
+     {
+      "type": "steps",
+      "start": 81.108,
+      "end": 85.45,
+      "period": 0.604,
+      "offset": 0.0,
+      "gain": 0.16
+     },
+     {
+      "type": "steps",
+      "start": 85.05,
       "end": 89.93,
-      "period": 0.55,
-      "offset": 84.655,
+      "period": 0.604,
+      "offset": 0.0,
       "gain": 0.1
      },
      {
+      "type": "steps",
+      "start": 0,
+      "end": 4.05,
+      "period": 0.604,
+      "offset": 0.439,
+      "gain": 0.101
+     },
+     {
+      "type": "steps",
+      "start": 3.45,
+      "end": 8.42,
+      "period": 0.604,
+      "offset": 0.439,
+      "gain": 0.13
+     },
+     {
+      "type": "steps",
+      "start": 8.22,
+      "end": 16.42,
+      "period": 0.604,
+      "offset": 0.439,
+      "gain": 0.086
+     },
+     {
+      "type": "steps",
+      "start": 16.22,
+      "end": 18.389,
+      "period": 0.604,
+      "offset": 0.439,
+      "gain": 0.158
+     },
+     {
+      "type": "steps",
+      "start": 18.089,
+      "end": 21.488,
+      "period": 0.604,
+      "offset": 0.439,
+      "gain": 0.101
+     },
+     {
+      "type": "steps",
+      "start": 37.732,
+      "end": 40.052,
+      "period": 0.604,
+      "offset": 0.439,
+      "gain": 0.115
+     },
+     {
+      "type": "steps",
+      "start": 39.752,
+      "end": 43.452,
+      "period": 0.604,
+      "offset": 0.439,
+      "gain": 0.094
+     },
+     {
+      "type": "steps",
+      "start": 60.31,
+      "end": 64.014,
+      "period": 0.604,
+      "offset": 0.439,
+      "gain": 0.05
+     },
+     {
+      "type": "steps",
+      "start": 77.998,
+      "end": 78.398,
+      "period": 0.604,
+      "offset": 0.439,
+      "gain": 0.094
+     },
+     {
+      "type": "steps",
+      "start": 78.198,
+      "end": 81.408,
+      "period": 0.604,
+      "offset": 0.439,
+      "gain": 0.13
+     },
+     {
+      "type": "steps",
+      "start": 81.108,
+      "end": 85.45,
+      "period": 0.604,
+      "offset": 0.439,
+      "gain": 0.115
+     },
+     {
+      "type": "steps",
+      "start": 85.05,
+      "end": 89.93,
+      "period": 0.604,
+      "offset": 0.439,
+      "gain": 0.072
+     },
+     {
       "type": "hits",
-      "kind": "cloth",
-      "start": 30.354,
-      "end": 32.26,
+      "start": 21.788,
+      "end": 22.238,
+      "kind": "thud",
       "at": [
-       30.704,
-       31.154,
-       31.454,
-       31.754,
-       32.054
+       21.838
+      ],
+      "gain": 0.22
+     },
+     {
+      "type": "hits",
+      "start": 44.402,
+      "end": 44.852,
+      "kind": "thud",
+      "at": [
+       44.452
+      ],
+      "gain": 0.22
+     },
+     {
+      "type": "hits",
+      "start": 30.76,
+      "end": 32.81,
+      "kind": "cloth",
+      "at": [
+       30.81,
+       31.01,
+       31.41,
+       31.59,
+       31.77,
+       32.06,
+       32.23,
+       32.41
       ],
       "gain": 0.2
      },
      {
       "type": "swish",
-      "start": 32.26,
-      "end": 32.76,
+      "start": 32.43,
+      "end": 32.98,
       "at": [
-       32.26
+       32.43
       ],
       "gain": 0.28
      },
      {
       "type": "splash",
-      "start": 32.81,
-      "end": 34.21,
+      "start": 33.293,
+      "end": 34.743,
       "gain": 0.34
      },
      {
       "type": "hits",
+      "start": 65.373,
+      "end": 67.423,
       "kind": "cloth",
-      "start": 64.364,
-      "end": 66.873,
       "at": [
-       64.714,
-       65.164,
-       65.464,
-       65.764,
-       66.064
+       65.423,
+       65.623,
+       66.023,
+       66.203,
+       66.383,
+       66.673,
+       66.843,
+       67.023
       ],
       "gain": 0.14
      },
      {
       "type": "swish",
-      "start": 66.873,
-      "end": 67.373,
+      "start": 67.043,
+      "end": 67.593,
       "at": [
-       66.873
+       67.043
       ],
       "gain": 0.196
      },
      {
       "type": "splash",
-      "start": 67.423,
-      "end": 68.823,
+      "start": 67.906,
+      "end": 69.356,
       "gain": 0.238
      },
      {
       "type": "brook",
-      "start": 34.057,
-      "end": 37.932,
+      "start": 34.007,
+      "end": 38.032,
       "gain": 0.18
      },
      {
       "type": "brook",
-      "start": 68.766,
-      "end": 71.423,
+      "start": 68.616,
+      "end": 71.473,
       "gain": 0.12
      },
      {
-      "type": "hits",
-      "kind": "thud",
-      "start": 22.488,
-      "end": 44.952,
+      "type": "swish",
+      "start": 8.12,
+      "end": 8.67,
       "at": [
-       22.538,
-       44.602
+       8.12
       ],
       "gain": 0.22
      },
      {
       "type": "swish",
-      "start": 8.19,
-      "end": 78.598,
+      "start": 16.12,
+      "end": 16.67,
       "at": [
-       8.22,
-       16.22,
-       78.078
+       16.12
+      ],
+      "gain": 0.22
+     },
+     {
+      "type": "swish",
+      "start": 78.098,
+      "end": 78.648,
+      "at": [
+       78.098
       ],
       "gain": 0.22
      },
      {
       "type": "swell",
-      "start": 52.493,
-      "end": 53.693,
+      "start": 52.943,
+      "end": 54.143,
       "period": 1.2,
-      "offset": 52.493,
+      "offset": 52.943,
       "gain": 0.22
      },
      {
       "type": "swell",
-      "start": 70.623,
-      "end": 71.823,
+      "start": 71.073,
+      "end": 72.273,
       "period": 1.2,
-      "offset": 70.623,
+      "offset": 71.073,
       "gain": 0.22
      },
      {
       "type": "shimmer",
-      "start": 53.043,
-      "end": 71.173,
+      "start": 53.443,
+      "end": 71.373,
       "gain": 0.07
      }
     ]
@@ -565,7 +676,7 @@
      {
       "type": "steps",
       "start": 49.859,
-      "end": 54.824,
+      "end": 55.54,
       "period": 0.604,
       "offset": 0.466,
       "gain": 0.16
@@ -573,14 +684,14 @@
      {
       "type": "steps",
       "start": 49.859,
-      "end": 54.824,
+      "end": 55.54,
       "period": 0.604,
       "offset": 0.0,
       "gain": 0.12
      },
      {
       "type": "steps",
-      "start": 54.424,
+      "start": 55.14,
       "end": 60.02,
       "period": 0.604,
       "offset": 0.466,
@@ -588,7 +699,7 @@
      },
      {
       "type": "steps",
-      "start": 54.424,
+      "start": 55.14,
       "end": 60.02,
       "period": 0.604,
       "offset": 0.0,
