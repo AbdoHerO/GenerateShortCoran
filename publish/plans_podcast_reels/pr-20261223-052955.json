@@ -1,0 +1,189 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-052955.zip",
+ "badges": [
+  {
+   "name": "صفاء القلب",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "صفاء القلب - العبرة بالداخل - q02",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صفاء القلب/عالم مصغر",
+   "badges": [
+    "صفاء القلب",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«العبرة بالداخل» · سلسلة صفاء القلب\nد. أحمد العربي · بودكاست بدون ورق\nكيف نصل إلى القلب السليم؟ | د. أحمد العربي | بودكاست بدون ورق\nEpisode time 1106.2–1158.4 s · A good deed is not a coin in a machine that automatically returns a reward: what counts is what the heart carries.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-qalb",
+    "diorama_3d",
+    "q02"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "q02 · badwaraq_qalb · video sha256 bc785015b4bf",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q02/pub/alaqat_q02.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q02/pub/alaqat_q02_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q02/pub/alaqat_q02_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q02/pub/alaqat_q02_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صفاء القلب - أجمل ما فاتهم - q13",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صفاء القلب/خيال الظل",
+   "badges": [
+    "صفاء القلب",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«أجمل ما فاتهم» · سلسلة صفاء القلب\nد. أحمد العربي · بودكاست بدون ورق\nكيف نصل إلى القلب السليم؟ | د. أحمد العربي | بودكاست بدون ورق\nEpisode time 4559.8–4602.5 s · Many people leave this world having missed the best thing in it: closeness to God and His remembrance.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-qalb",
+    "shadow_play",
+    "q13"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "q13 · badwaraq_qalb · video sha256 91db784f3273",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q13/pub/alaqat_q13.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q13/pub/alaqat_q13_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q13/pub/alaqat_q13_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q13/pub/alaqat_q13_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صفاء القلب - إصلاح في ليلة - q15",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صفاء القلب/سينما بعمق",
+   "badges": [
+    "صفاء القلب",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«إصلاح في ليلة» · سلسلة صفاء القلب\nد. أحمد العربي · بودكاست بدون ورق\nكيف نصل إلى القلب السليم؟ | د. أحمد العربي | بودكاست بدون ورق\nEpisode time 5318.5–5365.0 s · No one can mend your heart but God, and if He wills He mends it in a day and a night, so ask Him first.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-qalb",
+    "cinematic_25d",
+    "q15"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "q15 · badwaraq_qalb · video sha256 9a8ea8f59a42",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q15/pub/alaqat_q15.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q15/pub/alaqat_q15_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q15/pub/alaqat_q15_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q15/pub/alaqat_q15_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "q02",
+  "q13",
+  "q15"
+ ],
+ "_video_sha256": {
+  "q02": "bc785015b4bf3963fbed1cb48ac771b4c5c1e66e1a639c91dfdde180f5852c2f",
+  "q13": "91db784f3273c9819c2fe47e97061ea3ca0d7d0b19a0090658cccaf5ebbced68",
+  "q15": "9a8ea8f59a428ee6e2eb16463ec12ebd059f43340e4a31cabb2e0bc649a9013c"
+ }
+}

@@ -1149,6 +1149,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxz2cr3a03ip0utjnw591vhj",
   "video_sha256": "d644614669d5bc9c8c9f1e92c6ea8401b1afade2ecca9f677a45024a772bf1d1"
  },
+ "q02": {
+  "creative": "صفاء القلب - العبرة بالداخل - q02",
+  "import_id": "cmxzp1cp703mm3dqbt2kiipw4",
+  "published_at": "2026-12-23T05:31:38+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxzp2n8o03sk0utj9rjz1ddu",
+  "video_sha256": "bc785015b4bf3963fbed1cb48ac771b4c5c1e66e1a639c91dfdde180f5852c2f"
+ },
  "q09": {
   "creative": "صفاء القلب - حين يبهت الإيمان - q09",
   "import_id": "cmxzob8ff03lt3dqbwykzypwr",
@@ -1180,5 +1188,21 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxzodarv03s40utjmm9mmghh",
   "video_sha256": "f3dc458c2e6a07cf98a595a5129a8a6430c241d4498cfdb5c1c3fb881d70957a"
+ },
+ "q13": {
+  "creative": "صفاء القلب - أجمل ما فاتهم - q13",
+  "import_id": "cmxzp1cp703mm3dqbt2kiipw4",
+  "published_at": "2026-12-23T05:31:38+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxzp2tv303sv0utjvly3mx4a",
+  "video_sha256": "91db784f3273c9819c2fe47e97061ea3ca0d7d0b19a0090658cccaf5ebbced68"
+ },
+ "q15": {
+  "creative": "صفاء القلب - إصلاح في ليلة - q15",
+  "import_id": "cmxzp1cp703mm3dqbt2kiipw4",
+  "published_at": "2026-12-23T05:31:38+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmxzp34zy03t60utj5lqr6rmh",
+  "video_sha256": "9a8ea8f59a428ee6e2eb16463ec12ebd059f43340e4a31cabb2e0bc649a9013c"
  }
 }
