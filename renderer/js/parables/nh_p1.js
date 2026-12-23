@@ -23,14 +23,14 @@
 //   end card                               the night sky over the square
 import { film, light, onWords, talk } from '../story3d.js';
 import { people } from '../people3d.js';
-import { aim, band, birds, dust, mirrored, order, sayings, together, men, back, byNight, glow, nearest, wool, WAY, DAY, NIGHT } from './nh_town.js';
+import { aim, band, birds, dust, mirrored, order, speech, together, men, back, byNight, glow, nearest, wool, WAY, DAY, NIGHT } from './nh_town.js';
 
 let F, K;
 
 async function setup(K_, D) {
   K = K_;
-  const L = K.lerp, io = K.ease.inOutSine, pr = K.prog, ss = K.sstep, dur = D.duration, said = sayings(D), hook = K.card('hook').end, out = K.card('outro').start;
-  const rec = (D.quran || []).filter((q) => q.words?.length), Q = rec.flatMap((q) => q.words), word = (v, i) => rec.find((q) => (q.verse || q.key || '') === v).words[i].s;
+  const L = K.lerp, io = K.ease.inOutSine, pr = K.prog, ss = K.sstep, dur = D.duration, { rec, said } = speech(K, D), hook = K.card('hook').end, out = K.card('outro').start;
+  const Q = rec.flatMap((q) => q.words), word = (v, i) => rec.find((q) => (q.verse || q.key || '') === v).words[i].s;
   const at = (v, i, x, d = 0) => (rec.length ? word(v, i) : said(x)) - d;                                    // recited (the reel) or told (YouTube)
   const T = { track: hook + 0.12, square: said('قال نوح') - 0.35, near: said('وإني رسول') - 0.12, wide: said('وأطيعوني') - 0.12, night: at('71:5', 0, 'فقال شاكيا', 0.34), go: at('71:6', 0, 'فلم يزدهم', -0.30), call: said('وإني كلما') - 0.35,
     ears: said('وضعوا') - 0.40, cloak: said('وتغط') - 0.35, open: at('71:8', 0, 'ثم إني دعوتهم', 0.34), high: at('71:9', 0, 'أعلنت لهم', 0.20), lane: at('71:9', 4, 'وأسررت', 0.12), still: said('كل هذا') - 0.35, end: out - 0.50 };
@@ -60,8 +60,8 @@ async function setup(K_, D) {
     { a: T.near, b: T.wide, ...sq, cam: (u) => aim(F.sets.nuh_day, 'q1', F.sets.nuh_day.spot('q1', 10.8, 0.05).map((v, i) => v + (i === 2 ? 0.95 : 0)), L(520, 560, io(u)), 850, { x: L(0.30, -0.05, io(u)), z: L(1.4, 2.2, io(u)), zoom: 1.08 }), focus: { dist: 9.6, k: 1.7 }, under: (c, api, t) => haze(c, api, t), cast: (t) => together([him(t, { say: says(t, T.near, T.wide) }), ...men(P, t, LIST, DAY), ...soft(NEAR)]) },
     { a: T.wide, b: T.night, ...sq, cam: (u) => ({ x: L(0.35, -0.10, u), z: L(0.2, -0.3, u), y: L(0, 0.15, u), yaw: L(0.8, -0.4, u) }), focus: { dist: 10.4, k: 1.2 }, over: (c, api, t) => birds(c, K, t, { n: 4, y: 420, v: 90, x0: -30, s: 9, from: T.wide, seed: 3, col: 'rgba(60,56,56,0.7)' }), under: (c, api, t) => haze(c, api, t),
       cast: (t) => together([him(t, { say: says(t, T.wide, T.night - 0.4) }), ...men(P, t, LIST, DAY), back(P, 'villager3', [5.9, 1.75], { grade: wool(DAY, 'c') })]) },
-    { a: T.night, b: T.go, ...nq, x: 0.5, cam: (u) => ({ x: L(-0.25, 0.20, u), z: L(0, 0.9, io(u)), yaw: L(-0.6, 0.6, u) }), focus: { dist: 10, k: 0.9 }, under: lamps, cast: (t) => together([him(t, { say: reads(t) }), ...men(P, t, [['villager2', 0, 12.6, 1.35, null, 'a'], ['villager1', 1, 13.4, -2.6, null, 'b']], byNight(NIGHT), { shadow: 0.25 })]) },
-    { a: T.go, b: T.call, ...sq, x: 0.4, cam: (u) => ({ x: L(-0.20, 0.25, u), z: L(0.8, -0.1, io(u)), y: L(0, 0.2, u), yaw: L(-0.6, 0.6, u) }), focus: { dist: 11, k: 0.9 }, under: (c, api, t) => haze(c, api, t), cast: (t) => together([him(t, { say: reads(t, 0.30) }), ...men(P, t, LEAVE, DAY)]) },
+    { a: T.night, b: T.go, ...nq, x: 0.5, cam: (u) => ({ x: L(-0.25, 0.20, u), z: L(0, 0.9, io(u)), yaw: L(-0.6, 0.6, u) }), focus: { dist: 10, k: 0.9 }, under: lamps, cast: (t) => together([him(t, { say: reads(t) || says(t, T.night + 2.2, T.go) }), ...men(P, t, [['villager2', 0, 12.6, 1.35, null, 'a'], ['villager1', 1, 13.4, -2.6, null, 'b']], byNight(NIGHT), { shadow: 0.25 })]) },
+    { a: T.go, b: T.call, ...sq, x: 0.4, cam: (u) => ({ x: L(-0.20, 0.25, u), z: L(0.8, -0.1, io(u)), y: L(0, 0.2, u), yaw: L(-0.6, 0.6, u) }), focus: { dist: 11, k: 0.9 }, under: (c, api, t) => haze(c, api, t), cast: (t) => together([him(t, { say: reads(t, 0.30) || says(t, T.go, T.call - 0.6, 0.32) }), ...men(P, t, LEAVE, DAY)]) },
     { a: T.call, b: T.ears, ...sq, cam: (u) => ({ x: L(0.30, 0.05, io(u)), z: L(0.4, 1.1, io(u)), yaw: L(0.6, -0.2, io(u)) }), focus: { dist: 10.4, k: 1.1 }, under: (c, api, t) => haze(c, api, t), cast: (t) => together([him(t, { say: says(t, T.call + 0.4, T.ears) }), ...men(P, t, [['villager1', 1, 8.4, -1.98, null, 'b'], ['villager2', 0, 8.9, 1.55, null, 'a']], DAY)]) },
     { a: T.ears, b: T.cloak, ...sq, cam: (u) => ({ x: L(-0.10, 0.08, u), z: L(0, 0.35, io(u)), yaw: L(-0.4, 0.4, u) }), focus: { dist: 5.0, k: 1.5 }, under: (c, api, t) => haze(c, api, t), cast: (t) => together([him(t, { spot: [10.4, 0.05], say: says(t, T.ears, T.cloak, 0.30) }), ears([4.7, -1.12], said('أصابعهم') - 0.55, 'd', true), ears([5.3, 1.28], said('أصابعهم') + 0.05)]) },
     { a: T.cloak, b: T.open, ...sq, cam: (u) => ({ x: L(0.12, -0.05, u), z: L(0.1, 0.45, io(u)), yaw: L(0.5, -0.3, u) }), focus: { dist: 4.6, k: 1.5 }, under: (c, api, t) => haze(c, api, t), cast: (t) => together([him(t, { spot: [10.4, -1.15], say: says(t, T.cloak, T.open - 0.6, 0.25) }), ears([7.2, -2.15], undefined, 'd', true), P.man('cloak1', 'cover', [4.6, 0.72], { from: said('بثيابهم') - 0.55 })]) },

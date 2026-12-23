@@ -59,4 +59,4 @@ def grey(s, seen=.62, exposure=.30):
 
 
 def build(s):
-    y.CAMS.update(SHOTS); y.yard(s, "whole", (1.22, 1.03, .80), (.40, .45, .49), .5, ((-13.6, -4.6), (-17.6, -4.4), (-18.9, 3.2))); ramp(s); grey(s); v.finer(1.25, 14, ("b2",))
+    y.CAMS.update(SHOTS); y.yard(s, "whole", (1.22, 1.03, .80), (.40, .45, .49), .5, ((-11.0, 3.6),)); ramp(s); grey(s); v.finer(1.25, 14, ("b2",))

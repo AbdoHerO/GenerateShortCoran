@@ -22,14 +22,14 @@
 //   end card                                  the evening sky over the plain, his light below
 import { film, light, onWords, talk } from '../story3d.js';
 import { people } from '../people3d.js';
-import { aim, band, birds, dust, mirrored, order, sayings, together, back, wool, LATE } from './nh_town.js';
+import { aim, band, birds, dust, mirrored, order, speech, together, back, wool, LATE } from './nh_town.js';
 
 let F, K;
 
 async function setup(K_, D) {
   K = K_;
-  const L = K.lerp, io = K.ease.inOutSine, pr = K.prog, ss = K.sstep, dur = D.duration, said = sayings(D), hook = K.card('hook').end, out = K.card('outro').start;
-  const rec = (D.quran || []).filter((q) => q.words?.length), Q = rec.flatMap((q) => q.words), at = (v, i, x, d = 0) => (rec.length ? rec.find((q) => q.verse === v).words[i].s : said(x)) - d;      // recited (the reel) or told (YouTube)
+  const L = K.lerp, io = K.ease.inOutSine, pr = K.prog, ss = K.sstep, dur = D.duration, { rec, said } = speech(K, D), hook = K.card('hook').end, out = K.card('outro').start;
+  const Q = rec.flatMap((q) => q.words), at = (v, i, x, d = 0) => (rec.length ? rec.find((q) => q.verse === v).words[i].s : said(x)) - d;      // recited (the reel) or told (YouTube)
   const T = { chiefs: hook + 0.12, down: said('فكيف') - 0.12, ask: said('قال نوح عليه') - 0.35, reward: said('ولكن ثواب') - 0.12, weak: said('وكأنهم') - 0.35, stay: said('وليس من') - 0.35,
     between: at('11:32', 0, 'قالوا', 0.35), dare: at('11:32', 6, 'ولم يردوا', 0.12), behind: at('11:32', 9, 'ولهذا عدلوا', 0.12), answer: at('11:33', 0, 'قال نوح لقومه', 0.20), last: at('11:33', 8, 'ولستم', 0.10), end: out - 0.50 };
   const P = await people(K, ['elder1:stand,talk,turn', 'elder2:stand', 'seated1:sit', 'seated2:sit'], { grade: LATE, sun: [0.78, 0.46, -0.40], base: D.basePeople });

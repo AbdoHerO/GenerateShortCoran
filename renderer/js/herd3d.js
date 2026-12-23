@@ -19,7 +19,7 @@ export async function herd(K, names, { base = BASE, grade: G0 = {} } = {}) {
   const big = Object.values(LIB).reduce((a, s) => [Math.max(a[0], s.m.w), Math.max(a[1], s.m.h)], [2, 2]), [BUF, BX] = K.mk(big[0] + 4, big[1] + 4);
   const sheet = (kind, v) => { const s = LIB[`${kind}/${v}`]; if (!s) throw new Error(`herd3d: load '${kind}:${v}' first`); return s; };
   function draw(c, api, f) {
-    const s = sheet(f.kind, f.view), { m, look } = s, p = api.project(f.at); if (p.z < 0.5 || f.alpha <= 0.01) return; const x = ((f.ph % 1) + 1) % 1 * m.n, a = Math.floor(x) % m.n, u = x - Math.floor(x), k = p.k / m.ppm * f.k;
+    const s = sheet(f.kind, f.view), { m, look } = s, p = api.project(f.at); if (p.z < 0.5 || f.alpha <= 0.01) return; const x = ((f.ph % 1) + 1) % 1 * m.n, a = Math.floor(x) % m.n, v = x - Math.floor(x), u = m.stride ? clamp((v - 0.5) * 3 + 0.5) : v, k = p.k / m.ppm * f.k;      // legs change quickly from one drawing to the next: no double feet
     const x0 = p.x - m.foot[0] * k, y0 = p.y - m.foot[1] * k; if (x0 > 1090 || x0 + m.w * k < -10) return;
     BX.globalCompositeOperation = 'source-over'; BX.globalAlpha = 1; BX.clearRect(0, 0, m.w + 4, m.h + 4); BX.globalAlpha = 1 - u; BX.drawImage(look[a], 2, 2); BX.globalCompositeOperation = 'lighter'; BX.globalAlpha = u; BX.drawImage(look[(a + 1) % m.n], 2, 2);      // on its way to the next drawing
     c.save(); c.globalAlpha = f.alpha; const bl = Math.max(f.blur, 9 * api.set.coc(p.z, api.focus)); if (bl > 0.4) c.filter = `blur(${bl.toFixed(1)}px)`; c.imageSmoothingQuality = 'high'; c.drawImage(BUF, 0, 0, m.w + 4, m.h + 4, x0 - 2 * k, y0 - 2 * k, (m.w + 4) * k, (m.h + 4) * k); c.restore();
