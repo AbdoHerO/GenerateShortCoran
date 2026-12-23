@@ -1,4 +1,4 @@
-# Podcast reels (fahem_54): progress (generated 2026-12-23 22:39 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fahem_54): progress (generated 2026-12-23 23:20 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 

@@ -1,0 +1,248 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-225808.zip",
+ "badges": [
+  {
+   "name": "حكاية العلم",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  },
+  {
+   "name": "القضاء والقدر",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "صمم حياتك",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "حكاية العلم - دفاتر بلغتين - a06 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حكاية العلم/خيال الظل",
+   "badges": [
+    "حكاية العلم",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«دفاتر بلغتين» · سلسلة حكاية العلم\nد. جورج صليبا · بودكاست فنجان\nلماذا خسر المسلمون الحضارة العربية | بودكاست فنجان\nEpisode time 2313.5–2365.1 s · The state's accounts came in Persian from the east and in Greek from the west, and the ruler in the middle could read neither.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-hadara",
+    "shadow_play",
+    "a06"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "a06 · fanjan_hadara · video sha256 59a5cfd56d34",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a06/pub/alaqat_a06.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a06/pub/alaqat_a06_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a06/pub/alaqat_a06_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a06/pub/alaqat_a06_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "حكاية العلم - معرفة تعبر الأسوار - a16",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حكاية العلم/سينما بعمق",
+   "badges": [
+    "حكاية العلم",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«معرفة تعبر الأسوار» · سلسلة حكاية العلم\nد. جورج صليبا · بودكاست فنجان\nلماذا خسر المسلمون الحضارة العربية | بودكاست فنجان\nEpisode time 7401.0–7454.6 s · People always find a way to knowledge, so trust your own ability to produce and do not wait for another to give it to you.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-hadara",
+    "cinematic_25d",
+    "a16"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "a16 · fanjan_hadara · video sha256 347ccac1a63d",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a16/pub/alaqat_a16.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a16/pub/alaqat_a16_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a16/pub/alaqat_a16_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a16/pub/alaqat_a16_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القضاء والقدر - كلمة عاشت سنوات - d02",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القضاء والقدر/سينما بعمق",
+   "badges": [
+    "القضاء والقدر",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«كلمة عاشت سنوات» · سلسلة القضاء والقدر\nد. عبدالرحمن الحرمي · بودكاست محفوف\nالقضاء والقدر: بين الإيمان والعمل | د. عبدالرحمن الحرمي\nEpisode time 273.8–305.8 s · A boy who used to call the programme now listens with his own children in the car: a word you say can be a gift meant for someone else who left home worried.\n\nAudio rights: Owned by the show that recorded it. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "harami-qadar",
+    "cinematic_25d",
+    "d02"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "d02 · harami_qadar · video sha256 4bf99e14355d",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d02/pub/alaqat_d02.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d02/pub/alaqat_d02_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d02/pub/alaqat_d02_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d02/pub/alaqat_d02_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صمم حياتك - إشارة حمراء بلا حادث - l15",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صمم حياتك/عالم مصغر",
+   "badges": [
+    "صمم حياتك",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«إشارة حمراء بلا حادث» · سلسلة صمم حياتك\nالبراء العوهلي · بودكاست فنجان\nكيف تصمم حياتك وتعيش راضيًا | بودكاست فنجان\nEpisode time 7107.3–7171.3 s · Running a red light without a crash is not a good decision, only luck; judging choices by their results is a trap.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-design",
+    "diorama_3d",
+    "l15"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "l15 · fanjan_design · video sha256 5afc340d07f2",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l15/pub/alaqat_l15.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l15/pub/alaqat_l15_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l15/pub/alaqat_l15_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l15/pub/alaqat_l15_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "a06@v2",
+  "a16",
+  "d02",
+  "l15"
+ ],
+ "_video_sha256": {
+  "a06@v2": "59a5cfd56d3462568cbbb7e8cada985f97e7214223c5a68090db12f411fdd26a",
+  "a16": "347ccac1a63d3c217a714e5c3729f1fc87302f835322c0549485da260a4375c2",
+  "d02": "4bf99e14355dbe1165d9794bd03f623f1298dc160e3d3df315e1f14cecd0b0fc",
+  "l15": "5afc340d07f2525742c55c20b733c10765c5420b077b06decaadfb0e96501123"
+ }
+}
