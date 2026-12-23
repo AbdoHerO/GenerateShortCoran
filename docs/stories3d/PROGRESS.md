@@ -4,9 +4,9 @@
 | Part | Sets | Scene | Reviewed | Video | YouTube video | Drafts |
 |---|---|---|---|---|---|---|
 | 1 | 7 plates in the queue | mk_p1_3d complete on drafts; to do: keep «وما أنسانيه» sharp (no focus loss), then the three checks | | | | |
-| 2 | done (coast, coast_p2, coast_eve) | mk_p2_3d final, SET3D OK, MOTION OK | lead: yes; independent review running | | | |
+| 2 | done | mk_p2_3d final after the review, both checks passed | lead and independent reviewer: yes | in the queue | in the queue | |
 | 3 | 8 plates, last in the queue | mk_p3_3d written; sailors off (`CREW = false`) until the owner approves | | | | |
-| 4 | done (cove, cove_gray, slope, slope_gold; healed with heal.py) | mk_p4_3d final, SET3D OK, MOTION OK | lead: yes, the calm of 18:74 checked frame by frame; independent review running | | | |
+| 4 | done | mk_p4_3d: review fixes running (one place for 18:74-76, even grey sky, names); title now «السؤال الثاني» | reviewer: doctrine clean, fixes asked | | | |
 | 5 | village3d approved on looks; 7 plates in the queue | mk_p5_3d on stand-ins; villagers wait for the owner | | | | |
 | 6 | harbour, house, cut-away approved on looks; 9 plates in the queue | mk_p6_3d on stand-ins | | | | |
 

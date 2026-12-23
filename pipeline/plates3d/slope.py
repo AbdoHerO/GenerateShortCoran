@@ -9,7 +9,7 @@ import numpy as np
 
 import lib3d
 from coast import hill_mat, sea_mat
-from cove import haze, lacy
+from cove import good_grass, haze, lacy
 from lib3d import attr, fbm, mesh_grid, mixc, nodes, ramp, recolor, tex
 
 lib3d.SAMPLES = 16                             # enough after the denoiser; a third less time
@@ -74,7 +74,7 @@ def build(s, shots=None, dull=.25, air=((.36, .41, .50), .34), **light):
         y = float(edge(np.array(float(x)))); s.put(c2, x, y + 2.3, k, math.pi + rng.normal(0, .15), 0, layer="rock", z=float(ground(x, y - 1)) - 7.2 * k - 1.1 + dz * .4)
     for x, y, h, rz in ((4.6, 2.7, 1.5, .5), (6.6, 3.3, 2.3, 2.2), (3.0, 3.7, .7, 4.0), (-7.4, 3.4, 1.0, 1.2), (12.8, 1.0, 1.4, 3.1), (18, -1.6, 1.9, .4), (22, -10.5, 2.4, 1.0), (31, .4, 2.2, 2.6), (13, -9.6, 1.2, 5.0), (39, -8, 2.6, 4.4), (56, -3, 3, .3), (70, -18, 3.4, 2.0)):
         o = b4 if h > 1.3 else b5; s.put(o, x, y, h / o["size"][2], rz, h * .28, (rng.normal(0, .1), rng.normal(0, .1)), "rock")
-    stones, grass = s.load("namaqualand_stones_01"), s.load("grass_medium_01"); recolor(grass, 0.62, (0.60, 0.50, 0.16, 1), 1.15); recolor(stones, .9, (.44, .37, .30, 1), 1.0); n = 0
+    stones, grass = s.load("namaqualand_stones_01"), good_grass(s.load("grass_medium_01")); recolor(grass, 0.62, (0.60, 0.50, 0.16, 1), 1.15); recolor(stones, .9, (.44, .37, .30, 1), 1.0); n = 0
     while n < 420:
         x, y = rng.uniform(-14, 60), rng.uniform(-20, 5)
         if y > edge(np.array(x)) or on_path(np.array(x), np.array(y)) < rng.uniform(.3, 1.6):

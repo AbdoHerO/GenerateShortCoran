@@ -25,8 +25,9 @@ SHOTS = {
     "d1": (SH(6.9, -0.25, 3.25), SH(-1.0, 0.25, 1.55), 56, (1.22, 1.14)),              # on deck, from the bow
     "c4": ((17.0, -11.6, 2.72), (17.9, 13.0, -0.75), 54, (1.46, 1.15)),                 # the beach, the open sea, the far hills
     "g1": ((21.0, -11.4, 2.42), (29.2, 1.6, 0.22), 56, (1.56, 1.18)),                  # towards the headland
+    "g2": ((31.5, -9.4, 2.36), (20.3, -4.2, 0.60), 56, (1.44, 1.18)),                  # the other way: along the beach to the ship
 }
-MARKS = {"c1": [(12.4, -1.6), (12.2, -0.1)], "d1": [(5.6, -.85), (5.6, .85)], "c4": [(10.0, -1.5), (10.2, .3)], "g1": [(6.6, -.9), (6.6, 1.0), (13, -1.0), (13, .9)]}
+MARKS = {"c1": [(12.4, -1.6), (12.2, -0.1)], "d1": [(5.6, -.85), (5.6, .85)], "c4": [(10.0, -1.5), (10.2, .3)], "g1": [(6.6, -.9), (6.6, 1.0), (13, -1.0), (13, .9)], "g2": [(6.0, -.5), (8.4, 1.1)]}
 
 
 def shore(x):
@@ -60,6 +61,11 @@ def ground(x, y):
     off = np.abs((x - ax) * (by - ay) - (y - ay) * (bx - ax)) / math.sqrt(L2); z = np.where((t > -.12) & (t < 1.0) & (off < 1.5), np.maximum(z, az + (bz - az) * np.clip(t, 0, 1)), z)
     c, s = math.cos(math.radians(SHIP[2])), math.sin(math.radians(SHIP[2])); lx = (x - SHIP[0]) * c + (y - SHIP[1]) * s
     return np.where(ship3d.outside(x, y, *SHIP) < 0.35, ship3d.deck_z(lx), z)
+
+
+def good_grass(obs):
+    """The tufts of the scan that hold together: the others carry a torn black leaf that reads as a blade."""
+    return [o for o in obs if any(k in o.name for k in ("large_", "mid_c", "small_"))]
 
 
 # ------------------------------------------------------------------ materials
@@ -145,13 +151,13 @@ def build(s, shots=None, ship=True, dull=1.0, air=None, sail=None, **light):
     for x, y, h, rz in ((19.4, 2.2, .8, .4), (20.9, 3.4, 1.25, 2.0), (22.3, 2.6, .55, 4.2), (17.6, 4.4, .4, 1.0)):           # rocks at the water's edge
         s.put(b5, x, y, h / b5["size"][2], rz, h * .25, layer="rock", z=float(terrain(x, y)) * .5)
     # stones and grass on the sand
-    stones = s.load("namaqualand_stones_01"); grass = s.load("grass_medium_01"); recolor(grass, 0.62, (0.60, 0.50, 0.16, 1), 1.15); recolor(stones, .9, (.44, .37, .30, 1), 1.0); n = 0     # plain grey-brown stones: nothing red on this beach
+    stones = s.load("namaqualand_stones_01"); grass = good_grass(s.load("grass_medium_01")); recolor(grass, 0.62, (0.60, 0.50, 0.16, 1), 1.15); recolor(stones, .9, (.44, .37, .30, 1), 1.0); n = 0     # plain grey-brown stones: nothing red on this beach
     while n < 170:
         x, y = rng.uniform(-24, 46), rng.uniform(-30, 2)
-        if inside(np.array([x]), np.array([y]))[0] < 1.0:
+        if inside(np.array([x]), np.array([y]))[0] < 1.0 or min(math.hypot(x - c[0][0], y - c[0][1]) for c in cams) < 5.5:      # no lone stone in the foreground
             continue
         o = stones[rng.integers(len(stones))]; n += 1; s.put(o, x, y, rng.uniform(.08, .30) / max(o["size"]), rng.uniform(0, 6.3), .03, layer="back", z=float(terrain(x, y)))
-    for cx, cy in ((-6, -8), (-12, -10), (1.0, -9.5), (9.4, -4.6), (22.4, -4.9), (28.6, -2.2), (33.5, -12.5), (35.5, -4), (21, -17), (12, -17), (32, -16), (3, -16), (-9, -17), (38, -12), (28.5, -21), (19, -23), (36, -22)):
+    for cx, cy in ((-6, -8), (-12, -10), (1.0, -9.5), (9.4, -4.6), (31.0, -1.6), (33.5, -12.5), (35.5, -4), (21, -17), (12, -17), (32, -16), (3, -16), (-9, -17), (38, -12), (28.5, -21), (19, -23), (36, -22)):
         for _ in range(rng.integers(14, 26)):
             x, y = cx + rng.normal(0, 1.2), cy + rng.normal(0, 1.0)
             if inside(np.array([x]), np.array([y]))[0] < 3.0 or min(math.hypot(x - c[0][0], y - c[0][1]) for c in cams) < 3.4 or float(head(np.array([x]), np.array([y]))[0]) > -1:

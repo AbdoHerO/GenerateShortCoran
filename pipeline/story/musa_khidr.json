@@ -208,8 +208,8 @@
      },
      {
       "type": "crickets",
-      "start": 40.682,
-      "end": 42.532,
+      "start": 40.282,
+      "end": 41.832,
       "gain": 0.08
      },
      {
@@ -254,16 +254,16 @@
      },
      {
       "type": "steps",
-      "start": 37.732,
-      "end": 40.052,
+      "start": 37.382,
+      "end": 39.432,
       "period": 0.604,
       "offset": 0.0,
       "gain": 0.16
      },
      {
       "type": "steps",
-      "start": 39.752,
-      "end": 43.452,
+      "start": 39.132,
+      "end": 42.232,
       "period": 0.604,
       "offset": 0.0,
       "gain": 0.13
@@ -295,14 +295,14 @@
      {
       "type": "steps",
       "start": 81.108,
-      "end": 85.45,
+      "end": 85.11,
       "period": 0.604,
       "offset": 0.0,
       "gain": 0.16
      },
      {
       "type": "steps",
-      "start": 85.05,
+      "start": 84.71,
       "end": 89.93,
       "period": 0.604,
       "offset": 0.0,
@@ -350,16 +350,16 @@
      },
      {
       "type": "steps",
-      "start": 37.732,
-      "end": 40.052,
+      "start": 37.382,
+      "end": 39.432,
       "period": 0.604,
       "offset": 0.439,
       "gain": 0.115
      },
      {
       "type": "steps",
-      "start": 39.752,
-      "end": 43.452,
+      "start": 39.132,
+      "end": 42.232,
       "period": 0.604,
       "offset": 0.439,
       "gain": 0.094
@@ -391,14 +391,14 @@
      {
       "type": "steps",
       "start": 81.108,
-      "end": 85.45,
+      "end": 85.11,
       "period": 0.604,
       "offset": 0.439,
       "gain": 0.115
      },
      {
       "type": "steps",
-      "start": 85.05,
+      "start": 84.71,
       "end": 89.93,
       "period": 0.604,
       "offset": 0.439,
@@ -416,11 +416,11 @@
      },
      {
       "type": "hits",
-      "start": 44.402,
-      "end": 44.852,
+      "start": 43.182,
+      "end": 43.632,
       "kind": "thud",
       "at": [
-       44.452
+       43.232
       ],
       "gain": 0.22
      },
@@ -491,7 +491,7 @@
      {
       "type": "brook",
       "start": 34.007,
-      "end": 38.032,
+      "end": 37.682,
       "gain": 0.18
      },
      {
@@ -618,7 +618,7 @@
      },
      {
       "type": "steps",
-      "start": 3.45,
+      "start": 3.65,
       "end": 7.297,
       "period": 0.604,
       "offset": 0.0,
@@ -626,7 +626,7 @@
      },
      {
       "type": "steps",
-      "start": 3.45,
+      "start": 3.65,
       "end": 7.297,
       "period": 0.604,
       "offset": 0.439,
@@ -651,7 +651,7 @@
      {
       "type": "steps",
       "start": 46.194,
-      "end": 50.059,
+      "end": 52.209,
       "period": 0.604,
       "offset": 0.466,
       "gain": 0.15
@@ -659,39 +659,39 @@
      {
       "type": "steps",
       "start": 46.194,
-      "end": 50.059,
+      "end": 52.209,
       "period": 0.604,
       "offset": 0.0,
       "gain": 0.11
      },
      {
       "type": "swish",
-      "start": 49.759,
-      "end": 50.309,
+      "start": 51.909,
+      "end": 52.459,
       "at": [
-       49.759
+       51.909
       ],
       "gain": 0.22
      },
      {
       "type": "steps",
-      "start": 49.859,
-      "end": 55.54,
+      "start": 52.009,
+      "end": 55.2,
       "period": 0.604,
       "offset": 0.466,
       "gain": 0.16
      },
      {
       "type": "steps",
-      "start": 49.859,
-      "end": 55.54,
+      "start": 52.009,
+      "end": 55.2,
       "period": 0.604,
       "offset": 0.0,
       "gain": 0.12
      },
      {
       "type": "steps",
-      "start": 55.14,
+      "start": 54.8,
       "end": 60.02,
       "period": 0.604,
       "offset": 0.466,
@@ -699,7 +699,7 @@
      },
      {
       "type": "steps",
-      "start": 55.14,
+      "start": 54.8,
       "end": 60.02,
       "period": 0.604,
       "offset": 0.0,
