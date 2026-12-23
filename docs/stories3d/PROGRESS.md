@@ -104,3 +104,5 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   version for the scene (null in the Quran version): haze, rain and waves can keep real time where the film runs faster or slower.
 - 16:25: `nuh_town` previews approved with small changes (rounder trees, flatter reed and mud roofs, bluer night); 7 full plates will go to the end of the queue. `story3d.js` knows `nuh`, `ibrahim`, `ismail` (blue lights).
   `town_lane` st and v1 done, `town_shore b1` rendering: then Yunus Part 6 is finished first.
+- 16:32: Nuh Parts 3 and 5: 15 previews of the ship (keel, ribs, planks, finished), yard, flood and deck looked at and approved with small changes (`out/wip/nuh_previews.png`); full plates at the end of the queue,
+  fewer if one plate can give two views. Both writers go to Yunus Parts 5 and 6 by themselves as soon as the queue log shows their last plate.
