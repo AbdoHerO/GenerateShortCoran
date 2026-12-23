@@ -26,6 +26,7 @@
 import { film, light, onWords } from '../story3d.js';
 import { people } from '../people3d.js';
 import { ROAD, along, aim, order, dust, birds, band, cloth, goer, mirrored, sayings, together } from './yn_town.js';
+import { speech } from './nh_town.js';
 
 let F, K;
 // the three doors of the lane (town3d.py): middle of the house, the height of its ground, turn and depth, the door's offset, width and height
@@ -51,6 +52,7 @@ async function setup(K_, D) {
   const L = K.lerp, io = K.ease.inOutSine, pr = K.prog, ss = K.sstep, Q = D.quran[0].words, B = D.quran[1]?.words, w = (i) => (i < Q.length ? Q[i] : B[i - Q.length]).s, dur = D.duration, hook = K.card('hook').end, out = K.card('outro').start;
   const said = sayings(D), of = (v) => D.narration.filter((n) => n.verse === v), told = of('10:98')[0], call = of('21:88')[0];
   const T = { road: hook + 0.15, above: w(3) - 0.10, square: w(6) - 0.06, near: w(8) - 0.10, town: told.start - 0.30, his: said('إلا أهل قرية'), lane: said('فإنهم') - 0.15, doors: said('تابوا') - 0.10, still: said('فلما تبي') - 0.10, day: said('وتركهم') - 0.10, roofs: said('إلى وقت') - 0.10, shore: call.start - 0.30, hill: said('وكذلك') - 0.12, calm: said('وهذا وعد') - 0.15, wide: said('أن الله تعالى سينج') - 0.15, end: out - 0.55 };
+  if (K.told) { const { said: tells } = speech(K, D); T.above = tells('إلى مائة ألف', -0.15); T.square = tells('فدعاهم إلى', -0.30); T.near = tells('فمتعناهم بحياتهم', -0.12); }      // YouTube: four sentences are told over the first scene
   const MORN = { sat: 1.10, con: 0.30, expo: 1.16, tint: [1.02, 1, 0.98] }, SEA = { sat: 1.08, con: 0.28, expo: 1.14, tint: [1.02, 1, 0.99] };
   const P = await people(K, ['villager1:~turn', 'villager2:turn', 'villager3:turn'], { grade: MORN, sun: [-0.80, 0.30, -0.52], base: D.basePeople });
   const YOU = [10.2, -0.62], him = (t, o = {}) => light('yunus', YOU, { tilt: 0.02 * Math.sin(t * 1.3), ...o });

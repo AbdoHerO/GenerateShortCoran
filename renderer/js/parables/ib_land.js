@@ -5,7 +5,7 @@ import { mirrored } from './yn_town.js';
 // ---- the hours
 export const NIGHT = { sat: 1.05, con: 0.24, expo: 1.14, tint: [0.98, 1, 1.03] }, DAWN = { sat: 1.12, con: 0.28, expo: 1.10, tint: [1.02, 1, 0.98] }, DAY = { sat: 1.08, con: 0.30, expo: 1.06, tint: [1.02, 1, 0.98] }, DUSK = { sat: 1.12, con: 0.28, expo: 1.12, tint: [1.02, 1, 0.98] };
 const low = (g) => ({ ...g, sat: g.sat * 0.80, expo: g.expo * 0.62 });                                    // the men before the sun is up and after it is gone: the sprites are lit by a full sun
-export const CLOTHS = { night: { ...NIGHT, sat: 0.84, expo: 0.52, tint: [0.88, 0.90, 1.06] }, dawn: { ...low(DAWN), sat: 1.0, tint: [1.06, 0.95, 0.88] }, day: { ...DAY, expo: DAY.expo * 0.96 }, dusk: { ...low(DUSK), sat: 1.05, tint: [1.14, 0.93, 0.82] } };
+export const CLOTHS = { night: { ...NIGHT, sat: 0.80, expo: 0.52, tint: [0.84, 0.91, 1.12] }, dawn: { ...low(DAWN), sat: 1.0, tint: [1.06, 0.95, 0.88] }, day: { ...DAY, expo: DAY.expo * 0.96 }, dusk: { ...low(DUSK), sat: 1.05, tint: [1.14, 0.93, 0.82] } };
 
 // ---- places (metres in the world, ib_hills.py)
 export const HIM = [1.40, 0.50], LAMP = [0.085, 0, 0.34], ROOM = { w: [-9.75, 32.95, 1.62], e: [-9.43, -26.56, 1.62] };      // his light, the flame of the small lamp, the lit window of a house
@@ -43,7 +43,7 @@ export function skies(shots, setOf) {
 export const ROUND = [['seated1', -1.55, 0.55, 'a'], ['seated2', -0.85, 2.55, 'c'], ['seated2', 2.75, 2.45, 'b'], ['seated1', 3.25, -1.65, 'd'], ['seated2', -0.95, -2.20, 'b'], ['seated1', 2.25, -2.20, 'c'], ['seated1', -2.85, -1.75, 'b'], ['seated2', -3.10, -0.35, 'a'], ['seated2', 4.10, 1.40, 'a']];
 const HIDDEN = { e: [6], c: [4, 8] };                                                                        // a man who would sit behind or before his light in that view: nobody covers the name
 // the small lamp warms the side of a man that is turned to it (night)
-const warm = (api, at, turned) => (x, o) => { const m = api.project([at[0], at[1], 0.4]), l = api.project(LAMP), d = Math.hypot(at[0], at[1]), side = (Math.sign(l.x - m.x) || 1) * (turned ? -1 : 1), w = 0.60 * o.ppm, g = x.createLinearGradient(o.x + side * w, 0, o.x - side * w * 0.6, 0), a = 0.62 * Math.min(1, 2.1 / d); g.addColorStop(0, `rgba(255,168,88,${a})`); g.addColorStop(0.55, `rgba(255,150,70,${a * 0.38})`); g.addColorStop(1, 'rgba(255,140,60,0)'); x.globalCompositeOperation = 'source-atop'; x.fillStyle = g; x.fillRect(o.x - 1.2 * o.ppm, o.y - 1.3 * o.ppm, 2.4 * o.ppm, 1.5 * o.ppm); };
+const warm = (api, at, turned) => (x, o) => { const m = api.project([at[0], at[1], 0.4]), l = api.project(LAMP), d = Math.hypot(at[0], at[1]), side = (Math.sign(l.x - m.x) || 1) * (turned ? -1 : 1), w = 0.60 * o.ppm, g = x.createLinearGradient(o.x + side * w, 0, o.x - side * w * 0.6, 0), a = 0.46 * Math.min(1, 2.1 / d); g.addColorStop(0, `rgba(255,168,88,${a})`); g.addColorStop(0.55, `rgba(255,150,70,${a * 0.30})`); g.addColorStop(1, 'rgba(255,140,60,0)'); x.globalCompositeOperation = 'source-atop'; x.fillStyle = g; x.fillRect(o.x - 1.2 * o.ppm, o.y - 1.3 * o.ppm, 2.4 * o.ppm, 1.5 * o.ppm); };
 export function round(P, st, id, hour, list = ROUND, o = {}) {
   const f = st.meta(id).f, n = Math.hypot(f[0], f[1]), F = [f[0] / n, f[1] / n], R = [F[1], -F[0]];
   return list.filter((_, i) => list !== ROUND || !(HIDDEN[id] || []).includes(i)).map(([man, x, y, k, blur = 0]) => {
