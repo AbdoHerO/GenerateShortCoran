@@ -323,7 +323,10 @@
       ]
      }
     ],
-    "sfx": []
+    "sfx": [
+     {"type": "crickets", "start": 0, "end": 71.44, "gain": 0.06},
+     {"type": "wind", "start": 0, "end": 71.44, "gain": 0.06}
+    ]
    },
    {
     "n": 2,
@@ -345,7 +348,11 @@
       ]
      }
     ],
-    "sfx": []
+    "sfx": [
+     {"type": "wind", "start": 0, "end": 54.7, "gain": 0.08},
+     {"type": "crickets", "start": 3.72, "end": 8.6, "gain": 0.06},
+     {"type": "crickets", "start": 30.3, "end": 54.7, "gain": 0.06}
+    ]
    },
    {
     "n": 3,

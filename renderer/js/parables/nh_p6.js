@@ -33,6 +33,7 @@ async function setup(K_, D) {
   // ---- the still water below the mountain, W0 + level high
   const lake = flood({ seed: 33, waves: [[26, 0.030, 0], [15, 0.020, 30], [8.5, 0.012, -40]], chop: 0.10, wind: 215 }), far = flood({ seed: 5, waves: [[70, 0.12, 0], [44, 0.07, 25], [27, 0.04, -30]], chop: 0.08, wind: 200 });
   const GREYSKY = { sky: { dir: [-0.35, 0.80, 0.42], dark: '#4b585e', low: '#94a1a6', light: '#c2ced2', k: 0.30 }, deep: '#33434a', crest: '#5a7074', body: 0.3, mist: '#8b979b', haze: 0.0030, foamK: 0.12, ripple: 0.30, rain: 0 };
+  const LOW = { ...GREYSKY, ripple: 0.14, sky: { ...GREYSKY.sky, low: '#76858b', light: '#93a2a8' } };                       // seen flat, from far
   const DAWN = { sky: { dir: [0.10, -0.96, 0.10], dark: '#4d5666', low: '#b3a7a6', light: '#e6cdb6', k: 0.34 }, deep: '#35424c', crest: '#5d6d72', body: 0.3, mist: '#a59da0', haze: 0.0022, foamK: 0.06, ripple: 0.45, rain: 0 };
   const level = (t) => L(1.02, -0.05, P(t, T.down - 0.3, T.rest + 0.3));
   const base = (o) => ({ drift: 0.0012, ...o });
@@ -47,11 +48,11 @@ async function setup(K_, D) {
     return { x: L(L(0.15, -0.05, a), 0.10, b), z: L(L(-0.1, 1.7, a), 0.3, b) + 0.2 * g, zoom: L(L(1.0, 1.16, a), 1.02, b), yaw: L(L(-1.5, 0.4, a), -6.2, b), pitch: L(L(-0.2, -2.0, a), -0.4, b) }; };
 
   const shots = [
-    base({ a: 0, b: T.last, set: 'nuh_land_still', id: 'm1', layers: ['water', 'land', 'ship'], grade: STILL, world: () => ({ z: -W0 }), water: (t) => far.at(own(t) + 60, GREYSKY), cam: (u) => ({ x: L(-2, 2, u), z: L(0, 3, io(u)), yaw: L(0.4, -0.4, u), pitch: L(1.6, 1.8, u), zoom: 1.24 }), under: (c, api, t) => mist(c, api, t, 0.16, W0, '186,196,200') }),
+    base({ a: 0, b: T.last, set: 'nuh_land_still', id: 'm1', layers: ['water', 'land', 'ship'], grade: STILL, world: () => ({ z: -W0 }), water: (t) => far.at(own(t) + 60, LOW), cam: (u) => ({ x: L(-2, 2, u), z: L(0, 3, io(u)), yaw: L(0.4, -0.4, u), pitch: L(1.6, 1.8, u), zoom: 1.24 }), under: (c, api, t) => mist(c, api, t, 0.16, W0, '186,196,200') }),
     base({ a: T.last, b: T.down, set: 'nuh_flood', id: 'f1', layers: ['water', 'ship'], grade: GREY, move: (t) => ({ ship: ride(t) }), water: (t) => { const r = CALM.ride(now(t), 0), m = O('nuh_flood').meta('f1'); return CALM.at(now(t), { hull: { kind: 'nuh', x: 0, heading: 0, z: r.z + Z0, foam: 0.25, lean: { roll: r.pitch, r: m.r, pivot: -Z0 } }, foamK: 0.3, rain: drops(t) }); },
       cam: (u) => ({ x: L(-0.6, 0.6, u), y: L(-0.9, -1.2, io(u)), z: L(0, 2.4, io(u)), zoom: L(1.12, 1.20, io(u)), yaw: L(-3.4, -1.6, u), pitch: L(-3.0, -4.0, io(u)) }), over: (c, api, t) => rain(K, c, own(t), { k: 0.42 * drops(t), near: 0.5 }) }),
     base({ a: T.down, b: T.rest, set: 'nuh_land_still', id: 's1', layers: ['water', 'land', 'ship'], grade: STILL, world: (t) => ({ z: -W0 - level(t) }), water: (t) => lake.at(own(t) + 30, { ...GREYSKY, foamK: 0.4 }), cam: (u) => ({ x: L(-0.12, 0.12, u), y: L(0.05, 0, u), z: L(0, 0.35, io(u)), yaw: L(-0.8, 0.8, u), pitch: L(-1.2, -1.6, u), zoom: 1.03 }) }),
-    base({ a: T.rest, b: T.deck, set: 'nuh_land_still', id: 'm1', layers: ['water', 'land', 'ship'], grade: STILL, world: () => ({ z: -W0 }), water: (t) => far.at(own(t) + 60, GREYSKY), cam: (u) => ({ x: L(2, -1, u), z: L(4, 9, io(u)), yaw: L(-0.4, 0.5, u), pitch: L(2.6, 3.4, io(u)), zoom: L(1.42, 1.54, io(u)) }), under: (c, api, t) => mist(c, api, t, 0.16, W0, '186,196,200') }),
+    base({ a: T.rest, b: T.deck, set: 'nuh_land_still', id: 'm1', layers: ['water', 'land', 'ship'], grade: STILL, world: () => ({ z: -W0 }), water: (t) => far.at(own(t) + 60, LOW), cam: (u) => ({ x: L(2, -1, u), z: L(4, 9, io(u)), yaw: L(-0.4, 0.5, u), pitch: L(2.6, 3.4, io(u)), zoom: L(1.42, 1.54, io(u)) }), under: (c, api, t) => mist(c, api, t, 0.16, W0, '186,196,200') }),
     base({ a: T.deck, b: dur + 1, set: 'nuh_land_dawn', id: 'd2', layers: ['water', 'land', 'ship'], grade: FIRST, world: () => ({ z: -W0 }), water: (t) => far.at(own(t) + 200, DAWN), focus: { dist: 7.6, k: 0.5 }, cam: (u, t) => path(t), under: (c, api, t) => { gloss(c, api, spot, 1 + 0.10 * Math.sin(own(t) * 1.3)); }, cast: (t) => [light('nuh', 0, { at: spot, tilt: 0.014 * Math.sin(own(t) * 1.1), say: say(t) })] }),
   ];
   F = await film(K, D, { base: D.base3d, sets: { nuh_flood: ['f1'], nuh_land_still: ['m1', 's1'], nuh_land_dawn: ['d2'] }, shots });

@@ -24,15 +24,16 @@
 //   end card                             the empty sky over the hills
 import { film, light, onWords, talk } from '../story3d.js';
 import { people } from '../people3d.js';
-import { aim, band, dust, sayings, together } from './yn_town.js';
+import { aim, band, dust, together } from './yn_town.js';
+import { speech } from './nh_town.js';
 import { HIM, NIGHT, drawn, lamps, moon, round, skies, star } from './ib_land.js';
 
 let F, K;
 
 async function setup(K_, D) {
   K = K_;
-  const L = K.lerp, io = K.ease.inOutSine, pr = K.prog, ss = K.sstep, dur = D.duration, said = sayings(D), hook = K.card('hook').end, out = K.card('outro').start;
-  const rec = (D.quran || []).filter((q) => q.words?.length), Q = rec.flatMap((q) => q.words), word = (v, i) => rec.find((q) => (q.verse || q.key || '') === v).words[i].s;
+  const L = K.lerp, io = K.ease.inOutSine, pr = K.prog, ss = K.sstep, dur = D.duration, { rec, said } = speech(K, D), hook = K.card('hook').end, out = K.card('outro').start;
+  const Q = rec.flatMap((q) => q.words), word = (v, i) => rec.find((q) => (q.verse || q.key || '') === v).words[i].s;
   const at = (v, i, x, d = 0) => (rec.length ? word(v, i) : said(x)) - d;                                    // recited (the reel) or told (YouTube)
   const T = { dark: hook + 0.12, debate: said('ناظر قومه') - 0.12, star: said('وكانوا يعبدون') - 0.12, say: at('6:76', 6, 'فقال -مستدرجا', 0.10), set: at('6:76', 9, 'فلما غاب الكوكب', 0.20), love: at('6:76', 11, 'قال: لا أحب', 0.06),
     moon: at('6:77', 0, 'فلما رأى إبراهيم القمر', 0.34), set2: at('6:77', 7, 'فلما غاب، قال', 0.20), ask: at('6:77', 9, 'قال -مفتقرا', 0.06), ask2: at('6:77', 14, 'إن لم يهده', 0.12), worth: said('المعبود لا بد') - 0.40, last: said('فأما الذي يمضي') - 0.12, end: out - 0.50 };
@@ -42,8 +43,8 @@ async function setup(K_, D) {
   const look = (id, sx, sy, base) => aim(st(), id, head(), sx, sy, base), at_ = (id) => ({ set: 'ib_night', id, grade: NIGHT, drift: 0.0005 }), air = (c, api, t) => { lamps(c, api, t); dust(c, K, api, t, { at: [0, 0.5, 0.1], t0: -4, t1: dur, n: 60, spread: [7, 5], rise: 0.25, wind: 0.5, size: 0.8, a: 0.05, life: 5, col: '150,160,190' }); };
 
   // the star from the first picture to its setting: one slow straight way down behind the right shoulder of the hill; the moon up in the east, down in the west
-  const low1 = (t) => { const u = t / (T.love - 0.10); return [L(-3.6, -2.0, u), L(12.4, 3.75, u)]; }, theStar = (c, api, t) => { if (t < T.love + 1) star(c, api, t, ...low1(t)); };
-  const rise = (c, api, t) => moon(c, api, L(178.0, 178.9, pr(t, T.moon, T.set2)), L(0.3, 6.3, pr(t, T.moon + 0.3, T.set2))), sink = (c, api, t) => { const u = (t - T.set2) / (T.ask - 0.05 - T.set2); if (u < 1.3) moon(c, api, L(3.4, 4.2, u), L(4.5, 0.95, u)); };
+  const low1 = (t) => { const u = t / (T.love - 0.10); return [L(-14, -2.0, u), 10.8 - 6.95 * Math.pow(Math.max(0, u), 1.7)]; }, theStar = (c, api, t) => { if (t < T.love + 1) star(c, api, t, ...low1(t)); };
+  const rise = (c, api, t) => moon(c, api, L(178.0, 178.9, pr(t, T.moon, T.set2)), L(0.3, 6.3, pr(t, T.moon + 0.3, T.set2))), sink = (c, api, t) => { const u = (t - T.set2) / (T.ask - 0.05 - T.set2); if (u < 1.3) moon(c, api, L(9.2, 10.6, u), L(5.0, 1.5, u)); };
   const cast = (id, f) => (t) => together([him(t, f(t)), ...men(id)]);
 
   const shots = [
@@ -57,10 +58,10 @@ async function setup(K_, D) {
     { a: T.moon, b: T.set2, ...at_('e'), sky: rise, cam: (u) => ({ x: L(0.20, -0.10, u), z: L(0, 0.7, io(u)), yaw: L(-3.6, -3.0, io(u)), pitch: L(-0.6, 0.6, io(u)) }), focus: { dist: 10, k: 0.7 }, under: air, cast: cast('e', (t) => ({ say: reads(t) || says(t, T.moon + 1.6, T.set2) })) },
     { a: T.set2, b: T.ask, ...at_('w'), sky: sink, cam: (u) => ({ x: L(0.20, 0.0, u), z: L(0.3, 0.9, io(u)), yaw: L(-0.6, -0.9, io(u)), zoom: 1.12 }), focus: { dist: 11, k: 0.7 }, under: air, cast: cast('w', (t) => ({ say: 0.7 * reads(t) })) },
     { a: T.ask, b: T.ask2, ...at_('c'), cam: (u) => look('c', L(720, 610, io(u)), 850, { x: L(-0.30, 0.10, io(u)), z: L(0.2, 1.4, io(u)) }), focus: { dist: 5.6, k: 1.4 }, under: air, cast: cast('c', (t) => ({ say: reads(t) || says(t, T.ask, T.ask2) })) },
-    { a: T.ask2, b: T.worth, ...at_('e'), cam: (u) => look('e', L(440, 480, io(u)), 860, { x: L(0.30, 0.0, u), z: L(1.0, 1.9, io(u)), zoom: 1.18 }), focus: { dist: 7.8, k: 1.3 }, under: air, cast: cast('e', (t) => ({ say: reads(t) || says(t, T.ask2, T.worth - 0.6) })) },
+    { a: T.ask2, b: T.worth, ...at_('e'), cam: (u) => look('e', L(340, 365, io(u)), 860, { x: L(0.30, 0.0, u), z: L(1.0, 1.8, io(u)), zoom: 1.12 }), focus: { dist: 7.8, k: 1.3 }, under: air, cast: cast('e', (t) => ({ say: reads(t) || says(t, T.ask2, T.worth - 0.6) })) },
     { a: T.worth, b: T.last, ...at_('c'), x: 0.5, cam: (u) => look('c', L(600, 660, io(u)), 860, { x: L(0.30, -0.25, io(u)), z: L(0.9, 0.3, io(u)) }), focus: { dist: 6.0, k: 1.3 }, under: air, cast: cast('c', (t) => ({ say: says(t, T.worth + 0.3, T.last, 0.36) })) },
     { a: T.last, b: T.end, ...at_('w'), cam: (u) => ({ x: L(0.25, -0.05, u), z: L(1.2, 0.3, io(u)), y: L(-0.05, 0.15, u), yaw: L(-3.0, -2.2, io(u)), pitch: L(-1.2, 1.2, io(u)) }), focus: { dist: 11, k: 0.7 }, under: air, cast: cast('w', (t) => ({ say: says(t, T.last, T.end - 1.0, 0.32) })) },
-    { a: T.end, b: dur + 1, ...at_('w'), x: 0.6, cam: (u, t) => { const e = io(pr(t, T.end, dur)); return { x: L(-0.05, -0.20, e), z: L(0.3, -0.1, e), y: L(0.15, 0.4, e), yaw: L(-2.2, -5.4, e), pitch: L(1.2, 3.4, e) }; }, focus: { dist: 11, k: 0.7 }, under: air, cast: cast('w', () => ({})) },
+    { a: T.end, b: dur + 1, ...at_('w'), x: 0.6, cam: (u, t) => { const e = io(pr(t, T.end, dur)); return { x: L(-0.05, -0.20, e), z: L(0.3, -0.1, e), y: L(0.15, 0.4, e), yaw: L(-2.2, -7.4, e), pitch: L(1.2, 3.4, e) }; }, focus: { dist: 11, k: 0.7 }, under: air, cast: cast('w', () => ({})) },
   ];
   skies(shots, (s) => F.sets[s.set]);
   F = await film(K, D, { base: D.base3d, sets: { ib_night: ['w', 'e', 'c'] }, shots });
