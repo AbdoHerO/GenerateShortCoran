@@ -9,7 +9,7 @@ from bare3d import GRID, HIM, SEA, ground  # noqa: F401
 
 # the way the lens looks at him: inland, a little against the light
 SHOTS = {
-    "p1": ((10.6, 6.6, 1.75), (-1.0, 15.7, 2.35), 46, (1.20, 1.26)),           # wide: one plant in the empty land (cover)
+    "p1": ((10.6, 6.6, 1.75), (-.87, 13.71, 2.30), 46, (1.25, 1.10)),          # his place on the right, free land on the left; wide: one plant in the empty land (cover)
     "g1": ((5.6, 9.6, 1.62), (-0.35, 15.25, 1.62), 50, (1.22, 1.12)),          # the plant stands over him
     "g2": ((3.9, 10.2, 2.55), (0.15, 14.9, 1.10), 48, (1.22, 1.14)),           # nearer and higher: the shade on the sand
 }

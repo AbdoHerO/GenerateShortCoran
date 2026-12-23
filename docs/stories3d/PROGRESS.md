@@ -62,8 +62,8 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
 - For the independent reviewer, Part 1: the fish's way (open channel, no glow), the basket beside Yusha' (none in Part 2's approved
   opening), the hours of the long walk shown by light only.
 
-## Nuh عليه السلام: preparation started 23 Dec 14:10 (texts only, no pictures yet)
-- Story file `pipeline/story/nuh.json` (draft). Audits (reciter 97): Nuh 71: every verse 1-12 can be cut; 71:7 has two very short word timings, so it is told, not
-  recited. **Hud 11: 41 is joined to 42, and there is no clean cut after 42, 43, 44 and 48; 48 has a word without timing.** So 11:41-45 and 11:48-49 cannot be
-  recited in parts: they are told from the tafsir, and other surahs give the recitation (As-Saffat 37:75-79 for the end: 78-79 joined, 79|80 clean; Al-Qamar 54 under audit).
-- Also joined: 11:36-37 and 11:38-39 (recite as pairs), 69:10-11.
+## Nuh عليه السلام: texts ready 23 Dec 14:20, no pictures yet
+- `pipeline/story/nuh.json` (check PASSED, 7 parts); six passages fetched, the five recited ones verified (PASSED) and prepared; voice being recorded. Brief: `BRIEF_NUH.md`.
+- The reciter joins Hud 41-45 (and no clean cut at 48; 48 has a word without timing): these verses are told from the tafsir. Al-Qamar 11-14, Al-Ankabut 15 and
+  As-Saffat 75-79 are recited for the same events. 71:7 has two very short word timings: told, not recited. `11_48-49_r97` is a text source only.
+- Next: sets and sprites (list in the brief), when the Yunus writers are free.

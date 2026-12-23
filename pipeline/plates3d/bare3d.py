@@ -24,9 +24,9 @@ SHOTS = {
     "c1": ((8.0, -50.0, 3.4), (-4.9, 15.0, 1.6), 36, (1.22, 1.04)),            # the coast from the sea, far
     "e1": ((4.4, 8.4, 1.60), (-1.2, 17.3, 1.22), 50, (1.22, 1.10)),            # low on the sand beside him: ground and sky
     "r1": ((-23.0, 17.0, 10.0), (3.2, 15.6, 1.0), 54, (1.16, 1.12)),           # from above: how wide it is, the shore on the right
-    "n1": ((10.0, -8.5, 1.28), (-3.8, 14.4, 0.95), 31, (1.20, 1.08)),          # the same coast, nearer and lower: the last water, the empty land behind him
+    "n1": ((10.0, -8.5, 1.28), (-2.7, 14.4, 0.95), 31, (1.22, 1.08)),          # the same coast, nearer and lower: the last water, the empty land behind him
 }
-MARKS = {"n1": [(25.5, 2.4)], "c1": [(65.4, 5.8)], "e1": [(7.9, 0.1)], "r1": [(23.0, 0.0)]}
+MARKS = {"n1": [(25.3, 2.6)], "c1": [(65.4, 5.8)], "e1": [(7.9, 0.1)], "r1": [(23.0, 0.0)]}
 
 
 def shore(x):
