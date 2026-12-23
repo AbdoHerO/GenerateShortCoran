@@ -1,8 +1,8 @@
-# Podcast reels (fanjan_hadara): progress (generated 2026-12-23 22:40 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fanjan_hadara): progress (generated 2026-12-23 23:00 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 6 · published 7
+**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 8 · published 8
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -11,7 +11,7 @@
 | a03 | أسماؤنا بين النجوم | 63 s | cinematic_25d | yes | PASSED | yes | - | - |
 | a04 | مولد دينار جديد | 66 s | shadow_play | yes | PASSED | yes | yes | draft |
 | a05 | حين يلين الذهب | 41 s | diorama_3d | yes | PASSED | yes | - | - |
-| a06 | دفاتر بلغتين | 52 s | shadow_play | yes | PASSED | yes | old | draft |
+| a06 | دفاتر بلغتين | 52 s | shadow_play | yes | PASSED | yes | yes | draft |
 | a07 | كلمة حيرت الكاتب | 47 s | shadow_play | yes | PASSED | yes | - | - |
 | a08 | كاتب فقد وظيفته | 74 s | cinematic_25d | yes | PASSED | yes | yes | draft |
 | a09 | مثلث على كرة | 52 s | diorama_3d | yes | PASSED | yes | - | - |
@@ -21,4 +21,4 @@
 | a13 | طريق هجرته القوافل | 68 s | cinematic_25d | yes | PASSED | yes | - | - |
 | a14 | اختراع خلف الزجاج | 40 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | a15 | تخصص اختاره الأهل | 37 s | diorama_3d | yes | PASSED | yes | - | - |
-| a16 | معرفة تعبر الأسوار | 54 s | cinematic_25d | yes | PASSED | yes | - | - |
+| a16 | معرفة تعبر الأسوار | 54 s | cinematic_25d | yes | PASSED | yes | yes | draft |

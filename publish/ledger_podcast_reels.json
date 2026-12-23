@@ -23,6 +23,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0ob9tj04r20utjzpxjmxu7",
   "video_sha256": "fb940967a6849c69184681065366460e50220a1da19c67aa6b97bb87811a9942"
  },
+ "a06@v2": {
+  "creative": "حكاية العلم - دفاتر بلغتين - a06 - v2",
+  "import_id": "cmy0qhdnw04n43dqb82bj646d",
+  "published_at": "2026-12-23T23:00:20+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0qj07804uw0utj5cxu0msl",
+  "video_sha256": "59a5cfd56d3462568cbbb7e8cada985f97e7214223c5a68090db12f411fdd26a"
+ },
  "a08": {
   "creative": "حكاية العلم - كاتب فقد وظيفته - a08",
   "import_id": "cmy0oztb804li3dqbev8eogu6",
@@ -54,6 +62,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0psdrr04tw0utjtoqwj2zg",
   "video_sha256": "605eba7f2c3c58c423fa67b7b7da53b44b3092325a5607ff1ad6459d2bb4f5d2"
+ },
+ "a16": {
+  "creative": "حكاية العلم - معرفة تعبر الأسوار - a16",
+  "import_id": "cmy0qhdnw04n43dqb82bj646d",
+  "published_at": "2026-12-23T23:00:20+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0qj81604v70utjb05vmtci",
+  "video_sha256": "347ccac1a63d3c217a714e5c3729f1fc87302f835322c0549485da260a4375c2"
  },
  "b01": {
   "creative": "تربية النفس - لا تحاسب والدك - b01",
@@ -1109,6 +1125,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxz3w5ml03ne0utjh2w3doqc",
   "video_sha256": "f1fbe6a85c8c8d3b4f3d1928a152fbfc9c5bff670b2066c8858c8afa42a41890"
  },
+ "d02": {
+  "creative": "القضاء والقدر - كلمة عاشت سنوات - d02",
+  "import_id": "cmy0qhdnw04n43dqb82bj646d",
+  "published_at": "2026-12-23T23:00:20+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0qjjn704vk0utj3orkmjyh",
+  "video_sha256": "4bf99e14355dbe1165d9794bd03f623f1298dc160e3d3df315e1f14cecd0b0fc"
+ },
  "f01": {
   "creative": "تذوق العبادات - عبادة على عجل - f01",
   "import_id": "cmxyy6uog02lp3dqblbdm8fwf",
@@ -1716,6 +1740,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0muiaw04on0utjd8w4iwq0",
   "video_sha256": "7efb063ba346c2e7cdcfeb81fc007522ce8f9eaa5608812223ae9e2affdb0f8b"
+ },
+ "l15": {
+  "creative": "صمم حياتك - إشارة حمراء بلا حادث - l15",
+  "import_id": "cmy0qhdnw04n43dqb82bj646d",
+  "published_at": "2026-12-23T23:00:20+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0qjpul04vv0utjcib2rxd4",
+  "video_sha256": "5afc340d07f2525742c55c20b733c10765c5420b077b06decaadfb0e96501123"
  },
  "l16": {
   "creative": "صمم حياتك - جرس كل ربع ساعة - l16",
