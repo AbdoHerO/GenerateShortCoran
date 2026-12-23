@@ -75,3 +75,8 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
 - Voice, for the owner's ear: p5_01 (0.75, only endings of words).
 - Yunus Part 4 accepted 14:39 (two coast views, name readable; weakest motion window 0.86 %, YouTube data 0.89 %); it waits for the independent review.
 - `story_build.py check` is stricter since 14:30: it also sees words written with a dagger alef («هذا»). All four stories were checked again; only Ibrahim had hits, corrected.
+
+## Independent text review of Nuh and Ibrahim (23 Dec 14:55)
+- 17 findings on the texts, 2 titles, 6 on the picture plans: all applied the same hour (see the last lines of the two briefs). New sentences are being recorded; then `story_movie.py prepare` for
+  all parts, both versions. The same reviewer now reads the texts of Yunus and Musa (YouTube version above all) before their exports.
+- `story_build.py check`: sees dagger-alef words and verbs with a silent alif; NOTE lines show verse wording across two neighbouring pieces.

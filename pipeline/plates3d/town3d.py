@@ -230,7 +230,7 @@ def gate(s, layer="gate", W=3.3, spring=2.55, H=6.1, T=2.4, L=7.4, tint=(1.80, 1
 
 
 def sea_mat(near=(0.075, 0.185, 0.205), mid=(0.036, 0.105, 0.150), deep=(0.022, 0.066, 0.108)):
-    mat = bpy.data.materials.new("sea"); N, L = nodes(mat); b = N["Principled BSDF"]; co = N.new("ShaderNodeTexCoord").outputs["Object"]
+    mat = bpy.data.materials.new("hills_sea"); N, L = nodes(mat); b = N["Principled BSDF"]; co = N.new("ShaderNodeTexCoord").outputs["Object"]
     col = mixc(N, L, attr(N, "foam"), ramp(N, L, attr(N, "depth"), [(0.0, near), (0.25, mid), (1.0, deep)]), (0.86, 0.88, 0.86, 1)); L.new(col, b.inputs["Base Color"]); b.inputs["IOR"].default_value = 1.33; b.inputs["Roughness"].default_value = 0.16; prev = None
     for sc, st, di in ((0.10, 0.5, 1.0), (0.5, 0.45, 0.26), (2.4, 0.35, 0.05)):
         n = N.new("ShaderNodeTexNoise"); n.inputs["Detail"].default_value = 4; n.inputs["Scale"].default_value = sc; L.new(co, n.inputs[0]); p = N.new("ShaderNodeBump"); p.inputs["Strength"].default_value, p.inputs["Distance"].default_value = st, di; L.new(n.outputs[0], p.inputs["Height"])
@@ -327,7 +327,7 @@ def town(s, morning=False, doors=False, beach=None, tint=(1.36, 1.20, 0.98), hil
     for k, (x, y, h) in enumerate(((13.5, 29, 5.0), (15.6, 52, 4.6), (-10.2, 26.8, 4.8), (15.8, 40, 5.2), (46.5, 46, 4.8), (12.5, 60.5, 4.6), (29, 64, 4.8), (3.5, 70, 4.8), (22, 82, 4.6), (47, 30, 5.0))):
         tree(s, x, y, h, k, "far")
     # outside: olive trees, a low field wall, dry grass, stones
-    for k, (x, y, h) in enumerate(((-10.4, -9.0, 4.2), (-18.4, 7.5, 4.6), (-31.5, -12.0, 4.4), (13.5, -7.5, 4.4), (19.5, -11.0, 4.9), (-31, 6, 4.8), (-35.5, 26, 4.6), (-20, 34, 5.0), (12.0, -14.5, 3.8), (-58, 40, 5.2), (-52, 74, 5.0), (-70, 52, 4.8))):
+    for k, (x, y, h) in enumerate(((-18.4, 7.5, 4.6), (-31.5, -12.0, 4.4), (13.5, -7.5, 4.4), (19.5, -11.0, 4.9), (-31, 6, 4.8), (-35.5, 26, 4.6), (-20, 34, 5.0), (12.0, -14.5, 3.8), (-58, 40, 5.2), (-52, 74, 5.0), (-70, 52, 4.8))):
         tree(s, x, y, h, k, "far")
     for k in range(26):                                                                                         # an olive grove between the town and the sea
         x, y = -52 + 13.5 * (k % 6) + rg.normal(0, 3.0), -62 - 13 * (k // 6) + rg.normal(0, 3.0); tree(s, x, y, rg.uniform(4.0, 5.2), k, "far")

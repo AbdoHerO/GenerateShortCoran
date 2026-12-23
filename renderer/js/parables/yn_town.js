@@ -39,7 +39,7 @@ export function band(c, a, col = [150, 150, 160]) {
 
 // ---- the men of the town: the sprites of people3d.js in other cloth colours, so that they are not the men of Musa's village. The colours go
 // on top of the grade g of the shot. Never a group that can be counted as "his people": some cut by the frame, some soft.
-const CLOTH = { a: { tint: [0.80, 1.04, 1.10], sat: 0.72 }, b: { tint: [0.98, 1.05, 0.86], sat: 1.0 }, c: { tint: [1.08, 0.99, 0.84], sat: 1.05 }, d: { tint: [0.84, 0.97, 1.12], sat: 0.70 } };
+const CLOTH = { a: { tint: [0.92, 1.00, 1.02], sat: 0.78 }, b: { tint: [1.00, 1.01, 0.94], sat: 0.86 }, c: { tint: [0.92, 1.02, 0.98], sat: 0.66 }, d: { tint: [0.93, 0.97, 1.04], sat: 0.88 } };
 export const cloth = (g, k) => ({ ...g, sat: g.sat * CLOTH[k].sat, tint: g.tint.map((v, i) => v * CLOTH[k].tint[i]) });
 // a man who stands until `goes`, then turns his back and walks away; his feet do not slide (people3d.js: P.walked)
 export function goer(P, man, spot, { goes = 1e6, flip = false, mirror = false, pace = 1.15, t, ...o }) {
