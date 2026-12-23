@@ -1,0 +1,134 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-092921.zip",
+ "badges": [
+  {
+   "name": "تربية النفس",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "تربية النفس - لا تحاسب والدك - b01",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تربية النفس/سينما بعمق",
+   "badges": [
+    "تربية النفس",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«لا تحاسب والدك» · سلسلة تربية النفس\nد. نايف بن نهار · بودكاست بدون ورق\nالبوصلة القرآنية في تربية النفس | د. نايف بن نهار | 159\nEpisode time 2813.8–2875.3 s · The good person gives others their full right and forgives in his own; with parents the rule is not justice but kindness beyond it.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-compass",
+    "cinematic_25d",
+    "b01"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "b01 · badwaraq_compass · video sha256 967cd98cce7a",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b01/pub/alaqat_b01.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b01/pub/alaqat_b01_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b01/pub/alaqat_b01_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b01/pub/alaqat_b01_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "تربية النفس - عصا في العجلة - b02",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تربية النفس/خيال الظل",
+   "badges": [
+    "تربية النفس",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«عصا في العجلة» · سلسلة تربية النفس\nد. نايف بن نهار · بودكاست بدون ورق\nالبوصلة القرآنية في تربية النفس | د. نايف بن نهار | 159\nEpisode time 3649.6–3698.6 s · Some people block every good project only because it is not theirs: success must carry my name or I stand against it.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-compass",
+    "shadow_play",
+    "b02"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "b02 · badwaraq_compass · video sha256 b63701459112",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b02/pub/alaqat_b02.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b02/pub/alaqat_b02_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b02/pub/alaqat_b02_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b02/pub/alaqat_b02_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "b01",
+  "b02"
+ ],
+ "_video_sha256": {
+  "b01": "967cd98cce7add65b486989bfb5fdc2295c7e9680d6bbd72bd7ff6ea9601d713",
+  "b02": "b637014591129cf3e48b9d14aa7399a2c643ab6f5d1a08c3f7df16033b1aecb1"
+ }
+}
