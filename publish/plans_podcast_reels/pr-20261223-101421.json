@@ -1,0 +1,185 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-101421.zip",
+ "badges": [
+  {
+   "name": "تربية النفس",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "تربية النفس - باب تفتحه وباب تغلقه - b03",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تربية النفس/عالم مصغر",
+   "badges": [
+    "تربية النفس",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«باب تفتحه وباب تغلقه» · سلسلة تربية النفس\nد. نايف بن نهار · بودكاست بدون ورق\nالبوصلة القرآنية في تربية النفس | د. نايف بن نهار | 159\nEpisode time 3700.6–3758.3 s · In every gathering you can be the one who opens a door to good and quietly closes a door to harm, sometimes only by changing the subject.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-compass",
+    "diorama_3d",
+    "b03"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "b03 · badwaraq_compass · video sha256 ae75b7f1d9f6",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b03/pub/alaqat_b03.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b03/pub/alaqat_b03_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b03/pub/alaqat_b03_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b03/pub/alaqat_b03_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "تربية النفس - الملعب يكشفنا - b08",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تربية النفس/عالم مصغر",
+   "badges": [
+    "تربية النفس",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«الملعب يكشفنا» · سلسلة تربية النفس\nد. نايف بن نهار · بودكاست بدون ورق\nالبوصلة القرآنية في تربية النفس | د. نايف بن نهار | 159\nEpisode time 6672.3–6740.4 s · Character shows on the football pitch more than in the classroom: the selfish one, the ungrateful scorer, the liar, the one who gives up at the first goal.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-compass",
+    "diorama_3d",
+    "b08"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "b08 · badwaraq_compass · video sha256 23665c82c440",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b08/pub/alaqat_b08.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b08/pub/alaqat_b08_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b08/pub/alaqat_b08_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b08/pub/alaqat_b08_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "تربية النفس - شهر من التدريب - b09",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تربية النفس/سينما بعمق",
+   "badges": [
+    "تربية النفس",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«شهر من التدريب» · سلسلة تربية النفس\nد. نايف بن نهار · بودكاست بدون ورق\nالبوصلة القرآنية في تربية النفس | د. نايف بن نهار | 159\nEpisode time 6847.7–6898.9 s · Commitment is hard for the self, so every year comes a training month: if you can leave water, you can leave what you claim you cannot.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-compass",
+    "cinematic_25d",
+    "b09"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "b09 · badwaraq_compass · video sha256 d9e7f1339b0f",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b09/pub/alaqat_b09.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b09/pub/alaqat_b09_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b09/pub/alaqat_b09_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b09/pub/alaqat_b09_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "b03",
+  "b08",
+  "b09"
+ ],
+ "_video_sha256": {
+  "b03": "ae75b7f1d9f60d469d4a8e2521e4fc3c442ce3fae924cf318de748a1e6fecbeb",
+  "b08": "23665c82c4406a5c59660cb80ee8b8d26d8c4ac8e397cfac132575a54ff13db7",
+  "b09": "d9e7f1339b0f2906c71fa5f18a968a4537cf5bbe285d927158c2be1ad5d82c0d"
+ }
+}
