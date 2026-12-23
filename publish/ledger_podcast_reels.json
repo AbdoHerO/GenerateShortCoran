@@ -1349,6 +1349,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0ah3pc04b60utjebdrnyq3",
   "video_sha256": "8a907a6078384bfae99258cb7990ccc2a25635741668665300bc45dda80dab42"
  },
+ "g09": {
+  "creative": "التحرر من الغفلة - استيقظ أولا - g09",
+  "import_id": "cmy0h2tlp04ei3dqb0rlapwt2",
+  "published_at": "2026-12-23T18:36:27+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0h429i04gh0utjbgq4101t",
+  "video_sha256": "1987740db76b656382bc6fe9bb3c49ab718b3bd0e84bb95f495d6a4969122d0a"
+ },
  "g10": {
   "creative": "التحرر من الغفلة - رشفة كتبت لك - g10",
   "import_id": "cmy0b5aoz04b73dqblehdcj4w",
@@ -1356,6 +1364,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0b5xdd04bk0utj68ovshob",
   "video_sha256": "e8c4388b5b4c14a25682ece4b1410824d181d036d95fa91291548b7bf057eebd"
+ },
+ "g11": {
+  "creative": "التحرر من الغفلة - سؤال على الوسادة - g11",
+  "import_id": "cmy0h2tlp04ei3dqb0rlapwt2",
+  "published_at": "2026-12-23T18:36:27+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0h482l04gs0utjoydw4i6q",
+  "video_sha256": "03d236bffaf3f3e51b511c02015ee749e1766b58b222fc32929a0bc5c48e8935"
  },
  "g12": {
   "creative": "التحرر من الغفلة - ما فاتك ولم تعلم - g12",
@@ -1540,6 +1556,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0geix104g30utjai72luuk",
   "video_sha256": "a6000a2c5b964251b18eb0caf0025b4d89642f1e244712c4c462e5bca9141b9b"
+ },
+ "n10": {
+  "creative": "القوة النفسية - حقيبة تهتز في الريح - n10",
+  "import_id": "cmy0h2tlp04ei3dqb0rlapwt2",
+  "published_at": "2026-12-23T18:36:27+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0h4hgl04h40utj8xlkm3dt",
+  "video_sha256": "e6d5dae8e0c70825aa50f14819bb0a80d0f3703d4b7435137aacfc8f38b92793"
  },
  "q01": {
   "creative": "صفاء القلب - حين يصفق الجميع - q01",
