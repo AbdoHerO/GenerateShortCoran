@@ -5,8 +5,8 @@
  "summary": "A grandfather gives a boy a key, and the boy grows into a man who carries a key and a lock: he opens a closed shop for two friends with a good project, and in an evening gathering he turns the talk away from an absent friend just before the friend walks in. He stops two partners before they step into a loss, and at last hands the key to a pupil, who opens the classroom door to a boy waiting outside.",
  "emphasis": ["خير", "مجلس", "الموضوع", "مغلاق", "ثغرة", "مفتاحا"],
  "thumb_at": 8.0,
- "no_captions": [[0, 3.1], [30.7, 30.8], [49.25, 49.6], [58.2, 59.6]],
- "caption_fix": {"تتربع": "تتربى", "واخلق": "واغلق"},
+ "no_captions": [[0, 3.1], [30.7, 30.8], [49.25, 49.6]],
+ "caption_fix": {"تتربع": "تتربى", "واخلق": "واغلق", "التربة": "التربوي", "للشهر": "للشر"},
  "cast": {"A": {"kind": "man", "look": 3}, "E": {"kind": "elder", "look": 4}, "K": {"kind": "boy", "look": 3}, "J": {"kind": "boy", "look": 2}, "N": {"kind": "man", "look": 2}, "C": {"kind": "man", "look": 1}, "D": {"kind": "man", "look": 4}, "F": {"kind": "elder", "look": 2}},
  "scenes": [
   {"at": 0, "set": "home", "mood": "dawn", "transition": "cut", "camera": {"shot": "wide", "side": 0.3, "drift": "in"}, "cast": {"E": {"x": 400, "dir": 1}, "K": {"x": 720, "dir": -1}}, "props": [{"id": "ky", "kind": "key", "held_by": "E", "s": 1.6}, {"id": "d", "kind": "door", "x": 960, "state": 0, "depth": 1}, {"id": "ld", "kind": "lamp", "x": 130, "state": 0.6}, {"id": "pl", "kind": "plant", "x": 260, "state": 0.8}], "beats": [
@@ -93,26 +93,26 @@
     {"at": 45.9, "do": "move", "id": "ct", "x": 620, "y": 0, "dur": 0.7},
     {"at": 46.3, "do": "gesture", "who": "C", "g": "chest", "dur": 0.9}
    ]},
-  {"at": 47.2, "set": "classroom", "mood": "day", "transition": "push", "camera": {"shot": "wide", "side": 0.3, "drift": "in"}, "cast": {"A": {"x": 300, "dir": 1}, "K": {"x": 620, "dir": -1}, "J": {"x": 960, "dir": -1, "hidden": true}}, "props": [{"id": "ky", "kind": "key", "held_by": "A", "s": 1.6}, {"id": "d", "kind": "door", "x": 940, "state": 0, "depth": 1}, {"id": "dk", "kind": "desk", "x": 130, "s": 0.7}, {"id": "pl", "kind": "plant", "x": 480, "state": 0.4, "depth": 1}], "beats": [
+  {"at": 47.2, "set": "classroom", "mood": "day", "transition": "push", "camera": {"shot": "wide", "side": 0.3, "drift": "in"}, "cast": {"A": {"x": 340, "dir": 1}, "K": {"x": 620, "dir": -1}, "J": {"x": 960, "dir": -1, "hidden": true}}, "props": [{"id": "ky", "kind": "key", "held_by": "A", "s": 1.6}, {"id": "lk", "kind": "lock", "held_by": "A", "state": 0, "s": 1.2, "hidden": true}, {"id": "d", "kind": "door", "x": 940, "state": 0, "depth": 1}, {"id": "dk", "kind": "desk", "x": 130, "s": 0.7}, {"id": "pl", "kind": "plant", "x": 480, "state": 0.4, "depth": 1}], "beats": [
     {"at": 47.7, "do": "give", "from": "A", "to": "K", "id": "ky"},
     {"at": 48.6, "do": "shot", "shot": "full", "on": ["A", "K"], "side": -0.3, "drift": "in"},
     {"at": 49.2, "do": "gesture", "who": "K", "g": "celebrate", "dur": 1.2},
     {"at": 50.6, "do": "shot", "shot": "medium", "on": "K", "side": 0.3, "drift": "in"},
     {"at": 50.9, "do": "gesture", "who": "K", "g": "chest", "dur": 1.0},
     {"at": 51.9, "do": "turn", "who": "K"},
-    {"at": 52.1, "do": "walk_to", "who": "K", "x": 780, "dur": 0.7},
+    {"at": 52.1, "do": "walk_to", "who": "K", "x": 740, "dur": 0.7},
     {"at": 52.6, "do": "shot", "shot": "full", "on": ["K", "d"], "side": -0.3, "drift": "in"},
     {"at": 52.9, "do": "gesture", "who": "K", "g": "reach", "dur": 1.0},
-    {"at": 53.2, "do": "prop", "id": "d", "state": 1, "dur": 0.8},
-    {"at": 54.0, "do": "show", "who": "J"},
+    {"at": 53.3, "do": "prop", "id": "d", "state": 1, "dur": 0.8},
+    {"at": 53.8, "do": "show", "who": "J"},
+    {"at": 53.9, "do": "show", "id": "lk"},
     {"at": 54.2, "do": "gesture", "who": "J", "g": "wave_small", "dur": 1.2},
-    {"at": 54.6, "do": "mood", "to": "warm", "dur": 1.0},
-    {"at": 55.2, "do": "give", "from": "K", "to": "J", "id": "ky"},
-    {"at": 56.6, "do": "shot", "shot": "wide", "side": 0.3, "drift": "in"},
-    {"at": 56.7, "do": "prop", "id": "pl", "state": 1, "dur": 1.4},
-    {"at": 57.0, "do": "gesture", "who": "A", "g": "clap", "dur": 1.8},
-    {"at": 57.4, "do": "gesture", "who": "K", "g": "wave_big", "dur": 1.4},
-    {"at": 58.2, "do": "fx", "kind": "sparkle", "dur": 1.3}
+    {"at": 54.4, "do": "mood", "to": "warm", "dur": 1.0},
+    {"at": 54.9, "do": "gesture", "who": "K", "g": "beckon", "dur": 0.8},
+    {"at": 55.7, "do": "shot", "shot": "full", "on": ["A", "J"], "side": 0.2, "drift": "out"},
+    {"at": 55.8, "do": "prop", "id": "pl", "state": 1, "dur": 1.0},
+    {"at": 56.0, "do": "gesture", "who": "K", "g": "give", "dur": 1.7},
+    {"at": 56.9, "do": "gesture", "who": "A", "g": "chest", "dur": 0.8}
    ]}
  ]
 }
