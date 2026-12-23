@@ -1425,6 +1425,7 @@ function makeK() {
   return {
     D, W, H, FONTS, SAFE, card, label, sfx,
     warp: V.timewarp || null,                                                    // [[video t, scene t], ...] in the YouTube version of a story: for what must keep the clock on the wall
+    told: V.timewarp ? V.narration || [] : null,                                    // the sentences of the YouTube version (video clock, with their marks): for a cut that must fall on one of its words
     // noise / colour / canvas
     rnd, rr, smooth, sstep, vn1, fbm1, vn2, fbm2, rgba, mix, shade, stopsAt, palAt, variantAt, mk, TEX, brushOver, dab, tint,
     clamp, lerp, prog, ease, keys, env, TAU,

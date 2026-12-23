@@ -73,7 +73,7 @@ void main() {
     vec2 d = fract(q) - (0.34 + 0.32 * vec2(h21(id + n1 * 1.7), h21(id + n1 * 2.3 + 9.0))); float r1 = length(d), R = 0.05 + 0.30 * T, e = exp(-pow((r1 - R) / 0.055, 2.0)) * (1.0 - T) * (1.0 - T); vec2 s1 = d / max(r1, 0.02) * sin((r1 - R) * 46.0) * e * vis * rain * 0.95; rp += vec2(dot(s1, wind), dot(s1, wx)); drop = max(drop, vis * smoothstep(0.075, 0.02, r1) * smoothstep(0.16, 0.03, T)); }
   if (well > 0.01) { vec2 q = dn(p0 * 2.4 + vec2(0.0, t * 2.6)) + 0.7 * dn(p0 * 5.7 - vec2(t * 3.1, t)); rp += 0.42 * well * vec2(dot(q, wind), dot(q, wx)); }
   vec2 g = wind * rp.x + wx * rp.y; n = normalize(n + vec3(-g, 0.0));
-  if (gl_FrontFacing) { o = vec4(grade(pow(deep * 0.6, vec3(1.0 / 2.2))), 1.0); return; }
+  if (gl_FrontFacing && form < 0.5) { o = vec4(grade(pow(deep * 0.6, vec3(1.0 / 2.2))), 1.0); return; }
   float nv = max(dot(n, v), 0.0), fr = 0.02 + 0.98 * pow(1.0 - max(nv, 0.03), 5.0) ; fr = min(fr, 0.62); vec3 r = reflect(-v, n); r.z = abs(r.z);
   // the water itself: dark, greener where a crest is thin and the light behind the clouds comes through it
   float high = smoothstep(0.6, 5.2, wp.z - 0.55 * swH), thin = high * (0.35 + 0.65 * pow(max(dot(-v, normalize(vec3(skyV.xy, 0.12))), 0.0), 2.0)) * (0.5 + 0.5 * (1.0 - nv));

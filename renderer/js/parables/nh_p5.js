@@ -20,7 +20,7 @@
 //   end card                               the same picture: rain on the empty water
 import { film, light, onWords, talk } from '../story3d.js';
 import { ocean } from '../ocean3d.js';
-import { WET, Z0, aim, boil, deckZ, flood, patter, rain, real, veil } from './nh_ship.js';
+import { WET, Z0, aim, boil, deckZ, flood, patter, rain, real, toScene, veil } from './nh_ship.js';
 
 let F, K;
 
@@ -29,6 +29,7 @@ async function setup(K_, D) {
   const L = K.lerp, io = K.ease.inOutSine, P = K.prog, ss = K.sstep, dur = D.duration, N = D.narration, Q = D.quran, end = (q) => q.words[q.words.length - 1].e, mid = (a, b) => (a + b) / 2, mk = (n, i) => N[n].marks[i][1], own = real(K);
   const T = { rain: K.card('hook').end + 0.15, wells: mid(end(Q[0]), Q[1].words[0].s), meet: Q[1].words[3].s, wood: mid(end(Q[1]), Q[2].words[0].s), sail: mid(end(Q[2]), Q[3].words[0].s), call: mid(end(Q[3]), N[0].start), mount: mid(N[1].end, N[2].start),
     deny: mid(N[3].end, N[4].start), answer: mid(N[4].end, N[5].start), board: mid(N[6].end, N[7].start), wave: mid(N[7].end, N[8].start), hid: mk(8, 4), gone: mk(8, 6), out: K.card('outro').start };
+  if (K.told?.length === N.length + 3) { const V = K.told, at = toScene(K), w = (n, i) => V[n].marks[i][1]; Object.assign(T, { wells: at(mid(V[0].end, V[1].start)), meet: at(w(1, 5) - 0.1), wood: at(mid(V[1].end, V[2].start)), sail: at(w(2, 11) - 0.1) }); }
   const O = (n) => F.sets[n];
 
   // ---- the plain: rain, then water out of the ground. The level is the height of the water over the ground
@@ -77,7 +78,7 @@ async function setup(K_, D) {
     deck(T.call, T.mount, (u) => ({ x: L(0.12, -0.10, u), z: L(-0.1, 0.5, io(u)), yaw: L(-1.0, 0.6, io(u)), pitch: L(-0.4, 0.2, u) }), { him: HIM, say: says(1), focus: { dist: 9, k: 0.8 } }),
     deck(T.mount, T.deny, (u) => ({ x: L(-0.2, 0.2, u), z: L(0.6, 1.4, io(u)), zoom: L(1.25, 1.55, io(u)), yaw: L(2.6, 1.6, io(u)), pitch: L(4.0, 5.4, io(u)) }), { veil: 0.16, k: 1 }),
     { a: T.deny, b: T.answer, ...S, id: 'f1', layers: ['water', 'ship'], ...ship(HIGH, 'f1', (t) => 1 + 0.5 * (t - T.deny)), cam: (u, t) => rise('f1', { x: L(0.8, -0.8, u), z: L(1, 3, io(u)), zoom: L(1.34, 1.44, u), yaw: L(-5, -3.6, io(u)), pitch: -1.2 }, Math.max(0, HIGH.clear(41, -52, -32, 52, now(t)) - 3.0)), over: wet(0.9) },
-    deck(T.answer, T.board, (u) => ({ x: L(0.15, -0.15, u), z: L(1.0, 1.9, io(u)), zoom: L(1.10, 1.18, io(u)), yaw: L(-3.0, -1.6, io(u)), pitch: L(-0.8, -0.2, u) }), { him: HIM, say: says(6), focus: { dist: 7.5, k: 1.0 } }),
+    deck(T.answer, T.board, (u) => ({ x: L(0.15, -0.15, u), z: L(1.0, 1.9, io(u)), zoom: L(1.10, 1.18, io(u)), yaw: L(-3.0, 0.6, io(u)), pitch: L(-0.8, -0.2, u) }), { him: HIM, say: says(6), focus: { dist: 7.5, k: 1.0 } }),
     deck(T.board, T.wave, (u) => aim(O('nuh_flood'), 'd1', { x: L(-0.1, 0.1, u), z: L(1.8, 2.3, io(u)), zoom: L(1.30, 1.36, io(u)) }, [HIM[0], HIM[1], deckZ(HIM[0]) + 0.9], L(690, 660, io(u)), 860), { him: HIM, say: says(7), focus: { dist: 6.5, k: 1.4 } }),
     deck(T.wave, T.hid + 0.25, (u, t) => ({ x: 0.1, z: L(0.4, 0.7, io(P(t, T.wave, T.out))), yaw: -5.0, pitch: L(1.6, 1.2, io(P(t, T.wave, T.out))) }), { him: LAST }),
     deck(T.hid + 0.25, dur + 1, (u, t) => ({ x: 0.1, z: L(0.4, 0.7, io(P(t, T.wave, T.out))) + 0.25 * io(P(t, T.out, dur)), yaw: -5.0, pitch: L(1.6, 1.2, io(P(t, T.wave, T.out))) }), { him: LAST, bare: 1 }),

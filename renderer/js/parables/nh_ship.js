@@ -13,6 +13,8 @@ export const WET = { sat: 0.92, con: 0.30, expo: 1.0, tint: [0.97, 1, 1.03] };
 // YouTube replays the film on another clock (K.warp): what falls, flows and breathes keeps its real time there
 export const real = (K) => (t) => { const w = K.warp; if (!w) return t; const i = Math.max(1, w.findIndex(([, f], k) => k && t <= f)), [a0, f0] = w[i - 1], [a1, f1] = w[i]; return a0 + (t - f0) * (a1 - a0) / (f1 - f0); };
 
+// the YouTube version tells several sentences in one recited slot: its cuts are taken from its own sentences. video time -> time of the scene
+export const toScene = (K) => (v) => { const w = K.warp, i = Math.max(1, w.findIndex(([a], k) => k && v <= a)), [a0, f0] = w[i - 1], [a1, f1] = w[i]; return f0 + (v - a0) * (f1 - f0) / (a1 - a0); };
 export function aim(st, id, c, p, x, y) { const o = { yaw: 0, pitch: 0, ...c }; for (let i = 0; i < 6; i++) { const cam = st.camera(id, o), s = st.project(cam, p), k = 57.3 * cam.tan[1] / 960; o.yaw += (s.x - x) * k; o.pitch -= (s.y - y) * k; } return o; }
 
 // ---- the flood: a long high swell with a sea of its own on it

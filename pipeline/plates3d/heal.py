@@ -3,7 +3,8 @@
     the foot. The hidden black gets the colour of what is visible round it.
  2. Behind the crest of a hill the hidden far ground gets the colour of the building in front of it, and the gaps in the grass on the crest get
     the depth of the grass: no steps along the crest.
- 3. The clouds lie on the calm sea as wide upright bands that look like rays: they are evened out along the rows, the ripples stay.
+ 3. The clouds lie on the calm sea as wide upright bands that look like rays: they are evened out along the rows, the ripples stay. A sea that is
+    seen only through an opening (a gate) stays as it was.
  4. <layer>=<metres>: near and far buildings of one layer become two layers (the near one: <layer>_n), so that the corner of the near house stays clean
     when the camera moves past it.
 The first call keeps the rendered picture beside the plate as <layer>_raw.png; a later call starts from it again."""
@@ -55,27 +56,27 @@ def heal(name, shot):
         p = d / f"{n}.png"; raw = d / f"{n}_raw.png"
         if not raw.exists():
             shutil.copy2(p, raw)
-        a = np.asarray(Image.open(raw).convert("RGBA")).astype(float); rgb, al = a[..., :3], a[..., 3] > 127; lum = rgb.max(-1); z = Z[n][0]
+        a = np.asarray(Image.open(raw).convert("RGBA")).astype(float); rgb, al = a[..., :3], a[..., 3] > 127; lum = rgb.max(-1); z = Z[n][0]; seen = al & (z >= ground); dark = min(30.0, 0.5 * float(np.percentile(lum[seen & (lum > 6)], 20))) if (seen & (lum > 6)).any() else 30.0    # below this it is hidden black, not a wall in the shade
         if n == "back":
             cover = np.zeros(al.shape, bool)
             for q in L[1:]:
                 b = np.asarray(Image.open(d / f"{q}.png").convert("RGBA"))[..., 3] > 127; cover |= b
-            bad = al & (lum < 30) & nd.binary_dilation(cover, iterations=3); bad = nd.binary_dilation(bad, iterations=3) & al; ok = al & ~bad & (Z[n][1] < 0.5)
+            bad = al & (lum < dark) & nd.binary_dilation(cover, iterations=3); bad = nd.binary_dilation(bad, iterations=3) & al; ok = al & ~bad & (Z[n][1] < 0.5)
         else:
-            under = al & (z < ground); bad = under | (al & nd.binary_dilation(under, iterations=2) & (lum < 30)); ok = al & ~bad & (lum > 30); a[..., 3][under & ~nd.binary_dilation(ok, iterations=4)] = 0
+            under = al & (z < ground); bad = under | (al & nd.binary_dilation(under, iterations=2) & (lum < dark)); ok = al & ~bad & (lum > dark); gone = under & ~nd.binary_dilation(ok, iterations=4); a[..., 3][gone | (nd.binary_dilation(gone, iterations=3) & ~al)] = 0
         new = fill(rgb, ok, bad) if bad.any() and ok.any() else rgb
         if n == "back":
-            step = al & (z < 0.8 * nd.maximum_filter(z, 13)); best = z.copy(); e = np.asarray(Image.open(d / "back_d.png").convert("RGB")); Image.fromarray(e).save(d / "back_d_raw.png")
-            q = np.where(step & (Z[n][1] < 0.5), nd.grey_closing(z, 17), z); Image.fromarray(np.dstack([q >> 8, q & 255, e[..., 2]]).astype(np.uint8)).save(d / "back_d.png")    # the gaps between the blades of grass on a crest go with the grass
+            step = al & (z < 0.8 * nd.maximum_filter(z, 13)) & nd.binary_dilation((nd.maximum_filter(z, 3) > 1.25 * z) & (z > meta["near"] / 400 * 65535) & (Z[n][1] < 0.5), iterations=7) & (Z[n][1] < 0.5); best = z.copy(); e = np.asarray(Image.open(d / "back_d.png").convert("RGB")); Image.fromarray(e).save(d / "back_d_raw.png")
+            q = np.where(step, nd.grey_closing(z, 17), z); Image.fromarray(np.dstack([q >> 8, q & 255, e[..., 2]]).astype(np.uint8)).save(d / "back_d.png")    # the gaps between the blades of grass on a crest go with the grass
             for q in L[1:]:
                 b = np.asarray(Image.open(d / f"{q}.png").convert("RGBA")).astype(float); on = step & (b[..., 3] > 200) & (Z[q][0] > best); new[on] = b[on][:, :3]; best[on] = Z[q][0][on]
-        sea = Z[n][1] > 0.5
-        if n == "back" and sea.mean() > 0.01:
-            m = nd.binary_erosion(sea, iterations=2).astype(float); g = nd.gaussian_filter(m, (5, 26)) + 1e-6; row = m.sum(1) + 1e-6; soft = nd.gaussian_filter1d(row, 9)
+        sea = Z[n][1] > 0.5; open_ = sea & ~cover if n == "back" else sea                              # seen through a gate it is too narrow for bands: it stays as it was
+        if n == "back" and sea.mean() > 0.01 and open_.any(0).mean() > 0.5:
+            m = nd.binary_erosion(sea & ~bad, iterations=2).astype(float); g = nd.gaussian_filter(m, (5, 26)) + 1e-6; row = m.sum(1) + 1e-6; soft = nd.gaussian_filter1d(row, 9)
             for i in range(3):
                 low = nd.gaussian_filter(new[..., i] * m, (5, 26)) / g; mean = nd.gaussian_filter1d((new[..., i] * m).sum(1), 9) / soft
                 new[..., i] = np.where(m > 0, new[..., i] * np.clip(mean[:, None] / np.maximum(low, 1), 0.6, 1.6), new[..., i])
-        a = np.dstack([np.clip(new, 0, 255), a[..., 3]]).round().astype(np.uint8); Image.fromarray(a, "RGBA").save(p); print(name, shot, n, f"hidden {bad.mean() * 100:.1f} %", f"sea {sea.mean() * 100:.0f} %", flush=True)
+        a = np.dstack([np.clip(new, 0, 255), a[..., 3]]).round().astype(np.uint8); Image.fromarray(a, "RGBA").save(p); print(name, shot, n, f"hidden {bad.mean() * 100:.1f} %", f"dark {dark:.0f}", f"sea {sea.mean() * 100:.0f} %", flush=True)
     (d / "meta.json").write_text(json.dumps(meta))
     if cut:
         split(d, meta, cut.split("=")[0], float(cut.split("=")[1]))

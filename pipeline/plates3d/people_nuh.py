@@ -128,16 +128,27 @@ def on_floor(rs, seed):
     rs[..., :2] = np.where(on[..., None], c + q / r[..., None] * out[..., None], rs[..., :2]); rs[..., 2] = np.where(on, np.maximum(h, .008), z); return rs
 
 
-def over(hs, rs, w, gap=.012, sink=.026):
+def over(hs, rs, w, drawn=None, gap=.012, sink=.026):
     """The cloak lies on the robe: a point of it that the cloth left under the robe comes out again, and the robe goes in a little wherever the cloak lies over it."""
     from mathutils.bvhtree import BVHTree
     F = [tuple(int(k) for k in q) for q in P.robe(w)["f"]]; C = [tuple(int(k) for k in q) for q in cloak(w, 0.0)["f"]]; Q = np.array([(*q, q[-1])[:4] for q in F]); hs, rs = np.array(hs, float), np.array(rs, float)
-    for h, r in zip(hs, rs):
+    e = math.radians(P.ELEV); eye = rot(-P.ACTIONS["cover"]["yaw"]) @ V(0, -P.DIST * math.cos(e), P.DIST * math.sin(e)) + V(0, 0, .85)
+    for h, r, deep in zip(hs, rs, [.13 * float(sm(.05, .45, x)) for x in (drawn or [0.0] * len(rs))]):
         nq = np.cross(r[Q[:, 2]] - r[Q[:, 0]], r[Q[:, 3]] - r[Q[:, 1]]); N = np.zeros_like(r); [np.add.at(N, Q[:, k], nq) for k in range(4)]; N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
         T = BVHTree.FromPolygons([tuple(v) for v in r], F); hit = [(k, *q[:3]) for k, v in enumerate(h) if (q := T.find_nearest(tuple(v), .07))[0] is not None]
         ix = np.array([q[0] for q in hit]); L = np.array([q[1] for q in hit]); n = np.array([N[list(F[q[3]])].mean(0) for q in hit]); mid = r[r[:, 2] > .9][:, :2].mean(0); body = np.abs(L[:, 0] - mid[0]) < .12
         sign = np.sign(np.median(np.sum((L[body, :2] - mid) * n[body, :2], 1))); n *= sign; N *= sign; g = np.sum((h[ix] - L) * n, 1); h[ix] += n * np.where(g < gap, gap - g, 0)[:, None]
         K = BVHTree.FromPolygons([tuple(v) for v in h], C); up = np.nonzero(r[:, 2] > .80)[0]; cov = np.array([K.ray_cast(tuple(r[k] - N[k] * .004), tuple(N[k]), .09)[0] is not None for k in up], bool); r[up[cov]] -= N[up[cov]] * sink
+        # the lifted sleeve tears through the cloak: whatever of it the camera sees less than `deep` before the cloak goes straight back behind it
+        if deep <= .004:
+            continue
+        go = np.zeros(len(r)); ray = r - eye; dist = np.linalg.norm(ray, axis=1); ray /= dist[:, None]
+        for k in up:
+            q = K.ray_cast(tuple(r[k] - ray[k] * .002), tuple(ray[k]), deep); go[k] = q[3] + .016 if q[0] is not None else 0
+        E = np.concatenate([Q[:, [k, (k + 1) % 4]] for k in range(4)])
+        for _ in range(2):                                                                          # and the ring around it, so that no torn edge stays before the cloak
+            top = go.copy(); [np.maximum.at(top, E[:, i], .92 * go[E[:, 1 - i]]) for i in (0, 1)]; go = top
+        r += ray * go[:, None]
     return rs, hs
 
 
@@ -166,10 +177,10 @@ def simulate(man, action, times=None, tag=None):
         rs, hs, MS, PS = _simulate(man, action, times, tag); return (on_floor(rs, w["seed"]) if action == "sit" else rs), hs, MS, PS
     ts = list(times if times is not None else P.ACTIONS[action]["t"]); fps = P.FPS; pre, lead = 20, 1.6; at = [pre + (t + lead) * fps for t in ts]; n = int(max(at)) + 2; T = [(k - pre) / fps - lead for k in range(n)]
     head = w["head"]; w["head"] = {"cap": "#8a6a48"}; rv, *_ = _simulate(man, action, T[pre:], f"{tag or action}_robe"); w["head"] = head                                  # the robe alone, at every moment
-    rv = np.concatenate([np.repeat(rv[:1], pre, 0), rv]); rs = np.array([rv[int(x)] * (1 - x % 1) + rv[int(x) + 1] * (x % 1) for x in at]); pose = P.ACTIONS[action]["pose"]; PS = [pose(t, w) for t in ts]; MS = [P.solve(p) for p in PS]
+    rv = np.concatenate([np.repeat(rv[:1], pre, 0), rv]); rs = np.array([rv[int(x)] * (1 - x % 1) + rv[int(x) + 1] * (x % 1) for x in at]); pose = P.ACTIONS[action]["pose"]; PS = [pose(t, w) for t in ts]; MS = [P.solve(p) for p in PS]; DR = [edge_at(t) if action == "cover" else 0.0 for t in ts]
     f_ = P.SIM / f"{man}_{tag or action}_cloak.npz"; key = hashlib.md5(rs.round(4).tobytes() + str([ts, head]).encode() + Path(__file__).read_text().split("# " + "-" * 66 + " the cloak")[1].split("def look")[0].encode()).hexdigest()
     if f_.exists() and str((d := np.load(f_, allow_pickle=True))["key"]) == key:
-        return *over(d["head"], rs, w), MS, PS
+        return *over(d["head"], rs, w, DR), MS, PS
     want = sorted({k for x in at for k in (int(x), int(x) + 1)})
     M = [P.solve(pose(max(t, -lead), w)) for t in T]; fresh(); R = P.robe(w); hv, hf = P.head_mesh(False); hW = P.weights(hv, ["neck", "head"], 7); hW[hv[:, 2] > 1.56] = (0, 1); bv, bf, bW = P.body(w)
     keep = R["v"][:, 2] > .55; use = np.nonzero(keep)[0]; inv = -np.ones(len(keep), int); inv[use] = np.arange(len(use)); fk = [[int(inv[i]) for i in q] for q in R["f"] if all(keep[i] for i in q)]
@@ -179,7 +190,7 @@ def simulate(man, action, times=None, tag=None):
     m = cloth(c, pin, mass=.22, bend=.10, stiff=10, air=1.6, q=6); m.settings.use_dynamic_mesh = True; hs = step([c], n, want)["cloak"]
     for q in P.SIM.glob(f"{P.os.getpid()}_*.pc2"):
         q.unlink()
-    hs = np.array([hs[int(x)] * (1 - x % 1) + hs[int(x) + 1] * (x % 1) for x in at]); np.savez(f_, head=hs.astype(np.float32), key=key); print(f"{man} {action}: cloak {n} steps", flush=True); return *over(hs, rs, w), MS, PS
+    hs = np.array([hs[int(x)] * (1 - x % 1) + hs[int(x) + 1] * (x % 1) for x in at]); np.savez(f_, head=hs.astype(np.float32), key=key); print(f"{man} {action}: cloak {n} steps", flush=True); return *over(hs, rs, w, DR), MS, PS
 
 
 # ------------------------------------------------------------------ the drawn man
@@ -188,6 +199,9 @@ class Man(P.Man):
         old = P.head_cloth; P.head_cloth = lambda w: cloak(w, 0.0)                                      # the cloak instead of the plain head cloth
         super().__init__(man); P.head_cloth = old
         v, f = point_mesh()
+        for k in "LR":                                                                              # the whole forearm: the sleeve of a lifted arm slides back from the wrist
+            P.bpy.data.objects.remove(self.o["fore" + k]); u = (.98, .85, .62, .38, .16, .06, 0)
+            self.put("fore" + k, *P.pipe([J["farm" + k] * q + J["hand" + k] * (1 - q) for q in u], np.array([.020, .034, .037, .0345, .030, .0288, .0285])), self.o["face"].data.materials[0])
         for s, k in ((1, "L"), (-1, "R")):
             self.put(f"hand{k}_point", v * V(s, 1, 1) + J["hand" + k], f if s > 0 else [q[::-1] for q in f], self.o["face"].data.materials[0])
 

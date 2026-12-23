@@ -1,5 +1,6 @@
 // 3D sets: the camera must never see past the edge of a plate (an empty corner). Checks every 0.2 s of the film.
 //   node renderer/tests/set3d_check.mjs --data data/story_movie/<id>/render_data.json
+// GAP: in a shot with a live sea ('water') and a sky, this check does not see where a plate ends (sea and sky fill the hole): look at the left and right edges by eye.
 import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { launchBrowser } from '../browser.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), DATA = process.argv[process.argv.indexOf('--data') + 1];
