@@ -865,11 +865,11 @@ class Man:
         return v
 
     def under_hem(self, v, rv, an, kn):
-        """A bare leg ends at the hem as the camera sees it, so that no calf ever shows through the cloth."""
+        """Above the hem, as the camera sees it, a bare leg steps back behind the cloth, so that no calf ever shows through it."""
         h = rv[self.hem]; _, f, r, _u = self.cv; q = an + (kn - an) * (float(h[:, 2].mean()) - an[2]) / (kn[2] - an[2]); x = (h - q) @ r; near = np.abs(x) < .075
         if near.any():
-            h, x = h[near], x[near]; d = h @ f; k = d < d.min() + .04; h, x = h[k], x[k]; o = np.argsort(x)                # the hem in front, left to right
-            v = v.copy(); v[:, 2] = np.minimum(v[:, 2], np.maximum(an[2] + .03, np.interp((v - q) @ r, x[o], h[o, 2]) + .003))
+            h, x = h[near], x[near]; d = h @ f; k = d <= (d.min() + d.max()) / 2; h, x = h[k], x[k]; o = np.argsort(x)          # the hem in front, left to right
+            z = np.maximum(an[2] + .03, np.interp((v - q) @ r, x[o], h[o, 2])); v = v.copy(); v[:, 2] = np.minimum(v[:, 2], z + .07); v += (.11 * sm(z - .012, z + .012, v[:, 2]))[:, None] * f
         return v
 
     def solid(self, vf, mat, k):
