@@ -401,13 +401,15 @@ def cmd_publish_yt(story, _n=None):
         key = f"{story['id']}_part{part['n']}_yt" if part else f"{story['id']}_long_yt"
         vid = out / (f"{story['id']}_part{part['n']}_yt.mp4" if part else f"{story['id']}_long_yt.mp4")
         sha = sha256(vid)
-        if key in ledger and ledger[key]["video_sha256"] == sha:
+        key = SB.version_key(ledger, key, sha)
+        if not key:
             continue
+        notes = SB.reviewer_notes(story, part)
         cover, preview, pdf = vid.with_name(vid.stem + "_cover.jpg"), vid.with_name(vid.stem + "_preview.mp4"), vid.with_name(vid.stem + "_review.pdf")
         run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-frames:v", "1", "-q:v", "2", cover], "cover")
         run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-vf", "scale=720:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "27",
              "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", preview], "720p preview")
-        SB.review_pdf(vid, pdf)
+        SB.review_pdf(vid, pdf, notes=notes)
         ns = [part["n"]] if part else [pp["n"] for pp in story["parts"]]
         rds = [SB.load(ROOT / "data" / "story_movie" / f"{story['id']}_p{x}_yt" / "render_data.json") for x in ns]
         allv = [v for rd in rds for v in rd["story"]["verses"]]
@@ -423,7 +425,7 @@ def cmd_publish_yt(story, _n=None):
                           "📲 تابعنا على إنستغرام: @without_riya2", "",
                           "#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء" + (" #Shorts" if part else "")]).strip()
         title = (f"{head} | {story['series_ar']}")[:100]
-        name = f"Story YouTube - {story['story_ar']} - " + (f"{part['n']}-{nparts} {part['title_ar']}" if part else "full") + f" - {key}"
+        name = f"Story YouTube - {story['story_ar']} - " + (f"{part['n']}-{nparts} {part['title_ar']}" if part else "full") + f" - {key.split('@')[0]}" + (f" - v{key.split('@v')[1]}" if "@v" in key else "")
         badges = ["قصص الأنبياء", story["story_ar"], "Reel 9:16" if part else "Long video", "YouTube version", "Needs review"] + (["Voice flagged"] if flagged else [])
         items.append((key, sha, {
             "name": name[:190], "category": "MARKETING_VIDEO", "folder": f"stories/{story['id']}", "badges": badges, "channels": ["YOUTUBE"],
@@ -434,7 +436,8 @@ def cmd_publish_yt(story, _n=None):
                                                      "Prophets appear only as labelled light figures; other people are faceless."},
                        {"label": "Note", "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). "
                                                  "Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it)."
-                                                 + (f" Voice pieces to listen to: {', '.join(flagged)}." if flagged else "")}],
+                                                 + (f" Voice pieces to listen to: {', '.join(flagged)}." if flagged else "")
+                                                 + "".join(f"\n- {x}" for x in notes)}],
             "tags": ["prophet-stories", story["id"], "youtube-version", "status-needs-review"], "keywords": ["prophets", "story", "tafsir"],
             "description": f"[NEEDS REVIEW] {key} · narration only (Al-Muyassar verbatim slices) · video sha256 {sha[:12]}",
             "files": [{"source": str(vid)}, {"source": str(preview), "versionType": "PREVIEW"},
@@ -479,6 +482,7 @@ def cmd_schedule_yt(story, _n=None):
     for pt in story["parts"]:
         plan.append((f"{story['id']}_part{pt['n']}_yt", "YT_SHORT", H.iso(d0 + dt.timedelta(days=pt["n"] - 1), "12:00")))
     plan.append((f"{story['id']}_long_yt", "YT_VIDEO", H.iso(d0 + dt.timedelta(days=nparts - 1), "20:00")))
+    plan = [(SB.latest_key(ledger, k), kind, at) for k, kind, at in plan]           # always the newest upload (@v2, ...)
     rec_p = ROOT / "publish" / "schedule" / f"youtube_{story['id']}.json"
     rec = SB.load(rec_p) if rec_p.exists() else {"note": "narration-only version on YouTube (owner 2026-12-22)", "items": {}}
     tpl = {"titleLabel": "YouTube title", "descriptionLabel": "YouTube description", "categoryId": "27", "privacy": "public"}

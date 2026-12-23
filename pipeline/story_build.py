@@ -352,8 +352,49 @@ PLATFORM = "without_riyaa"
 LEDGER = ROOT / "publish" / "ledger_stories.json"
 
 
-def review_pdf(video, pdf, n=12, cols=4):
-    """The review sheet: n frames of the reel in a grid (one PDF page)."""
+def version_key(ledger, key, sha):
+    """The ledger key for this film: None if this very file is already on the hub, `key` for the first upload, then key@v2, key@v3 ..."""
+    mine = {k: v for k, v in ledger.items() if k.split("@")[0] == key}
+    if any(v["video_sha256"] == sha for v in mine.values()):
+        return None
+    return f"{key}@v{len(mine) + 1}" if mine else key
+
+
+def latest_key(ledger, key):
+    """The newest uploaded version of `key`."""
+    return max((k for k in ledger if k.split("@")[0] == key), key=lambda k: int(k.split("@v")[1]) if "@v" in k else 1)
+
+
+def reviewer_notes(story, part):
+    """What a human reviewer must know (movie.review_notes in the story file): of one part, or of all of them for the long film."""
+    notes = story.get("movie", {}).get("review_notes", {})
+    return [x for pt in ([part] if part else story["parts"]) for x in notes.get(str(pt["n"]), [])]
+
+
+def notes_page(notes, size):
+    """The reviewer's notes as a page of the review sheet (Arabic, right to left)."""
+    from PIL import Image, ImageDraw, ImageFont
+    page = Image.new("RGB", size, (240, 236, 228)); d = ImageDraw.Draw(page)
+    font = lambda px: ImageFont.truetype(str(ROOT / "renderer" / "fonts" / "ScheherazadeNew-Regular.ttf"), px)   # noqa: E731
+    head, body, x, y = font(46), font(34), size[0] - 70, 60
+    d.text((x, y), "ملاحظات للمراجع", font=head, fill=(31, 77, 63), anchor="ra", direction="rtl", language="ar"); y += 110
+    for i, note in enumerate(notes, 1):
+        line, lines = "", []
+        for w in f"{str(i).translate(AR_DIGITS)}. {note}".split():
+            if line and d.textlength(f"{line} {w}", font=body, direction="rtl", language="ar") > size[0] - 140:
+                lines.append(line); line = w
+            else:
+                line = f"{line} {w}".strip()
+        for ln in lines + [line]:
+            d.text((x, y), ln, font=body, fill=(40, 40, 40), anchor="ra", direction="rtl", language="ar"); y += 62
+        y += 34
+    if y > size[1]:
+        raise SystemExit("the reviewer's notes do not fit on one page")
+    return page
+
+
+def review_pdf(video, pdf, n=12, cols=4, notes=()):
+    """The review sheet: n frames of the reel in a grid (one PDF page), then the notes for the reviewer if there are any."""
     from PIL import Image
     dur = probe_dur(video)
     tmp = pdf.with_suffix("")
@@ -369,7 +410,7 @@ def review_pdf(video, pdf, n=12, cols=4):
     sheet = Image.new("RGB", (cols * w + (cols + 1) * 16, rows * h + (rows + 1) * 16), (240, 236, 228))
     for i, im in enumerate(frames):
         sheet.paste(im, (16 + (i % cols) * (w + 16), 16 + (i // cols) * (h + 16)))
-    sheet.save(pdf, "PDF", resolution=100)
+    sheet.save(pdf, "PDF", resolution=100, save_all=True, append_images=[notes_page(notes, sheet.size)] if notes else [])
 
 
 def cmd_publish(story, upload=False, out=None, movie=False):
@@ -384,15 +425,15 @@ def cmd_publish(story, upload=False, out=None, movie=False):
         vid = out / (f"{story['id']}_part{part['n']}.mp4" if part else f"{story['id']}_long.mp4")
         key = f"{story['id']}_part{part['n']}" if part else f"{story['id']}_long"
         sha = sha256(vid)
-        if key in ledger and ledger[key]["video_sha256"] == sha:
+        key = version_key(ledger, key, sha)
+        if not key:
             continue
-        if key in ledger:
-            key = f"{key}@v{sum(1 for k in ledger if k.split('@')[0] == key) + 1}"
+        notes = reviewer_notes(story, part)
         cover, preview, pdf = vid.with_name(vid.stem + "_cover.jpg"), vid.with_name(vid.stem + "_preview.mp4"), vid.with_name(vid.stem + "_review.pdf")
         run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-frames:v", "1", "-q:v", "2", cover], "cover")
         run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-vf", "scale=720:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "27",
              "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", preview], "720p preview")
-        review_pdf(vid, pdf)
+        review_pdf(vid, pdf, notes=notes)
         verses = sorted({int(p["verse"].split(":")[1]) for pt in ([part] if part else story["parts"]) for p in pt["narration"]})
         allv = [n for pt in ([part] if part else story["parts"]) for ps in pt["passages"] for n in (v["verse_number"] for v in source_of(ps)["verses"])]
         v0, v1 = str(min(allv)).translate(AR_DIGITS), str(max(allv)).translate(AR_DIGITS)
@@ -422,7 +463,8 @@ def cmd_publish(story, upload=False, out=None, movie=False):
                                                         if movie else "An AI Arabic voice reads the Al-Muyassar tafsir over animated scenes, then the verses are recited by Yasser ad-Dussary. ")
                                                      + "Prophets appear only as labelled light figures; other people are faceless."},
                        {"label": "Note", "text": "Contains Quran recitation: do not publish to YouTube (copyright)." +
-                                                 (f" Voice pieces to listen to: {', '.join(flagged)}." if flagged else "")}],
+                                                 (f" Voice pieces to listen to: {', '.join(flagged)}." if flagged else "") +
+                                                 "".join(f"\n- {x}" for x in notes)}],
             "tags": ["prophet-stories", story["id"], "status-needs-review"],
             "keywords": ["quran", "prophets", "story"],
             "description": f"[NEEDS REVIEW] {key} · narration: Al-Muyassar (verbatim slices, verses {', '.join(map(str, verses))}) · video sha256 {sha[:12]}",
