@@ -26,7 +26,7 @@ def on(s, r=0.0, up=0.0):
 _b = on(4.6, 3.5)
 SHOTS = {
     "b1": view((-15.2, -9.6, 1.90), (-10.6, 10.0), .43, 56, (1.40, 1.20)),        # the pairs go up, seen from behind and the side; the hull fills the picture
-    "b2": ((_b[0], _b[1], 1.62), on(4.6, 0, -.12), 56, (1.42, 1.18)),            # beside the ramp, low: legs and backs pass
+    "b2": ((_b[0], _b[1], on(4.6)[2] + .38), on(4.6, 0, .30), 56, (1.42, 1.18)),            # beside the ramp, low: legs and backs pass
 }
 MARKS = {}
 

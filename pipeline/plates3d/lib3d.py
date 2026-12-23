@@ -11,12 +11,19 @@ Run through render3d.py. Places and objects only; people come from people.py as 
 """
 import json
 import math
+import os
 import time
 from pathlib import Path
 
-import bpy
-import numpy as np
-from mathutils import Vector
+if not os.environ.get("RENDER_HEAVY"):         # a draft (not started by heavy.sh): if memory runs out, the kernel stops this one, never the film being exported
+    try:
+        Path("/proc/self/oom_score_adj").write_text("900")
+    except OSError:
+        pass
+
+import bpy  # noqa: E402
+import numpy as np  # noqa: E402
+from mathutils import Vector  # noqa: E402
 
 rng = np.random.default_rng(65)
 DENSITY = 0.92                                 # plate pixels per final pixel (final: 1080 x 1920)
@@ -147,7 +154,6 @@ def gate(kind, need_gb=5.0):
     """Wait for our turn: one process per kind (plate | look) and enough free memory. Blender takes 3.5-5 GB and this
     machine has 15: several at once were killed without a word (2026-12-23). Held until the process ends."""
     import fcntl
-    import os
     f = open(f"/tmp/lib3d_{kind}.gate", "w"); fcntl.flock(f, fcntl.LOCK_EX); _GATES.append(f)
     if kind != "look":
         os.nice(5)                                             # quick looks go first
