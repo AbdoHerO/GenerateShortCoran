@@ -1,0 +1,79 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-173652.zip",
+ "badges": [
+  {
+   "name": "التحرر من الغفلة",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "التحرر من الغفلة - قلم أبي - g05",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/التحرر من الغفلة/سينما بعمق",
+   "badges": [
+    "التحرر من الغفلة",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«قلم أبي» · سلسلة التحرر من الغفلة\nالشيخ أمجد سمير · فاهم بودكاست\nفاهم 54 | سلسلة لازم تتحرر - (1) التحرر من الغفلة | مع الشيخ أمجد سمير\nEpisode time 1690.9–1740.3 s · Time is a resource like money and health, but it has no price in the sense that a pen left by your late father has no price: nothing can pay for it.\n\nAudio rights: Owned by Fahem Podcast. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fahem-54",
+    "cinematic_25d",
+    "g05"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "g05 · fahem_54 · video sha256 59fac37fe7d3",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/g05/pub/alaqat_g05.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/g05/pub/alaqat_g05_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/g05/pub/alaqat_g05_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/g05/pub/alaqat_g05_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "g05"
+ ],
+ "_video_sha256": {
+  "g05": "59fac37fe7d398d5972f694965840f8cc971fccfdf5805965e5d52949ffb5269"
+ }
+}
