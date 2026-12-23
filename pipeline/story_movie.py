@@ -118,7 +118,7 @@ def cmd_prepare(story, n):
     for item in mv["sequence"]:
         if "narrate" in item:
             vk = item["narrate"]
-            pieces = by_verse.get(vk)
+            pieces = [pc for pc in by_verse.get(vk) or [] if "pieces" not in item or pc["key"] in item["pieces"]]   # "pieces": only these keys
             if not pieces:
                 raise SystemExit(f"{vk}: no narration piece (its tafsir holds Quran wording: recite it)")
             t0 = cur
@@ -126,7 +126,7 @@ def cmd_prepare(story, n):
                 pm = meta["pieces"][pc["key"]]
                 at = cur + LEAD
                 narration.append({"start": round(at, 3), "end": round(at + pm["duration"], 3), "text": pc["text"],
-                                  "source": story["narration_source"], "verse": vk, "key": pc["key"]})
+                                  "source": SB.source_label(story, pc), "verse": vk, "key": pc["key"]})
                 src = ROOT / "data" / "story" / story["id"] / "vo" / pm["wav"]
                 segs.append({"wav": str(src), "part": "narration", "text": pc["text"], "duration": pm["duration"]})
                 cues.append({"seg": len(segs) - 1, "part": "narration", "at": round(at, 3), "end": round(at + pm["duration"], 3)})
@@ -236,22 +236,24 @@ def cmd_prepare_yt(story, n):
             ch, rng = item["recite"].split(":")
             a, b = (int(x) for x in (rng.split("-") + [rng])[:2])
             verses = [f"{ch}:{v}" for v in range(a, b + 1)]
-        told = [v for v in verses if v not in skip and by_verse.get(v)]
-        if not told:
+        only = item.get("yt_pieces", item.get("pieces"))                        # what is told there instead of the recitation
+        take = {v: [pc for pc in by_verse.get(v) or [] if only is None or pc["key"] in only] for v in verses if v not in skip}
+        told = [v for v in verses if take.get(v)]
+        if not told and only != []:                                              # "yt_pieces": [] = the scene is held without words
             raise SystemExit(f"{item}: nothing can be told there (all its verses are skipped)")
         t0 = cur
         for vk in told:
-            for pc in by_verse[vk]:
+            for pc in take[vk]:
                 pm = meta["pieces"][pc["key"]]
                 at = cur + LEAD
                 narration.append({"start": round(at, 3), "end": round(at + pm["duration"], 3), "text": pc["text"],
-                                  "source": story["narration_source"], "verse": vk, "key": pc["key"]})
+                                  "source": SB.source_label(story, pc), "verse": vk, "key": pc["key"]})
                 segs.append({"wav": str(ROOT / "data" / "story" / story["id"] / "vo" / pm["wav"]), "part": "narration",
                              "text": pc["text"], "duration": pm["duration"]})
                 cues.append({"seg": len(segs) - 1, "part": "narration", "at": round(at, 3), "end": round(at + pm["duration"], 3)})
                 cur = at + pm["duration"] + GAP
-        t1 = cur - GAP
-        if (o["end"] - o["start"]) / (t1 - t0) > MAX_RATE:   # never fast-forward the film: hold the scene in silence
+        t1 = cur - GAP if told else t0
+        if not told or (o["end"] - o["start"]) / (t1 - t0) > MAX_RATE:   # never fast-forward the film: hold the scene in silence
             t1 = t0 + (o["end"] - o["start"]) / MAX_RATE
             cur = t1 + GAP
         timeline.append({"kind": "narrate", "verses": told, "start": round(t0, 3), "end": round(t1, 3)})
