@@ -32,6 +32,9 @@ const RANK = { back: 0, far: 1, gear: 2 };
 let drawing = false;
 export const drawn = (F, c, t) => { drawing = true; try { F.draw(c, t); } finally { drawing = false; } };
 export function skies(shots, setOf) {
+  // in a dissolve his light goes out in the old picture before it comes up in the new one: the name never stands there twice
+  const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+  shots.forEach((s, i) => { const cast = s.cast, n = shots[i + 1]; s.cast = (t, u) => { const k = (s.x > 0 ? ss(0.45, 0.95, (t - s.a) / s.x) : 1) * (n?.x > 0 ? 1 - ss(0.05, 0.45, (t - n.a) / n.x) : 1); return cast(t, u).map((f) => (f.who && k < 1 ? { ...f, alpha: (f.alpha ?? 1) * k } : f)); }; });
   for (const s of shots) {
     const all = () => [...setOf(s).layers(s.id)].sort((a, b) => (RANK[a] ?? 2) - (RANK[b] ?? 2)), under = s.under;
     Object.defineProperty(s, 'layers', { get: () => (drawing && s.sky ? [] : all()) });
@@ -41,7 +44,7 @@ export function skies(shots, setOf) {
 
 // ---- the men who sit round the lamp and listen: [man, x, y, his wool, how soft]. Each looks at his light; the camera decides whether we see his back or his front.
 export const ROUND = [['seated1', -1.55, 0.55, 'a'], ['seated2', -0.85, 2.55, 'c'], ['seated2', 2.75, 2.45, 'b'], ['seated1', 3.25, -1.65, 'd'], ['seated2', -0.95, -2.20, 'b'], ['seated1', 2.25, -2.20, 'c'], ['seated1', -2.85, -1.75, 'b'], ['seated2', -3.10, -0.35, 'a'], ['seated2', 4.10, 1.40, 'a']];
-const HIDDEN = { e: [6], c: [4, 8] };                                                                        // a man who would sit behind or before his light in that view: nobody covers the name
+const HIDDEN = { e: [5], c: [3, 8] };                                                                        // a man who would sit behind or before his light in that view: nobody covers the name
 // the small lamp warms the side of a man that is turned to it (night)
 const warm = (api, at, turned) => (x, o) => { const m = api.project([at[0], at[1], 0.4]), l = api.project(LAMP), d = Math.hypot(at[0], at[1]), side = (Math.sign(l.x - m.x) || 1) * (turned ? -1 : 1), w = 0.60 * o.ppm, g = x.createLinearGradient(o.x + side * w, 0, o.x - side * w * 0.6, 0), a = 0.46 * Math.min(1, 2.1 / d); g.addColorStop(0, `rgba(255,168,88,${a})`); g.addColorStop(0.55, `rgba(255,150,70,${a * 0.30})`); g.addColorStop(1, 'rgba(255,140,60,0)'); x.globalCompositeOperation = 'source-atop'; x.fillStyle = g; x.fillRect(o.x - 1.2 * o.ppm, o.y - 1.3 * o.ppm, 2.4 * o.ppm, 1.5 * o.ppm); };
 export function round(P, st, id, hour, list = ROUND, o = {}) {

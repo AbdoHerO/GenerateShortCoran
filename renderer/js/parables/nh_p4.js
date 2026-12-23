@@ -47,9 +47,10 @@ async function setup(K_, D) {
   // ---- the ship and the ramp
   const R = { set: 'nuh_yard_ramp', grade: GREY, drift: 0.0010 }, PACE = 0.62;
   // the pairs: [kind, metres from the foot, metres to the right] at the first picture of the shot; every foot stands where it is put
-  const walk = (view, a, list) => (t) => list.map(([k, s, r]) => { const d = PACE * (own(t) - own(a)), q = H.step(k, view); return H.beast(k, view, { at: on(s + d, r), ph: (s + d) / q.stride + r }); });
+  const RISE = Math.hypot(1, 8.58 / LEN), WAY = [DIR[0] / RISE, DIR[1] / RISE, 8.58 / LEN / RISE];                  // one metre along the boards
+  const walk = (view, a, list) => (t) => list.map(([k, s, r]) => { const d = s + PACE * (own(t) - own(a)); return H.beast(k, view, { at: on(d, r), go: WAY, ph: d * RISE / H.step(k, view).stride + r }); });
   const UP = [['camel_m', 17.0, -0.55], ['camel_f', 15.6, 0.45], ['cattle_m', 12.4, -0.55], ['cattle_f', 11.3, 0.50], ['goat_m', 8.9, -0.50], ['goat_f', 8.3, 0.42], ['sheep_m', 6.4, -0.48], ['sheep_f', 5.7, 0.45], ['partridge_m', 4.2, -0.15], ['partridge_f', 3.8, 0.4]];
-  const BY = [['cattle_f', 6.1, -0.60], ['sheep_m', 4.35, 0.30], ['sheep_f', 3.75, -0.55], ['partridge_m', 3.05, 0.75], ['partridge_f', 2.75, 0.35], ['goat_m', 2.0, -0.45], ['goat_f', 1.35, 0.35]];
+  const BY = [['cattle_f', 5.55, -0.60], ['sheep_m', 3.80, 0.30], ['sheep_f', 3.15, -0.55], ['partridge_m', 2.80, 0.75], ['partridge_f', 2.50, 0.35], ['goat_m', 1.40, -0.45], ['goat_f', 0.75, 0.35]];
   const men = await people(K, ['villager1:~stand,~turn', 'villager2:stand,turn', 'villager3:stand,turn'], { grade: { ...GREY, sat: 0.80, expo: 0.98, con: 0.24 }, sun: null, base: D.basePeople });
   const flat = ocean({ seed: 3, waves: [[7, 0.018, 0], [4.1, 0.014, 35], [2.2, 0.009, -45]], chop: 0.12, wind: 160 }), tide = (t) => t < T.still ? -0.6 : L(-0.16, 0.40, io(P(t, T.still - 1.5, T.out + 2.5)));
   const him = (at, t, o = {}) => light('nuh', 0, { at, tilt: 0.012 * Math.sin(own(t) * 1.1), ...o }), HERE = [-12.6, -0.6], HIGH = on(15.6, 0);
@@ -63,7 +64,7 @@ async function setup(K_, D) {
     { a: T.floor, b: T.pour, ...O, ...pool(), cam: (u) => ({ x: L(-0.22, 0.10, io(u)), y: L(-0.70, -0.62, io(u)), z: L(0.46, 0.64, u), yaw: L(1.5, 0.0, io(u)), pitch: L(5.0, 4.0, io(u)), zoom: L(1.07, 1.10, u) }) },
     { a: T.pour, b: T.load, ...O, ...pool(), cam: (u) => ({ x: L(0.10, -0.25, u), y: L(0.05, 0.2, io(u)), z: L(0.0, 0.5, io(u)), yaw: L(0.6, 2.2, io(u)), pitch: L(-2.6, -3.4, io(u)), zoom: L(1.06, 1.14, io(u)) }) },
     { a: T.load, b: T.by, ...R, id: 'b1', cam: (u) => ({ x: L(-0.3, 0.3, u), z: L(0, 0.8, io(u)), yaw: L(-1.0, 0.6, u), pitch: L(1.2, 1.8, u), zoom: L(1.10, 1.16, u) }), cast: walk('up', T.load, UP) },
-    { a: T.by, b: T.hull, ...R, id: 'b2', focus: { dist: 3.5, k: 1.0 }, cam: (u) => ({ x: L(-0.12, 0.12, u), y: 0, yaw: L(-0.8, 0.8, u), pitch: L(-1.0, -0.6, u), zoom: 1.02 }), cast: walk('by', T.by, BY) },
+    { a: T.by, b: T.hull, ...R, id: 'b2', focus: { dist: 3.5, k: 1.0 }, cam: (u) => ({ x: L(-0.16, 0.30, u), y: 0, yaw: L(-0.8, 0.8, u), pitch: L(-1.0, -0.6, u), zoom: 1.02 }), cast: walk('by', T.by, BY) },
     { a: T.hull, b: T.men, ...R, id: 'b1', cam: (u) => ({ x: L(-0.2, 0.2, u), y: L(0, 0.5, io(u)), z: L(2.0, 3.4, io(u)), yaw: L(-5.0, -6.0, io(u)), pitch: L(6.0, 7.4, io(u)), zoom: L(1.40, 1.46, io(u)) }) },
     { a: T.men, b: T.say, ...R, id: 'b1', focus: { dist: 13, k: 1.3 }, cam: (u) => ({ x: L(0.2, -0.1, u), z: L(-0.2, 0.6, io(u)), yaw: L(0.8, -0.8, u), pitch: L(-0.6, 0, u), zoom: 1.04 }), cast: (t) => together([back('villager2', [2.7, 0.98], t, T.men, { blur: 4 }), back('villager3', [1.7, -0.72], t, T.men, { blur: 5 }), back('villager1', [-1.4, -0.35], t, T.men, { flip: true, blur: 6 }), back('villager2', [-4.8, 0.75], t, T.men, { blur: 7 })]) },
     { a: T.say, b: T.still, ...R, id: 'b1', cam: (u) => aim(st('nuh_yard_ramp'), 'b1', { x: L(0.2, 0, u), z: L(0.6, 1.2, io(u)), zoom: L(1.12, 1.18, io(u)) }, [HERE[0], HERE[1], 0.9], L(400, 370, u), 905),
