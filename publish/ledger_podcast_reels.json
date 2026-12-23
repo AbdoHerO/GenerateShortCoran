@@ -23,6 +23,22 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0ob9tj04r20utjzpxjmxu7",
   "video_sha256": "fb940967a6849c69184681065366460e50220a1da19c67aa6b97bb87811a9942"
  },
+ "a08": {
+  "creative": "حكاية العلم - كاتب فقد وظيفته - a08",
+  "import_id": "cmy0oztb804li3dqbev8eogu6",
+  "published_at": "2026-12-23T22:18:49+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0p1pbp04s60utjcfejb7qj",
+  "video_sha256": "63223e43264ab38bc20ad9be0567358e23d6f0813744fb38f9728192664a8152"
+ },
+ "a10": {
+  "creative": "حكاية العلم - قمر لم يره أحد - a10",
+  "import_id": "cmy0oztb804li3dqbev8eogu6",
+  "published_at": "2026-12-23T22:18:49+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0p1y9u04sh0utjwokv0r3u",
+  "video_sha256": "e50e1455a170360d1592864d649c0db69d07766a7e956cf0502b350c71ec219a"
+ },
  "b01": {
   "creative": "تربية النفس - لا تحاسب والدك - b01",
   "import_id": "cmxzxl9hm03tg3dqbuq84z56x",
@@ -1621,6 +1637,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0knrwy04lh0utj68ts4lmq",
   "video_sha256": "86946a486ed2e7f73ce065e6156b5a07493572519fe32c1d3d2a770229704e48"
  },
+ "l07": {
+  "creative": "صمم حياتك - صباح بعد عشر سنوات - l07",
+  "import_id": "cmy0oztb804li3dqbev8eogu6",
+  "published_at": "2026-12-23T22:18:49+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0p2asv04st0utjrgfgtx22",
+  "video_sha256": "aa638c290e7eb8c3a5b9471795e6fb3ec4f7adaf49d878633da6d36a7993d28a"
+ },
  "l08": {
   "creative": "صمم حياتك - عشرة مطاعم وحياة واحدة - l08",
   "import_id": "cmy0lc3fe04hz3dqbt7pf8gbe",
@@ -1628,6 +1652,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0le3t304m70utjm3v67w6n",
   "video_sha256": "111f95b47ab53f589d64e84459145decec77955c03c6ca01ee87b630214179cb"
+ },
+ "l09": {
+  "creative": "صمم حياتك - قوة العمر القصير - l09",
+  "import_id": "cmy0oztb804li3dqbev8eogu6",
+  "published_at": "2026-12-23T22:18:49+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0p2gub04t40utjux2i6vn8",
+  "video_sha256": "f2a670af5a63d17f3b90414ad9ec745087c8a5e2b5eebd01a4e1b69431f77979"
  },
  "l10": {
   "creative": "صمم حياتك - بداية بعد التقاعد - l10",
