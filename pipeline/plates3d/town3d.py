@@ -1,6 +1,6 @@
 """The town of the people of Yunus (21:87, 37:147-148, 10:98): a wide clay town on a rise above the sea, one place for Parts 1 and 6.
 
-Base set for render3d.py; the films use its hours: town_aft.py (Part 1), town_morn.py and town_shore.py (Part 6). The toolkit of
+Base set for render3d.py; the films use its hours: town_aft.py (Part 1), town_morn.py, town_lane.py and town_shore.py (Part 6). The toolkit of
 village3d.py (clay, wood, jars, grass) with other house shapes: tall houses with pilasters, rooms on the roofs, outside stairs, roofs of
 reed, a town wall with one arched gate, olive trees. The tafsirs do not name the town, so nothing here points to a known one. Only
 places and objects: no person, nothing of a later time (no dome, tower, crescent, glass, iron), nothing broken or threatening.
@@ -290,12 +290,12 @@ def town(s, morning=False, doors=False, beach=None, tint=(1.36, 1.20, 0.98), hil
         x, y, _ = B(0, o, out, 0)[0]; v.jar(s, x, y, (0.72, 0.52, 0.62)[k], k, H)
     x, y, z = A(0, -1.4, 0.45, 0.2)[0]; boxes(s, "bench", [(x, y, z)], [(1.5, 0.27, 0.24)], T[1], H, [0.03], 7)
     v.jar(s, *A(0, 3.6, 0.5, 0)[0][:2], 0.66, 5, H); tree(s, -4.8, 46.2, 4.6, 0, "gear"); boxes(s, "treering", [(-4.8 + 0.95 * math.cos(a), 46.2 + 0.95 * math.sin(a), s.gz(-4.8, 46.2) + 0.12) for a in np.arange(0, 6.2, 0.52)], [(0.24, 0.13, 0.16)] * 12, T[3], "gear", [a + math.pi / 2 for a in np.arange(0, 6.2, 0.52)], 8)
-    # the lane with the doors, east of the square: (house, door) as in LANE of yn_p6.js
+    # the lane with the doors, east of the square: the same three doors stand in DOOR of yn_p6.js
     kd = "both" if doors else "shut"; dl = "doors" if doors else None
     L1 = big(s, 25.0, 29.6, 6.6, 5.6, 4.6, 0.62, H, 60, T[3], [(0, 0.7, 1.15, 2.1, kd)], [(0, -1.5, 1.75, 0.55, 0.65, 0)], beams=3.9, door_layer=dl, shutters=sh, room=(-0.8, 3.2, 2.4))
     big(s, 35.4, 31.0, 6.8, 5.8, 5.6, -0.66, H, 61, T[0], [(0, -0.9, 1.15, 2.1, kd)], [(0, 1.6, 1.8, 0.5, 0.65, 0), (0, 0.9, 3.9, 0.45, 0.7, 0)], pil=1.6, door_layer=dl, shutters=sh)
     big(s, 30.2, 44.0, 7.8, 6.0, 6.0, 0.05, H, 62, T[1], [(0, -0.7, 1.2, 2.15, kd)], [(0, 1.9, 1.85, 0.55, 0.65, 0), (0, -2.6, 4.1, 0.45, 0.7, 0), (0, 1.0, 4.1, 0.45, 0.7, 0)], beams=5.3, door_layer=dl, shutters=sh, room=(1.6, 3.6, 2.5))
-    big(s, 22.0, 39.0, 6.4, 6.0, 5.4, 0.50, H, 63, T[2], [(0, 1.6, 1.1, 2.05, kd)], [(0, -0.6, 3.6, 0.45, 0.6, 0)], pil=1.5, door_layer=dl)
+    big(s, 22.0, 39.0, 6.4, 6.0, 5.4, 0.50, H, 63, T[2], [(0, 1.6, 1.1, 2.05, "shut")], [(0, -0.6, 3.6, 0.45, 0.6, 0)], pil=1.5)
     big(s, 39.6, 39.6, 6.6, 6.0, 4.4, -0.45, H, 64, T[2], [(0, -1.4, 1.1, 2.05, "shut")], [(0, 1.0, 1.75, 0.5, 0.6, 0)], beams=3.7, shutters=sh)
     v.jar(s, *L1(0, -0.6, 0.45, 0)[0][:2], 0.66, 1, H); v.jar(s, *L1(0, -1.1, 0.6, 0)[0][:2], 0.48, 2, H); tree(s, 33.9, 38.2, 4.0, 1, "gear")
     # the rest of the town: rows that climb the rise

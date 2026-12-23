@@ -52,7 +52,7 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
 | 1 رحيل إلى البحر | 49.5 s | town + sea writer | in work | | | |
 | 2 وسط الأمواج | 27.7 s | sea writer | done | lead, owner | done 13:02 | |
 | 3 دعاء في الأعماق | 56.2 s | sea writer | done with 21:88 recited, both checks passed (13:43), word «ننجي» seen at full size; export after the independent review of the story | lead: yes | | |
-| 4 نجاة من الشدة | 52.0 s | sea writer | | | | |
+| 4 نجاة من الشدة | 52.0 s | sea writer | built, both checks passed (14:08); two changes asked: readable name in the water, a second nearer view for 68:50 | lead: yes, after these | | |
 | 5 ظل في أرض خالية | 43.8 s | sea writer | | | | |
 | 6 العودة إلى قومه | 49.4 s | town writer | | | | |
 
