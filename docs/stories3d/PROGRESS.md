@@ -149,3 +149,5 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   the owner's ear. Queue: Nuh plates and sprites now stand before the Ibrahim plates (owner's order of the stories).
 - 23:05: **`musa_khidr_part3.mp4` exported and checked** (47 s, narration heard back 99 %, no black or frozen frames, sheet looked at): 11 of 12 Musa films. The export took 86 min (others 18 to 65): drafts beside it used up to two of the four cores. `draft.sh` now gives a draft one core while the queue renders.
   `videoyt 3` runs since 22:59, then the two uncut films (only the joins are drawn again), then the upload.
+- 23:35: **Nuh 4 and 6 corrected** (sheet `out/wip/nuh_p46_fixes.png`): sea behind the deck, Part 6 ends in three shots (deck, slope above the resting hull, deck; still camera in 11:46), ram inside the frame, feet hold on the planks. The sea writer now reshapes the heads of sheep and cattle (before `nuh_sprites herd` is rendered) and builds Part 7
+  on stand-ins; Yunus Part 5 goes before everything as soon as `bare3d r1` is done.
