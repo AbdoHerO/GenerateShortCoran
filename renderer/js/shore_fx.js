@@ -119,17 +119,35 @@ export function splash(c, K, api, s, at, { a = 1, size = 1, col = '226,240,244' 
     c.strokeStyle = `rgba(${col},${a * (0.30 + 0.50 * K.rnd(i, 55)) * Math.min(1, 1.5 - s)})`; c.lineWidth = Math.max(1, k0 * (0.006 + 0.016 * K.rnd(i, 54) ** 3)); c.beginPath(); c.moveTo(b.x, b.y); c.lineTo(q.x, q.y); c.stroke(); }
   c.restore();
 }
-// the fish's way in the sea (coast_more.open_way): the plate with the open furrow is laid over the same plate with the sea closed, from
-// where the fish went in out to `head` metres; both hold the same water, so only the furrow differs. No glow, a little foam at its head.
-const LAND = [-4.30, 24.20], OUT = [-0.15, 0.98869];                       // coast_more.LAND, TO
-let WM, WX;
-export function openWay(c, K, api, t, open, head, { cam = {}, grade = {}, focus, foam = '236,244,248', far = 100 } = {}) {
-  const st = api.set, D = Math.min(head, far); if (D <= 0.05) return; if (!WM) [WM, WX] = K.mk(W, H); clean(WX);
-  const at = (m, g) => st.project(api.cam, [LAND[0] + OUT[0] * m + OUT[1] * g, LAND[1] + OUT[1] * m - OUT[0] * g, 0]), n = 40, ms = [-0.9, ...Array.from({ length: n + 1 }, (_, i) => D * (i / n) ** 2)];
-  WX.filter = 'blur(4px)'; WX.beginPath(); ms.forEach((m, i) => { const q = at(m, -0.85); i ? WX.lineTo(q.x, q.y) : WX.moveTo(q.x, q.y); }); [...ms].reverse().forEach((m) => { const q = at(m, 0.85); WX.lineTo(q.x, q.y); }); WX.closePath();
-  const y0 = at(D, 0).y, y1 = at(Math.max(0, D - (head < far ? 0.8 + 0.10 * D : 0.5 * D)), 0).y + 1, G = WX.createLinearGradient(0, y0, 0, y1); G.addColorStop(0, 'rgba(0,0,0,0)'); G.addColorStop(1, 'rgba(0,0,0,1)'); WX.fillStyle = G; WX.fill();            // it closes softly at its head
-  WX.filter = 'none'; WX.globalCompositeOperation = 'source-in'; WX.drawImage(st.render(open, st.camera(open, cam), t, ['back'], { ...grade, focus }), 0, 0); WX.globalCompositeOperation = 'source-over'; c.drawImage(WM, 0, 0);
-  if (head < far) { const m = at(D, 0); c.save(); c.filter = 'blur(1px)'; for (let i = 0; i < 14; i++) { const h = K.rnd(i, 71) * 6.283, d = (0.08 + 0.34 * K.rnd(i, 72)) * (0.75 + 0.25 * Math.sin(t * 9 + i)), r = m.k * (0.04 + 0.08 * K.rnd(i, 73)); c.fillStyle = `rgba(${foam},0.20)`; c.beginPath(); c.ellipse(m.x + Math.cos(h) * d * m.k, m.y + Math.sin(h) * d * m.k * 0.4, r * 1.4, r * 0.55, 0, 0, 7); c.fill(); } c.restore(); }
+// the fish's way in the sea: the fish slips off under the surface and the water stays open behind it for a short stretch (`long` metres):
+// a soft, slightly curved hollow, as wide as the basket where the fish went in, narrowing, a little deeper blue than the sea around, with
+// low round shoulders, lost in small ripples. Drawn on the sea of the shot (its waves go on through it). No hard edge, no glow.
+// s = seconds since the fish is off.
+const LAND = [-4.30, 24.20];                                               // leap3d.LAND
+export function openWay(c, K, api, t, s, { foam = '236,246,250', deep = '62,138,180', long = 6.4, from = 54, to = 22, speed = 4.4, a = 1 } = {}) {
+  if (s <= 0) return; const st = api.set, L = long, fish = 0.55 + speed * s * (1 - 0.10 * Math.min(2, s)), D = Math.min(L, Math.max(0.2, fish - 1.05));
+  // its path: on in the direction of the leap (slantwise to the left, so that the trace lies flat on the water), then curving out to sea; degrees from +y
+  const way = [], ds = 0.1; let px = LAND[0], py = LAND[1]; for (let i = 0; i <= (L + 3) / ds; i++) { const h = K.lerp(from, to, K.clamp(i * ds / L)) * Math.PI / 180, d = [-Math.sin(h), Math.cos(h)]; way.push([px, py, ...d]); px += d[0] * ds; py += d[1] * ds; }
+  const on = (m, g = 0) => { const i = Math.max(0, Math.min(way.length - 1, Math.round(m / ds))), [x, y, dx, dy] = way[i], r = m - i * ds; return st.project(api.cam, [x + dx * r + dy * g, y + dy * r - dx * g, 0]); }, k0 = on(0).k;       // g = metres to its right (the far side)
+  const noise = (x, k) => { const i = Math.floor(x), f = x - i, e = f * f * (3 - 2 * f); return K.rnd(i, k) * (1 - e) + K.rnd(i + 1, k) * e; }, n = 40, P = [];
+  for (let i = 0; i <= n; i++) { const m = -0.30 + (D + 0.30) * i / n, u = K.clamp(m / L), h = (0.36 - 0.13 * u) * Math.min(1, (D - m) / 1.0 + 0.25) ** 0.5; P.push({ m, l: h * (0.82 + 0.36 * noise(m * 0.8 + t * 0.22, 91)), r: h * (0.82 + 0.36 * noise(m * 0.8 - t * 0.18, 95)), k: on(m).k }); }
+  const e0 = on(-0.30), e1 = on(L), fall = [[0, 0], [0.10, 0.25], [0.26, 0.9], [0.40, 1], [0.62, 0.72], [0.82, 0.3], [1, 0]], fade = (rgb, al) => { const G = c.createLinearGradient(e0.x, e0.y, e1.x, e1.y); fall.forEach(([q, v]) => G.addColorStop(q, `rgba(${rgb},${v * al * a})`)); return G; };
+  const strip = (f, g, style, blur, op) => { c.save(); c.globalCompositeOperation = op; c.filter = `blur(${(blur * k0).toFixed(1)}px)`; c.fillStyle = style; c.beginPath(); P.forEach((p, i) => { const q = on(p.m, f(p)); i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y); }); for (let i = n; i >= 0; i--) { const q = on(P[i].m, g(P[i])); c.lineTo(q.x, q.y); } c.closePath(); c.fill(); c.restore(); };
+  strip((p) => -p.l, (p) => p.r, fade(deep, 0.80), 0.05, 'darken');                                                                      // the hollow: the same water, deeper; the foam it crosses is parted ('darken' leaves darker water as it is)
+  strip((p) => -p.l * 0.95, (p) => -p.l * 0.25, fade('74,136,180', 0.46), 0.045, 'multiply');                                           // the side away from the sun
+  strip((p) => p.r * 0.35, (p) => p.r * 1.0, fade('150,220,232', 0.26), 0.035, 'screen');                                                // the side in the sun
+  // low round shoulders: broad soft swells of lighter water on both sides, uneven, fainter along the way (butt ends: round ones overlap into beads)
+  c.save(); c.lineCap = 'butt'; c.filter = `blur(${(0.022 * k0).toFixed(1)}px)`;
+  for (const [g, al, sd] of [[1, 0.66, 63], [-1, 0.58, 71]]) for (let i = 1; i <= n; i++) { const p = P[i - 1], q = P[i], u = K.clamp(q.m / L), w = (z) => g * (g > 0 ? z.r : z.l) * (1.10 + 0.16 * noise(z.m * 1.7 + g * 2, sd + 5)), A = on(p.m, w(p)), B = on(q.m, w(q)), v = al * a * K.clamp(noise(q.m * 1.1 + g * 4 - t * 0.25, sd) * 1.9 - 0.35) * K.clamp((q.m + 0.1) / 1.1) * (1 - u) ** 0.9 * K.clamp((D - q.m) / 1.1); if (v < 0.01) continue;
+    c.strokeStyle = `rgba(214,238,244,${v})`; c.lineWidth = q.k * (0.05 + 0.06 * noise(q.m * 1.5 - g * 3, sd + 9)) * (1 - 0.4 * u); c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(B.x, B.y); c.stroke(); }
+  c.restore();
+  // the fish itself, dim under the water, going off ahead of it
+  const fa = 0.34 * K.clamp(1.25 - fish / (L + 0.6)) * Math.min(1, s / 0.12); if (fa > 0.01) { c.save(); c.globalCompositeOperation = 'multiply'; c.filter = 'blur(2px)'; c.strokeStyle = `rgba(30,60,90,${fa})`; c.lineCap = 'round'; for (let i = 0; i < 9; i++) { const v = i / 9, m = fish - 0.52 * v, p = on(m, 0.05 * v * Math.sin(t * 17 - v * 4)), q = on(m - 0.07, 0.05 * v * Math.sin(t * 17 - v * 4 - 0.4)); c.lineWidth = p.k * (0.03 + 0.10 * Math.sin(Math.PI * Math.min(1, v * 0.85 + 0.12))) * 0.7; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke(); } c.restore(); }
+  // small ripples: they run off to both sides, and close over its far end
+  c.save(); c.lineCap = 'round'; c.filter = 'blur(1.4px)'; const line = (Q, al) => { for (let i = 1; i < Q.length; i++) { const w = al(i / (Q.length - 1)); if (w < 0.01) continue; c.strokeStyle = `rgba(${foam},${w * a})`; c.lineWidth = Math.max(0.8, Q[i].k * 0.017); c.beginPath(); c.moveTo(Q[i - 1].x, Q[i - 1].y); c.lineTo(Q[i].x, Q[i].y); c.stroke(); } };
+  for (const g of [-1, 1]) for (let j = 0; j < 4; j++) { const v = (t * 0.30 + j / 4) % 1, al = 0.30 * Math.sin(Math.PI * v) * Math.min(1, s / 0.8), Q = []; for (let i = 0; i <= 26; i++) { const m = 0.1 + (D - 0.1) * i / 26; Q.push(on(m, g * ((0.42 + 0.60 * v) * (1 - 0.55 * m / L) * Math.min(1, 0.45 + (D - m) / 2.5) + 0.055 * Math.sin(m * 2.9 + j * 2 + t * 1.3) + 0.03 * Math.sin(m * 6.1 - j + t * 0.9)))); } line(Q, (u) => al * Math.max(0, noise(u * 5 + j * 5 + g * 9, 61) - 0.25) * 1.3 * K.clamp((u - 0.12) / 0.3) * (1 - 0.7 * u)); }
+  const e = K.clamp((s - (L - 1.5) / speed) / 0.6); for (let j = 0; j < 4 && e > 0; j++) { const v = (t * 0.36 + j / 4) % 1, r = 0.15 + 1.1 * v, Q = []; for (let i = 0; i <= 40; i++) { const h = i / 40 * 6.283, rr = r * (1 + 0.08 * Math.sin(h * 3 + j)); Q.push(on(L * 0.86 + Math.sin(h) * rr, Math.cos(h) * rr * 0.9)); } line(Q, (u) => 0.30 * e * Math.sin(Math.PI * v) * (0.35 + 0.65 * noise(u * 8 + j * 3, 67))); }
+  c.restore();
 }
 
 // ---- transitions around a cut of the film: F.draw(ctx, t) is redrawn, so they stay pure functions of t
