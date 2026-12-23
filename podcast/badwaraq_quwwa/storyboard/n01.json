@@ -1,0 +1,948 @@
+{
+ "clip": "n01",
+ "style": "shadow_play",
+ "title": "تطفئ شمعة وتوقد جمرا",
+ "summary": "A gust throws open a man's door and his picture of an easy life falls from the wall. In the street outside, good and bad take turns at two neighbours' doors, and at night the same wind puts out one man's light and kindles the other man's coals; the second crosses the street and lights his neighbour's lantern again.",
+ "emphasis": [
+  "خير",
+  "شر",
+  "الازمات",
+  "تقويهم",
+  "تضعفهم",
+  "الحلم"
+ ],
+ "thumb_at": 43.6,
+ "no_captions": [
+  [
+   20.1,
+   20.55
+  ],
+  [
+   27.2,
+   28.2
+  ],
+  [
+   31.7,
+   31.75
+  ],
+  [
+   39.0,
+   39.1
+  ],
+  [
+   47.2,
+   47.8
+  ],
+  [
+   49.5,
+   49.6
+  ],
+  [
+   51.66,
+   51.78
+  ],
+  [
+   55.6,
+   57.5
+  ]
+ ],
+ "caption_fix": {
+  "ماشي": "ماشين",
+  "تقويه": "تقويهم"
+ },
+ "cast": {
+  "A": {
+   "kind": "man",
+   "look": 1
+  },
+  "B": {
+   "kind": "man",
+   "look": 3
+  },
+  "N": {
+   "kind": "elder",
+   "look": 2
+  },
+  "T": {
+   "kind": "man",
+   "look": 4
+  }
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "set": "home",
+   "mood": "dusk",
+   "transition": "cut",
+   "camera": {
+    "shot": "wide",
+    "side": 0.2,
+    "drift": "in"
+   },
+   "cast": {
+    "A": {
+     "x": 330,
+     "dir": 1,
+     "pose": "sit"
+    }
+   },
+   "props": [
+    {
+     "id": "ch",
+     "kind": "chair",
+     "x": 330
+    },
+    {
+     "id": "d",
+     "kind": "door",
+     "x": 830,
+     "state": 0,
+     "depth": 1
+    },
+    {
+     "id": "f",
+     "kind": "frame",
+     "x": 560,
+     "y": 520,
+     "s": 1.1,
+     "depth": 1
+    },
+    {
+     "id": "cu",
+     "kind": "cup",
+     "held_by": "A"
+    }
+   ],
+   "beats": [
+    {
+     "at": 0.1,
+     "do": "prop",
+     "id": "d",
+     "state": 1,
+     "dur": 0.35
+    },
+    {
+     "at": 0.15,
+     "do": "shake_screen",
+     "dur": 0.4
+    },
+    {
+     "at": 0.2,
+     "do": "fx",
+     "kind": "leaves",
+     "dur": 4
+    },
+    {
+     "at": 0.3,
+     "do": "fx",
+     "kind": "dust",
+     "dur": 5
+    },
+    {
+     "at": 0.9,
+     "do": "pose",
+     "who": "A",
+     "p": "stand"
+    },
+    {
+     "at": 2.3,
+     "do": "shot",
+     "shot": "medium",
+     "on": "A",
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 2.6,
+     "do": "gesture",
+     "who": "A",
+     "g": "think",
+     "dur": 1.8
+    },
+    {
+     "at": 4.7,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "A",
+      "f"
+     ],
+     "side": -0.2,
+     "drift": "in"
+    },
+    {
+     "at": 4.9,
+     "do": "move",
+     "id": "f",
+     "x": 580,
+     "y": 0,
+     "dur": 0.55
+    },
+    {
+     "at": 5.4,
+     "do": "shake_screen",
+     "dur": 0.3
+    },
+    {
+     "at": 6.4,
+     "do": "gesture",
+     "who": "A",
+     "g": "open",
+     "dur": 1.6
+    },
+    {
+     "at": 7.6,
+     "do": "shot",
+     "shot": "detail",
+     "on": "f",
+     "drift": "in"
+    },
+    {
+     "at": 8.8,
+     "do": "gesture",
+     "who": "A",
+     "g": "reach",
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": 10.3,
+   "set": "street",
+   "mood": "day",
+   "transition": "push",
+   "camera": {
+    "shot": "wide",
+    "side": -0.2,
+    "drift": "in"
+   },
+   "cast": {
+    "A": {
+     "x": 250,
+     "dir": 1
+    },
+    "B": {
+     "x": 850,
+     "dir": -1
+    },
+    "N": {
+     "x": 560,
+     "dir": -1
+    },
+    "T": {
+     "x": 1300,
+     "dir": -1,
+     "hidden": true
+    }
+   },
+   "props": [
+    {
+     "id": "d1",
+     "kind": "door",
+     "x": 90,
+     "state": 0.2,
+     "depth": 1
+    },
+    {
+     "id": "d2",
+     "kind": "door",
+     "x": 1000,
+     "state": 0.2,
+     "depth": 1
+    },
+    {
+     "id": "pl",
+     "kind": "plant",
+     "x": 700,
+     "state": 0.75,
+     "s": 1.2
+    },
+    {
+     "id": "g",
+     "kind": "gift",
+     "held_by": "N",
+     "s": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": 10.6,
+     "do": "walk_to",
+     "who": "N",
+     "x": 520,
+     "dur": 0.5
+    },
+    {
+     "at": 11.5,
+     "do": "give",
+     "from": "N",
+     "to": "A",
+     "id": "g"
+    },
+    {
+     "at": 12.2,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "A",
+      "N"
+     ],
+     "side": 0.2,
+     "drift": "in"
+    },
+    {
+     "at": 12.6,
+     "do": "gesture",
+     "who": "A",
+     "g": "chest",
+     "dur": 1.2
+    },
+    {
+     "at": 13.6,
+     "do": "drop",
+     "who": "A",
+     "id": "g",
+     "x": 390,
+     "y": 0
+    },
+    {
+     "at": 13.7,
+     "do": "exit",
+     "who": "N",
+     "to": "left",
+     "dur": 3.4
+    },
+    {
+     "at": 13.9,
+     "do": "walk_to",
+     "who": "A",
+     "x": 110,
+     "dur": 0.8
+    },
+    {
+     "at": 14.2,
+     "do": "mood",
+     "to": "gray",
+     "dur": 0.6
+    },
+    {
+     "at": 14.2,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "pl",
+      "B"
+     ],
+     "side": -0.2,
+     "drift": "in"
+    },
+    {
+     "at": 14.3,
+     "do": "fx",
+     "kind": "dust",
+     "dur": 2
+    },
+    {
+     "at": 14.4,
+     "do": "prop",
+     "id": "pl",
+     "state": 0.05,
+     "dur": 0.8
+    },
+    {
+     "at": 14.9,
+     "do": "gesture",
+     "who": "B",
+     "g": "shake_head",
+     "dur": 1
+    },
+    {
+     "at": 15.9,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.2,
+     "drift": "in"
+    },
+    {
+     "at": 16.0,
+     "do": "show",
+     "who": "T"
+    },
+    {
+     "at": 16.0,
+     "do": "run_to",
+     "who": "T",
+     "x": 460,
+     "dur": 0.9
+    },
+    {
+     "at": 16.9,
+     "do": "hold",
+     "who": "T",
+     "id": "g"
+    },
+    {
+     "at": 17.0,
+     "do": "run_to",
+     "who": "T",
+     "x": 640,
+     "dur": 0.6
+    },
+    {
+     "at": 17.2,
+     "do": "gesture",
+     "who": "B",
+     "g": "stop",
+     "dur": 1.2
+    },
+    {
+     "at": 17.9,
+     "do": "give",
+     "from": "T",
+     "to": "B",
+     "id": "g"
+    },
+    {
+     "at": 18.6,
+     "do": "exit",
+     "who": "T",
+     "to": "left",
+     "dur": 2
+    },
+    {
+     "at": 18.9,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "B",
+      "pl"
+     ],
+     "side": 0.2,
+     "drift": "in"
+    },
+    {
+     "at": 19.8,
+     "do": "fx",
+     "kind": "rain",
+     "dur": 3
+    },
+    {
+     "at": 20.8,
+     "do": "prop",
+     "id": "pl",
+     "state": 1,
+     "dur": 1.4
+    },
+    {
+     "at": 21,
+     "do": "mood",
+     "to": "warm",
+     "dur": 1.2
+    },
+    {
+     "at": 21.4,
+     "do": "gesture",
+     "who": "B",
+     "g": "open",
+     "dur": 1.4
+    },
+    {
+     "at": 22.8,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.2,
+     "drift": "out"
+    },
+    {
+     "at": 23.1,
+     "do": "mood",
+     "to": "dusk",
+     "dur": 1.6
+    },
+    {
+     "at": 23.3,
+     "do": "fx",
+     "kind": "leaves",
+     "dur": 2
+    }
+   ]
+  },
+  {
+   "at": 25.2,
+   "set": "street",
+   "mood": "night",
+   "light": 0.72,
+   "transition": "light",
+   "camera": {
+    "shot": "wide",
+    "side": 0.2,
+    "drift": "in"
+   },
+   "cast": {
+    "A": {
+     "x": 250,
+     "dir": 1
+    },
+    "B": {
+     "x": 930,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "d1",
+     "kind": "door",
+     "x": 90,
+     "state": 0,
+     "depth": 1
+    },
+    {
+     "id": "d2",
+     "kind": "door",
+     "x": 1000,
+     "state": 0,
+     "depth": 1
+    },
+    {
+     "id": "ln",
+     "kind": "lantern",
+     "x": 380,
+     "y": 360,
+     "s": 1.2,
+     "state": 1
+    },
+    {
+     "id": "br",
+     "kind": "pedestal",
+     "x": 740,
+     "s": 0.6,
+     "state": 0.2
+    },
+    {
+     "id": "fi",
+     "kind": "sun",
+     "x": 740,
+     "y": 62,
+     "s": 0.46,
+     "depth": 0.04,
+     "hidden": true
+    },
+    {
+     "id": "co",
+     "kind": "stones",
+     "x": 740,
+     "y": 66,
+     "s": 0.75
+    }
+   ],
+   "beats": [
+    {
+     "at": 26.4,
+     "do": "gesture",
+     "who": "A",
+     "g": "reach",
+     "dur": 1.4
+    },
+    {
+     "at": 28.2,
+     "do": "shot",
+     "shot": "full",
+     "on": "B",
+     "side": -0.2,
+     "drift": "in"
+    },
+    {
+     "at": 28.4,
+     "do": "gesture",
+     "who": "B",
+     "g": "reach",
+     "dur": 1.6
+    },
+    {
+     "at": 29.9,
+     "do": "fx",
+     "kind": "dust",
+     "dur": 5
+    },
+    {
+     "at": 30,
+     "do": "shake_screen",
+     "dur": 0.5
+    },
+    {
+     "at": 30.2,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.2,
+     "drift": "in"
+    },
+    {
+     "at": 30.3,
+     "do": "fx",
+     "kind": "leaves",
+     "dur": 5
+    },
+    {
+     "at": 31.2,
+     "do": "prop",
+     "id": "ln",
+     "state": 0.55,
+     "dur": 0.5
+    },
+    {
+     "at": 31.4,
+     "do": "gesture",
+     "who": "A",
+     "g": "stop",
+     "dur": 1.6
+    },
+    {
+     "at": 33.4,
+     "do": "shot",
+     "shot": "full",
+     "on": "B",
+     "side": -0.2,
+     "drift": "in"
+    },
+    {
+     "at": 34.6,
+     "do": "gesture",
+     "who": "B",
+     "g": "reach",
+     "dur": 1.2
+    },
+    {
+     "at": 35.6,
+     "do": "show",
+     "id": "fi",
+     "dur": 0.8
+    },
+    {
+     "at": 36.0,
+     "do": "shot",
+     "shot": "detail",
+     "on": "co",
+     "drift": "in"
+    },
+    {
+     "at": 36.8,
+     "do": "fx",
+     "kind": "embers",
+     "dur": 4
+    }
+   ]
+  },
+  {
+   "at": 39.0,
+   "set": "street",
+   "mood": "night",
+   "light": 0.72,
+   "transition": "whip",
+   "camera": {
+    "shot": "wide",
+    "side": 0.2,
+    "drift": "in"
+   },
+   "cast": {
+    "A": {
+     "x": 250,
+     "dir": 1
+    },
+    "B": {
+     "x": 930,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "d1",
+     "kind": "door",
+     "x": 90,
+     "state": 0,
+     "depth": 1
+    },
+    {
+     "id": "d2",
+     "kind": "door",
+     "x": 1000,
+     "state": 0,
+     "depth": 1
+    },
+    {
+     "id": "ln",
+     "kind": "lantern",
+     "x": 380,
+     "y": 360,
+     "s": 1.2,
+     "state": 0.6
+    },
+    {
+     "id": "ch",
+     "kind": "chair",
+     "x": 170
+    },
+    {
+     "id": "br",
+     "kind": "pedestal",
+     "x": 740,
+     "s": 0.6,
+     "state": 0.2
+    },
+    {
+     "id": "fi",
+     "kind": "sun",
+     "x": 740,
+     "y": 62,
+     "s": 0.46,
+     "depth": 0.04
+    },
+    {
+     "id": "co",
+     "kind": "stones",
+     "x": 740,
+     "y": 66,
+     "s": 0.75
+    }
+   ],
+   "beats": [
+    {
+     "at": 39.2,
+     "do": "fx",
+     "kind": "dust",
+     "dur": 6
+    },
+    {
+     "at": 39.2,
+     "do": "fx",
+     "kind": "embers",
+     "dur": 4
+    },
+    {
+     "at": 39.4,
+     "do": "gesture",
+     "who": "B",
+     "g": "open",
+     "dur": 1.6
+    },
+    {
+     "at": 41.2,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "A",
+      "ln"
+     ],
+     "side": 0.2,
+     "drift": "in"
+    },
+    {
+     "at": 41.4,
+     "do": "fx",
+     "kind": "leaves",
+     "dur": 4
+    },
+    {
+     "at": 41.6,
+     "do": "gesture",
+     "who": "A",
+     "g": "reach",
+     "dur": 1.2
+    },
+    {
+     "at": 42.5,
+     "do": "prop",
+     "id": "ln",
+     "state": 0,
+     "dur": 0.35
+    },
+    {
+     "at": 43.1,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.2,
+     "drift": "in"
+    },
+    {
+     "at": 43.2,
+     "do": "gesture",
+     "who": "A",
+     "g": "head_in_hands",
+     "dur": 1.8
+    },
+    {
+     "at": 44.8,
+     "do": "walk_to",
+     "who": "A",
+     "x": 170,
+     "dur": 0.5
+    },
+    {
+     "at": 45.3,
+     "do": "pose",
+     "who": "A",
+     "p": "sit"
+    }
+   ]
+  },
+  {
+   "at": 46.1,
+   "set": "street",
+   "mood": "night",
+   "light": 0.72,
+   "transition": "dip",
+   "camera": {
+    "shot": "full",
+    "on": "B",
+    "side": -0.2,
+    "drift": "in"
+   },
+   "cast": {
+    "A": {
+     "x": 170,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "B": {
+     "x": 930,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "d1",
+     "kind": "door",
+     "x": 90,
+     "state": 0,
+     "depth": 1
+    },
+    {
+     "id": "d2",
+     "kind": "door",
+     "x": 1000,
+     "state": 0.6,
+     "depth": 1
+    },
+    {
+     "id": "ln",
+     "kind": "lantern",
+     "x": 380,
+     "y": 360,
+     "s": 1.2,
+     "state": 0
+    },
+    {
+     "id": "ch",
+     "kind": "chair",
+     "x": 170
+    },
+    {
+     "id": "br",
+     "kind": "pedestal",
+     "x": 740,
+     "s": 0.6,
+     "state": 0.2
+    },
+    {
+     "id": "fi",
+     "kind": "sun",
+     "x": 740,
+     "y": 62,
+     "s": 0.46,
+     "depth": 0.04
+    },
+    {
+     "id": "co",
+     "kind": "stones",
+     "x": 740,
+     "y": 66,
+     "s": 0.75
+    }
+   ],
+   "beats": [
+    {
+     "at": 46.3,
+     "do": "fx",
+     "kind": "embers",
+     "dur": 6
+    },
+    {
+     "at": 46.8,
+     "do": "gesture",
+     "who": "B",
+     "g": "reach",
+     "dur": 1.6
+    },
+    {
+     "at": 48.8,
+     "do": "shot",
+     "shot": "medium",
+     "on": "B",
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 50.2,
+     "do": "gesture",
+     "who": "B",
+     "g": "chest",
+     "dur": 1.4
+    },
+    {
+     "at": 51.7,
+     "do": "shot",
+     "shot": "full",
+     "on": "A",
+     "side": 0.2,
+     "drift": "in"
+    },
+    {
+     "at": 52.2,
+     "do": "gesture",
+     "who": "A",
+     "g": "head_in_hands",
+     "dur": 2.2
+    },
+    {
+     "at": 52.4,
+     "do": "walk_to",
+     "who": "B",
+     "x": 540,
+     "dur": 2
+    },
+    {
+     "at": 54.2,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.2,
+     "drift": "out"
+    },
+    {
+     "at": 54.6,
+     "do": "gesture",
+     "who": "B",
+     "g": "reach",
+     "dur": 2.6
+    },
+    {
+     "at": 55.2,
+     "do": "prop",
+     "id": "ln",
+     "state": 1,
+     "dur": 0.7
+    },
+    {
+     "at": 55.6,
+     "do": "mood",
+     "to": "warm",
+     "dur": 1.4
+    },
+    {
+     "at": 55.9,
+     "do": "pose",
+     "who": "A",
+     "p": "stand"
+    }
+   ]
+  }
+ ]
+}
