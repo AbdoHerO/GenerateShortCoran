@@ -74,7 +74,7 @@ export async function shipShots(K, D, film) {
 
   const RIM = (t) => -0.22 + 0.10 * (t - T.leave), AWAY = (t) => -1.4 + 0.62 * (t - T.rim), AFT = at(-0.55, -0.35), HIGH = 0.62;                           // behind the rail his light stands a little higher than the deck: the name is never cut
   const shots = [
-    { a: T.board, b: T.leave, set: 'port_eve', id: 'b1', layers: ['water', 'back', 'ship', 'near', 'board'], grade: EVE, drift: 0.0008, move: still, water: (t) => eveSea(t, 0, { foamK: 0 }),
+    { a: T.board, b: T.leave, set: 'port_eve', id: 'b1', layers: ['water', 'back', 'ship', 'near', 'board'], grade: EVE, drift: 0.0008, move: still, water: (t) => eveSea(t, 0, { foamK: 0, hull: { heading: 0, scale: S, z: 0.5 * ride(0, t).z + Z0, foam: 0.35 } }),
       cam: (u, t) => { const e = io(u); return { x: L(-0.10, 0.14, e), z: L(0, 1.0, e), yaw: L(-0.5, 0.2, e), pitch: L(-1.7, -1.3, e) }; },
       under: (c, api, t) => { aboard(RIDERS, null, still, ['near', 'board'])(c, api, t); spill(c, api, climb(t), 1); },
       cast: (t) => [light('yunus', 0, { at: climb(t), float: true, walk: 0.9 * (1 - P(t, T.leave - 0.35, T.leave)), tilt: -0.05 })] },

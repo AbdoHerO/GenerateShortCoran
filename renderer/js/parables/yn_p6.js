@@ -12,7 +12,7 @@
 //   above  «... أو يزيدون»              over the roofs: how wide the town is; nobody is counted
 //   square 37:148                       the square of Part 1: men stand and listen, and stay
 //   near   «... إلى حين»                closer: his light and two of them
-//   town   10:98                        the quiet town from outside, nobody on the road
+//   town   10:98 «لم ينفع الإيمان أهل قرية»   the empty road and the calm sea; with «إلا أهل قرية يونس» the view turns to his town, nobody on the road
 //   lane   «فإنهم لما أيقنوا»           a quiet lane, shut doors; the first door opens, a man stands in it
 //   doors  «تابوا إلى الله»             the second and the third door
 //   still  «فلما تبين منهم الصدق» ... «كشف الله عنهم» ... «اقترب منهم»   the whole lane, one long quiet view; nothing in it changes
@@ -50,7 +50,7 @@ async function setup(K_, D) {
   K = K_;
   const L = K.lerp, io = K.ease.inOutSine, pr = K.prog, ss = K.sstep, Q = D.quran[0].words, B = D.quran[1]?.words, w = (i) => (i < Q.length ? Q[i] : B[i - Q.length]).s, dur = D.duration, hook = K.card('hook').end, out = K.card('outro').start;
   const said = sayings(D), of = (v) => D.narration.filter((n) => n.verse === v), told = of('10:98')[0], call = of('21:88')[0];
-  const T = { road: hook + 0.15, above: w(3) - 0.10, square: w(6) - 0.06, near: w(8) - 0.10, town: told.start - 0.30, lane: said('فإنهم') - 0.15, doors: said('تابوا') - 0.10, still: said('فلما تبي') - 0.10, day: said('وتركهم') - 0.10, roofs: said('إلى وقت') - 0.10, shore: call.start - 0.30, hill: said('وكذلك') - 0.12, calm: said('وهذا وعد') - 0.15, wide: said('أن الله تعالى سينج') - 0.15, end: out - 0.55 };
+  const T = { road: hook + 0.15, above: w(3) - 0.10, square: w(6) - 0.06, near: w(8) - 0.10, town: told.start - 0.30, his: said('إلا أهل قرية'), lane: said('فإنهم') - 0.15, doors: said('تابوا') - 0.10, still: said('فلما تبي') - 0.10, day: said('وتركهم') - 0.10, roofs: said('إلى وقت') - 0.10, shore: call.start - 0.30, hill: said('وكذلك') - 0.12, calm: said('وهذا وعد') - 0.15, wide: said('أن الله تعالى سينج') - 0.15, end: out - 0.55 };
   const MORN = { sat: 1.10, con: 0.30, expo: 1.16, tint: [1.02, 1, 0.98] }, SEA = { sat: 1.08, con: 0.28, expo: 1.14, tint: [1.02, 1, 0.99] };
   const P = await people(K, ['villager1:~turn', 'villager2:turn', 'villager3:turn'], { grade: MORN, sun: [-0.80, 0.30, -0.52], base: D.basePeople });
   const YOU = [10.2, -0.62], him = (t, o = {}) => light('yunus', YOU, { tilt: 0.02 * Math.sin(t * 1.3), ...o });
@@ -85,7 +85,7 @@ async function setup(K_, D) {
     { a: T.square, b: T.near, ...sq, cam: (u) => ({ x: L(0.30, -0.12, io(u)), z: L(-0.2, 0.6, io(u)), yaw: L(0.6, -0.8, io(u)) }), focus: { dist: 10.8, k: 1.1 }, under: (c, api, t) => haze(c, api, t, [0, 36, 21.2]),
       cast: (t) => { const e = K.ease.outCubic(pr(t, T.square - 0.8, T.square + 0.9)); return [him(t, { spot: [YOU[0] - 0.9 * (1 - e), YOU[1] - 0.35 * (1 - e)], walk: 1 - ss(T.square + 0.3, T.square + 0.9, t) }), ...men(t, FEW), P.man('villager3', 'turn', [6.8, -2.15], { still: 16, grade: cloth(MORN, 'd'), shade: 0.72 })]; } },
     { a: T.near, b: T.town, ...sq, cam: (u) => aim(F.sets.town_morn, 's1', F.sets.town_morn.spot('s1', 10.6, 0.15).map((v, i) => v + (i === 2 ? 0.95 : 0)), L(520, 560, io(u)), 860, { x: L(0.30, -0.05, io(u)), z: L(1.2, 1.9, io(u)), zoom: 1.08 }), focus: { dist: 9.6, k: 1.7 }, under: (c, api, t) => haze(c, api, t, [0, 36, 21.2]), cast: (t) => [him(t), ...men(t, FEW)] },
-    { a: T.town, b: T.lane, ...rd, cam: (u) => { const e = L(u, io(u), 0.4); return { x: L(-0.35, 0.30, e), z: L(0.3, 2.6, e), y: L(0.10, 0.40, e), yaw: L(-6.0, 3.2, e) }; }, over: (c, api, t) => birds(c, K, t, { n: 6, y: 470, v: 82, x0: -60, s: 9, from: T.town, seed: 8, col: 'rgba(60,60,70,0.7)' }), under: (c, api, t) => haze(c, api, t, [-10, -18, 17.5]) },
+    { a: T.town, b: T.lane, ...rd, cam: (u, t) => { const e = io(pr(t, T.his - 1.3, T.his + 1.5)); return { x: L(-0.35, 0.30, u), z: L(0.3, 2.6, u), y: L(0.10, 0.40, u), yaw: L(-6.6, -5.6, u) + 8.6 * e }; }, over: (c, api, t) => birds(c, K, t, { n: 6, y: 470, v: 82, x0: -60, s: 9, from: T.town, seed: 8, col: 'rgba(60,60,70,0.7)' }), under: (c, api, t) => haze(c, api, t, [-10, -18, 17.5]) },
     { a: T.lane, b: T.doors, ...lane, cam: (u) => aim(ST(), 'st', door(1), L(380, 430, io(u)), 850, { x: L(0.5, 0.2, io(u)), z: L(0.8, 1.7, io(u)), zoom: 1.10 }), focus: { dist: 11.5, k: 1.5 }, under: (c, api, t) => { inDoor(c, api, t); haze(c, api, t, [30, 30, 21.2]); } },
     { a: T.doors, b: T.still, ...lane, cam: (u) => aim(ST(), 'st', doorAt(3, 1.6, 0, 1.2), L(560, 520, io(u)), 790, { x: L(-0.35, 0.10, io(u)), z: L(1.6, 2.6, io(u)), zoom: 1.12 }), focus: { dist: 21, k: 0.7 }, under: (c, api, t) => { inDoor(c, api, t); haze(c, api, t, [30, 30, 21.2]); } },
     { a: T.still, b: T.day, ...lane, cam: (u) => ({ x: L(-0.30, 0.30, u), z: L(-0.1, 0.9, u), y: L(0, 0.12, u), yaw: L(-1.0, 1.0, u) }), focus: { dist: 14, k: 0.7 }, under: (c, api, t) => { inDoor(c, api, t); haze(c, api, t, [30, 30, 21.2], { a: 0.11 }); }, over: (c, api, t) => birds(c, K, t, { n: 6, y: 300, v: 95, x0: -30, s: 9, from: T.still, seed: 4, col: 'rgba(60,54,54,0.7)' }) },

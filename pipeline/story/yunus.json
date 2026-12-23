@@ -710,59 +710,59 @@
     "sfx": [
      {
       "type": "wind",
-      "start": 0.0,
-      "end": 34.0,
+      "start": 0,
+      "end": 42.05,
       "gain": 0.1
      },
      {
       "type": "waves",
-      "start": 0.0,
+      "start": 0,
       "end": 6.6,
       "gain": 0.08
      },
      {
       "type": "creak",
-      "start": 15.2,
-      "end": 20.6,
+      "start": 22.79,
+      "end": 28.6,
       "at": [
-       15.35,
-       18.05,
-       19.25
+       22.94,
+       25.56,
+       27.3
       ],
       "gain": 0.14
      },
      {
       "type": "hits",
       "kind": "thud",
-      "start": 16.2,
-      "end": 20.6,
+      "start": 23.69,
+      "end": 28.6,
       "at": [
-       16.4,
-       19.05,
-       20.25
+       23.97,
+       26.54,
+       28.28
       ],
       "gain": 0.05
      },
      {
       "type": "steps",
-      "start": 28.4,
-      "end": 30.5,
+      "start": 36.04,
+      "end": 38.51,
       "period": 0.58,
-      "offset": 28.45,
+      "offset": 36.09,
       "gain": 0.08
      },
      {
       "type": "steps",
-      "start": 28.4,
-      "end": 30.5,
+      "start": 36.04,
+      "end": 38.51,
       "period": 0.63,
-      "offset": 28.7,
+      "offset": 36.34,
       "gain": 0.06
      },
      {
       "type": "waves",
-      "start": 33.0,
-      "end": 49.4,
+      "start": 41.05,
+      "end": 65.57,
       "gain": 0.24
      }
     ]

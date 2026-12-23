@@ -50,8 +50,13 @@ export function goer(P, man, spot, { goes = 1e6, flip = false, mirror = false, p
 // that the sun throws on the ground is not (it is drawn first, as it is).
 export const mirrored = (f) => { const d = f.draw; return { ...f, draw(c, api, q) { if (!q.done) q.ground(c, api, q); const p = api.project(q.at ? [q.at[0], q.at[1], q.at[2] ?? api.set.groundZ(api.id, q.at[0], q.at[1])] : api.set.spot(api.id, ...q.spot)); c.save(); c.translate(p.x, 0); c.scale(-1, 1); c.translate(-p.x, 0); d(c, api, q); c.restore(); } }; };
 
-// when the narrator says a word: its place among the letters of the piece -> the nearest mark of the speech recognition ([share of the letters, time])
+// when the narrator says a word (story_words.py): its place among the letters of the piece -> the mark there, or between the two marks around it, as the
+// lit text does (without marks the piece is lit evenly, and so is this)
 export const sayings = (D) => (x) => {
-  for (const n of D.narration) { const txt = n.text.replace(/[\u064B-\u0652\u0670]/g, ''), i = txt.indexOf(x); if (i < 0) continue; const q = i / txt.length, m = n.marks.reduce((a, b) => (Math.abs(b[0] - q) < Math.abs(a[0] - q) ? b : a)); if (Math.abs(m[0] - q) > 0.03) throw new Error('no word time for a clause of ' + n.verse); return m[1]; }
+  for (const n of D.narration) {
+    const raw = n.text, at = [], bare = [...raw].filter((ch, i) => (/[\u064B-\u0652\u0670]/.test(ch) ? false : (at.push(i), true))).join(''), i = bare.indexOf(x); if (i < 0) continue;
+    const q = at[i] / (raw.length + 1), m = n.marks || [[0, n.start], [1, n.end]], near = m.reduce((a, b) => (Math.abs(b[0] - q) < Math.abs(a[0] - q) ? b : a)); if (Math.abs(near[0] - q) < 0.004) return near[1];
+    const j = Math.max(1, m.findIndex((v) => v[0] >= q)), [a, b] = [m[j - 1], m[j]]; return a[1] + (b[1] - a[1]) * (q - a[0]) / (b[0] - a[0]);
+  }
   throw new Error('a clause of the narration is missing');
 };
