@@ -14,5 +14,14 @@ dialect; plain misspellings were corrected from the context.
 | g06 | The saying of al-Hasan al-Basri is hidden from start to end (its wording varies between sources). |
 | g07 | He says elsewhere that he is not giving a ruling on birthdays: the post repeats it. The sums (60, 20, 19 years) are only an example. |
 | g08 | The answer «أوقف الشمس» (attributed to a man of the Salaf) is hidden; his comment on it stays. |
+| g09 | Transcribed twice (the first try was broken). The name of al-Harawi is hidden, as every scholar's name. |
+| g10 | Corrected from context: «بوق المال» to «بق المية». «سبحان الله» stands inside a garbled phrase and is hidden with it. |
+| g11 | «كتابك يوم القيامة» and the last «ولا» are hidden. Corrected: «كذبان» to «كسبان». |
+| g12 | He speaks of manners of guest and host without naming them: the film shows only a greeting, a seat and a drink. Corrected: «ريتني» to «فايتني». |
+| g13 | The numbered table refers to an earlier part of the episode: shown as doors «عشرة» and «واحد». |
+| g14 | **Attribution to check:** the voice gives the answer to Ibn Taymiyya; a similar saying is also reported from Ibn al-Jawzi. The name and the near-quotation are hidden on screen but heard. «الاستغفار افضل» (39.7 s) is hidden because alone it reads as a ranking. |
+| g15 | He says twice that this is not forbidden; both remarks are garbled, so they are heard but not written. No captions at 13–22 s and in the last 3 s. |
+| g16 | «مجاري» and «البلاعة» are hidden; plain mud is drawn. |
+| g17 | He tells of two sheikhs without names; nobody can be recognised. 4–10 s and 18–23 s are garbled and hidden. |
 
 Left out when choosing: «قسمة على اللانهاية» ("our life is zero" can be misread) and «الشمس لا تنتظر» (same saying as g08).

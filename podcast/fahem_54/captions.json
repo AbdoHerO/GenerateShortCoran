@@ -178,6 +178,186 @@
     "#TimeIsNow",
     "#Parents"
    ]
+  },
+  "g09": {
+   "ar": [
+    "⏰ لا تدل النائم على الطريق… أيقظه أولا",
+    "الحقيبة جاهزة، والطريق واضح، وصديقه يقرأ له الاتجاهات.\nلكنه نائم على كرسيه في وسط الطريق 😴\nأول خطوة ليست المشي، بل أن تستيقظ.",
+    "ما الكلمة التي أيقظتك يومًا؟ 👇"
+   ],
+   "en": [
+    "⏰ Don't show a sleeper the way… wake him first",
+    "The suitcase is ready, the road is clear, and a friend is reading him the directions.\nBut he is asleep on his chair in the middle of the road 😴\nThe first step is not walking. It is waking up.",
+    "Which words once woke you up? 👇"
+   ],
+   "tags_ar": [
+    "#اليقظة",
+    "#بداية_جديدة"
+   ],
+   "tags_en": [
+    "#FirstStep",
+    "#NewStart"
+   ]
+  },
+  "g10": {
+   "ar": [
+    "💧 هذه الرشفة كُتبت لك أنت",
+    "كأس ماء، ونسمة بحر، وسلام من جار.\nأشياء صغيرة خُلقت لتصل إليك اليوم، ونحن نشربها دون أن ننظر إليها 🌿\nفي المرة التالية نظر إلى الكأس أولًا.",
+    "ما النعمة الصغيرة التي انتبهت لها اليوم؟ 🤍"
+   ],
+   "en": [
+    "💧 This sip was meant for you",
+    "A glass of water, a breath of sea air, a neighbour's wave.\nSmall things made to reach you today, and we drink them without looking 🌿\nNext time, he looked at the glass first.",
+    "Which small blessing did you notice today? 🤍"
+   ],
+   "tags_ar": [
+    "#نعمة",
+    "#شكر"
+   ],
+   "tags_en": [
+    "#Gratitude",
+    "#SmallBlessings"
+   ]
+  },
+  "g11": {
+   "ar": [
+    "🌙 قبل أن تنام: زدت اليوم أم نقصت؟",
+    "عدّ نقوده في آخر النهار، ثم لم يستطع النوم.\nتذكر شيخًا مرّ به ولم يقف، وولدًا أعطاه كتابًا 📖\nكل يوم ورقة تُكتب، والسؤال ينتظرك على الوسادة.",
+    "ماذا كتبت في ورقة اليوم؟ 👇"
+   ],
+   "en": [
+    "🌙 Before you sleep: did today add to you or take from you?",
+    "He counted his money at closing time, and then he could not sleep.\nHe remembered an old man he walked past, and a boy he gave a book to 📖\nEvery day is a page, and the question waits on your pillow.",
+    "What did you write on today's page? 👇"
+   ],
+   "tags_ar": [
+    "#قبل_النوم",
+    "#محاسبة_النفس"
+   ],
+   "tags_en": [
+    "#BeforeSleep",
+    "#SelfReflection"
+   ]
+  },
+  "g12": {
+   "ar": [
+    "🚪 خسرت شيئًا اليوم… ولا تعلم",
+    "دخل الضيف بلا سلام، ولم يعرض عليه المضيف كرسيًا.\nخرج كل واحد منهما راضيًا عن يومه، وقد فاته خير لم يعرف به ☕\nأول العلاج أن تتعلم.",
+    "ما الأدب الجميل الذي تعلمته متأخرًا؟ 👇"
+   ],
+   "en": [
+    "🚪 You lost something today… and you don't know it",
+    "The guest walked in without a greeting, and the host never offered a seat.\nBoth went home happy with their day, and both had missed a good they knew nothing about ☕\nThe first cure is to learn.",
+    "Which good manner did you learn late? 👇"
+   ],
+   "tags_ar": [
+    "#طلب_العلم",
+    "#آداب"
+   ],
+   "tags_en": [
+    "#KeepLearning",
+    "#GoodManners"
+   ]
+  },
+  "g13": {
+   "ar": [
+    "💰 ربحت مئة ألف… فلماذا حزنت؟",
+    "كان سعيدًا بتجارته، حتى جاءه صديق وقال: عندي تجارة تعطيك مئتين.\nفي لحظة صار الربح خسارة 😮\nفلماذا لا نشعر بهذا حين نشغل وقتنا بالأقل ونترك الأهم؟",
+    "ما الأهم الذي تؤجله كل يوم؟ 👇"
+   ],
+   "en": [
+    "💰 You earned 100,000… so why are you sad?",
+    "He was happy with his trade, until a friend said: mine would have given you 200,000.\nIn one second the profit felt like a loss 😮\nWhy don't we feel that when we give our time to the lesser thing and leave the best one?",
+    "What is the most important thing you keep postponing? 👇"
+   ],
+   "tags_ar": [
+    "#الأولويات",
+    "#إدارة_الوقت"
+   ],
+   "tags_en": [
+    "#Priorities",
+    "#TimeManagement"
+   ]
+  },
+  "g14": {
+   "ar": [
+    "🧼 صابون أم عطر؟",
+    "ثوب متسخ وثوب نظيف: هل يحتاجان إلى الشيء نفسه؟\nالمتسخ يحتاج إلى الصابون أولًا، ثم يأتي العطر ✨\nالسؤال ليس «ما الأفضل؟» بل «ماذا أحتاج أنا الآن؟»",
+    "ماذا يحتاج قلبك اليوم: صابونًا أم عطرًا؟ 🤍"
+   ],
+   "en": [
+    "🧼 Soap or perfume?",
+    "A stained robe and a clean one: do they need the same thing?\nThe stained one needs soap first, and then the perfume ✨\nThe question is not \"what is best?\" but \"what do I need right now?\"",
+    "What does your heart need today: soap or perfume? 🤍"
+   ],
+   "tags_ar": [
+    "#الاستغفار",
+    "#التسبيح"
+   ],
+   "tags_en": [
+    "#Istighfar",
+    "#Heart"
+   ]
+  },
+  "g15": {
+   "ar": [
+    "🎈 مليون جنيه… بالونات",
+    "تخيّل رجلًا يحمل ثروة، ثم يشتري بها كلها بالونات.\nوقف الناس ينظرون إليه بدهشة، وفي المساء لم يبق معه شيء 🎈\nنستغرب هذا في المال، ونفعله كل يوم بالوقت.",
+    "ما «البالونات» التي تأخذ وقتك؟ 👇"
+   ],
+   "en": [
+    "🎈 A million… spent on balloons",
+    "Imagine a man with a fortune who spends all of it on balloons.\nPeople stop and stare, and by evening he has nothing left 🎈\nIt looks strange with money, and we do it every day with time.",
+    "What are the \"balloons\" that take your time? 👇"
+   ],
+   "tags_ar": [
+    "#تضييع_الوقت",
+    "#استثمر_وقتك"
+   ],
+   "tags_en": [
+    "#WastingTime",
+    "#SpendItWell"
+   ]
+  },
+  "g16": {
+   "ar": [
+    "👟 أنظف واحد… في الوحل",
+    "كلهم في الوحل، وهو إلى نصفه فقط، فظن أنه الأنظف.\nثم صعد السلم، فرأى الشارع النظيف، ورأى ثوبه 👀\nلا تقس نفسك بمن حولك فقط، وإذا صعدت فمدّ يدك لغيرك 🤝",
+    "بمن تقيس نفسك؟ 👇"
+   ],
+   "en": [
+    "👟 The cleanest one… in the mud",
+    "Everyone was in the mud, and he was only in it to the waist, so he thought he was the cleanest.\nThen he climbed the ladder, saw the clean street, and saw his own robe 👀\nDon't measure yourself only by those around you, and once you climb, hold out your hand 🤝",
+    "Who do you measure yourself against? 👇"
+   ],
+   "tags_ar": [
+    "#طور_نفسك",
+    "#الصحبة"
+   ],
+   "tags_en": [
+    "#Growth",
+    "#LookHigher"
+   ]
+  },
+  "g17": {
+   "ar": [
+    "🤫 أفضل درس… لم يقل فيه كلمة",
+    "كان يتحدث والناس تسمعه، وبجانبه رجل صامت لا يضيع دقيقة.\nقال في نفسه: هذا أيقظني دون أن يتكلم 📿\nبعض الناس تتعلم من النظر إليهم قبل كلامهم.",
+    "من الذي تعلمت منه دون أن يتكلم؟ اذكره هنا 🤍"
+   ],
+   "en": [
+    "🤫 The best lesson… without one word",
+    "He was speaking and people were listening. Beside him sat a quiet man who wasted no minute.\nHe thought: this man woke me up without saying anything 📿\nSome people teach you when you look at them, before they speak.",
+    "Who taught you without words? Mention them here 🤍"
+   ],
+   "tags_ar": [
+    "#القدوة",
+    "#الصحبة_الصالحة"
+   ],
+   "tags_en": [
+    "#RoleModel",
+    "#QuietLesson"
+   ]
   }
  }
 }
