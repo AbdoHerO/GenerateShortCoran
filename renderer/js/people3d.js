@@ -14,6 +14,7 @@
 //   from, to            when the action starts and when he goes back to rest, once the gesture he is in is finished (seconds of the
 //                       film; before and after it he stands). Without them he is in the action all the time
 //   speed               1 = natural; blur (px), alpha, lift (m), shade (1 = as lit, 0.8 = darker), shadow (0..1), grade as above
+//   crisp               true: one drawing at a time, the nearest, never two blended (no double sleeve or foot in a fast turn)
 //   still               this frame of the action, held (a man who stands with his back to us: 'turn', 16)
 //   lit(x, o)           paint light on him inside his own shape ('source-atop' is set; o: { x, y } his feet, ppm, the pixels of a metre)
 //   rope                'haul' needs it: the world point [x, y, z] the rope comes from (a ring, the yard, the ship); sag (metres)
@@ -65,7 +66,7 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
   // everything that is shown at time t: [sheet, frame, share] (an action melts into the standing pose at both ends)
   const mix = (f, t) => {
     if (f.still != null) { const s = sheet(f.man, f.action, f.flip); return [[s, Math.min(f.still, s.m.n - 1), 1]]; }
-    const S = sheet(f.man, f.action, f.flip), m = S.m, id = +f.man.replace(/\D/g, ''), one = (s, q) => at(s.m, q).map(([i, w]) => [s, i, w]);
+    const S = sheet(f.man, f.action, f.flip), m = S.m, id = +f.man.replace(/\D/g, ''), one = (s, q) => { const p = at(s.m, q); return f.crisp ? [[s, p.reduce((a, b) => (b[1] > a[1] ? b : a))[0], 1]] : p.map(([i, w]) => [s, i, w]); };
     const rest = () => one(sheet(f.man, 'stand', f.flip), t * (0.94 + 0.05 * id) + 1.3 * id + 40);
     if (f.action === 'stand') return rest();
     const from = f.from ?? -1e3, s = (t - from) * f.speed, T = (m.loop[1] - m.loop[0] + 1) / m.fps; let w = f.from == null ? 1 : sstep(-BLEND, 0.02, t - from), q = Math.max(0, s);

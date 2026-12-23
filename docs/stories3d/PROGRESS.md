@@ -26,9 +26,13 @@ video 4, videoyt 1`. When the last sailor is done, append that file to `_queue.t
 Parallel export measured on Part 1: 2698 frames in about 30 minutes with 3 browsers. Pieces can be replaced: cut at a keyframe with
 `ffmpeg -f segment -segment_frames N -c copy` (never `-ss` with `-c copy`: it goes back to the keyframe before).
 
-## Usage limit (owner, 23 Dec 12:15)
-For this project the owner does not want a pause at 90-95 % of the weekly limit: go on until the limit itself stops the work. So commit and push
-after every step, and keep the render queue filled (it uses no tokens and goes on alone).
+## Owner's standing instructions (23 Dec 12:15 and 12:40)
+- **Usage limit:** no pause at 90-95 % of the weekly limit. The owner has a free reset from Anthropic: when the weekly use reaches **99 %, tell the
+  owner to reset it**. Read it every turn (`rate_limit_event`, `seven_day.utilization`). Commit and push after every step; the render queue goes on
+  without tokens.
+- **Full film of every prophet story, uncut:** besides the parts, the whole story in one video goes to the Creative Hub as a draft, in both versions
+  (with the recitation; narration only for YouTube): `story_movie.py long`. For Musa and al-Khidr, Yunus, Nuh, Ibrahim and any later story.
+- **Tell the owner when everything is finished.**
 
 ## How the work runs
 - Plates: `pipeline/plates3d/queue.sh` works through `data/plates3d/_queue.txt` alone (log `_queue.log`). The writers (sub-agents) are

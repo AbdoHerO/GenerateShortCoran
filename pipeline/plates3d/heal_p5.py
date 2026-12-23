@@ -5,8 +5,8 @@
 soil   A tuft of grass right under the lens tears when the camera travels: it is taken out, and the ground under it is drawn again
        with the soil of another part of the ground, seen at the same distance (its grain), in the light of the place itself.
 near   g2: the plants closest to the lens and the black seed heads (they look like objects) are taken out of the grass layer.
-crack  Under the leaning wall the top of its footing is black in the plate (no light reaches it): it becomes dark mud, so that the
-       gap under the lifted side reads as a crack in shade, not as a hole.
+foot   The wall of d1 is rolled in the film. The stones of its base become a layer in front of it (front.png, added to meta.json) and
+       the clay of the wall goes on behind them, so that no black gap opens under the lifted side.
 """
 import json
 import sys
@@ -64,24 +64,38 @@ def near(s, name, dist):
     print(f"  near: {close.sum()} pixels of plants at the lens, {pods.sum()} of seed heads")
 
 
-def crack(s, name):
-    a = s.get("back.png"); V = View(name); inv = heal.far(s.depth("back")) / 65535; z = V.m["near"] / np.maximum(inv, 1.5e-5); h, w = z.shape
-    X = ((np.arange(w) + .5) / w * 2 - 1) * V.m["tan"][0]; Y = (1 - (np.arange(h) + .5) / h * 2) * V.m["tan"][1]; P = V.p + z[..., None] * (V.f + X[None, :, None] * V.r + Y[:, None, None] * V.u)
-    box = (np.abs(P[..., 0]) < 3.2) & (np.abs(P[..., 1]) < 1.6) & (P[..., 2] > .12) & (P[..., 2] < 1.2); hole = nd.binary_dilation(box & (heal.lum(a) < 16), iterations=2) & (a[..., 3] > 250); src = box & ~nd.binary_dilation(hole, iterations=2) & (heal.lum(a) > 40)
-    i = nd.distance_transform_edt(~src, return_distances=False, return_indices=True); mud = a[tuple(i)][..., :3].astype(np.float32); mud = np.stack([nd.gaussian_filter(mud[..., c], 7) for c in range(3)], -1) * np.array([.40, .33, .30])
-    g = np.random.default_rng(5).normal(size=(h, w)); g = nd.gaussian_filter(g, (2.5, 6)); mud *= (1 + .22 * np.clip(g / g.std(), -2, 2))[..., None]; k = nd.gaussian_filter(hole.astype(np.float32), 1.2)[..., None]
-    a[..., :3] = np.clip(a[..., :3] * (1 - k) + mud * k, 0, 255).astype(np.uint8); print("  crack:", int(hole.sum()), "pixels")
-    q = s.get("wall.png"); y = heal.lum(q); lit = (y > 24) & (q[..., 3] > 200)  # the foot of the wall itself: black in the plate where the stones hide it; the clay goes on, mirrored, in shade
-    for c in np.flatnonzero((q[..., 3] > 6).any(0)):
-        r = np.flatnonzero(nd.uniform_filter1d(lit[:, c].astype(np.float32), 9) > .8)
-        if len(r):
-            e = r[-1] - 3; b = np.arange(e, h)[q[e:, c, 3] > 6]; up = np.maximum(2 * e - b, r[0]); q[b, c, :3] = (q[up, c, :3] * np.clip(.62 - (b - e) / 260, .34, .62)[:, None]).astype(np.uint8)
+def foot(s, name):
+    a = s.get("back.png"); V = View(name); z = V.m["near"] / np.maximum(heal.far(s.depth("back")) / 65535, 1.5e-5); h, w = z.shape; col = np.arange(w); Y = np.arange(h)[:, None]
+    rx = ((col + .5) / w * 2 - 1) * V.m["tan"][0]; ry = (1 - (np.arange(h) + .5) / h * 2) * V.m["tan"][1]; P = V.p + z[..., None] * (V.f + rx[None, :, None] * V.r + ry[:, None, None] * V.u); ppm = w / 2 / V.m["tan"][0]
+    # 1. the stones of the base: from the upper edge of their lit faces down, in a layer of their own in front of the wall
+    stone = nd.binary_opening((np.abs(P[..., 0]) < 3.2) & (np.abs(P[..., 1]) < 1.6) & (P[..., 2] > .10) & (P[..., 2] < .75) & (heal.lum(a) > 34), iterations=2); lab, n = nd.label(nd.binary_dilation(stone, iterations=5)); size = nd.sum(stone, lab, range(1, n + 1)); stone &= lab == 1 + int(np.argmax(size))
+    has = np.flatnonzero(stone.sum(0) > 12); x0, x1 = has[0], has[-1]; first = stone.argmax(0)[has].astype(float); black = nd.binary_opening(heal.lum(a) < 15, iterations=2)
+    for i, c in enumerate(has):      # a strip of the ledge behind a black gap is not the stone: its edge is under the gap
+        g = np.flatnonzero(black[int(first[i]):int(first[i]) + 22, c]); first[i] += g[-1] + 2 if len(g) else 0
+    top = np.interp(col, has, first); top = nd.grey_opening(nd.median_filter(top, 5), 15); top = nd.gaussian_filter1d(top, 1.2)
+    side = np.clip(np.minimum(col - x0 + 4, x1 + 4 - col) / 8, 0, 1); body = np.clip(Y - top[None] + .5, 0, 1) * side; body[Y[:, 0] > top.max() + 330] = 0; body *= 1 - nd.gaussian_filter((black & (Y < top[None] + 34)).astype(np.float32), 1.0); under = np.exp(-np.clip(top[None] - Y, 0, None) / 9.0) * (Y < top[None]) * .62 * np.clip(np.minimum(col - x0 - 30, x1 - 28 - col) / 16, 0, 1)    # and the shade in the joint above them
+    al = body + (1 - body) * under; front = np.zeros((h, w, 4), np.uint8); front[..., 3] = np.round(al * 255); front[..., :3] = np.clip((a[..., :3] * body[..., None] + np.array([30, 16, 10.]) * ((1 - body) * under)[..., None]) / np.maximum(al, 1e-3)[..., None], 0, 255)
+    s.im["front.png"] = front; d = np.asarray(Image.open(heal.D / name / "back_d.png")).copy(); v = np.clip(heal.far(d).astype(np.float64) * 1.05, 0, 65535).astype(np.uint16); r0 = np.clip(top.astype(int) + 5, 0, h - 1); v = np.where(Y < r0[None], v[r0, col][None], v)
+    d[..., 0] = v >> 8; d[..., 1] = v & 255     # a little nearer than they are: the sunken side of the wall stays behind them
+    Image.fromarray(d).save(heal.D / name / "front_d.png"); m = json.load(open(heal.D / name / "meta.json"))
+    if "front" not in m["layers"]:
+        m["layers"].append("front"); (heal.D / name / "meta.json").write_text(json.dumps(m))
+    # 2. the clay of the wall goes on behind them (mirrored), as deep as the leaning side is lifted: no gap opens when it is rolled
+    q = s.get("wall.png"); D = s.get("wall_d.png"); lit = nd.uniform_filter1d(((heal.lum(q) > 24) & (q[..., 3] > 200)).astype(np.float32), 9, axis=0) > .8; cols = np.flatnonzero(lit.sum(0) > .9 * lit.sum(0).max()); low = np.array([np.flatnonzero(lit[:, c])[-1] for c in cols], float); n = 0
+    fit = np.polyfit(cols, low, 1)
+    for _ in range(4):
+        r = low - np.polyval(fit, cols); ok = np.abs(r - np.median(r)) < 7; fit = np.polyfit(cols[ok], low[ok], 1)
+    old = q.copy(); deep = D[(np.polyval(fit, cols) - 12).astype(int), cols]
+    for c in np.flatnonzero((old[..., 3] > 6).any(0)):
+        e = int(np.polyval(fit, c)) - 6; X = P[min(int(top[c]) + 4, h - 1), c, 0]; end = int(top[c] + (.16 + .15 * max(0, -X)) * ppm / 10.6); b = np.arange(e, max(end, e + 1)); up = 2 * e - 1 - b; q[e:, c] = 0
+        q[b, c, :3] = (old[up, c, :3] * np.clip(1 - (b - e) / 130, .55, 1)[:, None]).astype(np.uint8); q[b, c, 3] = old[up, c, 3]; D[b, c] = deep[np.abs(cols - c).argmin()]; n += len(b)
+    print(f"  foot: stones from x {x0} to {x1}, top {top[has].min():.0f}..{top[has].max():.0f}; {n} pixels of clay behind them")
 
 
 RECIPE = {
     "village_gold/g2": [(near, 4.4), (soil, [(0, 1640), (520, 1690), (900, 1690), (1688, 1840)], "village_gold/g2", 1.35, 0.9)],
     "village_gold/l1": [(soil, [(0, 1690), (330, 1500), (560, 1470), (900, 1440), (1060, 1400), (1492, 1360)], "village_gold/g3", 0.55, 0.40)],
-    "village_dusk/d1": [(crack,)],
+    "village_dusk/d1": [(foot,)],
 }
 if __name__ == "__main__":
     for name in sys.argv[1:] or RECIPE:
