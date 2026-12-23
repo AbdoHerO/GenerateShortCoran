@@ -26,9 +26,9 @@
    "props": [
     {"id": "ch", "kind": "chair", "x": 430},
     {"id": "dk", "kind": "desk", "x": 700, "s": 1.0},
-    {"id": "bk", "kind": "book", "x": 640, "y": 228, "s": 1.5, "state": 0},
-    {"id": "lp", "kind": "lamp", "x": 850, "y": 228, "s": 0.8, "state": 1},
-    {"id": "cu", "kind": "cup", "x": 760, "y": 228, "s": 1.2}],
+    {"id": "bk", "kind": "book", "x": 640, "y": 152, "s": 1.5, "state": 0},
+    {"id": "lp", "kind": "lamp", "x": 850, "y": 152, "s": 0.8, "state": 1},
+    {"id": "cu", "kind": "cup", "x": 760, "y": 152, "s": 1.2}],
    "beats": [
     {"at": 3.8, "do": "gesture", "who": "A", "g": "reach", "dur": 1.8},
     {"at": 5.2, "do": "fx", "kind": "motes", "dur": 5},
@@ -124,7 +124,7 @@
    "props": [
     {"id": "dk", "kind": "desk", "x": 700, "s": 1.0},
     {"id": "ch", "kind": "chair", "x": 430},
-    {"id": "bk", "kind": "book", "x": 640, "y": 228, "s": 1.4, "state": 0},
+    {"id": "bk", "kind": "book", "x": 640, "y": 152, "s": 1.4, "state": 0},
     {"id": "pl", "kind": "plant", "x": 970, "state": 0.8, "s": 1.0}],
    "beats": [
     {"at": 38.0, "do": "walk_to", "who": "A", "x": 420, "dur": 0.8},
@@ -139,9 +139,9 @@
    "props": [
     {"id": "dk", "kind": "desk", "x": 700, "s": 1.0},
     {"id": "ch", "kind": "chair", "x": 430},
-    {"id": "bk", "kind": "book", "x": 640, "y": 228, "s": 1.4, "state": 0},
-    {"id": "lp", "kind": "lamp", "x": 850, "y": 228, "s": 0.8, "state": 0},
-    {"id": "cu", "kind": "cup", "x": 750, "y": 228, "s": 1.2},
+    {"id": "bk", "kind": "book", "x": 640, "y": 152, "s": 1.4, "state": 0},
+    {"id": "lp", "kind": "lamp", "x": 850, "y": 152, "s": 0.8, "state": 0},
+    {"id": "cu", "kind": "cup", "x": 750, "y": 152, "s": 1.2},
     {"id": "pl", "kind": "plant", "x": 970, "state": 0.5, "s": 1.0}],
    "beats": [
     {"at": 43.2, "do": "prop", "id": "bk", "state": 1, "dur": 0.5},
