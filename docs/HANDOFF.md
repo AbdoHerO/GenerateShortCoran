@@ -282,8 +282,10 @@ works, the 5 styles).
   had already been posted).
 - Build one project: `PREFIX=f SHARD=0 NSHARD=2 bash scripts/podcast_queue.sh` (and `SHARD=1`).
 - **Three cinematic podcasts (owner, 2026-12-23), finished:** «صفاء القلب» (`badwaraq_qalb`, 19 reels), «حياة هادئة»
-  (`glassroom_calm`, 16) and «تربية النفس» (`badwaraq_compass`, 17), all uploaded as drafts with captions and **not in the
-  calendar yet**. State and method: `docs/podcast_reels/CINEMATIC_PRODUCTION.md`; notes for the human reviewer:
+  (`glassroom_calm`, 16) and «تربية النفس» (`badwaraq_compass`, 17), all uploaded as drafts with captions and, at
+  the owner's request (2026-12-23), **in the calendar** at 16:00 UTC on Facebook, Instagram, TikTok and YouTube: q01–q19 on
+  1–19 March 2027, h01–h16 from 20 March to 4 April, b01–b17 without b09 on 5–20 April. b09 (Ramadan) posts on 7 Feb 2027
+  at 18:00 UTC, beside the usual slots. Plans: `publish/schedule/plan-2027-0[234]-…`. State and method: `docs/podcast_reels/CINEMATIC_PRODUCTION.md`; notes for the human reviewer:
   `podcast/<project>/REVIEW.md`.
 - **Calendar (owner, 2026-12-22):** the 28 «تذوق العبادات» reels post one a day at 16:00 UTC from 1 to 28 Feb 2027,
   after the Fanjan reels (c38 on 27 Jan), on Facebook, Instagram, TikTok and YouTube (title «<reel title> | تذوق

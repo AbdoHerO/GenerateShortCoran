@@ -1,0 +1,27 @@
+{
+ "summary": {
+  "from": "2027-02-07",
+  "to": "2027-02-07",
+  "slots_utc": {
+   "podcast": "18:00"
+  },
+  "project": "badwaraq_compass",
+  "series": "تربية النفس",
+  "counts": {
+   "podcast": 1
+  },
+  "note": "«تربية النفس» reels, one a day at 18:00 UTC, added at the owner's request; nothing else moved."
+ },
+ "items": [
+  {
+   "at": "2027-02-07T18:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "b09",
+   "ledger_key": "b09",
+   "creative_id": "cmxzz8xhl046j0utj6p9ot9g5",
+   "name": "تربية النفس - شهر من التدريب - b09",
+   "title": "شهر من التدريب"
+  }
+ ]
+}

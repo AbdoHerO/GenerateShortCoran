@@ -37,8 +37,9 @@ captions on each, same video as the local build). The engine (core and the three
 
 What to do next:
 1. The owner reviews the drafts (notes: `podcast/<project>/REVIEW.md`). A changed reel goes up as « - vN ».
-2. The new reels are not in the publishing calendar yet. When the owner asks: `pipeline/podcast_schedule.py <project>
-   --from <date>`. b09 is about Ramadan: before or during the month.
+2. The 52 reels are in the publishing calendar (owner request, 2026-12-23): one a day at 16:00 UTC from 1 March to 20 April
+   2027, and b09 (Ramadan) on 7 February at 18:00 UTC. Details: `docs/HANDOFF.md` → « Publishing calendar ». A reel that is
+   replaced by a « - vN » must have its posts moved to the new version (`pipeline/podcast_reschedule.py <plan>`).
 
 For another podcast in these styles:
 1. If the accurate transcription turns a dialect into MSA, run that clip again with

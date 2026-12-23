@@ -1,0 +1,177 @@
+{
+ "summary": {
+  "from": "2027-04-05",
+  "to": "2027-04-20",
+  "slots_utc": {
+   "podcast": "16:00"
+  },
+  "project": "badwaraq_compass",
+  "series": "تربية النفس",
+  "counts": {
+   "podcast": 16
+  },
+  "note": "«تربية النفس» reels, one a day at 16:00 UTC, added at the owner's request; nothing else moved."
+ },
+ "items": [
+  {
+   "at": "2027-04-05T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "b01",
+   "ledger_key": "b01",
+   "creative_id": "cmxzxmful043s0utj1v0vmibw",
+   "name": "تربية النفس - لا تحاسب والدك - b01",
+   "title": "لا تحاسب والدك"
+  },
+  {
+   "at": "2027-04-06T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "b02",
+   "ledger_key": "b02",
+   "creative_id": "cmxzxmou804430utjkkpgi5km",
+   "name": "تربية النفس - عصا في العجلة - b02",
+   "title": "عصا في العجلة"
+  },
+  {
+   "at": "2027-04-07T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "b03",
+   "ledger_key": "b03",
+   "creative_id": "cmxzz8gjb045x0utj26kkmorx",
+   "name": "تربية النفس - باب تفتحه وباب تغلقه - b03",
+   "title": "باب تفتحه وباب تغلقه"
+  },
+  {
+   "at": "2027-04-08T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "b04",
+   "ledger_key": "b04",
+   "creative_id": "cmxzyi32u044j0utjjh5he88o",
+   "name": "تربية النفس - ولدت في منتصف الجبل - b04",
+   "title": "ولدت في منتصف الجبل"
+  },
+  {
+   "at": "2027-04-09T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "b05",
+   "ledger_key": "b05",
+   "creative_id": "cmxzyibuk044u0utj9alxwtpl",
+   "name": "تربية النفس - تبدأ بخاطرة - b05",
+   "title": "تبدأ بخاطرة"
+  },
+  {
+   "at": "2027-04-10T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "b06",
+   "ledger_key": "b06",
+   "creative_id": "cmxzyijwc04550utjnkjlu9cy",
+   "name": "تربية النفس - ذاكرة لحظة الانفصال - b06",
+   "title": "ذاكرة لحظة الانفصال"
+  },
+  {
+   "at": "2027-04-11T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "b07",
+   "ledger_key": "b07",
+   "creative_id": "cmxzyiubx045i0utjm7432mjb",
+   "name": "تربية النفس - نخلة لا تثمر تفاحا - b07",
+   "title": "نخلة لا تثمر تفاحا"
+  },
+  {
+   "at": "2027-04-12T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "b08",
+   "ledger_key": "b08",
+   "creative_id": "cmxzz8p4704680utjv0pvj47t",
+   "name": "تربية النفس - الملعب يكشفنا - b08",
+   "title": "الملعب يكشفنا"
+  },
+  {
+   "at": "2027-04-13T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "b10",
+   "ledger_key": "b10",
+   "creative_id": "cmxzzyx4j046y0utjae83dszn",
+   "name": "تربية النفس - حارس باب العقل - b10",
+   "title": "حارس باب العقل"
+  },
+  {
+   "at": "2027-04-14T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "b11",
+   "ledger_key": "b11",
+   "creative_id": "cmxzzz8z404790utjt46aias6",
+   "name": "تربية النفس - مئة ألف ليست لك - b11",
+   "title": "مئة ألف ليست لك"
+  },
+  {
+   "at": "2027-04-15T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "b12",
+   "ledger_key": "b12",
+   "creative_id": "cmxzzzg6e047k0utjztl61e15",
+   "name": "تربية النفس - مساعدة تجرح - b12",
+   "title": "مساعدة تجرح"
+  },
+  {
+   "at": "2027-04-16T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "b13",
+   "ledger_key": "b13",
+   "creative_id": "cmxzzzmaw047v0utj9bvjzd8y",
+   "name": "تربية النفس - شهادات بلا بوصلة - b13",
+   "title": "شهادات بلا بوصلة"
+  },
+  {
+   "at": "2027-04-17T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "b14",
+   "ledger_key": "b14",
+   "creative_id": "cmy00e5gx048a0utj387ktpp3",
+   "name": "تربية النفس - التفاتك وقودهم - b14",
+   "title": "التفاتك وقودهم"
+  },
+  {
+   "at": "2027-04-18T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "b15",
+   "ledger_key": "b15",
+   "creative_id": "cmy00eb46048l0utjpvckrchm",
+   "name": "تربية النفس - معارك تسرق العمر - b15",
+   "title": "معارك تسرق العمر"
+  },
+  {
+   "at": "2027-04-19T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "b16",
+   "ledger_key": "b16",
+   "creative_id": "cmy013h9t04900utjxojovvke",
+   "name": "تربية النفس - من يصلحني إن رحلتم - b16",
+   "title": "من يصلحني إن رحلتم"
+  },
+  {
+   "at": "2027-04-20T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "b17",
+   "ledger_key": "b17",
+   "creative_id": "cmy013p5x049b0utjxiwtlwb6",
+   "name": "تربية النفس - ما أدهش الضيف - b17",
+   "title": "ما أدهش الضيف"
+  }
+ ]
+}
