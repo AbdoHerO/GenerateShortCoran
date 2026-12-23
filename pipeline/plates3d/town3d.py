@@ -54,7 +54,7 @@ CAMS = {
     "g1": view((0.5, 16.5, 2.0), (0.0, 1.0), 0.37, 56, (1.30, 1.14)),          # down the street to the gate, the road and the sea beyond
     "s1": view((2.4, 24.4, 2.1), (-0.4, 38.5), 0.36, 56, (1.46, 1.16)),        # the square
     "st": view((30.4, 14.4, 2.0), (30.2, 32.0), 0.36, 56, (1.40, 1.14)),       # a lane with doors
-    "v1": view((41.0, 88.0, 11.0), (6.0, 30.0), 0.30, 52, (1.36, 1.18)),       # over the roofs to the sea
+    "v1": view((47.0, 108.0, 19.0), (6.0, 30.0), 0.14, 54, (1.36, 1.16)),       # over the roofs to the sea
     "b1": view((-221.3, -76.0, 2.5), (-166.8, 7.9), 0.385, 56, (1.70, 1.18)),   # the shore: the town on its hill at the right, the open sea at the left
 }
 MARKS = {"r1": [(19.4, -1.75), (29, -9.6)], "g1": [(8.5, 0), (13, 0.2), (26, 0.6)], "s1": [(9.4, 0.1), (11.0, -2.2), (12.2, 2.3), (14, -1.0)], "st": [(14, -1.4), (15.5, 1.6)], "b1": [(13, -0.4), (22, 1.0)]}
@@ -314,7 +314,7 @@ def town(s, morning=False, doors=False, beach=None, tint=(1.36, 1.20, 0.98), hil
     v.jar(s, *L1(0, -0.6, 0.45, 0)[0][:2], 0.66, 1, H); v.jar(s, *L1(0, -1.1, 0.6, 0)[0][:2], 0.48, 2, H); tree(s, 33.9, 38.2, 4.0, 1, "gear")
     # the rest of the town: rows that climb the rise
     rg = np.random.default_rng(17); done = [(-6.2, 6.8), (6.2, 6.8), (-6.2, 14.6), (6.2, 14), (-6.2, 22), (6.2, 21.4)]; k = 100
-    keep = lambda x, y: not (abs(x) < 14.5 and y < 57) and not (17.5 < x < 44 and 9 < y < 49) and math.hypot(x - 40, y - 86) > 9 and not (abs(x - 40) < 7 and y > 80)      # noqa: E731
+    keep = lambda x, y: not (abs(x) < 14.5 and y < 57) and not (17.5 < x < 44 and 9 < y < 49) and math.hypot(x - 47, y - 108) > 8      # noqa: E731
     for y in np.arange(6.5, 112, 8.2):
         for x in np.arange(-6.5, 62, 7.9):
             px, py = x + rg.normal(0, 0.7) + 3.0 * ((y // 8.2) % 2), y + rg.normal(0, 0.6); w, d, h = rg.uniform(5.4, 7.0), rg.uniform(5.0, 6.0), rg.uniform(3.3, 6.4); r1, r2, r3 = rg.random(3)

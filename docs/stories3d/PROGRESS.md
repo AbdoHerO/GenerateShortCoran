@@ -67,3 +67,7 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
 - The reciter joins Hud 41-45 (and no clean cut at 48; 48 has a word without timing): these verses are told from the tafsir. Al-Qamar 11-14, Al-Ankabut 15 and
   As-Saffat 75-79 are recited for the same events. 71:7 has two very short word timings: told, not recited. `11_48-49_r97` is a text source only.
 - Next: sets and sprites (list in the brief), when the Yunus writers are free.
+
+## Ibrahim عليه السلام: texts ready 23 Dec 14:32, no pictures yet
+- `pipeline/story/ibrahim.json` (check PASSED, 7 parts), passages 6:74-79, 21:51-70, 2:128-129 verified (PASSED). Brief: `BRIEF_IBRAHIM.md`. To do: joins of Al-Baqarah 126-130 (audit running), prepare, voice.
+- `story_build.py check` is stricter since 14:30: it also sees words written with a dagger alef («هذا»). All four stories were checked again; only Ibrahim had hits, corrected.
