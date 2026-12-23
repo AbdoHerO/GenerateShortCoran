@@ -1,8 +1,8 @@
-# Podcast reels (badwaraq_quwwa): progress (generated 2026-12-23 20:57 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (badwaraq_quwwa): progress (generated 2026-12-23 21:16 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 17 · storyboards 17 · gate passed 17 · pass-2 words 17 · built 15 · published 15
+**Totals:** clips 17 · storyboards 17 · gate passed 17 · pass-2 words 17 · built 16 · published 16
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -20,6 +20,6 @@
 | n12 | هدوء حمل البيت | 58 s | cinematic_25d | yes | PASSED | yes | yes | draft |
 | n13 | لم يفت الأوان بعد | 56 s | cinematic_25d | yes | PASSED | yes | yes | draft |
 | n14 | تمرن على الهدوء | 63 s | diorama_3d | yes | PASSED | yes | yes | draft |
-| n15 | جسر لم تصل إليه | 47 s | shadow_play | yes | PASSED | yes | - | - |
+| n15 | جسر لم تصل إليه | 47 s | shadow_play | yes | PASSED | yes | yes | draft |
 | n16 | ابتسامة للهاتف فقط | 50 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | n17 | غضب المكتب في البيت | 62 s | diorama_3d | yes | PASSED | yes | - | - |
