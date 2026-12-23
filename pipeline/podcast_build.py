@@ -49,11 +49,8 @@ def thumb_time(sb, dur):
     return round(bt, 2)
 
 
-def prepare(cid, project):
-    plan = json.loads((ROOT / "podcast" / project / "clips.json").read_text(encoding="utf-8"))
-    clip = next(c for c in plan["clips"] if c["id"] == cid)
-    src = json.loads((ROOT / "podcast" / project / "source.json").read_text(encoding="utf-8"))
-    sb = json.loads((ROOT / "podcast" / project / "storyboard" / f"{cid}.json").read_text(encoding="utf-8"))
+def caption_words(cid, project, clip, sb):
+    """The clip's pass-2 words in clip seconds; Quran quotes and no_captions ranges are marked hide."""
     wf = ROOT / "data" / "podcast" / project / "clips" / f"{cid}.words.json"
     if not wf.exists():
         raise SystemExit(f"FAILED: no pass-2 words for {cid} (run podcast_transcribe.py {project} --clip {cid})")
@@ -70,6 +67,16 @@ def prepare(cid, project):
     for w, q in zip(words, qm):
         if q or any(a <= w["s"] <= b for a, b in nc):
             w["hide"] = True
+    return words
+
+
+def prepare(cid, project):
+    plan = json.loads((ROOT / "podcast" / project / "clips.json").read_text(encoding="utf-8"))
+    clip = next(c for c in plan["clips"] if c["id"] == cid)
+    src = json.loads((ROOT / "podcast" / project / "source.json").read_text(encoding="utf-8"))
+    sb = json.loads((ROOT / "podcast" / project / "storyboard" / f"{cid}.json").read_text(encoding="utf-8"))
+    words = caption_words(cid, project, clip, sb)
+    dur = round(clip["end"] - clip["start"], 3)
     cine = sb["style"] in PC.CINE
     OUTRO = 0.25 if cine else globals()["OUTRO"]       # the brand card replaces the outro: cinematic reels do not render one
     out = ROOT / "out" / "podcast" / cid
@@ -81,7 +88,7 @@ def prepare(cid, project):
           "cover": COVER, "clip_duration": dur, "duration": round(COVER + dur + OUTRO, 3),
           "title": sb["title"], "series": PC.source(project)["series"], "credit": PC.source(project)["credit"], "emphasis": sb.get("emphasis", []),
           "cast": sb["cast"], "scenes": sb["scenes"], "words": words, "audio": {"file": "audio.wav"},
-          "source": {"project": project, "clip": cid, "start": clip["start"], "end": clip["end"], "words": "pass2 " + W.get("model", "")}}
+          "source": {"project": project, "clip": cid, "start": clip["start"], "end": clip["end"], "words": "pass2"}}
     (out / "render_data.json").write_text(json.dumps(rd, ensure_ascii=False, indent=1), encoding="utf-8")
     return rd, clip, out
 
