@@ -9,5 +9,5 @@ SHOTS = {"w": CAMS["w"]}
 
 
 def build(s):
-    h.camp(s, far=(0.44, 0.34, 0.42)); s.light(hdr="qwantani_dusk_2_puresky", turn=230, seen=0.16, fill=0.18, sun=2.4, sun_col=(1.0, 0.60, 0.36), sun_dir=(0.06, -0.92, -0.17), sky_tint=(0.94, 1.04, 1.04), exposure=0.10); v.bpy.data.objects["sun"].data.angle = math.radians(8); h.tip(5)
-    v.haze((0.30, 0.19, 0.17), 200, 0.60)
+    h.camp(s, far=(0.44, 0.34, 0.42)); s.light(hdr="qwantani_dusk_2_puresky", turn=230, seen=0.16, fill=0.18, sun=1.5, sun_col=(1.0, 0.60, 0.36), sun_dir=(0.06, -0.92, -0.17), sky_tint=(0.94, 1.04, 1.04), exposure=0.10); v.bpy.data.objects["sun"].data.angle = math.radians(24); h.tip(5)
+    v.haze((0.30, 0.19, 0.17), 200, 0.60); v.fold(s, h.FOLD)
