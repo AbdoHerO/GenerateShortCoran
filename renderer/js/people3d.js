@@ -146,7 +146,7 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
   }
 
   return {
-    walked(man, s) { const m = (LIB[`${man}/turn`] || LIB[`${man}/~turn`]).m, x = s - (m.go || 0.7), r = 0.25; return x <= 0 ? 0 : m.speed * (x < r ? x * x / (2 * r) : x - r / 2); },
+    walked(man, s) { const { way: w, fps, loop, speed } = (LIB[`${man}/turn`] || LIB[`${man}/~turn`]).m, k = Math.max(0, s * fps), i = Math.floor(k); return k >= loop[0] ? w[loop[0]] + speed * (s - loop[0] / fps) : lerp(w[i], w[i + 1], k - i); },
     walk(man, flip = false) { const { speed, heading } = sheet(man, 'turn', flip).m, a = heading * Math.PI / 180; return [-Math.cos(a) * speed, Math.sin(a) * speed * (flip ? -1 : 1)]; },
     man(man, action, spot, o = {}) {
       const S = sheet(man, action, !!o.flip), f = { man, action, h: S.m.tall, flip: false, speed: 1, blur: 0, alpha: 1, lift: 0, shade: 1, shadow: 0.55, sag: 0.25, ...o, draw, ground };
