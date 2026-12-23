@@ -1,0 +1,79 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-175611.zip",
+ "badges": [
+  {
+   "name": "القوة النفسية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "القوة النفسية - أربع نجوم لا تكفي - n06",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القوة النفسية/عالم مصغر",
+   "badges": [
+    "القوة النفسية",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«أربع نجوم لا تكفي» · سلسلة القوة النفسية\nد. خالد بن حمد الجابر · بودكاست بدون ورق\nبناء القوة النفسية | بدون ورق 112 | د.خالد بن حمد الجابر\nEpisode time 2922.5–2992.1 s · Luxury lifts your pleasure, then closes the doors below it: what delighted you two years ago now disappoints you.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-quwwa",
+    "diorama_3d",
+    "n06"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "n06 · badwaraq_quwwa · video sha256 4e2f8558fb4d",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n06/pub/alaqat_n06.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n06/pub/alaqat_n06_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n06/pub/alaqat_n06_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n06/pub/alaqat_n06_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "n06"
+ ],
+ "_video_sha256": {
+  "n06": "4e2f8558fb4dee1051bcb60e3bd826e3ba38dd663ea9587b0d91841bc13c5d84"
+ }
+}

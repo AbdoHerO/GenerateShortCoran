@@ -1,8 +1,8 @@
-# Podcast reels (badwaraq_quwwa): progress (generated 2026-12-23 17:37 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (badwaraq_quwwa): progress (generated 2026-12-23 17:56 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 17 · storyboards 17 · gate passed 17 · pass-2 words 17 · built 2 · published 2
+**Totals:** clips 17 · storyboards 17 · gate passed 17 · pass-2 words 17 · built 3 · published 3
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -11,7 +11,7 @@
 | n03 | نفسك تعرج فارفق بها | 58 s | shadow_play | yes | PASSED | yes | - | - |
 | n04 | من بقي في الصورة | 44 s | shadow_play | yes | PASSED | yes | yes | draft |
 | n05 | أعطال على الطريق | 65 s | diorama_3d | yes | PASSED | yes | - | - |
-| n06 | أربع نجوم لا تكفي | 70 s | diorama_3d | yes | PASSED | yes | - | - |
+| n06 | أربع نجوم لا تكفي | 70 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | n07 | لماذا ضحك التاجر | 74 s | shadow_play | yes | PASSED | yes | - | - |
 | n08 | ما علمها ابنها | 66 s | cinematic_25d | yes | PASSED | yes | - | - |
 | n09 | شقوق كشفتها العاصفة | 60 s | cinematic_25d | yes | PASSED | yes | - | - |
