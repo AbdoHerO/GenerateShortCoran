@@ -124,3 +124,5 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   To do on the final plates (tenth plate `nuh_yard_ribs r1`, the cover of Part 3, now right after `nuh_yard_whole w1` in the queue): final men with `point` and `laugh`, `prepare` both versions (new sounds in `nuh.json`), the YouTube sounds of Part 5
   (springs about 2 s late, ship's waves 1.4 s early), SET3D of Part 5, MOTION of both. The sea writer waits for the plates of Yunus Part 5 (wake it when `bare3d r1` is done). The town writer repairs the gate of Yunus Part 1.
   New in the shared code: `K.told` (the sentences of the YouTube version, null in the Quran version). Weekly usage 98 %.
+- 19:42: **`musa_khidr_part2.mp4` exported and checked** (recitation version, 59.9 s, voice 99 to 100 %, no black or frozen frames, sheet looked at): 6 of the 12 Musa films finished (recitation 1, 2, 5, 6; YouTube 2, 5). `video 4` runs since 19:19.
+  **Yunus Part 1 accepted** (gate clean, stills looked at, SET3D and MOTION OK in both versions after the repair): both versions are in the queue after the uncut Musa films, before Yunus 2, 3, 4. Weekly usage 98 %.
