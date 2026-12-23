@@ -23,6 +23,7 @@ while true; do
     proj=$(basename "$(dirname "$(dirname "$sb")")")
     [ -f data/podcast/$proj/clips/$c.words.json ] || continue
     [ -f out/podcast/$c/HOLD ] && continue
+    [ -n "$(find "$sb" -mmin -${FRESH_MIN:-0})" ] && continue      # FRESH_MIN=12: leave a storyboard its writer may still be polishing
     if $PY pipeline/podcast_verify.py "$c" > /tmp/qv_$c.txt 2>&1; then
       echo "$(date -u +%H:%M:%S) build $c" >> $LOG
       if $PY pipeline/podcast_build.py "$c" >> $LOG 2>&1; then echo "$(date -u +%H:%M:%S) OK $c" >> $LOG; else echo "$(date -u +%H:%M:%S) FAIL $c" >> $LOG; fi

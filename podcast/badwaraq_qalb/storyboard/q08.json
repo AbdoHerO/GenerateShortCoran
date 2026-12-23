@@ -1,0 +1,75 @@
+{
+ "clip": "q08", "style": "diorama_3d", "title": "وقت لتجديد القلب",
+ "summary": "A father spends his day well, selling in his shop and playing with his children at home, while the gauge beside the clock slowly drops. He steps out to an hour with good friends and a book, the gauge fills, and he comes home smiling.",
+ "emphasis": ["تتكسب", "حلالا", "والأولاد", "إيمانك", "منسوب", "تجدد"],
+ "thumb_at": 31.2,
+ "no_captions": [[0.0, 1.65], [16.0, 17.1], [22.8, 23.9]],
+ "cast": {"A": {"kind": "man", "look": 4}, "W": {"kind": "woman", "look": 2}, "S": {"kind": "boy", "look": 1}, "G": {"kind": "girl", "look": 1}, "F": {"kind": "elder", "look": 1}, "K": {"kind": "man", "look": 2}},
+ "scenes": [
+  {"at": 0.0, "set": "market", "mood": "day", "transition": "cut",
+   "camera": {"shot": "wide", "side": -0.3, "drift": "in"},
+   "cast": {"A": {"x": 340, "dir": 1}, "K": {"x": 1000, "dir": -1}},
+   "props": [{"id": "ck", "kind": "clock", "x": 180, "y": 640, "state": 2, "depth": 1}, {"id": "bt", "kind": "battery", "x": 150, "y": 0, "state": 1}, {"id": "bg", "kind": "gift", "held_by": "A", "state": 0}],
+   "beats": [
+    {"at": 0.1, "do": "walk_to", "who": "K", "x": 660, "dur": 1.5},
+    {"at": 0.4, "do": "gesture", "who": "A", "g": "beckon", "dur": 1.4},
+    {"at": 2.6, "do": "shot", "shot": "full", "on": ["A", "K"], "drift": "in"},
+    {"at": 3.0, "do": "give", "from": "A", "to": "K", "id": "bg"},
+    {"at": 4.3, "do": "exit", "who": "K", "to": "right"},
+    {"at": 4.6, "do": "prop", "id": "bt", "state": 0.65, "dur": 1.0},
+    {"at": 4.8, "do": "shot", "shot": "medium", "on": ["bt", "A"], "drift": "in"},
+    {"at": 6.4, "do": "gesture", "who": "A", "g": "wave_big", "dur": 1.4}
+   ]},
+  {"at": 8.3, "set": "home", "mood": "warm", "transition": "push",
+   "camera": {"shot": "wide", "side": 0.3, "drift": "in"},
+   "cast": {"A": {"x": 740, "dir": -1}, "W": {"x": 160, "dir": 1}, "S": {"x": 420, "dir": 1}, "G": {"x": 280, "dir": 1}},
+   "props": [{"id": "d", "kind": "door", "x": 1040, "state": 1}, {"id": "ba", "kind": "ball", "held_by": "A"}, {"id": "bt", "kind": "battery", "x": 640, "y": 0, "state": 0.65, "depth": 2}, {"id": "ck", "kind": "clock", "x": 640, "y": 640, "state": 2, "depth": 3}],
+   "beats": [
+    {"at": 8.6, "do": "run_to", "who": "S", "x": 560, "dur": 0.8},
+    {"at": 8.9, "do": "gesture", "who": "W", "g": "wave_small", "dur": 1.6},
+    {"at": 9.7, "do": "give", "from": "A", "to": "S", "id": "ba"},
+    {"at": 10.6, "do": "shot", "shot": "full", "on": ["S", "A"], "drift": "in"},
+    {"at": 10.8, "do": "gesture", "who": "S", "g": "celebrate", "dur": 1.4},
+    {"at": 11.6, "do": "prop", "id": "bt", "state": 0.15, "dur": 1.4},
+    {"at": 12.4, "do": "shot", "shot": "medium", "on": "A", "side": -0.3, "drift": "in"},
+    {"at": 12.8, "do": "gesture", "who": "A", "g": "think", "dur": 1.4}
+   ]},
+  {"at": 14.2, "set": "garden", "mood": "dusk", "transition": "sweep",
+   "camera": {"shot": "wide", "side": -0.3, "drift": "in"},
+   "cast": {"A": {"x": 120, "dir": 1}},
+   "props": [{"id": "b", "kind": "bench", "x": 560}, {"id": "bk", "kind": "book", "held_by": "A", "state": 0}, {"id": "bt", "kind": "battery", "x": 800, "y": 0, "state": 0.15}],
+   "beats": [
+    {"at": 14.4, "do": "walk_to", "who": "A", "x": 560, "dur": 2.0},
+    {"at": 16.6, "do": "pose", "who": "A", "p": "sit"},
+    {"at": 17.2, "do": "shot", "shot": "medium", "on": "A", "drift": "in"},
+    {"at": 17.6, "do": "gesture", "who": "A", "g": "read", "dur": 5.0},
+    {"at": 18.8, "do": "prop", "id": "bk", "state": 1, "dur": 0.6},
+    {"at": 20.4, "do": "shot", "shot": "full", "on": ["A", "bt"], "drift": "in"},
+    {"at": 20.7, "do": "prop", "id": "bt", "state": 0.5, "dur": 1.8}
+   ]},
+  {"at": 23.8, "set": "majlis", "mood": "warm", "transition": "light",
+   "camera": {"shot": "wide", "side": 0.2, "drift": "in"},
+   "cast": {"F": {"x": 300, "dir": 1, "pose": "sit"}, "K": {"x": 780, "dir": -1, "pose": "sit"}, "A": {"x": 960, "dir": -1}},
+   "props": [{"id": "bk", "kind": "book", "held_by": "F", "state": 1}, {"id": "bt", "kind": "battery", "x": 110, "y": 0, "state": 0.5}],
+   "beats": [
+    {"at": 23.9, "do": "walk_to", "who": "A", "x": 560, "dur": 1.2},
+    {"at": 25.2, "do": "pose", "who": "A", "p": "sit"},
+    {"at": 25.6, "do": "gesture", "who": "F", "g": "talk", "dur": 2.4},
+    {"at": 26.8, "do": "shot", "shot": "full", "on": ["F", "K"], "drift": "in"},
+    {"at": 27.8, "do": "gesture", "who": "K", "g": "nod", "dur": 1.2},
+    {"at": 29.0, "do": "prop", "id": "bt", "state": 1, "dur": 2.0},
+    {"at": 29.4, "do": "shot", "shot": "full", "on": ["bt", "A"], "drift": "in"},
+    {"at": 30.6, "do": "gesture", "who": "A", "g": "nod", "dur": 1.2}
+   ]},
+  {"at": 32.2, "set": "home", "mood": "warm", "transition": "push",
+   "camera": {"shot": "full", "on": ["S", "A"], "drift": "in"},
+   "cast": {"A": {"x": 800, "dir": -1}, "W": {"x": 160, "dir": 1}, "S": {"x": 520, "dir": 1}, "G": {"x": 340, "dir": 1}},
+   "props": [{"id": "d", "kind": "door", "x": 1040, "state": 1}, {"id": "bt", "kind": "battery", "x": 640, "y": 0, "state": 1, "depth": 2}, {"id": "ck", "kind": "clock", "x": 640, "y": 640, "state": 1, "depth": 3}, {"id": "ba", "kind": "ball", "held_by": "S"}],
+   "beats": [
+    {"at": 32.3, "do": "walk_to", "who": "A", "x": 710, "dur": 0.8},
+    {"at": 33.2, "do": "gesture", "who": "A", "g": "open", "dur": 1.8},
+    {"at": 34.0, "do": "shot", "shot": "wide", "drift": "out"},
+    {"at": 34.6, "do": "gesture", "who": "G", "g": "wave_big", "dur": 1.6}
+   ]}
+ ]
+}

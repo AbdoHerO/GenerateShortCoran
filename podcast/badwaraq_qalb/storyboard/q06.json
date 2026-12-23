@@ -1,0 +1,79 @@
+{
+ "clip": "q06", "style": "cinematic_25d", "title": "لا تلاحق كلام الناس",
+ "summary": "A man tends his plants on a roof at dusk until his phone tells him what people say of him. He runs through the city from one whisper to the next while his lantern goes out and his plants dry; at dawn he puts the phone down and goes back to his work, and the light returns.",
+ "emphasis": ["منتبهة", "يقول", "الأقوال", "وراءها", "لوجه", "يكفيك"],
+ "thumb_at": 23.0,
+ "no_captions": [[9.2, 16.1]],
+ "cast": {"A": {"kind": "man", "look": 3}, "P": {"kind": "man", "look": 1}, "Q": {"kind": "man", "look": 4}, "E": {"kind": "elder", "look": 1}},
+ "scenes": [
+  {"at": 0.0, "set": "rooftop", "mood": "dusk", "transition": "cut",
+   "camera": {"shot": "detail", "on": "ph", "drift": "in"},
+   "cast": {"A": {"x": 360, "dir": -1}},
+   "props": [{"id": "p1", "kind": "plant", "x": 190, "state": 1}, {"id": "p2", "kind": "plant", "x": 880, "state": 1}, {"id": "t", "kind": "table", "x": 660}, {"id": "ph", "kind": "phone", "x": 660, "y": 160, "state": 0}, {"id": "ln", "kind": "lantern", "x": 520, "y": 640, "state": 1}],
+   "beats": [
+    {"at": 0.2, "do": "prop", "id": "ph", "state": 1, "dur": 0.3},
+    {"at": 1.2, "do": "shot", "shot": "wide", "side": -0.3, "drift": "in"},
+    {"at": 1.4, "do": "gesture", "who": "A", "g": "give", "dur": 2.6},
+    {"at": 4.1, "do": "face", "who": "A", "dir": 1},
+    {"at": 4.4, "do": "walk_to", "who": "A", "x": 520, "dur": 0.9},
+    {"at": 5.4, "do": "hold", "who": "A", "id": "ph"},
+    {"at": 5.6, "do": "shot", "shot": "close", "on": "A", "drift": "in"},
+    {"at": 5.7, "do": "gesture", "who": "A", "g": "phone", "dur": 3.0},
+    {"at": 8.6, "do": "shot", "shot": "full", "on": ["A", "p2"], "side": 0.3, "drift": "in"},
+    {"at": 9.2, "do": "turn", "who": "A"},
+    {"at": 11.6, "do": "shot", "shot": "wide", "side": 0.4, "drift": "out"},
+    {"at": 11.8, "do": "fx", "kind": "birds", "dur": 2.6},
+    {"at": 13.9, "do": "turn", "who": "A"},
+    {"at": 14.2, "do": "gesture", "who": "A", "g": "phone", "dur": 1.6}
+   ]},
+  {"at": 16.0, "set": "street", "mood": "night", "transition": "whip",
+   "camera": {"shot": "full", "on": ["P", "Q"], "side": 0.2, "drift": "in"},
+   "cast": {"P": {"x": 560, "dir": 1}, "Q": {"x": 760, "dir": -1}, "A": {"x": -80, "dir": 1}},
+   "props": [{"id": "ph", "kind": "phone", "held_by": "A", "state": 1}, {"id": "ln", "kind": "lantern", "x": 900, "y": 660, "state": 0.7}],
+   "beats": [
+    {"at": 16.2, "do": "gesture", "who": "P", "g": "talk", "dur": 2.0},
+    {"at": 17.0, "do": "gesture", "who": "Q", "g": "nod", "dur": 1.0},
+    {"at": 18.0, "do": "shot", "shot": "wide", "side": -0.3, "drift": "in"},
+    {"at": 18.1, "do": "run_to", "who": "A", "x": 320, "dur": 1.4},
+    {"at": 19.4, "do": "exit", "who": "P", "to": "right"},
+    {"at": 19.6, "do": "exit", "who": "Q", "to": "right"},
+    {"at": 20.0, "do": "gesture", "who": "A", "g": "open", "dur": 1.2}
+   ]},
+  {"at": 21.4, "set": "market", "mood": "night", "transition": "sweep",
+   "camera": {"shot": "wide", "side": 0.3, "drift": "right"},
+   "cast": {"A": {"x": 60, "dir": 1}, "E": {"x": 860, "dir": -1}},
+   "props": [{"id": "ph", "kind": "phone", "held_by": "A", "state": 1}, {"id": "ln", "kind": "lantern", "x": 420, "y": 700, "state": 0.4}],
+   "beats": [
+    {"at": 21.5, "do": "run_to", "who": "A", "x": 600, "dur": 1.8},
+    {"at": 23.4, "do": "shot", "shot": "medium", "on": ["A", "E"], "drift": "in"},
+    {"at": 23.6, "do": "gesture", "who": "A", "g": "talk", "dur": 1.4},
+    {"at": 24.2, "do": "gesture", "who": "E", "g": "shrug", "dur": 1.2}
+   ]},
+  {"at": 25.2, "set": "rooftop", "mood": "night", "transition": "light", "light": 0.8,
+   "camera": {"shot": "wide", "side": -0.2, "drift": "in"},
+   "cast": {"A": {"x": 540, "dir": -1, "pose": "sit"}},
+   "props": [{"id": "ch", "kind": "chair", "x": 540}, {"id": "p1", "kind": "plant", "x": 230, "state": 0.6}, {"id": "p2", "kind": "plant", "x": 880, "state": 0}, {"id": "ln", "kind": "lantern", "x": 400, "y": 640, "state": 0.6}, {"id": "ph", "kind": "phone", "held_by": "A", "state": 1}],
+   "beats": [
+    {"at": 25.4, "do": "prop", "id": "ln", "state": 0, "dur": 1.2},
+    {"at": 26.2, "do": "prop", "id": "p1", "state": 0, "dur": 1.4},
+    {"at": 27.0, "do": "drop", "who": "A", "id": "ph", "x": 400},
+    {"at": 27.6, "do": "shot", "shot": "close", "on": "A", "drift": "in"},
+    {"at": 27.8, "do": "gesture", "who": "A", "g": "head_in_hands", "dur": 1.5}
+   ]},
+  {"at": 29.4, "set": "rooftop", "mood": "dawn", "transition": "dip",
+   "camera": {"shot": "medium", "on": ["A", "ph"], "drift": "in"},
+   "cast": {"A": {"x": 480, "dir": -1}},
+   "props": [{"id": "t", "kind": "table", "x": 660}, {"id": "ph", "kind": "phone", "x": 660, "y": 160, "state": 1}, {"id": "p1", "kind": "plant", "x": 230, "state": 0}, {"id": "p2", "kind": "plant", "x": 880, "state": 0}, {"id": "ln", "kind": "lantern", "x": 540, "y": 640, "state": 0}, {"id": "gl", "kind": "glass", "held_by": "A", "state": 1}],
+   "beats": [
+    {"at": 29.8, "do": "prop", "id": "ph", "state": 0, "dur": 0.5},
+    {"at": 30.8, "do": "shot", "shot": "full", "on": ["A", "p1"], "drift": "in"},
+    {"at": 30.9, "do": "walk_to", "who": "A", "x": 400, "dur": 0.8},
+    {"at": 31.8, "do": "gesture", "who": "A", "g": "give", "dur": 3.6},
+    {"at": 32.1, "do": "prop", "id": "gl", "state": 0.2, "dur": 1.4},
+    {"at": 32.2, "do": "prop", "id": "p1", "state": 1, "dur": 1.6},
+    {"at": 33.4, "do": "shot", "shot": "wide", "drift": "out"},
+    {"at": 33.6, "do": "prop", "id": "ln", "state": 1, "dur": 1.0},
+    {"at": 34.0, "do": "prop", "id": "p2", "state": 1, "dur": 1.4}
+   ]}
+ ]
+}
