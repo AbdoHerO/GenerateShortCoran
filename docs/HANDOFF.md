@@ -509,6 +509,8 @@ works, the 5 styles).
    long episode a week**.
 
 ### 11.2 Stories of the prophets (عليهم السلام)
+- **Cinematic craft and the steps of a new story:** `docs/CINEMATIC_STORY_SKILLS.md` (camera, focus, light, acting with
+  a light figure, transitions, checklist), with the four style samples in `docs/cinematic/four_styles.jpg`.
 - **Rules:**
   - prophets are **never drawn as people**: only labelled blue light drops;
   - the Prophet Muhammad ﷺ is **never shown at all**;

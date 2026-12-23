@@ -2,7 +2,8 @@
 
 Owner request 2026-12-22: find modern video skills online, then make examples of a new cinematic, story-like style so
 that the owner can choose one for **new** podcasts. The published reels keep their five cartoon styles.
-**State: waiting for the owner's choice.**
+**State: waiting for the owner's choice.** The craft itself, written for any session (and for the prophet stories), is in
+`docs/CINEMATIC_STORY_SKILLS.md`. `pipeline/cine_demo.py` renders the samples without the guest's voice or words.
 
 ## The samples
 The same excerpt for all four: the first 20.8 s of `f09` «مطرقة الحداد», the guest's voice, 1080×1920, 30 fps, 22.6 s.
