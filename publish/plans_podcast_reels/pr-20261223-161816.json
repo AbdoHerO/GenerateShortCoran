@@ -1,0 +1,79 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-161816.zip",
+ "badges": [
+  {
+   "name": "التحرر من الغفلة",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "التحرر من الغفلة - ما فاتك ولم تعلم - g12",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/التحرر من الغفلة/عالم مصغر",
+   "badges": [
+    "التحرر من الغفلة",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«ما فاتك ولم تعلم» · سلسلة التحرر من الغفلة\nالشيخ أمجد سمير · فاهم بودكاست\nفاهم 54 | سلسلة لازم تتحرر - (1) التحرر من الغفلة | مع الشيخ أمجد سمير\nEpisode time 4619.3–4680.1 s · We lose good things without knowing: a guest and his host each miss simple good manners only because nobody taught them.\n\nAudio rights: Owned by Fahem Podcast. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fahem-54",
+    "diorama_3d",
+    "g12"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "g12 · fahem_54 · video sha256 4f5d81fd17be",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/g12/pub/alaqat_g12.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/g12/pub/alaqat_g12_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/g12/pub/alaqat_g12_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/g12/pub/alaqat_g12_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "g12"
+ ],
+ "_video_sha256": {
+  "g12": "4f5d81fd17be3b336fef811a5baa268a9c605ec2eeb6820afcff8b6ae01528a6"
+ }
+}
