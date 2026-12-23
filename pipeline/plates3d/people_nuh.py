@@ -93,6 +93,13 @@ def a_sit(t, w):
              AL=V(-.12, -.34, .10), AR=V(.12, -.30, .10), foL=V(58, 0, 0), foR=V(-58, 0, 0), shL=V(0, -.004, .004 * s), shR=V(0, -.004, .004 * s)); return mix(P_(), P_(**S), u)
 
 
+def a_listen(t, w):
+    """As a_sit, seen from the front (Ibrahim, Parts 1 and 2): he looks up a little at the one who speaks, his hands rest in his lap."""
+    p = a_sit(t, w); u = float(sm(-3.4, -1.6, t)); h = P.solve(p)["pelvis"][1]
+    S = dict(che=V(0, 3, 0), hed=V(3, -5, 2), cL=V(0), cR=V(0), HL=h + V(.055, -.285, .085), HR=h + V(-.060, -.262, .072), PL=V(.95, .20, -.15), PR=V(-.95, .20, -.15), FL=V(-.86, -.42, -.18), FR=V(.86, -.42, -.18), NL=V(-.10, -.30, -.95), NR=V(.10, -.30, -.95))
+    return mix(p, P_(**{**{k: p[k] for k in p}, **S}), u)
+
+
 # Only what the villagers and sailors of people.py do not have: 11 actions. The rest of the crowd are villagers in other cloth colours; a second
 # man is the mirrored drawing of the first (yn_town.js: mirrored). Few drawings (people3d.js melts one into the next), and only as large as needed.
 P.ACTIONS["stand"] = {**P.ACTIONS["stand"], "pose": a_wait}
@@ -103,6 +110,7 @@ P.ACTIONS.update({
     "point": dict(pose=a_point, lead=3.0, t=[.80 * i / 8 for i in range(8)] + P.swing(.80, 1.4, 3), fps=8 / .80, loop=[8, 11], mode="pingpong", swing=1.4, yaw=-30),
     "laugh": dict(pose=a_laugh, lead=3.0, t=[.60 * i / 6 for i in range(6)] + P.swing(.60, 1.25, 14), fps=6 / .60, loop=[6, 20], mode="pingpong", swing=1.25, yaw=-30),
     "sit": dict(pose=a_sit, lead=4.0, t=[1.9 * i / 4 for i in range(5)], fps=2.1, loop=[0, 4], mode="pingpong", swing=2.6, yaw=-205),
+    "listen": dict(pose=a_listen, lead=4.0, t=[0.2], fps=1, loop=[0, 0], mode="pingpong", swing=2.6, yaw=-34),                          # Ibrahim, Parts 1 and 2: the same men seen from the front, one still picture each
 })
 MEN = {
     # Nuh's people: undyed and earth-dyed wool, shorter and plainer than the villagers
@@ -113,8 +121,8 @@ MEN = {
     "elder1": dict(does=("stand", "talk", "turn", "point"), tall=1.03, girth=1.13, skin="#a67d64", seed=101, base="#cbb48c", trim="#7a4230", trim_w=.045, hem=.085, flare=.275, cuff=.098, coat=dict(col="#6c382b", trim="#b88f54"), head=dict(wound="#dcc79e", end=-152, tail=.16)),
     "elder2": dict(does=("stand", "turn", "laugh"), tall=1.00, girth=1.17, skin="#93694f", seed=113, base="#a4572f", trim="#e2c68a", trim_w=.050, hem=.085, flare=.272, cuff=.100, sash=dict(col="#e0bd78"), head=dict(wound="#7a4a30", end=150, tail=.15)),
     # simple men who sit with their backs to us
-    "seated1": dict(does=("sit",), tall=1.00, girth=1.05, skin="#a37a60", seed=131, base="#b39a74", trim="#8a7050", hem=.16, flare=.26, cuff=.074, head=dict(wound="#d0bb94", end=160, tail=.10)),
-    "seated2": dict(does=("sit",), tall=.97, girth=1.10, skin="#93694f", seed=139, base="#8a6a4a", trim="#6a4e36", hem=.16, flare=.26, cuff=.074, head=dict(cap="#b79a6c")),
+    "seated1": dict(does=("sit", "listen"), tall=1.00, girth=1.05, skin="#a37a60", seed=131, base="#b39a74", trim="#8a7050", hem=.16, flare=.26, cuff=.074, head=dict(wound="#d0bb94", end=160, tail=.10)),
+    "seated2": dict(does=("sit", "listen"), tall=.97, girth=1.10, skin="#93694f", seed=139, base="#8a6a4a", trim="#6a4e36", hem=.16, flare=.26, cuff=.074, head=dict(cap="#b79a6c")),
 }
 P.MEN.update(MEN)
 
@@ -126,6 +134,21 @@ def on_floor(rs, seed):
     R = (.27 + .19 * side) * (1 + .05 * np.sin(5 * a + seed) + .035 * np.sin(11 * a + 2 * seed)); out = np.maximum(r, r + (R - r) * u ** .62); fold = .010 * np.sin(17 * a + seed) + .008 * np.sin(29 * a + 3 * seed)
     h = top * (1 - u ** 1.7) + (.030 + .075 * side) * np.sin(np.pi * u ** .8) + fold * np.sin(np.pi * u) + .010; on = d > 0
     rs[..., :2] = np.where(on[..., None], c + q / r[..., None] * out[..., None], rs[..., :2]); rs[..., 2] = np.where(on, np.maximum(h, .008), z); return rs
+
+
+def on_lap(rs, w):
+    """The same man seen from the front: from the hips the cloth goes out over the folded legs (a knee at each side, the shins across before him) and
+    comes down to the ground all round, so that nobody looks in under it. Each point keeps its bearing and its way down from the cut of the robe."""
+    R = P.robe(w); v0 = R["v"]; z0 = v0[:, 2]; arm = np.maximum(P.on_arm(v0, 1), P.on_arm(v0, -1)) > .04; hip, hem = .93, w["hem"]; on = np.nonzero((z0 < hip) & ~arm)[0]; ring = np.nonzero((np.abs(z0 - hip) < .022) & ~arm)[0]; sd = w["seed"]
+    a = np.arctan2(v0[on, 1], v0[on, 0]); u = np.clip((hip - z0[on]) / (hip - hem), 0, 1); ar = np.arctan2(v0[ring, 1], v0[ring, 0]); near = lambda x, y, s: np.exp(-((np.angle(np.exp(1j * (x - y))) / s) ** 2)); rs = np.array(rs, float)
+    front = sm(.45, -.35, np.sin(a)); knee = near(a, math.radians(-27), .40) + near(a, math.radians(-153), .40); mid = near(a, math.radians(-90), .62)
+    for r in rs:
+        W = near(a[:, None], ar[None], .07); W /= np.maximum(W.sum(1, keepdims=True), 1e-9); top = W @ r[ring]; c = r[ring][:, :2].mean(0); q = top[:, :2] - c; r0 = np.linalg.norm(q, axis=1); d = q / np.maximum(r0, 1e-6)[:, None]
+        out = (.235 + .165 * front + .075 * knee + .02 * mid) * (1 + .030 * np.sin(5 * a + sd) + .018 * np.sin(11 * a + 2 * sd)); s = u ** .80; rr = r0 + (np.maximum(out, r0 + .03) - r0) * s
+        fall = 1 - np.clip(s, 0, 1) ** (1.6 + 3.2 * front); fold = (.0085 * np.sin(9 * a + sd + 3.5 * s) + .0060 * np.sin(17 * a + 2 * sd - 2 * s) + .0035 * np.sin(31 * a + 3 * sd)) * np.sin(np.pi * np.clip(s, 0, 1) ** .8)
+        h = top[:, 2] * fall + (.050 * knee * np.sin(np.pi * s ** 1.2) - .050 * mid * np.exp(-((s - .34) / .20) ** 2) + .022 * mid * np.exp(-((s - .74) / .16) ** 2)) + fold + .006
+        r[on, :2] = c + d * rr[:, None]; r[on, 2] = np.maximum(h, .006 + .004 * (1 + np.sin(13 * a + sd)) * (s > .9))
+    return rs
 
 
 def sleeves(rs, MS, w):
@@ -198,7 +221,7 @@ def simulate(man, action, times=None, tag=None):
     """As in people.py; the cloak of a cloaked man falls on his clothed body while its edge is drawn (the cloth slides over the head)."""
     w = P.MEN[man]
     if "cloth" not in w["head"]:
-        rs, hs, MS, PS = _simulate(man, action, times, tag); return (on_floor(rs, w["seed"]) if action == "sit" else rs), hs, MS, PS
+        rs, hs, MS, PS = _simulate(man, action, times, tag); return (on_floor(rs, w["seed"]) if action == "sit" else on_lap(rs, w) if action == "listen" else rs), hs, MS, PS
     ts = list(times if times is not None else P.ACTIONS[action]["t"]); fps = P.FPS; pre, lead = 20, 1.6; at = [pre + (t + lead) * fps for t in ts]; n = int(max(at)) + 2; T = [(k - pre) / fps - lead for k in range(n)]
     head = w["head"]; w["head"] = {"cap": "#8a6a48"}; rv, *_ = _simulate(man, action, T[pre:], f"{tag or action}_robe"); w["head"] = head                                  # the robe alone, at every moment
     rv = np.concatenate([np.repeat(rv[:1], pre, 0), rv]); rs = np.array([rv[int(x)] * (1 - x % 1) + rv[int(x) + 1] * (x % 1) for x in at]); pose = P.ACTIONS[action]["pose"]; PS = [pose(t, w) for t in ts]; MS = [P.solve(p) for p in PS]; DR = [edge_at(t) if action == "cover" else 0.0 for t in ts]
@@ -241,7 +264,7 @@ class Man(P.Man):
                 if q == kind:
                     self.move(f"hand{s}_{q}", rigid(self.rest[f"hand{s}_{q}"], "hand" + s, M) * k)
             for q in ("foot", "sole"):
-                self.o[q + s].hide_render = action == "sit"
+                self.o[q + s].hide_render = action in ("sit", "listen")
 
 
 def point_mesh():

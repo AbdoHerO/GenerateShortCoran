@@ -1,0 +1,69 @@
+// Ibrahim, Part 2 «الشمس تغيب أيضا» (6:78-79) as a 3D film. The same open ground as Part 1 (ib_hills.py): night, first light, day, dusk, night.
+// LOOK: night #0f1b2e, first light #c9b3a0 over grey hills, day #dfe6ea with pale sand, dusk #d99a6c over dark hills. His light is the only blue.
+// PICTURE RULES: Ibrahim (peace be upon him) is only the blue labelled light: no person, no shadow of a person. It is a debate with his people; the men sit
+// round the lamp and listen in every shot of the sun; his light stays where it stands among them, never turns, moves or bows towards the sun, and no ray,
+// halo or glow of the sun is drawn, least of all on him. The sun is a small soft disc that comes up and goes down behind the hills by itself, in time with the
+// words. At 6:79 the film only opens on the wide land and the sky as they are; nothing for Allah, no act is pictured. No idol, nobody prays or prostrates.
+// At the end the sky is empty and stays empty. Every time comes from the words (render_data).
+//
+// SHOTS   cover   west, dusk: the sun low over the hills, his light and the men
+//   talk   «المقام مقام مناظرة»          night, from the side: he speaks to the men round the lamp
+//   grey   «وبيان بطلان»                 east: the first light, the same men
+//   rise   6:78                          east: the sun comes up over the saddle of the hills
+//   great  «هذا أكبر»                    day: his light among the men
+//   set    «فلما أفلت»                   west, dusk: the sun goes behind the hills
+//   say    «قال يا قوم»                  nearer: he speaks to his people
+//   free   «إني بريء»                    from the side, night: he and the men (the reel)
+//   wide   6:79                          west, night: the wide land and the empty sky
+//   last   «حنيفا»                       east, night: his light steady among the men
+//   end card                             the empty sky over the hills
+import { film, light, onWords, talk } from '../story3d.js';
+import { people } from '../people3d.js';
+import { aim, band, birds, dust, sayings, together } from './yn_town.js';
+import { DAWN, DAY, DUSK, HIM, NIGHT, drawn, lamps, round, skies, sun } from './ib_land.js';
+
+let F, K;
+const SETS = { night: 'ib_night', dawn: 'ib_dawn', day: 'ib_day', dusk: 'ib_dusk' }, GRADES = { night: NIGHT, dawn: DAWN, day: DAY, dusk: DUSK };
+
+async function setup(K_, D) {
+  K = K_;
+  const L = K.lerp, io = K.ease.inOutSine, pr = K.prog, ss = K.sstep, dur = D.duration, said = sayings(D), hook = K.card('hook').end, out = K.card('outro').start;
+  const rec = (D.quran || []).filter((q) => q.words?.length), Q = rec.flatMap((q) => q.words), word = (v, i) => rec.find((q) => (q.verse || q.key || '') === v).words[i].s;
+  const at = (v, i, x, d = 0, e = 0) => (rec.length ? word(v, i) : said(x) + e) - d;                          // recited (the reel) or told (YouTube)
+  const T = { talk: hook + 0.12, grey: said('وبيان بطلان') - 0.12, rise: at('6:78', 0, 'فلما رأى الشمس', 0.30), great: at('6:78', 4, 'قال لقومه: هذا ربي', 0.10), set: at('6:78', 9, 'فلما غابت', 0.25), say: at('6:78', 11, 'قال لقومه', 0.04, 0), wide: at('6:79', 0, 'فهو الذي خلق', 0.12), end: out - 0.50 };
+  if (!rec.length) T.say = said('غابت، قال') + 1.15;                                                           // the second «قال لقومه», after the sun is gone
+  T.free = rec.length ? word('6:78', 14) + 0.9 : said('إني توج') + 1.9; T.last = rec.length ? word('6:79', 7) - 0.15 : said('مائلا عن') + 3.4;
+  const P = await people(K, ['seated1:sit,listen', 'seated2:sit,listen'], { grade: DAY, sun: [0.34, 0.62, -0.72], base: D.basePeople });
+  const him = (t, o = {}) => light('ibrahim', 0, { at: HIM, tilt: 0.02 * Math.sin(t * 1.3), ...o }), st = (h) => F.sets[SETS[h]], head = (h, id) => [HIM[0], HIM[1], st(h).groundZ(id, ...HIM) + 0.9];
+  const says = (t, a, b, k = 0.42) => k * talk(K, t, a, b), reads = (t, k = 0.38) => (rec.length ? k * onWords(Q, t) : 0);
+  const look = (h, id, sx, sy, base) => aim(st(h), id, head(h, id), sx, sy, base), on = (h, id) => ({ set: SETS[h], id, grade: GRADES[h], drift: 0.0005 });
+  const cast = (h, id, f = () => ({})) => (t) => together([him(t, f(t)), ...round(P, st(h), id, h)]);
+  const motes = { night: '150,160,190', dawn: '226,206,190', day: '240,232,214', dusk: '240,190,150' }, air = (h) => (c, api, t) => { if (h !== 'day') lamps(c, api, t); dust(c, K, api, t, { at: [0, 0.5, 0.1], t0: -4, t1: dur, n: 60, spread: [7, 5], rise: 0.25, wind: 0.5, size: 0.8, a: 0.06, life: 5, col: motes[h] }); };
+
+  // the sun: up over the saddle in the east, down behind the right shoulder of the western hill; one slow way each, bound to the words
+  const up = (c, api, t) => { const u = (t - T.rise - 0.5) / (T.great - T.rise + 1.4); sun(c, api, L(178.0, 178.9, u), L(0.2, 4.2, Math.max(0, u)), [255, 226, 190]); };
+  const down = (c, api, t) => { const u = (t - T.set) / (T.say - 0.05 - T.set); if (u < 1.2) sun(c, api, L(3.4, 4.2, u), L(3.0, 0.75, u), [255, 204, 150]); }, low = (c, api, t) => sun(c, api, L(3.0, 3.1, t / hook), L(4.4, 4.0, t / hook), [255, 204, 150]);
+  const flock = (from, seed) => (c, api, t) => birds(c, K, t, { n: 5, y: 430, v: 84, x0: -30, s: 9, from, seed, col: 'rgba(66,58,60,0.65)' });
+
+  const shots = [
+    { a: 0, b: T.talk, ...on('dusk', 'w'), sky: low, cam: (u) => ({ x: L(-0.25, 0.05, u), z: L(-0.3, 0.6, io(u)), yaw: L(0.4, 0.8, io(u)) }), focus: { dist: 11, k: 0.8 }, under: air('dusk'), over: (c, api, t) => band(c, 0.5 * (1 - ss(hook - 0.6, hook, t)), [200, 150, 120]), cast: cast('dusk', 'w') },
+    { a: T.talk, b: T.grey, ...on('night', 'c'), cam: (u) => look('night', 'c', L(720, 660, io(u)), 860, { x: L(-0.30, 0.15, u), z: L(0, 1.1, io(u)) }), focus: { dist: 6.0, k: 1.3 }, under: air('night'), cast: cast('night', 'c', (t) => ({ say: says(t, T.talk + 0.3, T.grey) })) },
+    { a: T.grey, b: T.rise, ...on('dawn', 'e'), x: 0.9, cam: (u) => look('dawn', 'e', L(400, 440, io(u)), 850, { x: L(0.25, 0.05, u), z: L(0.9, 1.5, io(u)), zoom: 1.10 }), focus: { dist: 8.2, k: 1.1 }, under: air('dawn'), cast: cast('dawn', 'e', (t) => ({ say: says(t, T.grey, T.rise - 0.5) })) },
+    { a: T.rise, b: T.great, ...on('dawn', 'e'), sky: up, cam: (u) => ({ x: L(0.20, -0.05, u), z: L(0, 0.6, io(u)), yaw: L(-3.6, -3.0, io(u)), pitch: L(-0.6, 0.3, io(u)) }), focus: { dist: 10, k: 0.7 }, under: air('dawn'), cast: cast('dawn', 'e', (t) => ({ say: 0.7 * reads(t) })) },
+    { a: T.great, b: T.set, ...on('day', 'e'), x: 0.7, cam: (u) => look('day', 'e', L(500, 540, io(u)), 860, { x: L(0.30, 0.0, u), z: L(0.9, 1.9, io(u)), zoom: 1.12 }), focus: { dist: 8.0, k: 1.2 }, under: air('day'), over: flock(T.great, 3), cast: cast('day', 'e', (t) => ({ say: reads(t) || says(t, T.great, T.set - 0.6) })) },
+    { a: T.set, b: T.say, ...on('dusk', 'w'), x: rec.length ? 0.6 : 0.3, sky: down, cam: (u) => ({ x: L(0.20, 0.0, u), z: L(0.3, 0.8, io(u)), yaw: L(-0.4, -0.7, io(u)), zoom: 1.10 }), focus: { dist: 11, k: 0.7 }, under: air('dusk'), cast: cast('dusk', 'w', (t) => ({ say: 0.7 * reads(t) })) },
+    { a: T.say, b: T.free, ...on('dusk', 'w'), cam: (u) => look('dusk', 'w', L(620, 590, io(u)), 860, { x: L(0.30, 0.05, u), z: L(1.4, 2.3, io(u)), zoom: 1.20 }), focus: { dist: 8.6, k: 1.3 }, under: air('dusk'), cast: cast('dusk', 'w', (t) => ({ say: reads(t) || says(t, T.say, T.free) })) },
+    { a: T.free, b: T.wide, ...on('night', 'c'), x: 0.5, cam: (u) => look('night', 'c', L(600, 680, io(u)), 850, { x: L(0.25, -0.20, u), z: L(1.3, 0.5, io(u)) }), focus: { dist: 5.6, k: 1.4 }, under: air('night'), cast: cast('night', 'c', (t) => ({ say: reads(t) || says(t, T.free, T.wide) })) },
+    { a: T.wide, b: T.last, ...on('night', 'w'), x: 0.5, cam: (u) => ({ x: L(0.10, 0.35, u), z: L(1.0, -0.2, io(u)), y: L(-0.05, 0.25, u), yaw: L(-1.0, 4.6, io(u)), pitch: L(-0.8, 1.6, io(u)) }), focus: { dist: 14, k: 0.5 }, under: air('night'), cast: cast('night', 'w', (t) => ({ say: reads(t, 0.32) || says(t, T.wide, T.last - 1.6, 0.32) })) },
+    { a: T.last, b: T.end, ...on('night', 'e'), x: 0.9, cam: (u) => ({ x: L(0.25, 0.0, u), z: L(1.3, 0.4, io(u)), y: L(-0.05, 0.15, u), yaw: L(-3.2, -2.6, io(u)), pitch: L(-1.0, 1.0, io(u)) }), focus: { dist: 10, k: 0.7 }, under: air('night'), cast: cast('night', 'e', (t) => ({ say: reads(t, 0.32) || says(t, T.last, T.end - 2.0, 0.2) })) },
+    { a: T.end, b: dur + 1, ...on('night', 'e'), x: 0.6, cam: (u, t) => { const e = io(pr(t, T.end, dur)); return { x: L(0.0, -0.15, e), z: L(0.4, 0, e), y: L(0.15, 0.4, e), yaw: L(-2.6, -0.8, e), pitch: L(1.0, 3.4, e) }; }, focus: { dist: 10, k: 0.7 }, under: air('night'), cast: cast('night', 'e') },
+  ];
+  skies(shots, (s) => F.sets[s.set]);
+  F = await film(K, D, { base: D.base3d, sets: { ib_night: ['w', 'e', 'c'], ib_dawn: ['e'], ib_day: ['e'], ib_dusk: ['w'] }, shots });
+}
+
+export default {
+  style: 'story', setup, draw: (c, t) => drawn(F, c, t), empty: (t) => F.empty(t),
+  hookRegion: { top: 250, bottom: 690 }, hookBias: 0.12, endRegion: { top: 220, bottom: 1180 }, endBias: 0.2,
+  scrim: 0.22, hookScrim: 0.05, hookShimmer: 0, vignette: 0.26, grain: 0.02,
+};

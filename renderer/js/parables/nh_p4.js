@@ -38,8 +38,8 @@ async function setup(K_, D) {
   const H = await herd(K, [...['sheep', 'goat', 'cattle', 'camel', 'partridge'].flatMap((k) => ['m', 'f'].map((s) => `${k}_${s}:${/camel|cattle_m/.test(k + '_' + s) ? 'up' : 'up,by'}`)), 'oven:o1'], { base: D.baseHerd, grade: { ...GREY, sat: 0.92, expo: 1.02 } });
 
   // ---- the oven. The level is the height of the water over the floor's mean
-  const film0 = ocean({ seed: 7, waves: [[2.6, 0.006, 0], [1.4, 0.004, 40], [0.9, 0.003, -50]], chop: 0.05, wind: 250 }), MUD = { deep: '#7b6c54', crest: '#93866c', body: 0.2, sky: { dir: [-0.35, 0.8, 0.42], dark: '#6b7579', low: '#a7b0b1', light: '#d2d9da', k: 0.25 }, foam: '#d8d8cf', foamK: 0.35, mist: '#a5adae', haze: 0.006, ripple: 0.22 };
-  const level = (t) => t < T.near ? 0.052 : t < T.floor ? L(0.018, 0.050, P(t, T.near, T.floor)) : t < T.pour ? L(0.036, 0.062, io(P(t, T.floor, T.pour))) : L(0.066, 0.085, P(t, T.pour, T.load));
+  const film0 = ocean({ seed: 7, waves: [[2.6, 0.0012, 0], [1.4, 0.0009, 40], [0.9, 0.0007, -50]], chop: 0, wind: 250 }), MUD = { deep: '#7b6c54', crest: '#93866c', body: 0.2, sky: { dir: [-0.35, 0.8, 0.42], dark: '#6b7579', low: '#a7b0b1', light: '#d2d9da', k: 0.25 }, foam: '#d8d8cf', foamK: 0.35, mist: '#a5adae', haze: 0.006, ripple: 0.34 };
+  const level = (t) => t < T.near ? 0.052 : t < T.floor ? L(0.018, 0.046, P(t, T.near, T.floor)) : t < T.pour ? L(0.048, 0.064, io(P(t, T.floor, T.pour))) : L(0.066, 0.085, P(t, T.pour, T.load));
   const O = { set: 'nuh_yard_oven', id: 'o1', grade: GREY, drift: 0.0010 }, MOUTH = 1.08;
   const oven = (t) => [H.beast('oven', 'o1', { at: [0, 0, st('nuh_yard_oven').groundZ('o1', 0, 0)], ph: own(t) / 1.25 })];
   const pool = (o = {}) => ({ layers: ['water', 'back', 'far', 'wall', 'oven', 'front'], world: (t) => ({ z: -level(t) }), water: (t) => film0.at(own(t) + 40, { ...MUD, springs: [[0, 0, 0.030, 0.62]], ...o }), cast: oven, over: (c, api, t) => boil(K, c, api, own(t), { at: [[0, 0, 0.16, 0.42], [0.1, -0.12, 0.10, 0.30]], level: MOUTH, a: 0.55, col: '226,230,226' }) });
@@ -60,7 +60,7 @@ async function setup(K_, D) {
   const shots = [
     { a: 0, b: T.near, ...O, ...pool(), cam: (u) => ({ x: L(-0.12, 0.12, u), y: 0, z: L(0.0, 0.25, io(u)), yaw: 0, pitch: L(-3.4, -3.6, u), zoom: 1.12 }) },
     { a: T.near, b: T.floor, ...O, ...pool(), cam: (u) => ({ x: L(0.35, -0.10, io(u)), y: L(-0.10, 0.10, io(u)), z: L(0.5, 1.15, io(u)), yaw: L(-3.0, 1.0, io(u)), pitch: L(-3.4, -5.4, io(u)), zoom: L(1.18, 1.26, io(u)) }) },
-    { a: T.floor, b: T.pour, ...O, ...pool(), cam: (u) => ({ x: L(-0.45, 0.10, io(u)), y: L(-0.95, -0.80, io(u)), z: L(-0.5, -0.1, u), yaw: L(3.0, 0.0, io(u)), pitch: L(2.6, 1.6, io(u)), zoom: L(1.0, 1.06, u) }) },
+    { a: T.floor, b: T.pour, ...O, ...pool(), cam: (u) => ({ x: L(-0.35, 0.10, io(u)), y: L(-0.72, -0.62, io(u)), z: L(0.34, 0.58, u), yaw: L(2.4, 0.0, io(u)), pitch: L(5.0, 4.0, io(u)), zoom: L(1.07, 1.10, u) }) },
     { a: T.pour, b: T.load, ...O, ...pool(), cam: (u) => ({ x: L(0.10, -0.25, u), y: L(0.05, 0.2, io(u)), z: L(0.0, 0.5, io(u)), yaw: L(0.6, 2.2, io(u)), pitch: L(-2.6, -3.4, io(u)), zoom: L(1.06, 1.14, io(u)) }) },
     { a: T.load, b: T.by, ...R, id: 'b1', cam: (u) => ({ x: L(-0.3, 0.3, u), z: L(0, 0.8, io(u)), yaw: L(-1.0, 0.6, u), pitch: L(1.2, 1.8, u), zoom: L(1.10, 1.16, u) }), cast: walk('up', T.load, UP) },
     { a: T.by, b: T.hull, ...R, id: 'b2', focus: { dist: 3.5, k: 1.0 }, cam: (u) => ({ x: L(-0.12, 0.12, u), y: 0, yaw: L(-0.8, 0.8, u), pitch: L(-1.0, -0.6, u), zoom: 1.02 }), cast: walk('by', T.by, BY) },

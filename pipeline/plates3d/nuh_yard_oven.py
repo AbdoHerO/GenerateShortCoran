@@ -69,7 +69,7 @@ def build(s):
 
 
 # ------------------------------------------------------------------ the water that boils over (sprites)
-T, N = 1.25, 30                                                                    # one loop, its drawings
+T, N = 1.25, 24                                                                    # one loop, its drawings
 
 
 def loop(f, p):
@@ -111,10 +111,10 @@ def sprites(out, lo=False, only=None):
     from mathutils import Matrix, Vector
     bpy.ops.wm.read_factory_settings(use_empty=True); v._M.clear(); st = type("S", (), {})(); sc = st.sc = bpy.context.scene; st.A = lib3d.ASSETS; lib3d.Set.light(st, hdr="overcast_soil_puresky", turn=150, sun=1.5, sun_col=(.92, .95, .96), sun_dir=(.55, .60, -.70), sky_tint=(.88, .95, 1.0), seen=.62, fill=1.0, exposure=.30); bpy.data.objects["sun"].data.angle = math.radians(40)
     lay = []; box = type("B", (), {"add": lambda self, o, layer: lay.append(o)})(); oven(box); lay[0].is_holdout = True; p, to, fov, _ = SHOTS["o1"]; p, to = np.array(p), np.array(to); cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam; f = to - p; f /= np.linalg.norm(f); r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); u = np.cross(r, f); cam.matrix_world = Matrix(np.vstack([np.c_[r, u, -f, p], [0, 0, 0, 1]]).tolist()); _ = Vector
-    g = np.array([*OVEN, float(ground(*OVEN))]); dist = float((g - p) @ f); ppm = 330 if lo else 680; W, H = int(3.3 * ppm), int(3.4 * ppm); c = cam.data; c.sensor_fit = "HORIZONTAL"; c.angle = 2 * math.atan(W / 2 / ppm / dist); px = lambda q: (W / 2 + (q - p) @ r * ppm * dist / ((q - p) @ f), H / 2 - (q - p) @ u * ppm * dist / ((q - p) @ f))      # noqa: E731
+    g = np.array([*OVEN, float(ground(*OVEN))]); dist = float((g - p) @ f); ppm = 330 if lo else 520; W, H = int(3.3 * ppm), int(3.4 * ppm); c = cam.data; c.sensor_fit = "HORIZONTAL"; c.angle = 2 * math.atan(W / 2 / ppm / dist); px = lambda q: (W / 2 + (q - p) @ r * ppm * dist / ((q - p) @ f), H / 2 - (q - p) @ u * ppm * dist / ((q - p) @ f))      # noqa: E731
     c.shift_x, c.shift_y = float((g + [0, 0, .5] - p) @ r) * ppm * dist / float((g + [0, 0, .5] - p) @ f) / W, float((g + [0, 0, .5] - p) @ u) * ppm * dist / float((g + [0, 0, .5] - p) @ f) / W; sh = (c.shift_x * W, c.shift_y * W)
     A, X, Y, Z, fo, al = sheets(0.0); o = lib3d.mesh_grid("water", X, Y, Z, {"foam": fo, "al": al}); o.data.materials.append(water_mat()); sc.collection.objects.link(o) if o.name not in sc.collection.objects else None
-    q = sc.render; sc.render.engine = "CYCLES"; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 4; sc.cycles.transparent_max_bounces = 8; sc.cycles.samples = 6 if lo else 20; q.film_transparent = True; q.use_persistent_data = True; q.resolution_x, q.resolution_y, q.resolution_percentage = W, H, 100; q.image_settings.file_format = "PNG"; q.image_settings.color_mode = "RGBA"; x0, y0, x1, y1 = int(.10 * W), int(.16 * H), int(.90 * W), int(.86 * H); q.use_border = q.use_crop_to_border = True; q.border_min_x, q.border_max_x, q.border_min_y, q.border_max_y = x0 / W, x1 / W, 1 - y1 / H, 1 - y0 / H
+    q = sc.render; sc.render.engine = "CYCLES"; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 4; sc.cycles.transparent_max_bounces = 8; sc.cycles.samples = 6 if lo else 10; q.film_transparent = True; q.use_persistent_data = True; q.resolution_x, q.resolution_y, q.resolution_percentage = W, H, 100; q.image_settings.file_format = "PNG"; q.image_settings.color_mode = "RGBA"; x0, y0, x1, y1 = int(.10 * W), int(.16 * H), int(.90 * W), int(.86 * H); q.use_border = q.use_crop_to_border = True; q.border_min_x, q.border_max_x, q.border_min_y, q.border_max_y = x0 / W, x1 / W, 1 - y1 / H, 1 - y0 / H
     nn = 15 if lo else N; fx, fy = px(g); foot = [round(fx - sh[0] - x0, 1), round(fy + sh[1] - y0, 1)]
     if only is None:
         shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
