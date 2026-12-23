@@ -132,11 +132,12 @@ export async function loadSet3d(base, shots, W, H) {
     for (const q of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, q, gl.NEAREST);
     S[id] = { m, L, g, mesh: grid(Math.round(m.w / 5), Math.round(m.h / 5)) };
   }
-  // c: { x, y, z: metres to the right / up / forward of the plate's own camera, yaw, pitch: degrees, zoom }
+  // c: { x, y, z: metres to the right / up / forward of the plate's own camera, yaw, pitch, roll: degrees, zoom }
   const camera = (id, c) => {
     const { m } = S[id], ya = (c.yaw || 0) * Math.PI / 180, pi = (c.pitch || 0) * Math.PI / 180;
     let f = norm(add(add(m.f, m.r, Math.tan(ya)), m.u, Math.tan(pi)));
-    const r = norm(cross(f, [0, 0, 1])), u = cross(r, f), th = m.th / (c.zoom || 1);
+    let r = norm(cross(f, [0, 0, 1])), u = cross(r, f); const th = m.th / (c.zoom || 1);
+    if (c.roll) { const a = c.roll * Math.PI / 180, r0 = r; r = add(r0.map((v) => v * Math.cos(a)), u, Math.sin(a)); u = add(u.map((v) => v * Math.cos(a)), r0, -Math.sin(a)); }
     return { p: add(add(add(m.p, m.r, c.x || 0), m.u, c.y || 0), m.f, c.z || 0), f, r, u, tan: [th * W / H, th] };
   };
   const groundZ = (id, x, y) => {
@@ -159,8 +160,11 @@ export async function loadSet3d(base, shots, W, H) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, lens ? FB[0].f : null); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthFunc(gl.LEQUAL);
       gl.bindVertexArray(mesh.vao);
-      const common = (P) => { gl.useProgram(P.p); const s = (n, v) => { if (P.u[n]) gl[Array.isArray(v) ? `uniform${v.length}fv` : 'uniform1f'](P.u[n], v); };
-        for (const [n, v] of Object.entries({ F: m.f, R: m.r, U: m.u, cF: cam.f, cR: cam.r, cU: cam.u, cTan: cam.tan, sat: o.sat ?? 1.18, con: o.con ?? 0.35, expo: o.expo ?? 1.08, tint: o.tint ?? [1.02, 1, 0.97], t })) s(n, v); return s; };
+      // o.world: { z, pitch, roll } of the ship we stand on: the sky and the live sea swing around a camera that is on board
+      const w = o.world, out = !w ? cam : (() => { const a = (w.pitch || 0) * Math.PI / 180, f = add(cam.f.map((v) => v * Math.cos(a)), cam.u, Math.sin(a)), u0 = add(cam.u.map((v) => v * Math.cos(a)), cam.f, -Math.sin(a)), b = (w.roll || 0) * Math.PI / 180;
+        return { p: [cam.p[0], cam.p[1], cam.p[2] + (w.z || 0)], f, r: add(cam.r.map((v) => v * Math.cos(b)), u0, Math.sin(b)), u: add(u0.map((v) => v * Math.cos(b)), cam.r, -Math.sin(b)), tan: cam.tan }; })();
+      const common = (P, v0 = cam) => { gl.useProgram(P.p); const s = (n, v) => { if (P.u[n]) gl[Array.isArray(v) ? `uniform${v.length}fv` : 'uniform1f'](P.u[n], v); };
+        for (const [n, v] of Object.entries({ F: m.f, R: m.r, U: m.u, cF: v0.f, cR: v0.r, cU: v0.u, cTan: v0.tan, sat: o.sat ?? 1.18, con: o.con ?? 0.35, expo: o.expo ?? 1.08, tint: o.tint ?? [1.02, 1, 0.97], t })) s(n, v); return s; };
       const bind = (P, n, unit, tx) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tx); gl.uniform1i(P.u[n], unit); };
       // the ground hides whatever is buried in it (the foot of the rock, the roots of the grass)
       const mesh3 = (k, seen) => {
@@ -171,9 +175,10 @@ export async function loadSet3d(base, shots, W, H) {
         gl.drawElements(gl.TRIANGLES, mesh.n, gl.UNSIGNED_INT, 0); gl.colorMask(true, true, true, true);
       };
       for (const k of layers) {
-        if (k !== 'sky') { if (k !== 'back' && !layers.includes('back')) mesh3('back', false); if (L[k]) mesh3(k, true); continue; }
+        if (k === 'water') { o.water.draw(gl, { cam: out, t, W, H, grade: o }); gl.bindVertexArray(mesh.vao); continue; }      // a live sea (ocean3d.js, deep3d.js)
+        if (k !== 'sky') { if (L.back && k !== 'back' && !layers.includes('back')) mesh3('back', false); if (L[k]) mesh3(k, true); continue; }
         if (!L.sky) continue;
-        gl.disable(gl.DEPTH_TEST); const s = common(PS); s('skyTan', m.skyTan); s('drift', (o.drift ?? 0.0011) * t); bind(PS, 'uC', 0, L.sky);
+        gl.disable(gl.DEPTH_TEST); const s = common(PS, out); s('skyTan', m.skyTan); s('drift', (o.drift ?? 0.0011) * t); bind(PS, 'uC', 0, L.sky);
         gl.drawElements(gl.TRIANGLES, mesh.n, gl.UNSIGNED_INT, 0);
       }
       if (lens) {
