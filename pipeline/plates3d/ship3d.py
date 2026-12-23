@@ -9,6 +9,7 @@ USE in a set module (toolkit: lib3d.py; textures: fetch_assets.py standard list)
   sail            full = drawing and bellied; slack = set but hanging in soft folds; furled = rolled up on the yard
   plank           "out": the plank taken out in Part 3 is missing: starboard side, x = 1.3 .. 2.25 m forward of the middle,
                   0.14 .. 0.40 m above the water (the same place in every part; seen when the bow points to the RIGHT)
+                  "layer": the same, and that one plank stands in its place as its own layer "plank" (it can come out)
   near=<layer>    puts the starboard side of the hull above the deck in a second layer. In the scene, draw that layer
                   again in over() so that the rail stands in front of the lights on deck:
                       over: (c, api, t) => c.drawImage(api.set.render(api.id, api.cam, t, ['near'], { move, ... }), 0, 0)
@@ -315,7 +316,7 @@ def ship(s, x, y, heading=0, sail="full", plank="whole", layer="ship", scale=1.0
     n = len(V) - 1; top = lambda sd: near if near and sd < 0 else layer           # noqa: E731
     for sd in (1, -1):
         tag = "stb" if sd < 0 else "port"; lo, hi = Mesh(), Mesh()
-        strakes(lo, sd, range(0, 9), skip=plank == "out"); strakes(hi, sd, range(9, n - 2), wide=0.0)
+        strakes(lo, sd, range(0, 9), skip=plank != "whole"); strakes(hi, sd, range(9, n - 2), wide=0.0)
         put(lo.object(f"hull_{tag}", hullw, M), top(sd)); put(hi.object(f"hull_up_{tag}", hullw, M), top(sd))
         b = Mesh(); strakes(b, sd, [n - 2], wide=.004); put(b.object(f"band_{tag}", band, M), top(sd))
         w = Mesh(); strakes(w, sd, [n - 1], wide=.035)
@@ -328,7 +329,7 @@ def ship(s, x, y, heading=0, sail="full", plank="whole", layer="ship", scale=1.0
             for f in (.27, .73):
                 for du in (-.004, .004):
                     v = V[k] + (V[k + 1] - V[k]) * f; nn = normal(fu + du, v); pp = hull(fu + du, v) + nn * (.05 if k < n - 2 else (.054 if k == n - 2 else .085)); ok = np.ones(len(fu), bool)
-                    if k == HOLE_K and plank == "out" and sd < 0:
+                    if k == HOLE_K and plank != "whole" and sd < 0:
                         ok = (np.abs(fu + du - FR0 - FRD / 2) > FRD / 2)
                     nails(q, (pp * (1, sd, 1))[ok], (nn * (1, sd, 1))[ok])
         put(q.object(f"nails_{tag}", iron, M, False), top(sd))
@@ -337,6 +338,8 @@ def ship(s, x, y, heading=0, sail="full", plank="whole", layer="ship", scale=1.0
             v = np.linspace(.03, .985, 22); nn, pp = normal(uf, v), hull(uf, v); t = np.gradient(pp, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True)
             beam(fm, (pp - nn * .058) * (1, sd, 1), np.cross(t, nn) * (1, sd, 1), nn * (1, sd, 1), .13, .12)
         put(fm.object(f"frames_{tag}", frame, M), top(sd))
+    if plank == "layer":
+        m = Mesh(); m_plank(m, -1, FR0, FR0 + FRD, V[HOLE_K], V[HOLE_K + 1], .05, .55); o = m.object("plank_in_place", hullw, M); s.add(o, "plank"); out.append(o)
     # stem, sternpost, keel
     m = Mesh()
     for e in (1, -1):
@@ -390,7 +393,7 @@ def ship(s, x, y, heading=0, sail="full", plank="whole", layer="ship", scale=1.0
     mt = sail_mat()
     if sail == "furled":
         m = Mesh(); a = np.linspace(-1, 1, 150); th = np.linspace(0, 2 * math.pi, 22, endpoint=False); A, T = np.meshgrid(a, th, indexing="ij"); tie = np.abs((A * 5.5) % 1 - .5) * 2
-        r = (.20 - .05 * A ** 2) * (.72 + .28 * tie ** .5) * (1 + .16 * np.sin(3 * T + A * 23) + .08 * np.sin(7 * T - A * 41)); C = c + (0, 0, -.20) + A[..., None] * 3.9 * e1 + .05 * np.sin(A * 9)[..., None] * e2
+        r = (.20 - .05 * A ** 2) * (.72 + .28 * tie ** .5) * (1 + .09 * np.sin(3 * T + A * 23) + .035 * np.sin(7 * T - A * 41)); C = c + (0, 0, -.20) + A[..., None] * 3.9 * e1 + .05 * np.sin(A * 9)[..., None] * e2
         Q = C + (r * np.cos(T))[..., None] * e2 + np.stack([0 * r, 0 * r, r * np.sin(T) * 1.05], -1); m.add(Q, tube(150, 22), np.stack([(A + 1) / 2, .3 + T / 40], -1), 0); put(m.object("sail", mt, M))
     else:
         m = Mesh(); a, b = np.meshgrid(np.linspace(0, 1, 90), np.linspace(1, 0, 70), indexing="ij"); m.add(P, tube(90, 70, False), np.stack([a, b], -1), 0); put(m.object("sail", mt, M))
