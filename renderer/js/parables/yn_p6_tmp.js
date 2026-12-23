@@ -106,7 +106,7 @@ async function setup(K_, D) {
     { a: T.end, b: dur + 1, ...sh, gulls: 5, cam: (u, t) => { const e = io(pr(t, T.end, dur)); return { x: L(0.05, -0.20, e), z: L(0.5, 0, e), y: L(0, 0.25, e), yaw: L(-3.0, -4.2, e), pitch: L(1.5, 3.4, e) }; }, cast: (t) => [light('yunus', [6.6, -0.42], { tilt: 0.02 * Math.sin(t * 1.1) })] },
   ];
   for (const s of shots) Object.defineProperty(s, 'layers', { get: () => order(F.sets[s.set]?.layers(s.id) ?? []).filter((l) => l !== 'doors') });
-  F = await film(K, D, { base: D.base3d, sets: {"town_morn": ["r1", "s1"], "town_lane": ["st"]}, shots: shots.map((q) => ({"town_morn": ["r1", "s1"], "town_lane": ["st"]}[q.set]?.includes(q.id) ? q : { a: q.a, b: q.b, ...rd, cam: () => ({}) })) });
+  F = await film(K, D, { base: D.base3d, sets: {"town_morn": ["r1", "s1"], "town_lane": ["st", "v1"]}, shots: shots.map((q) => ({"town_morn": ["r1", "s1"], "town_lane": ["st", "v1"]}[q.set]?.includes(q.id) ? q : { a: q.a, b: q.b, ...rd, cam: () => ({}) })) });
 }
 
 export default {

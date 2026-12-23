@@ -75,7 +75,7 @@ def _keel(m, rg):
     for e in (-1, 1):                                                           # the posts at both ends
         v = np.linspace(.0, 1.045, 16); p = np.stack([X(e, np.minimum(v, 1)) + e * (.16 + .5 * np.maximum(v - 1, 0)), 0 * v, KEEL * .5 + (zs(1.0) - KEEL * .5) * v], -1); t = np.gradient(p, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True); n = np.stack([t[:, 2], 0 * v, -t[:, 0]], -1)
         sh.beam(m, p, (0, 1, 0), n, .40, .58 - .10 * v, span=10)
-        q = np.linspace(0, 1, 7); sh.beam(m, np.stack([e * (18.9 - 2.6 * q), 0 * q, KEEL + .10 + 1.35 * (1 - q) ** 1.6], -1), (0, 1, 0), (0, 0, 1), .34, .40 * (1 - .4 * q), span=6)      # the knee inside
+        q = np.linspace(0, 1, 7); sh.beam(m, np.stack([e * (19.45 - 3.3 * q), 0 * q, KEEL + .16 + 1.45 * (1 - q) ** 2.2], -1), (0, 1, 0), (0, 0, 1), .34, .40 * (1 - .4 * q), span=6)      # the knee inside
 
 
 def _ribs(m, side, rg, ids=None):
@@ -86,8 +86,8 @@ def _ribs(m, side, rg, ids=None):
         for j, (a, b, o) in enumerate(((.0, .46, 0), (.34, .80, 1), (.66, 1.0 + .015 * rg.random(), 0))):
             v = np.linspace(a, min(b, 1.0), 12); uu = u + (.0085 if o else 0); P = shell(np.full(12, uu), v); N = normal(np.full(12, uu), np.maximum(v, .01)); P = P - N * .19; P[:, 1] = np.maximum(P[:, 1], .0); t = np.gradient(P, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True); w = np.cross(N, t)
             q = np.array([1, side, 1]); sh.beam(m, P * q, w * q, N * q, .20, .34 - .08 * v, span=6)
-        if ids is None or i in ids:
-            P = shell(u, .012); y = min(1.6, float(shell(u, .10)[1])); sh.beam(m, [(X(u, 0) + .20, side * k * y, KEEL + .16 + .10 * k ** 2) for k in (0, .33, .66, 1)], (1, 0, 0), (0, 0, 1), .20, .30, span=5)      # the floor timber
+        if (ids is None or i in ids) and abs(u) < .74:
+            P = shell(u, .012); y = min(1.6, .8 * float(shell(u, .08)[1])); sh.beam(m, [(X(u, 0) + .20, side * k * y, KEEL + .16 + .10 * k ** 2) for k in (0, .33, .66, 1)], (1, 0, 0), (0, 0, 1), .20, .30, span=5)      # the floor timber
 
 
 def _batten(m, side, v0, w=.16, u0=-.985, u1=.985):
@@ -138,10 +138,8 @@ def _deck(m, side, rg):
         y = (k + .5) * w; xs_ = np.linspace(-21.5, 21.5, 87); ok = deck_half(xs_) - .20 > y - w / 2
         if not ok.any():
             continue
-        a, b = xs_[ok][0], xs_[ok][-1]; c = [a] + sorted(rg.uniform(a + 2, b - 2, max(0, int((b - a) / 8)))) + [b]
+        a, b = xs_[ok][0], xs_[ok][-1]; c = [a]; [c.append(float(q)) for q in np.sort(rg.uniform(a + 2, b - 2, max(0, int((b - a) / 8)))) if q - c[-1] > 2]; c.append(b)
         for p, q in zip(c[:-1], c[1:]):
-            if q - p < .6:
-                continue
             x = np.linspace(p + .004, q - .004, max(4, int((q - p) / 1.6))); sh.beam(m, np.stack([x, np.full(len(x), side * y), deck_z(x) - .04 + rg.normal(0, .003)], -1), (0, 1, 0), (0, 0, 1), w - .012, .08, span=9)
     for u in FR[2:-2:2]:                                                         # the ribs rise above the deck and carry the rail
         v = np.linspace(.80, 1.0, 4); P = shell(np.full(4, u), v); N = normal(np.full(4, u), v); t = np.gradient(P, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True); q = np.array([1, side, 1]); sh.beam(m, (P - N * .17) * q, np.cross(N, t) * q, N * q, .20, .24, span=4)
@@ -175,7 +173,7 @@ def _shores(m, state, rg, heights=(.52, .72)):
 
 def hull(s, x, y, heading, state="whole", z=0.0, near="ship", far=None, shores=True, wet=False, seed=5, cut=None):
     rg = np.random.default_rng(seed); sh.rng = np.random.default_rng(seed + 60); M = _matrix(x, y, heading, z); far = far or near
-    new = sh.wood("nh_new", tint=(1.10, .92, .70), lo=.74, hi=1.16, wet=wet); rib = sh.wood("nh_rib", tint=(1.02, .84, .64), lo=.66, hi=1.06); nail = sh.plain("nh_nail", srgb("#2c2724"), .55); pole = sh.wood("nh_pole", tint=(.86, .74, .60), lo=.6, hi=1.0)
+    new = sh.wood("nh_new", tint=(1.95, 1.58, 1.12), lo=.78, hi=1.14, wet=wet); rib = sh.wood("nh_rib", tint=(1.70, 1.34, .94), lo=.70, hi=1.08, wet=wet); nail = sh.plain("nh_nail", srgb("#2c2724"), .55); pole = sh.wood("nh_pole", tint=(1.30, 1.10, .86), lo=.65, hi=1.0)
     b = nail.node_tree.nodes["Principled BSDF"]; b.inputs["Metallic"].default_value = .55
     m = sh.Mesh(); _keel(m, rg); s.add(m.object("nh_keel", rib, M), near)
     if shores:

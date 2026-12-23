@@ -102,3 +102,5 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   Ibrahim 71, 55, 73, 61, 108, 46, 77 s. YouTube: Nuh 80, 68, 59, 51, 78, 89, 48 s; Ibrahim 69, 43, 79, 54, 97, 38, 63 s. No `sfx` lines yet (the scene writers add them).
 - 16:12: Yunus Part 3 passes SET3D and MOTION in both versions with the shorter quiet slot; Part 2 SET3D OK in both (run MOTION once more before its export). New in `parable_core.js`: `K.warp` = the time map of the YouTube
   version for the scene (null in the Quran version): haze, rain and waves can keep real time where the film runs faster or slower.
+- 16:25: `nuh_town` previews approved with small changes (rounder trees, flatter reed and mud roofs, bluer night); 7 full plates will go to the end of the queue. `story3d.js` knows `nuh`, `ibrahim`, `ismail` (blue lights).
+  `town_lane` st and v1 done, `town_shore b1` rendering: then Yunus Part 6 is finished first.
