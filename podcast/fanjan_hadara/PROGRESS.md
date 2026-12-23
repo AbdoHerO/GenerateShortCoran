@@ -1,4 +1,4 @@
-# Podcast reels (fanjan_hadara): progress (generated 2026-12-23 18:34 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fanjan_hadara): progress (generated 2026-12-23 18:36 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
@@ -16,7 +16,7 @@
 | a08 | كاتب فقد وظيفته | 74 s | cinematic_25d | yes | PASSED | yes | - | - |
 | a09 | مثلث على كرة | 52 s | diorama_3d | yes | PASSED | yes | - | - |
 | a10 | قمر لم يره أحد | 57 s | cinematic_25d | yes | PASSED | yes | - | - |
-| a11 | سماء بلا تنجيم | 60 s | shadow_play | yes | PASSED | yes | - | - |
+| a11 | كواكب لا تقرر مصيرك | 60 s | shadow_play | yes | PASSED | yes | - | - |
 | a12 | دائرتان ترسمان خطا | 60 s | diorama_3d | yes | PASSED | yes | - | - |
 | a13 | طريق هجرته القوافل | 68 s | cinematic_25d | yes | PASSED | yes | - | - |
 | a14 | اختراع خلف الزجاج | 40 s | diorama_3d | yes | PASSED | yes | - | - |
