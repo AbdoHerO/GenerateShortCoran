@@ -34,6 +34,10 @@ Parallel export measured on Part 1: 2698 frames in about 30 minutes with 3 brows
   (with the recitation; narration only for YouTube): `story_movie.py long`. For Musa and al-Khidr, Yunus, Nuh, Ibrahim and any later story.
 - **Tell the owner when everything is finished.**
 
+## Exports released 23 Dec 13:08
+The last sailor is drawn, so the held exports run in `_queue.txt`: Part 5 (both), then YouTube 2 and 4, 2, YouTube 6, 4, YouTube 1. Still in
+`_queue_later.txt`: Part 3 (both, after its independent review) and the uncut film (both). Then drafts in the Creative Hub.
+
 ## Yunus test scene: sent to the owner 23 Dec 13:05
 `out/story_movie/yunus/yunus_part2.mp4` (27.7 s, -14.4 LUFS, narration heard 100 %/100 %, no black or frozen frames). **Wait for the owner's opinion
 before building the other five parts.** Nobody has listened to it at normal speed: the owner judges sea against voice.

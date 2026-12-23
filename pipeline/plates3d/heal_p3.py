@@ -72,9 +72,9 @@ RECIPE = {
     "seadeck/k2": [("seams", 25), ("level", 60)],
     "cove_ask/b2": [("hidden", "ship", "near", "rock"), ("ropes", 21)],
     "cove_sail/b1": [("hidden", "rock"), ("flat", 15.95, "ship", "near"), ("grass", 750, 1130, 815, 1240)],
-    "opensea/o1": [("froth", 60), ("hidden", "ship", "near", "plank"), ("ropes", 23)],
+    "opensea/o1": [("froth", 60), ("hidden", "ship", "near", "plank"), ("flat", -1.3, "ship", "near", "plank")],
     "opensea/o2": [("froth", 190), ("hidden", "ship", "near", "plank")],
-    "opensea_gold/o1": [("froth", 60), ("hidden", "ship", "near", "plank"), ("ropes", 23)],
+    "opensea_gold/o1": [("froth", 60), ("hidden", "ship", "near", "plank"), ("flat", -1.3, "ship", "near", "plank")],
 }
 if __name__ == "__main__":
     for name in sys.argv[1:] or RECIPE:

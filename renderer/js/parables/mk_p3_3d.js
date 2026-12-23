@@ -29,7 +29,7 @@ import { drawWithCuts, prints, walkway } from '../shore_fx.js';
 import { people } from '../people3d.js';
 
 // THE THREE SAILORS (approved by the owner): true as soon as their sprites are rendered. false = their places stay empty, the scene holds without them.
-const CREW = false;
+const CREW = true;
 let F, K, CUTS;
 
 async function setup(K_, D) {
@@ -50,13 +50,13 @@ async function setup(K_, D) {
   const ride = (set, id, o, at, piv) => { const r = F.sets[set].meta(id).r; return (o.z || 0) + (o.roll || 0) * ((at[0] - piv[0]) * r[0] + (at[1] - piv[1]) * r[1]); };
   const on = (S, lx, ly) => { const a = S[2] * Math.PI / 180; return [S[0] + lx * Math.cos(a) - ly * Math.sin(a), S[1] + lx * Math.sin(a) + ly * Math.cos(a)]; };   // deck place -> world
   const deckZ = (lx) => 1.18 + 0.30 * Math.abs(lx / 6.7) ** 2.2;
-  const near = (x, api, t, grade, move, focus) => x.drawImage(api.set.render(api.id, api.cam, t, ['near'], { ...grade, move, focus }), 0, 0);   // the rail in front of the people on deck
+  const near = (x, api, t, grade, move, layers = ['near']) => x.drawImage(api.set.render(api.id, api.cam, t, layers, { ...grade, move }), 0, 0);   // the rail in front of the people on deck; the plank with it as long as it is in its place
   const M = CREW ? await people(K, ['sailor1:beckon,haul', 'sailor2:chest,coil', 'sailor3:stand,oar'], { grade: DAY, sun: [0.30, 0.74, -0.52] }) : null;
   // the crew, one behind the other: [man, action, deck x, deck y, options]
   const crew = (x, api, t, S, list, o, piv) => { if (!CREW) return; for (const [who, act, lx, ly, q] of list) { const at = on(S, lx, ly), f = M.man(who, act, { at: [...at, deckZ(lx)] }, { lift: ride(api.setName, api.id, o, at, piv), ...(q || {}) }); f.draw(x, api, f); } };
-  const WORK = (S) => [['sailor2', 'coil', 5.05, 0.35, { flip: false }], ['sailor1', 'haul', -0.75, -0.10, { rope: [...on(S, 0.35, 0), 10.4] }], ['sailor3', 'oar', -4.75, -0.85, {}]];
+  const WORK = (S) => [['sailor2', 'coil', -2.65, -0.42, { flip: false }], ['sailor1', 'haul', -0.75, -0.10, { rope: [...on(S, 0.35, 0), 10.4] }], ['sailor3', 'oar', -4.75, -0.85, {}]];
 
-  // On deck the camera looks aft: from there the mast hides sailor1 and sailor3, and sailor2 is behind the lens. So nobody is drawn there:
+  // On deck the camera looks aft: the three men stand on the line behind the mast (WORK), so nobody is drawn there:
   // the two are alone in the picture while they speak and while the verses are recited.
 
   // ---- water: foam flecks that run aft past the ship; the wash of a ship that moves over a still plate
@@ -128,11 +128,11 @@ async function setup(K_, D) {
       cast: (t) => { const see = ss(c[1] - 0.1, c[1] + 0.7, t), slow = 1 - 0.8 * see, k = Math.min(t, c[1] + 0.2) + Math.max(0, t - c[1] - 0.2) * 0.2; return [light('khidr', [10.0, kS(k)], { h: 1.85, walk: slow, tilt: 0.04 - 0.09 * see }), light('musa', [9.6, mS(k)], { h: 1.85, walk: slow, tilt: 0.06 - 0.12 * ss(c[1] + 0.2, c[1] + 0.9, t) })]; } },
     { a: T.ask, b: T.aboard, set: 'cove_ask', id: 'b2', gulls: 4, grade: DAY, move: (t) => moved(rock(t, 0.6), [ASK[0], ASK[1], 0]), cam: (u) => { const e = io(u); return { x: L(-0.14, 0.22, e), z: L(0.22, 1.25, e), y: L(0.02, -0.08, e) }; },
       // THE THREE SAILORS at the rail: one beckons, one lays his hand on his chest, one stands at the oar
-      under: (x, api, t) => { const o = rock(t, 0.6); crew(x, { ...api, setName: 'cove_ask' }, t, ASK, [['sailor3', 'stand', -3.6, -0.7, {}], ['sailor1', 'beckon', -0.9, -1.05, { from: c[2] + 1.2, to: ce2 + 0.3 }], ['sailor2', 'chest', 0.75, -1.05, { from: c[2] + 1.6, to: ce2 }]], o, ASK); if (CREW) near(x, api, t, DAY, moved(o, [ASK[0], ASK[1], 0])); wash(x, api, t, ASK[0], ASK[1], 0.05); },
+      under: (x, api, t) => { const o = rock(t, 0.6); crew(x, { ...api, setName: 'cove_ask' }, t, ASK, [['sailor3', 'stand', -4.1, -0.7, {}], ['sailor1', 'beckon', -0.9, -1.05, { from: c[2] + 1.2, to: ce2 + 0.3 }], ['sailor2', 'chest', 3.1, -0.85, { from: c[2] + 1.6, to: ce2 }]], o, ASK); if (CREW) near(x, api, t, DAY, moved(o, [ASK[0], ASK[1], 0])); wash(x, api, t, ASK[0], ASK[1], 0.05); },
       cast: (t) => { const a = env(t, c[2] + 0.1, c[2] + 2.6, 0.5, 0.7, K.ease.inOutSine), b = env(t, c[2] + 0.5, c[2] + 2.8, 0.5, 0.7, K.ease.inOutSine), go = ss(ce2 - 0.1, T.aboard + 0.4, t); return [light('khidr', [10.2 + 0.9 * go, 0.35 + 0.35 * go], { h: 1.85, say: 0.40 * a, tilt: 0.12 * a, walk: go > 0 && go < 1 ? 0.8 : 0 }), light('musa', [9.6 + 0.8 * go, -1.45 + 0.4 * go], { h: 1.85, say: 0.30 * b, tilt: 0.09 * b, walk: go > 0 && go < 1 ? 0.8 : 0 })]; } },
     { a: T.aboard, b: T.touch, set: 'opensea', id: 'o1', layers: WHOLE, gulls: 5, grade: DAY, move: (t) => seaMove(t), cam: (u) => { const e = io(u); return { x: L(-0.3, 0.3, e), z: L(0.1, 0.8, e), y: L(0.05, 0.15, e) }; },
       cast: (t) => [deck('opensea', 'o1', t, SEA, 1.35, -0.55, rock(t), 'musa', { h: 2.3 }), deck('opensea', 'o1', t, SEA, 3.35, -0.55, rock(t), 'khidr', { h: 2.3, tilt: -0.03 })],
-      under: (x, api, t) => { flow(x, api, t, 3.4); crew(x, { ...api, setName: 'opensea' }, t, SEA, WORK(SEA), rock(t), SEA); }, over: (x, api, t) => near(x, api, t, DAY, seaMove(t)) },
+      under: (x, api, t) => { flow(x, api, t, 3.4); crew(x, { ...api, setName: 'opensea' }, t, SEA, WORK(SEA), rock(t), SEA); }, over: (x, api, t) => near(x, api, t, DAY, seaMove(t), ['near', 'plank']) },
     { a: T.touch, b: T.plank, set: 'hold3d', id: 'i1', layers: ['back', 'plank'], grade: DARK, move: (t) => ({ plank: plankIn(t) }), cam: (u) => { const e = io(u); return { x: L(-0.18, 0.12, e), z: L(0.12, 0.76, e), y: L(0.03, -0.08, e), yaw: L(-0.8, 1.2, e) }; },
       under: (x, api, t) => { motes(x, api, t); glowPlank(x, api, env(t, touch - 0.2, pop + 0.5, 0.4, 0.4)); },
       cast: (t) => { const g = ss(T.touch - 0.1, touch, t), r = ss(touch - 0.3, touch, t); return [light('khidr', [L(4.8, 5.0, g), L(0.84, 0.50, g)], { h: 1.4, walk: g * (1 - g) * 4, tilt: -0.10 * r, lift: 0.06 * r }), light('musa', [4.8, -0.80], { h: 1.4, tilt: 0.04 })]; } },
