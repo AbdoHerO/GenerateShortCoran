@@ -428,93 +428,8 @@ def cmd_long(story, _n=None):
 
 
 def cmd_publish(story, _n=None):
-    SB.cmd_publish(story, upload="--upload" in sys.argv, out=ROOT / "out" / "story_movie" / story["id"], movie=True)
-
-
-def cmd_publish_yt(story, _n=None):
-    """The narration-only version as Creative Hub drafts for YouTube (6 Shorts + the long film), own ledger keys *_yt."""
-    import datetime
-    from publish_hub import TOOLS, sha256
-    out = ROOT / "out" / "story_movie" / story["id"]
-    ledger_p = ROOT / "publish" / "ledger_stories.json"
-    ledger = SB.load(ledger_p) if ledger_p.exists() else {}
-    meta = SB.load(ROOT / "data" / "story" / story["id"] / "vo" / "vo.json")
-    nparts = len(story["parts"])
-    ar_ = lambda x: str(x).translate(AR_DIGITS)                                  # noqa: E731
-    items = []
-    for part in story["parts"] + [None]:
-        key = f"{story['id']}_part{part['n']}_yt" if part else f"{story['id']}_long_yt"
-        vid = out / (f"{story['id']}_part{part['n']}_yt.mp4" if part else f"{story['id']}_long_yt.mp4")
-        sha = sha256(vid)
-        key = SB.version_key(ledger, key, sha)
-        if not key:
-            continue
-        notes = SB.reviewer_notes(story, part)
-        cover, preview, pdf = vid.with_name(vid.stem + "_cover.jpg"), vid.with_name(vid.stem + "_preview.mp4"), vid.with_name(vid.stem + "_review.pdf")
-        run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-frames:v", "1", "-q:v", "2", cover], "cover")
-        run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-vf", "scale=720:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "27",
-             "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", preview], "720p preview")
-        SB.review_pdf(vid, pdf, notes=notes)
-        ns = [part["n"]] if part else [pp["n"] for pp in story["parts"]]
-        rds = [SB.load(ROOT / "data" / "story_movie" / f"{story['id']}_p{x}_yt" / "render_data.json") for x in ns]
-        allv = [v for rd in rds for v in rd["story"]["verses"]]
-        used = {x["key"] for rd in rds for x in rd["narration"]}
-        flagged = sorted(used & set(meta.get("flagged", [])))
-        head = (f"{story['story_ar']} · الجزء {ar_(part['n'])} من {ar_(nparts)}: {part['title_ar']}" if part
-                else f"{story['story_ar']} · القصة كاملة")
-        head_en = f"{story['story_en']} · " + (f"part {part['n']}/{nparts}: {part['title_en']}" if part else "the full story")
-        desc = "\n".join([head, f"من سورة الكهف · الآيات {ar_(min(allv))}–{ar_(max(allv))}", "",
-                          "القصة بصوت الراوي من التفسير الميسر",
-                          "تابع الجزء التالي 👇" if part and part["n"] < nparts else "", "",
-                          head_en, f"From Surah Al-Kahf {min(allv)}–{max(allv)} · narration: Tafsir Al-Muyassar (text: Quran Foundation, quran.com)", "",
-                          "📲 تابعنا على إنستغرام: @without_riya2", "",
-                          "#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء" + (" #Shorts" if part else "")]).strip()
-        title = (f"{head} | {story['series_ar']}")[:100]
-        name = f"Story YouTube - {story['story_ar']} - " + (f"{part['n']}-{nparts} {part['title_ar']}" if part else "full") + f" - {key.split('@')[0]}" + (f" - v{key.split('@v')[1]}" if "@v" in key else "")
-        badges = ["قصص الأنبياء", story["story_ar"], "Reel 9:16" if part else "Long video", "YouTube version", "Needs review"] + (["Voice flagged"] if flagged else [])
-        items.append((key, sha, {
-            "name": name[:190], "category": "MARKETING_VIDEO", "folder": f"stories/{story['id']}", "badges": badges, "channels": ["YOUTUBE"],
-            "copies": [{"label": "YouTube title", "text": title}, {"label": "YouTube description", "text": desc[:4900]},
-                       {"label": "Instagram caption", "text": desc[:2200]},
-                       {"label": "Alt text", "text": f"Vertical animated film: the story of {story['story_en']} (from Surah Al-Kahf {min(allv)}-{max(allv)}), "
-                                                     "told by an AI Arabic voice reading the Al-Muyassar tafsir. No Quran recitation and no verse text. "
-                                                     "Prophets appear only as labelled light figures; other people are faceless."},
-                       {"label": "Note", "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). "
-                                                 "Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it)."
-                                                 + (f" Voice pieces to listen to: {', '.join(flagged)}." if flagged else "")
-                                                 + "".join(f"\n- {x}" for x in notes)}],
-            "tags": ["prophet-stories", story["id"], "youtube-version", "status-needs-review"], "keywords": ["prophets", "story", "tafsir"],
-            "description": f"[NEEDS REVIEW] {key} · narration only (Al-Muyassar verbatim slices) · video sha256 {sha[:12]}",
-            "files": [{"source": str(vid)}, {"source": str(preview), "versionType": "PREVIEW"},
-                      {"source": str(cover), "label": "Cover"}, {"source": str(pdf), "label": "Review sheet"}]}))
-    if not items:
-        print("nothing new to publish"); return
-    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S")
-    colors = ["#1F4D3F", "#B08A43", "#0F766E", "#7C3AED", "#CA8A04", "#BE185D", "#1F4D3F"]
-    names = list(dict.fromkeys(b for _, _, c in items for b in c["badges"]))
-    zip_path = ROOT / "out" / "_publish" / f"story-{stamp}.zip"
-    plan = {"platform": "without_riyaa", "zip": str(zip_path), "badges": [{"name": b, "color": colors[i % len(colors)]} for i, b in enumerate(names)],
-            "creatives": [c for _, _, c in items], "_ids": [k for k, _, _ in items], "_video_sha256": {k: x for k, x, _ in items}}
-    plan_path = ROOT / "publish" / "plans_stories" / f"story-{stamp}.json"
-    SB.dump(plan_path, plan)
-    r = subprocess.run([sys.executable, str(TOOLS / "build_creative_zip.py"), str(plan_path)], capture_output=True, text=True, encoding="utf-8")
-    if r.returncode:
-        raise SystemExit("the Creative Hub ZIP did not validate:\n" + r.stdout[-800:] + r.stderr[-800:])
-    print(f"plan {plan_path.relative_to(ROOT)}: {len(items)} creative(s)")
-    if "--upload" not in sys.argv:
-        return
-    r = subprocess.run(["node", str(TOOLS / "creative-hub-agent.mjs"), "import", str(zip_path), "--confirm"], capture_output=True, text=True,
-                       encoding="utf-8", env=dict(os.environ, NODE_USE_ENV_PROXY="1"))
-    sys.stderr.write(r.stderr[-1200:])
-    res = json.loads(r.stdout)
-    if r.returncode or res.get("status") != "COMPLETED":
-        raise SystemExit(f"import did not complete: {res.get('status')} {res.get('importId')}")
-    urls = {c.get("name"): c.get("url") for c in res.get("creatives", []) if isinstance(c, dict)}
-    for key, sha, c in items:
-        ledger[key] = {"creative": c["name"], "url": urls.get(c["name"]), "import_id": res.get("importId"), "video_sha256": sha,
-                       "uploaded": datetime.date.today().isoformat(), "version": "youtube (narration only)"}
-    SB.dump(ledger_p, ledger)
-    print(f"uploaded {len(items)}: " + ", ".join(f"{k} {ledger[k]['url']}" for k, _, _ in items))
+    import story_publish
+    story_publish.publish(story, YT, "--upload" in sys.argv)
 
 
 def cmd_schedule_yt(story, _n=None):
@@ -554,4 +469,4 @@ if __name__ == "__main__":
     n = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3].isdigit() else None
     st = SB.resolve(SB.load(path))
     {"prepare": cmd_prepare, "render": cmd_render, "sheet": cmd_sheet, "long": cmd_long,
-     "publish": cmd_publish_yt if YT else cmd_publish, "passages": cmd_passages, "schedule": cmd_schedule_yt}[cmd](st, n)
+     "publish": cmd_publish, "passages": cmd_passages, "schedule": cmd_schedule_yt}[cmd](st, n)

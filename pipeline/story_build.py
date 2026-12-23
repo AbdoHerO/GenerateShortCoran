@@ -23,6 +23,7 @@ import json
 import os
 import re
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 import sys
 from pathlib import Path
 
@@ -424,12 +425,14 @@ def review_pdf(video, pdf, n=12, cols=4, notes=()):
     dur = probe_dur(video)
     tmp = pdf.with_suffix("")
     tmp.mkdir(parents=True, exist_ok=True)
-    frames = []
-    for i in range(n):
+
+    def shot(i):
         t = 0.5 + (dur - 1.0) * i / (n - 1)
         f = tmp / f"f{i:02d}.png"
         run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", video, "-frames:v", "1", "-vf", "scale=360:-2", f], "frame")
-        frames.append(Image.open(f).convert("RGB"))
+        return Image.open(f).convert("RGB")
+    with ThreadPoolExecutor(3) as ex:
+        frames = list(ex.map(shot, range(n)))
     w, h = frames[0].size
     rows = (n + cols - 1) // cols
     sheet = Image.new("RGB", (cols * w + (cols + 1) * 16, rows * h + (rows + 1) * 16), (240, 236, 228))

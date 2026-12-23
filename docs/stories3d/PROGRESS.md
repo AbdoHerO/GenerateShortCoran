@@ -128,3 +128,7 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   **Yunus Part 1 accepted** (gate clean, stills looked at, SET3D and MOTION OK in both versions after the repair): both versions are in the queue after the uncut Musa films, before Yunus 2, 3, 4. Weekly usage 98 %.
 - 20:00: **`musa_khidr_part4.mp4` exported and checked** (recitation version, 52.6 s, voice 98 %, no black or frozen frames, sheet looked at): 7 of 12 Musa films. The owner's weekly window is reset (0 % at 19:50), the 5-hour window too (until 24 Dec 00:40).
   Queue: Musa films, the two uncut films, then the plates of Yunus 5 and 6, then the films of Yunus 1 to 4. The sea writer starts Nuh Part 4 (ramp, oven court) and Part 6 on stand-in plates; the town writer goes on with Nuh 1 and 2.
+- 20:05: **`pipeline/story_publish.py`: one upload tool for both versions of every story** (`story_movie.py publish pipeline/story/<id>.json [--yt] [--only 1,4,long] [--upload]`; without `--upload` it only rehearses). Surahs, verses and tafsirs of the captions
+  come from the prepared data; `movie.caption_notes` adds one line per part (Musa 3, 4, 5: the wisdom comes in Part 6); it refuses a film that is missing or older than its data (`--allow-old N` after checking).
+  Musa: `video 1` is older than its data (prepared again at 15:29), but its sound is identical to today's mix (correlation 1.000 all along) and its scene did not change: use `--allow-old 1`.
+  Musa 1 and 6 (recitation) looked at again: good.
