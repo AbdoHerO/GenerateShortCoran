@@ -38,7 +38,7 @@ Parallel export measured on Part 1: 2698 frames in about 30 minutes with 3 brows
 The last sailor is drawn, so the held exports run in `_queue.txt`: Part 5 (both), then YouTube 2 and 4, 2, YouTube 6, 4, YouTube 1. Still in
 `_queue_later.txt`: Part 3 (both, after its independent review) and the uncut film (both). Then drafts in the Creative Hub.
 Exports use 2 browsers since 13:44 (a Blender look beside 3 browsers used up the memory and stopped one export; it runs again by itself).
-Musa Part 3 with the sailors: SET3D OK, MOTION OK (weakest window 32 %); independent review running (sent 13:50, stills `out/wip/p3/`). People writer: all men built and checked (13:46).
+Musa Part 3 with the sailors: SET3D OK, MOTION OK (weakest window 32 %); independent review 13:56: nothing against the sources; findings 1-9 fixed 14:02 (dark gap round the plank until it opens, calmer grass, steersman before the tiller, foam at the waterline, one plank of wood, no shadow over a robe, softer swell, depth in the hole, men on the passing ship); both checks run again, then the two exports enter the queue by themselves. Left as reviewer notes: the far ship on the cover, a few bright specks in the seams of the hold. People writer: all men built and checked (13:46).
 
 Part 4 before its new exports: dark dashes on the far hills (seen at 7.5 s in the video of 23 Dec 07:54) removed with the step `shore`, now in `heal.py`
 (cove c1 c4, cove_gray c4 g2). Part 3: sailors placed (13:12), stills accepted; both checks and the 40-frame sheet run in the lock, then the independent review.
