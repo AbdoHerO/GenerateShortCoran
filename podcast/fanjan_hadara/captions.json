@@ -1,0 +1,183 @@
+{
+ "_doc": "Instagram / Facebook captions for the «القوة النفسية» reels (Bidoon Waraq podcast 112, Dr Khalid bin Hamad Al-Jaber), owner request 2026-12-23: Arabic first, then English. Written from each film; no Quran or hadith text is quoted, no medical advice. Sent by pipeline/podcast_copy.py --project badwaraq_quwwa.",
+ "meta": {
+  "credit_ar": "🎙️ د. جورج صليبا · بودكاست فنجان",
+  "credit_en": "🎙️ Dr George Saliba · Fanjan Podcast",
+  "series_ar": "حكاية العلم",
+  "series_en": "The Story of Knowledge",
+  "tags_ar": [
+   "#حكاية_العلم",
+   "#جورج_صليبا",
+   "#فنجان",
+   "#قصص_قصيرة"
+  ],
+  "tags_en": [
+   "#StoryOfKnowledge",
+   "#Podcast",
+   "#Storytelling",
+   "#History"
+  ]
+ },
+ "clips": {
+  "a01": {
+   "ar": [
+    "🔢 عد إلى المئة… ثم حيره سؤال صغير",
+    "وصل إلى المئة وفاز بالجائزة، ثم سألوه: سبعة وثمانية عشر؟ فسكت.\nالعد ذاكرة، أما الرياضيات فأن تجمع وتطرح وتفهم 🧠\nوحين حرك الكرات بيديه فهم.",
+    "هل يحفظ أولادنا أم يفهمون؟ 👇"
+   ],
+   "en": [
+    "🔢 He counted to a hundred… then a small question stopped him",
+    "He reached a hundred and won his prize. Then they asked: seven and eighteen? Silence.\nCounting is memory. Mathematics is adding, taking away and understanding 🧠\nWhen he moved the balls with his own hands, he understood.",
+    "Do our children memorise, or understand? 👇"
+   ],
+   "tags_ar": [
+    "#الرياضيات",
+    "#تعليم_الأطفال"
+   ],
+   "tags_en": [
+    "#Maths",
+    "#Learning"
+   ]
+  },
+  "a02": {
+   "ar": [
+    "🦁 أسد ضرب الأرض… فقفزت النجوم",
+    "كان أهل الصحراء يقرؤون في السماء قصصا.\nأسد نائم يرفع ذنبه ويضرب الأرض، فتفزع الغزلان عند الماء وتقفز ثلاث قفزات 🌌\nحفظ عبد الرحمن الصوفي هذه الأسماء في كتابه عن النجوم.",
+    "ما القصة التي تراها حين تنظر إلى السماء؟ 👇"
+   ],
+   "en": [
+    "🦁 A lion struck the ground… and the stars leapt",
+    "The desert people read stories in the sky.\nA sleeping lion lifts its tail and strikes the ground; the gazelles by the water take fright and leap three times 🌌\nAbd al-Rahman al-Sufi kept these names in his book on the stars.",
+    "What story do you see when you look up? 👇"
+   ],
+   "tags_ar": [
+    "#النجوم",
+    "#التراث_العربي"
+   ],
+   "tags_en": [
+    "#Stars",
+    "#Heritage"
+   ]
+  },
+  "a03": {
+   "ar": [
+    "✨ في السماء نجوم ما زالت تحمل أسماء عربية",
+    "كان الوصف اليوناني يحتاج إلى جملة كاملة، والبدوي يسمي النجم بكلمة واحدة: الفرد… المرزم.\nوفي عصر النهضة أخذ أبيانوس من كتاب الصوفي تلك الأسماء القصيرة 📖\nوما زال علم الفلك يستعمل كثيرا منها.",
+    "هل تعرف اسم نجم عربي؟ اكتبه لنا 👇"
+   ],
+   "en": [
+    "✨ Some stars still carry Arabic names",
+    "The Greek description needed a whole sentence; the Bedouin named a star with one word: al-Fard… al-Mirzam.\nIn the Renaissance, Apianus took those short names from al-Sufi's book 📖\nAstronomy still uses many of them.",
+    "Do you know a star with an Arabic name? Tell us 👇"
+   ],
+   "tags_ar": [
+    "#علم_الفلك",
+    "#أسماء_النجوم"
+   ],
+   "tags_en": [
+    "#Astronomy",
+    "#StarNames"
+   ]
+  },
+  "a04": {
+   "ar": [
+    "🪙 سوق كاملة تعيش على عملة غيرها",
+    "ماذا لو توقفت العملة التي تأتي من الخارج؟\nكان الجواب: دينار جديد يختلف عن الدينار البيزنطي ⚒️\nوما زالت نماذج منه في المتاحف، كما يروي الدكتور جورج صليبا.",
+    "ما الشيء الذي تصنعه بنفسك بدل أن تنتظره؟ 👇"
+   ],
+   "en": [
+    "🪙 A whole market living on someone else's coin",
+    "What if the coin that comes from abroad stops coming?\nThe answer was a new dinar, different from the Byzantine one ⚒️\nExamples can still be seen in museums, as Dr George Saliba tells it.",
+    "What would you rather make yourself than wait for? 👇"
+   ],
+   "tags_ar": [
+    "#الدينار",
+    "#تاريخ_العملات"
+   ],
+   "tags_en": [
+    "#Coins",
+    "#Dinar"
+   ]
+  },
+  "a05": {
+   "ar": [
+    "🥇 الذهب الخالص… ينطوي بين أصابعك",
+    "لا تصنع عملة من ذهب خالص: يلين ويذوب مع الاستعمال.\nيضاف إليه قليل من النحاس فيصير صلبا ⚒️\nوتلك النسبة الصغيرة قد تغير اقتصاد دولة كاملة.",
+    "ما الشيء الصغير الذي يغير كل شيء؟ 👇"
+   ],
+   "en": [
+    "🥇 Pure gold… bends between your fingers",
+    "You can't make a coin of pure gold: it is soft and wears away with use.\nAdd a little copper and it turns firm ⚒️\nThat small ratio can change the economy of a whole state.",
+    "Which small thing changes everything? 👇"
+   ],
+   "tags_ar": [
+    "#الذهب",
+    "#الاقتصاد"
+   ],
+   "tags_en": [
+    "#Gold",
+    "#Economy"
+   ]
+  },
+  "a06": {
+   "ar": [
+    "📜 دولة واحدة… ودفاتر بلغتين",
+    "من الشرق تأتي الحسابات بالفارسية، ومن الغرب باليونانية.\nوبينهما من يحكم ولا يقرأ أيا منهما!\n«هذه الدولة لا يمكن أن تستمر بهذا الشكل» ✍️ هكذا يصور الدكتور جورج صليبا بداية التعريب.",
+    "هل تفهم كل ما توقع عليه؟ 👇"
+   ],
+   "en": [
+    "📜 One state… and registers in two languages",
+    "From the east the accounts came in Persian, from the west in Greek.\nAnd between them, a ruler who could read neither!\n“This state cannot go on like this” ✍️ That is how Dr George Saliba pictures the start of the move to Arabic.",
+    "Do you understand everything you sign? 👇"
+   ],
+   "tags_ar": [
+    "#اللغة_العربية",
+    "#الديوان"
+   ],
+   "tags_en": [
+    "#ArabicLanguage",
+    "#Archives"
+   ]
+  },
+  "a07": {
+   "ar": [
+    "🧩 كلمة صغيرة أوقفت ديوانا كاملا",
+    "سأل الكاتب الفارسي: وماذا ستفعل بهذه الكلمة من كلمات الحساب؟\nلم يكن نقل الديوان ترجمة فقط، بل بناء دولة تتكلم بلغة جديدة 📖\nكلمة بعد كلمة، حتى اكتمل السجل.",
+    "ما الكلمة العربية التي تحبها أكثر؟ 👇"
+   ],
+   "en": [
+    "🧩 One small word stopped a whole office",
+    "The Persian clerk asked: and what will you do with this accounting word?\nMoving the registers was not only translation. It was building a state that spoke a new language 📖\nWord after word, until the register was complete.",
+    "Which Arabic word do you love most? 👇"
+   ],
+   "tags_ar": [
+    "#اللغة_العربية",
+    "#التعريب"
+   ],
+   "tags_en": [
+    "#ArabicLanguage",
+    "#Translation"
+   ]
+  },
+  "a08": {
+   "ar": [
+    "📚 خسر وظيفته… فأرسل ابنه إلى علوم أعلى",
+    "تغيرت لغة الديوان، فبقي الكاتب بلا عمل.\nقال لابنه: تعلم ما لا يعرفونه، الفلك والطب والفلسفة 🌟\nويرى الدكتور جورج صليبا أن هذه المنافسة كانت من أسباب حركة الترجمة.",
+    "هل فتحت لك خسارة بابا أفضل؟ 👇"
+   ],
+   "en": [
+    "📚 He lost his post… and sent his son after higher sciences",
+    "The language of the office changed, and the clerk was left without work.\nHe told his son: learn what they don't know, astronomy, medicine, philosophy 🌟\nIn Dr George Saliba's view, this rivalry was one of the causes of the translation movement.",
+    "Has a loss ever opened a better door for you? 👇"
+   ],
+   "tags_ar": [
+    "#حركة_الترجمة",
+    "#طلب_العلم"
+   ],
+   "tags_en": [
+    "#Translation",
+    "#Learning"
+   ]
+  }
+ }
+}

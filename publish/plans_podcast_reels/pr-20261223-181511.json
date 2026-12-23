@@ -1,0 +1,138 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-181511.zip",
+ "badges": [
+  {
+   "name": "التحرر من الغفلة",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "القوة النفسية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "التحرر من الغفلة - كبرت أم نقصت - g07",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/التحرر من الغفلة/عالم مصغر",
+   "badges": [
+    "التحرر من الغفلة",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«كبرت أم نقصت» · سلسلة التحرر من الغفلة\nالشيخ أمجد سمير · فاهم بودكاست\nفاهم 54 | سلسلة لازم تتحرر - (1) التحرر من الغفلة | مع الشيخ أمجد سمير\nEpisode time 2888.8–2943.0 s · If you spend 700 thousand of your million you say your money went down; on your birthday you say you grew by a year, but your stock of years also went down.\n\nAudio rights: Owned by Fahem Podcast. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fahem-54",
+    "diorama_3d",
+    "g07"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "g07 · fahem_54 · video sha256 4df0f1de5ade",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/g07/pub/alaqat_g07.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/g07/pub/alaqat_g07_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/g07/pub/alaqat_g07_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/g07/pub/alaqat_g07_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القوة النفسية - ما علمها ابنها - n08",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القوة النفسية/سينما بعمق",
+   "badges": [
+    "القوة النفسية",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«ما علمها ابنها» · سلسلة القوة النفسية\nد. خالد بن حمد الجابر · بودكاست بدون ورق\nبناء القوة النفسية | بدون ورق 112 | د.خالد بن حمد الجابر\nEpisode time 3581.3–3647.2 s · He pitied a mother who had cared for her disabled son for twelve years, and she corrected him: this boy is a blessing.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-quwwa",
+    "cinematic_25d",
+    "n08"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "n08 · badwaraq_quwwa · video sha256 a6000a2c5b96",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n08/pub/alaqat_n08.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n08/pub/alaqat_n08_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n08/pub/alaqat_n08_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n08/pub/alaqat_n08_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "g07",
+  "n08"
+ ],
+ "_video_sha256": {
+  "g07": "4df0f1de5ade139628125e749263218e531cff022ab6801147d18a0050ee96b9",
+  "n08": "a6000a2c5b964251b18eb0caf0025b4d89642f1e244712c4c462e5bca9141b9b"
+ }
+}
