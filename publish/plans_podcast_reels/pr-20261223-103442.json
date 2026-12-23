@@ -1,0 +1,236 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-103442.zip",
+ "badges": [
+  {
+   "name": "تربية النفس",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "تربية النفس - حارس باب العقل - b10",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تربية النفس/خيال الظل",
+   "badges": [
+    "تربية النفس",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«حارس باب العقل» · سلسلة تربية النفس\nد. نايف بن نهار · بودكاست بدون ورق\nالبوصلة القرآنية في تربية النفس | د. نايف بن نهار | 159\nEpisode time 7043.0–7107.2 s · The self stands at the door of the mind: anger it and the door closes, so nobody accepts a truth from someone who insulted him.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-compass",
+    "shadow_play",
+    "b10"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "b10 · badwaraq_compass · video sha256 e1e0aca90a82",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b10/pub/alaqat_b10.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b10/pub/alaqat_b10_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b10/pub/alaqat_b10_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b10/pub/alaqat_b10_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "تربية النفس - مئة ألف ليست لك - b11",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تربية النفس/عالم مصغر",
+   "badges": [
+    "تربية النفس",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«مئة ألف ليست لك» · سلسلة تربية النفس\nد. نايف بن نهار · بودكاست بدون ورق\nالبوصلة القرآنية في تربية النفس | د. نايف بن نهار | 159\nEpisode time 7523.0–7563.6 s · Giving ten thousand from a gift is easy, from your own salary it is heavy; it becomes easy again when you see all your money as entrusted to you.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-compass",
+    "diorama_3d",
+    "b11"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "b11 · badwaraq_compass · video sha256 e890757273eb",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b11/pub/alaqat_b11.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b11/pub/alaqat_b11_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b11/pub/alaqat_b11_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b11/pub/alaqat_b11_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "تربية النفس - مساعدة تجرح - b12",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تربية النفس/عالم مصغر",
+   "badges": [
+    "تربية النفس",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«مساعدة تجرح» · سلسلة تربية النفس\nد. نايف بن نهار · بودكاست بدون ورق\nالبوصلة القرآنية في تربية النفس | د. نايف بن نهار | 159\nEpisode time 7617.7–7673.1 s · Help that is later collected in favours, given with contempt or filmed for the public becomes a new hurt instead of removing one.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-compass",
+    "diorama_3d",
+    "b12"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "b12 · badwaraq_compass · video sha256 07b2c3e1569f",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b12/pub/alaqat_b12.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b12/pub/alaqat_b12_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b12/pub/alaqat_b12_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b12/pub/alaqat_b12_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "تربية النفس - شهادات بلا بوصلة - b13",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/تربية النفس/عالم مصغر",
+   "badges": [
+    "تربية النفس",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«شهادات بلا بوصلة» · سلسلة تربية النفس\nد. نايف بن نهار · بودكاست بدون ورق\nالبوصلة القرآنية في تربية النفس | د. نايف بن نهار | 159\nEpisode time 7844.4–7902.5 s · From primary school to a doctorate we learn everything except what we need most: how to face, overlook, start and end things with people.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-compass",
+    "diorama_3d",
+    "b13"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "b13 · badwaraq_compass · video sha256 7be28f46b3a3",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b13/pub/alaqat_b13.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b13/pub/alaqat_b13_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b13/pub/alaqat_b13_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/b13/pub/alaqat_b13_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "b10",
+  "b11",
+  "b12",
+  "b13"
+ ],
+ "_video_sha256": {
+  "b10": "e1e0aca90a8286b69ba4f8b38c1a943c305c1650465132b5abd1eff64c2e7f7c",
+  "b11": "e890757273eb0c291a4c21cafe78c69824ac63db9a40dca47bb66986bf47d422",
+  "b12": "07b2c3e1569fbe1299f33e3e5c3a2cdadb49f3ed27dd87a5c8931cfaa6f3bfba",
+  "b13": "7be28f46b3a366d7bab34b341892b94630e547cc7537454b4158bd1a1de72bf6"
+ }
+}
