@@ -90,6 +90,9 @@ def verify(cid, project=None):
     if not (1 <= len(emph) <= 6): E("emphasis must list 1-6 words")
     for w in emph:
         if norm(w) not in vocab: warns.append(f"emphasis word not in the {src} transcript: {w}")
+    for a, b in sb.get("caption_fix", {}).items():
+        if norm(a) not in vocab: E(f"caption_fix: {a} is not in the transcript")
+        if DIAC.search(b) or " " in b.strip() or PC._ed(norm(a), norm(b)) > 2: E(f"caption_fix {a} -> {b}: only the spelling of the same word (at most 2 letters, no diacritics)")
     cast = sb.get("cast", {})
     for k, c in cast.items():
         if c.get("kind") not in CAT["kinds"]: E(f"cast {k}: kind {c.get('kind')}")

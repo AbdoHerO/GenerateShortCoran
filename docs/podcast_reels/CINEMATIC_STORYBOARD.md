@@ -34,6 +34,8 @@ Never boring, never a slide show: 3–6 scenes in 40–75 s (2 are enough under 
 - **No Quran or hadith on screen.** Quran phrases are hidden automatically. For every **hadith**, and for a saying whose
   source is uncertain, add `"no_captions": [[from, to]]` (clip seconds) and show a calm neutral picture there. Do the same
   for a **misheard word that changes the meaning** or reads as something wrong.
+- **A plain misspelling** of a word that is certain from the context (the same word, one or two letters) is corrected with
+  `"caption_fix": {"يؤيني": "يؤويني"}`. Never use it to change what he says; when in doubt, hide the word.
 - **No violence**, no blood, no dying on screen, no mocking of bodies, peoples, jobs or beliefs.
 - **Meaning first.** Never show a view he rejects as if he agreed: gray mood and a `cross`, then the right view. No facts,
   numbers or diagnoses beyond his words.

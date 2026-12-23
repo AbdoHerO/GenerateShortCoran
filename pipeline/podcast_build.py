@@ -63,6 +63,13 @@ def caption_words(cid, project, clip, sb):
     # Quran quotes in the guest's speech: the voice stays, the caption is hidden (never type Quran text on screen),
     # plus any hand-marked no_captions ranges (hadith quotes) from the storyboard
     qm = PC.quran_mask([w["w"] for w in words])
+    # a word speech recognition misspelt (same word, one or two letters): {"heard form": "right spelling"}, gate-checked,
+    # listed on the review sheet. Never used to change what the guest says.
+    fix = sb.get("caption_fix", {})
+    for w in words:
+        k = w["w"].strip(".،؟?! ")
+        if k in fix:
+            w["asr"], w["w"] = w["w"], w["w"].replace(k, fix[k])
     nc = sb.get("no_captions", [])
     for w, q in zip(words, qm):
         if q or any(a <= w["s"] <= b for a, b in nc):
@@ -112,6 +119,7 @@ def review_pdf(rd, clip, sb, out):
     if cur: lines.append(cur)
     cap = "".join(f"<tr><td>{rd['cover'] + l[0]['s']:.1f}</td><td class='ar'>{e(' '.join(('⟦' + w['w'] + '⟧') if w.get('hide') else w['w'] for w in l))}</td></tr>" for l in lines)
     hidden = sum(1 for w in rd["words"] if w.get("hide"))
+    fixed = " · ".join(f"{e(w['asr'])} ← {e(w['w'])}" for w in rd["words"] if w.get("asr"))
     scenes = "".join(f"<li>{s['at']:.1f} s · {e(s['set'])} · {e(s.get('mood', 'day'))} · {e(s.get('transition', 'cut'))}</li>" for s in sb["scenes"])
     rows = "".join(f'<figure><img src="data:image/jpeg;base64,{b}"><figcaption>{t:.1f} s</figcaption></figure>' for t, b in frames)
     fnt = ROOT / "renderer" / "fonts" / "Tajawal-Bold.ttf"
@@ -125,7 +133,7 @@ body{{font:11px/1.45 sans-serif;margin:16px;color:#1f2b2b}} h1{{font-size:15px;m
 <div class="box"><b>Source:</b> {e(PC.source(rd['source']['project']).get('title') or rd['source']['project'])}, {clip['start']:.2f}–{clip['end']:.2f} s of the episode ({e(clip['title'])}). {e(PC.source(rd['source']['project']).get('rights', ''))}<br>
 <b>Gate:</b> podcast_verify.py PASSED. <b>Idea:</b> {e(clip['idea'])}<br><b>Film:</b> {e(sb.get('summary', ''))}<br><b>Scenes:</b><ul>{scenes}</ul></div>
 <div class="box"><b>Please check:</b> captions against the audio (Whisper errors in dialect); no one has a face; women in abaya and hijab; no religious depiction; nothing violent or mocking; the pictures do not change the guest's meaning.<br><b>Review notes for this clip:</b> {e(clip['review'])}</div>
-<div class="box"><b>Captions (time in the video, s).</b> Words in ⟦…⟧ ({hidden}) are a Quran or hadith quote: heard in the guest's voice, never shown as text. Check that no verse is captioned.<table>{cap}</table></div>
+<div class="box"><b>Captions (time in the video, s).</b> Words in ⟦…⟧ ({hidden}) are a Quran or hadith quote: heard in the guest's voice, never shown as text. Check that no verse is captioned.{'<br><b>Spelling corrected (check by ear):</b> <span class="ar">' + fixed + '</span>' if fixed else ''}<table>{cap}</table></div>
 <div class="grid">{rows}</div></body></html>"""
     hp = out / ".review.html"
     hp.write_text(page, encoding="utf-8")
