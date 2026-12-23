@@ -39,10 +39,10 @@ void main() {
   vec3 v = cP - wp; float dist = length(v); v /= dist; vec3 m = normalize(n); if (dot(m, v) < 0.0) m = -m;
   float along = uvw.x * fd.w, girth = uvw.y * 12.0; vec2 q = vec2(along, girth);                               // metres on the skin
   float mot = fb(q * vec2(0.35, 0.8)), fine = fb(q * vec2(1.6, 5.0) + 11.0), low = smoothstep(-0.15, -0.75, uvw.z), gr = 0.5 + 0.5 * cos(girth * 9.0 + 1.6 * fb(q * vec2(0.25, 0.1)));
-  float alb = skin * (0.65 + 0.7 * mot) * (0.85 + 0.3 * fine) * (1.0 - 0.55 * low * gr * smoothstep(0.62, 0.35, uvw.x));
+  float alb = skin * (0.65 + 0.7 * mot) * (0.85 + 0.3 * fine) * (1.0 - 0.55 * low * gr * smoothstep(0.62, 0.35, uvw.x)) * (uvw.z > 1.5 ? 0.45 : 1.0);
   m = normalize(m + 0.22 * vec3(fine - 0.5, mot - 0.5, fb(q * vec2(2.0, 3.0)) - 0.5));
   float amb = exp(wp.z * 0.050) * top * (1.0 - dark); vec3 c = topC * amb * alb * (0.10 + 0.95 * pow(max(0.5 + 0.5 * m.z, 0.0), 3.0));
-  c += topC * amb * 0.05 * pow(1.0 - max(dot(m, v), 0.0), 3.0) * smoothstep(-0.2, 0.7, m.z);
+  c += topC * amb * 0.09 * pow(1.0 - max(dot(m, v), 0.0), 3.0) * smoothstep(-0.2, 0.7, m.z);
   vec3 l = lP - wp; float ld = length(l); l /= ld; c += lC * alb * (2.4 * max(dot(m, l), 0.0) + 0.35) / (1.0 + ld * ld * 0.16) * exp(-ld * 0.05) * (1.0 - 0.85 * dark);
   float f = exp(-dist * clear) * fishK; vec3 w = water(-v, 400.0); o = vec4(grade(mix(w, c + water(-v, dist) * 0.25, f)) + (h21(gl_FragCoord.xy + fract(t)) - 0.5) / 160.0, 1.0);
 }`;
@@ -57,7 +57,7 @@ function body(L) {
   for (let i = 0; i < ns; i++) { const s = Math.pow(i / (ns - 1), 1.25), up = at(s, 1), dn = at(s, 2), wd = at(s, 3), z0 = at(s, 4); for (let j = 0; j < na; j++) { const a = 2 * Math.PI * j / (na - 1), c = Math.cos(a), z = Math.sin(a); P.push([L * (0.5 - s), L * wd * Math.sign(c) * Math.abs(c) ** 0.9, L * (z0 + (z > 0 ? up : dn) * z)]); Q.push([s, a / Math.PI, z]); } }
   sheet(P, ns, na, Q);
   // fins: thin sheets, both sides the same; root line -> tip line
-  const fin = (r0, r1, t0, t1, th) => { const n = 12, m = 14; for (const sd of [1, -1]) { const p = [], q = []; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const u = i / (n - 1), w = j / (m - 1), e = Math.sin(Math.PI * w) ** 0.6 * (1 - u) ** 0.5 * th * sd, b = [0, 1, 2].map((c) => (r0[c] * (1 - w) + r1[c] * w) * (1 - u) + (t0[c] * (1 - w) + t1[c] * w) * u + (c === 0 ? -0.018 * Math.sin(Math.PI * u) : 0)); p.push([L * b[0], L * (b[1] + (Math.abs(r0[1]) < 1e-3 ? e : 0)), L * (b[2] + (Math.abs(r0[1]) < 1e-3 ? 0 : e))]); q.push([0.5 - b[0], 0.3 + u, 0]); } sheet(p, n, m, q); } };
+  const fin = (r0, r1, t0, t1, th) => { const n = 12, m = 14; for (const sd of [1, -1]) { const p = [], q = []; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const u = i / (n - 1), w = j / (m - 1), e = Math.sin(Math.PI * w) ** 0.6 * (1 - u) ** 0.5 * th * sd, b = [0, 1, 2].map((c) => (r0[c] * (1 - w) + r1[c] * w) * (1 - u) + (t0[c] * (1 - w) + t1[c] * w) * u + (c === 0 ? -0.018 * Math.sin(Math.PI * u) : 0)); p.push([L * b[0], L * (b[1] + (Math.abs(r0[1]) < 1e-3 ? e : 0)), L * (b[2] + (Math.abs(r0[1]) < 1e-3 ? 0 : e))]); q.push([0.5 - b[0], 0.3 + u, 2]); } sheet(p, n, m, q); } };
   for (const y of [1, -1]) fin([.255, y * .080, -.050], [.180, y * .080, -.046], [.120, y * .200, -.112], [.090, y * .188, -.106], .008);
   fin([-.150, 0, .062], [-.235, 0, .042], [-.225, 0, .092], [-.250, 0, .080], .004);
   for (const z of [1, -1]) fin([-.452, 0, .016 + z * .010], [-.500, 0, .016], [-.560, 0, .016 + z * .120], [-.590, 0, .016 + z * .104], .003);
@@ -85,8 +85,8 @@ export function deep({ length = 46 } = {}) {
   const at = (t, o = {}) => ({
     draw(gl, { cam, grade }) {
       const P = programs(gl, length), F = o.fish, r = (F?.head || 0) * Math.PI / 180;
-      const vals = { cP: cam.p, cF: cam.f, cR: cam.r, cU: cam.u, cTan: cam.tan, lP: o.light?.p || [0, 0, 1e4], lC: lin(o.light?.col || '#58b2ff').map((v) => v * (o.light?.k ?? 0)), topC: lin(o.topC || '#4f8583'), deepC: lin(o.deepC || '#08191d'), t, top: o.top ?? 1, dark: o.dark ?? 0, clear: o.clear ?? 0.034,
-        sat: grade.sat ?? 1.18, con: grade.con ?? 0.35, expo: grade.expo ?? 1.08, tint: grade.tint ?? [1.02, 1, 0.97], fP: F?.p || [0, 0, 0], fd: [Math.cos(r), Math.sin(r), F?.swim || 0, length], skin: o.skin ?? 0.16, fishK: F?.k ?? 1 };
+      const vals = { cP: cam.p, cF: cam.f, cR: cam.r, cU: cam.u, cTan: cam.tan, lP: o.light?.p || [0, 0, 1e4], lC: lin(o.light?.col || '#58b2ff').map((v) => v * (o.light?.k ?? 0)), topC: lin(o.topC || '#48817d'), deepC: lin(o.deepC || '#07161a'), t, top: o.top ?? 1, dark: o.dark ?? 0, clear: o.clear ?? 0.022,
+        sat: grade.sat ?? 1.18, con: grade.con ?? 0.35, expo: grade.expo ?? 1.08, tint: grade.tint ?? [1.02, 1, 0.97], fP: F?.p || [0, 0, 0], fd: [Math.cos(r), Math.sin(r), F?.swim || 0, length], skin: o.skin ?? 0.10, fishK: F?.k ?? 1 };
       const use = (p) => { gl.useProgram(p.p); for (const [n, v] of Object.entries(vals)) if (p.u[n]) gl[Array.isArray(v) ? `uniform${v.length}fv` : 'uniform1f'](p.u[n], v); };
       gl.disable(gl.CULL_FACE); gl.disable(gl.DEPTH_TEST); use(P.bg); gl.bindVertexArray(P.q); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       if (F) { gl.enable(gl.DEPTH_TEST); use(P.fish); gl.bindVertexArray(P.f); gl.drawElements(gl.TRIANGLES, P.n, gl.UNSIGNED_INT, 0); }
