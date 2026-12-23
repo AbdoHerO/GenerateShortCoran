@@ -22,14 +22,8 @@ def run(cmd, what, env=None):
     return r.stdout
 
 
-ENGINE = ["renderer/js/podcast.js", "renderer/js/podcast_world.js", "renderer/js/puppet.js", "renderer/podcast.html"]
-
-
-def engine_sha():
-    h = hashlib.sha256()
-    for f in ENGINE:
-        h.update((ROOT / f).read_bytes())
-    return h.hexdigest()
+def engine_sha(style=None):
+    return PC.engine_sha(style)
 
 
 def sha256(p):
@@ -76,12 +70,14 @@ def prepare(cid, project):
     for w, q in zip(words, qm):
         if q or any(a <= w["s"] <= b for a, b in nc):
             w["hide"] = True
+    cine = sb["style"] in PC.CINE
+    OUTRO = 0.25 if cine else globals()["OUTRO"]       # the brand card replaces the outro: cinematic reels do not render one
     out = ROOT / "out" / "podcast" / cid
     out.mkdir(parents=True, exist_ok=True)
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{clip['start']:.3f}", "-t", f"{dur:.3f}", "-i", ROOT / src["audio"]["path"], "-map", "0:a",
          "-af", f"afade=t=in:d=0.04,afade=t=out:st={dur - 0.12:.3f}:d=0.12,adelay={int(COVER * 1000)}|{int(COVER * 1000)},apad=pad_dur={OUTRO}",
          "-ac", "2", "-ar", "48000", out / "audio.wav"], "audio")
-    rd = {"kind": "podcast", "id": cid, "style": sb["style"], "fps": 30, "W": 1080, "H": 1920, "thumb_at": thumb_time(sb, dur),
+    rd = {"kind": "podcast", "id": cid, "style": sb["style"], "fps": 24 if cine else 30, "W": 1080, "H": 1920, "thumb_at": thumb_time(sb, dur),
           "cover": COVER, "clip_duration": dur, "duration": round(COVER + dur + OUTRO, 3),
           "title": sb["title"], "series": PC.source(project)["series"], "credit": PC.source(project)["credit"], "emphasis": sb.get("emphasis", []),
           "cast": sb["cast"], "scenes": sb["scenes"], "words": words, "audio": {"file": "audio.wav"},
@@ -119,7 +115,7 @@ body{{font:11px/1.45 sans-serif;margin:16px;color:#1f2b2b}} h1{{font-size:15px;m
 .box{{border:1px solid #ccc;border-radius:6px;padding:6px 8px;margin:6px 0}} table{{width:100%;border-collapse:collapse}} td{{border-bottom:1px solid #eee;padding:2px 4px;vertical-align:top}} td:first-child{{width:40px;color:#888}}
 </style></head><body>
 <h1>Review sheet · {e(rd['id'])} · «{e(rd['title'])}» · series «{e(rd['series'])}» · style {e(rd['style'])} · {rd['duration']} s</h1>
-<div class="box"><b>Source:</b> Fanjan 277, {clip['start']:.2f}–{clip['end']:.2f} s of the episode ({e(clip['title'])}). Private use only (owner decision): Creative Hub draft, never YouTube.<br>
+<div class="box"><b>Source:</b> {e(PC.source(rd['source']['project']).get('title') or rd['source']['project'])}, {clip['start']:.2f}–{clip['end']:.2f} s of the episode ({e(clip['title'])}). {e(PC.source(rd['source']['project']).get('rights', ''))}<br>
 <b>Gate:</b> podcast_verify.py PASSED. <b>Idea:</b> {e(clip['idea'])}<br><b>Film:</b> {e(sb.get('summary', ''))}<br><b>Scenes:</b><ul>{scenes}</ul></div>
 <div class="box"><b>Please check:</b> captions against the audio (Whisper errors in dialect); no one has a face; women in abaya and hijab; no religious depiction; nothing violent or mocking; the pictures do not change the guest's meaning.<br><b>Review notes for this clip:</b> {e(clip['review'])}</div>
 <div class="box"><b>Captions (time in the video, s).</b> Words in ⟦…⟧ ({hidden}) are a Quran or hadith quote: heard in the guest's voice, never shown as text. Check that no verse is captioned.<table>{cap}</table></div>
@@ -131,24 +127,28 @@ body{{font:11px/1.45 sans-serif;margin:16px;color:#1f2b2b}} h1{{font-size:15px;m
 
 
 def main():
+    if sys.argv[1] == "--engine-sha":                  # for scripts/podcast_queue.sh
+        print(engine_sha(sys.argv[2] if len(sys.argv) > 2 else None)); return
     cid = sys.argv[1]
     project = sys.argv[sys.argv.index("--project") + 1] if "--project" in sys.argv else PC.project_of(cid)
     fast = "--fast" in sys.argv
-    eng = engine_sha()            # fingerprint of the engine this video is rendered with (taken before rendering)
     gate = run(PY + [ROOT / "pipeline" / "podcast_verify.py", cid], "gate")
     if "PASSED" not in gate:
         raise SystemExit("FAILED at gate:\n" + gate)
     rd, clip, out = prepare(cid, project)
+    cine = rd["style"] in PC.CINE
+    eng = engine_sha(rd["style"])  # fingerprint of the engine this video is rendered with (taken before rendering)
+    page = "cine.html" if cine else "podcast.html"
     sb = json.loads((ROOT / "podcast" / project / "storyboard" / f"{cid}.json").read_text(encoding="utf-8"))
     env = {**os.environ, "CHROME_PATH": os.environ.get("CHROME_PATH", "/opt/pw-browsers/chromium")}
     data = (out / "render_data.json").relative_to(ROOT)
-    run(["node", ROOT / "renderer" / "render.mjs", "video", "--page", "podcast.html", "--data", data, "--out", out / "video.mp4",
-         "--crf", "21" if fast else "18", "--preset", "veryfast" if fast else "medium"], "render", env=env)
+    run(["node", ROOT / "renderer" / "render.mjs", "video", "--page", page, "--data", data, "--out", out / "video.mp4",
+         "--crf", "21" if fast else "17" if cine else "18", "--preset", "veryfast" if fast or cine else "medium"], "render", env=env)
     run(["ffmpeg", "-v", "error", "-y", "-ss", "0.5", "-i", out / "video.mp4", "-frames:v", "1", "-q:v", "2", out / "cover.jpg"], "cover")
     run(["ffmpeg", "-v", "error", "-y", "-i", out / "video.mp4", "-vf", "scale=720:1280", "-c:v", "libx264", "-crf", "28", "-preset", "veryfast",
          "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", out / "preview.mp4"], "preview")
     times = ",".join(f"{rd['cover'] + rd['clip_duration'] * i / 11:.2f}" for i in range(12))
-    run(["node", ROOT / "renderer" / "render.mjs", "sheet", "--page", "podcast.html", "--data", data, "--t", times, "--cols", "6",
+    run(["node", ROOT / "renderer" / "render.mjs", "sheet", "--page", page, "--data", data, "--t", times, "--cols", "6",
          "--out", out / "sheet.png"], "sheet", env=env)
     review_pdf(rd, clip, sb, out)
     rel = {"id": cid, "title": rd["title"], "style": rd["style"], "duration": rd["duration"], "built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),

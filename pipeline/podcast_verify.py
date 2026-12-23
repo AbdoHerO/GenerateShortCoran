@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 CAT = json.loads((ROOT / "renderer" / "js" / "podcast_catalog.json").read_text(encoding="utf-8"))
+CINE_CAT = json.loads((ROOT / "renderer" / "js" / "cine" / "catalog.json").read_text(encoding="utf-8"))
 HAND_PROPS = {"misbaha", "phone", "book", "cup", "money", "gift", "contract", "key", "ball", "bag", "balloon", "lightbulb", "heart", "crown", "glass",
               "toolbox", "dallah", "laptop", "sword", "shield", "stones", "calendar", "hourglass", "trophy", "magnet", "puzzle", "lock", "chain"}
 FEMALE = {"woman", "elder_woman", "girl"}
@@ -29,6 +30,38 @@ def clip_words(project, cid, clip):
     return [w["w"] for s in T["segments"] for w in s["words"] if clip["start"] - 0.1 <= w["s"] < clip["end"]], "pass1"
 
 
+def cinematic(sb, scenes, cast, CAT, dur, E):
+    """Film rules: known shots on known subjects, a new framing at least every 7 s, one slowed moment at most, the call to
+    prayer only where a minaret can be, varied shot sizes and transitions."""
+    frames, sizes, slows = [], set(), 0
+    for i, sc in enumerate(scenes):
+        ids = {p.get("id") for p in sc.get("props", [])}
+        t1 = scenes[i + 1]["at"] if i + 1 < len(scenes) else dur
+        shots = [dict(sc.get("camera") or {"shot": "wide"}, at=sc.get("at", 0))] + [b for b in sc.get("beats", []) if b.get("do") == "shot"]
+        for s in shots:
+            frames.append(s["at"]); sizes.add(s.get("shot", "wide"))
+            if s.get("shot", "wide") not in CAT["shots"]: E(f"scene {i}: shot {s.get('shot')}")
+            on = s.get("on"); on = on if isinstance(on, list) else [on] if on else []
+            for o in on:
+                if o not in cast and o not in ids: E(f"scene {i}: shot on unknown {o}")
+            if s.get("shot") in ("medium", "close", "detail") and not on: E(f"scene {i}: a {s.get('shot')} shot needs 'on' (who or what)")
+            if s.get("angle", "eye") not in ("eye", "low", "high"): E(f"scene {i}: angle {s.get('angle')}")
+            if s.get("drift", "in") not in ("in", "out", "left", "right", "none"): E(f"scene {i}: drift {s.get('drift')}")
+            if not -1 <= s.get("side", 0) <= 1: E(f"scene {i}: side {s.get('side')}")
+        for b in sc.get("beats", []):
+            slows += b.get("do") == "slow"
+            if b.get("do") == "call" and sc.get("set") not in ("mosque_out", "street", "rooftop", "market", "home"): E(f"scene {i}: call in {sc.get('set')}")
+            if b.get("do") == "focus" and b.get("on") not in cast and b.get("on") not in ids and b.get("on") != "set": E(f"scene {i}: focus on unknown {b.get('on')}")
+            if b.get("do") == "light" and not 0 <= b.get("to", -1) <= 1.3: E(f"scene {i}: light to {b.get('to')}")
+    fs = sorted(frames) + [dur]
+    for a, b in zip(fs, fs[1:]):
+        if b - a > 7.0: E(f"the same framing for {b - a:.1f} s after {a:.1f} s (max 7): add a shot")
+    if len(sizes) < 3: E(f"only {len(sizes)} shot sizes, need 3")
+    if slows > 1: E(f"{slows} slowed moments, at most 1")
+    tr = [s.get("transition", "cut") for s in scenes[1:]]
+    if len(tr) >= 3 and len(set(tr)) < 2: E("use at least 2 kinds of transitions")
+
+
 def verify(cid, project=None):
     errs, warns = [], []
     import podcast_common as PC
@@ -42,6 +75,8 @@ def verify(cid, project=None):
         sb = json.loads(sb_path.read_text(encoding="utf-8"))
     except Exception as e:
         return [f"storyboard unreadable: {e}"], []
+    cine = sb.get("style") in CINE_CAT["styles"]
+    CAT = CINE_CAT if cine else globals()["CAT"]          # cinematic styles have their own catalogue (CINEMATIC_ENGINE.md)
     dur = clip["end"] - clip["start"]
     words, src = clip_words(project, cid, clip)
     vocab = {norm(w) for w in words}
@@ -131,7 +166,8 @@ def verify(cid, project=None):
                 if wa != wb and a0 < b1 and b0 < a1:
                     ka, kb = cast.get(wa, {}).get("kind"), cast.get(wb, {}).get("kind")
                     if (ka in FEMALE) != (kb in FEMALE): E(f"scene {i}: handshake between a man and a woman ({wa}, {wb})")
-    if len(kinds) < 4: E(f"only {len(kinds)} prop kinds, need 4")
+    if cine: cinematic(sb, scenes, cast, CAT, dur, E)
+    if len(kinds) < (3 if cine else 4): E(f"only {len(kinds)} prop kinds, need {3 if cine else 4}")
     ts = sorted(times + [dur])
     gaps = [(b - a, a) for a, b in zip(ts, ts[1:])]
     worst = max(gaps) if gaps else (dur, 0)

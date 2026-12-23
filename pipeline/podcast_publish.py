@@ -19,7 +19,8 @@ import podcast_common as PC  # noqa: E402
 PLATFORM = "podcast_reels"
 LEDGER = ROOT / "publish" / "ledger_podcast_reels.json"
 OUT = ROOT / "out" / "podcast"
-STYLE_AR = {"parchment": "رق الحكايات", "flat": "ألوان مسطحة", "night": "ليل سينمائي", "painterly": "لوحة حية", "doodle": "خط يدوي"}
+STYLE_AR = {"parchment": "رق الحكايات", "flat": "ألوان مسطحة", "night": "ليل سينمائي", "painterly": "لوحة حية", "doodle": "خط يدوي",
+            "cinematic_25d": "سينما بعمق", "shadow_play": "خيال الظل", "diorama_3d": "عالم مصغر"}
 COLORS = {"series": "#7A2B2B", "style": "#B08A43", "status": "#CA8A04", "rights": "#475569"}
 
 

@@ -11,13 +11,14 @@ LOG=out/podcast/queue.log; mkdir -p out/podcast
 idle=0; MAX_IDLE=${MAX_IDLE:-120}
 while true; do
   did=0; total=0; built=0
-  eng=$(cat renderer/js/podcast.js renderer/js/podcast_world.js renderer/js/puppet.js renderer/podcast.html | sha256sum | cut -d' ' -f1)
+  declare -A ENG; for st in old cinematic_25d shadow_play diorama_3d; do ENG[$st]=$($PY pipeline/podcast_build.py --engine-sha $st); done
   for sb in podcast/*/storyboard/${PREFIX:-}*.json; do
     [ -e "$sb" ] || continue
     c=$(basename "$sb" .json)
     n=$((10#${c:1})); [ $(( n % ${NSHARD:-1} )) -eq ${SHARD:-0} ] || continue
     rel=out/podcast/$c/release.json
     sha=$(sha256sum "$sb" | cut -d' ' -f1)
+    st=$(grep -oE '"style": *"[a-z0-9_]+"' "$sb" | head -1 | sed -E 's/.*"([a-z0-9_]+)"$/\1/'); eng=${ENG[$st]:-${ENG[old]}}
     if [ -f "$rel" ] && grep -q "$sha" "$rel" && grep -q "$eng" "$rel" && grep -q '"words_rule": 2' "$rel"; then continue; fi
     proj=$(basename "$(dirname "$(dirname "$sb")")")
     [ -f data/podcast/$proj/clips/$c.words.json ] || continue

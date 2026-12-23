@@ -1,0 +1,65 @@
+{
+  "project": "badwaraq_qalb",
+  "clip_prefix": "q",
+  "series": "صفاء القلب",
+  "credit": "د. أحمد العربي · بودكاست بدون ورق",
+  "title": "كيف نصل إلى القلب السليم؟ | د. أحمد العربي | بودكاست بدون ورق",
+  "show": "بودكاست بدون ورق (Bidoon Waraq)",
+  "youtube_id": null,
+  "speakers": {
+    "guest": "د. أحمد العربي"
+  },
+  "look": "cinematic",
+  "styles": [
+    "cinematic_25d",
+    "shadow_play",
+    "diorama_3d"
+  ],
+  "rights": "Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.",
+  "audio": {
+    "path": "media/podcast/badwaraq_qalb.mp3",
+    "format": "mp3 192 kbps 44.1 kHz",
+    "duration_seconds": 6043.454667,
+    "bytes": 145042957,
+    "sha256": "009681633170901748043490677e096480a8b170da1eac6aceab16e926692ea8",
+    "where": "Owner's Google Drive (link kept out of this public repo: ask the owner for it)"
+  },
+  "transcribe": {
+    "pass1": {
+      "model": "large-v3-turbo",
+      "compute_type": "int8",
+      "beam_size": 1,
+      "chunk_seconds": 600
+    },
+    "pass2": {
+      "model": "large-v3",
+      "compute_type": "int8",
+      "beam_size": 5
+    }
+  },
+  "rules": {
+    "_why": "A worship episode (prayer): no act of worship is acted out (docs/podcast_reels/STORYBOARD.md rule 4). Kneeling and raised hands read as prayer or takbir; the mosque stays calm.",
+    "forbid_poses": [
+      "kneel"
+    ],
+    "forbid_gestures": [
+      "hands_up"
+    ],
+    "calm_sets": [
+      "mosque_in",
+      "mosque_out"
+    ],
+    "calm_forbid_gestures": [
+      "celebrate",
+      "clap",
+      "wave_big",
+      "push",
+      "pull"
+    ],
+    "calm_forbid_fx": [
+      "confetti",
+      "hearts",
+      "speedlines"
+    ]
+  }
+}
