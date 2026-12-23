@@ -14,5 +14,12 @@ Nothing is drawn for Allah, His decree, Satan, angels, the grave or the next lif
 | d06 | Satan is named in the first line, nothing is drawn. Prices are his examples. |
 | d07 | The end alludes to the hadith on the siwak being pleasing to the Lord (al-Nasa'i 5, rated sahih by al-Albani; in al-Bukhari without chain): his wording is loose, so it is heard, not written. |
 | d08 | **Scholar.** «إذا الله كاتب لك الوظيفة…» is the friend's argument, not his advice: the scene is grey there. |
+| d09 | «السماء» was heard as «سماسة»: the caption says «سماء ستسقط» (the gate allows no larger correction). |
+| d10 | «أسرق بيته وأنا أكلت منه؟»: by ear. A popular tale without a source. |
+| d11 | Ends on «يسقط» (people who lose their business): he sits down, a friend brings him a cup. |
+| d12 | For bereaved viewers: gentle, nothing shown of a death. «حاس بشعورك» corrected from «حاسب شعورك». |
+| d13 | **Scholar.** Part of 18:28 is recited (audible, not written); an unnamed scholar is quoted. A sentence about desire is hidden. |
+| d14 | «إيش مشكلتك مع الإسلام» (twice, 25 to 30 s) is heard, not written: decide whether you want it. Second-hand story. Drawn in 3D so that the British neighbour looks British. |
+| d15 | **Scholar.** The hope of Paradise (30 s) is heard, not written. The clip ends before «وأنام مع الطلاب…» (he means living at the school), which could be misheard. The facts cannot be checked. |
 
 Left out when choosing: «سريران ونائم واحد» (can be heard as "do not ask for tomorrow's provision").

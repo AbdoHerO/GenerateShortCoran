@@ -48,7 +48,7 @@ Updated 2026-12-23 18:56 UTC. Live numbers: `podcast/<project>/PROGRESS.md`.
 | `badwaraq_quwwa` | 17 | 17, all PASSED | 17 | running |
 | `fanjan_hadara` | 16 | 16, all PASSED | 16 | after `badwaraq_quwwa` |
 | `fanjan_design` | 16 | 16 PASSED | done | after `fanjan_hadara` |
-| `harami_qadar` | 15 | d01 to d08 PASSED, the others being written | d01 to d08 | last |
+| `harami_qadar` | 15 | 15 PASSED | done | last |
 
 - After each writer: print the captions, view the previews, write `captions.json` (Arabic first) and `REVIEW.md`, commit.
 - `fanjan_hadara`: the facts were checked outside (notes in each clip's `review`); a caption must give his own theories as his.
