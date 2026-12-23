@@ -87,5 +87,5 @@ export default {
   style: 'story', setup, draw: (c, t) => drawWithCuts(c, K, F, t, CUTS), empty: (t) => F.empty(t),
   hookRegion: { top: 250, bottom: 690 }, hookBias: 0.12,
   endRegion: { top: 220, bottom: 1180 }, endBias: 0.2,
-  scrim: 0.27, vignette: 0.30, grain: 0.02,
+  scrim: 0.27, hookScrim: 0.42, hookScrimCol: '12,38,52', hookLabel: '#ffeec2', vignette: 0.30, grain: 0.02,
 };

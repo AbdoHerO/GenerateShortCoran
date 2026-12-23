@@ -3,7 +3,7 @@
 ## «موسى والخضر» remake (owner 2026-12-23: remake all six parts, publish only when complete)
 | Part | Sets | Scene | Reviewed | Video | YouTube video | Drafts |
 |---|---|---|---|---|---|---|
-| 1 | done (heal_p1.py after any new render of coast_p1 c1 k1 v1, coast_morn c2 m1) | mk_p1_3d final after the review, both checks passed | lead: yes; independent reviewer: all findings fixed. Note for the review sheet: the night after the rock (18:62) is in the hadith quoted by Ibn Kathir on 18:65, not in the two tafsirs | in the queue | in the queue | |
+| 1 | done (heal_p1.py after any new render of coast_p1 c1 k1 v1, coast_morn c2 m1) | mk_p1_3d final after the review, both checks passed | lead: yes; independent reviewer: all findings fixed. Note for the review sheet: the night after the rock (18:62) is in the hadith quoted by Ibn Kathir on 18:65, not in the two tafsirs | done 23 Dec 11:20: 89.9 s, -16 LUFS, narration heard 97-98 % (cover redrawn: series line readable) | held | |
 | 2 | done | mk_p2_3d final after the review, both checks passed | lead and independent reviewer: yes | done 23 Dec 06:54 and sent to the owner; exported once more at the end of the queue (lit text follows the voice) | in the queue | |
 | 3 | done (8 plates, 10:34 on 23 Dec) | mk_p3_3d written; sailors approved by the owner, `CREW = true` when their sprites are built; now: finishing on the real plates | | | | |
 | 4 | done (after any new render: `heal.py all`) | mk_p4_3d final after the review, both checks passed | lead and independent reviewer: yes | done 23 Dec 07:54 (53 s, -15 LUFS, file checked, sent to the owner); once more at the end of the queue (a step on the plank, so that no light touches a name) | in the queue | |
@@ -17,8 +17,14 @@
 Plan (verses, parts, look, shot list, picture decisions): `docs/stories3d/PLAN_PROPHETS.md`, sent to the owner as a PDF. Story file:
 `pipeline/story/yunus.json` (six parts; narration from Al-Muyassar and, in four places, As-Sa'di: `"tafsir": "91"`).
 - Gate: ONE test scene (Part 2 «وسط الأمواج», 28 s, voice and recitation ready in data/story_movie/yunus_p2) is shown to the owner before the rest is built.
-- State: ad-Dussary joins 37:139-140-141 (recited together, end of Part 1); the two pieces of Part 2 are voiced; the sets `storm3d.py` and `deep3d.py` are being designed by the writer of Musa's Part 3.
+- State (11:30): sets, sea and sounds done, draft checked by the lead (narration heard 100 %, -14.4 LUFS); final plates in the queue (s1 s2 done); waits only for sailor1-3 `stand`, then set + motion check, then `video yunus 2`. Six parts because ad-Dussary joins 37:139-140-141.
 - Before any other part: `audit_surah.py` for 37, 21, 68 (joined verses), then a verified storyboard of each passage for `prepare.py`.
+
+## Held video exports (23 Dec, 11:16)
+The long exports wait in `data/plates3d/_queue_later.txt` until the villagers and sailors are built: `videoyt 2, videoyt 4, video 2, videoyt 6,
+video 4, videoyt 1`. When the last sailor is done, append that file to `_queue.txt`, then add 3 and 5 (both versions).
+Parallel export measured on Part 1: 2698 frames in about 30 minutes with 3 browsers. Pieces can be replaced: cut at a keyframe with
+`ffmpeg -f segment -segment_frames N -c copy` (never `-ss` with `-c copy`: it goes back to the keyframe before).
 
 ## How the work runs
 - Plates: `pipeline/plates3d/queue.sh` works through `data/plates3d/_queue.txt` alone (log `_queue.log`). The writers (sub-agents) are

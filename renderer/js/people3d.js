@@ -14,6 +14,8 @@
 //   from, to            when the action starts and when he goes back to rest, once the gesture he is in is finished (seconds of the
 //                       film; before and after it he stands). Without them he is in the action all the time
 //   speed               1 = natural; blur (px), alpha, lift (m), shade (1 = as lit, 0.8 = darker), shadow (0..1), grade as above
+//   still               this frame of the action, held (a man who stands with his back to us: 'turn', 16)
+//   lit(x, o)           paint light on him inside his own shape ('source-atop' is set; o: { x, y } his feet, ppm, the pixels of a metre)
 //   rope                'haul' needs it: the world point [x, y, z] the rope comes from (a ring, the yard, the ship); sag (metres)
 // P.walk(man, flip)     [ahead, right] metres per second of his walk away ('turn')
 // P.walked(man, s)      how many metres he has walked s seconds after the `from` of 'turn' (0 while he still turns, about 0.7 s): move him
@@ -62,6 +64,7 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
   };
   // everything that is shown at time t: [sheet, frame, share] (an action melts into the standing pose at both ends)
   const mix = (f, t) => {
+    if (f.still != null) { const s = sheet(f.man, f.action, f.flip); return [[s, Math.min(f.still, s.m.n - 1), 1]]; }
     const S = sheet(f.man, f.action, f.flip), m = S.m, id = +f.man.replace(/\D/g, ''), one = (s, q) => at(s.m, q).map(([i, w]) => [s, i, w]);
     const rest = () => one(sheet(f.man, 'stand', f.flip), t * (0.94 + 0.05 * id) + 1.3 * id + 40);
     if (f.action === 'stand') return rest();
@@ -137,6 +140,7 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (const [S, i, w] of parts) { if (w < 0.004) continue; const [ax, ay] = S.v.foot, x = Math.round(FX - ax), y = Math.round(FY - ay), P = pics(S, gr)[i]; BX.globalAlpha = w; BX.drawImage(P, x, y); x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + P.width); y1 = Math.max(y1, y + P.height); }
     if (f.shade !== 1) { BX.globalAlpha = 1; BX.globalCompositeOperation = 'source-atop'; BX.fillStyle = f.shade < 1 ? `rgba(18,14,22,${1 - f.shade})` : `rgba(255,244,225,${f.shade - 1})`; BX.fillRect(0, 0, 1400, 1100); }
+    if (f.lit) { BX.globalAlpha = 1; BX.globalCompositeOperation = 'source-atop'; f.lit(BX, { x: FX, y: FY, ppm: m.ppm }); }
     c.save(); c.globalAlpha = f.alpha; if (blur > 0.4) c.filter = `blur(${blur.toFixed(1)}px)`; c.imageSmoothingQuality = 'high';
     c.drawImage(BUF, x0, y0, x1 - x0, y1 - y0, p.x + (x0 - FX) * s, p.y - f.lift * p.k + (y0 - FY) * s, (x1 - x0) * s, (y1 - y0) * s); c.restore();
   }

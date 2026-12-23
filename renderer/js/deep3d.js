@@ -5,13 +5,14 @@
 //   const w = deep({ length: 46 });
 //   a shot of story3d.js:  layers: ['water'],  water: (t) => w.at(t, { fish: { p: [x,y,z], head: deg, swim: phase, k }, light: { p, k }, top, dark })
 //   fish.p: the middle of its body; head: where it looks (degrees: 0 = +x, 180 = -x); swim: phase of its slow wave
+//   back { p: [x,y,z], k, wide }: the water behind the fish a little lighter, broad and soft, so that its whole outline can be read
 //   light: the blue light: it glows in the water and on what is near; top: strength of the light from above; dark 0..1: everything but the light goes out
 const NOISE = `
 float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
 float fb(vec2 p) { return 0.5 * vn(p) + 0.28 * vn(p * 2.1 + 7.3) + 0.15 * vn(p * 4.3 + 1.7) + 0.07 * vn(p * 8.9 + 4.1); }`;
 const WATER = `
-uniform vec3 cP, lP, lC, topC, deepC; uniform float t, top, dark, clear; uniform float sat, con, expo; uniform vec3 tint;
+uniform vec3 cP, lP, lC, topC, deepC, bD; uniform vec2 bK; uniform float t, top, dark, clear; uniform float sat, con, expo; uniform vec3 tint;
 vec3 grade(vec3 c) { c = pow(max(c, 0.0), vec3(1.0 / 2.2)) * expo * tint; float l = dot(c, vec3(0.299, 0.587, 0.114)); c = mix(vec3(l), c, sat); c = clamp(c, 0.0, 1.0); return mix(c, c * c * (3.0 - 2.0 * c), con); }
 // what the water itself shows along a ray up to a distance
 vec3 water(vec3 d, float far) {
@@ -19,6 +20,7 @@ vec3 water(vec3 d, float far) {
   vec3 hit = cP + d * s; float wav = up > 0.02 ? fb(hit.xy * 0.22 + vec2(t * 0.10, -t * 0.16)) * 0.65 + 0.35 * fb(hit.xy * 0.55 - vec2(t * 0.2, t * 0.12)) : 0.5;
   float a = exp(-dep * 0.055) * (0.16 + 0.84 * smoothstep(-0.55, 0.95, up)) , b = up > 0.02 ? exp(-s * 0.075) * smoothstep(0.10, 0.55, up) * smoothstep(0.30, 0.78, wav) : 0.0;
   vec3 c = deepC * (1.0 - 0.45 * dark) * (0.55 + 0.45 * smoothstep(-0.8, 0.5, up)) + topC * top * (1.0 - dark) * (0.36 * a + 1.15 * b * step(s, far + 1.0)); c = mix(deepC * 0.35, c, 1.0 - exp(-far * 0.09));
+  c += topC * (1.0 - dark) * bK.x * exp(-(1.0 - dot(d, bD)) * bK.y) * (1.0 - exp(-far * 0.02));
   vec3 q = lP - cP; float m = clamp(dot(q, d), 0.0, far), h = length(q - d * m); c += lC * (0.050 / (0.10 + h * h * 0.30) + 0.016 * exp(-h * 0.28)) * exp(-length(q) * 0.030);
   return c; }`;
 const BG_VS = `#version 300 es
@@ -44,7 +46,7 @@ void main() {
   float amb = exp(wp.z * 0.050) * top * (1.0 - dark); vec3 c = topC * amb * alb * (0.10 + 0.95 * pow(max(0.5 + 0.5 * m.z, 0.0), 3.0));
   c += topC * amb * 0.09 * pow(1.0 - max(dot(m, v), 0.0), 3.0) * smoothstep(-0.2, 0.7, m.z);
   vec3 l = lP - wp; float ld = length(l); l /= ld; c += lC * alb * (2.4 * max(dot(m, l), 0.0) + 0.35) / (1.0 + ld * ld * 0.16) * exp(-ld * 0.05) * (1.0 - 0.85 * dark);
-  float f = exp(-dist * clear) * fishK; vec3 w = water(-v, 400.0); o = vec4(grade(mix(w, c + water(-v, dist) * 0.25, f)) + (h21(gl_FragCoord.xy + fract(t)) - 0.5) / 160.0, 1.0);
+  float f = exp(-dist * clear) * fishK * (uvw.z > 1.5 ? 0.85 : 0.25 + 0.75 * smoothstep(0.02, 0.42, dot(normalize(n) * sign(dot(n, v)), v))); vec3 w = water(-v, 400.0); o = vec4(grade(mix(w, c + water(-v, dist) * 0.25, f)) + (h21(gl_FragCoord.xy + fract(t)) - 0.5) / 160.0, 1.0);
 }`;
 const lin = (h) => [1, 3, 5].map((i) => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2));
 // the body: share of the length from the nose, half height above, half height below, half width, height of the middle line (shares of the length)
@@ -58,9 +60,9 @@ function body(L) {
   sheet(P, ns, na, Q);
   // fins: thin sheets, both sides the same; root line -> tip line
   const fin = (r0, r1, t0, t1, th) => { const n = 12, m = 14; for (const sd of [1, -1]) { const p = [], q = []; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const u = i / (n - 1), w = j / (m - 1), e = Math.sin(Math.PI * w) ** 0.6 * (1 - u) ** 0.5 * th * sd, b = [0, 1, 2].map((c) => (r0[c] * (1 - w) + r1[c] * w) * (1 - u) + (t0[c] * (1 - w) + t1[c] * w) * u + (c === 0 ? -0.018 * Math.sin(Math.PI * u) : 0)); p.push([L * b[0], L * (b[1] + (Math.abs(r0[1]) < 1e-3 ? e : 0)), L * (b[2] + (Math.abs(r0[1]) < 1e-3 ? 0 : e))]); q.push([0.5 - b[0], 0.3 + u, 2]); } sheet(p, n, m, q); } };
-  for (const y of [1, -1]) fin([.255, y * .080, -.050], [.180, y * .080, -.046], [.120, y * .200, -.112], [.090, y * .188, -.106], .008);
-  fin([-.150, 0, .062], [-.235, 0, .042], [-.225, 0, .092], [-.250, 0, .080], .004);
-  for (const z of [1, -1]) fin([-.452, 0, .016 + z * .010], [-.500, 0, .016], [-.560, 0, .016 + z * .120], [-.590, 0, .016 + z * .104], .003);
+  for (const y of [1, -1]) fin([.262, y * .078, -.052], [.160, y * .080, -.046], [.075, y * .178, -.138], [.070, y * .177, -.137], .008);
+  fin([-.055, 0, .080], [-.235, 0, .042], [-.205, 0, .132], [-.222, 0, .126], .004);
+  for (const z of [1, -1]) fin([-.415, 0, .015 + z * .012], [-.512, 0, .016], [-.572, 0, .016 + z * .132], [-.592, 0, .016 + z * .124], .003);
   // smooth normals from the faces
   const G = new Float32Array(V.length); for (let k = 0; k < I.length; k += 3) { const [a, b, c] = [I[k] * 3, I[k + 1] * 3, I[k + 2] * 3], e = [0, 1, 2].map((i) => V[b + i] - V[a + i]), f = [0, 1, 2].map((i) => V[c + i] - V[a + i]), n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]; for (const q of [a, b, c]) for (let i = 0; i < 3; i++) G[q + i] += n[i]; }
   for (let i = 0; i < ns; i++) { const a = i * na * 3, b = (i * na + na - 1) * 3; for (let c = 0; c < 3; c++) G[a + c] = G[b + c] = G[a + c] + G[b + c]; }
@@ -85,7 +87,7 @@ export function deep({ length = 46 } = {}) {
   const at = (t, o = {}) => ({
     draw(gl, { cam, grade }) {
       const P = programs(gl, length), F = o.fish, r = (F?.head || 0) * Math.PI / 180;
-      const vals = { cP: cam.p, cF: cam.f, cR: cam.r, cU: cam.u, cTan: cam.tan, lP: o.light?.p || [0, 0, 1e4], lC: lin(o.light?.col || '#58b2ff').map((v) => v * (o.light?.k ?? 0)), topC: lin(o.topC || '#48817d'), deepC: lin(o.deepC || '#07161a'), t, top: o.top ?? 1, dark: o.dark ?? 0, clear: o.clear ?? 0.022,
+      const vals = { cP: cam.p, cF: cam.f, cR: cam.r, cU: cam.u, cTan: cam.tan, lP: o.light?.p || [0, 0, 1e4], lC: lin(o.light?.col || '#58b2ff').map((v) => v * (o.light?.k ?? 0)), topC: lin(o.topC || '#48817d'), deepC: lin(o.deepC || '#07161a'), t, top: o.top ?? 1, dark: o.dark ?? 0, clear: o.clear ?? 0.014, bK: [o.back?.k ?? 0, o.back?.wide ?? 14], bD: (() => { const v = [0, 1, 2].map((i) => (o.back?.p?.[i] ?? 0) - cam.p[i]), l = Math.hypot(...v) || 1; return v.map((q) => q / l); })(),
         sat: grade.sat ?? 1.18, con: grade.con ?? 0.35, expo: grade.expo ?? 1.08, tint: grade.tint ?? [1.02, 1, 0.97], fP: F?.p || [0, 0, 0], fd: [Math.cos(r), Math.sin(r), F?.swim || 0, length], skin: o.skin ?? 0.10, fishK: F?.k ?? 1 };
       const use = (p) => { gl.useProgram(p.p); for (const [n, v] of Object.entries(vals)) if (p.u[n]) gl[Array.isArray(v) ? `uniform${v.length}fv` : 'uniform1f'](p.u[n], v); };
       gl.disable(gl.CULL_FACE); gl.disable(gl.DEPTH_TEST); use(P.bg); gl.bindVertexArray(P.q); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

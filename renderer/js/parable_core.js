@@ -12,7 +12,9 @@
 //       draw(ctx, t, K)      draw the picture for time t (pure function of t)
 //       labelAt(key, t)      -> [x, y] screen point under which the label of D.labels[key] sits (or null)
 //       labelStyle 'plain' | 'chip', labelHalo, hookRegion {top,bottom}, hookBias, endRegion {top,bottom}, endBias,
-//       scrim (0..1 dark band behind texts), scrimCol 'r,g,b', vignette, grain, coverBrand (false hides it) }
+//       scrim (0..1 dark band behind texts), scrimCol 'r,g,b', vignette, grain, coverBrand (false hides it),
+//       hookScrim, hookScrimCol (the band behind the cover's title alone), hookLabel (colour of the series line: a bright sky),
+//       hookShimmer: 0 (no gleam over the cover title: in a dark sky it reads as a moon) }
 //     The core then draws, over the picture: the cover/hook (title ar+en, «حديث صحيح», brand) from t = 0 to the hook
 //     card's end, the labels in their time windows, the hadith pages (+ source block on the last page), the brand.
 //  3. node renderer/render.mjs sheet|video --page parable.html --data data/h_<id>_P/render_data.json ...
@@ -999,7 +1001,7 @@ function layoutText() {
   const hookC = D.cards.find((c) => c.type === 'hook'), outro = D.cards.find((c) => c.type === 'outro');
   const reg = SCENE.hookRegion || { top: 250, bottom: 880 };
   TX.hook = prerender(fit((s) => [
-    textItem(D.cover?.label_ar, { fam: AR, size: Math.round(38 * s), lh: 1.3, col: PAL.gold, anim: 'fade', shadow: 0.7 }),
+    textItem(D.cover?.label_ar, { fam: AR, size: Math.round(38 * s), lh: 1.3, col: SCENE.hookLabel || PAL.gold, anim: 'fade', shadow: 0.7 }),
     gap(10 * s),
     textItem(hookC.ar, { fam: RUQ, wt: 700, size: Math.round(100 * s), lh: 1.3, col: PAL.cream, anim: 'fade', shadow: 0.75, maxW: 920 }),
     gap(20 * s), orn(150), gap(22 * s),
@@ -1085,10 +1087,9 @@ function schedule(b, srcAt) {
   if (k > 0 && b.items[k - 1].k === 'orn') b.items[k - 1].at = srcAt;
 }
 
-function drawScrim(top, bottom, a) {
+function drawScrim(top, bottom, a, c = SCENE.scrimCol || '6,8,20') {
   if (a <= 0.01) return;
   const g = ctx.createLinearGradient(0, top - 160, 0, bottom + 200);
-  const c = SCENE.scrimCol || '6,8,20';
   g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(0.18, `rgba(${c},${a})`); g.addColorStop(0.8, `rgba(${c},${a})`); g.addColorStop(1, `rgba(${c},0)`);
   ctx.fillStyle = g; ctx.fillRect(0, top - 160, W, bottom - top + 360);
 }
@@ -1096,10 +1097,10 @@ function drawText(t, tv = t) {
   // cover + hook: fully visible from t = 0 (the cover frame), out at the hook's end
   const hk = TX.hookT, outA = 1 - ease.inCubic(prog(t, hk.end - 0.6, hk.end));
   if (outA > 0.004) {
-    drawScrim(TX.hookTop, TX.hookTop + TX.hook.h, (SCENE.scrim ?? 0.3) * outA);
+    drawScrim(TX.hookTop, TX.hookTop + TX.hook.h, (SCENE.hookScrim ?? SCENE.scrim ?? 0.3) * outA, SCENE.hookScrimCol || SCENE.scrimCol);
     const shimmer = prog(t, 1.0, 2.6);
     drawBlock(TX.hook, W / 2, TX.hookTop - (1 - outA) * 30, outA, (it) => ({ p: 1, a: 1 }));
-    if (shimmer > 0 && shimmer < 1) glow(ctx, lerp(W + 100, -100, ease.inOutSine(shimmer)), TX.hookTop + TX.hook.h * 0.45, 160, '#ffe2a8', 0.25 * Math.sin(Math.PI * shimmer), 'lighter', 0.6);
+    if (shimmer > 0 && shimmer < 1 && SCENE.hookShimmer !== 0) glow(ctx, lerp(W + 100, -100, ease.inOutSine(shimmer)), TX.hookTop + TX.hook.h * 0.45, 160, '#ffe2a8', 0.25 * Math.sin(Math.PI * shimmer), 'lighter', 0.6);
     if (SCENE.coverBrand !== false) {
       if (LOGO) drawLogo(W / 2, 128, 150, outA, t);
       else drawBlock(TX.brandSmall, W / 2, 118, outA, () => ({ p: 1, a: 1 }));
