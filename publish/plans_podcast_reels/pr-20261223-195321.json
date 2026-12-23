@@ -1,0 +1,236 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-195321.zip",
+ "badges": [
+  {
+   "name": "صمم حياتك",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "القوة النفسية",
+   "color": "#7A2B2B"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "صمم حياتك - لعبة المطرقة - l02",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صمم حياتك/خيال الظل",
+   "badges": [
+    "صمم حياتك",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«لعبة المطرقة» · سلسلة صمم حياتك\nالبراء العوهلي · بودكاست فنجان\nكيف تصمم حياتك وتعيش راضيًا | بودكاست فنجان\nEpisode time 2347.2–2394.0 s · Fix work and health drops, fix health and family drops: designers have a name for problems where every repair breaks something else.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-design",
+    "shadow_play",
+    "l02"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "l02 · fanjan_design · video sha256 3e6cd22ea169",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l02/pub/alaqat_l02.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l02/pub/alaqat_l02_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l02/pub/alaqat_l02_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l02/pub/alaqat_l02_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صمم حياتك - تمشي ببوصلة غيرك - l04",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صمم حياتك/خيال الظل",
+   "badges": [
+    "صمم حياتك",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«تمشي ببوصلة غيرك» · سلسلة صمم حياتك\nالبراء العوهلي · بودكاست فنجان\nكيف تصمم حياتك وتعيش راضيًا | بودكاست فنجان\nEpisode time 2941.2–3001.8 s · Many people are dissatisfied because they follow someone else's compass, or their own points north while their feet go west.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-design",
+    "shadow_play",
+    "l04"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "l04 · fanjan_design · video sha256 a3e2cd916b95",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l04/pub/alaqat_l04.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l04/pub/alaqat_l04_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l04/pub/alaqat_l04_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l04/pub/alaqat_l04_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القوة النفسية - تطفئ شمعة وتوقد جمرا - n01",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القوة النفسية/خيال الظل",
+   "badges": [
+    "القوة النفسية",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«تطفئ شمعة وتوقد جمرا» · سلسلة القوة النفسية\nد. خالد بن حمد الجابر · بودكاست بدون ورق\nبناء القوة النفسية | بدون ورق 112 | د.خالد بن حمد الجابر\nEpisode time 273.1–330.6 s · The same hardship makes one person stronger and nearer to God, and another weaker and further away.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-quwwa",
+    "shadow_play",
+    "n01"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "n01 · badwaraq_quwwa · video sha256 c2f1b7330e6e",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n01/pub/alaqat_n01.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n01/pub/alaqat_n01_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n01/pub/alaqat_n01_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n01/pub/alaqat_n01_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القوة النفسية - نفسك تعرج فارفق بها - n03",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القوة النفسية/خيال الظل",
+   "badges": [
+    "القوة النفسية",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«نفسك تعرج فارفق بها» · سلسلة القوة النفسية\nد. خالد بن حمد الجابر · بودكاست بدون ورق\nبناء القوة النفسية | بدون ورق 112 | د.خالد بن حمد الجابر\nEpisode time 696.7–754.8 s · You cannot shove a hard feeling out by force; you greet it calmly, as you would never shout \"run\" at a man who limps.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-quwwa",
+    "shadow_play",
+    "n03"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "n03 · badwaraq_quwwa · video sha256 97870db80fc8",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n03/pub/alaqat_n03.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n03/pub/alaqat_n03_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n03/pub/alaqat_n03_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n03/pub/alaqat_n03_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "l02",
+  "l04",
+  "n01",
+  "n03"
+ ],
+ "_video_sha256": {
+  "l02": "3e6cd22ea169fe80410145d4b08d651ec99bc6436f30196b0ff5943ac25b1ee7",
+  "l04": "a3e2cd916b95d2ebc13c4fa96edf09cf784b1af2d7e496f94f0bcc0d9070d5cb",
+  "n01": "c2f1b7330e6e6a05276cc0c9be56c32c8341566dc18d3aeb54ebda21fe509282",
+  "n03": "97870db80fc81fb10890b02ff49fbea6017fad368d0467288b8b9904e3c6bcc4"
+ }
+}

@@ -258,6 +258,86 @@
     "#Travel",
     "#Planning"
    ]
+  },
+  "l13": {
+   "ar": [
+    "⬜ مربع واحد صغير يرتب يومك كله",
+    "في رأس الصفحة يكتب شيئا واحدا: أهم شيء اليوم.\nوما تحت المربع؟ إن لم يتم، ينتقل إلى الغد بلا ندم 🗓️\nلكن ما في داخله لا يؤجل.",
+    "ما الشيء الوحيد في مربعك اليوم؟ 👇"
+   ],
+   "en": [
+    "⬜ One small box that puts your whole day in order",
+    "At the top of the page he writes a single thing: the most important one today.\nAnd what is below the box? If it isn't done, it moves to tomorrow with no regret 🗓️\nBut what is inside does not wait.",
+    "What is the one thing in your box today? 👇"
+   ],
+   "tags_ar": [
+    "#أهم_شيء",
+    "#الإنتاجية"
+   ],
+   "tags_en": [
+    "#Productivity",
+    "#Focus"
+   ]
+  },
+  "l14": {
+   "ar": [
+    "🍽️ ساعتان من التحليل… لاختيار العشاء!",
+    "قبل أي قرار اسأل سؤالين:\n1️⃣ هل تبعاته كبيرة؟\n2️⃣ هل يمكن التراجع عنه؟\nإن كان صغيرا ويمكن التراجع عنه، فكل دقيقة تفكير زائدة ضائعة. اجزم وامش 🚪",
+    "ما القرار الصغير الذي أخذ من وقتك أكثر مما يستحق؟ 👇"
+   ],
+   "en": [
+    "🍽️ Two hours of analysis… to choose dinner!",
+    "Before any decision, ask two questions:\n1️⃣ Are the consequences big?\n2️⃣ Can it be undone?\nIf it is small and can be undone, every extra minute of thinking is wasted. Decide and go 🚪",
+    "Which small decision took more of your time than it deserved? 👇"
+   ],
+   "tags_ar": [
+    "#اتخاذ_القرار",
+    "#التردد"
+   ],
+   "tags_en": [
+    "#DecisionMaking",
+    "#Overthinking"
+   ]
+  },
+  "l15": {
+   "ar": [
+    "🚦 قطع الإشارة الحمراء ولم يحدث شيء… فهل كان قراره سليما؟",
+    "لا، كان محظوظا فقط!\nوقد تتخذ قرارا صحيحا ثم تأتي النتيجة سيئة 🎲\nلا تحكم على قرارك بنتيجته وحدها، بل بما كنت تعرفه حين اتخذته.",
+    "ما القرار الذي ظلمته لأن نتيجته لم تعجبك؟ 👇"
+   ],
+   "en": [
+    "🚦 He ran the red light and nothing happened… so was it a sound decision?",
+    "No, he was only lucky!\nAnd you can decide well and still get a bad result 🎲\nDon't judge a decision by its result alone, but by what you knew when you made it.",
+    "Which decision did you judge unfairly because of its result? 👇"
+   ],
+   "tags_ar": [
+    "#التحيز_للنتائج",
+    "#القرارات"
+   ],
+   "tags_en": [
+    "#OutcomeBias",
+    "#Decisions"
+   ]
+  },
+  "l16": {
+   "ar": [
+    "⏰ كل ربع ساعة يسأله: هل أنت على المهمة؟",
+    "في الأيام المشتتة مؤقت كل ربع ساعة، وفي الأيام الجيدة كل نصف ساعة.\nقد تظن أنه يشتت، لكنه يعيدك كلما طارت بك بالونة 🎈\nوحين تركز، تكمل عملك بانسياب.",
+    "ما أكثر شيء يسرقك من عملك؟ 👇"
+   ],
+   "en": [
+    "⏰ Every fifteen minutes it asks: are you on the task?",
+    "On scattered days a timer every fifteen minutes, on good days every half hour.\nYou may think it distracts, but it brings you back each time a balloon carries you off 🎈\nAnd when you are focused, you work on in flow.",
+    "What steals you from your work the most? 👇"
+   ],
+   "tags_ar": [
+    "#التركيز",
+    "#التشتت"
+   ],
+   "tags_en": [
+    "#Focus",
+    "#Timer"
+   ]
   }
  }
 }
