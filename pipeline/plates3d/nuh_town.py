@@ -42,14 +42,14 @@ def view(c, to, hz, fov, over):
 
 
 CAMS = {
-    "c1": view((-9.0, -54.0, 4.2), (-2.0, -8.0), 0.41, 56, (1.60, 1.16)),       # from the plain: the wide settlement, the track
+    "c1": view((-8.2, -52.0, 3.1), (-1.5, -8.0), 0.42, 56, (1.56, 1.16)),       # from the plain: the wide settlement, the track
     "q1": view((-0.8, -12.0, 2.05), (0.9, 9.0), 0.36, 56, (1.56, 1.16)),        # the open square
     "l1": view((25.9, -9.5, 1.95), (25.4, 6.7), 0.36, 56, (1.34, 1.14)),        # the lane with one door
-    "t1": view((0.6, -2.6, 1.80), (4.2, 9.4), 0.38, 56, (1.56, 1.16)),          # the steps of the chiefs' house, bare ground on the left
+    "t1": view((0.6, 0.8, 1.80), (4.2, 9.4), 0.38, 56, (1.52, 1.16)),          # the steps of the chiefs' house, bare ground on the left
     "w1": view((5.2, 7.4, 2.45), (-4.6, -11.5), 0.38, 56, (1.40, 1.15)),       # the other way, from the steps: the bare ground and the open plain
     "u1": view((3.6, -8.0, 1.95), (-6.6, 3.4), 0.36, 56, (1.40, 1.14)),         # the low wall in the shade
 }
-MARKS = {"c1": [(17, 0.4)], "q1": [(10.2, -0.5), (11.6, 2.1)], "l1": [(12.5, 0.2)], "t1": [(8.0, -1.5)], "w1": [(9.5, 0.2)], "u1": [(9.0, 0.9), (11.6, -1.3)]}
+MARKS = {"c1": [(14, 0.4)], "q1": [(10.2, -0.5), (11.6, 2.1)], "l1": [(12.5, 0.2)], "t1": [(8.4, -1.35)], "w1": [(9.5, 0.2)], "u1": [(9.0, 0.9), (11.6, -1.3)]}
 WANT = [k for k in CAMS if k in sys.argv] or list(CAMS)
 
 

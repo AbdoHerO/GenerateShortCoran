@@ -32,11 +32,11 @@ def _ear(s):
 def a_ears(t, w):
     """Both hands go up, the forefingers into the ears; the head bends and turns away; he stays like this."""
     u, h = float(sm(0, .62, t)), float(sm(.15, 1.0, t)); s = math.sin(2 * math.pi * t / 3.2)
-    p = P_(**{**mix(STAND, {**STAND, "che": V(-9, 7, 0), "spi": V(-5, 4, 0), "hed": V(-22, 15, -4), "shL": V(-.012, -.012, .030), "shR": V(.012, -.012, .030), "pel": V(.010, .015, -.018)}, h)}); p["hed"] = p["hed"] + V(1.6 * s * h, .8 * s * h, 0); p["che"] = p["che"] + V(0, -.8 * s * h, 0)
+    p = P_(**{**mix(STAND, {**STAND, "che": V(9, 7, 0), "spi": V(5, 4, 0), "hed": V(24, 15, 4), "shL": V(-.012, -.012, .030), "shR": V(.012, -.012, .030), "pel": V(.010, .015, -.018)}, h)}); p["hed"] = p["hed"] + V(1.6 * s * h, .8 * s * h, 0); p["che"] = p["che"] + V(0, -.8 * s * h, 0)
     M = P.solve(p); R, H = M["head"]
     for g, k in ((1, "L"), (-1, "R")):
         f, n, q = _ear(g); f, n, q = R @ f, R @ n, R @ (q - J["head"]) + H; b = STAND; arc = math.sin(math.pi * u)
-        p["H" + k] = b["H" + k] * (1 - u) + q * u + V(.10 * g, -.13, 0) * arc; p["F" + k] = unit(b["F" + k] * (1 - u) + f * u + V(0, -.5, 0) * arc); p["N" + k] = unit(b["N" + k] * (1 - u) + n * u)
+        p["c" + k] = V(1 - u); p["H" + k] = b["H" + k] * (1 - u) + q * u + V(.10 * g, -.13, 0) * arc; p["F" + k] = unit(b["F" + k] * (1 - u) + f * u + V(0, -.5, 0) * arc); p["N" + k] = unit(b["N" + k] * (1 - u) + n * u)
         p["P" + k] = unit(b["P" + k]) * (1 - u) + V(.92 * g, -.22, -.42) * u
     return p
 
@@ -91,6 +91,7 @@ MEN = {
     # Nuh's people: undyed and earth-dyed wool, shorter and plainer than the villagers
     "settler1": dict(does=SETTLER, tall=1.01, girth=1.03, skin="#a37a60", seed=71, base="#a8794c", trim="#5d3d29", hem=.24, flare=.252, cuff=.074, sash=dict(col="#4a3325"), head=dict(kerchief="#8a6a48")),
     "settler2": dict(does=SETTLER, tall=.975, girth=1.10, skin="#93694f", seed=83, base="#6f5340", trim="#b99667", hem=.20, flare=.256, cuff=.078, sash=dict(col="#a5713f"), head=dict(wound="#b59a72", end=152, tail=.10)),
+    "settler3": dict(does=("stand", "turn"), tall=1.03, girth=.98, skin="#b38c72", seed=89, base="#b8a07a", trim="#6d4a30", hem=.22, flare=.248, cuff=.072, coat=dict(col="#6d5038", trim="#3a271b"), head=dict(kerchief="#a5713f")),
     # in a cloak: a wide cloth over the head and the shoulders, one hand holds it at the breast
     "cloak1": dict(does=("stand", "cover"), cloak=True, tall=1.03, girth=1.02, skin="#a67d64", seed=97, base="#8d5a3c", trim="#3f2a20", hem=.18, flare=.250, cuff=.072, sash=dict(col="#4a3325"), head=dict(cloth="#c0a279", trim="#6b4a33", side=.80, back=.98)),
     # the chiefs: long robes of finer cloth with broad woven borders, a coat, a fuller wound cloth
