@@ -128,6 +128,25 @@ def on_floor(rs, seed):
     rs[..., :2] = np.where(on[..., None], c + q / r[..., None] * out[..., None], rs[..., :2]); rs[..., 2] = np.where(on, np.maximum(h, .008), z); return rs
 
 
+def sleeves(rs, MS, w):
+    """The sleeve of a lifted arm slips off it in the cloth and runs straight from the shoulder to the wrist: every ring of the sleeve goes back round the bent arm; it still hangs as far as its width lets it."""
+    v0 = P.robe(w)["v"]; out = np.array(rs, float); ln = w.get("sleeve", .553); T = np.linspace(.04, ln, 40)
+    for s, k in ((1, "L"), (-1, "R")):
+        t = P.on_arm(v0, s); on = np.nonzero(t > .04)[0]; tt = t[on]; W = np.exp(-((tt[:, None] - T) / .014) ** 2); W /= np.maximum(W.sum(0), 1e-9)
+        own = v0[on]; ax0 = J["uarm" + k] + tt[:, None] * (P.ARM * V(s, 1, 1)); half = W.T @ np.linalg.norm(own - ax0, axis=1)                    # the width of the sleeve as it is cut
+        for r, M in zip(out, MS):
+            A, B, C = (M[n + k][1] for n in ("uarm", "farm", "hand")); d = unit(C - B); x = np.concatenate([[0], [.275], [.525], [.60]]); line = np.stack([np.interp(np.linspace(0, .6, 121), x, q) for q in np.stack([A, B, C, C + d * .075]).T], -1)
+            line = np.pad(line, ((8, 8), (0, 0)), mode="reflect", reflect_type="odd"); line = np.stack([np.convolve(line[:, i], np.hanning(11) / np.hanning(11).sum(), "same") for i in range(3)], -1)[8:-8]; at = lambda u: np.stack([np.interp(u, np.linspace(0, .6, 121), line[:, i]) for i in range(3)], -1)
+            c = W.T @ r[on]; off = at(T) - c; far = np.linalg.norm(off, axis=1); let = np.maximum(half - .050, .004); go = off * np.maximum(0, 1 - let / np.maximum(far, 1e-6))[:, None]
+            go = np.stack([np.convolve(np.pad(go[:, i], 4, mode="edge"), np.hanning(9) / np.hanning(9).sum(), "valid")[:40] for i in range(3)], -1); r[on] += np.stack([np.interp(tt, T, go[:, i]) for i in range(3)], -1) * sm(.04, .14, tt)[:, None]
+            a = at(tt); tan = at(tt + .01) - at(tt - .01); tan /= np.linalg.norm(tan, axis=1, keepdims=True); q = r[on] - a; along = np.sum(q * tan, 1, keepdims=True) * tan; q = q - along; n = np.linalg.norm(q, axis=1, keepdims=True); least = np.interp(tt, [.05, .275, .50], [.066, .056, .046])[:, None]
+            one = np.linalg.norm(W.T @ (q / np.maximum(n, 1e-6)), axis=1); one = np.convolve(np.pad(sm(.30, .65, one), 4, mode="edge"), np.hanning(9) / np.hanning(9).sum(), "valid"); b = np.interp(tt, T, one)[:, None] * sm(.08, .16, tt)[:, None]
+            u = sm(.23, .33, tt)[:, None]; cut = (own - ax0) @ M["uarm" + k][0].T * (1 - u) + (own - ax0) @ M["farm" + k][0].T * u; r[on] = r[on] * (1 - b) + (a + cut * .86) * b      # all of it on one side: the sleeve as it is cut
+            q = r[on] - a; along = np.sum(q * tan, 1, keepdims=True) * tan; q = q - along; n = np.linalg.norm(q, axis=1, keepdims=True)
+            r[on] = np.where((n < least) & (tt[:, None] > .10), a + along + q / np.maximum(n, 1e-6) * least, r[on])
+    return out
+
+
 def over(hs, rs, w, drawn=None, gap=.012, sink=.026):
     """The cloak lies on the robe: a point of it that the cloth left under the robe comes out again, and the robe goes in a little wherever the cloak lies over it."""
     from mathutils.bvhtree import BVHTree
@@ -167,7 +186,12 @@ def cloak(w, e):
     trim = np.abs(s - L[None] + .040) - .010; return dict(v=v, f=f, s=s, ph=ph, at={"trim": np.concatenate([trim.ravel(), [1]]), "u": (s * np.sin(ph)).ravel().tolist() + [0], "low": np.zeros(len(v))})
 
 
-_simulate = P.simulate
+_cloth = P.simulate
+
+
+def _simulate(man, action, times=None, tag=None):
+    rs, hs, MS, PS = _cloth(man, action, times, tag)
+    return (sleeves(rs, MS, P.MEN[man]) if action in ("ears", "cover", "point", "laugh", "talk") else rs), hs, MS, PS
 
 
 def simulate(man, action, times=None, tag=None):
@@ -199,9 +223,9 @@ class Man(P.Man):
         old = P.head_cloth; P.head_cloth = lambda w: cloak(w, 0.0)                                      # the cloak instead of the plain head cloth
         super().__init__(man); P.head_cloth = old
         v, f = point_mesh()
-        for k in "LR":                                                                              # the whole forearm: the sleeve of a lifted arm slides back from the wrist
-            P.bpy.data.objects.remove(self.o["fore" + k]); u = (.98, .85, .62, .38, .16, .06, 0)
-            self.put("fore" + k, *P.pipe([J["farm" + k] * q + J["hand" + k] * (1 - q) for q in u], np.array([.020, .034, .037, .0345, .030, .0288, .0285])), self.o["face"].data.materials[0])
+        for k in "LR":                                                                              # more of the forearm than in people.py: the sleeve of a lifted arm slides back from the wrist
+            P.bpy.data.objects.remove(self.o["fore" + k]); u = (.72, .60, .45, .30, .16, .06, 0)
+            self.put("fore" + k, *P.pipe([J["farm" + k] * q + J["hand" + k] * (1 - q) for q in u], np.array([.010, .026, .032, .032, .030, .0288, .0285])), self.o["face"].data.materials[0])
         for s, k in ((1, "L"), (-1, "R")):
             self.put(f"hand{k}_point", v * V(s, 1, 1) + J["hand" + k], f if s > 0 else [q[::-1] for q in f], self.o["face"].data.materials[0])
 
