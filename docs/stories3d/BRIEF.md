@@ -89,7 +89,7 @@ Two lights in a two-shot: 6–7 m from a 56° camera. The lower part of the fram
 | 3 | bright morning to golden afternoon | beach with the ship, deck, inside the hull, open sea |
 | 4 | clear morning that clouds over, then gold, dusk at the end | beach with the moored ship, open sea, rocky headland, hill path |
 | 5 | golden evening to dusk to night | road, village lane with three doors, the leaning wall |
-| 6 | dawn harbour, blue-hour house then morning, morning wall with two days passing, sunset at the junction | harbour with the same ship, house with the tree, the same wall with the chest under it, coast |
+| 6 | night (the speech begins and ends in it), dawn harbour, blue-hour house then morning, morning wall with two days passing | the village street of Part 5 (first and last shot), harbour with the same ship (oars and ropes, no net, no fortress), house with the tree in green leaf at both hours (no moon), the same wall with the chest under it |
 The ship (Parts 3, 4, 6) is one model, `ship3d.py`; the wall and houses (Parts 5, 6) one model, `village3d.py`; the junction is
 always `coast.py`.
 

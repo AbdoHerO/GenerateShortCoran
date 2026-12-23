@@ -97,7 +97,7 @@ export const carried = (P, f, { full = 1, side = 0.82, lift = 0.34, t = 0, ahead
   if (p.z < 0.6) return; const bob = f.walk * 0.05 * Math.abs(Math.sin(t * 5.2 + f.seed + 0.35)), W0 = 0.80 * p.k * (w / 0.62), H0 = W0 * 560 / 640, y = p.y - (lift + bob) * p.k, z = st.coc(p.z, api.focus) * 9, im = full ? P.fish : P.empty;
   c.save(); c.globalAlpha = f.alpha; const k = Math.max(0.25, 1 - lift * 1.1) * shadow, r = 0.42 * p.k * (w / 0.62); c.save(); c.translate(p.x, p.y); c.scale(1, 0.30); const gr = c.createRadialGradient(0, 0, 0, 0, 0, r);
   gr.addColorStop(0, `rgba(44,26,10,${0.6 * k})`); gr.addColorStop(0.6, `rgba(44,26,10,${0.24 * k})`); gr.addColorStop(1, 'rgba(44,26,10,0)'); c.fillStyle = gr; c.fillRect(-r, -r, 2 * r, 2 * r); c.restore();
-  c.filter = [z > 0.4 ? `blur(${z.toFixed(1)}px)` : '', filter].join(' ').trim() || 'none'; c.translate(p.x, y); c.rotate(0.03 * f.walk * Math.sin(t * 5.2 + f.seed)); c.drawImage(im, -W0 / 2, -H0 * 0.785, W0, H0); c.restore(); } });
+  c.filter = [z > 0.4 ? `blur(${z.toFixed(1)}px)` : '', filter].join(' ').trim() || 'none'; c.translate(p.x, y); c.rotate(0.03 * f.walk * Math.sin(t * 5.2 + f.seed)); c.imageSmoothingQuality = 'high'; c.drawImage(im, -W0 / 2, -H0 * 0.785, W0, H0); c.restore(); } });
 
 // ---- the fish, frame by frame (leap3d.py): i = frame number (whole or not); drawn where the camera sees its world place now
 export function fishFrame(c, api, P, i, filter = 'saturate(1.12) contrast(1.06) brightness(1.05)') {

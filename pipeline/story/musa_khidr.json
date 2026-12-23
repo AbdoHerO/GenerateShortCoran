@@ -208,7 +208,7 @@
      },
      {
       "type": "crickets",
-      "start": 40.282,
+      "start": 39.882,
       "end": 41.832,
       "gain": 0.08
      },
@@ -406,11 +406,11 @@
      },
      {
       "type": "hits",
-      "start": 21.788,
-      "end": 22.238,
+      "start": 21.188,
+      "end": 21.638,
       "kind": "thud",
       "at": [
-       21.838
+       21.238
       ],
       "gain": 0.22
      },
@@ -1210,12 +1210,6 @@
       "gain": 0.16
      },
      {
-      "type": "shimmer",
-      "start": 40.7,
-      "end": 44.5,
-      "gain": 0.06
-     },
-     {
       "type": "wind",
       "start": 44.6,
       "end": 51.6,
@@ -1228,12 +1222,6 @@
       "period": 1.4,
       "offset": 51.2,
       "gain": 0.18
-     },
-     {
-      "type": "shimmer",
-      "start": 53.3,
-      "end": 57.4,
-      "gain": 0.06
      },
      {
       "type": "swish",
@@ -1251,26 +1239,24 @@
       "gain": 0.14
      },
      {
-      "type": "waves",
-      "start": 69.4,
+      "type": "crickets",
+      "start": 70.3,
       "end": 85.85,
-      "gain": 0.22
+      "gain": 0.09
+     },
+     {
+      "type": "wind",
+      "start": 70.3,
+      "end": 85.85,
+      "gain": 0.07
      },
      {
       "type": "steps",
-      "start": 73.95,
-      "end": 76.0,
+      "start": 80.3,
+      "end": 82.1,
       "period": 0.6,
-      "offset": 73.95,
-      "gain": 0.1
-     },
-     {
-      "type": "steps",
-      "start": 76.0,
-      "end": 80.2,
-      "period": 0.6,
-      "offset": 73.95,
-      "gain": 0.05
+      "offset": 80.3,
+      "gain": 0.06
      }
     ]
    }

@@ -1,7 +1,7 @@
 """The quiet house with the young tree (18:80-81): blue hour, dawn, morning. Toolkit: village3d.py. Nobody is ever here.
 
-home3d = the blue hour (bare tree, a lamp in the window); home_morn = morning (blossom, flowers). Both have the same camera, so the
-film can let the night pass into the morning.
+home3d = the blue hour (a lamp in the window, a plain evening sky without a moon); home_morn = morning. Both have the same camera and
+the same garden, a tree in plain green leaf: only the light changes (no bare tree, no blossom: a wish is not shown as fulfilled).
 """
 import math
 
@@ -42,30 +42,24 @@ def branches(seed=4, h=3.9):
     return B, tips
 
 
-def tree(s, x, y, state="bare", seed=4, h=3.9, layer="front"):
+def tree(s, x, y, seed=4, h=3.9, layer="front"):
     B, tips = branches(seed, h); V, F, T, nv = [], [], [], 0; z0 = s.gz(x, y); rg = np.random.default_rng(1300 + seed)
     for p, d, r, lv in B:
         m = (11, 9, 7, 6, 5, 4)[lv]; a = np.linspace(0, 2 * np.pi, m, endpoint=False); s1 = np.cross(d, [0.31, 0.17, 0.93]); s1 /= np.linalg.norm(s1, axis=1, keepdims=True); s2 = np.cross(d, s1); rr = r[:, None] * (1 + (0.16 * (fbm(a[None] * 2.2 + lv, p[:, 2:] * 7, 3) - 0.5) if lv < 3 else 0))
         q = p[:, None] + rr[..., None] * (np.cos(a)[None, :, None] * s1[:, None] + np.sin(a)[None, :, None] * s2[:, None]); V.append(q.reshape(-1, 3)); F.append(quads(len(p), m, True)[:, ::-1] + nv); T.append(np.full(len(p) * m, rg.uniform(0.1, 0.7))); nv += len(p) * m
     off = np.array([x, y, z0]); mat = v.wood_mat("bark", (0.80, 0.66, 0.56), 1.7)
     s.add(mesh("tree", np.concatenate(V) + off, np.concatenate(F), {"tone": np.concatenate(T), "dark": 0}, mat), layer)
-    if state == "bare":
-        return tips
     P = np.array([t[0] for t in tips]); D = np.array([t[1] for t in tips]); lv = np.array([t[2] for t in tips])
 
-    def petals(name, idx, n, size, cup, mat_, jit, wide=0.55, tone=None):
-        """n petals round each point of idx, as small bent quads."""
+    def leaves(name, idx, n, size, cup, mat_, jit, wide=0.55, tone=None):
+        """n leaves round each point of idx, as small bent quads."""
         k = len(idx); c = P[idx] + rg.normal(0, jit, (k, 3)); ax = D[idx] * 0.2 + rg.normal(0, 0.6, (k, 3)) + [0, 0, 0.35]; ax /= np.linalg.norm(ax, axis=1, keepdims=True); a1 = np.cross(ax, [0.3, 0.9, 0.1]); a1 /= np.linalg.norm(a1, axis=1, keepdims=True); a2 = np.cross(ax, a1); sz = size * rg.uniform(0.75, 1.2, k)
         VV, FF, TT = [], [], []; j0 = 0; sp = rg.uniform(0, 6.3, k)
         for j in range(n):
             t = sp + j * 2 * np.pi / n; dr = np.cos(t)[:, None] * a1 + np.sin(t)[:, None] * a2; sd = np.cross(ax, dr); u = lambda f, w, z: c + sz[:, None] * (dr * f + sd * w + ax * z)      # noqa: E731
             VV.append(np.stack([u(0.06, 0, 0), u(0.62, -wide / 1.6, cup * 0.6), u(1.0, 0, cup), u(0.62, wide / 1.6, cup * 0.6)], 1).reshape(-1, 3)); FF.append(np.arange(4 * k).reshape(-1, 4) + j0); TT.append(np.tile([0.0, 0.7, 1.0, 0.7], k) if tone is None else np.repeat(rg.random(k), 4)); j0 += 4 * k
         s.add(mesh(name, np.concatenate(VV) + off, np.concatenate(FF), {"tone": np.concatenate(TT)}, mat_, False), layer)
-    twig = np.where(lv >= 4)[0]
-    if state == "buds":
-        petals("buds", rg.choice(twig, 2600), 3, 0.020, 0.9, v.leaf_mat("bud", (0.50, 0.20, 0.20), (0.86, 0.62, 0.62), 0.25), 0.010, 0.8); petals("sprouts", rg.choice(twig, 1300), 2, 0.026, 0.8, v.leaf_mat("sprout", (0.20, 0.30, 0.07), (0.38, 0.48, 0.14)), 0.010, 0.35)
-    else:
-        petals("blossom", rg.choice(twig, 5200), 5, 0.030, 0.28, v.leaf_mat("blossom", (0.80, 0.36, 0.42), (0.95, 0.88, 0.88), 0.40), 0.018, 0.72); petals("leaves", rg.choice(np.where(lv >= 3)[0], 3600), 2, 0.055, 0.35, v.leaf_mat("newleaf", (0.13, 0.25, 0.04), (0.36, 0.50, 0.11), 0.45), 0.018, 0.34, 1)
+    leaves("leaves", rg.choice(np.where(lv >= 3)[0], 13000), 2, 0.062, 0.35, v.leaf_mat("treeleaf", (0.085, 0.165, 0.030), (0.27, 0.37, 0.085), 0.42), 0.030, 0.40, 1)
     return tips
 
 
@@ -84,18 +78,6 @@ def fence(s, x0, x1, y0, y1, layer="yard"):
     s.add(blocks("fence", C, H, R, v.wood_mat("beam", (0.86, 0.60, 0.40), 0.8, (math.pi / 2, 0, 0)), r=0.010, rough=0.006, tone=T, rz=Z), layer)
 
 
-def flowers(s, n, box, seed=0, layer="front", keep=None):
-    rg = np.random.default_rng(1500 + seed); V, F, T, S, G = [], [], [], [], []; nv = ns = 0
-    for _ in range(n):
-        x, y = rg.uniform(box[0], box[1]), rg.uniform(box[2], box[3])
-        if keep and not keep(x, y):
-            continue
-        z = s.gz(x, y); h = rg.uniform(0.14, 0.30); lean = rg.normal(0, 0.05, 2); top = np.array([x + lean[0], y + lean[1], z + h]); w = 0.004; S += [[x - w, y, z], [x + w, y, z], top + [w, 0, 0], top - [w, 0, 0]]; G.append([ns, ns + 1, ns + 2, ns + 3]); ns += 4; sz = rg.uniform(0.028, 0.045); tn = rg.random() * 0.2
-        for j in range(7):
-            a = j * 2 * np.pi / 7; dr, sd = np.array([math.cos(a), math.sin(a), 0.25]), np.array([-math.sin(a), math.cos(a), 0]); V += [top, top + sz * (dr * 0.6 - sd * 0.28), top + sz * dr, top + sz * (dr * 0.6 + sd * 0.28)]; T += [0.0, 0.8 + tn, 1.0, 0.8 + tn]; F.append([nv, nv + 1, nv + 2, nv + 3]); nv += 4
-    s.add(mesh("flowers", V, F, {"tone": T}, v.leaf_mat("flower", (0.90, 0.55, 0.06), (0.95, 0.92, 0.82), 0.3), False), layer); s.add(mesh("stems", S, G, {"tone": 0.3}, v.leaf_mat("newleaf", (0.13, 0.25, 0.04), (0.36, 0.50, 0.11), 0.45), False), layer)
-
-
 def path_x(y):
     return DOOR[0] + 0.55 * np.sin((y - FRONT) / 5.2) * np.clip((FRONT - y) / 6, 0, 1)
 
@@ -108,7 +90,7 @@ def oil_lamp(s, x, y, z, layer="house"):
     c = blocks("spout", [(x - 0.105, y, z + 0.052)], [(0.045, 0.020, 0.014)], [(0, 0.25, 0)], v._M["lampclay"], r=0.012, rough=0.0); s.add(c, layer)
 
 
-def yard(s, state="bare", lamp=5.0, green=0.75, tint=(1.18, 1.14, 0.92), hills=(0.30, 0.27, 0.45), glow=0.6):
+def yard(s, lamp=5.0, hills=(0.30, 0.27, 0.45), glow=0.6, green=0.9, tint=(1.18, 1.16, 0.91)):
     v.land(s, tint, hills, glow, green, road=False)
     at = v.house(s, HX, HY, HW, HD, HH, 0.0, [(0, DOOR[0] - HX, DOOR[1], DOOR[2], "shut")], [(0, WIN[0] - HX, WIN[1], WIN[2], WIN[3], lamp), (3, 0.6, 1.75, 0.55, 0.6, 0)], "house", 21, 0.045, (1.66, 1.50, 1.30), 0.22, 2.95, bars=False, shutters=True)
     if lamp:
@@ -118,7 +100,7 @@ def yard(s, state="bare", lamp=5.0, green=0.75, tint=(1.18, 1.14, 0.92), hills=(
         v.palm(s, x, y, h, k, "far")
     # the path to the door: bare earth stones along it, a jar by the door
     v.jar(s, DOOR[0] + 1.02, FRONT - 0.30, 0.68, 5, "house"); v.jar(s, DOOR[0] + 1.42, FRONT - 0.42, 0.48, 6, "house")
-    fence(s, TREE[0] - 1.35, TREE[0] + 1.35, TREE[1] - 0.95, TREE[1] + 1.05); tree(s, *TREE, state)
+    fence(s, TREE[0] - 1.35, TREE[0] + 1.35, TREE[1] - 0.95, TREE[1] + 1.05); tree(s, *TREE)
     rg = np.random.default_rng(77); cams = [c[0] for c in SHOTS.values()]; tpl = v.tuft_models(s); n = 0
     while n < 2100:
         x, y = rg.uniform(-7, 7.5), rg.uniform(-12.8, 6); q = abs(x - path_x(y)); near = min(math.hypot(x - c[0], y - c[1]) for c in cams)
@@ -126,16 +108,15 @@ def yard(s, state="bare", lamp=5.0, green=0.75, tint=(1.18, 1.14, 0.92), hills=(
             n += 0.2; continue
         o = tpl[rg.integers(len(tpl))]; s.put(o, x, y, rg.uniform(0.12, 0.36) / o["size"][2], rg.uniform(0, 6.3), 0.02, (rg.normal(0, 0.1), rg.normal(0, 0.1)), "front"); n += 1
     v.pebbles(s, 90, (1.5, 5.5, -13, FRONT), 5, (0.04, 0.14), "back", keep=lambda x, y: 0.55 < abs(x - path_x(y)) < 1.0)
-    if state == "blossom":
-        flowers(s, 420, (-8, 8, -9.5, 1.0), 1, keep=lambda x, y: abs(x - path_x(y)) > 0.85 and min(math.hypot(x - c[0], y - c[1]) for c in cams) > 2.6)
+    greener()
     return at
 
 
-def greener(k=0.6, col=(0.22, 0.36, 0.08, 1)):
+def greener(k=0.65, col=(0.21, 0.36, 0.075, 1)):
     lib3d.recolor(v._M["tufts"], k, col, 1.0)
 
 
 def build(s):
     yard(s)
     s.lamp((WIN[0], FRONT + 0.06, 1.95), 12, (1.0, 0.56, 0.24), 0.12); s.lamp((WIN[0], FRONT - 0.9, 1.75), 10, (1.0, 0.56, 0.24), 0.45)
-    s.light(hdr="qwantani_dusk_2_puresky", turn=100, seen=0.66, fill=0.62, sun=0, sky_tint=(0.66, 0.78, 1.16), exposure=0.30); v.add_moon((0.52, 0.80, 0.262), 0.95); v.haze((0.22, 0.20, 0.36), 120, 0.6); v.finer(1.35, 10)      # the film goes close with this camera
+    s.light(hdr="qwantani_dusk_2_puresky", turn=100, seen=0.66, fill=0.62, sun=0, sky_tint=(0.66, 0.78, 1.16), exposure=0.30); v.haze((0.22, 0.20, 0.36), 120, 0.6); v.finer(1.35, 10)      # the film goes close with this camera
