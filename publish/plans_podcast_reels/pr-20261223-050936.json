@@ -1,0 +1,240 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-050936.zip",
+ "badges": [
+  {
+   "name": "صفاء القلب",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "صفاء القلب - حين يبهت الإيمان - q09",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صفاء القلب/خيال الظل",
+   "badges": [
+    "صفاء القلب",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«حين يبهت الإيمان» · سلسلة صفاء القلب\nد. أحمد العربي · بودكاست بدون ورق\nكيف نصل إلى القلب السليم؟ | د. أحمد العربي | بودكاست بدون ورق\nEpisode time 3679.2–3723.2 s · Faith wears thin with time like clothes do, so it must be renewed, and the cure for a hard heart is outside the house.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-qalb",
+    "shadow_play",
+    "q09"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "q09 · badwaraq_qalb · video sha256 0c5a862626a1",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q09/pub/alaqat_q09.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q09/pub/alaqat_q09_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q09/pub/alaqat_q09_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q09/pub/alaqat_q09_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صفاء القلب - محبوب بلا سبب ظاهر - q10",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صفاء القلب/سينما بعمق",
+   "badges": [
+    "صفاء القلب",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«محبوب بلا سبب ظاهر» · سلسلة صفاء القلب\nد. أحمد العربي · بودكاست بدون ورق\nكيف نصل إلى القلب السليم؟ | د. أحمد العربي | بودكاست بدون ورق\nEpisode time 3796.1–3837.6 s · People love some persons at once without knowing why; the reason is something good between them and God that nobody sees.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-qalb",
+    "cinematic_25d",
+    "q10"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "q10 · badwaraq_qalb · video sha256 3729df98c761",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q10/pub/alaqat_q10.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q10/pub/alaqat_q10_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q10/pub/alaqat_q10_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q10/pub/alaqat_q10_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صفاء القلب - صغير يقود الجميع - q11",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صفاء القلب/خيال الظل",
+   "badges": [
+    "صفاء القلب",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«صغير يقود الجميع» · سلسلة صفاء القلب\nد. أحمد العربي · بودكاست بدون ورق\nكيف نصل إلى القلب السليم؟ | د. أحمد العربي | بودكاست بدون ورق\nEpisode time 3929.2–3970.9 s · The heart is the smallest piece of the body and yet it commands all the others, like a ruler with his soldiers.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-qalb",
+    "shadow_play",
+    "q11"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "q11 · badwaraq_qalb · video sha256 996c0e114d92",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q11/pub/alaqat_q11.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q11/pub/alaqat_q11_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q11/pub/alaqat_q11_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q11/pub/alaqat_q11_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صفاء القلب - الكوب المقلوب - q12",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صفاء القلب/عالم مصغر",
+   "badges": [
+    "صفاء القلب",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«الكوب المقلوب» · سلسلة صفاء القلب\nد. أحمد العربي · بودكاست بدون ورق\nكيف نصل إلى القلب السليم؟ | د. أحمد العربي | بودكاست بدون ورق\nEpisode time 4191.0–4239.6 s · A heart that has accepted every wrong is like a cup turned upside down: pour what you like, nothing goes in.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23: same treatment as the previous podcasts, in the new cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-qalb",
+    "diorama_3d",
+    "q12"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "q12 · badwaraq_qalb · video sha256 f3dc458c2e6a",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q12/pub/alaqat_q12.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q12/pub/alaqat_q12_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q12/pub/alaqat_q12_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/q12/pub/alaqat_q12_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "q09",
+  "q10",
+  "q11",
+  "q12"
+ ],
+ "_video_sha256": {
+  "q09": "0c5a862626a17433497e78eb79b1bee1b63ac74a21e4b05a704ae00e5484cacb",
+  "q10": "3729df98c761e7aa452b4dedbc732c78aa3250d3a4c7b38aeb39f6ed75e7ee3a",
+  "q11": "996c0e114d921c632887a76d952aabbc616e26f0fac19a50ec2701f8f78ae9e9",
+  "q12": "f3dc458c2e6a07cf98a595a5129a8a6430c241d4498cfdb5c1c3fb881d70957a"
+ }
+}
