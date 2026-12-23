@@ -29,7 +29,7 @@ import { drawWithCuts, prints, walkway } from '../shore_fx.js';
 import { people } from '../people3d.js';
 
 // THE THREE SAILORS (approved by the owner): true as soon as their sprites are rendered. false = their places stay empty, the scene holds without them.
-const CREW = false;
+const CREW = true;
 let F, K, CUTS;
 
 async function setup(K_, D) {
@@ -50,11 +50,14 @@ async function setup(K_, D) {
   const ride = (set, id, o, at, piv) => { const r = F.sets[set].meta(id).r; return (o.z || 0) + (o.roll || 0) * ((at[0] - piv[0]) * r[0] + (at[1] - piv[1]) * r[1]); };
   const on = (S, lx, ly) => { const a = S[2] * Math.PI / 180; return [S[0] + lx * Math.cos(a) - ly * Math.sin(a), S[1] + lx * Math.sin(a) + ly * Math.cos(a)]; };   // deck place -> world
   const deckZ = (lx) => 1.18 + 0.30 * Math.abs(lx / 6.7) ** 2.2;
-  const near = (x, api, t, grade, move, focus) => x.drawImage(api.set.render(api.id, api.cam, t, ['near'], { ...grade, move, focus }), 0, 0);   // the rail in front of the people on deck
+  const near = (x, api, t, grade, move, layers = ['near']) => x.drawImage(api.set.render(api.id, api.cam, t, layers, { ...grade, move }), 0, 0);   // the rail in front of the people on deck; the plank with it as long as it is in its place
   const M = CREW ? await people(K, ['sailor1:beckon,haul', 'sailor2:chest,coil', 'sailor3:stand,oar'], { grade: DAY, sun: [0.30, 0.74, -0.52] }) : null;
-  // the crew, one behind the other: [man, action, deck x, deck y, options]
-  const crew = (x, api, t, S, list, o, piv) => { if (!CREW) return; for (const [who, act, lx, ly, q] of list) { const at = on(S, lx, ly), f = M.man(who, act, { at: [...at, deckZ(lx)] }, { lift: ride(api.setName, api.id, o, at, piv), ...(q || {}) }); f.draw(x, api, f); } };
-  const WORK = (S) => [['sailor2', 'coil', 3.55, 0.55, { flip: false }], ['sailor1', 'haul', -0.75, 0.55, { rope: [...on(S, 0.35, 0), 10.4] }], ['sailor3', 'oar', -4.75, -0.85, {}]];
+  // the crew, one behind the other: [man, action, deck x, deck y, options]; up = he stands on the stern platform, the tiller at his hands
+  const crew = (x, api, t, S, list, o, piv) => { if (!CREW) return; for (const [who, act, lx, ly, q] of list) { const at = on(S, lx, ly), f = M.man(who, act, { at: [...at, deckZ(lx) + (q?.up || 0)] }, { lift: ride(api.setName, api.id, o, at, piv), ...(q || {}) }); f.draw(x, api, f); } };
+  const WORK = (S) => [['sailor2', 'coil', -2.65, -0.42, { flip: false }], ['sailor1', 'haul', -0.75, -0.10, { rope: [...on(S, 0.35, 0), 10.4] }], ['sailor3', 'oar', -4.75, -0.85, { up: 0.42 }]];
+
+  // On deck the camera looks aft: the three men stand on the line behind the mast (WORK), so nobody is drawn there:
+  // the two are alone in the picture while they speak and while the verses are recited.
 
   // ---- water: foam flecks that run aft past the ship; the wash of a ship that moves over a still plate
   const flow = (x, api, t, v, { n: N = 70, x0 = -20, x1 = 20, y0 = -15, y1 = -2.3, a = 0.34, size = 1, col = '236,246,250' } = {}) => { x.save(); x.filter = 'blur(1.6px)'; for (let i = 0; i < N; i++) {
@@ -78,13 +81,13 @@ async function setup(K_, D) {
   const glowPlank = (x, api, a) => { if (a <= 0.01) return; const q = HOLE.map((p) => api.project(p)); x.save(); x.globalCompositeOperation = 'screen'; x.filter = 'blur(20px)'; x.strokeStyle = `rgba(160,246,190,${0.34 * a})`; x.lineWidth = 16; x.beginPath(); q.forEach((p, i) => (i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y))); x.closePath(); x.stroke(); x.fillStyle = `rgba(150,240,185,${0.16 * a})`; x.fill(); x.restore(); };
   // the open hole from inside: the ship rolls, and the sea stands close below the edge outside. It never comes in: no drop, no wet wood.
   const inHole = (api, u, v) => { const [p0, p1, p2, p3] = HOLE; return api.project([0, 1, 2].map((i) => L(L(p0[i], p1[i], u), L(p3[i], p2[i], u), v))); };
-  const seaOutside = (x, api, t, grade) => { const O = F.sets.opensea, cam = O.camera('o1', { x: 0, z: 0 }), hy = O.project(cam, [cam.p[0] + 4000 * cam.f[0], cam.p[1] + 4000 * cam.f[1], cam.p[2]]).y, src = O.render('o1', cam, t, ['back'], { grade: { ...DAY, expo: 0.98 }, move: seaMove(t) });
+  const seaOutside = (x, api, t, grade) => { const O = F.sets.opensea, cam = O.camera('o1', { x: 0, z: 0 }), hy = O.project(cam, [cam.p[0] + 4000 * cam.f[0], cam.p[1] + 4000 * cam.f[1], cam.p[2]]).y, src = O.render('o1', cam, t, ['back'], { ...DAY, expo: 0.98, move: seaMove(t) });
     const N = 48, U = (i) => -0.15 + 1.3 * i / N, roll = 0.36 + 0.11 * Math.sin(t * 1.25 + 0.6), hz = (u) => roll + 0.05 * (u - 0.5) * Math.sin(t * 0.9), below = (f) => { x.beginPath(); for (let i = 0; i <= N; i++) { const q = inHole(api, U(i), f(U(i))); i ? x.lineTo(q.x, q.y) : x.moveTo(q.x, q.y); } for (const u of [1.15, -0.15]) { const q = inHole(api, u, -0.35); x.lineTo(q.x, q.y); } x.closePath(); };
     const l = inHole(api, 0, hz(0)), r = inHole(api, 1, hz(1)), w = Math.abs(r.x - l.x), x0 = Math.min(l.x, r.x), y0 = Math.min(l.y, r.y) - 6;
     x.save(); below(hz); x.clip(); x.drawImage(src, 60, hy + 58, 560, 420, x0 - 0.12 * w, y0, 1.24 * w, 0.93 * w); x.restore();                                    // the far sea
     for (const [d, amp, k, sp, sy, dark] of [[0.55, 0.030, 6, 1.5, 420, 0.10], [0.90, 0.055, 3.6, 2.0, 640, 0.26]]) { const f = (u) => roll * (1 - d) + 0.04 + amp * (Math.sin(u * k - t * sp * 2) + 0.4 * Math.sin(u * k * 2.7 + t * sp * 1.4)), top = inHole(api, 0.5, f(0.5)).y;   // the swell beside the hull
       x.save(); below(f); x.clip(); x.drawImage(src, 40, hy + sy, 700, 330, x0 - 0.12 * w, top - 30, 1.24 * w, 0.58 * w); const g = x.createLinearGradient(0, top - 14, 0, top + 46); g.addColorStop(0, 'rgba(196,222,236,0.26)'); g.addColorStop(0.35, `rgba(10,44,74,${dark})`); g.addColorStop(1, `rgba(8,34,60,${dark + 0.22})`); x.fillStyle = g; x.fillRect(x0 - 0.2 * w, top - 40, 1.4 * w, 200); x.restore(); }
-    x.drawImage(api.set.render(api.id, api.cam, t, ['back'], { grade }), 0, 0); };                                                                              // the hull again, over the sea: its own edge cuts it
+    x.drawImage(api.set.render(api.id, api.cam, t, ['back'], { ...grade }), 0, 0); };                                                                              // the hull again, over the sea: its own edge cuts it
   // the sea's light comes up through the hole and plays on the planks above and beside it: a net of light, as under a bridge
   const NW = 120, NH = 150, net = document.createElement('canvas'), nx = ((net.width = NW), (net.height = NH), net.getContext('2d')), img = nx.createImageData(NW, NH);
   const ripples = (x, api, t) => { const U0 = -0.75, U1 = 1.75, V0 = 1.04, V1 = 4.6, T1 = t * 0.62 + 23;
@@ -125,11 +128,11 @@ async function setup(K_, D) {
       cast: (t) => { const see = ss(c[1] - 0.1, c[1] + 0.7, t), slow = 1 - 0.8 * see, k = Math.min(t, c[1] + 0.2) + Math.max(0, t - c[1] - 0.2) * 0.2; return [light('khidr', [10.0, kS(k)], { h: 1.85, walk: slow, tilt: 0.04 - 0.09 * see }), light('musa', [9.6, mS(k)], { h: 1.85, walk: slow, tilt: 0.06 - 0.12 * ss(c[1] + 0.2, c[1] + 0.9, t) })]; } },
     { a: T.ask, b: T.aboard, set: 'cove_ask', id: 'b2', gulls: 4, grade: DAY, move: (t) => moved(rock(t, 0.6), [ASK[0], ASK[1], 0]), cam: (u) => { const e = io(u); return { x: L(-0.14, 0.22, e), z: L(0.22, 1.25, e), y: L(0.02, -0.08, e) }; },
       // THE THREE SAILORS at the rail: one beckons, one lays his hand on his chest, one stands at the oar
-      under: (x, api, t) => { const o = rock(t, 0.6); crew(x, { ...api, setName: 'cove_ask' }, t, ASK, [['sailor3', 'stand', -3.6, -0.7, {}], ['sailor1', 'beckon', -0.9, -1.05, { from: c[2] + 1.2, to: ce2 + 0.3 }], ['sailor2', 'chest', 0.75, -1.05, { from: c[2] + 1.6, to: ce2 }]], o, ASK); if (CREW) near(x, api, t, DAY, moved(o, [ASK[0], ASK[1], 0])); wash(x, api, t, ASK[0], ASK[1], 0.05); },
+      under: (x, api, t) => { const o = rock(t, 0.6); crew(x, { ...api, setName: 'cove_ask' }, t, ASK, [['sailor3', 'stand', -4.1, -0.7, { up: 0.42 }], ['sailor1', 'beckon', -0.9, -1.05, { from: c[2] + 1.2, to: ce2 + 0.3 }], ['sailor2', 'chest', 3.1, -0.85, { from: c[2] + 1.6, to: ce2 }]], o, ASK); if (CREW) near(x, api, t, DAY, moved(o, [ASK[0], ASK[1], 0])); wash(x, api, t, ASK[0], ASK[1], 0.05); },
       cast: (t) => { const a = env(t, c[2] + 0.1, c[2] + 2.6, 0.5, 0.7, K.ease.inOutSine), b = env(t, c[2] + 0.5, c[2] + 2.8, 0.5, 0.7, K.ease.inOutSine), go = ss(ce2 - 0.1, T.aboard + 0.4, t); return [light('khidr', [10.2 + 0.9 * go, 0.35 + 0.35 * go], { h: 1.85, say: 0.40 * a, tilt: 0.12 * a, walk: go > 0 && go < 1 ? 0.8 : 0 }), light('musa', [9.6 + 0.8 * go, -1.45 + 0.4 * go], { h: 1.85, say: 0.30 * b, tilt: 0.09 * b, walk: go > 0 && go < 1 ? 0.8 : 0 })]; } },
     { a: T.aboard, b: T.touch, set: 'opensea', id: 'o1', layers: WHOLE, gulls: 5, grade: DAY, move: (t) => seaMove(t), cam: (u) => { const e = io(u); return { x: L(-0.3, 0.3, e), z: L(0.1, 0.8, e), y: L(0.05, 0.15, e) }; },
       cast: (t) => [deck('opensea', 'o1', t, SEA, 1.35, -0.55, rock(t), 'musa', { h: 2.3 }), deck('opensea', 'o1', t, SEA, 3.35, -0.55, rock(t), 'khidr', { h: 2.3, tilt: -0.03 })],
-      under: (x, api, t) => { flow(x, api, t, 3.4); crew(x, { ...api, setName: 'opensea' }, t, SEA, WORK(SEA), rock(t), SEA); }, over: (x, api, t) => near(x, api, t, DAY, seaMove(t)) },
+      under: (x, api, t) => { flow(x, api, t, 3.4); crew(x, { ...api, setName: 'opensea' }, t, SEA, WORK(SEA), rock(t), SEA); }, over: (x, api, t) => near(x, api, t, DAY, seaMove(t), ['near', 'plank']) },
     { a: T.touch, b: T.plank, set: 'hold3d', id: 'i1', layers: ['back', 'plank'], grade: DARK, move: (t) => ({ plank: plankIn(t) }), cam: (u) => { const e = io(u); return { x: L(-0.18, 0.12, e), z: L(0.12, 0.76, e), y: L(0.03, -0.08, e), yaw: L(-0.8, 1.2, e) }; },
       under: (x, api, t) => { motes(x, api, t); glowPlank(x, api, env(t, touch - 0.2, pop + 0.5, 0.4, 0.4)); },
       cast: (t) => { const g = ss(T.touch - 0.1, touch, t), r = ss(touch - 0.3, touch, t); return [light('khidr', [L(4.8, 5.0, g), L(0.84, 0.50, g)], { h: 1.4, walk: g * (1 - g) * 4, tilt: -0.10 * r, lift: 0.06 * r }), light('musa', [4.8, -0.80], { h: 1.4, tilt: 0.04 })]; } },
@@ -143,7 +146,6 @@ async function setup(K_, D) {
       cast: (t) => [deck('opensea', 'o1', t, SEA, 1.35, -0.55, rock(t), 'musa', { h: 2.3, say: 0.7 * talkM(t), tilt: 0.06 }), deck('opensea', 'o1', t, SEA, 3.35, -0.55, rock(t), 'khidr', { h: 2.3, tilt: -0.02 })],
       under: (x, api, t) => { flow(x, api, t, 3.4); crew(x, { ...api, setName: 'opensea' }, t, SEA, WORK(SEA), rock(t), SEA); }, over: (x, api, t) => near(x, api, t, DAY, seaMove(t)) },
     { a: T.flare, b: T.rail1, set: 'seadeck', id: 'k1', layers: DECK, grade: DAY, focus: { dist: 4.3, k: 2.8 }, cam: (u, t) => { const s = oc(P(t, c[9], c[9] + 0.35)); return { x: L(-0.12, 0.14, io(u)), z: 0.30 + 0.40 * s + 0.12 * u, y: -0.05, yaw: L(-2.6, -2.0, io(u)), pitch: 0.8, zoom: 1.10 }; },
-      under: (x, api, t) => crew(x, { ...api, setName: 'seadeck' }, t, SEA, [['sailor3', 'oar', -4.75, -0.85, {}]], {}, SEA),
       cast: (t) => { const v = turn(t, c[9] + 0.04); return [light('khidr', [6.8, 0.98], { h: 1.55, tilt: -0.02 }), light('musa', [5.0, -0.92 + 0.08 * v], { h: 1.55, tilt: 0.05 + 0.10 * v, dip: -5 * v, say: Math.max(1.0 * Math.exp(-Math.max(0, t - c[9] - 0.1) * 0.9) * ss(c[9] - 0.08, c[9] + 0.08, t), 0.7 * talkM(t)) * (1 - ss(ce9 - 0.1, ce9 + 0.4, t)) })]; } },
     // ---- 18:72
     { a: T.rail1, b: T.rail2, set: 'seadeck', id: 'k2', layers: DECK, gulls: 4, grade: DAY, cam: (u) => { const e = io(u); return { x: L(-0.10, 0.03, e), z: L(0.10, 0.40, e), y: L(0.04, -0.02, e), pitch: -0.3, yaw: L(0, -0.4, e) }; },
@@ -152,7 +154,6 @@ async function setup(K_, D) {
       cast: (t) => [light('khidr', [4.65, 0.90], { h: 1.5, say: sayK(t), tilt: -0.05 }), light('musa', [4.30, -0.28], { h: 1.5, tilt: 0.05, dip: 5 * ss(w(q1, 5), w(q1, 7), t) })] },
     // ---- 18:73
     { a: T.musa, b: T.two, set: 'seadeck', id: 'k1', layers: DECK, grade: DAY, focus: { dist: 4.6, k: 3.0 }, cam: (u) => { const e = io(u); return { x: L(0.20, -0.10, e), z: L(0.30, 0.68, e), y: -0.05, yaw: L(-2.2, -1.6, e), pitch: 0.55, zoom: 1.10 }; },
-      under: (x, api, t) => crew(x, { ...api, setName: 'seadeck' }, t, SEA, [['sailor3', 'oar', -4.75, -0.85, {}]], {}, SEA),
       cast: (t) => { const lo = ss(w(q2, 2) - 0.2, w(q2, 4) + 0.3, t); return [light('khidr', [6.9, 1.00], { h: 1.55, tilt: -0.04 }), light('musa', [5.2, -0.90], { h: 1.55, say: sayM(t), dip: 13 * lo, tilt: 0.03 + 0.07 * lo })]; } },
     { a: T.two, b: T.sail, set: 'seadeck', id: 'k2', layers: DECK, gulls: 3, grade: DAY, cam: (u) => { const e = io(u); return { x: L(0.0, -0.08, e), z: L(0.34, 0.08, e), y: L(-0.02, 0.03, e), pitch: -0.3, yaw: L(0.2, 0, e) }; },
       cast: (t) => { const n1 = ss(w(q2, 7), w(q2, 9), t); return [light('musa', K2.m, { h: 1.5, say: sayM(t), dip: 12 * (1 - 0.5 * n1), tilt: 0.09 }), light('khidr', K2.k, { h: 1.5, tilt: -0.03 - 0.07 * n1 })]; } },

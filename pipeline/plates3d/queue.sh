@@ -4,17 +4,20 @@
 # data/plates3d/_queue.txt, one job a line, first = next; edit it at any time (add, remove, reorder):
 #   <set> <shot>              full layers of a shot (skipped when its meta.json exists)
 #   video <story> <part>      story_movie.py render (motion check first); videoyt <story> <part>: prepare --yt, then render --yt
+#   long <story> all / longyt <story> all: the uncut film of the whole story (after all its parts)
 # Finished videos are listed in _queue_done.txt ("OK video musa_khidr 2 ..."): remove the line to render again.
 # A failed job is tried twice, then left as FAILED.
 cd "$(dirname "$0")/../.."
 Q=data/plates3d/_queue.txt; D=data/plates3d/_queue_done.txt; touch "$Q" "$D"; MODE=$1
-done_job() { case $1 in video|videoyt) grep -q "^OK $1 $2 $3 " "$D";; *) [ -f "data/plates3d/$1/$2/meta.json" ];; esac; }
+done_job() { case $1 in video|videoyt|long|longyt) grep -q "^OK $1 $2 $3 " "$D";; *) [ -f "data/plates3d/$1/$2/meta.json" ];; esac; }
 failed() { [ "$(grep -c "^FAIL $*\$" "$D")" -ge 2 ]; }
 run_job() {
   local H="bash pipeline/plates3d/heavy.sh" S=".venv/bin/python -I -X utf8 pipeline/story_movie.py"
   export CHROME_PATH=${CHROME_PATH:-/usr/bin/google-chrome}
   case $1 in
     video) $H $S render pipeline/story/$2.json $3 2>&1 | tail -3; return ${PIPESTATUS[0]};;
+    long) $H $S long pipeline/story/$2.json 2>&1 | tail -3; return ${PIPESTATUS[0]};;
+    longyt) $H $S long pipeline/story/$2.json --yt 2>&1 | tail -3; return ${PIPESTATUS[0]};;
     videoyt) { $S prepare pipeline/story/$2.json $3 --yt && $H $S render pipeline/story/$2.json $3 --yt; } 2>&1 | tail -3; return ${PIPESTATUS[0]};;
     *) $H data/plates3d/_bvenv/bin/python -I pipeline/plates3d/render3d.py plate "$1" "$2" 2>&1 | grep -E "Error|INCOMPLETE|waiting"; [ -f "data/plates3d/$1/$2/meta.json" ];;
   esac

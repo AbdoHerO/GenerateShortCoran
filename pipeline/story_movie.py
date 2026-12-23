@@ -367,20 +367,62 @@ def cmd_passages(story, n):
         print(run([sys.executable, "-I", "-X", "utf8", "pipeline/prepare.py", sbp.relative_to(ROOT).as_posix()], f"prepare {pid}").strip()[-400:])
 
 
+def long_plan(story):
+    """The full film (owner, 2026-12-23: one uncut video besides the parts, to publish in one shot). It opens on the story's own title,
+    the later chapters keep theirs without « الجزء ٢ من ٦ », and the end card carries the story's title. Only these seconds are drawn
+    again: [part, name, first frame, last frame + 1, series line, title ar, title en]."""
+    parts = sorted(p["n"] for p in story["movie"]["parts"]); f = round(HOOK_S * 30) + 3; out = []
+    for n in parts:
+        rd = SB.load(ROOT / "data" / "story_movie" / f"{story['id']}_p{n}{TAG}" / "render_data.json"); hook = rd["cards"][0]
+        if n == parts[0]:
+            out.append((n, "head", 0, f, f"{story['series_ar']} · القصة كاملة", story["story_ar"], story["story_en"]))
+        else:
+            out.append((n, "head", 0, f, f"{story['series_ar']} · {story['story_ar']}", hook["ar"], hook["en"]))
+        if n == parts[-1]:
+            out.append((n, "tail", int(rd["story"]["story_end"] * 30), round(rd["duration"] * 30), rd["cover"]["label_ar"], story["story_ar"], story["story_en"]))
+    return out
+
+
 def cmd_long(story, _n=None):
-    """All parts in a row: every part keeps its own title over the film; only the last part keeps its end card."""
+    """All parts in a row, without the end cards between them, as one uncut film (long_plan)."""
+    from concurrent.futures import ThreadPoolExecutor
     out = ROOT / "out" / "story_movie" / story["id"]
     parts = sorted(p["n"] for p in story["movie"]["parts"])
-    ins, fc = [], []
+    if len(parts) != len(story["parts"]):
+        raise SystemExit(f"the story has {len(story['parts'])} parts, only {parts} are films yet")
+    work = ROOT / "data" / "story_movie" / f"{story['id']}_long{TAG}"
+    work.mkdir(parents=True, exist_ok=True)
+
+    def draw(job):
+        n, name, f0, f1, label, title, en = job
+        d = ROOT / "data" / "story_movie" / f"{story['id']}_p{n}{TAG}"
+        rd = SB.load(d / "render_data.json")
+        rd["cover"].update(label_ar=label, title_ar=title, title_en=en); rd["cards"][0].update(ar=title, en=en)
+        var = d / f"render_data_long_{name}.json"; clip = work / f"{name}{n}.mp4"; SB.dump(var, rd)
+        run(["node", "renderer/render.mjs", "video", "--page", "parable.html", "--data", var.relative_to(ROOT).as_posix(), "--crf", "16", "--frame0", f0,
+             "--frame1", f1, "--segment", clip, "--out", work / f"_{name}{n}.mp4"], f"{name} of part {n}", env=chrome_env())
+        return (n, name), (clip, f0, f1)
+    with ThreadPoolExecutor(int(os.environ.get("RENDER_WORKERS", "3"))) as ex:
+        clips = dict(ex.map(draw, long_plan(story)))
+    ins, fc, k = [], [], 0
+    vf = "fps=30,scale=1080:1920,setsar=1,format=yuv420p"
     for i, n in enumerate(parts):
         rd = SB.load(ROOT / "data" / "story_movie" / f"{story['id']}_p{n}{TAG}" / "render_data.json")
-        cut = None if n == parts[-1] else rd["story"]["story_end"] + 0.3
-        ins += (["-to", f"{cut:.2f}"] if cut else []) + ["-i", out / f"{story['id']}_part{n}{TAG}.mp4"]
-        fc.append(f"[{i}:v]fps=30,scale=1080:1920,setsar=1[v{i}];[{i}:a]aresample=48000,aformat=channel_layouts=stereo[a{i}]")
+        film, (head, _, f1) = out / f"{story['id']}_part{n}{TAG}.mp4", clips[n, "head"]
+        last = n == parts[-1]; end = clips[n, "tail"][1] if last else round((rd["story"]["story_end"] + 0.3) * 30)
+        ins += ["-i", film, "-i", head] + (["-i", clips[n, "tail"][0]] if last else [])
+        fc += [f"[{k + 1}:v]{vf},setpts=PTS-STARTPTS[h{i}]", f"[{k}:v]{vf},trim=start_frame={f1}:end_frame={end},setpts=PTS-STARTPTS[m{i}]"]
+        if last:
+            fc += [f"[{k + 2}:v]{vf},setpts=PTS-STARTPTS[t{i}]", f"[h{i}][m{i}][t{i}]concat=n=3:v=1:a=0[v{i}]"]
+        else:
+            fc.append(f"[h{i}][m{i}]concat=n=2:v=1:a=0[v{i}]")
+        fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo" + ("" if last else f",atrim=end={end / 30:.4f}") + f"[a{i}]")
+        k += 3 if last else 2
     fc.append("".join(f"[v{i}][a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[v][a]")
     long = out / f"{story['id']}_long{TAG}.mp4"
     run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-c:v", "libx264",
          "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", long], "long version")
+    run(["ffmpeg", "-v", "error", "-y", "-i", long, "-frames:v", "1", "-q:v", "2", long.with_name(long.stem + "_cover.jpg")], "cover")
     print(f"long: {SB.probe_dur(long):.1f} s -> {long.relative_to(ROOT)}")
 
 

@@ -6,13 +6,14 @@
  "story_en": "Yunus (peace be upon him)",
  "voice": "Mazen",
  "narration_source": "التفسير الميسر",
- "notes": "Narration pieces are search keys into the tafsir (Al-Muyassar, or As-Sa'di where \"tafsir\" is 91): never typed text. The recitation follows the order of As-Saffat 139-148; Al-Anbiya 87-88, Al-Qalam 49-50 and Yunus 98 complete it. The words of his call in the darkness are Quran: only the recitation says them.",
+ "notes": "Narration pieces are search keys into the tafsir (Al-Muyassar, or As-Sa'di where \"tafsir\" is 91): never typed text. The recitation follows the order of As-Saffat 139-148; Al-Anbiya 87-88, Al-Qalam 49-50 and Yunus 98 complete it. The words of his call in the darkness are Quran: only the recitation says them. 21:88 is told by the narrator only: the API text and the second source write one word with and without a tatweel under the small noon, so verify.py stops the recitation of that verse.",
  "parts": [
   {
    "n": 1,
    "title_ar": "رحيل إلى البحر",
    "title_en": "Leaving for the sea",
    "passages": [
+    "21_87-87_r97",
     "21_87-88_r97",
     "37_139-148_r97"
    ],
@@ -30,6 +31,12 @@
      "verse": "37:140",
      "from": "إذ هرب",
      "to": "ركابا وأمتعة"
+    },
+    {
+     "verse": "37:140",
+     "tafsir": "91",
+     "from": "فلما ركب مع غيره",
+     "to": "مزية في ذلك"
     }
    ]
   },
@@ -47,6 +54,10 @@
     {
      "verse": "37:142",
      "to": "فابتلعه الحوت"
+    },
+    {
+     "verse": "37:142",
+     "from": "ويونس عليه السلام آت"
     }
    ]
   },
@@ -55,6 +66,7 @@
    "title_ar": "دعاء في الأعماق",
    "title_en": "A prayer in the deep",
    "passages": [
+    "21_87-87_r97",
     "21_87-88_r97"
    ],
    "narration": [
@@ -89,6 +101,27 @@
      "tafsir": "91",
      "from": "ولكن بسبب",
      "to": "في الشدائد"
+    },
+    {
+     "verse": "37:143",
+     "from": "فلولا ما تقدم",
+     "to": "بطن الحوت، وتسبيحه"
+    },
+    {
+     "verse": "37:144",
+     "from": "لمكث في بطن الحوت"
+    },
+    {
+     "verse": "68:49",
+     "tafsir": "91",
+     "from": "الله تغمده برحمته",
+     "to": "حاله الأولى"
+    },
+    {
+     "verse": "68:50",
+     "tafsir": "91",
+     "from": "اختاره واصطفاه",
+     "to": "من كل كدر"
     }
    ]
   },
@@ -112,6 +145,12 @@
      "tafsir": "91",
      "from": "تظله بظلها",
      "to": "وبره"
+    },
+    {
+     "verse": "37:145",
+     "tafsir": "91",
+     "from": "قد سقم ومرض",
+     "to": "في بطن الحوت"
     }
    ]
   },
@@ -135,6 +174,22 @@
      "tafsir": "91",
      "from": "وهذا وعد",
      "to": "لإيمانه"
+    },
+    {
+     "verse": "37:147",
+     "tafsir": "91",
+     "from": "ثم لطف به",
+     "to": "منة عظمى"
+    },
+    {
+     "verse": "37:147",
+     "tafsir": "91",
+     "from": "فدعاهم إلى الله",
+     "to": "الله تعالى"
+    },
+    {
+     "verse": "37:148",
+     "from": "فصدقوا وعملوا"
     }
    ]
   }
@@ -144,6 +199,33 @@
   "review_notes": {},
   "parts": [
    {
+    "n": 1,
+    "scene": "yn_p1",
+    "theme": "dawn",
+    "sequence": [
+     {
+      "narrate": "21:87",
+      "pieces": [
+       "p1_01",
+       "p1_02"
+      ]
+     },
+     {
+      "narrate": "37:140",
+      "pieces": [
+       "p1_03"
+      ]
+     },
+     {
+      "recite": "37:139-141",
+      "yt_pieces": [
+       "p1_04"
+      ]
+     }
+    ],
+    "sfx": []
+   },
+   {
     "n": 2,
     "scene": "yn_p2",
     "theme": "night",
@@ -152,10 +234,16 @@
       "narrate": "37:141"
      },
      {
-      "narrate": "37:142"
+      "narrate": "37:142",
+      "pieces": [
+       "p2_02"
+      ]
      },
      {
-      "recite": "37:142"
+      "recite": "37:142",
+      "yt_pieces": [
+       "p2_03"
+      ]
      }
     ],
     "sfx": [
@@ -256,10 +344,124 @@
       "gain": 0.9
      }
     ]
+   },
+   {
+    "n": 3,
+    "scene": "yn_p3",
+    "theme": "night",
+    "sequence": [
+     {
+      "narrate": "21:87",
+      "pieces": [
+       "p3_01"
+      ]
+     },
+     {
+      "recite": "21:87",
+      "yt_pieces": [
+       "p3_02"
+      ]
+     },
+     {
+      "narrate": "21:88",
+      "pieces": [
+       "p3_03"
+      ]
+     }
+    ],
+    "sfx": []
+   },
+   {
+    "n": 4,
+    "scene": "yn_p4",
+    "theme": "night",
+    "sequence": [
+     {
+      "recite": "37:143-144",
+      "yt_pieces": [
+       "p4_02",
+       "p4_03"
+      ]
+     },
+     {
+      "narrate": "37:144",
+      "pieces": [
+       "p4_01"
+      ]
+     },
+     {
+      "recite": "68:49-50",
+      "yt_pieces": [
+       "p4_04",
+       "p4_05"
+      ]
+     }
+    ],
+    "sfx": []
+   },
+   {
+    "n": 5,
+    "scene": "yn_p5",
+    "theme": "dawn",
+    "sequence": [
+     {
+      "narrate": "37:145",
+      "pieces": [
+       "p5_01"
+      ]
+     },
+     {
+      "recite": "37:145-146",
+      "yt_pieces": [
+       "p5_04",
+       "p5_02"
+      ]
+     },
+     {
+      "narrate": "37:146",
+      "pieces": [
+       "p5_02",
+       "p5_03"
+      ],
+      "yt_pieces": [
+       "p5_03"
+      ]
+     }
+    ],
+    "sfx": []
+   },
+   {
+    "n": 6,
+    "scene": "yn_p6",
+    "theme": "ivory",
+    "sequence": [
+     {
+      "recite": "37:147-148",
+      "yt_pieces": [
+       "p6_03",
+       "p6_04",
+       "p6_05"
+      ]
+     },
+     {
+      "narrate": "10:98",
+      "pieces": [
+       "p6_01"
+      ]
+     },
+     {
+      "narrate": "21:88",
+      "pieces": [
+       "p6_02"
+      ]
+     }
+    ],
+    "sfx": []
    }
   ]
  },
  "youtube": {
+  "note": "Narration-only version for YouTube: every recitation slot is told with the pieces named in yt_pieces, slices of the two tafsirs.",
   "skip": []
  }
 }

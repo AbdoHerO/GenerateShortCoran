@@ -36,8 +36,8 @@ import lib3d  # noqa: E402
 from lib3d import attr, mixc, nodes, srgb, tex  # noqa: E402
 
 ASSETS = ROOT / "data" / "plates3d" / "_assets"
-OUT = ROOT / "data" / "plates3d" / "people"
-SIM = OUT / "_sim"
+SIM = ROOT / "data" / "plates3d" / "people" / "_sim"
+OUT = Path(os.environ.get("PEOPLE_OUT") or SIM.parent)         # PEOPLE_OUT: build a finished action again beside the one in use
 FPS = 24                                        # of the cloth simulation
 PPM = 400                                       # sprite pixels per metre: a man is about 700 px high
 ELEV, DIST = 10.0, 9.0                          # the sprite camera looks down like the cameras of the sets
@@ -744,7 +744,7 @@ ACTIONS = {
     "chest": dict(pose=a_chest, lead=3.0, t=[.62 * i / 14 for i in range(15)] + [.80, 1.0, 1.3, 1.6, 1.9], fps=14 / .62, loop=[16, 19], mode="pingpong", swing=1.5, yaw=-30),
     "haul": dict(pose=a_haul, t=loop(0, 1.5, 24), lead=1.5, fps=24 / 1.5, loop=[0, 23], mode="cycle", yaw=-66, prop="haul"),
     "coil": dict(pose=a_coil, t=loop(0, 1.6, 24), lead=1.6, fps=24 / 1.6, loop=[0, 23], mode="cycle", yaw=-34, prop="coil"),
-    "oar": dict(pose=a_oar, t=loop(0, 3.2, 14), lead=1.6, fps=14 / 3.2, loop=[0, 13], mode="cycle", yaw=-58, prop="oar"),
+    "oar": dict(pose=a_oar, t=loop(0, 3.2, 32), lead=1.6, fps=10, loop=[0, 31], mode="cycle", yaw=-58, prop="oar"),
     "shake": dict(pose=a_shake, t=loop(0, 1.5, 20), lead=1.5, fps=20 / 1.5, loop=[0, 19], mode="cycle", yaw=-30),
     # the turn (10 drawings, 0.67 s), the first steps (9, the robe comes to rest), then the walk in place (15): `speed` is his way on the ground as it is played
     "turn": dict(pose=a_turn, lead=3.0, t=[.96 * i / 9 for i in range(10)] + [1.035 + .0747 * i for i in range(9)] + loop(1.707, 2 * STEP_T, 15), fps=15, loop=[19, 33], ease=2, mode="cycle", yaw=-30, go=.667, speed=STRIDE / .58, heading=TURN - 30),
@@ -949,6 +949,24 @@ def way(a, w):
     return s
 
 
+def lean(d, pre, m, N=24, X=30):
+    """A quick sway of the whole body (haul): how far each band of rows moves to the next drawing (px), so that the player can slide
+    the two drawings onto each other while it fades between them and no second outline shows."""
+    from PIL import Image
+    def load(i):
+        a = np.asarray(Image.open(d / f"{pre}{i:02d}.png").convert("RGBA"), np.float32) / 255; a = np.pad(a, ((0, 0), (X + 2, X + 2), (0, 0))); a[..., :3] *= a[..., 3:]; return a
+    ims = [load(i) for i in range(m["n"])]; ed = np.linspace(0, ims[0].shape[0], N + 1).astype(int); ds = np.arange(-X, X + 1); i0, i1 = m["loop"]; out = []
+    for i in range(m["n"]):
+        A, B = ims[i], ims[i + 1 if i < i1 else i0]; E = np.array([np.abs(np.roll(A, k, 1) - B).sum((1, 2)) for k in ds]); C = np.array([E[:, a:b].sum(1) for a, b in zip(ed, ed[1:])]); S = C.copy(); S[1:] += .5 * C[:-1]; S[:-1] += .5 * C[1:]; v = []
+        for r in S:
+            q = int(r.argmin()); g = 0
+            if 0 < q < 2 * X and (e := r[q - 1] - 2 * r[q] + r[q + 1]) > 1e-6:
+                g = .5 * (r[q - 1] - r[q + 1]) / e
+            v.append((ds[q] + g) * min(1, max(0, (1 - r[q] / max(r[X], 1e-6) - .05) / .15)))
+        v = np.array([np.median(v[max(0, b - 1):b + 2]) for b in range(N)]); w = v.copy(); w[1:-1] = .25 * v[:-2] + .5 * v[1:-1] + .25 * v[2:]; out.append([round(float(x), 1) for x in w])
+    return out
+
+
 def build(man, actions, mirror=False, only=None):
     """All frames of the actions that are not there yet (only: these drawings of a finished action once more); mirror: the man turned the other way in the same sun ('~action')."""
     from PIL import Image
@@ -975,6 +993,8 @@ def build(man, actions, mirror=False, only=None):
         meta = json.loads(q.read_text()) if q.exists() else {}
         meta.update({"man": man, "action": a, "n": n, "fps": round(A["fps"], 3), "loop": A["loop"], "mode": A["mode"], "ppm": PPM, "tall": round(1.755 * MEN[man]["tall"], 3), "speed": round(A.get("speed", 0) * MEN[man]["tall"], 3), "heading": A.get("heading", 0), "go": A.get("go", 0), "way": [round(x * MEN[man]["tall"], 4) for x in way(a, MEN[man])], "swing": A.get("swing", 0),
                      "elev": ELEV, "yaw": A["yaw"], "sun": list(SUN), "shadow": {"w": 300, "h": 250, "ppm": 100, "foot": [150, 235]}, "points": pts, part: {"w": w, "h": h, "foot": foot}})
+        if a == "haul":
+            meta[part]["lean"] = lean(d, "r" if mirror else "", meta)
         q.write_text(json.dumps(meta)); print(f"{man} {'~' if mirror else ''}{a}: {n} frames of {w}x{h}, {time.time() - t0:.0f}s", flush=True)
 
 

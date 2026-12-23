@@ -7,7 +7,7 @@
 | 2 | done | mk_p2_3d final after the review, both checks passed | lead and independent reviewer: yes | done 23 Dec 06:54 and sent to the owner; exported once more at the end of the queue (lit text follows the voice) | in the queue | |
 | 3 | done (8 plates; heal_p3.py after any new render) | mk_p3_3d final without the sailors, both checks passed (12:00); next: no water through the hole (al-Baghawi 18:71: «لم يدخلها الماء»), then `CREW = true` when the sailors' actions are built | lead: yes; independent review after the sailors | | | |
 | 4 | done (after any new render: `heal.py all`) | mk_p4_3d final after the review, both checks passed | lead and independent reviewer: yes | done 23 Dec 07:54 (53 s, -15 LUFS, file checked, sent to the owner); once more at the end of the queue (a step on the plank, so that no light touches a name) | in the queue | |
-| 5 | done (`heal_p5.py` after any new render of village_gold g2 l1, village_dusk d1) | mk_p5_3d final with the villagers, both checks passed (12:18) | lead: yes; independent review running since 12:22 | | | |
+| 5 | done (`heal_p5.py` after any new render of village_gold g2 l1, village_dusk d1) | mk_p5_3d final with the villagers, both checks passed on the final code (12:40) | lead: yes; independent review: 10 findings, 9 fixed, the cracks of the wall kept (note for the reviewer); accepted 12:42 | done 13:21: 45.6 s, -14.9 LUFS, sent to the owner | in the queue | |
 | 6 | done (after any new render: delete the shot's `*_raw`, then retouch_p6.py) | mk_p6_3d final after the review, both checks passed | lead and independent reviewer: yes (all findings fixed) | done 23 Dec 09:02 (86 s, -16 LUFS, file checked, sent to the owner) | in the queue | |
 
 - People (sailors, villagers): **approved by the owner on 2026-12-23 (09:28 UTC)**, the look and the movements of the pictures sent. The full sequences are being built (villagers first, then sailors); then `VILLAGERS` (mk_p5_3d) and `CREW` (mk_p3_3d) go on.
@@ -26,9 +26,34 @@ video 4, videoyt 1`. When the last sailor is done, append that file to `_queue.t
 Parallel export measured on Part 1: 2698 frames in about 30 minutes with 3 browsers. Pieces can be replaced: cut at a keyframe with
 `ffmpeg -f segment -segment_frames N -c copy` (never `-ss` with `-c copy`: it goes back to the keyframe before).
 
-## Usage limit (owner, 23 Dec 12:15)
-For this project the owner does not want a pause at 90-95 % of the weekly limit: go on until the limit itself stops the work. So commit and push
-after every step, and keep the render queue filled (it uses no tokens and goes on alone).
+## Owner's standing instructions (23 Dec 12:15 and 12:40)
+- **Usage limit:** no pause at 90-95 % of the weekly limit. The owner has a free reset from Anthropic: when the weekly use reaches **99 %, tell the
+  owner to reset it** (83 % at 12:41). Read it every turn (`rate_limit_event`, `seven_day.utilization`). Commit and push after every step; the render queue goes on
+  without tokens.
+- **Full film of every prophet story, uncut:** besides the parts, the whole story in one video goes to the Creative Hub as a draft, in both versions
+  (with the recitation; narration only for YouTube): `story_movie.py long`. For Musa and al-Khidr, Yunus, Nuh, Ibrahim and any later story.
+- **Tell the owner when everything is finished.**
+
+## Exports released 23 Dec 13:08
+The last sailor is drawn, so the held exports run in `_queue.txt`: Part 5 (both), then YouTube 2 and 4, 2, YouTube 6, 4, YouTube 1. Still in
+`_queue_later.txt`: Part 3 (both, after its independent review) and the uncut film (both). Then drafts in the Creative Hub.
+
+Part 4 before its new exports: dark dashes on the far hills (seen at 7.5 s in the video of 23 Dec 07:54) removed with the step `shore`, now in `heal.py`
+(cove c1 c4, cove_gray c4 g2). Part 3: sailors placed (13:12), stills accepted; both checks and the 40-frame sheet run in the lock, then the independent review.
+
+## Yunus: approved by the owner 23 Dec 13:15 («ابن بقية قصة يونس»)
+Rules, staging and who builds what: `BRIEF_YUNUS.md`. All 24 voice pieces made and heard back (no flag; to listen: p5_01, last word «البدن»).
+Recitations: 37:139-148 and 68:48-50 and 21:87 PASSED. **21:88 is not recited**: the API writes «ننجي» with a tatweel under the small noon, the second
+source without it, so `verify.py` stops (rule 2: the check is not touched); the narrator tells its Al-Muyassar text. If the owner accepts that spelling
+as equal, 21:88 can be recited: passage `21_87-88_r97`.
+| Part | Length | Writer | Scene | Reviewed | Video | YouTube |
+|---|---|---|---|---|---|---|
+| 1 رحيل إلى البحر | 49.5 s | town + sea writer | in work | | | |
+| 2 وسط الأمواج | 27.7 s | sea writer | done | lead, owner | done 13:02 | |
+| 3 دعاء في الأعماق | 50.8 s | sea writer | in work | | | |
+| 4 نجاة من الشدة | 52.0 s | sea writer | | | | |
+| 5 ظل في أرض خالية | 43.8 s | sea writer | | | | |
+| 6 العودة إلى قومه | 49.4 s | town writer | | | | |
 
 ## How the work runs
 - Plates: `pipeline/plates3d/queue.sh` works through `data/plates3d/_queue.txt` alone (log `_queue.log`). The writers (sub-agents) are

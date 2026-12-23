@@ -11,6 +11,7 @@ seams   The gaps between the deck planks lie deeper than the planks: the mesh te
 level   Planks that stand a few millimetres higher than their neighbours tear at their ends: small steps are smoothed out of the deck.
 flat    A ship that sails past is moved many metres away from where it was rendered; its ropes, mast and sail lie at different depths and
         would tear. The whole ship is laid on one upright plane along its near side (y = side, world metres).
+shore   froth and hidden leave dark dashes on the far hills and the horizon: everything above the first rows of water is taken back from the render.
 grass   One long dark blade stands alone right under a light, and buried tips are black: both are taken out of the tufts.
 """
 import json
@@ -70,11 +71,11 @@ RECIPE = {
     "hold3d/i1": [("seams", 31, "back")],
     "seadeck/k1": [("seams", 25)],
     "seadeck/k2": [("seams", 25), ("level", 60)],
-    "cove_ask/b2": [("hidden", "ship", "near", "rock"), ("ropes", 21)],
-    "cove_sail/b1": [("hidden", "rock"), ("flat", 15.95, "ship", "near"), ("grass", 750, 1130, 815, 1240)],
-    "opensea/o1": [("froth", 60), ("hidden", "ship", "near", "plank"), ("ropes", 23)],
+    "cove_ask/b2": [("hidden", "ship", "near", "rock"), ("shore",), ("ropes", 21)],
+    "cove_sail/b1": [("hidden", "rock"), ("shore",), ("flat", 15.95, "ship", "near"), ("grass", 750, 1130, 815, 1240)],
+    "opensea/o1": [("froth", 60), ("hidden", "ship", "near", "plank"), ("shore",), ("flat", -1.3, "ship", "near", "plank")],
     "opensea/o2": [("froth", 190), ("hidden", "ship", "near", "plank")],
-    "opensea_gold/o1": [("froth", 60), ("hidden", "ship", "near", "plank"), ("ropes", 23)],
+    "opensea_gold/o1": [("froth", 60), ("hidden", "ship", "near", "plank"), ("shore",), ("flat", -1.3, "ship", "near", "plank")],
 }
 if __name__ == "__main__":
     for name in sys.argv[1:] or RECIPE:

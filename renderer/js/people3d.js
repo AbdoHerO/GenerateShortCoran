@@ -14,6 +14,7 @@
 //   from, to            when the action starts and when he goes back to rest, once the gesture he is in is finished (seconds of the
 //                       film; before and after it he stands). Without them he is in the action all the time
 //   speed               1 = natural; blur (px), alpha, lift (m), shade (1 = as lit, 0.8 = darker), shadow (0..1), grade as above
+//   crisp               true: one drawing at a time, the nearest, never two blended (no double sleeve or foot in a fast turn)
 //   still               this frame of the action, held (a man who stands with his back to us: 'turn', 16)
 //   lit(x, o)           paint light on him inside his own shape ('source-atop' is set; o: { x, y } his feet, ppm, the pixels of a metre)
 //   rope                'haul' needs it: the world point [x, y, z] the rope comes from (a ring, the yard, the ship); sag (metres)
@@ -65,7 +66,7 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
   // everything that is shown at time t: [sheet, frame, share] (an action melts into the standing pose at both ends)
   const mix = (f, t) => {
     if (f.still != null) { const s = sheet(f.man, f.action, f.flip); return [[s, Math.min(f.still, s.m.n - 1), 1]]; }
-    const S = sheet(f.man, f.action, f.flip), m = S.m, id = +f.man.replace(/\D/g, ''), one = (s, q) => at(s.m, q).map(([i, w]) => [s, i, w]);
+    const S = sheet(f.man, f.action, f.flip), m = S.m, id = +f.man.replace(/\D/g, ''), one = (s, q) => { const p = at(s.m, q); return f.crisp ? [[s, p.reduce((a, b) => (b[1] > a[1] ? b : a))[0], 1]] : p.map(([i, w], k) => [s, i, w, s.v.lean && p[1] ? [s.v.lean[p[0][0]], k ? -p[0][1] : p[1][1]] : null]); };
     const rest = () => one(sheet(f.man, 'stand', f.flip), t * (0.94 + 0.05 * id) + 1.3 * id + 40);
     if (f.action === 'stand') return rest();
     const from = f.from ?? -1e3, s = (t - from) * f.speed, T = (m.loop[1] - m.loop[0] + 1) / m.fps; let w = f.from == null ? 1 : sstep(-BLEND, 0.02, t - from), q = Math.max(0, s);
@@ -77,7 +78,7 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
         if (t > e) { q = Math.max(0, i0 - (t - e) * m.fps * f.speed) / m.fps; w *= 1 - sstep(a / f.speed - BLEND, a / f.speed, t - e); }
       }
     }
-    const A = one(S, q); return w > 0.999 ? A : [...A.map(([a, i, v]) => [a, i, v * w]), ...rest().map(([a, i, v]) => [a, i, v * (1 - w)])];
+    const A = one(S, q); return w > 0.999 ? A : [...A.map(([a, i, v, l]) => [a, i, v * w, l]), ...rest().map(([a, i, v]) => [a, i, v * (1 - w)])];
   };
 
   function castShadow(c, st, cam, g, f, parts, k, focus, blur) {
@@ -123,6 +124,10 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
     const e = c.createRadialGradient(0, 0, 0, 0, 0, rr); e.addColorStop(0, 'rgba(38,22,8,0.60)'); e.addColorStop(0.55, 'rgba(38,22,8,0.28)'); e.addColorStop(1, 'rgba(38,22,8,0)'); c.fillStyle = e; c.fillRect(-rr, -rr, 2 * rr, 2 * rr); c.restore();
     if (sun && f.shadow > 0) castShadow(c, st, cam, g, f, parts, k, api.focus, blur);
   }
+  // a drawing on its way to the next one (`lean`, people.py): each row slides, so that the two outlines lie on each other while they fade
+  function slide(P, x, y, [L, u]) {
+    const n = L.length, H = P.height; for (let q = 0; q < H; q += 4) { const b = clamp((q + 2) / H * n - 0.5, 0, n - 1), i = Math.min(n - 2, Math.floor(b)), h = Math.min(4, H - q); BX.drawImage(P, 0, q, P.width, h, x + u * lerp(L[i], L[i + 1], b - i), y + q, P.width, h); }
+  }
   let shown = [], busy = false;                                                  // the men of the shot that is being drawn
 
   function draw(c, api, f) {
@@ -138,7 +143,7 @@ export async function people(K, names, { grade: G0 = {}, sun = SUN, base = BASE 
     }
     BX.globalCompositeOperation = 'source-over'; BX.globalAlpha = 1; BX.clearRect(0, 0, 1400, 1100); BX.globalCompositeOperation = 'lighter';
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    for (const [S, i, w] of parts) { if (w < 0.004) continue; const [ax, ay] = S.v.foot, x = Math.round(FX - ax), y = Math.round(FY - ay), P = pics(S, gr)[i]; BX.globalAlpha = w; BX.drawImage(P, x, y); x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + P.width); y1 = Math.max(y1, y + P.height); }
+    for (const [S, i, w, l] of parts) { if (w < 0.004) continue; const [ax, ay] = S.v.foot, x = Math.round(FX - ax), y = Math.round(FY - ay), P = pics(S, gr)[i]; BX.globalAlpha = w; if (l) slide(P, x, y, l); else BX.drawImage(P, x, y); x0 = Math.min(x0, x - (l ? 32 : 0)); y0 = Math.min(y0, y); x1 = Math.max(x1, x + P.width + (l ? 32 : 0)); y1 = Math.max(y1, y + P.height); }
     if (f.shade !== 1) { BX.globalAlpha = 1; BX.globalCompositeOperation = 'source-atop'; BX.fillStyle = f.shade < 1 ? `rgba(18,14,22,${1 - f.shade})` : `rgba(255,244,225,${f.shade - 1})`; BX.fillRect(0, 0, 1400, 1100); }
     if (f.lit) { BX.globalAlpha = 1; BX.globalCompositeOperation = 'source-atop'; f.lit(BX, { x: FX, y: FY, ppm: m.ppm }); }
     c.save(); c.globalAlpha = f.alpha; if (blur > 0.4) c.filter = `blur(${blur.toFixed(1)}px)`; c.imageSmoothingQuality = 'high';
