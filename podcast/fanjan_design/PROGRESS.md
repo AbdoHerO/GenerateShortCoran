@@ -1,8 +1,8 @@
-# Podcast reels (fanjan_design): progress (generated 2026-12-23 20:15 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fanjan_design): progress (generated 2026-12-23 20:36 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 3 · published 3
+**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 5 · published 5
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -13,9 +13,9 @@
 | l05 | شجرة الأهل والأصدقاء | 37 s | shadow_play | yes | PASSED | yes | - | - |
 | l06 | خريطة وسط الرمال | 71 s | cinematic_25d | yes | PASSED | yes | yes | draft |
 | l07 | صباح بعد عشر سنوات | 49 s | cinematic_25d | yes | PASSED | yes | - | - |
-| l08 | عشرة مطاعم وحياة واحدة | 50 s | diorama_3d | yes | PASSED | yes | - | - |
+| l08 | عشرة مطاعم وحياة واحدة | 50 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | l09 | قوة العمر القصير | 55 s | cinematic_25d | yes | PASSED | yes | - | - |
-| l10 | بداية بعد التقاعد | 61 s | cinematic_25d | yes | PASSED | yes | - | - |
+| l10 | بداية بعد التقاعد | 61 s | cinematic_25d | yes | PASSED | yes | yes | draft |
 | l11 | ظل يخالف صاحبه | 51 s | shadow_play | yes | PASSED | yes | - | - |
 | l12 | رحلة على المسطرة | 63 s | shadow_play | yes | PASSED | yes | - | - |
 | l13 | مربع في رأس الصفحة | 59 s | diorama_3d | yes | PASSED | yes | - | - |

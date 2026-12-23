@@ -1,0 +1,244 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-203403.zip",
+ "badges": [
+  {
+   "name": "صمم حياتك",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  },
+  {
+   "name": "القوة النفسية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "صمم حياتك - عشرة مطاعم وحياة واحدة - l08",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صمم حياتك/عالم مصغر",
+   "badges": [
+    "صمم حياتك",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«عشرة مطاعم وحياة واحدة» · سلسلة صمم حياتك\nالبراء العوهلي · بودكاست فنجان\nكيف تصمم حياتك وتعيش راضيًا | بودكاست فنجان\nEpisode time 4470.6–4521.1 s · We go out for lunch and ten restaurants would please us equally; a life also has several good versions, not one perfect one.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-design",
+    "diorama_3d",
+    "l08"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "l08 · fanjan_design · video sha256 111f95b47ab5",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l08/pub/alaqat_l08.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l08/pub/alaqat_l08_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l08/pub/alaqat_l08_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l08/pub/alaqat_l08_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "صمم حياتك - بداية بعد التقاعد - l10",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/صمم حياتك/سينما بعمق",
+   "badges": [
+    "صمم حياتك",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«بداية بعد التقاعد» · سلسلة صمم حياتك\nالبراء العوهلي · بودكاست فنجان\nكيف تصمم حياتك وتعيش راضيًا | بودكاست فنجان\nEpisode time 5304.4–5365.7 s · With a camera and questions they visited people over forty and fifty who redesigned their lives after retirement: it is never too late.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-design",
+    "cinematic_25d",
+    "l10"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "l10 · fanjan_design · video sha256 066426e2cec5",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l10/pub/alaqat_l10.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l10/pub/alaqat_l10_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l10/pub/alaqat_l10_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/l10/pub/alaqat_l10_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القوة النفسية - لماذا ضحك التاجر - n07",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القوة النفسية/خيال الظل",
+   "badges": [
+    "القوة النفسية",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«لماذا ضحك التاجر» · سلسلة القوة النفسية\nد. خالد بن حمد الجابر · بودكاست بدون ورق\nبناء القوة النفسية | بدون ورق 112 | د.خالد بن حمد الجابر\nEpisode time 3431.1–3505.5 s · A merchant hears that his ship has sunk and laughs, because a second piece of news came with the first.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-quwwa",
+    "shadow_play",
+    "n07"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "n07 · badwaraq_quwwa · video sha256 a9d2529dcd10",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n07/pub/alaqat_n07.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n07/pub/alaqat_n07_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n07/pub/alaqat_n07_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n07/pub/alaqat_n07_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القوة النفسية - شقوق كشفتها العاصفة - n09",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القوة النفسية/سينما بعمق",
+   "badges": [
+    "القوة النفسية",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«شقوق كشفتها العاصفة» · سلسلة القوة النفسية\nد. خالد بن حمد الجابر · بودكاست بدون ورق\nبناء القوة النفسية | بدون ورق 112 | د.خالد بن حمد الجابر\nEpisode time 3766.0–3826.1 s · When a crisis shows you your weak spots, hold yourself to account and repair them; do not whip yourself.\n\nAudio rights: Owned by the Bidoon Waraq podcast. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "badwaraq-quwwa",
+    "cinematic_25d",
+    "n09"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "n09 · badwaraq_quwwa · video sha256 8932532ed22d",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n09/pub/alaqat_n09.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n09/pub/alaqat_n09_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n09/pub/alaqat_n09_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/n09/pub/alaqat_n09_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "l08",
+  "l10",
+  "n07",
+  "n09"
+ ],
+ "_video_sha256": {
+  "l08": "111f95b47ab53f589d64e84459145decec77955c03c6ca01ee87b630214179cb",
+  "l10": "066426e2cec58dba3cd994ade402369d2aabbe686cdcdc7cfec83d4a04977474",
+  "n07": "a9d2529dcd108a4497f1a3931be36a027acba5d50577e12c750a64bc5d0974a4",
+  "n09": "8932532ed22d21703206ccea6e0b708e9efac374437f79f693516a6357c05395"
+ }
+}
