@@ -1,0 +1,12 @@
+"""The settlement of Nuh's people by day (Part 1): from the plain, the square, the lane with one door. The place: nuh_town.py."""
+import nuh_town as n
+import village3d as v
+from nuh_town import CAMS, GRID, MARKS, SEA, ground    # noqa: F401
+
+SHOTS = {k: CAMS[k] for k in ("c1", "q1", "l1")}
+
+
+def build(s):
+    n.town(s, hills=(0.58, 0.60, 0.66))
+    s.light(hdr="kloofendal_38d_partly_cloudy_puresky", turn=60, seen=1.0, fill=0.50, sun=6.0, sun_col=(1.0, 0.92, 0.78), sun_dir=(0.46, 0.50, -0.70), exposure=0.05)
+    v.haze((0.78, 0.80, 0.80), 420, 0.45); v.fold(s, {"c1": {"gear": "far", "houses": "far", "front": "back"}, "q1": {"front": "back"}, "l1": {"front": "back", "gear": "far"}})

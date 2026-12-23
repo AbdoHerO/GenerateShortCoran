@@ -93,3 +93,8 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   motion, SET3D and the town half's sheet, town writer). Sea writer: Part 3, then 5. Running after each other: checks of `musa_khidr` YouTube 5, 6, 4 (then back into the queue), word times and data of Nuh and Ibrahim.
 - 15:50: **Yunus Part 1 accepted** (whole part, both versions: SET3D OK, weakest motion 2.87 %; sheets looked at; sound not heard). Part 6 staged on the new texts, waits for `town_lane st`, `v1`, `town_shore b1`.
   `musa_khidr` YouTube 5: SET3D OK, weakest motion 8.06 % → back in the queue before `videoyt musa_khidr 2`; 6 and 4 being checked.
+- 15:55: Yunus Part 6 waits for its last plates (the writer is woken when `town_shore b1` is done). Meanwhile the town writer starts **Nuh Parts 1 and 2** (set `nuh_town`, files `nh_p1.js`, `nh_p2.js`, `nh_town.js`); previews first,
+  full plates at the end of the queue. The shared `yn_town.js` got new helpers after Part 1 was accepted: look at Part 1 once more (SET3D, a few stills) before its export.
+- 16:05: `musa_khidr` YouTube 4, 5, 6 pass SET3D and MOTION on the corrected texts, pictures under the new sentences looked at (the chest shows at «تحته كنز لهما»): all three back in the queue.
+  **Yunus Part 3 accepted** (sheets looked at; YouTube: new key `"yt_rate": 2.0` for the quiet slot, 52.2 s, checks to be run once more by the sea writer). Part 5 is re-timed and waits for its plates up to `bare3d r1`.
+  Sea writer meanwhile: **Nuh Parts 3 and 5** (hull in three states, `nuh_yard`, `nuh_flood`, files `nh_ship.js`, `nh_p3.js`, `nh_p5.js`).

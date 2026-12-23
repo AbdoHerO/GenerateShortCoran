@@ -51,6 +51,10 @@ export function goer(P, man, spot, { goes = 1e6, flip = false, mirror = false, p
 // that the sun throws on the ground is not (it is drawn first, as it is).
 export const mirrored = (f) => { const d = f.draw; return { ...f, draw(c, api, q) { if (!q.done) q.ground(c, api, q); const p = api.project(q.at ? [q.at[0], q.at[1], q.at[2] ?? api.set.groundZ(api.id, q.at[0], q.at[1])] : api.set.spot(api.id, ...q.spot)); c.save(); c.translate(p.x, 0); c.scale(-1, 1); c.translate(-p.x, 0); d(c, api, q); c.restore(); } }; };
 
+// the men and the light of one shot, with mirrored men among them: all throw their shadows before the first of them is drawn, so that no shadow
+// lies over his light or over another man
+export const together = (list) => { let thrown = false; const f = list.map((q) => (q.ground ? { ...q, draw(c, api, me) { if (!thrown) { thrown = true; for (const m of f) if (m.ground && !m.done) m.ground(c, api, m); } q.draw(c, api, me); } } : q)); return f; };
+
 // when the narrator says a word (story_words.py): its place among the letters of the piece -> the mark there, or between the two marks around it, as the
 // lit text does (without marks the piece is lit evenly, and so is this)
 export const sayings = (D) => (x) => {

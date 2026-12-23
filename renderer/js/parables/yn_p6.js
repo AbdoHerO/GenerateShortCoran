@@ -25,7 +25,7 @@
 //   end card                            the sea, the sky, his light below
 import { film, light, onWords } from '../story3d.js';
 import { people } from '../people3d.js';
-import { ROAD, along, aim, order, dust, birds, band, cloth, goer, mirrored, sayings } from './yn_town.js';
+import { ROAD, along, aim, order, dust, birds, band, cloth, goer, mirrored, sayings, together } from './yn_town.js';
 
 let F, K;
 // the three doors of the lane (town3d.py): middle of the house, the height of its ground, turn and depth, the door's offset, width and height
@@ -56,7 +56,7 @@ async function setup(K_, D) {
   const YOU = [10.2, -0.62], him = (t, o = {}) => light('yunus', YOU, { tilt: 0.02 * Math.sin(t * 1.3), ...o });
   const haze = (c, api, t, at, o = {}) => dust(c, K, api, t, { at, t0: -4, t1: dur, n: 110, spread: [7, 5], rise: 0.35, wind: -0.7, size: 0.9, a: 0.09, life: 5, col: '244,232,212', ...o });
   // the men of the square: [man, cloth, he looks to the left, metres ahead, metres to the right, when he turns round and goes]. The sun is on the right
-  const FAR = 1e6, FEW = [['villager2', 'a', 0, 11.8, -2.40, FAR], ['villager1', 'c', 1, 11.6, 1.10, FAR], ['villager3', 'b', 0, 13.0, -1.55, FAR], ['villager3', 'd', 0, 14.8, 2.35, FAR]];
+  const FAR = 1e6, FEW = [['villager2', 'a', 0, 11.8, -2.40, FAR], ['villager1', 'c', 1, 11.6, 1.10, FAR], ['villager3', 'b', 0, 13.0, -2.00, FAR], ['villager3', 'd', 0, 14.8, 2.35, FAR]];
   const WAY = [['villager2', 'a', 0, 10.4, -1.95, T.day - 1.4], ['villager1', 'c', 1, 12.2, 1.55, T.day + 0.35], ['villager3', 'b', 0, 15.0, -0.7, T.day - 2.2]];
   const men = (t, list, o = {}) => list.map(([man, k, flip, a, r, goes]) => goer(P, man, [a, r], { t, goes, flip: !!flip, mirror: true, grade: cloth(MORN, k), ...o }));
 
@@ -76,20 +76,27 @@ async function setup(K_, D) {
   const sq = { set: 'town_morn', id: 's1', grade: MORN }, rd = { set: 'town_morn', id: 'r1', grade: MORN }, roofs = { set: 'town_lane', id: 'v1', grade: MORN }, sh = { set: 'town_shore', id: 'b1', grade: SEA };
   const R0 = along([-10.6, -25.4]), roadAt = (t) => ROAD.at(R0 - 1.25 * t).p;                                                          // up the road, from the cover on
   const SHORE = [13.0, -1.15], stand = (t) => light('yunus', SHORE, { tilt: 0.02 * Math.sin(t * 1.1) });                       // by the water: he does not move
+  // outside: a soft shade where the hill meets the foot of the town wall (the silhouette of the ground in front of it)
+  const foot = (c, api, t) => {
+    const o = api.set.meta(api.id).p, P = []; for (let X = -13.9; X <= 8; X += 0.35) { let q = null; for (let u = 0.45; u <= 1; u += 0.03) { const x = o[0] + (X - o[0]) * u, y = o[1] + (-1.75 - o[1]) * u, v = api.project([x, y, api.set.groundZ(api.id, x, y)]); if (!q || v.y < q.y) q = v; } P.push([q.x, q.y + 1.5, Math.abs(X) < 1.9 ? 0.35 : 1]); }
+    c.save(); c.globalCompositeOperation = 'multiply'; c.lineCap = c.lineJoin = 'round'; c.filter = 'blur(2.5px)';
+    for (const [w, a] of [[16, 0.22], [7, 0.55]]) for (let i = 1; i < P.length; i++) { c.strokeStyle = `rgba(74,44,22,${a * P[i][2]})`; c.lineWidth = w; c.lineCap = 'butt'; c.beginPath(); c.moveTo(P[i - 1][0], P[i - 1][1]); c.lineTo(P[i][0] + 0.6, P[i][1]); c.stroke(); }
+    c.restore();
+  };
   const top = (n, f = 0) => (c, api, t) => birds(c, K, t, { n, y: 430, v: 74, x0: 60, s: 8, from: f, seed: n, col: 'rgba(60,60,70,0.7)' });
 
   const shots = [
-    { a: 0, b: T.road, ...rd, cam: (u) => ({ x: L(-0.25, 0.1, u), z: L(0, 1.0, io(u)), yaw: L(-2.6, -1.6, io(u)) }), over: (c, api, t) => { band(c, 1 - ss(hook - 0.6, hook, t), [146, 162, 192]); top(5)(c, api, t); }, under: (c, api, t) => haze(c, api, t, [-10, -18, 17.5]), cast: (t) => [light('yunus', 0, { at: roadAt(t), h: 2.0, walk: 1 })] },
-    { a: T.road, b: T.above, ...rd, cam: (u) => { const e = io(u); return { x: L(0.1, 0.35, e), z: L(1.0, 2.6, e), y: L(0, 0.55, e), yaw: L(-1.6, 1.9, e) }; }, over: top(6), under: (c, api, t) => haze(c, api, t, [-10, -18, 17.5]), cast: (t) => [light('yunus', 0, { at: roadAt(t), h: 2.0 - 0.25 * pr(t, T.road, T.above), walk: 1, say: 0.3 * onWords(Q, t) })] },
+    { a: 0, b: T.road, ...rd, cam: (u) => ({ x: L(-0.25, 0.1, u), z: L(0, 1.0, io(u)), yaw: L(-2.6, -1.6, io(u)) }), over: (c, api, t) => { band(c, 1 - ss(hook - 0.6, hook, t), [172, 184, 206]); top(5)(c, api, t); }, under: (c, api, t) => { foot(c, api, t); haze(c, api, t, [-10, -18, 17.5]); }, cast: (t) => [light('yunus', 0, { at: roadAt(t), h: 2.0, walk: 1 })] },
+    { a: T.road, b: T.above, ...rd, cam: (u) => { const e = io(u); return { x: L(0.1, 0.35, e), z: L(1.0, 2.6, e), y: L(0, 0.55, e), yaw: L(-1.6, 1.9, e) }; }, over: top(6), under: (c, api, t) => { foot(c, api, t); haze(c, api, t, [-10, -18, 17.5]); }, cast: (t) => [light('yunus', 0, { at: roadAt(t), h: 2.0 - 0.25 * pr(t, T.road, T.above), walk: 1, say: 0.3 * onWords(Q, t) })] },
     { a: T.above, b: T.square, ...roofs, cam: (u) => { const e = L(u, io(u), 0.5); return { x: L(-1.1, 1.1, e), y: L(0.3, -0.2, e), z: L(-0.4, 0.8, e), yaw: L(-2.0, 1.0, e) }; }, over: (c, api, t) => birds(c, K, t, { n: 7, y: 760, v: 120, x0: 40, s: 9, from: T.above, seed: 2, col: 'rgba(250,246,238,0.85)' }), cast: () => [] },
     { a: T.square, b: T.near, ...sq, cam: (u) => ({ x: L(0.30, -0.12, io(u)), z: L(-0.2, 0.6, io(u)), yaw: L(0.6, -0.8, io(u)) }), focus: { dist: 10.8, k: 1.1 }, under: (c, api, t) => haze(c, api, t, [0, 36, 21.2]),
-      cast: (t) => { const e = K.ease.outCubic(pr(t, T.square - 0.8, T.square + 0.9)); return [him(t, { spot: [YOU[0] - 0.9 * (1 - e), YOU[1] - 0.35 * (1 - e)], walk: 1 - ss(T.square + 0.3, T.square + 0.9, t) }), ...men(t, FEW), P.man('villager3', 'turn', [6.8, -2.15], { still: 16, grade: cloth(MORN, 'd'), shade: 0.72 })]; } },
-    { a: T.near, b: T.town, ...sq, cam: (u) => aim(F.sets.town_morn, 's1', F.sets.town_morn.spot('s1', 10.6, 0.15).map((v, i) => v + (i === 2 ? 0.95 : 0)), L(520, 560, io(u)), 860, { x: L(0.30, -0.05, io(u)), z: L(1.2, 1.9, io(u)), zoom: 1.08 }), focus: { dist: 9.6, k: 1.7 }, under: (c, api, t) => haze(c, api, t, [0, 36, 21.2]), cast: (t) => [him(t), ...men(t, FEW)] },
-    { a: T.town, b: T.lane, ...rd, cam: (u, t) => { const e = io(pr(t, T.his - 1.3, T.his + 1.5)); return { x: L(-0.35, 0.30, u), z: L(0.3, 2.6, u), y: L(0.10, 0.40, u), yaw: L(-6.6, -5.6, u) + 8.6 * e }; }, over: (c, api, t) => birds(c, K, t, { n: 6, y: 470, v: 82, x0: -60, s: 9, from: T.town, seed: 8, col: 'rgba(60,60,70,0.7)' }), under: (c, api, t) => haze(c, api, t, [-10, -18, 17.5]) },
+      cast: (t) => { const e = K.ease.outCubic(pr(t, T.square - 0.8, T.square + 0.9)); return together([him(t, { spot: [YOU[0] - 0.9 * (1 - e), YOU[1] - 0.35 * (1 - e)], walk: 1 - ss(T.square + 0.3, T.square + 0.9, t) }), ...men(t, FEW), P.man('villager3', 'turn', [6.8, -2.15], { still: 16, grade: cloth(MORN, 'd'), shade: 0.72 })]); } },
+    { a: T.near, b: T.town, ...sq, cam: (u) => aim(F.sets.town_morn, 's1', F.sets.town_morn.spot('s1', 10.6, 0.15).map((v, i) => v + (i === 2 ? 0.95 : 0)), L(520, 560, io(u)), 860, { x: L(0.30, -0.05, io(u)), z: L(1.2, 1.9, io(u)), zoom: 1.08 }), focus: { dist: 9.6, k: 1.7 }, under: (c, api, t) => haze(c, api, t, [0, 36, 21.2]), cast: (t) => together([him(t), ...men(t, FEW)]) },
+    { a: T.town, b: T.lane, ...rd, cam: (u, t) => { const e = io(pr(t, T.his - 1.3, T.his + 1.5)); return { x: L(-0.35, 0.30, u), z: L(0.3, 2.6, u), y: L(0.10, 0.40, u), yaw: L(-6.6, -5.6, u) + 8.6 * e }; }, over: (c, api, t) => birds(c, K, t, { n: 6, y: 470, v: 82, x0: -60, s: 9, from: T.town, seed: 8, col: 'rgba(60,60,70,0.7)' }), under: (c, api, t) => { foot(c, api, t); haze(c, api, t, [-10, -18, 17.5]); } },
     { a: T.lane, b: T.doors, ...lane, cam: (u) => aim(ST(), 'st', door(1), L(380, 430, io(u)), 850, { x: L(0.5, 0.2, io(u)), z: L(0.8, 1.7, io(u)), zoom: 1.10 }), focus: { dist: 11.5, k: 1.5 }, under: (c, api, t) => { inDoor(c, api, t); haze(c, api, t, [30, 30, 21.2]); } },
     { a: T.doors, b: T.still, ...lane, cam: (u) => aim(ST(), 'st', doorAt(3, 1.6, 0, 1.2), L(560, 520, io(u)), 790, { x: L(-0.35, 0.10, io(u)), z: L(1.6, 2.6, io(u)), zoom: 1.12 }), focus: { dist: 21, k: 0.7 }, under: (c, api, t) => { inDoor(c, api, t); haze(c, api, t, [30, 30, 21.2]); } },
     { a: T.still, b: T.day, ...lane, cam: (u) => ({ x: L(-0.30, 0.30, u), z: L(-0.1, 0.9, u), y: L(0, 0.12, u), yaw: L(-1.0, 1.0, u) }), focus: { dist: 14, k: 0.7 }, under: (c, api, t) => { inDoor(c, api, t); haze(c, api, t, [30, 30, 21.2], { a: 0.11 }); }, over: (c, api, t) => birds(c, K, t, { n: 6, y: 300, v: 95, x0: -30, s: 9, from: T.still, seed: 4, col: 'rgba(60,54,54,0.7)' }) },
-    { a: T.day, b: T.roofs, ...sq, cam: (u) => ({ x: L(-0.30, 0.15, u), z: L(0.1, 0.9, u), yaw: L(-1.2, 0.2, u) }), focus: { dist: 12, k: 0.9 }, under: (c, api, t) => haze(c, api, t, [0, 36, 21.2]), cast: (t) => men(t, WAY) },
+    { a: T.day, b: T.roofs, ...sq, cam: (u) => ({ x: L(-0.30, 0.15, u), z: L(0.1, 0.9, u), yaw: L(-1.2, 0.2, u) }), focus: { dist: 12, k: 0.9 }, under: (c, api, t) => haze(c, api, t, [0, 36, 21.2]), cast: (t) => together(men(t, WAY)) },
     { a: T.roofs, b: T.shore, ...roofs, cam: (u) => { const e = L(u, io(u), 0.5); return { x: L(1.2, -0.9, e), y: L(-0.2, 0.5, e), z: L(1.0, -0.3, e), yaw: L(1.4, -1.6, e) }; }, over: (c, api, t) => birds(c, K, t, { n: 9, y: 700, v: -130, x0: 1040, s: 10, from: T.roofs, seed: 6, col: 'rgba(250,246,238,0.85)' }) },
     { a: T.shore, b: T.hill, ...sh, gulls: 4, cam: (u) => ({ x: L(-0.12, 0.12, u), z: L(0, 0.7, u), yaw: L(-3.4, -3.9, u) }), cast: (t) => [stand(t)] },
     { a: T.hill, b: T.calm, ...sh, gulls: 4, cam: (u) => { const e = io(u); return { x: L(0.25, -0.05, e), z: L(-0.1, 0.8, e), yaw: L(-1.5, 7.6, e) }; }, cast: (t) => [stand(t)] },
