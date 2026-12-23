@@ -1,15 +1,15 @@
-# Podcast reels (fanjan_hadara): progress (generated 2026-12-23 21:16 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fanjan_hadara): progress (generated 2026-12-23 21:37 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 0 · published 0
+**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 2 · published 1
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
 | a01 | يعد ولا يحسب | 67 s | diorama_3d | yes | PASSED | yes | - | - |
-| a02 | أسد أفزع الغزلان | 60 s | shadow_play | yes | PASSED | yes | - | - |
+| a02 | أسد أفزع الغزلان | 60 s | shadow_play | yes | PASSED | yes | yes | draft |
 | a03 | أسماؤنا بين النجوم | 63 s | cinematic_25d | yes | PASSED | yes | - | - |
-| a04 | مولد دينار جديد | 66 s | shadow_play | yes | PASSED | yes | - | - |
+| a04 | مولد دينار جديد | 66 s | shadow_play | yes | PASSED | yes | yes | - |
 | a05 | حين يلين الذهب | 41 s | diorama_3d | yes | PASSED | yes | - | - |
 | a06 | دفاتر بلغتين | 52 s | shadow_play | yes | PASSED | yes | - | - |
 | a07 | كلمة حيرت الكاتب | 47 s | shadow_play | yes | PASSED | yes | - | - |
