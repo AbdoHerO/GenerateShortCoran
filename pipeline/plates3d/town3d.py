@@ -55,6 +55,7 @@ CAMS = {
     "s1": view((2.4, 24.4, 2.1), (-0.4, 38.5), 0.36, 56, (1.46, 1.16)),        # the square
     "st": view((30.4, 14.4, 2.0), (30.2, 32.0), 0.36, 56, (1.40, 1.14)),       # a lane with doors
     "v1": view((47.0, 108.0, 19.0), (6.0, 30.0), 0.14, 54, (1.36, 1.16)),       # over the roofs to the sea
+    "v2": view((56.0, 34.0, 14.0), (-10.0, 50.0), 0.26, 62, (1.36, 1.16)),      # over the roofs to the sea: the town on its ridge, no land between the houses and the water
     "b1": view((-221.3, -76.0, 2.5), (-166.8, 7.9), 0.385, 56, (1.70, 1.18)),   # the shore: the town on its hill at the right, the open sea at the left
 }
 MARKS = {"r1": [(19.4, -1.75), (29, -9.6)], "g1": [(8.5, 0), (13, 0.2), (26, 0.6)], "s1": [(9.4, 0.1), (11.0, -2.2), (12.2, 2.3), (14, -1.0)], "st": [(14, -1.4), (15.5, 1.6)], "b1": [(13, -0.4), (22, 1.0)]}

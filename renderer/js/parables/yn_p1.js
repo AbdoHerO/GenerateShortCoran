@@ -39,15 +39,16 @@ async function setup(K_, D) {
   // ---- the men in the square: [man, cloth, looks to the right, metres ahead, metres to the right, when he turns round and goes, options]
   const MEN = [
     ['villager2', 'a', 0, 11.7, 1.00, T.go + 0.05], ['villager3', 'b', 0, 12.7, 1.95, T.go + 0.50],                                   // these two go first
-    ['villager1', 'c', 1, 11.9, -2.55, T.empty + 0.10], ['villager3', 'd', 0, 14.4, -1.98, T.empty + 0.48],
+    ['villager1', 'c', 1, 11.9, -2.55, T.empty + 0.10], ['villager3', 'd', 0, 14.4, -2.70, T.empty + 0.48],
   ];
   const men = (t, list, o = {}) => list.map((i) => { const [man, k, flip, a, r, goes] = MEN[i]; return goer(P, man, [a, r], { t, goes, flip: !!flip, grade: cloth(DAY, k), ...o }); });
   const back = (t, man, k, spot, o) => P.man(man, 'turn', spot, { still: 16, grade: cloth(DAY, k), shade: 0.62, ...o });              // near the lens, with his back to us, cut by the frame
+  const SOFT = [['villager1', 'b', 1, 7.0, -2.27, 7], ['villager3', 'c', 0, 8.8, 2.42, 4]], soft = (t) => SOFT.map(([man, k, flip, a, r, blur]) => P.man(man, 'turn', [a, r], { still: 0, flip: !!flip, blur, grade: cloth(DAY, k), shade: 0.80 }));       // soft, cut by the edges of the frame: nobody can count the men
   const him = (t, o = {}) => light('yunus', YOU, { tilt: 0.02 * Math.sin(t * 1.3), ...o });
 
   // ---- his way: down the street and out of the gate; then the road round the town
   const outAt = (t) => [0.10 * Math.sin((t - T.gate) * 0.8), 4.4 - 1.62 * Math.max(0, t - T.gate) - 0.06 * Math.max(0, t - T.gate - 2) ** 2];
-  const R0 = along([-11.6, -25.9]), roadAt = (t) => ROAD.at(R0 + 1.7 * (t - T.road)).p, C0 = along([-8.8, -24.6]), coverAt = (t) => ROAD.at(C0 + 1.05 * t).p;
+  const R0 = along([-11.6, -25.9]), roadAt = (t) => ROAD.at(R0 + 1.7 * (t - T.road)).p, C0 = along([-8.8, -24.6]), coverAt = (t) => ROAD.at(C0 + 1.9 - 1.05 * t).p;                      // on the cover he goes up to the gate
   const S = { sq: { set: 'town_aft', id: 's1', grade: DAY }, st: { set: 'town_aft', id: 'g1', grade: SHADE }, rd: { set: 'town_aft', id: 'r1', grade: DAY } };
   const lay = (id) => order(F.sets.town_aft.layers(id));
 
@@ -59,7 +60,7 @@ async function setup(K_, D) {
       under: (c, api, t) => haze(c, api, t, [0, 3, 21.2], { spread: [1.6, 5], n: 70, a: 0.13 }), over: (c, api, t) => birds(c, K, t, { n: 4, y: 640, v: 40, x0: 470, s: 6, from: T.street, col: 'rgba(70,60,60,0.6)' }),
       cast: (t) => { const e = pr(t, T.street, T.square), y = L(3.6, 8.3, e * (1.12 - 0.12 * e)); return [light('yunus', 0, { at: [L(-0.25, 0.10, e), y], walk: 0.9, say: 0 })]; } },
     { a: T.square, b: T.go, ...S.sq, cam: (u) => ({ x: L(-0.30, 0.18, io(u)), z: L(-0.2, 0.75, io(u)), yaw: L(-1.0, 0.4, io(u)) }), focus: { dist: 10.8, k: 1.1 }, under: (c, api, t) => haze(c, api, t, [0, 36, 21.2]),
-      cast: (t) => { const e = K.ease.outCubic(pr(t, T.square - 0.8, T.square + 0.9)); return [him(t, { spot: [YOU[0] - 0.9 * (1 - e), YOU[1] - 0.35 * (1 - e)], walk: 1 - ss(T.square + 0.3, T.square + 0.9, t), say: 0.42 * talk(K, t, mk(0, 14) - 0.05, T.go + 0.2) }), ...men(t, [0, 1, 2, 3]), back(t, 'villager2', 'd', [6.7, 2.02])]; } },
+      cast: (t) => { const e = K.ease.outCubic(pr(t, T.square - 0.8, T.square + 0.9)); return [him(t, { spot: [YOU[0] - 0.9 * (1 - e), YOU[1] - 0.35 * (1 - e)], walk: 1 - ss(T.square + 0.3, T.square + 0.9, t), say: 0.42 * talk(K, t, mk(0, 14) - 0.05, T.go + 0.2) }), ...men(t, [0, 1, 2, 3]), back(t, 'villager2', 'd', [6.5, 1.80], { blur: 9 }), ...soft(t)]; } },
     { a: T.go, b: T.alone, ...S.sq, cam: (u) => aim(F.sets.town_aft, 's1', F.sets.town_aft.spot('s1', 11.6, 0.55).map((v, i) => v + (i === 2 ? 1.0 : 0)), L(610, 560, io(u)), 800, { x: L(0.15, 0.40, u), z: 1.2, zoom: 1.10 }), focus: { dist: 10.8, k: 1.6 }, under: (c, api, t) => haze(c, api, t, [0, 36, 21.2]),
       cast: (t) => [him(t), ...men(t, [0, 1])] },
     { a: T.alone, b: T.empty, ...S.sq, cam: (u) => aim(F.sets.town_aft, 's1', F.sets.town_aft.spot('s1', YOU[0], YOU[1]).map((v, i) => v + (i === 2 ? 0.75 : 0)), 540, 880, { x: L(-0.55, -0.15, io(u)), z: L(3.0, 3.9, io(u)), y: L(-0.1, -0.2, u) }), focus: { dist: 6.6, k: 3.2 }, under: (c, api, t) => haze(c, api, t, [0, 36, 21.2]),

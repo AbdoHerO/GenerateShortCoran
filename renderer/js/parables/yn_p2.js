@@ -101,12 +101,19 @@ async function setup(K_, D) {
   const bubbles = (c, api, t) => { c.save(); for (let i = 0; i < 150; i++) { const r = (k) => K.rnd(i, k + 20), t0 = T.dive - 0.35 + 1.5 * r(1) * r(1), s = t - t0; if (s < 0 || s > 2.6) continue; const w = 0.35 * (1 + s) , x = (r(2) - 0.5) * 2.2 * w + 0.08 * Math.sin(s * 9 + i), y = (r(3) - 0.5) * 1.6 * w, z = sink(t0) + 0.6 + 1.6 * r(4) + (1.3 + 1.5 * r(5)) * s, p = api.project([x, y, z]); if (p.z < 0.7) continue; const R = Math.min(16, (0.010 + 0.032 * r(6) * r(6)) * p.k), a = Math.min(1, s * 6) * Math.min(1, (2.6 - s)) * 0.7;
       c.strokeStyle = `rgba(176,214,224,${(0.75 * a).toFixed(3)})`; c.lineWidth = Math.max(0.8, R * 0.16); c.fillStyle = `rgba(120,180,200,${(0.10 * a).toFixed(3)})`; c.beginPath(); c.arc(p.x, p.y, R, 0, 7); c.fill(); c.stroke(); c.fillStyle = `rgba(225,245,250,${(0.8 * a).toFixed(3)})`; c.beginPath(); c.arc(p.x - R * 0.35, p.y - R * 0.35, Math.max(0.6, R * 0.18), 0, 7); c.fill(); } c.restore(); };
 
+  // the wide shot: two or three of them on deck too, small and soft, from the breast up behind the rail and the goods
+  const FAR = [['villager3', 0.62, 0.30, 1], ['sailor1', -0.55, 0.10, 0], ['sailor2', 1.55, -0.05, 0]];
+  const aboard = (c, api, t) => { const r = ride(t), to = (p) => { const q = tip(api.id, p, r.pitch); return [q[0], q[1], q[2] + r.z]; }; c.save(); c.beginPath(); c.moveTo(-60, -60);
+    for (let i = 0; i <= 24; i++) { const lx = L(-6.6, 6.6, i / 24), u = Math.abs(lx / 6.7), p = api.project(to([S * lx, -S * 2.1 * Math.max(0, 1 - u ** 2.5) ** 0.8, Z0 + S * (1.72 + 0.42 + (lx > 0 ? 1.03 : 0.85) * u ** 2.2)])); c.lineTo(p.x, p.y); } c.lineTo(1140, -60); c.closePath(); c.clip();
+    for (const [m, lx, ly, mirror] of FAR) { const p = to([...at(lx, ly), deckZ(lx)]), f = men.man(m, 'stand', { at: p }, { shade: 0.9, blur: 1.6 }); f.lit = byLamp(api.cam, ...at(lx, ly), mirror); f.done = true; const q = api.project(p); c.save(); c.translate(q.x, q.y); c.rotate(-r.pitch); if (mirror) c.scale(-1, 1); c.translate(-q.x, -q.y); f.draw(c, { ...api, t: t + lx }, f); c.restore(); } c.restore(); };
+
   const shots = [
     { a: 0, b: T.waves, set: 'storm3d', id: 's1', layers: ['water', 'ship', 'lamp'], grade: NIGHT, water: storm(5, 's1'), move: afloat('s1'), drift: 0.0016,
       cam: (u, t) => { const e = io(u), w = wash(53, -80, t); const r = ride(t), c = rise(O('storm3d'), 's1', { zoom: L(1, 1.05, e) }, Math.max(0.55 * w, sea.clear(55, -83, -55, 83, now(t)) - 2.6)); return rise(O('storm3d'), 's1', aim(O('storm3d'), 's1', c, [0, 0, 2.2 + 0.7 * r.z], L(500, 540, e), 905), 0); },
       over: (c, api, t) => { halo(c, api, t, 1); sea.spray(c, api, now(t), { at: [22, -34], span: 90, n: 900, size: 1.6, a: 0.5 }); swell(c, K.ease.inOutSine(P(t, T.waves - 0.42, T.waves)), t, 0); } },
     { a: T.waves, b: T.deck, set: 'storm3d', id: 's2', layers: ['water', 'ship', 'lamp'], grade: NIGHT, water: storm(2.2, 's2'), move: afloat('s2'), drift: 0.0016,
       cam: (u, t) => { const e = io(u), h = Math.max(0.45 * wash(-18, -31, t), sea.clear(-18, -31, 19, 31, now(t)) - 1.6), r = ride(t); const c = aim(O('storm3d'), 's2', rise(O('storm3d'), 's2', { x: L(-0.4, 0.6, e), zoom: L(1, 1.06, e) }, h), [0.5, 0, 1.2 + 0.75 * r.z], 545, 800); return c; },
+      under: aboard,
       over: (c, api, t) => { halo(c, api, t, 0.7); sea.spray(c, api, now(t), { at: [-6, -10], span: 46, n: 900, size: 1.0, a: 0.55 }); swell(c, 1 - K.ease.inOutSine(P(t, T.waves, T.waves + 0.5)), t, 1); } },
     deckShot(T.deck, T.load),
     { a: T.load, b: T.fear, set: 'storm_deck', id: 'k2', layers: ['water', 'ship'], grade: NIGHT, water: storm(1.4), world: board, drift: 0.0016, focus: (u) => ({ dist: L(4.3, 4.0, u), k: 1.4 }),

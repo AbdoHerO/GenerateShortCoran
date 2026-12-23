@@ -1,119 +1,86 @@
-"""Retouch finished plates: what a camera or a light must not show. Run after render3d.py plate; again is harmless (it always
-starts from the render itself, kept as <file>_raw):
-
-  data/plates3d/_bvenv/bin/python -I pipeline/plates3d/heal.py cove_gray/c4 cove_gray/g1 ...      (or: all)
-
-hidden  Inside a rock or a hull that stands in the sea no light reaches the water, so the plate "back" is black there; the moving
-        water of set3d.js drags that black out from behind the rock. Hidden pixels take the colour of the nearest visible ones
-        (water from water, land from land). A hull also loses what is far under the water.
-dark    Black holes in the water under an overhang become plain shaded water.
-black   Black torn pieces of a scan (its open back, buried feet) and the small crumbs left of it are taken out of a layer.
-shore   "hidden" leaves dark dashes on the far hills and the horizon: everything above the first rows of water is taken back from
-        the render.
-clone   A stone is covered with the sand beside it: (x, y, radius, from dx, from dy) in pixels of the plate.
-sky     The sky becomes even: no single dark or bright bank of cloud (nothing that reads as a sign from the sky).
-"""
+"""Clean the seams of finished plates (no render): python heal.py <set> <shot>[:<layer>=<metres>] ...
+ 1. The ground under a building is black, and so is the part of a wall below the ground: where the camera moves, a thin black step or block shows at
+    the foot. The hidden black gets the colour of what is visible round it.
+ 2. Behind the crest of a hill the hidden far ground gets the colour of the building in front of it, and the gaps in the grass on the crest get
+    the depth of the grass: no steps along the crest.
+ 3. The clouds lie on the calm sea as wide upright bands that look like rays: they are evened out along the rows, the ripples stay.
+ 4. <layer>=<metres>: near and far buildings of one layer become two layers (the near one: <layer>_n), so that the corner of the near house stays clean
+    when the camera moves past it.
+The first call keeps the rendered picture beside the plate as <layer>_raw.png; a later call starts from it again."""
 import json
+import shutil
 import sys
 from pathlib import Path
 
 import numpy as np
+import scipy.ndimage as nd
 from PIL import Image
-from scipy import ndimage as nd
 
-D = Path(__file__).resolve().parent.parent.parent / "data" / "plates3d"
-BARE = [("clone", 737, 1712, 74, 190, 24), ("clone", 934, 1460, 62, -170, 6), ("clone", 668, 1933, 46, -150, 0)]
-RECIPE = {
-    "cove/c1": [("hidden", "ship", "near"), ("shore",)],
-    "cove/c4": [("hidden", "rock"), ("shore",), *BARE],
-    "cove_gray/c4": [("hidden", "rock"), ("shore",), *BARE, ("sky", 1.0, .55)],
-    "cove_gray/g1": [("hidden", "rock"), ("dark", 34, .62), ("sky", .9, .85)],
-    "cove_gray/g2": [("hidden", "ship", "near", "rock"), ("shore",), ("sky", .9, .85)],
-    "slope_gold/h2": [("black", "rock")],
-    "cove_ask/b2": [("hidden", "ship", "near", "rock")],
-    "cove_sail/b1": [("hidden", "rock")],
-    "opensea/o1": [("hidden", "ship", "near", "plank")],
-    "opensea/o2": [("hidden", "ship", "near", "plank")],
-    "opensea_gold/o1": [("hidden", "ship", "near", "plank")],
-}
-far = lambda a: a[..., 0].astype(np.int32) * 256 + a[..., 1]       # noqa: E731   inverse depth
-lum = lambda a: a[..., :3] @ np.array([.3, .59, .11])              # noqa: E731
+O = Path(__file__).resolve().parents[2] / "data/plates3d"
 
 
-class Shot:
-    def __init__(self, name):
-        self.d, self.im, stamp = D / name, {}, D / name / "healed.json"; self.stamp = stamp; self.t = stamp.stat().st_mtime if stamp.exists() else None
-
-    def get(self, f):
-        if f not in self.im:
-            p, raw = self.d / f, self.d / (Path(f).stem + "_raw" + Path(f).suffix)
-            if not p.exists():
-                return None
-            if not raw.exists() or (self.t and p.stat().st_mtime > self.t + 1):       # first time, or rendered again since
-                raw.write_bytes(p.read_bytes())
-            self.im[f] = np.asarray(Image.open(raw)).copy()
-        return self.im[f]
-
-    def depth(self, n):
-        return np.asarray(Image.open(self.d / f"{n}_d.png"))
-
-    def save(self):
-        for f, a in self.im.items():
-            Image.fromarray(a).save(self.d / f, **({"quality": 94} if f.endswith("jpg") else {}))
-        self.stamp.write_text(json.dumps(sorted(self.im)))
+def depth(d, n):
+    a = np.asarray(Image.open(d / f"{n}_d.png").convert("RGB")).astype(np.int64)
+    return a[..., 0] * 256 + a[..., 1], a[..., 2] / 255.0
 
 
-def hidden(s, *names):
-    im = s.get("back.png"); bd = s.depth("back"); there = im[..., 3] > 250; water = (bd[..., 2] > 100) & there; hid = np.zeros(water.shape, bool)
-    for n in names:                                                # only where the thing stands in front (not its buried foot)
-        if (s.d / f"{n}.png").exists():
-            hid |= (np.asarray(Image.open(s.d / f"{n}.png"))[..., 3] > 6) & (far(s.depth(n)) > far(bd) * 0.995)
-    hid = nd.binary_dilation(hid, iterations=3) & there; out = im.copy()
-    for kind in (water, there & ~water):
-        src, h = kind & ~hid, kind & hid
-        if src.any() and h.any():
-            i = nd.distance_transform_edt(~src, return_distances=False, return_indices=True); out[h] = im[tuple(i)][h]
-    soft = np.stack([nd.uniform_filter(out[..., c].astype(np.float32), 9) for c in range(3)], -1); out[hid, :3] = soft[hid]; s.im["back.png"] = out
-    for n in names:
-        a = s.get(f"{n}.png") if n != "rock" else None
-        if a is None:
-            continue
-        q = far(s.depth(n)).astype(np.float32); on = a[..., 3] > 6; under = on & water & (q < far(bd) * 0.995); seen = on & ~under; near = np.zeros_like(on)
-        for k in range(1, 13):                                     # keep a strip under the waterline: the ship rises and falls a little
-            near[k:] |= seen[:-k] & (np.abs(q[k:] / np.maximum(q[:-k], 1) - 1) < 0.03)
-        a[under & ~near] = 0
+def fill(rgb, ok, bad):
+    """The colours of the pixels `ok` spread into `bad`: wide first, the nearest ones last."""
+    out, w = np.zeros_like(rgb), np.zeros(ok.shape); m = ok.astype(float)
+    for s in (2, 6, 18, 60, 200):
+        g = nd.gaussian_filter(m, s); c = np.stack([nd.gaussian_filter(rgb[..., i] * m, s) for i in range(3)], -1); k = np.clip(g / 0.02, 0, 1) * (1 - w)
+        out += c / np.maximum(g, 1e-6)[..., None] * k[..., None]; w += k
+    return np.where((bad & (w > 0.5))[..., None], out / np.maximum(w, 1e-6)[..., None], rgb)
 
 
-def shore(s):
-    im = s.get("back.png"); raw = np.asarray(Image.open(s.d / "back_raw.png").convert("RGBA")); water = (s.depth("back")[..., 2] > 100) & (raw[..., 3] > 250); h, w = water.shape; first = np.where(water.any(0), water.argmax(0), 0); edge = int(np.percentile(first[first > 0], 5))
-    Y = np.mgrid[0:h, 0:w][0]; k = np.clip((edge + 14 - Y) / 6, 0, 1) * (nd.minimum_filter(np.where(raw[..., 3] > 250, lum(raw), 255), size=5) > 40); k = k[..., None]; im[:] = np.clip(im * (1 - k) + raw * k, 0, 255).astype(np.uint8); print("  far shore as rendered, above row", edge + 14)
+def split(d, meta, layer, metres):
+    a = np.asarray(Image.open(d / f"{layer}.png").convert("RGBA")).astype(float); e = np.asarray(Image.open(d / f"{layer}_d.png").convert("RGB")); z, _ = depth(d, layer)
+    al = a[..., 3] > 127; N = al & (z > meta["near"] / metres * 65535); F = al & ~N; Image.fromarray(e).save(d / f"{layer}_d_raw.png")
+    _, i = nd.distance_transform_edt(~N, return_indices=True); i = tuple(i); soft = nd.gaussian_filter(N.astype(float), 0.8) * 255
+    Image.fromarray(np.dstack([a[..., :3][i], np.where(N | ~al, np.minimum(soft, 255), soft)]).round().astype(np.uint8), "RGBA").save(d / f"{layer}_n.png"); Image.fromarray(e[i]).save(d / f"{layer}_n_d.png")
+    far, j = nd.distance_transform_edt(N, return_indices=True); j = tuple(j); alpha = np.where(N, np.where((far < 60) & F[j], 255, 0), np.where(nd.binary_dilation(F, iterations=3), a[..., 3], 0)); rgb = fill(a[..., :3], F, N)
+    _, k = nd.distance_transform_edt(~F, return_indices=True)
+    Image.fromarray(np.dstack([np.clip(rgb, 0, 255), alpha]).round().astype(np.uint8), "RGBA").save(d / f"{layer}.png"); Image.fromarray(e[tuple(k)]).save(d / f"{layer}_d.png")
+    meta["layers"].append(f"{layer}_n"); (d / "meta.json").write_text(json.dumps(meta)); print("split", layer, f"near {N.mean() * 100:.1f} %", f"far {F.mean() * 100:.1f} %", flush=True)
 
 
-def dark(s, limit, shade):
-    im = s.im["back.png"]; y = lum(im); water = s.depth("back")[..., 2] > 100; hole = nd.binary_dilation(water & (y < limit), iterations=5) & water; src = water & ~hole
-    i = nd.distance_transform_edt(~src, return_distances=False, return_indices=True); fill = im[tuple(i)].astype(np.float32); fill[..., :3] *= shade
-    m = nd.gaussian_filter(hole.astype(np.float32), 3)[..., None] * water[..., None]; soft = np.stack([nd.uniform_filter(fill[..., c], 15) for c in range(4)], -1); s.im["back.png"] = (im * (1 - m) + soft * m).astype(np.uint8)
-
-
-def black(s, n, crumb=3500):
-    a = s.get(f"{n}.png"); a[nd.binary_dilation(nd.binary_opening((lum(a) < 9) & (a[..., 3] > 6), iterations=2), iterations=2) & (lum(a) < 30)] = 0
-    lab, k = nd.label(a[..., 3] > 6); size = np.bincount(lab.ravel()); a[(size[lab] < crumb) & (lab > 0)] = 0
-
-
-def clone(s, x, y, r, dx, dy):
-    a = s.get("back.png"); yy, xx = np.mgrid[y - r:y + r, x - r:x + r]; m = np.clip((1 - np.hypot(xx - x, yy - y) / r) * 3.0, 0, 1)[..., None]
-    a[y - r:y + r, x - r:x + r] = (a[y - r:y + r, x - r:x + r] * (1 - m) + a[y - r + dy:y + r + dy, x - r + dx:x + r + dx] * m).astype(np.uint8)
-
-
-def sky(s, k, detail):
-    a = s.get("sky.jpg").astype(np.float32); h, w = a.shape[:2]; y = lum(a); low = nd.gaussian_filter(y, w * .045, mode="nearest"); goal = nd.gaussian_filter(np.repeat(np.median(low, 1, keepdims=True), w, 1), (h * .20, 0), mode="nearest")
-    fine = nd.gaussian_filter(y, w * .02, mode="nearest"); g = (goal / low) ** k * (low / np.maximum(fine, 1)) ** (.45 * k); a = a * g[..., None]
-    calm = nd.gaussian_filter(a, (h * .05, w * .12, 0), mode="nearest"); s.im["sky.jpg"] = np.clip(calm + (a - calm) * detail, 0, 255).astype(np.uint8)
+def heal(name, shot):
+    shot, _, cut = shot.partition(":")
+    d = O / name / shot; meta = json.loads((d / "meta.json").read_text()); L = meta["layers"] = [n for n in meta["layers"] if not n.endswith("_n")]
+    for n in L:
+        if (d / f"{n}_d_raw.png").exists():
+            (d / f"{n}_d_raw.png").replace(d / f"{n}_d.png")
+    Z = {n: depth(d, n) for n in L}; ground = Z["back"][0]
+    for n in L:
+        p = d / f"{n}.png"; raw = d / f"{n}_raw.png"
+        if not raw.exists():
+            shutil.copy2(p, raw)
+        a = np.asarray(Image.open(raw).convert("RGBA")).astype(float); rgb, al = a[..., :3], a[..., 3] > 127; lum = rgb.max(-1); z = Z[n][0]
+        if n == "back":
+            cover = np.zeros(al.shape, bool)
+            for q in L[1:]:
+                b = np.asarray(Image.open(d / f"{q}.png").convert("RGBA"))[..., 3] > 127; cover |= b
+            bad = al & (lum < 30) & nd.binary_dilation(cover, iterations=3); bad = nd.binary_dilation(bad, iterations=3) & al; ok = al & ~bad & (Z[n][1] < 0.5)
+        else:
+            under = al & (z < ground); bad = under | (al & nd.binary_dilation(under, iterations=2) & (lum < 30)); ok = al & ~bad & (lum > 30); a[..., 3][under & ~nd.binary_dilation(ok, iterations=4)] = 0
+        new = fill(rgb, ok, bad) if bad.any() and ok.any() else rgb
+        if n == "back":
+            step = al & (z < 0.8 * nd.maximum_filter(z, 13)); best = z.copy(); e = np.asarray(Image.open(d / "back_d.png").convert("RGB")); Image.fromarray(e).save(d / "back_d_raw.png")
+            q = np.where(step & (Z[n][1] < 0.5), nd.grey_closing(z, 17), z); Image.fromarray(np.dstack([q >> 8, q & 255, e[..., 2]]).astype(np.uint8)).save(d / "back_d.png")    # the gaps between the blades of grass on a crest go with the grass
+            for q in L[1:]:
+                b = np.asarray(Image.open(d / f"{q}.png").convert("RGBA")).astype(float); on = step & (b[..., 3] > 200) & (Z[q][0] > best); new[on] = b[on][:, :3]; best[on] = Z[q][0][on]
+        sea = Z[n][1] > 0.5
+        if n == "back" and sea.mean() > 0.01:
+            m = nd.binary_erosion(sea, iterations=2).astype(float); g = nd.gaussian_filter(m, (5, 26)) + 1e-6; row = m.sum(1) + 1e-6; soft = nd.gaussian_filter1d(row, 9)
+            for i in range(3):
+                low = nd.gaussian_filter(new[..., i] * m, (5, 26)) / g; mean = nd.gaussian_filter1d((new[..., i] * m).sum(1), 9) / soft
+                new[..., i] = np.where(m > 0, new[..., i] * np.clip(mean[:, None] / np.maximum(low, 1), 0.6, 1.6), new[..., i])
+        a = np.dstack([np.clip(new, 0, 255), a[..., 3]]).round().astype(np.uint8); Image.fromarray(a, "RGBA").save(p); print(name, shot, n, f"hidden {bad.mean() * 100:.1f} %", f"sea {sea.mean() * 100:.0f} %", flush=True)
+    (d / "meta.json").write_text(json.dumps(meta))
+    if cut:
+        split(d, meta, cut.split("=")[0], float(cut.split("=")[1]))
 
 
 if __name__ == "__main__":
-    for name in ([n for n in RECIPE if (D / n / "meta.json").exists()] if sys.argv[1:] == ["all"] else sys.argv[1:]):
-        s = Shot(name)
-        for step, *args in RECIPE[name]:
-            globals()[step](s, *args)
-        s.save(); print(name, "retouched:", ", ".join(s.im))
+    for k in sys.argv[2:]:
+        heal(sys.argv[1], k)
