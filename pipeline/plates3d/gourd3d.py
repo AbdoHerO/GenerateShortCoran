@@ -59,8 +59,8 @@ _a = np.linspace(-math.pi, math.pi, NA, endpoint=False); _r = np.linspace(0, 1, 
 
 def leaf(size, seed):
     """One leaf in its own frame: stalk at the origin, tip along +x, the upper face +z. A broad heart with five soft lobes, veins sunk in, edges wavy."""
-    g = np.random.default_rng(seed); k = [0, 1.12, -1.12, 2.12, -2.12]; A, Q = np.meshgrid(_a, _r); lob = sum(np.exp(-((np.angle(np.exp(1j * (A - c))) / (.52 if c == 0 else .46)) ** 2)) * h for c, h in zip(k, (1.0, .92, .92, .78, .78)))
-    notch = np.exp(-((math.pi - np.abs(A)) / .34) ** 2); E = (.58 + .40 * np.clip(lob, 0, 1)) * (1 - .72 * notch) * (1 + .025 * np.sin(17 * A + g.uniform(0, 6)) * np.clip(1 - notch, 0, 1)); rr = Q * E; x, y = rr * np.cos(A), rr * np.sin(A)
+    g = np.random.default_rng(seed); k = [0, 1.12, -1.12, 2.12, -2.12]; A, Q = np.meshgrid(_a, _r); lob = sum(np.exp(-((np.angle(np.exp(1j * (A - c))) / (.60 if c == 0 else .52)) ** 2)) * h for c, h in zip(k, (1.0, .92, .92, .78, .78)))
+    notch = np.exp(-((math.pi - np.abs(A)) / .34) ** 2); E = (.76 + .23 * np.clip(lob, 0, 1)) * (1 - .72 * notch) * (1 + .025 * np.sin(17 * A + g.uniform(0, 6)) * np.clip(1 - notch, 0, 1)); rr = Q * E; x, y = rr * np.cos(A), rr * np.sin(A)
     vein = np.zeros_like(x)
     for c in k:
         al, ac = x * math.cos(c) + y * math.sin(c), -x * math.sin(c) + y * math.cos(c); vein = np.maximum(vein, np.exp(-(ac / (.030 * (1.15 - np.clip(al, 0, 1)))) ** 2) * (al > -.02)); side = np.abs(((al - 1.1 * np.abs(ac)) * 5.5) % 1 - .5); vein = np.maximum(vein, .42 * np.exp(-((side - .5) / .10) ** 2) * (al > .1) * (np.abs(ac) < .34) * (np.abs(ac) > .02))
@@ -73,8 +73,8 @@ def green(name, stem):
     no = N.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value = 7; no.inputs["Detail"].default_value = 5; L.new(co, no.inputs[0])
     if stem:
         L.new(ramp(N, L, no.outputs[0], [(.3, (.085, .125, .030)), (.7, (.17, .21, .062))]), b.inputs["Base Color"]); return m
-    tone = attr(N, "tone"); base = ramp(N, L, tone, [(0, (.050, .078, .022)), (.55, (.098, .128, .036)), (1, (.165, .182, .058))]); col = mixc(N, L, 1.0, base, ramp(N, L, no.outputs[0], [(.32, (.74, .78, .70)), (.68, (1.18, 1.14, 1.08))]), "MULTIPLY")
-    col = mixc(N, L, attr(N, "vein"), col, (.27, .31, .125, 1)); L.new(col, b.inputs["Base Color"]); t = N.new("ShaderNodeBsdfTranslucent"); k = N.new("ShaderNodeVectorMath"); k.operation = "MULTIPLY"; L.new(col, k.inputs[0]); k.inputs[1].default_value = (1.45, 1.55, .80); L.new(k.outputs[0], t.inputs[0])
+    tone = attr(N, "tone"); base = ramp(N, L, tone, [(0, (.070, .104, .030)), (.55, (.130, .165, .048)), (1, (.205, .222, .074))]); col = mixc(N, L, 1.0, base, ramp(N, L, no.outputs[0], [(.32, (.74, .78, .70)), (.68, (1.18, 1.14, 1.08))]), "MULTIPLY")
+    col = mixc(N, L, attr(N, "vein"), col, (.27, .31, .125, 1)); L.new(col, b.inputs["Base Color"]); t = N.new("ShaderNodeBsdfTranslucent"); k = N.new("ShaderNodeVectorMath"); k.operation = "MULTIPLY"; L.new(col, k.inputs[0]); k.inputs[1].default_value = (1.55, 1.62, .80); L.new(k.outputs[0], t.inputs[0])
     fi = N.new("ShaderNodeTexNoise"); fi.inputs["Scale"].default_value = 60; L.new(co, fi.inputs[0]); bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = .35; bp.inputs["Distance"].default_value = .004; L.new(fi.outputs[0], bp.inputs["Height"]); L.new(bp.outputs[0], b.inputs["Normal"])
     x = N.new("ShaderNodeMixShader"); x.inputs[0].default_value = .34; L.new(b.outputs[0], x.inputs[1]); L.new(t.outputs[0], x.inputs[2]); L.new(x.outputs[0], N["Material Output"].inputs[0]); return m
 

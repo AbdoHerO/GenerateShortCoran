@@ -153,7 +153,7 @@ export async function loadSet3d(base, shots, W, H) {
     },
     project(cam, q) { const d = add(q, cam.p, -1), z = dot(d, cam.f); return { x: W / 2 * (1 + dot(d, cam.r) / z / cam.tan[0]), y: H / 2 * (1 - dot(d, cam.u) / z / cam.tan[1]), k: H / 2 / cam.tan[1] / z, z }; },
     // o.focus: { dist: metres in focus, k: 2 (gentle) .. 6 (miniature), size: 1.6 }: lens blur from the real depth
-    // o.move: { <layer>: { x, y, z: metres in the world, roll: radians in the picture plane, pivot: [x, y, z] } } (a ship that rocks and sails)
+    // o.move: { <layer>: { x, y, z: metres in the world, roll: radians in the picture plane, pivot: [x, y, z], sway: 0.. (leaves in the wind) } } (a ship that rocks and sails)
     render(id, cam, t, layers, o = {}) {
       const { m, L, g, mesh } = S[id];
       const lens = o.focus && layers.some((k) => k !== 'sky'); if (lens && !FB) FB = [target(W, H, true), target(W / 2, H / 2), target(W / 2, H / 2), grid(1, 1)];
@@ -169,7 +169,7 @@ export async function loadSet3d(base, shots, W, H) {
       // the ground hides whatever is buried in it (the foot of the rock, the roots of the grass)
       const mesh3 = (k, seen) => {
         gl.enable(gl.DEPTH_TEST); gl.colorMask(seen, seen, seen, seen); const s = common(PM);
-        for (const [n, v] of Object.entries({ uSize: [m.w, m.h], uTan: m.tan, P: m.p, cP: cam.p, near: m.near, sway: k === 'front' ? 1 : 0, sea: k === 'back' && seen ? 1 : 0, gO: [m.ground.x0, m.ground.y0] })) s(n, v);
+        for (const [n, v] of Object.entries({ uSize: [m.w, m.h], uTan: m.tan, P: m.p, cP: cam.p, near: m.near, sway: k === 'front' ? 1 : o.move?.[k]?.sway || 0, sea: k === 'back' && seen ? 1 : 0, gO: [m.ground.x0, m.ground.y0] })) s(n, v);
         const q = o.move?.[k]; s('mv', q ? [q.x || 0, q.y || 0, q.z || 0, q.roll || 0] : [0, 0, 0, 0]); s('pv', q ? [...(q.pivot || [0, 0, 0]), 1] : [0, 0, 0, 0]);
         bind(PM, 'uC', 0, L[k].c); bind(PM, 'uD', 1, L[k].d); bind(PM, 'uG', 2, g);
         gl.drawElements(gl.TRIANGLES, mesh.n, gl.UNSIGNED_INT, 0); gl.colorMask(true, true, true, true);
