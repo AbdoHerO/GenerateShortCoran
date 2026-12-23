@@ -3,12 +3,12 @@
 ## «موسى والخضر» remake (owner 2026-12-23: remake all six parts, publish only when complete)
 | Part | Sets | Scene | Reviewed | Video | YouTube video | Drafts |
 |---|---|---|---|---|---|---|
-| 1 | done (heal_p1.py after any new render of coast_p1 c1 k1, coast_morn c2 m1) | mk_p1_3d: review fixes running (the fish's way narrow and unseen by Musa, order of 18:63-64) | reviewer: four must-fix, all accepted | | | |
+| 1 | two new ones in the queue (coast_p1 v1 v1w: the fish's way seen from the beach) | mk_p1_3d after the review; its three checks when the plates are in | reviewer: four must-fix, all fixed in the scene | | | |
 | 2 | done | mk_p2_3d final after the review, both checks passed | lead and independent reviewer: yes | done 23 Dec 06:54 and sent to the owner; exported once more at the end of the queue (lit text follows the voice) | in the queue | |
 | 3 | 8 plates, last in the queue | mk_p3_3d written; sailors off (`CREW = false`) until the owner approves | | | | |
 | 4 | done (after any new render: `heal.py all`) | mk_p4_3d final after the review, both checks passed | lead and independent reviewer: yes | in the queue | in the queue | |
 | 5 | village3d approved on looks; 7 plates in the queue | mk_p5_3d on stand-ins; villagers wait for the owner | | | | |
-| 6 | five to render again (harbour3d h1 h2 h3 without fortress and net, home3d h and home_morn h without moon and blossom) | mk_p6_3d: review fixes running; the end is now in the night street, not at the rock | reviewer: nobody pictured; two must-fix, others decided | | | |
+| 6 | done (after any new render: delete the shot's `*_raw`, then retouch_p6.py) | mk_p6_3d final after the review, both checks passed | lead and independent reviewer: yes (all findings fixed) | in the queue | in the queue | |
 
 - People (sailors, villagers): new look (no cord, earthy cloth, relaxed shoulders) and movement strips sent to the owner on 2026-12-23; full sequences wait for the answer.
 - Then: new versions on Creative Hub (drafts), both versions, and ask the owner for the dates.

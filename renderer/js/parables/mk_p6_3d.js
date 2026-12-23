@@ -1,7 +1,7 @@
 // Musa and al-Khidr, Part 6 «حكمة الأفعال الثلاثة» (18:79-82) as a 3D film. Places rendered in Blender (pipeline/plates3d), eight
 // plates, each camera serves two or three shots: harbour3d.py with the ship of ship3d.py; home3d.py + home_morn.py (one camera, two
 // hours); village3d.py: village_night, village_morn, the cut-away village_cut.
-// The finished plates of the house are retouched by pipeline/plates3d/retouch_p6.py (the tree, black seed heads).
+// The finished plates of the harbour and the house are retouched by pipeline/plates3d/retouch_p6.py (water at the hull, tree, seed heads).
 // LOOK: night blue #0b1a44 with lamp #ff9a3c | dawn sand #d9b89a, sea #2f6f96, sky #e8c3b4, low warm light from the left | blue hour
 //   #59618f, lamp #ffa040, then a warm morning | clay #c08a55 under a blue morning sky, pale gold evenings | the night blue again.
 // PICTURE RULES as in mk_p6.js and the review of 2026-12-23: Musa is only the blue labelled light, al-Khidr only the green one, and
