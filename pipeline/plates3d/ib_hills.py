@@ -4,7 +4,7 @@ Base set for render3d.py; the films use its hours: ib_night.py (Part 1), ib_dawn
 than Nuh's plain (stone houses, reed roofs) and the town of Yunus: dark woven tents, open land, a few low hills. The tafsirs do not name
 the place, so nothing here points to a known one. Only places and objects: no person, no idol or shrine, nothing of a later time. No star,
 moon or sun is in the pictures: the film draws them as one quiet point or a small plain disc, and lets them go down behind these hills
-(BODIES: where they rise and set).
+(they come up over the saddle in the east and go down on the right shoulder of the hill A).
 
 Plan (metres; x right, y away = the west): men sit round a small lamp at (0, 0). West: the hill A, the hill B further off, then open land.
 East: the hills C and D with a low saddle between them. The camp lies on the left side (-x), the open plain on the right.
@@ -60,6 +60,7 @@ CAMS = {
     "e": view((-0.5, 9.6, 1.95), (-0.9, -6.0), 0.385, 56, (1.62, 1.20)),        # the other way, to the east: the saddle where moon and sun come up, the camp on the right
     "c": view((6.6, -1.7, 1.45), (-6.0, 1.3), 0.35, 52, (1.46, 1.18)),          # from the side, low: the lamp, the men, the tents behind them
 }
+FOLD = {"w": {"front": "back", "far": "back", "tents": "back"}, "e": {"front": "back", "gear": "back", "tents": "far"}, "c": {"front": "back", "far": "tents"}}      # few layers: 2, 2 and 3
 MARKS = {"w": [(10.4, 0.3)], "e": [(9.0, -0.9)], "c": [(6.6, 1.2)]}
 WANT = [k for k in CAMS if k in sys.argv] or list(CAMS)
 ROUGH = 1.0 if "plate" in sys.argv else 2.0                                    # looks and drafts: coarser meshes, fewer things, smaller photos (memory)

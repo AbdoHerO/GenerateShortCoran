@@ -30,7 +30,7 @@ ss = y.ss
 
 def ground(x, yy):
     x, yy = np.asarray(x, float), np.asarray(yy, float); far = y.__dict__["_plain"](x, yy); d = np.maximum(np.maximum(-4.6 - x, x - 4.4), np.maximum(-7.5 - yy, yy - 3.9)); k = ss(-d / .5)
-    fl = .045 + .050 * (fbm(x * .55 + 21, yy * .55 + 4, 3) - .5) + .010 * (fbm(x * 3 + 2, yy * 3 + 9, 3) - .5) + .012 * np.exp(-((np.hypot(x, yy) / .9) ** 4)); return fl * k + (far + .16) * (1 - k)
+    fl = .045 + .050 * (fbm(x * .55 + 21, yy * .55 + 4, 3) - .5) + .010 * (fbm(x * 3 + 2, yy * 3 + 9, 3) - .5) + .012 * np.exp(-((np.hypot(x, yy) / .9) ** 4)); return fl * k + (far + .16 + .34 * np.clip((np.hypot(x, yy) - 9) / 14, 0, 1)) * (1 - k)
 
 
 if "_plain" not in y.__dict__:
