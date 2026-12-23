@@ -73,7 +73,7 @@ async function setup(K_, D) {
       cast: (t) => [light('musa', [0, 0], { at: onDeck(1.05, -0.45), h: 2.4, lift: 0.52, tilt: 0.03 }), light('khidr', [0, 0], { at: onDeck(3.30, -0.45), h: 2.4, lift: 0.52, tilt: -0.02 - 0.05 * ss(1.0, 2.2, t) })] },
     // ---- 18:74
     { a: T.deck, b: T.ashore, set: 'cove', id: 'd1', gulls: 3, grade: DAY, cam: (u) => { const e = io(u); return { x: L(0.16, -0.10, e), z: L(0.05, 0.70, e), y: L(0.06, -0.06, e), pitch: -0.6 }; },
-      under: (x, api, t) => x.drawImage(api.set.render(api.id, api.cam, t, ['ship', 'near'], DAY), 0, 0),     // twice: closes the hairline between the two layers
+      under: (x, api, t) => { const im = api.set.render(api.id, api.cam, t, ['ship', 'near'], DAY); for (const [dx, dy] of [[-2, 0], [2, 0], [0, 2], [0, 0]]) x.drawImage(im, dx, dy); },     // closes the hairline between the two layers
       cast: (t) => { const nod = Math.sin(Math.PI * P(t, c[0] + 0.05, c[0] + 1.05)), up = ss(c[0] + 0.65, c[0] + 1.4, t);           // nobody speaks: he leans, the other rises
         return [light('khidr', [6.25, 1.05], { h: 1.7, tilt: -0.05 - 0.10 * ss(T.deck + 0.1, c[0] + 0.4, t), dip: 9 * nod }), light('musa', [6.10, -1.05], { h: 1.7, dip: 22 * (1 - up), tilt: 0.09 * (1 - up) + 0.02 })]; } },
     { a: T.ashore, b: T.shore, set: 'cove', id: 'c1', gulls: 3, grade: DAY, move: rock, cam: (u) => { const e = io(u); return { x: L(-0.05, 0.06, e), z: L(0.10, 0.40, e), y: L(0.04, 0, e), yaw: L(-0.6, 0.9, e), pitch: L(-7.6, -8.6, e), zoom: L(1.29, 1.38, e) }; },
