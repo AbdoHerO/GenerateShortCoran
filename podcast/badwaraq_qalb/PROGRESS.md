@@ -1,8 +1,8 @@
-# Podcast reels (badwaraq_qalb): progress (generated 2026-12-23 06:51 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (badwaraq_qalb): progress (generated 2026-12-23 07:10 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 19 · storyboards 19 · gate passed 19 · pass-2 words 19 · built 18 · published 17
+**Totals:** clips 19 · storyboards 19 · gate passed 19 · pass-2 words 19 · built 19 · published 18
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -23,5 +23,5 @@
 | q15 | إصلاح في ليلة | 46 s | cinematic_25d | yes | PASSED | yes | yes | draft |
 | q16 | أصعبها أول دفعة | 45 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | q17 | أسهل مما تظن | 50 s | cinematic_25d | yes | PASSED | yes | yes | draft |
-| q18 | هاتف بأزرار | 66 s | diorama_3d | yes | PASSED | yes | - | - |
+| q18 | هاتف بأزرار | 66 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | q19 | لا تتأخر في العودة | 40 s | cinematic_25d | yes | PASSED | yes | yes | draft |
