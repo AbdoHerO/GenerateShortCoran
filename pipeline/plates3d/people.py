@@ -775,7 +775,7 @@ class Man:
         g = mesh_ob("floor", [(-9, -9, 0), (9, -9, 0), (9, 9, 0), (-9, 9, 0)], [[0, 1, 2, 3]]); g.visible_camera = False; m = bpy.data.materials.new("floor"); N, _ = nodes(m)      # the sand throws its light back
         N["Principled BSDF"].inputs["Base Color"].default_value = srgb("#c79f6c"); N["Principled BSDF"].inputs["Roughness"].default_value = 1; g.data.materials.append(m); self.floor = g
         sk = skin_mat(w["skin"]); R = self.R = robe(w); rm = cloth_mat("robe", w["base"], w["trim"], w.get("stripe"))
-        self.put("robe", R["v"], R["f"], rm, thick=.0045, at=R["at"]); b = np.array(boundary(R["f"])); self.hem = b[R["v"][b, 2] < w["hem"] + .04]; bare = "cloth" not in w["head"]; hv, hf = head_mesh("cap" in w["head"]); self.hW = weights(hv, ["neck", "head"], 7); self.hW[hv[:, 2] > 1.56] = (0, 1); self.put("face", hv, hf, sk)
+        self.put("robe", R["v"], R["f"], rm, thick=.0045, at=R["at"]); b = np.array(boundary(R["f"])); self.hem = b[R["v"][b, 2] < w["hem"] + .04]; bare = "cloth" not in w["head"]; hv, hf = head_mesh(False); self.hW = weights(hv, ["neck", "head"], 7); self.hW[hv[:, 2] > 1.56] = (0, 1); self.put("face", hv, hf, sk)
         none = lambda v: {"trim": 0 * v[:, 0] + 1, "low": 0 * v[:, 0]}                               # noqa: E731
         if bare:                                                   # a cap or a wound cloth; short hair shows under it
             if "cap" in w["head"]:
@@ -796,7 +796,7 @@ class Man:
         for s_, k in ((1, "L"), (-1, "R")):
             fl = lambda f: f if s_ > 0 else [q[::-1] for q in f]                                    # noqa: E731
             self.put("foot" + k, sv * V(s_, 1, 1) + J["foot" + k], fl(sf), sk); self.put("sole" + k, lv * V(s_, 1, 1) + J["foot" + k], fl(lf), lm)
-            v, f = pipe([J["farm" + k] * u + J["hand" + k] * (1 - u) for u in (.36, .24, .12, 0)], np.array([.031, .031, .030, .0285])); self.put("fore" + k, v, f, sk)
+            v, f = pipe([J["farm" + k] * u + J["hand" + k] * (1 - u) for u in (.20, .15, .08, 0)], np.array([.010, .024, .029, .0285])); self.put("fore" + k, v, f, sk)
             for kind in ("rest", "open", "grip", "hold"):
                 v, f = hand_mesh(kind); self.put(f"hand{k}_{kind}", v * V(s_, 1, 1) + J["hand" + k], fl(f), sk)
         self.props = []; self.pm = {"rope": flat_mat("rope", "#b9945c", .9), "wood": wood_mat()}

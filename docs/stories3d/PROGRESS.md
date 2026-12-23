@@ -17,7 +17,7 @@
 Plan (verses, parts, look, shot list, picture decisions): `docs/stories3d/PLAN_PROPHETS.md`, sent to the owner as a PDF. Story file:
 `pipeline/story/yunus.json` (six parts; narration from Al-Muyassar and, in four places, As-Sa'di: `"tafsir": "91"`).
 - Gate: ONE test scene (Part 2 «وسط الأمواج», 28 s, voice and recitation ready in data/story_movie/yunus_p2) is shown to the owner before the rest is built.
-- State: ad-Dussary joins 37:139-140-141 (recited together, end of Part 1); the two pieces of Part 2 are voiced; the sets `storm3d.py` and `deep3d.py` are being designed by the writer of Musa's Part 3.
+- State (11:30): sets, sea and sounds done, draft checked by the lead (narration heard 100 %, -14.4 LUFS); final plates in the queue (s1 s2 done); waits only for sailor1-3 `stand`, then set + motion check, then `video yunus 2`. Six parts because ad-Dussary joins 37:139-140-141.
 - Before any other part: `audit_surah.py` for 37, 21, 68 (joined verses), then a verified storyboard of each passage for `prepare.py`.
 
 ## Held video exports (23 Dec, 11:16)

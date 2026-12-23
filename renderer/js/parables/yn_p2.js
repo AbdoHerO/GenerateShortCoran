@@ -40,8 +40,15 @@ async function setup(K_, D) {
   const ride = (t) => { const r = sea.ride(0, 0, 0, 20, now(t)); return { z: 0.95 * r.z, pitch: 0.86 * r.pitch, roll: 0.6 * r.roll }; };
   const hook = [S * 0.05, 0, deckZ(0.05) + 1.62 * S], swing = (t) => 0.13 * Math.sin(t * 2.3) + 0.05 * Math.sin(t * 3.7 + 1);
   const LAMP = (r, k) => ({ p: [0.1, 0, hook[2] - 0.5 + r.z], k });
-  const afloat = (t) => { const r = ride(t); return { ship: { z: r.z, roll: r.pitch, pivot: [0, 0, 0] }, lamp: { z: r.z, roll: r.pitch + 0.8 * swing(t), pivot: hook } }; };
-  const storm = (k) => (t) => { const r = ride(t); return sea.at(now(t), { hull: { heading: 0, scale: S, z: r.z + Z0, foam: 1 }, lamp: LAMP(r, k), sky: SKY, mist: MIST }); };
+  // the ship pitches in the plane of the picture; the hook goes with the mast, and the lamp hangs from the hook
+  const tip = (id, p, a) => { const m = F.sets.storm3d.meta(id), h = p[0] * m.r[0] + p[1] * m.r[1], d = h * Math.cos(a) - p[2] * Math.sin(a) - h; return [p[0] + d * m.r[0], p[1] + d * m.r[1], h * Math.sin(a) + p[2] * Math.cos(a)]; };
+  const hang = (t) => 0.25 * ride(t).pitch + 0.8 * swing(t);                                  // it stays nearer to upright than the mast
+  const afloat = (id) => (t) => { const r = ride(t), o = tip(id, hook, r.pitch); return { ship: { z: r.z, roll: r.pitch, pivot: [0, 0, 0] }, lamp: { x: o[0] - hook[0], y: o[1] - hook[1], z: o[2] - hook[2] + r.z, roll: hang(t), pivot: hook } }; };
+  // seen from far the lamp is only a white point: its flame's colour and a small warm halo in the wet air
+  const halo = (c, api, t, k) => { const v = ride(t), o = tip(api.id, hook, v.pitch), e = tip(api.id, [0, 0, -0.52], hang(t)), q = api.project([o[0] + e[0], o[1] + e[1], o[2] + e[2] + v.z]), f = 1 + 0.10 * Math.sin(t * 11) + 0.07 * Math.sin(t * 17 + 2);
+    c.save(); for (const [mode, R, col, a] of [['multiply', 0.30, '255,176,84', 0.95], ['screen', 1.5, '255,150,60', 0.42 * k * f], ['screen', 0.42, '255,190,110', 0.55 * k * f]]) { const w = Math.max(3, R * q.k), g = c.createRadialGradient(q.x, q.y, 0, q.x, q.y, w); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(mode === 'multiply' ? 0.55 : 0.25, `rgba(${col},${mode === 'multiply' ? a : a * 0.45})`); g.addColorStop(1, `rgba(${col},0)`); c.globalCompositeOperation = mode; c.fillStyle = g; c.fillRect(q.x - w, q.y - w, 2 * w, 2 * w); } c.restore(); };
+  const lean = (id, t) => ({ roll: ride(t).pitch, r: F.sets.storm3d.meta(id).r, pivot: -Z0 });
+  const storm = (k, id) => (t) => { const r = ride(t); return sea.at(now(t), { hull: { heading: 0, scale: S, z: r.z + Z0, foam: 1, ...(id ? { lean: lean(id, t) } : {}) }, lamp: LAMP(r, k), sky: SKY, mist: MIST }); };
   // a camera that floats: h metres straight up in the world
   const rise = (st, id, c, h) => { const m = st.meta(id); return { ...c, y: (c.y || 0) + h * m.u[2], z: (c.z || 0) + h * m.f[2] }; };
   const aim = (st, id, c, p, x, y) => { const o = { yaw: 0, pitch: 0, ...c }; for (let i = 0; i < 6; i++) { const cam = st.camera(id, o), s = st.project(cam, p), k = 57.3 * cam.tan[1] / 960; o.yaw += (s.x - x) * k; o.pitch -= (s.y - y) * k; } return o; };
@@ -93,18 +100,18 @@ async function setup(K_, D) {
       c.strokeStyle = `rgba(176,214,224,${(0.75 * a).toFixed(3)})`; c.lineWidth = Math.max(0.8, R * 0.16); c.fillStyle = `rgba(120,180,200,${(0.10 * a).toFixed(3)})`; c.beginPath(); c.arc(p.x, p.y, R, 0, 7); c.fill(); c.stroke(); c.fillStyle = `rgba(225,245,250,${(0.8 * a).toFixed(3)})`; c.beginPath(); c.arc(p.x - R * 0.35, p.y - R * 0.35, Math.max(0.6, R * 0.18), 0, 7); c.fill(); } c.restore(); };
 
   const shots = [
-    { a: 0, b: T.waves, set: 'storm3d', id: 's1', layers: ['water', 'ship', 'lamp'], grade: NIGHT, water: storm(5), move: afloat, drift: 0.0016,
+    { a: 0, b: T.waves, set: 'storm3d', id: 's1', layers: ['water', 'ship', 'lamp'], grade: NIGHT, water: storm(5, 's1'), move: afloat('s1'), drift: 0.0016,
       cam: (u, t) => { const e = io(u), w = wash(53, -80, t); const r = ride(t), c = rise(O('storm3d'), 's1', { zoom: L(1, 1.05, e) }, Math.max(0.55 * w, sea.clear(55, -83, -55, 83, now(t)) - 2.6)); return rise(O('storm3d'), 's1', aim(O('storm3d'), 's1', c, [0, 0, 2.2 + 0.7 * r.z], L(500, 540, e), 905), 0); },
-      over: (c, api, t) => { sea.spray(c, api, now(t), { at: [22, -34], span: 90, n: 900, size: 1.6, a: 0.5 }); swell(c, K.ease.inOutSine(P(t, T.waves - 0.42, T.waves)), t, 0); } },
-    { a: T.waves, b: T.deck, set: 'storm3d', id: 's2', layers: ['water', 'ship', 'lamp'], grade: NIGHT, water: storm(2.2), move: afloat, drift: 0.0016,
+      over: (c, api, t) => { halo(c, api, t, 1); sea.spray(c, api, now(t), { at: [22, -34], span: 90, n: 900, size: 1.6, a: 0.5 }); swell(c, K.ease.inOutSine(P(t, T.waves - 0.42, T.waves)), t, 0); } },
+    { a: T.waves, b: T.deck, set: 'storm3d', id: 's2', layers: ['water', 'ship', 'lamp'], grade: NIGHT, water: storm(2.2, 's2'), move: afloat('s2'), drift: 0.0016,
       cam: (u, t) => { const e = io(u), h = Math.max(0.45 * wash(-18, -31, t), sea.clear(-18, -31, 19, 31, now(t)) - 1.6), r = ride(t); const c = aim(O('storm3d'), 's2', rise(O('storm3d'), 's2', { x: L(-0.4, 0.6, e), zoom: L(1, 1.06, e) }, h), [0.5, 0, 1.2 + 0.75 * r.z], 545, 800); return c; },
-      over: (c, api, t) => { sea.spray(c, api, now(t), { at: [-6, -10], span: 46, n: 900, size: 1.0, a: 0.55 }); swell(c, 1 - K.ease.inOutSine(P(t, T.waves, T.waves + 0.5)), t, 1); } },
+      over: (c, api, t) => { halo(c, api, t, 0.7); sea.spray(c, api, now(t), { at: [-6, -10], span: 46, n: 900, size: 1.0, a: 0.55 }); swell(c, 1 - K.ease.inOutSine(P(t, T.waves, T.waves + 0.5)), t, 1); } },
     deckShot(T.deck, T.load),
     { a: T.load, b: T.fear, set: 'storm_deck', id: 'k2', layers: ['water', 'ship'], grade: NIGHT, water: storm(1.4), world: board, drift: 0.0016, focus: (u) => ({ dist: L(4.3, 4.0, u), k: 1.4 }),
       cam: (u, t) => ({ x: L(-0.14, 0.12, u), z: L(0.06, -0.06, u), yaw: L(-1.2, 1.0, u), zoom: L(1.0, 1.05, u), roll: 14 * ride(t).roll }) },
     deckShot(T.fear, T.water),
-    { a: T.water, b: T.dive, set: 'storm3d', id: 'w1', layers: ['water', 'ship'], grade: NIGHT, move: afloat,
-      water: (t) => { const r = ride(t), h = wash(...SPOT, t); return sea.at(now(t), { hull: { heading: 0, scale: S, z: r.z + Z0, foam: 0.8 }, lamp: LAMP(r, 0.35), sky: SKY, mist: MIST, ring: { p: SPOT, t0: now(T.water) - 0.75, k: 0.55 }, ripple: 0.8, under: { p: [...SPOT, h + fallen(t) + 0.7], k: 0.9 } }); },
+    { a: T.water, b: T.dive, set: 'storm3d', id: 'w1', layers: ['water', 'ship'], grade: NIGHT, move: afloat('w1'),
+      water: (t) => { const r = ride(t), h = wash(...SPOT, t); return sea.at(now(t), { hull: { heading: 0, scale: S, z: r.z + Z0, foam: 0.8, lean: lean('w1', t) }, lamp: LAMP(r, 0.35), sky: SKY, mist: MIST, ring: { p: SPOT, t0: now(T.water) - 0.75, k: 0.55 }, ripple: 0.8, under: { p: [...SPOT, h + fallen(t) + 0.7], k: 0.9 } }); },
       cam: (u, t) => { const h = wash(...SPOT, t), d = K.ease.inCubic(P(t, T.dive - 0.42, T.dive)); return rise(O('storm3d'), 'w1', { ...aim(O('storm3d'), 'w1', { zoom: L(1, 1.08, io(u)) }, [SPOT[0], SPOT[1], fallen(t) + 0.8], L(500, 560, u), 850) }, h - 4.30 * d); },
       cast: (t) => [light('yunus', 0, { at: [...SPOT, wash(...SPOT, t) + fallen(t)], float: true, blur: L(3, 9, P(t, T.water, T.dive)), alpha: L(0.80, 0.45, P(t, T.water, T.dive)), tilt: 0.06 * Math.sin(t * 4) })] },
     { a: T.dive, b: dur + 1, set: 'deep3d', id: 'd1', layers: ['water'], grade: DEEP, cam: (u, t) => deepCam(t),
@@ -117,5 +124,5 @@ async function setup(K_, D) {
 export default {
   style: 'story', setup, draw: (c, t) => F.draw(c, t), empty: (t) => F.empty(t),
   hookRegion: { top: 250, bottom: 690 }, hookBias: 0.12, endRegion: { top: 220, bottom: 1180 }, endBias: 0.2,
-  scrim: 0.22, vignette: 0.30, grain: 0.02,
+  scrim: 0.22, hookShimmer: 0, vignette: 0.30, grain: 0.02,
 };

@@ -13,7 +13,8 @@
 //       labelAt(key, t)      -> [x, y] screen point under which the label of D.labels[key] sits (or null)
 //       labelStyle 'plain' | 'chip', labelHalo, hookRegion {top,bottom}, hookBias, endRegion {top,bottom}, endBias,
 //       scrim (0..1 dark band behind texts), scrimCol 'r,g,b', vignette, grain, coverBrand (false hides it),
-//       hookScrim, hookScrimCol (the band behind the cover's title alone), hookLabel (colour of the series line: a bright sky) }
+//       hookScrim, hookScrimCol (the band behind the cover's title alone), hookLabel (colour of the series line: a bright sky),
+//       hookShimmer: 0 (no gleam over the cover title: in a dark sky it reads as a moon) }
 //     The core then draws, over the picture: the cover/hook (title ar+en, «حديث صحيح», brand) from t = 0 to the hook
 //     card's end, the labels in their time windows, the hadith pages (+ source block on the last page), the brand.
 //  3. node renderer/render.mjs sheet|video --page parable.html --data data/h_<id>_P/render_data.json ...
@@ -1099,7 +1100,7 @@ function drawText(t, tv = t) {
     drawScrim(TX.hookTop, TX.hookTop + TX.hook.h, (SCENE.hookScrim ?? SCENE.scrim ?? 0.3) * outA, SCENE.hookScrimCol || SCENE.scrimCol);
     const shimmer = prog(t, 1.0, 2.6);
     drawBlock(TX.hook, W / 2, TX.hookTop - (1 - outA) * 30, outA, (it) => ({ p: 1, a: 1 }));
-    if (shimmer > 0 && shimmer < 1) glow(ctx, lerp(W + 100, -100, ease.inOutSine(shimmer)), TX.hookTop + TX.hook.h * 0.45, 160, '#ffe2a8', 0.25 * Math.sin(Math.PI * shimmer), 'lighter', 0.6);
+    if (shimmer > 0 && shimmer < 1 && SCENE.hookShimmer !== 0) glow(ctx, lerp(W + 100, -100, ease.inOutSine(shimmer)), TX.hookTop + TX.hook.h * 0.45, 160, '#ffe2a8', 0.25 * Math.sin(Math.PI * shimmer), 'lighter', 0.6);
     if (SCENE.coverBrand !== false) {
       if (LOGO) drawLogo(W / 2, 128, 150, outA, t);
       else drawBlock(TX.brandSmall, W / 2, 118, outA, () => ({ p: 1, a: 1 }));
