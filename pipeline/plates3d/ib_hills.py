@@ -62,6 +62,7 @@ CAMS = {
 }
 MARKS = {"w": [(10.4, 0.3)], "e": [(9.0, -0.9)], "c": [(6.6, 1.2)]}
 WANT = [k for k in CAMS if k in sys.argv] or list(CAMS)
+ROUGH = 1.0 if "plate" in sys.argv else 2.0                                    # looks and drafts: coarser meshes, fewer things, smaller photos (memory)
 
 
 def seen(x, y, size=5.0):
@@ -115,7 +116,7 @@ def tent(s, x, y, w=8.0, d=4.4, rz=0.0, seed=0, layer="tents", lit=0.0, bays=3, 
     q = seen(x, y, w * 0.6)
     if q > 1e8:
         return
-    rg = np.random.default_rng(700 + seed); step = float(np.clip(0.005 * q, 0.06, 0.22)); c, sn = math.cos(rz), math.sin(rz); W2, D2 = w / 2, d / 2; du = (w - 2.4) / bays; ex = W2 - 1.2; g0 = s.gz(x, y)
+    rg = np.random.default_rng(700 + seed); step = float(np.clip(0.005 * q, 0.06, 0.22)) * ROUGH ** 0.6; c, sn = math.cos(rz), math.sin(rz); W2, D2 = w / 2, d / 2; du = (w - 2.4) / bays; ex = W2 - 1.2; g0 = s.gz(x, y)
     G = lambda a, b: ground(x + a * c - b * sn, y + a * sn + b * c)                                             # noqa: E731
     out = lambda a, b, z: np.stack([x + a * c - b * sn, y + a * sn + b * c, z], -1)                             # noqa: E731
 
@@ -173,7 +174,7 @@ def bush(s, x, y, h, seed, layer="back"):
 
 def land(s, tint, far, glow):
     """The open ground, the hills (each its own finer mesh), very low far hills all round."""
-    u = np.linspace(-1, 1, 660); q = np.sign(u) * (56 * np.abs(u) + 2700 * np.abs(u) ** 9); X, Y = np.meshgrid(q, q, indexing="ij"); Z = ground(X, Y); m = np.zeros_like(X)
+    u = np.linspace(-1, 1, int(660 / ROUGH ** 0.7)); q = np.sign(u) * (56 * np.abs(u) + 2700 * np.abs(u) ** 9); X, Y = np.meshgrid(q, q, indexing="ij"); Z = ground(X, Y); m = np.zeros_like(X)
     for h in HILLS:
         m = np.maximum(m, ss(_hill(X, Y, h)[1] * 6))
     r = np.hypot(X / 1.1, Y) + 1.6 * (fbm(X * 0.4, Y * 0.4 + 40, 3) - 0.5); at = {"st": 1.0 - 0.30 * np.clip((fbm(X * 0.10 + 5, Y * 0.12, 5) - 0.42) / 0.25, 0, 1) + 0.28 * (fbm(X * 0.9, Y * 0.9 + 11, 4) - 0.5), "road": 0.75 * np.clip((5.2 - r) / 2.4, 0, 1), "rut": 0}
@@ -181,7 +182,7 @@ def land(s, tint, far, glow):
     for k, h in enumerate(HILLS):
         if seen(h[0], h[1], h[2]) > 1e8:
             continue
-        a = np.linspace(-1.42 * h[2], 1.42 * h[2], 420); b = np.linspace(-1.42 * h[3], 1.42 * h[3], 260); A, B = np.meshgrid(h[0] + a, h[1] + b, indexing="ij"); z = ground(A, B); mk = _hill(A, B, h)[1]
+        a = np.linspace(-1.42 * h[2], 1.42 * h[2], int(420 / ROUGH ** 0.7)); b = np.linspace(-1.42 * h[3], 1.42 * h[3], int(260 / ROUGH ** 0.7)); A, B = np.meshgrid(h[0] + a, h[1] + b, indexing="ij"); z = ground(A, B); mk = _hill(A, B, h)[1]
         o = lib3d.mesh_grid(f"hill{k}", A, B, z - 0.9 * ss(1 - mk * 9), {"tone": np.clip(0.52 + 0.9 * (fbm(A * 0.09 + k, B * 0.09, 4) - 0.5) + 0.5 * (fbm(A * 0.02, z * 0.55 + k, 3) - 0.5), 0, 1)}); o.data.materials.append(mat); s.add(o, "back")
     mat = bpy.data.materials.new("hills"); N, L = nodes(mat); b = N["Principled BSDF"]; b.inputs["Base Color"].default_value = (*[c * 0.8 for c in far], 1); b.inputs["Roughness"].default_value = 1; em = N.new("ShaderNodeEmission"); em.inputs[0].default_value = (*far, 1); em.inputs[1].default_value = glow
     mx = N.new("ShaderNodeMixShader"); mx.inputs[0].default_value = 0.66; L.new(b.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], N["Material Output"].inputs[0])
@@ -197,6 +198,8 @@ TENTS = [(-11.6, 0.8, 8.6, 4.4, math.pi / 2 - 0.10, 3, 1.0), (-13.8, 11.6, 8.0, 
 
 def camp(s, lit=0.0, tint=(1.36, 1.20, 0.96), far=(0.55, 0.52, 0.56), glow=0.6):
     """Everything. lit: the small lamps (night)."""
+    if ROUGH > 1:
+        s.sc.render.use_simplify = True; s.sc.cycles.texture_limit_render = "1024"
     land(s, tint, far, glow); lamp(s, 0.0, 0.0, lit)
     for k, (x, y, w, d, rz, b, on) in enumerate(TENTS):
         tent(s, x, y, w, d, rz, k, "tents" if k < 4 else "far", lit * on, b, 0.30 + 0.10 * (k % 3))
@@ -209,7 +212,7 @@ def camp(s, lit=0.0, tint=(1.36, 1.20, 0.96), far=(0.55, 0.52, 0.56), glow=0.6):
     for h in HILLS:                                                                                             # rocks and shrubs on the hills
         if seen(h[0], h[1], h[2]) > 1e8:
             continue
-        a, d = rg.uniform(-1, 1, (150, 2)), rg.random(150)
+        k = int(150 / ROUGH); a, d = rg.uniform(-1, 1, (k, 2)), rg.random(k)
         for (p, r), e in zip(a, d):
             x, y = h[0] + p * h[2] * 1.05, h[1] + r * h[3] * 1.05
             if np.hypot(p, r) > 1.1:
@@ -218,9 +221,9 @@ def camp(s, lit=0.0, tint=(1.36, 1.20, 0.96), far=(0.55, 0.52, 0.56), glow=0.6):
                 o = (b2, b4)[int(e * 100) % 2][0]; s.put(o, x, y, rg.uniform(1.0, 3.4) / max(o["size"]), rg.uniform(0, 6.3), 0.5)
             else:
                 bush(s, x, y, rg.uniform(0.7, 1.7), int(e * 1000))
-    for _ in range(150):                                                                                        # low shrubs, far apart, over the land
+    for _ in range(int(150 / ROUGH)):                                                                                        # low shrubs, far apart, over the land
         x, y = rg.uniform(-70, 70), rg.uniform(-80, 90)
         if math.hypot(x, y) > 12 and not any(math.hypot(x - t[0], y - t[1]) < 7 for t in TENTS) and seen(x, y, 1) < 1e8:
             bush(s, x, y, rg.uniform(0.35, 0.95), int(rg.integers(1000)))
-    v.pebbles(s, 260, (-14, 16, -20, 22), 1, (0.03, 0.17), keep=lambda x, y: seen(x, y, 0.5) < 32 and math.hypot(x, y) > 1.2)
+    v.pebbles(s, int(260 / ROUGH), (-14, 16, -20, 22), 1, (0.03, 0.17), keep=lambda x, y: seen(x, y, 0.5) < 32 and math.hypot(x, y) > 1.2)
     v.tufts(s, [p for p in ((3.4, 3.6), (4.6, 5.8), (-3.8, 4.4), (-4.4, -4.6), (3.7, -5.0), (5.6, -2.6), (-6.4, 7.6), (1.9, 7.2), (-1.6, -7.4), (6.9, 10.9), (-5.2, 13.4), (2.6, 12.6), (-2.8, -13.0), (5.1, -14.2), (-7.2, -4.0), (8.8, 5.0)) if seen(*p, 1) < 1e8], 3, (6, 13), 0.55, (0.20, 0.46))

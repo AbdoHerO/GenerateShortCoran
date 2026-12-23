@@ -270,9 +270,9 @@ def build(kinds, lo):
     out = ROOT / "data/plates3d" / ("_lo/herd" if lo else "herd")
     for name in kinds or KINDS:
         B = None
-        for vw in VIEWS:
+        for vw in VIEWS if name not in ("camel_m", "camel_f", "cattle_m") else ("up",):              # only what the film shows
             d = out / name / vw
-            if (d / "meta.json").exists() and not lo:
+            if (d / "meta.json").exists() and not (lo and kinds):              # a draft of a named kind is always drawn again
                 continue
             t0 = time.time(); B = B or Beast(name, lo); shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True); B.view(vw, .5 if lo else 1); n = 12 if lo else N; box = B.frame([i / n for i in range(n)])
             for i in range(n):

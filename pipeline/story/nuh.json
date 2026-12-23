@@ -510,7 +510,7 @@
       ]
      }
     ],
-    "sfx": []
+    "sfx": [{"type": "wind", "start": 0.0, "end": 61.31, "gain": 0.08}, {"type": "brook", "start": 0.0, "end": 23.9, "gain": 0.5}, {"type": "steps", "start": 23.75, "end": 26.47, "period": 0.34, "offset": 23.85, "gain": 0.05}, {"type": "steps", "start": 26.3, "end": 29.2, "period": 0.27, "offset": 26.4, "gain": 0.09}, {"type": "brook", "start": 46.9, "end": 61.31, "gain": 0.22}, {"type": "waves", "start": 48.2, "end": 61.31, "gain": 0.16}]
    },
    {
     "n": 5,
@@ -588,7 +588,7 @@
       ]
      }
     ],
-    "sfx": []
+    "sfx": [{"type": "wind", "start": 0.0, "end": 93.38, "gain": 0.08}, {"type": "rain", "start": 3.6, "end": 9.2, "gain": 0.2}, {"type": "waves", "start": 3.6, "end": 12.6, "gain": 0.22}, {"type": "brook", "start": 12.2, "end": 15.4, "gain": 0.25}]
    },
    {
     "n": 7,
