@@ -42,7 +42,7 @@ Blender python: `BP=data/plates3d/_bvenv/bin/python` (`bash pipeline/plates3d/se
 - **Memory**: Blender takes 3.5–5 GB of 15. `render3d.py` waits for its turn by itself (`lib3d.gate`: one plate and one look at a
   time, and enough free memory); any other script that opens Blender must call `lib3d.gate("look")` or `lib3d.gate("plate")` before it
   builds its scene. **Every draft and every browser check beside the queue starts through `bash pipeline/plates3d/draft.sh <command>`** (one at a time on the machine, waits for
-  6.5 GB; `MEM_GB=3` before it for a browser): a draft without it stopped the export of a film on 23 Dec. Render looks of several shots in ONE call (the set is built once). A shot is finished only when its `meta.json`
+  4.5 GB; `MEM_GB=3` before it for a browser): a draft without it stopped the export of a film on 23 Dec. Render looks of several shots in ONE call (the set is built once). A shot is finished only when its `meta.json`
   exists; run a killed plate again, finished layers are kept.
 - **More assets**: `python3 -I pipeline/plates3d/fetch_assets.py list model wood` / `model:<id> tex:<id> hdri:<id>`. Poly
   Haven only (CC0). Add what you use to STANDARD.

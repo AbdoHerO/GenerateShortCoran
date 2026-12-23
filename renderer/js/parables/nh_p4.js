@@ -34,8 +34,8 @@ async function setup(K_, D) {
   const L = K.lerp, io = K.ease.inOutSine, P = K.prog, dur = D.duration, N = D.narration, W = D.quran[0].words, mid = (a, b) => (a + b) / 2, own = real(K), last = N[N.length - 1];
   const T = { near: K.card('hook').end + 0.15, floor: mid(N[0].end, W[0].s), pour: W[4].s - 0.10, load: W[6].s - 0.12, by: W[10].s - 0.10, hull: W[13].s - 0.10, men: W[19].s - 0.12, say: mid(W[W.length - 1].e, last.start), still: last.marks[8][1] - 0.10, out: K.card('outro').start };
   if (K.told?.length === 4) { const V = K.told, at = toScene(K), w = (n, i) => V[n].marks[i][1]; T.floor = T.pour = T.load = at(mid(V[0].end, V[1].start)); Object.assign(T, { by: at(w(1, 8) - 0.1), hull: at(w(1, 13) - 0.1), men: at(mid(V[1].end, V[2].start)), say: at(mid(V[2].end, V[3].start)), still: at(w(3, 8) - 0.1) }); }
-  const GREY = { sat: 1.0, con: 0.34, expo: 1.16, tint: [1.0, 1, 1.0] }, st = (n) => F.sets[n];
-  const H = await herd(K, [...['sheep', 'goat', 'cattle', 'camel', 'partridge'].flatMap((k) => ['m', 'f'].map((s) => `${k}_${s}:${/camel|cattle_m/.test(k + '_' + s) ? 'up' : 'up,by'}`)), 'oven:o1'], { base: D.baseHerd, grade: GREY });
+  const GREY = { sat: 0.84, con: 0.34, expo: 1.14, tint: [0.98, 1, 1.03] }, st = (n) => F.sets[n];
+  const H = await herd(K, [...['sheep', 'goat', 'cattle', 'camel', 'partridge'].flatMap((k) => ['m', 'f'].map((s) => `${k}_${s}:${/camel|cattle_m/.test(k + '_' + s) ? 'up' : 'up,by'}`)), 'oven:o1'], { base: D.baseHerd, grade: { ...GREY, sat: 0.92, expo: 1.02 } });
 
   // ---- the oven. The level is the height of the water over the floor's mean
   const film0 = ocean({ seed: 7, waves: [[2.6, 0.006, 0], [1.4, 0.004, 40], [0.9, 0.003, -50]], chop: 0.05, wind: 250 }), MUD = { deep: '#7b6c54', crest: '#93866c', body: 0.2, sky: { dir: [-0.35, 0.8, 0.42], dark: '#6b7579', low: '#a7b0b1', light: '#d2d9da', k: 0.25 }, foam: '#d8d8cf', foamK: 0.35, mist: '#a5adae', haze: 0.006, ripple: 0.22 };
@@ -50,7 +50,7 @@ async function setup(K_, D) {
   const walk = (view, a, list) => (t) => list.map(([k, s, r]) => { const d = PACE * (own(t) - own(a)), q = H.step(k, view); return H.beast(k, view, { at: on(s + d, r), ph: (s + d) / q.stride + r }); });
   const UP = [['camel_m', 17.0, -0.55], ['camel_f', 15.6, 0.45], ['cattle_m', 12.4, -0.55], ['cattle_f', 11.3, 0.50], ['goat_m', 8.9, -0.50], ['goat_f', 8.3, 0.42], ['sheep_m', 6.4, -0.48], ['sheep_f', 5.7, 0.45], ['partridge_m', 4.2, -0.15], ['partridge_f', 3.8, 0.4]];
   const BY = [['cattle_f', 6.1, -0.60], ['sheep_m', 4.35, 0.30], ['sheep_f', 3.75, -0.55], ['partridge_m', 3.05, 0.75], ['partridge_f', 2.75, 0.35], ['goat_m', 2.0, -0.45], ['goat_f', 1.35, 0.35]];
-  const men = await people(K, ['villager1:~stand,~turn', 'villager2:stand,turn', 'villager3:stand,turn'], { grade: { ...GREY, sat: 0.80, expo: 0.98, con: 0.24 }, sun: null, base: D.basePeople });
+  const men = await people(K, ['villager1:stand,turn', 'villager2:stand,turn', 'villager3:stand,turn'], { grade: { ...GREY, sat: 0.80, expo: 0.98, con: 0.24 }, sun: null, base: D.basePeople });
   const flat = ocean({ seed: 3, waves: [[7, 0.018, 0], [4.1, 0.014, 35], [2.2, 0.009, -45]], chop: 0.12, wind: 160 }), tide = (t) => t < T.still ? -0.6 : L(-0.16, 0.40, io(P(t, T.still - 1.5, T.out + 2.5)));
   const him = (at, t, o = {}) => light('nuh', 0, { at, tilt: 0.012 * Math.sin(own(t) * 1.1), ...o }), HERE = [-12.6, -0.6], HIGH = on(18.2, 0);
   // his light on the boards and, softly, on the water below

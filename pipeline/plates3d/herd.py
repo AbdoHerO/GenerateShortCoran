@@ -50,7 +50,7 @@ GOAT = dict(
 CATTLE = dict(
     quad(1.32, [(-.55, .17, .98), (-.39, .20, .74), (-.66, .165, .470), (-.60, .165, .145), (-.55, .165, .024)], [(.48, .12, .88), (.37, .155, .69), (.39, .160, .400), (.39, .160, .140), (.445, .160, .024)], ((.21, .145, .058, .040, .050), (.135, .094, .054, .040, .050)), 1.12, lift=.085, T=1.55),
     body=[(-.82, 1.10, .06, .07), (-.77, 1.07, .19, .19), (-.62, 1.03, .27, .275), (-.32, .96, .325, .345), (.03, .93, .335, .365), (.34, .95, .295, .360), (.56, .98, .215, .300), (.70, .99, .13, .19), (.76, .99, .04, .06)],
-    neck=([(.50, 1.08), (.76, 1.20), (1.00, 1.30)], (.245, .190, .135)), head=((.98, 1.335), (1.37, 1.03)), hr=(.130, .118, .080, .070), ear=(.190, .060, -.10), tail=("long", (-.80, 1.17), .030, .78),
+    neck=([(.50, 1.04), (.76, 1.14), (.98, 1.25)], (.285, .235, .165)), head=((.955, 1.295), (1.32, .985)), hr=(.150, .138, .108, .098), ear=(.215, .072, -.22), tail=("long", (-.80, 1.17), .030, .78),
     wool=.004, coat=("#8d6c4e", "#6d5139"), face="#6b5039", legc="#7d6048", hoof="#2b221c")
 CAMEL = dict(
     quad(1.85, [(-.55, .15, 1.42), (-.40, .17, 1.08), (-.66, .145, .690), (-.60, .145, .170), (-.53, .145, .035)], [(.46, .11, 1.27), (.36, .14, 1.04), (.38, .145, .610), (.38, .145, .165), (.455, .145, .035)], ((.20, .130, .062, .045, .070), (.125, .088, .062, .045, .070)), 1.45, lift=.10, pace=True, T=1.90),
@@ -291,8 +291,8 @@ def look(out, jobs):
             t0 = time.time(); was.step(q); was.shoot(out / f"herd_{name}_{vw}_{q}.png", box, 12); print(name, vw, q, box, round(time.time() - t0, 1), "s", flush=True)
 
 
-if __name__ == "__main__" and not lib3d._GATES:                     # wait for our turn, then run the file as it is by then
+if __name__ == "__main__":                    # wait for our turn, then run the file as it is by then
     import runpy
-    lib3d.gate("plate" if sys.argv[1] == "build" else "look", 2.5); runpy.run_path(__file__, run_name="__main__")
-elif __name__ == "__main__":
+    lib3d.gate("plate" if sys.argv[1] == "build" else "look", 2.5); runpy.run_path(__file__, run_name="herd_now")
+elif __name__ == "herd_now":
     look(Path(sys.argv[2]), sys.argv[3:]) if sys.argv[1] == "look" else build(sys.argv[2:], sys.argv[1] == "draft")
