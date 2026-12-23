@@ -51,11 +51,11 @@ async function setup(K, D) {
   // ---- the far shadow behind him, high and wide; it only goes past
   const farCam = (t) => { const u = P(t, T.far, T.night); return aim(d1(), 'd1', from(L(-2.6, -1.2, u), L(-19.5, -17.2, u), HIM[2] - 2.2), HIM, L(470, 500, u), 1090); };
   const shadow = (t) => { const s = t - T.far, cam = d1().camera('d1', farCam(t)), x = L(0.42, 0.10, P(t, T.far, T.night)) * cam.tan[0], y = 0.42 * cam.tan[1], d = 70; return { p: [0, 1, 2].map((i) => cam.p[i] + d * (cam.f[i] + x * cam.r[i] + y * cam.u[i])), head: 192, swim: 2 + s * 1.5 }; };
-  // the light breathes with the recited words: up in a quarter of a second, slowly down again
+  // the light is steady; only with the words of his own call (from the 15th word of 21:87) it breathes, very little
   // (told, not recited, on YouTube: there it only breathes, slowly)
-  const breath = (t) => K.warp ? 0.55 * (0.5 - 0.5 * Math.cos((own(t) - own(T.call)) * 1.45)) * ss(T.call, T.call + 0.8, t) * (1 - ss(T.said, T.said + 0.8, t)) : W.reduce((v, w) => Math.max(v, ss(w.s - 0.12, w.s + 0.25, t) * Math.exp(-Math.max(0, t - w.s - 0.25) * 1.0)), 0) * (1 - ss(T.said, T.said + 0.8, t));
+  const breath = (t) => K.warp ? 0.5 * (0.5 - 0.5 * Math.cos((own(t) - own(T.call)) * 1.45)) * ss(T.call, T.call + 0.8, t) * (1 - ss(T.said, T.said + 0.8, t)) : W.slice(14).reduce((v, w) => Math.max(v, ss(w.s - 0.12, w.s + 0.25, t) * Math.exp(-Math.max(0, t - w.s - 0.25) * 1.0)), 0) * (1 - ss(T.said, T.said + 0.8, t));
   const speed = (t) => { const a = eye(t - 0.012), b = eye(t + 0.012); return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; };
-  const him = (t, o = {}) => light('yunus', 0, { at: HIM, float: true, say: 0.55 * breath(t), tilt: 0.04 * Math.sin(own(t) * 0.9), ...o });
+  const him = (t, o = {}) => light('yunus', 0, { at: HIM, float: true, say: 0.24 * breath(t), tilt: 0.04 * Math.sin(own(t) * 0.9), ...o });
   // air around the lens as it goes under
   const air = (c, t) => { const s = t - T.sea; if (s < 0 || s > 1.4) return; c.save(); for (let i = 0; i < 120; i++) { const r = (k) => K.rnd(i, k + 40), t0 = 0.55 * r(1) * r(1), g = s - t0; if (g < 0 || g > 0.9) continue; const R = 3 + 26 * r(2) ** 3, x = 1080 * r(3) + 24 * Math.sin(g * 11 + i), y = 1950 - 2300 * r(4) ** 0.7 * g - 420 * g * g - 900 * r(5) * (0.3 + g), a = Math.min(1, g * 9) * (1 - g / 0.9);
     c.strokeStyle = `rgba(150,182,180,${(0.55 * a).toFixed(3)})`; c.lineWidth = Math.max(0.8, R * 0.14); c.fillStyle = `rgba(110,150,148,${(0.10 * a).toFixed(3)})`; c.beginPath(); c.arc(x, y, R, 0, 7); c.fill(); c.stroke(); c.fillStyle = `rgba(214,232,230,${(0.6 * a).toFixed(3)})`; c.beginPath(); c.arc(x - R * 0.35, y - R * 0.35, Math.max(0.6, R * 0.16), 0, 7); c.fill(); } c.restore(); };
@@ -73,7 +73,7 @@ async function setup(K, D) {
       water: (t) => calm.at(NOW + t, { sky: SKY, mist: '#1c2729', foamK: 0.45, under: { p: [...SPOT, below(t) + 0.8], k: 1.0 + 0.08 * Math.sin(t * 1.3) } }),
       cast: (t) => [light('yunus', 0, { at: [...SPOT, below(t)], float: true, blur: 3, alpha: 0.80, name: 0.9, say: 0, tilt: 0.05 * Math.sin(t * 1.1) })] },
     { a: T.far, b: T.night, set: 'deep3d', id: 'd1', layers: ['water'], grade: DEEP, cam: (u, t) => farCam(t),
-      water: (t) => { const f = shadow(t); return under.at(t, { fish: { ...f, k: 0.9 }, back: { p: f.p, k: 0.25, wide: 10 }, light: { p: [HIM[0], HIM[1], HIM[2] + 0.8], k: 1.0 }, top: 0.9, dark: 0.1, veil: 1.8, wash: 0.55, surface: { ...NIGHTSKY, k: 0.8, murk: 0.034 } }); },
+      water: (t) => { const f = shadow(t); return under.at(t, { skin: 0.02, fish: { ...f, k: 0.95, rim: 0 }, back: { p: f.p, k: 0.42, wide: 12 }, light: { p: [HIM[0], HIM[1], HIM[2] + 0.8], k: 1.0 }, top: 0.9, dark: 0.1, veil: 1.8, wash: 0.55, surface: { ...NIGHTSKY, k: 0.8, murk: 0.034 } }); },
       under: (c, api, t) => under.specks(c, api, t, { at: [0, 0, HIM[2] + 0.8], amb: 0.10, flow: 1.6 }), cast: (t) => [him(t, { say: 0 })] },
     { a: T.night, b: T.sea, set: 'storm3d', id: 's2', layers: ['water'], grade: NIGHT, drift: 0.0016,
       water: (t) => sea.at(NOW + t, { sky: SKY, mist: '#1c2729', foamK: 0.7 }),

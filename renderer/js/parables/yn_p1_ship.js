@@ -29,7 +29,7 @@ export async function shipShots(K, D, film) {
   const gentle = ocean({ seed: 5, slow: 0.85, waves: [[26, 0.16, 20], [15, 0.10, -14], [9, 0.055, 40]], chop: 0.4 });
   const ride = (x, t) => { const r = gentle.ride(x, 0, 0, 20, t + 300); return { z: 0.8 * r.z, pitch: 0.8 * r.pitch }; };
   const eveSea = (t, x, o = {}) => gentle.at(t + 300, { hull: { x, heading: 0, scale: S, z: ride(x, t).z + Z0, foam: 0.35 }, sky: { dir: [-0.86, -0.42, 0.20], k: 0.55, dark: '#6f8296', low: '#c9a48c', light: '#ffc79a' }, deep: '#2f4e60', crest: '#4a7684', body: 0.35, mist: '#c39c84', haze: 0.0011, foamK: 0.15, ripple: 0.62, foam: '#f0dfcd', ...o });
-  const goes = (x, t) => { const r = ride(x, t), m = { x, z: r.z, roll: r.pitch, pivot: [0, 0, 0] }; return { ship: m, near: m }; };
+  const goes = (x, t) => { const r = ride(x, t), m = { x, z: r.z, roll: r.pitch, pivot: [0, 0, 0] }; return { ship: m, near: m, back: { z: -80 } }; };      // back: the flat coast before the far hills lies under the water, the hills rise from the sea itself
   const stands = (m) => (m === 'villager1' ? '~stand' : 'stand');                          // he exists only turned to the right
   // the riders on deck: [man, forward, to port (ship coordinates)]
   const RIDERS = [['villager2', -2.35, 0.35], ['sailor2', -1.95, 0.95], ['villager1', 0.62, 0.62], ['sailor1', 1.30, -0.20], ['villager3', 1.62, 0.80], ['sailor3', 2.90, 0.10]];
@@ -59,7 +59,7 @@ export async function shipShots(K, D, film) {
   // ---- the night on deck: the picture of Part 2 before the storm: a long swell, the same lamp
   const NIGHT = { sat: 1.0, con: 0.30, expo: 1.22, tint: [1, 1, 1] }, swell = ocean({ seed: 3, waves: [[88, 2.3, 0], [54, 1.1, 15], [33, 0.55, -22]], chop: 0.9 });
   const hook = [S * 0.05, 0, deckZ(0.05) + 1.62 * S], swing = (t) => 0.075 * Math.sin(t * 1.9) + 0.03 * Math.sin(t * 3.1 + 1), nr = (t) => { const r = swell.ride(0, 0, 0, 20, t + 120); return { z: 0.95 * r.z, pitch: 0.86 * r.pitch, roll: 0.6 * r.roll }; };
-  const CREW = [['villager3', -0.10, 0.62, 1], ['sailor2', 0.34, 0.94, 1], ['sailor1', 1.75, 0.50, 0], ['villager1', -1.62, 0.86, 0], ['villager2', 1.90, 0.12, 0], ['sailor3', -0.72, 1.16, 0]];
+  const CREW = [['villager3', 0.06, 0.66, 1], ['sailor2', 0.46, 0.98, 1], ['sailor1', 1.38, 0.46, 0], ['villager1', -1.62, 0.86, 0], ['villager2', 2.05, 0.86, 0], ['sailor3', -0.72, 1.16, 0], ['sailor2', 1.36, -0.60, 0], ['villager3', 2.30, -0.42, 1]];      // where Part 2 finds them; nobody near him
   const men = await people(K, [...new Set(CREW.map(([m]) => `${m}:${m === 'villager1' ? '~turn' : 'stand'}`))], { grade: { sat: 0.76, con: 0.38, expo: 1.25, tint: [1.12, 0.84, 0.58] }, sun: null, base: D.basePeople });
   const byLamp = (cam, x, y, mirror) => { const d = [hook[0] - x, hook[1] - y], l = Math.hypot(...d), h = Math.hypot(cam.f[0], cam.f[1]), lx = (mirror ? -1 : 1) * (d[0] * cam.r[0] + d[1] * cam.r[1]) / l, lz = -(d[0] * cam.f[0] + d[1] * cam.f[1]) / h / l, E = 1.75 / (1 + 0.10 * l * l);
     return (g, o) => { const R = 0.36 * o.ppm, q = g.createLinearGradient(o.x - R, 0, o.x + R, 0); for (let i = 0; i <= 16; i++) { const s = i / 8 - 1, n = Math.max(0, s * lx + Math.sqrt(1 - s * s) * lz), a = 1 - Math.min(1, 0.13 + E * (0.09 + 0.95 * n ** 0.8)); q.addColorStop(i / 16, `rgba(8,11,16,${a.toFixed(3)})`); }
@@ -69,6 +69,8 @@ export async function shipShots(K, D, film) {
   const shades = (c, api) => { c.save(); c.globalCompositeOperation = 'multiply'; for (const [, lx, ly] of CREW) { const [x, y] = at(lx, ly), dx = x - hook[0], dy = y - hook[1], l = Math.hypot(dx, dy), u = [dx / l, dy / l], len = Math.min(2.6, 1.1 + 0.55 * l), z = deckZ(lx) + 0.01, q = (f, w) => api.project([x + u[0] * f - u[1] * w, y + u[1] * f + u[0] * w, z]);
     for (const [w0, w1, a] of [[0.15, 0.30, 0.5], [0.22, 0.50, 0.42]]) { const P0 = [q(-0.08, -w0), q(-0.08, w0), q(len, w1), q(len, -w1)], a0 = q(0, 0), a1 = q(len, 0); if (P0.some((p) => p.z < 0.7)) continue; c.filter = `blur(${Math.min(22, 0.05 * a0.k).toFixed(1)}px)`;
       const g = c.createLinearGradient(a0.x, a0.y, a1.x, a1.y); g.addColorStop(0, `rgba(16,9,6,${a})`); g.addColorStop(0.55, `rgba(16,9,6,${a * 0.55})`); g.addColorStop(1, 'rgba(16,9,6,0)'); c.fillStyle = g; c.beginPath(); P0.forEach((p, i) => (i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y))); c.fill(); } } c.restore(); };
+  // the dark under their feet: they stand on the planks
+  const feet = (c, api) => { c.save(); c.globalCompositeOperation = 'multiply'; for (const [, lx, ly] of CREW) { const p = api.project([...at(lx, ly), deckZ(lx) + 0.01]), R = 0.34 * p.k, g = c.createRadialGradient(0, 0, 0, 0, 0, R); g.addColorStop(0, 'rgba(12,7,5,0.85)'); g.addColorStop(0.45, 'rgba(12,7,5,0.55)'); g.addColorStop(1, 'rgba(12,7,5,0)'); c.save(); c.translate(p.x, p.y - 0.01 * p.k); c.scale(1, 0.30); c.fillStyle = g; c.fillRect(-R, -R, 2 * R, 2 * R); c.restore(); } c.restore(); };
   const flame = (c, api) => { const a = swing(api.t) + 0.4 * nr(api.t).roll, m = O('storm_deck').meta('k1'), q = api.project([hook[0] + 0.52 * Math.sin(a) * m.r[0], hook[1] + 0.52 * Math.sin(a) * m.r[1], hook[2] - 0.52 * Math.cos(a)]), w = 0.34 * q.k, g = c.createRadialGradient(q.x, q.y, 0, q.x, q.y, w); g.addColorStop(0, 'rgba(255,196,112,0.9)'); g.addColorStop(0.45, 'rgba(255,196,112,0.8)'); g.addColorStop(1, 'rgba(255,196,112,0)'); c.save(); c.globalCompositeOperation = 'multiply'; c.fillStyle = g; c.fillRect(q.x - w, q.y - w, 2 * w, 2 * w); c.restore(); };
   const HIM = at(0.45, -1.02);
 
@@ -89,7 +91,7 @@ export async function shipShots(K, D, film) {
       world: (t) => { const r = nr(t); return { z: r.z, pitch: 26 * r.pitch, roll: 26 * r.roll }; }, move: (t) => ({ lamp: { roll: swing(t) + 0.4 * nr(t).roll, pivot: hook } }),
       focus: (u, t) => { const g = io(P(t, T.lost - 0.2, T.lost + 0.9)); return { dist: L(7.1, 7.0, g), k: L(1.4, 4.2, g) }; },
       cam: (u, t) => { const e = io(P(t, T.night, T.out + 1)), g = io(P(t, T.out, dur)); return { x: L(-0.10, 0.05, e) + 0.015 * Math.sin(t), y: 0.02, z: L(-0.10, 0.50, e) + 0.10 * g, pitch: -2.4, yaw: L(0.5, -0.3, e) + 0.6 * io(P(t, T.out - 0.5, T.out + 0.7)), zoom: L(1.0, 1.05, e), roll: 9 * nr(t).roll }; },
-      under: (c, api) => { flame(c, api); shades(c, api); },
+      under: (c, api) => { flame(c, api); shades(c, api); feet(c, api); },
       cast: (t) => { const g = ss(T.lost, T.lost + 1.4, t); return [...CREW.map((m) => rider(m, 1 - 0.30 * g)), light('yunus', 0, { at: HIM, dip: 11 * g, say: -0.13 * g, tilt: 0.02 * Math.sin(t * 1.3) })]; } },
   ];
   return { sets: { port_eve: ['b1'], sail_eve: ['m1', 's1'], storm_deck: ['k1'] }, shots };

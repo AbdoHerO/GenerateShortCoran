@@ -5,6 +5,7 @@
 //   const w = deep({ length: 46 });
 //   a shot of story3d.js:  layers: ['water'],  water: (t) => w.at(t, { fish: { p: [x,y,z], head: deg, swim: phase, k }, light: { p, k }, top, dark })
 //   fish.p: the middle of its body; head: where it looks (degrees: 0 = +x, 180 = -x); swim: phase of its slow wave
+//   fish.rim: 1 = a faint light along its back, 0 = a plain soft shadow without any line
 //   back { p: [x,y,z], k, wide }: the water behind the fish a little lighter, broad and soft, so that its whole outline can be read
 //   light: the blue light: it glows in the water and on what is near; top: strength of the light from above; dark 0..1: everything but the light goes out
 //   wash: how far its blue fills the whole water (1; less = darker and greener around it)
@@ -27,10 +28,7 @@ vec3 water(vec3 d, float far) {
   c += topC * (1.0 - dark) * bK.x * exp(-(1.0 - dot(d, bD)) * bK.y) * (1.0 - exp(-far * 0.02));
   vec3 q = lP - cP; float m = clamp(dot(q, d), 0.0, far), h = length(q - d * m); c += lC * (0.050 / (0.10 + h * h * 0.30) + 0.016 * wash * exp(-h * 0.28)) * exp(-length(q) * 0.030);
   return c; }`;
-const BG_VS = `#version 300 es
-in vec2 a; uniform vec3 cF, cR, cU; uniform vec2 cTan; out vec3 d; void main() { vec2 s = vec2(a.x * 2.0 - 1.0, 1.0 - a.y * 2.0); d = cF + s.x * cTan.x * cR + s.y * cTan.y * cU; gl_Position = vec4(s, 0.9999, 1.0); }`;
-const BG_FS = `#version 300 es
-precision highp float; in vec3 d; out vec4 o; uniform vec4 srf; uniform vec3 srfC, srfD; uniform float px, veil;${NOISE}${WATER}
+const BELOW = `
 vec2 dn(vec2 p) { vec2 i = floor(p), f = fract(p), u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0), e = 30.0 * f * f * (f * (f - 2.0) + 1.0);
   float a = h21(i), b = h21(i + vec2(1, 0)), c = h21(i + vec2(0, 1)), g = h21(i + vec2(1, 1)); return e * vec2(b - a + (a - b - c + g) * u.y, c - a + (a - b - c + g) * u.x); }
 // the surface from below: inside the slope where light can leave the water the sky shows through, torn by the small waves; outside it mirrors the dark
@@ -38,7 +36,12 @@ vec3 below(vec3 r, vec3 c) {
   if (srf.x <= 0.0 || r.z < 0.02) return c; float s = -cP.z / r.z, foot = s * px / max(r.z, 0.08), l = 0.085; vec2 p = cP.xy + r.xy * s, g = vec2(0.0);
   for (int i = 0; i < 7; i++) { float k = smoothstep(0.5, 2.4, 1.0 / l / foot); if (k < 0.01) break; float a = 0.75 * float(i % 3 - 1) + 0.35; vec2 e = vec2(cos(a), sin(a)), w = vec2(-e.y, e.x); vec2 q = dn(vec2(dot(p, e), dot(p, w) * 0.55) * l + vec2(t * 0.42 * sqrt(l), 0.05 * t) + float(i) * 13.7); g += k * srf.w * (i < 2 ? 0.30 : 0.24) * (e * q.x + 0.55 * w * q.y); l *= 1.86; }
   vec3 n = normalize(vec3(-g, 1.0)); float ci = max(dot(r, n), 0.0), s2 = 1.77 * (1.0 - ci * ci), T = 1.0 - smoothstep(0.50, 1.16, s2); vec3 u = mix(srfD * (0.75 + 0.6 * n.y), srfC * (0.62 + 0.38 * sqrt(max(1.0 - s2, 0.0))), T);
-  return mix(c, u * srf.x, exp(-s * srf.z)); }
+  return mix(c, u * srf.x, exp(-s * srf.z)); }`;
+const BG_VS = `#version 300 es
+in vec2 a; uniform vec3 cF, cR, cU; uniform vec2 cTan; out vec3 d; void main() { vec2 s = vec2(a.x * 2.0 - 1.0, 1.0 - a.y * 2.0); d = cF + s.x * cTan.x * cR + s.y * cTan.y * cU; gl_Position = vec4(s, 0.9999, 1.0); }`;
+const BG_FS = `#version 300 es
+precision highp float; in vec3 d; out vec4 o; uniform vec4 srf; uniform vec3 srfC, srfD; uniform float px, veil;${NOISE}${WATER}
+${BELOW}
 void main() { vec3 r = normalize(d), c = water(r, 400.0); c = below(r, c);
   if (veil > 0.0) { vec3 q = lP - cP; float m = dot(q, r), l = length(q), h = length(q - r * m); vec2 a = (cP + r * m - lP).xz, b = (cP + r * m * 0.62 - lP).xz; float v = fb(a * 0.42 + vec2(t * 0.045, -t * 0.03)) + 0.5 * fb(a * 1.25 - vec2(t * 0.07, t * 0.05)) + 0.6 * fb(b * 0.7 + vec2(-t * 0.05, t * 0.035) + 21.0);
     c += lC * veil * smoothstep(0.80, 1.55, v) * (0.030 / (0.35 + h * h * 0.16) + 0.0045 * exp(-h * 0.20)) * exp(-l * 0.030); }
@@ -51,7 +54,7 @@ void main() {
   wp = fP + vec3(p.x * fd.x - p.y * fd.y, p.x * fd.y + p.y * fd.x, p.z); n = vec3(m.x * fd.x - m.y * fd.y, m.x * fd.y + m.y * fd.x, m.z); uvw = au;
   vec3 q = wp - cP; float c = dot(q, cF); gl_Position = vec4(dot(q, cR) / cTan.x, dot(q, cU) / cTan.y, c * 1.0000667 - 0.4000133, c); }`;
 const F_FS = `#version 300 es
-precision highp float; in vec3 wp, n, uvw; uniform float skin, fishK; uniform vec4 fd; out vec4 o;${NOISE}${WATER}
+precision highp float; in vec3 wp, n, uvw; uniform float skin, fishK, rim, px; uniform vec4 fd, srf; uniform vec3 srfC, srfD; out vec4 o;${NOISE}${WATER}${BELOW}
 void main() {
   vec3 v = cP - wp; float dist = length(v); v /= dist; vec3 m = normalize(n); if (dot(m, v) < 0.0) m = -m;
   float along = uvw.x * fd.w, girth = uvw.y * 12.0; vec2 q = vec2(along, girth);                               // metres on the skin
@@ -59,9 +62,9 @@ void main() {
   float alb = skin * (0.65 + 0.7 * mot) * (0.85 + 0.3 * fine) * (1.0 - 0.55 * low * gr * smoothstep(0.62, 0.35, uvw.x)) * (uvw.z > 1.5 ? 0.45 : 1.0);
   m = normalize(m + 0.22 * vec3(fine - 0.5, mot - 0.5, fb(q * vec2(2.0, 3.0)) - 0.5));
   float amb = exp(wp.z * 0.050) * top * (1.0 - dark); vec3 c = topC * amb * alb * (0.10 + 0.95 * pow(max(0.5 + 0.5 * m.z, 0.0), 3.0));
-  c += topC * amb * 0.09 * pow(1.0 - max(dot(m, v), 0.0), 3.0) * smoothstep(-0.2, 0.7, m.z);
+  c += rim * topC * amb * 0.09 * pow(1.0 - max(dot(m, v), 0.0), 3.0) * smoothstep(-0.2, 0.7, m.z);
   vec3 l = lP - wp; float ld = length(l); l /= ld; c += lC * alb * (2.4 * max(dot(m, l), 0.0) + 0.35) / (1.0 + ld * ld * 0.16) * exp(-ld * 0.05) * (1.0 - 0.85 * dark);
-  float f = exp(-dist * clear) * fishK * (uvw.z > 1.5 ? 0.85 : 0.25 + 0.75 * smoothstep(0.02, 0.42, dot(normalize(n) * sign(dot(n, v)), v))); vec3 w = water(-v, 400.0); o = vec4(grade(mix(w, c + water(-v, dist) * 0.25, f)) + (h21(gl_FragCoord.xy + fract(t)) - 0.5) / 160.0, 1.0);
+  float f = exp(-dist * clear) * fishK * (uvw.z > 1.5 ? mix(0.95, 0.85, rim) : 0.25 * rim + (1.0 - 0.25 * rim) * smoothstep(0.02, 0.42, dot(normalize(n) * sign(dot(n, v)), v))); vec3 w = below(-v, water(-v, 400.0)); o = vec4(grade(mix(w, c + water(-v, dist) * 0.25, f)) + (h21(gl_FragCoord.xy + fract(t)) - 0.5) / 160.0, 1.0);
 }`;
 const lin = (h) => [1, 3, 5].map((i) => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2));
 // the body: share of the length from the nose, half height above, half height below, half width, height of the middle line (shares of the length)
@@ -104,7 +107,7 @@ export function deep({ length = 46 } = {}) {
       const P = programs(gl, length), F = o.fish, r = (F?.head || 0) * Math.PI / 180;
       const vals = { cP: cam.p, cF: cam.f, cR: cam.r, cU: cam.u, cTan: cam.tan, lP: o.light?.p || [0, 0, 1e4], lC: lin(o.light?.col || '#58b2ff').map((v) => v * (o.light?.k ?? 0)), topC: lin(o.topC || '#48817d'), deepC: lin(o.deepC || '#07161a'), t, top: o.top ?? 1, dark: o.dark ?? 0, clear: o.clear ?? 0.014, bK: [o.back?.k ?? 0, o.back?.wide ?? 14], bD: (() => { const v = [0, 1, 2].map((i) => (o.back?.p?.[i] ?? 0) - cam.p[i]), l = Math.hypot(...v) || 1; return v.map((q) => q / l); })(),
         sat: grade.sat ?? 1.18, con: grade.con ?? 0.35, expo: grade.expo ?? 1.08, tint: grade.tint ?? [1.02, 1, 0.97], px: 2 * cam.tan[1] / sh, veil: o.veil ?? 0, wash: o.wash ?? 1, srf: o.surface ? [o.surface.k ?? 1, 0, o.surface.murk ?? 0.03, o.surface.slope ?? 1] : [0, 0, 0, 0], srfC: lin(o.surface?.col || '#8fa09c'), srfD: lin(o.surface?.dark || '#0d2b2c'),
-        fP: F?.p || [0, 0, 0], fd: [Math.cos(r), Math.sin(r), F?.swim || 0, length], skin: o.skin ?? 0.10, fishK: F?.k ?? 1 };
+        fP: F?.p || [0, 0, 0], fd: [Math.cos(r), Math.sin(r), F?.swim || 0, length], skin: o.skin ?? 0.10, rim: F?.rim ?? 1, fishK: F?.k ?? 1 };
       const use = (p) => { gl.useProgram(p.p); for (const [n, v] of Object.entries(vals)) if (p.u[n]) gl[Array.isArray(v) ? `uniform${v.length}fv` : 'uniform1f'](p.u[n], v); };
       gl.disable(gl.CULL_FACE); gl.disable(gl.DEPTH_TEST); use(P.bg); gl.bindVertexArray(P.q); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       if (F) { gl.enable(gl.DEPTH_TEST); use(P.fish); gl.bindVertexArray(P.f); gl.drawElements(gl.TRIANGLES, P.n, gl.UNSIGNED_INT, 0); }

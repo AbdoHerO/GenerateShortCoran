@@ -131,7 +131,7 @@ def on_floor(rs, seed):
 def over(hs, rs, w, gap=.012, sink=.026):
     """The cloak lies on the robe: a point of it that the cloth left under the robe comes out again, and the robe goes in a little wherever the cloak lies over it."""
     from mathutils.bvhtree import BVHTree
-    F = [tuple(int(k) for k in q) for q in P.robe(w)["f"]]; C = [tuple(int(k) for k in q) for q in cloak(w, 0.0)["f"]]; Q = np.array([q if len(q) == 4 else (*q, q[-1]) for q in F]); hs, rs = np.array(hs, float), np.array(rs, float)
+    F = [tuple(int(k) for k in q) for q in P.robe(w)["f"]]; C = [tuple(int(k) for k in q) for q in cloak(w, 0.0)["f"]]; Q = np.array([(*q, q[-1])[:4] for q in F]); hs, rs = np.array(hs, float), np.array(rs, float)
     for h, r in zip(hs, rs):
         nq = np.cross(r[Q[:, 2]] - r[Q[:, 0]], r[Q[:, 3]] - r[Q[:, 1]]); N = np.zeros_like(r); [np.add.at(N, Q[:, k], nq) for k in range(4)]; N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
         T = BVHTree.FromPolygons([tuple(v) for v in r], F); hit = [(k, *q[:3]) for k, v in enumerate(h) if (q := T.find_nearest(tuple(v), .07))[0] is not None]
