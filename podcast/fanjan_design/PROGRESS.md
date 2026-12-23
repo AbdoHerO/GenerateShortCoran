@@ -1,8 +1,8 @@
-# Podcast reels (fanjan_design): progress (generated 2026-12-23 22:18 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fanjan_design): progress (generated 2026-12-23 22:40 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 14 · published 13
+**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 15 · published 15
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -16,9 +16,9 @@
 | l08 | عشرة مطاعم وحياة واحدة | 50 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | l09 | قوة العمر القصير | 55 s | cinematic_25d | yes | PASSED | yes | yes | draft |
 | l10 | بداية بعد التقاعد | 61 s | cinematic_25d | yes | PASSED | yes | yes | draft |
-| l11 | ظل يخالف صاحبه | 51 s | shadow_play | yes | PASSED | yes | yes | - |
+| l11 | ظل يخالف صاحبه | 51 s | shadow_play | yes | PASSED | yes | yes | draft |
 | l12 | رحلة على المسطرة | 63 s | shadow_play | yes | PASSED | yes | yes | draft |
-| l13 | مربع في رأس الصفحة | 59 s | diorama_3d | yes | PASSED | yes | - | - |
+| l13 | مربع في رأس الصفحة | 59 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | l14 | اجتماع من أجل العشاء | 68 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | l15 | إشارة حمراء بلا حادث | 64 s | diorama_3d | yes | PASSED | yes | - | - |
 | l16 | جرس كل ربع ساعة | 47 s | diorama_3d | yes | PASSED | yes | yes | draft |

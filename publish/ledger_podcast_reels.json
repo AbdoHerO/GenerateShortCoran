@@ -39,6 +39,22 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0p1y9u04sh0utjwokv0r3u",
   "video_sha256": "e50e1455a170360d1592864d649c0db69d07766a7e956cf0502b350c71ec219a"
  },
+ "a12": {
+  "creative": "حكاية العلم - دائرتان ترسمان خطا - a12",
+  "import_id": "cmy0pqg4304mb3dqb1nphtio7",
+  "published_at": "2026-12-23T22:39:27+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0ps77i04tl0utjtggqyoup",
+  "video_sha256": "c562ca823a7a93c82eab6d309cc9af4a7af917234ebc03f23144df4e6a7e0b29"
+ },
+ "a14": {
+  "creative": "حكاية العلم - اختراع خلف الزجاج - a14",
+  "import_id": "cmy0pqg4304mb3dqb1nphtio7",
+  "published_at": "2026-12-23T22:39:27+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0psdrr04tw0utjtoqwj2zg",
+  "video_sha256": "605eba7f2c3c58c423fa67b7b7da53b44b3092325a5607ff1ad6459d2bb4f5d2"
+ },
  "b01": {
   "creative": "تربية النفس - لا تحاسب والدك - b01",
   "import_id": "cmxzxl9hm03tg3dqbuq84z56x",
@@ -1669,6 +1685,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0le9kc04mi0utjycj7hr2e",
   "video_sha256": "066426e2cec58dba3cd994ade402369d2aabbe686cdcdc7cfec83d4a04977474"
  },
+ "l11": {
+  "creative": "صمم حياتك - ظل يخالف صاحبه - l11",
+  "import_id": "cmy0pqg4304mb3dqb1nphtio7",
+  "published_at": "2026-12-23T22:39:27+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0pspnd04u70utjsbsbu98p",
+  "video_sha256": "cac6e059db16dac2b480d840557d5e2b84340a88a4278fb9225aaca4d9242114"
+ },
  "l12": {
   "creative": "صمم حياتك - رحلة على المسطرة - l12",
   "import_id": "cmy0m31c804is3dqbf9r390al",
@@ -1676,6 +1700,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0m4l6v04nl0utjf3iwathz",
   "video_sha256": "d6bc2983d79a178b7b9b4f254734d8843522be7c41a99fc1a94736767858fb61"
+ },
+ "l13": {
+  "creative": "صمم حياتك - مربع في رأس الصفحة - l13",
+  "import_id": "cmy0pqg4304mb3dqb1nphtio7",
+  "published_at": "2026-12-23T22:39:27+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0psykw04ui0utj9rmurj0m",
+  "video_sha256": "59e0a8a6e7eeddcbc10eb3429824ede269e9cab85fc83c11c9f42599102b0612"
  },
  "l14": {
   "creative": "صمم حياتك - اجتماع من أجل العشاء - l14",
