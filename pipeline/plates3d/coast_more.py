@@ -90,12 +90,12 @@ def sky_colours(s, stops):
     L.new(mixc(N, L, 1.0, src, g.outputs[0], "MULTIPLY"), bg.inputs[0])
 
 
-# ------------------------------------------------------------------ the fish's way in the sea (18:61, 63): an open channel
-WAY = [(-3.0, 23.4), (-4.4, 24.3), (-6.4, 26.6), (-8.0, 30.5), (-10.4, 36.0), (-14.6, 44.0), (-20.0, 54.0), (-24.0, 66.0)]
+# ------------------------------------------------------------------ the fish's way in the sea (18:61, 63): a narrow open way
+WAY = [(-4.30, 24.20), (-5.3, 25.3), (-6.6, 27.4), (-8.0, 30.8), (-10.2, 36.0), (-14.0, 44.0), (-19.0, 54.0), (-24.0, 66.0)]   # from where the fish enters (leap3d.LAND)
 
 
 def way_curve(n=900):
-    """The middle line of the channel, evenly spaced: (n, 2) points from the water's edge out to sea."""
+    """The middle line of the way, evenly spaced: (n, 2) points from the fish's entry out to sea."""
     P = np.array(WAY, float); t = np.arange(len(P)); u = np.linspace(0, len(P) - 1, 4000); out = []
     for k in range(2):                                                                                  # Catmull-Rom
         p = np.concatenate([[2 * P[0, k] - P[1, k]], P[:, k], [2 * P[-1, k] - P[-2, k]]]); i = np.clip(np.floor(u).astype(int), 0, len(t) - 2); f = u - i
@@ -105,10 +105,12 @@ def way_curve(n=900):
     return np.stack([np.interp(q, s, C[:, k]) for k in range(2)], -1), q
 
 
-def open_way(s, half=0.62):
-    """Cut the channel into the sea: water standing on both sides, the wet sand of the bottom in the middle."""
-    sea = next(o for o in s.layers["back"] if o.name.startswith("sea")); me = sea.data; C, q = way_curve()
-    T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; Nn = np.stack([T[:, 1], -T[:, 0]], -1); wide = 2.3
+def open_way(s, half=0.18):
+    """The way of one fish: a furrow about half a metre wide that stays open in the sea, dark water inside, hardly any foam."""
+    sea = next(o for o in s.layers["back"] if o.name.startswith("sea")); me = sea.data; C, q = way_curve(); wide = 2.3
+    n0 = 44; d0 = (C[0] - C[4]) / np.linalg.norm(C[0] - C[4]); back = np.linspace(wide, wide / n0, n0)   # still water behind its beginning closes the mesh
+    C = np.concatenate([C[0] + d0 * back[:, None], C]); q = np.concatenate([-back, q])
+    T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; Nn = np.stack([T[:, 1], -T[:, 0]], -1)
     v = np.zeros(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", v); v = v.reshape(-1, 3)
     near = (v[:, 0] > -34) & (v[:, 0] < 4) & (v[:, 1] > 18) & (v[:, 1] < 72); idx = np.where(near)[0]; D = np.full(len(v), 99.0)
     for a in range(0, len(idx), 4000):
@@ -116,14 +118,15 @@ def open_way(s, half=0.62):
     import bmesh
     bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
     bmesh.ops.delete(bm, geom=[bm.verts[int(i)] for i in np.where(D < wide - 0.45)[0]], context="VERTS"); bm.to_mesh(me); bm.free()
-    lat = np.concatenate([np.linspace(-wide, -1.0, 16)[:-1], np.linspace(-1.0, 1.0, 81), np.linspace(1.0, wide, 16)[1:]])
-    S_, W_ = np.meshgrid(q, lat, indexing="ij"); L = q[-1]
-    hw = half * (0.90 + 0.35 * np.clip(S_ / 30, 0, 1)) * (1 + 0.16 * (fbm(S_ * 0.7, W_ * 0 + 3, 3) - 0.5) * 2) * np.clip((L - S_) / 5, 0, 1) ** 0.5 + 0.015
+    lat = np.concatenate([np.linspace(-wide, -0.8, 20)[:-1], np.linspace(-0.8, 0.8, 101), np.linspace(0.8, wide, 20)[1:]])
+    S_, W_ = np.meshgrid(q, lat, indexing="ij"); L = q[-1]; k = np.clip(S_ / 0.7, 0, 1); on = k * k * (3 - 2 * k)      # 0 before its beginning
+    hw = half * (0.92 + 0.20 * np.clip(S_ / 30, 0, 1)) * (1 + 0.14 * (fbm(S_ * 0.9, W_ * 0 + 3, 3) - 0.5) * 2) * np.sqrt(np.clip(S_ / 0.8, 0, 1)) * np.clip((L - S_) / 5, 0, 1) ** 0.5 + 0.012
     X = C[:, None, 0] + Nn[:, None, 0] * W_; Y = C[:, None, 1] + Nn[:, None, 1] * W_; g = ground(X, Y); a = np.abs(W_)
-    e = np.clip((a - hw) / 0.34, 0, 1); wall = 1 - (1 - e) ** 2.2                                        # 0 in the way, 1 in the standing water
-    deep = -np.minimum(0.10 + 0.085 * S_, 1.25) + 0.30 * (fbm(X * 1.1 + 7, Y * 1.1, 3) - 0.5)                                                          # near the shore the wet sand shows, then deep water
-    lip = 0.055 * np.exp(-((a - hw - 0.36) / 0.13) ** 2) * (0.5 + fbm(S_ * 1.7 + 9, W_ * 2.0, 3)) * np.clip(-g / 0.12, 0, 1)
-    Z = deep * (1 - wall) + lip * wall - 0.003
-    d = -g; n1 = fbm(X * 1.9, Y * 1.9, 4); foam = np.exp(-((a - hw - 0.36) / 0.09) ** 2) * np.clip((n1 - 0.24) / 0.16, 0, 1) * 0.95 + np.exp(-((a - hw - 0.70) / 0.20) ** 2) * np.clip((n1 - 0.52) / 0.12, 0, 1) * 0.35; foam = foam * np.clip((L - S_) / 9, 0, 1)
-    depth = np.where(wall < 0.985, np.where(e > 0.02, 0.10 + 0.55 * (1 - e) ** 1.5, 1.15), np.clip(d / 2.6, 0, 1) ** 0.8)   # lit walls, dark floor
+    e = np.clip((a - hw) / 0.15, 0, 1); wall = 1 - (1 - e) ** 2.0                                        # 0 in the way, 1 in the standing water
+    deep = np.maximum(-0.30 + 0.07 * (fbm(X * 2.1 + 7, Y * 2.1, 3) - 0.5), g + 0.03)                     # water at a lower level, never the sand
+    lip = 0.030 * np.exp(-((a - hw - 0.17) / 0.06) ** 2) * (0.5 + fbm(S_ * 1.7 + 9, W_ * 2.0, 3)) * np.clip(-g / 0.12, 0, 1)
+    Z = (deep * (1 - wall) + lip * wall) * on - 0.003
+    d = np.clip(-g / 2.6, 0, 1) ** 0.8; n1 = fbm(X * 2.6, Y * 2.6, 4)
+    foam = np.exp(-((a - hw - 0.17) / 0.045) ** 2) * np.clip((n1 - 0.44) / 0.16, 0, 1) * 0.70 * on * np.clip((L - S_) / 9, 0, 1)
+    depth = d + (np.where(e > 0.02, 0.45 + 0.60 * (1 - e) ** 1.2, 1.15) - d) * np.where(wall < 0.985, on, 0)                 # dark inside, its sides in their own shade
     m = mesh_grid("sea_way", X, Y, Z, {"side": 0 * X, "depth": depth, "foam": np.clip(foam, 0, 1)}); m.data.materials.append(me.materials[0]); s.add(m, "back")
