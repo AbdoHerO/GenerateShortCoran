@@ -16,5 +16,9 @@ Guest: Al-Baraa Al-Ohali (Saudi Arabic), Fanjan podcast. Nothing was checked by 
 | l10 | «وقعت فيها» written «وقعدت فيها»: by ear at 37 s. |
 | l11 | «قناعتك» = an opinion about how to live, not faith: the post says so. «عنده إيمان بس» is hidden. |
 | l12 | English words (micromanagement, stressed) are heard, not written. |
+| l13 | The transcription wrote a word that looks like «الكفر» at 17.6 s: hidden, check that it never appears. «فنجان» (the podcast) is hidden everywhere. |
+| l14 | «توكل على الله» (29 s) and «نرجع البضاعة» (36 s): by ear. «مو بزين» is written «موبزين». |
+| l15 | The clip says running the light was luck, not a sound decision: keep that line. Falling objects at 41 s are comic and touch nobody. |
+| l16 | «أضغط» (41 s) comes from context: by ear. From the bonus part: check for background music. |
 
 Left out when choosing: «خطة تنكسر كل يوم» (cut before its best line), «سنة رسمها الخيال» (he calls it unrealistic himself).
