@@ -1,0 +1,149 @@
+// A live sea in great waves for the 3D story films (Yunus, Part 2; sets: pipeline/plates3d/storm3d.py). The water is a real moving surface
+// in the same picture and the same depth as the plates of set3d.js: waves pass in front of the hull and behind it, the ship floats on them.
+// Pure function of t. WebGL2 (software is fine).
+//
+//   const sea = ocean({ seed, slow, waves: [[length m, height m, direction deg], ...], wind: deg });
+//   a shot of story3d.js:  layers: ['water', 'ship', ...],  water: (t, u) => sea.at(t, { lamp, hull, ring, under, ... })
+//   sea.height(x, y, t)              the height of the water at a place (for a ship, a camera that floats, spray)
+//   sea.ride(x, y, heading, len, t)  { z, pitch, roll } of a hull of that length: it averages the waves under it
+//   sea.spray(c, api, t, { at: [x,y], span, n })   drops and mist torn off the crests (drawn in 2D, in over())
+// Options of at(): lamp { p: [x,y,z], k }: a warm light over the water; hull { x, y, z, heading, scale }: no water inside the ship, foam along it;
+//   ring { p: [x,y], t0, k }: rings that widen; under { p: [x,y,z], k, col }: a light below the surface; sky { dark, light, dir, k }; deep, crest, foam (colours)
+const rad = Math.PI / 180, rnd = (s) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const NW = 26;                                                                 // waves in the normals; the first NV of them also move the surface
+const NV = 17;
+
+const COMMON = `
+uniform vec4 wv[${NW}]; uniform vec4 wq[${NW}];                                // kx, ky, height, phase | steepness Q, |k|, length
+float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
+float fb(vec2 p) { return 0.55 * vn(p) + 0.3 * vn(p * 2.1 + 7.3) + 0.15 * vn(p * 4.3 + 1.7); }
+vec2 dn(vec2 p) { vec2 i = floor(p), f = fract(p), u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0), d = 30.0 * f * f * (f * (f - 2.0) + 1.0);      // slope of a smooth noise
+  float a = h21(i), b = h21(i + vec2(1, 0)), c = h21(i + vec2(0, 1)), e = h21(i + vec2(1, 1)); return d * vec2(b - a + (a - b - c + e) * u.y, c - a + (a - b - c + e) * u.x); }`;
+const VS = `#version 300 es
+precision highp float; in vec2 a; uniform vec3 cP, cF, cR, cU; uniform vec2 cTan, span; uniform float yaw; out vec2 p0; out vec3 wp; out float amp;${COMMON}
+void main() {
+  float an = yaw + (a.x - 0.5) * span.x, r = 0.45 * exp(a.y * log(7000.0 / 0.45)); p0 = cP.xy + r * vec2(cos(an), sin(an)); float gap = max(r * 0.0186, r * span.x / 400.0);
+  vec3 w = vec3(p0, 0.0);
+  for (int i = 0; i < ${NV}; i++) { float f = smoothstep(2.0, 4.5, wq[i].z / gap) * exp(-r / (wq[i].z * 26.0)); float th = dot(wv[i].xy, p0) + wv[i].w, s = sin(th), c = cos(th);
+    w.z += wv[i].z * f * c; w.xy -= wv[i].xy / wq[i].y * wq[i].x * wv[i].z * f * s; }
+  wp = w; vec3 q = w - cP; float c = dot(q, cF); gl_Position = vec4(dot(q, cR) / cTan.x, dot(q, cU) / cTan.y, c * 1.0000667 - 0.4000133, c);
+}`;
+const FS = `#version 300 es
+precision highp float; in vec2 p0; in vec3 wp; out vec4 o;${COMMON}
+uniform vec3 cP, lampP, lampC, skyD, skyL, skyV, deep, crest, foamC, mist, underP, underC; uniform vec4 hull, hull2, ring; uniform vec2 wind; uniform float t, skyK, foamK, px, haze, body, ripple;
+uniform float sat, con, expo; uniform vec3 tint;
+vec3 grade(vec3 c) { c *= expo * tint; float l = dot(c, vec3(0.299, 0.587, 0.114)); c = mix(vec3(l), c, sat); c = clamp(c, 0.0, 1.0); return mix(c, c * c * (3.0 - 2.0 * c), con); }
+vec3 sky(vec3 d) { float h = max(d.z, 0.0); vec3 c = mix(skyD * 1.25, skyD * 0.70, smoothstep(0.0, 0.6, h)); float g = max(dot(d, skyV), 0.0); return c + skyL * skyK * (0.75 * pow(g, 5.0) + 0.55 * pow(g, 40.0)) ; }
+float side(vec3 w, out float lx) {                                             // metres outside the hull at this height of the water
+  vec2 d = (w.xy - hull.xy) / hull2.x; lx = dot(d, hull.zw); float ly = -d.x * hull.w + d.y * hull.z, v = clamp(((w.z - hull2.y) / hull2.x + 1.0) / 2.72, 0.02, 1.0);
+  float u = abs(lx) / (5.0 + 1.9 * pow(v, 0.8)), hb = 2.1 * pow(1.0 - pow(1.0 - v, 2.2), 0.62) * pow(max(1.0 - pow(min(u, 1.0), 2.5), 0.0), 0.8);
+  return u > 1.0 ? length(vec2((u - 1.0) * 6.6, ly)) * hull2.x : (abs(ly) - hb) * hull2.x; }
+void main() {
+  vec3 v = cP - wp; float dist = length(v); v /= dist; float foot = dist * px / max(abs(v.z), 0.06);           // size of a pixel on the water
+  float lx = 0.0, out_ = hull2.x > 0.0 ? side(wp, lx) : 1e3; if (out_ < -0.05) discard;
+  float xx = 1.0, yy = 1.0, xy = 0.0, sx = 0.0, sy = 0.0, lag = 1.0;
+  for (int i = 0; i < ${NW}; i++) { float f = smoothstep(1.2, 4.0, wq[i].z / foot * 1.0); if (f < 0.01) continue; float th = dot(wv[i].xy, p0) + wv[i].w, s = sin(th), c = cos(th), A = wv[i].z * f, q = wq[i].x * A / wq[i].y;
+    xx -= q * wv[i].x * wv[i].x * c; yy -= q * wv[i].y * wv[i].y * c; xy -= q * wv[i].x * wv[i].y * c; sx -= A * wv[i].x * s; sy -= A * wv[i].y * s;
+    lag -= q * wq[i].y * wq[i].y * cos(th + 0.55); }
+  float J = xx * yy - xy * xy; vec3 n = normalize(cross(vec3(xx, xy, sx), vec3(xy, yy, sy)));
+  // ripples blown by the wind: slopes of a noise that runs over the water, only as fine as a pixel can show
+  vec2 wx = vec2(wind.y, -wind.x), rp = vec2(0.0); float sc = 0.8;
+  for (int i = 0; i < 6; i++) { float k = smoothstep(0.5, 2.6, 1.0 / sc / foot); if (k < 0.02) break; float an = 0.55 * float(i % 3 - 1), ca = cos(an), sa = sin(an); vec2 w = vec2(dot(p0, wind), dot(p0, wx) * 0.50); w = mat2(ca, sa, -sa, ca) * w * sc + vec2(-t * 1.1 * sqrt(sc), t * 0.17) + float(i) * 17.0;
+    vec2 q = dn(w); rp += k * vec2(ca * q.x + sa * q.y, 0.5 * (-sa * q.x + ca * q.y)) * ripple * (i < 2 ? 0.135 : 0.115); sc *= 1.93; }
+  if (ring.w > 0.0) { vec2 d = p0 - ring.xy; float r = length(d), T = ring.z, env = exp(-pow((r - 1.15 * T) / (0.35 + 0.42 * T), 2.0)) * exp(-T * 0.45) * smoothstep(0.0, 0.25, T); rp += ring.w * env * sin((r - 1.15 * T) * 7.5) * vec2(dot(d, wind), dot(d, wx)) / max(r, 0.1); rp *= 1.0 - 0.55 * exp(-r * r / (1.0 + T * T)); }
+  vec2 g = wind * rp.x + wx * rp.y; n = normalize(n + vec3(-g, 0.0));
+  if (gl_FrontFacing) { o = vec4(grade(pow(deep * 0.6, vec3(1.0 / 2.2))), 1.0); return; }
+  float nv = max(dot(n, v), 0.0), fr = 0.02 + 0.98 * pow(1.0 - max(nv, 0.03), 5.0) ; fr = min(fr, 0.62); vec3 r = reflect(-v, n); r.z = abs(r.z);
+  // the water itself: dark, greener where a crest is thin and the light behind the clouds comes through it
+  float high = smoothstep(0.6, 5.2, wp.z), thin = high * (0.35 + 0.65 * pow(max(dot(-v, normalize(vec3(skyV.xy, 0.12))), 0.0), 2.0)) * (0.5 + 0.5 * (1.0 - nv));
+  vec3 c = deep * (0.75 + 0.5 * n.z * smoothstep(-5.0, 4.0, wp.z)) + crest * thin * body; c = mix(c, sky(r), fr);
+  // the lamp: a broken warm path on the slopes that face it, and its glow in the foam
+  vec3 l = lampP - wp; float ld = length(l); l /= ld; vec3 hv = normalize(l + v); float nh = max(dot(n, hv), 0.0), at = 1.0 / (1.0 + ld * ld * 0.018), ll = max(dot(n, l), 0.0); vec3 warm = lampC * at; c += warm * (1.3 * pow(nh, 260.0) + 0.16 * pow(nh, 40.0) + 0.012 * ll);
+  // a light below the surface: it glows through the water, bent by the waves
+  if (underC.b > 0.0) { vec2 bent = wp.xy - n.xy * 1.1 * max(-underP.z, 0.0); float dd = max(wp.z - underP.z, 0.05), q = length(bent - underP.xy); c += underC * (exp(-q * q / (0.35 + 0.55 * dd * dd)) * exp(-dd * 0.42) * 1.5 + 0.35 * exp(-q / (0.8 + dd)) * exp(-dd * 0.30)); }
+  // foam: it breaks where the surface is squeezed at a crest, tears into lace behind it, streaks with the wind, boils along the hull.
+  // cov = how much of the water is covered here; the bubbles (a fine noise) decide where exactly
+  float big = fb(p0 * 0.30 + 3.0), up = 0.045 * clamp(wp.z, -2.0, 5.0), d1 = smoothstep(1.1, 0.25, foot), d2 = smoothstep(0.30, 0.05, foot);
+  float tuft = fb(p0 * 0.95 + 41.0), brk = 0.90 * smoothstep(0.66, 0.16, J - up + 0.95 * (tuft - 0.5) + 0.35 * (big - 0.5)), old = smoothstep(0.98, 0.40, lag - up + 0.9 * (big - 0.5)) * 0.60;
+  vec2 wq2 = p0 + 0.9 * vec2(fb(p0 * 0.8) - 0.5, fb(p0 * 0.8 + 31.0) - 0.5); float net = 1.0 - abs(2.0 * fb(wq2 * 1.05 + 5.0) - 1.0), bub = mix(0.5, fb(p0 * 5.2 + 9.0), d1), mic = mix(0.5, fb(p0 * 19.0), d2);
+  float grain = 0.55 * smoothstep(0.22, 0.78, bub) + 0.45 * smoothstep(0.25, 0.75, mic), strk = smoothstep(0.50, 0.80, fb(vec2(dot(p0, wind) * 0.09, dot(p0, wx) * 0.9))) * 0.34;
+  if (hull2.x > 0.0) { float w = max(out_, 0.0); brk = max(brk, exp(-w / 0.50) * 0.95 * hull2.z); old = max(old, exp(-w / 2.4) * 0.60 * hull2.z); c *= 1.0 - 0.45 * exp(-w / 0.9); }
+  float f1 = smoothstep(1.00 - brk, 1.42 - brk, 0.18 + 0.95 * grain * (0.55 + 0.9 * tuft)), f2 = smoothstep(1.0 - max(old, strk), 1.25 - max(old, strk), 0.62 * net * net + 0.42 * grain);
+  float f = clamp(max(f1, f2 * 0.80) * foamK, 0.0, 1.0) * (0.45 + 0.75 * grain) * smoothstep(420.0, 60.0, dist); f = min(f, 1.0);
+  vec3 fl = foamC * (skyD * 2.0 + skyL * skyK * 0.62 * max(dot(n, normalize(skyV + vec3(0, 0, 0.6))), 0.0) + warm * (0.05 + 0.34 * ll) * (0.5 + 0.8 * grain)); c = mix(c, fl, f * 0.88);
+  c = mix(mist, c, exp(-dist * haze)); o = vec4(grade(pow(max(c, 0.0), vec3(1.0 / 2.2))), 1.0);
+}`;
+const FILL_VS = `#version 300 es
+in vec2 a; void main() { gl_Position = vec4(a * 2.0 - 1.0, 0.99999, 1.0); }`;
+const FILL_FS = `#version 300 es
+precision highp float; uniform vec3 col; out vec4 o; void main() { o = vec4(col, 1.0); }`;
+const lin = (h) => [1, 3, 5].map((i) => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2));
+const PROG = new WeakMap();
+function programs(gl) {
+  if (PROG.has(gl)) return PROG.get(gl);
+  const mk = (vs, fs) => {
+    const p = gl.createProgram();
+    for (const [ty, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error('ocean3d shader: ' + gl.getShaderInfoLog(s)); gl.attachShader(p, s); }
+    gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('ocean3d link: ' + gl.getProgramInfoLog(p));
+    const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[n] = gl.getUniformLocation(p, n); }
+    return { p, u };
+  };
+  const nx = 400, ny = 540, v = new Float32Array((nx + 1) * (ny + 1) * 2), ix = new Uint32Array(nx * ny * 6); let k = 0;
+  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { v[k++] = i / nx; v[k++] = j / ny; }
+  k = 0; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1; ix.set([a, b, c, b, d, c], k); k += 6; }
+  const vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW); gl.bindVertexArray(null);
+  const P = { sea: mk(VS, FS), fill: mk(FILL_VS, FILL_FS), vao, n: ix.length }; PROG.set(gl, P); return P;
+}
+
+export function ocean({ seed = 1, slow = 0.82, wind = 200, waves = [[74, 3.1, 0], [51, 1.7, 16], [37, 1.05, -21]], chop = 1 } = {}) {
+  // the great waves are given; the rest is a wind sea around them: ever shorter, ever lower, spread to both sides
+  const W = waves.map(([l, h, d], i) => ({ l, h, d: wind + d, ph: 6.283 * rnd(seed + i * 3.1), q: 0.86 }));
+  for (let i = W.length; i < NW; i++) { const u = (i - waves.length) / (NW - 1 - waves.length), l = 24 * Math.pow(0.55 / 24, u) * (0.9 + 0.2 * rnd(seed + i)); W.push({ l, h: chop * l * (0.0125 + 0.004 * rnd(seed + i * 7)) * (1 - 0.35 * u), d: wind + (rnd(seed + i * 1.7) - 0.5) * 130, ph: 6.283 * rnd(seed + i * 5.3), q: 0.72 }); }
+  for (const w of W) { w.k = 2 * Math.PI / w.l; w.kx = w.k * Math.cos(w.d * rad); w.ky = w.k * Math.sin(w.d * rad); w.w = Math.sqrt(9.81 * w.k) * slow; }
+  const height = (x, y, t, n = NV) => {                                          // the crest leans over its place: look for the water that stands here
+    let a = x, b = y, z = 0; for (let j = 0; j < 3; j++) { let dx = 0, dy = 0; z = 0; for (let i = 0; i < n; i++) { const w = W[i], th = w.kx * a + w.ky * b - w.w * t + w.ph, s = Math.sin(th); z += w.h * Math.cos(th); dx -= w.kx / w.k * w.q * w.h * s; dy -= w.ky / w.k * w.q * w.h * s; } a = x - dx; b = y - dy; }
+    return z;
+  };
+  const ride = (x, y, heading, len, t) => {
+    const c = Math.cos(heading * rad), s = Math.sin(heading * rad), h = (f, l) => height(x + c * f - s * l, y + s * f + c * l, t, 7), P = [-0.42, -0.2, 0, 0.2, 0.42].map((q) => h(q * len, 0));
+    return { z: P.reduce((a, b) => a + b) / 5, pitch: Math.atan2((P[4] - P[0]) + 0.4 * (P[3] - P[1]), len * 1.0), roll: Math.atan2(h(0, 0.16 * len) - h(0, -0.16 * len), 0.32 * len) };
+  };
+  // how high a lens at (x, y) that looks along (fx, fy) must be so that no water stands before it: the highest water just around it
+  const clear = (x, y, fx, fy, t) => { let z = -1e9; const l = Math.hypot(fx, fy); for (const [a, b] of [[0, 0], [1.2, 0], [2.4, 0.9], [2.4, -0.9], [4.2, 1.8], [4.2, -1.8]]) z = Math.max(z, height(x + (fx * a - fy * b) / l, y + (fy * a + fx * b) / l, t) - 0.10 * a); return z; };
+  const squeeze = (x, y, t) => { let q = 1; for (let i = 0; i < NV; i++) { const w = W[i]; q -= w.q * w.h * w.k * Math.cos(w.kx * x + w.ky * y - w.w * t + w.ph); } return q; };
+  const at = (t, o = {}) => ({
+    draw(gl, { cam, W: sw, H: sh, grade }) {
+      const P = programs(gl), U = P.sea.u, set = (n, v) => { if (U[n]) gl[Array.isArray(v) ? `uniform${v.length}fv` : 'uniform1f'](U[n], v); };
+      const s = o.sky || {}, sub = height(cam.p[0] + cam.f[0] * 0.3, cam.p[1] + cam.f[1] * 0.3, t) - cam.p[2], deep = lin(o.deep || '#16262f').map((v) => v * 0.62);
+      gl.bindVertexArray(P.vao); gl.disable(gl.CULL_FACE);
+      gl.useProgram(P.sea.p); const a = new Float32Array(NW * 4), b = new Float32Array(NW * 4), calm = o.calm ?? 1;
+      W.forEach((w, i) => { a.set([w.kx, w.ky, w.h * calm, (w.ph - w.w * t) % (2 * Math.PI)], i * 4); b.set([w.q, w.k, w.l, 0], i * 4); }); gl.uniform4fv(U.wv, a); gl.uniform4fv(U.wq, b);
+      const yaw = Math.atan2(cam.f[1], cam.f[0]), pit = Math.asin(cam.f[2]), half = Math.min(Math.PI, Math.atan(cam.tan[0] / Math.max(0.15, Math.cos(Math.min(1.45, Math.abs(pit) + Math.atan(cam.tan[1]))))) + 0.12), h = o.hull, r = (h?.heading || 0) * rad, sv = s.dir || [-0.5, 0.8, 0.28], sl = Math.hypot(...sv);
+      for (const [n, v] of Object.entries({ cP: cam.p, cF: cam.f, cR: cam.r, cU: cam.u, cTan: cam.tan, span: [half * 2, 0], yaw, t, px: 2 * cam.tan[1] / sh, wind: [Math.cos(wind * rad), Math.sin(wind * rad)],
+        lampP: o.lamp?.p || [0, 0, 50], lampC: lin(o.lamp?.col || '#ffb45e').map((v) => v * (o.lamp?.k ?? 0)), skyD: lin(s.dark || '#26363c'), skyL: lin(s.light || '#a9c0c6'), skyV: sv.map((v) => v / sl), skyK: s.k ?? 0.5, deep, crest: lin(o.crest || '#2f5a4c'), body: o.body ?? 1, ripple: o.ripple ?? 1, foamC: lin(o.foam || '#b9c6c8'), foamK: o.foamK ?? 1, mist: lin(o.mist || '#2a3a40'), haze: o.haze ?? 0.0045,
+        hull: h ? [h.x || 0, h.y || 0, Math.cos(r), Math.sin(r)] : [0, 0, 1, 0], hull2: h ? [h.scale || 1, h.z || 0, h.foam ?? 1, 0] : [0, 0, 0, 0], ring: o.ring ? [...o.ring.p, Math.max(0, t - o.ring.t0), o.ring.k ?? 0.6] : [0, 0, 0, 0], underP: o.under?.p || [0, 0, -9], underC: o.under ? lin(o.under.col || '#4aa6f0').map((v) => v * (o.under.k ?? 1)) : [0, 0, 0],
+        sat: grade.sat ?? 1.18, con: grade.con ?? 0.35, expo: grade.expo ?? 1.08, tint: grade.tint ?? [1.02, 1, 0.97] })) set(n, v);
+      gl.enable(gl.DEPTH_TEST); gl.drawElements(gl.TRIANGLES, P.n, gl.UNSIGNED_INT, 0);
+      if (sub > 0) { gl.useProgram(P.fill.p); gl.uniform3fv(P.fill.u.col, deep.map((v) => Math.pow(v * 0.6, 1 / 2.2))); gl.drawElements(gl.TRIANGLES, P.n, gl.UNSIGNED_INT, 0); }      // the lens is under a wave
+      gl.bindVertexArray(null);
+    },
+  });
+  // spray torn off the crests by the wind, in the picture: every drop starts where a crest breaks at that moment. o: { at: [x, y], span, n, size, a, col, seed, up }
+  const spray = (c, api, t, o) => {
+    const wx = Math.cos(wind * rad), wy = Math.sin(wind * rad), { n = 260, span = 40, size = 1, a = 0.5, col = '190,206,208', seed: s0 = 0, life = 1.5, up = 1 } = o; c.save(); c.lineCap = 'round';
+    for (let i = 0; i < n; i++) {
+      const L = life * (0.7 + 0.6 * rnd(i + s0 + 0.3)), k = Math.floor(t / L + rnd(i + s0)), t0 = (k - rnd(i + s0)) * L, g = t - t0, r1 = rnd(i * 1.7 + k * 3.3 + s0), r2 = rnd(i * 2.3 + k * 1.9 + s0 + 5), x = o.at[0] + (r1 - 0.5) * span, y = o.at[1] + (r2 - 0.5) * span;
+      const q = squeeze(x, y, t0); if (q > 0.50) continue; const z0 = height(x, y, t0, 9) + 0.05, hard = Math.min(1, (0.55 - q) / 0.25);
+      const pos = (g1) => { const v = 7 + 7 * rnd(i + 7.7), z = z0 + up * (1.2 + 2.6 * rnd(i + 3.1)) * hard * g1 - 3.4 * g1 * g1; return [x + wx * v * g1 + (rnd(i + 1.1) - 0.5) * 2 * g1, y + wy * v * g1, z]; };
+      const p = api.project(pos(g)), e = api.project(pos(Math.max(0, g - 0.045))); if (p.z < 0.8 || p.x < -60 || p.x > 1140) continue; const w = Math.min(26, size * (0.02 + 0.05 * rnd(i + 9)) * p.k);
+      c.strokeStyle = `rgba(${col},${(a * hard * Math.min(1, g / 0.12) * (1 - g / L)).toFixed(3)})`; c.lineWidth = Math.max(0.7, w); c.beginPath(); c.moveTo(e.x, e.y); c.lineTo(p.x + 0.1, p.y); c.stroke();
+      // the veil of mist it leaves
+      if (i % 3 === 0) { const R = (0.5 + 1.8 * g) * p.k * size; if (R > 4) { const G = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, R); G.addColorStop(0, `rgba(${col},${(0.10 * a * hard * (1 - g / L)).toFixed(3)})`); G.addColorStop(1, `rgba(${col},0)`); c.fillStyle = G; c.fillRect(p.x - R, p.y - R, 2 * R, 2 * R); } }
+    }
+    c.restore();
+  };
+  return { at, height, ride, clear, squeeze, spray, waves: W };
+}

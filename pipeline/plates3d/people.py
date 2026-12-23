@@ -319,7 +319,7 @@ def foot_mesh(shin=True):
     """A soft left foot with a sandal, ankle at the origin, toes to -Y. Returns the skin and the leather."""
     y = np.array([.068, .060, .035, .0, -.04, -.08, -.115, -.145, -.160]); a = np.array([.012, .026, .034, .035, .037, .043, .046, .038, .014]); h = np.array([.020, .034, .044, .046, .036, .026, .019, .014, .006])
     x = np.array([0, 0, 0, 0, .002, .004, .004, .002, .0]); c = np.c_[x, y, -.070 + h]
-    foot = [loft(c, a, h, V(1, 0, 0), V(0, 0, 1), 28), pipe([V(0, .012, -.03), V(0, .010, .05), V(0, .006, .16), V(0, .004, .26)][:4 if shin else 2], np.array([.037, .036, .047, .055])[:4 if shin else 2], 28)]
+    foot = [loft(c, a, h, V(1, 0, 0), V(0, 0, 1), 28), pipe([V(0, .012, -.03), V(0, .010, .05), V(0, -.002, .16), V(0, -.008, .26)][:4 if shin else 2], np.array([.037, .036, .044, .050])[:4 if shin else 2], 28)]
     v, f = union(foot, 0.0048, 8)
     s = [loft(np.c_[x, y * 1.05, 0 * y - .078], a + .006, 0 * y + .0085, V(1, 0, 0), V(0, 0, 1), 28)]
     t = np.linspace(-0.12, np.pi + 0.12, 26)
@@ -513,15 +513,15 @@ def step(objs, n, want):
 
 def simulate(man, action, times=None, tag=None):
     """Cloth on the posed man at the action's sample times -> {part: (faces, [vertices per sample])} in his own space."""
-    w = MEN[man]; A = ACTIONS[action]; ts = list(times if times is not None else A["t"]); f_ = SIM / f"{man}_{tag or action}.npz"; m_ = len(ts); i0, i1 = A["loop"]; round_ = times is None and A["mode"] == "cycle"
+    w = MEN[man]; A = ACTIONS[action]; ts = list(times if times is not None else A["t"]); f_ = SIM / f"{man}_{tag or action}.npz"; m_ = len(ts); (i0, i1), ez = A["loop"], A.get("ease", 0); round_ = times is None and A["mode"] == "cycle"
     if round_:                                                     # one more round of the loop: the cloth of the two rounds is mixed so that its end meets its start
-        ts += [t + (ts[i0 + 1] - ts[i0]) * (i1 + 1 - i0) for t in ts[i0:i1 + 1]]
+        ts += [t + (ts[i0 + 1] - ts[i0]) * (i1 + 1 - i0) for t in ts[i0 - ez:i1 + 1]]              # (ease: so many drawings before it lead into that cloth)
     pre = 22 + A.get("settle", 11); lead = A.get("lead", 0.0); at = [pre + (t + lead) * FPS for t in ts]; n = int(max(at)) + 2; want = sorted({k for x in at for k in (int(x), int(x) + 1)})
     PS = [A["pose"](t, w) for t in ts[:m_]]; MS = [solve(p) for p in PS]
     def cut_(q):                                                   # the cloth at the exact moments of the drawings  # noqa: E306
         e = np.array([q[want.index(int(x))] * (1 - x % 1) + q[want.index(int(x) + 1)] * (x % 1) for x in at])
         if round_:
-            u = (np.arange(i1 + 1 - i0) / (i1 + 1 - i0))[:, None, None]; e[i0:i1 + 1] = e[m_:] * (1 - u) + e[i0:i1 + 1] * u
+            u = np.r_[1 - (np.arange(ez) + 1) / (ez + 1), np.arange(i1 + 1 - i0) / (i1 + 1 - i0)][:, None, None]; e[i0 - ez:i1 + 1] = e[m_:] * (1 - u) + e[i0 - ez:i1 + 1] * u
         return e[:m_]
     poses = [A["pose"](max(0.0, (k - pre) / FPS - lead) if lead == 0 else (k - pre) / FPS - lead, w) if k >= pre else mix(REST, A["pose"](-lead, w), float(sm(0, 22, k))) for k in range(n)]
     M = [solve(p) for p in poses]; SIM.mkdir(parents=True, exist_ok=True); shape = {k: v for k, v in w.items() if k in ("girth", "hem", "flare", "cuff", "sleeve", "seed", "pleats", "voxel", "bend")}
@@ -745,8 +745,8 @@ ACTIONS = {
     "coil": dict(pose=a_coil, t=loop(0, 1.6, 24), lead=1.6, fps=24 / 1.6, loop=[0, 23], mode="cycle", yaw=-34, prop="coil"),
     "oar": dict(pose=a_oar, t=loop(0, 3.2, 14), lead=1.6, fps=14 / 3.2, loop=[0, 13], mode="cycle", yaw=-58, prop="oar"),
     "shake": dict(pose=a_shake, t=loop(0, 1.5, 20), lead=1.5, fps=20 / 1.5, loop=[0, 19], mode="cycle", yaw=-30),
-    # the turn (10 drawings, 0.67 s), the first step (4), then the walk in place (15): `speed` is his way on the ground as it is played
-    "turn": dict(pose=a_turn, lead=3.0, t=[.96 * i / 9 for i in range(10)] + [1.035, 1.11, 1.185, 1.26] + loop(1.335, 2 * STEP_T, 15), fps=15, loop=[14, 28], mode="cycle", yaw=-30, go=.667, speed=STRIDE / .58, heading=TURN - 30),
+    # the turn (10 drawings, 0.67 s), the first steps (9, the robe comes to rest), then the walk in place (15): `speed` is his way on the ground as it is played
+    "turn": dict(pose=a_turn, lead=3.0, t=[.96 * i / 9 for i in range(10)] + [1.035 + .0747 * i for i in range(9)] + loop(1.707, 2 * STEP_T, 15), fps=15, loop=[19, 33], ease=2, mode="cycle", yaw=-30, go=.667, speed=STRIDE / .58, heading=TURN - 30),
 }
 SAILOR, VILLAGER = ("stand", "beckon", "chest", "haul", "coil", "oar"), ("stand", "shake", "turn")
 
@@ -775,7 +775,7 @@ class Man:
         g = mesh_ob("floor", [(-9, -9, 0), (9, -9, 0), (9, 9, 0), (-9, 9, 0)], [[0, 1, 2, 3]]); g.visible_camera = False; m = bpy.data.materials.new("floor"); N, _ = nodes(m)      # the sand throws its light back
         N["Principled BSDF"].inputs["Base Color"].default_value = srgb("#c79f6c"); N["Principled BSDF"].inputs["Roughness"].default_value = 1; g.data.materials.append(m); self.floor = g
         sk = skin_mat(w["skin"]); R = self.R = robe(w); rm = cloth_mat("robe", w["base"], w["trim"], w.get("stripe"))
-        self.put("robe", R["v"], R["f"], rm, thick=.0045, at=R["at"]); bare = "cloth" not in w["head"]; hv, hf = head_mesh("cap" in w["head"]); self.hW = weights(hv, ["neck", "head"], 7); self.hW[hv[:, 2] > 1.56] = (0, 1); self.put("face", hv, hf, sk)
+        self.put("robe", R["v"], R["f"], rm, thick=.0045, at=R["at"]); b = np.array(boundary(R["f"])); self.hem = b[R["v"][b, 2] < w["hem"] + .04]; bare = "cloth" not in w["head"]; hv, hf = head_mesh("cap" in w["head"]); self.hW = weights(hv, ["neck", "head"], 7); self.hW[hv[:, 2] > 1.56] = (0, 1); self.put("face", hv, hf, sk)
         none = lambda v: {"trim": 0 * v[:, 0] + 1, "low": 0 * v[:, 0]}                               # noqa: E731
         if bare:                                                   # a cap or a wound cloth; short hair shows under it
             if "cap" in w["head"]:
@@ -838,7 +838,7 @@ class Man:
         if "coat" in self.o:
             n = self.normals("robe")[self.cu]; c = smooth(rv[self.cu] + n * .012, self.cf, 5, .5, None); c = smooth_edge(c + n * .004, self.cf, 12); self.move("coat", S(c))
         for s in "LR":
-            self.move("fore" + s, S(rigid(self.rest["fore" + s], "farm" + s, M))); self.move("foot" + s, S(rigid(self.rest["foot" + s], "foot" + s, M))); self.move("sole" + s, S(rigid(self.rest["sole" + s], "foot" + s, M)))
+            self.move("fore" + s, S(rigid(self.rest["fore" + s], "farm" + s, M))); fv = self.rest["foot" + s]; u = sm(.105, .165, fv[:, 2]); self.move("foot" + s, S(skin(fv, np.c_[1 - u, u], ["foot" + s, "shin" + s], M))) if "legs" in self.o else self.move("foot" + s, S(self.under_hem(skin(fv, np.c_[1 - u, u], ["foot" + s, "shin" + s], M), rv, M["foot" + s][1], M["shin" + s][1]))); self.move("sole" + s, S(rigid(self.rest["sole" + s], "foot" + s, M)))
             use = "hold" if action == "oar" else "grip" if ACTIONS[action].get("prop") else "open" if (action, s) in (("beckon", "R"), ("chest", "R")) and t > .15 else "rest"
             for kind in ("rest", "open", "grip", "hold"):
                 o = self.o[f"hand{s}_{kind}"]; o.hide_render = kind != use
@@ -848,6 +848,13 @@ class Man:
             bpy.data.objects.remove(o)
         self.props = []; self.pts = {}
         hold = {s: (M["hand" + s][0] @ (GRIP["hold" if action == "oar" else "grip"] * V(1 if s == "L" else -1, 1, 1)) + M["hand" + s][1]) for s in "LR"}; getattr(self, "prop_" + ACTIONS[action].get("prop", "none"))(hold, M, t, k)
+
+    def under_hem(self, v, rv, an, kn):
+        """A bare leg ends at the hem as the camera sees it, so that no calf ever shows through the cloth."""
+        h = rv[self.hem]; _, f, r, _u = self.cv; q = an + (kn - an) * (float(h[:, 2].mean()) - an[2]) / (kn[2] - an[2]); near = np.abs((h - q) @ r) < .045
+        if near.any():
+            h = h[near]; d = h @ f; v = v.copy(); v[:, 2] = np.minimum(v[:, 2], max(an[2] + .03, h[d < d.min() + .04][:, 2].max() + .004))
+        return v
 
     def solid(self, vf, mat, k):
         o = mesh_ob("prop", vf[0] * k, vf[1]); o.data.materials.append(self.pm[mat]); self.props.append(o)

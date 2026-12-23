@@ -7,18 +7,21 @@
 //   cast: (t, u) => [ light('musa', [ahead, right], { ... }), ... ],
 //   under(c, api, t, u), over(c, api, t, u),   2D drawing behind / in front of the figures; api: { cam, spot, project, id }
 //   focus: (u, t) => ({ dist, k }) or { dist, k }: lens focus in metres; pull it from one light to the other on the key word
+//   water: (t, u) => sea.at(t, { ... }) with layers: ['water', ...]: a live sea (ocean3d.js) or the deep (deep3d.js)
+//   world: (t, u) => ({ z, pitch, roll }): the camera stands on a ship that moves like this: the sea and the sky swing around it
 //   grade: { sat, con, expo, tint }, layers: ['back', ...], move: (t, u) => ({ ship: { z, roll, pivot } }), drift, gulls }
 import { loadSet3d } from './set3d.js';
 
 const W = 1080, H = 1920, AR = '"Scheherazade New"', BASE = '../data/plates3d';
-export const NAMES = { musa: ['موسى', 'عليه السلام'], khidr: ['الخضر'], yusha: ['يوشع', 'بن نون'] };
-const KIND = { musa: 'prophet', khidr: 'honored', yusha: 'honored' };          // blue / green labelled lights, never people
+export const NAMES = { yunus: ['يونس', 'عليه السلام'], musa: ['موسى', 'عليه السلام'], khidr: ['الخضر'], yusha: ['يوشع', 'بن نون'] };
+const KIND = { yunus: 'prophet', musa: 'prophet', khidr: 'honored', yusha: 'honored' };          // blue / green labelled lights, never people
 const GLOW = { prophet: ['#6fc0ff', '#0d3f86'], honored: ['#7df0a0', '#0c4a26'] };
 const img = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error('missing ' + url); return createImageBitmap(await r.blob()); };
 
 // a light figure at [metres ahead, metres to the right] of the plate's camera, or at world { at: [x, y] }
+//   float: true in the water: no floor under it, no glow and no shadow on the ground; at: [x, y, z] puts its foot there
 //   h: height in metres; walk 0..1; say 0..1 (its light swells while it speaks); tilt (rad); dip; blur (px); alpha; lift (m)
-export const light = (who, spot, o = {}) => ({ who, spot, h: 1.75, seed: { musa: 0, khidr: 7, yusha: 4 }[who], say: 0, walk: 0, tilt: 0, dip: 0, blur: 0, alpha: 1, lift: 0, ...o });
+export const light = (who, spot, o = {}) => ({ who, spot, h: 1.75, seed: { yunus: 0, musa: 0, khidr: 7, yusha: 4 }[who], say: 0, walk: 0, tilt: 0, dip: 0, blur: 0, alpha: 1, lift: 0, ...o });
 
 export async function film(K, D, { sets, shots, base = BASE }) {
   const SET = {}, SPR = {};
@@ -26,7 +29,7 @@ export async function film(K, D, { sets, shots, base = BASE }) {
   for (const k of ['prophet', 'honored']) SPR[k] = await img(`${BASE}/drop_${k}.png`);
   const [BUF, BX] = K.mk(W, H);
   shots.forEach((s, i) => { s.i = i; if (!SET[s.set] || !sets[s.set].includes(s.id)) throw new Error(`shot ${i}: ${s.set}/${s.id} is not loaded`); });
-  const place = (S, f) => { const s = SET[S.set]; return f.at ? [f.at[0], f.at[1], s.groundZ(S.id, f.at[0], f.at[1])] : s.spot(S.id, ...f.spot); };
+  const place = (S, f) => { const s = SET[S.set]; return f.at ? [f.at[0], f.at[1], f.float ? f.at[2] : s.groundZ(S.id, f.at[0], f.at[1])] : s.spot(S.id, ...f.spot); };
 
   function drawLight(c, S, cam, f, t, focus) {
     const st = SET[S.set], kind = KIND[f.who], [glow, ink] = GLOW[kind], g0 = place(S, f), p = st.project(cam, g0);
@@ -36,11 +39,11 @@ export async function film(K, D, { sets, shots, base = BASE }) {
     const fwd = st.project(cam, [g0[0] + cam.f[0] * 0.8, g0[1] + cam.f[1] * 0.8, g0[2]]), fl = Math.max(0.10, Math.abs(p.y - fwd.y) / (0.8 * p.k));
     c.save(); c.globalAlpha = f.alpha; const bl = Math.max(f.blur, 9 * st.coc(p.z, focus)); if (bl > 0.4) c.filter = `blur(${bl.toFixed(1)}px)`;
     // its light on the ground, then the soft contact shadow
-    c.save(); c.translate(p.x, p.y); c.scale(1, fl);
+    c.save(); c.translate(p.x, p.y); c.scale(1, fl); if (f.float) c.globalAlpha = 0;
     let r = p.k * (1.15 + 0.35 * say), g = c.createRadialGradient(0, 0, 0, 0, 0, r);
     g.addColorStop(0, K.rgba(glow, 0.62 + 0.25 * say)); g.addColorStop(0.45, K.rgba(glow, 0.22 + 0.12 * say)); g.addColorStop(1, K.rgba(glow, 0));
     c.globalCompositeOperation = 'soft-light'; c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r);
-    c.globalAlpha = 0.34 * f.alpha; c.globalCompositeOperation = 'source-over'; c.fillRect(-r, -r, 2 * r, 2 * r); c.globalAlpha = f.alpha;
+    if (!f.float) c.globalAlpha = 0.34 * f.alpha; c.globalCompositeOperation = 'source-over'; c.fillRect(-r, -r, 2 * r, 2 * r); if (!f.float) c.globalAlpha = f.alpha;
     r = p.k * 0.46 * Math.max(0.3, 1 - bob * 1.4); g = c.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, 'rgba(38,22,8,0.62)'); g.addColorStop(0.6, 'rgba(38,22,8,0.26)'); g.addColorStop(1, 'rgba(38,22,8,0)');
     c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r); c.restore();
     // halo, body, name
@@ -62,7 +65,7 @@ export async function film(K, D, { sets, shots, base = BASE }) {
   }
   const prog = (S, t) => K.clamp((t - S.a) / Math.max(0.01, S.b - S.a));
   function shot(c, S, t) {
-    const st = SET[S.set], u = prog(S, t), cam = st.camera(S.id, S.cam ? S.cam(u, t) : {}), o = { ...(S.grade || {}), drift: S.drift, move: S.move?.(t, u), focus: typeof S.focus === 'function' ? S.focus(u, t) : S.focus };
+    const st = SET[S.set], u = prog(S, t), cam = st.camera(S.id, S.cam ? S.cam(u, t) : {}), o = { ...(S.grade || {}), drift: S.drift, move: S.move?.(t, u), water: S.water?.(t, u), world: S.world?.(t, u), focus: typeof S.focus === 'function' ? S.focus(u, t) : S.focus };
     c.globalAlpha = 1; c.clearRect(0, 0, W, H);
     if (st.hasSky(S.id)) { c.drawImage(st.render(S.id, cam, t, ['sky'], o), 0, 0); if (S.gulls) gulls(c, t, S.gulls); }
     c.drawImage(st.render(S.id, cam, t, S.layers || st.layers(S.id), o), 0, 0);          // figures stand in front of grass: a name is never covered
@@ -83,7 +86,7 @@ export async function film(K, D, { sets, shots, base = BASE }) {
     // what lies below the horizon counts (above it an empty pixel is sky); a set without a sky (interior) counts whole.
     empty(t) {
       const S = shots[at(t)], u = prog(S, t), st = SET[S.set], cam = st.camera(S.id, S.cam ? S.cam(u, t) : {}), [c, x] = K.mk(135, 240);
-      x.drawImage(st.render(S.id, cam, t, S.layers || st.layers(S.id), { move: S.move?.(t, u) }), 0, 0, 135, 240);
+      x.drawImage(st.render(S.id, cam, t, S.layers || st.layers(S.id), { move: S.move?.(t, u), water: S.water?.(t, u), world: S.world?.(t, u) }), 0, 0, 135, 240);
       const hz = st.project(cam, [cam.p[0] + cam.f[0] * 1e4, cam.p[1] + cam.f[1] * 1e4, cam.p[2]]).y / 8, y0 = st.hasSky(S.id) ? Math.min(238, Math.max(0, Math.ceil(hz + 5))) : 0;
       const p = x.getImageData(0, y0, 135, 240 - y0).data; let n = 0; for (let k = 3; k < p.length; k += 4) if (p[k] < 250) n++; return n / (135 * 240);
     },

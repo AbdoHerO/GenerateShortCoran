@@ -14,6 +14,7 @@ USE in a set module (toolkit: lib3d.py; textures: fetch_assets.py standard list)
                   again in over() so that the rail stands in front of the lights on deck:
                       over: (c, api, t) => c.drawImage(api.set.render(api.id, api.cam, t, ['near'], { move, ... }), 0, 0)
   brace           how far the yard is swung (degrees, 90 = along the ship); default 58, so the sail is seen from the side
+  band, cloth     colour of the painted band, tint of the sail (another ship: storm3d.py); sail="reefed": half the sail rolled up
   heel, z         a lean to port in degrees (a ship aground in the shallows), a lift in metres
   hatch           "closed" (default) or "open" (needed for the light inside); inside=True leaves out the dark inner floor
                   ("wide": the floor goes on past the hull, for a camera that stands outside the port side)
@@ -187,7 +188,7 @@ def plain(name, col, rough=.9):
     return mat
 
 
-def sail_mat():
+def sail_mat(tint=(1, 1, 1)):
     """Sewn canvas: nine cloths, two bands, weave, weather stains; the sun shines through it."""
     h, w = 1100, 1300; y, x = np.mgrid[0:h, 0:w]; fx, fy = x / w, y / h
     c = np.full((h, w), .93) + .10 * (fbm(fx * 9, fy * 5, 5) - .5) + .10 * (fbm(fx * 60, fy * 3 + 4, 3) - .5) + .05 * (fbm(fx * 230, fy * 230, 2) - .5)
@@ -196,7 +197,7 @@ def sail_mat():
     for q in (.02, .34, .67, .985):
         e = np.abs(fy - (1 - q)) * h; c *= 1 - .20 * np.exp(-((e - 7) / 1.8) ** 2) - .05 * (e < 7)
     stain = np.clip(fbm(fx * 4 + 3, fy * 3 + 8, 4) - .52, 0, 1) * 1.4; low = np.clip(.16 - fy, 0, 1) * 1.1
-    rgb = np.stack([c * .93 - .10 * stain - low * .5, c * .85 - .16 * stain - low * .6, c * .69 - .22 * stain - low * .6, np.ones_like(c)], -1)
+    rgb = np.array([*tint, 1.0]) * np.stack([c * .93 - .10 * stain - low * .5, c * .85 - .16 * stain - low * .6, c * .69 - .22 * stain - low * .6, np.ones_like(c)], -1)
     im = bpy.data.images.new("sail", w, h); im.pixels.foreach_set(np.clip(rgb, 0, 1).astype(np.float32).ravel()); im.update(); im.pack()
     mat = bpy.data.materials.new("sail"); N, L = nodes(mat); b = N["Principled BSDF"]; t = N.new("ShaderNodeTexImage"); t.image = im; b.inputs["Roughness"].default_value = .92; L.new(t.outputs[0], b.inputs["Base Color"])
     tr = N.new("ShaderNodeBsdfTranslucent"); L.new(mixc(N, L, 1.0, t.outputs[0], (1, .90, .72, 1), "MULTIPLY"), tr.inputs[0]); m = N.new("ShaderNodeMixShader"); m.inputs[0].default_value = .36
@@ -269,6 +270,8 @@ def sail_shape(sail, brace):
     WD, HT = 3.85, 6.35
     if sail == "full":
         d = 1.55 * (1 - .84 * a ** 2) * b * (1.95 - 1.28 * b) + .035 * np.cos(a * 9 * math.pi) * np.sin(np.pi * b); z = -HT * b + .42 * (1 - a ** 2) * b ** 3; wx = a * WD * (1 - .05 * np.sin(np.pi * b) - .02 * b)
+    elif sail == "reefed":                                                       # half of it rolled up on the yard, the rest full of wind
+        HT = 3.1; d = 1.25 * (1 - .84 * a ** 2) * b * (1.95 - 1.28 * b) + .05 * np.cos(a * 9 * math.pi) * np.sin(np.pi * b) + .03 * np.sin(a * 31 + b * 5) * b; z = -HT * b + .34 * (1 - a ** 2) * b ** 3; wx = a * WD * (1 - .05 * np.sin(np.pi * b) - .02 * b)
     else:
         f = .17 * np.sin(a * 17 + 1.3 * np.sin(a * 5)) + .07 * np.sin(a * 41 + 2) ; d = (f + .30 * (1 - a ** 2)) * (b ** .7) * (1 - .25 * b) + .10 * np.sin(b * 6 + a * 3) * b; z = -(HT + .1) * b + .10 * np.sin(a * 13) * b ** 2; wx = a * WD * (1 - .10 * b * (1.1 - b) * 2)
     P = np.array([MAST + .20, 0, YARD - .10]) + wx[..., None] * e1 + d[..., None] * e2 + np.stack([0 * z, 0 * z, z], -1)
@@ -307,11 +310,11 @@ def inside_light(s, x=0, y=0, heading=0, scale=1.0, hatch=420, hole=60, fill=26)
 
 
 # ------------------------------------------------------------------ the ship
-def ship(s, x, y, heading=0, sail="full", plank="whole", layer="ship", scale=1.0, near=None, brace=58, heel=0.0, z=0.0, hatch="closed", inside=False, rig=True, rope=.017):
+def ship(s, x, y, heading=0, sail="full", plank="whole", layer="ship", scale=1.0, near=None, brace=58, heel=0.0, z=0.0, hatch="closed", inside=False, rig=True, rope=.017, band="#3f7f86", cloth=(1, 1, 1)):
     global rng
     rng = np.random.default_rng(71)                                              # the same planks every time
     M = matrix(x, y, heading, scale, z, heel); out = []; put = lambda o, l=layer: out.append(s.add(o, l))     # noqa: E731
-    hullw, dark, band = wood("hull_wood", (1.42, 1.22, 1.04), .62, 1.15, wet=True), wood("dark_wood", (.62, .50, .42), .75, 1.1), wood("teal_band", (.9, .85, .8), .9, 1.1, paint=srgb("#3f7f86"))
+    hullw, dark, bandw = wood("hull_wood", (1.42, 1.22, 1.04), .62, 1.15, wet=True), wood("dark_wood", (.62, .50, .42), .75, 1.1), wood("teal_band", (.9, .85, .8), .9, 1.1, paint=srgb(band))
     deckw, spars, frame = wood("deck_wood", (1.75, 1.72, 1.62), .72, 1.12), wood("spar_wood", (1.15, 1.02, .88), .85, 1.1), wood("frame_wood", (.80, .68, .58), .7, 1.05)
     hemp, iron = plain("rope", srgb("#6b5236")), plain("nail", srgb("#2a1a0f"), .7)
     n = len(V) - 1; top = lambda sd: near if near and sd < 0 else layer           # noqa: E731
@@ -319,7 +322,7 @@ def ship(s, x, y, heading=0, sail="full", plank="whole", layer="ship", scale=1.0
         tag = "stb" if sd < 0 else "port"; lo, hi = Mesh(), Mesh()
         strakes(lo, sd, range(0, 9), skip=plank != "whole"); strakes(hi, sd, range(9, n - 2), wide=0.0)
         put(lo.object(f"hull_{tag}", hullw, M), top(sd)); put(hi.object(f"hull_up_{tag}", hullw, M), top(sd))
-        b = Mesh(); strakes(b, sd, [n - 2], wide=.004); put(b.object(f"band_{tag}", band, M), top(sd))
+        b = Mesh(); strakes(b, sd, [n - 2], wide=.004); put(b.object(f"band_{tag}", bandw, M), top(sd))
         w = Mesh(); strakes(w, sd, [n - 1], wide=.035)
         u = np.linspace(-.985, .985, 60); P = hull(u, 1.0) * (1, sd, 1) + (0, -.03 * sd, .03); t = np.gradient(P, axis=0); t[:, 2] = 0; t /= np.linalg.norm(t, axis=1, keepdims=True)
         for a, c in ((0, 21), (20, 41), (40, 60)):
@@ -391,12 +394,12 @@ def ship(s, x, y, heading=0, sail="full", plank="whole", layer="ship", scale=1.0
     if not rig:
         return out
     # the sail
-    mt = sail_mat()
-    if sail == "furled":
+    mt = sail_mat(cloth)
+    if sail in ("furled", "reefed"):
         m = Mesh(); a = np.linspace(-1, 1, 150); th = np.linspace(0, 2 * math.pi, 22, endpoint=False); A, T = np.meshgrid(a, th, indexing="ij"); tie = np.abs((A * 5.5) % 1 - .5) * 2
         r = (.20 - .05 * A ** 2) * (.72 + .28 * tie ** .5) * (1 + .09 * np.sin(3 * T + A * 23) + .035 * np.sin(7 * T - A * 41)); C = c + (0, 0, -.20) + A[..., None] * 3.9 * e1 + .05 * np.sin(A * 9)[..., None] * e2
         Q = C + (r * np.cos(T))[..., None] * e2 + np.stack([0 * r, 0 * r, r * np.sin(T) * 1.05], -1); m.add(Q, tube(150, 22), np.stack([(A + 1) / 2, .3 + T / 40], -1), 0); put(m.object("sail", mt, M))
-    else:
+    if sail != "furled":
         m = Mesh(); a, b = np.meshgrid(np.linspace(0, 1, 90), np.linspace(1, 0, 70), indexing="ij"); m.add(P, tube(90, 70, False), np.stack([a, b], -1), 0); put(m.object("sail", mt, M))
     # ropes
     hd = np.array([MAST - .04, 0, TOP]); y0, y1 = c - e1 * 4.1, c + e1 * 4.1; rl = lambda u, sd: hull(u, 1.0) * (1, sd, 1) + (0, 0, .05)      # noqa: E731
@@ -408,7 +411,7 @@ def ship(s, x, y, heading=0, sail="full", plank="whole", layer="ship", scale=1.0
     if sail != "furled":
         a, b = P[0, -1], P[-1, -1]; aft, fore = (a, b) if a[0] < b[0] else (b, a)
         L += [(line(aft, rl(-.70, 1 if aft[1] > 0 else -1), .10), r), (line(fore, rl(.80, 1 if fore[1] > 0 else -1), .10), r), (np.concatenate([P[0], P[1:, -1], P[-1, ::-1][1:]]), r * .9)]
-    else:
+    if sail in ("furled", "reefed"):
         for a in np.linspace(-.9, .9, 11):
             t = np.linspace(0, 2 * math.pi, 14); L.append((c + (0, 0, -.13) + a * 3.9 * e1 + np.outer(np.cos(t) * .19, e2) + np.outer(np.sin(t) * .24, (0, 0, 1)), r * .7))
     for zz in (.35, .42, .49):                                                   # lashings: mast foot, oar
