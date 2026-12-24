@@ -72,7 +72,7 @@
    "visual": "",
    "review": "All three persons are Companions: nobody is shown, only places and objects. Sound (al-Bukhari, Muslim; to be checked). The words of the slander are cut out, and the verse that the speaker mixes with his explanation. Quran words have no captions.",
    "publish": "care",
-   "status": "words",
+   "status": "storyboard",
    "duration": 73.8,
    "snapped": true,
    "series": "قصص من السيرة",
@@ -108,9 +108,11 @@
    "visual": "",
    "review": "Magic is the imam's explanation, told second-hand; that somebody was healed is only the speaker's « perhaps », and the captions keep that word. The packet stays closed. Owner or scholar decides.",
    "publish": "care",
-   "status": "words",
+   "status": "storyboard",
    "duration": 88.6,
-   "snapped": true
+   "snapped": true,
+   "series": "حكاية وعبرة",
+   "series_en": "Tales with a Lesson"
   },
   {
    "id": "s06",
@@ -125,7 +127,7 @@
    "visual": "",
    "review": "A small comic example, perhaps invented: series « حكاية وعبرة », never « true ». Insults are not captioned.",
    "publish": "yes",
-   "status": "words",
+   "status": "storyboard",
    "duration": 45.0,
    "snapped": true,
    "series": "حكاية وعبرة",
