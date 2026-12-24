@@ -31,6 +31,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0ob1i304qr0utjrcbioefn",
   "video_sha256": "efdbfb7f2c0f85806011ea2a8942029cf4983504df19c0cecb0610c3a49fd50c"
  },
+ "a05": {
+  "creative": "حكاية العلم - حين يلين الذهب - a05",
+  "import_id": "cmy0ry1lh04oq3dqbxiao2vj4",
+  "published_at": "2026-12-23T23:41:21+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0rzwf004xb0utj37rg3dnh",
+  "video_sha256": "11b7b50f7d027cf8a82c6f1f512ee0837771a0ad9dca4d920b27662503281250"
+ },
  "a06": {
   "creative": "حكاية العلم - دفاتر بلغتين - a06",
   "import_id": "cmy0o92p804kp3dqb7gz0p6bs",
@@ -47,6 +55,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0qj07804uw0utj5cxu0msl",
   "video_sha256": "59a5cfd56d3462568cbbb7e8cada985f97e7214223c5a68090db12f411fdd26a"
  },
+ "a07": {
+  "creative": "حكاية العلم - كلمة حيرت الكاتب - a07",
+  "import_id": "cmy0ry1lh04oq3dqbxiao2vj4",
+  "published_at": "2026-12-23T23:41:21+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0s01oh04xm0utjgha69c9o",
+  "video_sha256": "f04e5912f8c14d006e3e73f9b59a30eacb59f4acf3daf691b7076cbf805030dc"
+ },
  "a08": {
   "creative": "حكاية العلم - كاتب فقد وظيفته - a08",
   "import_id": "cmy0oztb804li3dqbev8eogu6",
@@ -54,6 +70,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0p1pbp04s60utjcfejb7qj",
   "video_sha256": "63223e43264ab38bc20ad9be0567358e23d6f0813744fb38f9728192664a8152"
+ },
+ "a09": {
+  "creative": "حكاية العلم - مثلث على كرة - a09",
+  "import_id": "cmy0somwk04pp3dqbouil8gyx",
+  "published_at": "2026-12-24T00:01:03+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0spk9o04z00utjfsnym6y0",
+  "video_sha256": "aecaba9a7cbcec1011eaddf2d767ccdc60267036e693b2179c8852468d556d99"
  },
  "a10": {
   "creative": "حكاية العلم - قمر لم يره أحد - a10",
@@ -1148,6 +1172,46 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0qjjn704vk0utj3orkmjyh",
   "video_sha256": "4bf99e14355dbe1165d9794bd03f623f1298dc160e3d3df315e1f14cecd0b0fc"
+ },
+ "d04": {
+  "creative": "القضاء والقدر - مطعم بلا طباخ - d04",
+  "import_id": "cmy0somwk04pp3dqbouil8gyx",
+  "published_at": "2026-12-24T00:01:03+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0sppot04zb0utjz5f20d5y",
+  "video_sha256": "a1d8920b0f85a515bf0e21c2a8ab9de244a6bd16b40b1f8d9421c496718a5f2a"
+ },
+ "d09": {
+  "creative": "القضاء والقدر - طائر رفع رجليه - d09",
+  "import_id": "cmy0somwk04pp3dqbouil8gyx",
+  "published_at": "2026-12-24T00:01:03+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0spzju04zm0utj1rs8w7yk",
+  "video_sha256": "b5e5df09f879c42bf521aeb27d1c19912fe8d6d1bc2eeea46a370c21403a7343"
+ },
+ "d11": {
+  "creative": "القضاء والقدر - خدش يؤلم صاحبه - d11",
+  "import_id": "cmy0ry1lh04oq3dqbxiao2vj4",
+  "published_at": "2026-12-23T23:41:21+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0s0ao404xx0utj048t1nsr",
+  "video_sha256": "8dd6b37f03bfb104656744464c5476829decd665948a1523f1ac066330579f1d"
+ },
+ "d13": {
+  "creative": "القضاء والقدر - كلمات صنعتنا - d13",
+  "import_id": "cmy0ry1lh04oq3dqbxiao2vj4",
+  "published_at": "2026-12-23T23:41:21+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0s0j1m04y90utjz8elgzkt",
+  "video_sha256": "6fb43638674e5ad848a351593d8c130421703447cf8357b69571cbad9273ee92"
+ },
+ "d15": {
+  "creative": "القضاء والقدر - تاجر صار بوابا - d15",
+  "import_id": "cmy0ry1lh04oq3dqbxiao2vj4",
+  "published_at": "2026-12-23T23:41:21+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0s0q6i04yk0utja2rdg328",
+  "video_sha256": "f8ec92c3f150486616dfc0862ee38ccb1ba53227261881a7728e01771ded921c"
  },
  "f01": {
   "creative": "تذوق العبادات - عبادة على عجل - f01",
