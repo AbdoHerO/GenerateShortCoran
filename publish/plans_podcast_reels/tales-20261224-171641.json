@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-171641.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - تلميذ بلا أجرة - m05w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_mashari",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "أم فقيرة وابن يتيم ومعلم يطلب أجرته.. من طفولة الإمام الشافعي"
+    },
+    {
+     "label": "YouTube description",
+     "text": "أرملة فقيرة وابنها اليتيم، وحلم أكبر من البيت الذي يسكنانه: أن يكون هذا الصغير من أهل العلم. لكن المعلم يطلب أجرته كل ثلاثة أيام، وأبناء الأغنياء يدفعون، والولد يجلس في طرف الحلقة لا يلتفت إليه أحد. فماذا قالت له أمه حين رجع إليها يبكي؟\n\nقصة من طفولة الإمام الشافعي كما يرويها الشيخ بدر المشاري، عن أم لها هدف، وعن أدب مع المعلم لا يثقل عليه ولا يأخذ حق غيره، وعن صبر يفتح بابا لم يفتحه المال. أصل القصة في كتب مناقبه، والحوار من أسلوب الراوي.\n\n⏱️ فصول القصة:\n0:00 نذرتك للعلم\n0:53 لا مال للمعلم\n1:42 رجع إلى أمه يبكي\n3:02 في طرف الحلقة\n4:15 صوت في المسجد\n4:58 حلقات العلم في مكة\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA poor widow has one aim for her orphan son: that he should learn. She cannot pay the teacher, so the boy sits unnoticed at the edge of the circle while the lesson goes to the sons of the rich. When he comes home in tears, she teaches him how to listen, how to be patient and how never to be a burden. A story from the childhood of Imam ash-Shafi'i, as told by Sheikh Badr al-Mashari.\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from Our Heritage» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #StoriesFromOurHeritage"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص من التراث, قصة الإمام الشافعي, أم الإمام الشافعي, طفولة الإمام الشافعي, بدر المشاري, قصص مؤثرة, قصص وعبر, فضل الأم, طلب العلم, الأدب مع المعلم, قصص إسلامية, رسوم متحركة, Imam Shafi'i story, Islamic stories, stories from our heritage"
+    },
+    {
+     "label": "Note",
+     "text": "«تلميذ بلا أجرة» · قصص حقيقية · m05w\nالشيخ بدر المشاري\nRecording 1836.5–2422.2 s · A poor widow takes her orphan son by the ear: « I have promised you to knowledge. » She cannot pay the teacher, so the boy is ignored; she tells him to sit near the rich men's sons, listen, learn by heart and never be a burden. He soon explains the lesson to the others, the teacher lets him teach instead of paying, and at thirteen he knows the Quran, its explanation and the hadith: he is Imam ash-Shafi'i. A mother's aim and good manners open a door that money keeps shut.\n\nFor the reviewer: Ash-Shafi'i, his mother and his teachers are scholars after the Companions: faceless people are allowed. The core is sound in his biographies; dialogues are a storyteller's detail. No claim that he knew all hadith at thirteen.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-mashari",
+    "desktop-16x9",
+    "cinematic_25d",
+    "m05w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "m05w · stories_mashari · video sha256 8a5aa20f3607",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m05w/pub/qisas_m05w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m05w/pub/qisas_m05w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m05w/pub/qisas_m05w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m05w/pub/qisas_m05w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - تلميذ بلا أجرة - m05r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_mashari",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🏮 أم فقيرة، وابن يتيم، ومعلم يطلب أجرته\n\nالقصة كما يرويها الشيخ بدر المشاري: أمسكت بأذن ابنها الصغير وقالت له: نذرتك للعلم. ولم يكن في البيت ما يدفع للمعلم، فجلس الولد في طرف الحلقة لا يلتفت إليه أحد، ثم رجع إلى أمه يبكي. فلم تشتك من المعلم، بل أوصت ابنها وصية هادئة غيرت مكانه في الحلقة.\n\nما الوصية التي سمعتها من أمك ولا تزال تذكرها؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #الإمام_الشافعي #فضل_الأم #طلب_العلم\n\n━━━━━━━━━━━━\n\n🏮 A poor mother, an orphan boy and a teacher who wants his fee\n\nAs Sheikh Badr al-Mashari tells it, she held her little boy by the ear and told him: I have promised you to knowledge. There was no money for the teacher, so the boy sat at the edge of the circle and nobody looked at him. When he came home in tears, his mother gave him some quiet advice that changed his place in the class.\n\nWhich advice from your mother do you still remember? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from Our Heritage» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromOurHeritage #Storytelling #ImamShafii #Mothers #IslamicStories"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🏮 أم فقيرة، وابن يتيم، ومعلم يطلب أجرته\n\nالقصة كما يرويها الشيخ بدر المشاري: أمسكت بأذن ابنها الصغير وقالت له: نذرتك للعلم. ولم يكن في البيت ما يدفع للمعلم، فجلس الولد في طرف الحلقة لا يلتفت إليه أحد، ثم رجع إلى أمه يبكي. فلم تشتك من المعلم، بل أوصت ابنها وصية هادئة غيرت مكانه في الحلقة.\n\nما الوصية التي سمعتها من أمك ولا تزال تذكرها؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #الإمام_الشافعي #فضل_الأم #طلب_العلم\n\n━━━━━━━━━━━━\n\n🏮 A poor mother, an orphan boy and a teacher who wants his fee\n\nAs Sheikh Badr al-Mashari tells it, she held her little boy by the ear and told him: I have promised you to knowledge. There was no money for the teacher, so the boy sat at the edge of the circle and nobody looked at him. When he came home in tears, his mother gave him some quiet advice that changed his place in the class.\n\nWhich advice from your mother do you still remember? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from Our Heritage» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromOurHeritage #Storytelling #ImamShafii #Mothers #IslamicStories"
+    },
+    {
+     "label": "YouTube title",
+     "text": "تلميذ بلا أجرة | قصص من التراث #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🏮 أم فقيرة، وابن يتيم، ومعلم يطلب أجرته\n\nالقصة كما يرويها الشيخ بدر المشاري: أمسكت بأذن ابنها الصغير وقالت له: نذرتك للعلم. ولم يكن في البيت ما يدفع للمعلم، فجلس الولد في طرف الحلقة لا يلتفت إليه أحد، ثم رجع إلى أمه يبكي. فلم تشتك من المعلم، بل أوصت ابنها وصية هادئة غيرت مكانه في الحلقة.\n\nما الوصية التي سمعتها من أمك ولا تزال تذكرها؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #الإمام_الشافعي #فضل_الأم #طلب_العلم\n\n━━━━━━━━━━━━\n\n🏮 A poor mother, an orphan boy and a teacher who wants his fee\n\nAs Sheikh Badr al-Mashari tells it, she held her little boy by the ear and told him: I have promised you to knowledge. There was no money for the teacher, so the boy sat at the edge of the circle and nobody looked at him. When he came home in tears, his mother gave him some quiet advice that changed his place in the class.\n\nWhich advice from your mother do you still remember? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from Our Heritage» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromOurHeritage #Storytelling #ImamShafii #Mothers #IslamicStories"
+    },
+    {
+     "label": "Note",
+     "text": "«تلميذ بلا أجرة» · قصص حقيقية · m05r\nالشيخ بدر المشاري\nRecording 1836.5–2422.2 s · A poor widow takes her orphan son by the ear: « I have promised you to knowledge. » She cannot pay the teacher, so the boy is ignored; she tells him to sit near the rich men's sons, listen, learn by heart and never be a burden. He soon explains the lesson to the others, the teacher lets him teach instead of paying, and at thirteen he knows the Quran, its explanation and the hadith: he is Imam ash-Shafi'i. A mother's aim and good manners open a door that money keeps shut.\n\nFor the reviewer: Ash-Shafi'i, his mother and his teachers are scholars after the Companions: faceless people are allowed. The core is sound in his biographies; dialogues are a storyteller's detail. No claim that he knew all hadith at thirteen.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-mashari",
+    "reel-9x16",
+    "cinematic_25d",
+    "m05r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "m05r · stories_mashari · video sha256 52d276909e71",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m05r/pub/qisas_m05r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m05r/pub/qisas_m05r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m05r/pub/qisas_m05r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m05r/pub/qisas_m05r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "m05w",
+  "m05r"
+ ],
+ "_video_sha256": {
+  "m05w": "8a5aa20f360713ee4b5e587f2e7cf5b67134fd47879731447ea2a72bc6368003",
+  "m05r": "52d276909e714896e41bf669f2a7d8a5f51ff0a08ff5afd834a6f16562c50923"
+ }
+}

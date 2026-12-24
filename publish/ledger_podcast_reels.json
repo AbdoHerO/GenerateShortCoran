@@ -2623,6 +2623,22 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy1l6ja905x60utjrs43wvf7",
   "video_sha256": "d844a9fc063b22b1bf3f3b91057afeba70b821d8b651bd16ded80054206e6ce8"
  },
+ "t01r": {
+  "creative": "قصص حقيقية - واحد من ثلاثين - t01r",
+  "import_id": "cmy1tanvs05n33dqbbt0fr93k",
+  "published_at": "2026-12-24T17:16:39+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1tp6ej06970utjc9fcm3in",
+  "video_sha256": "1073c672a5b19523d95ec11952330e0c6ab7e3341f2ee0a450fc8a037fddce86"
+ },
+ "t01w": {
+  "creative": "قصص حقيقية - واحد من ثلاثين - t01w",
+  "import_id": "cmy1tanvs05n33dqbbt0fr93k",
+  "published_at": "2026-12-24T17:16:39+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1tm0d9068t0utjegizz4rf",
+  "video_sha256": "a1620721bb102476076920327b9abd657fe97b59bb8a6b1ffb5d939a3f99a848"
+ },
  "t02r": {
   "creative": "قصص حقيقية - وعد الطبيب - t02r",
   "import_id": "cmy1avmd005jv3dqbaaty10m1",
