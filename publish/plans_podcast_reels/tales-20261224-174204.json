@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-174204.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - أمنية عمر - m06w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_mashari",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "سألهم عمر: ماذا تتمنون؟ فتمنوا ذهبا وجواهر، وكانت أمنيته شيئا آخر"
+    },
+    {
+     "label": "YouTube description",
+     "text": "جلس عمر بن الخطاب رضي الله عنه، وهو خليفة، مع أصحابه وسألهم سؤالا واحدا: ماذا تتمنون؟ تمنى أحدهم الدار مملوءة ذهبا ينفقه، وتمناها آخر مملوءة زبرجدا ولؤلؤا يتصدق به. وفي كل مرة يعود السؤال نفسه: ماذا تتمنون؟ حتى قالوا له: وماذا تريد أنت يا عمر؟\n\nحكاية قصيرة عن ثروة لا توزن بالميزان: المال ينفع، لكن الأمم تبنى بأهلها. وقد رويناها هنا في عالم مصغر تتحرك فيه الأشياء وحدها، من غير تصوير أحد من الصحابة رضي الله عنهم.\n\n⏱️ فصول القصة:\n0:00 سؤال في المجلس\n0:27 أمنية ثانية\n0:47 وماذا يريد عمر؟\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nUmar ibn al-Khattab, the second caliph, asks his companions to make a wish. One wishes for a house full of gold, another for a house full of emeralds and pearls, all to be given away in charity. Each time the question comes back, until they ask him what he himself would wish for. Told as an animated miniature world in which only the objects act: no companion is ever shown.\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #StoriesFromTheSeerah"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص من السيرة, قصص وعبر, قصص الصحابة, عمر بن الخطاب, أمنية عمر, أبو عبيدة بن الجراح, حذيفة بن اليمان, معاذ بن جبل, قصص إسلامية, بدر المشاري, رسوم متحركة, Umar ibn al-Khattab, stories of the companions, Islamic stories, animated story"
+    },
+    {
+     "label": "Note",
+     "text": "«أمنية عمر» · قصص حقيقية · m06w\nالشيخ بدر المشاري\nRecording 2650.7–2719.4 s · Umar, now caliph, asks his companions: « make a wish! » One wishes this house were full of gold to give away, another wishes it full of emeralds and pearls. « That is not what I mean. » What does Umar wish for? The same house, full of men like Abu Ubayda, Hudhayfa and Mu'adh. The wealth of a nation is its people.\n\nFor the reviewer: Umar and the Companions are never shown, also not as silhouettes or named lamps. The report is accepted (al-Hakim, Ahmad in Fada'il as-Sahaba).\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-mashari",
+    "desktop-16x9",
+    "diorama_3d",
+    "m06w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "m06w · stories_mashari · video sha256 034f97acfb6b",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m06w/pub/qisas_m06w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m06w/pub/qisas_m06w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m06w/pub/qisas_m06w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m06w/pub/qisas_m06w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - أمنية عمر - m06r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_mashari",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "💭 بيت مملوء ذهبا.. ولم تكن هذه هي الأمنية التي ينتظرها عمر!\n\nفي مجلس هادئ سأل عمر بن الخطاب رضي الله عنه من حوله: ماذا تتمنون؟ تمنى أحدهم الدار مملوءة ذهبا لينفقه، وتمناها آخر مملوءة جواهر ليتصدق بها. أمنيات كريمة، لكن عمر كان يريد أن تمتلئ الدار بشيء أغلى.\n\nلو كانت الأمنية لك، فبماذا تملأ هذه الدار؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_وعبر #عمر_بن_الخطاب #أمنية\n\n━━━━━━━━━━━━\n\n💭 A house full of gold, and still not the wish that Umar was waiting for\n\nIn a quiet gathering, Umar ibn al-Khattab asks those around him what they wish for. One wants the house full of gold to spend for good, another wants it full of emeralds and pearls to give away. Generous wishes, but Umar has something more precious in mind.\n\nIf the wish were yours, what would you fill this house with? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromTheSeerah #Storytelling #UmarIbnAlKhattab #IslamicStories #Wish"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "💭 بيت مملوء ذهبا.. ولم تكن هذه هي الأمنية التي ينتظرها عمر!\n\nفي مجلس هادئ سأل عمر بن الخطاب رضي الله عنه من حوله: ماذا تتمنون؟ تمنى أحدهم الدار مملوءة ذهبا لينفقه، وتمناها آخر مملوءة جواهر ليتصدق بها. أمنيات كريمة، لكن عمر كان يريد أن تمتلئ الدار بشيء أغلى.\n\nلو كانت الأمنية لك، فبماذا تملأ هذه الدار؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_وعبر #عمر_بن_الخطاب #أمنية\n\n━━━━━━━━━━━━\n\n💭 A house full of gold, and still not the wish that Umar was waiting for\n\nIn a quiet gathering, Umar ibn al-Khattab asks those around him what they wish for. One wants the house full of gold to spend for good, another wants it full of emeralds and pearls to give away. Generous wishes, but Umar has something more precious in mind.\n\nIf the wish were yours, what would you fill this house with? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromTheSeerah #Storytelling #UmarIbnAlKhattab #IslamicStories #Wish"
+    },
+    {
+     "label": "YouTube title",
+     "text": "أمنية عمر | قصص من السيرة #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "💭 بيت مملوء ذهبا.. ولم تكن هذه هي الأمنية التي ينتظرها عمر!\n\nفي مجلس هادئ سأل عمر بن الخطاب رضي الله عنه من حوله: ماذا تتمنون؟ تمنى أحدهم الدار مملوءة ذهبا لينفقه، وتمناها آخر مملوءة جواهر ليتصدق بها. أمنيات كريمة، لكن عمر كان يريد أن تمتلئ الدار بشيء أغلى.\n\nلو كانت الأمنية لك، فبماذا تملأ هذه الدار؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_وعبر #عمر_بن_الخطاب #أمنية\n\n━━━━━━━━━━━━\n\n💭 A house full of gold, and still not the wish that Umar was waiting for\n\nIn a quiet gathering, Umar ibn al-Khattab asks those around him what they wish for. One wants the house full of gold to spend for good, another wants it full of emeralds and pearls to give away. Generous wishes, but Umar has something more precious in mind.\n\nIf the wish were yours, what would you fill this house with? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromTheSeerah #Storytelling #UmarIbnAlKhattab #IslamicStories #Wish"
+    },
+    {
+     "label": "Note",
+     "text": "«أمنية عمر» · قصص حقيقية · m06r\nالشيخ بدر المشاري\nRecording 2650.7–2719.4 s · Umar, now caliph, asks his companions: « make a wish! » One wishes this house were full of gold to give away, another wishes it full of emeralds and pearls. « That is not what I mean. » What does Umar wish for? The same house, full of men like Abu Ubayda, Hudhayfa and Mu'adh. The wealth of a nation is its people.\n\nFor the reviewer: Umar and the Companions are never shown, also not as silhouettes or named lamps. The report is accepted (al-Hakim, Ahmad in Fada'il as-Sahaba).\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-mashari",
+    "reel-9x16",
+    "diorama_3d",
+    "m06r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "m06r · stories_mashari · video sha256 07cf861970ed",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m06r/pub/qisas_m06r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m06r/pub/qisas_m06r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m06r/pub/qisas_m06r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m06r/pub/qisas_m06r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "m06w",
+  "m06r"
+ ],
+ "_video_sha256": {
+  "m06w": "034f97acfb6b662d880194bb461b253b6672958f54366c35fdc8608c8daccf53",
+  "m06r": "07cf861970ed5c603bfdfa86e3f3e0a2345ab8ef9d4c535a482b38760cd4293b"
+ }
+}
