@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-152505.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - انتهت المقابلة - t08w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_tamimi",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "أنهى المدير مقابلته في دقيقة بلا سبب.. وبعد سنتين التقيا في مكان لم يخطر لهما"
+    },
+    {
+     "label": "YouTube description",
+     "text": "شاب يعمل مع أبيه في محل صغير، يتقدم إلى وظيفة مع أكثر من عشرين شابا، ويكون من المتقدمين في الاختبارات والمقابلات. لم تبق إلا الخطوة الأخيرة: المدير العام. دخل عليه، فتغير وجه المدير، ثم انتهى كل شيء في دقيقة. لماذا رفضه؟ وماذا حدث بعد سنتين حين خرج الشاب مسرعا من محل أبيه؟\n\nقصة عن كل من يجلس خلف مكتب وفي يده مصير غيره، وعن كلمة تخرج من صدر المظلوم ولا يسمعها الناس. وفيها أيضا كيف يحسن الإنسان إلى من أساء إليه، وكيف يكون العفو أكبر من الجرح.\n\n⏱️ فصول القصة:\n0:00 في محل أبيه\n0:58 أربع وظائف\n2:08 دقيقة واحدة\n3:20 محاولة ثانية\n4:22 بلا سبب\n4:53 طريق الرجوع\n5:19 بعد سنتين\n6:18 زيارة\n7:33 رقم جوال\n8:10 أنا أعرفك\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA young man who works in his father's shop applies for a job with more than twenty others and does well in every test. Only the general manager is left, and the manager ends the interview in one minute, after asking nothing but his name and without giving a reason. Two years later a loud crash in front of the shop brings the two men together again. A true story about power, about the prayer of someone who was wronged, and about a very large heart.\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصص واقعية, قصص مؤثرة, قصص وعبر, دعوة المظلوم, العفو عند المقدرة, مقابلة عمل, قصة مدير, علي التميمي, قصص إسلامية, رسوم متحركة ثلاثية الأبعاد, true stories, forgiveness story, job interview story, 3D animation"
+    },
+    {
+     "label": "Note",
+     "text": "«انتهت المقابلة» · قصص حقيقية · t08w\nالراوي علي التميمي\nRecording 3637.1–4218.2 s · A nineteen-year-old with excellent marks is turned away by a general manager in one minute, without a question and without a reason: « that is my mood ». Walking home he says: « God is sufficient for me; may He show me a day for you. » Two years later a car overturns in front of his father's shop, and the man in the seat belt is the manager. Abdullah saves him, visits him, says nothing until the man insists that he knows his face, and then forgives him. Beware of the prayer of the one you wronged.\n\nFor the reviewer: The accident after the prayer of the wronged is a lesson, not a certainty; he saves and forgives. Two hadiths quoted freely at the end: no captions there.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-tamimi",
+    "desktop-16x9",
+    "diorama_3d",
+    "t08w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "t08w · stories_tamimi · video sha256 25af0049b790",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t08w/pub/qisas_t08w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t08w/pub/qisas_t08w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t08w/pub/qisas_t08w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t08w/pub/qisas_t08w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - انتهت المقابلة - t08r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_tamimi",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🚪 دقيقة واحدة ثم قال له المدير: انتهت المقابلة!\n\nشاب في نحو التاسعة عشرة، درجاته عالية وملفه يرفع الرأس، لم يبق أمامه إلا مقابلة المدير العام. سأله عن اسمه فقط، ثم أنهى كل شيء. رجع إليه بعد أيام يسأل عن السبب، فكان الجواب: هذا مزاجي! مشى الشاب وفي صدره كلمات لم يسمعها المدير. وبعد سنتين، سمع صوتا قويا أمام محل أبيه فخرج يجري..\n\nلو كنت مكان هذا الشاب، ماذا كنت ستفعل؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_واقعية #العفو #الظلم #قصص_وعبر\n\n━━━━━━━━━━━━\n\n🚪 One minute, one question, and the manager said: the interview is over!\n\nHe is about nineteen, his marks are excellent, and only the interview with the general manager is left. The manager asks for his name and ends it there. A few days later the young man comes back to ask for a reason, and hears: that is my mood. He walks away with words that nobody hears. Two years later, a loud crash in front of his father's shop makes him run outside.\n\nWhat would you have done in his place? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Forgiveness #Justice #IslamicStories"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🚪 دقيقة واحدة ثم قال له المدير: انتهت المقابلة!\n\nشاب في نحو التاسعة عشرة، درجاته عالية وملفه يرفع الرأس، لم يبق أمامه إلا مقابلة المدير العام. سأله عن اسمه فقط، ثم أنهى كل شيء. رجع إليه بعد أيام يسأل عن السبب، فكان الجواب: هذا مزاجي! مشى الشاب وفي صدره كلمات لم يسمعها المدير. وبعد سنتين، سمع صوتا قويا أمام محل أبيه فخرج يجري..\n\nلو كنت مكان هذا الشاب، ماذا كنت ستفعل؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_واقعية #العفو #الظلم #قصص_وعبر\n\n━━━━━━━━━━━━\n\n🚪 One minute, one question, and the manager said: the interview is over!\n\nHe is about nineteen, his marks are excellent, and only the interview with the general manager is left. The manager asks for his name and ends it there. A few days later the young man comes back to ask for a reason, and hears: that is my mood. He walks away with words that nobody hears. Two years later, a loud crash in front of his father's shop makes him run outside.\n\nWhat would you have done in his place? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Forgiveness #Justice #IslamicStories"
+    },
+    {
+     "label": "YouTube title",
+     "text": "انتهت المقابلة | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🚪 دقيقة واحدة ثم قال له المدير: انتهت المقابلة!\n\nشاب في نحو التاسعة عشرة، درجاته عالية وملفه يرفع الرأس، لم يبق أمامه إلا مقابلة المدير العام. سأله عن اسمه فقط، ثم أنهى كل شيء. رجع إليه بعد أيام يسأل عن السبب، فكان الجواب: هذا مزاجي! مشى الشاب وفي صدره كلمات لم يسمعها المدير. وبعد سنتين، سمع صوتا قويا أمام محل أبيه فخرج يجري..\n\nلو كنت مكان هذا الشاب، ماذا كنت ستفعل؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_واقعية #العفو #الظلم #قصص_وعبر\n\n━━━━━━━━━━━━\n\n🚪 One minute, one question, and the manager said: the interview is over!\n\nHe is about nineteen, his marks are excellent, and only the interview with the general manager is left. The manager asks for his name and ends it there. A few days later the young man comes back to ask for a reason, and hears: that is my mood. He walks away with words that nobody hears. Two years later, a loud crash in front of his father's shop makes him run outside.\n\nWhat would you have done in his place? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Forgiveness #Justice #IslamicStories"
+    },
+    {
+     "label": "Note",
+     "text": "«انتهت المقابلة» · قصص حقيقية · t08r\nالراوي علي التميمي\nRecording 3637.1–4218.2 s · A nineteen-year-old with excellent marks is turned away by a general manager in one minute, without a question and without a reason: « that is my mood ». Walking home he says: « God is sufficient for me; may He show me a day for you. » Two years later a car overturns in front of his father's shop, and the man in the seat belt is the manager. Abdullah saves him, visits him, says nothing until the man insists that he knows his face, and then forgives him. Beware of the prayer of the one you wronged.\n\nFor the reviewer: The accident after the prayer of the wronged is a lesson, not a certainty; he saves and forgives. Two hadiths quoted freely at the end: no captions there.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-tamimi",
+    "reel-9x16",
+    "diorama_3d",
+    "t08r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "t08r · stories_tamimi · video sha256 bd33fbb88f9e",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t08r/pub/qisas_t08r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t08r/pub/qisas_t08r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t08r/pub/qisas_t08r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t08r/pub/qisas_t08r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "t08w",
+  "t08r"
+ ],
+ "_video_sha256": {
+  "t08w": "25af0049b790a91169b92cef6ffe4735b1a746ea7d431a9c5bfb1bdf7b3c11fa",
+  "t08r": "bd33fbb88f9ee71b04a4c6af9b2d65b548914f45ea2072946ae8a597a4731299"
+ }
+}
