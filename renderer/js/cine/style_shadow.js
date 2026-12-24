@@ -6,12 +6,13 @@
 // draw() is a pure function of v: offscreen canvases are scratch or finished textures only.
 import { TAU, clamp, lerp, hash, noise1, rng, rgb, mix, P, cr, rr, dot, row, star, diamond, almond, arch, poly, cv, Pen, LN, QN, hide } from './style_shadow_lib.js';
 import { drawPerson, rodPoints } from './style_shadow_people.js';
+import { TRAIN, heap, drape } from './style_shadow_cloak.js';
 import { drawProp, drawRope, EMIT } from './style_shadow_props.js';
 import { OBJECT_BOX } from '../podcast_world.js';
 import { SETS } from './style_shadow_sets.js';
 import { dress } from './style_shadow_wide.js';
 import { PLACES } from './style_shadow_places.js';
-import { idlePose, walkPose, hands } from '../puppet.js';
+import { idlePose, walkPose, hands, keyed } from '../puppet.js';
 import { VIEW } from './core.js';
 if (VIEW.wide) dress(SETS);
 Object.assign(SETS, PLACES);
@@ -240,12 +241,12 @@ function drawSky(g, v, L, B, da) {
 
 // ---------------------------------------------------------------- puppets and props: one sheet of dyed hide per depth, lit by the lamp
 const OLDEN = new Set(['old_town', 'old_room', 'old_room~', 'palace', 'river', 'camp', 'shop']);                // (their doors are of planks, under a stone arch)
-const FOOT_AT = { camel: [-10, 330], palm: [6, 130], fire: [0, 190], plane: [0, 0], boat: [0, 0], baby: [0, 60], tray: [0, 60], stretcher: [0, 330], mail_coat: [0, 165], mudbrick: [0, 200], date: [0, 34] };   // middle and half width of what touches the floor
+const FOOT_AT = { camel: [-10, 330], palm: [6, 130], fire: [0, 190], plane: [0, 0], boat: [0, 0], baby: [0, 60], tray: [0, 60], stretcher: [0, 330], mail_coat: [0, 165], mudbrick: [0, 200], date: [0, 34], royal_cloak: [0, 165] };   // middle and half width of what touches the floor
 const footOf = (it) => { const b = OBJECT_BOX[it.kind]; return FOOT_AT[it.kind] || (b ? [0.93 * (b[0] + b[2]), 0.93 * (b[2] - b[0]) * 1.04] : [0, 120]); };
 function boxOf(v, it) {
   if (it.kind === 'bars' || it.kind === 'rope') return [X, Y, X1, YB]; const q = project(v, it.x, it.pose ? 0 : it.y, it.depth), O = !it.pose && OBJECT_BOX[it.kind]; if (O) { const k = 1.862 * it.s * q.k, d = it.dir < 0 ? -1 : 1, a = O[0] * d * k, b = O[2] * d * k; return [q.x + Math.min(a, b) - 20, q.y + O[1] * k - 20, q.x + Math.max(a, b) + 20, q.y + O[3] * k + 24]; }
   const s = it.pose ? it.h * q.k : (it.kind === 'door' && OLDEN.has(v.set) ? 640 : 560) * it.s * q.k, a = it.pose ? (it.lie > 0 ? 0.72 : 0.62) : 0.72;
-  return [q.x - s * a - 20, q.y - s * (it.pose ? 1.42 : 1.05) - 20, q.x + s * a + 20, q.y + s * 0.12 + 24];
+  const t = trainOf(it) * q.k; return [q.x + Math.min(-s * a, t) - 20, q.y - s * (it.pose ? 1.42 : 1.05) - 20, q.x + Math.max(s * a, t) + 20, q.y + s * 0.12 + 24];
 }
 // Who lies in the bed of a place or on a bed or stretcher of the storyboard has the head on its pillow, whatever way they face:
 // [middle of the bed, side of the pillow, height of the mattress, blanket]
@@ -260,20 +261,37 @@ function hugging(a) { const p = a.pose, w = clamp(p.aNear / 1.42); return { ...a
 // who cradles a child holds it against the chest
 function cradling(a) { const p = a.pose, w = clamp(p.aNear / 0.42); return { ...a, pose: { ...p, aNear: lerp(p.aNear, -0.14, w), eNear: lerp(p.eNear, 1.74, w), aFar: lerp(p.aFar, 0.06, w), eFar: lerp(p.eFar, 1.6, w) } }; }
 const ACT = { hug: hugging, cradle: cradling };
+// The king's long cloak (style_shadow_cloak.js) is worn (held_by + on: "shoulder"), held out in both hands (held_by) or lies on
+// the ground. Worn, its train comes a moment after him; with x2 the end of the train cannot pass that spot (a foot is on it).
+function dressed(v) {
+  const L = v.props.filter((p) => p.kind === 'royal_cloak'); let { props, actors } = v;
+  const gone = (p) => p.alpha < 0.02 && (OPEN || p.kind === 'royal_cloak'); if (actors.some((a) => a.held.some(gone))) actors = actors.map((a) => ({ ...a, held: a.held.filter((p) => !gone(p)) }));      // (a hidden thing is not in the hand)
+  for (const p of L) {
+    const S = v.S.props[p.id], [t0, id] = S.holder.reduce((a, h) => (h[0] <= v.t ? h : a)), a = actors.find((q) => q.id === id); if (!a) continue; const u = a.h / 290, f = Math.abs(a.flip) < 0.08 ? 0.08 * (a.flip < 0 ? -1 : 1) : a.flip; let b;
+    if (S.on) {
+      const pin = p.x2 ?? null, d = pin === null ? a.dir : Math.sign(a.x - pin) || 1, free = TRAIN * p.s + clamp((d * (a.x - keyed(v.S.actors[id].x, v.t - 0.3))) / u, -24, 34), held = pin !== null && free <= (d * (a.x - pin)) / u, D = held ? (d * (a.x - pin)) / u : free;
+      b = { ...a, mantle: { u: clamp(p.state ?? 0), D, taut: held ? clamp((D / p.s - TRAIN - 12) / 24) : 0.25 * clamp((D / p.s - TRAIN) / 30), side: held ? d : a.flip, kx: held ? d / f : 1, ph: (d * a.x) / u, t: v.tau } }; props = props.filter((q) => q !== p);
+    } else { const w = clamp((v.t - t0) / 0.3), q = a.pose, k = clamp((v.t - t0) / 0.9), up = t0 > v.S.t0 ? k * k * (3 - 2 * k) : 1; b = { ...a, two: true, pose: { ...q, aNear: lerp(q.aNear, 0.98, w), eNear: lerp(q.eNear, 0.5, w), aFar: lerp(q.aFar, 1.02, w), eFar: lerp(q.eFar, 0.42, w) }, held: a.held.map((h) => (h === p ? { ...p, up, x0: (keyed(S.x, v.t) - a.x) / (u * f) } : h)) }; }
+    actors = actors.map((q) => (q === a ? b : q));
+  }
+  return props === v.props && actors === v.actors ? v : { ...v, props, actors };
+}
+const trainOf = (it) => (it.mantle ? (-it.mantle.side * (it.mantle.D + 14) * it.h) / 290 : 0);
 function paintItem(g, v, it) {
+  if (it.kind === 'royal_cloak') { const q = project(v, it.x, 0, it.depth), k = 1.862 * q.k * it.s, y = it.y / (1.862 * it.s), pen = new Pen(g); pen.lw = 1.7; g.setTransform(k * (it.dir || 1), 0, 0, k, q.x, q.y); if (y > 8) drape(pen, 0, -y, 0, clamp(y / 110), v.tau); else heap(pen); return; }
   if (!it.pose) {
     if (it.kind === 'rope') { g.setTransform(1, 0, 0, 1, 0, 0); const a = project(v, it.x, it.y, it.depth), b = project(v, it.x2 ?? it.x + 200, it.y2 ?? it.y, it.depth); drawRope(g, a, b, a.k * it.s, v.tau); return; }
     const q = project(v, it.x, it.y, it.depth), k = q.k * it.s; g.setTransform(k * (it.dir || 1), 0, 0, k, q.x, q.y); drawProp(K, g, it, v.tau, false, OLDEN.has(v.set)); return;
   }
   const q = project(v, it.x, 0, it.depth), s = (it.h / 290) * q.k, f = Math.abs(it.flip) < 0.08 ? 0.08 * (it.flip < 0 ? -1 : 1) : it.flip; g.setTransform(s * f, 0, 0, s, q.x, q.y);
-  drawPerson(g, it, it.held.length ? (c, H) => { for (const p of it.held) { const h = it.two ? { x: (H.near.x + H.far.x) / 2, y: (H.near.y + H.far.y) / 2 } : H.near; c.save(); c.translate(h.x, h.y); c.scale(0.5 * (p.s || 1), 0.5 * (p.s || 1)); drawProp(K, c, p, v.tau, true); c.restore(); } } : null);
+  drawPerson(g, it, it.held.length ? (c, H) => { for (const p of it.held) { const h = it.two ? { x: (H.near.x + H.far.x) / 2, y: (H.near.y + H.far.y) / 2 } : H.near; if (p.kind === 'royal_cloak') { const pen = new Pen(c); pen.lw = 1.7; drape(pen, h.x, h.y, p.x0, p.up, v.tau); continue; } c.save(); if (OPEN) c.globalAlpha *= p.alpha; c.translate(h.x, h.y); c.scale(0.5 * (p.s || 1), 0.5 * (p.s || 1)); drawProp(K, c, p, v.tau, true); c.restore(); } } : null);
 }
 // what a figure really covers (units of the 290 px figure: head, hands, knees and shoes of its pose, what it holds); m px of margin
 function reachOf(v, it, m) {
   const b = boxOf(v, it); if (!it.pose || it.lie > 0) return [b[0] - m, b[1] - m, b[2] + m, b[3] + m];
   const p = it.pose, H = hands(p), q = project(v, it.x, 0, it.depth), s = (it.h / 290) * q.k, held = it.held.reduce((a, h) => Math.max(a, h.s || 1), 0), at = [H.near, H.far], foot = (t, k) => Math.max(Math.abs(Math.sin(t)) * 62 + 32, Math.abs(Math.sin(t) * 62 + Math.sin(t - k) * 60) + 44);
   const half = Math.max(66, Math.abs(Math.sin(p.lean)) * 170 + 52, foot(p.tNear, p.kNear), foot(p.tFar, p.kFar), ...at.map((h) => Math.abs(h.x) + 30 + 165 * held), it.elder || /elder/.test(it.kind) ? Math.abs(H.far.x) + 60 : 0), up = Math.max(325, ...at.map((h) => 40 - h.y + 270 * held));
-  return [q.x - half * s - m, q.y - up * s - m, q.x + half * s + m, b[3] + m];
+  const T = trainOf(it) * q.k; return [q.x + Math.min(-half * s, T) - m, q.y - up * s - m, q.x + Math.max(half * s, T) + m, b[3] + m];
 }
 function sheet(g, v, items, px, alpha) {
   const b = hullOf(items.map((it) => boxOf(v, it))), x = Math.max(0, Math.floor(b[0] / 6) * 6), y = Math.max(0, Math.floor(b[1] / 6) * 6), w = Math.min(W, Math.ceil(b[2] / 6) * 6) - x, h = Math.min(SH, Math.ceil(b[3] / 6) * 6) - y; if (w < 6 || h < 6) return;
@@ -312,12 +330,13 @@ function sheetWide(g, v, items, px, alpha) {
   }
   g.globalAlpha = 1;
 }
-function drawCast(g, v0, L) {
-  const v = v0.actors.some((a) => a.lie > 0 || ACT[a.gesture]) ? { ...v0, actors: v0.actors.map((a) => (a.lie > 0 ? lying(v0, a) : ACT[a.gesture] ? ACT[a.gesture](a) : a)) } : v0;
-  const items = [...v.props.filter((p) => !p.holder), ...v.actors].sort((a, b) => b.depth - a.depth || (a.pose ? 1 : 0) - (b.pose ? 1 : 0) || 0);
+function drawCast(g, vc, L) {
+  const v0 = dressed(vc), v = v0.actors.some((a) => a.lie > 0 || ACT[a.gesture]) ? { ...v0, actors: v0.actors.map((a) => (a.lie > 0 ? lying(v0, a) : ACT[a.gesture] ? ACT[a.gesture](a) : a)) } : v0;
+  const items = [...v.props.filter((p) => !p.holder), ...v.actors].sort((a, b) => b.depth - a.depth || (a.pose ? 1 : 0) - (b.pose ? 1 : 0) || (b.mantle ? 1 : 0) - (a.mantle ? 1 : 0));
   g.setTransform(1, 0, 0, 1, 0, 0);
   // where they stand: a soft contact shadow and its fall on the paper ground
   for (const it of items) { if (it.kind === 'rope' || it.kind === 'bars' || (!it.pose && it.y > 60)) continue; const up = 1 - (it.lie || 0), q = project(v, it.x, 0, it.depth), F = it.pose ? null : footOf(it), r = (it.pose ? 118 * (it.h / 540) + (it.sit || 0) * 60 : F[1] * it.s) * q.k; if (!r) continue; g.save(); g.translate(q.x + ((it.sit || 0) * 34 + (F ? F[0] * it.s : 0)) * (it.dir || 1) * q.k, q.y + 5 * q.k); g.scale(1, OBJECT_BOX[it.kind] && r > 200 * q.k ? (34 * q.k) / r : 0.17); const s = g.createRadialGradient(0, 0, 0, 0, 0, r); s.addColorStop(0, `rgba(24,9,4,${0.62 * it.alpha * up})`); s.addColorStop(0.55, `rgba(24,9,4,${0.3 * it.alpha * up})`); s.addColorStop(1, 'rgba(24,9,4,0)'); g.fillStyle = s; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore(); }
+  for (const it of items) if (it.mantle) { const q = project(v, it.x + trainOf(it) / 2, 0, it.depth), r = Math.abs(trainOf(it)) * 0.6 * q.k; g.save(); g.translate(q.x, q.y + 6 * q.k); g.scale(1, 0.09); const s = g.createRadialGradient(0, 0, 0, 0, 0, r); s.addColorStop(0, `rgba(24,9,4,${0.5 * it.alpha})`); s.addColorStop(1, 'rgba(24,9,4,0)'); g.fillStyle = s; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore(); }
   // the puppeteer's rods: behind every figure, so that they can never cross a head
   for (const a of v.actors) { const q = project(v, a.x, 0, a.depth), s = (a.h / 290) * q.k, R = rodPoints(a); for (const [p, tl] of [[R.hand, 0.2], [R.back, -0.09]]) { const x = q.x + p.x * s * a.flip, y = q.y + p.y * s, e = YB - y; if (e <= 0) continue; g.globalAlpha = 0.62 * a.alpha * clamp(1 - 2 * (a.lie || 0)); g.strokeStyle = '#2A1208'; g.lineWidth = 3.4 * Math.min(1.6, q.k); g.beginPath(); g.moveTo(x, y); g.lineTo(x + e * tl * a.flip, YB); g.stroke(); } } g.globalAlpha = 1;
   // people and props of one depth share a sheet; prison bars stay behind the people (nothing crosses a face)

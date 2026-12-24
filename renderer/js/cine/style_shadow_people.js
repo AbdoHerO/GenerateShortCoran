@@ -1,6 +1,7 @@
 // shadow_play backend: jointed cut-leather puppets driven by the core's pose (290-unit figure, origin at the feet, facing right).
 // FACELESS: the face is one plain oval of bare hide. Headwear and hijab stay outside it; no line, hole or band is ever cut in it.
 import { TAU, clamp, lerp, P, cr, rr, dot, dots, row, almond, star, rosette, limb, ell, hull, mix, Pen, LN, QN, EDGE } from './style_shadow_lib.js';
+import { train, yoke } from './style_shadow_cloak.js';
 import { hands } from '../puppet.js';
 
 const MAD = '#B8301C', TEA = '#17807A', SAF = '#E0982A', IND = '#36489A', CREAM = '#F1DFB6', BRN = '#6A3A1E';
@@ -88,6 +89,8 @@ export function drawPerson(g, a, drawHeld = null, flat = null) {
   if (C.cane) { const h = H.far, L = 112, up = -h.y, dx = up < L ? Math.sqrt(L * L - up * up) : 14, len = up < L ? up : 111, x1 = h.x + Math.min(dx, 46), y1 = h.y + len;
     const cane = P((q) => { q.moveTo(x1, y1); q.lineTo(h.x, h.y - 6); q.quadraticCurveTo(h.x - 3, h.y - 16, h.x - 13, h.y - 12); });
     if (flat) pen.line(cane, flat, 5); else { pen.line(cane, EDGE, 6.8); pen.line(cane, '#9A6430', 3.4); } }
+  // a long cloak hangs behind everything. Its end may be held on the ground: then it stays there while the figure turns (kx)
+  const M = flat ? null : a.mantle; if (M) { const n = T(-8, -99); g.save(); g.scale(M.kx, 1); train(pen, M, [n[0] / M.kx, n[1]]); g.restore(); }
   arm(false);
   leg(lF, false); leg(lN, true);
 
@@ -114,6 +117,8 @@ export function drawPerson(g, a, drawHeld = null, flat = null) {
       if (C.sash) pen.cut(cr(T(-19.5, -17), T(0, -15), T(19.5, -18), T(20.5, -4), T(0, -1), T(-20, -3)), C.sash, { holes: dots([-13, -6.5, 0, 6.5, 13].map((x) => [...T(x, -9.5), 1.2])) });
     }
   }
+
+  if (M) yoke(pen, M, T);
 
   // ---- neck, head, headwear (a raised near arm passes behind the head: the face stays bare)
   const raised = p.aNear > 1.9 && p.eNear < 1.3; if (raised) arm(true);

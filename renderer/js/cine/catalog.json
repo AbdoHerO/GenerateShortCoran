@@ -48,7 +48,8 @@
   "villa": "front of a family house: gate and wall, front door with a lamp, a tree, room for a parked car",
   "kitchen": "kitchen of a home: counter, stove with a pot, shelves, window, a table with chairs",
   "hall": "celebration hall: string lights, flowers, round tables and chairs, a curtain",
-  "shop": "merchant's shop: shelves of goods, a counter with a scale, fabrics, open door to the street"
+  "shop": "merchant's shop: shelves of goods, a counter with a scale, fabrics, open door to the street",
+  "lightwell": "light shaft of a block of flats, cut open like a doll's house: three tall walls with the kitchen windows of two storeys, pipes, a line with towels, a floor with a round drain (x 540, depth 0.65), sky light from above, the flats at both sides. People at the windows: depth 2.7 = first storey, 3.7 = second (left window x 200..450, right window x 630..880; put a shot on two people or on a prop); depth 0..2 = on the floor of the shaft. Rain (fx rain) falls inside it and runs to the drain; props that stand on the floor float up with the water of flood (3D only)"
  },
  "props": {
   "phone": "held or lying; state 0..1 = screen glow",
@@ -149,6 +150,7 @@
   "scroll": "old paper scroll; state 0..1 = unrolled (scribbles, no words)",
   "flowers": "bouquet",
   "cloak": "folded man's cloak (bisht)",
+  "royal_cloak": "long cloak of a king, black with a gold border: held_by + \"on\": \"shoulder\" = worn, its train on the ground behind him (state 0..1 = slides off into a heap; x2 = where a foot holds the end of the train); held_by alone = held out in both hands; no holder = a heap on the ground (shadow only)",
   "ring": "ring in an open box",
   "purse": "small cloth bag of old coins; state 0..1 = coins showing",
   "handbag": "lady's handbag, held or standing; state 0..1 = open (2.5D only)",
@@ -168,7 +170,21 @@
   "gems": "heap of green emeralds with white pearls between them; state 0..1 = how high the heap is, stones fall on it while it grows (3D only)",
   "footprints": "short line of soft footprints in sand, about 3 m long at s 1, x = its middle; state 0..1 = how much of the line is there, dir = where it leads (3D only)",
   "camel_tracks": "the same line made by a camel; state 0..1, dir (3D only)",
-  "shoes": "pair of men's shoes; state 0 = thrown about, 1 = neat side by side (3D only)"
+  "shoes": "pair of men's shoes; state 0 = thrown about, 1 = neat side by side (3D only)",
+  "flood": "water that fills the lightwell, cut open at the front: x 540, depth 0.9; state 0..1 = its height, 0.87 = the sill of the first kitchen windows, 1 = it runs in (3D only)",
+  "litter": "wet leaves that fall and cover the drain (state 0..0.6), then an old board that comes down on them (state 1); drain of the lightwell = x 540, depth 0.65; with state 0.6 a heap of leaves anywhere (3D only)",
+  "spill": "water that runs in at the window of the set kitchen, over the counter and down to the floor: x 255, depth 3; state = how far it has come (3D only)",
+  "bucket": "pail with a handle, can be held; state = water 0..1 (3D only)",
+  "packet": "small thing wrapped in grey plastic and tied with string, closed, nothing written on it; can be held (3D only)",
+  "puddle": "flat water on a floor; state = how wide, 1 = 3 m (3D only)",
+  "salt": "wooden bowl with a white hill of salt and a wooden spoon stuck in it; state 0 = a bowl, 1 = as big as a table, it grows without a break (3D only)",
+  "dough": "soft cream-coloured dough on a little flour; state 0 = round lump, 1 = trodden flat with the prints of two shoes (3D only)",
+  "building": "toy building; \"look\": \"house\" (3 storeys), \"block\" (7, balconies, water tank) or \"tower\" (16, slim); state 0..1 = the share of the storeys that stand, they pop up one by one, 0 = the empty plot; a tower that is not finished has a scaffold and a crane on top. At size 1 a house is 1.7 m high, a block 3.2 m, a tower 6 m; \"tone\": 0.. = the colour of the walls (3D only)",
+  "crane": "yellow tower crane, 3.3 m, its jib turns; state = how high the load hangs (3D only)",
+  "helmet": "yellow site helmet, can be held (3D only)",
+  "hen": "toy hens that peck and step in their place; \"look\": \"hen\" or \"chick\"; \"count\" 1..8 = a small flock about 1.8 m wide, x = its middle (3D only)",
+  "coop": "wooden hen house on legs with a ramp, 1.5 m high; state 0..1 = how much of it is built (3D only)",
+  "train": "toy locomotive with two carriages, round lit windows, smoke, on its own track; 6.5 m long at size 1, x = its middle; drives with move, state = headlamp (3D only)"
  },
  "gestures": [
   "phone",
