@@ -19,7 +19,7 @@ import tales_common as T  # noqa: E402
 SCENE_MAX = 24.0                                  # s
 
 
-def film(sb, dur, ws, E):
+def film(sb, dur, ws, other, E):
     sc = sb.get("scenes", [])
     for i, s in enumerate(sc):
         t1 = sc[i + 1]["at"] if i + 1 < len(sc) else dur
@@ -43,6 +43,16 @@ def film(sb, dur, ws, E):
         if not near: E(f"caption_fix_at: «{a}» is not heard at {t}")
         # one place, the same word: at most 2 letters differ (a missing space between two words is not a letter)
         if PV.DIAC.search(b) or PC._ed(PV.norm(a), PV.norm(b)) > 2: E(f"caption_fix_at {a} -> {b}: only the spelling of the same word")
+    last = -1
+    for a, b, text in sorted(sb.get("caption_text", [])):
+        old = [w for w in ws if a - 0.02 <= w["s"] < b - 0.02]
+        heard = " ".join(w["w"] for w in old)
+        second = " ".join(w["w"] for w in other if a - 0.12 <= w["s"] < b - 0.12)
+        if not old or b - a > 9 or a < last - 1e-6: E(f"caption_text [{a}, {b}]: no words there, longer than 9 s, or two ranges overlap"); continue
+        last = b
+        if PV.DIAC.search(text) or not text.strip(): E(f"caption_text at {a}: no diacritics, not empty")
+        d = min(T.unlike(heard, text), T.unlike(second, text) if second else 1)
+        if d > 0.45: E(f"caption_text at {a}: «{text}» does not sound like what was heard («{heard}»" + (f" / «{second}»" if second else "") + f", {d:.0%} different, max 45 %): only the words that were spoken")
 
 
 def reel(sb, dur, ws, E):
@@ -78,7 +88,7 @@ def verify(sid):
     ws, name = T.raw_words(project, clip)
     errs, warns = PV.verify(sid, project, (dur, [w["w"] for w in ws], name))
     if sb.get("scenes"):
-        film(sb, dur, ws, errs.append)
+        film(sb, dur, ws, T.other_hearing(project, clip), errs.append)
         reel(sb, dur, ws, errs.append)
     if name != "pass2":
         warns.append("words are from the fast first pass: transcribe the story accurately before building")

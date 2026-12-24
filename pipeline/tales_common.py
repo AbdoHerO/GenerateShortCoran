@@ -66,10 +66,10 @@ def board(project, sid):
     return json.loads((ROOT / "podcast" / project / "storyboard" / f"{sid}.json").read_text(encoding="utf-8"))
 
 
-def raw_words(project, clip):
+def raw_words(project, clip, src=None):
     """Pass-2 words (pass 1 while they are missing) in story time: [{"w", "s", "e"}], and which pass they come from."""
     f = ROOT / "data" / "podcast" / project / "clips" / f"{clip['id']}.words.json"
-    src, name = (f, "pass2") if f.exists() else (ROOT / "data" / "podcast" / project / "transcript.json", "pass1")
+    src, name = (src, "pass1") if src else (f, "pass2") if f.exists() else (ROOT / "data" / "podcast" / project / "transcript.json", "pass1")
     data, out = json.loads(src.read_text(encoding="utf-8")), []
     # Whisper sometimes glues several words into one token: they share its time
     for w in (w for s in data["segments"] for w in s["words"]):
@@ -84,10 +84,63 @@ def raw_words(project, clip):
     return out, name
 
 
+def other_hearing(project, clip):
+    """The words of the fast first pass in story time, when the accurate ones are in use: a second hearing of the same speech."""
+    f = ROOT / "data" / "podcast" / project / "transcript.json"
+    return raw_words(project, clip, f)[0] if f.exists() and (f.parent / "clips" / f"{clip['id']}.words.json").exists() else []
+
+
+SOUNDS = str.maketrans({"ص": "س", "ث": "س", "ط": "ت", "ظ": "د", "ض": "د", "ذ": "د", "ز": "د", "ق": "ك", "غ": "ك", "ج": "ك", "ح": "ه", "ة": "ه", "أ": "ا", "إ": "ا", "آ": "ا", "ى": "ا", "ع": "ا", "ؤ": "و", "ئ": "ي", "ء": None})
+
+
+def sounds(text):
+    """The text as it sounds, roughly: letters that a recogniser of dialect mixes up are one letter, no spaces."""
+    return "".join(c for c in text.translate(SOUNDS) if "\u0621" <= c <= "\u064a")
+
+
+def unlike(heard, right):
+    """0 = sounds the same, 1 = nothing in common."""
+    a, b = sounds(heard), sounds(right)
+    return PC._ed(a, b) / max(1, len(a), len(b))
+
+
+def retext(ws, a, b, text):
+    """Put the right words in place of those heard between a and b (caption_text). They share the time of the heard ones."""
+    i = next((k for k, w in enumerate(ws) if w["s"] >= a - 0.02), len(ws))
+    j = next((k for k, w in enumerate(ws) if w["s"] >= b - 0.02), len(ws))
+    old, new = ws[i:j], text.split()
+    if not old or not new:
+        return ws
+    if len(old) == len(new):
+        put = [{**w, "asr": w["w"], "w": n} for w, n in zip(old, new)]
+    else:
+        # the voiced time of the old words, shared out by the number of letters
+        total, put, pos = sum(w["e"] - w["s"] for w in old), [], 0.0
+        def at(x):
+            for w in old:
+                if x <= w["e"] - w["s"] + 1e-6:
+                    return w["s"] + x
+                x -= w["e"] - w["s"]
+            return old[-1]["e"]
+        n = sum(len(x) + 1 for x in new)
+        for x in new:
+            d = total * (len(x) + 1) / n
+            put.append({"w": x, "s": round(at(pos + 0.002), 2), "e": round(at(pos + d), 2), "asr": ""})
+            pos += d
+    return ws[:i] + put + ws[j:]
+
+
 def words(project, clip, sb):
-    """Caption words in story time: spelling corrected (caption_fix), Quran quotes and no_captions ranges marked `hide`."""
+    """Caption words in story time: spelling corrected (caption_fix, caption_text), Quran quotes and no_captions ranges marked `hide`."""
     ws, name = raw_words(project, clip)
+    heard = PC.quran_mask([w["w"] for w in ws])
+    for w, q in zip(ws, heard):
+        if q:
+            w["q"] = True
+    for a, b, text in sb.get("caption_text", []):
+        ws = retext(ws, a, b, text)
     mask, fix, nc = PC.quran_mask([w["w"] for w in ws]), sb.get("caption_fix", {}), sb.get("no_captions", [])
+    mask = [m or bool(w.pop("q", False)) for m, w in zip(mask, ws)]
     at = sb.get("caption_fix_at", [])             # [[time, heard, right], ...]: one place only, when the same heard form is right elsewhere
     for w, q in zip(ws, mask):
         k = w["w"].strip(".،؟?! ")

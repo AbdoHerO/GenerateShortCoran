@@ -7,6 +7,7 @@ Videos tab) and the reel (9:16, at most 178 s). The voice is the sheikh's record
 ```bash
 P=".venv/bin/python -I -X utf8"
 $P pipeline/tales_words.py <story> --words      # the words with their times (story time: the cuts are already taken out)
+$P pipeline/tales_words.py <story> --both       # the same lines with a second hearing under each one that differs
 $P pipeline/tales_words.py <story> --captions   # the caption lines of both films, exactly as they will be shown: proofread every one
 $P pipeline/tales_verify.py <story>             # the gate: must print PASSED
 $P pipeline/tales_look.py <story> --at 0-40     # contact sheet of that part, both formats -> out/tales/look/<story>_{w,r}.jpg
@@ -84,7 +85,11 @@ A story of up to 178 s: the reel is the whole story, write nothing. A longer one
 The words come from speech recognition of dialect. Read **every line** of the words list:
 - a plain misspelling or a mis-heard ending of a certain word: `"caption_fix": {"heard": "right"}` (everywhere) or
   `"caption_fix_at": [[time, "heard", "right"], …]` (one place). At most two letters may change; a missing space may be added.
-- a word that is wrong and cannot be repaired this way: hide it with `no_captions` (that word's time only).
+- a phrase the machine misheard (dialect!): `"caption_text": [[from, to, "the words that were really said"], …]` (story time, at most 9 s each) replaces the
+  heard words of that range. First look at `tales_words.py <story> --both`: two recognisers heard the recording, and one often has the word the other missed;
+  together with the context you nearly always see what was said. Write exactly what the sheikh said, in his dialect. The gate refuses a text that does not sound like
+  what was heard. Do not guess: when you are not sure, use the next way.
+- a word that is wrong and that you cannot make out: hide it with `no_captions` (that word's time only). A film with many hidden words is a poor film: repair first.
 - add «.» or «؟» to the last word of a sentence where the caption line would otherwise run into the next one (`caption_fix_at`). The name of
   Allah must not hang from the sentence before. A negation must never be lost.
 - keep the dialect as it is spoken: you correct the machine, not the sheikh.
