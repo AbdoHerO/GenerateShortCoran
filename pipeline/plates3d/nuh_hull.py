@@ -114,6 +114,12 @@ def _planks(m, h, side, rg, upto, ragged=False):
                 vv = np.array([lo + (hi - lo) * .24, lo + (hi - lo) * .76]) + rg.normal(0, .0012, 2); p = shell(np.full(2, c), vv); nn = normal(np.full(2, c), np.maximum(vv, .01)); _heads(h, (p + nn * (.086 + lift)) * q, nn * q, rg)
 
 
+def _seams(m, side, upto):
+    """The joints between the planks are filled: a dark strip in each of them, so that no light comes through the side."""
+    for k in range(1, upto):
+        u = np.linspace(-.985, .985, 60); v = np.full(60, V[k] + .003 / H); P = shell(u, v); N = normal(u, v); q = np.array([1, side, 1]); t = np.gradient(P, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True); sh.beam(m, (P + N * .030) * q, np.cross(N, t) * q, N * q, .060, .030, span=16, tone=.5)
+
+
 def _heads(m, P, N, rg, r=.036):
     """Hammered nail heads, a little domed, no two alike."""
     a = np.linspace(0, 2 * math.pi, 8, endpoint=False)
@@ -196,6 +202,11 @@ def hull(s, x, y, heading, state="whole", z=0.0, near="ship", far=None, shores=T
             d = sh.Mesh(); _wale(d, side); _deck(d, side, rg); s.add(d.object(f"nh_deck{side}", new, M), layer)
     if state == "whole":
         d = sh.Mesh(); _hatch(d, rg); s.add(d.object("nh_hatch", new, M), near)
+    if state in ("planks", "whole"):
+        keep, sh.rng = sh.rng, np.random.default_rng(1); dark = sh.plain("nh_seam", srgb("#1c1612"), .95)      # its own dice: the wood of everything else stays as it was
+        for side, layer in ((1, near), (-1, far)):
+            d = sh.Mesh(); _seams(d, side, len(V) - 1 if state == "whole" else UP["planks"] - 3); s.add(d.object(f"nh_seam{side}", dark, M), layer)
+        sh.rng = keep
 
 
 def outside(PX, PY, x, y, heading, zw):

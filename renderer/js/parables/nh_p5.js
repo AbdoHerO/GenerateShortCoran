@@ -30,6 +30,7 @@ async function setup(K_, D) {
   const T = { rain: K.card('hook').end + 0.15, wells: mid(end(Q[0]), Q[1].words[0].s), meet: Q[1].words[3].s, wood: mid(end(Q[1]), Q[2].words[0].s), sail: mid(end(Q[2]), Q[3].words[0].s), call: mid(end(Q[3]), N[0].start), mount: mid(N[1].end, N[2].start),
     deny: mid(N[3].end, N[4].start), answer: mid(N[4].end, N[5].start), board: mid(N[6].end, N[7].start), wave: mid(N[7].end, N[8].start), hid: mk(8, 4), gone: mk(8, 6), out: K.card('outro').start };
   if (K.told?.length === N.length + 3) { const V = K.told, at = toScene(K), w = (n, i) => V[n].marks[i][1]; Object.assign(T, { wells: at(mid(V[0].end, V[1].start)), meet: at(w(1, 5) - 0.1), wood: at(mid(V[1].end, V[2].start)), sail: at(w(2, 11) - 0.1) }); }
+  T.off = T.wave + 2.9;                                                         // the great wave hides the mountain: from here on it is not in the picture any more
   const O = (n) => F.sets[n];
 
   // ---- the plain: rain, then water out of the ground. The level is the height of the water over the ground
@@ -47,14 +48,14 @@ async function setup(K_, D) {
   const CLOCK = [[0, 396], [T.wood, 261.7], [T.sail, 91.6], [T.call, 337], [T.deny, 314.2], [T.answer, 361], [T.wave, D.clockWave ?? 376]];
   const now = (t) => { let a = CLOCK[0]; for (const q of CLOCK) if (t >= q[0]) a = q; return a[1] + own(t) - own(a[0]); };
   const lean = (id, r) => ({ roll: r.pitch, r: O('nuh_flood').meta(id).r, pivot: -Z0 });
-  const ship = (sea, id, x) => ({ move: (t) => { const r = sea.ride(now(t), x(t)); return { ship: { x: x(t), z: r.z, roll: r.pitch, pivot: [0, 0, 0] } }; }, water: (t) => { const r = sea.ride(now(t), x(t)); return sea.at(now(t), { hull: { kind: 'nuh', x: x(t), heading: 0, z: r.z + Z0, foam: 0.9, lean: lean(id, r) } }); } });
+  const ship = (sea, id, x, low = 0) => ({ move: (t) => { const r = sea.ride(now(t), x(t)); return { ship: { x: x(t), z: r.z - low, roll: r.pitch, pivot: [0, 0, 0] } }; }, water: (t) => { const r = sea.ride(now(t), x(t)); return sea.at(now(t), { hull: { kind: 'nuh', x: x(t), heading: 0, z: r.z - low + Z0, foam: 0.9, lean: lean(id, r) } }); } });
   // a camera that floats: h metres straight up in the world
   const rise = (id, c, h) => { const m = O('nuh_flood').meta(id); return { ...c, y: (c.y || 0) + h * m.u[2], z: (c.z || 0) + h * m.f[2] }; };
   const wet = (k = 1, o = {}) => (c, api, t) => rain(K, c, own(t), { k, ...o });
 
   // ---- on deck. The camera stands on board; the sea, the sky and the mountain swing beyond the rail
-  const SWELL = (t) => { const g = P(t, T.wave - 0.6, T.gone + 2.6), at = L(74, -52, g), w = 14; return { dir: -73, at, w, h: 14 * ss(T.wave - 0.6, T.hid - 0.7, t) }; };
-  const wave = (t) => (t < T.wave - 0.6 || t > T.gone + 2.6 ? null : SWELL(t)), lift = (t) => { const s = wave(t); return s ? 0.94 * s.h * Math.exp(-((s.at / (s.w + 1.5)) ** 2)) : 0; }, heel = (t) => { const s = wave(t); return s ? 7.5 * (s.at / s.w) * Math.exp(-((s.at / (s.w + 3)) ** 2)) : 0; };
+  const SWELL = (t) => { const x = own(t) - own(T.wave) + 0.6, k = Math.min(1, Math.max(0, (x - 2.2) / 1.8)); return { dir: -73, at: 90 - 14 * x + 8 * (1.8 * (k ** 3 - k ** 4 / 2) + Math.max(0, x - 4)), w: 26, h: 21 * ss(0, 2.4, x) * (1 - ss(3, 8.4, x)) }; };      // it comes from far, broad and heavy, slows down and sinks behind the rail while the ship goes up
+  const wave = (t) => (t < T.wave || own(t) - own(T.wave) > 7.9 ? null : SWELL(t)), lift = (t) => { const s = wave(t); return s ? 0.94 * s.h * Math.exp(-((s.at / (s.w + 1.5)) ** 2)) : 0; }, heel = (t) => { const s = wave(t); return s ? 7.5 * (s.at / s.w) * Math.exp(-((s.at / (s.w + 3)) ** 2)) : 0; };
   const below = (t) => (t < T.wave ? W : LOW), sway = (t) => { const r = below(t).ride(now(t));      // the last sea is lower, so that the one great wave stands alone
     return { z: r.z + lift(t), pitch: 20 * r.roll + heel(t), roll: 24 * r.pitch }; };
   const deckSea = (t) => below(t).at(now(t), { hull: { kind: 'nuh', heading: 0, z: below(t).ride(now(t)).z + lift(t) + Z0, foam: 0.6 }, swell: wave(t), ...(wave(t) ? { crest: '#40585f' } : {}) });
@@ -63,25 +64,25 @@ async function setup(K_, D) {
   const planks = (c, api, t) => patter(K, c, api, own(t), { box: [-7, 8, -5.4, 3.6], z: (x) => deckZ(x) + 0.01, n: 420, size: 1.2, a: 0.55 });
   const gloss = (c, api, p, a) => { const q = api.project(spot(p)), R = 1.5 * q.k, g = c.createRadialGradient(0, 0, 0, 0, 0, R); g.addColorStop(0, `rgba(150,210,255,${0.34 * a})`); g.addColorStop(0.5, `rgba(111,192,255,${0.13 * a})`); g.addColorStop(1, 'rgba(111,192,255,0)'); c.save(); c.translate(q.x, q.y); c.scale(0.62, 0.55); c.fillStyle = g; c.fillRect(-R, -R, 2 * R, 2 * R); c.restore(); };    // his light on the wet planks
   const deck = (a, b, cam, o = {}) => ({ a, b, set: 'nuh_flood', id: 'd1', layers: ['water', ...(o.bare ? [] : ['mount']), 'ship'], grade: WET, drift: 0.0014, world: sway, move: far, water: deckSea, cam, focus: o.focus,
-    under: (c, api, t) => { if (!o.bare) veil(c, api.project([api.cam.p[0] + 1e4 * api.cam.f[0], api.cam.p[1] + 1e4 * api.cam.f[1], api.cam.p[2]]).y, 60, 420, o.veil ?? 0.22); planks(c, api, t); if (o.him) gloss(c, api, o.him, 1); },
+    under: (c, api, t) => { const k = (o.veil ?? 0.22) * (o.bare ? 1 - P(t, T.off, T.off + 2) : 1); if (k > 0.004) veil(c, api.project([api.cam.p[0] + 1e4 * api.cam.f[0], api.cam.p[1] + 1e4 * api.cam.f[1], api.cam.p[2]]).y, 60, 420, k); planks(c, api, t); if (o.him) gloss(c, api, o.him, 1); },
     cast: (t) => (o.him ? [light('nuh', 0, { at: spot(o.him), tilt: 0.02 * Math.sin(own(t) * 1.2), say: o.say?.(t) || 0 })] : []), over: wet(o.k ?? 0.9) });
   const says = (i, j = i) => (t) => 0.8 * (t < N[j].end ? talk(K, own(t), own(N[i].start), own(N[j].end)) : 0);
 
   const G = { set: 'nuh_rain', id: 'g1', grade: WET, drift: 0.0014 }, S = { set: 'nuh_flood', grade: WET, drift: 0.0014 };
   const shots = [
-    { a: 0, b: T.rain, ...S, id: 'f1', layers: ['water', 'ship'], ...ship(HIGH, 'f1', (t) => -6 + 0.35 * own(t)), cam: (u, t) => rise('f1', { x: L(-0.6, 0.6, u), z: L(1.5, 0, io(u)), zoom: 1.22, yaw: -3.2, pitch: -1.0 }, Math.max(0, HIGH.clear(41, -52, -32, 52, now(t)) - 3.0)), over: wet(0.8) },
-    { a: T.rain, b: T.wells, ...G, cam: (u) => ({ x: L(-0.35, 0.35, u), y: L(0.25, 0, io(u)), z: L(-0.2, 0.9, io(u)), yaw: L(-1.2, 0.8, u), pitch: L(-1.2, -2.2, io(u)) }), under: (c, api, t) => strike(c, api, t, 0), over: wet(1) },
+    { a: 0, b: T.rain, ...S, id: 'f1', layers: ['water', 'ship'], ...ship(HIGH, 'f1', (t) => -6 + 0.35 * own(t), 0.7), cam: (u, t) => rise('f1', { x: L(-0.6, 0.6, u), z: L(1.5, 0, io(u)), zoom: 1.22, yaw: -3.2, pitch: -1.0 }, Math.max(0, HIGH.clear(41, -52, -32, 52, now(t)) - 3.0)), over: wet(0.8) },
+    { a: T.rain, b: T.wells, ...G, cam: (u) => ({ x: L(-0.35, 0.35, u), y: L(0.25, 0, io(u)), z: L(-0.2, 0.9, io(u)), yaw: L(-0.9, 0.8, u), pitch: L(-1.2, -2.2, io(u)) }), under: (c, api, t) => strike(c, api, t, 0), over: wet(1) },
     { a: T.wells, b: T.wood, ...G, layers: ['water', 'back', 'far', 'front'], world: (t) => ({ z: -level(t) }), water: pools, cam: (u) => ({ x: L(0.30, -0.25, u), y: L(-0.35, 0.15, io(u)), z: L(0.7, 1.5, io(u)), zoom: L(1.20, 1.10, io(u)), yaw: L(1.0, -0.8, u), pitch: L(-3.0, -3.6, io(u)) }),
       under: (c, api, t) => { boil(K, c, api, own(t), { at: wells(t), level: level(t) }); strike(c, api, t, 1); }, over: wet(0.9) },
     { a: T.wood, b: T.sail, ...S, id: 'n1', layers: ['water', 'ship'], ...ship(LOW, 'n1', () => 0), cam: (u, t) => ({ x: L(-0.8, 0.8, io(u)), y: 0.35 * io(u), z: L(0, 0.9, io(u)), yaw: L(-1.0, 1.0, io(u)), pitch: L(0.5, -1.0, io(u)) }), over: wet(0.8) },
     { a: T.sail, b: T.call, ...S, id: 'f1', layers: ['water', 'ship'], ...ship(W, 'f1', (t) => -9 + 1.25 * (t - T.sail)), cam: (u, t) => rise('f1', { x: L(-0.8, 0.8, u), z: L(0, 2.0, io(u)), zoom: L(1.10, 1.16, u), yaw: L(-3.0, 1.0, io(u)), pitch: -1.4 }, Math.max(0, W.clear(41, -52, -32, 52, now(t)) - 3.0)), over: wet(0.85) },
     deck(T.call, T.mount, (u) => ({ x: L(0.12, -0.10, u), z: L(-0.1, 0.5, io(u)), yaw: L(-1.0, 0.6, io(u)), pitch: L(-0.4, 0.2, u) }), { him: HIM, say: says(1), focus: { dist: 9, k: 0.8 } }),
     deck(T.mount, T.deny, (u) => ({ x: L(-0.2, 0.2, u), z: L(0.6, 1.4, io(u)), zoom: L(1.25, 1.55, io(u)), yaw: L(2.6, 1.6, io(u)), pitch: L(4.0, 5.4, io(u)) }), { veil: 0.16, k: 1 }),
-    { a: T.deny, b: T.answer, ...S, id: 'f1', layers: ['water', 'ship'], ...ship(HIGH, 'f1', (t) => 1 + 0.5 * (t - T.deny)), cam: (u, t) => rise('f1', { x: L(0.8, -0.8, u), z: L(1, 3, io(u)), zoom: L(1.34, 1.44, u), yaw: L(-5, -3.6, io(u)), pitch: -1.2 }, Math.max(0, HIGH.clear(41, -52, -32, 52, now(t)) - 3.0)), over: wet(0.9) },
+    { a: T.deny, b: T.answer, ...S, id: 'f1', layers: ['water', 'ship'], ...ship(HIGH, 'f1', (t) => 1 + 0.5 * (t - T.deny), 0.7), cam: (u, t) => rise('f1', { x: L(0.8, -0.8, u), z: L(1, 3, io(u)), zoom: L(1.34, 1.44, u), yaw: L(-5, -3.6, io(u)), pitch: -1.2 }, Math.max(0, HIGH.clear(41, -52, -32, 52, now(t)) - 3.0)), over: wet(0.9) },
     deck(T.answer, T.board, (u) => ({ x: L(0.15, -0.15, u), z: L(1.0, 1.9, io(u)), zoom: L(1.10, 1.18, io(u)), yaw: L(-3.0, 0.6, io(u)), pitch: L(-0.8, -0.2, u) }), { him: HIM, say: says(6), focus: { dist: 7.5, k: 1.0 } }),
     deck(T.board, T.wave, (u) => aim(O('nuh_flood'), 'd1', { x: L(-0.1, 0.1, u), z: L(1.8, 2.3, io(u)), zoom: L(1.30, 1.36, io(u)) }, [HIM[0], HIM[1], deckZ(HIM[0]) + 0.9], L(690, 660, io(u)), 860), { him: HIM, say: says(7), focus: { dist: 6.5, k: 1.4 } }),
-    deck(T.wave, T.hid + 0.25, (u, t) => ({ x: 0.1, z: L(0.4, 0.7, io(P(t, T.wave, T.out))), yaw: -5.0, pitch: L(1.6, 1.2, io(P(t, T.wave, T.out))) }), { him: LAST }),
-    deck(T.hid + 0.25, dur + 1, (u, t) => ({ x: 0.1, z: L(0.4, 0.7, io(P(t, T.wave, T.out))) + 0.25 * io(P(t, T.out, dur)), yaw: -5.0, pitch: L(1.6, 1.2, io(P(t, T.wave, T.out))) }), { him: LAST, bare: 1 }),
+    deck(T.wave, T.off, (u, t) => ({ x: 0.1, z: L(0.4, 0.7, io(P(t, T.wave, T.out))), yaw: -5.0, pitch: L(1.6, 1.2, io(P(t, T.wave, T.out))) }), { him: LAST }),
+    deck(T.off, dur + 1, (u, t) => ({ x: 0.1, z: L(0.4, 0.7, io(P(t, T.wave, T.out))) + 0.25 * io(P(t, T.out, dur)), yaw: -5.0, pitch: L(1.6, 1.2, io(P(t, T.wave, T.out))) }), { him: LAST, bare: 1 }),
   ];
   F = await film(K, D, { base: D.base3d, sets: { nuh_rain: ['g1'], nuh_flood: ['f1', 'n1', 'd1'] }, shots });
 }
