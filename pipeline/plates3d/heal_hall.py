@@ -6,12 +6,14 @@ Run heal.py again first if this has to be done a second time (it takes the layer
 import json
 import shutil
 import sys
+from pathlib import Path
 
 import numpy as np
 import scipy.ndimage as nd
 from PIL import Image
 
-from heal import O, fill
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from heal import O, fill  # noqa: E402
 
 W, D, H = 9.6, 12.4, 4.2                                                            # the room of ib_hall.py
 CEIL, BEAM, BX = H + 0.005, (H - 0.25, 0.15), (-2.75, 2.75)                          # under side of the joists; under side and half width of a beam; where they are
@@ -31,7 +33,7 @@ def flat(place):
         N = np.zeros(al.shape, bool); own = z.copy()                                   # own: the smooth sides of the beam itself
         for x in BX:
             t = np.stack([(np.array(c) - P) / ray for c in ((x - BEAM[1], 0.0, BEAM[0]), (x + BEAM[1], D, CEIL))]); near, far = t.min(0).max(-1), t.max(0).min(-1); on = al & (near < far) & (near > 0) & (np.abs(z - near) < 0.10) & (np.abs(P[1] + near * ray[..., 1] - (0.0 if F[1] < 0 else D)) > 0.02); N |= on; own[on] = near[on]
-    N = nd.binary_closing(nd.binary_opening(N, iterations=2), iterations=4) & al; new = z.copy(); up = inside & (q[..., 2] >= CEIL - 0.03) & ~N; new[up] = np.minimum(top, 1e3)[up]
+    N = nd.binary_closing(nd.binary_opening(np.pad(N, 8, "edge"), iterations=2), iterations=4)[8:-8, 8:-8] & al; new = z.copy(); up = inside & (q[..., 2] >= CEIL - 0.03) & ~N; new[up] = np.minimum(top, 1e3)[up]
     if not (d / f"{n}_d_raw.png").exists():
         shutil.copy2(d / f"{n}_d.png", d / f"{n}_d_raw.png")
 
