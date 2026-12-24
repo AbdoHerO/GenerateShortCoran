@@ -66,30 +66,43 @@ async function frame(page, t, type = 'png') {
   return page.screenshot({ type, quality: type === 'jpeg' ? 95 : undefined, clip: { x: 0, y: 0, width: 1080, height: 1920 } });
 }
 
-// Video in several browsers at once (--workers N): one browser keeps only about one processor core busy. Every worker draws
-// an exact range of frames (the same times as a single run); the pieces are joined without encoding them again.
+// Video in several browsers at once (--workers N): one browser keeps only about one processor core busy. The film is cut into small
+// pieces (exact ranges of frames, the same times as a single run) and every browser takes the next one, so that a heavy scene in one
+// half does not leave the other browsers idle. --extra G: one more browser whenever G gigabytes are free. The pieces are joined
+// without encoding them again.
 async function videoParallel(n) {
   const from = Number(opt('from', 0)), to = Number(opt('to', data.duration)), out = path.resolve(ROOT, opt('out', 'out/pilot.mp4'));
   ensureDir(path.dirname(path.relative(ROOT, out)));
-  const total = Math.round((to - from) * FPS), t0 = Date.now(), silent = out.replace(/\.mp4$/, '.silent.tmp.mp4'), done = Array(n).fill(0), kids = [];
-  const cut = [...Array(n + 1).keys()].map((k) => Math.round((total * k) / n)), seg = (k) => out.replace(/\.mp4$/, `.seg${k}.tmp.mp4`);
-  let shown = 0;
+  const total = Math.round((to - from) * FPS), t0 = Date.now(), silent = out.replace(/\.mp4$/, '.silent.tmp.mp4'), kids = new Set();
+  const P = Number(opt('pieces', Math.max(n, Math.min(n * 5, Math.floor(total / 120))))), all = [...Array(P).keys()], done = Array(P).fill(0), own = ['--workers', '--extra', '--pieces'];
+  const cut = [...Array(P + 1).keys()].map((k) => Math.round((total * k) / P)), seg = (k) => out.replace(/\.mp4$/, `.seg${k}.tmp.mp4`);
+  const todo = [...all], again = Array(P).fill(0); let shown = 0, failed = false, most = n;
   const one = (k) => new Promise((ok, bad) => {
-    const c = spawn(process.execPath, [fileURLToPath(import.meta.url), ...process.argv.slice(2).filter((x, i, a) => x !== '--workers' && a[i - 1] !== '--workers'), '--frame0', String(cut[k]), '--frame1', String(cut[k + 1]), '--segment', seg(k)], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
-    kids.push(c); let err = '';
+    const c = spawn(process.execPath, [fileURLToPath(import.meta.url), ...process.argv.slice(2).filter((x, i, a) => !own.includes(x) && !own.includes(a[i - 1])), '--frame0', String(cut[k]), '--frame1', String(cut[k + 1]), '--segment', seg(k)], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
+    kids.add(c); let err = '';
     c.stderr.on('data', (x) => { err += x; });
     c.stdout.on('data', (x) => { for (const m of String(x).matchAll(/"done":(\d+)/g)) done[k] = Number(m[1]);
       const d = done.reduce((a, b) => a + b, 0); if (d - shown >= 90) { shown = d; const el = (Date.now() - t0) / 1000; console.log('@@ ' + JSON.stringify({ step: 'render', done: d, total, eta_s: Math.round((el / d) * (total - d)) })); } });
-    c.on('close', (code) => (code ? bad(new Error(`worker ${k}: ${err.trim().slice(-600) || 'stopped with code ' + code}`)) : ok()));
+    c.on('close', (code, signal) => { kids.delete(c); if (code === 0) { done[k] = cut[k + 1] - cut[k]; ok(); } else bad(Object.assign(new Error(`piece ${k}: ${err.trim().slice(-600) || 'stopped with ' + (signal || 'code ' + code)}`), { signal })); });
   });
-  const list = out.replace(/\.mp4$/, '.segs.tmp.txt');
+  const free = () => Number(spawnSync('python3', ['pipeline/plates3d/freemem.py'], { cwd: ROOT, encoding: 'utf8' }).stdout) || 0, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const run = async (need) => {
+    while (todo.length && !failed) {
+      if (need && free() < need) { await wait(20000); continue; }
+      const k = todo.shift(); if (need) most = n + 1;
+      try { await one(k); } catch (e) { if (e.signal && !again[k]++ && !failed) { done[k] = 0; todo.push(k); await wait(20000); } else { failed = true; throw e; } }      // stopped from outside (no memory): drawn again once
+    }
+  };
+  const list = out.replace(/\.mp4$/, '.segs.tmp.txt'), extra = Number(opt('extra', 0));
   try {
-    await Promise.all([...Array(n).keys()].map(one));
-    fs.writeFileSync(list, [...Array(n).keys()].map((k) => `file '${seg(k)}'`).join('\n') + '\n');
+    await Promise.all([...Array(n)].map(() => run(0)).concat(extra ? [wait(45000).then(() => run(extra))] : []));
+    fs.writeFileSync(list, all.map((k) => `file '${seg(k)}'`).join('\n') + '\n');
     const j = spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', silent], { encoding: 'utf8' }); if (j.status) throw new Error(j.stderr);
+    const got = Number(spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', silent], { encoding: 'utf8' }).stdout);
+    if (got !== total) throw new Error(`the joined film has ${got} frames, not ${total}`);
     addAudio(silent, out, from, to);
-    console.log(`done: ${out}  (${total} frames in ${((Date.now() - t0) / 60000).toFixed(1)} min, ${n} workers)`);
-  } catch (e) { for (const c of kids) c.kill(); throw e; } finally { for (const f of [list, ...[...Array(n).keys()].map(seg)]) fs.rmSync(f, { force: true }); }
+    console.log(`done: ${out}  (${total} frames in ${((Date.now() - t0) / 60000).toFixed(1)} min, ${P} pieces, up to ${most} workers)`);
+  } catch (e) { failed = true; for (const c of kids) c.kill(); throw e; } finally { for (const f of [list, ...all.map(seg)]) fs.rmSync(f, { force: true }); }
 }
 function addAudio(silent, out, from, to) {
   const audio = path.join(ROOT, path.dirname(DATA), data.audio.file);
