@@ -117,7 +117,7 @@ def option(name):
 
 def publish(story, yt, upload):
     y, ledger = "_yt" if yt else "", SB.load(LEDGER) if LEDGER.exists() else {}
-    voice = set(SB.load(ROOT / "data" / "story" / story["id"] / "vo" / "vo.json").get("flagged", []))
+    voice = set(SB.load(ROOT / "data" / "story" / story["id"] / "vo" / "vo.json").get("flagged", [])) - set(story["movie"].get("voice_heard", {}).get("pieces", []))   # heard and accepted by the owner: no flag
     only, old_ok, items, wrong = option("--only"), option("--allow-old"), [], []
     for part in story["parts"] + [None]:
         who = str(part["n"]) if part else "long"

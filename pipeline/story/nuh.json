@@ -384,6 +384,7 @@
  ],
  "movie": {
   "note": "3D film, seven parts (plan: docs/stories3d/PLAN_PROPHETS.md, section 6). The reciter joins Hud 38-39: recited together.",
+  "voice_heard": {"by": "owner", "on": "2026-12-24", "pieces": ["p3_03", "p3_05", "p3_06", "p5_04", "p5_11", "p5_13", "p6_03", "p6_11", "p6_12", "p7_04", "p7_05"]},
   "review_notes": {
    "1": [
     "العنوان «دعوة طويلة»، ولا يذكر الفيلم عدد السنين."
