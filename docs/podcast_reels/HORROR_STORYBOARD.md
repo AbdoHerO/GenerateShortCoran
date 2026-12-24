@@ -25,7 +25,12 @@ this page adds what a long, frightening film needs.
 
 ## 3. Light
 Night is dark blue and readable, never black: `light` 0.45–0.75 with one or two warm sources in the picture (lamp, lantern, fire, a lit door, car headlamps, moon).
-`light` below 0.35 only for the seconds of a shock. Faces are always turned away or without features. Use `fog`, `dust`, `embers`, `motes`, `leaves` sparingly: one per scene.
+`light` below 0.35 only for the seconds of a shock.
+**`fear`** (scene field `"fear": 0.3` and beat `{"at", "do": "fear", "to": 0.7, "dur": 3}`, 0–1): the dark closes in from the edges and breathes, the colours turn cold, mist crawls over the ground.
+0 in normal life, 0.2–0.4 when something is wrong, 0.5–0.7 in the frightening scenes, up to 1 for a few seconds only. With `fear` over 0.5 keep `light` at 0.7 or more, or nothing can be read.
+**A lamp that flickers** = three to five `light` beats within a second (1 → 0.35 → 0.9 → 0.3 → 1, `dur` 0.05–0.12). **Lightning** = `light` 1.3 for 0.08 s and back, then `thunder` 1–2 s later.
+Cars, pickups and buses with `"state": 1` have their headlamps on: they light the road at night; `state` 0 = the engine is off. In the 2.5D style a car has a `look`: `taxi` (yellow, a lamp on the roof), `white`, `red`, `black`, or none (grey-green); it is 880 units long
+and 340 high: people who get in or out stand in front of its doors (its x −190 to +120), 0.1 to 0.3 nearer than it (car at depth 0.6, person at 0.3). Faces are always turned away or without features. Use `fog`, `dust`, `embers`, `motes`, `leaves` sparingly: one per scene.
 
 ## 4. 150 to 250 scenes without repeating
 - A scene lasts 5–18 s (up to 24 s when a held shot is the point). Listen to the pace of the voice: fast events = short scenes, description = long slow ones.

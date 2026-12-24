@@ -39,6 +39,7 @@ def cinematic(sb, scenes, cast, CAT, dur, E):
         ids = {p.get("id") for p in sc.get("props", [])}
         t1 = scenes[i + 1]["at"] if i + 1 < len(scenes) else dur
         shots = [dict(sc.get("camera") or {"shot": "wide"}, at=sc.get("at", 0))] + [b for b in sc.get("beats", []) if b.get("do") == "shot"]
+        if not 0 <= sc.get("fear", 0) <= 1: E(f"scene {i}: fear {sc.get('fear')}")
         for s in shots:
             frames.append(s["at"]); sizes.add(s.get("shot", "wide"))
             if s.get("shot", "wide") not in CAT["shots"]: E(f"scene {i}: shot {s.get('shot')}")
@@ -54,6 +55,7 @@ def cinematic(sb, scenes, cast, CAT, dur, E):
             if b.get("do") == "call" and sc.get("set") not in ("mosque_out", "street", "rooftop", "market", "home"): E(f"scene {i}: call in {sc.get('set')}")
             if b.get("do") == "focus" and b.get("on") not in cast and b.get("on") not in ids and b.get("on") != "set": E(f"scene {i}: focus on unknown {b.get('on')}")
             if b.get("do") == "light" and not 0 <= b.get("to", -1) <= 1.3: E(f"scene {i}: light to {b.get('to')}")
+            if b.get("do") == "fear" and not 0 <= b.get("to", -1) <= 1: E(f"scene {i}: fear to {b.get('to')}")
     fs = sorted(frames) + [dur]
     for a, b in zip(fs, fs[1:]):
         if b - a > 7.0: E(f"the same framing for {b - a:.1f} s after {a:.1f} s (max 7): add a shot")

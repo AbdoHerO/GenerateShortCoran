@@ -264,6 +264,7 @@
   "focus": "on (actor id, prop id or set), [dur]: pull the focus",
   "slow": "dur, [to 0..1, default 0.04]: the world almost stops (dust, fire, water); at most once in a film",
   "light": "to 0..1.3, [dur]: the set's light goes down or up",
+    "fear": "to 0..1, [dur, default 1.6]: horror stories: the dark closes in from the edges and breathes, colours turn cold, mist crawls over the ground (a scene may start with \"fear\": 0.4)",
   "call": "x, y: the call to prayer as rings of light from a minaret (mosque_out, street, rooftop or a window only)",
   "hug": "who, with, [dur]: two men, two women, or a parent and a child (never a man and a woman)"
  },
