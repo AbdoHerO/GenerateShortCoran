@@ -1,8 +1,8 @@
-# True stories: progress (generated 2026-12-24 13:27 UTC by `pipeline/tales_progress.py`)
+# True stories: progress (generated 2026-12-24 13:33 UTC by `pipeline/tales_progress.py`)
 
 `built` counts films on this machine (out/ is not committed); `draft` = uploaded to Creative Hub (`publish/ledger_podcast_reels.json`).
 
-**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 34 · uploaded 40 of 72
+**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 34 · uploaded 42 of 72
 
 | id | title | desktop | reel | style | words | gate | texts | desktop film | reel |
 |---|---|---|---|---|---|---|---|---|---|
@@ -13,7 +13,7 @@
 | s05 | سر في المنور | 89 s | 89 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | s06 | ملعقة ملح | 45 s | 45 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | m01 | خاطب بلا مال | 124 s | 124 s | shadow_play | yes | PASSED | yes | - | - |
-| m02 | ملح في الماء | 54 s | 54 s | cinematic_25d | yes | PASSED | yes | built | built |
+| m02 | ملح في الماء | 54 s | 54 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | m03 | لو زارك الليلة | 92 s | 92 s | diorama_3d | yes | PASSED | yes | - | - |
 | m04 | أجرة من تمر | 68 s | 68 s | shadow_play | yes | PASSED | yes | - | - |
 | m05 | تلميذ بلا أجرة | 352 s | 170 s | cinematic_25d | yes | PASSED | yes | - | - |
