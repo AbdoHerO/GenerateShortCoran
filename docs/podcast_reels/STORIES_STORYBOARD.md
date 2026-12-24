@@ -7,6 +7,7 @@ Videos tab) and the reel (9:16, at most 178 s). The voice is the sheikh's record
 ```bash
 P=".venv/bin/python -I -X utf8"
 $P pipeline/tales_words.py <story> --words      # the words with their times (story time: the cuts are already taken out)
+$P pipeline/tales_words.py <story> --both       # the same lines with a second hearing under each one that differs
 $P pipeline/tales_words.py <story> --captions   # the caption lines of both films, exactly as they will be shown: proofread every one
 $P pipeline/tales_verify.py <story>             # the gate: must print PASSED
 $P pipeline/tales_look.py <story> --at 0-40     # contact sheet of that part, both formats -> out/tales/look/<story>_{w,r}.jpg
@@ -57,6 +58,17 @@ car (inside, driving to the right), villa (front of a house), kitchen, hall (cel
 - corridor: three waiting chairs, people sit without a prop at 280, 436, 592 (desktop also 1504, 1660); door −30, reception far behind at 800–1300.
 - lie: in bedroom and hospital the sleeper goes to the pillow of the bed by itself (within 400 px); with `bed` or `stretcher` the head goes to its pillow. Sit up with `pose sit`.
 
+
+**cinematic_25d.**
+- corridor: chairs at 120, 245, 365 (no chair prop needed), door ≈960, the lit passage at 480–800 (desktop: doors at −260 and 1730, second row of chairs 1180–1470 further back).
+- car: seats at 250, 540, 830 (desktop also −40); driver at 830 with gesture `drive`, dir 1.
+- villa: front door at 330; a car fits at 700–1300; gate at 1240 (desktop).
+- camp: people sit on the carpet at 100–700; fire at 850 (keep 760–940 free; it needs light > 0.3); someone can stand at 1010.
+- river: people stand anywhere; low wall from 520 to the right with a lantern at 742; mooring post at 390.
+- farm: water channel at 580–690 behind the people; farmhouse behind 750–1150; baskets at 960 and 1050.
+- lie: on a `bed`, or in bedroom and hospital, the head comes on the pillow by itself (within ≈340 px); in home the sofa; in majlis, camp and other rooms a mat and a blanket appear; outdoors the
+  person lies on the ground without a blanket.
+
 ## 3. The reel
 A story of up to 178 s: the reel is the whole story, write nothing. A longer one: choose the parts that tell it completely:
 `"reel": {"keep": [[a, b], …], "thumb_at": …, "title": …}` in story time (`thumb_at` and `title` only if they must differ).
@@ -84,7 +96,11 @@ A story of up to 178 s: the reel is the whole story, write nothing. A longer one
 The words come from speech recognition of dialect. Read **every line** of the words list:
 - a plain misspelling or a mis-heard ending of a certain word: `"caption_fix": {"heard": "right"}` (everywhere) or
   `"caption_fix_at": [[time, "heard", "right"], …]` (one place). At most two letters may change; a missing space may be added.
-- a word that is wrong and cannot be repaired this way: hide it with `no_captions` (that word's time only).
+- a phrase the machine misheard (dialect!): `"caption_text": [[from, to, "the words that were really said"], …]` (story time, at most 9 s each) replaces the
+  heard words of that range. First look at `tales_words.py <story> --both`: two recognisers heard the recording, and one often has the word the other missed;
+  together with the context you nearly always see what was said. Write exactly what the sheikh said, in his dialect. The gate refuses a text that does not sound like
+  what was heard. Do not guess: when you are not sure, use the next way.
+- a word that is wrong and that you cannot make out: hide it with `no_captions` (that word's time only). A film with many hidden words is a poor film: repair first.
 - add «.» or «؟» to the last word of a sentence where the caption line would otherwise run into the next one (`caption_fix_at`). The name of
   Allah must not hang from the sentence before. A negation must never be lost.
 - keep the dialect as it is spoken: you correct the machine, not the sheikh.

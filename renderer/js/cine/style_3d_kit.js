@@ -3,6 +3,7 @@
 // x right, y up, z towards the camera; the actors' lane is z = 0.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { VIEW } from './core.js';
 export { THREE };
 
 export const K = {};                                       // the toolkit of core.js, filled by init
@@ -40,10 +41,25 @@ export const shaftTex = memo(() => {                       // a beam: bright at 
 
 // ================================================================ materials: everything solid is the same clay, coloured per vertex
 export const U = { rim: { value: new THREE.Color('#ffffff') } };
+// The light of three.js, computed only where it can be seen: no shadow lookup on faces turned away from the key, no falloff of a
+// lamp that is off, too far or behind the face (exactly the same picture). In a wide film the roots and the turned samples are
+// cheaper too: the picture is the same to the eye, not to the bit.
+const WIDE = VIEW.wide, CH = THREE.ShaderChunk, swap = (s, a, b) => { if (!s.includes(a)) throw new Error('three.js changed: ' + a); return s.replace(a, b); };
+const LIGHTS = memo(() => {
+  let pars = swap(swap(CH.lights_pars_begin, 'const in vec3 geometryPosition, out IncidentLight light ) {\n\t\tvec3 lVector = pointLight', 'const in vec3 geometryPosition, const in vec3 geometryNormal, out IncidentLight light ) {\n\t\tvec3 lVector = pointLight'),
+    'light.color *= getDistanceAttenuation( lightDistance, pointLight.distance, pointLight.decay );', 'if ( pointLight.color.r > 0.0 && lightDistance < pointLight.distance && dot( geometryNormal, light.direction ) > 0.0 ) light.color *= getDistanceAttenuation( lightDistance, pointLight.distance, pointLight.decay ); else light.color = vec3( 0.0 );');
+  let shadow = CH.shadowmap_pars_fragment; const begin = swap(swap(CH.lights_fragment_begin, 'getPointLightInfo( pointLight, geometryPosition, directLight );', 'getPointLightInfo( pointLight, geometryPosition, geometryNormal, directLight );'),
+    'directLight.color *= ( directLight.visible && receiveShadow ) ? getShadow( directionalShadowMap[ i ]', 'directLight.color *= ( receiveShadow && dot( geometryNormal, directLight.direction ) > 0.0 ) ? getShadow( directionalShadowMap[ i ]');
+  if (WIDE) {                                              // d^1.75 instead of d^1.7; one sine and one cosine turn the five samples
+    pars = swap(pars, 'pow( lightDistance, decayExponent )', 'lightDistance * lightDistance / sqrt( sqrt( lightDistance ) )'); shadow = swap(shadow, 'float phi = interleavedGradientNoise( gl_FragCoord.xy ) * PI2;', 'float phi = interleavedGradientNoise( gl_FragCoord.xy ) * PI2; vec2 cs = vec2( cos( phi ), sin( phi ) );');
+    for (let i = 0; i < 5; i++) { const r = Math.sqrt((i + 0.5) / 5), a = i * 2.399963229728653, c = (r * Math.cos(a)).toFixed(6), q = (r * Math.sin(a)).toFixed(6); shadow = swap(shadow, `vogelDiskSample( ${i}, 5, phi )`, `vec2( cs.x * ${c} - cs.y * (${q}), cs.y * ${c} + cs.x * (${q}) )`); }
+  }
+  return { pars, shadow, begin };
+});
 const felt = (m, face) => { m.onBeforeCompile = (s) => {   // a soft fuzz of light at grazing angles: clay and felt instead of plastic
-  s.uniforms.uRim = U.rim;
-  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;')
-    .replace('#include <opaque_fragment>', `float fz = pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), ${face ? '4.0' : '2.6'}); outgoingLight += uRim * fz * (0.35 + 0.65 * saturate(normal.y + 0.45)) * ${face ? '0.3 *' : ''} (diffuseColor.rgb + 0.06);${face ? ' outgoingLight += diffuseColor.rgb * uRim * 0.16;' : ''}\n#include <opaque_fragment>`);
+  s.uniforms.uRim = U.rim; const L = LIGHTS(), pw = !WIDE ? `pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), ${face ? '4.0' : '2.6'})` : face ? 'fv * fv * fv * fv' : 'fv * fv * sqrt(fv)';
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;').replace('#include <lights_pars_begin>', L.pars).replace('#include <shadowmap_pars_fragment>', L.shadow).replace('#include <lights_fragment_begin>', L.begin)
+    .replace('#include <opaque_fragment>', `${WIDE ? 'float fv = 1.0 - saturate(dot(normal, normalize(vViewPosition))); ' : ''}float fz = ${pw}; outgoingLight += uRim * fz * (0.35 + 0.65 * saturate(normal.y + 0.45)) * ${face ? '0.3 *' : ''} (diffuseColor.rgb + 0.06);${face ? ' outgoingLight += diffuseColor.rgb * uRim * 0.16;' : ''}\n#include <opaque_fragment>`);
 }; m.customProgramCacheKey = () => (face ? 'face' : 'felt'); return m; };
 export const mats = memo(() => {
   const clay = (o = {}) => felt(new THREE.MeshLambertMaterial({ vertexColors: true, map: noiseTex(), ...o }));
@@ -59,7 +75,18 @@ export const addMat = (hex, map, o = {}) => new THREE.MeshBasicMaterial({ color:
 
 // ================================================================ shapes (cached)
 const G = new Map(); export const cache = (key, mk) => { let g = G.get(key); if (!g) G.set(key, g = mk()); return g; };
-export const rbox = (w, h, d, r = 0.03, seg = 1) => cache(`rb${w},${h},${d},${r},${seg}`, () => new RoundedBoxGeometry(w, h, d, seg, Math.min(r, w / 2.02, h / 2.02, d / 2.02)));
+// (wide: a small rounding is one bevel between the faces, 24 points instead of 324; the normals turn over it in the same way)
+export const rbox = (w, h, d, r = 0.03, seg = 1) => cache(`rb${w},${h},${d},${r},${seg}`, () => { const q = Math.min(r, w / 2.02, h / 2.02, d / 2.02); return WIDE && seg === 1 && r <= 0.03 ? bevelBox(w / 2, h / 2, d / 2, q) : new RoundedBoxGeometry(w, h, d, seg, q); });
+function bevelBox(w, h, d, r) {
+  const P = [], N = [], I = [], half = [w, h, d], at = {}, sg = [-1, 1];
+  for (let a = 0; a < 3; a++) for (const s of sg) for (const u of sg) for (const v of sg) { const c = [0, 0, 0], q = [0, 0, 0]; c[a] = s; c[(a + 1) % 3] = u; c[(a + 2) % 3] = v; q[a] = s; at[a + ':' + c] = P.length / 3; P.push(...c.map((x, i) => x * (half[i] - (i === a ? 0 : r)))); N.push(...q); }   // face a sees the corner c
+  const tri = (i, j, k, n) => { const p = (t) => P.slice(t * 3, t * 3 + 3), [A, B, C] = [p(i), p(j), p(k)], e = B.map((x, t) => x - A[t]), f = C.map((x, t) => x - A[t]); I.push(...((e[1] * f[2] - e[2] * f[1]) * n[0] + (e[2] * f[0] - e[0] * f[2]) * n[1] + (e[0] * f[1] - e[1] * f[0]) * n[2] > 0 ? [i, j, k] : [i, k, j])); }, id = (a, c) => at[a + ':' + c];
+  for (let a = 0; a < 3; a++) { const b = (a + 1) % 3, c = (a + 2) % 3, V = (x, y, z) => { const q = [0, 0, 0]; q[a] = x; q[b] = y; q[c] = z; return q; };
+    for (const s of sg) { const f = sg.flatMap((u) => sg.map((v) => id(a, V(s, u, v)))); tri(f[0], f[1], f[2], V(s, 0, 0)); tri(f[1], f[2], f[3], V(s, 0, 0));
+      for (const u of sg) { const p = V(s, u, -1), q = V(s, u, 1), n = V(s, u, 0); tri(id(a, p), id(a, q), id(b, p), n); tri(id(a, q), id(b, p), id(b, q), n); } } }
+  for (const x of sg) for (const y of sg) for (const z of sg) { const c = [x, y, z]; tri(id(0, c), id(1, c), id(2, c), c); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); return g;
+}
 export const cyl = (rt, rb, h, s = 16) => cache(`cy${rt},${rb},${h},${s}`, () => { const e = Math.min(0.018, h * 0.2, Math.max(rt, rb) * 0.3); return s < 7 ? new THREE.CylinderGeometry(rt, rb, h, s) : new THREE.LatheGeometry([[0, -h / 2], [Math.max(0, rb - e), -h / 2], [rb, -h / 2 + e], [rt, h / 2 - e], [Math.max(0, rt - e), h / 2], [0, h / 2]].map((p) => new THREE.Vector2(...p)), s); });
 export const sph = (r, a = 18, b = 12) => cache(`sp${r},${a},${b}`, () => new THREE.SphereGeometry(r, a, b));
 export const ico = (r, d = 0) => cache(`ic${r},${d}`, () => new THREE.IcosahedronGeometry(r, d));
@@ -144,5 +171,5 @@ export function sky() {
         if (star > 0.01 && h > 0.05) { vec3 g = floor(d * 90.0), f = fract(d * 90.0) - 0.5; float r = h31(g); c += vec3(1.0, 0.95, 0.85) * star * step(0.972, r) * smoothstep(0.22, 0.02, length(f)) * (0.3 + 1.2 * fract(r * 77.0)) * smoothstep(0.05, 0.2, h); }
         float m = dot(d, moonDir); c += vec3(0.95, 0.93, 0.84) * moon * (smoothstep(0.99895, 0.99925, m) * 1.5 + pow(max(m, 0.0), 220.0) * 0.22);
         gl_FragColor = vec4(c * k, 1.0); }` }));
-  m.renderOrder = -10; m.frustumCulled = false; return m;
+  m.renderOrder = -5; m.frustumCulled = false; return m;   // after the depth of the place (style_3d_sets.js, solid): only the sky that is seen is painted
 }
