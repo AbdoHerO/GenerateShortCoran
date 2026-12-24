@@ -1,0 +1,79 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261224-002205.zip",
+ "badges": [
+  {
+   "name": "حكاية العلم",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "حكاية العلم - تخصص اختاره الأهل - a15",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حكاية العلم/عالم مصغر",
+   "badges": [
+    "حكاية العلم",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«تخصص اختاره الأهل» · سلسلة حكاية العلم\nد. جورج صليبا · بودكاست فنجان\nلماذا خسر المسلمون الحضارة العربية | بودكاست فنجان\nEpisode time 6250.4–6287.5 s · Students say their families choose engineering or medicine for the income, and learning for its own sake is left with an empty classroom.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-hadara",
+    "diorama_3d",
+    "a15"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "a15 · fanjan_hadara · video sha256 f11da5f7b426",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a15/pub/alaqat_a15.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a15/pub/alaqat_a15_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a15/pub/alaqat_a15_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a15/pub/alaqat_a15_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "a15"
+ ],
+ "_video_sha256": {
+  "a15": "f11da5f7b4268de5e1f2e36604de70f3d63c3fa8a4c3979a441f492c658c56f5"
+ }
+}
