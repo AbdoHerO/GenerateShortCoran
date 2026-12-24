@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-113859.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - صدقة ردت العافية - e03w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_singles",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "حملت طعامها صدقة إلى خيمة.. فقالت لها صاحبة الخيمة: أراك متعبة"
+    },
+    {
+     "label": "YouTube description",
+     "text": "زوجان خرجا للغداء بعيدا عن البيت، والزوجة مريضة منذ مدة طويلة لا تشتهي طعاما، ولم يجد لها أحد جوابا. وفي طريق العودة رأيا خيمة في البر، فنزلت بنفسها تحمل ما بقي من الطعام. فمن التي استقبلتها؟ وماذا قالت لها؟\n\nقصة عن صدقة خرجت من يد متعبة، وعن بيت بسيط لم يكتف بأخذ الطعام، بل سأل عن حال من جاء به. تنبيه: هذه قصة كما حكاها راويها، وليست نصيحة طبية، ومن اشتكى مرضا فليراجع الطبيب.\n\n⏱️ فصول القصة:\n0:00 مرض بلا جواب\n0:32 غداء خارج البيت\n1:01 خيمة على الطريق\n1:44 موعد في الضحى\n2:23 ما الذي حدث؟\n\n🎙️ من قصص السعودية\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA husband takes his wife, who has been ill for a long time, out for lunch, but she cannot eat. On the way home she asks him to give the food away, and she carries it herself to a Bedouin tent by the road. The woman of the tent looks at her and asks what is wrong. This is a story as its narrator tells it, not medical advice.\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصص مؤثرة, قصص وعبر, فضل الصدقة, الصدقة, قصص من السعودية, قصص البادية, خيمة في الصحراء, قصص واقعية, رسوم متحركة, true stories, charity, Bedouin story, kindness, animated story"
+    },
+    {
+     "label": "Note",
+     "text": "«صدقة ردت العافية» · قصص حقيقية · e03w\nمن قصص السعودية\nRecording 201.8–381.2 s · A sick young mother gives her untouched lunch to a Bedouin woman in a tent, and that woman is the one who knows the cause of her illness and how to cure it.\n\nFor the reviewer: Medical content told as heard (breast inflammation relieved by letting two puppies suckle): the treatment is never shown, only the tent, the food, the two puppies in a basket and the recovery. Owner: decide whether to publish, a doctor would not advise it. Saudi dialect.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-singles",
+    "desktop-16x9",
+    "cinematic_25d",
+    "e03w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "e03w · stories_singles · video sha256 7a39cb7f23f9",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e03w/pub/qisas_e03w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e03w/pub/qisas_e03w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e03w/pub/qisas_e03w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e03w/pub/qisas_e03w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - صدقة ردت العافية - e03r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_singles",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "⛺ لم تأكل من غدائها لقمة.. فحملته بيدها إلى خيمة على الطريق\n\nامرأة مرضت بعد ولادتها، ولم يجد لها أحد جوابا. وفي طريق العودة من نزهة قصيرة اقترحت على زوجها أن يتصدقا بما بقي من الطعام، فوقفا عند خيمة، وهناك سألتها صاحبة الخيمة عن حالها. قصة كما حكاها راويها، وليست نصيحة طبية.\n\nهل فتحت لك صدقة صغيرة بابا لم تكن تتوقعه؟ 👇\n\n🎙️ من قصص السعودية\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #الصدقة #قصص_من_السعودية\n\n━━━━━━━━━━━━\n\n⛺ She could not eat a bite of her lunch, so she carried it to a tent by the road\n\nA woman fell ill after giving birth, and nobody could tell her why. On the way home from a short outing she asked her husband to give away the food that was left. They stopped at a tent, and the woman who lived there asked how she was. A story as its narrator tells it, not medical advice.\n\nHas a small act of charity ever opened a door you did not expect? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Charity #Kindness #IslamicStories"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "⛺ لم تأكل من غدائها لقمة.. فحملته بيدها إلى خيمة على الطريق\n\nامرأة مرضت بعد ولادتها، ولم يجد لها أحد جوابا. وفي طريق العودة من نزهة قصيرة اقترحت على زوجها أن يتصدقا بما بقي من الطعام، فوقفا عند خيمة، وهناك سألتها صاحبة الخيمة عن حالها. قصة كما حكاها راويها، وليست نصيحة طبية.\n\nهل فتحت لك صدقة صغيرة بابا لم تكن تتوقعه؟ 👇\n\n🎙️ من قصص السعودية\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #الصدقة #قصص_من_السعودية\n\n━━━━━━━━━━━━\n\n⛺ She could not eat a bite of her lunch, so she carried it to a tent by the road\n\nA woman fell ill after giving birth, and nobody could tell her why. On the way home from a short outing she asked her husband to give away the food that was left. They stopped at a tent, and the woman who lived there asked how she was. A story as its narrator tells it, not medical advice.\n\nHas a small act of charity ever opened a door you did not expect? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Charity #Kindness #IslamicStories"
+    },
+    {
+     "label": "YouTube title",
+     "text": "صدقة ردت العافية | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "⛺ لم تأكل من غدائها لقمة.. فحملته بيدها إلى خيمة على الطريق\n\nامرأة مرضت بعد ولادتها، ولم يجد لها أحد جوابا. وفي طريق العودة من نزهة قصيرة اقترحت على زوجها أن يتصدقا بما بقي من الطعام، فوقفا عند خيمة، وهناك سألتها صاحبة الخيمة عن حالها. قصة كما حكاها راويها، وليست نصيحة طبية.\n\nهل فتحت لك صدقة صغيرة بابا لم تكن تتوقعه؟ 👇\n\n🎙️ من قصص السعودية\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #الصدقة #قصص_من_السعودية\n\n━━━━━━━━━━━━\n\n⛺ She could not eat a bite of her lunch, so she carried it to a tent by the road\n\nA woman fell ill after giving birth, and nobody could tell her why. On the way home from a short outing she asked her husband to give away the food that was left. They stopped at a tent, and the woman who lived there asked how she was. A story as its narrator tells it, not medical advice.\n\nHas a small act of charity ever opened a door you did not expect? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Charity #Kindness #IslamicStories"
+    },
+    {
+     "label": "Note",
+     "text": "«صدقة ردت العافية» · قصص حقيقية · e03r\nمن قصص السعودية\nRecording 201.8–381.2 s · A sick young mother gives her untouched lunch to a Bedouin woman in a tent, and that woman is the one who knows the cause of her illness and how to cure it.\n\nFor the reviewer: Medical content told as heard (breast inflammation relieved by letting two puppies suckle): the treatment is never shown, only the tent, the food, the two puppies in a basket and the recovery. Owner: decide whether to publish, a doctor would not advise it. Saudi dialect.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-singles",
+    "reel-9x16",
+    "cinematic_25d",
+    "e03r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "e03r · stories_singles · video sha256 744e62708f11",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e03r/pub/qisas_e03r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e03r/pub/qisas_e03r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e03r/pub/qisas_e03r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e03r/pub/qisas_e03r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "e03w",
+  "e03r"
+ ],
+ "_video_sha256": {
+  "e03w": "7a39cb7f23f9e9e00efd90794e9d9246aac18bcefe6d6961ccc425dc8163f7a6",
+  "e03r": "744e62708f112466cf9d98f8812b3aef885db159702577b1db6e386c930456fd"
+ }
+}
