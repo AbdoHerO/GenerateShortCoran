@@ -12,7 +12,7 @@
 //   shore { line: [a, l, p, a, l, p], slope, sand, k }: land at y > a sin(x/l + p) + a sin(x/l + p): the waves die towards it, the sand shows through the last water, a thin foam line comes and goes
 //   hull { kind: 'nuh' }: the shape of nuh_hull.py (z = the height of its underside) in place of ship3d.py
 //   rain (0..1): rings and small splashes of heavy rain on the water near the lens
-//   swell { dir: deg, at: m, h, w }: ONE great wave, its crest line at `at` metres from the origin along dir, h high, w wide; for a story moment (not in height() and ride())
+//   swell { dir: deg, at: m, h, w }: ONE great wave, its crest line at `at` metres from the origin along dir, h high, w wide, lower to both sides (h / w under 0.9, or it stands like a wall); for a story moment (not in height() and ride())
 //   springs [[x, y, h, r], ...] (at most 8): water that wells up, h metres above the surface, r wide; with `world.z` (story3d.js) the water lies below the ground and rises through it
 //   sky { low }: the colour of the sky near the horizon, for a calm sea that mirrors it (default: dark)
 const rad = Math.PI / 180, rnd = (s) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -35,7 +35,7 @@ void main() {
   for (int i = 0; i < ${NV}; i++) { float f = smoothstep(2.0, 4.5, wq[i].z / gap) * exp(-r / (wq[i].z * 26.0)); float th = dot(wv[i].xy, p0) + wv[i].w, s = sin(th), c = cos(th);
     w.z += wv[i].z * f * c; w.xy -= wv[i].xy / wq[i].y * wq[i].x * wv[i].z * f * s; }
   for (int i = 0; i < 8; i++) { if (float(i) >= spN) break; vec2 d = (p0 - sp[i].xy) / sp[i].w; float e = exp(-dot(d, d)); if (e > 0.004) w.z += sp[i].z * (1.0 - pow(1.0 - e, 2.0)) * (0.86 + 0.28 * vn(p0 * 1.5 / sp[i].w + vec2(float(i) * 9.0, t * 2.8))); }
-  if (swH > 0.0) { float d = (dot(p0, sw.xy) - sw.z) / sw.w, e = exp(-d * d); w.z += swH * e * (0.90 + 0.20 * vn(vec2(dot(p0, vec2(-sw.y, sw.x)) * 0.07, 3.5))); w.xy -= sw.xy * 0.62 * d * e * swH; }
+  if (swH > 0.0) { float d = (dot(p0, sw.xy) - sw.z) / sw.w, e = exp(-d * d); float al = dot(p0, vec2(-sw.y, sw.x)); w.z += swH * e * (0.92 + 0.16 * vn(vec2(al * 0.045, 3.5))) * exp(-al * al / 6400.0); w.xy -= sw.xy * 0.62 * d * e * swH; }
   if (shoreK > 0.0) { w.z *= die; w.xy = mix(p0, w.xy, die); } wp = w; vec3 q = w - cP; float c = dot(q, cF); gl_Position = vec4(dot(q, cR) / cTan.x, dot(q, cU) / cTan.y, c * 1.0000667 - 0.4000133, c);
 }`;
 const FS = `#version 300 es
@@ -48,8 +48,9 @@ vec3 sky(vec3 d) { float h = max(d.z, 0.0); vec3 c = mix(skyD * 1.25, skyD * 0.7
 float side(vec3 w, out float lx) {                                             // metres outside the hull at this height of the water
   vec3 g = vec3(w.xy - hull.xy, w.z - hull2.y - hull2.w); float q = dot(g.xy, lean.xy); g = vec3(g.xy + lean.xy * (q * (lean.w - 1.0) + g.z * lean.z), g.z * lean.w - q * lean.z + hull2.w);   // the hull leans with its picture
   vec2 d = g.xy / hull2.x; lx = dot(d, hull.zw); float ly = -d.x * hull.w + d.y * hull.z;
-  if (form > 0.5) { float a = abs(lx), b = clamp((g.z / hull2.x - 0.62) / (7.4 + 1.25 * pow(min(a / 21.0, 1.0), 2.6)), 0.02, 1.0), l = 19.0 + 3.2 * pow(b, 0.85), q1 = a / l;      // nuh_hull.py: shell(u, v)
-    float hb1 = 5.9 * pow(1.0 - pow(1.0 - b, 2.7), 0.56) * pow(max(1.0 - pow(min(q1, 1.0), 3.3), 0.0), 0.74); lx /= 3.4; return q1 > 1.0 ? length(vec2(a - l, ly)) * hull2.x : (abs(ly) - hb1) * hull2.x; }
+  if (form > 0.5) { if (g.z < 0.0) return 0.35 * hull2.x - g.z;                  // the keel hangs over a trough: the water goes on under it
+    float a = abs(lx), b = clamp((g.z / hull2.x - 0.62) / (7.4 + 1.25 * pow(min(a / 21.0, 1.0), 2.6)), 0.0, 1.0), l = 19.0 + 3.2 * pow(b, 0.85), q1 = a / l;      // nuh_hull.py: shell(u, v)
+    float hb1 = max(0.24, 5.9 * pow(max(1.0 - pow(1.0 - b, 2.7), 1e-5), 0.56) * pow(max(1.0 - pow(min(q1, 1.0), 3.3), 0.0), 0.74)); lx /= 3.4; return q1 > 1.0 ? length(vec2(a - l, ly)) * hull2.x : (abs(ly) - hb1) * hull2.x; }
   float v = clamp((g.z / hull2.x + 1.0) / 2.72, 0.02, 1.0);
   float u = abs(lx) / (5.0 + 1.9 * pow(v, 0.8)), hb = 2.1 * pow(1.0 - pow(1.0 - v, 2.2), 0.62) * pow(max(1.0 - pow(min(u, 1.0), 2.5), 0.0), 0.8);
   return u > 1.0 ? length(vec2((u - 1.0) * 6.6, ly)) * hull2.x : (abs(ly) - hb) * hull2.x; }
@@ -78,8 +79,8 @@ void main() {
   // the water itself: dark, greener where a crest is thin and the light behind the clouds comes through it
   float high = smoothstep(0.6, 5.2, wp.z - 0.55 * swH), thin = high * (0.35 + 0.65 * pow(max(dot(-v, normalize(vec3(skyV.xy, 0.12))), 0.0), 2.0)) * (0.5 + 0.5 * (1.0 - nv));
   vec3 c = deep * (0.75 + 0.5 * n.z * smoothstep(-5.0, 4.0, wp.z)) + crest * thin * body; c = mix(c, sky(r), fr);
-  if (swH > 0.0) { vec2 ax = vec2(-sw.y, sw.x); float al = dot(p0, ax), up1 = dot(p0, sw.xy), bend = 1.6 * fb(vec2(al * 0.12, up1 * 0.05)), ln = 0.62 * fb(vec2(al * 0.75 + bend, up1 * 0.11 + t * 0.20)) + 0.38 * fb(vec2(al * 2.3 + 2.0 * bend, up1 * 0.30 + t * 0.35)), w1 = smoothstep(0.05, 0.45, se);      // the face of the great wave: water drawn up into it, thin and light at the crest
-    vec3 body1 = mix(deep * 1.5, crest * 1.25, smoothstep(0.35, 1.0, se)); c = mix(c, body1 * (0.30 + 1.55 * smoothstep(0.24, 0.78, ln)) + 0.10 * sky(vec3(0.0, 0.0, 1.0)), 0.82 * w1); }
+  if (swH > 0.0) { vec2 q = vec2(dot(p0, vec2(-sw.y, sw.x)), dot(p0, sw.xy)); float ln = fb(q * vec2(0.055, 0.10) + vec2(0.0, t * 0.05)), w1 = smoothstep(0.10, 0.75, se);      // the face of the great wave: heavy dark water in broad soft folds, thinner and lighter towards the crest
+    c = mix(c, c * (0.72 + 0.56 * ln) + crest * 0.42 * smoothstep(0.45, 1.0, se), w1); }
   // the lamp: a broken warm path on the slopes that face it, and its glow in the foam
   vec3 l = lampP - wp; float ld = length(l); l /= ld; vec3 hv = normalize(l + v); float nh = max(dot(n, hv), 0.0), at = 1.0 / (1.0 + ld * ld * 0.018), ll = max(dot(n, l), 0.0); vec3 warm = lampC * at; c += warm * (1.3 * pow(nh, 260.0) + 0.16 * pow(nh, 40.0) + 0.012 * ll);
   // a light below the surface: it glows through the water, bent by the waves
@@ -94,12 +95,12 @@ void main() {
   float tuft = fb(p0 * 0.95 + 41.0), brk = 0.90 * smoothstep(0.66, 0.16, J - up + 0.95 * (tuft - 0.5) + 0.35 * (big - 0.5)), old = smoothstep(0.98, 0.40, lag - up + 0.9 * (big - 0.5)) * 0.60;
   vec2 wq2 = p0 + 0.9 * vec2(fb(p0 * 0.8) - 0.5, fb(p0 * 0.8 + 31.0) - 0.5); float net = 1.0 - abs(2.0 * fb(wq2 * 1.05 + 5.0) - 1.0), bub = mix(0.5, fb(p0 * 5.2 + 9.0), d1), mic = mix(0.5, fb(p0 * 19.0), d2);
   float grain = 0.55 * smoothstep(0.22, 0.78, bub) + 0.45 * smoothstep(0.25, 0.75, mic), strk = smoothstep(0.50, 0.80, fb(vec2(dot(p0, wind) * 0.09, dot(p0, wx) * 0.9))) * 0.34;
-  if (swH > 0.0) { vec2 ax = vec2(-sw.y, sw.x); float st = fb(vec2(dot(p0, ax) * 0.55, dot(p0, sw.xy) * 0.10 + t * 0.25)), hi = se * smoothstep(0.10, 0.60, se); brk = mix(brk, 0.30 * brk, hi); old = mix(old, 0.0, hi); brk = max(brk, smoothstep(0.93 - 0.50 * smoothstep(0.38, 0.70, st), 1.0, se)); old = max(old, 0.60 * smoothstep(0.46, 0.74, st) * smoothstep(0.25, 0.85, se)); }
+  if (swH > 0.0) { vec2 q = vec2(dot(p0, vec2(-sw.y, sw.x)), dot(p0, sw.xy)); float st = fb(q * vec2(0.10, 0.34) + vec2(t * 0.06, 0.0)), hi = se * smoothstep(0.10, 0.60, se); brk = mix(brk, 0.55 * brk, hi); brk = max(brk, 0.80 * smoothstep(0.90, 1.0, se + 0.10 * (st - 0.5))); old = max(old * (1.0 - 0.4 * hi), 0.46 * smoothstep(0.50, 0.80, st) * smoothstep(0.35, 0.95, se)); }      // foam along its crest, thin lace that lies along the wave, nothing that hangs down
   if (well > 0.01) { brk = max(brk, 0.62 * smoothstep(0.55, 1.0, well)); old = max(old, 0.55 * well); }
   if (hull2.x > 0.0) { float w = max(out_, 0.0); brk = max(brk, exp(-w / 0.50) * 0.95 * hull2.z); old = max(old, exp(-w / 2.4) * 0.60 * hull2.z); c *= 1.0 - 0.45 * exp(-w / 0.9); }
   float f1 = smoothstep(1.00 - brk, 1.42 - brk, 0.18 + 0.95 * grain * (0.55 + 0.9 * tuft)), f2 = smoothstep(1.0 - max(old, strk), 1.25 - max(old, strk), 0.62 * net * net + 0.42 * grain);
   float f = clamp(max(max(f1, f2 * 0.80) * foamK, inshore * (0.35 + 0.8 * net)), 0.0, 1.0) * (0.45 + 0.75 * grain) * smoothstep(420.0, 60.0, dist); f = min(f, 1.0);
-  vec3 fl = foamC * (skyD * 2.0 + skyL * skyK * 0.62 * max(dot(n, normalize(skyV + vec3(0, 0, 0.6))), 0.0) + warm * (0.05 + 0.34 * ll) * (0.5 + 0.8 * grain)); c = mix(c, fl, f * 0.88); if (swH > 0.0) c = mix(c, foamC * (0.50 + 0.45 * grain), f * smoothstep(0.30, 0.85, se) * 0.85);
+  vec3 fl = foamC * (skyD * 2.0 + skyL * skyK * 0.62 * max(dot(n, normalize(skyV + vec3(0, 0, 0.6))), 0.0) + warm * (0.05 + 0.34 * ll) * (0.5 + 0.8 * grain)); c = mix(c, fl, f * 0.88); if (swH > 0.0) c = mix(c, foamC * (0.50 + 0.30 * grain), max(0.45 * f, 0.55 * smoothstep(0.93, 1.0, se)) * smoothstep(0.55, 0.95, se));      // spray over the crest: a soft edge against the sky
   c += foamC * drop * 0.30 * rain; c = mix(mist, c, exp(-dist * haze)); o = vec4(grade(pow(max(c, 0.0), vec3(1.0 / 2.2))), 1.0);
 }`;
 const FILL_VS = `#version 300 es
