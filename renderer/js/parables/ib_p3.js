@@ -45,7 +45,7 @@ async function setup(K_, D) {
   const FACING = [['villager1', 0.72, 4.05, 'a'], ['villager2', -1.14, 3.36, 'c'], ['villager3', 0.18, 2.35, 'd'], ['villager1', 2.02, 2.10, 'b'], ['villager2', -1.60, 6.15, 'b', { blur: 9, shade: 0.75 }]];      // before the door, turned to him
   const PAIRS = [['villager1', 0.62, 2.95, 'a'], ['villager3', -0.86, 2.80, 'd'], ['villager1', 1.80, 1.45, 'c'], ['villager2', 0.40, 1.05, 'b'], ['villager2', -1.72, 6.05, 'b', { blur: 10, shade: 0.75 }]];        // two and two, each looks at the other; far enough for the text box to reach their feet only
   const ENDS = [['villager1', 2.25, 2.90, 'a'], ['villager3', 1.75, 2.10, 'd', { mirror: true }], ['villager2', -1.42, 2.30, 'c']];
-  const way = (t) => { const e = K.prog(t, T.place - 1, T.ask + 2); return [L(5.0, 1.45, e), L(-4.4, -1.55, e)]; };                                // outside: slowly over the open land towards the door
+  const way = (t) => { const e = K.prog(t, T.place - 1, T.ask + 2); return [L(6.0, 1.35, e), L(-4.8, -1.60, e)]; };                                // outside: slowly over the open land towards the door
   const hall = (t, o = {}, near = SOFT, side = SIDES) => together([him(t, o), ...stands(P, side), ...stands(P, near)]), door = (list) => () => together(stands(P, list, 'door'));
 
   const shots = [
@@ -62,7 +62,7 @@ async function setup(K_, D) {
     { a: T.doubt, b: T.again ?? T.sky, ...on('i3'), cam: (u) => ({ x: L(-0.10, 0.12, u), z: L(1.2, 1.9, io(u)), yaw: L(0.4, -0.4, u), pitch: L(-1.0, -1.4, u) }), focus: { dist: 4.6, k: 1.3 }, under: air, cast: door(PAIRS) },
     ...(T.again ? [{ a: T.again, b: T.sky, ...on('i1'), cam: (u) => look('i1', L(540, 550, io(u)), 880, { x: L(-0.10, -0.22, u), z: L(1.6, 2.1, io(u)) }), focus: { dist: 6.4, k: 1.3 }, under: air, cast: (t) => hall(t, { say: says(t, T.again, T.sky) }, []) }] : []),
     { a: T.sky, b: T.bears, ...open('o2'), cam: (u) => ({ x: L(-0.25, 0.25, u), z: L(0.8, -0.2, io(u)), y: L(-0.05, 0.25, u), yaw: L(-1.4, 1.2, io(u)), pitch: L(-1.2, 1.0, io(u)) }), focus: { dist: 30, k: 0.3 }, under: (c, api, t) => wind(c, api, t, [-1, -14, 0.2]), over: (c, api, t) => birds(c, K, t, { n: 6, y: 520, v: 66, x0: -20, s: 8, from: T.sky, seed: 9, col: 'rgba(70,64,64,0.55)' }), cast: () => [] },
-    { a: T.bears, b: dur + 1, ...on('i3'), cam: (u, t) => { const e = io(K.prog(t, T.bears, dur)); return { x: L(0.10, -0.05, e), z: L(0.4, 0.0, e), yaw: L(-3.0, -6.6, e), pitch: L(0.2, 0, e) }; }, focus: { dist: 7.8, k: 0.7 }, under: air, cast: (t) => together([him(t, { say: reads(t) }, DOOR), ...stands(P, ENDS, 'door')]) },
+    { a: T.bears, b: dur + 1, ...on('i3'), cam: (u, t) => { const e = io(K.prog(t, T.bears, out + 0.5)); return { x: L(0.10, -0.05, e), z: L(rec.length ? 0.4 : 0.2, 0.0, e) + 0.05 * (t - out), yaw: L(rec.length ? -3.0 : -5.8, -7.3, e), pitch: L(0.2, 0, e) }; }, focus: { dist: 7.8, k: 0.7 }, under: air, cast: (t) => together([him(t, { say: reads(t) }, DOOR), ...stands(P, ENDS, 'door')]) },
   ];
   F = await film(K, D, { base: D.base3d, sets: { ib_hall: ['i1', 'i2'], ib_hall_door: ['i3'], ib_hall_out: ['o1', 'o2'] }, shots: layered(shots, () => F) });
 }

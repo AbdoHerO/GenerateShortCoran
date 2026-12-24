@@ -270,7 +270,7 @@ class Man(P.Man):
     def __init__(self, man):
         old = P.head_cloth; P.head_cloth = lambda w: cloak(w, 0.0)                                      # the cloak instead of the plain head cloth
         super().__init__(man); P.head_cloth = old
-        v, f = point_mesh()
+        pv, pf = point_mesh()
         for k in "LR":                                                                              # more of the forearm than in people.py: the sleeve of a lifted arm slides back from the wrist
             P.bpy.data.objects.remove(self.o["fore" + k]); u = (.72, .60, .45, .30, .16, .06, 0)
             self.put("fore" + k, *P.pipe([J["farm" + k] * q + J["hand" + k] * (1 - q) for q in u], np.array([.010, .026, .032, .032, .030, .0288, .0285])), self.o["face"].data.materials[0])
@@ -278,7 +278,7 @@ class Man(P.Man):
         for k in "LR":
             v = self.rest["fore" + k]; ax = J["farm" + k] - J["hand" + k]; u = (v - J["hand" + k]) @ ax / (ax @ ax); self.arm[k] = (np.where(u[:, None] > .22, J["hand" + k] + ax * .20, v), v)
         for s, k in ((1, "L"), (-1, "R")):
-            self.put(f"hand{k}_point", v * V(s, 1, 1) + J["hand" + k], f if s > 0 else [q[::-1] for q in f], self.o["face"].data.materials[0])
+            self.put(f"hand{k}_point", pv * V(s, 1, 1) + J["hand" + k], pf if s > 0 else [q[::-1] for q in pf], self.o["face"].data.materials[0])
 
     def shoot(self, path, size, crop=None, samples=14):
         super().shoot(path, size, crop, samples)

@@ -35,7 +35,7 @@ async function setup(K_, D) {
   if (!yt) T.light = word('21:68', 3) - 0.12;
   // the clock on the wall: the YouTube version plays the film faster in places, the flames must not
   const w = K.warp, clock = (t) => { if (!w) return t; const i = Math.max(1, w.findIndex((q, k) => k && t <= q[1])), [a0, f0] = w[i - 1], [a1, f1] = w[i]; return a0 + (t - f0) * (a1 - a0) / (f1 - f0); };
-  const P = await people(K, ['villager1:turn,~turn', 'villager2:turn', 'villager3:turn'], { grade: MEN, sun: null, base: D.basePeople }), Z = await blaze(K, { base: D.base3d?.endsWith('_lo') ? D.base3d : undefined });
+  const P = await people(K, ['villager1:~turn', 'villager2:turn', 'villager3:turn'], { grade: MEN, sun: null, base: D.basePeople }), Z = await blaze(K);
   const st = (s) => F.sets[s], him = (t, o = {}) => light('ibrahim', 0, { at: P0, tilt: 0.02 * Math.sin(t * 1.3), ...o }), head = (s, id, q = P0, h = 0.9) => [q[0], q[1], st(s).groundZ(id, ...q) + h];
   const look = (s, id, sx, sy, base, q) => aim(st(s), id, head(s, id, q), sx, sy, base), says = (t, a, b, k = 0.40) => k * talk(K, t, a, b);
   const haze = (c, api, t) => dust(c, K, api, t, { at: [32, 20, 0.2], t0: -4, t1: dur, n: 60, spread: [9, 8], rise: 0.3, wind: 0.6, size: 0.9, a: 0.07, life: 5, col: '196,184,196' });
@@ -50,7 +50,7 @@ async function setup(K_, D) {
 
   // backs near the lens: dark, the fire draws a thin warm edge on the side that is turned to it
   const rim = (side, a = 0.55) => (x, o) => { const g = x.createLinearGradient(o.x + side * 0.30 * o.ppm, 0, o.x + side * 0.08 * o.ppm, 0); g.addColorStop(0, `rgba(255,150,64,${a})`); g.addColorStop(1, 'rgba(255,120,40,0)'); x.globalCompositeOperation = 'source-atop'; x.fillStyle = g; x.fillRect(o.x - o.ppm, o.y - 2 * o.ppm, 2 * o.ppm, 2.1 * o.ppm); };
-  const BACKS = [['villager2', 5.6, -1.02, 11, 1], ['villager3', 8.4, 1.42, 7, -1], ['villager1', 11.2, -2.05, 5, 1], ['villager2', 13.6, 2.25, 4, -1]], backs = (list) => list.map(([man, a, r, blur, side]) => back(P, man, [a, r], { blur, shade: 1, shadow: 0, grade: DARK, lit: rim(side) }));
+  const BACKS = [['villager2', 5.6, -1.02, 11, 1], ['villager3', 8.4, 1.42, 7, -1], ['villager1', 11.2, -2.05, 5, 1], ['villager2', 13.6, 2.25, 4, -1]], backs = (list) => list.map(([man, a, r, blur, side]) => back(P, man, [a, r], { flip: man === 'villager1', blur, shade: 1, shadow: 0, grade: DARK, lit: rim(side) }));
   // evening: the men stand before him, then turn away towards the wood
   const HIM = [37.35, 18.35], hisLight = (t, o = {}) => light('ibrahim', 0, { at: HIM, tilt: 0.02 * Math.sin(t * 1.3), ...o });
   const FEW = [['villager3', 8.6, 1.05, 0.00, 'a'], ['villager2', 9.6, 2.10, 0.35, 'c'], ['villager1', 10.4, -0.55, 0.55, 'b', true]], few = (t) => FEW.map(([man, a, r, d, k, flip]) => goer(P, man, [a, r], { t, goes: T.turn + d, flip: !!flip, grade: wool(MEN, k), shadow: 0 }));
