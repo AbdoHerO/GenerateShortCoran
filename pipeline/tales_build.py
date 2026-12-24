@@ -98,6 +98,7 @@ def film_times(rd, n):
 
 def build(sid, fmt, lanes, sheet_only):
     project, clip = T.story(sid)
+    sb_sha = PB.sha256(ROOT / "podcast" / project / "storyboard" / f"{sid}.json")    # taken first: a storyboard edited while this film renders must build again
     sb = T.board(project, sid)
     out = OUT / (sid + ("w" if fmt == "wide" else "r"))
     out.mkdir(parents=True, exist_ok=True)
@@ -124,7 +125,7 @@ def build(sid, fmt, lanes, sheet_only):
     dur = float(PB.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out / "video.mp4"], "duration").strip())
     rel = {"id": rd["id"], "story": sid, "format": fmt, "title": rd["title"], "style": rd["style"], "duration": round(dur, 2), "built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
            "video": "video.mp4", "video_sha256": PB.sha256(out / "video.mp4"), "preview": "preview.mp4", "cover": "cover.jpg", "review": "review_sheet.pdf",
-           "storyboard_sha256": PB.sha256(ROOT / "podcast" / project / "storyboard" / f"{sid}.json"), "engine_sha256": eng,
+           "storyboard_sha256": sb_sha, "engine_sha256": eng,
            "brand": {"version": BR.BRAND["version"], "handle": BR.BRAND["handle"], "end_card_s": CARD_S[fmt]}}
     (out / "release.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"BUILD OK {rd['id']} -> {out.relative_to(ROOT)} ({dur:.1f} s)", flush=True)
