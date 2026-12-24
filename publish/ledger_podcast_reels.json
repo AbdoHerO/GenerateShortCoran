@@ -2656,5 +2656,21 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy1g3a3t05kr0utjo83rxnk5",
   "video_sha256": "152ffeaa0dc5427f2013e24d2b1b71eaf4eb1c55cb2b5da3169a521236b97fc9"
+ },
+ "t08r": {
+  "creative": "قصص حقيقية - انتهت المقابلة - t08r",
+  "import_id": "cmy1pqo0k05mj3dqb1976powi",
+  "published_at": "2026-12-24T15:31:50+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1pynor06550utjmn92gbzw",
+  "video_sha256": "bd33fbb88f9ee71b04a4c6af9b2d65b548914f45ea2072946ae8a597a4731299"
+ },
+ "t08w": {
+  "creative": "قصص حقيقية - انتهت المقابلة - t08w",
+  "import_id": "cmy1pqo0k05mj3dqb1976powi",
+  "published_at": "2026-12-24T15:31:50+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1pwxyi064r0utjvtblt376",
+  "video_sha256": "25af0049b790a91169b92cef6ffe4735b1a746ea7d431a9c5bfb1bdf7b3c11fa"
  }
 }
