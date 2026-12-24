@@ -13,7 +13,7 @@
 //   near   «لم ينله فيها أذى»             the same, nearer (YouTube)
 //   night  21:70                         the same place at night: embers, his light where it was
 //   calm   «جعل الله خليله»              near, from the side: his light, the embers round it; end card
-import { film, light, talk } from '../story3d.js';
+import { film, light } from '../story3d.js';
 import { people } from '../people3d.js';
 import { blaze } from '../fire3d.js';
 import { aim, back, band, dust, goer, speech, together, wool } from './nh_town.js';
@@ -21,11 +21,11 @@ import { aim, back, band, dust, goer, speech, together, wool } from './nh_town.j
 let F, K;
 const W = 'ib_wood', B = 'ib_fire', E = 'ib_ember', P0 = [30, 24];
 const EVE = { sat: 1.06, con: 0.26, expo: 1.10, tint: [1.0, 1, 1.02] }, FIRE = { sat: 1.10, con: 0.28, expo: 1.06, tint: [1.02, 1, 1] }, NIGHT = { sat: 1.05, con: 0.24, expo: 1.12, tint: [0.98, 1, 1.03] };
-const MEN = { ...EVE, sat: 1.0, expo: 0.62, tint: [0.96, 0.96, 1.08] }, DARK = { ...EVE, sat: 0.55, expo: 0.17, tint: [0.92, 0.94, 1.16] };                       // the men after sunset; their backs before the fire
+const MEN = { ...EVE, sat: 1.0, expo: 0.62, tint: [0.96, 0.96, 1.08] }, DARK = { ...EVE, sat: 0.55, expo: 0.24, tint: [0.92, 0.94, 1.16] };                       // the men after sunset; their backs before the fire
 
 // the great fire: [metres to the right, metres further away, size, moment of the loop, strength]; behind him and at his sides, low ones before him, none in front of his name
 const REAR = [[-2.9, 1.7, 0.95, 0.10], [-1.5, 2.3, 1.18, 0.52], [0.3, 2.6, 1.30, 0.83], [1.9, 2.1, 1.12, 0.31], [3.1, 1.5, 0.90, 0.67], [-0.6, 1.5, 1.02, 0.22], [1.0, 1.4, 0.98, 0.94], [-3.9, 0.5, 0.62, 0.44], [4.0, 0.6, 0.60, 0.05], [-2.5, 0.4, 0.72, 0.76], [2.5, 0.3, 0.74, 0.38]];
-const FRONT = [[-3.3, -1.0, 0.42, 0.60], [3.4, -1.1, 0.44, 0.15], [-1.95, -1.6, 0.26, 0.28], [2.0, -1.7, 0.25, 0.71]];
+const FRONT = [[-3.3, -1.0, 0.42, 0.60], [3.4, -1.1, 0.44, 0.15], [-1.95, -1.6, 0.26, 0.28], [2.0, -1.7, 0.25, 0.71], [-4.0, -2.0, 0.24, 0.90], [-2.7, -2.9, 0.17, 0.35], [-1.25, -3.3, 0.13, 0.05], [1.2, -3.4, 0.14, 0.55], [2.8, -2.8, 0.18, 0.82], [4.1, -1.9, 0.23, 0.48], [-0.66, -1.0, 0.14, 0.63], [0.60, -1.1, 0.13, 0.21]];
 
 async function setup(K_, D) {
   K = K_;
@@ -36,8 +36,10 @@ async function setup(K_, D) {
   // the clock on the wall: the YouTube version plays the film faster in places, the flames must not
   const w = K.warp, clock = (t) => { if (!w) return t; const i = Math.max(1, w.findIndex((q, k) => k && t <= q[1])), [a0, f0] = w[i - 1], [a1, f1] = w[i]; return a0 + (t - f0) * (a1 - a0) / (f1 - f0); };
   const P = await people(K, ['villager1:~turn', 'villager2:turn', 'villager3:turn'], { grade: MEN, sun: null, base: D.basePeople }), Z = await blaze(K);
-  const st = (s) => F.sets[s], him = (t, o = {}) => light('ibrahim', 0, { at: P0, tilt: 0.02 * Math.sin(t * 1.3), ...o }), head = (s, id, q = P0, h = 0.9) => [q[0], q[1], st(s).groundZ(id, ...q) + h];
-  const look = (s, id, sx, sy, base, q) => aim(st(s), id, head(s, id, q), sx, sy, base), says = (t, a, b, k = 0.40) => k * talk(K, t, a, b);
+  const st = (s) => F.sets[s], him = (t) => light('ibrahim', 0, { at: P0, tilt: 0.02 * Math.sin(t * 1.3) }), head = (s, id, q = P0, h = 0.9) => [q[0], q[1], st(s).groundZ(id, ...q) + h];
+  const look = (s, id, sx, sy, base, q) => aim(st(s), id, head(s, id, q), sx, sy, base);
+  // in the fire: no pool of blue light on the ground, nothing cool round him
+  const inFire = (t) => ({ ...him(t), at: [...P0, st(B).groundZ('f', ...P0)], float: true });
   const haze = (c, api, t) => dust(c, K, api, t, { at: [32, 20, 0.2], t0: -4, t1: dur, n: 60, spread: [9, 8], rise: 0.3, wind: 0.6, size: 0.9, a: 0.07, life: 5, col: '196,184,196' });
 
   // the fire behind his light and before it
@@ -48,22 +50,23 @@ async function setup(K_, D) {
   const kindle = (from, to) => (c, api, t) => { const v = clock(t), up = (i) => { const u = pr(t, L(from, to, 0.55 * i / CATCH.length), L(from, to, 0.55 + 0.45 * i / CATCH.length)); return u <= 0 ? 0 : 0.12 + 0.88 * io(u); }, k = io(pr(t, from, to)); Z.shine(c, api, v, P0, { r: 7, a: 0.55 * k, z: 0.9 }); Z.flames(c, api, v, CATCH, P0, { up }); Z.sparks(c, api, v, P0, { n: 50, a: 0.9 * k, rise: 5 }); };
   const embers = (n = 26) => (c, api, t) => { const v = clock(t); Z.shine(c, api, v, P0, { r: 6.5, a: 0.24, z: 0.1, flat: 0.45, col: [255, 92, 24] }); Z.smoke(c, api, v, P0, { n: 16, rise: 3.6, size: 0.9, wind: 1.3, spread: 3.0, a: 0.10, col: '120,124,150' }); Z.sparks(c, api, v, P0, { n, rise: 2.4, life: 3.4, size: 0.020, a: 0.75, spread: [3.4, 2.6] }); };
 
-  // backs near the lens: dark, the fire draws a thin warm edge on the side that is turned to it
-  const rim = (side, a = 0.55) => (x, o) => { const g = x.createLinearGradient(o.x + side * 0.30 * o.ppm, 0, o.x + side * 0.08 * o.ppm, 0); g.addColorStop(0, `rgba(255,150,64,${a})`); g.addColorStop(1, 'rgba(255,120,40,0)'); x.globalCompositeOperation = 'source-atop'; x.fillStyle = g; x.fillRect(o.x - o.ppm, o.y - 2 * o.ppm, 2 * o.ppm, 2.1 * o.ppm); };
-  const BACKS = [['villager2', 5.6, -1.02, 11, 1], ['villager3', 8.4, 1.42, 7, -1], ['villager1', 11.2, -2.05, 5, 1], ['villager2', 13.6, 2.25, 4, -1]], backs = (list) => list.map(([man, a, r, blur, side]) => back(P, man, [a, r], { flip: man === 'villager1', blur, shade: 1, shadow: 0, grade: DARK, lit: rim(side) }));
+  // backs near the lens: dark; the fire behind them draws a thin warm edge on the side that is turned to it and on their heads
+  const [RIM, RX] = K.mk(1400, 1100), [CUT, CX] = K.mk(1400, 1100);
+  const rim = (side, a = 0.85) => (x, o) => { const w = 0.022 * o.ppm, src = x.canvas; for (const [q, dx, dy] of [[RX, 0, 0], [CX, -side * w, w * 0.55]]) { q.globalCompositeOperation = 'copy'; q.drawImage(src, dx, dy); } RX.globalCompositeOperation = 'destination-out'; RX.drawImage(CUT, 0, 0); RX.globalCompositeOperation = 'source-in'; RX.fillStyle = 'rgb(255,158,74)'; RX.fillRect(0, 0, 1400, 1100); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = a; x.drawImage(RIM, 0, 0); x.globalAlpha = 1; };
+  const BACKS = [['villager2', 5.6, -1.06, 6, 1, 'a'], ['villager3', 8.4, 1.50, 4, -1, 'c'], ['villager1', 11.2, -2.12, 3, 1, 'b'], ['villager2', 13.6, 2.35, 2, -1, 'd']], backs = (list, g = DARK, edge = true) => list.map(([man, a, r, blur, side, k]) => back(P, man, [a, r], { flip: man === 'villager1', blur, shade: 1, shadow: 0, grade: wool(g, k), ...(edge ? { lit: rim(side) } : {}) }));
   // evening: the men stand before him, then turn away towards the wood
   const HIM = [37.35, 18.35], hisLight = (t, o = {}) => light('ibrahim', 0, { at: HIM, tilt: 0.02 * Math.sin(t * 1.3), ...o });
-  const FEW = [['villager3', 8.6, 1.05, 0.00, 'a'], ['villager2', 9.6, 2.10, 0.35, 'c'], ['villager1', 10.4, -0.55, 0.55, 'b', true]], few = (t) => FEW.map(([man, a, r, d, k, flip]) => goer(P, man, [a, r], { t, goes: T.turn + d, flip: !!flip, grade: wool(MEN, k), shadow: 0 }));
+  const FEW = [['villager3', 8.4, 0.98, 0.00, 'a'], ['villager2', 9.8, 1.92, 0.35, 'c'], ['villager1', 11.8, 2.66, 0.55, 'b', true]], few = (t) => FEW.map(([man, a, r, d, k, flip]) => goer(P, man, [a, r], { t, goes: T.turn + d, flip: !!flip, grade: wool(MEN, k), shadow: 0 }));
 
   const shots = [
-    { a: 0, b: T.talk, set: B, id: 'f', grade: FIRE, drift: 0.0004, cam: (u) => look(B, 'f', 540, L(1012, 1000, io(u)), { x: L(-0.30, 0.05, u), z: L(0, 1.0, io(u)), zoom: 0.90 }), focus: { dist: 25, k: 0.7 }, under: rear(), over: (c, api, t) => { front()(c, api, t); band(c, 0.55 * (1 - ss(hook - 0.6, hook, t)), [120, 116, 140]); }, cast: (t) => [him(t), ...backs(BACKS)] },
+    { a: 0, b: T.talk, set: B, id: 'f', grade: FIRE, drift: 0.0004, cam: (u) => look(B, 'f', 540, L(1012, 1000, io(u)), { x: L(-0.30, 0.05, u), z: L(0, 1.0, io(u)), zoom: 0.90 }), focus: { dist: 25, k: 0.7 }, under: rear(), over: (c, api, t) => { front()(c, api, t); band(c, 0.55 * (1 - ss(hook - 0.6, hook, t)), [120, 116, 140]); }, cast: (t) => [inFire(t), ...backs(BACKS)] },
     { a: T.talk, b: T.heap ?? T.light, set: W, id: 'm', grade: EVE, drift: 0.0006, cam: (u) => look(W, 'm', L(330, 300, io(u)), 900, { x: L(-0.25, 0.10, u), z: L(0, 0.9, io(u)) }, HIM), focus: { dist: 7.0, k: 0.9 }, under: haze, cast: (t) => together([hisLight(t), ...few(t)]) },
-    ...(T.heap ? [{ a: T.heap, b: T.light, set: W, id: 'm', grade: EVE, drift: 0.0006, cam: (u) => look(W, 'm', L(560, 520, io(u)), 900, { x: L(0.40, -0.10, u), z: L(1.8, 3.6, io(u)), zoom: 1.35 }, P0), focus: { dist: 13, k: 1.0 }, under: haze, cast: () => backs([['villager3', 6.4, 0.10, 8, -1], ['villager2', 9.0, 3.6, 3, -1]]).map((q) => ({ ...q, lit: null, grade: { ...MEN, expo: 0.34 } })) }] : []),
+    ...(T.heap ? [{ a: T.heap, b: T.light, set: W, id: 'm', grade: EVE, drift: 0.0006, cam: (u) => look(W, 'm', L(560, 520, io(u)), 900, { x: L(0.40, -0.10, u), z: L(1.8, 3.6, io(u)), zoom: 1.35 }, P0), focus: { dist: 13, k: 1.0 }, under: haze, cast: () => backs([['villager3', 6.6, -0.86, 7, -1, 'c'], ['villager2', 8.6, 2.10, 4, -1, 'a']], { ...MEN, expo: 0.40 }, false) }] : []),
     { a: T.light, b: T.fire, set: W, id: 'w', grade: EVE, drift: 0.0006, cam: (u) => ({ x: L(0.30, -0.20, u), z: L(0, 1.0, io(u)), y: L(0, 0.10, u), yaw: L(-0.6, 0.4, io(u)), pitch: L(0, 1.0, io(u)) }), focus: { dist: 9.0, k: 1.0 }, under: haze, over: kindle(T.light + (yt ? 0.5 : 0.2), T.fire + 0.6), cast: () => [] },
-    { a: T.fire, b: T.near ?? T.night, set: B, id: 'f', grade: FIRE, drift: 0.0004, cam: (u) => look(B, 'f', 540, L(985, 945, io(u)), { x: L(0.35, -0.25, u), z: L(0.4, yt ? 3.4 : 6.4, u * 0.6 + 0.4 * io(u)), zoom: 1.0 }), focus: { dist: 24, k: 0.7 }, under: rear(), over: front(), cast: (t) => [him(t), ...backs(BACKS)] },
-    ...(T.near ? [{ a: T.near, b: T.night, set: B, id: 'f', grade: FIRE, drift: 0.0004, cam: (u) => look(B, 'f', L(560, 540, u), 930, { x: L(-0.8, 0.2, u), z: L(6.6, 8.4, io(u)), zoom: 1.30 }), focus: { dist: 18, k: 0.9 }, under: rear(), over: front(), cast: (t) => [him(t)] }] : []),
+    { a: T.fire, b: T.near ?? T.night, set: B, id: 'f', grade: FIRE, drift: 0.0004, cam: (u) => look(B, 'f', 540, L(985, 945, io(u)), { x: L(0.35, -0.25, u), z: L(0.4, yt ? 3.4 : 6.4, u * 0.6 + 0.4 * io(u)), zoom: 1.0 }), focus: { dist: 24, k: 0.7 }, under: rear(), over: front(), cast: (t) => [inFire(t), ...backs(BACKS)] },
+    ...(T.near ? [{ a: T.near, b: T.night, set: B, id: 'f', grade: FIRE, drift: 0.0004, cam: (u) => look(B, 'f', L(560, 540, u), 930, { x: L(-0.8, 0.2, u), z: L(6.6, 8.4, io(u)), zoom: 1.30 }), focus: { dist: 18, k: 0.9 }, under: rear(), over: front(), cast: (t) => [inFire(t)] }] : []),
     { a: T.night, b: T.calm, set: E, id: 'f', x: 0.9, grade: NIGHT, drift: 0.0003, cam: (u) => look(E, 'f', 540, L(930, 950, io(u)), { x: L(-0.25, 0.30, u), z: L(yt ? 8.0 : 6.4, 4.6, io(u)), zoom: L(yt ? 1.25 : 1.05, 1.0, io(u)) }), focus: { dist: 22, k: 0.6 }, under: embers(), cast: (t) => [him(t)] },
-    { a: T.calm, b: T.end, set: E, id: 'n', grade: NIGHT, drift: 0.0003, cam: (u) => look(E, 'n', L(600, 560, io(u)), 880, { x: L(0.40, -0.15, u), z: L(0.2, 1.8, io(u)) }), focus: { dist: 10.4, k: 1.2 }, under: embers(34), cast: (t) => [him(t, { say: says(t, T.calm + 0.4, T.end - 0.4, 0.14) })] },
+    { a: T.calm, b: T.end, set: E, id: 'n', grade: NIGHT, drift: 0.0003, cam: (u) => look(E, 'n', L(600, 560, io(u)), 880, { x: L(0.40, -0.15, u), z: L(0.2, 1.8, io(u)) }), focus: { dist: 10.4, k: 1.2 }, under: embers(34), cast: (t) => [him(t)] },
     { a: T.end, b: dur + 1, set: E, id: 'n', x: 0.6, grade: NIGHT, drift: 0.0003, cam: (u, t) => { const e = io(pr(t, T.end, dur)), q = look(E, 'n', 560, L(880, 1060, e), { x: L(-0.15, -0.35, e), z: L(1.8, 0.6, e), y: L(0, 0.25, e) }); return q; }, focus: { dist: 10.4, k: 1.0 }, under: embers(34), cast: (t) => [him(t)] },
   ];
   F = await film(K, D, { base: D.base3d, sets: { [W]: ['m', 'w'], [B]: ['f'], [E]: ['f', 'n'] }, shots });

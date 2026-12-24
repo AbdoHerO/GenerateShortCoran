@@ -27,7 +27,7 @@ export async function blaze(K, { base = '../data/plates3d', dir = 'fire/tall' } 
       for (const [q, v] of [[0, 1], [0.18, 0.62], [0.42, 0.26], [0.70, 0.08], [1, 0]]) g.addColorStop(q, `rgba(${col},${(k * v).toFixed(3)})`); c.save(); c.globalCompositeOperation = 'screen'; c.translate(p.x, p.y); c.scale(1, flat); c.fillStyle = g; c.fillRect(-R, -R, 2 * R, 2 * R); c.restore();
     },
     // sparks go up with the hot air, turn, and go out
-    sparks(c, api, t, P, { n = 70, spread = [3.2, 2.2], rise = 7.0, life = 2.6, size = 0.030, wind = 0.6, a = 0.9, z0 = 0.4, seed = 0, from = -1e3 } = {}) {
+    sparks(c, api, t, P, { n = 70, spread = [3.2, 2.2], rise = 7.0, life = 2.6, size = 0.018, wind = 0.6, a = 0.9, z0 = 0.4, seed = 0, from = -1e3 } = {}) {
       c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
       for (let i = 0; i < n; i++) {
         const rn = (k) => K.rnd(i + seed * 97, k), T = life * (0.6 + 0.8 * rn(1)), u = t / T + rn(2), cyc = Math.floor(u), age = u - cyc, q = (k) => K.rnd(i + cyc * 131 + seed * 97, k); if ((cyc - rn(2)) * T < from) continue;
