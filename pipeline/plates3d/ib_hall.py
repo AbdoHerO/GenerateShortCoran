@@ -103,7 +103,7 @@ def room(s, layer="back"):
         wall(s, name, a, b, o, 1 + k, layer, hl)
     X = x + t
     for k, (name, a, b, o, hl) in enumerate((("out_front", (-X, -t), (X, -t), (0, -1), (X - w, X + w, DOOR[1])), ("out_left", (-X, -t), (-X, y + t), (-1, 0), None), ("out_right", (X, -t), (X, y + t), (1, 0), None), ("out_back", (-X, y + t), (X, y + t), (0, 1), None))):
-        wall(s, name, a, b, o, 5 + k, layer, hl, -0.25, H + 0.45)
+        wall(s, name, a, b, o, 5 + k, layer, hl, -0.60, H + 0.45)
     m = t / 2                                                                       # the earth and small stones inside the walls: no light comes through
     for k, (c, h) in enumerate((((0, y + m, H / 2), (X - 0.1, m - 0.12, H / 2 + 0.2)), ((-x - m, y / 2, H / 2), (m - 0.12, y / 2 + t - 0.1, H / 2 + 0.2)), ((x + m, y / 2, H / 2), (m - 0.12, y / 2 + t - 0.1, H / 2 + 0.2)), ((-(x + w) / 2 - 0.10, -m, H / 2), ((x - w) / 2 - 0.12, m - 0.12, H / 2 + 0.2)), (((x + w) / 2 + 0.10, -m, H / 2), ((x - w) / 2 - 0.12, m - 0.12, H / 2 + 0.2)), ((0, -m, (H + 0.4 + DOOR[1]) / 2 + 0.12), (w + 0.4, m - 0.12, (H + 0.4 - DOOR[1]) / 2 - 0.16)))):
         box(s, f"core{k}", c, h, st, 0.1, layer=layer)

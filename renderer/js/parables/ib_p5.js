@@ -51,7 +51,7 @@ async function setup(K_, D) {
   const PAIRS = [['villager1', 6.1, -0.78, 'a'], ['villager2', 6.35, 0.52, 'c'], ['villager1', 8.9, 0.75, 'd'], ['villager3', 9.1, 2.00, 'b'], ['villager1', 9.6, -2.70, 'c'], ['villager3', 9.9, -1.60, 'a'], ['villager3', 3.3, 1.12, 'd', soft]];   // d2: two and two
   // 21:65: turned half away; each turns back to him in his own time
   const TURN = [['villager1', 6.1, -1.02, 'a', 0.10], ['villager3', 8.7, -0.35, 'b', 0.45], ['villager2', 6.9, 1.85, 'c', 0.0], ['villager1', 9.8, -2.55, 'c', 0.7], ['villager3', 11.4, 1.55, 'd', 0.3]], away = 9;
-  const turning = (t) => TURN.map(([man, a, r, k, d]) => { const s = away * (1 - io(K.prog(t, T.turned + 0.35 + d, T.turned + 1.45 + d))); return s > 0.02 ? P.man(man, 'turn', [a, r], { still: s, flip: man === 'villager1', grade: wool(BRIGHT, k), crisp: true }) : by([[man, a, r, k]])[0]; });
+  const turning = (t) => TURN.map(([man, a, r, k, d]) => { const s = Math.round(away * (1 - io(K.prog(t, T.turned + 0.35 + d, T.turned + 1.45 + d)))); return s > 0 ? P.man(man, 'turn', [a, r], { still: s, flip: man === 'villager1', grade: wool(BRIGHT, k), crisp: true }) : by([[man, a, r, k]])[0]; });
   const before = (t, o = {}, list = ROUND) => together([him(t, o), ...by(list)]);
 
   const shots = [
