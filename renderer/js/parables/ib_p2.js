@@ -72,5 +72,5 @@ async function setup(K_, D) {
 export default {
   style: 'story', setup, draw: (c, t) => drawn(F, c, t), empty: (t) => F.empty(t),
   hookRegion: { top: 250, bottom: 690 }, hookBias: 0.12, endRegion: { top: 220, bottom: 1180 }, endBias: 0.2,
-  scrim: 0.22, hookScrimUp: true, hookScrim: 0.46, hookScrimCol: '46,18,22', hookLabel: '#ffeec2', hookShimmer: 0, vignette: 0.26, grain: 0.02,
+  scrim: 0.22, hookScrimUp: true, hookScrim: 0.40, hookScrimCol: '92,24,8', hookLabel: '#ffeec2', hookShimmer: 0, vignette: 0.26, grain: 0.02,
 };
