@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-130840.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - بعد عشرين سنة - e05w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_singles",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "المزارع الذي قال لزوجته: هذا من حقك.. ثم سأله عامله سؤالا وهو يقارب السبعين"
+    },
+    {
+     "label": "YouTube description",
+     "text": "مزارع عاش مع زوجته عشرين سنة بلا أولاد، وكان الضعف منه هو. طلبت منه الفراق بكلام طيب، فلم يمنعها حقها. ثم تكرر الأمر مع زوجته الثانية، فأجابها بالجواب نفسه. وحين قارب السبعين وظن أن أمر الزواج انتهى، سأله عامله اليمني: لماذا لا تتزوج؟ فماذا حدث بعدها؟\n\nقصة هادئة عن حسن الخلق عند الفراق، وعن رجل سمح لا يمنع أحدا حقه، وعن التوكل على الله والدعاء قبل كل سبب. نرويها كما حكاها راويها، وليست نصيحة طبية.\n\n⏱️ فصول القصة:\n0:00 عشرون سنة معا\n0:30 الزوجة الثانية\n0:45 سؤال العامل\n1:17 بيت جديد وجارات\n2:06 الرجل السمح\n2:28 في المستوصف\n\n🎙️ من قصص السعودية\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA farmer lives twenty years with his wife without children, and the weakness is his. When she asks him kindly to let her go, he does not hold her back, and later he gives his second wife the same answer. Near seventy he thinks that marriage is over for him, until his worker from Yemen asks him a question. A quiet story about good character, trust in God and hope, told as its narrator tells it; it is not medical advice.\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصص مؤثرة, قصص وعبر, قصص سعودية, قصة مزارع, حسن الخلق, الفراق بالمعروف, التوكل على الله, الدعاء, الأمل, رسوم متحركة, true stories, Saudi story, kindness, hope"
+    },
+    {
+     "label": "Note",
+     "text": "«بعد عشرين سنة» · قصص حقيقية · e05w\nمن قصص السعودية\nRecording 572.8–747.3 s · A farmer without children lets two wives go kindly so that they can have children. At nearly seventy he marries his worker's sister, who had no children either, and God gives them a child.\n\nFor the reviewer: A home recipe (honey, pollen, royal jelly) is told as the means: shown only as a cup, no claim on screen. Owner: medical claim in the audio. The recording ends suddenly after the doctor's answer.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-singles",
+    "desktop-16x9",
+    "diorama_3d",
+    "e05w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "e05w · stories_singles · video sha256 cf52a30a7280",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e05w/pub/qisas_e05w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e05w/pub/qisas_e05w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e05w/pub/qisas_e05w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e05w/pub/qisas_e05w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - بعد عشرين سنة - e05r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_singles",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🌴 عشرون سنة معا.. ثم طلبت منه الفراق، فقال لها: هذا من حقك\n\nمزارع لم يرزق بأولاد، والضعف منه لا من زوجته. حين قالت له إنها تشتاق إلى الأطفال لم يمنعها حقها، وافترقا بالمعروف. وقرب السبعين، حين ظن أن أمر الزواج انتهى، سأله عامله في المزرعة سؤالا تغيرت بعده حياته.\n\nهل رأيت يوما فراقا فيه كل هذا الاحترام؟ 👇\n\n🎙️ من قصص السعودية\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #حسن_الخلق #الزواج #الأمل\n\n━━━━━━━━━━━━\n\n🌴 Twenty years together. Then she asked to leave, and he said: it is your right\n\nA farmer has no children, and the weakness is his, not his wife's. When she tells him that she longs for children, he does not hold her back, and they part kindly. Near seventy, when he believes that marriage is over for him, his farm worker asks him one question.\n\nHave you ever seen a parting with so much respect? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Kindness #Marriage #Hope"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🌴 عشرون سنة معا.. ثم طلبت منه الفراق، فقال لها: هذا من حقك\n\nمزارع لم يرزق بأولاد، والضعف منه لا من زوجته. حين قالت له إنها تشتاق إلى الأطفال لم يمنعها حقها، وافترقا بالمعروف. وقرب السبعين، حين ظن أن أمر الزواج انتهى، سأله عامله في المزرعة سؤالا تغيرت بعده حياته.\n\nهل رأيت يوما فراقا فيه كل هذا الاحترام؟ 👇\n\n🎙️ من قصص السعودية\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #حسن_الخلق #الزواج #الأمل\n\n━━━━━━━━━━━━\n\n🌴 Twenty years together. Then she asked to leave, and he said: it is your right\n\nA farmer has no children, and the weakness is his, not his wife's. When she tells him that she longs for children, he does not hold her back, and they part kindly. Near seventy, when he believes that marriage is over for him, his farm worker asks him one question.\n\nHave you ever seen a parting with so much respect? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Kindness #Marriage #Hope"
+    },
+    {
+     "label": "YouTube title",
+     "text": "بعد عشرين سنة | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🌴 عشرون سنة معا.. ثم طلبت منه الفراق، فقال لها: هذا من حقك\n\nمزارع لم يرزق بأولاد، والضعف منه لا من زوجته. حين قالت له إنها تشتاق إلى الأطفال لم يمنعها حقها، وافترقا بالمعروف. وقرب السبعين، حين ظن أن أمر الزواج انتهى، سأله عامله في المزرعة سؤالا تغيرت بعده حياته.\n\nهل رأيت يوما فراقا فيه كل هذا الاحترام؟ 👇\n\n🎙️ من قصص السعودية\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #حسن_الخلق #الزواج #الأمل\n\n━━━━━━━━━━━━\n\n🌴 Twenty years together. Then she asked to leave, and he said: it is your right\n\nA farmer has no children, and the weakness is his, not his wife's. When she tells him that she longs for children, he does not hold her back, and they part kindly. Near seventy, when he believes that marriage is over for him, his farm worker asks him one question.\n\nHave you ever seen a parting with so much respect? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Kindness #Marriage #Hope"
+    },
+    {
+     "label": "Note",
+     "text": "«بعد عشرين سنة» · قصص حقيقية · e05r\nمن قصص السعودية\nRecording 572.8–747.3 s · A farmer without children lets two wives go kindly so that they can have children. At nearly seventy he marries his worker's sister, who had no children either, and God gives them a child.\n\nFor the reviewer: A home recipe (honey, pollen, royal jelly) is told as the means: shown only as a cup, no claim on screen. Owner: medical claim in the audio. The recording ends suddenly after the doctor's answer.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-singles",
+    "reel-9x16",
+    "diorama_3d",
+    "e05r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "e05r · stories_singles · video sha256 4846015301c5",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e05r/pub/qisas_e05r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e05r/pub/qisas_e05r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e05r/pub/qisas_e05r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e05r/pub/qisas_e05r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "e05w",
+  "e05r"
+ ],
+ "_video_sha256": {
+  "e05w": "cf52a30a728020fbb816a84c8ecdc197f1382c212ced476f003527b64d993968",
+  "e05r": "4846015301c527d60fd4eff4c9dac7fa09797e057408e923b8a6092a5603a153"
+ }
+}

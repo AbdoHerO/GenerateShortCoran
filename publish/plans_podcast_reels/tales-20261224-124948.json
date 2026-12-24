@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-124948.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - على الطاولة خياران - r08w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_nabulsi",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "مصحف وألفا يورو على طاولة واحدة.. ماذا اختار الشاب الذي يعمل في البوفيه؟"
+    },
+    {
+     "label": "YouTube description",
+     "text": "وصلت إلى الدكتور محمد راتب النابلسي رسالة فيها حكاية تلفت النظر: رجل من كبار الأغنياء يعلن عن وظائف، ويضع على الطاولة أمام كل متقدم مصحفا وألفي يورو، ثم يخيره بينهما. يدخل المتقدمون واحدا بعد الآخر ويخرجون بالمال. وفي آخر الصف شاب يعمل في البوفيه، أقل وظيفة في المكان كله. ماذا اختار؟ ولماذا حاول الرجل الغني أن يقنعه بأنه أخطأ؟\n\nحكاية عن الاختيار حين يكون المقابل حاضرا أمام العين، وعن شيء قد يكون عندك في البيت منذ سنوات، لكن السؤال هو: ما مكانه في قلبك؟ ليست القيمة في ما يخرج به الإنسان من الغرفة، بل في ما لا يرضى أن يبدله وهو في داخلها.\n\n⏱️ فصول القصة:\n0:00 رسالة وصلت\n0:18 طاولة وسؤال واحد\n0:52 آخر واحد\n1:16 مرة بعد مرة\n2:03 حديث بينهما\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA very rich man is hiring. On his table lie a Quran and two thousand euros, and everyone who applies may choose one of them. One after another they leave with the money, until the last one comes in: a young man who works at the buffet, the humblest job in the place. A tale that reached Dr Muhammad Ratib An-Nabulsi in a message, told here as a story about choosing what is dearest to you.\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «Tales with a Lesson» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #TalesWithALesson"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "حكاية وعبرة, قصص وعبر, قصص قصيرة, قصة المصحف والمال, قصة عامل البوفيه, الاختيار, محمد راتب النابلسي, قصص النابلسي, قصص إسلامية, رسوم متحركة ثلاثية الأبعاد, short stories, stories with a lesson, Islamic stories, 3D animation"
+    },
+    {
+     "label": "Note",
+     "text": "«على الطاولة خياران» · قصص حقيقية · r08w\nد. محمد راتب النابلسي\nRecording 1371.7–1548.8 s · A very rich man looks for employees. On his table lie a Quran and 2,000 euros: « Which do you take? » One after the other chooses the money: « we have plenty of Qurans at home ». The last one works at the buffet, the humblest job in the place. « The Quran. » The rich man tries to talk him out of it, again and again; he insists. He opens it, finds a cheque of twenty thousand euros inside and weeps. « From now on you are my son: you will inherit all I have. » Who chooses God, the world comes to him in spite of itself.\n\nFor the reviewer: It reached the sheikh as a video, probably acted: series « حكاية وعبرة », never « true ». The text never says « adopted ». The Quran is closed, on its stand, above the money.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-nabulsi",
+    "desktop-16x9",
+    "diorama_3d",
+    "r08w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "r08w · stories_nabulsi · video sha256 fcb7e1de0ad2",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r08w/pub/qisas_r08w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r08w/pub/qisas_r08w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r08w/pub/qisas_r08w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r08w/pub/qisas_r08w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - على الطاولة خياران - r08r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_nabulsi",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🚪 مصحف وألفا يورو على طاولة واحدة، وكل من يدخل يختار واحدا منهما!\n\nرجل من كبار الأغنياء أعلن عن وظائف، فجاءه عدد كبير من المتقدمين. وضع أمام كل واحد منهم خيارين، فأخذ معظمهم المال وقالوا: عندنا مصاحف كثيرة. ثم دخل آخر واحد، شاب يعمل في البوفيه، وسمع السؤال نفسه..\n\nما الشيء الذي لا تبدله مهما كان المقابل؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #قصص_وعبر #قصص_قصيرة #الاختيار\n\n━━━━━━━━━━━━\n\n🚪 A Quran and two thousand euros on one table, and everyone who walks in may take only one!\n\nA very rich man is looking for employees, and a great many people come. He puts the same two things in front of each of them, and most take the money: \"We have plenty of Qurans.\" Then the last one walks in, a young man who works at the buffet, and hears the same question.\n\nWhat would you never trade, whatever the price? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2\n\n#TalesWithALesson #Storytelling #ShortStories #Choices #IslamicStories"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🚪 مصحف وألفا يورو على طاولة واحدة، وكل من يدخل يختار واحدا منهما!\n\nرجل من كبار الأغنياء أعلن عن وظائف، فجاءه عدد كبير من المتقدمين. وضع أمام كل واحد منهم خيارين، فأخذ معظمهم المال وقالوا: عندنا مصاحف كثيرة. ثم دخل آخر واحد، شاب يعمل في البوفيه، وسمع السؤال نفسه..\n\nما الشيء الذي لا تبدله مهما كان المقابل؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #قصص_وعبر #قصص_قصيرة #الاختيار\n\n━━━━━━━━━━━━\n\n🚪 A Quran and two thousand euros on one table, and everyone who walks in may take only one!\n\nA very rich man is looking for employees, and a great many people come. He puts the same two things in front of each of them, and most take the money: \"We have plenty of Qurans.\" Then the last one walks in, a young man who works at the buffet, and hears the same question.\n\nWhat would you never trade, whatever the price? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2\n\n#TalesWithALesson #Storytelling #ShortStories #Choices #IslamicStories"
+    },
+    {
+     "label": "YouTube title",
+     "text": "على الطاولة خياران | حكاية وعبرة #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🚪 مصحف وألفا يورو على طاولة واحدة، وكل من يدخل يختار واحدا منهما!\n\nرجل من كبار الأغنياء أعلن عن وظائف، فجاءه عدد كبير من المتقدمين. وضع أمام كل واحد منهم خيارين، فأخذ معظمهم المال وقالوا: عندنا مصاحف كثيرة. ثم دخل آخر واحد، شاب يعمل في البوفيه، وسمع السؤال نفسه..\n\nما الشيء الذي لا تبدله مهما كان المقابل؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #قصص_وعبر #قصص_قصيرة #الاختيار\n\n━━━━━━━━━━━━\n\n🚪 A Quran and two thousand euros on one table, and everyone who walks in may take only one!\n\nA very rich man is looking for employees, and a great many people come. He puts the same two things in front of each of them, and most take the money: \"We have plenty of Qurans.\" Then the last one walks in, a young man who works at the buffet, and hears the same question.\n\nWhat would you never trade, whatever the price? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2\n\n#TalesWithALesson #Storytelling #ShortStories #Choices #IslamicStories"
+    },
+    {
+     "label": "Note",
+     "text": "«على الطاولة خياران» · قصص حقيقية · r08r\nد. محمد راتب النابلسي\nRecording 1371.7–1548.8 s · A very rich man looks for employees. On his table lie a Quran and 2,000 euros: « Which do you take? » One after the other chooses the money: « we have plenty of Qurans at home ». The last one works at the buffet, the humblest job in the place. « The Quran. » The rich man tries to talk him out of it, again and again; he insists. He opens it, finds a cheque of twenty thousand euros inside and weeps. « From now on you are my son: you will inherit all I have. » Who chooses God, the world comes to him in spite of itself.\n\nFor the reviewer: It reached the sheikh as a video, probably acted: series « حكاية وعبرة », never « true ». The text never says « adopted ». The Quran is closed, on its stand, above the money.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-nabulsi",
+    "reel-9x16",
+    "diorama_3d",
+    "r08r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "r08r · stories_nabulsi · video sha256 66c49b277909",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r08r/pub/qisas_r08r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r08r/pub/qisas_r08r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r08r/pub/qisas_r08r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r08r/pub/qisas_r08r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "r08w",
+  "r08r"
+ ],
+ "_video_sha256": {
+  "r08w": "fcb7e1de0ad26593a9f1e925ab02658c65e6a2fa41fd03555845e48aedd548ce",
+  "r08r": "66c49b2779097ad498eac22c8d57dc71ae3f733f893b29551ab3e8ffe94b0356"
+ }
+}
