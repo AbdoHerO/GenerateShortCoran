@@ -30,7 +30,7 @@ async function setup(K_, D) {
   const L = K.lerp, io = K.ease.inOutSine, P = K.prog, ss = K.sstep, dur = D.duration, N = D.narration, Q = D.quran, end = (q) => q.words[q.words.length - 1].e, mid = (a, b) => (a + b) / 2, own = real(K);
   const T = { eve: K.card('hook').end + 0.15, wood: mid(end(Q[0]), Q[1].words[0].s), calm: Q[1].words[4].s - 0.06, keel: mid(end(Q[1]), N[0].start), ribs: N[0].marks[3][1] - 0.08, planks: Q[2].words[0].s - 0.10, pass: Q[2].words[2].s - 0.06, mock: Q[2].words[8].s,
     answer: Q[2].words[10].s - 0.10, go: Q[2].words[14].s, stands: mid(end(Q[2]), Q[3].words[0].s), out: K.card('outro').start };
-  if (K.told?.length === 6) { const V = K.told, at = toScene(K), w = (n, i) => V[n].marks[i][1]; Object.assign(T, { wood: at(mid(V[1].end, V[2].start)), calm: at(w(2, 7) - 0.1), mock: at(w(4, 7)), answer: at(mid(V[4].end, V[5].start)) }); }
+  if (K.told?.length === 7) { const V = K.told, at = toScene(K), w = (n, i) => V[n].marks[i][1]; Object.assign(T, { wood: at(mid(V[1].end, V[2].start)), calm: at(mid(V[2].end, V[3].start)), mock: at(w(5, 7)), answer: at(mid(V[5].end, V[6].start)) }); }
   const O = (n, id, k) => ({ set: `nuh_yard_${n}`, id, grade: k, drift: 0.0010 }), st = (n) => F.sets[`nuh_yard_${n}`];
   const EVE = { sat: 1.00, con: 0.28, expo: 1.06, tint: [1.02, 1, 0.98] }, DAY = { sat: 1.00, con: 0.28, expo: 1.06, tint: [1.01, 1, 0.99] };
   // dust that the wind carries low over the ground, far and wide; a lighter breath near the lens
