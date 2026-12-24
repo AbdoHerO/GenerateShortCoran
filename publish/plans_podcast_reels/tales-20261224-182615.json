@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-182615.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - جرة العجوز - e01w - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_singles",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "شاب دفع عجوزا فانكسرت جرتها.. فقالت له كلمة لا تنسى"
+    },
+    {
+     "label": "YouTube description",
+     "text": "سئل العائدون من الحبشة عن أعجب ما رأوا في تلك البلاد، فلم يحكوا عن قصر ولا عن كنز، بل عن عجوز تحمل على رأسها جرة ماء، وعن شاب دفعها من خلفها. وأصل القصة في حديث رواه ابن ماجه (4010) وحسنه الألباني.\n\nقصة قصيرة عن حق الضعيف: المجتمع الذي لا ينصف ضعيفه لا يصلح حاله، والظلم الصغير الذي يضحك منه الناس ليس صغيرا.\n\n⏱️ فصول القصة:\n0:00 العائدون من الحبشة\n0:41 عجوز وجرة ماء\n1:13 كلمتها للشاب\n\n🎙️ قصة العجوز المظلومة في الحبشة\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nTravellers who came back from Abyssinia were asked what amazed them most. They told of an old woman carrying water, a young man who crept up behind her, a broken jar, and the sentence she said to him. A short story about the right of the weak, from a hadith in Sunan Ibn Majah (4010), graded hasan by al-Albani.\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصص مؤثرة, قصص وعبر, قصة العجوز والجرة, مهاجرو الحبشة, العدل, الظلم, قصص إسلامية, رسوم متحركة, خيال الظل, true stories, Islamic stories, justice, shadow theatre"
+    },
+    {
+     "label": "Note",
+     "text": "«جرة العجوز» · قصص حقيقية · e01w\nقصة العجوز المظلومة في الحبشة\nRecording 0.0–114.2 s · Muslims back from Abyssinia told what amazed them there: a young man pushed an old woman from behind, her jar broke, and she answered that he will know her case and his on the day God gathers everyone. A people who do not take the weak one's right from the strong are not purified.\n\nFor the reviewer: A hadith story (Ibn Majah 4010): the narrator quotes the Prophet's words. The Prophet and the Companions are never shown: only the emigration as a road and a ship, and the event in the Abyssinian lane. The push is not acted as violence: the jar breaks. Quran-like words at 94-100 stay without captions.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-singles",
+    "desktop-16x9",
+    "shadow_play",
+    "e01w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "e01w · stories_singles · video sha256 38b0b4f317bf",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e01w/pub/qisas_e01w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e01w/pub/qisas_e01w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e01w/pub/qisas_e01w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e01w/pub/qisas_e01w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - جرة العجوز - e01r - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_singles",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🏺 عجوز تحمل جرتها.. وشاب يتسلل خلفها\n\nرجع قوم من الحبشة، فسئلوا عن أعجب ما رأوا هناك. فحكوا عن عجوز كانت تحمل جرة ماء، وعن شاب دفعها فانكسرت جرتها، فقالت له كلمة لا تنسى.\n\nماذا كنت ستفعل لو كنت جالسا معهم؟ 👇\n\n🎙️ قصة العجوز المظلومة في الحبشة\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #العدل #نصرة_الضعيف\n\n━━━━━━━━━━━━\n\n🏺 An old woman carries her jar, and a young man creeps up behind her\n\nTravellers back from Abyssinia are asked for the most striking thing they saw there. They tell of an old woman, a broken jar and the one sentence she said to the man who did it.\n\nWhat would you have done if you had been sitting with them? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Justice #IslamicStories"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🏺 عجوز تحمل جرتها.. وشاب يتسلل خلفها\n\nرجع قوم من الحبشة، فسئلوا عن أعجب ما رأوا هناك. فحكوا عن عجوز كانت تحمل جرة ماء، وعن شاب دفعها فانكسرت جرتها، فقالت له كلمة لا تنسى.\n\nماذا كنت ستفعل لو كنت جالسا معهم؟ 👇\n\n🎙️ قصة العجوز المظلومة في الحبشة\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #العدل #نصرة_الضعيف\n\n━━━━━━━━━━━━\n\n🏺 An old woman carries her jar, and a young man creeps up behind her\n\nTravellers back from Abyssinia are asked for the most striking thing they saw there. They tell of an old woman, a broken jar and the one sentence she said to the man who did it.\n\nWhat would you have done if you had been sitting with them? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Justice #IslamicStories"
+    },
+    {
+     "label": "YouTube title",
+     "text": "جرة العجوز | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🏺 عجوز تحمل جرتها.. وشاب يتسلل خلفها\n\nرجع قوم من الحبشة، فسئلوا عن أعجب ما رأوا هناك. فحكوا عن عجوز كانت تحمل جرة ماء، وعن شاب دفعها فانكسرت جرتها، فقالت له كلمة لا تنسى.\n\nماذا كنت ستفعل لو كنت جالسا معهم؟ 👇\n\n🎙️ قصة العجوز المظلومة في الحبشة\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #العدل #نصرة_الضعيف\n\n━━━━━━━━━━━━\n\n🏺 An old woman carries her jar, and a young man creeps up behind her\n\nTravellers back from Abyssinia are asked for the most striking thing they saw there. They tell of an old woman, a broken jar and the one sentence she said to the man who did it.\n\nWhat would you have done if you had been sitting with them? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Justice #IslamicStories"
+    },
+    {
+     "label": "Note",
+     "text": "«جرة العجوز» · قصص حقيقية · e01r\nقصة العجوز المظلومة في الحبشة\nRecording 0.0–114.2 s · Muslims back from Abyssinia told what amazed them there: a young man pushed an old woman from behind, her jar broke, and she answered that he will know her case and his on the day God gathers everyone. A people who do not take the weak one's right from the strong are not purified.\n\nFor the reviewer: A hadith story (Ibn Majah 4010): the narrator quotes the Prophet's words. The Prophet and the Companions are never shown: only the emigration as a road and a ship, and the event in the Abyssinian lane. The push is not acted as violence: the jar breaks. Quran-like words at 94-100 stay without captions.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-singles",
+    "reel-9x16",
+    "shadow_play",
+    "e01r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "e01r · stories_singles · video sha256 28d95de2d51d",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e01r/pub/qisas_e01r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e01r/pub/qisas_e01r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e01r/pub/qisas_e01r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e01r/pub/qisas_e01r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "e01w@v2",
+  "e01r@v2"
+ ],
+ "_video_sha256": {
+  "e01w@v2": "38b0b4f317bfd648fcccc797e3f004e3d1bf7dd7a116b03b6c2012a6f23206a1",
+  "e01r@v2": "28d95de2d51dc01a652d4546de71437f2f30c2b5967185545ffb0165527b7b7f"
+ }
+}
