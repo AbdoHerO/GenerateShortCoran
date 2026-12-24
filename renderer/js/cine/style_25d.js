@@ -194,7 +194,7 @@ export default {
   // (clips e, m, r, t, s, j + number) a glass that is at state 1 at some moment holds milk; the older films keep their water, and the car of the street its old form
   // tidy: the street of the reels without its near post
   // OPEN (variant {"open": true} on the first scene, for the whole film): the floor shadow of a thing hung high fades with its height
-  async init(k, D, SC) { K = k; const story = /^[emrtsj]\d/.test(D.id); tidy = story; OPEN = D.scenes.some((s) => s.variant?.open); SC.forEach((S, i) => { for (const p of D.scenes[i].props || []) { const q = S.props[p.id]; q.look = p.kind === 'door' ? p.look : p.kind === 'contract' && p.text ? 'sheet:' + p.text : (p.kind === 'car' || p.kind === 'truck') && WIDE ? p.look : p.kind === 'car' && story && S.set !== 'street' ? 'form' : p.kind === 'tray' && p.state != null ? 'dish' : p.kind === 'glass' && story && q.st.some(([, s]) => s === 1) ? 'milk' : undefined; } }); },
+  async init(k, D, SC) { K = k; const story = /^[emrtsj]\d/.test(D.id); tidy = story; OPEN = D.scenes.some((s) => s.variant?.open); SC.forEach((S, i) => { for (const p of D.scenes[i].props || []) { const q = S.props[p.id]; q.look = p.kind === 'door' ? p.look : p.kind === 'contract' && p.text ? 'sheet:' + p.text : (p.kind === 'car' || p.kind === 'truck') && WIDE ? p.look : p.kind === 'car' && story && S.set !== 'street' ? 'form' : p.kind === 'lantern' && D.id[0] === 'j' && (p.y || 0) < 130 ? 'stand' : p.kind === 'tray' && p.state != null ? 'dish' : p.kind === 'glass' && story && q.st.some(([, s]) => s === 1) ? 'milk' : undefined; } }); },
   project(v, x, y, d) { const C = camera(v); return { x: C.X(x, d), y: C.Y(y, d), k: C.k(d) }; },
   draw(g, SC, v) {
     for (const p of v.props) p.look = v.S.props[p.id].look;

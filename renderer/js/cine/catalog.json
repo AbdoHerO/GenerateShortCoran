@@ -125,7 +125,7 @@
   "cloud": "cloud; state 0..1 = rain",
   "prayer_rug": "prayer rug lying on the floor (state 0..1 = unrolled); an object, nobody prays on it",
   "misbaha": "prayer beads (hand prop)",
-  "lantern": "hanging lantern; state 0..1 = lit",
+  "lantern": "hanging lantern; state 0..1 = lit; in the horror films (ids j…) a lantern with y < 130 stands (no chain), higher up it hangs on a chain",
   "book_stand": "wooden book stand with a closed book; state 0..1 = soft glow (never any text)",
   "water_jar": "clay water jar; state 0 = whole, 1 = broken in pieces with the water spilled (0..1 = it tips and breaks)",
   "boat": "small wooden boat seen from the side, with oars; move it with move; state 0..1 = rocking",
