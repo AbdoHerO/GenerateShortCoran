@@ -1,0 +1,295 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261224-010115.zip",
+ "badges": [
+  {
+   "name": "حكاية العلم",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "القضاء والقدر",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "حكاية العلم - كواكب لا تقرر مصيرك - a11 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حكاية العلم/خيال الظل",
+   "badges": [
+    "حكاية العلم",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«كواكب لا تقرر مصيرك» · سلسلة حكاية العلم\nد. جورج صليبا · بودكاست فنجان\nلماذا خسر المسلمون الحضارة العربية | بودكاست فنجان\nEpisode time 4667.7–4727.7 s · Scholars gave the study of the sky a new name to separate describing the planets from claiming that they rule our fate.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-hadara",
+    "shadow_play",
+    "a11"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "a11 · fanjan_hadara · video sha256 3db91cee92f1",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a11/pub/alaqat_a11.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a11/pub/alaqat_a11_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a11/pub/alaqat_a11_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a11/pub/alaqat_a11_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القضاء والقدر - حكيم يسأل الأرض - d03",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القضاء والقدر/خيال الظل",
+   "badges": [
+    "القضاء والقدر",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«حكيم يسأل الأرض» · سلسلة القضاء والقدر\nد. عبدالرحمن الحرمي · بودكاست محفوف\nالقضاء والقدر: بين الإيمان والعمل | د. عبدالرحمن الحرمي\nEpisode time 1415.9–1483.9 s · Two men swear the same plot is theirs; a wise man offers to ask the land itself, and it answers that it belongs to neither: both of them belong to it.\n\nAudio rights: Owned by the show that recorded it. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "harami-qadar",
+    "shadow_play",
+    "d03"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "d03 · harami_qadar · video sha256 ede4f88cefc9",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d03/pub/alaqat_d03.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d03/pub/alaqat_d03_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d03/pub/alaqat_d03_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d03/pub/alaqat_d03_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القضاء والقدر - أمس وغد واليوم - d05",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القضاء والقدر/خيال الظل",
+   "badges": [
+    "القضاء والقدر",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«أمس وغد واليوم» · سلسلة القضاء والقدر\nد. عبدالرحمن الحرمي · بودكاست محفوف\nالقضاء والقدر: بين الإيمان والعمل | د. عبدالرحمن الحرمي\nEpisode time 2877.0–2918.1 s · Asked why sadness never reaches him, a cheerful prisoner answers that life is three days: yesterday is gone with its sweet and bitter, tomorrow nobody knows, and only today is left.\n\nAudio rights: Owned by the show that recorded it. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "harami-qadar",
+    "shadow_play",
+    "d05"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "d05 · harami_qadar · video sha256 7efbdbf19129",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d05/pub/alaqat_d05.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d05/pub/alaqat_d05_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d05/pub/alaqat_d05_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d05/pub/alaqat_d05_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القضاء والقدر - بديل في الجيب - d07",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القضاء والقدر/سينما بعمق",
+   "badges": [
+    "القضاء والقدر",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«بديل في الجيب» · سلسلة القضاء والقدر\nد. عبدالرحمن الحرمي · بودكاست محفوف\nالقضاء والقدر: بين الإيمان والعمل | د. عبدالرحمن الحرمي\nEpisode time 3906.1–3957.7 s · A young trader who always carried a cigarette pack put a pocket copy of the Quran in its place and a tooth stick instead of the cigarette.\n\nAudio rights: Owned by the show that recorded it. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "harami-qadar",
+    "cinematic_25d",
+    "d07"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "d07 · harami_qadar · video sha256 e053a58fb3ca",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d07/pub/alaqat_d07.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d07/pub/alaqat_d07_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d07/pub/alaqat_d07_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d07/pub/alaqat_d07_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القضاء والقدر - تذكرة من أجل مريض - d14",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القضاء والقدر/عالم مصغر",
+   "badges": [
+    "القضاء والقدر",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«تذكرة من أجل مريض» · سلسلة القضاء والقدر\nد. عبدالرحمن الحرمي · بودكاست محفوف\nالقضاء والقدر: بين الإيمان والعمل | د. عبدالرحمن الحرمي\nEpisode time 8341.7–8385.9 s · In a British hospital the patient next door cannot understand why friends and cousins keep flying in from Doha just to visit a sick man and go home again.\n\nAudio rights: Owned by the show that recorded it. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "harami-qadar",
+    "diorama_3d",
+    "d14"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "d14 · harami_qadar · video sha256 1a6c168af07e",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d14/pub/alaqat_d14.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d14/pub/alaqat_d14_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d14/pub/alaqat_d14_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d14/pub/alaqat_d14_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "a11@v2",
+  "d03",
+  "d05",
+  "d07",
+  "d14"
+ ],
+ "_video_sha256": {
+  "a11@v2": "3db91cee92f19fbf70797c18def7c002945cfec0151011fc9f0cf40921097dce",
+  "d03": "ede4f88cefc9adedb8edff8bd01f63baee89738dbf0ee9446ed076a2ae952ae4",
+  "d05": "7efbdbf191297ce063cee69bf8eb42fd165795ee414ac90dbf93111b501214c5",
+  "d07": "e053a58fb3ca558ec4772586851f9ed39e590b128ca28563c3ac3d5278ab135b",
+  "d14": "1a6c168af07e63f889ee25a6e1e4e6a47adefa62a19815c38238d962afd5f581"
+ }
+}
