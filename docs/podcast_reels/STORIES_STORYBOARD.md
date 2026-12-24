@@ -162,3 +162,6 @@ Look at the reel, not only at the desktop film, before you call a story finished
 6. No staff standing upright held by nobody, no moon or lamp behind a head like a halo.
 7. A married couple does not touch either: on a shared bench 155 units between them (bus: 462 and 618).
 8. The word that names a thing and the thing appear together (the cheque, the letter, the summons go to the person who gets them in the story).
+9. **The cuts are heard, not only seen.** `keep` names the words; run `tales_cuts.py <id> --write` afterwards: it moves every cut to the nearest moment where
+   the voice is measured quiet (`reel.cut_at`). The gate refuses a cut that falls on the voice. When a word before the cut is still heard, either keep the
+   whole word (with its caption) or start after it. `reel.cut_heard` is only for a cut that somebody has listened to.
