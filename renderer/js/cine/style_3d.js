@@ -6,7 +6,9 @@
 import { THREE, K, PX, STEP, X, U, mats, make, sky, glow, setGlow, addMat, patchTex, shaftTex, blob, rbox, cyl, smooth, seeded } from './style_3d_kit.js';
 import { makePerson, posePerson, heldPoint } from './style_3d_people.js';
 import { PROP, HANG, WALL, HOLD, TOP, card } from './style_3d_props.js';
+import { THINGS } from './style_3d_things.js';
 import { SETS, seatFor } from './style_3d_sets.js';
+import { PLACES } from './style_3d_places.js';
 import { dress } from './style_3d_wide.js';
 import { idlePose, walkPose } from '../puppet.js';
 import { VIEW } from './core.js';
@@ -42,9 +44,11 @@ function mixMood(mood, room) {
 }
 
 // ================================================================ sets, people and props are built when a scene first needs them
-const sets = {}, people = new Map(), things = new Map(), extrasG = new THREE.Group(), stageG = new THREE.Group(), autoG = new Map();
-function getSet(name) {
-  if (sets[name]) return sets[name]; const W = sets[name] = (SETS[name] || SETS.void)(); if (WIDE) dress(name, W); W.name = name; W.g.visible = false; scene.add(W.g);
+const ALL = { ...SETS, ...PLACES }, sets = {}, people = new Map(), things = new Map(), extrasG = new THREE.Group(), stageG = new THREE.Group(), autoG = new Map();
+// a scene in which someone lies in the bed of the place gets the place with its bed turned along the stage
+const sleeps = (S) => (S._sleeps ??= Object.values(S.actors).some((A) => A.lie.some(([, q]) => q > 0.5)));
+function getSet(set, S) {
+  const turn = (set === 'bedroom' || set === 'hospital') && sleeps(S), name = turn ? set + '~' : set; if (sets[name]) return sets[name]; const W = sets[name] = (ALL[set] || SETS.void)(turn); if (WIDE) dress(set, W); W.name = set; W.g.visible = false; scene.add(W.g);
   for (const p of W.patch || []) { const z = (p.z ?? W.wallZ), t = 1.12, sh = -0.32, n = p.n || 1; W.beam ??= [];
     for (let i = 0; i < n; i++) { const cx = p.x + (i - (n - 1) / 2) * (p.gap || 0), y0 = p.y - p.h / 2, y1 = p.y + p.h / 2, w = p.w / 2, fx = (y) => cx + sh * y * t, fz = (y) => z + y * t;
       const q = (pts4, tex, a, ro) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts4.flat(), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 0, 0, 1, 0], 2)); g.setIndex([0, 2, 1, 1, 2, 3]); const m = new THREE.Mesh(g, addMat('#fff', tex)); m.userData.a = a; m.renderOrder = ro; W.g.add(m); W.beam.push(m); };
@@ -55,7 +59,7 @@ function getSet(name) {
 const cnt = {}; const slot = (kind) => `${kind}#${(cnt[kind] = (cnt[kind] || 0) + 1)}`;
 function person(kind, look) { const k = slot(kind + look); let F = people.get(k); if (!F) { people.set(k, F = makePerson(kind, look)); stageG.add(F.root); } F.root.visible = true; return F; }
 function thing(kind) {
-  const k = slot(kind); let T = things.get(k); if (!T) { T = (PROP[kind] || (() => card(kind)))(); T.root = new THREE.Group(); T.root.add(T.g); stageG.add(T.root); T.set?.(0.8, { t: 1, tau: 1, p: { x: 540, y: 0, dir: 1 }, S: { t0: 0, props: {} }, M }); T.root.updateMatrixWorld(true);
+  const k = slot(kind); let T = things.get(k); if (!T) { T = (PROP[kind] || THINGS[kind] || (() => card(kind)))(); T.root = new THREE.Group(); T.root.add(T.g); stageG.add(T.root); T.set?.(0.8, { t: 1, tau: 1, p: { x: 540, y: 0, dir: 1 }, S: { t0: 0, props: {} }, M }); T.root.updateMatrixWorld(true);
     const b = new THREE.Box3(), q = new THREE.Box3(); T.g.traverse((o) => { if (o.isMesh && !(o.material.blending === THREE.AdditiveBlending)) b.union(q.setFromObject(o)); }); T.w = Math.min(2.6, b.max.x - b.min.x); T.d = Math.min(1.4, b.max.z - b.min.z); T.h = b.max.y; T.shadow = blob(T.root, T.w * 1.45 + 0.1, T.d * 1.5 + 0.12, 0.42);
     T.thr = make((q2) => { for (const s of [-1, 1]) q2.add(cyl(0.0045, 0.0045, 6, 5), '#E8DCC4', s * Math.max(0.02, T.w * 0.22), 3, -0.02, { m: 'n', j: 0 }); }, T.root); things.set(k, T); }
   T.root.visible = true; return T;
@@ -64,7 +68,7 @@ const auto = (key, fn) => { const k = slot('auto' + key); let g = autoG.get(k); 
 
 // ================================================================ camera: the point (cam.x, cam.y) sits at (540, 760); its distance follows the zoom
 const T0 = V3(), EL = [[-1, -3], [0, 8], [1, 27], [2, 52]];
-const zOf = (W, d, pad = 0.1) => { const z = -(d || 0) * STEP; return W.room ? Math.max(z, W.wallZ + pad) : z; };
+const zOf = (W, d, pad = 0.1) => { const z = -(d || 0) * STEP; return W.room || W.clamp ? Math.max(z, W.wallZ + pad) : z; };
 function setCamera(v, W) {
   const c = v.cam, z = Math.max(0.3, c.z), D = 6.9 / z ** 0.72, f = 300 * z * D, p = K.clamp(c.pitch, -1, 2); let el = 8; for (let i = 0; i < 3; i++) if (p >= EL[i][0]) el = K.lerp(EL[i][1], EL[i + 1][1], p - EL[i][0]); if (p > -0.5 && p < 0.5) el *= K.lerp(1, 0.6, smooth(1.3, 2.4, z));
   const yaw = K.clamp(c.side, -1.6, 1.6) * 0.29; el *= Math.PI / 180; T0.set(X(c.x), c.y * PX, zOf(W, c.depth)); cam.position.set(T0.x + D * Math.sin(yaw) * Math.cos(el), Math.max(0.2, T0.y + D * Math.sin(el)), T0.z + D * Math.cos(yaw) * Math.cos(el));
@@ -74,22 +78,30 @@ const _p = V3(), _q = V3(), _w = V3();
 function toScreen(x, y, z) { _p.set(x, y, z).applyMatrix4(cam.matrixWorldInverse); const d = -_p.z; _p.applyMatrix4(cam.projectionMatrix); return { x: VX + (_p.x + 1) * VW / 2, y: VY + (1 - _p.y) * VH / 2, d, k: cam.userData.f / Math.max(0.05, d) / 300 }; }
 
 // ================================================================ frame
-const deg = Math.PI / 180, SEATTOP = { chair: 0.345, bench: 0.325 }, BIGY = 90;
+const deg = Math.PI / 180, SEATTOP = { chair: 0.345, bench: 0.325, wheelchair: 0.4 }, BIGY = 90;
+const builtIn = (W, x) => W.seats?.find((q) => Math.abs(q.x - x) < 80);   // the place has its own seat there
 function sits(S) { return (S._sits ??= Object.values(S.actors).flatMap((A) => A.sit.filter(([, s]) => s > 0.5).map(([t]) => ({ id: A.id, x: K.keyed(A.x, t), dir: A.dir.reduce((d, [tk, q]) => (tk <= t + 0.01 ? q : d), A.dir[0][1]), h: A.seatH, depth: A.depth, ks: A.ks })))); }
-const BASEW = { table: 170, desk: 250, pedestal: 110, bed: 330, bench: 230, stairs: 230, chair: 55, tv: 170 }, bases = (S) => (S._bases ??= Object.values(S.props).filter((p) => BASEW[p.kind]));
+const BASEW = { table: 170, desk: 250, pedestal: 110, bed: 330, bench: 230, stairs: 230, chair: 55, tv: 170, crate: 110, stretcher: 330 }, bases = (S) => (S._bases ??= Object.values(S.props).filter((p) => BASEW[p.kind]));
+// where someone who lies down in this scene lies: on the bed or stretcher of the storyboard, on the bed of the place, or on a mattress
+const BEDS = { bed: { y: 0.4, head: 0.74, w: 0.98, yaw: -0.2, col: '#5F87A8', fold: '#F1E6D0' }, stretcher: { y: 0.66, head: 0.74, w: 0.62, yaw: -0.12, col: '#7FA9A4', fold: '#FBF8F0' } };
+function bedOf(S, W, A, v) {
+  const L = A.lie.filter(([, q]) => q > 0.5); if (!L.length) return null; const t = L.reduce((m, [q]) => (q - 1 <= v.t ? q : m), L[0][0]), x = K.keyed(A.x, t), n = Object.values(S.props).filter((p) => BEDS[p.kind] && Math.abs(K.keyed(p.x, t) - x) < 300).sort((a, b) => Math.abs(K.keyed(a.x, t) - x) - Math.abs(K.keyed(b.x, t) - x))[0], p = n && v.byId[n.id];
+  if (p) { const B = BEDS[p.kind]; return { ...B, hd: -1, x: X(p.x), y: (B.y + p.y * PX) * p.s, z: zOf(W, p.depth, 0.34), head: B.head * p.s, yaw: B.yaw * p.dir + cam.userData.yaw * 0.25 }; }
+  if (W.beds && Math.abs(W.beds.x - X(x)) < 1.4) return { yaw: 0, ...W.beds }; const low = A.seatH < 30; return { own: low ? 'mat' : 'cot', x: X(x), y: low ? 0.13 : 0.36, z: zOf(W, A.depth, 0.5), yaw: 0, hd: -(A.dir.reduce((d, [tk, q]) => (tk <= t + 0.01 ? q : d), A.dir[0][1])), head: 0.72, w: 0.8, col: '#7A5478', fold: '#F1E6D0' };
+}
 // things put down at a height with nothing under them get a small table or a wooden block
 function supports(S) {
   if (S._sup) return S._sup; const out = [];
-  for (const p of Object.values(S.props)) { if (p.y.some(([, y]) => y !== p.y[0][1]) || p.kind === 'rope' || p.kind === 'balloon' || p.kind === 'bars') continue; const y = p.y[0][1], x = p.x[0][1]; if (y < 18 || y > 380 || p.x.some(([, q]) => Math.abs(q - x) > 60)) continue; if (['sun', 'moon', 'cloud', 'heart'].includes(p.kind) || (HANG.has(p.kind) && y > BIGY)) continue;
+  for (const p of Object.values(S.props)) { if (p.y.some(([, y]) => y !== p.y[0][1]) || p.kind === 'rope' || p.kind === 'balloon' || p.kind === 'bars' || p.kind === 'plane') continue; const y = p.y[0][1], x = p.x[0][1]; if (y < 18 || y > 380 || p.x.some(([, q]) => Math.abs(q - x) > 60)) continue; if (['sun', 'moon', 'cloud', 'heart'].includes(p.kind) || (HANG.has(p.kind) && y > BIGY)) continue;
     if (bases(S).some((b) => b !== S.props[p.id] && Math.abs(b.x[0][1] - x) < BASEW[b.kind] * b.s && Math.abs(b.depth - p.depth) < 0.8)) continue; const m = out.find((o) => Math.abs(o.x - x) < 170 && o.y === y && o.depth === p.depth); if (m) { m.x0 = Math.min(m.x0, x); m.x1 = Math.max(m.x1, x); m.x = (m.x0 + m.x1) / 2; } else out.push({ x, x0: x, x1: x, y, depth: p.depth, kind: p.kind, s: p.s, id: p.id }); }
   return (S._sup = out);
 }
-const EXTRA = { street: [-2.2, 1], market: [-3.5, 1], garden: [-3.3, 1], shore: [-1.45, 0.8], mosque_out: [-4.3, 1], road: [-6.5, 0.8], desert: [-6, 0.7], rooftop: null };
+const EXTRA = { street: [-2.2, 1], market: [-3.5, 1], garden: [-3.3, 1], shore: [-1.45, 0.8], mosque_out: [-4.3, 1], road: [-6.5, 0.8], desert: [-6, 0.7], rooftop: null, farm: [-8.3, 0.25], old_town: [-2.15, 0.2], hall: [-2.85, 0.12], river: [-0.62, 0.12] };
 if (WIDE) Object.assign(EXTRA, { street: [-2.1, 0.3], market: [-3.35, 0.4], shore: [-1.15, 0.18], mosque_out: [-4.25, 0.25] });   // their way is seen from end to end: it keeps clear of the shops, the boat and the steps
 
 function draw(g, S, v) {
-  const W = getSet(v.set), room = !!W.room; mixMood(v.t > S.t1 - 1e-4 ? { [S.ui.moods.length ? S.ui.moods[S.ui.moods.length - 1].to : S.mood || 'day']: 1 } : v.mood, room || W.stage); const L = K.clamp(v.light, 0, 1.3), amb = 0.28 + 0.72 * L, lamp = M.lamp * L; setCamera(v, W); const cd = cam.userData;
-  for (const k in cnt) cnt[k] = 0; for (const s of Object.values(sets)) s.g.visible = s === W; for (const f of people.values()) f.root.visible = false; for (const t of things.values()) t.root.visible = false; for (const a of autoG.values()) a.visible = false;
+  const W = getSet(v.set, S), room = !!W.room; mixMood(v.t > S.t1 - 1e-4 ? { [S.ui.moods.length ? S.ui.moods[S.ui.moods.length - 1].to : S.mood || 'day']: 1 } : v.mood, room || W.stage); const L = K.clamp(v.light, 0, 1.3), amb = 0.28 + 0.72 * L, lamp = M.lamp * L; setCamera(v, W); W.live?.(v); const cd = cam.userData;
+  for (const k in cnt) cnt[k] = 0; for (const s of Object.values(sets)) s.g.visible = s === W; for (const f of people.values()) { f.root.visible = false; if (f.quilt) f.quilt.visible = false; } for (const t of things.values()) t.root.visible = false; for (const a of autoG.values()) a.visible = false;
 
   // light: one key with shadows, sky and ground, a soft fill, a cool or warm edge from behind, up to three lamps (in a wide film one more at each side)
   if (W.stage) { M.ki = M.ki * 0.75 + 1.15; M.az = K.lerp(M.az, -38, 0.75); M.el = 50; M.hi = M.hi * 0.8 + 0.25; }
@@ -112,34 +124,40 @@ function draw(g, S, v) {
   // people
   const fig = {}, seats = sits(S), byX = (p) => seats.find((s) => Math.abs(s.x - p.x) < 150 && Math.abs(s.depth - p.depth) < 0.9);
   for (const a of v.actors) {
-    const F = person(a.kind, a.look), near = v.props.find((p) => !p.holder && (p.kind === 'chair' || p.kind === 'bench') && Math.abs(p.x - a.x) < 150), top = near ? SEATTOP[near.kind] * near.s + near.y * PX : a.seatH < 30 ? null : 0.33;
-    const work = v.props.find((p) => !p.holder && ['laptop', 'desk', 'table', 'book', 'phone'].includes(p.kind) && (p.x - a.x) * a.dir > 30 && Math.abs(p.x - a.x) < 270 && (p.kind === 'desk' || p.kind === 'table' || p.y > 60)), z = zOf(W, a.depth, 0.5) + (near ? 0.02 : 0);
-    posePerson(F, a, S.actors[a.id], v, { seat: top, z, camYaw: cd.yaw, surface: work && work.kind !== 'book' && work.kind !== 'phone' ? { y: work.kind === 'laptop' ? work.y * PX + 0.02 : 0.5 + work.y * PX, x: work.x } : null }); fig[a.id] = F;
+    const bed = bedOf(S, W, S.actors[a.id], v), F = person(a.kind, a.look), near = v.props.find((p) => !p.holder && SEATTOP[p.kind] && Math.abs(p.x - a.x) < 150), top = near ? SEATTOP[near.kind] * near.s + near.y * PX : a.seatH < 30 ? null : (builtIn(W, a.x)?.top ?? 0.33);
+    const work = v.props.find((p) => !p.holder && ['laptop', 'desk', 'table', 'book', 'phone'].includes(p.kind) && (p.x - a.x) * a.dir > 30 && Math.abs(p.x - a.x) < 270 && (p.kind === 'desk' || p.kind === 'table' || p.y > 60)), bs = a.sit > 0 && !near && builtIn(W, a.x), z = K.lerp(zOf(W, a.depth, 0.5) + (near ? 0.02 : 0), bs ? bs.z : 0, bs ? smooth(0, 1, a.sit) : 0);
+    const eg = bed && !near && Math.abs(X(a.x) - bed.x) < 1.4 ? Math.max(a.sit, smooth(0, 0.3, a.lie)) : 0;   // who gets up from the bed sits on its edge
+    const tiny = a.gesture === 'hug' && a.ks < 0.8 && v.actors.some((b) => b.gesture === 'hug' && b.ks > 0.8 && Math.abs(b.x - a.x) < 130) ? K.clamp((a.pose.aNear - 0.5) / 0.8) : 0;   // a child in the arms of a grown-up stays in sight
+    posePerson(F, a, S.actors[a.id], v, { x: (eg ? K.lerp(X(a.x), bed.x + 0.12, eg) : X(a.x)) - 0.13 * a.flip * tiny, seat: eg ? bed.y - 0.03 : top, z: eg ? K.lerp(z, bed.z + bed.w / 2 - 0.12, eg) : z + 0.1 * tiny, camYaw: cd.yaw, ride: bs && bs.yaw ? bs : null, bed, surface: work && work.kind !== 'book' && work.kind !== 'phone' ? { y: work.kind === 'laptop' ? work.y * PX + 0.02 : 0.5 + work.y * PX, x: work.x } : null }); fig[a.id] = F; if (W.bob) F.root.position.y += W.bob;
     if (a.seatH < 30 && (W.name === 'majlis' || W.name === 'mosque_in')) F.root.position.y += (W.name === 'majlis' ? 0.08 : 0.0) * a.sit; fade(F, a.alpha);
   }
-  for (const s of seats) { const has = Object.values(S.props).some((p) => (p.kind === 'chair' || p.kind === 'bench') && Math.abs(p.x[0][1] - s.x) < 150); if (has || (s.h < 30 && W.name !== 'majlis')) continue; const kd = s.h < 30 ? 'floor' : v.set, fn = seatFor(kd) || seatFor('bedroom'); if (seats.find((q) => Math.abs(q.x - s.x) < 40) !== s) continue; const q = auto('seat' + kd, fn); q.position.set(X(s.x), 0.012 * (kd === 'floor' ? 1 : 0), zOf(W, s.depth, 0.5)); q.rotation.y = s.dir * (Math.PI / 2 - 0.62) + cd.yaw * 0.35; q.userData.shadow.scale.set(1.35, 1, 1.25); }
+  for (const s of seats) { const has = Object.values(S.props).some((p) => SEATTOP[p.kind] && Math.abs(p.x[0][1] - s.x) < 150); const bd = bedOf(S, W, S.actors[s.id], v); if (has || builtIn(W, s.x) || (bd && Math.abs(X(s.x) - bd.x) < 1.4) || (s.h < 30 && W.name !== 'majlis' && !W.floorSeat)) continue; const kd = s.h < 30 ? 'floor' : v.set, fn = seatFor(kd) || seatFor('bedroom'); if (seats.find((q) => Math.abs(q.x - s.x) < 40) !== s) continue; const q = auto('seat' + kd, fn); q.position.set(X(s.x), 0.012 * (kd === 'floor' ? 1 : 0), zOf(W, s.depth, 0.5)); q.rotation.y = s.dir * (Math.PI / 2 - 0.62) + cd.yaw * 0.35; q.userData.shadow.scale.set(1.35, 1, 1.25); }
+
+  for (const a of v.actors) { const B = a.alpha > 0.5 && bedOf(S, W, S.actors[a.id], v); if (!B || !B.own) continue; const q = auto(B.own, B.own === 'mat' ? (k) => { k.add(rbox(1.95, 0.12, 0.84, 0.05, 2), '#8E3040', 0, 0.06, 0); k.add(rbox(1.96, 0.03, 0.85, 0.012), '#DDA543', 0, 0.06, 0, { j: 0 }); k.add(rbox(0.36, 0.12, 0.6, 0.06, 2), '#F3EBDA', 0.76, 0.16, 0); }
+    : (k) => { k.add(rbox(2.02, 0.12, 0.86, 0.03), '#8A5A3A', 0, 0.16, 0); for (const x of [-1, 1]) for (const z of [-1, 1]) k.add(cyl(0.035, 0.028, 0.12, 8), '#5F3C28', x * 0.92, 0.06, z * 0.36); k.add(rbox(1.96, 0.16, 0.82, 0.06, 2), '#F3EBDA', 0, 0.28, 0); k.add(rbox(0.08, 0.62, 0.9, 0.035, 2), '#8A5A3A', 1.02, 0.35, 0); k.add(rbox(0.36, 0.14, 0.62, 0.065, 2), '#FBF6EA', 0.76, 0.41, 0, { rz: -0.2 }); }); q.position.set(B.x, 0, B.z); q.rotation.y = B.hd < 0 ? Math.PI : 0; q.userData.shadow.scale.set(2, 1, 1.05); }
 
   // props
   let lit = null; const place = (p, held) => {
     const T = thing(p.kind), ks = p.alpha < 1 ? p.alpha * (1 + 0.22 * Math.sin(p.alpha * Math.PI)) : 1; T.g.rotation.set(0, 0, 0); T.g.scale.setScalar(1); T.g.position.set(0, T.up || 0, 0); T.set?.(p.state, { t: v.t, tau: v.tau, p, S, M, held: !!held }); T.root.scale.setScalar(Math.max(0.001, p.s * ks)); T.root.rotation.set(0, 0, 0); T.shadow.visible = !held; T.thr.visible = false; let z = zOf(W, p.depth, 0.34);
-    if (held) { const F = fig[p.holder], a = v.byId[p.holder], H = HOLD[p.kind] || [0.7, 0.15, 0, 0, 0.04]; heldPoint(F, _w); const yaw = F.root.rotation.y; T.root.scale.multiplyScalar(H[0] * (a.ks < 0.8 ? 0.8 : 1)); T.root.rotation.set(H[2] ? -H[2] * Math.cos(H[3]) : 0, yaw + H[3], 0, 'YXZ'); if (H[2]) T.root.rotation.x = H[3] === Math.PI ? H[2] : -H[2];
+    if (held) { const F = fig[p.holder], a = v.byId[p.holder], H = HOLD[p.kind] || [0.7, 0.15, 0, 0, 0.04]; heldPoint(F, _w); const yaw = F.root.rotation.y; T.root.scale.multiplyScalar(H[0] * (a.ks < 0.8 ? 0.8 : 1)); T.root.rotation.set(H[2] ? -H[2] * Math.cos(H[3]) : 0, yaw + H[3], 0, 'YXZ'); if (H[2]) T.root.rotation.x = H[3] === Math.PI ? H[2] : -H[2]; if (T.near && yaw > 0) T.root.scale.x *= -1;   // (near: its +x end, the head of a baby, on the side of the viewer)
       _q.set(Math.sin(yaw), 0, Math.cos(yaw)).multiplyScalar(H[4]); T.root.position.copy(_w).add(_q); T.root.position.y -= H[1] * T.root.scale.y / H[0]; if (T.lift) T.root.position.y += T.lift;
       const hs = S.props[p.id].holder, i = hs.reduce((m, h, j) => (h[0] <= v.t ? j : m), 0), pr = i > 0 ? fig[hs[i - 1][1]] : null, u = i > 0 ? K.sm(K.clamp((v.t - hs[i][0]) / 0.28)) : 1; if (pr && u < 1) { heldPoint(pr, _w); _w.y -= H[1] * p.s; T.root.position.lerpVectors(_w, _q.copy(T.root.position), u); }
     } else {
-      let y = p.y * PX, wallM = room && z <= W.wallZ + 0.36 && WALL.has(p.kind); const s = byX(p); let yaw = (T.yaw ?? -0.2) * (T.side ? 1 : p.dir); if (p.kind === 'chair' && s) yaw = s.dir * (Math.PI / 2 - 0.62) + cd.yaw * 0.35; else if (p.kind === 'chair') yaw = p.dir * (Math.PI / 2 - 0.75); if (p.kind === 'bench' || p.kind === 'table' || p.kind === 'desk') yaw = -0.08 * p.dir;
+      let y = p.y * PX, wallM = room && z <= W.wallZ + 0.36 && WALL.has(p.kind); const s = byX(p); let yaw = (T.yaw ?? -0.2) * (T.side ? 1 : p.dir); if ((p.kind === 'chair' || p.kind === 'wheelchair') && s) yaw = s.dir * (Math.PI / 2 - 0.62) + cd.yaw * 0.35; else if (p.kind === 'chair') yaw = p.dir * (Math.PI / 2 - 0.75); if (p.kind === 'bench' || p.kind === 'table' || p.kind === 'desk') yaw = -0.08 * p.dir;
       if (p.kind === 'laptop' || p.kind === 'book_stand') { const u = v.actors.filter((a) => Math.abs(a.x - p.x) < 300 && Math.abs(a.depth - p.depth) < 0.9).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0]; yaw = u ? (u.x < p.x ? -1.02 : 1.02) : -0.3 * p.dir; } if (T.side && p.dir < 0) yaw = Math.PI - yaw; if (HANG.has(p.kind)) yaw = -0.08 * p.dir; if (wallM) { yaw = 0; z = W.wallZ + 0.07; }
       if (T.abs) yaw = 0; if (T.wide) z += 0; T.root.position.set(X(p.x), y, z); T.root.rotation.y = yaw + (wallM || T.abs || T.wide ? 0 : cd.yaw * 0.25);
       const air = ['sun', 'moon', 'cloud', 'heart'].includes(p.kind), hang = !wallM && HANG.has(p.kind) && (air || p.y > BIGY); T.thr.visible = hang; if (hang) T.thr.position.y = (TOP[p.kind] ?? T.h) - 0.02; T.shadow.visible = !hang && !wallM && !T.abs && !T.wide; T.shadow.material.opacity = T.shadow.userData.a * (0.6 + 0.4 * L); T.shadow.position.y = 0.012 / T.root.scale.y;
       const hs = S.props[p.id].holder, i = hs.reduce((m, h, j) => (h[0] <= v.t ? j : m), 0), pr = i > 0 ? fig[hs[i - 1][1]] : null, u = i > 0 ? K.clamp((v.t - hs[i][0]) / 0.3) : 1; if (pr && u < 1) { heldPoint(pr, _w); T.root.position.lerpVectors(_w, _q.set(X(p.x), y, z), u * u); T.shadow.visible = false; }
     }
-    if (T.light && p.state > 0.04 && !lit) lit = [T.root.position.x, T.root.position.y + T.light * T.root.scale.y, T.root.position.z + 0.22, (held ? 1.0 : 3.3) * K.clamp(p.state) * (0.5 + 0.5 * L)];
+    if (T.light && p.state > 0.04 && !lit) lit = [T.root.position.x + (T.ahead || 0) * p.s * (p.dir || 1), T.root.position.y + T.light * T.root.scale.y, T.root.position.z + (T.ahead ? 0.8 : 0.22), (held ? 1.0 : 3.3) * K.clamp(p.state) * (0.5 + 0.5 * L)];
   };
   for (const p of v.props) if (!p.holder || fig[p.holder]) place(p, p.holder);
   for (const o of supports(S)) { const p = v.byId[o.id]; if (!p || p.alpha < 0.02 || p.holder) continue; const w = Math.max(1, things.get(`${o.kind}#1`)?.w || 1), low = o.y < BIGY, q = low ? auto('block', (k) => { k.add(cyl(0.5, 0.52, 1, 34), '#A8794E', 0, 0.5, 0); k.add(cyl(0.505, 0.505, 0.08, 34), '#C4935F', 0, 0.95, 0); }) : auto('table', (k) => { k.add(rbox(1, 0.05, 0.62, 0.022, 2), '#C08D5C', 0, 0.975, 0); k.add(rbox(0.86, 0.07, 0.48, 0.012), '#9A6540', 0, 0.92, 0); for (const x of [-1, 1]) for (const z of [-1, 1]) k.add(cyl(0.03, 0.022, 0.92, 8), '#9A6540', x * 0.42, 0.46, z * 0.22); });
     const h = o.y * PX; let xa = X(o.x0) - 0.5, xb = X(o.x1) + 0.5; if (!low) for (const s of seats) if (Math.abs(s.depth - o.depth) < 0.8) { if (X(s.x) < X(o.x0) && X(s.x) + 0.38 > xa) { xa = Math.min(X(s.x) + 0.38, X(o.x0) - 0.1); xb += 0.1; } if (X(s.x) > X(o.x1) && X(s.x) - 0.38 < xb) { xb = Math.max(X(s.x) - 0.38, X(o.x1) + 0.1); xa -= 0.1; } }
     q.position.set(low ? X(o.x) : (xa + xb) / 2, 0, zOf(W, o.depth, 0.4) - (low ? 0 : 0.04)); q.scale.set(low ? Math.min(2.4, w * 1.15) : (xb - xa) * 1.0, h, low ? Math.min(1.5, Math.max(0.7, w * 0.8)) : 1); q.rotation.y = -0.06; q.userData.shadow.position.y = 0.012 / h; }
 
-  // people passing far behind
+  // people passing far behind; in a corridor (W.walk) two of them come and go along it
+  if (W.walk && v.extras) for (let i = 0; i < Math.min(2, v.extras); i++) { const { x, z0, z1 } = W.walk, d = i ? -1 : 1, u = (((seeded(i, 53) + d * 0.5 * v.tau / (z1 - z0)) % 1) + 1) % 1, z = K.lerp(z0, z1, u), ph = z * 300 / 34 * d, F = person(['woman', 'man'][i], 2 + i); posePerson(F, { x: 540 + (x + d * 0.4) * 300, flip: 1, dir: 1, ks: 1, walking: 1, run: 0, sit: 0, seatH: 60, seed: i, phase: ph, talk: 0, held: [], pose: walkPose(idlePose(v.tau, i), ph, 1, 0) }, null, v, { z, camYaw: 0 }); F.root.rotation.y = d > 0 ? 0 : Math.PI; fade(F, smooth(0, 0.07, u) * smooth(1, 0.93, u)); }
   const ex = EXTRA[v.set]; if (ex && v.extras) for (let i = 0; i < Math.min(4, v.extras); i++) { const d = i % 2 ? 1 : -1, sp = 0.42 + 0.14 * seeded(i, 51), span = WIDE ? 11.6 - 2 * ex[0] : 9, x = ((((seeded(i, 52) * span + d * sp * v.tau) % span) + span) % span) - span / 2, F = person(['man', 'man', 'woman', 'elder'][i], (i * 2 + 2) % 4 + 1), ph = x * 300 / 34; posePerson(F, { x: 540 + x * 300, flip: d, dir: d, ks: 1, walking: 1, run: 0, sit: 0, seatH: 60, seed: i, phase: ph * d, talk: 0, held: [], pose: walkPose(idlePose(v.tau, i), ph * d, 1, 0) }, null, v, { z: ex[0] - 0.45 * i * ex[1], camYaw: 0 }); if (WIDE && W.ground) F.root.position.y += W.ground(x, ex[0] - 0.45 * i * ex[1]); fade(F, 1); }
 
   // the near pieces stay at the edge of the frame, whatever the camera does
@@ -196,7 +214,7 @@ function buildPost() {
 }
 
 export default {
-  sets: Object.keys(SETS),
+  sets: Object.keys(ALL),
   LOOK: { accent: '#FFB547', ink: '#FFF4E2', plate: 'rgba(28,20,30,0.66)', call: '#FFDCA0', mote: '#FFE2B4', bird: '#3A3140', sweep: '#1A1016', cover: '#160E14', good: '#A9DBA0', bad: '#FF8F73' },
   CAP: { ink: '#FFF4E2', key: '#FFB547', plate: 'rgba(28,19,26,0.6)', edge: 'rgba(255,214,150,0.16)', radius: 34 },
   POST: { grain: WIDE ? 0 : 0.035, vignette: 0.4 },   // (a wide picture has its grain already)
@@ -204,9 +222,9 @@ export default {
     Object.assign(K, k); FPS = D.fps; gl = new OffscreenCanvas(GW, GH); R = new THREE.WebGLRenderer({ canvas: gl, antialias: false, preserveDrawingBuffer: true, alpha: false }); R.setPixelRatio(1); R.setSize(GW, GH, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace;
     scene = new THREE.Scene(); scene.fog = new THREE.Fog('#7C6A86', 10, 44); cam = new THREE.PerspectiveCamera(40, VW / VH, NEAR, FAR); SKY = sky(); scene.add(SKY, stageG, extrasG);
     hemi = new THREE.HemisphereLight('#fff', '#fff', 1); key = new THREE.DirectionalLight('#fff', 1); fill = new THREE.DirectionalLight('#fff', 1); rim = new THREE.DirectionalLight('#fff', 1); key.castShadow = true; key.shadow.mapSize.set(...(WIDE ? [1664, 1152] : [1280, 1280])); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.022; key.shadow.radius = 3.2; Object.assign(key.shadow.camera, { near: 2, far: 26, left: -4, right: 4, top: 4, bottom: -4 }); key.shadow.camera.updateProjectionMatrix();
-    pts = (WIDE ? [0, 1, 2, 3, 4] : [0, 1, 2]).map(() => new THREE.PointLight('#FFA24E', 0, 7.5, 1.7)); scene.add(hemi, key, key.target, fill, rim, ...pts); buildPost(); for (const S of scenes) getSet(S.set);
+    pts = (WIDE ? [0, 1, 2, 3, 4] : [0, 1, 2]).map(() => new THREE.PointLight('#FFA24E', 0, 7.5, 1.7)); scene.add(hemi, key, key.target, fill, rim, ...pts); buildPost(); for (const S of scenes) getSet(S.set, S);
   },
   draw,
   // the call to prayer always leaves the model's own minaret, whatever point the storyboard gives
-  project(v, x, y, depth) { const W = getSet(v.set); setCamera(v, W); const w = W.minaret && v.waves?.some((q) => q.x === x && q.y === y) ? W.minaret : null, p = w ? toScreen(...w) : toScreen(X(x), y * PX, zOf(W, depth)); return { x: p.x, y: p.y, k: p.k }; },
+  project(v, x, y, depth) { const W = getSet(v.set, v.S); setCamera(v, W); const w = W.minaret && v.waves?.some((q) => q.x === x && q.y === y) ? W.minaret : null, p = w ? toScreen(...w) : toScreen(X(x), y * PX, zOf(W, depth)); return { x: p.x, y: p.y, k: p.k }; },
 };

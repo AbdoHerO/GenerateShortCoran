@@ -1,7 +1,7 @@
 // cinematic_25d backend: one parametric painted person driven by the pose of puppet.js (units: a 290 unit tall figure,
 // feet at the origin, facing right, up = -y). Robe with folds, cloth sleeves, mitten hands, headwear per look.
 // FACELESS: the face is one plain, evenly shaded oval. Headwear stays on the head: no line, band or shadow crosses it.
-import { TAU, clamp, lerp, mixc, lt, dk, rgba, mulc, smooth, poly, line } from './style_25d_paint.js';
+import { TAU, clamp, lerp, lt, dk, rgba, mulc, smooth, line } from './style_25d_paint.js';
 import { BONE, hands } from '../puppet.js';
 const SK = ['#c08a62', '#a87350', '#cf9d74', '#b57f5a'];
 const WEAR = {
@@ -53,31 +53,39 @@ function headwear(x, kind, w, L, t) {
   const b = new Path2D(); b.moveTo(16, -13); b.bezierCurveTo(16, -28, -2, -31, -13, -25); b.bezierCurveTo(-26, -17, -27, 6, -31, 30 + t); b.bezierCurveTo(-27, 42 + t, -16, 45, -8, 40); b.bezierCurveTo(-14, 26, -13, 10, -10, 0); b.bezierCurveTo(-6, -10, 6, -10, 16, -13); b.closePath(); sh(b, w.hc, -30, 16);
   creases(x, b, [[[-15, -10], [-22, 10], [-24, 40]], [[-12, 0], [-17, 18], [-15, 42]], [[-8, -26], [-24, -12], [-28, 24]]], 1.7, 0.2); x.save(); x.clip(b); line(x, [[19, -18], [-3, -23.5, -26, -11.5]], mulc(w.agal, L.m), 3.4); line(x, [[19, -22], [-3, -27.6, -25, -16]], mulc(lt(w.agal, 0.08), L.m), 2.8); x.restore();
 }
+// a.hug = [distance, height of the hand]: arms round the partner. a.part = 'body' or 'arm': in a hug the near arm of the one behind lies over the other
 // drawHeld(place) is called inside the figure's frame, before the near hand closes on the prop
 export function person(x, a, L, tau, drawHeld = null) {
+  const baby = a.held?.some((q) => q.kind === 'baby'); if (baby) a = { ...a, still: 1 };
   const p = { ...a.pose }, k = a.kind, fem = /woman|girl/.test(k), kid = k === 'boy' || k === 'girl', old = /^elder/.test(k), w = (WEAR[k] || WEAR.man)[(Math.max(1, a.look | 0) - 1) % 4], skin = SK[(a.look + (fem ? 2 : 0)) % 4];
-  if (old && p.aFar < 0.3) { p.aFar = lerp(0.46, 0.7, a.sit); p.eFar = 0.42; } if (old) p.head += 0.05;
+  if (old && !a.still && p.aFar < 0.3) { p.aFar = lerp(0.46, 0.7, a.sit); p.eFar = 0.42; } if (old) p.head += 0.05;
   const drop = p.drop || 0, hipY = -BONE.hipY - (p.bob || 0) + drop, [sx, sy0] = rot(0, -BONE.torso, p.lean), sX = sx, sY = hipY + sy0 + 8, sitK = clamp(drop / 50), floor = drop > 100, shr = -(p.shrug || 0) * 4;
   const leg = (th, kn, o) => { const kx = o + Math.sin(th) * BONE.thigh, ky = hipY + Math.cos(th) * BONE.thigh, s = th - kn; return { kx, ky, x: kx + Math.sin(s) * BONE.shin, y: ky + Math.cos(s) * BONE.shin, s }; }, nl = leg(p.tNear, p.kNear, 5), fl = leg(p.tFar, p.kFar, -5), H = hands(p);
   const arm = (ang, e, near) => { const S = [sX + (near ? 2 : -3), sY + 3 + shr], h = near ? H.near : H.far, E = [S[0] + Math.sin(ang) * BONE.upper, S[1] + Math.cos(ang) * BONE.upper]; return { S, E, T: [h.x, h.y] }; };
   const F = arm(p.aFar, p.eFar, false), N = arm(p.aNear, p.eNear, true), sw = Math.sin(a.phase) * a.walking * 5, slv = w.bisht || w.robe, aw = fem ? [11, 11, 11.5] : w.bisht ? [12.5, 12.5, 12.5] : [11, 9.4, 8.2];
+  if (a.hug) { const [D, ty, front] = a.hug, q = clamp((p.aNear - 0.35) / 0.9), y = clamp(ty, sY - 22, sY + 74), to = (o, e, t) => { o.E = P2(o.E, e, q); o.T = P2(o.T, t, q); }; to(N, [D * 0.45 + 6, Math.max(N.S[1], y) + 13], [D - 3, y]); to(F, front ? [6, sY + 34] : [D * 0.4, y + 6], front ? [10, sY + 52] : [D - 14, y - 8]); }
+  // a baby lies in the arms, its head at the near elbow; the near arm is free for another gesture
+  const cr = baby ? (a.gesture && a.gesture !== 'cradle' ? 1 - clamp((p.aNear - 0.35) / 0.5) : 1) : 0;
+  if (baby) { const to = (o, e, t, q) => { o.E = P2(o.E, [sX + e[0], sY + e[1]], q); o.T = P2(o.T, [sX + t[0], sY + t[1]], q); }; to(N, [-2, 50], [47, 47], cr); to(F, [18, 46], [58, 36], 1); }
+  const crouch = a.sit > 0 || floor ? 0 : clamp(drop / 62); if (crouch) for (const [o, x1, y1, s1] of [[nl, 52, -5, 0], [fl, -44, -9, -1.1]]) { o.x = lerp(o.x, x1, crouch); o.y = lerp(o.y, y1, crouch); o.s = lerp(o.s, s1, crouch); }
+  if (a.part !== 'arm') {
   // ---- far arm, cane
   sleeve(x, F.S, F.E, F.T, aw.map((q) => q * 0.94), slv, L, 0.24);
-  if (old) { const wr = P2(F.T, F.E, 0.3), top = F.T[1] < -150 ? [wr, [wr[0] + 2, wr[1] + 112]] : [F.T, [F.T[0] + 13, -1]], u = [top[0][0] - (top[1][0] - top[0][0]) * 0.09, top[0][1] - (top[1][1] - top[0][1]) * 0.09]; line(x, [u, top[1]], mulc('#6b452b', L.m), 4.4); line(x, [u, [u[0] + 1, u[1] - 7, u[0] + 9, u[1] - 6]], mulc('#6b452b', L.m), 4.4); line(x, [[u[0] - 1, u[1]], [top[1][0] - 1, top[1][1]]], mulc('#c08a5a', L.l), 1.1, 0.7); }
-  mitten(x, F.E, F.T, { ...L, l: L.m }, dk(skin, 0.14), old || a.two);
+  if (old && !a.still) { const wr = P2(F.T, F.E, 0.3), top = F.T[1] < -150 ? [wr, [wr[0] + 2, wr[1] + 112]] : [F.T, [F.T[0] + 13, -1]], u = [top[0][0] - (top[1][0] - top[0][0]) * 0.09, top[0][1] - (top[1][1] - top[0][1]) * 0.09]; line(x, [u, top[1]], mulc('#6b452b', L.m), 4.4); line(x, [u, [u[0] + 1, u[1] - 7, u[0] + 9, u[1] - 6]], mulc('#6b452b', L.m), 4.4); line(x, [[u[0] - 1, u[1]], [top[1][0] - 1, top[1][1]]], mulc('#c08a5a', L.l), 1.1, 0.7); }
+  mitten(x, F.E, F.T, { ...L, l: L.m }, dk(skin, 0.14), (old && !a.still) || a.two);
   // ---- feet
-  const shoe = (g, dim) => { if (floor && sitK > 0.6) return; const c = dk(fem ? '#3a2c30' : '#6a4630', dim); x.save(); x.translate(g.x, g.y); x.rotate(clamp(-g.s * 0.55, -0.7, 0.7) * (1 - sitK)); if (!fem) { x.fillStyle = mulc(dk('#e6dcc8', dim + 0.1), L.m); x.fillRect(-5, -20, 11, 20); } x.fillStyle = mulc(c, L.m); x.fill(smooth([[-8, -4], [-8, 5], [-6, 6], [20, 6], [23, 4], [18, -1], [7, -6]])); x.fillStyle = 'rgba(12,6,10,0.4)'; x.fillRect(-7, 4, 27, 2); x.restore(); };
-  shoe(fl, 0.25); shoe(nl, 0);
+  const shoe = (g, dim, k = 1 - sitK) => { if (floor && sitK > 0.6) return; const c = dk(fem ? '#3a2c30' : '#6a4630', dim); x.save(); x.translate(g.x, g.y); x.rotate(clamp(-g.s * 0.55, -0.7, 0.7) * k); if (!fem) { x.fillStyle = mulc(dk('#e6dcc8', dim + 0.1), L.m); x.fillRect(-5, -20, 11, 20); } x.fillStyle = mulc(c, L.m); x.fill(smooth([[-8, -4], [-8, 5], [-6, 6], [20, 6], [23, 4], [18, -1], [7, -6]])); x.fillStyle = 'rgba(12,6,10,0.4)'; x.fillRect(-7, 4, 27, 2); x.restore(); };
+  shoe(fl, 0.25, Math.max(1 - sitK, crouch)); shoe(nl, 0);
   // ---- robe: 14 points, standing and seated, blended by how far the hips sank
-  const hemY = Math.min(-3, Math.min(nl.y, fl.y) + (fem ? 3 : -9) + (kid ? -3 : 0)), wd = fem ? 29 : 25, hx0 = Math.min(nl.x, fl.x) * 0.86 - wd + sw, hx1 = Math.max(nl.x, fl.x) * 0.86 + wd + sw * 0.6, kx = Math.max(nl.kx, fl.kx), ky = Math.min(nl.ky, fl.ky), ax = (nl.x + fl.x) / 2, sho = fem ? 18.5 : 21.5, bel = old ? 27 : 24;
+  const hemY = Math.min(-3, Math.min(nl.y, fl.y) + (fem ? 3 : -9) + (kid ? -3 : 0)), wd = fem ? 29 : 25, hx0 = Math.min(nl.x, fl.x) * 0.86 - wd + sw, hx1 = Math.max(nl.x, fl.x) * 0.86 + wd + sw * 0.6, kx = Math.max(nl.kx, fl.kx), ky = Math.min(nl.ky, fl.ky), ax = (nl.x + fl.x) / 2, hs2 = fem && a.long ? 9 : 0, sho = fem ? 18.5 : 21.5, bel = old ? 27 : 24;
   const st = [[sX - 9, sY - 9 + shr], [sX - sho, sY + 1 + shr], [sX - sho - 3, sY + 36], [-25, hipY + 4], [lerp(-26, hx0, 0.5), (hipY + hemY) / 2], [hx0, hemY - 5], [hx0 + 2, hemY + 1], [hx1 - 2, hemY + 1], [hx1, hemY - 5], [lerp(25, hx1, 0.5), (hipY + hemY) / 2], [bel, hipY + 2], [sX + bel - 1, sY + 42], [sX + sho, sY + 1 + shr], [sX + 10, sY - 9 + shr]];
-  const se = floor ? [st[0], st[1], st[2], [-27, hipY - 2], [-33, -8], [-32, 0], [-20, 2], [kx, 2], [kx + 15, -2], [kx + 14, -16], [kx - 6, ky - 16], [sX * 0.4 + 26, hipY - 26], st[12], st[13]]
-    : [st[0], st[1], st[2], [-28, hipY + 4], [-26, hipY + 17], [kx * 0.5, hipY + 19], [kx - 13, ky + 20], [ax - 13, -10], [ax + 17, -9], [kx + 15, ky + 8], [kx + 6, ky - 15], [sX * 0.3 + 24, hipY - 18], st[12], st[13]];
-  const pts = st.map((q, i) => P2(q, se[i], sitK)); if (!floor && sitK > 0.5) pts.splice(8, 0, [ax + 2, -8]); const body = smooth(pts), bx0 = Math.min(...pts.map((q) => q[0])), bx1 = Math.max(...pts.map((q) => q[0]));
+  const se = crouch ? [st[0], st[1], st[2], [-28, hipY + 2], [-35, hipY + 28], [-46, -11], [-41, -1], [50, -3], [70, -13], [77, hipY + 8], [63, hipY - 13], [sX * 0.4 + 27, hipY - 20], st[12], st[13]] : floor ? [st[0], st[1], st[2], [-27, hipY - 2], [-33, -8], [-32, 0], [-20, 2], [kx, 2], [kx + 15, -2], [kx + 14, -16], [kx - 6, ky - 16], [sX * 0.4 + 26, hipY - 26], st[12], st[13]]
+    : [st[0], st[1], st[2], [-28, hipY + 4], [-26, hipY + 17], [kx * 0.5, hipY + 19], [kx - 13, ky + 20], [ax - 13, hs2 - 10], [ax + 17, hs2 - 9], [kx + 15, ky + 8], [kx + 6, ky - 15], [sX * 0.3 + 24, hipY - 18], st[12], st[13]];
+  const pts = st.map((q, i) => P2(q, se[i], sitK)); if (!floor && !crouch && sitK > 0.5) pts.splice(8, 0, [ax + 2, hs2 - 8]); const body = smooth(pts), bx0 = Math.min(...pts.map((q) => q[0])), bx1 = Math.max(...pts.map((q) => q[0]));
   x.fillStyle = shade(x, lerp(-32, bx0, 0.5), sY, lerp(32, bx1, 0.5), sY + 30, w.robe, L); x.fill(body);
   x.save(); x.clip(body); const vg = x.createLinearGradient(0, sY, 0, 0); vg.addColorStop(0, 'rgba(255,238,210,0.07)'); vg.addColorStop(0.4, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(12,5,14,0.36)'); x.fillStyle = vg; x.fillRect(bx0 - 5, sY - 20, bx1 - bx0 + 10, -sY + 30); x.restore();
   const m = 1 - sitK, hm = (u) => lerp(hx0, hx1, u); if (m > 0.3) { creases(x, body, [[[-12, hipY - 20], [-16, hipY + 40], [hm(0.2), hemY]], [[2, hipY - 6], [6, hipY + 50], [hm(0.44), hemY]], [[14, hipY - 22], [20, hipY + 40], [hm(0.7), hemY]], [[-20, hipY + 10], [-26, hipY + 60], [hm(0.07), hemY]]], 5, 0.27 * m, '#140a14', true); creases(x, body, [[[sX + 15, sY + 30], [16, sY + 70], [8, hipY + 26]]], 2.6, 0.24 * m); creases(x, body, [[[-6, hipY - 10], [-7, hipY + 50], [hm(0.32), hemY]], [[9, hipY], [14, hipY + 46], [hm(0.58), hemY]]], 4.4, 0.1 * m, '#fff0d8', true); }
-  if (sitK > 0.4) creases(x, body, floor ? [[[-20, hipY + 2], [16, hipY - 12], [kx - 4, -14]], [[-24, -6], [10, -14], [kx + 6, -7]]] : [[[-4, hipY - 6], [18, hipY - 2], [kx - 2, ky - 4]], [[-14, hipY + 8], [12, hipY + 9], [kx - 6, ky + 8]], [[kx + 2, ky + 6], [kx + 4, ky + 26], [ax + 6, -10]], [[kx - 8, ky + 12], [kx - 4, ky + 30], [ax - 4, -10]]], 3.4, 0.3 * sitK);
+  if (crouch > 0.4) creases(x, body, [[[62, hipY - 4], [24, hipY + 26], [-22, -4]], [[68, hipY + 6], [52, -32], [26, -4]], [[-8, hipY], [-20, hipY + 26], [-36, -7]], [[72, hipY + 12], [66, -30], [56, -6]]], 3.8, 0.27 * crouch); else if (sitK > 0.4) creases(x, body, floor ? [[[-20, hipY + 2], [16, hipY - 12], [kx - 4, -14]], [[-24, -6], [10, -14], [kx + 6, -7]]] : [[[-4, hipY - 6], [18, hipY - 2], [kx - 2, ky - 4]], [[-14, hipY + 8], [12, hipY + 9], [kx - 6, ky + 8]], [[kx + 2, ky + 6], [kx + 4, ky + 26], [ax + 6, -10]], [[kx - 8, ky + 12], [kx - 4, ky + 30], [ax - 4, -10]]], 3.4, 0.3 * sitK);
   if (w.vest) { const v = smooth([[sX - 8, sY - 8 + shr], [sX - sho, sY + 2 + shr], [sX - sho - 3, sY + 40], [-26, hipY + 8], [-26, hipY + 12], [6, hipY + 13], [6, hipY + 13], [sX + 5, sY + 34], [sX + 3, sY - 6 + shr]]); x.fillStyle = shade(x, sX - 26, sY, sX + 14, sY, w.vest, L); x.fill(v); line(x, [[sX + 3, sY + 2], [sX + 6, sY + 36, 5, hipY + 11]], mulc(lt(w.vest, 0.35), L.m), 1.3, 0.6); }
   if (w.bisht) { const q = m > 0.5 ? smooth([[sX - 6, sY - 10 + shr], [sX - sho - 2, sY + shr], [sX - sho - 7, sY + 40], [-31, hipY + 10], [hx0 - 5, hemY - 8], [hx0 - 4, hemY - 4], [hm(0.52), hemY - 4], [hm(0.52), hemY - 6], [6, hipY + 20], [sX + 6, sY + 30], [sX + 7, sY - 7 + shr]]) : smooth([[sX - 6, sY - 10], [sX - sho - 2, sY], [sX - sho - 7, sY + 40], [-33, hipY + 6], [-32, hipY + 20], [10, hipY + 18], [12, hipY + 6], [sX + 7, sY + 30], [sX + 7, sY - 7]]);
     x.fillStyle = shade(x, -36, sY, 14, sY, w.bisht, L); x.fill(q); creases(x, q, [[[-14, sY + 40], [-20, hipY + 20], [hm(0.15), hemY]], [[-6, sY + 50], [-8, hipY + 30], [hm(0.32), hemY]]], 4.6, 0.3, '#140a14', true); line(x, m > 0.5 ? [[sX + 5, sY - 4 + shr], [sX + 7, sY + 40, 6, hipY + 14], [hm(0.51), hemY - 6]] : [[sX + 5, sY - 4], [sX + 8, sY + 40, 11, hipY + 8]], mulc(w.trim, mix3(L.m, L.r, 0.4)), 2.6); }
@@ -91,9 +99,29 @@ export function person(x, a, L, tau, drawHeld = null) {
   if (fem) { const q = new Path2D(); q.moveTo(19, 2); q.bezierCurveTo(22, -18, 10, -29, -3, -28); q.bezierCurveTo(-21, -27, -27, -10, -22, 10); q.bezierCurveTo(-20, 24, -6, 30, 6, 28); q.bezierCurveTo(16, 25, 19, 14, 19, 2); q.closePath(); x.fillStyle = shade(x, -25, 0, 21, 4, w.hc, L, 0.15); x.fill(q); creases(x, q, [[[2, -27], [-16, -18], [-16, 12]], [[-6, -26], [-23, -12], [-20, 16]]], 1.6, 0.18); face(6.5, 1.5, 12.6, 16.6, 0.08); }
   else { face(3.5, 1, 17.4, 21.5, 0.08); headwear(x, w.head, w, L, ft); }
   x.restore();
+  }
+  if (a.part === 'body') return;
   // ---- near arm over the body: a soft shadow on the cloth first, then the sleeve, the prop, the hand
   x.save(); x.globalCompositeOperation = 'source-atop'; for (const [lw, al] of [[37, 0.03], [34, 0.035], [31, 0.04], [28, 0.045], [25, 0.05], [22, 0.055]]) line(x, [[N.S[0] - 2, N.S[1] + 7], [N.E[0] - 2, N.E[1] + 4], [N.T[0], N.T[1] + 4]], '#0c0612', lw, al); x.restore();
-  sleeve(x, N.S, N.E, N.T, aw, slv, L); if (w.trim) line(x, [P2(N.T, N.E, 0.03), P2(N.T, N.E, 0.03)], mulc(w.trim, L.m), 0.1);
-  if (drawHeld) drawHeld(x, a.two ? { x: (H.near.x + H.far.x) / 2 + 4, y: (H.near.y + H.far.y) / 2 } : { x: H.near.x + Math.sin(p.aNear + p.eNear) * 6, y: H.near.y + Math.cos(p.aNear + p.eNear) * 6 });
+  if (baby) drawHeld(x, { x: sX + 41, y: sY + 46, arms: 1 }); sleeve(x, N.S, N.E, N.T, aw, slv, L); if (w.trim) line(x, [P2(N.T, N.E, 0.03), P2(N.T, N.E, 0.03)], mulc(w.trim, L.m), 0.1);
+  if (drawHeld && !baby) drawHeld(x, { pour: a.gesture === 'pour' ? clamp((p.aNear - 0.3) / 0.6) : 0, ...(a.hug ? { x: N.T[0], y: N.T[1] } : a.two ? { x: (H.near.x + H.far.x) / 2 + 4, y: (H.near.y + H.far.y) / 2 } : { x: H.near.x + Math.sin(p.aNear + p.eNear) * 6, y: H.near.y + Math.cos(p.aNear + p.eNear) * 6 }) });
   mitten(x, N.E, N.T, L, skin, !!drawHeld, 1.02);
+}
+
+// ---------------------------------------------------------------- lying down (a.lie 0..1): the figure turns on its back around the hips
+// and its hips move to the bed. B = where it lies: y = height of the mattress, off = distance of the pillow from the middle of the bed (both
+// stage px; off 0 = no bed), soft = a blanket (and on the floor a mat) belongs here, col = the blanket. The head is at -x of the figure
+export function lying(x, a, L, tau, hold, B) {
+  const l = a.lie, u = a.h / 290, p = { ...a.pose }, bend = Math.sin(Math.PI * l), free = !a.gesture, yb = -B.y / u, hy = yb - 21, hx = B.off ? 142 - B.off / u : 19, h0 = -BONE.hipY + (p.drop || 0) - (p.bob || 0);
+  p.tNear = lerp(p.tNear, 0.07, l) + 0.75 * bend; p.tFar = lerp(p.tFar, 0.02, l) + 0.6 * bend; p.kNear = lerp(p.kNear, 0.1, l) + 1.05 * bend; p.kFar = lerp(p.kFar, 0.06, l) + 0.9 * bend; p.lean = lerp(p.lean, 0.03, l); p.head = lerp(p.head, 0.16, l); p.drop = (p.drop || 0) * (1 - l); if (free) { p.aNear = lerp(p.aNear, 0.04, l); p.eNear = lerp(p.eNear, 0.16, l); p.aFar = lerp(p.aFar, 0, l); p.eFar = lerp(p.eFar, 0.05, l); }
+  const top = L.l.map((q, i) => Math.max(q, L.r[i])), Q = { ...L, l: mix3(L.l, L.s, l), m: mix3(L.m, mix3(L.m, top, 0.4), l), r: mix3(L.r, top, l) }, pale = (c, k) => { x.fillStyle = c; x.globalAlpha = k; };
+  const fill = (path, c, y0, y1) => { const g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, mulc(c, mix3(L.m, top, 0.8))); g.addColorStop(0.45, mulc(c, L.m)); g.addColorStop(1, mulc(c, mix3(L.m, L.s, 0.8))); x.fillStyle = g; x.fill(path); };
+  if (B.soft && !B.off && B.y < 60) { x.save(); x.globalAlpha = clamp(l * 2.2); fill(smooth([[hx - 184, 0], [hx - 186, -10], [hx - 178, -15], [hx + 146, -15], [hx + 154, -9], [hx + 152, 1], [hx - 184, 1]]), '#b98f62', -15, 2); line(x, [[hx - 176, -4], [hx + 146, -4]], mulc('#6b4630', L.m), 1.6, 0.5); fill(smooth([[hx - 178, -14], [hx - 180, -24], [hx - 168, -31], [hx - 124, -30], [hx - 112, -22], [hx - 114, -13]]), '#ece2cc', -31, -12); x.restore(); }
+  const c = clamp((l - 0.55) / 0.45), ft = hx + 138, xf = B.off ? Math.max(B.end / u, hx + 128) : ft + 4, xc = lerp(xf - 6, hx - 52, c * c * (3 - 2 * c)), cover = B.soft && c > 0;      // the blanket reaches from xf (foot of the bed) up to xc
+  x.save(); if (cover) { x.beginPath(); x.rect(-400, -500, 408 + xc, 700); x.clip(); } x.translate(lerp(0, hx, l), lerp(h0, hy, l)); x.rotate(-Math.PI / 2 * l); x.translate(0, BONE.hipY - (p.drop || 0) + (p.bob || 0)); person(x, { ...a, pose: p, walking: 0, sit: a.sit * (1 - l), still: l > 0.3 }, Q, tau, hold); x.restore(); pale('#000', 1);
+  if (!cover) return;
+  // the blanket comes up from the feet to the chest; it breathes a little
+  const br = 0.9 * Math.sin(tau * 1.5 + a.seed), fall = B.off ? yb + 27 : yb + 3, X = (t) => lerp(xc, xf, t), Z = (t) => lerp(xc, Math.max(xc + 2, ft), t), q = smooth([[X(0), fall - 3], [X(0) - 3, yb - 24], [X(0) + 1, yb - 47 - br], [Z(0.18), yb - 50 - br], [Z(0.42), yb - 45], [Z(0.68), yb - 36], [Z(0.86), yb - 37], [Z(0.96), yb - 40], ...(xf > ft + 12 ? [[Z(1) + 8, yb - 18], [X(0.96), yb - 11]] : []), [X(1), yb - 8], [X(1) + 2, fall - 4], [X(0.8), fall + 2], [X(0.55), fall - 2], [X(0.28), fall + 2]]);
+  fill(q, B.col, yb - 50, fall); creases(x, q, [[[X(0.2), yb - 48], [X(0.24), yb - 22], [X(0.16), fall]], [[X(0.44), yb - 44], [X(0.5), yb - 20], [X(0.44), fall]], [[X(0.66), yb - 36], [X(0.72), yb - 16], [X(0.7), fall]], [[X(0.92), yb - 40], [X(0.84), yb - 22], [X(0.9), fall]]], 3.2, 0.24); creases(x, q, [[[X(0.1), yb - 40], [X(0.45), yb - 36], [X(0.85), yb - 30]]], 4, 0.14, '#fff0d8');
+  const f = smooth([[X(0) - 4, fall - 2], [X(0) - 5, yb - 24], [X(0) - 1, yb - 49 - br], [X(0) + 15, yb - 51 - br], [X(0) + 15, yb - 24], [X(0) + 17, fall]]); fill(f, '#ece0c6', yb - 50, fall);
 }

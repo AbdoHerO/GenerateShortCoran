@@ -119,9 +119,14 @@ const HANDS = {
   give: { n: [1.15, -0.02, 0.1, 0.28], wr: 0.4 }, reach: { n: [1.12, -0.02, 0.1, 0.36], wr: 0.4 }, read: { n: R([-0.09, 0.27, 0.32]), f: R([-0.09, 0.27, 0.32]) }, drink: { n: R([-0.19, 0.6, 0.23], [0.9, -0.7, 0.2]) },
   type: { n: R([-0.09, 0.12, 0.35]), f: R([-0.09, 0.12, 0.35]), live: 2 }, clap: { n: R([-0.18, 0.4, 0.29]), f: R([-0.18, 0.4, 0.29]), osc: ['clap', 0.07, 14] },
   push: { n: [1.5, 0, 0, 0.1], f: [1.5, 0, 0, 0.1], wr: -1.1, brace: 1 }, pull: { n: [1.3, 0, 0, 0.45], f: [1.3, 0, 0, 0.45], brace: -1 }, beckon: { n: [1.0, 0.25, 0.1, 1.1], osc: ['elbow', 0.5, 7] }, stop: { n: [1.4, 0.05, 0, 0.18], wr: -1.35 }, nod: { soft: 1 }, shake_head: { soft: 1 },
+  hug: { n: R([-0.09, 0.42, 0.43], [1, -0.35, 0]), f: R([-0.08, 0.27, 0.42], [1, -0.35, 0]) }, pat: { n: [1.15, -0.02, 0.1, 0.42], osc: ['pitch', 0.1, 7] }, hold_hand: { n: [0.62, 0.02, 0.2, 0.12] }, help_up: { n: [1.0, 0.02, 0, 0.14], f: [0.9, 0.02, 0, 0.18], wr: 0.3 },
+  cradle: { n: R([-0.2, 0.15, 0.25], [0.9, -1, -0.3]), f: R([-0.1, 0.24, 0.25], [0.9, -1, -0.3]) }, eat: { n: R([-0.17, 0.6, 0.24], [0.9, -0.8, 0.1]), live: 3 }, pour: { n: R([-0.02, 0.44, 0.38], [0.9, -0.5, 0], 0.9), f: R([-0.08, 0.2, 0.34]) }, knock: { n: [1.3, 0, 0, 1.0], osc: ['elbow', 0.24, 15] },
+  drive: { n: R([-0.075, 0.37, 0.4], [0.9, -1, 0]), f: R([-0.075, 0.37, 0.4], [0.9, -1, 0]) }, write: { n: R([-0.1, 0.13, 0.35]), f: R([-0.1, 0.12, 0.3]), live: 4 }, work: { n: [0.95, 0.04, 0.1, 0.42], f: [0.95, 0.04, 0.1, 0.42], osc: ['pitch', 0.34, 3.6], brace: 0.6 },
+  wipe_tears: { n: HD([0.045, -0.005, 0.2], [0.8, -1, 0.1], -0.3) }, startle: { n: [0.5, 0.55, -0.5, 2.05], f: [0.5, 0.55, -0.5, 2.05], wr: -0.5 }, call_out: { n: HD([0.12, -0.06, 0.19], [1, -0.5, 0.1]), f: HD([0.12, -0.06, 0.19], [1, -0.5, 0.1]) }, listen: { soft: 1 }, look_up: { soft: 1 }, doze: { n: R([-0.13, 0.08, 0.2]), f: R([-0.12, 0.1, 0.22]) },
 };
+const LYING = { n: R([-0.15, 0.2, 0.175], [1, -0.3, -0.45]), f: R([-0.12, 0.27, 0.18], [1, -0.3, -0.45]) };   // on the back: the hands rest on the blanket
 // how a thing is carried when nothing else is going on
-export const TWO = new Set(['gift', 'suitcase_', 'ball', 'bag', 'laptop', 'stones', 'toolbox_', 'crown', 'book_stand', 'plant', 'trophy', 'calendar', 'clock', 'heart', 'hourglass', 'device', 'pedestal', 'frame', 'puzzle', 'battery', 'prayer_rug', 'cage']);
+export const TWO = new Set(['gift', 'suitcase_', 'ball', 'bag', 'laptop', 'stones', 'toolbox_', 'crown', 'book_stand', 'plant', 'trophy', 'calendar', 'clock', 'heart', 'hourglass', 'device', 'pedestal', 'frame', 'puzzle', 'battery', 'prayer_rug', 'cage', 'baby', 'tray', 'basket', 'cloak', 'firewood', 'scroll']);
 const LOWH = new Set(['suitcase', 'toolbox', 'lantern', 'misbaha', 'sword', 'shield', 'balloon', 'chain', 'magnet']);
 const _E = new THREE.Euler(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _d = new THREE.Vector3(), _x = new THREE.Vector3(), _y = new THREE.Vector3(), _z = new THREE.Vector3(), _M = new THREE.Matrix4(), _Q = new THREE.Quaternion();
 const armFK = (q, sd, p, o, tw) => q.setFromEuler(_E.set(-p, -sd * tw, sd * o, 'XZY'));
@@ -134,24 +139,29 @@ function armIK(q, sd, T, bend) {                            // T relative to the
 const weight = (t, a, b) => K.sm(Math.min(K.clamp((t - a) / 0.34), K.clamp((b - t) / 0.34)));
 const qa = new THREE.Quaternion(), qb = new THREE.Quaternion();
 
-// a = the actor of the view, A = its record in the scene (gesture times); S2 = {seat: height of the seat in m or null, camYaw, surface: {y, z} for typing}
+// a = the actor of the view, A = its record in the scene (gesture times); S2 = {seat: height of the seat in m or null, camYaw, surface: {y, z} for typing,
+// ride: {yaw, wheel} = the seat of a car, bed: where it lies (layDown)}
 export function posePerson(F, a, A, v, S2) {
   const { pose: p, ks } = a, t = v.t, sit = a.sit, floor = a.seatH < 30, run = a.run * a.walking, yawTurn = K.lerp(0.62, 0.42, a.walking);
-  const s = ks * 1; F.root.scale.setScalar(s); F.root.position.set((a.x - 540) / 300, 0, S2.z);
-  F.root.rotation.y = a.flip * (Math.PI / 2 - yawTurn) + S2.camYaw * 0.35;
+  const lie = smooth(0, 1, a.lie || 0), s = ks * (1 - 0.07 * lie); F.root.scale.setScalar(s); F.root.position.set(S2.x ?? (a.x - 540) / 300, 0, S2.z);
+  const ride = S2.ride, face = ride ? 1 : a.flip;   // on the seat of a car the body looks ahead, only the head turns
+  F.root.rotation.set(0, ride ? ride.yaw : face * (Math.PI / 2 - yawTurn) + S2.camYaw * 0.35, 0);
+  const low = sit > 0.01 ? 0 : K.clamp((p.drop || 0) / 62);
   // legs: the thigh and knee angles of the pose; the hips are as high as the longer leg allows, so the feet stay on the ground
   let brace = 0, gw = 0; const G = (A?.gest || []).map(([g0, g1, n]) => [n, weight(t, g0, g1)]).filter((g) => g[1] > 0 && HANDS[g[0]]); for (const [n, w] of G) { if (!HANDS[n].soft) gw = Math.max(gw, w); brace += (HANDS[n].brace || 0) * w; }
-  const lx = floor ? sit : 0, L = [[p.tNear, p.kNear], [p.tFar, p.kFar]]; brace *= 1 - sit; if (brace) { L[0][0] = K.lerp(L[0][0], brace > 0 ? -0.38 : 0.4, Math.abs(brace)); L[1][0] = K.lerp(L[1][0], brace > 0 ? 0.42 : -0.25, Math.abs(brace)); L[1][1] = K.lerp(L[1][1], brace > 0 ? 0.4 : 0.1, Math.abs(brace)); }
+  const lx = floor ? sit : 0, L = [[p.tNear, p.kNear], [p.tFar, p.kFar]]; brace *= (1 - sit) * (1 - lie); const hug = G.some(([n]) => n === 'hug'); if (low) [[1.5, 1.6], [0.2, 1.77]].forEach((q, i) => { const l = L[hug ? 1 - i : i]; l[0] = K.lerp(l[0], q[0], low); l[1] = K.lerp(l[1], q[1], low); });   // on one knee (with a child in the arms, on the knee nearer to the viewer)
+  if (hug) F.root.rotation.y += a.flip * 0.5 * gw;   // breast to breast
+  if (brace) { L[0][0] = K.lerp(L[0][0], brace > 0 ? -0.38 : 0.4, Math.abs(brace)); L[1][0] = K.lerp(L[1][0], brace > 0 ? 0.42 : -0.25, Math.abs(brace)); L[1][1] = K.lerp(L[1][1], brace > 0 ? 0.4 : 0.1, Math.abs(brace)); }
   const ext = Math.max(...L.map(([th, kn]) => TH * Math.cos(th) + SN * Math.cos(th - kn))) + 0.045, seatY = floor ? 0.115 : (S2.seat ?? 0.32) / s + 0.085;
-  const hipY = K.lerp(ext + (p.bob || 0) * U1 * (a.walking > 0.5 ? 0.35 * run : 0.5), seatY, sit), nearR = (a.flip + 1) / 2;
+  const hipY = K.lerp(ext + (p.bob || 0) * U1 * (a.walking > 0.5 ? 0.35 * run : 0.5), seatY, sit), nearR = (face + 1) / 2;
   F.legs.forEach((g, i) => {
     const near = i === 0 ? nearR : 1 - nearR, th = K.lerp(L[1][0], L[0][0], near), kn = K.lerp(L[1][1], L[0][1], near), side = g.sd;
-    g.s.position.set(side * 0.088, hipY, 0); g.s.rotation.set(-K.lerp(th, 1.42, lx), side * -0.5 * lx, side * (0.02 + 0.98 * lx), 'XZY'); g.e.rotation.x = K.lerp(kn, 2.45, lx); g.h.rotation.x = K.lerp((th - kn) * 0.85, 0.5, lx);
+    g.s.position.set(side * 0.088, hipY, 0); g.s.rotation.set(-K.lerp(th, 1.42, lx), side * -0.5 * lx, side * (0.02 + 0.98 * lx), 'XZY'); g.e.rotation.x = K.lerp(kn, 2.45, lx); g.h.rotation.x = K.lerp((th - kn) * 0.85, 0.5, Math.max(lx, lie)) + 0.45 * lie;
   });
   // body: lean, a twist of the shoulders with the step and the talk, the head
-  F.hips.position.y = hipY; const tw = 0.1 * Math.sin(a.phase) * a.walking + 0.07 * Math.sin(t * 3.1 + a.seed) * a.talk; F.hips.rotation.set(p.lean * 1.15, tw, 0.02 * Math.sin(t * 0.7 + a.seed), 'YXZ');
+  F.hips.position.y = hipY; const tw = 0.1 * Math.sin(a.phase) * a.walking + 0.07 * Math.sin(t * 3.1 + a.seed) * a.talk; F.hips.rotation.set(K.lerp(p.lean * 1.15, 0.17, lie), tw, 0.02 * Math.sin(t * 0.7 + a.seed), 'YXZ');
   let hy = 0; for (const [n, w] of G) if (n === 'shake_head') hy += Math.sin((t + a.seed) * 8) * 0.55 * w; else if (n === 'think') hy += 0.18 * w; else if (n === 'talk') hy += 0.1 * Math.sin(t * 2.3 + a.seed) * w;
-  F.head.rotation.set(K.clamp(p.head * 1.05 + (p.nod || 0) * 1.15, -0.4, 0.62), hy + 0.12 * a.flip * (1 - a.walking), 0.35 * p.head * (hy ? 0 : 0.2)); F.head.position.set(0, HEAD - (p.shrug > 0 ? 0.02 * p.shrug : 0), 0.012 + 0.02 * Math.max(0, p.head));
+  F.head.rotation.set(K.clamp(p.head * 1.05 + (p.nod || 0) * 1.15, -0.4, 0.62), hy * (1 - 0.5 * lie) + lie * (S2.bed ? S2.bed.hd * 0.6 : 0) + (ride && a.flip < 0.99 ? K.lerp(0.12, -1.35, (1 - a.flip) / 2) : 0.12 * a.flip * (1 - a.walking)), 0.35 * p.head * (hy ? 0 : 0.2)); F.head.position.set(0, HEAD - (p.shrug > 0 ? 0.02 * p.shrug : 0), 0.012 + 0.02 * Math.max(0, p.head));
   // arms
   const held = a.held[0], hk = held?.kind, two = held && TWO.has(hk); let hw = 0;
   if (held) { const H = v.S.props?.[held.id]?.holder || [], i = H.reduce((m, h, j) => (h[0] <= t ? j : m), 0); hw = i <= 0 ? 1 : K.sm(K.clamp((t - H[i][0]) / 0.35)); hw *= 1 - gw; }
@@ -165,22 +175,41 @@ export function posePerson(F, a, A, v, S2) {
         if (live === 1) { const q = t + a.seed + (near ? 0 : 1.7); ee += 0.38 * Math.sin(q * 5.2) * (0.6 + 0.4 * Math.sin(q * 1.7)); pp += 0.14 * Math.sin(q * 3.4); oo += 0.12 * Math.sin(q * 2.6); }
         armFK(qb, sd, pp, oo + wide * (pp < 0.8 ? 1 : 0), tt); e2 = ee; }
       else { if (h.head) { F.head.updateMatrix(); _b.set(sd * h.head[0], h.head[1], h.head[2]).multiplyScalar(F.L.kid ? 1.17 : 1).applyMatrix4(F.head.matrix); } else _b.set(sd * (SX + h.to[0]), h.to[1], h.to[2]);
-        if (live === 2) { if (S2.surface && sit > 0.5) { _b.y = (S2.surface.y / s - hipY) + 0.05; _b.z = K.clamp((Math.abs(S2.surface.x - a.x) / 300 - 0.18) / s * 1.15, 0.34, 0.5); } _b.y += 0.016 * Math.max(0, Math.sin(t * 17 + (near ? 0 : 2.4))); }
+        if (live === 3) { const q = smooth(0.2, 0.8, 0.5 + 0.5 * Math.sin((t + a.seed) * 2.4)); _b.y = K.lerp(_b.y, 0.2, q); _b.z = K.lerp(_b.z, 0.34, q); }
+        if (live === 2 || live === 4) { if (S2.surface && sit > 0.5) { _b.y = (S2.surface.y / s - hipY) + 0.05; _b.z = K.clamp((Math.abs(S2.surface.x - a.x) / 300 - 0.18) / s * 1.15, 0.34, 0.5); } if (live === 2) _b.y += 0.016 * Math.max(0, Math.sin(t * 17 + (near ? 0 : 2.4))); else if (near) { _b.x += sd * 0.035 * Math.sin(t * 1.3); _b.z += 0.012 * Math.sin(t * 11); } }
         if (osc?.[0] === 'clap') _b.x -= sd * (0.055 + osc[1] * Math.sin(t * osc[2]) * 0.8 - 0.05);
         _b.x -= sd * SX; _b.y -= SH + shy; e2 = armIK(qb, sd, _b, h.bend); }
       qa.slerp(qb, w); e = K.lerp(e, e2, w); wr = K.lerp(wr, h.wr || 0, w);
     };
+    if (lie > 0) apply(LYING[key], lie); else if (S2.ride?.wheel) apply(HANDS.drive[key], 1);
     if (hw > 0) { if (two) apply(R([-0.04, 0.17, 0.3]), hw); else if (near && LOWH.has(hk)) apply(hk === 'balloon' ? [0.5, 0.12, 0.2, 1.3] : [0.06 + 0.4 * (pit - 0.08) * a.walking, 0.16, 0.2, 0.12], hw); else if (near) apply([0.42, 0.06, 0.32, 1.42], hw); }
     for (const [n, w] of G) { const H = HANDS[n], h = H[key]; if (h) { apply(h, w, H.osc, H.live); if (H.wr) wr = K.lerp(wr, H.wr, w); if (H.finger && near) fin = w; } }
     if (F.cane && !near && !(G.some(([n, w]) => HANDS[n].f && w > 0.05)) && !(two && hw > 0)) { const cz = 0.2 + 0.1 * Math.sin(a.phase) * a.walking, cy = K.lerp(0.83, 0.62, sit) ; _a.set(sd * 0.27, cy, cz + 0.12 * sit); F.hips.updateMatrix(); _b.copy(_a).applyMatrix4(_M.copy(F.hips.matrix).invert()); _b.x -= sd * SX; _b.y -= SH + shy; e = armIK(qa, sd, _b, [0.6, -1, -0.8]); }
     g.s.quaternion.copy(qa); g.e.rotation.x = -e; g.h.rotation.x = wr; g.f.visible = fin > 0.3;
     if (near) { F.near = g; F.hw = hw; } else F.far = g;
   });
-  if (F.cane) { F.cane.visible = !(two && hw > 0.5); const sd = F.far.sd, cz = 0.2 + 0.1 * Math.sin(a.phase) * a.walking, cy = K.lerp(0.83, 0.62, sit); F.cane.position.set(sd * 0.27, 0, cz + 0.12 * sit); F.cane.scale.set(1, cy / 0.83, 1); F.cane.rotation.x = 0.06; }
+  if (F.cane) { F.cane.visible = !(two && hw > 0.5) && lie < 0.3; const sd = F.far.sd, cz = 0.2 + 0.1 * Math.sin(a.phase) * a.walking, cy = K.lerp(0.83, 0.62, sit); F.cane.position.set(sd * 0.27, 0, cz + 0.12 * sit); F.cane.scale.set(1, cy / 0.83, 1); F.cane.rotation.x = 0.06; }
   if (F.tail) { F.tail.scale.set(1 + 0.12 * sit, K.lerp(1, floor ? 0.16 : 0.48, sit), 1 + 0.42 * a.walking + 0.3 * sit); F.tail.rotation.x = -p.lean * 1.15; }
   if (F.skirt) shapeSkirt(F, hipY, sit, floor, a);
   F.shadow.scale.set(K.lerp(0.95, 1.2, lx), 1, K.lerp(0.75, 1.15, sit)); F.shadow.position.z = 0.2 * sit;
-  F.twoHands = a.two || (two && hw > 0.5);
+  F.twoHands = a.two || (two && hw > 0.5); if (lie > 0 && S2.bed) layDown(F, a, S2.bed, lie, s, hipY, v);
+}
+
+// lying on the back: the figure turns round its hips and they move onto the bed. B = {x, y (mattress), z, yaw, hd: the side of the pillow
+// (-1 left), head: its distance from the middle of the bed, w: width of the blanket, col, fold}
+const _P = new THREE.Vector3(), _B = new THREE.Vector3(), LQ = new THREE.Quaternion();
+function layDown(F, a, B, u, s, hipY, v) {
+  const c = Math.cos(B.yaw), n = Math.sin(B.yaw), off = B.hd * (B.head - 0.8 * s); _B.set(B.x + c * off, B.y + 0.12 * s, B.z - n * off);
+  _M.makeBasis(_x.set(0, 0, B.hd), _y.set(B.hd, 0, 0), _z.set(0, 1, 0)); LQ.setFromEuler(_E.set(0, B.yaw, 0, 'XYZ')).multiply(_Q.setFromRotationMatrix(_M)).multiply(_Q.setFromEuler(_E.set(0, B.hd * 0.2, 0, 'XYZ')));
+  _P.copy(F.root.position); _P.y += hipY * s; _P.lerp(_B, u); _P.y += 0.14 * Math.sin(u * Math.PI); F.root.quaternion.slerp(LQ, u); F.root.position.copy(_P).sub(_a.set(0, hipY * s, 0).applyQuaternion(F.root.quaternion)); F.shadow.visible = u < 0.3;
+  const q = (F.quilts ??= {})[B.w + B.col] ??= quilt(B, F.root.parent), k = smooth(0.4, 1, a.lie); q.visible = k > 0.02 && a.alpha > 0.5; F.quilt = q; q.position.set(_B.x - B.hd * 1.02 * s * (1 - k) * c, B.y + 0.004, _B.z + B.hd * 1.02 * s * (1 - k) * n); q.rotation.y = B.yaw + (B.hd < 0 ? Math.PI : 0); q.scale.set(Math.max(0.02, s * k), (0.35 + 0.65 * k) * K.lerp(s, 1, 0.2) * (1 + 0.025 * Math.sin(v.tau * 1.9 + a.seed)), 1);
+}
+// the blanket: a cloth over a sleeper (+x = towards the head, 0 = the hips), turned over at the chest, hanging down at both sides
+function quilt(B, parent) {
+  const M = 40, N = 30, P = [], I = [], C = [], h = B.w / 2, c0 = new THREE.Color(B.col), c1 = new THREE.Color(B.fold), at = (x) => K.keyed([[-1.02, 0], [-0.97, 0.12], [-0.89, 0.285], [-0.77, 0.25], [-0.45, 0.26], [0, 0.295], [0.34, 0.3]], x);
+  for (let i = 0; i <= M; i++) { const x = -1.02 + 1.36 * i / M, fold = x > 0.2, col = fold ? c1 : c0; for (let j = 0; j <= N; j++) { const w = (j / N - 0.5) * (B.w + 0.34), a = Math.abs(w), out = Math.max(0, a - h), g = Math.exp(-((w / K.lerp(0.28, 0.29, smooth(-0.4, 0.2, x))) ** 4)), y = at(x) * g + 0.012 + (fold ? 0.014 : 0) + 0.008 * Math.sin(x * 9 + w * 14) * (1 - g); P.push(x, y - out * 1.0 - 0.05 * smooth(0, 0.05, out), Math.sign(w) * (Math.min(a, h) + 0.055 * smooth(0, 0.06, out) + 0.012 * Math.sin(x * 21) * smooth(0, 0.1, out))); const f = 1 - 0.14 * smooth(0, 0.17, out); C.push(col.r * f, col.g * f, col.b * f); } }
+  for (let i = 0; i < M; i++) for (let j = 0; j < N; j++) { const a = i * (N + 1) + j, b = a + N + 1; I.push(a, a + 1, b, b, a + 1, b + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(P.filter((_, i) => i % 3 !== 1).map((q) => q * 0.6), 2)); g.setIndex(I); g.computeVertexNormals(); const m = new THREE.Mesh(g, mats().d); m.castShadow = m.receiveShadow = true; parent.add(m); return m;
 }
 
 const pt = (F, i, u, out) => { const g = F.legs[i]; out.set(0, -Math.min(1, u * 2) * TH, 0); if (u > 0.5) { _a.set(0, -(u - 0.5) * 2 * SN * 0.93, 0).applyQuaternion(g.e.quaternion); out.add(_a); } return out.applyQuaternion(g.s.quaternion).add(g.s.position); };
@@ -193,7 +222,7 @@ function shapeSkirt(F, hipY, sit, floor, a) {
     mid(Math.max(-0.13, u - 0.12), tan); mid(Math.min(1, u + 0.12), q); tan.subVectors(q, tan).normalize(); d.set(0, tan.z, -tan.y).normalize();               // d = front of the cloth
     if (u >= 0) { pt(F, 0, u, pr); pt(F, 1, u, pl); s.subVectors(pr, pl).multiplyScalar(0.5); } else s.set(-0.088, 0, 0);
     const ra = (fem ? K.lerp(0.182, 0.2, u0) : K.lerp(0.186, 0.142, u0)) - 0.05 * (1 - u0) * 0 , rb = fem ? K.lerp(0.14, 0.205, u0) : K.lerp(0.142, 0.165, u0), sep = s.dot(d), up = s.dot(tan);
-    const A1 = (u < 0.02 ? ra : Math.max(ra, ra * 0.72 + Math.abs(s.x))), B1 = rb * (1 - 0.12 * sit) + Math.abs(sep) * 0.92;
+    const A1 = (u < 0.02 ? ra : Math.max(ra, ra * 0.72 + Math.abs(s.x))) * (1 - 0.3 * (a.lie || 0)), B1 = rb * (1 - 0.12 * sit) * (1 - 0.7 * (a.lie || 0)) + Math.abs(sep) * 0.92;
     for (let j = 0; j <= RM; j++) {
       const th = j / RM * Math.PI * 2, sn = Math.sin(th), cs = Math.cos(th), f = 1 + 0.035 * u0 * Math.sin(th * 7 + a.seed + 0.6 * a.walking * Math.sin(a.phase + u0 * 3));
       w.copy(c); w.x += sn * A1 * f; w.addScaledVector(d, cs * B1 * f); if (sep) w.addScaledVector(tan, up * Math.sign(sep) * cs * 0.75);

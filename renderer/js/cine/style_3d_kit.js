@@ -153,6 +153,14 @@ export function glow(hex, size, x, y, z, parent, a = 1) {
   s.position.set(x, y, z); s.scale.setScalar(size); s.userData = { size, a }; parent?.add(s); return s;
 }
 export const setGlow = (s, a, k = 1) => { s.visible = a > 0.004; s.material.opacity = a * s.userData.a; s.scale.setScalar(s.userData.size * k); };
+// a wood fire: tongues that lick and bend, sparks, a glow. Returns set(tau, amount 0..1.3)
+export function flames(parent, x, y, z, s = 1) {
+  const g = new THREE.Group(), geo = cache('flame', () => { const q = new THREE.LatheGeometry([[0, 0], [0.045, 0.012], [0.075, 0.05], [0.086, 0.1], [0.078, 0.16], [0.056, 0.23], [0.03, 0.31], [0.011, 0.37], [0, 0.41]].map((p) => new THREE.Vector2(...p)), 14), p = q.attributes.position; for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) + 0.055 * Math.sin(p.getY(i) * 13) * p.getY(i) / 0.41); return q; }); g.position.set(x, y, z); g.scale.setScalar(s); parent?.add(g);
+  const T = Array.from({ length: 8 }, (_, i) => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: ['#FF6A1E', '#FF9430', '#FF7E24'][i % 3], fog: false })); if (i > 4) m.material.color.set(i > 6 ? '#FFF1BE' : '#FFC04A').multiplyScalar(1.15); g.add(m); return m; }), G1 = glow('#FF9A3C', 2.6, 0, 0.25, 0.1, g), S1 = Array.from({ length: 6 }, () => glow('#FFC46A', 0.05, 0, 0, 0, g));
+  return (tau, a) => { g.visible = a > 0.01; if (!g.visible) return; const f = K.flicker(tau, 11); setGlow(G1, 0.62 * Math.min(1, a) * f);
+    T.forEach((m, i) => { const inn = i > 4, q = i * 2.51 + 0.4, r = inn ? 0.035 : 0.07 + 0.03 * seeded(i, 81), h = (i > 6 ? 0.42 : inn ? 0.62 : 0.72 + 0.45 * seeded(i, 82)) * (0.68 + 0.64 * K.n1(tau * 3.1 + i * 7, 83 + i)); m.position.set(Math.cos(q) * r, 0, Math.sin(q) * r * 0.7 + (inn ? 0.07 + 0.03 * (i > 6) : 0)); m.rotation.set(0.06, tau * (i % 2 ? 1.4 : -1.1) + i * 1.9, Math.cos(q) * 0.1 + 0.22 * (K.n1(tau * 1.9 + i * 3, 91) - 0.5)); m.scale.set(1, h * a, 1).multiplyScalar(inn ? 0.95 : 1.1); });
+    S1.forEach((q, i) => { const u = (tau * (0.34 + 0.05 * i) + i / 6) % 1, n = Math.floor(tau * (0.34 + 0.05 * i) + i / 6); q.position.set((seeded(n * 7 + i, 84) - 0.5) * 0.2 + 0.1 * u * Math.sin(tau * 2 + i), 0.2 + 1.1 * u, 0.05); setGlow(q, Math.min(1, a) * Math.sin(u * Math.PI)); }); };
+}
 export function blob(parent, w, d, a = 0.45) {             // the soft contact shadow under everything that stands
   const m = new THREE.Mesh(cache('blob', () => new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)), new THREE.MeshBasicMaterial({ map: blobTex(), color: '#120a10', transparent: true, opacity: a, depthWrite: false, fog: false }));
   m.scale.set(w, 1, d); m.position.y = 0.012; m.renderOrder = 1; m.userData.a = a; parent?.add(m); return m;

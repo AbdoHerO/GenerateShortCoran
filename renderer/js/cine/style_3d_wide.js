@@ -35,6 +35,8 @@ const sack = (k, x, z, c, s = 1) => { k.add(lathe([[0, 0], [0.17, 0], [0.2, 0.2]
 
 const low = (W) => { const q = W.lamps[W.lamps.length - 1]; q.k *= 0.55; q.g.scale.multiplyScalar(0.6); };   // a lamp close to the wall: less, or its shade drowns in its own light
 
+export { back, aside, two, four, door, chest, chair, roundTable, pictures, flowers, lantern, fence, jar, sack };
+
 export const SIDES = {
   home(L, R, W) {
     back(L, -3.35, () => bookcase(L, 1.45, 2.05, 0.34, 5, WOOD, 21)); pot(L, -2.9, -3.2, 0.0001); L.at(-3.75, 2.06, RZ + 0.18, {}, () => pot(L, 0, 0, 0.6, '#4F7F86')); L.add(rbox(0.4, 0.18, 0.26, 0.03), WOODL, -3.05, 2.15, RZ + 0.18);
@@ -159,6 +161,6 @@ export const SIDES = {
 };
 
 export function dress(name, W) {
-  const L = new Kit(101), R = new Kit(102), n = W.lamps.length; SIDES[name]?.(L, R, W); for (const k of [L, R]) { const g = k.bake(); solid(g); W.g.add(g); }
+  const L = new Kit(101), R = new Kit(102), n = W.lamps.length; (SIDES[name] || W.sides)?.(L, R, W); for (const k of [L, R]) { const g = k.bake(); solid(g); W.g.add(g); }
   W.side = [-1, 1].map((s) => W.lamps.slice(n).find((q) => q.x * s > 0)).filter(Boolean);   // the first lamp of each side also gives light
 }

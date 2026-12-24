@@ -1,6 +1,6 @@
 // cinematic_25d: painted multiplane sets, one painted person, light that belongs to the place.
-// Files: style_25d_paint.js (brushes, motifs), _sets.js (the planes of the 17 sets), _wide.js (the sides of a 16:9
-// film), _people.js, _props.js; this file has the moods, the camera, the light bake, focus, shadows and the frame. Contract: docs/podcast_reels/CINEMATIC_ENGINE.md.
+// Files: style_25d_paint.js (brushes, motifs), _sets.js (the planes of the first 17 sets), _wide.js (their sides in a 16:9
+// film), _places.js and _old.js (the 12 places of the true stories, both formats), _people.js, _props.js; this file has the moods, the camera, the light bake, focus, shadows and the frame. Contract: docs/podcast_reels/CINEMATIC_ENGINE.md.
 //   camera : a real one. depth d is a distance (6.25 units from lens to actors in a wide shot); a zoom is part lens, part
 //            dolly, `side` moves the camera sideways, `pitch` lowers or raises the eye. X/Y/k(d) place everything.
 //   planes : painted once as albedo, then BAKED per mood: light map (ambient + the set's lights), air, sun edges, blur levels.
@@ -8,11 +8,13 @@
 import { TAU, clamp, lerp, WIDE, FLOOR_B, D0, HOR, EYE, X0, X1, k0, base, at, rng, cv, rgba, mixc, L3, addL, css, blob, grainOver, shadow } from './style_25d_paint.js';
 import { SETS } from './style_25d_sets.js';
 import { DRESS } from './style_25d_wide.js';
-import { person } from './style_25d_people.js';
+import { PLACES } from './style_25d_places.js';
+import { OLD_PLACES } from './style_25d_old.js';
+import { lying, person } from './style_25d_people.js';
 import { sprite, held, lampOf, rim } from './style_25d_props.js';
 import { idlePose, walkPose } from '../puppet.js';
 
-let K;
+let K; const ALL = { ...SETS, ...PLACES, ...OLD_PLACES };
 // ---------------------------------------------------------------- the hour: sky, sun, ambient (outdoors, indoors), key, window light, lamps, air
 const MOOD = {
   day: { top: '#3f84ba', mid: '#8dbedb', hor: '#f3e9d2', sun: [850, 130], sunC: '#fff7e0', sunA: 0.7, disc: 0, stars: 0, ambO: [0.6, 0.65, 0.74], ambI: [0.5, 0.51, 0.55], key: '#ffeccb', keyA: 0.56, win: '#fff0d2', winA: 0.86, lamp: 0, air: '#d5e3e8', hz: 0.62, edge: '#fff4dc', edgeA: 0.6, sh: 0.4 },
@@ -41,7 +43,7 @@ const focusFn = (v, C) => { const kf = C.k(v.focus.depth), a = 2.6 + 40 * v.focu
 const CACHE = new Map();
 function getSet(name) {
   let s = CACHE.get(name); if (s) { CACHE.delete(name); CACHE.set(name, s); return s; }
-  const def = (SETS[name] || SETS.void)(); s = { name, def, L: {} };
+  const def = (ALL[name] || SETS.void)(); s = { name, def, L: {}, long: WIDE || !SETS[name] }; // long: the hem of a seated woman reaches her shoes (portrait films in the first 17 sets keep their frames)
   if (WIDE) DRESS[name]?.(def);
   if (WIDE) for (const p of def.planes) if (!p.sky) p.b = [Math.max(p.b[0], X0), Math.max(p.b[1], -240), Math.min(p.b[2], X1), p.b[3]];     // what no camera of a wide film sees is not painted
   def.floorPl = { ...def.floor, d: 0, b: [X0, Math.floor(base(def.floor.far)) - 2, X1, FLOOR_B], isFloor: 1, seed: 77 };
@@ -54,7 +56,7 @@ function bake(S, pl, mn) {
   if (!pl.alb) { const [a, y] = mk(); pl.em = []; pl.paint(y, rng(pl.seed), pl.em); grainOver(y, [ax, ay, w, h], pl.fg ? 0.6 : 0.85); if (pl.fg) { y.globalCompositeOperation = 'destination-out'; const f = y.createLinearGradient(0, 1330, 0, by - 20); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, 'rgba(0,0,0,1)'); y.fillStyle = f; y.fillRect(ax, 1330, w, by - 1330); } pl.alb = a; }
   x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(pl.alb, 0, 0); if (WIDE) for (let i = 0; i < 5; i++) x.drawImage(c, 0, 0);     // half-clear paint (soft shadows, melted feet) is lit as if solid; its alpha comes back at the end
   // the light map: ambient, then every light of the set, multiplied over the paint
-  const q = 0.1, lm = cv(w * q, h * q), y = lm.getContext('2d'), dim = pl.fg ? 0.42 : 1, isView = pl.d > 10 && S.def.indoor, amb = isView ? M.ambO.map((v) => v * 1.25) : out ? M.ambO : M.ambI; y.fillStyle = css(amb.map((u) => u / 2), 1); y.fillRect(0, 0, lm.width, lm.height); y.setTransform(q, 0, 0, q, -ax * q, -ay * q); y.globalCompositeOperation = 'lighter';
+  const q = 0.1, lm = cv(w * q, h * q), y = lm.getContext('2d'), dim = pl.fg ? 0.42 : 1, isView = pl.d > 10 && S.def.indoor && !pl.inner, amb = isView ? M.ambO.map((v) => v * 1.25) : out ? M.ambO : M.ambI; y.fillStyle = css(amb.map((u) => u / 2), 1); y.fillRect(0, 0, lm.width, lm.height); y.setTransform(q, 0, 0, q, -ax * q, -ay * q); y.globalCompositeOperation = 'lighter';
   for (const [lx, ly, r, col, a] of isView ? [[M.sun[0], M.sun[1], 1600, M.key, M.keyA]] : lights(S, mn)) { if (a < 0.02) continue; const g = y.createRadialGradient(lx, ly, 0, lx, ly, r), v = L3(col, a / 2); g.addColorStop(0, css(v)); g.addColorStop(0.18, css(v.map((u) => u * 0.8))); g.addColorStop(0.45, css(v.map((u) => u * 0.42))); g.addColorStop(0.75, css(v.map((u) => u * 0.12))); g.addColorStop(1, css([0, 0, 0])); y.fillStyle = g; y.fillRect(ax, ay, w, h); }
   y.setTransform(1, 0, 0, 1, 0, 0); const im = y.getImageData(0, 0, lm.width, lm.height), D = im.data; for (let i = 0; i < D.length; i += 4) { const r = D[i] / 127.5, G = D[i + 1] / 127.5, B = D[i + 2] / 127.5, m = Math.max(r, G, B), s = (m > 0.8 ? (0.8 + 0.2 * (1 - Math.exp(-(m - 0.8) / 0.2))) / m : 1) * 255 * dim; D[i] = r * s; D[i + 1] = G * s; D[i + 2] = B * s; } y.putImageData(im, 0, 0);
   x.globalCompositeOperation = 'multiply'; x.imageSmoothingQuality = 'high'; x.drawImage(lm, 0, 0, c.width, c.height);
@@ -62,7 +64,7 @@ function bake(S, pl, mn) {
   x.globalCompositeOperation = 'source-over'; full();
   const air = (d) => (out || isView ? M.hz * (1 - Math.exp(-d / 13)) * (pl.hz ?? 1) : 0.03 * d * M.hz);
   if (pl.isFloor) { const F = S.def.floor.far, g = x.createLinearGradient(0, ay, 0, 1090); for (let i = 0; i <= 8; i++) { const Y = lerp(ay, 1090, i / 8), d = Math.max(0, D0 * (EYE / (Y - HOR) - 1)); g.addColorStop(i / 8, rgba(M.air, Math.min(0.9, air(Math.min(d, F))))); } x.fillStyle = g; x.fillRect(ax, ay, w, 1090 - ay); } else if (!pl.fg) { x.fillStyle = rgba(M.air, Math.min(0.88, air(pl.d))); x.fillRect(ax, ay, w, h); }
-  if (pl.em?.length && M.lamp > 0.05) for (const [X, Y, ww, hh, s] of pl.em) { if (s > M.lamp * 0.62) continue; if (WIDE && ww * hh > 12000) { const l = x.createLinearGradient(0, Y, 0, Y + hh); l.addColorStop(0, rgba('#ffd894', 0.8 * M.lamp)); l.addColorStop(0.45, rgba('#ffc476', 0.5 * M.lamp)); l.addColorStop(1, rgba('#ff9f52', 0.3 * M.lamp)); x.globalCompositeOperation = 'screen'; x.fillStyle = l; x.fillRect(X, Y, ww, hh); x.globalCompositeOperation = 'source-over'; continue; }     // a shop window shows its goods
+  if (pl.em?.length && M.lamp > 0.05) for (const [X, Y, ww, hh, s, own] of pl.em) { if (s > M.lamp * 0.62) continue; if (own) { own(x, X, Y, ww, hh, M.lamp); continue; } if (WIDE && ww * hh > 12000) { const l = x.createLinearGradient(0, Y, 0, Y + hh); l.addColorStop(0, rgba('#ffd894', 0.8 * M.lamp)); l.addColorStop(0.45, rgba('#ffc476', 0.5 * M.lamp)); l.addColorStop(1, rgba('#ff9f52', 0.3 * M.lamp)); x.globalCompositeOperation = 'screen'; x.fillStyle = l; x.fillRect(X, Y, ww, hh); x.globalCompositeOperation = 'source-over'; continue; }     // a shop window shows its goods
       x.fillStyle = rgba(s * 97 % 1 < 0.3 ? '#ffe2ae' : '#ffc476', 0.55 + 0.4 * M.lamp); x.fillRect(X, Y, ww, hh); blob(x, X + ww / 2, Y + hh / 2, ww * 1.8 + 8, hh * 1.4 + 8, '#ffb35c', 0.3 * M.lamp); }
   pl.emit?.(x, M, pl.em); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(pl.alb, 0, 0); x.globalCompositeOperation = 'source-over';
   if (pl.edge && M.edgeA > 0.1) { const s = M.sun[0] > 560 ? 1 : M.sun[0] < 520 ? -1 : 0, e = 3.2 * res; rim(c, x, [[-s * e, e, M.edge, M.edgeA * 0.62, 0.9]]); }
@@ -74,14 +76,15 @@ function image(S, pl, m) { pl.im ??= new Map(); let i = pl.im.get(m); if (!i) { 
 function levels(S, pl, W, blurPx, fn) {
   let cum = 0; for (const [m, w] of W) { cum += w; const lv = image(S, pl, m), a = w / cum, f = lv.length < 2 ? 0 : clamp(blurPx < 4 ? blurPx / 4 : 1 + (blurPx - 4) / 7, 0, lv.length - 1), i = Math.floor(f), r = f - i; if (r > 0.88 && lv[i + 1]) fn(lv[i + 1], a); else { fn(lv[i], a); if (r > 0.12 && lv[i + 1]) fn(lv[i + 1], a * r); } }
 }
-function drawPlane(g, S, pl, C, W, foc, tau) {
+function drawPlane(g, S, pl, C, W, foc, v) {
+  const tau = pl.run && v.variant?.still ? 0 : v.tau;                       // run: the landscape outside a moving car, with the jolts of the road
   const V = K.V, al = pl.fg ? clamp(WIDE ? (1.5 - C.z) / 0.25 : (2.15 - C.z) / 0.5) : 1; if (al <= 0.01) return; let [r, tx, ty] = C.tf(pl.d), [ax, ay, bx, by] = pl.b, w = bx - ax, h = by - ay;
-  if (WIDE && pl.fg) { const c = 540 * (1 - r), o = tx - c; tx = c + 170 * Math.tanh(o / 170); }                      // near pieces belong to the edges of a wide frame: they lean in, they never cross it
+  if (pl.run && tau) ty += 1.1 * Math.sin(tau * 11) + 0.7 * Math.sin(tau * 17.3); if (WIDE && pl.fg) { const c = 540 * (1 - r), o = tx - c; tx = c + 170 * Math.tanh(o / 170); }                      // near pieces belong to the edges of a wide frame: they lean in, they never cross it
   if (tx + bx * r < V.x0 || tx + ax * r > V.x1 || ty + ay * r > V.y1 || ty + by * r < V.y0) return;
   const sw = (pl.sway || 0) * (Math.sin(tau * 0.9 + pl.d * 3) + 0.4 * Math.sin(tau * 1.9 + pl.d)), foot = pl.sway < 0 ? ay : by; g.save(); if (WIDE && pl.sky && S.def.floor.far >= 13) { g.beginPath(); g.rect(V.x0, V.y0, V.w, C.Y(0, S.def.floor.far) + 130 - V.y0); g.clip(); }      // the sky ends where the ground begins
-  if (pl.win) { const [q, a, c] = C.tf(3), [X, Y, w2, h2] = pl.win; g.beginPath(); g.rect((X - 30) * q + a, (Y - 30) * q + c, (w2 + 60) * q, (h2 + 60) * q); g.clip(); }
+  if (pl.win) { const [q, a, c] = C.tf(pl.wd ?? 3), [X, Y, w2, h2] = pl.win; g.beginPath(); g.rect((X - 30) * q + a, (Y - 30) * q + c, (w2 + 60) * q, (h2 + 60) * q); g.clip(); }
   g.setTransform(r, 0, -sw * r, r, tx + sw * foot * r, ty);
-  levels(S, pl, W, pl.fg ? 0 : foc(pl.d) / r / (pl.sky ? 2 : 1), (im, a) => { g.globalAlpha = a * al; if (pl.drift) { const o = (tau * pl.drift) % w; g.drawImage(im, ax + o, ay, w, h); g.drawImage(im, ax + o - w, ay, w, h); } else g.drawImage(im, ax, ay, w, h); }); g.restore();
+  levels(S, pl, W, pl.fg ? 0 : foc(pl.d) / r / (pl.sky ? 2 : 1), (im, a) => { g.globalAlpha = a * al; if (pl.drift) { const q = pl.per ?? w; let o = (tau * pl.drift) % q; if (o < 0) o += q; g.drawImage(im, ax + o, ay, w, h); g.drawImage(im, ax + o - q, ay, w, h); } else g.drawImage(im, ax, ay, w, h); }); g.restore();
 }
 function drawFloor(g, S, C, W, foc) {
   const V = K.V, pl = S.def.floorPl, F = S.def.floor.far, [ax, ay, bx] = pl.b, w = bx - ax, y0 = C.yh + C.eye * C.k(F), dAt = (y) => (C.f * C.eye) / Math.max(1, y - C.yh) - C.D, sy = (d) => Math.min(FLOOR_B - 2, HOR + EYE * k0(Math.max(-4.5, d)));
@@ -101,7 +104,7 @@ const lum = (c) => 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
 function lightAt(S, W, v, xw, yw, d, self, dir = 1) {
   const [cx, cy] = at(xw, yw, d); let A = [0, 0, 0], l = [0, 0, 0], r = [0, 0, 0], ea = 0, ec = [0, 0, 0], sh = 0, es = 0;
   for (const [m, w] of W) { const M = MOOD[m], out = !S.def.indoor; A = addL(A, out ? M.ambO : M.ambI, w * 1.04); sh += M.sh * w; if (out) { ea += M.edgeA * w; ec = addL(ec, L3(M.edge), w); es += (M.sun[0] > 540 ? 1 : -1) * w; }
-    for (const [lx, ly, rr, col, a] of lights(S, m)) { const u = Math.hypot(lx - cx, (ly - cy) * 0.6) / rr; if (u >= 1 || a < 0.02) continue; const f = (1 - u) ** 1.3 * a * w, s = clamp(0.5 + (lx - cx) / 520), c = L3(col); r = addL(r, c, f * s); l = addL(l, c, f * (1 - s)); } }
+    for (const [lx, ly, rr, col, a] of S.now.length ? [...lights(S, m), ...S.now] : lights(S, m)) { const u = Math.hypot(lx - cx, (ly - cy) * 0.6) / rr; if (u >= 1 || a < 0.02) continue; const f = (1 - u) ** 1.3 * a * w, s = clamp(0.5 + (lx - cx) / 520), c = L3(col); r = addL(r, c, f * s); l = addL(l, c, f * (1 - s)); } }
   const dark = clamp(1.25 - lum(A) * 1.35, 0.25, 1);
   for (const p of v.props) { if (p === self) continue; const q = lampOf(p); if (!q || q[3] < 0.02) continue; const h = p.holder ? v.byId[p.holder] : null, px = h ? h.x + h.dir * 56 * h.ks : p.x, py = h ? 320 * h.ks : p.y + q[0], u = Math.hypot(px - xw, (py - yw) * 0.6, (p.depth - d) * 120) / q[1]; if (u >= 1) continue; const f = (1 - u) ** 1.2 * q[3] * dark * 1.1, s = clamp(0.5 + (px - xw) / 160), c = L3(q[2]); r = addL(r, c, f * s); l = addL(l, c, f * (1 - s)); }
   if (S.def.stage) A = A.map((q) => Math.max(q, 0.34)); const sl = lum(l), sr = lum(r), nr = (c, k) => { const m = Math.max(0.001, ...c); return css(c.map((q) => lerp(q / m, 1, 0.25)), k); }, R = {
@@ -111,28 +114,62 @@ function lightAt(S, W, v, xw, yw, d, self, dir = 1) {
 const swap = (L) => ({ ...L, l: L.r, r: L.l, rl: L.rr, rr: L.rl });
 
 // ---------------------------------------------------------------- one person on the floor
+// where someone who lies down lies: on a bed or a stretcher near by, on the bed that stands in the set, on the sofa or on the floor. fl = the side the
+// figure faces (its head is at -x), so that the head comes on the pillow whatever `dir` says; off = distance of the pillow from the middle
+// props that stand behind the people of their lane (so does a load on a shoulder: core.js puts it 0.01 behind the one who carries it)
+const BACK = new Set('door frame clock window bed mirror tree lamp chair bench prayer_rug stairs circles sun moon cloud tent palm well bus pickup ambulance boat camel cow wheelchair stretcher cradle fire bicycle monitor'.split(' '));
+// where wheels and feet touch the ground: [half width of the dark spot, x in the units of the base drawings]
+const FEET = { bus: [66, [-196, 192]], pickup: [60, [-142, 146]], ambulance: [64, [-180, 182]], bicycle: [34, [-84, 86]], camel: [42, [-172, -126, 126]], cow: [36, [-122, 84]], sheep: [24, [-30, 34]], stretcher: [26, [-118, 118]] };
+const BED = { bedroom: [824, 0.42, '#5f8790'], hospital: [824, 0.42, '#86b3ad'], home: [764, 0.42, '#b5573c', 122, 205] }, MATS = new Set(['home', 'bedroom', 'majlis', 'camp', 'old_room', 'palace', 'rooftop', 'mosque_in', 'void', 'classroom']);
+function bedOf(S, v, a) {
+  const p = v.props.filter((q) => (q.kind === 'bed' || q.kind === 'stretcher') && !q.holder && Math.abs(q.x - a.x) < 340 * q.s).sort((q, r) => Math.abs(q.x - a.x) - Math.abs(r.x - a.x))[0], b = BED[S.name], bed = p?.kind === 'bed';
+  if (p) return { x: p.x, d: p.depth + 0.01, y: p.y + (bed ? 116 : 169) * p.s, off: 215 * p.s, end: (bed ? 282 : 286) * p.s, fl: (bed ? -1 : 1) * (p.dir < 0 ? -1 : 1), soft: 1, col: bed ? '#5f8790' : '#d9dcd2' };
+  if (b && Math.abs(a.x - b[0]) < 420) return { x: b[0], d: b[1] - 0.05, y: b[3] ?? 116, off: b[4] ?? 215, end: 282, fl: -1, soft: 1, col: b[2] };
+  const hi = a.seatH > 30; return { x: a.x, d: a.depth, y: hi ? (a.seatH + 5) * 1.862 : MATS.has(S.name) ? 27 : 5, off: 0, end: 0, fl: a.dir < 0 ? -1 : 1, soft: hi || MATS.has(S.name), col: '#9a5140' };
+}
+// two people who hug: how far the partner is and how high the hand lies on the partner's back (units of the figure)
+function hugOf(v, a) {
+  const i = v.actors.indexOf(a), P = a.gesture === 'hug' && v.actors.filter((b) => b !== a && b.gesture === 'hug' && Math.abs(b.x - a.x) < 320).sort((p, q) => Math.abs(p.x - a.x) - Math.abs(q.x - a.x))[0]; if (!P) return null;
+  const u = a.h / 290, front = i > v.actors.indexOf(P); return [Math.abs(P.x - a.x) / u, (-((front ? 172 : 204) - (P.pose.drop || 0)) * P.h) / 290 / u, front];
+}
+// out of focus in a wide film: the blur runs on a small canvas of its own (a filter on the frame costs a pass over the whole frame each time)
+function blurred(g, c, x, y, w, h, px) {
+  if (!WIDE || px <= 1.3) return false; const q = px > 3 ? 0.5 : 1, r = Math.ceil(px * 2.6), n = cv((w + 2 * r) * q, (h + 2 * r) * q), z = n.getContext('2d'); if (n.width > 2600 || n.height > 1700) return false; z.filter = `blur(${(px * q).toFixed(2)}px)`; z.drawImage(c, r * q, r * q, w * q, h * q); g.drawImage(n, x - r, y - r, n.width / q, n.height / q); return true;
+}
 function drawActor(g, S, v, a, C, W, blurPx, tau, extra) {
-  const V = K.V, k = C.k(a.depth), X = C.X(a.x, a.depth), Y = C.Y(0, a.depth), s = (a.h / 290) * k, fl = Math.abs(a.flip) < 0.16 ? (a.flip < 0 ? -0.16 : 0.16) : a.flip, big = a.held.some((p) => p.kind === 'balloon') ? 720 : a.held.length ? 400 : 350, wd = a.held.length ? 210 : 150;
+  const B = a.lie > 0.004 ? bedOf(S, v, a) : null; if (B) a = { ...a, x: lerp(a.x, B.x, a.lie), depth: lerp(a.depth, B.d, a.lie), flip: lerp(a.flip, B.fl, clamp(a.lie * 3)) };
+  const V = K.V, k = C.k(a.depth), X = C.X(a.x, a.depth), Y = C.Y(0, a.depth), s = (a.h / 290) * k, fl = Math.abs(a.flip) < 0.16 ? (a.flip < 0 ? -0.16 : 0.16) : a.flip, big = a.held.some((p) => p.kind === 'balloon') ? 720 : a.held.length ? 400 : 350, wd = B ? 260 : a.held.length ? 210 : 150;
   const x0 = Math.max(V.x0 - 70, Math.floor(X - wd * s)), x1 = Math.min(V.x1 + 70, Math.ceil(X + wd * s)), y0 = Math.max(V.y0 - 70, Math.floor(Y - big * s)), y1 = Math.min(V.y1 + 70, Math.ceil(Y + 24 * s)); if (x1 - x0 < 6 || y1 - y0 < 6) return;
-  const L = lightAt(S, W, v, a.x, 330 * a.ks, a.depth), c = cv(x1 - x0, y1 - y0), x = c.getContext('2d'); x.setTransform(s * fl, 0, 0, s, X - x0, Y - y0);
-  const hold = a.held.length ? (y, P) => { for (const p of a.held) held(K, y, P, p, v.tau, s * (p.s || 1), fl < 0 ? swap(L) : L); } : null; person(x, a, fl < 0 ? swap(L) : L, tau, hold);
+  const L = lightAt(S, W, v, a.x, 330 * a.ks * (B ? 1 - 0.5 * a.lie : 1), a.depth), c = cv(x1 - x0, y1 - y0), x = c.getContext('2d'); x.setTransform(s * fl, 0, 0, s, X - x0, Y - y0);
+  const hold = a.held.length ? (y, P) => { for (const p of a.held) held(K, y, P, p, v.tau, s * (p.s || 1), fl < 0 ? swap(L) : L); } : null; if (B) lying(x, a, fl < 0 ? swap(L) : L, tau, hold, B); else person(x, S.long ? { ...a, long: 1 } : a, fl < 0 ? swap(L) : L, tau, hold);
   const e = clamp(1.5 * s, 1, 7), top = S.def.indoor ? 0.4 : 0.8; rim(c, x, extra ? [] : [[e, e * top, L.rl[0], L.rl[1] * 0.85, e > 2.4 ? 0.9 : 0], [-e, e * top, L.rr[0], L.rr[1] * 0.85, e > 2.4 ? 0.9 : 0]]);
   // the shadow it throws (its own silhouette laid on the floor) and the contact under the feet
-  g.save(); g.globalAlpha = a.alpha; const sit = a.sit || 0; if (!extra && Y < V.y1 + 40) { const q = 0.2, n = cv(c.width * q, c.height * q), z = n.getContext('2d'); z.filter = 'blur(1.6px)'; z.drawImage(c, 0, 0, n.width, n.height); z.filter = 'none'; z.globalCompositeOperation = 'source-in'; z.fillStyle = '#0b0713'; z.fillRect(0, 0, n.width, n.height); const sx = -L.bal * 0.8, sy = 0.17, h0 = y0 - Y; g.globalAlpha = a.alpha * L.sh * (0.6 + 0.4 * Math.abs(L.bal)); g.setTransform(1 / q, 0, -sx / q, -sy / q, x0 - sx * h0, Y - 3 * s - sy * h0); g.drawImage(n, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a.alpha; }
-  shadow(g, X + sit * 40 * s * Math.sign(fl), Y + 1 * s, (34 + 26 * sit + 12 * a.walking) * s, 7.5 * s, extra ? 0.4 : 0.62); if (blurPx > 1.3) g.filter = `blur(${blurPx.toFixed(1)}px)`; g.drawImage(c, x0, y0); g.restore();
+  g.save(); g.globalAlpha = a.alpha; const sit = a.sit || 0, up = B ? 1 - B.y / 130 * a.lie : 1; if (!extra && a.part !== 'arm' && !(a.lie > 0.5) && Y < V.y1 + 40) { const q = 0.2, n = cv(c.width * q, c.height * q), z = n.getContext('2d'); z.filter = 'blur(1.6px)'; z.drawImage(c, 0, 0, n.width, n.height); z.filter = 'none'; z.globalCompositeOperation = 'source-in'; z.fillStyle = '#0b0713'; z.fillRect(0, 0, n.width, n.height); const sx = -L.bal * 0.8, sy = 0.17, h0 = y0 - Y; g.globalAlpha = a.alpha * L.sh * (0.6 + 0.4 * Math.abs(L.bal)) * (B ? 1 - 2 * a.lie : 1); g.setTransform(1 / q, 0, -sx / q, -sy / q, x0 - sx * h0, Y - 3 * s - sy * h0); g.drawImage(n, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a.alpha; }
+  if (a.part !== 'arm') shadow(g, X + sit * 40 * s * Math.sign(fl), Y + 1 * s, (34 + 26 * sit + 12 * a.walking + (B ? 130 * a.lie : 0)) * s, 7.5 * s, (extra ? 0.4 : 0.62) * Math.max(0, up)); if (!blurred(g, c, x0, y0, c.width, c.height, blurPx)) { if (blurPx > 1.3) g.filter = `blur(${blurPx.toFixed(1)}px)`; g.drawImage(c, x0, y0); } g.restore();
 }
 function drawProp(g, S, v, p, C, W, blurPx) {
   const V = K.V;
   if (p.kind === 'rope') { const a = [C.X(p.x, p.depth), C.Y(p.y, p.depth)], b = [C.X(p.x2 ?? p.x + 200, p.depth), C.Y(p.y2 ?? p.y, p.depth)], k = C.k(p.depth), L = lightAt(S, W, v, p.x, p.y, p.depth), sag = 26 * k * (1 + 0.1 * Math.sin(v.tau * 1.4)); g.save(); g.globalAlpha = p.alpha; g.lineCap = 'round'; for (const [w, col, o] of [[13, '#3a2417', 0], [10, '#a77d4c', 0], [4, '#dcb67e', -2]]) { g.strokeStyle = css(L3(col).map((q, i) => q * L.m[i] * 1.15)); g.lineWidth = w * k; g.beginPath(); g.moveTo(a[0], a[1] + o * k); g.quadraticCurveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + sag + o * k, b[0], b[1] + o * k); g.stroke(); } g.setLineDash([3 * k, 9 * k]); g.strokeStyle = 'rgba(50,28,16,0.55)'; g.lineWidth = 9 * k; g.stroke(); g.restore(); return; }
   if (p.kind === 'bars') { const L = lightAt(S, W, v, 540, 400, p.depth), k = C.k(p.depth); g.save(); g.globalAlpha = p.alpha; const col = (h) => css(L3(h).map((q, i) => q * L.m[i] * 1.2)); for (let i = WIDE ? -16 : -9; i <= (WIDE ? 16 : 9); i++) { const X = C.X(540 + i * 124, p.depth), w = 20 * k; if (X < V.x0 - w || X > V.x1 + w) continue; const q = g.createLinearGradient(X - w / 2, 0, X + w / 2, 0); q.addColorStop(0, col('#141219')); q.addColorStop(0.3, col('#8b8792')); q.addColorStop(0.55, col('#4b4853')); q.addColorStop(1, col('#131118')); g.fillStyle = q; g.fillRect(X - w / 2, -10, w, C.Y(0, p.depth) + 10); } for (const y of [60, 760]) { const Y = C.Y(y, p.depth); g.fillStyle = col('#55515c'); g.fillRect(V.x0 - 10, Y, V.w + 20, 26 * k); g.fillStyle = col('#9a95a2'); g.fillRect(V.x0 - 10, Y, V.w + 20, 5 * k); } g.restore(); return; }
-  const k = C.k(p.depth) * p.s, X = C.X(p.x, p.depth), Y = C.Y(p.y, p.depth), L0 = lightAt(S, W, v, p.x, p.y + 120, p.depth, p), L = p.dir < 0 ? swap(L0) : L0, y0 = C.Y(0, p.depth);
-  g.save(); g.globalAlpha = p.alpha; const wide = { bed: 300, car: 330, bull: 260, table: 130, desk: 190, bench: 180, door: 160, stairs: 260, bridge: 380, seesaw: 90, tree: 90, mirror: 110, plant: 60, chair: 66, lamp: 50, gift: 66, bag: 74, laptop: 100 }[p.kind] ?? 70;
-  const flat = ['clock', 'frame', 'window', 'lantern', 'cloud', 'sun', 'moon', 'heart', 'circles', 'balloon', 'lightbulb', 'prayer_rug'].includes(p.kind), hgt = clamp(1 - p.y / 500); if (!(p.kind === 'clock' || p.kind === 'frame' || p.kind === 'window')) shadow(g, X - L.bal * p.y * 0.12, p.y > 90 && p.y < 260 && !flat ? Y : y0, wide * k * (flat ? 0.8 : 1), wide * k * 0.13 + 3, (flat ? 0.3 : 0.6) * (p.y > 90 && !flat ? 0.7 : hgt));
+  const k = C.k(p.depth) * p.s, X = C.X(p.x, p.depth), Y = C.Y(p.y, p.depth) + (v.actors.some((a) => p.y > 200 && p.depth === a.depth && Math.abs(p.x - a.x) < 40) ? 15 * C.k(p.depth) : 0), L0 = lightAt(S, W, v, p.x, p.y + 120, p.depth, p), L = p.dir < 0 ? swap(L0) : L0, y0 = C.Y(0, p.depth);
+  g.save(); g.globalAlpha = p.alpha; const wide = { bed: 300, car: 330, bull: 260, table: 130, desk: 190, bench: 180, door: 160, stairs: 260, bridge: 380, seesaw: 90, tree: 90, mirror: 110, plant: 60, chair: 66, lamp: 50, gift: 66, bag: 74, laptop: 100,
+    water_jar: 66, boat: 390, bus: 560, pickup: 430, ambulance: 520, plane: 300, bicycle: 250, fire: 170, camel: 330, sheep: 120, cow: 300, cat: 74, puppies: 130, baby: 110, cradle: 150, wheelchair: 140, medicine: 110, honey: 44, tray: 140, bread: 56, dates: 50, basket: 84, envelope: 90, photo: 86, scroll: 100, flowers: 50, cloak: 116, ring: 60, purse: 84, oil_lamp: 60, well: 200, tent: 640, palm: 120, shovel: 80, crate: 140, firewood: 150, monitor: 120, stretcher: 280, microphone: 90 }[p.kind] ?? 70;
+  const feet = p.y < 40 && !(p.kind === 'camel' && p.state > 0.4) && FEET[p.kind], flat = ['clock', 'frame', 'window', 'lantern', 'cloud', 'sun', 'moon', 'heart', 'circles', 'balloon', 'lightbulb', 'prayer_rug'].includes(p.kind), hgt = clamp(1 - p.y / 500); if (feet) { shadow(g, X, y0, wide * k * 0.92, wide * k * 0.045 + 3, 0.42); for (const f of feet[1]) shadow(g, X + f * 1.862 * k * p.dir, y0 + 1, feet[0] * k, feet[0] * k * 0.2, 0.62); }
+  else if (!(p.kind === 'clock' || p.kind === 'frame' || p.kind === 'window')) shadow(g, X - L.bal * p.y * 0.12, p.y > 90 && p.y < 260 && !flat ? Y : y0, wide * k * (flat ? 0.8 : 1), wide * k * 0.13 + 3, (flat ? 0.3 : 0.6) * (p.y > 90 && !flat ? 0.7 : hgt));
   else { g.globalAlpha = p.alpha * 0.4; shadow(g, X + 10 * k, Y - 58 * k, 82 * k, 84 * k, 0.8); g.globalAlpha = p.alpha; }
   if (p.kind === 'door' && p.state > 0.01) { let col = [0, 0, 0], a = 0; for (const [m, w] of W) { col = addL(col, L3(mixc(MOOD[m].hor, MOOD[m].win, 0.5)), w); a += w * (0.45 + MOOD[m].winA * 0.6); } a = clamp(a); const o = clamp(p.state * 1.2), q = g.createLinearGradient(0, Y - 610 * k, 0, Y); q.addColorStop(0, css(col.map((c) => c * (0.35 + 0.55 * a)))); q.addColorStop(1, css(col.map((c) => c * (0.5 + 0.5 * a)))); g.fillStyle = q; g.fillRect(X - 125 * k, Y - 612 * k, 250 * k, 612 * k);
     g.globalCompositeOperation = 'screen'; const f = g.createLinearGradient(0, Y, 0, Y + 210 * k); f.addColorStop(0, css(col, 0.55 * o * a)); f.addColorStop(1, css(col, 0)); g.fillStyle = f; g.beginPath(); g.moveTo(X - 124 * k, Y); g.lineTo(X + 124 * k, Y); g.lineTo(X + 270 * k, Y + 210 * k); g.lineTo(X - 200 * k, Y + 210 * k); g.fill(); g.globalCompositeOperation = 'source-over'; K.glow(g, X, Y - 300 * k, 520 * k, css2hex(col), 0.34 * o * a); }
-  const sp = sprite(K, p.kind, p.state, v.tau, k, L, { y: p.y }); g.translate(X, Y); g.scale(k * (p.dir < 0 ? -1 : 1), k); if (blurPx > 1.3) g.filter = `blur(${blurPx.toFixed(1)}px)`; g.drawImage(sp.c, sp.x0, sp.y0, sp.w, sp.h); g.restore();
+  const sp = sprite(K, p.kind, K.st(p), v.tau, k, L, { y: p.y }); g.translate(X, Y); g.scale(p.dir < 0 ? -1 : 1, 1); if (blurred(g, sp.c, sp.x0 * k, sp.y0 * k, sp.w * k, sp.h * k, blurPx)) g.restore(); else { g.scale(k, k); if (blurPx > 1.3) g.filter = `blur(${blurPx.toFixed(1)}px)`; g.drawImage(sp.c, sp.x0, sp.y0, sp.w, sp.h); g.restore(); }
+  if (HEAD[p.kind] && p.state > 0.03) headlights(g, X, Y, k, p, v.tau, L.dark);
   const q = lampOf(p); if (q && q[3] > 0.03) { const fl = 0.93 + 0.07 * K.n1(v.tau * 6, p.id.charCodeAt(0)); K.glow(g, X, C.Y(p.y + q[0], p.depth), q[1] * 0.62 * C.k(p.depth), q[2], q[3] * 0.72 * fl * (0.35 + 0.65 * L.dark) * p.alpha); }
+}
+// headlights: a cone of light in front of the car, its pool on the road; the ambulance adds its blue lamps, which flash in turn as in the drawing
+const HEAD = { bus: [301, -102], pickup: [235, -98], ambulance: [273, -106] };
+function headlights(g, X, Y, k, p, tau, dark) {
+  const f = 1.862 * k, D = p.dir < 0 ? -1 : 1, a = clamp(p.state) * dark * p.alpha * (p.kind === 'ambulance' ? 0.6 : 1), x = X + HEAD[p.kind][0] * f * D, y = Y + HEAD[p.kind][1] * f; g.save(); g.globalCompositeOperation = 'screen'; g.filter = `blur(${(7 * k).toFixed(1)}px)`;
+  const q = g.createLinearGradient(x, 0, x + D * 620 * k, 0); q.addColorStop(0, rgba('#ffe9b0', 0.62 * a)); q.addColorStop(0.35, rgba('#ffe0a0', 0.24 * a)); q.addColorStop(1, 'rgba(255,220,150,0)'); g.fillStyle = q; g.beginPath(); g.moveTo(x, y - 14 * k); g.lineTo(x + D * 620 * k, y - 120 * k); g.lineTo(x + D * 620 * k, Y + 60 * k); g.lineTo(x, y + 16 * k); g.fill(); g.restore();
+  K.glow(g, x, y, 90 * k, '#fff0c0', 0.9 * a); K.glow(g, x + D * 330 * k, Y + 14 * k, 340 * k, '#ffdf9c', 0.5 * a, 'screen', 0.2);
+  if (p.kind === 'ambulance') for (const i of [0, 1]) K.glow(g, X + (20 + 40 * i) * f * D, Y - 286 * f, 380 * k, '#4f9dff', 0.75 * clamp(Math.sin(tau * 10.5 + i * Math.PI) * 2.2) * clamp(p.state) * (0.3 + 0.7 * dark) * p.alpha);
 }
 const css2hex = (c) => '#' + c.map((q) => clamp(Math.round(q * 255), 0, 255).toString(16).padStart(2, '0')).join('');
 
@@ -146,7 +183,7 @@ function beam(g, a, b, w0, w1, col, al, tau) {
 }
 
 export default {
-  sets: Object.keys(SETS),
+  sets: Object.keys(ALL),
   LOOK: { accent: '#ffb866', ink: '#fff4e2', plate: 'rgba(24,14,22,0.68)', call: '#ffe2ab', mote: '#ffe3b0', bird: '#2a2733', sweep: '#0d0a11', cover: '#0e0a12', good: '#b5dc9c', bad: '#ff8f73' },
   CAP: { ink: '#fff4e2', key: '#ffc470', plate: 'rgba(16,10,17,0.56)', radius: 28 },
   POST: { grain: 0.05, vignette: 0.5 },
@@ -156,17 +193,17 @@ export default {
   draw(g, SC, v) {
     const V = K.V, S = getSet(v.set), C = camera(v), W = weights(v.mood), foc = focusFn(v, C), F = S.def.floor.far, M0 = MOOD[W[0][0]], items = []; g.fillStyle = '#0b080d'; g.fillRect(V.x0, V.y0, V.w, V.h);
     const add = (d, f) => items.push([d, items.length, f]);
-    for (const p of S.def.planes) if (!p.twin || !v.props.some((q) => q.kind === p.twin && !q.holder)) add(p.d, () => drawPlane(g, S, p, C, W, foc, v.tau)); add(F - 0.001, () => drawFloor(g, S, C, W, foc)); if (S.def.live) add(Math.min(F - 0.002, S.def.live.name === 'sea' ? 3.45 : 2.3), () => S.def.live(g, C, v, M0, K));
+    for (const p of S.def.planes) if (!p.twin || !v.props.some((q) => q.kind === p.twin && !q.holder)) add(p.d, () => drawPlane(g, S, p, C, W, foc, v)); add(F - 0.001, () => drawFloor(g, S, C, W, foc)); if (S.def.live) add(Math.min(F - 0.002, S.def.live.name === 'sea' ? 3.45 : 2.3), () => S.def.live(g, C, v, M0, K)); for (const [d, f] of S.def.lives || []) add(d, () => f(g, C, v, M0, K)); S.now = S.def.flash?.(v, M0) || [];
     const tf = (X, Y, d) => { const [r, tx, ty] = C.tf(d); return [X * r + tx, Y * r + ty, r]; };
     for (const [m, w] of W) { const M = MOOD[m];
       for (const [x0, y0, x1, y1, w0, w1, d, col, a] of S.def.beams?.(M) || []) add(d, () => { const p = tf(x0, y0, 2.9), q = tf(x1, y1, 0.4); beam(g, p, q, w0 * p[2], w1 * q[2], col, a * w * Math.min(1.1, v.light), v.tau); });
       for (const [X, Y, d, r, col, a, fl] of S.def.glows?.(M) || []) if (a > 0.02) add(d - 0.01, () => { const p = tf(X, Y, d); K.glow(g, p[0], p[1], r * p[2], col, a * w * Math.min(1.15, v.light) * (fl ? 0.92 + 0.08 * K.n1(v.tau * 5, X) : 1)); }); }
     const span = WIDE ? 3900 : 2300, left = WIDE ? 1410 : 610; if (S.def.walk && v.extras) for (let i = 0; i < Math.min(4, v.extras); i++) { const d = lerp(S.def.walk[0], S.def.walk[1], i / 3), dir = i % 2 ? -1 : 1, sp = 52 + 9 * i, x = ((((K.rnd(i, 61) * span + dir * v.tau * sp) % span) + span) % span) - left, ph = (v.tau * sp) / 34, a = { id: 'x' + i, kind: ['man', 'woman', 'man', 'elder'][i], look: 1 + ((i * 2 + 1) % 4), ks: 1, h: 540, seed: i * 2.1, x, depth: d, dir, flip: dir, walking: 1, run: 0, phase: ph, sit: 0, pose: walkPose(idlePose(v.tau, i), ph, 1, 0), alpha: 1, held: [] }; add(d, () => drawActor(g, S, v, a, C, W, foc(d), v.tau, true)); }
-    for (const p of v.props) if (!p.holder) add(p.depth + (['door', 'frame', 'clock', 'window', 'bed', 'mirror', 'tree', 'lamp', 'chair', 'bench', 'prayer_rug', 'stairs', 'circles', 'sun', 'moon', 'cloud'].includes(p.kind) ? 0.06 : -0.02), () => drawProp(g, S, v, p, C, W, foc(p.depth)));
+    for (const p of v.props) if (!p.holder) add(p.depth + (BACK.has(p.kind) || v.actors.some((a) => p.y > 200 && Math.abs(p.depth - a.depth - 0.01) < 1e-6 && Math.abs(p.x - a.x) < 90) ? 0.06 : -0.02), () => drawProp(g, S, v, p, C, W, foc(p.depth)));
     // pools of lamp light on the floor, under everything that stands there
     for (const p of v.props) { const q = lampOf(p); if (q && q[3] > 0.05 && q[1] > 300) { const h = p.holder && v.byId[p.holder]; add(p.depth + 0.4, () => { const k = C.k(p.depth); K.glow(g, C.X(h ? h.x + h.dir * 50 : p.x, p.depth), C.Y(0, p.depth) + 8, q[1] * 0.9 * k, q[2], 0.42 * q[3] * clamp(1.3 - lum(S.def.indoor ? M0.ambI : M0.ambO) * 1.6, 0.15, 1), 'screen', 0.24); }); } }
-    for (const a of v.actors) add(a.depth, () => drawActor(g, S, v, a, C, W, foc(a.depth), v.tau));
-    items.sort((a, b) => b[0] - a[0] || a[1] - b[1]); for (const i of items) i[2]();
+    for (const b of v.actors) { const hug = hugOf(v, b), a = hug ? { ...b, hug, still: 1, part: hug[2] ? 0 : 'body' } : b; if (a.part) add(a.depth - 0.01, () => drawActor(g, S, v, { ...a, part: 'arm' }, C, W, foc(a.depth), v.tau)); add(a.lie > 0.004 ? lerp(a.depth, bedOf(S, v, a).d, a.lie) : a.depth, () => drawActor(g, S, v, a, C, W, foc(a.depth), v.tau)); }
+    items.sort((a, b) => b[0] - a[0] || a[1] - b[1]); for (const i of items) i[2](); S.def.over?.(g, C, v, M0, K);
     if (v.light < 0.985) { const c = clamp(v.light); g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = css([lerp(0.17, 1, c), lerp(0.17, 1, c), lerp(0.25, 1, c)]); g.fillRect(V.x0, V.y0, V.w, V.h); g.restore(); } else if (v.light > 1.02) K.glow(g, 540, 640, WIDE ? 1500 : 1100, M0.win, (v.light - 1) * 0.6);
     if (WIDE) { const q = g.createLinearGradient(0, 1130, 0, 1380); q.addColorStop(0, 'rgba(10,6,11,0)'); q.addColorStop(1, 'rgba(10,6,11,0.42)'); g.fillStyle = q; g.fillRect(V.x0, 1130, V.w, 250); return; }
     const q = g.createLinearGradient(0, 1230, 0, 1920); q.addColorStop(0, 'rgba(10,6,11,0)'); q.addColorStop(0.35, 'rgba(10,6,11,0.3)'); q.addColorStop(1, 'rgba(10,6,11,0.8)'); g.fillStyle = q; g.fillRect(0, 1230, 1080, 690);

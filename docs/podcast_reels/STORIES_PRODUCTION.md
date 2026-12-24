@@ -49,3 +49,8 @@ The 133 cinematic reels of the two podcast batches are finished (`"final": true`
 ## State
 See the table in `podcast/STORIES_PROGRESS.md` (written by `pipeline/tales_progress.py`). Usage windows: tell the owner at 99 %, then stop the
 token work, leave builds running, keep one pending `send_later` at the window's reset + 1 minute.
+
+## State 2026-12-24 04:52 UTC (paused at 99 % of the five-hour window)
+- Storyboards ready and reviewed: e01 e02 e03 e04 e05 t02 t03. First finished film: `e01r`; `e01w` and `t03` are being built.
+- Stopped agents, to be resumed with SendMessage: the 2.5D and 3D style agents (their `style_25d*`, `style_3d*` files are uncommitted), writers of t06 and t07.
+- Next: resume them, writers for t08 t04 t05 t01 and m01–m07 as their accurate words arrive, finder agents for an-Nabulsi and al-Bahili when their transcripts are complete, then `scripts/tales_queue.sh`.
