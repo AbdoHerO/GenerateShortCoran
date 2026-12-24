@@ -33,7 +33,7 @@ async function setup(K_, D) {
   const Q = rec.flatMap((q) => q.words), word = (v, i) => rec.find((q) => (q.verse || q.key || '') === v).words[i].s;
   const at = (v, i, x, d = 0) => (rec.length ? word(v, i) : said(x)) - d;                                    // recited (the reel) or told (YouTube)
   const T = { track: hook + 0.12, square: said('قال نوح') - 0.35, near: said('وإني رسول') - 0.12, wide: said('وأطيعوني') - 0.12, night: at('71:5', 0, 'فقال شاكيا', 0.34), go: at('71:6', 0, 'فلم يزدهم', -0.30), call: said('وإني كلما') - 0.35,
-    ears: said('وضعوا') - 0.40, cloak: said('وتغط') - 0.35, open: at('71:8', 0, 'ثم إني دعوتهم', 0.34), high: at('71:9', 0, 'أعلنت لهم', 0.20), lane: at('71:9', 4, 'وأسررت', 0.12), still: said('كل هذا') - 0.35, end: out - 0.50 };
+    ears: said('وضعوا') - 0.40, cloak: said('وتغط') - 0.60, open: at('71:8', 0, 'ثم إني دعوتهم', 0.34), high: at('71:9', 0, 'أعلنت لهم', 0.20), lane: at('71:9', 4, 'وأسررت', 0.12), still: said('كل هذا') - 0.35, end: out - 0.50 };
   const P = await people(K, ['villager1:~stand,~turn', 'villager2:stand,turn', 'villager3:stand,turn', 'settler2:ears', 'cloak1:cover'], { grade: DAY, sun: [0.62, 0.44, -0.62], base: D.basePeople });
   const YOU = [9.8, -0.75], him = (t, o = {}) => light('nuh', YOU, { tilt: 0.02 * Math.sin(t * 1.3), ...o });
   const haze = (c, api, t, q = [0, 6, 0.2], o = {}) => dust(c, K, api, t, { at: q, t0: -4, t1: dur, n: 110, spread: [9, 6], rise: 0.35, wind: 0.8, size: 0.9, a: 0.08, life: 5, col: '236,214,180', ...o });
