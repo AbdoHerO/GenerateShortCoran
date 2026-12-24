@@ -53,12 +53,23 @@ The 133 cinematic reels of the two podcast batches are finished (`"final": true`
 See the table in `podcast/STORIES_PROGRESS.md` (written by `pipeline/tales_progress.py`). Usage windows: tell the owner at 99 %, then stop the
 token work, leave builds running, keep one pending `send_later` at the window's reset + 1 minute.
 
+## Final state 2026-12-24 (evening)
+- **IN PROGRESS at 18:27 UTC, not yet true below:** the t05 pair (first version) and t06r « - v2 » are still being built, e01 « - v2 » is uploading. Look at the ledger.
+- **All 36 stories are built and uploaded: 72 films (36 desktop 16:9, 36 reels), Creative Hub drafts, 0 failed.** Nothing is published; the owner decides with
+  `STORIES_REVIEW.md` (Arabic: which version to publish, questions for a scholar, decisions, words and joints to hear).
+- **Second versions (« - v2 », publish these, not the first ones):** e01w, e01r (captions, texts, cover), t03w, t03r (caption timing), t02r, t07r (joints that cut an
+  audible word; t07r also its cover), t06r (parts of cut sentences flashed as captions at five joints).
+- e02 (both) keeps its first version: about ten words light up at most 0.4 s before they are heard.
+- **After any change** run `pipeline/tales_check_builds.py`: it names the finished films that no longer match their storyboard. Then
+  `touch out/tales/<film>/REDO` and the queue; the new render goes up as the next version. The films themselves live only in the cloud machine's `out/` and on
+  the Hub: on a new machine every film is drawn again from its storyboard (audio from the owner's Drive).
+- Not done, waiting for the owner: the publishing calendar for these films (YouTube kind `YT_VIDEO` for the desktop films).
+
 ## State 2026-12-24 07:55 UTC
 - All 36 stories (72 films) are written, pass the gate and were read and looked at: e01–e05, t01–t08, m01–m07, s01–s06, r01–r10. The restaged 3D
   stories (s03, s05, s06, r03, r04, r09, m03, m06) are in the build order. m07 has the 2.5D room without books (`old_room` `plain`).
 - The twelve heritage stories were checked against published sources (`STORIES_SOURCES.md`); titles, texts and hidden captions follow the source when
   the sheikh's wording differs. `pipeline/tales_cut.py <story> <a-b> …` takes a passage out of recording, words and storyboard together (m02, m04, m07).
-- To build again and upload as « - v2 »: e01 (caption and text changes), t03 (caption timing).
 - Passages not made, with the reason: `not_made` in each `clips.json`. Points for the owner: `STORIES_REVIEW.md` (Arabic); sources: `STORIES_SOURCES.md`.
 - Builds: three lanes. Published drafts are in the ledger; the table is `podcast/STORIES_PROGRESS.md`.
 - **Captions follow the voice:** the recogniser starts a word after a pause up to 1.8 s too early. `tales_common.on_voice` moves it to the measured
