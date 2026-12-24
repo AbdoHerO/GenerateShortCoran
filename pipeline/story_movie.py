@@ -399,7 +399,8 @@ def cmd_long(story, _n=None):
         n, name, f0, f1, label, title, en = job
         d = ROOT / "data" / "story_movie" / f"{story['id']}_p{n}{TAG}"
         rd = SB.load(d / "render_data.json")
-        rd["cover"].update(label_ar=label, title_ar=title, title_en=en); rd["cards"][0].update(ar=title, en=en)
+        for o in filter(None, (rd, rd.get("scene_data"))):         # the YouTube version draws its titles from the scene's own data
+            o["cover"].update(label_ar=label, title_ar=title, title_en=en); o["cards"][0].update(ar=title, en=en)
         var = d / f"render_data_long_{name}.json"; clip = work / f"{name}{n}.mp4"; SB.dump(var, rd)
         if "--join" in sys.argv and clip.exists() and SB.probe_dur(clip) > (f1 - f0 - 1) / 30:         # only put together again: the drawn pieces are kept
             return (n, name), (clip, f0, f1)
