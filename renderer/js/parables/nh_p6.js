@@ -25,8 +25,8 @@ const W0 = -26, HULL = -0.35, deckZ = (x) => HULL + 0.62 + 7.4 - 1.15 + 0.55 * M
 async function setup(K_, D) {
   K = K_;
   const L = K.lerp, io = K.ease.inOutSine, P = K.prog, dur = D.duration, N = D.narration, Q = D.quran, end = (q) => q.words[q.words.length - 1].e, mid = (a, b) => (a + b) / 2, mk = (n, i) => N[n].marks[i][1], own = real(K);
-  const T = { last: K.card('hook').end + 0.15, down: mk(0, 16) - 0.10, rest: mid(N[0].end, N[1].start), deck: mid(N[1].end, N[2].start), slope: mid(N[5].end, N[6].start), back: mk(6, 20) - 0.12, hold: mid(N[6].end, Q[0].words[0].s), plea: mid(end(Q[0]), Q[1].words[0].s), turn: mid(end(Q[0]), Q[1].words[0].s), out: K.card('outro').start };
-  if (K.told?.length === 12) { const V = K.told, at = toScene(K); T.hold = at(mid(V[6].end, V[7].start)); T.plea = at(mid(V[8].end, V[9].start)); T.turn = at(mid(V[7].end, V[8].start)); }
+  const T = { last: K.card('hook').end + 0.15, down: mk(0, 16) - 0.10, rest: mid(N[0].end, N[1].start), deck: mid(N[1].end, N[2].start), slope: mid(N[5].end, N[6].start), back: mk(6, 20) - 0.12, hold: mid(N[6].end, Q[0].words[0].s), plea: mid(end(Q[0]), Q[1].words[0].s), out: K.card('outro').start };
+  if (K.told?.length === 12) { const V = K.told, at = toScene(K); T.hold = at(mid(V[6].end, V[7].start)); T.plea = at(mid(V[8].end, V[9].start)); }
   const O = (n) => F.sets[n];
 
   // ---- on the water: a low, long breath of the sea, the last rain
@@ -52,10 +52,10 @@ async function setup(K_, D) {
   // a little haze where the water meets the clouds
   const edge = (c, api, k = 1) => { const m = api.cam, h = Math.hypot(m.f[0], m.f[1]), q = api.project([m.p[0] + m.f[0] / h * 9000, m.p[1] + m.f[1] / h * 9000, W0]), g = c.createLinearGradient(0, q.y - 46, 0, q.y + 60); g.addColorStop(0, 'rgba(150,138,146,0)'); g.addColorStop(0.44, `rgba(150,138,146,${0.22 * k})`); g.addColorStop(1, 'rgba(150,138,146,0)'); c.save(); c.fillStyle = g; c.fillRect(0, q.y - 46, 1080, 106); c.restore(); };
   const say = (t) => 0.35 * (t < T.hold ? Math.max(talk(K, own(t), own(N[2].start), own(N[5].end))) : t < T.plea ? 0 : K.told ? talk(K, own(t), K.told[10].start, K.told[11].end) : onWords(Q[1].words, t, 1));
-  // the camera on the deck: from place to place (x, y, z, zoom), his light always at a given point of the picture; no move at all from T.hold to T.turn, where his answer begins: a new framing, the slope behind his light
+  // the camera on the deck: from place to place (x, y, z, zoom), his light always at a given point of the picture; no move at all from T.hold to T.plea, where his answer begins: a new framing, the slope behind his light
   const CALL = [[T.deck, { x: -1.25, y: 0.35, z: 0, zoom: 1.02 }, 720, 1010], [T.slope + 0.4, { x: 1.2, y: 0, z: 1.5, zoom: 1.10 }, 640, 985]];
-  const DECK = [[T.back - 0.3, { x: 1.4, y: 0.35, z: 0.8, zoom: 1.06 }, 470, 1000], [T.hold - 0.5, { x: -0.05, y: 0, z: 1.6, zoom: 1.13 }, 730, 908], [T.turn, null]];
-  const ANSWER = [[T.turn + 2.5, { x: 1.35, y: 0.05, z: 2.4, zoom: 1.18 }, 350, 862], [T.out + 0.8, { x: -1.45, y: 0.45, z: 0.6, zoom: 1.02 }, 880, 1000]];
+  const DECK = [[T.back - 0.3, { x: 1.4, y: 0.35, z: 0.8, zoom: 1.06 }, 470, 1000], [T.hold - 0.5, { x: -0.05, y: 0, z: 1.6, zoom: 1.13 }, 730, 908], [T.plea, null]];
+  const ANSWER = [[T.plea + 2.5, { x: 1.35, y: 0.05, z: 2.4, zoom: 1.18 }, 350, 862], [T.out + 0.8, { x: -1.45, y: 0.45, z: 0.6, zoom: 1.02 }, 880, 1000]];
   const path = (way, t) => { let k = 0; while (k < way.length - 2 && t >= way[k + 1][0]) k++; const [a, A, ax, ay] = way[k][1] ? way[k] : [way[k][0], ...way[k - 1].slice(1)], [b, B, bx, by] = way[k + 1][1] ? way[k + 1] : [way[k + 1][0], A, ax, ay], u = io(P(t, a, b)), g = io(P(t, T.out, dur));
     return aim(F.sets.nuh_land_dawn, 'd2', { x: L(A.x, B.x, u), y: L(A.y, B.y, u), z: L(A.z, B.z, u) + 0.2 * g, zoom: L(A.zoom, B.zoom, u) }, [spot[0], spot[1], spot[2] + 0.9], L(ax, bx, u), L(ay, by, u)); };
   const deck = (a, b, way) => base({ a, b, set: 'nuh_land_dawn', id: 'd2', layers: ['water', 'land', 'ship'], grade: FIRST, world: () => ({ z: -W0 }), water: (t) => bay.at(own(t) + 200, DAWN), focus: { dist: 7.6, k: 0.5 }, cam: (u, t) => path(way, t), under: (c, api, t) => { edge(c, api); gloss(c, api, spot, 1 + 0.10 * Math.sin(own(t) * 1.3)); }, cast: (t) => [light('nuh', 0, { at: spot, tilt: 0.014 * Math.sin(own(t) * 1.1), say: say(t) })] });
@@ -68,8 +68,8 @@ async function setup(K_, D) {
     base({ a: T.rest, b: T.deck, set: 'nuh_land_still', id: 'm1', layers: ['water', 'land', 'ship'], grade: STILL, world: () => ({ z: -W0 }), water: (t) => far.at(own(t) + 60, LOW), cam: (u) => ({ x: L(2, -1, u), z: L(4, 9, io(u)), yaw: L(-0.4, 0.5, u), pitch: L(2.6, 3.4, io(u)), zoom: L(1.42, 1.54, io(u)) }), under: (c, api, t) => mist(c, api, t, 0.16, W0, '186,196,200') }),
     deck(T.deck, T.slope, CALL),
     base({ a: T.slope, b: T.back, set: 'nuh_land_dawn', id: 'h2', layers: ['water', 'land', 'ship'], grade: FIRST, world: () => ({ z: -W0 }), water: (t) => bay.at(own(t) + 200, DAWN), cam: (u) => ({ x: L(-2.8, 3.0, io(u)), y: L(0.4, 0, u), z: L(0.4, 5, io(u)), yaw: L(-1.5, 1.5, io(u)), pitch: L(0.4, -0.4, u), zoom: L(1.05, 1.14, io(u)) }), under: (c, api) => edge(c, api), cast: () => [light('nuh', 0, { at: spot })] }),
-    deck(T.back, T.turn, DECK),
-    deck(T.turn, dur + 1, ANSWER),
+    deck(T.back, T.plea, DECK),
+    deck(T.plea, dur + 1, ANSWER),
   ];
   F = await film(K, D, { base: D.base3d, sets: { nuh_flood: ['f1'], nuh_land_still: ['m1', 's1'], nuh_land_dawn: ['d2', 'h2'] }, shots });
 }
