@@ -397,13 +397,17 @@ def reviewer_notes(story, part):
     return [x for pt in ([part] if part else story["parts"]) for x in notes.get(str(pt["n"]), [])]
 
 
-def notes_page(notes, size):
-    """The reviewer's notes as a page of the review sheet (Arabic, right to left)."""
+def notes_pages(notes, size):
+    """The reviewer's notes as pages of the review sheet (Arabic, right to left); a note is never cut in two."""
     from PIL import Image, ImageDraw, ImageFont
-    page = Image.new("RGB", size, (240, 236, 228)); d = ImageDraw.Draw(page)
     font = lambda px: ImageFont.truetype(str(ROOT / "renderer" / "fonts" / "ScheherazadeNew-Regular.ttf"), px)   # noqa: E731
-    head, body, x, y = font(46), font(34), size[0] - 70, 60
-    d.text((x, y), "ملاحظات للمراجع", font=head, fill=(31, 77, 63), anchor="ra", direction="rtl", language="ar"); y += 110
+    head, body, x, pages = font(46), font(34), size[0] - 70, []
+
+    def new_page():
+        page = Image.new("RGB", size, (240, 236, 228)); pages.append(page); d = ImageDraw.Draw(page)
+        d.text((x, 60), "ملاحظات للمراجع" + (" (تتمة)" if len(pages) > 1 else ""), font=head, fill=(31, 77, 63), anchor="ra", direction="rtl", language="ar")
+        return d, 170
+    d, y = new_page()
     for i, note in enumerate(notes, 1):
         line, lines = "", []
         for w in f"{str(i).translate(AR_DIGITS)}. {note}".split():
@@ -411,12 +415,14 @@ def notes_page(notes, size):
                 lines.append(line); line = w
             else:
                 line = f"{line} {w}".strip()
+        if y + 62 * (len(lines) + 1) > size[1] - 40 and y > 170:
+            d, y = new_page()
         for ln in lines + [line]:
             d.text((x, y), ln, font=body, fill=(40, 40, 40), anchor="ra", direction="rtl", language="ar"); y += 62
         y += 34
-    if y > size[1]:
-        raise SystemExit("the reviewer's notes do not fit on one page")
-    return page
+        if y - 34 > size[1]:
+            raise SystemExit(f"reviewer's note {i} is longer than a page")
+    return pages
 
 
 def review_pdf(video, pdf, n=12, cols=4, notes=()):
@@ -438,7 +444,7 @@ def review_pdf(video, pdf, n=12, cols=4, notes=()):
     sheet = Image.new("RGB", (cols * w + (cols + 1) * 16, rows * h + (rows + 1) * 16), (240, 236, 228))
     for i, im in enumerate(frames):
         sheet.paste(im, (16 + (i % cols) * (w + 16), 16 + (i // cols) * (h + 16)))
-    sheet.save(pdf, "PDF", resolution=100, save_all=True, append_images=[notes_page(notes, sheet.size)] if notes else [])
+    sheet.save(pdf, "PDF", resolution=100, save_all=True, append_images=notes_pages(notes, sheet.size) if notes else [])
 
 
 def cmd_publish(story, upload=False, out=None, movie=False):
