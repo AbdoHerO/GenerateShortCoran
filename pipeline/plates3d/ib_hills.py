@@ -169,7 +169,7 @@ def lamp(s, x, y, lit, layer="gear"):
     o.data.materials.append(v._M["jar"]); o.location = (x, y, g + 0.142); o.scale = (1.25, 1.0, 1.1); s.add(o, layer)
     if lit:
         f = v.lathe("flame", [(0.0, 0), (0.010, 0.006), (0.015, 0.022), (0.010, 0.045), (0.0, 0.070)], v.glow_mat(150.0, (1.0, 0.62, 0.25)), 14); f.location = (x + 0.085, y, g + 0.198); s.add(f, layer)
-        s.lamp((x + 0.06, y - 0.02, g + 0.46), 26 * lit, (1.0, 0.60, 0.28), 0.10)
+        s.lamp((x + 0.06, y - 0.02, g + 0.60), 26 * lit, (1.0, 0.60, 0.28), 0.10)
 
 
 def rock(s, x, y, size, seed, layer="back", mat=None, sink=0.28):

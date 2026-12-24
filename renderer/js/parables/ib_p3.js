@@ -40,10 +40,10 @@ async function setup(K_, D) {
   const wind = (c, api, t, q) => dust(c, K, api, t, { at: q, t0: -4, t1: dur, n: 70, spread: [9, 5], rise: 0.35, wind: 0.8, size: 0.9, a: 0.09, life: 5, col: '240,224,196' });
   const on = (id) => ({ set: id === 'i3' ? 'ib_hall_door' : 'ib_hall', id, grade: INSIDE, drift: 0.0005 }), open = (id) => ({ set: 'ib_hall_out', id, grade: BRIGHT, drift: 0.0007 });
 
-  // the men: [man, x, y, wool, options]. Two at his side in every shot of the hall: one man alone there could be taken for his father, who is not drawn
-  const SIDES = [...BESIDE, ['villager2', 1.92, 9.05, 'c'], ['villager3', 1.30, 9.75, 'b']], SOFT = [['villager1', -0.42, 5.15, 'd', { blur: 9, shade: 0.72 }], ['villager3', 1.98, 5.35, 'a', { blur: 9, shade: 0.72 }]];
-  const FACING = [['villager1', 0.72, 4.05, 'a'], ['villager2', -1.14, 3.36, 'c'], ['villager3', 0.18, 2.35, 'd'], ['villager1', 2.02, 2.10, 'b'], ['villager2', -1.60, 6.15, 'b', { blur: 9, shade: 0.75 }]];      // before the door, turned to him
-  const ENDS = [['villager1', 2.25, 2.90, 'a'], ['villager3', 1.75, 2.10, 'd', { mirror: true }], ['villager2', -1.42, 2.30, 'c']];
+  // the men: [man, x, y, wool, options]. Two at his side in every shot of the hall: one man alone there, or the finer coat of elder1, could be taken for his father, who is not drawn
+  const SIDES = [...BESIDE, ['villager3', 1.92, 9.05, 'c'], ['villager1', 1.30, 9.75, 'b', { mirror: true }]], SOFT = [['villager1', -0.42, 5.15, 'd', { blur: 9, shade: 0.72 }], ['villager3', 1.98, 5.35, 'a', { blur: 9, shade: 0.72 }]];
+  const FACING = [['villager1', 0.72, 4.05, 'a'], ['villager3', -1.14, 3.36, 'c'], ['elder1', 0.18, 2.35, 'd'], ['villager1', 2.02, 2.10, 'b'], ['elder1', -1.60, 6.15, 'b', { blur: 9, shade: 0.75 }]];      // before the door, turned to him
+  const ENDS = [['villager1', 2.25, 2.90, 'a'], ['villager3', 1.75, 2.10, 'd', { mirror: true }], ['villager3', -1.42, 2.30, 'c']];
   const way = (t) => { const e = K.prog(t, T.place - 1, T.ask + 2); return [L(6.0, 1.35, e), L(-4.8, -1.60, e)]; };                                // outside: slowly over the open land towards the door
   const hall = (t, o = {}, near = SOFT, side = SIDES) => together([him(t, o), ...stands(P, side), ...stands(P, near)]), door = (list) => () => together(stands(P, list, 'door'));
 

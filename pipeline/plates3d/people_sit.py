@@ -9,7 +9,8 @@ symmetry, a foot in its sandal under the hem. Three postures, two men each (thei
   lean    he leans on one hand beside him, the other lies on the half raised knee
   hands   both hands on his knees, bent forward a little and turned to his neighbour
 Actions (people3d.js): stand  at rest, sitting: he breathes and slowly turns the head;  stir  he turns to his neighbour, one hand comes up, open, and goes back (when they are answered).
-Faceless adult men as always."""
+Faceless adult men as always. No beard and no round white cap on this people (lead, 24 Dec: they worship idols and stars; both read as signs of a Muslim of today): a wound cloth or a tied one.
+Build all six: one simulation of 2 minutes for each build, then about 20 small drawings a man."""
 import math
 import sys
 from pathlib import Path
@@ -31,7 +32,7 @@ SIT = {
     "knee": dict(legs=SEAT + [(V(.10, 0, .17), V(.215, -.245, .490), .090), (V(.215, -.245, .490), V(.215, -.385, .11), .076), (V(-.10, 0, .165), V(-.345, -.195, .165), .120), (V(-.345, -.195, .155), V(-.03, -.345, .105), .092)],
                  foot={"L": (V(.215, -.390, .080), 14)}, yaw=-36,
                  pose=dict(pel=V(0, .02, -.775), pelR=V(0, -4, 0), spi=V(0, 12, 0), che=V(-6, 9, 3), hed=V(4, -8, -3), HL=V(.165, -.345, .548), PL=V(.80, .35, -.60), FL=V(-.42, -.66, -.62), NL=V(-.25, .70, -.66), HR=V(-.285, -.215, .262), PR=V(-.80, .35, -.10), FR=V(.36, -.86, -.32), NR=V(.05, -.32, -.94)),
-                 stir=dict(HL=V(.165, -.385, .640), FL=V(-.30, -.86, .30), NL=V(-.55, .10, .82), che=V(4, 7, 2), hed=V(26, -5, -2)), hand="L"),
+                 stir=dict(HL=V(.200, -.395, .600), FL=V(-.30, -.86, .30), NL=V(-.55, .10, .82), che=V(4, 7, 2), hed=V(26, -5, -2)), hand="L"),
     "lean": dict(legs=SEAT + [(V(.10, 0, .17), V(.255, -.215, .345), .100), (V(.255, -.215, .345), V(.215, -.425, .105), .085), (V(-.10, 0, .165), V(-.330, -.215, .165), .120), (V(-.330, -.215, .155), V(-.01, -.330, .105), .092)],
                  foot={"L": (V(.215, -.425, .080), 20)}, yaw=-24,
                  pose=dict(pel=V(0, .02, -.775), pelR=V(0, -6, -3), spi=V(0, 2, -8), che=V(8, 4, -7), hed=V(-4, -4, 10), HR=V(-.480, .085, .105), PR=V(-.35, .90, .10), FR=V(-.62, -.72, -.30), NR=V(-.05, -.32, -.94), HL=V(.245, -.270, .412), PL=V(.85, .40, -.45), FL=V(-.12, -.72, -.68), NL=V(-.10, .60, -.78)),
@@ -39,7 +40,7 @@ SIT = {
     "hands": dict(legs=SEAT + [(V(.10, 0, .17), V(.340, -.205, .225), .118), (V(.340, -.205, .215), V(.05, -.390, .110), .092), (V(-.10, 0, .17), V(-.300, -.230, .285), .108), (V(-.300, -.230, .280), V(-.215, -.415, .105), .088)],
                   foot={"R": (V(-.215, -.415, .080), -12)}, yaw=-50,
                   pose=dict(pel=V(0, .02, -.775), pelR=V(0, 0, 0), spi=V(6, 13, 0), che=V(9, 13, -2), hed=V(10, -14, 3), HL=V(.335, -.255, .312), PL=V(.75, .55, -.45), FL=V(-.15, -.80, -.58), NL=V(-.10, .56, -.82), HR=V(-.290, -.285, .372), PR=V(-.75, .55, -.45), FR=V(.20, -.78, -.60), NR=V(.10, .58, -.80)),
-                  stir=dict(HR=V(-.250, -.390, .485), FR=V(.16, -.94, .18), NR=V(.58, .10, .80), che=V(2, 9, -1), hed=V(30, -9, 2)), hand="R"),
+                  stir=dict(HR=V(-.285, -.345, .445), FR=V(.16, -.94, .18), NR=V(.58, .10, .80), che=V(2, 9, -1), hed=V(30, -9, 2)), hand="R"),
 }
 
 
@@ -67,7 +68,7 @@ def a_stir(t, w):
 
 
 P.ACTIONS["stand"] = dict(pose=a_rest, lead=4.0, t=[2.4 * i / 7 for i in range(8)], fps=2.9, loop=[0, 7], mode="pingpong", swing=3.1, yaw=-36)
-P.ACTIONS["stir"] = dict(pose=a_stir, lead=4.0, t=[.95 * i / 9 for i in range(9)] + P.swing(.95, 1.4, 4), fps=9 / .95, loop=[9, 13], mode="pingpong", swing=1.4, yaw=-36)
+P.ACTIONS["stir"] = dict(pose=a_stir, lead=4.0, t=[.95 * i / 8 for i in range(8)] + P.swing(.95, 1.4, 3), fps=8 / .95, loop=[8, 11], mode="pingpong", swing=1.4, yaw=-36)
 
 # ------------------------------------------------------------------ the men
 KNEE = dict(sit="knee", tall=1.02, girth=1.08, seed=151, hem=.14, flare=.262, cuff=.070, turn=(-14, 8))
@@ -77,9 +78,9 @@ does = ("stand", "stir")
 MEN = {
     "hearer1": dict(KNEE, does=does, skin="#93694f", base="#d9cbab", trim="#7b3b2a", trim_w=.030, coat=dict(col="#74392a", trim="#c39a58"), head=dict(wound="#efe6d0", end=-152, tail=.13)),
     "hearer2": dict(LEAN, does=does, skin="#7f5a45", base="#4f4a45", trim="#c9a768", trim_w=.028, sash=dict(col="#b8772f"), head=dict(wound="#c9b58c", end=150, tail=.12)),
-    "hearer3": dict(HANDS, does=does, skin="#a37a60", base="#5f6a52", trim="#e2d3a8", trim_w=.028, sash=dict(col="#e3d3ac"), head=dict(cap="#f0e8d6")),
-    "hearer4": dict(KNEE, does=does, skin="#7f5a45", base="#c2a05c", trim="#5b3325", trim_w=.028, sash=dict(col="#4a2c20"), head=dict(cap="#e6dabd")),
-    "hearer5": dict(LEAN, does=does, skin="#9c745b", beard="#2b1c15", base="#cfc0a0", trim="#5c4030", trim_w=.030, coat=dict(col="#59503f", trim="#a98a58"), head=dict(wound="#8a4a30", end=-150, tail=.12)),
+    "hearer3": dict(HANDS, does=does, skin="#a37a60", base="#5f6a52", trim="#e2d3a8", trim_w=.028, sash=dict(col="#e3d3ac"), head=dict(wound="#a9793f", end=-154, tail=.12)),
+    "hearer4": dict(KNEE, does=does, skin="#7f5a45", base="#c2a05c", trim="#5b3325", trim_w=.028, sash=dict(col="#4a2c20"), head=dict(kerchief="#6d4a36")),
+    "hearer5": dict(LEAN, does=does, skin="#9c745b", base="#cfc0a0", trim="#5c4030", trim_w=.030, coat=dict(col="#59503f", trim="#a98a58"), head=dict(wound="#8a4a30", end=-150, tail=.12)),
     "hearer6": dict(HANDS, does=does, skin="#a88068", base="#74302a", trim="#dcc088", trim_w=.030, sash=dict(col="#cdb27c"), head=dict(wound="#e2d6b8", end=152, tail=.13)),
 }
 P.MEN.update(MEN)
@@ -145,22 +146,12 @@ def simulate(man, action, times=None, tag=None):
 # ------------------------------------------------------------------ the drawn man
 class Man(Base):
     def __init__(self, man):
-        super().__init__(man); (v, f), _ = P.foot_mesh(False)
+        super().__init__(man); (v, f), _ = P.foot_mesh(False); v = v * V(1, 1, 1); up = v[:, 2] > .004; v[up] = v[up] * V(.55, .55, 0) + V(0, .012 * .45, .004)
         for s, k in ((1, "L"), (-1, "R")):                                                          # no shin: it would stand up through the cloth
             m = self.o["foot" + k].data.materials[0]; P.bpy.data.objects.remove(self.o["foot" + k]); self.put("foot" + k, v * V(s, 1, 1) + P.J["foot" + k], f if s > 0 else [q[::-1] for q in f], m)
-        if self.w.get("beard"):
-            self.beard()
-
-    def beard(self):
-        """A short beard round the jaw: hair only, the face stays empty."""
-        hv, hf = P.head_mesh(False); x, y, z = np.abs(hv[:, 0]), hv[:, 1], hv[:, 2]; top = np.interp(x, [0, .030, .055, .075, .090, .10], [1.520, 1.526, 1.548, 1.580, 1.620, 1.640]); m = sm(-.004, .010, top - z) * sm(.050, .020, y) * sm(1.462, 1.470, z); keep = m > .01
-        F = [q for q in hf if all(keep[i] for i in q)]; use = np.unique(np.array([i for q in F for i in q])); idx = -np.ones(len(hv), int); idx[use] = np.arange(len(use)); d = hv - V(0, .0, 1.60); d /= np.linalg.norm(d, axis=1, keepdims=True); v = hv + d * (.0125 * m - .0015)[:, None] * (1 + .25 * np.sin(hv[:, :1] * 310) * np.sin(hv[:, 2:] * 170))
-        self.put("beard", v[use], [[int(idx[i]) for i in q] for q in F], P.flat_mat("beard", self.w["beard"], .85))
 
     def pose(self, action, rv, hs, M, p, t):
         super().pose("listen", rv, hs, M, p, t); k = self.w["tall"]; S = SIT[self.w["sit"]]
-        if "beard" in self.o:
-            self.move("beard", rigid(self.rest["beard"], "head", M) * k)
         for s in "LR":
             kind = "open" if (action == "stir" and s == S["hand"] and t > .30) or (self.w["sit"] == "lean" and s == "R") else "rest"
             for q in ("rest", "open", "grip", "hold", "point"):
@@ -182,7 +173,7 @@ if __name__ == "__main__":
         for q in rest[1:]:
             P.ACTIONS[q.split(":")[1]]["yaw"] = SIT[MEN[q.split(":")[0]]["sit"]]["yaw"]; P.look(Path(rest[0]), [q])
     else:                                                                                           # build man[:action] ...
-        P.PPM = 400
+        P.PPM = 300                                                               # they sit 7-12 m from the camera
         for man in MEN:
             for a in does:
                 if man in rest or f"{man}:{a}" in rest:

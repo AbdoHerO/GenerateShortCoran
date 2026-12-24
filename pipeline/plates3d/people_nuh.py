@@ -129,6 +129,8 @@ MEN = {
     # simple men who sit with their backs to us
     "seated1": dict(does=("sit", "listen"), tall=1.00, girth=1.05, skin="#a37a60", seed=131, base="#b39a74", trim="#8a7050", hem=.16, flare=.26, cuff=.074, look=(3, 0, 2), sash=dict(col="#5a3626"), head=dict(wound="#e2d3b2", end=160, tail=.10)),
     "seated2": dict(does=("sit", "listen"), tall=.97, girth=1.10, skin="#93694f", seed=139, base="#8a6a4a", trim="#6a4e36", hem=.16, flare=.26, cuff=.074, look=(-7, 4, -4), knee=True, sash=dict(col="#c9a769"), head=dict(cap="#d9c79c")),
+    # the same man in a wound cloth, for Ibrahim's people (Parts 1 and 2), who wear no round cap; only his back
+    "seated3": dict(does=("sit",), tall=.98, girth=1.08, skin="#93694f", seed=139, base="#8a6a4a", trim="#6a4e36", hem=.16, flare=.26, cuff=.074, look=(-7, 4, -4), sash=dict(col="#c9a769"), head=dict(wound="#a98d62", end=-162, tail=.13)),
 }
 P.MEN.update(MEN)
 
