@@ -1,8 +1,8 @@
-# True stories: progress (generated 2026-12-24 14:49 UTC by `pipeline/tales_progress.py`)
+# True stories: progress (generated 2026-12-24 15:12 UTC by `pipeline/tales_progress.py`)
 
 `built` counts films on this machine (out/ is not committed); `draft` = uploaded to Creative Hub (`publish/ledger_podcast_reels.json`).
 
-**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 43 · uploaded 50 of 72
+**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 46 · uploaded 52 of 72
 
 | id | title | desktop | reel | style | words | gate | texts | desktop film | reel |
 |---|---|---|---|---|---|---|---|---|---|
@@ -21,7 +21,7 @@
 | m07 | دمعة ثم ابتسامة | 60 s | 60 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | r01 | إبرة كل أسبوعين | 135 s | 135 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | r02 | قبر على الجبل | 95 s | 95 s | cinematic_25d | yes | PASSED | yes | draft | draft |
-| r03 | عجين تحت الحذاء | 77 s | 77 s | diorama_3d | yes | PASSED | yes | - | - |
+| r03 | عجين تحت الحذاء | 77 s | 77 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | r04 | أرض بربع الثمن | 105 s | 105 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | r05 | رداء الملك | 167 s | 167 s | shadow_play | yes | PASSED | yes | draft | draft |
 | r06 | رصاصة في السوق | 160 s | 160 s | cinematic_25d | yes | PASSED | yes | draft | draft |
@@ -37,7 +37,7 @@
 | t01 | واحد من ثلاثين | 549 s | 172 s | cinematic_25d | yes | PASSED | yes | - | - |
 | t02 | وعد الطبيب | 250 s | 172 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | t03 | أمي التي لم أعرفها | 253 s | 173 s | shadow_play | yes | PASSED | yes | draft | draft |
-| t04 | البحث عن فرح | 621 s | 171 s | diorama_3d | yes | PASSED | yes | - | - |
+| t04 | البحث عن فرح | 621 s | 171 s | diorama_3d | yes | PASSED | yes | - | built |
 | t05 | رقم في المنام | 351 s | 172 s | cinematic_25d | yes | PASSED | yes | - | - |
 | t06 | الحافلة الثانية | 362 s | 175 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | t07 | السجين العشرون | 492 s | 172 s | shadow_play | yes | PASSED | yes | draft | draft |
