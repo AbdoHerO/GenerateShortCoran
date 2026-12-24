@@ -1,0 +1,512 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/story-20261224-073827.zip",
+ "badges": [
+  {
+   "name": "قصص الأنبياء",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "يونس عليه السلام",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "YouTube version",
+   "color": "#7C3AED"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Long video",
+   "color": "#BE185D"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Story YouTube - يونس عليه السلام - 1-6 رحيل إلى البحر - yunus_part1_yt",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/yunus",
+   "badges": [
+    "قصص الأنبياء",
+    "يونس عليه السلام",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "يونس عليه السلام · الجزء ١ من ٦: رحيل إلى البحر | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "يونس عليه السلام · الجزء ١ من ٦: رحيل إلى البحر\nسورة الأنبياء ٨٧ · سورة الصافات ١٤٠\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nتابع الجزء التالي 👇\n\nYunus (peace be upon him) · part 1/6: Leaving for the sea\nSurah Al-Anbya 87 · Surah As-Saffat 140 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_يونس #سورة_الأنبياء #سورة_الصافات #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "يونس عليه السلام · الجزء ١ من ٦: رحيل إلى البحر\nسورة الأنبياء ٨٧ · سورة الصافات ١٤٠\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nتابع الجزء التالي 👇\n\nYunus (peace be upon him) · part 1/6: Leaving for the sea\nSurah Al-Anbya 87 · Surah As-Saffat 140 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_يونس #سورة_الأنبياء #سورة_الصافات #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Yunus (peace be upon him) (Surah Al-Anbya 87 · Surah As-Saffat 140). An AI Arabic voice reads Tafsir Al-Muyassar and Tafsir As-Sa'di. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it)."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "yunus",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] yunus_part1_yt · verbatim slices of Tafsir Al-Muyassar and Tafsir As-Sa'di · Surah Al-Anbya 87 · Surah As-Saffat 140 · video sha256 f58070c2020e",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part1_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part1_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part1_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part1_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Story YouTube - يونس عليه السلام - 2-6 وسط الأمواج - yunus_part2_yt",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/yunus",
+   "badges": [
+    "قصص الأنبياء",
+    "يونس عليه السلام",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "يونس عليه السلام · الجزء ٢ من ٦: وسط الأمواج | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "يونس عليه السلام · الجزء ٢ من ٦: وسط الأمواج\nسورة الصافات ١٤١–١٤٢\n\nالقصة بصوت الراوي من التفسير الميسر\nتابع الجزء التالي 👇\n\nYunus (peace be upon him) · part 2/6: Among the waves\nSurah As-Saffat 141–142 · narration: Tafsir Al-Muyassar (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_يونس #سورة_الصافات #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "يونس عليه السلام · الجزء ٢ من ٦: وسط الأمواج\nسورة الصافات ١٤١–١٤٢\n\nالقصة بصوت الراوي من التفسير الميسر\nتابع الجزء التالي 👇\n\nYunus (peace be upon him) · part 2/6: Among the waves\nSurah As-Saffat 141–142 · narration: Tafsir Al-Muyassar (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_يونس #سورة_الصافات #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Yunus (peace be upon him) (Surah As-Saffat 141–142). An AI Arabic voice reads Tafsir Al-Muyassar. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it).\n- الحوت يظهر ظلا بعيدا من دون تفاصيل، لأن التفسيرين لا يذكران نوعه. ومن على السفينة رجال بلا وجوه، ولا يُصوَّر الإلقاء في البحر."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "yunus",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] yunus_part2_yt · verbatim slices of Tafsir Al-Muyassar · Surah As-Saffat 141–142 · video sha256 1a7c13b8e94c",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part2_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part2_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part2_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part2_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Story YouTube - يونس عليه السلام - 3-6 دعاء في الأعماق - yunus_part3_yt",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/yunus",
+   "badges": [
+    "قصص الأنبياء",
+    "يونس عليه السلام",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "يونس عليه السلام · الجزء ٣ من ٦: دعاء في الأعماق | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "يونس عليه السلام · الجزء ٣ من ٦: دعاء في الأعماق\nسورة الأنبياء ٨٧–٨٨\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nتابع الجزء التالي 👇\n\nYunus (peace be upon him) · part 3/6: A prayer in the deep\nSurah Al-Anbya 87–88 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_يونس #سورة_الأنبياء #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "يونس عليه السلام · الجزء ٣ من ٦: دعاء في الأعماق\nسورة الأنبياء ٨٧–٨٨\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nتابع الجزء التالي 👇\n\nYunus (peace be upon him) · part 3/6: A prayer in the deep\nSurah Al-Anbya 87–88 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_يونس #سورة_الأنبياء #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Yunus (peace be upon him) (Surah Al-Anbya 87–88). An AI Arabic voice reads Tafsir Al-Muyassar and Tafsir As-Sa'di. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it).\n- الآية ٢١:٨٨ متلوة بقرار من صاحب المشروع: كلمة واحدة فيها مكتوبة في نص واجهة quran.com بزيادة تطويل تحت النون الصغيرة، والنص الثاني (Tanzil) من دونها. المطلوب من المراجع: النظر في رسم هذه الكلمة على الشاشة.\n- ظلمة البحر وبطن الحوت تظهر ماء مظلما فقط، ولا يُصوَّر داخل الحوت."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "yunus",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] yunus_part3_yt · verbatim slices of Tafsir Al-Muyassar and Tafsir As-Sa'di · Surah Al-Anbya 87–88 · video sha256 983b0a89082b",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part3_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part3_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part3_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part3_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Story YouTube - يونس عليه السلام - 4-6 نجاة من الشدة - yunus_part4_yt",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/yunus",
+   "badges": [
+    "قصص الأنبياء",
+    "يونس عليه السلام",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "يونس عليه السلام · الجزء ٤ من ٦: نجاة من الشدة | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "يونس عليه السلام · الجزء ٤ من ٦: نجاة من الشدة\nسورة الصافات ١٤٣–١٤٤ · سورة القلم ٤٩–٥٠\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nتابع الجزء التالي 👇\n\nYunus (peace be upon him) · part 4/6: Saved from the distress\nSurah As-Saffat 143–144 · Surah Al-Qalam 49–50 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_يونس #سورة_الصافات #سورة_القلم #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "يونس عليه السلام · الجزء ٤ من ٦: نجاة من الشدة\nسورة الصافات ١٤٣–١٤٤ · سورة القلم ٤٩–٥٠\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nتابع الجزء التالي 👇\n\nYunus (peace be upon him) · part 4/6: Saved from the distress\nSurah As-Saffat 143–144 · Surah Al-Qalam 49–50 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_يونس #سورة_الصافات #سورة_القلم #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Yunus (peace be upon him) (Surah As-Saffat 143–144 · Surah Al-Qalam 49–50). An AI Arabic voice reads Tafsir Al-Muyassar and Tafsir As-Sa'di. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it).\n- بعد كلام السعدي عن النجاة يظهر البحر هادئا عند الفجر ثم أرض خالية من دون ضوئه. ساعة الفجر اختيار للصورة، والتفسيران لا يذكران وقتا."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "yunus",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] yunus_part4_yt · verbatim slices of Tafsir Al-Muyassar and Tafsir As-Sa'di · Surah As-Saffat 143–144 · Surah Al-Qalam 49–50 · video sha256 d403d53dab2c",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part4_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part4_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part4_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part4_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Story YouTube - يونس عليه السلام - 5-6 ظل في أرض خالية - yunus_part5_yt",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/yunus",
+   "badges": [
+    "قصص الأنبياء",
+    "يونس عليه السلام",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "يونس عليه السلام · الجزء ٥ من ٦: ظل في أرض خالية | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "يونس عليه السلام · الجزء ٥ من ٦: ظل في أرض خالية\nسورة الصافات ١٤٥–١٤٦ · سورة القلم ٤٨\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nتابع الجزء التالي 👇\n\nYunus (peace be upon him) · part 5/6: Shade in an empty land\nSurah As-Saffat 145–146 · Surah Al-Qalam 48 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_يونس #سورة_الصافات #سورة_القلم #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "يونس عليه السلام · الجزء ٥ من ٦: ظل في أرض خالية\nسورة الصافات ١٤٥–١٤٦ · سورة القلم ٤٨\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nتابع الجزء التالي 👇\n\nYunus (peace be upon him) · part 5/6: Shade in an empty land\nSurah As-Saffat 145–146 · Surah Al-Qalam 48 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_يونس #سورة_الصافات #سورة_القلم #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Yunus (peace be upon him) (Surah As-Saffat 145–146 · Surah Al-Qalam 48). An AI Arabic voice reads Tafsir Al-Muyassar and Tafsir As-Sa'di. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it).\n- النبتة تظهر مكتملة بعد قطع في الصورة، ولا يُصوَّر نموها. شكلها ورق عريض فوقه لأن الميسر يقول «شجرة من القَرْع».\n- للاستماع: آخر كلمة في المقطع الأول من كلام الراوي «البدن»."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "yunus",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] yunus_part5_yt · verbatim slices of Tafsir Al-Muyassar and Tafsir As-Sa'di · Surah As-Saffat 145–146 · Surah Al-Qalam 48 · video sha256 e026fad3fc70",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part5_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part5_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part5_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part5_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Story YouTube - يونس عليه السلام - 6-6 العودة إلى قومه - yunus_part6_yt",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/yunus",
+   "badges": [
+    "قصص الأنبياء",
+    "يونس عليه السلام",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "يونس عليه السلام · الجزء ٦ من ٦: العودة إلى قومه | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "يونس عليه السلام · الجزء ٦ من ٦: العودة إلى قومه\nسورة الصافات ١٤٧–١٤٨ · سورة يونس ٩٨ · سورة الأنبياء ٨٨\n\nالقصة بصوت الراوي من تفسير السعدي والتفسير الميسر\n\nYunus (peace be upon him) · part 6/6: Back to his people\nSurah As-Saffat 147–148 · Surah Yunus 98 · Surah Al-Anbya 88 · narration: Tafsir As-Sa'di and Tafsir Al-Muyassar (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_يونس #سورة_الصافات #سورة_يونس #سورة_الأنبياء #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "يونس عليه السلام · الجزء ٦ من ٦: العودة إلى قومه\nسورة الصافات ١٤٧–١٤٨ · سورة يونس ٩٨ · سورة الأنبياء ٨٨\n\nالقصة بصوت الراوي من تفسير السعدي والتفسير الميسر\n\nYunus (peace be upon him) · part 6/6: Back to his people\nSurah As-Saffat 147–148 · Surah Yunus 98 · Surah Al-Anbya 88 · narration: Tafsir As-Sa'di and Tafsir Al-Muyassar (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_يونس #سورة_الصافات #سورة_يونس #سورة_الأنبياء #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Yunus (peace be upon him) (Surah As-Saffat 147–148 · Surah Yunus 98 · Surah Al-Anbya 88). An AI Arabic voice reads Tafsir As-Sa'di and Tafsir Al-Muyassar. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it).\n- ترتيب الفيلم يتبع ترتيب النصوص: رجوعه إلى قومه أولا (٣٧:١٤٧)، ثم إيمانهم (٣٧:١٤٨ و١٠:٩٨). قد يفهم المشاهد أن توبتهم كانت بعد رجوعه. لا تقول ذلك صورة ولا جملة. المطلوب رأي المراجع: هل يكفي هذا؟"
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "yunus",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] yunus_part6_yt · verbatim slices of Tafsir As-Sa'di and Tafsir Al-Muyassar · Surah As-Saffat 147–148 · Surah Yunus 98 · Surah Al-Anbya 88 · video sha256 4cae8287180c",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part6_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part6_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part6_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_part6_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Story YouTube - يونس عليه السلام - full - yunus_long_yt",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/yunus",
+   "badges": [
+    "قصص الأنبياء",
+    "يونس عليه السلام",
+    "Long video",
+    "YouTube version",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "يونس عليه السلام · القصة كاملة | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "يونس عليه السلام · القصة كاملة\nسورة الأنبياء ٨٧–٨٨ · سورة الصافات ١٤٠–١٤٨ · سورة القلم ٤٨–٥٠ · سورة يونس ٩٨\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\n\nYunus (peace be upon him) · the full story\nSurah Al-Anbya 87–88 · Surah As-Saffat 140–148 · Surah Al-Qalam 48–50 · Surah Yunus 98 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_يونس #سورة_الأنبياء #سورة_الصافات #سورة_القلم #سورة_يونس #بدون_رياء"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "يونس عليه السلام · القصة كاملة\nسورة الأنبياء ٨٧–٨٨ · سورة الصافات ١٤٠–١٤٨ · سورة القلم ٤٨–٥٠ · سورة يونس ٩٨\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\n\nYunus (peace be upon him) · the full story\nSurah Al-Anbya 87–88 · Surah As-Saffat 140–148 · Surah Al-Qalam 48–50 · Surah Yunus 98 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_يونس #سورة_الأنبياء #سورة_الصافات #سورة_القلم #سورة_يونس #بدون_رياء"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Yunus (peace be upon him) (Surah Al-Anbya 87–88 · Surah As-Saffat 140–148 · Surah Al-Qalam 48–50 · Surah Yunus 98). An AI Arabic voice reads Tafsir Al-Muyassar and Tafsir As-Sa'di. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it).\n- الحوت يظهر ظلا بعيدا من دون تفاصيل، لأن التفسيرين لا يذكران نوعه. ومن على السفينة رجال بلا وجوه، ولا يُصوَّر الإلقاء في البحر.\n- الآية ٢١:٨٨ متلوة بقرار من صاحب المشروع: كلمة واحدة فيها مكتوبة في نص واجهة quran.com بزيادة تطويل تحت النون الصغيرة، والنص الثاني (Tanzil) من دونها. المطلوب من المراجع: النظر في رسم هذه الكلمة على الشاشة.\n- ظلمة البحر وبطن الحوت تظهر ماء مظلما فقط، ولا يُصوَّر داخل الحوت.\n- بعد كلام السعدي عن النجاة يظهر البحر هادئا عند الفجر ثم أرض خالية من دون ضوئه. ساعة الفجر اختيار للصورة، والتفسيران لا يذكران وقتا.\n- النبتة تظهر مكتملة بعد قطع في الصورة، ولا يُصوَّر نموها. شكلها ورق عريض فوقه لأن الميسر يقول «شجرة من القَرْع».\n- للاستماع: آخر كلمة في المقطع الأول من كلام الراوي «البدن».\n- ترتيب الفيلم يتبع ترتيب النصوص: رجوعه إلى قومه أولا (٣٧:١٤٧)، ثم إيمانهم (٣٧:١٤٨ و١٠:٩٨). قد يفهم المشاهد أن توبتهم كانت بعد رجوعه. لا تقول ذلك صورة ولا جملة. المطلوب رأي المراجع: هل يكفي هذا؟"
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "yunus",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] yunus_long_yt · verbatim slices of Tafsir Al-Muyassar and Tafsir As-Sa'di · Surah Al-Anbya 87–88 · Surah As-Saffat 140–148 · Surah Al-Qalam 48–50 · Surah Yunus 98 · video sha256 9a123b980a69",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_long_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_long_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_long_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/yunus/yunus_long_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "yunus_part1_yt",
+  "yunus_part2_yt",
+  "yunus_part3_yt",
+  "yunus_part4_yt",
+  "yunus_part5_yt",
+  "yunus_part6_yt",
+  "yunus_long_yt"
+ ],
+ "_video_sha256": {
+  "yunus_part1_yt": "f58070c2020e0c83f790cb23f7d9e4401bac305373c9ce61963b97bb1a4ff587",
+  "yunus_part2_yt": "1a7c13b8e94c126d9d7eac3faaa19e529ab6630a3c6b3cb2b20c75d4dcbc9a51",
+  "yunus_part3_yt": "983b0a89082bce5b86928e54fa91aebab28f403113097d3e3d6b8e40e03f840c",
+  "yunus_part4_yt": "d403d53dab2cabff7c6dd37ac65b87018093a8ca8d59d9503ead6a165b5c03ca",
+  "yunus_part5_yt": "e026fad3fc70b822875210b5db6f72adba106d278cb9d4caca546705e9046e81",
+  "yunus_part6_yt": "4cae8287180cc09fbef00c8e8005be2ccf0367df54313642c9f3dff7b7b92309",
+  "yunus_long_yt": "9a123b980a692fb85a2dec3f912ff94121d18f567004185c3b8a945dad9ffb40"
+ }
+}
