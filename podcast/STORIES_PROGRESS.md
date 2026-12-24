@@ -1,8 +1,8 @@
-# True stories: progress (generated 2026-12-24 13:33 UTC by `pipeline/tales_progress.py`)
+# True stories: progress (generated 2026-12-24 14:03 UTC by `pipeline/tales_progress.py`)
 
 `built` counts films on this machine (out/ is not committed); `draft` = uploaded to Creative Hub (`publish/ledger_podcast_reels.json`).
 
-**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 34 · uploaded 42 of 72
+**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 38 · uploaded 44 of 72
 
 | id | title | desktop | reel | style | words | gate | texts | desktop film | reel |
 |---|---|---|---|---|---|---|---|---|---|
@@ -24,10 +24,10 @@
 | r03 | عجين تحت الحذاء | 77 s | 77 s | diorama_3d | yes | PASSED | yes | - | - |
 | r04 | أرض بربع الثمن | 105 s | 105 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | r05 | رداء الملك | 167 s | 167 s | shadow_play | yes | PASSED | yes | draft | draft |
-| r06 | رصاصة في السوق | 160 s | 160 s | cinematic_25d | yes | PASSED | yes | - | - |
+| r06 | رصاصة في السوق | 160 s | 160 s | cinematic_25d | yes | PASSED | yes | - | built |
 | r07 | كل شيء يتحرك | 148 s | 148 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | r08 | على الطاولة خياران | 161 s | 161 s | diorama_3d | yes | PASSED | yes | draft | draft |
-| r09 | السهم العاشر | 97 s | 97 s | diorama_3d | yes | PASSED | yes | - | - |
+| r09 | السهم العاشر | 97 s | 97 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | r10 | شاة من القطيع | 49 s | 49 s | shadow_play | yes | PASSED | yes | draft | draft |
 | e01 | جرة العجوز | 114 s | 114 s | shadow_play | yes | PASSED | yes | draft | draft |
 | e02 | تحت سور النيل | 81 s | 81 s | cinematic_25d | yes | PASSED | yes | draft | draft |
@@ -41,4 +41,4 @@
 | t05 | رقم في المنام | 351 s | 172 s | cinematic_25d | yes | PASSED | yes | - | - |
 | t06 | الحافلة الثانية | 362 s | 175 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | t07 | السجين العشرون | 492 s | 172 s | shadow_play | yes | PASSED | yes | draft | draft |
-| t08 | انتهت المقابلة | 565 s | 167 s | diorama_3d | yes | PASSED | yes | - | - |
+| t08 | انتهت المقابلة | 565 s | 167 s | diorama_3d | yes | PASSED | yes | - | built |
