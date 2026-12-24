@@ -28,18 +28,18 @@ _cloth, Base = N._cloth, N.Man
 # legs: lines under the cloth (from, to, how wide); foot: ankle and where the toes point (degrees to his left) of a foot that shows under the hem
 SEAT = [(V(0, .05, .165), V(0, -.02, .165), .175)]
 SIT = {
-    "knee": dict(legs=SEAT + [(V(.10, 0, .17), V(.175, -.255, .475), .092), (V(.175, -.255, .475), V(.185, -.385, .11), .078), (V(-.10, 0, .165), V(-.345, -.195, .165), .120), (V(-.345, -.195, .155), V(-.03, -.345, .105), .092)],
-                 foot={"L": (V(.185, -.385, .080), 8)}, yaw=-36,
-                 pose=dict(pel=V(0, .02, -.775), pelR=V(0, -4, 0), spi=V(0, 12, 0), che=V(-6, 9, 3), hed=V(4, -8, -3), HL=V(.120, -.375, .565), PL=V(.95, -.05, .10), FL=V(-.45, -.62, -.62), NL=V(-.25, .72, -.64), HR=V(-.285, -.215, .262), PR=V(-.80, .35, -.10), FR=V(.36, -.86, -.32), NR=V(.05, -.32, -.94)),
-                 stir=dict(HL=V(.135, -.400, .640), FL=V(-.30, -.86, .30), NL=V(-.55, .10, .82), che=V(4, 7, 2), hed=V(26, -5, -2)), hand="L"),
+    "knee": dict(legs=SEAT + [(V(.10, 0, .17), V(.215, -.245, .490), .090), (V(.215, -.245, .490), V(.215, -.385, .11), .076), (V(-.10, 0, .165), V(-.345, -.195, .165), .120), (V(-.345, -.195, .155), V(-.03, -.345, .105), .092)],
+                 foot={"L": (V(.215, -.390, .080), 14)}, yaw=-36,
+                 pose=dict(pel=V(0, .02, -.775), pelR=V(0, -4, 0), spi=V(0, 12, 0), che=V(-6, 9, 3), hed=V(4, -8, -3), HL=V(.165, -.345, .548), PL=V(.80, .35, -.60), FL=V(-.42, -.66, -.62), NL=V(-.25, .70, -.66), HR=V(-.285, -.215, .262), PR=V(-.80, .35, -.10), FR=V(.36, -.86, -.32), NR=V(.05, -.32, -.94)),
+                 stir=dict(HL=V(.165, -.385, .640), FL=V(-.30, -.86, .30), NL=V(-.55, .10, .82), che=V(4, 7, 2), hed=V(26, -5, -2)), hand="L"),
     "lean": dict(legs=SEAT + [(V(.10, 0, .17), V(.255, -.215, .345), .100), (V(.255, -.215, .345), V(.215, -.425, .105), .085), (V(-.10, 0, .165), V(-.330, -.215, .165), .120), (V(-.330, -.215, .155), V(-.01, -.330, .105), .092)],
                  foot={"L": (V(.215, -.425, .080), 20)}, yaw=-24,
-                 pose=dict(pel=V(0, .02, -.775), pelR=V(0, -6, -3), spi=V(0, 2, -8), che=V(8, 4, -7), hed=V(-4, -4, 10), HR=V(-.480, .085, .105), PR=V(-.35, .90, .10), FR=V(-.62, -.72, -.30), NR=V(-.05, -.32, -.94), HL=V(.215, -.285, .425), PL=V(.92, .25, -.10), FL=V(-.12, -.72, -.68), NL=V(-.10, .60, -.78)),
+                 pose=dict(pel=V(0, .02, -.775), pelR=V(0, -6, -3), spi=V(0, 2, -8), che=V(8, 4, -7), hed=V(-4, -4, 10), HR=V(-.480, .085, .105), PR=V(-.35, .90, .10), FR=V(-.62, -.72, -.30), NR=V(-.05, -.32, -.94), HL=V(.245, -.270, .412), PL=V(.85, .40, -.45), FL=V(-.12, -.72, -.68), NL=V(-.10, .60, -.78)),
                  stir=dict(HL=V(.190, -.360, .520), FL=V(-.22, -.90, .26), NL=V(-.50, .12, .86), che=V(2, 6, -5), hed=V(-26, -2, 8)), hand="L"),
     "hands": dict(legs=SEAT + [(V(.10, 0, .17), V(.340, -.205, .225), .118), (V(.340, -.205, .215), V(.05, -.390, .110), .092), (V(-.10, 0, .17), V(-.300, -.230, .285), .108), (V(-.300, -.230, .280), V(-.215, -.415, .105), .088)],
                   foot={"R": (V(-.215, -.415, .080), -12)}, yaw=-50,
-                  pose=dict(pel=V(0, .02, -.775), pelR=V(0, 0, 0), spi=V(6, 13, 0), che=V(9, 13, -2), hed=V(10, -14, 3), HL=V(.345, -.265, .310), PL=V(.90, .30, .30), FL=V(-.15, -.80, -.58), NL=V(-.10, .56, -.82), HR=V(-.290, -.290, .372), PR=V(-.90, .30, .30), FR=V(.20, -.78, -.60), NR=V(.10, .58, -.80)),
-                  stir=dict(HR=V(-.235, -.395, .500), FR=V(.16, -.94, .18), NR=V(.58, .10, .80), che=V(2, 9, -1), hed=V(30, -9, 2)), hand="R"),
+                  pose=dict(pel=V(0, .02, -.775), pelR=V(0, 0, 0), spi=V(6, 13, 0), che=V(9, 13, -2), hed=V(10, -14, 3), HL=V(.335, -.255, .312), PL=V(.75, .55, -.45), FL=V(-.15, -.80, -.58), NL=V(-.10, .56, -.82), HR=V(-.290, -.285, .372), PR=V(-.75, .55, -.45), FR=V(.20, -.78, -.60), NR=V(.10, .58, -.80)),
+                  stir=dict(HR=V(-.250, -.390, .485), FR=V(.16, -.94, .18), NR=V(.58, .10, .80), che=V(2, 9, -1), hed=V(30, -9, 2)), hand="R"),
 }
 
 
@@ -70,17 +70,17 @@ P.ACTIONS["stand"] = dict(pose=a_rest, lead=4.0, t=[2.4 * i / 7 for i in range(8
 P.ACTIONS["stir"] = dict(pose=a_stir, lead=4.0, t=[.95 * i / 9 for i in range(9)] + P.swing(.95, 1.4, 4), fps=9 / .95, loop=[9, 13], mode="pingpong", swing=1.4, yaw=-36)
 
 # ------------------------------------------------------------------ the men
-KNEE = dict(sit="knee", tall=1.02, girth=1.08, seed=151, hem=.14, flare=.262, cuff=.078, turn=(-14, 8))
+KNEE = dict(sit="knee", tall=1.02, girth=1.08, seed=151, hem=.14, flare=.262, cuff=.070, turn=(-14, 8))
 LEAN = dict(sit="lean", tall=.985, girth=1.12, seed=163, hem=.14, flare=.262, cuff=.076, turn=(-6, 14))
 HANDS = dict(sit="hands", tall=1.00, girth=1.02, seed=179, hem=.14, flare=.258, cuff=.074, turn=(-10, 12))
 does = ("stand", "stir")
 MEN = {
-    "hearer1": dict(KNEE, does=does, skin="#8f5a3e", base="#d9cbab", trim="#7b3b2a", trim_w=.030, coat=dict(col="#74392a", trim="#c39a58"), head=dict(wound="#efe6d0", end=-152, tail=.13)),
-    "hearer2": dict(LEAN, does=does, skin="#7d4d35", base="#4f4a45", trim="#c9a768", trim_w=.028, sash=dict(col="#b8772f"), head=dict(wound="#c9b58c", end=150, tail=.12)),
-    "hearer3": dict(HANDS, does=does, skin="#9a6446", base="#a9683a", trim="#ead7a6", trim_w=.028, sash=dict(col="#e3d3ac"), head=dict(cap="#f0e8d6")),
-    "hearer4": dict(KNEE, does=does, skin="#7d4d35", base="#7c7551", trim="#dccb9c", trim_w=.028, sash=dict(col="#4a2c20"), head=dict(cap="#e6dabd")),
-    "hearer5": dict(LEAN, does=does, skin="#99623f", base="#cfc0a0", trim="#5c4030", trim_w=.030, coat=dict(col="#59503f", trim="#a98a58"), head=dict(wound="#8a4a30", end=-150, tail=.12)),
-    "hearer6": dict(HANDS, does=does, skin="#8a563b", base="#5f3f33", trim="#d0ae72", trim_w=.030, sash=dict(col="#cdb27c"), head=dict(wound="#e2d6b8", end=152, tail=.13)),
+    "hearer1": dict(KNEE, does=does, skin="#93694f", base="#d9cbab", trim="#7b3b2a", trim_w=.030, coat=dict(col="#74392a", trim="#c39a58"), head=dict(wound="#efe6d0", end=-152, tail=.13)),
+    "hearer2": dict(LEAN, does=does, skin="#7f5a45", base="#4f4a45", trim="#c9a768", trim_w=.028, sash=dict(col="#b8772f"), head=dict(wound="#c9b58c", end=150, tail=.12)),
+    "hearer3": dict(HANDS, does=does, skin="#a37a60", base="#5f6a52", trim="#e2d3a8", trim_w=.028, sash=dict(col="#e3d3ac"), head=dict(cap="#f0e8d6")),
+    "hearer4": dict(KNEE, does=does, skin="#7f5a45", base="#c2a05c", trim="#5b3325", trim_w=.028, sash=dict(col="#4a2c20"), head=dict(cap="#e6dabd")),
+    "hearer5": dict(LEAN, does=does, skin="#9c745b", beard="#2b1c15", base="#cfc0a0", trim="#5c4030", trim_w=.030, coat=dict(col="#59503f", trim="#a98a58"), head=dict(wound="#8a4a30", end=-150, tail=.12)),
+    "hearer6": dict(HANDS, does=does, skin="#a88068", base="#74302a", trim="#dcc088", trim_w=.030, sash=dict(col="#cdb27c"), head=dict(wound="#e2d6b8", end=152, tail=.13)),
 }
 P.MEN.update(MEN)
 
@@ -144,8 +144,23 @@ def simulate(man, action, times=None, tag=None):
 
 # ------------------------------------------------------------------ the drawn man
 class Man(Base):
+    def __init__(self, man):
+        super().__init__(man); (v, f), _ = P.foot_mesh(False)
+        for s, k in ((1, "L"), (-1, "R")):                                                          # no shin: it would stand up through the cloth
+            m = self.o["foot" + k].data.materials[0]; P.bpy.data.objects.remove(self.o["foot" + k]); self.put("foot" + k, v * V(s, 1, 1) + P.J["foot" + k], f if s > 0 else [q[::-1] for q in f], m)
+        if self.w.get("beard"):
+            self.beard()
+
+    def beard(self):
+        """A short beard round the jaw: hair only, the face stays empty."""
+        hv, hf = P.head_mesh(False); x, y, z = np.abs(hv[:, 0]), hv[:, 1], hv[:, 2]; top = np.interp(x, [0, .030, .055, .075, .090, .10], [1.520, 1.526, 1.548, 1.580, 1.620, 1.640]); m = sm(-.004, .010, top - z) * sm(.050, .020, y) * sm(1.462, 1.470, z); keep = m > .01
+        F = [q for q in hf if all(keep[i] for i in q)]; use = np.unique(np.array([i for q in F for i in q])); idx = -np.ones(len(hv), int); idx[use] = np.arange(len(use)); d = hv - V(0, .0, 1.60); d /= np.linalg.norm(d, axis=1, keepdims=True); v = hv + d * (.0125 * m - .0015)[:, None] * (1 + .25 * np.sin(hv[:, :1] * 310) * np.sin(hv[:, 2:] * 170))
+        self.put("beard", v[use], [[int(idx[i]) for i in q] for q in F], P.flat_mat("beard", self.w["beard"], .85))
+
     def pose(self, action, rv, hs, M, p, t):
         super().pose("listen", rv, hs, M, p, t); k = self.w["tall"]; S = SIT[self.w["sit"]]
+        if "beard" in self.o:
+            self.move("beard", rigid(self.rest["beard"], "head", M) * k)
         for s in "LR":
             kind = "open" if (action == "stir" and s == S["hand"] and t > .30) or (self.w["sit"] == "lean" and s == "R") else "rest"
             for q in ("rest", "open", "grip", "hold", "point"):
@@ -156,7 +171,7 @@ class Man(Base):
             for q in ("foot", "sole"):
                 o = self.o[q + s]; o.hide_render = not show
                 if show:
-                    at, turn = S["foot"][s]; v = self.rest[q + s] - P.J["foot" + s]; v = v[:, :3] * np.where(v[:, 2:3] > .09, V(.35, .35, .35), V(1, 1, 1)); self.move(q + s, (v @ rot(turn).T + at) * k)
+                    at, turn = S["foot"][s]; self.move(q + s, ((self.rest[q + s] - P.J["foot" + s]) @ rot(turn).T + at) * k)
 
 
 P.Man, P.simulate = Man, simulate

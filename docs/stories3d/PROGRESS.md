@@ -238,7 +238,7 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   - Part 3 YouTube: p3_04 «وأين عقولكم …» no longer told (As-Sa'di's own commentary sounded like Ibrahim's words; the piece stays in the list, unused); p3_03 begins with «ما».
   - Part 1, both versions: new p1_06 «المقام مقام مناظرة، من إبراهيم لقومه» before p1_05, so the denial follows the moon. Part 2 YouTube: p2_04 ends at «السموات والأرض», new p2_05 «مقبلا عليه، معرضا عن من سواه».
   - Part 6 YouTube: new p6_06 «وقالوا: حرقوا إبراهيم بالنار» before the fire. Part 7 YouTube: p7_05 with «ويعلمهم القرآن والسنة».
-  - Sound times of Parts 1 and 6 moved; **Part 3 YouTube still needs new `wind` times** (`ibrahim.json`, from the sea writer).
+  - Sound times of Parts 1 and 6 moved; Part 3 YouTube has its new `wind` times (51.7-58.9).
   - p1_06 listened to in pieces: both words «المقام مقام» are there. **p6_06 (0.75, «حرقوا» heard as «حرق») sent to the owner's ear**: `out/wip/ibrahim_two_sentences.mp3`. No answer = it stays, with a note for the reviewer.
   - Scenes: town writer Parts 1, 2, 6, 7 (light swells only on his own words, seated men, lamp on the ground), sea writer Parts 3, 4 (shots `minds` and `carved` out, doorway men).
 - **Openings, Musa 1-6 and Yunus 1-6 (recitation versions, one picture every 2 s): no torn joint, no seam;** what the check names is sky between palm leaves, reeds and ropes. Nothing changed, the calendar stays.
