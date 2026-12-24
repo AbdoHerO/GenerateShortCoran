@@ -11,12 +11,12 @@ import { SETS, seatFor } from './style_3d_sets.js';
 import { PLACES } from './style_3d_places.js';
 import { dress } from './style_3d_wide.js';
 import { idlePose, walkPose } from '../puppet.js';
-import { VIEW } from './core.js';
+import { VIEW, FX } from './core.js';
 
 // the picture is drawn at 3/4 size: 810 x 1440 for the portrait frame, 1440 x 810 for a wide one. Both are windows on the same stage
 // at the same scale: a person has the same size and the same place in both (x0, y0 = the window's corner, OC = the optical centre)
 const WIDE = VIEW.wide, { x0: VX, y0: VY, w: VW, h: VH } = VIEW, GW = VW * 0.75, GH = VH * 0.75, OC = VH / 2 - (760 - VY), FAR = 200, NEAR = 0.12;
-let rtP, R, scene, cam, SKY, hemi, key, fill, rim, pts, rtS, rtB, rtC, rtB2, rtC2, rtA, rtA2, post, quad, P = {}, gl, FPS, TALE;   // TALE: a film of the true stories (id e05r, e05w); the finished podcast reels keep every pixel
+let rtP, R, scene, cam, SKY, hemi, key, fill, rim, pts, rtS, rtB, rtC, rtB2, rtC2, rtA, rtA2, post, quad, P = {}, gl, FPS, DATA, TALE;   // TALE: a film of the true stories (id e05r, e05w); the finished podcast reels keep every pixel
 const C = (h) => new THREE.Color(h), V3 = () => new THREE.Vector3();
 
 // ================================================================ moods: the hour of the day, outside and in a room
@@ -89,6 +89,15 @@ function bedOf(S, W, A, v) {
   if (p) { const B = BEDS[p.kind]; return { ...B, hd: -1, x: X(p.x), y: (B.y + p.y * PX) * p.s, z: zOf(W, p.depth, 0.34), head: B.head * p.s, yaw: B.yaw * p.dir + cam.userData.yaw * 0.25 }; }
   if (W.beds && Math.abs(W.beds.x - X(x)) < 1.4) return { yaw: 0, ...W.beds }; const low = A.seatH < 30; return { own: low ? 'mat' : 'cot', x: X(x), y: low ? 0.13 : 0.36, z: zOf(W, A.depth, 0.5), yaw: 0, hd: -(A.dir.reduce((d, [tk, q]) => (tk <= t + 0.01 ? q : d), A.dir[0][1])), head: 0.72, w: 0.8, col: '#7A5478', fold: '#F1E6D0' };
 }
+// in the lane of old_town the roofs reach to the edge of the picture: there the stars of a beat are those of the sky itself, not dots before the houses
+const inSky = (v) => TALE && v.set === 'old_town', starry = (S, v) => (inSky(v) ? Math.max(0, ...S.ui.fx.filter((f) => f.kind === 'stars').map((f) => K.env(v.t, f.t0, f.t1, 0.5, 0.6))) : 0);
+// the props whose state the storyboard says
+const given = (S) => (S._given ??= new Set([...(DATA.scenes[S.i].props || []).filter((p) => p.state !== undefined).map((p) => p.id), ...(S.beats || []).filter((b) => b.do === 'prop').map((b) => b.id)]));
+// who was on his knees before a hug stays there while the two come together (the timeline moves both, which would make him get up and walk)
+function kneeling(S, a, v) {
+  const A = S.actors[a.id], H = (A._knelt ??= TALE ? A.gest.filter(([g0, , n]) => n === 'hug' && K.keyed(A.low, g0 - 0.32) > 0.98) : []); if (!H.length) return a;
+  return H.some(([g0, g1]) => v.t > g0 - 0.31 && v.t < g1 - 0.1) ? { ...a, knelt: 1, walking: 0, run: 0, pose: { ...a.pose, drop: 62, lean: a.pose.lean + 0.1 * a.walking } } : { ...a, knelt: 1 };   // knelt: on the knee nearer to the viewer from the start
+}
 // things put down at a height with nothing under them get a small table or a wooden block
 function supports(S) {
   if (S._sup) return S._sup; const out = [];
@@ -116,7 +125,7 @@ function draw(g, S, v) {
   if (W.ceil) W.ceil.visible = cam.position.y < W.ceilY;
 
   // sky and air
-  const su = SKY.material.uniforms, dk = W.stage ? 0.0 : 1; su.hor.value.copy(M.hor); su.mid.value.copy(M.mid); su.up.value.copy(M.up); su.zen.value.copy(M.zen); su.sunC.value.copy(M.sun); su.star.value = M.star; su.moon.value = M.moon; su.k.value = 0.35 + 0.65 * L; su.sunDir.value.set(M.az < 0 ? -0.16 : 0.17, Math.sin(Math.max(6, M.el - 14) * deg), -1).normalize();
+  const su = SKY.material.uniforms, dk = W.stage ? 0.0 : 1; su.hor.value.copy(M.hor); su.mid.value.copy(M.mid); su.up.value.copy(M.up); su.zen.value.copy(M.zen); su.sunC.value.copy(M.sun); su.star.value = M.star * (1 + 0.9 * starry(S, v)); su.moon.value = M.moon; su.k.value = 0.35 + 0.65 * L; su.sunDir.value.set(M.az < 0 ? -0.16 : 0.17, Math.sin(Math.max(6, M.el - 14) * deg), -1).normalize();
   if (W.stage) { for (const n of ['hor', 'mid', 'up', 'zen']) su[n].value.set('#1d1830').lerp(M.zen, 0.12).multiplyScalar(0.6); su.sunC.value.setRGB(0, 0, 0); su.star.value = su.moon.value = 0; }
   scene.fog.color.copy(W.stage ? su.hor.value : M.hor).lerp(M.mid, 0.35 * dk).multiplyScalar(su.k.value); scene.fog.near = W.stage ? 6.2 : room ? 14 : 9; scene.fog.far = W.stage ? 17 : room ? 60 : W.name === 'shore' || W.name === 'mountain' ? 60 : 44; SKY.position.copy(cam.position);
   W.update?.(v, M);
@@ -128,7 +137,7 @@ function draw(g, S, v) {
     const work = v.props.find((p) => !p.holder && ['laptop', 'desk', 'table', 'book', 'phone'].includes(p.kind) && (p.x - a.x) * a.dir > 30 && Math.abs(p.x - a.x) < 270 && (p.kind === 'desk' || p.kind === 'table' || p.y > 60)), bs = a.sit > 0 && !near && builtIn(W, a.x), z = K.lerp(zOf(W, a.depth, 0.5) + (near ? 0.02 : 0), bs ? bs.z : 0, bs ? smooth(0, 1, a.sit) : 0);
     const eg = bed && !near && Math.abs(X(a.x) - bed.x) < 1.4 ? Math.max(a.sit, smooth(0, 0.3, a.lie)) : 0;   // who gets up from the bed sits on its edge
     const tiny = a.gesture === 'hug' && a.ks < 0.8 && v.actors.some((b) => b.gesture === 'hug' && b.ks > 0.8 && Math.abs(b.x - a.x) < 130) ? K.clamp((a.pose.aNear - 0.5) / 0.8) : 0;   // a child in the arms of a grown-up stays in sight
-    posePerson(F, a, S.actors[a.id], v, { x: (eg ? K.lerp(X(a.x), bed.x + 0.12, eg) : X(a.x)) - 0.13 * a.flip * tiny, seat: eg ? bed.y - 0.03 : top, z: eg ? K.lerp(z, bed.z + bed.w / 2 - 0.12, eg) : z + 0.1 * tiny, camYaw: cd.yaw, ride: bs && bs.yaw ? bs : null, bed, surface: work && work.kind !== 'book' && work.kind !== 'phone' ? { y: work.kind === 'laptop' ? work.y * PX + 0.02 : 0.5 + work.y * PX, x: work.x } : null }); fig[a.id] = F; if (W.bob) F.root.position.y += W.bob;
+    posePerson(F, kneeling(S, a, v), S.actors[a.id], v, { x: (eg ? K.lerp(X(a.x), bed.x + 0.12, eg) : X(a.x)) - 0.13 * a.flip * tiny, seat: eg ? bed.y - 0.03 : top, z: eg ? K.lerp(z, bed.z + bed.w / 2 - 0.12, eg) : z + 0.1 * tiny, camYaw: cd.yaw, ride: bs && bs.yaw ? bs : null, bed, surface: work && work.kind !== 'book' && work.kind !== 'phone' ? { y: work.kind === 'laptop' ? work.y * PX + 0.02 : 0.5 + work.y * PX, x: work.x } : null }); fig[a.id] = F; if (W.bob) F.root.position.y += W.bob;
     if (a.seatH < 30 && (W.name === 'majlis' || W.name === 'mosque_in')) F.root.position.y += (W.name === 'majlis' ? 0.08 : 0.0) * a.sit; fade(F, a.alpha);
   }
   for (const s of seats) { const has = Object.values(S.props).some((p) => SEATTOP[p.kind] && Math.abs(p.x[0][1] - s.x) < 150); const bd = bedOf(S, W, S.actors[s.id], v); if (has || builtIn(W, s.x) || (bd && Math.abs(X(s.x) - bd.x) < 1.4) || (s.h < 30 && W.name !== 'majlis' && !W.floorSeat)) continue; const kd = s.h < 30 ? 'floor' : v.set, fn = seatFor(kd) || seatFor('bedroom'); if (seats.find((q) => Math.abs(q.x - s.x) < 40) !== s) continue; const q = auto('seat' + kd, fn); q.position.set(X(s.x), 0.012 * (kd === 'floor' ? 1 : 0), zOf(W, s.depth, 0.5)); q.rotation.y = s.dir * (Math.PI / 2 - 0.62) + cd.yaw * 0.35; q.userData.shadow.scale.set(1.35, 1, 1.25); }
@@ -138,15 +147,16 @@ function draw(g, S, v) {
 
   // props
   let lit = null; const place = (p, held) => {
-    const T = thing(p.kind), ks = p.alpha < 1 ? p.alpha * (1 + 0.22 * Math.sin(p.alpha * Math.PI)) : 1; T.g.rotation.set(0, 0, 0); T.g.scale.setScalar(1); T.g.position.set(0, T.up || 0, 0); T.set?.(p.state, { t: v.t, tau: v.tau, p, S, M, held: !!held }); T.root.scale.setScalar(Math.max(0.001, p.s * ks)); T.root.rotation.set(0, 0, 0); T.shadow.visible = !held; T.thr.visible = false; let z = zOf(W, p.depth, 0.34);
+    const T = thing(p.kind), ks = p.alpha < 1 ? p.alpha * (1 + 0.22 * Math.sin(p.alpha * Math.PI)) : 1; T.g.rotation.set(0, 0, 0); T.g.scale.setScalar(1); T.g.position.set(0, T.up || 0, 0); T.set?.(p.state, { t: v.t, tau: v.tau, p, S, M, held: !!held, given: given(S).has(p.id), sky: TALE && !room && !W.stage }); T.root.scale.setScalar(Math.max(0.001, p.s * ks)); T.root.rotation.set(0, 0, 0); T.shadow.visible = !held; T.thr.visible = false; let z = zOf(W, p.depth, 0.34);
     if (held) { const F = fig[p.holder], a = v.byId[p.holder], H = HOLD[p.kind] || [0.7, 0.15, 0, 0, 0.04]; heldPoint(F, _w); const yaw = F.root.rotation.y; T.root.scale.multiplyScalar(H[0] * (a.ks < 0.8 ? 0.8 : 1)); T.root.rotation.set(H[2] ? -H[2] * Math.cos(H[3]) : 0, yaw + H[3], 0, 'YXZ'); if (H[2]) T.root.rotation.x = H[3] === Math.PI ? H[2] : -H[2]; if (T.near && yaw > 0) T.root.scale.x *= -1;   // (near: its +x end, the head of a baby, on the side of the viewer)
       _q.set(Math.sin(yaw), 0, Math.cos(yaw)).multiplyScalar(H[4]); T.root.position.copy(_w).add(_q); T.root.position.y -= H[1] * T.root.scale.y / H[0]; if (T.lift) T.root.position.y += T.lift;
       const hs = S.props[p.id].holder, i = hs.reduce((m, h, j) => (h[0] <= v.t ? j : m), 0), pr = i > 0 ? fig[hs[i - 1][1]] : null, u = i > 0 ? K.sm(K.clamp((v.t - hs[i][0]) / 0.28)) : 1; if (pr && u < 1) { heldPoint(pr, _w); _w.y -= H[1] * p.s; T.root.position.lerpVectors(_w, _q.copy(T.root.position), u); }
     } else {
       let y = p.y * PX, wallM = room && z <= W.wallZ + 0.36 && WALL.has(p.kind); const s = byX(p); let yaw = (T.yaw ?? -0.2) * (T.side ? 1 : p.dir); if ((p.kind === 'chair' || p.kind === 'wheelchair') && s) yaw = s.dir * (Math.PI / 2 - 0.62) + cd.yaw * 0.35; else if (p.kind === 'chair') yaw = p.dir * (Math.PI / 2 - 0.75); if (p.kind === 'bench' || p.kind === 'table' || p.kind === 'desk') yaw = -0.08 * p.dir;
       if (p.kind === 'laptop' || p.kind === 'book_stand') { const u = v.actors.filter((a) => Math.abs(a.x - p.x) < 300 && Math.abs(a.depth - p.depth) < 0.9).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0]; yaw = u ? (u.x < p.x ? -1.02 : 1.02) : -0.3 * p.dir; } if (T.side && p.dir < 0) yaw = Math.PI - yaw; if (HANG.has(p.kind)) yaw = -0.08 * p.dir; if (wallM) { yaw = 0; z = W.wallZ + 0.07; }
-      if (T.abs) yaw = 0; if (T.wide) z += 0; T.root.position.set(X(p.x), y, z); T.root.rotation.y = yaw + (wallM || T.abs || T.wide ? 0 : cd.yaw * 0.25);
-      const air = ['sun', 'moon', 'cloud', 'heart'].includes(p.kind), hang = !wallM && HANG.has(p.kind) && (air || p.y > BIGY); T.thr.visible = hang; if (hang) T.thr.position.y = (TOP[p.kind] ?? T.h) - 0.02; T.shadow.visible = !hang && !wallM && !T.abs && !T.wide; T.shadow.material.opacity = T.shadow.userData.a * (0.6 + 0.4 * L); T.shadow.position.y = 0.012 / T.root.scale.y;
+      if (T.abs) yaw = 0; if (T.wide) z += 0; T.root.position.set(X(p.x), y, z); const far = TALE && p.kind === 'moon' && !room && !W.stage; T.root.rotation.y = yaw + (wallM || T.abs || T.wide ? 0 : cd.yaw * 0.25);
+      const air = ['sun', 'moon', 'cloud', 'heart'].includes(p.kind), hang = !far && !wallM && HANG.has(p.kind) && (air || p.y > BIGY); T.thr.visible = hang; if (hang) T.thr.position.y = (TOP[p.kind] ?? T.h) - 0.02; T.shadow.visible = !hang && !wallM && !T.abs && !T.wide && !far; T.shadow.material.opacity = T.shadow.userData.a * (0.6 + 0.4 * L) * (T.foot ?? 1); T.shadow.position.y = 0.012 / T.root.scale.y;
+      if (far) { T.root.position.set((p.x - 540) / 2070, Math.tan(K.lerp(5.5, 12, K.clamp((p.y - 500) / 500)) * deg), -1).multiplyScalar(70).add(cam.position); T.root.scale.multiplyScalar(8); T.root.rotation.y = 0; }   // the moon out of doors stands in the sky behind the roofs
       const hs = S.props[p.id].holder, i = hs.reduce((m, h, j) => (h[0] <= v.t ? j : m), 0), pr = i > 0 ? fig[hs[i - 1][1]] : null, u = i > 0 ? K.clamp((v.t - hs[i][0]) / 0.3) : 1; if (pr && u < 1) { heldPoint(pr, _w); T.root.position.lerpVectors(_w, _q.set(X(p.x), y, z), u * u); T.shadow.visible = false; }
     }
     if (T.light && p.state > 0.04 && !lit) lit = [T.root.position.x + (T.ahead || 0) * p.s * (p.dir || 1), T.root.position.y + T.light * T.root.scale.y, T.root.position.z + (T.ahead ? 0.8 : 0.22), (held ? 1.0 : 3.3) * K.clamp(p.state) * (0.5 + 0.5 * L)];
@@ -217,11 +227,12 @@ function buildPost() {
 
 export default {
   sets: Object.keys(ALL),
+  fx: { stars: (g, v, e) => { if (!inSky(v)) FX.stars(g, v, e); } },
   LOOK: { accent: '#FFB547', ink: '#FFF4E2', plate: 'rgba(28,20,30,0.66)', call: '#FFDCA0', mote: '#FFE2B4', bird: '#3A3140', sweep: '#1A1016', cover: '#160E14', good: '#A9DBA0', bad: '#FF8F73' },
   CAP: { ink: '#FFF4E2', key: '#FFB547', plate: 'rgba(28,19,26,0.6)', edge: 'rgba(255,214,150,0.16)', radius: 34 },
   POST: { grain: WIDE ? 0 : 0.035, vignette: 0.4 },   // (a wide picture has its grain already)
   async init(k, D, scenes) {
-    Object.assign(K, k); FPS = D.fps; TALE = /\d[rw]$/.test(D.id); gl = new OffscreenCanvas(GW, GH); R = new THREE.WebGLRenderer({ canvas: gl, antialias: false, preserveDrawingBuffer: true, alpha: false }); R.setPixelRatio(1); R.setSize(GW, GH, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace;
+    Object.assign(K, k); FPS = D.fps; DATA = D; TALE = /\d[rw]$/.test(D.id); gl = new OffscreenCanvas(GW, GH); R = new THREE.WebGLRenderer({ canvas: gl, antialias: false, preserveDrawingBuffer: true, alpha: false }); R.setPixelRatio(1); R.setSize(GW, GH, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace;
     scene = new THREE.Scene(); scene.fog = new THREE.Fog('#7C6A86', 10, 44); cam = new THREE.PerspectiveCamera(40, VW / VH, NEAR, FAR); SKY = sky(); scene.add(SKY, stageG, extrasG);
     hemi = new THREE.HemisphereLight('#fff', '#fff', 1); key = new THREE.DirectionalLight('#fff', 1); fill = new THREE.DirectionalLight('#fff', 1); rim = new THREE.DirectionalLight('#fff', 1); key.castShadow = true; key.shadow.mapSize.set(...(WIDE ? [1664, 1152] : [1280, 1280])); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.022; key.shadow.radius = 3.2; Object.assign(key.shadow.camera, { near: 2, far: 26, left: -4, right: 4, top: 4, bottom: -4 }); key.shadow.camera.updateProjectionMatrix();
     pts = (WIDE ? [0, 1, 2, 3, 4] : [0, 1, 2]).map(() => new THREE.PointLight('#FFA24E', 0, 7.5, 1.7)); scene.add(hemi, key, key.target, fill, rim, ...pts); buildPost(); for (const S of scenes) getSet(S.set, S);

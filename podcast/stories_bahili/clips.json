@@ -20,7 +20,7 @@
    "visual": "",
    "review": "A teaching story the speaker heard from another sheikh, no older source known: series « حكاية وعبرة », never « true ». Two points for a scholar: the ending rests on one man's dream (nothing of it is shown, no captions), and marrying a woman who is with child by another. The film is about covering faults, not a ruling.",
    "publish": "care",
-   "status": "words",
+   "status": "storyboard",
    "duration": 182.6,
    "snapped": true,
    "series": "حكاية وعبرة",
@@ -44,9 +44,11 @@
    "visual": "",
    "review": "Imam Ahmad is a scholar after the Companions: a faceless old man is allowed. Flogging heard, never shown. The saying about the caller on the Day of Resurrection is known from al-Hasan al-Basri: not presented as a hadith. Quran words have no captions.",
    "publish": "yes",
-   "status": "words",
+   "status": "storyboard",
    "duration": 92.1,
-   "snapped": true
+   "snapped": true,
+   "series": "قصص من التراث",
+   "series_en": "Stories from Our Heritage"
   },
   {
    "id": "s03",
@@ -70,7 +72,7 @@
    "visual": "",
    "review": "All three persons are Companions: nobody is shown, only places and objects. Sound (al-Bukhari, Muslim; to be checked). The words of the slander are cut out, and the verse that the speaker mixes with his explanation. Quran words have no captions.",
    "publish": "care",
-   "status": "words",
+   "status": "storyboard",
    "duration": 73.8,
    "snapped": true,
    "series": "قصص من السيرة",
@@ -89,7 +91,7 @@
    "visual": "",
    "review": "Told by the sheikh about a young man he knows and telephoned the day before; no name. Medical claims as he tells them: every case is different, no advice. Six people died in the accident: told with respect.",
    "publish": "care",
-   "status": "words",
+   "status": "storyboard",
    "duration": 155.2,
    "snapped": true
   },
@@ -106,9 +108,11 @@
    "visual": "",
    "review": "Magic is the imam's explanation, told second-hand; that somebody was healed is only the speaker's « perhaps », and the captions keep that word. The packet stays closed. Owner or scholar decides.",
    "publish": "care",
-   "status": "words",
+   "status": "storyboard",
    "duration": 88.6,
-   "snapped": true
+   "snapped": true,
+   "series": "حكاية وعبرة",
+   "series_en": "Tales with a Lesson"
   },
   {
    "id": "s06",
@@ -123,7 +127,7 @@
    "visual": "",
    "review": "A small comic example, perhaps invented: series « حكاية وعبرة », never « true ». Insults are not captioned.",
    "publish": "yes",
-   "status": "words",
+   "status": "storyboard",
    "duration": 45.0,
    "snapped": true,
    "series": "حكاية وعبرة",

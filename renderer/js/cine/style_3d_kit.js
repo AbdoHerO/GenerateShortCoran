@@ -63,7 +63,13 @@ const felt = (m, face) => { m.onBeforeCompile = (s) => {   // a soft fuzz of lig
 }; m.customProgramCacheKey = () => (face ? 'face' : 'felt'); return m; };
 export const mats = memo(() => {
   const clay = (o = {}) => felt(new THREE.MeshLambertMaterial({ vertexColors: true, map: noiseTex(), ...o }));
+  // gold and jewels: the clay plus what the key light and the lamps throw back towards the viewer, in the colour of the metal or white
+  const gloss = (metal) => { const m = clay(), f = m.onBeforeCompile; m.onBeforeCompile = (s) => { f(s); s.fragmentShader = swap(s.fragmentShader, '#include <opaque_fragment>', `{ vec3 rv = reflect(-normalize(vViewPosition), normal), sp = hemisphereLights[0].skyColor * 0.16 * smoothstep(0.1, 0.9, rv.y);
+      float q = saturate(dot(rv, directionalLights[0].direction)); sp += directionalLights[0].color * (0.5 * pow(q, 14.0) + 0.7 * pow(q, 70.0)); q = saturate(dot(rv, directionalLights[2].direction)); sp += directionalLights[2].color * 0.35 * pow(q, 10.0);
+      for (int i = 0; i < 2; i++) { vec3 l = pointLights[i].position + vViewPosition; q = saturate(dot(rv, normalize(l))); sp += pointLights[i].color * pow(q, 26.0) * 0.5 / (1.0 + dot(l, l)); }
+      outgoingLight += sp * ${metal ? '(diffuseColor.rgb * 2.3 + 0.03)' : '(diffuseColor.rgb * 1.6 + 0.4)'}; }\n#include <opaque_fragment>`); }; m.customProgramCacheKey = () => 'gloss' + metal; return m; };
   return {
+    g: gloss(1), j: gloss(0),                                                                     // g gold, j jewels: many small pieces, which only receive (the core of the heap casts the shadow)
     c: clay(), n: clay(), d: clay({ side: THREE.DoubleSide }),                                    // c casts a shadow, n only receives, d is cloth
     face: felt(new THREE.MeshLambertMaterial({ vertexColors: true }), true),                      // faces: no texture and no cast shadow on them, ever
     l: new THREE.MeshBasicMaterial({ vertexColors: true, fog: true }),                            // lamps and lit windows (colour set by the mood)
@@ -142,7 +148,7 @@ export class Kit {
         else for (let i = 0; i < p.count; i += 3) { I[q++] = base + i; I[q++] = base + i + (fl ? 2 : 1); I[q++] = base + i + (fl ? 1 : 2); }
       }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.setAttribute('uv', new THREE.BufferAttribute(T, 2)); g.setIndex(new THREE.BufferAttribute(I, 1));
-      const M = new THREE.Mesh(g, mats()[name]); M.castShadow = name === 'c' || name === 'd'; M.receiveShadow = name === 'c' || name === 'n' || name === 'd'; if (name === 'q') M.renderOrder = 3; parent.add(M);
+      const M = new THREE.Mesh(g, mats()[name]); M.castShadow = name === 'c' || name === 'd'; M.receiveShadow = 'cndgj'.includes(name); if (name === 'q') M.renderOrder = 3; parent.add(M);
     }
     this.b = {}; return parent;
   }

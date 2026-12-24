@@ -1,0 +1,1188 @@
+{
+ "clip": "r10",
+ "style": "shadow_play",
+ "title": "شاة من القطيع",
+ "summary": "Evening on a desert road: a traveller, who is never on screen, has stopped beside a flock; a kneeling camel, a waterskin and an open purse stand for him. A poor shepherd looks at the coins, thinks of the man who trusts him, bows his head, and the one sheep that had wandered off comes back to his hand.",
+ "thumb_at": 40.7,
+ "emphasis": [
+  "الذئب",
+  "الحاجة",
+  "أمين",
+  "الله",
+  "الدين"
+ ],
+ "no_captions": [
+  [
+   0,
+   1.0
+  ],
+  [
+   16.5,
+   17.3
+  ]
+ ],
+ "caption_fix_at": [
+  [
+   6.2,
+   "راعي",
+   "راعيا،"
+  ],
+  [
+   9.26,
+   "الشات",
+   "الشاة"
+  ],
+  [
+   9.92,
+   "وخث",
+   "وخذ"
+  ],
+  [
+   10.96,
+   "ثمنها",
+   "ثمنها."
+  ],
+  [
+   13.26,
+   "لي",
+   "لي."
+  ],
+  [
+   15.42,
+   "صاحبها",
+   "لصاحبها"
+  ],
+  [
+   16.06,
+   "ماتت",
+   "ماتت،"
+  ],
+  [
+   19.38,
+   "الذئب",
+   "الذئب."
+  ],
+  [
+   25.08,
+   "ثمنها",
+   "ثمنها،"
+  ],
+  [
+   30.14,
+   "لصدقني",
+   "لصدقني،"
+  ],
+  [
+   33.28,
+   "أمين",
+   "أمين."
+  ],
+  [
+   35.6,
+   "الله",
+   "الله؟"
+  ],
+  [
+   42.68,
+   "الدين",
+   "الدين،"
+  ],
+  [
+   44.62,
+   "دكتوراء",
+   "دكتوراه"
+  ],
+  [
+   47.62,
+   "مؤلفات",
+   "مؤلفات،"
+  ],
+  [
+   50.04,
+   "الله",
+   "الله؟"
+  ]
+ ],
+ "caption_text": [
+  [
+   48.5,
+   49.8,
+   "بس لما قال:"
+  ]
+ ],
+ "cast": {
+  "R": {
+   "kind": "man",
+   "look": 4
+  },
+  "E": {
+   "kind": "elder",
+   "look": 2
+  }
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "set": "desert",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 0.95,
+   "extras": 0,
+   "camera": {
+    "shot": "full",
+    "side": -0.2,
+    "drift": "in",
+    "on": "cm"
+   },
+   "cast": {
+    "R": {
+     "x": 760,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "cm",
+     "kind": "camel",
+     "x": 190,
+     "s": 0.8,
+     "state": 0,
+     "depth": 0.5
+    },
+    {
+     "id": "ws",
+     "kind": "bag",
+     "x": 330,
+     "s": 0.42,
+     "state": 0.3
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "x": 455,
+     "s": 0.9,
+     "state": 0,
+     "hidden": true
+    },
+    {
+     "id": "st",
+     "kind": "rope",
+     "x": 840,
+     "y": 0,
+     "x2": 840,
+     "y2": 560,
+     "s": 0.5,
+     "depth": 0.05
+    },
+    {
+     "id": "one",
+     "kind": "sheep",
+     "x": 690,
+     "s": 0.74,
+     "dir": -1,
+     "depth": -0.05
+    },
+    {
+     "id": "s1",
+     "kind": "sheep",
+     "x": 900,
+     "s": 0.62,
+     "dir": -1,
+     "depth": 0.6
+    },
+    {
+     "id": "s2",
+     "kind": "sheep",
+     "x": 1010,
+     "s": 0.66,
+     "dir": 1,
+     "depth": 0.2
+    },
+    {
+     "id": "s3",
+     "kind": "sheep",
+     "x": 1190,
+     "s": 0.62,
+     "dir": -1,
+     "depth": 0.8
+    },
+    {
+     "id": "s4",
+     "kind": "sheep",
+     "x": 1320,
+     "s": 0.68,
+     "dir": -1,
+     "depth": 0.1
+    },
+    {
+     "id": "s5",
+     "kind": "sheep",
+     "x": 1090,
+     "s": 0.55,
+     "dir": 1,
+     "depth": 1.6
+    }
+   ],
+   "beats": [
+    {
+     "at": 0.05,
+     "do": "prop",
+     "id": "cm",
+     "state": 1,
+     "dur": 1.9
+    },
+    {
+     "at": 0.1,
+     "do": "fx",
+     "kind": "dust",
+     "dur": 3.5
+    },
+    {
+     "at": 1.2,
+     "do": "move",
+     "id": "one",
+     "dur": 3.4,
+     "x": 560
+    },
+    {
+     "at": 2.3,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.3,
+     "drift": "right"
+    },
+    {
+     "at": 2.4,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 3
+    },
+    {
+     "at": 3.0,
+     "do": "move",
+     "id": "s2",
+     "dur": 3,
+     "x": 960
+    },
+    {
+     "at": 3.4,
+     "do": "face",
+     "who": "R",
+     "dir": -1
+    },
+    {
+     "at": 5.75,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.3,
+     "drift": "in",
+     "on": "R"
+    },
+    {
+     "at": 6.0,
+     "do": "gesture",
+     "who": "R",
+     "g": "look_up",
+     "dur": 0.9
+    },
+    {
+     "at": 7.1,
+     "do": "gesture",
+     "who": "R",
+     "g": "wave_small",
+     "dur": 1.3
+    },
+    {
+     "at": 8.3,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.3,
+     "drift": "in",
+     "on": "one"
+    },
+    {
+     "at": 8.8,
+     "do": "move",
+     "id": "one",
+     "dur": 1.3,
+     "x": 620
+    },
+    {
+     "at": 10.1,
+     "do": "show",
+     "id": "pu",
+     "dur": 0.35
+    },
+    {
+     "at": 10.6,
+     "do": "shot",
+     "shot": "detail",
+     "side": 0.2,
+     "drift": "in",
+     "on": "pu"
+    },
+    {
+     "at": 10.8,
+     "do": "prop",
+     "id": "pu",
+     "state": 1,
+     "dur": 0.8
+    },
+    {
+     "at": 12.7,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.3,
+     "drift": "in",
+     "on": "R"
+    },
+    {
+     "at": 12.8,
+     "do": "talk",
+     "who": "R",
+     "dur": 1.3
+    },
+    {
+     "at": 12.85,
+     "do": "gesture",
+     "who": "R",
+     "g": "shake_head",
+     "dur": 1.5
+    }
+   ]
+  },
+  {
+   "at": 14.5,
+   "set": "farm",
+   "mood": "gray",
+   "transition": "dip",
+   "light": 0.8,
+   "extras": 0,
+   "camera": {
+    "shot": "wide",
+    "side": -0.3,
+    "drift": "right"
+   },
+   "cast": {
+    "R": {
+     "x": 330,
+     "dir": 1
+    },
+    "E": {
+     "x": 800,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "s1",
+     "kind": "sheep",
+     "x": 120,
+     "s": 0.62,
+     "dir": 1,
+     "depth": 0.5
+    },
+    {
+     "id": "s2",
+     "kind": "sheep",
+     "x": -60,
+     "s": 0.6,
+     "dir": 1,
+     "depth": 0.8
+    },
+    {
+     "id": "s3",
+     "kind": "sheep",
+     "x": 20,
+     "s": 0.66,
+     "dir": 1,
+     "depth": 0
+    },
+    {
+     "id": "s4",
+     "kind": "sheep",
+     "x": -230,
+     "s": 0.62,
+     "dir": 1,
+     "depth": 0.3
+    },
+    {
+     "id": "ln",
+     "kind": "oil_lamp",
+     "held_by": "E",
+     "state": 1
+    }
+   ],
+   "beats": [
+    {
+     "at": 14.55,
+     "do": "walk_to",
+     "who": "R",
+     "x": 520,
+     "dur": 2.2
+    },
+    {
+     "at": 14.6,
+     "do": "move",
+     "id": "s1",
+     "dur": 2.6,
+     "x": 330
+    },
+    {
+     "at": 14.6,
+     "do": "move",
+     "id": "s3",
+     "dur": 2.6,
+     "x": 215
+    },
+    {
+     "at": 14.6,
+     "do": "move",
+     "id": "s2",
+     "dur": 2.6,
+     "x": 60
+    },
+    {
+     "at": 15.5,
+     "do": "fx",
+     "kind": "leaves",
+     "dur": 4
+    },
+    {
+     "at": 16.3,
+     "do": "gesture",
+     "who": "E",
+     "g": "point",
+     "dur": 1.4
+    },
+    {
+     "at": 16.8,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.3,
+     "drift": "in",
+     "on": [
+      "R",
+      "E"
+     ]
+    },
+    {
+     "at": 17.4,
+     "do": "gesture",
+     "who": "R",
+     "g": "shrug",
+     "dur": 1.5
+    },
+    {
+     "at": 18.7,
+     "do": "shot",
+     "shot": "full",
+     "side": -0.3,
+     "drift": "left",
+     "on": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "at": 18.9,
+     "do": "light",
+     "to": 0.45,
+     "dur": 1.2
+    },
+    {
+     "at": 19.1,
+     "do": "gesture",
+     "who": "E",
+     "g": "sad",
+     "dur": 1.3
+    }
+   ]
+  },
+  {
+   "at": 20.6,
+   "set": "desert",
+   "mood": "dusk",
+   "transition": "rewind",
+   "light": 0.95,
+   "extras": 0,
+   "camera": {
+    "shot": "full",
+    "side": 0.25,
+    "drift": "in",
+    "on": [
+     "pu",
+     "R"
+    ]
+   },
+   "cast": {
+    "R": {
+     "x": 740,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "cm",
+     "kind": "camel",
+     "x": 40,
+     "s": 0.8,
+     "state": 1,
+     "depth": 0.5
+    },
+    {
+     "id": "ws",
+     "kind": "bag",
+     "x": 215,
+     "s": 0.42,
+     "state": 0.3
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "x": 385,
+     "s": 0.9,
+     "state": 1
+    },
+    {
+     "id": "st",
+     "kind": "rope",
+     "x": 840,
+     "y": 0,
+     "x2": 840,
+     "y2": 560,
+     "s": 0.5,
+     "depth": 0.05
+    },
+    {
+     "id": "one",
+     "kind": "sheep",
+     "x": 610,
+     "s": 0.74,
+     "dir": 1,
+     "depth": -0.05
+    },
+    {
+     "id": "s1",
+     "kind": "sheep",
+     "x": 930,
+     "s": 0.62,
+     "dir": -1,
+     "depth": 0.6
+    },
+    {
+     "id": "s2",
+     "kind": "sheep",
+     "x": 1010,
+     "s": 0.66,
+     "dir": 1,
+     "depth": 0.2
+    },
+    {
+     "id": "s3",
+     "kind": "sheep",
+     "x": 1190,
+     "s": 0.62,
+     "dir": -1,
+     "depth": 0.8
+    },
+    {
+     "id": "s4",
+     "kind": "sheep",
+     "x": 1320,
+     "s": 0.68,
+     "dir": -1,
+     "depth": 0.1
+    }
+   ],
+   "beats": [
+    {
+     "at": 20.8,
+     "do": "talk",
+     "who": "R",
+     "dur": 1.6
+    },
+    {
+     "at": 20.9,
+     "do": "gesture",
+     "who": "R",
+     "g": "chest",
+     "dur": 1.6
+    },
+    {
+     "at": 22.4,
+     "do": "shot",
+     "shot": "close",
+     "side": -0.25,
+     "drift": "in",
+     "on": "R"
+    },
+    {
+     "at": 22.6,
+     "do": "gesture",
+     "who": "R",
+     "g": "sad",
+     "dur": 1.6
+    },
+    {
+     "at": 23.6,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 2
+    },
+    {
+     "at": 24.3,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.3,
+     "drift": "in",
+     "on": "pu"
+    }
+   ]
+  },
+  {
+   "at": 26.2,
+   "set": "farm",
+   "mood": "warm",
+   "transition": "light",
+   "light": 1.0,
+   "extras": 0,
+   "camera": {
+    "shot": "wide",
+    "side": 0.3,
+    "drift": "left"
+   },
+   "cast": {
+    "E": {
+     "x": 700,
+     "dir": -1
+    },
+    "R": {
+     "x": 150,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "s1",
+     "kind": "sheep",
+     "x": 300,
+     "s": 0.6,
+     "dir": 1,
+     "depth": 0.7
+    },
+    {
+     "id": "s2",
+     "kind": "sheep",
+     "x": 930,
+     "s": 0.62,
+     "dir": -1,
+     "depth": 0.5
+    },
+    {
+     "id": "s3",
+     "kind": "sheep",
+     "x": 1050,
+     "s": 0.6,
+     "dir": -1,
+     "depth": 0.8
+    },
+    {
+     "id": "br",
+     "kind": "bread",
+     "held_by": "E",
+     "s": 1.0
+    }
+   ],
+   "beats": [
+    {
+     "at": 26.25,
+     "do": "walk_to",
+     "who": "R",
+     "x": 440,
+     "dur": 2.4
+    },
+    {
+     "at": 26.6,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 3
+    },
+    {
+     "at": 28.7,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.3,
+     "drift": "in",
+     "on": [
+      "R",
+      "E"
+     ]
+    },
+    {
+     "at": 29.2,
+     "do": "give",
+     "from": "E",
+     "to": "R",
+     "id": "br"
+    },
+    {
+     "at": 30.5,
+     "do": "gesture",
+     "who": "E",
+     "g": "nod",
+     "dur": 1.2
+    },
+    {
+     "at": 31.4,
+     "do": "walk_to",
+     "who": "E",
+     "x": 625,
+     "dur": 0.6
+    },
+    {
+     "at": 31.85,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.3,
+     "drift": "in",
+     "on": "R"
+    },
+    {
+     "at": 32.0,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 2.4
+    },
+    {
+     "at": 32.2,
+     "do": "gesture",
+     "who": "E",
+     "g": "pat",
+     "dur": 1.9
+    }
+   ]
+  },
+  {
+   "at": 34.7,
+   "set": "desert",
+   "mood": "dusk",
+   "transition": "cut",
+   "light": 0.95,
+   "extras": 0,
+   "camera": {
+    "shot": "medium",
+    "side": 0.25,
+    "drift": "in",
+    "on": "R"
+   },
+   "cast": {
+    "R": {
+     "x": 700,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "cm",
+     "kind": "camel",
+     "x": 10,
+     "s": 0.8,
+     "state": 1,
+     "depth": 0.5
+    },
+    {
+     "id": "ws",
+     "kind": "bag",
+     "x": 180,
+     "s": 0.42,
+     "state": 0.3
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "x": 330,
+     "s": 0.8,
+     "state": 1
+    },
+    {
+     "id": "st",
+     "kind": "rope",
+     "x": 800,
+     "y": 0,
+     "x2": 800,
+     "y2": 560,
+     "s": 0.5,
+     "depth": 0.05
+    },
+    {
+     "id": "one",
+     "kind": "sheep",
+     "x": 430,
+     "s": 0.74,
+     "dir": 1,
+     "depth": -0.05
+    },
+    {
+     "id": "s1",
+     "kind": "sheep",
+     "x": 930,
+     "s": 0.62,
+     "dir": -1,
+     "depth": 0.6
+    },
+    {
+     "id": "s2",
+     "kind": "sheep",
+     "x": 1010,
+     "s": 0.66,
+     "dir": 1,
+     "depth": 0.2
+    },
+    {
+     "id": "s3",
+     "kind": "sheep",
+     "x": 1190,
+     "s": 0.62,
+     "dir": -1,
+     "depth": 0.8
+    },
+    {
+     "id": "s4",
+     "kind": "sheep",
+     "x": 1320,
+     "s": 0.68,
+     "dir": -1,
+     "depth": 0.1
+    }
+   ],
+   "beats": [
+    {
+     "at": 34.75,
+     "do": "talk",
+     "who": "R",
+     "dur": 1.4
+    },
+    {
+     "at": 34.9,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 4
+    },
+    {
+     "at": 36.0,
+     "do": "gesture",
+     "who": "R",
+     "g": "sad",
+     "dur": 2.6
+    },
+    {
+     "at": 36.45,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.2,
+     "drift": "out"
+    },
+    {
+     "at": 37.0,
+     "do": "move",
+     "id": "one",
+     "dur": 2.0,
+     "x": 560
+    },
+    {
+     "at": 37.3,
+     "do": "prop",
+     "id": "pu",
+     "state": 0,
+     "dur": 0.8
+    },
+    {
+     "at": 38.0,
+     "do": "mood",
+     "to": "night",
+     "dur": 4.5
+    },
+    {
+     "at": 38.4,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.25,
+     "drift": "in",
+     "on": [
+      "one",
+      "R"
+     ]
+    },
+    {
+     "at": 39.1,
+     "do": "pose",
+     "who": "R",
+     "p": "crouch",
+     "dur": 0.8
+    },
+    {
+     "at": 39.4,
+     "do": "fx",
+     "kind": "stars",
+     "dur": 4
+    },
+    {
+     "at": 39.6,
+     "do": "gesture",
+     "who": "R",
+     "g": "hold_hand",
+     "dur": 4.7
+    },
+    {
+     "at": 41.3,
+     "do": "shot",
+     "shot": "close",
+     "side": 0.2,
+     "drift": "in",
+     "on": "R"
+    }
+   ]
+  },
+  {
+   "at": 44.1,
+   "set": "old_room",
+   "mood": "dim",
+   "transition": "cut",
+   "light": 1.0,
+   "extras": 0,
+   "camera": {
+    "shot": "full",
+    "side": 0.3,
+    "drift": "left",
+    "on": [
+     "b1",
+     "sc"
+    ]
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "tb",
+     "kind": "table",
+     "x": 430
+    },
+    {
+     "id": "b1",
+     "kind": "book",
+     "x": 360,
+     "y": 152,
+     "state": 1,
+     "s": 0.9
+    },
+    {
+     "id": "sc",
+     "kind": "contract",
+     "x": 515,
+     "y": 152,
+     "s": 0.75
+    },
+    {
+     "id": "tb2",
+     "kind": "table",
+     "x": 760
+    },
+    {
+     "id": "sl",
+     "kind": "scroll",
+     "x": 760,
+     "y": 152,
+     "state": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 600,
+     "state": 1,
+     "s": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": 44.2,
+     "do": "fx",
+     "kind": "dust",
+     "dur": 5
+    },
+    {
+     "at": 45.1,
+     "do": "prop",
+     "id": "sl",
+     "state": 0,
+     "dur": 0.9
+    },
+    {
+     "at": 45.8,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.3,
+     "drift": "in",
+     "on": "sc"
+    },
+    {
+     "at": 46.4,
+     "do": "hide",
+     "id": "sc",
+     "dur": 0.5
+    },
+    {
+     "at": 47.3,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.3,
+     "drift": "in",
+     "on": "b1"
+    },
+    {
+     "at": 47.7,
+     "do": "prop",
+     "id": "b1",
+     "state": 0,
+     "dur": 0.7
+    },
+    {
+     "at": 48.1,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.15,
+     "dur": 0.8
+    },
+    {
+     "at": 48.1,
+     "do": "light",
+     "to": 0.45,
+     "dur": 0.8
+    }
+   ],
+   "variant": {
+    "plain": true
+   }
+  },
+  {
+   "at": 48.85,
+   "set": "farm",
+   "mood": "night",
+   "transition": "cut",
+   "light": 0.7,
+   "extras": 0,
+   "camera": {
+    "shot": "full",
+    "side": -0.25,
+    "drift": "right",
+    "on": [
+     "R",
+     "one"
+    ]
+   },
+   "cast": {
+    "R": {
+     "x": 420,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "held_by": "R",
+     "state": 1
+    },
+    {
+     "id": "one",
+     "kind": "sheep",
+     "x": 250,
+     "s": 0.74,
+     "dir": 1,
+     "depth": -0.05
+    },
+    {
+     "id": "s1",
+     "kind": "sheep",
+     "x": 700,
+     "s": 0.62,
+     "dir": 1,
+     "depth": 0.6
+    },
+    {
+     "id": "s2",
+     "kind": "sheep",
+     "x": 800,
+     "s": 0.66,
+     "dir": 1,
+     "depth": 0.2
+    },
+    {
+     "id": "s3",
+     "kind": "sheep",
+     "x": 930,
+     "s": 0.62,
+     "dir": 1,
+     "depth": 0.8
+    },
+    {
+     "id": "s4",
+     "kind": "sheep",
+     "x": -60,
+     "s": 0.68,
+     "dir": 1,
+     "depth": 0.1
+    }
+   ],
+   "beats": [
+    {
+     "at": 48.9,
+     "do": "walk_to",
+     "who": "R",
+     "x": 560,
+     "dur": 2.3
+    },
+    {
+     "at": 48.9,
+     "do": "move",
+     "id": "one",
+     "dur": 2.4,
+     "x": 400
+    },
+    {
+     "at": 48.95,
+     "do": "move",
+     "id": "s1",
+     "dur": 2.4,
+     "x": 790
+    },
+    {
+     "at": 48.95,
+     "do": "move",
+     "id": "s2",
+     "dur": 2.6,
+     "x": 905
+    },
+    {
+     "at": 48.95,
+     "do": "move",
+     "id": "s4",
+     "dur": 2.6,
+     "x": 140
+    },
+    {
+     "at": 48.95,
+     "do": "fx",
+     "kind": "stars",
+     "dur": 3
+    },
+    {
+     "at": 49.95,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.2,
+     "drift": "out"
+    }
+   ]
+  }
+ ]
+}

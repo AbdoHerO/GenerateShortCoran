@@ -279,6 +279,9 @@
   {
    "at": 0,
    "set": "old_town",
+   "variant": {
+    "open": true
+   },
    "mood": "night",
    "transition": "cut",
    "light": 0.55,
@@ -491,6 +494,9 @@
   {
    "at": 12.2,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "warm",
    "transition": "push",
    "light": 0.75,
@@ -820,6 +826,9 @@
   {
    "at": 37.75,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "day",
    "transition": "cut",
    "light": 0.8,
@@ -941,6 +950,9 @@
   {
    "at": 45.3,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "cold",
    "transition": "light",
    "light": 0.5,
@@ -1092,6 +1104,9 @@
   {
    "at": 54.2,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "dim",
    "transition": "cut",
    "light": 0.6,
@@ -1314,6 +1329,9 @@
   {
    "at": 69.45,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "night",
    "transition": "cut",
    "light": 0.5,
@@ -1409,6 +1427,9 @@
   {
    "at": 75.95,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "dawn",
    "transition": "cut",
    "light": 0.9,
@@ -1550,6 +1571,9 @@
   {
    "at": 84.3,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "night",
    "transition": "cut",
    "light": 0.45,
@@ -1878,6 +1902,9 @@
   {
    "at": 104.35,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "gray",
    "transition": "dip",
    "light": 0.65,

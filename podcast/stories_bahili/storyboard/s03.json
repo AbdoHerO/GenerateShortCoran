@@ -143,6 +143,11 @@
    "الصدقة"
   ],
   [
+   70.55,
+   "الله",
+   "الله.."
+  ],
+  [
    71.41,
    "نفسه",
    "نفسه."
@@ -585,6 +590,9 @@
   {
    "at": 14.1,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "night",
    "transition": "dip",
    "light": 0.6,
@@ -625,10 +633,11 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
-     "x": 600,
+     "kind": "water_jar",
+     "x": 610,
      "depth": 0.3,
-     "s": 1.2
+     "s": 0.55,
+     "state": 0
     },
     {
      "id": "p",
@@ -728,6 +737,9 @@
   {
    "at": 18.78,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "dusk",
    "transition": "whip",
    "light": 0.9,
@@ -980,6 +992,9 @@
   {
    "at": 29.45,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "dusk",
    "transition": "dip",
    "light": 0.95,
@@ -1100,6 +1115,9 @@
   {
    "at": 36.35,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "night",
    "transition": "cut",
    "light": 0.7,
@@ -1417,6 +1435,9 @@
   {
    "at": 57.3,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "dawn",
    "transition": "light",
    "light": 0.7,
@@ -1656,6 +1677,9 @@
   {
    "at": 65.4,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "day",
    "transition": "cut",
    "light": 1.0,

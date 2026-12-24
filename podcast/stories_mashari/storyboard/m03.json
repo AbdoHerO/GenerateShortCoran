@@ -19,7 +19,7 @@
    23.0
   ],
   [
-   35.4,
+   33.5,
    36.03
   ],
   [
@@ -27,8 +27,8 @@
    49.1
   ],
   [
-   56.05,
-   57.3
+   54.3,
+   59.05
   ]
  ],
  "caption_fix": {
@@ -518,123 +518,19 @@
     },
     {
      "id": "f0",
-     "kind": "balloon",
-     "x": -190,
-     "depth": 0.42,
-     "s": 0.5,
-     "state": 0
+     "kind": "camel_tracks",
+     "x": -80,
+     "depth": 0.72,
+     "s": 0.85,
+     "state": 1
     },
     {
      "id": "f1",
-     "kind": "balloon",
-     "x": -124,
-     "depth": 0.83,
-     "s": 0.5,
-     "state": 0
-    },
-    {
-     "id": "f2",
-     "kind": "balloon",
-     "x": -58,
-     "depth": 0.48,
-     "s": 0.5,
-     "state": 0
-    },
-    {
-     "id": "f3",
-     "kind": "balloon",
-     "x": 8,
-     "depth": 0.89,
-     "s": 0.5,
-     "state": 0
-    },
-    {
-     "id": "f4",
-     "kind": "balloon",
-     "x": 74,
-     "depth": 0.54,
-     "s": 0.5,
-     "state": 0
-    },
-    {
-     "id": "f5",
-     "kind": "balloon",
-     "x": 140,
-     "depth": 0.95,
-     "s": 0.5,
-     "state": 0
-    },
-    {
-     "id": "f6",
-     "kind": "balloon",
-     "x": 206,
-     "depth": 0.6,
-     "s": 0.5,
-     "state": 0
-    },
-    {
-     "id": "f7",
-     "kind": "balloon",
-     "x": 272,
-     "depth": 1.01,
-     "s": 0.5,
-     "state": 0
-    },
-    {
-     "id": "f8",
-     "kind": "balloon",
-     "x": 338,
-     "depth": 0.66,
-     "s": 0.5,
-     "state": 0
-    },
-    {
-     "id": "f9",
-     "kind": "balloon",
-     "x": 404,
-     "depth": 1.07,
-     "s": 0.5,
-     "state": 0
-    },
-    {
-     "id": "f10",
-     "kind": "balloon",
-     "x": 470,
+     "kind": "camel_tracks",
+     "x": 700,
      "depth": 0.72,
-     "s": 0.5,
-     "state": 0
-    },
-    {
-     "id": "f11",
-     "kind": "balloon",
-     "x": 536,
-     "depth": 1.13,
-     "s": 0.5,
-     "state": 0
-    },
-    {
-     "id": "f12",
-     "kind": "balloon",
-     "x": 602,
-     "depth": 0.78,
-     "s": 0.5,
-     "state": 0
-    },
-    {
-     "id": "f13",
-     "kind": "balloon",
-     "x": 668,
-     "depth": 1.19,
-     "s": 0.5,
-     "state": 0
-    },
-    {
-     "id": "f14",
-     "kind": "balloon",
-     "x": 734,
-     "depth": 0.84,
-     "s": 0.5,
-     "state": 0
+     "s": 0.85,
+     "state": 1
     }
    ],
    "beats": [
@@ -654,7 +550,7 @@
      "at": 7.0,
      "do": "shot",
      "shot": "full",
-     "on": "f6",
+     "on": "f0",
      "side": 0.3,
      "drift": "right",
      "angle": "high"
@@ -1150,6 +1046,9 @@
   {
    "at": 31.9,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "dusk",
    "transition": "cut",
    "light": 0.85,
@@ -1471,75 +1370,19 @@
     },
     {
      "id": "t0",
-     "kind": "balloon",
-     "x": 560,
-     "depth": 0.3,
-     "s": 0.62,
-     "state": 0
+     "kind": "camel_tracks",
+     "x": 500,
+     "depth": 0.46,
+     "s": 0.78,
+     "state": 1
     },
     {
      "id": "t1",
-     "kind": "balloon",
-     "x": 642,
-     "depth": 0.62,
-     "s": 0.62,
-     "state": 0
-    },
-    {
-     "id": "t2",
-     "kind": "balloon",
-     "x": 724,
-     "depth": 0.3,
-     "s": 0.62,
-     "state": 0
-    },
-    {
-     "id": "t3",
-     "kind": "balloon",
-     "x": 806,
-     "depth": 0.62,
-     "s": 0.62,
-     "state": 0
-    },
-    {
-     "id": "t4",
-     "kind": "balloon",
-     "x": 888,
-     "depth": 0.3,
-     "s": 0.62,
-     "state": 0
-    },
-    {
-     "id": "t5",
-     "kind": "balloon",
-     "x": 970,
-     "depth": 0.62,
-     "s": 0.62,
-     "state": 0
-    },
-    {
-     "id": "t6",
-     "kind": "balloon",
-     "x": 1052,
-     "depth": 0.3,
-     "s": 0.62,
-     "state": 0
-    },
-    {
-     "id": "t7",
-     "kind": "balloon",
-     "x": 1134,
-     "depth": 0.62,
-     "s": 0.62,
-     "state": 0
-    },
-    {
-     "id": "t8",
-     "kind": "balloon",
+     "kind": "camel_tracks",
      "x": 1216,
-     "depth": 0.3,
-     "s": 0.62,
-     "state": 0
+     "depth": 0.46,
+     "s": 0.78,
+     "state": 1
     },
     {
      "id": "br",
@@ -1575,7 +1418,7 @@
      "at": 44.8,
      "do": "shot",
      "shot": "medium",
-     "on": "t7",
+     "on": "t1",
      "dur": 1.5,
      "side": 0.3,
      "drift": "none"
@@ -1598,7 +1441,7 @@
      "at": 46.6,
      "do": "shot",
      "shot": "medium",
-     "on": "t1",
+     "on": "t0",
      "dur": 1.1,
      "side": -0.3,
      "drift": "none"
@@ -1886,6 +1729,9 @@
   {
    "at": 55.05,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "night",
    "transition": "cut",
    "light": 0.95,
@@ -1968,6 +1814,9 @@
   {
    "at": 59.05,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "warm",
    "transition": "cut",
    "light": 1.0,
@@ -2319,6 +2168,14 @@
      "s": 0.9,
      "state": 1,
      "hidden": true
+    },
+    {
+     "id": "so",
+     "kind": "shoes",
+     "x": 480,
+     "depth": 2.05,
+     "s": 1.7,
+     "state": 0
     }
    ],
    "beats": [
@@ -2488,6 +2345,13 @@
      "do": "hide",
      "id": "c1",
      "dur": 0.3
+    },
+    {
+     "at": 77.55,
+     "do": "prop",
+     "id": "so",
+     "state": 1,
+     "dur": 0.7
     },
     {
      "at": 77.6,
