@@ -1,8 +1,8 @@
-# True stories: progress (generated 2026-12-24 11:39 UTC by `pipeline/tales_progress.py`)
+# True stories: progress (generated 2026-12-24 11:48 UTC by `pipeline/tales_progress.py`)
 
 `built` counts films on this machine (out/ is not committed); `draft` = uploaded to Creative Hub (`publish/ledger_podcast_reels.json`).
 
-**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 19 · uploaded 24 of 72
+**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 20 · uploaded 26 of 72
 
 | id | title | desktop | reel | style | words | gate | texts | desktop film | reel |
 |---|---|---|---|---|---|---|---|---|---|
@@ -31,7 +31,7 @@
 | r10 | شاة من القطيع | 49 s | 49 s | shadow_play | yes | PASSED | yes | draft | draft |
 | e01 | جرة العجوز | 114 s | 114 s | shadow_play | yes | PASSED | yes | draft | draft |
 | e02 | تحت سور النيل | 81 s | 81 s | cinematic_25d | yes | PASSED | yes | draft | draft |
-| e03 | صدقة ردت العافية | 178 s | 178 s | cinematic_25d | yes | PASSED | yes | built | built |
+| e03 | صدقة ردت العافية | 178 s | 178 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | e04 | بلال النمساوي | 177 s | 177 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | e05 | بعد عشرين سنة | 174 s | 174 s | diorama_3d | yes | PASSED | yes | - | - |
 | t01 | واحد من ثلاثين | 549 s | 172 s | cinematic_25d | yes | PASSED | yes | - | - |
@@ -39,6 +39,6 @@
 | t03 | أمي التي لم أعرفها | 253 s | 173 s | shadow_play | yes | PASSED | yes | draft | draft |
 | t04 | البحث عن فرح | 621 s | 171 s | diorama_3d | yes | PASSED | yes | - | - |
 | t05 | رقم في المنام | 351 s | 172 s | cinematic_25d | yes | PASSED | yes | - | - |
-| t06 | الحافلة الثانية | 362 s | 175 s | diorama_3d | yes | PASSED | yes | - | - |
+| t06 | الحافلة الثانية | 362 s | 175 s | diorama_3d | yes | PASSED | yes | - | built |
 | t07 | السجين العشرون | 492 s | 172 s | shadow_play | yes | PASSED | yes | draft | draft |
 | t08 | انتهت المقابلة | 565 s | 167 s | diorama_3d | yes | PASSED | yes | - | - |
