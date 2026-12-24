@@ -18,9 +18,10 @@ import podcast_verify as PV  # noqa: E402
 import tales_common as T  # noqa: E402
 
 SCENE_MAX = 24.0                                  # s
+# things that only the miniature style can build, and those with several looks
+ONLY_3D = ("bucket", "packet", "puddle", "salt", "flood", "litter", "spill", "dough", "building", "crane", "helmet", "hen", "coop", "train")
+LOOK_3D = {"building": ("house", "block", "tower"), "hen": ("hen", "chick")}
 
-
-LOOK_3D = {"building": ("house", "block", "tower"), "hen": ("hen", "chick")}   # things of the miniature style with several looks
 
 def film(sb, dur, ws, other, E):
     sc = sb.get("scenes", [])
@@ -43,6 +44,7 @@ def film(sb, dur, ws, other, E):
             k, look, text = p.get("kind"), p.get("look"), p.get("text")
             if (k in ("censer", "handbag") or look and k not in LOOK_3D or text) and sb.get("style") != "cinematic_25d": E(f"scene {i}: {k}: censer, handbag, \"look\" and \"text\" exist only in the 2.5D style")
             if k in ("mail_coat", "mudbrick", "date", "royal_cloak") and sb.get("style") != "shadow_play": E(f"scene {i}: {k} exists only in the shadow style")
+            if k in ONLY_3D and sb.get("style") != "diorama_3d": E(f"scene {i}: {k} exists only in the miniature style")
             if k in LOOK_3D:
                 if look is not None and look not in LOOK_3D[k]: E(f"scene {i}: {k}: look is one of {', '.join(LOOK_3D[k])}")
                 if not (isinstance(p.get("count", 1), int) and 1 <= p.get("count", 1) <= 8): E(f"scene {i}: {k}: count is 1..8")
