@@ -1,0 +1,3872 @@
+{
+ "clip": "m06",
+ "style": "diorama_3d",
+ "title": "أمنية عمر",
+ "summary": "Umar asks his companions for a wish, and one small mud house answers: an empty basket stands in the middle of it, gold pours in up to the window, then green stones and pearls, and twice everything is gone again. The third time the door opens and the same house fills with light, books, bread and tools. Only things act; nobody is shown.",
+ "emphasis": [
+  "تتمنون",
+  "ذهبا",
+  "ولؤلؤا",
+  "تريد",
+  "رجالا",
+  "رجال"
+ ],
+ "thumb_at": 18.55,
+ "no_captions": [
+  [
+   22.2,
+   22.7
+  ],
+  [
+   62.65,
+   63.32
+  ]
+ ],
+ "caption_fix": {
+  "واش": "وش",
+  "مملوئة": "مملوءة",
+  "فانفقها": "فأنفقها",
+  "واتصدق": "وأتصدق",
+  "الاجابة": "الإجابة",
+  "انا": "أنا",
+  "ابغى": "أبغى",
+  "لانهم": "لأنهم",
+  "انك": "أنك",
+  "انها": "أنها",
+  "ان": "أن"
+ },
+ "caption_fix_at": [
+  [
+   0.38,
+   "ابن",
+   "بن"
+  ],
+  [
+   2.6,
+   "هو",
+   "وهو"
+  ],
+  [
+   2.7,
+   "خليفة",
+   "خليفة،"
+  ],
+  [
+   4.22,
+   "مجلس",
+   "مجلس."
+  ],
+  [
+   6.74,
+   "عنه",
+   "عنه،"
+  ],
+  [
+   9.96,
+   "لهم",
+   "لهم:"
+  ],
+  [
+   11.18,
+   "تتمنون",
+   "تتمنون؟"
+  ],
+  [
+   12.96,
+   "تتمنون",
+   "تتمنون؟"
+  ],
+  [
+   15.38,
+   "الصحابة",
+   "الصحابة:"
+  ],
+  [
+   18.48,
+   "ذهبا",
+   "ذهبا،"
+  ],
+  [
+   21.92,
+   "بها",
+   "بها."
+  ],
+  [
+   24.32,
+   "جيدة",
+   "جيدة،"
+  ],
+  [
+   25.68,
+   "كلاما",
+   "كلام"
+  ],
+  [
+   27.06,
+   "عمر",
+   "عمر:"
+  ],
+  [
+   35.66,
+   "واتصدق",
+   "وأتصدق"
+  ],
+  [
+   54.84,
+   "الجراح",
+   "الجراح،"
+  ],
+  [
+   57.0,
+   "اليمان",
+   "اليمان،"
+  ],
+  [
+   31.82,
+   "ثاني",
+   "ثاني:"
+  ],
+  [
+   34.4,
+   "ولؤلؤا",
+   "ولؤلؤا،"
+  ],
+  [
+   41.46,
+   "قالوا",
+   "قالوا:"
+  ],
+  [
+   45.1,
+   "امنياتنا",
+   "أمنياتنا"
+  ],
+  [
+   46.6,
+   "قال",
+   "قال:"
+  ],
+  [
+   49.22,
+   "عمر",
+   "عمر:"
+  ],
+  [
+   54.08,
+   "ابن",
+   "بن"
+  ],
+  [
+   58.88,
+   "عنه",
+   "عنه."
+  ],
+  [
+   59.3,
+   "يقول",
+   "يقول:"
+  ],
+  [
+   60.5,
+   "رجال",
+   "رجال،"
+  ],
+  [
+   62.26,
+   "رجال",
+   "رجال."
+  ],
+  [
+   63.84,
+   "رجال",
+   "رجال،"
+  ],
+  [
+   68.08,
+   "بالقرآن",
+   "بالقرآن."
+  ]
+ ],
+ "caption_text": [
+  [
+   17.02,
+   17.5,
+   "هذه"
+  ],
+  [
+   27.86,
+   28.5,
+   "تتمنون؟"
+  ],
+  [
+   40.18,
+   40.9,
+   "تتمنون؟"
+  ],
+  [
+   46.12,
+   46.55,
+   "عمر؟"
+  ],
+  [
+   47.6,
+   48.4,
+   "تمنيت،"
+  ],
+  [
+   52.12,
+   53.4,
+   "رجالا، كأبي"
+  ],
+  [
+   29.76,
+   30.5,
+   "بهذا اللي أبيه."
+  ],
+  [
+   33.48,
+   34.38,
+   "زبرجدا"
+  ],
+  [
+   42.16,
+   42.86,
+   "يا عمر،"
+  ],
+  [
+   44.56,
+   44.84,
+   "أمنية"
+  ],
+  [
+   49.52,
+   51.1,
+   "لتمنيت"
+  ]
+ ],
+ "cast": {},
+ "scenes": [
+  {
+   "at": 0,
+   "set": "old_town",
+   "mood": "night",
+   "transition": "cut",
+   "light": 0.75,
+   "camera": {
+    "shot": "full",
+    "on": "dc",
+    "side": -0.3,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "dc",
+     "kind": "door",
+     "x": 540,
+     "depth": 2.42,
+     "s": 1.02,
+     "state": 0
+    },
+    {
+     "id": "dl",
+     "kind": "door",
+     "x": 20,
+     "depth": 2.42,
+     "s": 1.08,
+     "state": 0
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1040,
+     "depth": 2.42,
+     "s": 1.02,
+     "state": 0
+    },
+    {
+     "id": "dw",
+     "kind": "door",
+     "x": -520,
+     "depth": 2.42,
+     "s": 1.05,
+     "state": 0
+    },
+    {
+     "id": "ln",
+     "kind": "lantern",
+     "x": 790,
+     "y": 430,
+     "depth": 2.45,
+     "state": 0
+    }
+   ],
+   "beats": [
+    {
+     "at": 0.05,
+     "do": "prop",
+     "id": "ln",
+     "state": 1,
+     "dur": 0.5
+    },
+    {
+     "at": 0.2,
+     "do": "fx",
+     "kind": "dust",
+     "dur": 2.6
+    },
+    {
+     "at": 0.95,
+     "do": "prop",
+     "id": "dc",
+     "state": 1,
+     "dur": 1.0
+    },
+    {
+     "at": 1.9,
+     "do": "light",
+     "to": 1.0,
+     "dur": 0.9
+    },
+    {
+     "at": 2.05,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.25,
+     "drift": "in"
+    }
+   ]
+  },
+  {
+   "at": 3.05,
+   "set": "old_room",
+   "mood": "night",
+   "transition": "push",
+   "light": 0.95,
+   "camera": {
+    "shot": "wide",
+    "side": 0.3,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "dt",
+     "kind": "dates",
+     "x": -60,
+     "depth": 0.2,
+     "s": 1.5,
+     "y": 0
+    },
+    {
+     "id": "br",
+     "kind": "bread",
+     "x": 640,
+     "depth": 0.35,
+     "s": 1.5,
+     "hidden": true
+    },
+    {
+     "id": "wj",
+     "kind": "water_jar",
+     "x": 790,
+     "depth": 0.9,
+     "s": 0.95
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 560,
+     "depth": 0.95,
+     "s": 1.2,
+     "state": 0
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 330,
+     "depth": 0.5,
+     "s": 1.15,
+     "state": 0
+    },
+    {
+     "id": "cl",
+     "kind": "cloak",
+     "x": 250,
+     "depth": 1.2,
+     "s": 1.1
+    },
+    {
+     "id": "bk",
+     "kind": "basket",
+     "x": -260,
+     "depth": 0.6,
+     "state": 0,
+     "s": 1.3
+    }
+   ],
+   "beats": [
+    {
+     "at": 3.1,
+     "do": "move",
+     "id": "dt",
+     "x": 470,
+     "dur": 1.0
+    },
+    {
+     "at": 3.5,
+     "do": "show",
+     "id": "br",
+     "dur": 0.35
+    },
+    {
+     "at": 4.1,
+     "do": "prop",
+     "id": "ol",
+     "state": 1,
+     "dur": 0.7
+    },
+    {
+     "at": 4.9,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 4.8
+    },
+    {
+     "at": 5.7,
+     "do": "shot",
+     "shot": "medium",
+     "on": [
+      "dt",
+      "br"
+     ],
+     "side": -0.3,
+     "drift": "right"
+    },
+    {
+     "at": 5.9,
+     "do": "move",
+     "id": "br",
+     "x": 600,
+     "dur": 0.8
+    },
+    {
+     "at": 7.15,
+     "do": "shot",
+     "shot": "medium",
+     "on": "sc",
+     "side": 0.35,
+     "drift": "in"
+    },
+    {
+     "at": 7.25,
+     "do": "prop",
+     "id": "sc",
+     "state": 1,
+     "dur": 1.6
+    },
+    {
+     "at": 9.2,
+     "do": "move",
+     "id": "sc",
+     "x": 315,
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "at": 10.2,
+   "set": "old_room",
+   "mood": "night",
+   "transition": "cut",
+   "light": 0.8,
+   "camera": {
+    "shot": "full",
+    "on": "bk",
+    "side": -0.25,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "bk",
+     "kind": "basket",
+     "x": 330,
+     "depth": 0.1,
+     "state": 0,
+     "s": 1.9
+    },
+    {
+     "id": "cl",
+     "kind": "cloak",
+     "x": 880,
+     "depth": 1.4,
+     "s": 1.1
+    }
+   ],
+   "beats": [
+    {
+     "at": 10.25,
+     "do": "move",
+     "id": "bk",
+     "x": 540,
+     "dur": 1.2
+    },
+    {
+     "at": 10.4,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 3.4
+    },
+    {
+     "at": 11.7,
+     "do": "shot",
+     "shot": "close",
+     "on": "bk",
+     "side": 0.3,
+     "drift": "in",
+     "angle": "high"
+    },
+    {
+     "at": 11.8,
+     "do": "light",
+     "to": 0.55,
+     "dur": 1.1
+    },
+    {
+     "at": 13.3,
+     "do": "light",
+     "to": 0.75,
+     "dur": 0.5
+    }
+   ]
+  },
+  {
+   "at": 13.8,
+   "set": "old_room",
+   "mood": "night",
+   "transition": "cut",
+   "light": 0.9,
+   "camera": {
+    "shot": "full",
+    "on": "bk",
+    "side": 0.25,
+    "drift": "none",
+    "angle": "low"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "bk",
+     "kind": "basket",
+     "x": 540,
+     "depth": 0.1,
+     "state": 0,
+     "s": 1.9
+    },
+    {
+     "id": "g0",
+     "kind": "purse",
+     "x": 540,
+     "depth": 0.1,
+     "s": 1.35,
+     "state": 1,
+     "y": 1500
+    },
+    {
+     "id": "g1",
+     "kind": "purse",
+     "x": 300,
+     "depth": 1.3,
+     "s": 2.2,
+     "state": 1,
+     "y": 1500,
+     "dir": -1
+    },
+    {
+     "id": "g2",
+     "kind": "purse",
+     "x": 770,
+     "depth": 1.2,
+     "s": 2.3,
+     "state": 1,
+     "y": 1500,
+     "dir": 1
+    },
+    {
+     "id": "g3",
+     "kind": "purse",
+     "x": 540,
+     "depth": 1.55,
+     "s": 2.7,
+     "state": 1,
+     "y": 1500,
+     "dir": -1
+    },
+    {
+     "id": "g4",
+     "kind": "purse",
+     "x": 410,
+     "depth": 1.0,
+     "s": 2.0,
+     "state": 1,
+     "y": 1500,
+     "dir": 1
+    },
+    {
+     "id": "g5",
+     "kind": "purse",
+     "x": 660,
+     "depth": 0.95,
+     "s": 2.1,
+     "state": 1,
+     "y": 1500,
+     "dir": -1
+    },
+    {
+     "id": "g6",
+     "kind": "purse",
+     "x": 180,
+     "depth": 0.85,
+     "s": 1.9,
+     "state": 1,
+     "y": 1500,
+     "dir": 1
+    },
+    {
+     "id": "g7",
+     "kind": "purse",
+     "x": 890,
+     "depth": 0.8,
+     "s": 1.9,
+     "state": 1,
+     "y": 1500,
+     "dir": -1
+    },
+    {
+     "id": "g8",
+     "kind": "purse",
+     "x": 430,
+     "depth": 1.9,
+     "s": 2.9,
+     "state": 1,
+     "y": 1500,
+     "dir": 1
+    },
+    {
+     "id": "g9",
+     "kind": "purse",
+     "x": 690,
+     "depth": 1.95,
+     "s": 3.0,
+     "state": 1,
+     "y": 1500,
+     "dir": -1
+    },
+    {
+     "id": "g10",
+     "kind": "purse",
+     "x": 290,
+     "depth": 0.35,
+     "s": 1.6,
+     "state": 1,
+     "y": 1500,
+     "dir": 1
+    },
+    {
+     "id": "g11",
+     "kind": "purse",
+     "x": 790,
+     "depth": 0.3,
+     "s": 1.7,
+     "state": 1,
+     "y": 1500,
+     "dir": -1
+    },
+    {
+     "id": "g12",
+     "kind": "purse",
+     "x": 420,
+     "depth": -0.05,
+     "s": 1.25,
+     "state": 1,
+     "y": 1500,
+     "dir": 1
+    },
+    {
+     "id": "g13",
+     "kind": "purse",
+     "x": 660,
+     "depth": -0.1,
+     "s": 1.3,
+     "state": 1,
+     "y": 1500,
+     "dir": -1
+    },
+    {
+     "id": "g14",
+     "kind": "purse",
+     "x": 100,
+     "depth": 1.6,
+     "s": 2.4,
+     "state": 1,
+     "y": 1500,
+     "dir": 1
+    },
+    {
+     "id": "g15",
+     "kind": "purse",
+     "x": 960,
+     "depth": 1.6,
+     "s": 2.5,
+     "state": 1,
+     "y": 1500,
+     "dir": -1
+    },
+    {
+     "id": "g16",
+     "kind": "purse",
+     "x": 240,
+     "depth": 2.1,
+     "s": 2.9,
+     "state": 1,
+     "y": 1500,
+     "dir": 1
+    },
+    {
+     "id": "g17",
+     "kind": "purse",
+     "x": 850,
+     "depth": 2.1,
+     "s": 2.8,
+     "state": 1,
+     "y": 1500,
+     "dir": -1
+    },
+    {
+     "id": "w0",
+     "kind": "purse",
+     "x": -120,
+     "depth": 1.2,
+     "s": 2.4,
+     "state": 1,
+     "y": 1500
+    },
+    {
+     "id": "w1",
+     "kind": "purse",
+     "x": -260,
+     "depth": 0.7,
+     "s": 1.8,
+     "state": 1,
+     "y": 1500
+    },
+    {
+     "id": "w2",
+     "kind": "purse",
+     "x": 1130,
+     "depth": 1.1,
+     "s": 2.2,
+     "state": 1,
+     "y": 1500
+    },
+    {
+     "id": "w3",
+     "kind": "purse",
+     "x": 1260,
+     "depth": 1.7,
+     "s": 2.7,
+     "state": 1,
+     "y": 1500
+    }
+   ],
+   "beats": [
+    {
+     "at": 13.85,
+     "do": "move",
+     "id": "g0",
+     "x": 540,
+     "y": 30,
+     "dur": 0.5
+    },
+    {
+     "at": 14.35,
+     "do": "shake_screen",
+     "dur": 0.25
+    },
+    {
+     "at": 14.9,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.25,
+     "drift": "in"
+    },
+    {
+     "at": 14.95,
+     "do": "move",
+     "id": "g1",
+     "x": 300,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 15.13,
+     "do": "move",
+     "id": "g2",
+     "x": 770,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 15.32,
+     "do": "move",
+     "id": "g3",
+     "x": 540,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 15.51,
+     "do": "move",
+     "id": "g4",
+     "x": 410,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 15.69,
+     "do": "move",
+     "id": "g5",
+     "x": 660,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 15.88,
+     "do": "move",
+     "id": "g6",
+     "x": 180,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 15.9,
+     "do": "shake_screen",
+     "dur": 0.3
+    },
+    {
+     "at": 16.06,
+     "do": "move",
+     "id": "g7",
+     "x": 890,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 16.2,
+     "do": "move",
+     "id": "w0",
+     "x": -120,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 16.25,
+     "do": "move",
+     "id": "g8",
+     "x": 430,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 16.25,
+     "do": "shot",
+     "shot": "close",
+     "on": "g1",
+     "side": -0.3,
+     "drift": "right"
+    },
+    {
+     "at": 16.3,
+     "do": "mood",
+     "to": "warm",
+     "dur": 1.8
+    },
+    {
+     "at": 16.43,
+     "do": "move",
+     "id": "g9",
+     "x": 690,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 16.5,
+     "do": "fx",
+     "kind": "sparkle",
+     "dur": 2.6
+    },
+    {
+     "at": 16.61,
+     "do": "move",
+     "id": "g10",
+     "x": 290,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 16.65,
+     "do": "move",
+     "id": "w1",
+     "x": -260,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 16.8,
+     "do": "move",
+     "id": "g11",
+     "x": 790,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 16.98,
+     "do": "move",
+     "id": "g12",
+     "x": 420,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 17.1,
+     "do": "move",
+     "id": "w2",
+     "x": 1130,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 17.17,
+     "do": "move",
+     "id": "g13",
+     "x": 660,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 17.35,
+     "do": "move",
+     "id": "g14",
+     "x": 100,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 17.5,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.25,
+     "drift": "out"
+    },
+    {
+     "at": 17.54,
+     "do": "move",
+     "id": "g15",
+     "x": 960,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 17.55,
+     "do": "move",
+     "id": "w3",
+     "x": 1260,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 17.72,
+     "do": "move",
+     "id": "g16",
+     "x": 240,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 17.91,
+     "do": "move",
+     "id": "g17",
+     "x": 850,
+     "y": 0,
+     "dur": 0.45
+    },
+    {
+     "at": 17.95,
+     "do": "shake_screen",
+     "dur": 0.25
+    }
+   ]
+  },
+  {
+   "at": 19.0,
+   "set": "old_town",
+   "mood": "night",
+   "transition": "cut",
+   "light": 0.85,
+   "camera": {
+    "shot": "wide",
+    "side": 0.25,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "dc",
+     "kind": "door",
+     "x": 540,
+     "depth": 2.42,
+     "s": 1.02,
+     "state": 1
+    },
+    {
+     "id": "dl",
+     "kind": "door",
+     "x": 20,
+     "depth": 2.42,
+     "s": 1.08,
+     "state": 0.0
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1040,
+     "depth": 2.42,
+     "s": 1.02,
+     "state": 0.0
+    },
+    {
+     "id": "dw",
+     "kind": "door",
+     "x": -520,
+     "depth": 2.42,
+     "s": 1.05,
+     "state": 0.0
+    },
+    {
+     "id": "a1",
+     "kind": "purse",
+     "x": 540,
+     "depth": 1.9,
+     "s": 1.5,
+     "state": 1
+    },
+    {
+     "id": "a2",
+     "kind": "purse",
+     "x": 560,
+     "depth": 1.7,
+     "s": 1.7,
+     "state": 1
+    },
+    {
+     "id": "a3",
+     "kind": "purse",
+     "x": 520,
+     "depth": 1.5,
+     "s": 1.4,
+     "state": 1
+    },
+    {
+     "id": "b1",
+     "kind": "bread",
+     "x": 300,
+     "depth": 1.2,
+     "s": 1.5,
+     "hidden": true
+    },
+    {
+     "id": "b2",
+     "kind": "bread",
+     "x": 860,
+     "depth": 1.4,
+     "s": 1.5,
+     "hidden": true
+    },
+    {
+     "id": "wj",
+     "kind": "water_jar",
+     "x": 400,
+     "depth": 1.5,
+     "s": 0.8,
+     "hidden": true
+    },
+    {
+     "id": "ct",
+     "kind": "cat",
+     "x": 1160,
+     "depth": 0.9,
+     "dir": -1
+    }
+   ],
+   "beats": [
+    {
+     "at": 19.05,
+     "do": "move",
+     "id": "a1",
+     "x": 230,
+     "dur": 1.5
+    },
+    {
+     "at": 19.25,
+     "do": "move",
+     "id": "a2",
+     "x": 860,
+     "dur": 1.4
+    },
+    {
+     "at": 19.6,
+     "do": "move",
+     "id": "a3",
+     "x": 400,
+     "dur": 1.3
+    },
+    {
+     "at": 20.5,
+     "do": "prop",
+     "id": "dl",
+     "state": 0.9,
+     "dur": 0.7
+    },
+    {
+     "at": 20.6,
+     "do": "prop",
+     "id": "dw",
+     "state": 0.9,
+     "dur": 0.7
+    },
+    {
+     "at": 20.7,
+     "do": "prop",
+     "id": "dr",
+     "state": 0.9,
+     "dur": 0.7
+    },
+    {
+     "at": 21.25,
+     "do": "shot",
+     "shot": "medium",
+     "on": "a1",
+     "side": -0.3,
+     "drift": "in"
+    },
+    {
+     "at": 21.9,
+     "do": "show",
+     "id": "b1",
+     "dur": 0.35
+    },
+    {
+     "at": 22.4,
+     "do": "show",
+     "id": "wj",
+     "dur": 0.35
+    },
+    {
+     "at": 23.1,
+     "do": "show",
+     "id": "b2",
+     "dur": 0.3
+    },
+    {
+     "at": 23.7,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.3,
+     "drift": "right"
+    },
+    {
+     "at": 23.8,
+     "do": "move",
+     "id": "ct",
+     "x": 940,
+     "dur": 2.0
+    },
+    {
+     "at": 24.4,
+     "do": "mood",
+     "to": "dawn",
+     "dur": 2.0
+    }
+   ]
+  },
+  {
+   "at": 26.55,
+   "set": "old_room",
+   "mood": "warm",
+   "transition": "whip",
+   "light": 1.0,
+   "camera": {
+    "shot": "medium",
+    "on": "g8",
+    "side": 0.3,
+    "drift": "right"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "bk",
+     "kind": "basket",
+     "x": 540,
+     "depth": 0.1,
+     "state": 0,
+     "s": 1.9,
+     "y": 0
+    },
+    {
+     "id": "g0",
+     "kind": "purse",
+     "x": 540,
+     "depth": 0.1,
+     "s": 1.35,
+     "state": 1,
+     "y": 30
+    },
+    {
+     "id": "g1",
+     "kind": "purse",
+     "x": 300,
+     "depth": 1.3,
+     "s": 2.2,
+     "state": 1,
+     "y": 0,
+     "dir": -1
+    },
+    {
+     "id": "g2",
+     "kind": "purse",
+     "x": 770,
+     "depth": 1.2,
+     "s": 2.3,
+     "state": 1,
+     "y": 0,
+     "dir": 1
+    },
+    {
+     "id": "g3",
+     "kind": "purse",
+     "x": 540,
+     "depth": 1.55,
+     "s": 2.7,
+     "state": 1,
+     "y": 0,
+     "dir": -1
+    },
+    {
+     "id": "g4",
+     "kind": "purse",
+     "x": 410,
+     "depth": 1.0,
+     "s": 2.0,
+     "state": 1,
+     "y": 0,
+     "dir": 1
+    },
+    {
+     "id": "g5",
+     "kind": "purse",
+     "x": 660,
+     "depth": 0.95,
+     "s": 2.1,
+     "state": 1,
+     "y": 0,
+     "dir": -1
+    },
+    {
+     "id": "g6",
+     "kind": "purse",
+     "x": 180,
+     "depth": 0.85,
+     "s": 1.9,
+     "state": 1,
+     "y": 0,
+     "dir": 1
+    },
+    {
+     "id": "g7",
+     "kind": "purse",
+     "x": 890,
+     "depth": 0.8,
+     "s": 1.9,
+     "state": 1,
+     "y": 0,
+     "dir": -1
+    },
+    {
+     "id": "g8",
+     "kind": "purse",
+     "x": 430,
+     "depth": 1.9,
+     "s": 2.9,
+     "state": 1,
+     "y": 0,
+     "dir": 1
+    },
+    {
+     "id": "g9",
+     "kind": "purse",
+     "x": 690,
+     "depth": 1.95,
+     "s": 3.0,
+     "state": 1,
+     "y": 0,
+     "dir": -1
+    },
+    {
+     "id": "g10",
+     "kind": "purse",
+     "x": 290,
+     "depth": 0.35,
+     "s": 1.6,
+     "state": 1,
+     "y": 0,
+     "dir": 1
+    },
+    {
+     "id": "g11",
+     "kind": "purse",
+     "x": 790,
+     "depth": 0.3,
+     "s": 1.7,
+     "state": 1,
+     "y": 0,
+     "dir": -1
+    },
+    {
+     "id": "g12",
+     "kind": "purse",
+     "x": 420,
+     "depth": -0.05,
+     "s": 1.25,
+     "state": 1,
+     "y": 0,
+     "dir": 1
+    },
+    {
+     "id": "g13",
+     "kind": "purse",
+     "x": 660,
+     "depth": -0.1,
+     "s": 1.3,
+     "state": 1,
+     "y": 0,
+     "dir": -1
+    },
+    {
+     "id": "g14",
+     "kind": "purse",
+     "x": 100,
+     "depth": 1.6,
+     "s": 2.4,
+     "state": 1,
+     "y": 0,
+     "dir": 1
+    },
+    {
+     "id": "g15",
+     "kind": "purse",
+     "x": 960,
+     "depth": 1.6,
+     "s": 2.5,
+     "state": 1,
+     "y": 0,
+     "dir": -1
+    },
+    {
+     "id": "g16",
+     "kind": "purse",
+     "x": 240,
+     "depth": 2.1,
+     "s": 2.9,
+     "state": 1,
+     "y": 0,
+     "dir": 1
+    },
+    {
+     "id": "g17",
+     "kind": "purse",
+     "x": 850,
+     "depth": 2.1,
+     "s": 2.8,
+     "state": 1,
+     "y": 0,
+     "dir": -1
+    },
+    {
+     "id": "w0",
+     "kind": "purse",
+     "x": -120,
+     "depth": 1.2,
+     "s": 2.4,
+     "state": 1,
+     "y": 0
+    },
+    {
+     "id": "w1",
+     "kind": "purse",
+     "x": -260,
+     "depth": 0.7,
+     "s": 1.8,
+     "state": 1,
+     "y": 0
+    },
+    {
+     "id": "w2",
+     "kind": "purse",
+     "x": 1130,
+     "depth": 1.1,
+     "s": 2.2,
+     "state": 1,
+     "y": 0
+    },
+    {
+     "id": "w3",
+     "kind": "purse",
+     "x": 1260,
+     "depth": 1.7,
+     "s": 2.7,
+     "state": 1,
+     "y": 0
+    }
+   ],
+   "beats": [
+    {
+     "at": 26.6,
+     "do": "fx",
+     "kind": "sparkle",
+     "dur": 2.0
+    },
+    {
+     "at": 27.85,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.3,
+     "drift": "out"
+    },
+    {
+     "at": 28.6,
+     "do": "mood",
+     "to": "night",
+     "dur": 1.0
+    },
+    {
+     "at": 28.9,
+     "do": "fx",
+     "kind": "dust",
+     "dur": 1.8
+    },
+    {
+     "at": 28.95,
+     "do": "light",
+     "to": 0.6,
+     "dur": 1.0
+    },
+    {
+     "at": 28.95,
+     "do": "hide",
+     "id": "w3",
+     "dur": 0.28
+    },
+    {
+     "at": 29.0,
+     "do": "hide",
+     "id": "w2",
+     "dur": 0.28
+    },
+    {
+     "at": 29.06,
+     "do": "hide",
+     "id": "g15",
+     "dur": 0.28
+    },
+    {
+     "at": 29.11,
+     "do": "hide",
+     "id": "g7",
+     "dur": 0.28
+    },
+    {
+     "at": 29.17,
+     "do": "hide",
+     "id": "g17",
+     "dur": 0.28
+    },
+    {
+     "at": 29.22,
+     "do": "hide",
+     "id": "g11",
+     "dur": 0.28
+    },
+    {
+     "at": 29.28,
+     "do": "hide",
+     "id": "g2",
+     "dur": 0.28
+    },
+    {
+     "at": 29.34,
+     "do": "hide",
+     "id": "g9",
+     "dur": 0.28
+    },
+    {
+     "at": 29.39,
+     "do": "hide",
+     "id": "g5",
+     "dur": 0.28
+    },
+    {
+     "at": 29.45,
+     "do": "hide",
+     "id": "g13",
+     "dur": 0.28
+    },
+    {
+     "at": 29.5,
+     "do": "hide",
+     "id": "g0",
+     "dur": 0.28
+    },
+    {
+     "at": 29.55,
+     "do": "hide",
+     "id": "g3",
+     "dur": 0.28
+    },
+    {
+     "at": 29.61,
+     "do": "hide",
+     "id": "g8",
+     "dur": 0.28
+    },
+    {
+     "at": 29.66,
+     "do": "hide",
+     "id": "g12",
+     "dur": 0.28
+    },
+    {
+     "at": 29.72,
+     "do": "hide",
+     "id": "g4",
+     "dur": 0.28
+    },
+    {
+     "at": 29.77,
+     "do": "hide",
+     "id": "g1",
+     "dur": 0.28
+    },
+    {
+     "at": 29.83,
+     "do": "hide",
+     "id": "g10",
+     "dur": 0.28
+    },
+    {
+     "at": 29.88,
+     "do": "hide",
+     "id": "g16",
+     "dur": 0.28
+    },
+    {
+     "at": 29.94,
+     "do": "hide",
+     "id": "g6",
+     "dur": 0.28
+    },
+    {
+     "at": 29.99,
+     "do": "hide",
+     "id": "g14",
+     "dur": 0.28
+    },
+    {
+     "at": 30.05,
+     "do": "hide",
+     "id": "w0",
+     "dur": 0.28
+    },
+    {
+     "at": 30.11,
+     "do": "hide",
+     "id": "w1",
+     "dur": 0.28
+    }
+   ]
+  },
+  {
+   "at": 30.65,
+   "set": "old_room",
+   "mood": "night",
+   "transition": "cut",
+   "light": 0.95,
+   "camera": {
+    "shot": "full",
+    "on": "bk",
+    "side": -0.3,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "bk",
+     "kind": "basket",
+     "x": 540,
+     "depth": 0.95,
+     "state": 0,
+     "s": 1.9
+    },
+    {
+     "id": "e1",
+     "kind": "tree",
+     "x": 244,
+     "depth": 2.21,
+     "y": -3379,
+     "s": 7.74,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e2",
+     "kind": "tree",
+     "x": 330,
+     "depth": 2.22,
+     "y": -2220,
+     "s": 5.23,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e3",
+     "kind": "tree",
+     "x": 418,
+     "depth": 2.25,
+     "y": -2028,
+     "s": 4.92,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e4",
+     "kind": "tree",
+     "x": 485,
+     "depth": 2.26,
+     "y": -2903,
+     "s": 6.96,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e5",
+     "kind": "tree",
+     "x": 597,
+     "depth": 2.28,
+     "y": -2842,
+     "s": 6.82,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e6",
+     "kind": "tree",
+     "x": 655,
+     "depth": 2.11,
+     "y": -2681,
+     "s": 6.4,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e7",
+     "kind": "tree",
+     "x": 740,
+     "depth": 2.15,
+     "y": -1979,
+     "s": 4.7,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e8",
+     "kind": "tree",
+     "x": 832,
+     "depth": 2.26,
+     "y": -2770,
+     "s": 6.37,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e9",
+     "kind": "tree",
+     "x": 204,
+     "depth": 1.93,
+     "y": -2696,
+     "s": 6.15,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e10",
+     "kind": "tree",
+     "x": 304,
+     "depth": 1.99,
+     "y": -3237,
+     "s": 7.46,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e11",
+     "kind": "tree",
+     "x": 366,
+     "depth": 1.85,
+     "y": -2372,
+     "s": 5.58,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e12",
+     "kind": "tree",
+     "x": 465,
+     "depth": 1.88,
+     "y": -3169,
+     "s": 7.48,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e13",
+     "kind": "tree",
+     "x": 555,
+     "depth": 1.96,
+     "y": -1880,
+     "s": 4.6,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e14",
+     "kind": "tree",
+     "x": 637,
+     "depth": 1.89,
+     "y": -3376,
+     "s": 7.93,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e15",
+     "kind": "tree",
+     "x": 694,
+     "depth": 1.92,
+     "y": -3102,
+     "s": 7.25,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e16",
+     "kind": "tree",
+     "x": 779,
+     "depth": 1.87,
+     "y": -3424,
+     "s": 7.88,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e17",
+     "kind": "tree",
+     "x": 864,
+     "depth": 1.85,
+     "y": -2156,
+     "s": 4.94,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e18",
+     "kind": "tree",
+     "x": 172,
+     "depth": 1.54,
+     "y": -2865,
+     "s": 6.5,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e19",
+     "kind": "tree",
+     "x": 236,
+     "depth": 1.64,
+     "y": -2206,
+     "s": 5.05,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e20",
+     "kind": "tree",
+     "x": 318,
+     "depth": 1.59,
+     "y": -2295,
+     "s": 5.32,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e21",
+     "kind": "tree",
+     "x": 429,
+     "depth": 1.65,
+     "y": -2388,
+     "s": 5.63,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e22",
+     "kind": "tree",
+     "x": 489,
+     "depth": 1.58,
+     "y": -3200,
+     "s": 7.5,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e23",
+     "kind": "tree",
+     "x": 569,
+     "depth": 1.69,
+     "y": -2235,
+     "s": 5.33,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e24",
+     "kind": "tree",
+     "x": 675,
+     "depth": 1.57,
+     "y": -2388,
+     "s": 5.61,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e25",
+     "kind": "tree",
+     "x": 737,
+     "depth": 1.61,
+     "y": -2334,
+     "s": 5.43,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e26",
+     "kind": "tree",
+     "x": 830,
+     "depth": 1.59,
+     "y": -3446,
+     "s": 7.86,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e27",
+     "kind": "tree",
+     "x": 920,
+     "depth": 1.67,
+     "y": -2299,
+     "s": 5.22,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e28",
+     "kind": "tree",
+     "x": 175,
+     "depth": 1.36,
+     "y": -2402,
+     "s": 5.45,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e29",
+     "kind": "tree",
+     "x": 254,
+     "depth": 1.38,
+     "y": -2306,
+     "s": 5.27,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e30",
+     "kind": "tree",
+     "x": 342,
+     "depth": 1.32,
+     "y": -2617,
+     "s": 6.03,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e31",
+     "kind": "tree",
+     "x": 399,
+     "depth": 1.38,
+     "y": -2323,
+     "s": 5.41,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e32",
+     "kind": "tree",
+     "x": 669,
+     "depth": 1.26,
+     "y": -2227,
+     "s": 5.2,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e33",
+     "kind": "tree",
+     "x": 736,
+     "depth": 1.25,
+     "y": -2825,
+     "s": 6.5,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e34",
+     "kind": "tree",
+     "x": 838,
+     "depth": 1.26,
+     "y": -3395,
+     "s": 7.72,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e35",
+     "kind": "tree",
+     "x": 903,
+     "depth": 1.26,
+     "y": -2699,
+     "s": 6.12,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e36",
+     "kind": "tree",
+     "x": 152,
+     "depth": 0.98,
+     "y": -2896,
+     "s": 6.55,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e37",
+     "kind": "tree",
+     "x": 242,
+     "depth": 1.07,
+     "y": -3496,
+     "s": 7.93,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e38",
+     "kind": "tree",
+     "x": 336,
+     "depth": 1.02,
+     "y": -2214,
+     "s": 5.08,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e39",
+     "kind": "tree",
+     "x": 399,
+     "depth": 1.07,
+     "y": -3042,
+     "s": 6.98,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e40",
+     "kind": "tree",
+     "x": 665,
+     "depth": 1.04,
+     "y": -2463,
+     "s": 5.68,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e41",
+     "kind": "tree",
+     "x": 736,
+     "depth": 1.01,
+     "y": -3112,
+     "s": 7.11,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e42",
+     "kind": "tree",
+     "x": 842,
+     "depth": 1.04,
+     "y": -3218,
+     "s": 7.3,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e43",
+     "kind": "tree",
+     "x": 913,
+     "depth": 1.03,
+     "y": -3387,
+     "s": 7.66,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e44",
+     "kind": "tree",
+     "x": 201,
+     "depth": 0.75,
+     "y": -3336,
+     "s": 7.54,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e45",
+     "kind": "tree",
+     "x": 292,
+     "depth": 0.68,
+     "y": -2901,
+     "s": 6.58,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e46",
+     "kind": "tree",
+     "x": 359,
+     "depth": 0.73,
+     "y": -3513,
+     "s": 7.98,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e47",
+     "kind": "tree",
+     "x": 463,
+     "depth": 0.68,
+     "y": -3110,
+     "s": 7.1,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e48",
+     "kind": "tree",
+     "x": 538,
+     "depth": 0.76,
+     "y": -2123,
+     "s": 4.88,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e49",
+     "kind": "tree",
+     "x": 609,
+     "depth": 0.72,
+     "y": -2729,
+     "s": 6.24,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e50",
+     "kind": "tree",
+     "x": 714,
+     "depth": 0.7,
+     "y": -2940,
+     "s": 6.69,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e51",
+     "kind": "tree",
+     "x": 784,
+     "depth": 0.61,
+     "y": -2474,
+     "s": 5.62,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e52",
+     "kind": "tree",
+     "x": 866,
+     "depth": 0.64,
+     "y": -3397,
+     "s": 7.68,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e53",
+     "kind": "tree",
+     "x": 202,
+     "depth": 0.47,
+     "y": -2529,
+     "s": 5.71,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e54",
+     "kind": "tree",
+     "x": 278,
+     "depth": 0.39,
+     "y": -3250,
+     "s": 7.34,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e55",
+     "kind": "tree",
+     "x": 384,
+     "depth": 0.38,
+     "y": -2910,
+     "s": 6.58,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e56",
+     "kind": "tree",
+     "x": 444,
+     "depth": 0.4,
+     "y": -3294,
+     "s": 7.45,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e57",
+     "kind": "tree",
+     "x": 547,
+     "depth": 0.48,
+     "y": -2446,
+     "s": 5.54,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e58",
+     "kind": "tree",
+     "x": 622,
+     "depth": 0.36,
+     "y": -2354,
+     "s": 5.33,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e59",
+     "kind": "tree",
+     "x": 712,
+     "depth": 0.4,
+     "y": -2508,
+     "s": 5.67,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e60",
+     "kind": "tree",
+     "x": 807,
+     "depth": 0.39,
+     "y": -2147,
+     "s": 4.85,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e61",
+     "kind": "tree",
+     "x": 888,
+     "depth": 0.32,
+     "y": -3106,
+     "s": 7.01,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e62",
+     "kind": "tree",
+     "x": 282,
+     "depth": 0.15,
+     "y": -2066,
+     "s": 4.66,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e63",
+     "kind": "tree",
+     "x": 371,
+     "depth": 0.01,
+     "y": -3289,
+     "s": 7.42,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e64",
+     "kind": "tree",
+     "x": 445,
+     "depth": 0.02,
+     "y": -2988,
+     "s": 6.74,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e65",
+     "kind": "tree",
+     "x": 544,
+     "depth": 0.13,
+     "y": -3258,
+     "s": 7.35,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e66",
+     "kind": "tree",
+     "x": 630,
+     "depth": 0.05,
+     "y": -2757,
+     "s": 6.22,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e67",
+     "kind": "tree",
+     "x": 692,
+     "depth": 0.09,
+     "y": -3116,
+     "s": 7.03,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e68",
+     "kind": "tree",
+     "x": 785,
+     "depth": 0.07,
+     "y": -3090,
+     "s": 6.97,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e69",
+     "kind": "tree",
+     "x": 376,
+     "depth": -0.1,
+     "y": -2633,
+     "s": 5.94,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e70",
+     "kind": "tree",
+     "x": 469,
+     "depth": -0.22,
+     "y": -3445,
+     "s": 7.77,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e71",
+     "kind": "tree",
+     "x": 528,
+     "depth": -0.16,
+     "y": -2983,
+     "s": 6.73,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e72",
+     "kind": "tree",
+     "x": 620,
+     "depth": -0.14,
+     "y": -3365,
+     "s": 7.59,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "e73",
+     "kind": "tree",
+     "x": 722,
+     "depth": -0.16,
+     "y": -3019,
+     "s": 6.81,
+     "state": 0.0888,
+     "hidden": true
+    },
+    {
+     "id": "r0",
+     "kind": "ring",
+     "x": 300,
+     "depth": 0.15,
+     "s": 1.9,
+     "hidden": true
+    },
+    {
+     "id": "r1",
+     "kind": "ring",
+     "x": 790,
+     "depth": 0.2,
+     "s": 2.0,
+     "hidden": true
+    },
+    {
+     "id": "r2",
+     "kind": "ring",
+     "x": 150,
+     "depth": 1.0,
+     "s": 2.2,
+     "hidden": true
+    },
+    {
+     "id": "r3",
+     "kind": "ring",
+     "x": 930,
+     "depth": 1.1,
+     "s": 2.3,
+     "hidden": true
+    },
+    {
+     "id": "r4",
+     "kind": "ring",
+     "x": 420,
+     "depth": 2.25,
+     "s": 2.6,
+     "hidden": true
+    },
+    {
+     "id": "r5",
+     "kind": "ring",
+     "x": 690,
+     "depth": 2.3,
+     "s": 2.7,
+     "hidden": true
+    },
+    {
+     "id": "r6",
+     "kind": "ring",
+     "x": 545,
+     "depth": -0.15,
+     "s": 1.4,
+     "hidden": true
+    },
+    {
+     "id": "rw0",
+     "kind": "ring",
+     "x": -150,
+     "depth": 1.0,
+     "s": 2.2,
+     "hidden": true
+    },
+    {
+     "id": "rw1",
+     "kind": "ring",
+     "x": 1240,
+     "depth": 1.2,
+     "s": 2.4,
+     "hidden": true
+    }
+   ],
+   "beats": [
+    {
+     "at": 31.29,
+     "do": "show",
+     "id": "e4",
+     "dur": 0.35
+    },
+    {
+     "at": 31.35,
+     "do": "show",
+     "id": "e13",
+     "dur": 0.35
+    },
+    {
+     "at": 31.43,
+     "do": "show",
+     "id": "e6",
+     "dur": 0.35
+    },
+    {
+     "at": 31.47,
+     "do": "show",
+     "id": "e23",
+     "dur": 0.35
+    },
+    {
+     "at": 31.55,
+     "do": "show",
+     "id": "e5",
+     "dur": 0.35
+    },
+    {
+     "at": 31.56,
+     "do": "show",
+     "id": "e3",
+     "dur": 0.35
+    },
+    {
+     "at": 31.56,
+     "do": "show",
+     "id": "e12",
+     "dur": 0.35
+    },
+    {
+     "at": 31.61,
+     "do": "show",
+     "id": "e14",
+     "dur": 0.35
+    },
+    {
+     "at": 31.62,
+     "do": "show",
+     "id": "e24",
+     "dur": 0.35
+    },
+    {
+     "at": 31.64,
+     "do": "show",
+     "id": "e11",
+     "dur": 0.35
+    },
+    {
+     "at": 31.66,
+     "do": "show",
+     "id": "e57",
+     "dur": 0.35
+    },
+    {
+     "at": 31.68,
+     "do": "show",
+     "id": "e15",
+     "dur": 0.35
+    },
+    {
+     "at": 31.69,
+     "do": "show",
+     "id": "e22",
+     "dur": 0.35
+    },
+    {
+     "at": 31.76,
+     "do": "show",
+     "id": "e49",
+     "dur": 0.35
+    },
+    {
+     "at": 31.8,
+     "do": "show",
+     "id": "e7",
+     "dur": 0.35
+    },
+    {
+     "at": 31.84,
+     "do": "show",
+     "id": "e48",
+     "dur": 0.35
+    },
+    {
+     "at": 31.85,
+     "do": "show",
+     "id": "e2",
+     "dur": 0.35
+    },
+    {
+     "at": 31.85,
+     "do": "show",
+     "id": "e30",
+     "dur": 0.35
+    },
+    {
+     "at": 31.9,
+     "do": "show",
+     "id": "e38",
+     "dur": 0.35
+    },
+    {
+     "at": 31.9,
+     "do": "show",
+     "id": "r0",
+     "dur": 0.35
+    },
+    {
+     "at": 31.91,
+     "do": "show",
+     "id": "e20",
+     "dur": 0.35
+    },
+    {
+     "at": 31.92,
+     "do": "show",
+     "id": "e66",
+     "dur": 0.35
+    },
+    {
+     "at": 31.93,
+     "do": "show",
+     "id": "e21",
+     "dur": 0.35
+    },
+    {
+     "at": 31.93,
+     "do": "show",
+     "id": "e47",
+     "dur": 0.35
+    },
+    {
+     "at": 31.94,
+     "do": "show",
+     "id": "e58",
+     "dur": 0.35
+    },
+    {
+     "at": 31.97,
+     "do": "show",
+     "id": "e17",
+     "dur": 0.35
+    },
+    {
+     "at": 31.97,
+     "do": "show",
+     "id": "e32",
+     "dur": 0.35
+    },
+    {
+     "at": 31.99,
+     "do": "show",
+     "id": "e31",
+     "dur": 0.35
+    },
+    {
+     "at": 32.0,
+     "do": "show",
+     "id": "e25",
+     "dur": 0.35
+    },
+    {
+     "at": 32.02,
+     "do": "show",
+     "id": "e1",
+     "dur": 0.35
+    },
+    {
+     "at": 32.05,
+     "do": "show",
+     "id": "e64",
+     "dur": 0.35
+    },
+    {
+     "at": 32.06,
+     "do": "show",
+     "id": "e10",
+     "dur": 0.35
+    },
+    {
+     "at": 32.06,
+     "do": "show",
+     "id": "e55",
+     "dur": 0.35
+    },
+    {
+     "at": 32.06,
+     "do": "show",
+     "id": "e67",
+     "dur": 0.35
+    },
+    {
+     "at": 32.08,
+     "do": "show",
+     "id": "e65",
+     "dur": 0.35
+    },
+    {
+     "at": 32.09,
+     "do": "show",
+     "id": "e8",
+     "dur": 0.35
+    },
+    {
+     "at": 32.09,
+     "do": "show",
+     "id": "e9",
+     "dur": 0.35
+    },
+    {
+     "at": 32.09,
+     "do": "show",
+     "id": "e16",
+     "dur": 0.35
+    },
+    {
+     "at": 32.11,
+     "do": "show",
+     "id": "e34",
+     "dur": 0.35
+    },
+    {
+     "at": 32.12,
+     "do": "show",
+     "id": "e63",
+     "dur": 0.35
+    },
+    {
+     "at": 32.14,
+     "do": "show",
+     "id": "r1",
+     "dur": 0.35
+    },
+    {
+     "at": 32.15,
+     "do": "show",
+     "id": "e26",
+     "dur": 0.35
+    },
+    {
+     "at": 32.15,
+     "do": "show",
+     "id": "e71",
+     "dur": 0.35
+    },
+    {
+     "at": 32.16,
+     "do": "show",
+     "id": "e40",
+     "dur": 0.35
+    },
+    {
+     "at": 32.16,
+     "do": "show",
+     "id": "e56",
+     "dur": 0.35
+    },
+    {
+     "at": 32.18,
+     "do": "show",
+     "id": "e33",
+     "dur": 0.35
+    },
+    {
+     "at": 32.18,
+     "do": "show",
+     "id": "e39",
+     "dur": 0.35
+    },
+    {
+     "at": 32.18,
+     "do": "show",
+     "id": "e60",
+     "dur": 0.35
+    },
+    {
+     "at": 32.19,
+     "do": "show",
+     "id": "e35",
+     "dur": 0.35
+    },
+    {
+     "at": 32.19,
+     "do": "show",
+     "id": "e70",
+     "dur": 0.35
+    },
+    {
+     "at": 32.2,
+     "do": "show",
+     "id": "e27",
+     "dur": 0.35
+    },
+    {
+     "at": 32.21,
+     "do": "show",
+     "id": "e73",
+     "dur": 0.35
+    },
+    {
+     "at": 32.25,
+     "do": "show",
+     "id": "e72",
+     "dur": 0.35
+    },
+    {
+     "at": 32.26,
+     "do": "show",
+     "id": "e19",
+     "dur": 0.35
+    },
+    {
+     "at": 32.26,
+     "do": "show",
+     "id": "e28",
+     "dur": 0.35
+    },
+    {
+     "at": 32.27,
+     "do": "show",
+     "id": "e41",
+     "dur": 0.35
+    },
+    {
+     "at": 32.27,
+     "do": "show",
+     "id": "e62",
+     "dur": 0.35
+    },
+    {
+     "at": 32.3,
+     "do": "show",
+     "id": "e46",
+     "dur": 0.35
+    },
+    {
+     "at": 32.3,
+     "do": "show",
+     "id": "e50",
+     "dur": 0.35
+    },
+    {
+     "at": 32.3,
+     "do": "fx",
+     "kind": "snow",
+     "dur": 3.2
+    },
+    {
+     "at": 32.31,
+     "do": "show",
+     "id": "e18",
+     "dur": 0.35
+    },
+    {
+     "at": 32.33,
+     "do": "show",
+     "id": "e45",
+     "dur": 0.35
+    },
+    {
+     "at": 32.33,
+     "do": "show",
+     "id": "e59",
+     "dur": 0.35
+    },
+    {
+     "at": 32.35,
+     "do": "show",
+     "id": "e36",
+     "dur": 0.35
+    },
+    {
+     "at": 32.35,
+     "do": "show",
+     "id": "e51",
+     "dur": 0.35
+    },
+    {
+     "at": 32.35,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.2,
+     "drift": "in"
+    },
+    {
+     "at": 32.38,
+     "do": "show",
+     "id": "r2",
+     "dur": 0.35
+    },
+    {
+     "at": 32.39,
+     "do": "show",
+     "id": "e37",
+     "dur": 0.35
+    },
+    {
+     "at": 32.42,
+     "do": "show",
+     "id": "e29",
+     "dur": 0.35
+    },
+    {
+     "at": 32.42,
+     "do": "show",
+     "id": "e68",
+     "dur": 0.35
+    },
+    {
+     "at": 32.43,
+     "do": "show",
+     "id": "e69",
+     "dur": 0.35
+    },
+    {
+     "at": 32.51,
+     "do": "show",
+     "id": "e42",
+     "dur": 0.35
+    },
+    {
+     "at": 32.51,
+     "do": "show",
+     "id": "e44",
+     "dur": 0.35
+    },
+    {
+     "at": 32.52,
+     "do": "show",
+     "id": "e52",
+     "dur": 0.35
+    },
+    {
+     "at": 32.56,
+     "do": "show",
+     "id": "e54",
+     "dur": 0.35
+    },
+    {
+     "at": 32.6,
+     "do": "show",
+     "id": "e61",
+     "dur": 0.35
+    },
+    {
+     "at": 32.6,
+     "do": "show",
+     "id": "rw0",
+     "dur": 0.35
+    },
+    {
+     "at": 32.62,
+     "do": "show",
+     "id": "e53",
+     "dur": 0.35
+    },
+    {
+     "at": 32.62,
+     "do": "show",
+     "id": "r3",
+     "dur": 0.35
+    },
+    {
+     "at": 32.65,
+     "do": "show",
+     "id": "e43",
+     "dur": 0.35
+    },
+    {
+     "at": 32.86,
+     "do": "show",
+     "id": "r4",
+     "dur": 0.35
+    },
+    {
+     "at": 32.9,
+     "do": "show",
+     "id": "rw1",
+     "dur": 0.35
+    },
+    {
+     "at": 33.0,
+     "do": "mood",
+     "to": "cold",
+     "dur": 1.2
+    },
+    {
+     "at": 33.1,
+     "do": "show",
+     "id": "r5",
+     "dur": 0.35
+    },
+    {
+     "at": 33.34,
+     "do": "show",
+     "id": "r6",
+     "dur": 0.35
+    },
+    {
+     "at": 33.4,
+     "do": "fx",
+     "kind": "sparkle",
+     "dur": 2.2
+    },
+    {
+     "at": 34.35,
+     "do": "shot",
+     "shot": "close",
+     "on": "r0",
+     "side": 0.3,
+     "drift": "right"
+    }
+   ]
+  },
+  {
+   "at": 35.6,
+   "set": "desert",
+   "mood": "dawn",
+   "transition": "push",
+   "light": 1.0,
+   "camera": {
+    "shot": "wide",
+    "side": 0.3,
+    "drift": "right"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "we",
+     "kind": "well",
+     "x": 560,
+     "depth": 0.6,
+     "s": 1.05,
+     "hidden": true
+    },
+    {
+     "id": "p1",
+     "kind": "palm",
+     "x": 860,
+     "depth": 1.4,
+     "hidden": true
+    },
+    {
+     "id": "p2",
+     "kind": "palm",
+     "x": 250,
+     "depth": 2.0,
+     "s": 0.85,
+     "hidden": true
+    },
+    {
+     "id": "wj",
+     "kind": "water_jar",
+     "x": 750,
+     "depth": 0.2,
+     "s": 0.8,
+     "hidden": true
+    },
+    {
+     "id": "s1",
+     "kind": "sheep",
+     "x": -120,
+     "depth": 0.1
+    },
+    {
+     "id": "s2",
+     "kind": "sheep",
+     "x": -330,
+     "depth": 0.7,
+     "s": 0.9
+    },
+    {
+     "id": "r1",
+     "kind": "ring",
+     "x": 420,
+     "depth": 0,
+     "s": 1.4
+    }
+   ],
+   "beats": [
+    {
+     "at": 35.65,
+     "do": "hide",
+     "id": "r1",
+     "dur": 0.5
+    },
+    {
+     "at": 35.8,
+     "do": "show",
+     "id": "we",
+     "dur": 0.5
+    },
+    {
+     "at": 36.0,
+     "do": "fx",
+     "kind": "dust",
+     "dur": 2.4
+    },
+    {
+     "at": 36.2,
+     "do": "show",
+     "id": "p1",
+     "dur": 0.5
+    },
+    {
+     "at": 36.45,
+     "do": "show",
+     "id": "p2",
+     "dur": 0.5
+    },
+    {
+     "at": 36.6,
+     "do": "move",
+     "id": "s1",
+     "x": 330,
+     "dur": 2.4
+    },
+    {
+     "at": 36.6,
+     "do": "move",
+     "id": "s2",
+     "x": 130,
+     "dur": 2.4
+    },
+    {
+     "at": 36.8,
+     "do": "show",
+     "id": "wj",
+     "dur": 0.3
+    },
+    {
+     "at": 37.35,
+     "do": "shot",
+     "shot": "medium",
+     "on": "we",
+     "side": -0.3,
+     "drift": "in"
+    },
+    {
+     "at": 37.5,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 1.7
+    }
+   ]
+  },
+  {
+   "at": 39.2,
+   "set": "old_room",
+   "mood": "night",
+   "transition": "whip",
+   "light": 0.75,
+   "camera": {
+    "shot": "wide",
+    "side": 0.2,
+    "drift": "in",
+    "angle": "high"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "bk",
+     "kind": "basket",
+     "x": 540,
+     "depth": 0.3,
+     "state": 0,
+     "s": 1.9
+    }
+   ],
+   "beats": [
+    {
+     "at": 39.25,
+     "do": "fx",
+     "kind": "dust",
+     "dur": 2.0
+    },
+    {
+     "at": 39.7,
+     "do": "light",
+     "to": 0.45,
+     "dur": 1.4
+    },
+    {
+     "at": 40.2,
+     "do": "shot",
+     "shot": "medium",
+     "on": "bk",
+     "side": -0.3,
+     "drift": "in",
+     "angle": "low"
+    }
+   ]
+  },
+  {
+   "at": 41.45,
+   "set": "old_town",
+   "mood": "night",
+   "transition": "cut",
+   "light": 0.8,
+   "camera": {
+    "shot": "wide",
+    "side": -0.3,
+    "drift": "left"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "dc",
+     "kind": "door",
+     "x": 540,
+     "depth": 2.42,
+     "s": 1.02,
+     "state": 0
+    },
+    {
+     "id": "dl",
+     "kind": "door",
+     "x": 20,
+     "depth": 2.42,
+     "s": 1.08,
+     "state": 0.35
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1040,
+     "depth": 2.42,
+     "s": 1.02,
+     "state": 0.35
+    },
+    {
+     "id": "dw",
+     "kind": "door",
+     "x": -520,
+     "depth": 2.42,
+     "s": 1.05,
+     "state": 0.35
+    },
+    {
+     "id": "ln",
+     "kind": "lantern",
+     "x": 285,
+     "y": 430,
+     "depth": 2.45,
+     "state": 1
+    },
+    {
+     "id": "l2",
+     "kind": "lantern",
+     "x": 790,
+     "y": 450,
+     "depth": 2.45,
+     "state": 1
+    },
+    {
+     "id": "ct",
+     "kind": "cat",
+     "x": 980,
+     "depth": 1.5,
+     "dir": -1
+    }
+   ],
+   "beats": [
+    {
+     "at": 41.6,
+     "do": "prop",
+     "id": "dl",
+     "state": 0,
+     "dur": 1.1
+    },
+    {
+     "at": 41.7,
+     "do": "prop",
+     "id": "dw",
+     "state": 0,
+     "dur": 1.0
+    },
+    {
+     "at": 42.2,
+     "do": "prop",
+     "id": "dr",
+     "state": 0,
+     "dur": 1.1
+    },
+    {
+     "at": 42.6,
+     "do": "move",
+     "id": "ct",
+     "x": 640,
+     "dur": 2.2
+    },
+    {
+     "at": 43.3,
+     "do": "prop",
+     "id": "ln",
+     "state": 0,
+     "dur": 0.6
+    },
+    {
+     "at": 43.3,
+     "do": "fx",
+     "kind": "stars",
+     "dur": 5.0
+    },
+    {
+     "at": 43.5,
+     "do": "shot",
+     "shot": "full",
+     "on": "dc",
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 43.9,
+     "do": "light",
+     "to": 0.62,
+     "dur": 1.4
+    },
+    {
+     "at": 44.4,
+     "do": "prop",
+     "id": "l2",
+     "state": 0,
+     "dur": 0.7
+    },
+    {
+     "at": 45.6,
+     "do": "shot",
+     "shot": "close",
+     "on": "dc",
+     "side": 0.2,
+     "drift": "in"
+    },
+    {
+     "at": 46.6,
+     "do": "light",
+     "to": 0.5,
+     "dur": 1.6
+    },
+    {
+     "at": 48.3,
+     "do": "prop",
+     "id": "dc",
+     "state": 0.07,
+     "dur": 0.5
+    }
+   ]
+  },
+  {
+   "at": 48.8,
+   "set": "old_room",
+   "mood": "night",
+   "transition": "push",
+   "light": 0.45,
+   "camera": {
+    "shot": "full",
+    "on": "dd",
+    "side": -0.3,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "dd",
+     "kind": "door",
+     "x": 840,
+     "depth": 1.95,
+     "state": 0.07,
+     "s": 1.05
+    },
+    {
+     "id": "bk",
+     "kind": "basket",
+     "x": 540,
+     "depth": 0.25,
+     "state": 0,
+     "s": 1.9
+    },
+    {
+     "id": "st",
+     "kind": "book_stand",
+     "x": 330,
+     "depth": 0.9,
+     "state": 0,
+     "s": 1.0,
+     "hidden": true
+    },
+    {
+     "id": "b1",
+     "kind": "book",
+     "x": 190,
+     "depth": 0.45,
+     "s": 1.5,
+     "state": 1,
+     "hidden": true
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 150,
+     "depth": 1.5,
+     "s": 1.4,
+     "state": 0,
+     "hidden": true
+    },
+    {
+     "id": "br",
+     "kind": "bread",
+     "x": 740,
+     "depth": 0.5,
+     "s": 1.7,
+     "hidden": true
+    },
+    {
+     "id": "dt",
+     "kind": "dates",
+     "x": 390,
+     "depth": -0.05,
+     "s": 1.4,
+     "hidden": true
+    },
+    {
+     "id": "sh",
+     "kind": "shovel",
+     "x": 645,
+     "depth": 1.5,
+     "s": 1.0,
+     "hidden": true
+    },
+    {
+     "id": "wj",
+     "kind": "water_jar",
+     "x": 930,
+     "depth": 0.7,
+     "s": 1.0,
+     "hidden": true
+    },
+    {
+     "id": "fw",
+     "kind": "firewood",
+     "x": 470,
+     "depth": 1.7,
+     "s": 1.3,
+     "hidden": true
+    },
+    {
+     "id": "cr",
+     "kind": "crate",
+     "x": -150,
+     "depth": 1.0,
+     "state": 1,
+     "s": 1.1,
+     "hidden": true
+    },
+    {
+     "id": "b2",
+     "kind": "basket",
+     "x": 1200,
+     "depth": 0.9,
+     "state": 1,
+     "s": 1.5,
+     "hidden": true
+    }
+   ],
+   "beats": [
+    {
+     "at": 48.85,
+     "do": "prop",
+     "id": "dd",
+     "state": 1,
+     "dur": 1.5
+    },
+    {
+     "at": 48.95,
+     "do": "light",
+     "to": 1.1,
+     "dur": 1.8
+    },
+    {
+     "at": 49.3,
+     "do": "mood",
+     "to": "warm",
+     "dur": 2.4
+    },
+    {
+     "at": 49.6,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 6.0
+    },
+    {
+     "at": 51.0,
+     "do": "shot",
+     "shot": "medium",
+     "on": "bk",
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 51.15,
+     "do": "prop",
+     "id": "bk",
+     "state": 1,
+     "dur": 1.5
+    },
+    {
+     "at": 51.9,
+     "do": "show",
+     "id": "br",
+     "dur": 0.35
+    },
+    {
+     "at": 52.65,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.25,
+     "drift": "out"
+    },
+    {
+     "at": 52.7,
+     "do": "show",
+     "id": "st",
+     "dur": 0.4
+    },
+    {
+     "at": 53.0,
+     "do": "show",
+     "id": "b1",
+     "dur": 0.35
+    },
+    {
+     "at": 53.25,
+     "do": "show",
+     "id": "sh",
+     "dur": 0.35
+    },
+    {
+     "at": 53.4,
+     "do": "show",
+     "id": "cr",
+     "dur": 0.35
+    },
+    {
+     "at": 53.5,
+     "do": "show",
+     "id": "dt",
+     "dur": 0.35
+    },
+    {
+     "at": 53.7,
+     "do": "show",
+     "id": "wj",
+     "dur": 0.35
+    },
+    {
+     "at": 53.75,
+     "do": "show",
+     "id": "b2",
+     "dur": 0.35
+    },
+    {
+     "at": 53.95,
+     "do": "show",
+     "id": "sc",
+     "dur": 0.3
+    },
+    {
+     "at": 54.1,
+     "do": "prop",
+     "id": "sc",
+     "state": 1,
+     "dur": 1.0
+    },
+    {
+     "at": 54.2,
+     "do": "show",
+     "id": "fw",
+     "dur": 0.35
+    }
+   ]
+  },
+  {
+   "at": 55.4,
+   "set": "farm",
+   "mood": "dawn",
+   "transition": "dip",
+   "light": 1.0,
+   "camera": {
+    "shot": "wide",
+    "side": 0.3,
+    "drift": "right"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "bs",
+     "kind": "basket",
+     "x": 430,
+     "depth": 0.1,
+     "state": 0.05,
+     "s": 1.6
+    },
+    {
+     "id": "sh",
+     "kind": "shovel",
+     "x": 640,
+     "depth": 0.4,
+     "s": 1.05
+    },
+    {
+     "id": "wj",
+     "kind": "water_jar",
+     "x": 800,
+     "depth": 0.2,
+     "s": 0.9
+    },
+    {
+     "id": "cw",
+     "kind": "cow",
+     "x": 1500,
+     "depth": 1.2,
+     "dir": -1
+    }
+   ],
+   "beats": [
+    {
+     "at": 55.45,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 3
+    },
+    {
+     "at": 55.6,
+     "do": "prop",
+     "id": "bs",
+     "state": 1,
+     "dur": 1.6
+    },
+    {
+     "at": 55.7,
+     "do": "move",
+     "id": "cw",
+     "x": 1180,
+     "dur": 2.0
+    },
+    {
+     "at": 56.6,
+     "do": "shot",
+     "shot": "medium",
+     "on": "bs",
+     "side": -0.3,
+     "drift": "in"
+    }
+   ]
+  },
+  {
+   "at": 57.65,
+   "set": "old_town",
+   "mood": "dawn",
+   "transition": "cut",
+   "light": 1.0,
+   "camera": {
+    "shot": "wide",
+    "side": -0.3,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "dc",
+     "kind": "door",
+     "x": 540,
+     "depth": 2.42,
+     "s": 1.02,
+     "state": 1
+    },
+    {
+     "id": "dl",
+     "kind": "door",
+     "x": 20,
+     "depth": 2.42,
+     "s": 1.08,
+     "state": 0
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1040,
+     "depth": 2.42,
+     "s": 1.02,
+     "state": 0
+    },
+    {
+     "id": "dw",
+     "kind": "door",
+     "x": -520,
+     "depth": 2.42,
+     "s": 1.05,
+     "state": 0
+    },
+    {
+     "id": "b1",
+     "kind": "bread",
+     "x": 250,
+     "depth": 1.3,
+     "s": 1.6,
+     "hidden": true
+    },
+    {
+     "id": "bs",
+     "kind": "basket",
+     "x": 850,
+     "depth": 1.4,
+     "s": 1.4,
+     "state": 1,
+     "hidden": true
+    },
+    {
+     "id": "wj",
+     "kind": "water_jar",
+     "x": 390,
+     "depth": 1.0,
+     "s": 0.9
+    },
+    {
+     "id": "ln",
+     "kind": "lantern",
+     "x": 790,
+     "y": 450,
+     "depth": 2.45,
+     "state": 1
+    }
+   ],
+   "beats": [
+    {
+     "at": 57.75,
+     "do": "prop",
+     "id": "dl",
+     "state": 1,
+     "dur": 0.8
+    },
+    {
+     "at": 58.0,
+     "do": "show",
+     "id": "b1",
+     "dur": 0.35
+    },
+    {
+     "at": 58.2,
+     "do": "prop",
+     "id": "dw",
+     "state": 1,
+     "dur": 0.8
+    },
+    {
+     "at": 58.5,
+     "do": "prop",
+     "id": "dr",
+     "state": 1,
+     "dur": 0.8
+    },
+    {
+     "at": 58.9,
+     "do": "show",
+     "id": "bs",
+     "dur": 0.35
+    },
+    {
+     "at": 59.3,
+     "do": "mood",
+     "to": "day",
+     "dur": 2.4
+    },
+    {
+     "at": 59.5,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 3.6
+    },
+    {
+     "at": 60.1,
+     "do": "shot",
+     "shot": "full",
+     "on": "dc",
+     "side": 0.25,
+     "drift": "in"
+    },
+    {
+     "at": 61.6,
+     "do": "prop",
+     "id": "ln",
+     "state": 0,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "at": 63.0,
+   "set": "old_room",
+   "mood": "dawn",
+   "transition": "push",
+   "light": 0.95,
+   "camera": {
+    "shot": "close",
+    "on": "st",
+    "side": -0.3,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "st",
+     "kind": "book_stand",
+     "x": 540,
+     "depth": 0.35,
+     "state": 0.3,
+     "s": 1.15
+    },
+    {
+     "id": "dd",
+     "kind": "door",
+     "x": 840,
+     "depth": 1.95,
+     "state": 1,
+     "s": 1.05
+    },
+    {
+     "id": "bk",
+     "kind": "basket",
+     "x": 290,
+     "depth": 0.35,
+     "state": 1,
+     "s": 1.7
+    },
+    {
+     "id": "br",
+     "kind": "bread",
+     "x": 770,
+     "depth": 0.3,
+     "s": 1.6
+    },
+    {
+     "id": "sh",
+     "kind": "shovel",
+     "x": 170,
+     "depth": 1.5,
+     "s": 1.0
+    },
+    {
+     "id": "wj",
+     "kind": "water_jar",
+     "x": 930,
+     "depth": 0.8,
+     "s": 1.0
+    },
+    {
+     "id": "dt",
+     "kind": "dates",
+     "x": 400,
+     "depth": -0.15,
+     "s": 1.2
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 660,
+     "depth": 1.0,
+     "s": 1.2,
+     "state": 1
+    },
+    {
+     "id": "fw",
+     "kind": "firewood",
+     "x": 380,
+     "depth": 1.7,
+     "s": 1.3
+    },
+    {
+     "id": "cr",
+     "kind": "crate",
+     "x": -150,
+     "depth": 1.0,
+     "state": 1,
+     "s": 1.1
+    },
+    {
+     "id": "b2",
+     "kind": "basket",
+     "x": 1200,
+     "depth": 0.9,
+     "state": 1,
+     "s": 1.5
+    }
+   ],
+   "beats": [
+    {
+     "at": 63.2,
+     "do": "prop",
+     "id": "st",
+     "state": 1,
+     "dur": 2.2
+    },
+    {
+     "at": 63.4,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 5.2
+    },
+    {
+     "at": 65.6,
+     "do": "light",
+     "to": 1.15,
+     "dur": 2.2
+    },
+    {
+     "at": 65.9,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.2,
+     "drift": "out",
+     "dur": 1.9
+    }
+   ]
+  }
+ ]
+}

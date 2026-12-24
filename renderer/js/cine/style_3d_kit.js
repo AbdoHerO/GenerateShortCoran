@@ -77,6 +77,8 @@ export const addMat = (hex, map, o = {}) => new THREE.MeshBasicMaterial({ color:
 const G = new Map(); export const cache = (key, mk) => { let g = G.get(key); if (!g) G.set(key, g = mk()); return g; };
 // (wide: a small rounding is one bevel between the faces, 24 points instead of 324; the normals turn over it in the same way)
 export const rbox = (w, h, d, r = 0.03, seg = 1) => cache(`rb${w},${h},${d},${r},${seg}`, () => { const q = Math.min(r, w / 2.02, h / 2.02, d / 2.02); return WIDE && seg === 1 && r <= 0.03 ? bevelBox(w / 2, h / 2, d / 2, q) : new RoundedBoxGeometry(w, h, d, seg, q); });
+// the same box for the newer places and things, light in portrait too (the older ones keep their RoundedBox there: their films do not change)
+export const bbox = (w, h, d, r = 0.03, seg = 1) => (WIDE || seg > 1 || r > 0.03 ? rbox(w, h, d, r, seg) : cache(`bb${w},${h},${d},${r}`, () => bevelBox(w / 2, h / 2, d / 2, Math.min(r, w / 2.02, h / 2.02, d / 2.02))));
 function bevelBox(w, h, d, r) {
   const P = [], N = [], I = [], half = [w, h, d], at = {}, sg = [-1, 1];
   for (let a = 0; a < 3; a++) for (const s of sg) for (const u of sg) for (const v of sg) { const c = [0, 0, 0], q = [0, 0, 0]; c[a] = s; c[(a + 1) % 3] = u; c[(a + 2) % 3] = v; q[a] = s; at[a + ':' + c] = P.length / 3; P.push(...c.map((x, i) => x * (half[i] - (i === a ? 0 : r)))); N.push(...q); }   // face a sees the corner c
