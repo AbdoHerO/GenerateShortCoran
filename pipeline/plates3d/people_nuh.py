@@ -120,8 +120,9 @@ P.ACTIONS.update({
 MEN = {
     # Nuh's people: undyed and earth-dyed wool, shorter and plainer than the villagers
     "settler2": dict(does=("ears",), tall=.975, girth=1.10, skin="#93694f", seed=83, base="#6f5340", trim="#b99667", hem=.20, flare=.256, cuff=.078, sash=dict(col="#a5713f"), head=dict(wound="#b59a72", end=152, tail=.10)),
-    # in a cloak: a wide cloth over the head and the shoulders, one hand holds it at the breast
-    "cloak1": dict(does=("cover",), cloak=True, tall=1.03, girth=1.02, skin="#a67d64", seed=97, base="#b29468", trim="#6b4a33", hem=.18, flare=.250, cuff=.072, sash=dict(col="#4a3325"), head=dict(cloth="#76533a", side=.80, back=.98)),
+    # in a cloak: a wide cloth over the head and the shoulders under a wound turban, which stays in sight when the cloth is before the face: a man at
+    # every moment; one hand holds the edge at the breast. Grey-brown wool with a dark woven edge, so that the cloth is not taken for long hair or a veil
+    "cloak1": dict(does=("cover",), cloak=True, tall=1.03, girth=1.10, skin="#a67d64", seed=97, base="#7a4f36", trim="#c7a676", hem=.18, flare=.250, cuff=.072, sash=dict(col="#33251c"), turban=dict(wound="#54382a", end=150, tail=.0), head=dict(cloth="#94866a", trim="#43332a", side=.80, back=.98)),
     # the chiefs: long robes of finer cloth with broad woven borders, a coat, a fuller wound cloth
     "elder1": dict(does=("stand", "talk", "turn", "point"), tall=1.03, girth=1.13, skin="#a67d64", seed=101, base="#cbb48c", trim="#7a4230", trim_w=.045, hem=.085, flare=.275, cuff=.098, coat=dict(col="#6c382b", trim="#b88f54"), head=dict(wound="#dcc79e", end=-152, tail=.16)),
     "elder2": dict(does=("stand", "turn", "laugh"), tall=1.00, girth=1.17, skin="#93694f", seed=113, base="#a4572f", trim="#e2c68a", trim_w=.050, hem=.085, flare=.272, cuff=.100, sash=dict(col="#e0bd78"), head=dict(wound="#7a4a30", end=150, tail=.15)),
@@ -270,6 +271,11 @@ class Man(P.Man):
     def __init__(self, man):
         old = P.head_cloth; P.head_cloth = lambda w: cloak(w, 0.0)                                      # the cloak instead of the plain head cloth
         super().__init__(man); P.head_cloth = old
+        if "turban" in self.w:                                                                     # wound over the cloak: a little wider than on the bare head
+            q = self.w["turban"]; (v, f), (v2, f2) = P.wound_cloth(dict(self.w, head=dict(q, tail=q["tail"] or .1))); wm = P.cloth_mat("wound", q["wound"], weave=6, tone=.11); big = V(1.11, 1.11, 1.06); flat = {"trim": np.ones(len(v)), "low": np.zeros(len(v))}
+            self.put("wound", HC + (v - HC) * big + V(0, 0, .004), f, wm, at=flat)
+            if q["tail"]:
+                self.put("tail", HC + (v2 - HC) * big, f2, wm, at={"trim": np.ones(len(v2)), "low": np.zeros(len(v2))}, thick=.004)
         pv, pf = point_mesh()
         for k in "LR":                                                                              # more of the forearm than in people.py: the sleeve of a lifted arm slides back from the wrist
             P.bpy.data.objects.remove(self.o["fore" + k]); u = (.72, .60, .45, .30, .16, .06, 0)

@@ -80,7 +80,7 @@ void main() {
   float high = smoothstep(0.6, 5.2, wp.z - 0.55 * swH), thin = high * (0.35 + 0.65 * pow(max(dot(-v, normalize(vec3(skyV.xy, 0.12))), 0.0), 2.0)) * (0.5 + 0.5 * (1.0 - nv));
   vec3 c = deep * (0.75 + 0.5 * n.z * smoothstep(-5.0, 4.0, wp.z)) + crest * thin * body; c = mix(c, sky(r), fr);
   if (swH > 0.0) { vec2 q = vec2(dot(p0, vec2(-sw.y, sw.x)), dot(p0, sw.xy)); float ln = fb(q * vec2(0.055, 0.10) + vec2(0.0, t * 0.05)), w1 = smoothstep(0.10, 0.75, se);      // the face of the great wave: heavy dark water in broad soft folds, thinner and lighter towards the crest
-    c = mix(c, c * (0.72 + 0.56 * ln) + crest * 0.42 * smoothstep(0.45, 1.0, se), w1); }
+    c = mix(c, c * (0.72 + 0.56 * ln) + crest * (0.42 * smoothstep(0.45, 1.0, se) + 0.95 * pow(smoothstep(0.70, 1.0, se), 2.0)), w1); }
   // the lamp: a broken warm path on the slopes that face it, and its glow in the foam
   vec3 l = lampP - wp; float ld = length(l); l /= ld; vec3 hv = normalize(l + v); float nh = max(dot(n, hv), 0.0), at = 1.0 / (1.0 + ld * ld * 0.018), ll = max(dot(n, l), 0.0); vec3 warm = lampC * at; c += warm * (1.3 * pow(nh, 260.0) + 0.16 * pow(nh, 40.0) + 0.012 * ll);
   // a light below the surface: it glows through the water, bent by the waves
@@ -95,12 +95,13 @@ void main() {
   float tuft = fb(p0 * 0.95 + 41.0), brk = 0.90 * smoothstep(0.66, 0.16, J - up + 0.95 * (tuft - 0.5) + 0.35 * (big - 0.5)), old = smoothstep(0.98, 0.40, lag - up + 0.9 * (big - 0.5)) * 0.60;
   vec2 wq2 = p0 + 0.9 * vec2(fb(p0 * 0.8) - 0.5, fb(p0 * 0.8 + 31.0) - 0.5); float net = 1.0 - abs(2.0 * fb(wq2 * 1.05 + 5.0) - 1.0), bub = mix(0.5, fb(p0 * 5.2 + 9.0), d1), mic = mix(0.5, fb(p0 * 19.0), d2);
   float grain = 0.55 * smoothstep(0.22, 0.78, bub) + 0.45 * smoothstep(0.25, 0.75, mic), strk = smoothstep(0.50, 0.80, fb(vec2(dot(p0, wind) * 0.09, dot(p0, wx) * 0.9))) * 0.34;
-  if (swH > 0.0) { vec2 q = vec2(dot(p0, vec2(-sw.y, sw.x)), dot(p0, sw.xy)); float st = fb(q * vec2(0.10, 0.34) + vec2(t * 0.06, 0.0)), hi = se * smoothstep(0.10, 0.60, se); brk = mix(brk, 0.55 * brk, hi); brk = max(brk, 0.80 * smoothstep(0.90, 1.0, se + 0.10 * (st - 0.5))); old = max(old * (1.0 - 0.4 * hi), 0.46 * smoothstep(0.50, 0.80, st) * smoothstep(0.35, 0.95, se)); }      // foam along its crest, thin lace that lies along the wave, nothing that hangs down
+  if (swH > 0.0) { vec2 q = vec2(dot(p0, vec2(-sw.y, sw.x)), dot(p0, sw.xy) - sw.z); float run = q.y + t * 3.4, st = fb(vec2(q.x * 0.10, run * 0.30)), lip = fb(vec2(q.x * 0.13 + 4.0, run * 0.22 + 9.0)), hi = se * smoothstep(0.10, 0.60, se);      // in the wave's own frame: the foam that breaks at the crest runs down its face
+    brk = mix(brk, 0.55 * brk, hi); brk = max(brk, 0.98 * smoothstep(0.90, 0.985, se + 0.26 * (lip - 0.42))); old = max(old * (1.0 - 0.4 * hi), 0.62 * smoothstep(0.46, 0.74, st) * smoothstep(0.25, 0.90, se)); }      // a light broken lip along the crest, thin lace below it that lies along the wave, nothing that hangs down
   if (well > 0.01) { brk = max(brk, 0.62 * smoothstep(0.55, 1.0, well)); old = max(old, 0.55 * well); }
   if (hull2.x > 0.0) { float w = max(out_, 0.0); brk = max(brk, exp(-w / 0.50) * 0.95 * hull2.z); old = max(old, exp(-w / 2.4) * 0.60 * hull2.z); c *= 1.0 - 0.45 * exp(-w / 0.9); }
   float f1 = smoothstep(1.00 - brk, 1.42 - brk, 0.18 + 0.95 * grain * (0.55 + 0.9 * tuft)), f2 = smoothstep(1.0 - max(old, strk), 1.25 - max(old, strk), 0.62 * net * net + 0.42 * grain);
   float f = clamp(max(max(f1, f2 * 0.80) * foamK, inshore * (0.35 + 0.8 * net)), 0.0, 1.0) * (0.45 + 0.75 * grain) * smoothstep(420.0, 60.0, dist); f = min(f, 1.0);
-  vec3 fl = foamC * (skyD * 2.0 + skyL * skyK * 0.62 * max(dot(n, normalize(skyV + vec3(0, 0, 0.6))), 0.0) + warm * (0.05 + 0.34 * ll) * (0.5 + 0.8 * grain)); c = mix(c, fl, f * 0.88); if (swH > 0.0) c = mix(c, foamC * (0.50 + 0.30 * grain), max(0.45 * f, 0.55 * smoothstep(0.93, 1.0, se)) * smoothstep(0.55, 0.95, se));      // spray over the crest: a soft edge against the sky
+  vec3 fl = foamC * (skyD * 2.0 + skyL * skyK * 0.62 * max(dot(n, normalize(skyV + vec3(0, 0, 0.6))), 0.0) + warm * (0.05 + 0.34 * ll) * (0.5 + 0.8 * grain)); c = mix(c, fl, f * 0.88); if (swH > 0.0) c = mix(c, foamC * (0.72 + 0.42 * grain), max(0.75 * f, 0.60 * smoothstep(0.93, 1.0, se)) * smoothstep(0.50, 0.95, se));      // spray over the crest: a soft edge against the sky
   c += foamC * drop * 0.30 * rain; c = mix(mist, c, exp(-dist * haze)); o = vec4(grade(pow(max(c, 0.0), vec3(1.0 / 2.2))), 1.0);
 }`;
 const FILL_VS = `#version 300 es

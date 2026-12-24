@@ -57,8 +57,8 @@ async function setup(K_, D) {
   // his light on the boards and, softly, on the water below
   const gloss = (c, api, p, r = 1.4, a = 0.42) => { const q = api.project(p), g = c.createRadialGradient(0, 0, 0, 0, 0, r * q.k); g.addColorStop(0, `rgba(140,200,255,${a})`); g.addColorStop(0.5, `rgba(111,192,255,${0.4 * a})`); g.addColorStop(1, 'rgba(111,192,255,0)'); c.save(); c.translate(q.x, q.y); c.rotate(-0.30); c.scale(1, 0.34); c.fillStyle = g; c.fillRect(-r * q.k, -r * q.k, 2 * r * q.k, 2 * r * q.k); c.restore(); };
   // those who stand close to the lens, from behind: one mass of shoulders at each edge, in one cloth, the heads cut by the frame. They keep their place before the
-  // lens (cam: its way) and only breathe and shift their weight a little. [who, metres ahead of the lens, metres right, blur]
-  const crowd = (list, cam) => (t) => { const v = own(t), o = cam(P(t, T.men, T.say)); return list.map(([m, a, r, blur], i) => men.man(m, 'turn', [a + (o.z || 0), r + (o.x || 0) + 0.012 * Math.sin(v * 0.8 + i * 2.1)], { still: 16, shade: 0.50, blur, shadow: 0, lift: 0.42 + 0.007 * Math.sin(v * 1.3 + i * 1.7) })); };
+  // lens (cam: its way) and only breathe and shift their weight a little. [who, metres ahead of the lens, metres right, blur, shade]
+  const crowd = (list, cam) => (t) => { const v = own(t), o = cam(P(t, T.men, T.say)); return list.map(([m, a, r, blur, shade], i) => men.man(m, 'turn', [a + (o.z || 0), r + (o.x || 0) + 0.012 * Math.sin(v * 0.8 + i * 2.1)], { still: 16, shade, blur, shadow: 0, lift: 0.42 + 0.007 * Math.sin(v * 1.3 + i * 1.7) })); };
   const PASS = (u) => ({ x: L(0.2, -0.1, u), z: L(-0.2, 0.6, io(u)), yaw: L(0.8, -0.8, u), pitch: L(-0.6, 0, u), zoom: 1.04 });
 
   const shots = [
@@ -69,7 +69,7 @@ async function setup(K_, D) {
     { a: T.load, b: T.by, ...R, id: 'b1', cam: (u) => ({ x: L(-0.3, 0.3, u), z: L(0, 0.8, io(u)), yaw: L(-1.0, 0.6, u), pitch: L(1.2, 1.8, u), zoom: L(1.10, 1.16, u) }), cast: walk('up', T.load, UP) },
     { a: T.by, b: T.hull, ...R, id: 'b2', focus: { dist: 3.5, k: 1.0 }, cam: (u) => ({ x: L(-0.16, 0.30, u), y: 0, yaw: L(-0.8, 0.8, u), pitch: L(-1.0, -0.6, u), zoom: 1.02 }), cast: walk('by', T.by, BY) },
     { a: T.hull, b: T.men, ...R, id: 'b1', cam: (u) => ({ x: L(-0.2, 0.2, u), y: L(0, 0.5, io(u)), z: L(2.0, 3.4, io(u)), yaw: L(-5.0, -6.0, io(u)), pitch: L(6.0, 7.4, io(u)), zoom: L(1.40, 1.46, io(u)) }) },
-    { a: T.men, b: T.say, ...R, id: 'b1', focus: { dist: 13, k: 1.3 }, cam: PASS, cast: crowd([['villager2', 2.10, -0.70, 8], ['villager3', 1.55, -0.55, 10], ['villager2', 1.15, -0.44, 14], ['villager2', 2.20, 0.72, 8], ['villager3', 1.60, 0.57, 10], ['villager2', 1.20, 0.47, 14]], PASS) },
+    { a: T.men, b: T.say, ...R, id: 'b1', focus: { dist: 13, k: 1.3 }, cam: PASS, cast: crowd([['villager3', 2.50, -0.67, 11, 0.50], ['villager2', 2.05, -0.60, 12, 0.42], ['villager3', 1.60, -0.60, 14, 0.36], ['villager2', 1.12, -0.53, 16, 0.30], ['villager2', 2.70, 0.80, 11, 0.50], ['villager3', 2.10, 0.67, 12, 0.42], ['villager2', 1.62, 0.63, 14, 0.36], ['villager3', 1.15, 0.55, 16, 0.30]], PASS) },
     { a: T.say, b: T.still, ...R, id: 'b1', cam: (u) => aim(st('nuh_yard_ramp'), 'b1', { x: L(0.2, 0, u), z: L(0.6, 1.2, io(u)), zoom: L(1.12, 1.18, io(u)) }, [HERE[0], HERE[1], 0.9], L(400, 370, u), 905),
       cast: (t) => [him(HERE, t, { say: 0.35 * talk(K, own(t), own(last.start), own(T.still)) })] },
     { a: T.still, b: dur + 1, ...R, id: 'b1', layers: ['water', 'back', 'far', 'shipb', 'ship', 'ramp', 'front'], world: (t) => ({ z: -tide(t) }), water: (t) => flat.at(own(t) + 90, { ...MUD, deep: '#6f6552', crest: '#8b8068', foamK: 0.5, ripple: 0.4 }),
