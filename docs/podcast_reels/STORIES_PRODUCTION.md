@@ -63,9 +63,12 @@ token work, leave builds running, keep one pending `send_later` at the window's 
   `touch out/tales/<film>/REDO` and the queue; the new render goes up as the next version. The films themselves live only in the cloud machine's `out/` and on
   the Hub: on a new machine every film is drawn again from its storyboard (audio from the owner's Drive).
 - Checked on the Hub at 19:05 UTC: 79 creatives (72 first versions, 7 second versions), all DRAFT, each with film, preview, cover, review sheet and texts.
-- No decision needed before publishing (not in parts 1 and 2 of the review list): e04, m06, r01, r02, r03, r04, r06, r07, r09, s03, s06, t02, t03. Their 16:00
-  slot in the calendar is full until 10 July 2027, so the stories need a daily slot of their own.
-- Not done, waiting for the owner: the publishing calendar for these films (YouTube kind `YT_VIDEO` for the desktop films).
+- **Reels under three minutes (20:20 UTC):** three reels lasted 180.3–182.8 s with cover and end card, too long for a YouTube Short. e04r (v2), t06r (v3) and
+  e03r (v2) were shortened in silences and small talk; `REEL_MAX` in `tales_common.py` is now 175 s of story, so the gate keeps the whole reel under 180 s.
+- **Scheduled (owner, 2026-12-24):** the 13 stories that need no decision, one a day at 18:00 UTC, 26 Dec 2026 → 7 Jan 2027, in this order: t02, r04, r01, s03,
+  r06, t03, r09, r02, m06, r07, s06, r03, e04. Desktop film `YT_VIDEO`, reel on Facebook, Instagram, TikTok and YouTube Shorts; compared with the Hub
+  calendar, no difference. Script `pipeline/tales_schedule.py`, plans `publish/schedule/plan-*_stories.json`.
+- Not done, waiting for the owner: the other 23 stories (parts 1 and 2 of `STORIES_REVIEW.md`). Schedule them from 8 Jan 2027 with `--decided`.
 
 ## State 2026-12-24 07:55 UTC
 - All 36 stories (72 films) are written, pass the gate and were read and looked at: e01–e05, t01–t08, m01–m07, s01–s06, r01–r10. The restaged 3D
