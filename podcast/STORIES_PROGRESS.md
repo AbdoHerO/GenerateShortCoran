@@ -1,8 +1,8 @@
-# True stories: progress (generated 2026-12-24 13:12 UTC by `pipeline/tales_progress.py`)
+# True stories: progress (generated 2026-12-24 13:27 UTC by `pipeline/tales_progress.py`)
 
 `built` counts films on this machine (out/ is not committed); `draft` = uploaded to Creative Hub (`publish/ledger_podcast_reels.json`).
 
-**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 31 · uploaded 36 of 72
+**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 34 · uploaded 40 of 72
 
 | id | title | desktop | reel | style | words | gate | texts | desktop film | reel |
 |---|---|---|---|---|---|---|---|---|---|
@@ -11,15 +11,15 @@
 | s03 | يمين أبي بكر | 74 s | 74 s | diorama_3d | yes | PASSED | yes | - | - |
 | s04 | زيارة وداع | 155 s | 155 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | s05 | سر في المنور | 89 s | 89 s | diorama_3d | yes | PASSED | yes | draft | draft |
-| s06 | ملعقة ملح | 45 s | 45 s | diorama_3d | yes | PASSED | yes | built | built |
+| s06 | ملعقة ملح | 45 s | 45 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | m01 | خاطب بلا مال | 124 s | 124 s | shadow_play | yes | PASSED | yes | - | - |
-| m02 | ملح في الماء | 54 s | 54 s | cinematic_25d | yes | PASSED | yes | - | - |
+| m02 | ملح في الماء | 54 s | 54 s | cinematic_25d | yes | PASSED | yes | built | built |
 | m03 | لو زارك الليلة | 92 s | 92 s | diorama_3d | yes | PASSED | yes | - | - |
 | m04 | أجرة من تمر | 68 s | 68 s | shadow_play | yes | PASSED | yes | - | - |
 | m05 | تلميذ بلا أجرة | 352 s | 170 s | cinematic_25d | yes | PASSED | yes | - | - |
 | m06 | أمنية عمر | 69 s | 69 s | diorama_3d | yes | PASSED | yes | - | - |
 | m07 | دمعة ثم ابتسامة | 60 s | 60 s | cinematic_25d | yes | PASSED | yes | - | - |
-| r01 | إبرة كل أسبوعين | 135 s | 135 s | cinematic_25d | yes | PASSED | yes | - | built |
+| r01 | إبرة كل أسبوعين | 135 s | 135 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | r02 | قبر على الجبل | 95 s | 95 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | r03 | عجين تحت الحذاء | 77 s | 77 s | diorama_3d | yes | PASSED | yes | - | - |
 | r04 | أرض بربع الثمن | 105 s | 105 s | diorama_3d | yes | PASSED | yes | draft | draft |

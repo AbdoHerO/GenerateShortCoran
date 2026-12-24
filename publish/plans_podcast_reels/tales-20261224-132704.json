@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-132704.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - ملح في الماء - m02w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_mashari",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "تمنى أن يرى النبي ﷺ في المنام.. فأمره معلمه أن يضع الملح في مائه"
+    },
+    {
+     "label": "YouTube description",
+     "text": "حكاية متداولة بين الناس: رجل يتمنى أن يرى النبي ﷺ في المنام، ومعلم يأمره أن يقلل من شرب الماء وأن يضع فيه ملحا، ثم يعود إليه بعد أيام. فماذا كان يرى كلما نام؟ وماذا قال له معلمه حين سمع الجواب؟\n\nالحكاية مثل يقرب معنى الشوق: ما يشغل القلب في النهار يزوره في الليل، والحب شوق يظهر أثره في صاحبه، لا كلمة تقال. وهي من الحكايات التي يتناقلها الناس للعبرة، والملح فيها درس وليس نصيحة لأحد. ولم نقف لها على مصدر، وليس كل محب يرى النبي ﷺ في المنام.\n\n⏱️ فصول القصة:\n0:00 أمنية رجل\n0:21 ملح في الكأس\n0:36 ماذا رأى في منامه؟\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA story that people tell for its lesson: a man longs to see the Prophet ﷺ in a dream, and his teacher gives him a strange order: drink little, and put salt in your water. When he comes back after some days, dry with thirst, one question about his nights shows him what longing really means. The salt is part of the tale, not advice.\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Tales with a Lesson» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #TalesWithALesson"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص وعبر, حكاية وعبرة, حب النبي, الشوق إلى النبي, رؤية النبي في المنام, ملح في الماء, قصة المعلم والتلميذ, الشيخ بدر المشاري, قصص مؤثرة, رسوم متحركة, Islamic stories, love of the Prophet, story with a lesson, animated story"
+    },
+    {
+     "label": "Note",
+     "text": "«ملح في الماء» · قصص حقيقية · m02w\nالشيخ بدر المشاري\nRecording 994.9–1056.5 s · A man wants to see the Prophet ﷺ in a dream. His teacher (ash-Shafi'i, says the speaker) gives him a strange order: drink little, and put salt in your water. After some days, dry with thirst, he comes back: every night he has dreamt of rivers. « If you longed for him as you long for water, you would have seen him. » Love is a longing, not a claim.\n\nFor the reviewer: A popular teaching story, source not known: publish as « it is told »; ash-Shafi'i only heard, not in title or text. Salted water is no advice. No dream of the Prophet ﷺ is shown, only rivers.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-mashari",
+    "desktop-16x9",
+    "cinematic_25d",
+    "m02w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "m02w · stories_mashari · video sha256 2fd50f63301c",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m02w/pub/qisas_m02w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m02w/pub/qisas_m02w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m02w/pub/qisas_m02w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m02w/pub/qisas_m02w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - ملح في الماء - m02r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_mashari",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "💧 أخذ معلمه الكأس من يده، وأعطاه كيس ملح!\n\nحكاية متداولة: جاء رجل إلى معلمه بأمنية واحدة، أن يرى النبي ﷺ في المنام. فأمره بأمر غريب: قلل من شرب الماء، وضع فيه ملحا، ثم عد إلي بعد أيام. رجع الرجل وقد جف ريقه، فسأله المعلم: ماذا كنت ترى في منامك؟ (الملح هنا درس في الحكاية، وليس نصيحة لأحد.)\n\nما الشيء الذي تفكر فيه قبل أن تنام كل ليلة؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #قصص_وعبر #حب_النبي #بدر_المشاري\n\n━━━━━━━━━━━━\n\n💧 His teacher took the glass out of his hand and gave him a bag of salt\n\nA story that people tell: a man comes to his teacher with one wish, to see the Prophet ﷺ in a dream. The teacher gives him a strange order: drink little, put salt in your water, and come back after some days. He comes back with a dry mouth, and the teacher asks what he saw at night. (The salt is a lesson in the tale, not advice.)\n\nWhat is on your mind every night before you sleep? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2\n\n#TalesWithALesson #Storytelling #IslamicStories #LoveOfTheProphet #StoryWithALesson"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "💧 أخذ معلمه الكأس من يده، وأعطاه كيس ملح!\n\nحكاية متداولة: جاء رجل إلى معلمه بأمنية واحدة، أن يرى النبي ﷺ في المنام. فأمره بأمر غريب: قلل من شرب الماء، وضع فيه ملحا، ثم عد إلي بعد أيام. رجع الرجل وقد جف ريقه، فسأله المعلم: ماذا كنت ترى في منامك؟ (الملح هنا درس في الحكاية، وليس نصيحة لأحد.)\n\nما الشيء الذي تفكر فيه قبل أن تنام كل ليلة؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #قصص_وعبر #حب_النبي #بدر_المشاري\n\n━━━━━━━━━━━━\n\n💧 His teacher took the glass out of his hand and gave him a bag of salt\n\nA story that people tell: a man comes to his teacher with one wish, to see the Prophet ﷺ in a dream. The teacher gives him a strange order: drink little, put salt in your water, and come back after some days. He comes back with a dry mouth, and the teacher asks what he saw at night. (The salt is a lesson in the tale, not advice.)\n\nWhat is on your mind every night before you sleep? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2\n\n#TalesWithALesson #Storytelling #IslamicStories #LoveOfTheProphet #StoryWithALesson"
+    },
+    {
+     "label": "YouTube title",
+     "text": "ملح في الماء | حكاية وعبرة #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "💧 أخذ معلمه الكأس من يده، وأعطاه كيس ملح!\n\nحكاية متداولة: جاء رجل إلى معلمه بأمنية واحدة، أن يرى النبي ﷺ في المنام. فأمره بأمر غريب: قلل من شرب الماء، وضع فيه ملحا، ثم عد إلي بعد أيام. رجع الرجل وقد جف ريقه، فسأله المعلم: ماذا كنت ترى في منامك؟ (الملح هنا درس في الحكاية، وليس نصيحة لأحد.)\n\nما الشيء الذي تفكر فيه قبل أن تنام كل ليلة؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #قصص_وعبر #حب_النبي #بدر_المشاري\n\n━━━━━━━━━━━━\n\n💧 His teacher took the glass out of his hand and gave him a bag of salt\n\nA story that people tell: a man comes to his teacher with one wish, to see the Prophet ﷺ in a dream. The teacher gives him a strange order: drink little, put salt in your water, and come back after some days. He comes back with a dry mouth, and the teacher asks what he saw at night. (The salt is a lesson in the tale, not advice.)\n\nWhat is on your mind every night before you sleep? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2\n\n#TalesWithALesson #Storytelling #IslamicStories #LoveOfTheProphet #StoryWithALesson"
+    },
+    {
+     "label": "Note",
+     "text": "«ملح في الماء» · قصص حقيقية · m02r\nالشيخ بدر المشاري\nRecording 994.9–1056.5 s · A man wants to see the Prophet ﷺ in a dream. His teacher (ash-Shafi'i, says the speaker) gives him a strange order: drink little, and put salt in your water. After some days, dry with thirst, he comes back: every night he has dreamt of rivers. « If you longed for him as you long for water, you would have seen him. » Love is a longing, not a claim.\n\nFor the reviewer: A popular teaching story, source not known: publish as « it is told »; ash-Shafi'i only heard, not in title or text. Salted water is no advice. No dream of the Prophet ﷺ is shown, only rivers.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-mashari",
+    "reel-9x16",
+    "cinematic_25d",
+    "m02r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "m02r · stories_mashari · video sha256 8ce3a0be0daf",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m02r/pub/qisas_m02r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m02r/pub/qisas_m02r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m02r/pub/qisas_m02r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m02r/pub/qisas_m02r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "m02w",
+  "m02r"
+ ],
+ "_video_sha256": {
+  "m02w": "2fd50f63301c4e8113554c1977d25e0a79f55c6ab7b42a4424dc9886a651fc4c",
+  "m02r": "8ce3a0be0dafec6d50f6575ef4fbd997086dbbb191a608eb247d4bf2e0c64611"
+ }
+}

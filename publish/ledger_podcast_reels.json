@@ -2319,6 +2319,22 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxzqhgml03uo0utj5t99ctzj",
   "video_sha256": "29f65fa5a6bb13a321bd081b9aae1abb3950f7e9ae0dd454b76263060e7c925c"
  },
+ "r01r": {
+  "creative": "قصص حقيقية - إبرة كل أسبوعين - r01r",
+  "import_id": "cmy1ld7a205lk3dqbmd6ro15a",
+  "published_at": "2026-12-24T13:27:03+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1li0a505yi0utj5ef5b28f",
+  "video_sha256": "ce819eef7adda650e9c03ae4de2be050fdca32cc0ce7d0cb226de1c79f2cb0ea"
+ },
+ "r01w": {
+  "creative": "قصص حقيقية - إبرة كل أسبوعين - r01w",
+  "import_id": "cmy1ld7a205lk3dqbmd6ro15a",
+  "published_at": "2026-12-24T13:27:03+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1lh7nt05y40utjdiow5tgo",
+  "video_sha256": "b59517984b266dc1bf71134229e610faa5aad80384a091cefec53dbc8a436657"
+ },
  "r02r": {
   "creative": "قصص حقيقية - قبر على الجبل - r02r",
   "import_id": "cmy1ijgli05ku3dqbi5ywdp33",
@@ -2462,6 +2478,22 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy1h7b3905of0utj5e2zrxkn",
   "video_sha256": "4d11f5916eb4da03103d395cc1380b74e9255d660f75b0f1a03cb8c59ab506b0"
+ },
+ "s06r": {
+  "creative": "قصص حقيقية - ملعقة ملح - s06r",
+  "import_id": "cmy1kztxr05lf3dqbjwffj5lv",
+  "published_at": "2026-12-24T13:18:00+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1l6qsc05xk0utjxu7qy2i3",
+  "video_sha256": "48af2bdc99acd0e845b6be174fcd926e338fc6c90fcbf4788fee64c9816c044d"
+ },
+ "s06w": {
+  "creative": "قصص حقيقية - ملعقة ملح - s06w",
+  "import_id": "cmy1kztxr05lf3dqbjwffj5lv",
+  "published_at": "2026-12-24T13:18:00+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1l6ja905x60utjrs43wvf7",
+  "video_sha256": "d844a9fc063b22b1bf3f3b91057afeba70b821d8b651bd16ded80054206e6ce8"
  },
  "t02r": {
   "creative": "قصص حقيقية - وعد الطبيب - t02r",
