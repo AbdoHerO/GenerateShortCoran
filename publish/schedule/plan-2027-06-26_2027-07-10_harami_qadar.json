@@ -1,0 +1,167 @@
+{
+ "summary": {
+  "from": "2027-06-26",
+  "to": "2027-07-10",
+  "slots_utc": {
+   "podcast": "16:00"
+  },
+  "project": "harami_qadar",
+  "series": "القضاء والقدر",
+  "counts": {
+   "podcast": 15
+  },
+  "note": "«القضاء والقدر» reels, one a day at 16:00 UTC, added at the owner's request; nothing else moved."
+ },
+ "items": [
+  {
+   "at": "2027-06-26T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "d01",
+   "ledger_key": "d01",
+   "creative_id": "cmy0u7aqn051s0utjjwo4kdth",
+   "name": "القضاء والقدر - تهنئة لكل بيت - d01",
+   "title": "تهنئة لكل بيت"
+  },
+  {
+   "at": "2027-06-27T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "d02",
+   "ledger_key": "d02",
+   "creative_id": "cmy0qjjn704vk0utj3orkmjyh",
+   "name": "القضاء والقدر - كلمة عاشت سنوات - d02",
+   "title": "كلمة عاشت سنوات"
+  },
+  {
+   "at": "2027-06-28T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "d03",
+   "ledger_key": "d03",
+   "creative_id": "cmy0uy3n705350utjsrt6ibho",
+   "name": "القضاء والقدر - حكيم يسأل الأرض - d03",
+   "title": "حكيم يسأل الأرض"
+  },
+  {
+   "at": "2027-06-29T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "d04",
+   "ledger_key": "d04",
+   "creative_id": "cmy0sppot04zb0utjz5f20d5y",
+   "name": "القضاء والقدر - مطعم بلا طباخ - d04",
+   "title": "مطعم بلا طباخ"
+  },
+  {
+   "at": "2027-06-30T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "d05",
+   "ledger_key": "d05",
+   "creative_id": "cmy0uyf6w053h0utj8hmnl891",
+   "name": "القضاء والقدر - أمس وغد واليوم - d05",
+   "title": "أمس وغد واليوم"
+  },
+  {
+   "at": "2027-07-01T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "d06",
+   "ledger_key": "d06",
+   "creative_id": "cmy0tgc26050o0utjf6f57lp4",
+   "name": "القضاء والقدر - سيارة بنصف مليون - d06",
+   "title": "سيارة بنصف مليون"
+  },
+  {
+   "at": "2027-07-02T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "d07",
+   "ledger_key": "d07",
+   "creative_id": "cmy0uykji053s0utj2s013bqu",
+   "name": "القضاء والقدر - بديل في الجيب - d07",
+   "title": "بديل في الجيب"
+  },
+  {
+   "at": "2027-07-03T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "d08",
+   "ledger_key": "d08",
+   "creative_id": "cmy0tgg75050z0utjuwjkhvr9",
+   "name": "القضاء والقدر - قبل الموعد بنصف ساعة - d08",
+   "title": "قبل الموعد بنصف ساعة"
+  },
+  {
+   "at": "2027-07-04T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "d09",
+   "ledger_key": "d09",
+   "creative_id": "cmy0spzju04zm0utj1rs8w7yk",
+   "name": "القضاء والقدر - طائر رفع رجليه - d09",
+   "title": "طائر رفع رجليه"
+  },
+  {
+   "at": "2027-07-05T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "d10",
+   "ledger_key": "d10",
+   "creative_id": "cmy0u7i8q05230utjjif7zm38",
+   "name": "القضاء والقدر - لص تذكر الوليمة - d10",
+   "title": "لص تذكر الوليمة"
+  },
+  {
+   "at": "2027-07-06T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "d11",
+   "ledger_key": "d11",
+   "creative_id": "cmy0s0ao404xx0utj048t1nsr",
+   "name": "القضاء والقدر - خدش يؤلم صاحبه - d11",
+   "title": "خدش يؤلم صاحبه"
+  },
+  {
+   "at": "2027-07-07T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "d12",
+   "ledger_key": "d12",
+   "creative_id": "cmy0u7ull052f0utj1ej9yqzz",
+   "name": "القضاء والقدر - حزن يحمله اثنان - d12",
+   "title": "حزن يحمله اثنان"
+  },
+  {
+   "at": "2027-07-08T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "d13",
+   "ledger_key": "d13",
+   "creative_id": "cmy0s0j1m04y90utjz8elgzkt",
+   "name": "القضاء والقدر - كلمات صنعتنا - d13",
+   "title": "كلمات صنعتنا"
+  },
+  {
+   "at": "2027-07-09T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "d14",
+   "ledger_key": "d14",
+   "creative_id": "cmy0uyrt005430utjfmfzin0d",
+   "name": "القضاء والقدر - تذكرة من أجل مريض - d14",
+   "title": "تذكرة من أجل مريض"
+  },
+  {
+   "at": "2027-07-10T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "d15",
+   "ledger_key": "d15",
+   "creative_id": "cmy0s0q6i04yk0utja2rdg328",
+   "name": "القضاء والقدر - تاجر صار بوابا - d15",
+   "title": "تاجر صار بوابا"
+  }
+ ]
+}

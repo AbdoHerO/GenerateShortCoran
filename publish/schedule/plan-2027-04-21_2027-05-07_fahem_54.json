@@ -1,0 +1,187 @@
+{
+ "summary": {
+  "from": "2027-04-21",
+  "to": "2027-05-07",
+  "slots_utc": {
+   "podcast": "16:00"
+  },
+  "project": "fahem_54",
+  "series": "التحرر من الغفلة",
+  "counts": {
+   "podcast": 17
+  },
+  "note": "«التحرر من الغفلة» reels, one a day at 16:00 UTC, added at the owner's request; nothing else moved."
+ },
+ "items": [
+  {
+   "at": "2027-04-21T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "g01",
+   "ledger_key": "g01",
+   "creative_id": "cmy0e999r04dh0utjdwc2775b",
+   "name": "التحرر من الغفلة - يوم يقاس بالأنفاس - g01",
+   "title": "يوم يقاس بالأنفاس"
+  },
+  {
+   "at": "2027-04-22T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "g02",
+   "ledger_key": "g02",
+   "creative_id": "cmy08fav704a10utjpyujgtn8",
+   "name": "التحرر من الغفلة - ارسم إنسانا حرا - g02",
+   "title": "ارسم إنسانا حرا"
+  },
+  {
+   "at": "2027-04-23T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "g03",
+   "ledger_key": "g03",
+   "creative_id": "cmy0ez2vq04e80utj41zyacxz",
+   "name": "التحرر من الغفلة - حين يأمر المال - g03",
+   "title": "حين يأمر المال"
+  },
+  {
+   "at": "2027-04-24T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "g04",
+   "ledger_key": "g04",
+   "creative_id": "cmy09s7n004ag0utjken4yk1l",
+   "name": "التحرر من الغفلة - ساعتان بلا ندم - g04",
+   "title": "ساعتان بلا ندم"
+  },
+  {
+   "at": "2027-04-25T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "g05",
+   "ledger_key": "g05",
+   "creative_id": "cmy0f16w804ez0utjvxs3knfl",
+   "name": "التحرر من الغفلة - قلم أبي - g05",
+   "title": "قلم أبي"
+  },
+  {
+   "at": "2027-04-26T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "g06",
+   "ledger_key": "g06",
+   "creative_id": "cmy09sd2104ar0utjomlnammg",
+   "name": "التحرر من الغفلة - يوم لا يعود - g06",
+   "title": "يوم لا يعود"
+  },
+  {
+   "at": "2027-04-27T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "g07",
+   "ledger_key": "g07",
+   "creative_id": "cmy0gecme04fs0utj9ak8gofz",
+   "name": "التحرر من الغفلة - كبرت أم نقصت - g07",
+   "title": "كبرت أم نقصت"
+  },
+  {
+   "at": "2027-04-28T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "g08",
+   "ledger_key": "g08",
+   "creative_id": "cmy0ah3pc04b60utjebdrnyq3",
+   "name": "التحرر من الغفلة - ساعة تحت البلاطة - g08",
+   "title": "ساعة تحت البلاطة"
+  },
+  {
+   "at": "2027-04-29T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "g09",
+   "ledger_key": "g09",
+   "creative_id": "cmy0h429i04gh0utjbgq4101t",
+   "name": "التحرر من الغفلة - استيقظ أولا - g09",
+   "title": "استيقظ أولا"
+  },
+  {
+   "at": "2027-04-30T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "g10",
+   "ledger_key": "g10",
+   "creative_id": "cmy0b5xdd04bk0utj68ovshob",
+   "name": "التحرر من الغفلة - رشفة كتبت لك - g10",
+   "title": "رشفة كتبت لك"
+  },
+  {
+   "at": "2027-05-01T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "g11",
+   "ledger_key": "g11",
+   "creative_id": "cmy0h482l04gs0utjoydw4i6q",
+   "name": "التحرر من الغفلة - سؤال على الوسادة - g11",
+   "title": "سؤال على الوسادة"
+  },
+  {
+   "at": "2027-05-02T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "g12",
+   "ledger_key": "g12",
+   "creative_id": "cmy0c7lta04c90utjs6ag74kl",
+   "name": "التحرر من الغفلة - ما فاتك ولم تعلم - g12",
+   "title": "ما فاتك ولم تعلم"
+  },
+  {
+   "at": "2027-05-03T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "g13",
+   "ledger_key": "g13",
+   "creative_id": "cmy0ihlck04hz0utjt2veqpn6",
+   "name": "التحرر من الغفلة - ربح يخفي خسارة - g13",
+   "title": "ربح يخفي خسارة"
+  },
+  {
+   "at": "2027-05-04T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "g14",
+   "ledger_key": "g14",
+   "creative_id": "cmy0cw4xu04cn0utjlnq2j7w5",
+   "name": "التحرر من الغفلة - صابون أم عطر - g14",
+   "title": "صابون أم عطر"
+  },
+  {
+   "at": "2027-05-05T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "g15",
+   "ledger_key": "g15",
+   "creative_id": "cmy0ij4a404io0utjjowk915e",
+   "name": "التحرر من الغفلة - ثروة من بالونات - g15",
+   "title": "ثروة من بالونات"
+  },
+  {
+   "at": "2027-05-06T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "g16",
+   "ledger_key": "g16",
+   "creative_id": "cmy0dkh6f04d20utj8nuo30jh",
+   "name": "التحرر من الغفلة - الأنظف في الوحل - g16",
+   "title": "الأنظف في الوحل"
+  },
+  {
+   "at": "2027-05-07T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "g17",
+   "ledger_key": "g17",
+   "creative_id": "cmy0j7ocd04j20utjtyf23xal",
+   "name": "التحرر من الغفلة - درس بلا كلام - g17",
+   "title": "درس بلا كلام"
+  }
+ ]
+}

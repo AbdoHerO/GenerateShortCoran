@@ -289,8 +289,9 @@ works, the 5 styles).
   `podcast/<project>/REVIEW.md`.
 - **Five more cinematic podcasts (owner, 2026-12-23), finished on 2026-12-24:** «التحرر من الغفلة» (`fahem_54`, 17 reels),
   «القوة النفسية» (`badwaraq_quwwa`, 17), «حكاية العلم» (`fanjan_hadara`, 16), «صمم حياتك» (`fanjan_design`, 16) and
-  «القضاء والقدر» (`harami_qadar`, 15): 81 drafts with captions, **not in the calendar yet** (the owner decides). A scholar
-  should hear d01, d04, d08, d13 and d15 before publication. State: `docs/podcast_reels/CINEMATIC_PRODUCTION.md`.
+  «القضاء والقدر» (`harami_qadar`, 15): 81 drafts with captions, **in the calendar** at the owner's request (2026-12-24), one a day at
+  16:00 UTC on the same four platforms: g on 21 April–7 May 2027, n on 8–24 May, a on 25 May–9 June, l on 10–25 June, d on
+  26 June–10 July. A scholar should hear d01, d04, d08, d13 and d15 before they go out (26 June, 29 June, 3, 8 and 10 July). State: `docs/podcast_reels/CINEMATIC_PRODUCTION.md`.
 - **Calendar (owner, 2026-12-22):** the 28 «تذوق العبادات» reels post one a day at 16:00 UTC from 1 to 28 Feb 2027,
   after the Fanjan reels (c38 on 27 Jan), on Facebook, Instagram, TikTok and YouTube (title «<reel title> | تذوق
   العبادات»). `pipeline/podcast_schedule.py <project> --from <date>` planned them; plan and state:
