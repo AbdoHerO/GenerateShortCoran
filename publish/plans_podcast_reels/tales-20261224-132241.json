@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-132241.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - إبرة كل أسبوعين - r01w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_nabulsi",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "قال لهما: هذا التهاب.. وباعهما إبرة غالية كل أسبوعين طوال سنتين"
+    },
+    {
+     "label": "YouTube description",
+     "text": "قصة رواها طبيب من كبار أطباء الشام: جاءه رجل من الساحل ومعه زوجته، وفي الكتف شيء يقلقهما. سأل الطبيب عن سبب التأخر، فإذا هما منذ سنتين عند طبيب آخر يقول إنه التهاب، ويبيع إبرة غالية كل أسبوعين لا توجد إلا عنده. هل كان ذلك الطبيب يجهل الحقيقة؟ وماذا حدث بعد أشهر في العيادة نفسها؟\n\nهذه قصة عن الأمانة لا عن المرض: عن إنسان يسلم إليه الناس خوفهم وأموالهم، فإما أن يصدقهم وإما أن يبيعهم الوهم. ودعوة المظلوم ليست أمرا هينا.\n\n⏱️ فصول القصة:\n0:00 زائران من الساحل\n0:45 كلمة واحدة: التهاب\n1:15 حساب سنتين\n1:45 بعد أشهر\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA great doctor of Damascus told this story himself. A man and his wife came to him from the coast, two years too late: another doctor had called it an inflammation and sold them an expensive injection every two weeks. Did he not know the truth? A true story told by Dr Muhammad Ratib An-Nabulsi about trust, about people who sell false hope, and about the prayer of someone who has been wronged.\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصص واقعية, قصص مؤثرة, قصص وعبر, أمانة الطبيب, الأمانة, دعوة المظلوم, بيع الوهم, محمد راتب النابلسي, قصص إسلامية, رسوم متحركة, true stories, honesty story, Islamic stories"
+    },
+    {
+     "label": "Note",
+     "text": "«إبرة كل أسبوعين» · قصص حقيقية · r01w\nد. محمد راتب النابلسي\nRecording 8.1–155.7 s · A man from the coast brings his wife to a great doctor in Damascus: something on her shoulder. It is a mild skin cancer that is usually cured, but they come two years late: another doctor knew the truth, called it « an inflammation » and sold them an expensive injection every two weeks. The husband falls on the clinic floor and cries out to God; eleven months later that same doctor comes to the same clinic with the same illness, in the same shoulder. Never sell a man his fear or his hope.\n\nFor the reviewer: Second-hand from the doctor, no names. Both hearings say that the wife is ill («معها», «المريضة»), once «مريض»: to be confirmed by ear at 15–25 s and 72–77 s. A cry of despair is cut out. Our texts never call an illness a punishment: a doctor's trust, a wronged man's prayer. No medical number on screen.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-nabulsi",
+    "desktop-16x9",
+    "cinematic_25d",
+    "r01w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "r01w · stories_nabulsi · video sha256 b59517984b26",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r01w/pub/qisas_r01w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r01w/pub/qisas_r01w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r01w/pub/qisas_r01w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r01w/pub/qisas_r01w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - إبرة كل أسبوعين - r01r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_nabulsi",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "⏳ سنتان كاملتان.. وإبرة غالية كل أسبوعين\n\nجاء رجل وزوجته من الساحل إلى طبيب كبير في دمشق، وفي الكتف شيء يقلقهما. نظر الطبيب ثم سأل: لماذا هذا التأخر؟ فكان الجواب أنهما لم يتأخرا، بل كانا سنتين عند طبيب آخر. ومن هذا الجواب بدأت الحقيقة تظهر.\n\nهل عرفت إنسانا قال لك الحقيقة حين كان السكوت أربح له؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_واقعية #الأمانة #أمانة_الطبيب #قصص_وعبر\n\n━━━━━━━━━━━━\n\n⏳ Two whole years, and an expensive injection every two weeks\n\nA man and his wife come from the coast to a great doctor in Damascus, worried about something on the shoulder. The doctor looks, then asks: why so late? They were not late, they had been going to another doctor for two years. With that answer the truth begins to show.\n\nHas anyone ever told you the truth when silence would have paid them more? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Honesty #Trust #IslamicStories"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "⏳ سنتان كاملتان.. وإبرة غالية كل أسبوعين\n\nجاء رجل وزوجته من الساحل إلى طبيب كبير في دمشق، وفي الكتف شيء يقلقهما. نظر الطبيب ثم سأل: لماذا هذا التأخر؟ فكان الجواب أنهما لم يتأخرا، بل كانا سنتين عند طبيب آخر. ومن هذا الجواب بدأت الحقيقة تظهر.\n\nهل عرفت إنسانا قال لك الحقيقة حين كان السكوت أربح له؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_واقعية #الأمانة #أمانة_الطبيب #قصص_وعبر\n\n━━━━━━━━━━━━\n\n⏳ Two whole years, and an expensive injection every two weeks\n\nA man and his wife come from the coast to a great doctor in Damascus, worried about something on the shoulder. The doctor looks, then asks: why so late? They were not late, they had been going to another doctor for two years. With that answer the truth begins to show.\n\nHas anyone ever told you the truth when silence would have paid them more? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Honesty #Trust #IslamicStories"
+    },
+    {
+     "label": "YouTube title",
+     "text": "إبرة كل أسبوعين | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "⏳ سنتان كاملتان.. وإبرة غالية كل أسبوعين\n\nجاء رجل وزوجته من الساحل إلى طبيب كبير في دمشق، وفي الكتف شيء يقلقهما. نظر الطبيب ثم سأل: لماذا هذا التأخر؟ فكان الجواب أنهما لم يتأخرا، بل كانا سنتين عند طبيب آخر. ومن هذا الجواب بدأت الحقيقة تظهر.\n\nهل عرفت إنسانا قال لك الحقيقة حين كان السكوت أربح له؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_واقعية #الأمانة #أمانة_الطبيب #قصص_وعبر\n\n━━━━━━━━━━━━\n\n⏳ Two whole years, and an expensive injection every two weeks\n\nA man and his wife come from the coast to a great doctor in Damascus, worried about something on the shoulder. The doctor looks, then asks: why so late? They were not late, they had been going to another doctor for two years. With that answer the truth begins to show.\n\nHas anyone ever told you the truth when silence would have paid them more? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Honesty #Trust #IslamicStories"
+    },
+    {
+     "label": "Note",
+     "text": "«إبرة كل أسبوعين» · قصص حقيقية · r01r\nد. محمد راتب النابلسي\nRecording 8.1–155.7 s · A man from the coast brings his wife to a great doctor in Damascus: something on her shoulder. It is a mild skin cancer that is usually cured, but they come two years late: another doctor knew the truth, called it « an inflammation » and sold them an expensive injection every two weeks. The husband falls on the clinic floor and cries out to God; eleven months later that same doctor comes to the same clinic with the same illness, in the same shoulder. Never sell a man his fear or his hope.\n\nFor the reviewer: Second-hand from the doctor, no names. Both hearings say that the wife is ill («معها», «المريضة»), once «مريض»: to be confirmed by ear at 15–25 s and 72–77 s. A cry of despair is cut out. Our texts never call an illness a punishment: a doctor's trust, a wronged man's prayer. No medical number on screen.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-nabulsi",
+    "reel-9x16",
+    "cinematic_25d",
+    "r01r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "r01r · stories_nabulsi · video sha256 ce819eef7add",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r01r/pub/qisas_r01r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r01r/pub/qisas_r01r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r01r/pub/qisas_r01r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r01r/pub/qisas_r01r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "r01w",
+  "r01r"
+ ],
+ "_video_sha256": {
+  "r01w": "b59517984b266dc1bf71134229e610faa5aad80384a091cefec53dbc8a436657",
+  "r01r": "ce819eef7adda650e9c03ae4de2be050fdca32cc0ce7d0cb226de1c79f2cb0ea"
+ }
+}
