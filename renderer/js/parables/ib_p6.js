@@ -1,4 +1,4 @@
-// Ibrahim, Part 6 «نار عظيمة» (21:68-70) as a 3D film: the open land of Parts 1 and 2, further out (ib_pyre.py: ib_wood, ib_fire, ib_ember).
+// Ibrahim, Part 6 «نار عظيمة» (21:68-70) as a 3D film: the open land of Parts 1 and 2, further out (ib_pyre.py: ib_open, ib_wood, ib_fire, ib_ember).
 // LOOK: evening #4b4a63 over grey-brown land, then nightfall; the only warm colour is the fire (#ffc44a heart, #e8520a edges). His light is the only blue.
 // PICTURE RULES: Ibrahim (peace be upon him) is only the blue labelled light. Nobody is seen thrown in: the film cuts from the wood that catches fire to the great
 // fire with his light already in it, calm and whole. No machine, no building, no burning person. From before 21:69 until after its last word the picture stays the
@@ -6,7 +6,7 @@
 // stands where it was (no departure is told in these verses). Nothing for Allah. Every time comes from the words (render_data).
 //
 // SHOTS   cover   the great fire from far, the soft backs of men, his light in it
-//   talk   «لما بطلت حجتهم»              evening: his light and the men, no wood yet (the heap is its own layer); at «عدلوا» they turn away
+//   talk   «لما بطلت حجتهم»              evening: his light and the men, no wood yet (ib_open: the same evening without the heap); at «عدلوا» they turn away
 //   heap   «قالوا حرقوه»                 the men's backs before the heap of wood: only now, with their words
 //   light  «وانصروا» / «فأشعلوا نارا»     low before the heap: the fire takes hold
 //   fire   21:68 end - 21:69 (YouTube: from «فيها», before Allah's help is named)             the great fire from far, his light calm in it: one long shot, unchanged
@@ -21,7 +21,7 @@ import { NIGHT } from './ib_land.js';
 import { aim, back, band, dust, goer, speech, together, wool } from './nh_town.js';
 
 let F, K;
-const W = 'ib_wood', B = 'ib_fire', E = 'ib_ember', P0 = [30, 24];
+const O = 'ib_open', W = 'ib_wood', B = 'ib_fire', E = 'ib_ember', P0 = [30, 24];
 const EVE = { sat: 1.06, con: 0.26, expo: 1.10, tint: [1.0, 1, 1.02] }, FIRE = { sat: 1.10, con: 0.28, expo: 1.06, tint: [1.02, 1, 1] };
 const MEN = { ...EVE, sat: 1.0, expo: 0.62, tint: [0.96, 0.96, 1.08] }, DARK = { ...EVE, sat: 0.55, expo: 0.24, tint: [0.92, 0.94, 1.16] };                       // the men after sunset; their backs before the fire
 
@@ -62,7 +62,7 @@ async function setup(K_, D) {
 
   const shots = [
     { a: 0, b: T.talk, set: B, id: 'f', grade: FIRE, drift: 0.0004, cam: (u) => look(B, 'f', 540, L(1012, 1000, io(u)), { x: L(-0.30, 0.05, u), z: L(0, 1.0, io(u)), zoom: 0.90 }), focus: { dist: 25, k: 0.7 }, under: rear(), over: (c, api, t) => { front()(c, api, t); band(c, 0.55 * (1 - ss(hook - 0.6, hook, t)), [120, 116, 140]); }, cast: (t) => [inFire(t), ...backs(BACKS)] },
-    { a: T.talk, b: T.heap, set: W, id: 'm', layers: ['back'], grade: EVE, drift: 0.0006, cam: (u) => look(W, 'm', L(330, 300, io(u)), 900, { x: L(-0.25, 0.10, u), z: L(0, 0.9, io(u)) }, HIM), focus: { dist: 7.0, k: 0.9 }, under: haze, cast: (t) => together([hisLight(t), ...few(t)]) },
+    { a: T.talk, b: T.heap, set: O, id: 'm', grade: EVE, drift: 0.0006, cam: (u) => look(O, 'm', L(330, 300, io(u)), 900, { x: L(-0.25, 0.10, u), z: L(0, 0.9, io(u)) }, HIM), focus: { dist: 7.0, k: 0.9 }, under: haze, cast: (t) => together([hisLight(t), ...few(t)]) },
     { a: T.heap, b: T.light, set: W, id: 'm', grade: EVE, drift: 0.0006, cam: (u) => look(W, 'm', L(560, 520, io(u)), 900, { x: L(0.40, -0.10, u), z: L(1.8, 3.6, io(u)), zoom: 1.35 }, P0), focus: { dist: 13, k: 1.0 }, under: haze, cast: () => backs([['villager3', 9.0, -0.92, 5, -1, 'c'], ['elder2', 10.4, 1.12, 3, -1, 'a']], { ...MEN, expo: 0.40 }, false) },
     { a: T.light, b: T.fire, set: W, id: 'w', grade: EVE, drift: 0.0006, cam: (u) => ({ x: L(0.20, -0.20, u), z: L(0.35, 1.2, io(u)), y: L(0, 0.10, u), yaw: L(-0.3, 0.3, io(u)), pitch: L(0.1, 0.9, io(u)) }), focus: { dist: 9.0, k: 1.0 }, under: haze, over: kindle(T.light + (yt ? 0.5 : 0.2), T.fire + 0.6), cast: () => [] },
     { a: T.fire, b: T.near ?? T.night, set: B, id: 'f', grade: FIRE, drift: 0.0004, cam: (u) => look(B, 'f', 540, L(985, 945, io(u)), { x: L(0.35, -0.25, u), z: L(0.4, yt ? 3.4 : 6.4, u * 0.6 + 0.4 * io(u)), zoom: 1.0 }), focus: { dist: 24, k: 0.7 }, under: rear(), over: front(), cast: (t) => [inFire(t), ...backs(BACKS)] },
@@ -71,7 +71,7 @@ async function setup(K_, D) {
     { a: T.calm, b: T.end, set: E, id: 'n', grade: NIGHT, drift: 0.0003, cam: (u) => look(E, 'n', L(600, 560, io(u)), 880, { x: L(0.40, -0.15, u), z: L(0.2, 1.8, io(u)) }), focus: { dist: 10.4, k: 1.2 }, under: embers(34), cast: (t) => [him(t)] },
     { a: T.end, b: dur + 1, set: E, id: 'f', grade: NIGHT, drift: 0.0003, cam: (u, t) => look(E, 'f', 540, L(1440, 1500, io(pr(t, T.end, dur))), { x: L(-0.15, 0.15, u), zoom: 1.34 }), focus: { dist: 22, k: 0.5 }, under: embers(), cast: (t) => [him(t)] },
   ];
-  F = await film(K, D, { base: D.base3d, sets: { [W]: ['m', 'w'], [B]: ['f'], [E]: ['f', 'n'] }, shots });
+  F = await film(K, D, { base: D.base3d, sets: { [O]: ['m'], [W]: ['m', 'w'], [B]: ['f'], [E]: ['f', 'n'] }, shots });
 }
 
 export default {

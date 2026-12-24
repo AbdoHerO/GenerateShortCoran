@@ -49,8 +49,8 @@ export function skies(shots, setOf) {
 // Each breathes and turns his head in his own time and has his own size: no two of them move together. `stirs`: { number of a man: [from, to] }: he turns to his neighbour, a hand comes up.
 export const ROUND = [['seated1', -1.80, -0.55, 'a', 'hearer1'], ['seated3', -0.85, 2.55, 'c', 'hearer5'], ['seated3', 2.75, 2.45, 'b', 'hearer6'], ['seated1', 3.25, -1.65, 'd', 'hearer3'], ['seated3', -0.95, -2.20, 'b', 'hearer4'], ['seated1', 2.25, -2.20, 'c', 'hearer2'], ['seated1', -2.85, -1.75, 'b', 'hearer6'], ['seated3', -3.10, -0.35, 'c', 'hearer2'], ['seated3', 4.10, 1.40, 'a', 'hearer3']];
 // from the side (c) the picture is near: no man alone, whole and frontal there. Two overlap and talk, one is only a shoulder and a back at the edge
-const NEAR = { c: { 1: [-1.15, 3.15], 3: [3.30, -2.05], 7: [-2.75, 0.10] } };
-const HIDDEN = { e: [5], c: [5, 8] };                                                                        // a man who would sit behind or before his light in that view: nobody covers the name
+const NEAR = { c: { 1: [-1.15, 3.15], 3: [3.30, -2.05], 7: [-2.75, 0.10], 8: [-1.60, 3.92] } };
+const HIDDEN = { e: [5], c: [5] };                                                                        // a man who would sit behind or before his light in that view: nobody covers the name
 // the small lamp warms the side of a man that is turned to it (night)
 const warm = (api, at, turned) => (x, o) => { const m = api.project([at[0], at[1], 0.4]), l = api.project(LAMP), d = Math.hypot(at[0], at[1]), side = (Math.sign(l.x - m.x) || 1) * (turned ? -1 : 1), w = 0.60 * o.ppm, g = x.createLinearGradient(o.x + side * w, 0, o.x - side * w * 0.6, 0), a = 0.17 * Math.min(1, 2.1 / d); g.addColorStop(0, `rgba(255,190,128,${a})`); g.addColorStop(0.55, `rgba(255,178,112,${a * 0.30})`); g.addColorStop(1, 'rgba(255,170,100,0)'); x.globalCompositeOperation = 'source-atop'; x.fillStyle = g; x.fillRect(o.x - 1.2 * o.ppm, o.y - 1.3 * o.ppm, 2.4 * o.ppm, 1.5 * o.ppm); };
 const skin = (g, k) => ({ ...g, sat: g.sat * WOOL[k].sat, expo: g.expo * WOOL[k].expo, tint: g.tint.map((v, n) => v * WOOL[k].tint[n]) });
