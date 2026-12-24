@@ -48,7 +48,7 @@ def film(sb, dur, ws, other, E):
             if k in LOOK_3D:
                 if look is not None and look not in LOOK_3D[k]: E(f"scene {i}: {k}: look is one of {', '.join(LOOK_3D[k])}")
                 if not (isinstance(p.get("count", 1), int) and 1 <= p.get("count", 1) <= 8): E(f"scene {i}: {k}: count is 1..8")
-            elif look is not None and (k, look) != ("door", "iron"): E(f"scene {i}: {k}: \"look\" is only \"iron\", for a door")
+            elif look is not None and (k, look) != ("door", "iron") and not (k == "car" and look in ("taxi", "white", "red", "black")): E(f"scene {i}: {k}: \"look\" is only \"iron\", for a door, and taxi, white, red or black, for a car")
             if text is not None and (k != "contract" or not re.fullmatch("[0-9]{1,4}", str(text))): E(f"scene {i}: {k}: \"text\" is a number of 1 to 4 digits, for a contract")
         # people on stage at once: each needs room to be seen
         xs = sorted((c.get("x", 540), k) for k, c in s.get("cast", {}).items() if not c.get("hidden"))
@@ -75,6 +75,10 @@ def film(sb, dur, ws, other, E):
 
 
 def reel(sb, dur, ws, E, cut=None):
+    if sb.get("sound"):                                                            # HORROR_STORYBOARD.md, section 5
+        import tales_sound as S
+        for x in S.check(sb["sound"], dur): E(x)
+    if sb.get("only") == "wide": return                                            # a long desktop film without a reel
     R = sb.get("reel") or {}
     keep = R.get("keep")
     if not keep:

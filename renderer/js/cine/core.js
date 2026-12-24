@@ -112,7 +112,7 @@ function compile() {
     const seatAt = (x) => { const n = seats.filter((s) => Math.abs(s[0] - x) < 150).sort((a, b) => Math.abs(a[0] - x) - Math.abs(b[0] - x))[0]; return n ? n[1] : sc.set === 'majlis' || sc.set === 'mosque_in' ? 14 : SOFT_SEAT[sc.set] ?? 14; };
     for (const [id, c] of Object.entries(sc.cast || {})) { actors[id] = mkActor(id, D.cast[id] || {}, t0, c); if (c.pose === 'sit' || c.pose === 'lie') actors[id].seatH = c.seat ?? seatAt(c.x ?? 540); }
     for (const b of sc.beats || []) for (const who of [b.who, b.from, b.to, b.with]) if (who && !actors[who] && D.cast[who]) actors[who] = mkActor(who, D.cast[who], t0, { x: OFF_R, dir: -1, hidden: true });
-    const S = { ...sc, i, t0, t1, actors, props, seats, shots: [], focus: [], slow: [], lights: [[t0, sc.light ?? 1]], ui: { bubbles: [], fx: [], labels: [], counters: [], shakes: [], moods: [], waves: [] } };
+    const S = { ...sc, i, t0, t1, actors, props, seats, shots: [], focus: [], slow: [], lights: [[t0, sc.light ?? 1]], fears: [[t0, sc.fear ?? 0]], ui: { bubbles: [], fx: [], labels: [], counters: [], shakes: [], moods: [], waves: [] } };
     const c0 = typeof sc.camera === 'string' ? { shot: sc.camera } : sc.camera || {};
     S.shots.push({ t0, cut: true, shot: c0.shot || 'wide', on: c0.on ?? null, angle: c0.angle || 'eye', side: c0.side ?? 0, drift: c0.drift || 'in', dur: 0.01 });
     const curDir = (A, t) => { let d = A.dir[0][1]; for (const [tk, v] of A.dir) if (tk <= t) d = v; return d; };
@@ -151,6 +151,7 @@ function compile() {
         case 'focus': S.focus.push({ t0: t, dur: dur ?? 0.7, on: b.on ?? null }); break;
         case 'slow': S.slow.push([t, t + (dur ?? 2), b.to ?? 0.04]); break;
         case 'light': ramp(S.lights, t, b.to, dur ?? 0.8); break;
+        case 'fear': ramp(S.fears, t, b.to, dur ?? 1.6); break;
         case 'call': S.ui.waves.push({ t0: t, x: b.x ?? 760, y: b.y ?? 900 }); break;
         case 'bubble': S.ui.bubbles.push({ t0: t, t1: t + (dur ?? 1.6), who: b.who, icon: b.icon }); break;
         case 'mood': S.ui.moods.push({ t, to: b.to, dur: dur ?? 1 }); break;
@@ -269,7 +270,7 @@ function renderAt(t) {
   let i = 0; for (let k = 0; k < SC.length; k++) if (Math.min(tw, D.clip_duration - LAST) >= SC[k].t0) i = k;
   const S = SC[i], d = TR[S.transition]?.[0] ?? 0, u = (tw - S.t0) / Math.max(1e-6, d);
   if (i > 0 && d > 0 && u < 1 && t >= D.cover && shown(S.t0, tc)) transition(S.transition, u, SC[i - 1], S, tw); else scene(ctx, S, tw);
-  post(t);
+  dread(t, keyed(S.fears, t, sm)); post(t);
   if (t >= D.cover) { cutDip(tc); drawLabels(S, tw); drawCounters(S, tw); captions(ts); }
   if (t < D.cover + 0.45) (VIEW.wide ? drawCoverWide : drawCover)(t);
   if (MARK) { const k = VIEW.wide ? 0.62 : 1; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(MARK, VIEW.wide ? VIEW.x0 + 34 : 540 - MARK.width / 2, VIEW.wide ? VIEW.y0 + 30 : 46, MARK.width * k, MARK.height * k); }
@@ -441,6 +442,21 @@ function buildPost() {
   const { w: W, h: H, wide } = VIEW;
   for (let k = 0; k < 4; k++) { const c = cv(W / 2, H / 2), x = c.getContext('2d'), im = x.createImageData(W / 2, H / 2); for (let i = 0, n = (W / 2) * (H / 2); i < n; i++) { const q = 128 + (hash(i * 7 + k * 91573) - 0.5) * 190; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = q; im.data[i * 4 + 3] = 255; } x.putImageData(im, 0, 0); GRAIN.push(c); }
   VIG = cv(W, H); const x = VIG.getContext('2d'); if (wide) { x.setTransform(1.5, 0, 0, 1, 960 - 1.5 * 540, 500 - 820); } const g = wide ? x.createRadialGradient(540, 820, 330, 540, 850, 800) : x.createRadialGradient(540, 820, 520, 540, 860, 1330); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.6, `rgba(5,3,8,${P.vignette * 0.45})`); g.addColorStop(1, `rgba(5,3,8,${P.vignette})`); x.fillStyle = g; x.fillRect(-W, -H, 4 * W, 4 * H);
+}
+// fear 0..1 (horror stories): the night closes in from the edges and breathes, the colours go cold, mist crawls over the ground.
+// Drawn over the world and under the words; nothing in it has a shape.
+let MIST;
+function dread(t, f) {
+  if (!(f > 0.01)) return; const { x0, y0, w, h, wide } = VIEW;
+  ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgb(${Math.round(255 - 92 * f)},${Math.round(255 - 62 * f)},${Math.round(255 - 18 * f)})`; ctx.fillRect(x0, y0, w, h);
+  if (D.style !== 'shadow_play') {
+    if (!MIST) { MIST = cv(1024, 256); const x = MIST.getContext('2d'); for (let i = 0; i < 90; i++) { const cx = hash(i * 17 + 3) * 1024, cy = 90 + hash(i * 31 + 5) * 150, rx = 60 + hash(i * 13 + 9) * 130, ry = 14 + hash(i * 7 + 1) * 34, a = 0.05 + hash(i * 5 + 2) * 0.09; for (const o of [-1024, 0, 1024]) { x.save(); x.translate(cx + o, cy); x.scale(rx, ry); const g = x.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, `rgba(190,205,232,${a})`); g.addColorStop(1, 'rgba(190,205,232,0)'); x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore(); } } }
+    ctx.globalCompositeOperation = 'screen';
+    for (const [k, sp, yy, sc, a] of [[0, 13, 0.52, 2.1, 0.5], [1, -21, 0.62, 2.7, 0.7], [2, 34, 0.74, 3.4, 0.6]]) { const W2 = 1024 * sc, H2 = 256 * sc * (wide ? 0.62 : 0.8), off = (((t * sp * (0.6 + f) + k * 511) % W2) + W2) % W2; ctx.globalAlpha = a * f * (0.8 + 0.2 * Math.sin(t * 0.7 + k * 2.1)); for (let x = x0 - off; x < x0 + w; x += W2) ctx.drawImage(MIST, x, y0 + h * yy, W2, H2); }
+  }
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; const cx = x0 + w / 2, cy = y0 + h * 0.52, R = Math.hypot(w, h) / 2, b = 0.02 * Math.sin(t * 1.9) + 0.012 * n1(t * 0.8, 77), g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+  g.addColorStop(0, 'rgba(2,3,10,0)'); g.addColorStop(clamp(0.52 - 0.2 * f + b), 'rgba(2,3,10,0)'); g.addColorStop(clamp(0.82 - 0.1 * f + b), `rgba(2,3,10,${0.5 * f})`); g.addColorStop(1, `rgba(2,3,10,${0.88 * f})`);
+  ctx.translate(cx, cy); ctx.scale(R, R * (wide ? 0.8 : 1)); ctx.fillStyle = g; ctx.fillRect(-2, -2, 4, 4); ctx.restore();
 }
 function post(t) {
   ctx.drawImage(VIG, VIEW.x0, VIEW.y0); const f = Math.floor(t * D.fps + 1e-6), P = B._post; if (P.grain <= 0) return;

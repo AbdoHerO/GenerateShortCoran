@@ -22,6 +22,7 @@ echo "== python venv (.venv)"
 if [ ! -x .venv/bin/python ]; then python3 -m venv .venv; fi
 .venv/bin/python -c "import fontTools" 2>/dev/null || .venv/bin/pip install --quiet fonttools anthropic
 .venv/bin/python -c "import fontTools; print('  [ok] fonttools', fontTools.version)"
+.venv/bin/python -c "import scipy" 2>/dev/null || .venv/bin/pip install --quiet scipy   # sound design of the horror films (pipeline/tales_sound.py)
 .venv/bin/python -c "import PIL" 2>/dev/null || .venv/bin/pip install --quiet pillow   # brand watermark (pipeline/brand_reel.py)
 
 echo "== renderer dependencies"

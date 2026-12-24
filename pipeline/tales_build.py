@@ -17,6 +17,7 @@ import brand_reel as BR  # noqa: E402  (brand constants and the watermark pictur
 import podcast_build as PB  # noqa: E402  (loudness, review sheet, hashing)
 import podcast_common as PC  # noqa: E402
 import tales_common as T  # noqa: E402
+import tales_sound as S  # noqa: E402
 
 OUT = ROOT / "out" / "tales"
 CARD_S = {"wide": 5.4, "reel": 3.6}               # YouTube lets end-screen elements cover the last 5 s of a desktop film
@@ -53,6 +54,10 @@ def voice(project, clip, sb, fmt, out):
         raw.unlink()
     else:
         raw.replace(wav)
+    if sb.get("sound") and fmt == "wide":            # long horror films: a quiet synthesised bed and events under the voice (tales_sound.py)
+        wav.replace(raw)
+        print("  sound", S.mix(raw, sb["sound"], T.COVER, wav), flush=True)
+        raw.unlink()
 
 
 def render_data(project, clip, sb, fmt, out):
