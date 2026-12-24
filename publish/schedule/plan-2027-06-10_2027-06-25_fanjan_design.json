@@ -1,0 +1,177 @@
+{
+ "summary": {
+  "from": "2027-06-10",
+  "to": "2027-06-25",
+  "slots_utc": {
+   "podcast": "16:00"
+  },
+  "project": "fanjan_design",
+  "series": "صمم حياتك",
+  "counts": {
+   "podcast": 16
+  },
+  "note": "«صمم حياتك» reels, one a day at 16:00 UTC, added at the owner's request; nothing else moved."
+ },
+ "items": [
+  {
+   "at": "2027-06-10T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "l01",
+   "ledger_key": "l01",
+   "creative_id": "cmy0nkl4k04pp0utj6si1wlem",
+   "name": "صمم حياتك - بيت يكبر معك - l01",
+   "title": "بيت يكبر معك"
+  },
+  {
+   "at": "2027-06-11T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "l02",
+   "ledger_key": "l02",
+   "creative_id": "cmy0jxsi704jt0utju0bgtewo",
+   "name": "صمم حياتك - لعبة المطرقة - l02",
+   "title": "لعبة المطرقة"
+  },
+  {
+   "at": "2027-06-12T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "l03",
+   "ledger_key": "l03",
+   "creative_id": "cmy0oblfw04re0utja3apoxkj",
+   "name": "صمم حياتك - دفتر يعرف مكانك - l03",
+   "title": "دفتر يعرف مكانك"
+  },
+  {
+   "at": "2027-06-13T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "l04",
+   "ledger_key": "l04",
+   "creative_id": "cmy0jy0yp04k40utj4vtwnco3",
+   "name": "صمم حياتك - تمشي ببوصلة غيرك - l04",
+   "title": "تمشي ببوصلة غيرك"
+  },
+  {
+   "at": "2027-06-14T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "l05",
+   "ledger_key": "l05",
+   "creative_id": "cmy0obw2q04rp0utj04y2o07a",
+   "name": "صمم حياتك - شجرة الأهل والأصدقاء - l05",
+   "title": "شجرة الأهل والأصدقاء"
+  },
+  {
+   "at": "2027-06-15T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "l06",
+   "ledger_key": "l06",
+   "creative_id": "cmy0knrwy04lh0utj68ts4lmq",
+   "name": "صمم حياتك - خريطة وسط الرمال - l06",
+   "title": "خريطة وسط الرمال"
+  },
+  {
+   "at": "2027-06-16T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "l07",
+   "ledger_key": "l07",
+   "creative_id": "cmy0p2asv04st0utjrgfgtx22",
+   "name": "صمم حياتك - صباح بعد عشر سنوات - l07",
+   "title": "صباح بعد عشر سنوات"
+  },
+  {
+   "at": "2027-06-17T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "l08",
+   "ledger_key": "l08",
+   "creative_id": "cmy0le3t304m70utjm3v67w6n",
+   "name": "صمم حياتك - عشرة مطاعم وحياة واحدة - l08",
+   "title": "عشرة مطاعم وحياة واحدة"
+  },
+  {
+   "at": "2027-06-18T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "l09",
+   "ledger_key": "l09",
+   "creative_id": "cmy0p2gub04t40utjux2i6vn8",
+   "name": "صمم حياتك - قوة العمر القصير - l09",
+   "title": "قوة العمر القصير"
+  },
+  {
+   "at": "2027-06-19T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "l10",
+   "ledger_key": "l10",
+   "creative_id": "cmy0le9kc04mi0utjycj7hr2e",
+   "name": "صمم حياتك - بداية بعد التقاعد - l10",
+   "title": "بداية بعد التقاعد"
+  },
+  {
+   "at": "2027-06-20T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "l11",
+   "ledger_key": "l11",
+   "creative_id": "cmy0pspnd04u70utjsbsbu98p",
+   "name": "صمم حياتك - ظل يخالف صاحبه - l11",
+   "title": "ظل يخالف صاحبه"
+  },
+  {
+   "at": "2027-06-21T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "l12",
+   "ledger_key": "l12",
+   "creative_id": "cmy0m4l6v04nl0utjf3iwathz",
+   "name": "صمم حياتك - رحلة على المسطرة - l12",
+   "title": "رحلة على المسطرة"
+  },
+  {
+   "at": "2027-06-22T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "l13",
+   "ledger_key": "l13",
+   "creative_id": "cmy0psykw04ui0utj9rmurj0m",
+   "name": "صمم حياتك - مربع في رأس الصفحة - l13",
+   "title": "مربع في رأس الصفحة"
+  },
+  {
+   "at": "2027-06-23T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "l14",
+   "ledger_key": "l14",
+   "creative_id": "cmy0muiaw04on0utjd8w4iwq0",
+   "name": "صمم حياتك - اجتماع من أجل العشاء - l14",
+   "title": "اجتماع من أجل العشاء"
+  },
+  {
+   "at": "2027-06-24T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "l15",
+   "ledger_key": "l15",
+   "creative_id": "cmy0qjpul04vv0utjcib2rxd4",
+   "name": "صمم حياتك - إشارة حمراء بلا حادث - l15",
+   "title": "إشارة حمراء بلا حادث"
+  },
+  {
+   "at": "2027-06-25T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "l16",
+   "ledger_key": "l16",
+   "creative_id": "cmy0nkvl504q10utjf99pl3dr",
+   "name": "صمم حياتك - جرس كل ربع ساعة - l16",
+   "title": "جرس كل ربع ساعة"
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "summary": {
+  "from": "2027-05-25",
+  "to": "2027-06-09",
+  "slots_utc": {
+   "podcast": "16:00"
+  },
+  "project": "fanjan_hadara",
+  "series": "حكاية العلم",
+  "counts": {
+   "podcast": 16
+  },
+  "note": "«حكاية العلم» reels, one a day at 16:00 UTC, added at the owner's request; nothing else moved."
+ },
+ "items": [
+  {
+   "at": "2027-05-25T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "a01",
+   "ledger_key": "a01",
+   "creative_id": "cmy0r9i5f04wb0utjluq5j6aq",
+   "name": "حكاية العلم - يعد ولا يحسب - a01",
+   "title": "يعد ولا يحسب"
+  },
+  {
+   "at": "2027-05-26T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "a02",
+   "ledger_key": "a02",
+   "creative_id": "cmy0nkd4004pe0utjeagakqqw",
+   "name": "حكاية العلم - أسد أفزع الغزلان - a02",
+   "title": "أسد أفزع الغزلان"
+  },
+  {
+   "at": "2027-05-27T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "a03",
+   "ledger_key": "a03",
+   "creative_id": "cmy0r9qgj04wm0utjh9u1unek",
+   "name": "حكاية العلم - أسماؤنا بين النجوم - a03",
+   "title": "أسماؤنا بين النجوم"
+  },
+  {
+   "at": "2027-05-28T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "a04",
+   "ledger_key": "a04",
+   "creative_id": "cmy0ob1i304qr0utjrcbioefn",
+   "name": "حكاية العلم - مولد دينار جديد - a04",
+   "title": "مولد دينار جديد"
+  },
+  {
+   "at": "2027-05-29T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "a05",
+   "ledger_key": "a05",
+   "creative_id": "cmy0rzwf004xb0utj37rg3dnh",
+   "name": "حكاية العلم - حين يلين الذهب - a05",
+   "title": "حين يلين الذهب"
+  },
+  {
+   "at": "2027-05-30T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "a06",
+   "ledger_key": "a06@v2",
+   "creative_id": "cmy0qj07804uw0utj5cxu0msl",
+   "name": "حكاية العلم - دفاتر بلغتين - a06 - v2",
+   "title": "دفاتر بلغتين"
+  },
+  {
+   "at": "2027-05-31T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "a07",
+   "ledger_key": "a07",
+   "creative_id": "cmy0s01oh04xm0utjgha69c9o",
+   "name": "حكاية العلم - كلمة حيرت الكاتب - a07",
+   "title": "كلمة حيرت الكاتب"
+  },
+  {
+   "at": "2027-06-01T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "a08",
+   "ledger_key": "a08",
+   "creative_id": "cmy0p1pbp04s60utjcfejb7qj",
+   "name": "حكاية العلم - كاتب فقد وظيفته - a08",
+   "title": "كاتب فقد وظيفته"
+  },
+  {
+   "at": "2027-06-02T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "a09",
+   "ledger_key": "a09",
+   "creative_id": "cmy0spk9o04z00utjfsnym6y0",
+   "name": "حكاية العلم - مثلث على كرة - a09",
+   "title": "مثلث على كرة"
+  },
+  {
+   "at": "2027-06-03T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "a10",
+   "ledger_key": "a10",
+   "creative_id": "cmy0p1y9u04sh0utjwokv0r3u",
+   "name": "حكاية العلم - قمر لم يره أحد - a10",
+   "title": "قمر لم يره أحد"
+  },
+  {
+   "at": "2027-06-04T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "a11",
+   "ledger_key": "a11@v2",
+   "creative_id": "cmy0uxvmc052u0utj1c0ao51q",
+   "name": "حكاية العلم - كواكب لا تقرر مصيرك - a11 - v2",
+   "title": "كواكب لا تقرر مصيرك"
+  },
+  {
+   "at": "2027-06-05T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "a12",
+   "ledger_key": "a12",
+   "creative_id": "cmy0ps77i04tl0utjtggqyoup",
+   "name": "حكاية العلم - دائرتان ترسمان خطا - a12",
+   "title": "دائرتان ترسمان خطا"
+  },
+  {
+   "at": "2027-06-06T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "a13",
+   "ledger_key": "a13",
+   "creative_id": "cmy0tfzlz050c0utjkblrap1h",
+   "name": "حكاية العلم - طريق هجرته القوافل - a13",
+   "title": "طريق هجرته القوافل"
+  },
+  {
+   "at": "2027-06-07T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "a14",
+   "ledger_key": "a14",
+   "creative_id": "cmy0psdrr04tw0utjtoqwj2zg",
+   "name": "حكاية العلم - اختراع خلف الزجاج - a14",
+   "title": "اختراع خلف الزجاج"
+  },
+  {
+   "at": "2027-06-08T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "a15",
+   "ledger_key": "a15",
+   "creative_id": "cmy0thxh9051e0utjahbcsbn2",
+   "name": "حكاية العلم - تخصص اختاره الأهل - a15",
+   "title": "تخصص اختاره الأهل"
+  },
+  {
+   "at": "2027-06-09T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "a16",
+   "ledger_key": "a16",
+   "creative_id": "cmy0qj81604v70utjb05vmtci",
+   "name": "حكاية العلم - معرفة تعبر الأسوار - a16",
+   "title": "معرفة تعبر الأسوار"
+  }
+ ]
+}

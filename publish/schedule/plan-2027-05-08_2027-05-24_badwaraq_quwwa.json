@@ -1,0 +1,187 @@
+{
+ "summary": {
+  "from": "2027-05-08",
+  "to": "2027-05-24",
+  "slots_utc": {
+   "podcast": "16:00"
+  },
+  "project": "badwaraq_quwwa",
+  "series": "القوة النفسية",
+  "counts": {
+   "podcast": 17
+  },
+  "note": "«القوة النفسية» reels, one a day at 16:00 UTC, added at the owner's request; nothing else moved."
+ },
+ "items": [
+  {
+   "at": "2027-05-08T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "n01",
+   "ledger_key": "n01",
+   "creative_id": "cmy0jyc0m04kg0utjwzcf3ear",
+   "name": "القوة النفسية - تطفئ شمعة وتوقد جمرا - n01",
+   "title": "تطفئ شمعة وتوقد جمرا"
+  },
+  {
+   "at": "2027-05-09T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "n02",
+   "ledger_key": "n02",
+   "creative_id": "cmy0e9kwi04dt0utj5qbkmicn",
+   "name": "القوة النفسية - طابور بلا تأفف - n02",
+   "title": "طابور بلا تأفف"
+  },
+  {
+   "at": "2027-05-10T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "n03",
+   "ledger_key": "n03",
+   "creative_id": "cmy0jyof304kr0utjjz47avmr",
+   "name": "القوة النفسية - نفسك تعرج فارفق بها - n03",
+   "title": "نفسك تعرج فارفق بها"
+  },
+  {
+   "at": "2027-05-11T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "n04",
+   "ledger_key": "n04",
+   "creative_id": "cmy0ezc6q04ej0utj5x6o458z",
+   "name": "القوة النفسية - من بقي في الصورة - n04",
+   "title": "من بقي في الصورة"
+  },
+  {
+   "at": "2027-05-12T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "n05",
+   "ledger_key": "n05",
+   "creative_id": "cmy0ko1d704ls0utjhh4iemob",
+   "name": "القوة النفسية - أعطال على الطريق - n05",
+   "title": "أعطال على الطريق"
+  },
+  {
+   "at": "2027-05-13T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "n06",
+   "ledger_key": "n06",
+   "creative_id": "cmy0fpjgc04fe0utjtmnkfv3o",
+   "name": "القوة النفسية - أربع نجوم لا تكفي - n06",
+   "title": "أربع نجوم لا تكفي"
+  },
+  {
+   "at": "2027-05-14T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "n07",
+   "ledger_key": "n07",
+   "creative_id": "cmy0lekuh04mt0utj40kkcdr5",
+   "name": "القوة النفسية - لماذا ضحك التاجر - n07",
+   "title": "لماذا ضحك التاجر"
+  },
+  {
+   "at": "2027-05-15T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "n08",
+   "ledger_key": "n08",
+   "creative_id": "cmy0geix104g30utjai72luuk",
+   "name": "القوة النفسية - ما علمها ابنها - n08",
+   "title": "ما علمها ابنها"
+  },
+  {
+   "at": "2027-05-16T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "n09",
+   "ledger_key": "n09",
+   "creative_id": "cmy0lexvv04n50utj25ebtb1s",
+   "name": "القوة النفسية - شقوق كشفتها العاصفة - n09",
+   "title": "شقوق كشفتها العاصفة"
+  },
+  {
+   "at": "2027-05-17T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "n10",
+   "ledger_key": "n10",
+   "creative_id": "cmy0h4hgl04h40utj8xlkm3dt",
+   "name": "القوة النفسية - حقيبة تهتز في الريح - n10",
+   "title": "حقيبة تهتز في الريح"
+  },
+  {
+   "at": "2027-05-18T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "n11",
+   "ledger_key": "n11",
+   "creative_id": "cmy0m4v2a04nw0utj0e5kzpzh",
+   "name": "القوة النفسية - أضواء بعيدة في البر - n11",
+   "title": "أضواء بعيدة في البر"
+  },
+  {
+   "at": "2027-05-19T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "n12",
+   "ledger_key": "n12@v2",
+   "creative_id": "cmy0r9z9z04ww0utjs590sql7",
+   "name": "القوة النفسية - هدوء حمل البيت - n12 - v2",
+   "title": "هدوء حمل البيت"
+  },
+  {
+   "at": "2027-05-20T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "n13",
+   "ledger_key": "n13",
+   "creative_id": "cmy0m54vo04o80utjv5c933vr",
+   "name": "القوة النفسية - لم يفت الأوان بعد - n13",
+   "title": "لم يفت الأوان بعد"
+  },
+  {
+   "at": "2027-05-21T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "n14",
+   "ledger_key": "n14",
+   "creative_id": "cmy0ihre404ia0utjdyps3a5c",
+   "name": "القوة النفسية - تمرن على الهدوء - n14",
+   "title": "تمرن على الهدوء"
+  },
+  {
+   "at": "2027-05-22T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "n15",
+   "ledger_key": "n15",
+   "creative_id": "cmy0muqb104oy0utju8i9lrvz",
+   "name": "القوة النفسية - جسر لم تصل إليه - n15",
+   "title": "جسر لم تصل إليه"
+  },
+  {
+   "at": "2027-05-23T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "n16",
+   "ledger_key": "n16",
+   "creative_id": "cmy0j7tpg04jd0utjbtn6gdko",
+   "name": "القوة النفسية - ابتسامة للهاتف فقط - n16",
+   "title": "ابتسامة للهاتف فقط"
+  },
+  {
+   "at": "2027-05-24T16:00:00+00:00",
+   "series": "podcast",
+   "source": "new",
+   "clip": "n17",
+   "ledger_key": "n17",
+   "creative_id": "cmy0nl38t04qc0utjqbpzg8fj",
+   "name": "القوة النفسية - غضب المكتب في البيت - n17",
+   "title": "غضب المكتب في البيت"
+  }
+ ]
+}

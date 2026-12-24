@@ -51,8 +51,10 @@ captions on each, same video as the local build; the first versions of a06, a11 
 | `fanjan_design` | «صمم حياتك» | 16 | 16, all PASSED | 16 | **done, all 16 uploaded** |
 | `harami_qadar` | «القضاء والقدر» | 15 | 15, all PASSED | 15 | **done, all 15 uploaded** |
 
-What to do next: the owner reviews the drafts (`podcast/<project>/REVIEW.md`); the 81 reels are **not** in the publishing
-calendar yet (the 16:00 slot is taken until 20 April 2027): the owner decides when. Lessons of this batch:
+What to do next: the owner reviews the drafts (`podcast/<project>/REVIEW.md`). The 81 reels are in the publishing calendar
+(owner request, 2026-12-24), one a day at 16:00 UTC: g01–g17 from 21 April to 7 May 2027, n01–n17 from 8 to 24 May, a01–a16 from
+25 May to 9 June, l01–l16 from 10 to 25 June, d01–d15 from 26 June to 10 July. A reel replaced by a « - vN » must have its
+posts moved to the new version (`pipeline/podcast_reschedule.py <plan>`). Lessons of this batch:
 - **Caption lines:** a new line starts after 4 words, 24 letters, a pause over 0.35 s, or a word ending in `.` `؟` `!`. Read the
   captions line by line: the name of Allah must not hang from the previous sentence («ولا أعرف الساساني الله»). A `caption_fix`
   that adds «.» to the word before it forces the break (a06, n12, d06).
