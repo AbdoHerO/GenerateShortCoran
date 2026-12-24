@@ -281,6 +281,20 @@ def reel_map(sb, dur):
     return out
 
 
+def reel_scenes(sb):
+    """The scenes of the reel, without flashes at its joints: a scene that begins just after a joint begins at the joint, and a scene that would
+    show for less than 0.7 s before a joint (or before the end card) does not begin there. (Up to 0.1 / 0.25 s the dark joint hides it.)"""
+    parts, out = reel_parts(sb), [dict(s) for s in sb["scenes"]]
+    for n, (a, b) in enumerate(parts):
+        end = b + (TAIL if n == len(parts) - 1 else 0)
+        for s in out:
+            if n and a + 0.1 <= s["at"] <= a + 0.7:
+                s["at"] = a
+            elif b - 0.7 < s["at"] < end - 0.25:
+                s["at"] = round(end + 0.01, 2)
+    return out
+
+
 def cut_levels(project, clip):
     """(level(t): the louder of the 20 ms before and after a story time, the level of quiet, the level of the voice), in dB."""
     import numpy as np

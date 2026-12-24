@@ -77,6 +77,7 @@ def render_data(project, clip, sb, fmt, out):
     T.on_voice(project, clip, ws, [[s0, s0 + ln] for _, s0, ln in m or []])          # after the breaks: they were read and approved
     if m:
         rd["words"] = T.reel_words(ws, sb)
+        rd["scenes"] = T.reel_scenes(sb)
     card = {"kind": "brand_card", "fps": 24, "duration": CARD_S[fmt], "title_ar": rd["title"], "title_en": "", **({"format": "wide"} if wide else {}),
             **{k: BR.BRAND[k] for k in ("handle", "brand_ar", "brand_en", "follow_ar", "follow_en")}}
     (out / "card.json").write_text(json.dumps(card, ensure_ascii=False), encoding="utf-8")
