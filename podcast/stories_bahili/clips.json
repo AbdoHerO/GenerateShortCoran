@@ -20,7 +20,7 @@
    "visual": "",
    "review": "A teaching story the speaker heard from another sheikh, no older source known: series « حكاية وعبرة », never « true ». Two points for a scholar: the ending rests on one man's dream (nothing of it is shown, no captions), and marrying a woman who is with child by another. The film is about covering faults, not a ruling.",
    "publish": "care",
-   "status": "words",
+   "status": "storyboard",
    "duration": 182.6,
    "snapped": true,
    "series": "حكاية وعبرة",
@@ -44,9 +44,11 @@
    "visual": "",
    "review": "Imam Ahmad is a scholar after the Companions: a faceless old man is allowed. Flogging heard, never shown. The saying about the caller on the Day of Resurrection is known from al-Hasan al-Basri: not presented as a hadith. Quran words have no captions.",
    "publish": "yes",
-   "status": "words",
+   "status": "storyboard",
    "duration": 92.1,
-   "snapped": true
+   "snapped": true,
+   "series": "قصص من التراث",
+   "series_en": "Stories from Our Heritage"
   },
   {
    "id": "s03",
@@ -89,7 +91,7 @@
    "visual": "",
    "review": "Told by the sheikh about a young man he knows and telephoned the day before; no name. Medical claims as he tells them: every case is different, no advice. Six people died in the accident: told with respect.",
    "publish": "care",
-   "status": "words",
+   "status": "storyboard",
    "duration": 155.2,
    "snapped": true
   },

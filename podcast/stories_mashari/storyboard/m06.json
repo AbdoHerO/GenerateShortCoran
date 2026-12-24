@@ -575,209 +575,54 @@
     },
     {
      "id": "g1",
-     "kind": "purse",
-     "x": 300,
-     "depth": 1.3,
-     "s": 2.2,
-     "state": 1,
-     "y": 1500,
-     "dir": -1
+     "kind": "gold",
+     "x": 215,
+     "depth": 1.15,
+     "s": 1.5,
+     "state": 0
     },
     {
      "id": "g2",
-     "kind": "purse",
-     "x": 770,
-     "depth": 1.2,
-     "s": 2.3,
-     "state": 1,
-     "y": 1500,
-     "dir": 1
+     "kind": "gold",
+     "x": 850,
+     "depth": 1.1,
+     "s": 1.6,
+     "state": 0,
+     "dir": -1
     },
     {
      "id": "g3",
-     "kind": "purse",
+     "kind": "gold",
      "x": 540,
-     "depth": 1.55,
-     "s": 2.7,
-     "state": 1,
-     "y": 1500,
-     "dir": -1
+     "depth": 1.75,
+     "s": 2.2,
+     "state": 0
     },
     {
      "id": "g4",
-     "kind": "purse",
-     "x": 410,
-     "depth": 1.0,
-     "s": 2.0,
-     "state": 1,
-     "y": 1500,
-     "dir": 1
+     "kind": "gold",
+     "x": -200,
+     "depth": 1.35,
+     "s": 1.7,
+     "state": 0,
+     "dir": -1
     },
     {
      "id": "g5",
-     "kind": "purse",
-     "x": 660,
-     "depth": 0.95,
-     "s": 2.1,
-     "state": 1,
-     "y": 1500,
-     "dir": -1
+     "kind": "gold",
+     "x": 1270,
+     "depth": 1.4,
+     "s": 1.8,
+     "state": 0
     },
     {
      "id": "g6",
-     "kind": "purse",
-     "x": 180,
-     "depth": 0.85,
-     "s": 1.9,
-     "state": 1,
-     "y": 1500,
-     "dir": 1
-    },
-    {
-     "id": "g7",
-     "kind": "purse",
-     "x": 890,
-     "depth": 0.8,
-     "s": 1.9,
-     "state": 1,
-     "y": 1500,
+     "kind": "gold",
+     "x": 355,
+     "depth": 0.05,
+     "s": 0.7,
+     "state": 0,
      "dir": -1
-    },
-    {
-     "id": "g8",
-     "kind": "purse",
-     "x": 430,
-     "depth": 1.9,
-     "s": 2.9,
-     "state": 1,
-     "y": 1500,
-     "dir": 1
-    },
-    {
-     "id": "g9",
-     "kind": "purse",
-     "x": 690,
-     "depth": 1.95,
-     "s": 3.0,
-     "state": 1,
-     "y": 1500,
-     "dir": -1
-    },
-    {
-     "id": "g10",
-     "kind": "purse",
-     "x": 290,
-     "depth": 0.35,
-     "s": 1.6,
-     "state": 1,
-     "y": 1500,
-     "dir": 1
-    },
-    {
-     "id": "g11",
-     "kind": "purse",
-     "x": 790,
-     "depth": 0.3,
-     "s": 1.7,
-     "state": 1,
-     "y": 1500,
-     "dir": -1
-    },
-    {
-     "id": "g12",
-     "kind": "purse",
-     "x": 420,
-     "depth": -0.05,
-     "s": 1.25,
-     "state": 1,
-     "y": 1500,
-     "dir": 1
-    },
-    {
-     "id": "g13",
-     "kind": "purse",
-     "x": 660,
-     "depth": -0.1,
-     "s": 1.3,
-     "state": 1,
-     "y": 1500,
-     "dir": -1
-    },
-    {
-     "id": "g14",
-     "kind": "purse",
-     "x": 100,
-     "depth": 1.6,
-     "s": 2.4,
-     "state": 1,
-     "y": 1500,
-     "dir": 1
-    },
-    {
-     "id": "g15",
-     "kind": "purse",
-     "x": 960,
-     "depth": 1.6,
-     "s": 2.5,
-     "state": 1,
-     "y": 1500,
-     "dir": -1
-    },
-    {
-     "id": "g16",
-     "kind": "purse",
-     "x": 240,
-     "depth": 2.1,
-     "s": 2.9,
-     "state": 1,
-     "y": 1500,
-     "dir": 1
-    },
-    {
-     "id": "g17",
-     "kind": "purse",
-     "x": 850,
-     "depth": 2.1,
-     "s": 2.8,
-     "state": 1,
-     "y": 1500,
-     "dir": -1
-    },
-    {
-     "id": "w0",
-     "kind": "purse",
-     "x": -120,
-     "depth": 1.2,
-     "s": 2.4,
-     "state": 1,
-     "y": 1500
-    },
-    {
-     "id": "w1",
-     "kind": "purse",
-     "x": -260,
-     "depth": 0.7,
-     "s": 1.8,
-     "state": 1,
-     "y": 1500
-    },
-    {
-     "id": "w2",
-     "kind": "purse",
-     "x": 1130,
-     "depth": 1.1,
-     "s": 2.2,
-     "state": 1,
-     "y": 1500
-    },
-    {
-     "id": "w3",
-     "kind": "purse",
-     "x": 1260,
-     "depth": 1.7,
-     "s": 2.7,
-     "state": 1,
-     "y": 1500
     }
    ],
    "beats": [
@@ -803,51 +648,24 @@
     },
     {
      "at": 14.95,
-     "do": "move",
+     "do": "prop",
      "id": "g1",
-     "x": 300,
-     "y": 0,
-     "dur": 0.45
+     "state": 1,
+     "dur": 1.1
     },
     {
-     "at": 15.13,
-     "do": "move",
+     "at": 15.3,
+     "do": "prop",
      "id": "g2",
-     "x": 770,
-     "y": 0,
-     "dur": 0.45
+     "state": 1,
+     "dur": 1.1
     },
     {
-     "at": 15.32,
-     "do": "move",
+     "at": 15.6,
+     "do": "prop",
      "id": "g3",
-     "x": 540,
-     "y": 0,
-     "dur": 0.45
-    },
-    {
-     "at": 15.51,
-     "do": "move",
-     "id": "g4",
-     "x": 410,
-     "y": 0,
-     "dur": 0.45
-    },
-    {
-     "at": 15.69,
-     "do": "move",
-     "id": "g5",
-     "x": 660,
-     "y": 0,
-     "dur": 0.45
-    },
-    {
-     "at": 15.88,
-     "do": "move",
-     "id": "g6",
-     "x": 180,
-     "y": 0,
-     "dur": 0.45
+     "state": 1,
+     "dur": 1.1
     },
     {
      "at": 15.9,
@@ -855,28 +673,11 @@
      "dur": 0.3
     },
     {
-     "at": 16.06,
-     "do": "move",
-     "id": "g7",
-     "x": 890,
-     "y": 0,
-     "dur": 0.45
-    },
-    {
-     "at": 16.2,
-     "do": "move",
-     "id": "w0",
-     "x": -120,
-     "y": 0,
-     "dur": 0.45
-    },
-    {
-     "at": 16.25,
-     "do": "move",
-     "id": "g8",
-     "x": 430,
-     "y": 0,
-     "dur": 0.45
+     "at": 16.1,
+     "do": "prop",
+     "id": "g4",
+     "state": 1,
+     "dur": 1.1
     },
     {
      "at": 16.25,
@@ -893,74 +694,24 @@
      "dur": 1.8
     },
     {
-     "at": 16.43,
-     "do": "move",
-     "id": "g9",
-     "x": 690,
-     "y": 0,
-     "dur": 0.45
-    },
-    {
      "at": 16.5,
      "do": "fx",
      "kind": "sparkle",
      "dur": 2.6
     },
     {
-     "at": 16.61,
-     "do": "move",
-     "id": "g10",
-     "x": 290,
-     "y": 0,
-     "dur": 0.45
+     "at": 16.6,
+     "do": "prop",
+     "id": "g5",
+     "state": 1,
+     "dur": 1.1
     },
     {
-     "at": 16.65,
-     "do": "move",
-     "id": "w1",
-     "x": -260,
-     "y": 0,
-     "dur": 0.45
-    },
-    {
-     "at": 16.8,
-     "do": "move",
-     "id": "g11",
-     "x": 790,
-     "y": 0,
-     "dur": 0.45
-    },
-    {
-     "at": 16.98,
-     "do": "move",
-     "id": "g12",
-     "x": 420,
-     "y": 0,
-     "dur": 0.45
-    },
-    {
-     "at": 17.1,
-     "do": "move",
-     "id": "w2",
-     "x": 1130,
-     "y": 0,
-     "dur": 0.45
-    },
-    {
-     "at": 17.17,
-     "do": "move",
-     "id": "g13",
-     "x": 660,
-     "y": 0,
-     "dur": 0.45
-    },
-    {
-     "at": 17.35,
-     "do": "move",
-     "id": "g14",
-     "x": 100,
-     "y": 0,
-     "dur": 0.45
+     "at": 17.0,
+     "do": "prop",
+     "id": "g6",
+     "state": 1,
+     "dur": 1.1
     },
     {
      "at": 17.5,
@@ -968,38 +719,6 @@
      "shot": "wide",
      "side": -0.25,
      "drift": "out"
-    },
-    {
-     "at": 17.54,
-     "do": "move",
-     "id": "g15",
-     "x": 960,
-     "y": 0,
-     "dur": 0.45
-    },
-    {
-     "at": 17.55,
-     "do": "move",
-     "id": "w3",
-     "x": 1260,
-     "y": 0,
-     "dur": 0.45
-    },
-    {
-     "at": 17.72,
-     "do": "move",
-     "id": "g16",
-     "x": 240,
-     "y": 0,
-     "dur": 0.45
-    },
-    {
-     "at": 17.91,
-     "do": "move",
-     "id": "g17",
-     "x": 850,
-     "y": 0,
-     "dur": 0.45
     },
     {
      "at": 17.95,
@@ -1208,7 +927,7 @@
    "light": 1.0,
    "camera": {
     "shot": "medium",
-    "on": "g8",
+    "on": "g3",
     "side": 0.3,
     "drift": "right"
    },
@@ -1234,209 +953,54 @@
     },
     {
      "id": "g1",
-     "kind": "purse",
-     "x": 300,
-     "depth": 1.3,
-     "s": 2.2,
-     "state": 1,
-     "y": 0,
-     "dir": -1
+     "kind": "gold",
+     "x": 215,
+     "depth": 1.15,
+     "s": 1.5,
+     "state": 1
     },
     {
      "id": "g2",
-     "kind": "purse",
-     "x": 770,
-     "depth": 1.2,
-     "s": 2.3,
+     "kind": "gold",
+     "x": 850,
+     "depth": 1.1,
+     "s": 1.6,
      "state": 1,
-     "y": 0,
-     "dir": 1
+     "dir": -1
     },
     {
      "id": "g3",
-     "kind": "purse",
+     "kind": "gold",
      "x": 540,
-     "depth": 1.55,
-     "s": 2.7,
-     "state": 1,
-     "y": 0,
-     "dir": -1
+     "depth": 1.75,
+     "s": 2.2,
+     "state": 1
     },
     {
      "id": "g4",
-     "kind": "purse",
-     "x": 410,
-     "depth": 1.0,
-     "s": 2.0,
+     "kind": "gold",
+     "x": -200,
+     "depth": 1.35,
+     "s": 1.7,
      "state": 1,
-     "y": 0,
-     "dir": 1
+     "dir": -1
     },
     {
      "id": "g5",
-     "kind": "purse",
-     "x": 660,
-     "depth": 0.95,
-     "s": 2.1,
-     "state": 1,
-     "y": 0,
-     "dir": -1
+     "kind": "gold",
+     "x": 1270,
+     "depth": 1.4,
+     "s": 1.8,
+     "state": 1
     },
     {
      "id": "g6",
-     "kind": "purse",
-     "x": 180,
-     "depth": 0.85,
-     "s": 1.9,
+     "kind": "gold",
+     "x": 355,
+     "depth": 0.05,
+     "s": 0.7,
      "state": 1,
-     "y": 0,
-     "dir": 1
-    },
-    {
-     "id": "g7",
-     "kind": "purse",
-     "x": 890,
-     "depth": 0.8,
-     "s": 1.9,
-     "state": 1,
-     "y": 0,
      "dir": -1
-    },
-    {
-     "id": "g8",
-     "kind": "purse",
-     "x": 430,
-     "depth": 1.9,
-     "s": 2.9,
-     "state": 1,
-     "y": 0,
-     "dir": 1
-    },
-    {
-     "id": "g9",
-     "kind": "purse",
-     "x": 690,
-     "depth": 1.95,
-     "s": 3.0,
-     "state": 1,
-     "y": 0,
-     "dir": -1
-    },
-    {
-     "id": "g10",
-     "kind": "purse",
-     "x": 290,
-     "depth": 0.35,
-     "s": 1.6,
-     "state": 1,
-     "y": 0,
-     "dir": 1
-    },
-    {
-     "id": "g11",
-     "kind": "purse",
-     "x": 790,
-     "depth": 0.3,
-     "s": 1.7,
-     "state": 1,
-     "y": 0,
-     "dir": -1
-    },
-    {
-     "id": "g12",
-     "kind": "purse",
-     "x": 420,
-     "depth": -0.05,
-     "s": 1.25,
-     "state": 1,
-     "y": 0,
-     "dir": 1
-    },
-    {
-     "id": "g13",
-     "kind": "purse",
-     "x": 660,
-     "depth": -0.1,
-     "s": 1.3,
-     "state": 1,
-     "y": 0,
-     "dir": -1
-    },
-    {
-     "id": "g14",
-     "kind": "purse",
-     "x": 100,
-     "depth": 1.6,
-     "s": 2.4,
-     "state": 1,
-     "y": 0,
-     "dir": 1
-    },
-    {
-     "id": "g15",
-     "kind": "purse",
-     "x": 960,
-     "depth": 1.6,
-     "s": 2.5,
-     "state": 1,
-     "y": 0,
-     "dir": -1
-    },
-    {
-     "id": "g16",
-     "kind": "purse",
-     "x": 240,
-     "depth": 2.1,
-     "s": 2.9,
-     "state": 1,
-     "y": 0,
-     "dir": 1
-    },
-    {
-     "id": "g17",
-     "kind": "purse",
-     "x": 850,
-     "depth": 2.1,
-     "s": 2.8,
-     "state": 1,
-     "y": 0,
-     "dir": -1
-    },
-    {
-     "id": "w0",
-     "kind": "purse",
-     "x": -120,
-     "depth": 1.2,
-     "s": 2.4,
-     "state": 1,
-     "y": 0
-    },
-    {
-     "id": "w1",
-     "kind": "purse",
-     "x": -260,
-     "depth": 0.7,
-     "s": 1.8,
-     "state": 1,
-     "y": 0
-    },
-    {
-     "id": "w2",
-     "kind": "purse",
-     "x": 1130,
-     "depth": 1.1,
-     "s": 2.2,
-     "state": 1,
-     "y": 0
-    },
-    {
-     "id": "w3",
-     "kind": "purse",
-     "x": 1260,
-     "depth": 1.7,
-     "s": 2.7,
-     "state": 1,
-     "y": 0
     }
    ],
    "beats": [
@@ -1473,63 +1037,31 @@
     },
     {
      "at": 28.95,
-     "do": "hide",
-     "id": "w3",
-     "dur": 0.28
-    },
-    {
-     "at": 29.0,
-     "do": "hide",
-     "id": "w2",
-     "dur": 0.28
-    },
-    {
-     "at": 29.06,
-     "do": "hide",
-     "id": "g15",
-     "dur": 0.28
-    },
-    {
-     "at": 29.11,
-     "do": "hide",
-     "id": "g7",
-     "dur": 0.28
-    },
-    {
-     "at": 29.17,
-     "do": "hide",
-     "id": "g17",
-     "dur": 0.28
-    },
-    {
-     "at": 29.22,
-     "do": "hide",
-     "id": "g11",
-     "dur": 0.28
-    },
-    {
-     "at": 29.28,
-     "do": "hide",
-     "id": "g2",
-     "dur": 0.28
-    },
-    {
-     "at": 29.34,
-     "do": "hide",
-     "id": "g9",
-     "dur": 0.28
-    },
-    {
-     "at": 29.39,
-     "do": "hide",
+     "do": "prop",
      "id": "g5",
-     "dur": 0.28
+     "state": 0,
+     "dur": 0.6
+    },
+    {
+     "at": 29.1,
+     "do": "prop",
+     "id": "g2",
+     "state": 0,
+     "dur": 0.6
+    },
+    {
+     "at": 29.3,
+     "do": "prop",
+     "id": "g6",
+     "state": 0,
+     "dur": 0.6
     },
     {
      "at": 29.45,
-     "do": "hide",
-     "id": "g13",
-     "dur": 0.28
+     "do": "prop",
+     "id": "g3",
+     "state": 0,
+     "dur": 0.6
     },
     {
      "at": 29.5,
@@ -1538,70 +1070,18 @@
      "dur": 0.28
     },
     {
-     "at": 29.55,
-     "do": "hide",
-     "id": "g3",
-     "dur": 0.28
-    },
-    {
-     "at": 29.61,
-     "do": "hide",
-     "id": "g8",
-     "dur": 0.28
-    },
-    {
-     "at": 29.66,
-     "do": "hide",
-     "id": "g12",
-     "dur": 0.28
-    },
-    {
-     "at": 29.72,
-     "do": "hide",
-     "id": "g4",
-     "dur": 0.28
-    },
-    {
-     "at": 29.77,
-     "do": "hide",
+     "at": 29.65,
+     "do": "prop",
      "id": "g1",
-     "dur": 0.28
+     "state": 0,
+     "dur": 0.6
     },
     {
-     "at": 29.83,
-     "do": "hide",
-     "id": "g10",
-     "dur": 0.28
-    },
-    {
-     "at": 29.88,
-     "do": "hide",
-     "id": "g16",
-     "dur": 0.28
-    },
-    {
-     "at": 29.94,
-     "do": "hide",
-     "id": "g6",
-     "dur": 0.28
-    },
-    {
-     "at": 29.99,
-     "do": "hide",
-     "id": "g14",
-     "dur": 0.28
-    },
-    {
-     "at": 30.05,
-     "do": "hide",
-     "id": "w0",
-     "dur": 0.28
-    },
-    {
-     "at": 30.11,
-     "do": "hide",
-     "id": "w1",
-     "dur": 0.28
+     "at": 29.8,
+     "do": "prop",
+     "id": "g4",
+     "state": 0,
+     "dur": 0.6
     }
    ]
   },
@@ -1629,953 +1109,45 @@
     },
     {
      "id": "e1",
-     "kind": "tree",
-     "x": 218,
-     "depth": 2.21,
-     "y": -1727,
-     "s": 3.94,
-     "state": 0.0888,
-     "hidden": true
+     "kind": "gems",
+     "x": 215,
+     "depth": 1.1,
+     "s": 1.35,
+     "state": 0
     },
     {
      "id": "e2",
-     "kind": "tree",
-     "x": 305,
-     "depth": 2.14,
-     "y": -1736,
-     "s": 4.02,
-     "state": 0.0888,
-     "hidden": true
+     "kind": "gems",
+     "x": 905,
+     "depth": 1.1,
+     "s": 1.45,
+     "state": 0,
+     "dir": -1
     },
     {
      "id": "e3",
-     "kind": "tree",
-     "x": 359,
-     "depth": 2.16,
-     "y": -1736,
-     "s": 4.07,
-     "state": 0.0888,
-     "hidden": true
+     "kind": "gems",
+     "x": 545,
+     "depth": 1.95,
+     "s": 2.0,
+     "state": 0
     },
     {
      "id": "e4",
-     "kind": "tree",
-     "x": 436,
-     "depth": 2.3,
-     "y": -2227,
-     "s": 5.25,
-     "state": 0.0888,
-     "hidden": true
+     "kind": "gems",
+     "x": -190,
+     "depth": 1.3,
+     "s": 1.6,
+     "state": 0,
+     "dir": -1
     },
     {
      "id": "e5",
-     "kind": "tree",
-     "x": 522,
-     "depth": 2.1,
-     "y": -1641,
-     "s": 3.97,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e6",
-     "kind": "tree",
-     "x": 607,
-     "depth": 2.11,
-     "y": -1884,
-     "s": 4.5,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e7",
-     "kind": "tree",
-     "x": 701,
-     "depth": 2.23,
-     "y": -1891,
-     "s": 4.44,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e8",
-     "kind": "tree",
-     "x": 768,
-     "depth": 2.3,
-     "y": -2080,
-     "s": 4.8,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e9",
-     "kind": "tree",
-     "x": 850,
-     "depth": 2.15,
-     "y": -1338,
-     "s": 3.07,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e10",
-     "kind": "tree",
-     "x": 175,
-     "depth": 2.02,
-     "y": -1453,
-     "s": 3.3,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e11",
-     "kind": "tree",
-     "x": 234,
-     "depth": 1.89,
-     "y": -1753,
-     "s": 4.0,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e12",
-     "kind": "tree",
-     "x": 335,
-     "depth": 1.86,
-     "y": -1937,
-     "s": 4.48,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e13",
-     "kind": "tree",
-     "x": 399,
-     "depth": 1.92,
-     "y": -2233,
-     "s": 5.2,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e14",
-     "kind": "tree",
-     "x": 487,
-     "depth": 1.87,
-     "y": -2031,
-     "s": 4.8,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e15",
-     "kind": "tree",
-     "x": 583,
-     "depth": 1.94,
-     "y": -2060,
-     "s": 4.87,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e16",
-     "kind": "tree",
-     "x": 667,
-     "depth": 1.87,
-     "y": -1630,
-     "s": 3.85,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e17",
-     "kind": "tree",
-     "x": 764,
-     "depth": 2.01,
-     "y": -1779,
-     "s": 4.11,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e18",
-     "kind": "tree",
-     "x": 815,
-     "depth": 2.02,
-     "y": -1550,
-     "s": 3.56,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e19",
-     "kind": "tree",
-     "x": 885,
-     "depth": 1.9,
-     "y": -1592,
-     "s": 3.62,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e20",
-     "kind": "tree",
-     "x": 118,
-     "depth": 1.62,
-     "y": -1388,
-     "s": 3.14,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e21",
-     "kind": "tree",
-     "x": 213,
-     "depth": 1.69,
-     "y": -1747,
-     "s": 3.97,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e22",
-     "kind": "tree",
-     "x": 319,
-     "depth": 1.64,
-     "y": -1737,
-     "s": 4.0,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e23",
-     "kind": "tree",
-     "x": 367,
-     "depth": 1.64,
-     "y": -2167,
-     "s": 5.0,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e24",
-     "kind": "tree",
-     "x": 483,
-     "depth": 1.78,
-     "y": -1986,
-     "s": 4.66,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e25",
-     "kind": "tree",
-     "x": 516,
-     "depth": 1.79,
-     "y": -2124,
-     "s": 4.98,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e26",
-     "kind": "tree",
-     "x": 637,
-     "depth": 1.72,
-     "y": -1586,
-     "s": 3.74,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e27",
-     "kind": "tree",
-     "x": 678,
-     "depth": 1.65,
-     "y": -2116,
-     "s": 4.91,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e28",
-     "kind": "tree",
-     "x": 769,
-     "depth": 1.78,
-     "y": -1345,
-     "s": 3.11,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e29",
-     "kind": "tree",
-     "x": 857,
-     "depth": 1.61,
-     "y": -1355,
-     "s": 3.09,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e30",
-     "kind": "tree",
-     "x": 921,
-     "depth": 1.67,
-     "y": -1660,
-     "s": 3.76,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e31",
-     "kind": "tree",
-     "x": 150,
-     "depth": 1.47,
-     "y": -1201,
-     "s": 2.72,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e32",
-     "kind": "tree",
-     "x": 241,
-     "depth": 1.49,
-     "y": -1671,
-     "s": 3.8,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e33",
-     "kind": "tree",
-     "x": 299,
-     "depth": 1.5,
-     "y": -1807,
-     "s": 4.13,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e34",
-     "kind": "tree",
-     "x": 382,
-     "depth": 1.5,
-     "y": -2173,
-     "s": 5.0,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e35",
-     "kind": "tree",
-     "x": 475,
-     "depth": 1.53,
-     "y": -2084,
-     "s": 4.84,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e36",
-     "kind": "tree",
-     "x": 559,
-     "depth": 1.43,
-     "y": -2571,
-     "s": 5.95,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e37",
-     "kind": "tree",
-     "x": 626,
-     "depth": 1.43,
-     "y": -2087,
-     "s": 4.84,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e38",
-     "kind": "tree",
-     "x": 707,
-     "depth": 1.55,
-     "y": -2136,
-     "s": 4.91,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e39",
-     "kind": "tree",
-     "x": 792,
-     "depth": 1.47,
-     "y": -1769,
-     "s": 4.04,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e40",
-     "kind": "tree",
-     "x": 873,
-     "depth": 1.36,
-     "y": -1564,
-     "s": 3.55,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e41",
-     "kind": "tree",
-     "x": 950,
-     "depth": 1.45,
-     "y": -1432,
-     "s": 3.24,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e42",
-     "kind": "tree",
-     "x": 115,
-     "depth": 1.16,
-     "y": -1439,
-     "s": 3.25,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e43",
-     "kind": "tree",
-     "x": 241,
-     "depth": 1.23,
-     "y": -1666,
-     "s": 3.78,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e44",
-     "kind": "tree",
-     "x": 309,
-     "depth": 1.14,
-     "y": -1811,
-     "s": 4.13,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e45",
-     "kind": "tree",
-     "x": 400,
-     "depth": 1.18,
-     "y": -1800,
-     "s": 4.14,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e46",
-     "kind": "tree",
-     "x": 638,
-     "depth": 1.24,
-     "y": -2006,
-     "s": 4.62,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e47",
-     "kind": "tree",
-     "x": 697,
-     "depth": 1.16,
-     "y": -1653,
-     "s": 3.8,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e48",
-     "kind": "tree",
-     "x": 780,
-     "depth": 1.16,
-     "y": -2061,
-     "s": 4.69,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e49",
-     "kind": "tree",
-     "x": 838,
-     "depth": 1.11,
-     "y": -1638,
-     "s": 3.72,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e50",
-     "kind": "tree",
-     "x": 944,
-     "depth": 1.16,
-     "y": -1504,
-     "s": 3.4,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e51",
-     "kind": "tree",
-     "x": 178,
-     "depth": 0.85,
-     "y": -1588,
-     "s": 3.59,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e52",
-     "kind": "tree",
-     "x": 236,
-     "depth": 0.98,
-     "y": -1590,
-     "s": 3.6,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e53",
-     "kind": "tree",
-     "x": 356,
-     "depth": 1.04,
-     "y": -1733,
-     "s": 3.95,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e54",
-     "kind": "tree",
-     "x": 403,
-     "depth": 0.85,
-     "y": -2025,
-     "s": 4.62,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e55",
-     "kind": "tree",
-     "x": 670,
-     "depth": 0.95,
-     "y": -2139,
-     "s": 4.88,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e56",
-     "kind": "tree",
-     "x": 755,
-     "depth": 1.03,
-     "y": -1755,
-     "s": 3.99,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e57",
-     "kind": "tree",
-     "x": 801,
-     "depth": 0.94,
-     "y": -1874,
-     "s": 4.25,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e58",
-     "kind": "tree",
-     "x": 904,
-     "depth": 1.03,
-     "y": -1664,
-     "s": 3.76,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e59",
-     "kind": "tree",
-     "x": 148,
-     "depth": 0.64,
-     "y": -1537,
-     "s": 3.47,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e60",
-     "kind": "tree",
-     "x": 231,
-     "depth": 0.64,
-     "y": -1890,
-     "s": 4.27,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e61",
-     "kind": "tree",
-     "x": 302,
-     "depth": 0.76,
-     "y": -1799,
-     "s": 4.07,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e62",
-     "kind": "tree",
-     "x": 372,
-     "depth": 0.62,
-     "y": -1848,
-     "s": 4.19,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e63",
-     "kind": "tree",
-     "x": 459,
-     "depth": 0.61,
-     "y": -1827,
-     "s": 4.15,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e64",
-     "kind": "tree",
-     "x": 523,
-     "depth": 0.67,
-     "y": -1950,
-     "s": 4.43,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e65",
-     "kind": "tree",
-     "x": 621,
-     "depth": 0.74,
-     "y": -2332,
-     "s": 5.29,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e66",
-     "kind": "tree",
-     "x": 700,
-     "depth": 0.79,
-     "y": -1494,
-     "s": 3.39,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e67",
-     "kind": "tree",
-     "x": 769,
-     "depth": 0.75,
-     "y": -1807,
-     "s": 4.09,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e68",
-     "kind": "tree",
-     "x": 863,
-     "depth": 0.66,
-     "y": -1563,
-     "s": 3.53,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e69",
-     "kind": "tree",
-     "x": 925,
-     "depth": 0.77,
-     "y": -1653,
-     "s": 3.73,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e70",
-     "kind": "tree",
-     "x": 164,
-     "depth": 0.46,
-     "y": -1454,
-     "s": 3.28,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e71",
-     "kind": "tree",
-     "x": 284,
-     "depth": 0.45,
-     "y": -1747,
-     "s": 3.94,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e72",
-     "kind": "tree",
-     "x": 340,
-     "depth": 0.49,
-     "y": -1600,
-     "s": 3.61,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e73",
-     "kind": "tree",
-     "x": 444,
-     "depth": 0.53,
-     "y": -1871,
-     "s": 4.22,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e74",
-     "kind": "tree",
-     "x": 497,
-     "depth": 0.51,
-     "y": -2283,
-     "s": 5.15,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e75",
-     "kind": "tree",
-     "x": 564,
-     "depth": 0.47,
-     "y": -2013,
-     "s": 4.54,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e76",
-     "kind": "tree",
-     "x": 635,
-     "depth": 0.39,
-     "y": -2013,
-     "s": 4.54,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e77",
-     "kind": "tree",
-     "x": 732,
-     "depth": 0.47,
-     "y": -1738,
-     "s": 3.92,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e78",
-     "kind": "tree",
-     "x": 821,
-     "depth": 0.4,
-     "y": -1494,
-     "s": 3.37,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e79",
-     "kind": "tree",
-     "x": 894,
-     "depth": 0.43,
-     "y": -1445,
-     "s": 3.26,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e80",
-     "kind": "tree",
-     "x": 227,
-     "depth": 0.23,
-     "y": -1667,
-     "s": 3.76,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e81",
-     "kind": "tree",
-     "x": 319,
-     "depth": 0.15,
-     "y": -2013,
-     "s": 4.54,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e82",
-     "kind": "tree",
-     "x": 370,
-     "depth": 0.16,
-     "y": -1897,
-     "s": 4.28,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e83",
-     "kind": "tree",
-     "x": 480,
-     "depth": 0.13,
-     "y": -2137,
-     "s": 4.82,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e84",
-     "kind": "tree",
-     "x": 519,
-     "depth": 0.27,
-     "y": -2385,
-     "s": 5.38,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e85",
-     "kind": "tree",
-     "x": 615,
-     "depth": 0.24,
-     "y": -1569,
-     "s": 3.54,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e86",
-     "kind": "tree",
-     "x": 721,
-     "depth": 0.29,
-     "y": -1645,
-     "s": 3.71,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e87",
-     "kind": "tree",
-     "x": 780,
-     "depth": 0.24,
-     "y": -1383,
-     "s": 3.12,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e88",
-     "kind": "tree",
-     "x": 836,
-     "depth": 0.21,
-     "y": -1627,
-     "s": 3.67,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e89",
-     "kind": "tree",
-     "x": 284,
-     "depth": -0.11,
-     "y": -2030,
-     "s": 4.58,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e90",
-     "kind": "tree",
-     "x": 359,
-     "depth": -0.14,
-     "y": -2030,
-     "s": 4.58,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e91",
-     "kind": "tree",
-     "x": 451,
-     "depth": -0.06,
-     "y": -1968,
-     "s": 4.44,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e92",
-     "kind": "tree",
-     "x": 515,
-     "depth": -0.01,
-     "y": -2021,
-     "s": 4.56,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e93",
-     "kind": "tree",
-     "x": 632,
-     "depth": -0.07,
-     "y": -1605,
-     "s": 3.62,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e94",
-     "kind": "tree",
-     "x": 675,
-     "depth": 0.03,
-     "y": -2208,
-     "s": 4.98,
-     "state": 0.0888,
-     "hidden": true
-    },
-    {
-     "id": "e95",
-     "kind": "tree",
-     "x": 787,
-     "depth": -0.07,
-     "y": -1751,
-     "s": 3.95,
-     "state": 0.0888,
-     "hidden": true
+     "kind": "gems",
+     "x": 1270,
+     "depth": 1.35,
+     "s": 1.7,
+     "state": 0
     },
     {
      "id": "r0",
@@ -2594,242 +1166,21 @@
      "hidden": true
     },
     {
-     "id": "r2",
-     "kind": "ring",
-     "x": 150,
-     "depth": 1.0,
-     "s": 2.2,
-     "hidden": true
-    },
-    {
-     "id": "r3",
-     "kind": "ring",
-     "x": 930,
-     "depth": 1.1,
-     "s": 2.3,
-     "hidden": true
-    },
-    {
-     "id": "r4",
-     "kind": "ring",
-     "x": 420,
-     "depth": 2.25,
-     "s": 2.6,
-     "hidden": true
-    },
-    {
-     "id": "r5",
-     "kind": "ring",
-     "x": 690,
-     "depth": 2.3,
-     "s": 2.7,
-     "hidden": true
-    },
-    {
      "id": "r6",
      "kind": "ring",
      "x": 545,
      "depth": -0.15,
      "s": 1.4,
      "hidden": true
-    },
-    {
-     "id": "rw0",
-     "kind": "ring",
-     "x": -150,
-     "depth": 1.0,
-     "s": 2.2,
-     "hidden": true
-    },
-    {
-     "id": "rw1",
-     "kind": "ring",
-     "x": 1240,
-     "depth": 1.2,
-     "s": 2.4,
-     "hidden": true
     }
    ],
    "beats": [
     {
-     "at": 31.28,
-     "do": "show",
-     "id": "e5",
-     "dur": 0.3
-    },
-    {
-     "at": 31.36,
-     "do": "show",
-     "id": "e15",
-     "dur": 0.3
-    },
-    {
-     "at": 31.41,
-     "do": "show",
-     "id": "e14",
-     "dur": 0.3
-    },
-    {
-     "at": 31.44,
-     "do": "show",
-     "id": "e24",
-     "dur": 0.3
-    },
-    {
-     "at": 31.45,
-     "do": "show",
-     "id": "e25",
-     "dur": 0.3
-    },
-    {
-     "at": 31.55,
-     "do": "show",
-     "id": "e37",
-     "dur": 0.3
-    },
-    {
-     "at": 31.56,
-     "do": "show",
-     "id": "e13",
-     "dur": 0.3
-    },
-    {
-     "at": 31.6,
-     "do": "show",
-     "id": "e16",
-     "dur": 0.3
-    },
-    {
-     "at": 31.62,
-     "do": "show",
-     "id": "e64",
-     "dur": 0.3
-    },
-    {
-     "at": 31.66,
-     "do": "show",
-     "id": "e36",
-     "dur": 0.3
-    },
-    {
-     "at": 31.67,
-     "do": "show",
-     "id": "e4",
-     "dur": 0.3
-    },
-    {
-     "at": 31.67,
-     "do": "show",
-     "id": "e46",
-     "dur": 0.3
-    },
-    {
-     "at": 31.71,
-     "do": "show",
-     "id": "e6",
-     "dur": 0.3
-    },
-    {
-     "at": 31.71,
-     "do": "show",
-     "id": "e7",
-     "dur": 0.3
-    },
-    {
-     "at": 31.72,
-     "do": "show",
-     "id": "e23",
-     "dur": 0.3
-    },
-    {
-     "at": 31.74,
-     "do": "show",
-     "id": "e45",
-     "dur": 0.3
-    },
-    {
-     "at": 31.74,
-     "do": "show",
-     "id": "e84",
-     "dur": 0.3
-    },
-    {
-     "at": 31.76,
-     "do": "show",
-     "id": "e12",
-     "dur": 0.3
-    },
-    {
-     "at": 31.77,
-     "do": "show",
-     "id": "e17",
-     "dur": 0.3
-    },
-    {
-     "at": 31.82,
-     "do": "show",
-     "id": "e54",
-     "dur": 0.3
-    },
-    {
-     "at": 31.82,
-     "do": "show",
-     "id": "e74",
-     "dur": 0.3
-    },
-    {
-     "at": 31.83,
-     "do": "show",
-     "id": "e26",
-     "dur": 0.3
-    },
-    {
-     "at": 31.83,
-     "do": "show",
-     "id": "e73",
-     "dur": 0.3
-    },
-    {
-     "at": 31.86,
-     "do": "show",
-     "id": "e27",
-     "dur": 0.3
-    },
-    {
-     "at": 31.86,
-     "do": "show",
-     "id": "e33",
-     "dur": 0.3
-    },
-    {
-     "at": 31.86,
-     "do": "show",
-     "id": "e38",
-     "dur": 0.3
-    },
-    {
-     "at": 31.87,
-     "do": "show",
-     "id": "e3",
-     "dur": 0.3
-    },
-    {
-     "at": 31.87,
-     "do": "show",
-     "id": "e28",
-     "dur": 0.3
-    },
-    {
-     "at": 31.88,
-     "do": "show",
-     "id": "e83",
-     "dur": 0.3
-    },
-    {
-     "at": 31.89,
-     "do": "show",
-     "id": "e39",
-     "dur": 0.3
+     "at": 31.85,
+     "do": "prop",
+     "id": "e1",
+     "state": 1,
+     "dur": 1.0
     },
     {
      "at": 31.9,
@@ -2838,274 +1189,17 @@
      "dur": 0.35
     },
     {
-     "at": 31.91,
-     "do": "show",
-     "id": "e35",
-     "dur": 0.3
-    },
-    {
-     "at": 31.91,
-     "do": "show",
-     "id": "e55",
-     "dur": 0.3
-    },
-    {
-     "at": 31.92,
-     "do": "show",
-     "id": "e76",
-     "dur": 0.3
-    },
-    {
-     "at": 31.97,
-     "do": "show",
-     "id": "e8",
-     "dur": 0.3
-    },
-    {
-     "at": 31.97,
-     "do": "show",
-     "id": "e92",
-     "dur": 0.3
-    },
-    {
-     "at": 32.0,
-     "do": "show",
-     "id": "e34",
-     "dur": 0.3
-    },
-    {
-     "at": 32.01,
-     "do": "show",
-     "id": "e75",
-     "dur": 0.3
-    },
-    {
-     "at": 32.02,
-     "do": "show",
-     "id": "e47",
-     "dur": 0.3
-    },
-    {
-     "at": 32.02,
-     "do": "show",
-     "id": "e77",
-     "dur": 0.3
-    },
-    {
-     "at": 32.03,
-     "do": "show",
+     "at": 32.1,
+     "do": "prop",
      "id": "e2",
-     "dur": 0.3
-    },
-    {
-     "at": 32.06,
-     "do": "show",
-     "id": "e1",
-     "dur": 0.3
-    },
-    {
-     "at": 32.06,
-     "do": "show",
-     "id": "e19",
-     "dur": 0.3
-    },
-    {
-     "at": 32.06,
-     "do": "show",
-     "id": "e53",
-     "dur": 0.3
-    },
-    {
-     "at": 32.07,
-     "do": "show",
-     "id": "e63",
-     "dur": 0.3
-    },
-    {
-     "at": 32.1,
-     "do": "show",
-     "id": "e48",
-     "dur": 0.3
-    },
-    {
-     "at": 32.1,
-     "do": "show",
-     "id": "e66",
-     "dur": 0.3
-    },
-    {
-     "at": 32.12,
-     "do": "show",
-     "id": "e40",
-     "dur": 0.3
-    },
-    {
-     "at": 32.12,
-     "do": "show",
-     "id": "e85",
-     "dur": 0.3
-    },
-    {
-     "at": 32.13,
-     "do": "show",
-     "id": "e22",
-     "dur": 0.3
-    },
-    {
-     "at": 32.13,
-     "do": "show",
-     "id": "e31",
-     "dur": 0.3
-    },
-    {
-     "at": 32.13,
-     "do": "show",
-     "id": "e93",
-     "dur": 0.3
+     "state": 1,
+     "dur": 1.0
     },
     {
      "at": 32.14,
      "do": "show",
      "id": "r1",
      "dur": 0.35
-    },
-    {
-     "at": 32.15,
-     "do": "show",
-     "id": "e65",
-     "dur": 0.3
-    },
-    {
-     "at": 32.16,
-     "do": "show",
-     "id": "e43",
-     "dur": 0.3
-    },
-    {
-     "at": 32.17,
-     "do": "show",
-     "id": "e9",
-     "dur": 0.3
-    },
-    {
-     "at": 32.17,
-     "do": "show",
-     "id": "e57",
-     "dur": 0.3
-    },
-    {
-     "at": 32.17,
-     "do": "show",
-     "id": "e87",
-     "dur": 0.3
-    },
-    {
-     "at": 32.17,
-     "do": "show",
-     "id": "e91",
-     "dur": 0.3
-    },
-    {
-     "at": 32.19,
-     "do": "show",
-     "id": "e72",
-     "dur": 0.3
-    },
-    {
-     "at": 32.2,
-     "do": "show",
-     "id": "e29",
-     "dur": 0.3
-    },
-    {
-     "at": 32.22,
-     "do": "show",
-     "id": "e21",
-     "dur": 0.3
-    },
-    {
-     "at": 32.24,
-     "do": "show",
-     "id": "e62",
-     "dur": 0.3
-    },
-    {
-     "at": 32.25,
-     "do": "show",
-     "id": "e56",
-     "dur": 0.3
-    },
-    {
-     "at": 32.26,
-     "do": "show",
-     "id": "e18",
-     "dur": 0.3
-    },
-    {
-     "at": 32.26,
-     "do": "show",
-     "id": "e32",
-     "dur": 0.3
-    },
-    {
-     "at": 32.26,
-     "do": "show",
-     "id": "e51",
-     "dur": 0.3
-    },
-    {
-     "at": 32.28,
-     "do": "show",
-     "id": "e50",
-     "dur": 0.3
-    },
-    {
-     "at": 32.29,
-     "do": "show",
-     "id": "e41",
-     "dur": 0.3
-    },
-    {
-     "at": 32.3,
-     "do": "fx",
-     "kind": "snow",
-     "dur": 3.2
-    },
-    {
-     "at": 32.31,
-     "do": "show",
-     "id": "e88",
-     "dur": 0.3
-    },
-    {
-     "at": 32.32,
-     "do": "show",
-     "id": "e11",
-     "dur": 0.3
-    },
-    {
-     "at": 32.32,
-     "do": "show",
-     "id": "e44",
-     "dur": 0.3
-    },
-    {
-     "at": 32.34,
-     "do": "show",
-     "id": "e42",
-     "dur": 0.3
-    },
-    {
-     "at": 32.35,
-     "do": "show",
-     "id": "e49",
-     "dur": 0.3
-    },
-    {
-     "at": 32.35,
-     "do": "show",
-     "id": "e70",
-     "dur": 0.3
     },
     {
      "at": 32.35,
@@ -3115,178 +1209,31 @@
      "drift": "in"
     },
     {
-     "at": 32.36,
-     "do": "show",
-     "id": "e78",
-     "dur": 0.3
-    },
-    {
-     "at": 32.37,
-     "do": "show",
-     "id": "e30",
-     "dur": 0.3
-    },
-    {
-     "at": 32.37,
-     "do": "show",
-     "id": "e71",
-     "dur": 0.3
-    },
-    {
-     "at": 32.38,
-     "do": "show",
-     "id": "e10",
-     "dur": 0.3
-    },
-    {
-     "at": 32.38,
-     "do": "show",
-     "id": "e86",
-     "dur": 0.3
-    },
-    {
-     "at": 32.38,
-     "do": "show",
-     "id": "r2",
-     "dur": 0.35
-    },
-    {
-     "at": 32.39,
-     "do": "show",
-     "id": "e79",
-     "dur": 0.3
-    },
-    {
-     "at": 32.39,
-     "do": "show",
-     "id": "e94",
-     "dur": 0.3
-    },
-    {
      "at": 32.4,
-     "do": "show",
-     "id": "e52",
-     "dur": 0.3
-    },
-    {
-     "at": 32.4,
-     "do": "show",
-     "id": "e67",
-     "dur": 0.3
-    },
-    {
-     "at": 32.42,
-     "do": "show",
-     "id": "e58",
-     "dur": 0.3
-    },
-    {
-     "at": 32.42,
-     "do": "show",
-     "id": "e61",
-     "dur": 0.3
-    },
-    {
-     "at": 32.43,
-     "do": "show",
-     "id": "e20",
-     "dur": 0.3
-    },
-    {
-     "at": 32.44,
-     "do": "show",
-     "id": "e90",
-     "dur": 0.3
-    },
-    {
-     "at": 32.47,
-     "do": "show",
-     "id": "e82",
-     "dur": 0.3
-    },
-    {
-     "at": 32.53,
-     "do": "show",
-     "id": "e81",
-     "dur": 0.3
-    },
-    {
-     "at": 32.57,
-     "do": "show",
-     "id": "e80",
-     "dur": 0.3
-    },
-    {
-     "at": 32.58,
-     "do": "show",
-     "id": "e69",
-     "dur": 0.3
-    },
-    {
-     "at": 32.6,
-     "do": "show",
-     "id": "rw0",
-     "dur": 0.35
-    },
-    {
-     "at": 32.62,
-     "do": "show",
-     "id": "e68",
-     "dur": 0.3
-    },
-    {
-     "at": 32.62,
-     "do": "show",
-     "id": "r3",
-     "dur": 0.35
-    },
-    {
-     "at": 32.63,
-     "do": "show",
-     "id": "e59",
-     "dur": 0.3
-    },
-    {
-     "at": 32.63,
-     "do": "show",
-     "id": "e60",
-     "dur": 0.3
-    },
-    {
-     "at": 32.68,
-     "do": "show",
-     "id": "e89",
-     "dur": 0.3
-    },
-    {
-     "at": 32.68,
-     "do": "show",
-     "id": "e95",
-     "dur": 0.3
+     "do": "prop",
+     "id": "e3",
+     "state": 1,
+     "dur": 1.0
     },
     {
      "at": 32.7,
      "do": "mood",
-     "to": "cold",
+     "to": "warm",
      "dur": 1.0
     },
     {
-     "at": 32.86,
-     "do": "show",
-     "id": "r4",
-     "dur": 0.35
-    },
-    {
-     "at": 32.9,
-     "do": "show",
-     "id": "rw1",
-     "dur": 0.35
+     "at": 32.8,
+     "do": "prop",
+     "id": "e4",
+     "state": 1,
+     "dur": 1.0
     },
     {
      "at": 33.1,
-     "do": "show",
-     "id": "r5",
-     "dur": 0.35
+     "do": "prop",
+     "id": "e5",
+     "state": 1,
+     "dur": 1.0
     },
     {
      "at": 33.2,

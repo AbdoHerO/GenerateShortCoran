@@ -60,7 +60,7 @@
    104.33
   ],
   [
-   123.23,
+   122.75,
    123.33
   ],
   [
@@ -78,8 +78,8 @@
  ],
  "caption_text": [
   [
-   1.7,
-   3.12,
+   0.0,
+   3.1,
    "حدثت لشاب أعرفه،"
   ],
   [
@@ -299,8 +299,8 @@
   ],
   [
    121.24,
-   123.28,
-   "وتتحرك أعضاؤه، سبحانه."
+   122.75,
+   "وتتحرك أعضاؤه."
   ],
   [
    124.66,
@@ -408,10 +408,7 @@
    "light": 0.62,
    "camera": {
     "shot": "medium",
-    "on": [
-     "ph",
-     "wc"
-    ],
+    "on": "ph",
     "side": 0.25,
     "drift": "in"
    },
@@ -462,7 +459,7 @@
     {
      "at": 0.1,
      "do": "light",
-     "to": 0.85,
+     "to": 1.0,
      "dur": 0.3
     },
     {
@@ -1787,7 +1784,6 @@
     "side": 0.2,
     "drift": "in"
    },
-   "extras": 1,
    "cast": {
     "A": {
      "x": 330,
@@ -1800,7 +1796,7 @@
      "depth": 0.4
     },
     "K": {
-     "x": 90,
+     "x": 60,
      "dir": 1,
      "depth": 0.9
     }
@@ -1874,7 +1870,7 @@
      "at": 57.9,
      "do": "gesture",
      "who": "B",
-     "g": "wave_big",
+     "g": "wave_small",
      "dur": 1.4
     },
     {
@@ -1934,10 +1930,7 @@
    "light": 1.05,
    "camera": {
     "shot": "close",
-    "on": [
-     "gi",
-     "A"
-    ],
+    "on": "A",
     "side": 0.1,
     "drift": "in"
    },
@@ -1952,7 +1945,7 @@
     {
      "id": "gi",
      "kind": "gift",
-     "x": 540,
+     "x": 560,
      "y": 110,
      "s": 0.8
     }
@@ -2354,10 +2347,7 @@
      "at": 86.6,
      "do": "shot",
      "shot": "medium",
-     "on": [
-      "F",
-      "Y"
-     ],
+     "on": "Y",
      "side": 0.3,
      "drift": "in"
     },
@@ -2427,9 +2417,9 @@
     {
      "at": 91.15,
      "do": "shot",
-     "shot": "medium",
+     "shot": "close",
      "on": "wc",
-     "side": -0.25,
+     "side": -0.15,
      "drift": "in"
     }
    ]
@@ -2441,9 +2431,9 @@
    "transition": "dip",
    "light": 1.0,
    "camera": {
-    "shot": "medium",
+    "shot": "close",
     "on": "pl",
-    "side": 0,
+    "side": 0.1,
     "drift": "in"
    },
    "cast": {
@@ -2475,16 +2465,10 @@
    "beats": [
     {
      "at": 93.0,
-     "do": "fx",
-     "kind": "leaves",
-     "dur": 1.6
-    },
-    {
-     "at": 93.05,
      "do": "prop",
      "id": "tr",
-     "state": 0.3,
-     "dur": 1.2
+     "state": 0.45,
+     "dur": 0.9
     },
     {
      "at": 93.5,
@@ -2495,42 +2479,55 @@
      "dur": 2.1
     },
     {
-     "at": 93.9,
+     "at": 93.75,
      "do": "mood",
      "to": "gray",
-     "dur": 0.7
-    },
-    {
-     "at": 94.3,
-     "do": "prop",
-     "id": "tr",
-     "state": 0,
      "dur": 0.6
     },
     {
-     "at": 94.3,
+     "at": 93.9,
+     "do": "prop",
+     "id": "tr",
+     "state": 0,
+     "dur": 0.7
+    },
+    {
+     "at": 94.0,
      "do": "prop",
      "id": "pl",
      "state": 0.05,
      "dur": 1.2
     },
     {
-     "at": 94.7,
-     "do": "fx",
-     "kind": "rain",
-     "dur": 1.6
+     "at": 94.45,
+     "do": "mood",
+     "to": "night",
+     "dur": 0.5
     },
     {
-     "at": 94.72,
-     "do": "fx",
-     "kind": "rain",
-     "dur": 1.6
+     "at": 94.45,
+     "do": "light",
+     "to": 0.7,
+     "dur": 0.5
     },
     {
-     "at": 94.75,
+     "at": 95.1,
      "do": "mood",
      "to": "cold",
      "dur": 0.5
+    },
+    {
+     "at": 95.1,
+     "do": "light",
+     "to": 1.05,
+     "dur": 0.5
+    },
+    {
+     "at": 95.5,
+     "do": "prop",
+     "id": "tr",
+     "state": 0.2,
+     "dur": 0.7
     }
    ]
   },
@@ -2541,11 +2538,7 @@
    "transition": "dip",
    "light": 0.95,
    "camera": {
-    "shot": "full",
-    "on": [
-     "M",
-     "ln"
-    ],
+    "shot": "wide",
     "side": 0.25,
     "drift": "in"
    },
@@ -2608,10 +2601,7 @@
    "light": 0.95,
    "camera": {
     "shot": "medium",
-    "on": [
-     "F",
-     "Y"
-    ],
+    "on": "Y",
     "side": 0.3,
     "drift": "in"
    },
@@ -2739,7 +2729,7 @@
     {
      "at": 101.26,
      "do": "shot",
-     "shot": "medium",
+     "shot": "close",
      "on": "pl",
      "side": 0.1,
      "drift": "in"
@@ -2761,9 +2751,8 @@
     {
      "at": 103.4,
      "do": "shot",
-     "shot": "close",
-     "on": "pl",
-     "side": -0.1,
+     "shot": "wide",
+     "side": -0.25,
      "drift": "in"
     },
     {
@@ -2925,7 +2914,7 @@
    "light": 0.12,
    "camera": {
     "shot": "medium",
-    "on": "F",
+    "on": "Y",
     "side": -0.25,
     "drift": "in"
    },
@@ -3624,9 +3613,9 @@
      "at": 137.92,
      "do": "move",
      "id": "ct",
-     "x": 560,
-     "y": 560,
-     "dur": 0.6
+     "x": 520,
+     "y": 500,
+     "dur": 0.55
     },
     {
      "at": 138.0,
@@ -3636,20 +3625,18 @@
      "dur": 1.9
     },
     {
-     "at": 138.52,
+     "at": 138.5,
      "do": "move",
      "id": "ct",
-     "x": 500,
-     "y": 760,
-     "dur": 0.6
+     "x": 585,
+     "y": 400,
+     "dur": 0.75
     },
     {
-     "at": 139.12,
-     "do": "move",
+     "at": 139.1,
+     "do": "hide",
      "id": "ct",
-     "x": 720,
-     "y": 1150,
-     "dur": 0.8
+     "dur": 0.45
     },
     {
      "at": 139.6,
@@ -3773,7 +3760,10 @@
      "at": 143.5,
      "do": "shot",
      "shot": "medium",
-     "on": "M",
+     "on": [
+      "M",
+      "S"
+     ],
      "side": -0.25,
      "drift": "in"
     },

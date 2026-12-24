@@ -149,7 +149,7 @@ export function posePerson(F, a, A, v, S2) {
   const low = sit > 0.01 ? 0 : K.clamp((p.drop || 0) / 62);
   // legs: the thigh and knee angles of the pose; the hips are as high as the longer leg allows, so the feet stay on the ground
   let brace = 0, gw = 0; const G = (A?.gest || []).map(([g0, g1, n]) => [n, weight(t, g0, g1)]).filter((g) => g[1] > 0 && HANDS[g[0]]); for (const [n, w] of G) { if (!HANDS[n].soft) gw = Math.max(gw, w); brace += (HANDS[n].brace || 0) * w; }
-  const lx = floor ? sit : 0, L = [[p.tNear, p.kNear], [p.tFar, p.kFar]]; brace *= (1 - sit) * (1 - lie); const hug = G.some(([n]) => n === 'hug'); if (low) [[1.5, 1.6], [0.2, 1.77]].forEach((q, i) => { const l = L[hug ? 1 - i : i]; l[0] = K.lerp(l[0], q[0], low); l[1] = K.lerp(l[1], q[1], low); });   // on one knee (with a child in the arms, on the knee nearer to the viewer)
+  const lx = floor ? sit : 0, L = [[p.tNear, p.kNear], [p.tFar, p.kFar]]; brace *= (1 - sit) * (1 - lie); const hug = G.some(([n]) => n === 'hug'); if (low) [[1.5, 1.6], [0.2, 1.77]].forEach((q, i) => { const l = L[hug || a.knelt ? 1 - i : i]; l[0] = K.lerp(l[0], q[0], low); l[1] = K.lerp(l[1], q[1], low); });   // on one knee (with a child in the arms, on the knee nearer to the viewer)
   if (hug) F.root.rotation.y += a.flip * 0.5 * gw;   // breast to breast
   if (brace) { L[0][0] = K.lerp(L[0][0], brace > 0 ? -0.38 : 0.4, Math.abs(brace)); L[1][0] = K.lerp(L[1][0], brace > 0 ? 0.42 : -0.25, Math.abs(brace)); L[1][1] = K.lerp(L[1][1], brace > 0 ? 0.4 : 0.1, Math.abs(brace)); }
   const ext = Math.max(...L.map(([th, kn]) => TH * Math.cos(th) + SN * Math.cos(th - kn))) + 0.045, seatY = floor ? 0.115 : (S2.seat ?? 0.32) / s + 0.085;

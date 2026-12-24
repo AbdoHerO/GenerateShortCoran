@@ -163,7 +163,12 @@
   "mudbrick": "four mud bricks in their wooden mould, 400 px long at size 1; state 0 = dry and light, 1 = wet and dark (shadow only)",
   "monitor": "hospital monitor with a running green line; state 0..1 = how lively the line is",
   "stretcher": "empty hospital bed on wheels; move it with move",
-  "microphone": "studio microphone on a stand"
+  "microphone": "studio microphone on a stand",
+  "gold": "heap of gold coins, a few single coins at its foot; state 0..1 = how high the heap is, coins fall on it while it grows (3D only)",
+  "gems": "heap of green emeralds with white pearls between them; state 0..1 = how high the heap is, stones fall on it while it grows (3D only)",
+  "footprints": "short line of soft footprints in sand, about 3 m long at s 1, x = its middle; state 0..1 = how much of the line is there, dir = where it leads (3D only)",
+  "camel_tracks": "the same line made by a camel; state 0..1, dir (3D only)",
+  "shoes": "pair of men's shoes; state 0 = thrown about, 1 = neat side by side (3D only)"
  },
  "gestures": [
   "phone",

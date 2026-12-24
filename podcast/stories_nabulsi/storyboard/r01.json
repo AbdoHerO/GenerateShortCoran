@@ -43,8 +43,8 @@
    "look": 4
   },
   "V": {
-   "kind": "elder",
-   "look": 1
+   "kind": "man",
+   "look": 2
   },
   "S": {
    "kind": "man",
@@ -52,11 +52,7 @@
   },
   "S2": {
    "kind": "man",
-   "look": 1
-  },
-  "S3": {
-   "kind": "man",
-   "look": 4
+   "look": 2
   }
  },
  "scenes": [
@@ -74,7 +70,7 @@
    },
    "cast": {
     "H": {
-     "x": 240,
+     "x": 330,
      "dir": 1
     }
    },
@@ -82,19 +78,19 @@
     {
      "id": "t",
      "kind": "table",
-     "x": 470
+     "x": 560
     },
     {
      "id": "m",
      "kind": "medicine",
-     "x": 470,
-     "s": 0.8,
+     "x": 560,
+     "s": 0.72,
      "y": 152
     },
     {
      "id": "l",
      "kind": "lamp",
-     "x": 700,
+     "x": 780,
      "depth": 0.6,
      "state": 0
     }
@@ -135,11 +131,11 @@
      "drift": "in"
     },
     {
-     "at": 2.1,
+     "at": 1.75,
      "do": "gesture",
      "who": "H",
-     "g": "think",
-     "dur": 1.7
+     "g": "carry",
+     "dur": 2.1
     }
    ]
   },
@@ -182,7 +178,7 @@
     {
      "id": "m",
      "kind": "medicine",
-     "s": 0.8,
+     "s": 0.5,
      "held_by": "H"
     },
     {
@@ -362,17 +358,17 @@
    },
    "cast": {
     "P": {
-     "x": 400,
+     "x": 500,
      "dir": -1,
      "pose": "sit"
     },
     "W": {
-     "x": 670,
+     "x": 760,
      "dir": -1,
      "pose": "sit"
     },
     "H": {
-     "x": 40,
+     "x": 120,
      "dir": 1
     }
    },
@@ -380,13 +376,13 @@
     {
      "id": "c1",
      "kind": "chair",
-     "x": 400,
+     "x": 500,
      "dir": -1
     },
     {
      "id": "c2",
      "kind": "chair",
-     "x": 670,
+     "x": 760,
      "dir": -1
     },
     {
@@ -398,7 +394,7 @@
     {
      "id": "l",
      "kind": "lamp",
-     "x": 250,
+     "x": 380,
      "depth": 0.55,
      "state": 0
     }
@@ -408,7 +404,7 @@
      "at": 14.7,
      "do": "walk_to",
      "who": "H",
-     "x": 150,
+     "x": 255,
      "dur": 1.0
     },
     {
@@ -461,8 +457,11 @@
      "at": 19.5,
      "do": "shot",
      "shot": "medium",
-     "on": "H",
-     "side": -0.3,
+     "on": [
+      "H",
+      "P"
+     ],
+     "side": 0.0,
      "drift": "in"
     },
     {
@@ -493,7 +492,7 @@
    "set": "office",
    "mood": "cold",
    "transition": "push",
-   "light": 0.85,
+   "light": 1.1,
    "camera": {
     "shot": "wide",
     "side": -0.3,
@@ -745,7 +744,7 @@
    "set": "office",
    "mood": "cold",
    "transition": "cut",
-   "light": 0.85,
+   "light": 1.1,
    "camera": {
     "shot": "full",
     "on": [
@@ -819,7 +818,7 @@
      "at": 42.4,
      "do": "gesture",
      "who": "P",
-     "g": "point",
+     "g": "shrug",
      "dur": 1.4
     }
    ]
@@ -854,57 +853,57 @@
     {
      "id": "dk",
      "kind": "desk",
-     "x": 880,
-     "depth": 0.6
+     "x": 890,
+     "depth": 0.12
     },
     {
      "id": "cal",
      "kind": "calendar",
      "x": 800,
-     "y": 196,
-     "depth": 0.62,
-     "s": 0.62,
+     "y": 166,
+     "depth": 0.14,
+     "s": 0.55,
      "state": 0
     },
     {
      "id": "mo0",
      "kind": "money",
      "x": 985,
-     "y": 196,
-     "depth": 0.61,
-     "s": 0.62
+     "y": 166,
+     "depth": 0.13,
+     "s": 0.55
     },
     {
      "id": "mo1",
      "kind": "money",
      "x": 985,
-     "y": 226,
-     "depth": 0.61,
-     "s": 0.62,
+     "y": 193,
+     "depth": 0.13,
+     "s": 0.55,
      "hidden": true
     },
     {
      "id": "mo2",
      "kind": "money",
      "x": 985,
-     "y": 256,
-     "depth": 0.61,
-     "s": 0.62,
+     "y": 220,
+     "depth": 0.13,
+     "s": 0.55,
      "hidden": true
     },
     {
      "id": "mo3",
      "kind": "money",
      "x": 985,
-     "y": 286,
-     "depth": 0.61,
-     "s": 0.62,
+     "y": 247,
+     "depth": 0.13,
+     "s": 0.55,
      "hidden": true
     },
     {
      "id": "m",
      "kind": "medicine",
-     "s": 0.8,
+     "s": 0.72,
      "held_by": "D"
     }
    ],
@@ -1166,51 +1165,51 @@
     {
      "id": "dk",
      "kind": "desk",
-     "x": 880,
-     "depth": 0.6
+     "x": 890,
+     "depth": 0.12
     },
     {
      "id": "cal",
      "kind": "calendar",
      "x": 800,
-     "y": 196,
-     "depth": 0.62,
-     "s": 0.62,
+     "y": 166,
+     "depth": 0.14,
+     "s": 0.55,
      "state": 0
     },
     {
      "id": "mo0",
      "kind": "money",
      "x": 985,
-     "y": 196,
-     "depth": 0.61,
-     "s": 0.62
+     "y": 166,
+     "depth": 0.13,
+     "s": 0.55
     },
     {
      "id": "mo1",
      "kind": "money",
      "x": 985,
-     "y": 226,
-     "depth": 0.61,
-     "s": 0.62,
+     "y": 193,
+     "depth": 0.13,
+     "s": 0.55,
      "hidden": true
     },
     {
      "id": "mo2",
      "kind": "money",
      "x": 985,
-     "y": 256,
-     "depth": 0.61,
-     "s": 0.62,
+     "y": 220,
+     "depth": 0.13,
+     "s": 0.55,
      "hidden": true
     },
     {
      "id": "mo3",
      "kind": "money",
      "x": 985,
-     "y": 286,
-     "depth": 0.61,
-     "s": 0.62,
+     "y": 247,
+     "depth": 0.13,
+     "s": 0.55,
      "hidden": true
     },
     {
@@ -1222,7 +1221,7 @@
     {
      "id": "m",
      "kind": "medicine",
-     "s": 0.8,
+     "s": 0.72,
      "held_by": "D",
      "hidden": true
     }
@@ -1305,7 +1304,7 @@
    "set": "car",
    "mood": "night",
    "transition": "dip",
-   "light": 0.5,
+   "light": 0.8,
    "camera": {
     "shot": "wide",
     "side": 0.0,
@@ -1332,7 +1331,7 @@
     {
      "id": "m",
      "kind": "medicine",
-     "s": 0.8,
+     "s": 0.72,
      "held_by": "P"
     }
    ],
@@ -1378,9 +1377,9 @@
   {
    "at": 63.4,
    "set": "mosque_in",
-   "mood": "night",
-   "transition": "light",
-   "light": 0.85,
+   "mood": "dim",
+   "transition": "dip",
+   "light": 1.15,
    "camera": {
     "shot": "medium",
     "on": [
@@ -1407,7 +1406,7 @@
      "id": "m",
      "kind": "medicine",
      "x": 590,
-     "s": 0.8
+     "s": 0.5
     }
    ],
    "beats": [
@@ -1443,35 +1442,26 @@
      "dir": 1
     },
     "S2": {
-     "x": 250,
-     "dir": 1,
-     "pose": "sit"
-    },
-    "S3": {
-     "x": 880,
+     "x": 900,
      "dir": -1,
      "pose": "sit",
-     "depth": 0.8
+     "depth": 0.4
     }
    },
    "props": [
     {
-     "id": "c1",
-     "kind": "chair",
-     "x": 250
-    },
-    {
      "id": "c2",
      "kind": "chair",
-     "x": 880,
-     "depth": 0.8,
+     "x": 900,
+     "depth": 0.4,
      "dir": -1
     },
     {
      "id": "en",
      "kind": "envelope",
      "held_by": "S",
-     "state": 0
+     "state": 0,
+     "s": 0.62
     }
    ],
    "beats": [
@@ -1528,65 +1518,65 @@
     {
      "id": "dk",
      "kind": "desk",
-     "x": 880,
-     "depth": 0.6
+     "x": 890,
+     "depth": 0.12
     },
     {
      "id": "cal",
      "kind": "calendar",
      "x": 800,
-     "y": 196,
-     "depth": 0.62,
-     "s": 0.62,
+     "y": 166,
+     "depth": 0.14,
+     "s": 0.55,
      "state": 0
     },
     {
      "id": "mo0",
      "kind": "money",
      "x": 985,
-     "y": 196,
-     "depth": 0.61,
-     "s": 0.62
+     "y": 166,
+     "depth": 0.13,
+     "s": 0.55
     },
     {
      "id": "mo1",
      "kind": "money",
      "x": 985,
-     "y": 226,
-     "depth": 0.61,
-     "s": 0.62
+     "y": 193,
+     "depth": 0.13,
+     "s": 0.55
     },
     {
      "id": "mo2",
      "kind": "money",
      "x": 985,
-     "y": 256,
-     "depth": 0.61,
-     "s": 0.62
+     "y": 220,
+     "depth": 0.13,
+     "s": 0.55
     },
     {
      "id": "mo3",
      "kind": "money",
      "x": 985,
-     "y": 286,
-     "depth": 0.61,
-     "s": 0.62
+     "y": 247,
+     "depth": 0.13,
+     "s": 0.55
     },
     {
      "id": "en",
      "kind": "envelope",
      "held_by": "D",
      "state": 1,
-     "s": 1.1
+     "s": 0.62
     }
    ],
    "beats": [
     {
-     "at": 69.4,
+     "at": 69.35,
      "do": "gesture",
      "who": "D",
-     "g": "think",
-     "dur": 1.2
+     "g": "read",
+     "dur": 1.4
     },
     {
      "at": 70.6,
@@ -1615,8 +1605,8 @@
      "do": "drop",
      "who": "D",
      "id": "en",
-     "x": 905,
-     "y": 196
+     "x": 895,
+     "y": 166
     },
     {
      "at": 72.3,
@@ -1635,7 +1625,7 @@
     {
      "at": 73.0,
      "do": "light",
-     "to": 0.32,
+     "to": 0.42,
      "dur": 1.5
     }
    ]
@@ -1736,8 +1726,8 @@
      "at": 75.4,
      "do": "gesture",
      "who": "P",
-     "g": "think",
-     "dur": 1.3
+     "g": "sad",
+     "dur": 1.2
     },
     {
      "at": 76.7,
@@ -1909,8 +1899,8 @@
      "at": 86.8,
      "do": "gesture",
      "who": "W",
-     "g": "wipe_tears",
-     "dur": 2.6
+     "g": "sad",
+     "dur": 2.8
     }
    ]
   },
@@ -2082,9 +2072,9 @@
   {
    "at": 99.55,
    "set": "mosque_in",
-   "mood": "night",
-   "transition": "light",
-   "light": 0.95,
+   "mood": "dim",
+   "transition": "dip",
+   "light": 1.15,
    "camera": {
     "shot": "full",
     "on": [
@@ -2111,7 +2101,7 @@
      "id": "m",
      "kind": "medicine",
      "x": 590,
-     "s": 0.8
+     "s": 0.5
     }
    ],
    "beats": [
@@ -2162,22 +2152,25 @@
     {
      "id": "t",
      "kind": "table",
-     "x": 330
+     "x": 420,
+     "depth": 0.5
     },
     {
      "id": "cal",
      "kind": "calendar",
-     "x": 290,
-     "y": 152,
-     "s": 0.7,
+     "x": 352,
+     "y": 164,
+     "depth": 0.47,
+     "s": 0.62,
      "state": 0
     },
     {
      "id": "m",
      "kind": "medicine",
-     "x": 400,
-     "s": 0.7,
-     "y": 152
+     "x": 500,
+     "s": 0.6,
+     "y": 164,
+     "depth": 0.45
     }
    ],
    "beats": [
@@ -2232,11 +2225,11 @@
    },
    "cast": {
     "H": {
-     "x": 200,
+     "x": 235,
      "dir": -1
     },
     "D": {
-     "x": 880,
+     "x": 930,
      "dir": -1,
      "hidden": true
     }
@@ -2245,34 +2238,28 @@
     {
      "id": "d",
      "kind": "door",
-     "x": 900,
+     "x": 960,
      "depth": 0.8,
      "state": 0
     },
     {
      "id": "c1",
      "kind": "chair",
-     "x": 430,
-     "dir": -1
-    },
-    {
-     "id": "c2",
-     "kind": "chair",
-     "x": 680,
+     "x": 615,
      "dir": -1
     },
     {
      "id": "t",
      "kind": "table",
-     "x": 215,
+     "x": 420,
      "depth": 0.5
     },
     {
      "id": "m",
      "kind": "medicine",
-     "x": 230,
-     "s": 0.8,
-     "y": 170,
+     "x": 420,
+     "s": 0.7,
+     "y": 164,
      "depth": 0.45
     }
    ],
@@ -2294,7 +2281,7 @@
      "at": 108.9,
      "do": "walk_to",
      "who": "D",
-     "x": 700,
+     "x": 780,
      "dur": 1.9
     },
     {
@@ -2322,8 +2309,11 @@
      "at": 111.75,
      "do": "shot",
      "shot": "medium",
-     "on": "H",
-     "side": -0.35,
+     "on": [
+      "H",
+      "m"
+     ],
+     "side": 0.0,
      "drift": "in"
     },
     {
@@ -2348,8 +2338,8 @@
      "at": 113.5,
      "do": "walk_to",
      "who": "D",
-     "x": 440,
-     "dur": 1.9
+     "x": 620,
+     "dur": 1.7
     },
     {
      "at": 115.3,
@@ -2424,7 +2414,7 @@
     {
      "id": "m",
      "kind": "medicine",
-     "s": 0.8,
+     "s": 0.72,
      "held_by": "H"
     }
    ],
@@ -2500,7 +2490,7 @@
      "id": "m",
      "kind": "medicine",
      "x": 590,
-     "s": 0.8
+     "s": 0.5
     },
     {
      "id": "bs",
@@ -2554,33 +2544,29 @@
     {
      "id": "d",
      "kind": "door",
-     "x": 900,
+     "x": 960,
      "depth": 0.8,
      "state": 0.15
     },
     {
      "id": "c1",
      "kind": "chair",
-     "x": 430,
-     "dir": -1
-    },
-    {
-     "id": "c2",
-     "kind": "chair",
-     "x": 680,
+     "x": 615,
      "dir": -1
     },
     {
      "id": "t",
      "kind": "table",
-     "x": 215
+     "x": 420,
+     "depth": 0.5
     },
     {
      "id": "m",
      "kind": "medicine",
-     "x": 215,
-     "s": 0.8,
-     "y": 152
+     "x": 420,
+     "s": 0.7,
+     "y": 164,
+     "depth": 0.45
     }
    ],
    "beats": [
@@ -2600,8 +2586,8 @@
     {
      "at": 131.4,
      "do": "light",
-     "to": 1.15,
-     "dur": 2.0
+     "to": 1.1,
+     "dur": 1.4
     },
     {
      "at": 131.9,
@@ -2610,6 +2596,12 @@
      "side": 0.2,
      "drift": "out",
      "dur": 1.4
+    },
+    {
+     "at": 133.2,
+     "do": "light",
+     "to": 1.2,
+     "dur": 2.0
     }
    ]
   }
