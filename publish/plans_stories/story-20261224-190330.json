@@ -1,0 +1,100 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/story-20261224-190330.zip",
+ "badges": [
+  {
+   "name": "قصص الأنبياء",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "نوح عليه السلام",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "YouTube version",
+   "color": "#7C3AED"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Story YouTube - نوح عليه السلام - 5-7 وسط الطوفان - nuh_part5_yt",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/nuh",
+   "badges": [
+    "قصص الأنبياء",
+    "نوح عليه السلام",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "نوح عليه السلام · الجزء ٥ من ٧: وسط الطوفان | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "نوح عليه السلام · الجزء ٥ من ٧: وسط الطوفان\nسورة القمر ١٢–١٣ · سورة هود ٤٢–٤٣\n\nالقصة بصوت الراوي من تفسير السعدي والتفسير الميسر\nتابع الجزء التالي 👇\n\nNuh (peace be upon him) · part 5/7: In the flood\nSurah Al-Qamar 12–13 · Surah Hud 42–43 · narration: Tafsir As-Sa'di and Tafsir Al-Muyassar (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_نوح #سورة_القمر #سورة_هود #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "نوح عليه السلام · الجزء ٥ من ٧: وسط الطوفان\nسورة القمر ١٢–١٣ · سورة هود ٤٢–٤٣\n\nالقصة بصوت الراوي من تفسير السعدي والتفسير الميسر\nتابع الجزء التالي 👇\n\nNuh (peace be upon him) · part 5/7: In the flood\nSurah Al-Qamar 12–13 · Surah Hud 42–43 · narration: Tafsir As-Sa'di and Tafsir Al-Muyassar (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_نوح #سورة_القمر #سورة_هود #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Nuh (peace be upon him) (Surah Al-Qamar 12–13 · Surah Hud 42–43). An AI Arabic voice reads Tafsir As-Sa'di and Tafsir Al-Muyassar. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it).\n- جملة السعدي «فلا يعصم أحدا ...» شرح منه وليست من كلام نوح، لذلك تأتي قبل «فأجابه نوح». ولا يضيء ضوءه بالكلام أثناءها.\n- ابن نوح لا يظهر أبدا، ولا يظهر أحد في الماء ولا على الجبل.\n- جواب نوح في الآية ١١:٤٣ لا يُسمع كاملا، لأن عبارة الميسر فيه قريبة من لفظ الآية، والصوت الآلي لا يقرأ القرآن. ويأتي معناه في كلام السعدي قبل الجواب."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "nuh",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] nuh_part5_yt · verbatim slices of Tafsir As-Sa'di and Tafsir Al-Muyassar · Surah Al-Qamar 12–13 · Surah Hud 42–43 · video sha256 9c994916f2ba",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/nuh/nuh_part5_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/nuh/nuh_part5_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/nuh/nuh_part5_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/nuh/nuh_part5_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "nuh_part5_yt"
+ ],
+ "_video_sha256": {
+  "nuh_part5_yt": "9c994916f2ba4db74fc023980baf910ca099c28c611c6c3431779f9c1ff7db69"
+ }
+}
