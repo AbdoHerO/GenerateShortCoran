@@ -17,6 +17,8 @@ while true; do
     c=$(basename "$sb" .json)
     n=$((10#${c:1})); [ $(( n % ${NSHARD:-1} )) -eq ${SHARD:-0} ] || continue
     rel=out/podcast/$c/release.json
+    # "final": true in source.json = finished and published: a newer engine is no reason to draw its reels again (REDO=1 does)
+    [ -z "${REDO:-}" ] && grep -q '"final": true' "$(dirname "$(dirname "$sb")")/source.json" && continue
     sha=$(sha256sum "$sb" | cut -d' ' -f1)
     st=$(grep -oE '"style": *"[a-z0-9_]+"' "$sb" | head -1 | sed -E 's/.*"([a-z0-9_]+)"$/\1/'); eng=${ENG[$st]:-${ENG[old]}}
     if [ -f "$rel" ] && grep -q "$sha" "$rel" && grep -q "$eng" "$rel" && grep -q '"words_rule": 2' "$rel"; then
