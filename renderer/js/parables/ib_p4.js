@@ -18,7 +18,7 @@
 //   see     «إنه»                         from behind them: what they see
 //   name    21:60                        nearer: the men speak with one another
 //   end card                             the hall from outside
-// YOUTUBE: leave «فلما تولوا»; alone «ذهب إليها»; pieces «وجعلها قطعا»; big «وترك كبيرها»; see «ورأوا أصنامهم»; name «فسأل بعضهم» and the last sentence
+// YOUTUBE: leave «فلما تولوا»; alone «ذهب إليها»; pieces in the silence before «فحطم» (no whole stone is seen while it is said); big «وترك كبيرها»; see «ورأوا أصنامهم»; name «فسأل بعضهم» and the last sentence
 import { film, light, onWords, talk } from '../story3d.js';
 import { people } from '../people3d.js';
 import { aim, band, birds, dust, goer, together } from './yn_town.js';
@@ -31,7 +31,7 @@ async function setup(K_, D) {
   K = K_;
   const L = K.lerp, io = K.ease.inOutSine, ss = K.sstep, dur = D.duration, { rec, said } = speech(K, D), hook = K.card('hook').end, out = K.card('outro').start;
   const Q = rec.flatMap((q) => q.words), word = (v, i) => rec.find((q) => (q.verse || q.key || '') === v).words[i].s, at = (v, i, x, d = 0) => (rec.length ? word(v, i) : said(x)) - d;
-  const T = { need: hook + 0.12, oath: rec.length ? word('21:57', 0) - 0.25 : null, leave: at('21:57', 3, 'فلما تولوا', 0.12), alone: rec.length ? word('21:57', 6) + 1.7 : said('ذهب إليها') - 0.10, pieces: at('21:58', 1, 'وجعلها قطع', 0.08), big: at('21:58', 2, 'وترك كبيرها', 0.10),
+  const T = { need: hook + 0.12, oath: rec.length ? word('21:57', 0) - 0.25 : null, leave: at('21:57', 3, 'فلما تولوا', 0.12), alone: rec.length ? word('21:57', 6) + 1.7 : said('ذهب إليها') - 0.10, pieces: at('21:58', 1, 'فحطم إبراهيم', rec.length ? 0.08 : 0.15), big: at('21:58', 2, 'وترك كبيرها', 0.10),
     why: said('ترك إبراهيم تكسير') - 0.25, back: at('21:59', 0, 'ورجع القوم', 0.25), see: at('21:59', 5, 'ورأوا أصنامهم', 0.12), name: at('21:60', 0, 'فسأل بعضهم', 0.15), end: out - 0.50 };
   if (!rec.length) { T.leave = said('فلما تولوا', -1.0); T.back = said('ورجع القوم', -0.9); }                                               // short sentences there: the men get the silence before them too
   const P = await people(K, CAST, { grade: INSIDE, sun: null, base: D.basePeople });
