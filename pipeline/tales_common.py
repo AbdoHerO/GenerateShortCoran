@@ -249,16 +249,45 @@ def on_voice(project, clip, ws, parts=()):
     return moved
 
 
+def reel_parts(sb):
+    """The parts of the story that the reel keeps, cut where the voice is quiet. `keep` names the words (each cut at a word's start as the
+    recogniser gives it, which is up to a quarter of a second off); `cut_at` {"<keep time>": <time>} says where the film is really cut."""
+    R = sb.get("reel") or {}
+    at = {round(float(k), 2): float(v) for k, v in (R.get("cut_at") or {}).items()}
+    return [[at.get(round(a, 2), a), at.get(round(b, 2), b)] for a, b in R.get("keep") or []]
+
+
+def reel_words(ws, sb):
+    """Only the words that the reel keeps, inside their part: no caption of a sentence that was cut out shows at a cut."""
+    R, out = sb.get("reel") or {}, []
+    if not R.get("keep"):
+        return ws
+    for (a, b), (x, y) in zip(R["keep"], reel_parts(sb)):
+        for w in ws:
+            if a - 0.05 <= w["s"] < b - 0.05:
+                s0 = min(max(w["s"], x), y - 0.05)
+                out.append({**w, "s": round(s0, 2), "e": round(max(min(w["e"], y), s0 + 0.05), 2)})
+    return out
+
+
 def reel_map(sb, dur):
     """The reel as [[film time, story time, length], ...], or None when the reel is the whole story."""
-    keep = (sb.get("reel") or {}).get("keep")
-    if not keep:
+    if not (sb.get("reel") or {}).get("keep"):
         return None
     out, o = [], 0.0
-    for a, b in keep:
+    for a, b in reel_parts(sb):
         out.append([round(o, 3), a, round(b - a, 3)])
         o += b - a
     return out
+
+
+def cut_levels(project, clip):
+    """(level(t): the louder of the 20 ms before and after a story time, the level of quiet, the level of the voice), in dB."""
+    import numpy as np
+    full = levels(project)
+    db = np.concatenate([full[round(a / 0.02):round(b / 0.02)] for a, b in kept(clip)]).astype(float)
+    lo, hi = float(np.percentile(db, 8)), float(np.percentile(db, 90))
+    return (lambda t: float(max(db[max(0, min(len(db) - 1, round(t / 0.02) + k))] for k in (-1, 0)))), lo, hi
 
 
 def reel_length(sb, dur):
