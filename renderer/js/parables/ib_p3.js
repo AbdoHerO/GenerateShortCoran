@@ -31,7 +31,7 @@ async function setup(K_, D) {
   const Q = rec.flatMap((q) => q.words), word = (v, i) => rec.find((q) => (q.verse || q.key || '') === v).words[i].s, at = (v, i, x, d = 0) => (rec.length ? word(v, i) : said(x)) - d;
   const T = { place: hook + 0.12, ask: at('21:52', 0, 'حين قال', 0.25), blocks: at('21:52', 5, 'هذه الأصنام', 0.12), reply: at('21:53', 0, 'قالوا: وجدنا', 0.18), plain: at('21:54', 0, 'قال لهم إبراهيم', 0.22), wrong: at('21:54', 5, 'وقد اشتركتم', 0.10),
     doubt: said('قالوا: أهذا') - 0.30, sky: at('21:56', 0, 'بل ربكم', 0.18), bears: rec.length ? word('21:56', 8) - 0.10 : out - 1.4, end: out - 0.50 };
-  if (!rec.length) { T.minds = said('وأين عقولكم') - 0.12; T.carved = said('والحال') - 0.10; T.again = said('عليه الصلاة') - 1.30; }
+  if (!rec.length) { T.minds = said('وأين عقولكم') - 0.12; T.carved = said('والحال') - 0.10; T.again = said('عليه الصلاة') - 1.72; }
   const P = await people(K, CAST, { grade: INSIDE, sun: null, base: D.basePeople });
   const st = () => F.sets.ib_hall, z = (id, q) => st().groundZ(id, ...q), TWO = [1.15, 8.95];                                      // TWO: where he stands at the end, free of the end card
   const him = (t, o = {}, q = HIM) => light('ibrahim', 0, { at: q, tilt: 0.02 * Math.sin(t * 1.3), ...o }), look = (id, sx, sy, base, q = HIM, up = 0.9) => aim(st(), id, [q[0], q[1], z(id, q) + up], sx, sy, base);
