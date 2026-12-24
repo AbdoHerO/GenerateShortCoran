@@ -2711,6 +2711,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy1b40n805je0utji4wo4ge3",
   "video_sha256": "e7f061aa1e2142dd63180138caeeebf497a71eb60b4f7df56fe8f9bef5286466"
  },
+ "t02r@v2": {
+  "creative": "قصص حقيقية - وعد الطبيب - t02r - v2",
+  "import_id": "cmy1v9qjr05ns3dqbi1uotf5e",
+  "published_at": "2026-12-24T18:02:14+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1vbwaj06di0utjpd176ep9",
+  "video_sha256": "f6e1b4ef7224485de9df80e309c0bfc0289c9feb4d3ad8626cfd3c83524cc2c3"
+ },
  "t02w": {
   "creative": "قصص حقيقية - وعد الطبيب - t02w",
   "import_id": "cmy1avmd005jv3dqbaaty10m1",
@@ -2728,6 +2736,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy15balh05bl0utjd70vrzcz",
   "video_sha256": "9b3c0bb352c6d9556cea975bad7871aca50be561edc91a638055a8da4d91a315"
  },
+ "t03r@v2": {
+  "creative": "قصص حقيقية - أمي التي لم أعرفها - t03r - v2",
+  "import_id": "cmy1ve3wq05nx3dqbeqldmng0",
+  "published_at": "2026-12-24T18:09:46+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1vljk806ed0utjppuyb90r",
+  "video_sha256": "5ef24d211d37a8f18d1785d8caa9b5550e1f662029a9e697b20f562181600433"
+ },
  "t03w": {
   "creative": "قصص حقيقية - أمي التي لم أعرفها - t03w",
   "import_id": "cmy14yrc705gj3dqbvo5r8jzf",
@@ -2736,6 +2752,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy159nbp05b70utjrmsms9xt",
   "video_sha256": "71b50f445c03ad089b3542acf86df30cca71066c45dfa710bbf796ad6f6a93d9"
+ },
+ "t03w@v2": {
+  "creative": "قصص حقيقية - أمي التي لم أعرفها - t03w - v2",
+  "import_id": "cmy1ve3wq05nx3dqbeqldmng0",
+  "published_at": "2026-12-24T18:09:46+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1vk5dk06e00utjs53pt5rr",
+  "video_sha256": "43fd72effe39d8a482ee23bec2610320d5c69416b0da30185862c04471831d61"
  },
  "t04r": {
   "creative": "قصص حقيقية - البحث عن فرح - t04r",
