@@ -1,0 +1,839 @@
+{
+ "summary": {
+  "from": "2026-12-26",
+  "to": "2027-01-06",
+  "slot_utc": "18:00",
+  "stories": 12,
+  "note": "True stories, one a day: desktop film on YouTube, reel on Facebook, Instagram, TikTok and YouTube Shorts (owner, 2026-12-24)."
+ },
+ "items": [
+  {
+   "at": "2026-12-26T18:00:00+00:00",
+   "story": "t02",
+   "film": "t02w",
+   "ledger_key": "t02w",
+   "creative_id": "cmy1b2i8e05j00utjps604778",
+   "name": "قصص حقيقية - وعد الطبيب - t02w",
+   "title": "وعد الطبيب",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T18:00:00+00:00",
+   "story": "t02",
+   "film": "t02r",
+   "ledger_key": "t02r@v2",
+   "creative_id": "cmy1vbwaj06di0utjpd176ep9",
+   "name": "قصص حقيقية - وعد الطبيب - t02r - v2",
+   "title": "وعد الطبيب",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🎈 أم تبكي في ممر المستشفى.. وجراح يمر بها وهو مستعجل\n\nقالوا لها: استعدي، ابنتك لن تعيش. عمرها ثلاث سنوات، وليس لأمها بعد الله غيرها. كان الجراح ذاهبا إلى مواعيده وعملياته، لكنه توقف، ثم قال لها جملة واحدة لم تتوقعها ودخل غرفة العمليات.\n\nما الكلمة التي قيلت لك في شدتك ولم تنسها إلى اليوم؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #الأمل_بالله #الأم #جبر_الخواطر\n\n━━━━━━━━━━━━\n\n🎈 A mother weeps in a hospital corridor, and a surgeon in a hurry walks past her\n\nThey told her to prepare herself: her little girl would not live. The child was three, and after God she was all her mother had. The surgeon was on his way to his appointments, but he stopped, said one sentence she never expected, and went into the operating room.\n\nWhich words, said to you in a hard hour, have you never forgotten? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2026-12-27T18:00:00+00:00",
+   "story": "r04",
+   "film": "r04w",
+   "ledger_key": "r04w",
+   "creative_id": "cmy1hl2t505pf0utj6snjfpoh",
+   "name": "قصص حقيقية - أرض بربع الثمن - r04w",
+   "title": "أرض بربع الثمن",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2026-12-27T18:00:00+00:00",
+   "story": "r04",
+   "film": "r04r",
+   "ledger_key": "r04r",
+   "creative_id": "cmy1hljxh05pt0utjs1xq8cpo",
+   "name": "قصص حقيقية - أرض بربع الثمن - r04r",
+   "title": "أرض بربع الثمن",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🏜️ اشتروا أرضه بربع قيمتها، ثم ضحكوا عليه!\n\nكبرت المدينة حتى وصلت إلى أرض يملكها رجل من البادية لا يعلم الأسعار. اشتراها منه ثلاثة شركاء بربع قيمتها وضحكوا عليه، وارتفع فوقها بناء عال. ثم لم يبق من الثلاثة إلا واحد، فجلس يفكر في تلك الأرض وفي صاحبها، وخرج يبحث عنه..\n\nهل ترى أن الوقت يفوت على من يريد أن يرد حقا لصاحبه؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_واقعية #رد_الحقوق #الأمانة\n\n━━━━━━━━━━━━\n\n🏜️ They bought his land for a quarter of its value, then laughed at him!\n\nThe city grows until it reaches the land of a Bedouin who does not know the prices. Three partners buy it for a quarter of its value, laugh at him, and a tall building rises on it. Then only one of the three is left. He sits alone, thinks of that land and of its owner, and sets out to look for him.\n\nIs it ever too late to give someone back what is theirs? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2026-12-28T18:00:00+00:00",
+   "story": "r01",
+   "film": "r01w",
+   "ledger_key": "r01w",
+   "creative_id": "cmy1lh7nt05y40utjdiow5tgo",
+   "name": "قصص حقيقية - إبرة كل أسبوعين - r01w",
+   "title": "إبرة كل أسبوعين",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2026-12-28T18:00:00+00:00",
+   "story": "r01",
+   "film": "r01r",
+   "ledger_key": "r01r",
+   "creative_id": "cmy1li0a505yi0utj5ef5b28f",
+   "name": "قصص حقيقية - إبرة كل أسبوعين - r01r",
+   "title": "إبرة كل أسبوعين",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "⏳ سنتان كاملتان.. وإبرة غالية كل أسبوعين\n\nجاء رجل وزوجته من الساحل إلى طبيب كبير في دمشق، وفي الكتف شيء يقلقهما. نظر الطبيب ثم سأل: لماذا هذا التأخر؟ فكان الجواب أنهما لم يتأخرا، بل كانا سنتين عند طبيب آخر. ومن هذا الجواب بدأت الحقيقة تظهر.\n\nهل عرفت إنسانا قال لك الحقيقة حين كان السكوت أربح له؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_واقعية #الأمانة #أمانة_الطبيب\n\n━━━━━━━━━━━━\n\n⏳ Two whole years, and an expensive injection every two weeks\n\nA man and his wife come from the coast to a great doctor in Damascus, worried about something on the shoulder. The doctor looks, then asks: why so late? They were not late, they had been going to another doctor for two years. With that answer the truth begins to show.\n\nHas anyone ever told you the truth when silence would have paid them more? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2026-12-29T18:00:00+00:00",
+   "story": "s03",
+   "film": "s03w",
+   "ledger_key": "s03w",
+   "creative_id": "cmy1udxvq06ap0utjv3jag25j",
+   "name": "قصص حقيقية - يمين أبي بكر - s03w",
+   "title": "يمين أبي بكر",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2026-12-29T18:00:00+00:00",
+   "story": "s03",
+   "film": "s03r",
+   "ledger_key": "s03r",
+   "creative_id": "cmy1ueb1606b30utj0e5x7h4r",
+   "name": "قصص حقيقية - يمين أبي بكر - s03r",
+   "title": "يمين أبي بكر",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "💔 كان ينفق عليه ويحسن إليه، ثم جاءه الجرح منه هو!\n\nكان أبو بكر الصديق رضي الله عنه ينفق على قريب فقير له. ثم آذاه هذا القريب في أهل بيته، فلما ظهر الحق حلف أبو بكر ألا يعطيه شيئا بعد ذلك اليوم. موقف يفهمه كل من ذاق خيبة ممن أحسن إليه، لكن القصة لم تنته عند هذه اليمين.\n\nلو كنت مكانه، هل كنت ستعطي من جرحك؟ 👇\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #أبو_بكر_الصديق #العفو #قصص_وعبر\n\n━━━━━━━━━━━━\n\n💔 He supported him for so long, and then the wound came from that very man\n\nAbu Bakr as-Siddiq, may God be pleased with him, used to support a poor relative. Then this relative hurt him in his own family. When the truth came out, Abu Bakr swore never to give him anything again. Anyone who has been let down by someone they helped will understand him, but the story does not end with that oath.\n\nIn his place, would you still give to the one who hurt you? 👇\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2026-12-30T18:00:00+00:00",
+   "story": "r06",
+   "film": "r06w",
+   "ledger_key": "r06w",
+   "creative_id": "cmy1n3z74060z0utj7b5btcnl",
+   "name": "قصص حقيقية - رصاصة في السوق - r06w",
+   "title": "رصاصة في السوق",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2026-12-30T18:00:00+00:00",
+   "story": "r06",
+   "film": "r06r",
+   "ledger_key": "r06r",
+   "creative_id": "cmy1n4zzl061d0utjrm56dx9o",
+   "name": "قصص حقيقية - رصاصة في السوق - r06r",
+   "title": "رصاصة في السوق",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🕊️ أطل برأسه من دكانه ليرى ما يحدث.. فتغيرت حياته في لحظة\n\nأوقف رجل الشيخ في الطريق ودعاه إلى فنجان قهوة، ثم سأله سؤالا يحيره: تاجر أقمشة جاء إلى السوق ليكسب خبز عياله، فما ذنبه؟ قال الشيخ: والله لا أعلم. وبعد اثنين وعشرين يوما جاءه صديق بحكاية جار له.\n\nلو كنت مكان الشيخ، بماذا كنت ستجيب؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #حق_اليتيم #النابلسي\n\n━━━━━━━━━━━━\n\n🕊️ He put his head out of his shop to see what was happening\n\nA stranger stops the sheikh over a cup of coffee with a question that puzzles him: a cloth merchant had only come to earn his children's bread, so what was his fault? The sheikh says: by God, I do not know. Twenty-two days later a friend tells him about a neighbour.\n\nWhat would you have answered him? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2026-12-31T18:00:00+00:00",
+   "story": "t03",
+   "film": "t03w",
+   "ledger_key": "t03w@v2",
+   "creative_id": "cmy1vk5dk06e00utjs53pt5rr",
+   "name": "قصص حقيقية - أمي التي لم أعرفها - t03w - v2",
+   "title": "أمي التي لم أعرفها",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2026-12-31T18:00:00+00:00",
+   "story": "t03",
+   "film": "t03r",
+   "ledger_key": "t03r@v2",
+   "creative_id": "cmy1vljk806ed0utjppuyb90r",
+   "name": "قصص حقيقية - أمي التي لم أعرفها - t03r - v2",
+   "title": "أمي التي لم أعرفها",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🌙 اتصل شاب في منتصف البث.. وقال: عندي قصة بسيطة\n\nكان في الثالثة من عمره يوم فقد أمه وأخته، وكبر وهو لا يعرف أن أمه رحلت. في التاسعة سأل أباه، فسمع الحقيقة، وأغلق باب غرفته على نفسه سنوات طويلة. ثم جاء يوم أحس فيه، وهو جالس في غرفته، بشيء لم يعرفه من قبل.\n\nلو كان هذا الشاب صديقك، ماذا كنت ستقول له؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #الأم #الصلاة #الأمل\n\n━━━━━━━━━━━━\n\n🌙 A young man joins a live broadcast and says: I have a simple story\n\nHe was three when he lost his mother and his sister, and he grew up without knowing it. At nine he asked his father, heard the truth, and closed the door of his room for years. Then one day, sitting alone in that room, he felt something he had never felt before.\n\nIf he were your friend, what would you have told him? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-01T18:00:00+00:00",
+   "story": "r09",
+   "film": "r09w",
+   "ledger_key": "r09w",
+   "creative_id": "cmy1msrxs06010utjykgdfrlg",
+   "name": "قصص حقيقية - السهم العاشر - r09w",
+   "title": "السهم العاشر",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-01T18:00:00+00:00",
+   "story": "r09",
+   "film": "r09r",
+   "ledger_key": "r09r",
+   "creative_id": "cmy1mt4wl060f0utjurudvzec",
+   "name": "قصص حقيقية - السهم العاشر - r09r",
+   "title": "السهم العاشر",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🌾 كانوا تسعة، وانتظروا الشريك العاشر، فلم يأت أحد!\n\nتسعة مهندسين زراعيين من مصر، فقراء لا يملكون إلا شهاداتهم، أرادوا أن ينشئوا مزرعة دواجن يدفع كل واحد منهم سهما فيها. نقصهم واحد، فانتظروا كثيرا ولم يأت. ثم اقترح أحدهم أن يكون السهم العاشر للخير، ومن هنا بدأت الحكاية..\n\nلو كان لك مشروع، فأي سهم منه تجعله للخير؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #الصدقة #البركة #العمل_الصالح\n\n━━━━━━━━━━━━\n\n🌾 There were nine of them, waiting for a tenth partner. Nobody came!\n\nNine agricultural engineers in Egypt, poor, with nothing but their degrees, want to start a poultry farm, one share each. One partner is missing. They wait a long time and nobody comes. Then one of them suggests giving the tenth share to charity, and that is where the story begins.\n\nIf you had a project, which share of it would you give away? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-02T18:00:00+00:00",
+   "story": "r02",
+   "film": "r02w",
+   "ledger_key": "r02w",
+   "creative_id": "cmy1imnz305tc0utjomgqc9o6",
+   "name": "قصص حقيقية - قبر على الجبل - r02w",
+   "title": "قبر على الجبل",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-02T18:00:00+00:00",
+   "story": "r02",
+   "film": "r02r",
+   "ledger_key": "r02r",
+   "creative_id": "cmy1inbn805tq0utjxgzx4e3k",
+   "name": "قصص حقيقية - قبر على الجبل - r02r",
+   "title": "قبر على الجبل",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🌊 بنى لنفسه قبرا على جبل أخضر فوق البحر\n\nرجل من كبار الأثرياء أراد لنفسه قبرا لا يشبه القبور: آية في الجمال، كلف الملايين، على جبل أخضر مشرف على البحر. وكان يركب طائرته الخاصة فوق ذلك البحر نفسه. أما الجواب الأوجز فجاء من أعرابي يقود قطيعا من الإبل.\n\nلو أشار أحد إلى بيتك وسألك: لمن هذا؟ فماذا تقول؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #الدنيا_فانية #الأمانة\n\n━━━━━━━━━━━━\n\n🌊 He built himself a tomb on a green mountain above the sea\n\nOne of the very rich wanted a tomb like no other: a marvel of beauty that cost millions, on a green mountain above the sea. He used to fly his own plane over that same sea. The shortest answer came from a Bedouin leading a herd of camels.\n\nIf someone pointed at your house and asked whose it is, what would you say? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-03T18:00:00+00:00",
+   "story": "m06",
+   "film": "m06w",
+   "ledger_key": "m06w",
+   "creative_id": "cmy1uqpga06cl0utjqf2m61ce",
+   "name": "قصص حقيقية - أمنية عمر - m06w",
+   "title": "أمنية عمر",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-03T18:00:00+00:00",
+   "story": "m06",
+   "film": "m06r",
+   "ledger_key": "m06r",
+   "creative_id": "cmy1uqzwz06cz0utj7aswrrdt",
+   "name": "قصص حقيقية - أمنية عمر - m06r",
+   "title": "أمنية عمر",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "💭 بيت مملوء ذهبا.. ولم تكن هذه هي الأمنية التي ينتظرها عمر!\n\nفي مجلس هادئ سأل عمر بن الخطاب رضي الله عنه من حوله: ماذا تتمنون؟ تمنى أحدهم الدار مملوءة ذهبا لينفقه، وتمناها آخر مملوءة جواهر ليتصدق بها. أمنيات كريمة، لكن عمر كان يريد أن تمتلئ الدار بشيء أغلى.\n\nلو كانت الأمنية لك، فبماذا تملأ هذه الدار؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_وعبر #عمر_بن_الخطاب #أمنية\n\n━━━━━━━━━━━━\n\n💭 A house full of gold, and still not the wish that Umar was waiting for\n\nIn a quiet gathering, Umar ibn al-Khattab asks those around him what they wish for. One wants the house full of gold to spend for good, another wants it full of emeralds and pearls to give away. Generous wishes, but Umar has something more precious in mind.\n\nIf the wish were yours, what would you fill this house with? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-04T18:00:00+00:00",
+   "story": "r07",
+   "film": "r07w",
+   "ledger_key": "r07w",
+   "creative_id": "cmy1hlzjx05q80utj5dywvm3o",
+   "name": "قصص حقيقية - كل شيء يتحرك - r07w",
+   "title": "كل شيء يتحرك",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-04T18:00:00+00:00",
+   "story": "r07",
+   "film": "r07r",
+   "ledger_key": "r07r",
+   "creative_id": "cmy1hn1iz05qn0utj69o9p3fc",
+   "name": "قصص حقيقية - كل شيء يتحرك - r07r",
+   "title": "كل شيء يتحرك",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🌀 فجأة صار كل شيء أمامه ينزلق من أعلى إلى أسفل\n\nشاب مثقف يحمل الدكتوراه وعاش في فرنسا، لم يحرم نفسه من شيء. وفجأة لم يعد يستطيع أن يمشي إلا على عكازين. زار ثلاثين طبيبا في دمشق، واجتمع لأجله المختصون في فرنسا، ثم عاد إلى بيته. ومقابل بيته مسجد.\n\nما الباب القريب منك الذي لم تطرقه بعد؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #العودة_إلى_الله #النابلسي\n\n━━━━━━━━━━━━\n\n🌀 Suddenly everything before his eyes was sliding from top to bottom\n\nA young man with a doctorate, a life in France, and nothing he had ever denied himself. Suddenly he can walk only on crutches. Thirty doctors in Damascus and a meeting of specialists in France later, he comes home. Opposite his house there is a mosque.\n\nWhich door near you have you never knocked on? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-05T18:00:00+00:00",
+   "story": "s06",
+   "film": "s06w",
+   "ledger_key": "s06w",
+   "creative_id": "cmy1l6ja905x60utjrs43wvf7",
+   "name": "قصص حقيقية - ملعقة ملح - s06w",
+   "title": "ملعقة ملح",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-05T18:00:00+00:00",
+   "story": "s06",
+   "film": "s06r",
+   "ledger_key": "s06r",
+   "creative_id": "cmy1l6qsc05xk0utjxu7qy2i3",
+   "name": "قصص حقيقية - ملعقة ملح - s06r",
+   "title": "ملعقة ملح",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🧂 سألوه: لماذا طلقتها؟ فقال: كان الملح زائدا في الطعام!\n\nبدأت الحكاية بلقمة وكلمة: الملح زائد. قالت: لا، ليس زائدا. ثم كلمة وراء كلمة، حتى دخلت الأمهات في الموضوع وضاق البيت بأهله. وعلى المائدة كان هناك كأس ماء لم ينتبه إليه أحد..\n\nمتى كان السكوت أجمل رد في بيتكم؟ 👇\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #الحياة_الزوجية #التغافل #الأسرة\n\n━━━━━━━━━━━━\n\n🧂 They asked him: why did you divorce her? He said: there was too much salt in the food!\n\nIt began with one bite and one word: too salty. No, it is not, she said. Then word followed word, until even the mothers were part of it and the house was too small for everybody. And all that time a glass of water stood on the table, and nobody noticed it.\n\nWhen was silence the best answer in your home? 👇\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-06T18:00:00+00:00",
+   "story": "r03",
+   "film": "r03w",
+   "ledger_key": "r03w",
+   "creative_id": "cmy1p9ag7063t0utjwfzke6ed",
+   "name": "قصص حقيقية - عجين تحت الحذاء - r03w",
+   "title": "عجين تحت الحذاء",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-06T18:00:00+00:00",
+   "story": "r03",
+   "film": "r03r",
+   "ledger_key": "r03r",
+   "creative_id": "cmy1p9plx06470utji3cv516g",
+   "name": "قصص حقيقية - عجين تحت الحذاء - r03r",
+   "title": "عجين تحت الحذاء",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🍬 كل يوم طائرة محملة بحلوياته.. ثم وضع العجين على الأرض!\n\nصاحب معمل للحلويات في أوج نجاحه، تخرج من عنده كل يوم طائرة محملة إلى بلاد أخرى. دخل يوما إلى معمله فرأى بعض عماله لا يجيدون العجن. لم يعلمهم بيديه، بل وضع كتلة العجين على الأرض، وعركها بحذائه أمامهم، وقال: هكذا يعرك العجين!\n\nكيف يعلم صاحب العمل الناجح عماله من غير أن يكسرهم؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_واقعية #التواضع #احترام_النعمة\n\n━━━━━━━━━━━━\n\n🍬 A plane full of his sweets every day.. then he put the dough on the floor!\n\nThe owner of a sweets workshop is at the height of his success: every day a plane full of his boxes leaves for other countries. One day he walks in and sees that some of his workers do not knead the dough well. He does not show them with his hands. He puts the lump of dough on the floor, kneads it with his shoes in front of them, and says: this is how dough is kneaded!\n\nHow does a good employer teach his workers without breaking them? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  }
+ ]
+}
