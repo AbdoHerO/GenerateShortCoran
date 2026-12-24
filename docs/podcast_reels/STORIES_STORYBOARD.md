@@ -49,15 +49,19 @@ car (inside, driving to the right), villa (front of a house), kitchen, hall (cel
 - A vehicle that passes or arrives: `car`, `bus`, `pickup`, `ambulance` at depth 1 with `move`; hide the people who get in, show them when they get out.
 
 ### Where things stand in the new places (x in stage px)
-**shadow_play.** Night: `mood night` with `light` 0.5–0.65 is the strongest picture (windows, lanterns, fire glow, the moon). Lamps and fires die below 0.3.
-- old_town: lit door at 20 (ajar), arch with a lantern in the middle (540), second door at 1040; desktop also a well at 1400, doors at −520 and 1510. `extras` walk.
-- old_room: people sit on the floor anywhere 200–800, chest 900–1150, book stand 836, door to the yard −150.
-- palace: the governor's empty seat in the middle (540, behind the people: keep 430–650 free to show it); people sit on the floor at 100–300 and 780–980.
-- river: people stand on the bank; steps to the water and the moon's path at 240–780, loaded boat at 130, boat with a lantern at 1000.
-- camp: fire at 540 (burns with light > 0.3), coffee pots 700–850; people sit on the floor at 150–400 and 700–950.
-- corridor: three waiting chairs, people sit without a prop at 280, 436, 592 (desktop also 1504, 1660); door −30, reception far behind at 800–1300.
-- lie: in bedroom and hospital the sleeper goes to the pillow of the bed by itself (within 400 px); with `bed` or `stretcher` the head goes to its pillow. Sit up with `pose sit`.
-
+**shadow_play.** Actors are always in front of the furniture. Night: `mood night` with `light` 0.5–0.7 is the strongest picture; lamps and fires need more than 0.3.
+- old_town: lit door 170, arch 550, second door 925, bench with the cat 850–1090; desktop also a well 1280, doors −175 and 1230. `extras` walk (also in river, corridor, hall, farm).
+- old_room: door 65, cushions 230–750 (people sit on the floor), book stand 810, chest 945.
+- palace: the governor's empty seat 540 (keep 430–650 free to show it); guests sit on the floor at 100–300 and 780–980.
+- river: steps to the water 325–755, loaded boat 315, boat with a lantern 1130–1210, palms 120 and 965.
+- camp: fire 540, coffee pots 700–850; people sit on the floor at 150–400 and 700–950.
+- corridor: chairs 297, 440, 582 (no chair prop needed), double door 160, reception 710–1100; desktop also a door at 1280.
+- farm: house door 830, free space 150–900, water channel from 505 down to the left.
+- car: seats 250, 540, 830 (desktop also −40), all facing right. villa: front door 285, garden gate 140–415, drive gate 730–1050; a car fits at 700–1300 in depth 1.
+- shop: counter 220–645 with the scale 360, street door 780–975; stand at 650–1000. kitchen: chairs 607 (faces right) and 931 (faces left), table between, stove 450.
+- hall: chairs 168 (faces left) and 912 (faces right), free middle 250–850; desktop also chairs −195 and 1275.
+- lie: the bed's centre is 728 (bedroom) and 724 (hospital), head on the right; the sleeper goes there by itself; with `bed` or `stretcher` the head goes to its pillow.
+- `door` is an old plank door with warm light in the historical places. Small things in a hanging hand (ring, dates, purse) are hardly seen: `carry`, `give` or a close shot.
 
 **cinematic_25d.**
 - corridor: chairs at 120, 245, 365 (no chair prop needed), door ≈960, the lit passage at 480–800 (desktop: doors at −260 and 1730, second row of chairs 1180–1470 further back).
@@ -68,6 +72,16 @@ car (inside, driving to the right), villa (front of a house), kitchen, hall (cel
 - farm: water channel at 580–690 behind the people; farmhouse behind 750–1150; baskets at 960 and 1050.
 - lie: on a `bed`, or in bedroom and hospital, the head comes on the pillow by itself (within ≈340 px); in home the sofa; in majlis, camp and other rooms a mat and a blanket appear; outdoors the
   person lies on the ground without a blanket.
+
+**diorama_3d.**
+- villa: front door 240, gate 1100–1500 (desktop) open to the street, a car fits at 700–1300. No built-in seat.
+- corridor: chairs at 280, 436, 592 (desktop also 1504, 1660), sitting there needs no chair; door −30; opening to the reception 756–1326: keep 700–1300 fairly free. `extras` walk far behind.
+- farm: farmhouse door −270, hay −210…−75, field 150–870, water channel 1005, beehives 1146 and 1356; work in front of any of them.
+- shop: street door 114; counter 490–1080 with the scale at 924: the merchant stands BEHIND it with `depth: 2`, x 600–850, the customer in lane 0 at 250–450; sacks at 385, 1125, 1230.
+- car: seats 250, 540, 830 (desktop also −40), no chair; who sits at 830 holds the wheel by himself; `still: true` works; at night (`light` 0.3) the street lamps sweep through.
+- camp: fire 540 (burns from light ≈0.4), coffee pots 700–850; floor seats 150–400 and 700–950; tent poles near 540 and 1000.
+- lie: in bedroom and hospital cast the sleeper at 200–500 (he goes to the pillow, the bed turns along the stage; `pose sit` afterwards = on the edge of the bed), helpers at 750 or more; prop `bed`
+  within 300 px; elsewhere a mattress appears. A sleeper is ≈540 px long.
 
 ## 3. The reel
 A story of up to 178 s: the reel is the whole story, write nothing. A longer one: choose the parts that tell it completely:

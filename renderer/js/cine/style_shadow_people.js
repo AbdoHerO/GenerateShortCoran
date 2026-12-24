@@ -1,6 +1,6 @@
 // shadow_play backend: jointed cut-leather puppets driven by the core's pose (290-unit figure, origin at the feet, facing right).
 // FACELESS: the face is one plain oval of bare hide. Headwear and hijab stay outside it; no line, hole or band is ever cut in it.
-import { TAU, clamp, lerp, P, cr, pg, rr, dot, dots, row, almond, star, rosette, limb, ell, hull, mix, Pen, LN, QN, EDGE } from './style_shadow_lib.js';
+import { TAU, clamp, lerp, P, cr, rr, dot, dots, row, almond, star, rosette, limb, ell, hull, mix, Pen, LN, QN, EDGE } from './style_shadow_lib.js';
 import { hands } from '../puppet.js';
 
 const MAD = '#B8301C', TEA = '#17807A', SAF = '#E0982A', IND = '#36489A', CREAM = '#F1DFB6', BRN = '#6A3A1E';
@@ -47,11 +47,12 @@ const Q = {
   hoodH: dots([[-20, -12, 1], [-22.5, -5, 1], [-23, 2.5, 1], [-22, 10, 1], [-18, 16.5, 1]]),
 };
 const faceW = P((p) => ell(p, 7.5, 0, 13.2, 17)), faceM = P((p) => ell(p, 2, 0, HX, HY));
-const HANDS = { point: 'finger', stop: 'palm', wave_small: 'palm', wave_big: 'palm', open: 'palm', chest: 'palm', shrug: 'palm', celebrate: 'palm', push: 'palm', beckon: 'palm', clap: 'palm', give: 'palm', reach: 'palm', shake: 'palm', talk: 'palm', head_in_hands: 'palm' };
+const HANDS = { point: 'finger', stop: 'palm', wave_small: 'palm', wave_big: 'palm', open: 'palm', chest: 'palm', shrug: 'palm', celebrate: 'palm', push: 'palm', beckon: 'palm', clap: 'palm', give: 'palm', reach: 'palm', shake: 'palm', talk: 'palm', head_in_hands: 'palm', cradle: 'palm', help_up: 'palm', hold_hand: 'palm', hug: 'palm', wipe_tears: 'palm' };
 const rot = (x, y, a) => { const c = Math.cos(a), s = Math.sin(a); return [x * c - y * s, x * s + y * c]; };
 
 // flat = one tone, no cuts: the small passers-by far behind
 export function drawPerson(g, a, drawHeld = null, flat = null) {
+  if (a.lie > 0.001) return drawLying(g, a, drawHeld);
   const C = lookOf(a.kind, a.look), pen = new Pen(g); pen.lw = 1.7; let p = a.pose;
   if (C.cane && !a.two) { const w = clamp((0.62 - p.aFar) / 0.2) * clamp((1.1 - p.eFar) / 0.3); p = { ...p, aFar: lerp(p.aFar, 0.5 + 0.12 * Math.sin(p.aFar * 3), w), eFar: lerp(p.eFar, 0.5, w) }; }
   const F = (path, col, holes) => { if (flat) { g.fillStyle = flat; g.fill(path); } else pen.cut(path, col, { holes }); };
@@ -141,3 +142,17 @@ export function drawPerson(g, a, drawHeld = null, flat = null) {
 }
 // screen anchors for the control rods, in figure units
 export function rodPoints(a) { const p = a.pose, h = hands(p), sh = rot(0, -104, p.lean); return { hand: h.near, back: { x: sh[0] - 14, y: -124 - (p.bob || 0) + (p.drop || 0) + sh[1] + 34 } }; }
+// Lying on the back, the head on the pillow (behind, at -x), a blanket up to the chest. a.bed = [height of the bed, colour of the
+// blanket] in figure units. Between standing (or sitting) and lying the whole figure tilts about its hips and the blanket comes up.
+const smooth = (u) => u * u * (3 - 2 * u);
+function drawLying(g, a, drawHeld) {
+  const u = smooth(clamp(a.lie)), p = a.pose, L = (k, to) => lerp(p[k] || 0, to, u), [top, col] = a.bed || [a.seatH || 60, CREAM], breath = (p.bob || 0) * 0.5, hip = lerp(124 + (p.bob || 0) - (p.drop || 0), top + 19, u), still = a.gesture ? 0 : u;
+  const q = { ...p, bob: 0, drop: 0, lean: L('lean', 0), head: L('head', 0.2), tNear: L('tNear', 0.35), kNear: L('kNear', 0.65), tFar: L('tFar', 0.12), kFar: L('kFar', 0.25), aNear: lerp(p.aNear, 0.12, still), eNear: lerp(p.eNear, 0.3, still), aFar: lerp(p.aFar, 0.05, still), eFar: lerp(p.eFar, 0.2, still) };
+  g.save(); g.translate(29 * u, -hip); g.rotate((-Math.PI / 2) * u); g.translate(0, 124); drawPerson(g, { ...a, lie: 0, pose: q, two: a.two || u > 0.3 }, drawHeld); g.restore();
+  const c = smooth(clamp((a.lie - 0.5) / 0.5)); if (c < 0.01) return;
+  // the blanket: over the chest, the knees, the feet, and down the side of the bed; its border is turned back
+  const pen = new Pen(g), y = -top - 19, x0 = lerp(136, -44, c), X = (x) => Math.max(x, x0), b = breath; pen.lw = 1.9;
+  pen.cut(cr([x0, y - 21 - b, 1], [X(-14), y - 25 - b], [X(22), y - 27], [X(62), y - 43], [X(96), y - 36], [X(126), y - 40], [153, y - 33], [161, y + 2], [157, -top + 26, 1], [X(94), -top + 31], [X(46), -top + 27], [X(0), -top + 31], [x0 - 3, -top + 27, 1]), col, { holes: P((r) => { for (let x = X(-14); x < 146; x += 22) { star(r, x, -top - 2, 5.6, 2.6); dot(r, x + 11, -top + 17, 1.5); } }) });
+  for (const [x, k] of [[58, -7], [112, 5]]) if (x > x0 + 8) pen.line(QN(x, y - 34, x + k, y - 6, x + k * 1.6, -top + 20), EDGE, 1.6, 0.4);
+  pen.cut(cr([x0 - 7, y - 22 - b, 1], [x0 + 9, y - 24 - b, 1], [x0 + 11, y], [x0 + 8, -top + 28, 1], [x0 - 9, -top + 28, 1], [x0 - 8, y]), mix(CREAM, col, 0.12), { holes: dots(row(-top - 34, -top + 18, 0, 9).map(([v]) => [x0 + 1, v, 1.2])) });
+}
