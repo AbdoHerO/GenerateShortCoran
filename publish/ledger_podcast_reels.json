@@ -2071,6 +2071,38 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy1qxtje066n0utjfaogqfdx",
   "video_sha256": "96c7ebb01af3d4be144ce4376da2067a324edf2b46eca6d480ef79fb6ad75b44"
  },
+ "m04r": {
+  "creative": "قصص حقيقية - أجرة من تمر - m04r",
+  "import_id": "cmy1ueoob05ni3dqb4ap55d0d",
+  "published_at": "2026-12-24T17:42:03+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1um9ve06c10utjq386hmrg",
+  "video_sha256": "33f044ce8e57d30d8ef51869ef9c642ede3bc4c435f788147514cb86ae3201d4"
+ },
+ "m04w": {
+  "creative": "قصص حقيقية - أجرة من تمر - m04w",
+  "import_id": "cmy1ueoob05ni3dqb4ap55d0d",
+  "published_at": "2026-12-24T17:42:03+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1ulu2206bn0utjqxodbnqi",
+  "video_sha256": "2996e90aed889abac312f7d6edc5f8106e9ab9c7cb327eab024f4f36302c95a2"
+ },
+ "m05r": {
+  "creative": "قصص حقيقية - تلميذ بلا أجرة - m05r",
+  "import_id": "cmy1tq5y405n83dqbo5qhceyd",
+  "published_at": "2026-12-24T17:30:41+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1u77te06a50utj7am7xqkc",
+  "video_sha256": "52d276909e714896e41bf669f2a7d8a5f51ff0a08ff5afd834a6f16562c50923"
+ },
+ "m05w": {
+  "creative": "قصص حقيقية - تلميذ بلا أجرة - m05w",
+  "import_id": "cmy1tq5y405n83dqbo5qhceyd",
+  "published_at": "2026-12-24T17:30:41+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1u4w4c069r0utjw4llr1zw",
+  "video_sha256": "8a5aa20f360713ee4b5e587f2e7cf5b67134fd47879731447ea2a72bc6368003"
+ },
  "m07r": {
   "creative": "قصص حقيقية - دمعة ثم ابتسامة - m07r",
   "import_id": "cmy1o7jhe05m93dqbk5a4bvq8",
@@ -2575,6 +2607,22 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy1i5rga05s60utje6om4awg",
   "video_sha256": "5f3a3f3f5035cacde7983384bca5aa377deec3a6aed7f813bcc2b8f61326e65e"
  },
+ "s03r": {
+  "creative": "قصص حقيقية - يمين أبي بكر - s03r",
+  "import_id": "cmy1u858m05nd3dqbydgbgzy5",
+  "published_at": "2026-12-24T17:35:46+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1ueb1606b30utj0e5x7h4r",
+  "video_sha256": "c6f60a565453bb224d9a7e946316be93d93685578de05376eee636dba0f1d49a"
+ },
+ "s03w": {
+  "creative": "قصص حقيقية - يمين أبي بكر - s03w",
+  "import_id": "cmy1u858m05nd3dqbydgbgzy5",
+  "published_at": "2026-12-24T17:35:46+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1udxvq06ap0utjv3jag25j",
+  "video_sha256": "21345bae4452af736f3e6096862794f20feb1797f3103968bec9ad1c9167d2ed"
+ },
  "s04r": {
   "creative": "قصص حقيقية - زيارة وداع - s04r",
   "import_id": "cmy1gtuoh05ka3dqbow0pq2z3",
@@ -2622,6 +2670,22 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy1l6ja905x60utjrs43wvf7",
   "video_sha256": "d844a9fc063b22b1bf3f3b91057afeba70b821d8b651bd16ded80054206e6ce8"
+ },
+ "t01r": {
+  "creative": "قصص حقيقية - واحد من ثلاثين - t01r",
+  "import_id": "cmy1tanvs05n33dqbbt0fr93k",
+  "published_at": "2026-12-24T17:16:39+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1tp6ej06970utjc9fcm3in",
+  "video_sha256": "1073c672a5b19523d95ec11952330e0c6ab7e3341f2ee0a450fc8a037fddce86"
+ },
+ "t01w": {
+  "creative": "قصص حقيقية - واحد من ثلاثين - t01w",
+  "import_id": "cmy1tanvs05n33dqbbt0fr93k",
+  "published_at": "2026-12-24T17:16:39+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1tm0d9068t0utjegizz4rf",
+  "video_sha256": "a1620721bb102476076920327b9abd657fe97b59bb8a6b1ffb5d939a3f99a848"
  },
  "t02r": {
   "creative": "قصص حقيقية - وعد الطبيب - t02r",

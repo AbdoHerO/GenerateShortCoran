@@ -411,9 +411,11 @@ function drawCover(t) {
   const a = t < D.cover ? 1 : 1 - (t - D.cover) / 0.45; if (a <= 0) return; const c = CAP(), dk = B.LOOK?.cover || '#0c0910';
   ctx.save(); ctx.globalAlpha = a; const g = ctx.createLinearGradient(0, 1080, 0, H); g.addColorStop(0, rgba(dk, 0)); g.addColorStop(0.26, rgba(dk, 0.82)); g.addColorStop(1, rgba(dk, 0.96)); ctx.fillStyle = g; ctx.fillRect(0, 1080, W, H - 1080);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
-  ctx.font = '700 52px "Tajawal"'; ctx.fillStyle = c.key; ctx.fillText(D.series, 540, 1300); const sw = ctx.measureText(D.series).width / 2 + 34;
-  ctx.strokeStyle = rgba(c.key, 0.7); ctx.lineWidth = 2.5; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(540 + s * sw, 1300); ctx.lineTo(540 + s * (sw + 96), 1300); ctx.stroke(); }
   let px = 158; ctx.font = `700 ${px}px "Aref Ruqaa"`; const w = ctx.measureText(D.title).width; if (w > 930) { px = Math.floor(px * 930 / w); ctx.font = `700 ${px}px "Aref Ruqaa"`; }
+  const ys = Math.min(1300, 1474 - ctx.measureText(D.title).actualBoundingBoxAscent - 42), title = ctx.font;   // tall letters stay clear of the series name
+  ctx.font = '700 52px "Tajawal"'; ctx.fillStyle = c.key; ctx.fillText(D.series, 540, ys); const sw = ctx.measureText(D.series).width / 2 + 34;
+  ctx.strokeStyle = rgba(c.key, 0.7); ctx.lineWidth = 2.5; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(540 + s * sw, ys); ctx.lineTo(540 + s * (sw + 96), ys); ctx.stroke(); }
+  ctx.font = title;
   ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 26; ctx.fillStyle = c.ink; ctx.fillText(D.title, 540, 1474); ctx.shadowBlur = 0;
   ctx.font = '700 38px "Tajawal"'; ctx.fillStyle = rgba(c.ink, 0.82); ctx.fillText(D.credit, 540, 1604); ctx.restore();
 }
