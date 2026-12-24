@@ -1,4 +1,4 @@
-# True stories: progress (generated 2026-12-24 21:10 UTC by `pipeline/tales_progress.py`)
+# True stories: progress (generated 2026-12-24 21:26 UTC by `pipeline/tales_progress.py`)
 
 `built` counts films on this machine (out/ is not committed); `draft` = uploaded to Creative Hub (`publish/ledger_podcast_reels.json`).
 
@@ -34,7 +34,7 @@
 | e03 | صدقة ردت العافية | 178 s | 174 s | cinematic_25d | yes | PASSED | yes | draft | draft v2 |
 | e04 | بلال النمساوي | 177 s | 172 s | diorama_3d | yes | PASSED | yes | draft | draft v2 |
 | e05 | بعد عشرين سنة | 174 s | 174 s | diorama_3d | yes | PASSED | yes | draft | draft |
-| t01 | واحد من ثلاثين | 549 s | 172 s | cinematic_25d | yes | PASSED | yes | draft | draft |
+| t01 | واحد من ثلاثين | 549 s | 172 s | cinematic_25d | yes | PASSED | yes | draft | draft v2 |
 | t02 | وعد الطبيب | 250 s | 172 s | cinematic_25d | yes | PASSED | yes | draft | draft v2 |
 | t03 | أمي التي لم أعرفها | 253 s | 173 s | shadow_play | yes | PASSED | yes | draft v2 | draft v2 |
 | t04 | البحث عن فرح | 621 s | 171 s | diorama_3d | yes | PASSED | yes | draft | draft |
