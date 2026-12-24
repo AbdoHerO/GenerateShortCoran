@@ -10,5 +10,5 @@ SHOTS = {"f": CAMS["f"]}
 
 
 def build(s):
-    p.place(s, tint=(1.10, 1.04, 0.98), far=(0.105, 0.100, 0.170)); p.bed(s, 9.0, thick=0.42); p.fire_lamps(s, 2600); s.light(hdr="qwantani_dusk_2_puresky", turn=230, seen=0.050, fill=0.050, sun=0.10, sun_col=(0.60, 0.70, 1.0), sun_dir=(0.30, 0.10, -0.90), sky_tint=(0.72, 0.92, 1.36), exposure=0.25); v.bpy.data.objects["sun"].data.angle = math.radians(40); h.tip(5)
+    p.place(s, tint=(1.10, 1.04, 0.98), far=(0.105, 0.100, 0.170)); p.bed(s, 9.0, thick=0.42); p.fire_lamps(s, 2600); s.light(hdr="qwantani_dusk_2_puresky", turn=230, seen=0.030, fill=0.045, sun=0.10, sun_col=(0.60, 0.70, 1.0), sun_dir=(0.30, 0.10, -0.90), sky_tint=(0.60, 0.88, 1.34), exposure=0.25); v.bpy.data.objects["sun"].data.angle = math.radians(40); h.tip(5)
     v.haze((0.050, 0.046, 0.080), 170, 0.62); v.fold(s, p.FOLD)

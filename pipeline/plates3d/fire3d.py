@@ -65,6 +65,12 @@ def paint(T):
     T = np.clip(T, 0, 1); p = [s[0] for s in STOPS]; q = np.clip(T * 1.10, 0, 1) ** .92; c = np.stack([np.interp(q, p, [s[1][i] for s in STOPS]) for i in range(3)], -1); a = np.clip((T - .045) / .36, 0, 1) ** 1.25 * .97; return np.dstack([c, a * 255])
 
 
+def foot():
+    """The fire does not stand on a straight line: its lower edge is a shallow bow with small tongues, and it is soft."""
+    x = np.arange(WX); u = (x - WX / 2) / (WX / 2); rg = np.random.default_rng(12); n = sum(a * np.interp(x / WX * m, np.arange(m + 1), rg.random(m + 1)) for m, a in ((9, 26), (23, 15), (51, 8))); y = 2 + 46 * u ** 2 + n - 12
+    return np.clip((WY - 1 - np.arange(WY)[:, None] - y[None]) / 20, 0, 1) ** 1.3
+
+
 def run(out, k, sub):
     t0 = time.time(); f = Flow(k); dt = 1 / FPS / sub; warm = int(3.2 * FPS); H = []
     for i in range(warm + N + FADE):
@@ -74,10 +80,10 @@ def run(out, k, sub):
             T = f.T[:, :int(WY * k)].T[::-1]; H.append(zoom(T, 1 / k, order=1)[:WY, :WX] if k != 1 else T)
         if i % 40 == 0:
             print(i, round(time.time() - t0), "s, top", round(float((f.T > .1).any(0).nonzero()[0].max()) / k / PPM, 2) if (f.T > .1).any() else 0, "speed", round(float(np.abs(f.v).max()), 1), flush=True)
-    shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); y = np.arange(WY)[:, None]; x = np.arange(WX)[None]; edge = np.clip(np.minimum(x, WX - 1 - x) / 26, 0, 1) * np.clip(y / 40, 0, 1)
+    shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); y = np.arange(WY)[:, None]; x = np.arange(WX)[None]; edge = np.clip(np.minimum(x, WX - 1 - x) / 26, 0, 1) * np.clip(y / 40, 0, 1); mask = foot()
     for i in range(N):
-        T = H[i] if i >= FADE else (lambda w: H[i] * w + H[N + i] * (1 - w))(.5 - .5 * np.cos(np.pi * (i + .5) / FADE)); Image.fromarray(paint(T * edge).round().astype(np.uint8)).save(out / f"{i:03d}.png")
-    (out / "meta.json").write_text(json.dumps({"n": N, "fps": FPS, "w": WX, "h": WY, "ppm": PPM, "foot": [WX / 2, WY - 6]})); print("done", round(time.time() - t0), "s")
+        T = H[i] if i >= FADE else (lambda w: H[i] * w + H[N + i] * (1 - w))(.5 - .5 * np.cos(np.pi * (i + .5) / FADE)); Q = paint(T * edge); Q[..., 3] *= mask; Image.fromarray(Q.round().astype(np.uint8)).save(out / f"{i:03d}.png")
+    (out / "meta.json").write_text(json.dumps({"n": N, "fps": FPS, "w": WX, "h": WY, "ppm": PPM, "foot": [WX / 2, WY - 22]})); print("done", round(time.time() - t0), "s")
 
 
 if __name__ == "__main__":
