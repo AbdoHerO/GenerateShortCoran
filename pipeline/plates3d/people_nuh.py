@@ -90,7 +90,7 @@ def a_laugh(t, w):
 def a_sit(t, w):
     """On the ground, the legs crossed before him, the hands in his lap; only his breath and a small move of the head."""
     u = float(sm(-3.4, -1.6, t)); s = math.sin(2 * math.pi * t / 3.8)
-    S = dict(pel=V(0, .02, -.775), pelR=V(0, 4, 0), spi=V(0, 9, 0), che=V(0, 6 - .9 * s, 0), hed=V(*w.get("look", (0, 0, 0))) * .8 + V(4.0 * s, 4 + .8 * s, 0), HL=V(.17, -.30, .40), HR=V(-.17, -.30, .40), PL=V(.9, .35, .1), PR=V(-.9, .35, .1), FL=V(-.7, -.6, -.35), FR=V(.7, -.6, -.35), NL=V(-.3, 0, -.95), NR=V(.3, 0, -.95),
+    S = dict(pel=V(0, .02, -.775), pelR=V(0, 4, 0), spi=V(0, 9, 0), che=V(0, 6 - .9 * s, 0), hed=V(*w.get("look", (0, 0, 0))) * .8 + V(-5 + 12 * min(1, max(0, t / 1.9)), 4 + .8 * s, 0), HL=V(.17, -.30, .40), HR=V(-.17, -.30, .40), PL=V(.9, .35, .1), PR=V(-.9, .35, .1), FL=V(-.7, -.6, -.35), FR=V(.7, -.6, -.35), NL=V(-.3, 0, -.95), NR=V(.3, 0, -.95),
              AL=V(-.12, -.34, .10), AR=V(.12, -.30, .10), foL=V(58, 0, 0), foR=V(-58, 0, 0), shL=V(0, -.004, .004 * s), shR=V(0, -.004, .004 * s)); return mix(P_(), P_(**S), u)
 
 
@@ -98,7 +98,7 @@ def a_listen(t, w):
     """As a_sit, seen from the front (Ibrahim, Parts 1 and 2): he looks up a little at the one who speaks and slowly turns his head; he breathes. One man has
     both hands in his lap, the other (`knee`) sits a little more forward with his right hand on his knee."""
     q = min(1, max(0, t / 2.4)); s = math.sin(2 * math.pi * q); k = w.get("knee"); p = a_sit(-1.0, w); u = float(sm(-3.4, -1.6, t)); h = P.solve(p)["pelvis"][1]; look = V(*w.get("look", (0, 0, 0)))
-    S = dict(che=V(0, (8 if k else 3) - 1.3 * s, 0), hed=look + V(-3 + 8 * q, -5 + .9 * s - 1.5 * q, 1.5 * q), shL=V(0, -.004, .005 * s), shR=V(0, -.004, .005 * s), cL=V(0), cR=V(0), HL=h + V(.055, -.265, .070), HR=h + V(-.060, -.242, .058), PL=V(.95, .20, -.15), PR=V(-.95, .20, -.15),
+    S = dict(che=V(0, (8 if k else 3) - 1.3 * s, 0), hed=look + V(-6 + 14 * q, -5 + .9 * s - 3 * q, 2 * q), shL=V(0, -.004, .005 * s), shR=V(0, -.004, .005 * s), cL=V(0), cR=V(0), HL=h + V(.055, -.265, .070), HR=h + V(-.060, -.242, .058), PL=V(.95, .20, -.15), PR=V(-.95, .20, -.15),
              FL=V(-.86, -.42, -.18), FR=V(.86, -.42, -.18), NL=V(-.10, -.30, -.95), NR=V(.10, -.30, -.95))
     if k:
         S.update(HR=h + V(-.300, -.200, .072), PR=V(-.70, .40, -.50), FR=unit(V(-.42, -.84, -.30)), NR=unit(V(-.05, -.32, -.94)), HL=h + V(.035, -.255, .062))
@@ -231,9 +231,14 @@ def calm(rs, action):
     return rs
 
 
+def rest_cloth(rs, MS, w):
+    """A man who sits: the cloth of the first drawing goes with his breath and nothing else, so that no fold creeps from one drawing to the next."""
+    R = P.robe(w); K = [skin(R["v"], R["W"], P.BB, M) for M in MS]; return np.array([rs[0] + k - K[0] for k in K])
+
+
 def _simulate(man, action, times=None, tag=None):
     rs, hs, MS, PS = _cloth(man, action, times, tag)
-    rs = calm(rs, action) if action == "point" else rs
+    rs = calm(rs, action) if action == "point" else rest_cloth(rs, MS, P.MEN[man]) if action in ("sit", "listen") else rs
     return (sleeves(rs, MS, P.MEN[man]) if action in ("ears", "cover", "point", "laugh", "talk") else rs), hs, MS, PS
 
 
