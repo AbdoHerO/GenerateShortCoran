@@ -2287,6 +2287,22 @@
   "url": "https://creatives.abdocloud.com/creatives/cmxzqhgml03uo0utj5t99ctzj",
   "video_sha256": "29f65fa5a6bb13a321bd081b9aae1abb3950f7e9ae0dd454b76263060e7c925c"
  },
+ "r04r": {
+  "creative": "قصص حقيقية - أرض بربع الثمن - r04r",
+  "import_id": "cmy1h8gwn05kf3dqbrgpmfthd",
+  "published_at": "2026-12-24T11:38:58+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1hljxh05pt0utjs1xq8cpo",
+  "video_sha256": "b19cb444651b754f5b735f979e535de0e9aeca0cd80c4e75959bb173e6110f25"
+ },
+ "r04w": {
+  "creative": "قصص حقيقية - أرض بربع الثمن - r04w",
+  "import_id": "cmy1h8gwn05kf3dqbrgpmfthd",
+  "published_at": "2026-12-24T11:38:58+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1hl2t505pf0utj6snjfpoh",
+  "video_sha256": "c06bfd85a1a5d445d561b3f90cb808b8bc2792b51575a2fb6a9664327edaceb7"
+ },
  "r05r": {
   "creative": "قصص حقيقية - رداء الملك - r05r",
   "import_id": "cmy1g7qpl05k53dqb56b30ozr",
@@ -2302,6 +2318,22 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy1gqk2j05ls0utjz2w8m9bg",
   "video_sha256": "4a3dea956dafb0bd5c052ad611a0f35f637f09b1cdd192a0f29b79e6fe4c9341"
+ },
+ "r07r": {
+  "creative": "قصص حقيقية - كل شيء يتحرك - r07r",
+  "import_id": "cmy1h8gwn05kf3dqbrgpmfthd",
+  "published_at": "2026-12-24T11:38:58+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1hn1iz05qn0utj69o9p3fc",
+  "video_sha256": "17032502d605fabe2c2ba36c9319371dfe791a3c4f7a4975d25d01cce290805e"
+ },
+ "r07w": {
+  "creative": "قصص حقيقية - كل شيء يتحرك - r07w",
+  "import_id": "cmy1h8gwn05kf3dqbrgpmfthd",
+  "published_at": "2026-12-24T11:38:58+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1hlzjx05q80utj5dywvm3o",
+  "video_sha256": "99dddc90395ec0b63d341865909a8c3fef27377e3ae3ee5be0b41937f45b193f"
  },
  "r10r": {
   "creative": "قصص حقيقية - شاة من القطيع - r10r",

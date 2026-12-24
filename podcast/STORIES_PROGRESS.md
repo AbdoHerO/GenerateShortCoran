@@ -1,13 +1,13 @@
-# True stories: progress (generated 2026-12-24 11:28 UTC by `pipeline/tales_progress.py`)
+# True stories: progress (generated 2026-12-24 11:39 UTC by `pipeline/tales_progress.py`)
 
 `built` counts films on this machine (out/ is not committed); `draft` = uploaded to Creative Hub (`publish/ledger_podcast_reels.json`).
 
-**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 18 · uploaded 20 of 72
+**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 19 · uploaded 24 of 72
 
 | id | title | desktop | reel | style | words | gate | texts | desktop film | reel |
 |---|---|---|---|---|---|---|---|---|---|
 | s01 | عمل لا يعلمه أحد | 183 s | 172 s | shadow_play | yes | PASSED | yes | - | - |
-| s02 | العفو على الباب | 92 s | 92 s | shadow_play | yes | PASSED | yes | - | - |
+| s02 | العفو على الباب | 92 s | 92 s | shadow_play | yes | PASSED | yes | - | built |
 | s03 | يمين أبي بكر | 74 s | 74 s | diorama_3d | yes | PASSED | yes | - | - |
 | s04 | زيارة وداع | 155 s | 155 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | s05 | سر في المنور | 89 s | 89 s | diorama_3d | yes | PASSED | yes | draft | draft |
@@ -22,10 +22,10 @@
 | r01 | إبرة كل أسبوعين | 135 s | 135 s | cinematic_25d | yes | PASSED | yes | - | - |
 | r02 | قبر على الجبل | 95 s | 95 s | cinematic_25d | yes | PASSED | yes | - | - |
 | r03 | عجين تحت الحذاء | 77 s | 77 s | diorama_3d | yes | PASSED | yes | - | - |
-| r04 | أرض بربع الثمن | 105 s | 105 s | diorama_3d | yes | PASSED | yes | built | built |
+| r04 | أرض بربع الثمن | 105 s | 105 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | r05 | رداء الملك | 167 s | 167 s | shadow_play | yes | PASSED | yes | draft | draft |
 | r06 | رصاصة في السوق | 160 s | 160 s | cinematic_25d | yes | PASSED | yes | - | - |
-| r07 | كل شيء يتحرك | 148 s | 148 s | cinematic_25d | yes | PASSED | yes | built | built |
+| r07 | كل شيء يتحرك | 148 s | 148 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | r08 | على الطاولة خياران | 161 s | 161 s | diorama_3d | yes | PASSED | yes | - | - |
 | r09 | السهم العاشر | 97 s | 97 s | diorama_3d | yes | PASSED | yes | - | - |
 | r10 | شاة من القطيع | 49 s | 49 s | shadow_play | yes | PASSED | yes | draft | draft |
