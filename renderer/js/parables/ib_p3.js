@@ -7,7 +7,7 @@
 // to the wide land and the sky as they are: nobody and nothing else there. Every time comes from the words (render_data).
 //
 // SHOTS   cover   in the hall: his light, the men at the sides, the row of blocks
-//   place   «ولقد آتينا إبراهيم»           outside: the hall on its open land
+//   place   «ولقد آتينا إبراهيم»           outside: his light on the open land goes slowly towards the door of the hall
 //   ask     21:52                        in the hall, from the door: he before his people
 //   blocks  «ما هذه»                      from the side, along the row of blocks
 //   reply   21:53                        the other way, the bright door behind the men: they answer
@@ -15,7 +15,7 @@
 //   wrong   «في ضلال»                     from the side: he, the blocks behind him
 //   doubt   21:55                        the men look at one another
 //   sky     21:56                        the wide land and the sky
-//   bears   «وأنا على ذلكم»               in the hall: his light among the men; end card there
+//   bears   «وأنا على ذلكم»               his light before the open door, sky and earth behind him, no stone in the picture; end card there
 // YOUTUBE: his question is longer there: minds «وأين عقولكم» nearer to his light, carved «والحال أنكم» nearer to the blocks; again «قال لهم إبراهيم عليه الصلاة والسلام» his light; the sky comes at «بل ربكم»
 import { film, light, onWords, talk } from '../story3d.js';
 import { people } from '../people3d.js';
@@ -33,7 +33,7 @@ async function setup(K_, D) {
     doubt: said('قالوا: أهذا') - 0.30, sky: at('21:56', 0, 'بل ربكم', 0.18), bears: rec.length ? word('21:56', 8) - 0.10 : out - 1.4, end: out - 0.50 };
   if (!rec.length) { T.minds = said('وأين عقولكم') - 0.12; T.carved = said('والحال') - 0.10; T.again = said('عليه الصلاة') - 1.72; }
   const P = await people(K, CAST, { grade: INSIDE, sun: null, base: D.basePeople });
-  const st = () => F.sets.ib_hall, z = (id, q) => st().groundZ(id, ...q), TWO = [1.15, 8.95];                                      // TWO: where he stands at the end, free of the end card
+  const st = () => F.sets.ib_hall, z = (id, q) => st().groundZ(id, ...q), DOOR = [-0.22, 1.70];                                    // DOOR: where he stands at the end: before the open door, sky and earth behind him
   const him = (t, o = {}, q = HIM) => light('ibrahim', 0, { at: q, tilt: 0.02 * Math.sin(t * 1.3), ...o }), look = (id, sx, sy, base, q = HIM, up = 0.9) => aim(st(), id, [q[0], q[1], z(id, q) + up], sx, sy, base);
   const says = (t, a, b, k = 0.42) => k * talk(K, t, a, b), reads = (t, k = 0.38) => (rec.length ? k * onWords(Q, t) : 0);
   const motes = (c, api, t, q = [0, 6.5, 0.4], a = 0.10) => dust(c, K, api, t, { at: q, t0: -4, t1: dur, n: 70, spread: [4, 4.5], rise: 0.45, wind: 0.10, size: 0.30, a, life: 6, col: '246,232,206' }), air = (c, api, t) => { motes(c, api, t); airy(c, K, api, t, [0.2, 2.6, 0.1]); };
@@ -43,12 +43,14 @@ async function setup(K_, D) {
   // the men: [man, x, y, wool, options]. Two at his side in every shot of the hall: one man alone there could be taken for his father, who is not drawn
   const SIDES = [['villager1', -2.25, 9.00, 'a'], ['villager3', -2.06, 9.80, 'd', { mirror: true }], ['villager2', 1.92, 9.05, 'c'], ['villager3', 1.30, 9.75, 'b']], SOFT = [['villager1', -0.42, 5.15, 'd', { blur: 9, shade: 0.72 }], ['villager3', 1.98, 5.35, 'a', { blur: 9, shade: 0.72 }]];
   const FACING = [['villager1', 0.72, 4.05, 'a'], ['villager2', -1.14, 3.36, 'c'], ['villager3', 0.18, 2.35, 'd'], ['villager1', 2.02, 2.10, 'b'], ['villager2', -1.60, 6.15, 'b', { blur: 9, shade: 0.75 }]];      // before the door, turned to him
-  const PAIRS = [['villager1', 0.60, 4.15, 'a'], ['villager3', -0.92, 3.95, 'd'], ['villager1', 1.72, 2.10, 'c'], ['villager2', 0.42, 1.75, 'b'], ['villager2', -1.72, 6.05, 'b', { blur: 10, shade: 0.75 }]];        // two and two, each looks at the other
+  const PAIRS = [['villager1', 0.62, 2.95, 'a'], ['villager3', -0.86, 2.80, 'd'], ['villager1', 1.80, 1.45, 'c'], ['villager2', 0.40, 1.05, 'b'], ['villager2', -1.72, 6.05, 'b', { blur: 10, shade: 0.75 }]];        // two and two, each looks at the other; far enough for the text box to reach their feet only
+  const ENDS = [['villager1', 2.25, 2.90, 'a'], ['villager3', 1.75, 2.10, 'd', { mirror: true }], ['villager2', -1.42, 2.30, 'c']];
+  const way = (t) => { const e = K.prog(t, T.place - 1, T.ask + 2); return [L(5.0, 1.45, e), L(-4.4, -1.55, e)]; };                                // outside: slowly over the open land towards the door
   const hall = (t, o = {}, near = SOFT, side = SIDES) => together([him(t, o), ...stands(P, side), ...stands(P, near)]), door = (list) => () => together(stands(P, list, 'door'));
 
   const shots = [
     { a: 0, b: T.place, ...on('i1'), cam: (u) => ({ x: L(-0.15, 0.10, io(u)), z: L(0, 0.8, io(u)), yaw: L(0.6, 0.2, u) }), focus: { dist: 8.2, k: 1.0 }, under: air, over: (c, api, t) => band(c, 0.55 * (1 - ss(hook - 0.6, hook, t)), [120, 116, 116]), cast: (t) => hall(t) },
-    { a: T.place, b: T.ask, ...open('o1'), cam: (u) => ({ x: L(0.22, -0.25, u), z: L(0.1, 1.5, io(u)), yaw: L(0.8, -0.4, io(u)), pitch: L(0.4, -0.4, u) }), focus: { dist: 18, k: 0.5 }, under: (c, api, t) => wind(c, api, t, [2, -7, 0.2]), over: (c, api, t) => birds(c, K, t, { n: 5, y: 420, v: 74, x0: 30, s: 9, from: T.place, seed: 4, col: 'rgba(70,64,64,0.6)' }), cast: () => [] },
+    { a: T.place, b: T.ask, ...open('o1'), cam: (u) => ({ x: L(0.22, -0.25, u), z: L(0.1, 1.5, io(u)), yaw: L(0.8, -0.4, io(u)), pitch: L(0.4, -0.4, u) }), focus: { dist: 18, k: 0.5 }, under: (c, api, t) => wind(c, api, t, [2, -7, 0.2]), over: (c, api, t) => birds(c, K, t, { n: 5, y: 420, v: 74, x0: 30, s: 9, from: T.place, seed: 4, col: 'rgba(70,64,64,0.6)' }), cast: (t) => [him(t, {}, way(t))] },
     { a: T.ask, b: T.blocks, ...on('i1'), cam: (u) => look('i1', L(450, 520, io(u)), 900, { x: L(0.05, -0.20, u), z: L(0.8, 1.5, io(u)) }), focus: { dist: 7.4, k: 1.2 }, under: air, cast: (t) => hall(t, { say: reads(t) || says(t, T.ask, T.blocks) }, SOFT.slice(0, 1), SIDES.slice(0, 2)) },
     { a: T.blocks, b: T.minds ?? T.reply, ...on('i2'), cam: (u) => look('i2', L(215, 250, io(u)), 905, { x: L(0.14, -0.14, u), z: L(0, 0.75, io(u)) }), focus: { dist: 6.6, k: 0.9 }, under: (c, api, t) => motes(c, api, t, [-0.5, 9.0, 0.4], 0.07), cast: (t) => [him(t, { say: reads(t) || says(t, T.blocks, T.minds) })] },
     ...(T.minds ? [
@@ -60,7 +62,7 @@ async function setup(K_, D) {
     { a: T.doubt, b: T.again ?? T.sky, ...on('i3'), cam: (u) => ({ x: L(-0.10, 0.12, u), z: L(1.2, 1.9, io(u)), yaw: L(0.4, -0.4, u), pitch: L(-1.0, -1.4, u) }), focus: { dist: 4.6, k: 1.3 }, under: air, cast: door(PAIRS) },
     ...(T.again ? [{ a: T.again, b: T.sky, ...on('i1'), cam: (u) => look('i1', L(540, 550, io(u)), 880, { x: L(-0.10, -0.22, u), z: L(1.6, 2.1, io(u)) }), focus: { dist: 6.4, k: 1.3 }, under: air, cast: (t) => hall(t, { say: says(t, T.again, T.sky) }, []) }] : []),
     { a: T.sky, b: T.bears, ...open('o2'), cam: (u) => ({ x: L(-0.25, 0.25, u), z: L(0.8, -0.2, io(u)), y: L(-0.05, 0.25, u), yaw: L(-1.4, 1.2, io(u)), pitch: L(-1.2, 1.0, io(u)) }), focus: { dist: 30, k: 0.3 }, under: (c, api, t) => wind(c, api, t, [-1, -14, 0.2]), over: (c, api, t) => birds(c, K, t, { n: 6, y: 520, v: 66, x0: -20, s: 8, from: T.sky, seed: 9, col: 'rgba(70,64,64,0.55)' }), cast: () => [] },
-    { a: T.bears, b: dur + 1, ...on('i1'), cam: (u, t) => { const e = io(K.prog(t, T.bears, dur)); return look('i1', L(872, 905, e), 905, { x: L(0.02, 0.10, e), z: L(0.6, 0.0, e) }, TWO); }, focus: { dist: 7.0, k: 1.1 }, under: air, cast: (t) => together([him(t, { say: reads(t) }, TWO), ...stands(P, SIDES.slice(0, 2)), ...stands(P, [SOFT[0]])]) },
+    { a: T.bears, b: dur + 1, ...on('i3'), cam: (u, t) => { const e = io(K.prog(t, T.bears, dur)); return { x: L(0.10, -0.05, e), z: L(0.4, 0.0, e), yaw: L(-3.0, -6.6, e), pitch: L(0.2, 0, e) }; }, focus: { dist: 7.8, k: 0.7 }, under: air, cast: (t) => together([him(t, { say: reads(t) }, DOOR), ...stands(P, ENDS, 'door')]) },
   ];
   F = await film(K, D, { base: D.base3d, sets: { ib_hall: ['i1', 'i2'], ib_hall_door: ['i3'], ib_hall_out: ['o1', 'o2'] }, shots: layered(shots, () => F) });
 }
