@@ -7,6 +7,8 @@
     seen only through an opening (a gate) stays as it was.
  4. <layer>=<metres>: near and far buildings of one layer become two layers (the near one: <layer>_n), so that the corner of the near house stays clean
     when the camera moves past it.
+ 5. Only what another layer really hides (by the depth) is painted: a dark thing in the open, such as the shadow under a lamp or a plant before a wall, is
+    a rendered thing and stays, and a wall behind a small plant keeps its stones.
 The first call keeps the rendered picture beside the plate as <layer>_raw.png; a later call starts from it again."""
 import json
 import shutil
@@ -51,19 +53,19 @@ def heal(name, shot):
     for n in L:
         if (d / f"{n}_d_raw.png").exists():
             (d / f"{n}_d_raw.png").replace(d / f"{n}_d.png")
-    Z = {n: depth(d, n) for n in L}; ground = Z["back"][0]
+    Z = {n: depth(d, n) for n in L}; ground = Z["back"][0]; k = max(9, meta["w"] // 24); low = nd.grey_opening(ground, (k, k))    # low: the ground without the small plants and stones that stand on it
     for n in L:
         p = d / f"{n}.png"; raw = d / f"{n}_raw.png"
         if not raw.exists():
             shutil.copy2(p, raw)
         a = np.asarray(Image.open(raw).convert("RGBA")).astype(float); rgb, al = a[..., :3], a[..., 3] > 127; lum = rgb.max(-1); z = Z[n][0]; seen = al & (z >= ground); dark = min(30.0, 0.5 * float(np.percentile(lum[seen & (lum > 6)], 20))) if (seen & (lum > 6)).any() else 30.0    # below this it is hidden black, not a wall in the shade
         if n == "back":
-            cover = np.zeros(al.shape, bool)
+            cover = np.zeros(al.shape, bool); hid = cover.copy()    # hid: another layer really stands before it; what is dark in the open (the shadow under a lamp, a plant) is a rendered thing and stays
             for q in L[1:]:
-                b = np.asarray(Image.open(d / f"{q}.png").convert("RGBA"))[..., 3] > 127; cover |= b
-            bad = al & (lum < dark) & nd.binary_dilation(cover, iterations=3); bad = nd.binary_dilation(bad, iterations=3) & al; ok = al & ~bad & (Z[n][1] < 0.5)
+                b = np.asarray(Image.open(d / f"{q}.png").convert("RGBA"))[..., 3]; cover |= b > 127; hid |= (b > 0) & (Z[q][0] >= z)
+            bad = al & (lum < dark) & hid; bad = nd.binary_dilation(bad, iterations=3) & al & hid; ok = al & ~bad & ~(cover & (lum < dark)) & (Z[n][1] < 0.5)
         else:
-            under = al & (z < ground); bad = under | (al & nd.binary_dilation(under, iterations=2) & (lum < dark)); ok = al & ~bad & (lum > dark); gone = under & ~nd.binary_dilation(ok, iterations=4); a[..., 3][gone | (nd.binary_dilation(gone, iterations=3) & ~al)] = 0
+            behind = al & (z < ground); under = al & (z < low); bad = under | (al & nd.binary_dilation(behind, iterations=2) & (lum < dark)); ok = al & ~bad & (lum > dark); gone = under & ~nd.binary_dilation(ok, iterations=4); a[..., 3][gone | (nd.binary_dilation(gone, iterations=3) & ~al)] = 0
         new = fill(rgb, ok, bad) if bad.any() and ok.any() else rgb
         if n == "back":
             step = al & (z < 0.8 * nd.maximum_filter(z, 13)) & nd.binary_dilation((nd.maximum_filter(z, 3) > 1.25 * z) & (z > meta["near"] / 400 * 65535) & (Z[n][1] < 0.5), iterations=7) & (Z[n][1] < 0.5); best = z.copy(); e = np.asarray(Image.open(d / "back_d.png").convert("RGB")); Image.fromarray(e).save(d / "back_d_raw.png")
