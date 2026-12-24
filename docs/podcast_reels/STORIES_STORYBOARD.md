@@ -51,7 +51,8 @@ car (inside, driving to the right), villa (front of a house), kitchen, hall (cel
 ### Where things stand in the new places (x in stage px)
 **shadow_play.** Actors are always in front of the furniture. Night: `mood night` with `light` 0.5–0.7 is the strongest picture; lamps and fires need more than 0.3.
 - old_town: lit door 170, arch 550, second door 925, bench with the cat 850–1090; desktop also a well 1280, doors −175 and 1230. `extras` walk (also in river, corridor, hall, farm).
-- old_room: door 65, cushions 230–750 (people sit on the floor), book stand 810, chest 945.
+- old_room: door 65, cushions 230–750 (people sit on the floor), book stand 810, chest 945. Time of the Companions: `"variant": {"plain": true}` on every old_room scene = no books (rolled mat and bowl 750–990, chest with cloths 945).
+- Every new shadow story: `"variant": {"open": true}` on its first scene. It counts for the whole film: dark near posts and arches stay at the edges and never slide over the picture.
 - palace: the governor's empty seat 540 (keep 430–650 free to show it); guests sit on the floor at 100–300 and 780–980.
 - river: steps to the water 325–755, loaded boat 315, boat with a lantern 1130–1210, palms 120 and 965.
 - camp: fire 540, coffee pots 700–850; people sit on the floor at 150–400 and 700–950.

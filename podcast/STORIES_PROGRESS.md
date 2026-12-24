@@ -1,17 +1,17 @@
-# True stories: progress (generated 2026-12-24 06:55 UTC by `pipeline/tales_progress.py`)
+# True stories: progress (generated 2026-12-24 07:28 UTC by `pipeline/tales_progress.py`)
 
 `built` counts films on this machine (out/ is not committed); `draft` = uploaded to Creative Hub (`publish/ledger_podcast_reels.json`).
 
-**Totals:** stories 36 · accurate words 26 · storyboards PASSED 27 · texts 21 · films built here 7 · uploaded 6 of 72
+**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 7 · uploaded 6 of 72
 
 | id | title | desktop | reel | style | words | gate | texts | desktop film | reel |
 |---|---|---|---|---|---|---|---|---|---|
-| s01 | عمل لا يعلمه أحد | 183 s | 171 s | shadow_play | yes | PASSED | - | - | - |
+| s01 | عمل لا يعلمه أحد | 183 s | 172 s | shadow_play | yes | PASSED | yes | - | - |
 | s02 | الجلاد على الباب | 92 s | 92 s | shadow_play | yes | PASSED | yes | - | - |
-| s03 | يمين أبي بكر | 74 s | 74 s | diorama_3d | yes | PASSED | - | - | - |
-| s04 | زيارة وداع | 155 s | 155 s | cinematic_25d | yes | PASSED | - | - | - |
-| s05 | سر في المنور | 89 s | - | diorama_3d | yes | - | - | - | - |
-| s06 | ملعقة ملح | 45 s | - | diorama_3d | yes | - | - | - | - |
+| s03 | يمين أبي بكر | 74 s | 74 s | diorama_3d | yes | PASSED | yes | - | - |
+| s04 | زيارة وداع | 155 s | 155 s | cinematic_25d | yes | PASSED | yes | - | - |
+| s05 | سر في المنور | 89 s | 89 s | diorama_3d | yes | PASSED | yes | - | - |
+| s06 | ملعقة ملح | 45 s | 45 s | diorama_3d | yes | PASSED | yes | - | - |
 | m01 | خاطب بلا مال | 124 s | 124 s | shadow_play | yes | PASSED | yes | - | - |
 | m02 | ملح في الماء | 62 s | 62 s | cinematic_25d | yes | PASSED | yes | - | - |
 | m03 | لو زارك الليلة | 92 s | 92 s | diorama_3d | yes | PASSED | yes | - | - |
@@ -19,16 +19,16 @@
 | m05 | تلميذ بلا أجرة | 352 s | 169 s | cinematic_25d | yes | PASSED | yes | - | - |
 | m06 | أمنية عمر | 69 s | 69 s | diorama_3d | yes | PASSED | yes | - | - |
 | m07 | دمعة ثم ابتسامة | 77 s | 77 s | cinematic_25d | yes | PASSED | yes | - | - |
-| r01 | إبرة كل أسبوعين | 135 s | 135 s | cinematic_25d | - | 1 errors | - | - | - |
-| r02 | قبر على الجبل | 95 s | 95 s | cinematic_25d | - | PASSED | - | - | - |
-| r03 | عجين تحت الحذاء | 77 s | - | diorama_3d | - | - | - | - | - |
-| r04 | أرض بربع الثمن | 105 s | 105 s | diorama_3d | - | PASSED | - | - | - |
-| r05 | رداء الملك | 167 s | 167 s | shadow_play | - | 1 errors | - | - | - |
-| r06 | رصاصة في السوق | 160 s | 160 s | cinematic_25d | - | PASSED | - | - | - |
-| r07 | كل شيء يتحرك | 148 s | - | cinematic_25d | - | - | - | - | - |
-| r08 | على الطاولة خياران | 161 s | - | diorama_3d | - | - | - | - | - |
-| r09 | السهم العاشر | 97 s | - | diorama_3d | - | - | - | - | - |
-| r10 | شاة من القطيع | 51 s | - | shadow_play | - | - | - | - | - |
+| r01 | إبرة كل أسبوعين | 135 s | 135 s | cinematic_25d | yes | PASSED | yes | - | - |
+| r02 | قبر على الجبل | 95 s | 95 s | cinematic_25d | yes | PASSED | yes | - | - |
+| r03 | عجين تحت الحذاء | 77 s | 77 s | diorama_3d | yes | PASSED | yes | - | - |
+| r04 | أرض بربع الثمن | 105 s | 105 s | diorama_3d | yes | PASSED | yes | - | - |
+| r05 | رداء الملك | 167 s | 167 s | shadow_play | yes | PASSED | yes | - | - |
+| r06 | رصاصة في السوق | 160 s | 160 s | cinematic_25d | yes | PASSED | yes | - | - |
+| r07 | كل شيء يتحرك | 148 s | 148 s | cinematic_25d | yes | PASSED | yes | - | - |
+| r08 | على الطاولة خياران | 161 s | 161 s | diorama_3d | yes | PASSED | yes | - | - |
+| r09 | السهم العاشر | 97 s | 97 s | diorama_3d | yes | PASSED | yes | - | - |
+| r10 | شاة من القطيع | 49 s | 49 s | shadow_play | yes | PASSED | yes | - | - |
 | e01 | جرة العجوز | 114 s | 114 s | shadow_play | yes | PASSED | yes | draft | draft |
 | e02 | تحت سور النيل | 81 s | 81 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | e03 | صدقة ردت العافية | 178 s | 178 s | cinematic_25d | yes | PASSED | yes | - | - |

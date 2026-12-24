@@ -51,11 +51,15 @@ The 133 cinematic reels of the two podcast batches are finished (`"final": true`
 See the table in `podcast/STORIES_PROGRESS.md` (written by `pipeline/tales_progress.py`). Usage windows: tell the owner at 99 %, then stop the
 token work, leave builds running, keep one pending `send_later` at the window's reset + 1 minute.
 
-## State 2026-12-24 06:45 UTC
-- Storyboards ready, gate passed, reviewed: e01–e05, t01–t08, m01, m02, m04, m05, m07. m03 and m06 wait for the last new things of the 3D style.
-- al-Bahili: six stories chosen (`s01`–`s06`), writers at work; six passages not made (`not_made` in `clips.json`: prophets' stories, one sensitive story).
-- an-Nabulsi: the recording is being read; then `podcast/stories_nabulsi/clips.json` (`r01` …).
-- Builds: two lanes. Published drafts are in the ledger; the table is `podcast/STORIES_PROGRESS.md`.
+## State 2026-12-24 07:35 UTC
+- All 36 stories (72 films) are written, pass the gate and were read and looked at: e01–e05, t01–t08, m01–m07, s01–s06, r01–r10. s03, s05, s06, r03,
+  r04, r09 (3D) and r05 (shadow) still receive new things (well shaft, flood, crane, chickens, train, the king's cloak) before they are built.
+- Passages not made, with the reason: `not_made` in each `clips.json`.
+- Builds: three lanes. Published drafts are in the ledger; the table is `podcast/STORIES_PROGRESS.md`.
+- **Captions follow the voice:** the recogniser starts a word after a pause up to 1.8 s too early. `tales_common.on_voice` moves it to the measured
+  start of the voice (levels in `data/podcast/<project>/levels_20ms.npy`). e01, e02 and t03 were uploaded before this.
+- **Honest notes on screen:** a label whose words are not heard needs its exact text in `"notices"` of the story in `clips.json` (r05 «الحوار بأبيات قصيدة»).
+- Everyday sentences that share three words with a verse by chance: `SPEECH` in `podcast_common.py`, exact whole sentences only, read by a person.
 - **Series name per story:** `series` / `series_en` in `clips.json`: «قصص من السيرة» for stories of the Companions, «حكاية وعبرة» for popular or teaching
   tales without a known source, «قصص حقيقية» for the rest. The cover, the texts and the hashtags follow it.
 - **Stories of the Companions show nobody**: things, places and light tell them (`cast` empty).

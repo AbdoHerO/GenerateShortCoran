@@ -40,7 +40,7 @@ def film(sb, dur, ws, other, E):
         for p in s.get("props", []):
             k, look, text = p.get("kind"), p.get("look"), p.get("text")
             if (k in ("censer", "handbag") or look or text) and sb.get("style") != "cinematic_25d": E(f"scene {i}: {k}: censer, handbag, \"look\" and \"text\" exist only in the 2.5D style")
-            if k in ("mail_coat", "mudbrick", "date") and sb.get("style") != "shadow_play": E(f"scene {i}: {k} exists only in the shadow style")
+            if k in ("mail_coat", "mudbrick", "date", "royal_cloak") and sb.get("style") != "shadow_play": E(f"scene {i}: {k} exists only in the shadow style")
             if look is not None and (k, look) != ("door", "iron"): E(f"scene {i}: {k}: \"look\" is only \"iron\", for a door")
             if text is not None and (k != "contract" or not re.fullmatch("[0-9]{1,4}", str(text))): E(f"scene {i}: {k}: \"text\" is a number of 1 to 4 digits, for a contract")
         # people on stage at once: each needs room to be seen
@@ -99,6 +99,11 @@ def verify(sid):
         return [f"storyboard unreadable: {e}"], []
     ws, name = T.raw_words(project, clip)
     errs, warns = PV.verify(sid, project, (dur, [w["w"] for w in ws], name))
+    notices = clip.get("notices") or []                           # clips.json: an honest note of the editor («الحوار بأبيات قصيدة»), shown word for word
+    for i, sc in enumerate(sb.get("scenes") or []):
+        labels = [str(b.get("text", "")) for b in sc.get("beats", []) if b.get("do") == "label"]
+        free = {w for x in labels if x in notices for w in x.split()} - {w for x in labels if x not in notices for w in x.split()}
+        errs = [e for e in errs if not any(e == f"scene {i}: label word not in the transcript: {w}" for w in free)]
     if sb.get("scenes"):
         film(sb, dur, ws, T.other_hearing(project, clip), errs.append)
         reel(sb, dur, ws, errs.append)

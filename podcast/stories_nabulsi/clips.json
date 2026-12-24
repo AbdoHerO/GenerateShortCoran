@@ -16,11 +16,11 @@
    "style": "cinematic_25d",
    "credit": "د. محمد راتب النابلسي",
    "credit_en": "Dr Muhammad Ratib An-Nabulsi",
-   "idea": "A man from the coast comes to a great doctor in Damascus with a sore on his shoulder. It is a mild skin cancer that is usually cured, but he comes two years late: another doctor knew the truth, called it « an inflammation » and sold him an expensive injection every two weeks. The patient falls on the clinic floor and cries out to God; eleven months later that same doctor comes to the same clinic with the same illness, in the same shoulder. Never sell a man his fear or his hope.",
+   "idea": "A man from the coast brings his wife to a great doctor in Damascus: something on her shoulder. It is a mild skin cancer that is usually cured, but they come two years late: another doctor knew the truth, called it « an inflammation » and sold them an expensive injection every two weeks. The husband falls on the clinic floor and cries out to God; eleven months later that same doctor comes to the same clinic with the same illness, in the same shoulder. Never sell a man his fear or his hope.",
    "visual": "",
-   "review": "Second-hand from the doctor, no names. The patient's cry of despair is cut out. Our texts never call an illness a punishment: a doctor's trust, a wronged man's prayer. No medical number on screen.",
+   "review": "Second-hand from the doctor, no names. Both hearings say that the wife is ill («معها», «المريضة»), once «مريض»: to be confirmed by ear at 15–25 s and 72–77 s. A cry of despair is cut out. Our texts never call an illness a punishment: a doctor's trust, a wronged man's prayer. No medical number on screen.",
    "publish": "yes",
-   "status": "words",
+   "status": "storyboard",
    "duration": 135.4,
    "snapped": true
   },
@@ -42,7 +42,7 @@
    "visual": "",
    "review": "The man is not named and nothing hints at who he was; no country. The crash and the tomb are told, not shown. « God's, in my hand » is a saying of a Bedouin, not a hadith.",
    "publish": "yes",
-   "status": "words",
+   "status": "storyboard",
    "duration": 94.6,
    "snapped": true
   },
@@ -59,7 +59,7 @@
    "visual": "",
    "review": "No name, brand or country of the sweet maker. Our texts speak of pride and respect for bread and workers, never « he fell ill because … ».",
    "publish": "yes",
-   "status": "words",
+   "status": "storyboard",
    "duration": 76.8,
    "snapped": true
   },
@@ -81,7 +81,7 @@
    "visual": "",
    "review": "The deaths are the third partner's own reading, and are not shown. No recognisable building.",
    "publish": "yes",
-   "status": "words",
+   "status": "storyboard",
    "duration": 105.0,
    "snapped": true
   },
@@ -103,11 +103,14 @@
    "visual": "",
    "review": "A well-known history told by al-Baladhuri and others without a sound chain; the dialogue is a modern poem, so Umar's words are the poet's: said on screen and in the texts. Umar and every Companion are never shown. The line about killing the apostate is cut out. Scholar or owner decides.",
    "publish": "care",
-   "status": "words",
+   "status": "storyboard",
    "duration": 166.7,
    "snapped": true,
    "series": "قصص من التراث",
-   "series_en": "Stories from Our Heritage"
+   "series_en": "Stories from Our Heritage",
+   "notices": [
+    "الحوار بأبيات قصيدة"
+   ]
   },
   {
    "id": "r06",
@@ -122,7 +125,7 @@
    "visual": "",
    "review": "The sheikh's own « I do not know, I know only that God is just » stays: it carries the film. The film never says that every wounded man deserved it. No weapon, no wound, no flag, no year.",
    "publish": "yes",
-   "status": "words",
+   "status": "storyboard",
    "duration": 159.6,
    "snapped": true
   },
@@ -144,7 +147,7 @@
    "visual": "",
    "review": "Healing told by the man himself. Texts: his own story, keep to your doctors and ask God. No yoga pose, no acted prayer.",
    "publish": "yes",
-   "status": "words",
+   "status": "storyboard",
    "duration": 148.2,
    "snapped": true
   },
@@ -170,7 +173,7 @@
    "visual": "",
    "review": "It reached the sheikh as a video, probably acted: series « حكاية وعبرة », never « true ». The text never says « adopted ». The Quran is closed, on its stand, above the money.",
    "publish": "yes",
-   "status": "words",
+   "status": "storyboard",
    "duration": 160.6,
    "snapped": true,
    "series": "حكاية وعبرة",
@@ -206,13 +209,13 @@
    "visual": "",
    "review": "A true project of a village in Egypt; no names, no numbers that could not be confirmed (cut out). « God is with us as a partner » has no caption: our word is « share ».",
    "publish": "yes",
-   "status": "words",
+   "status": "storyboard",
    "duration": 96.6,
    "snapped": true
   },
   {
    "id": "r10",
-   "start": 2130.08,
+   "start": 2131.88,
    "end": 2181.1,
    "cut": [],
    "title": "شاة من القطيع",
@@ -223,8 +226,8 @@
    "visual": "",
    "review": "The better-known version has Ibn Umar, the sheikh says Umar: texts say « a Companion on the road », « it is told ». The Companion is never shown.",
    "publish": "care",
-   "status": "words",
-   "duration": 51.0,
+   "status": "storyboard",
+   "duration": 49.2,
    "snapped": true,
    "series": "قصص من التراث",
    "series_en": "Stories from Our Heritage"

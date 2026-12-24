@@ -12,6 +12,7 @@ clips.json of a stories project: {"id", "start", "end", "cut": [[a, b], ...], "t
 storyboard: as docs/podcast_reels/STORYBOARD.md, in story time, plus "reel": {"keep": [[a, b], ...], "title"?, "thumb_at"?}
 """
 import json
+import subprocess
 from functools import lru_cache
 from pathlib import Path
 
@@ -195,6 +196,57 @@ def break_lines(ws, wide, cuts=()):
             g[j - 1]["br"] = True
             j = prev[j]
     return ws
+
+
+@lru_cache(None)
+def levels(project):
+    """Loudness of the whole recording in dB, one value per 20 ms (measured once, kept next to the transcript)."""
+    import numpy as np
+    f, src = ROOT / "data" / "podcast" / project / "levels_20ms.npy", ROOT / PC.source(project)["audio"]["path"]
+    if not f.exists():
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src), "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+        x = np.frombuffer(raw, np.int16).astype("f4") / 32768
+        n = len(x) // 320
+        np.save(f, (20 * np.log10(np.sqrt((x[:n * 320].reshape(n, 320) ** 2).mean(1)) + 1e-6)).astype("f2"))
+    return np.load(f)
+
+
+def on_voice(project, clip, ws, parts=()):
+    """The recogniser starts a word that follows a pause too early, sometimes by more than a second. Move such a word to the moment
+    the voice is really heard (measured), so that no caption runs ahead of the sheikh. `parts`: [[a, b], ...] of the reel, whose
+    words must stay inside their part. The text and the line breaks do not change."""
+    import numpy as np
+    full = levels(project)
+    db = np.concatenate([full[round(a / 0.02):round(b / 0.02)] for a, b in kept(clip)])
+    lo, hi = np.percentile(db, 8), np.percentile(db, 90)
+    voice = db > lo + 0.4 * (hi - lo)
+    first, new_line = [], True                                                 # the word opens a caption line (hidden words have no lines)
+    for w in ws:
+        first.append(new_line); new_line = bool(w.get("br")) or (new_line and bool(w.get("hide")))
+
+    def onset(k):
+        """When the voice starts again after a silence at the start of word k; None = no such silence, its end = nothing but silence."""
+        w = ws[k]
+        if w.get("br") and not first[k]: return None                              # the last word of a line was said before the pause
+        v, q, most = voice[round(w["s"] / 0.02):round(w["e"] / 0.02)], 0, 10 if first[k] else 3
+        while q < len(v) and v[q:q + 3].sum() == 3 and q <= most: q += 1          # the last breath of the word before
+        if q > most or q >= len(v): return None
+        r = next((n for n in range(q, len(v) - 2) if v[n:n + 3].all()), len(v))
+        return None if (r - q) * 0.02 < 0.24 else round(w["s"] + r * 0.02, 2)
+    moved, i = 0, 0
+    while i < len(ws):
+        j, o = i, onset(i)
+        while o is not None and o >= ws[j]["e"] - 0.04 and not ws[j].get("br") and j + 1 < len(ws) and ws[j + 1]["s"] - ws[j]["e"] < 0.06:
+            j += 1; o2 = onset(j); o = ws[j]["s"] if o2 is None else o2
+        if o is not None and o < ws[j]["e"] - 0.04:
+            t = max(ws[i]["s"], o - 0.06); step = min(0.16, (ws[j]["e"] - 0.05 - t) / (j - i + 1))
+            top = next((b for a, b in parts if a - 0.05 <= ws[i]["s"] < b), None)
+            if step > 0 and (top is None or t + step * (j - i) < top - 0.15):
+                for k in range(i, j + 1):
+                    new = round(t + step * (k - i), 2)
+                    if new > ws[k]["s"]: ws[k]["s"] = new; ws[k]["e"] = max(ws[k]["e"], round(new + 0.05, 2)); moved += 1
+        i = j + 1
+    return moved
 
 
 def reel_map(sb, dur):

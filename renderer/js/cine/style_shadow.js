@@ -19,7 +19,7 @@ Object.assign(SETS, PLACES);
 // The cloth, in stage coordinates: x X..X1, y Y..YB. Portrait: 1080 x 1500, the carved front is below it. Wide (a desktop film):
 // it fills the window, and a slim carved frame stands before its four edges.
 const WD = VIEW.wide, X = VIEW.x0, Y = VIEW.y0, W = VIEW.w, SH = WD ? VIEW.h : 1500, X1 = X + W, YB = Y + SH, VCY = 760, PITCH = 12, ZMIN = 0.72;
-let K, SCN = [], LC, LG, LA, AG, LAY, YG, LIT, IG, SM, SG, EM, EG, BL, BG, CLOTH, BAND, VAL, POST, SKY;
+let K, SCN = [], OPEN = false, LC, LG, LA, AG, LAY, YG, LIT, IG, SM, SG, EM, EG, BL, BG, CLOTH, BAND, VAL, POST, SKY;
 const ctxOf = (c) => c.getContext('2d');
 
 // ---------------------------------------------------------------- the lamp, by mood: five tones from the heart of the light to its edge
@@ -77,7 +77,8 @@ const mixRGB = (c) => '#' + c.map((x) => Math.round(clamp(x, 0, 255)).toString(1
 const near = (v) => (WD && v.cam.z < ZMIN ? { ...v, cam: { ...v.cam, z: ZMIN } } : v);
 function project(v0, x, y, depth = 0) { const v = near(v0), k = v.cam.z / (1 + depth * 0.16); return { x: 540 + (x - v.cam.x) * k + v.cam.side * depth * 40, y: VCY + (v.cam.y - y) * k - (depth > 0 ? depth * (26 + PITCH * (v.cam.pitch || 0)) * v.cam.z : 0), k }; }
 const at = (g, v, d) => { const o = project(v, 0, 0, d); g.setTransform(o.k, 0, 0, o.k, o.x, o.y); return o; };
-const nearK = (v) => { const k = v.cam.z ** 1.35; return [k, 0, 0, k, 540 - (540 + (v.cam.x - 540) * 1.25) * k - v.cam.side * 90, VCY + v.cam.y * k * 1.02]; };
+// (OPEN, scene variant {"open": true} anywhere in a film: what stands very near stays at the edges of the frame, wherever the camera goes)
+const nearK = (v) => { const z = v.cam.z ** 1.35, k = OPEN ? Math.max(1, z) : z, x = 540 - (540 + (v.cam.x - 540) * 1.25) * k - v.cam.side * 90, c = 540 - 540 * k, r = 520 * (k - 1) + 20; return [k, 0, 0, k, OPEN ? clamp(x, c - r, c + r) : x, VCY + v.cam.y * k * 1.02]; };
 
 // ---------------------------------------------------------------- places: finished textures, built the first time a set is seen
 const CACHE = new Map();
@@ -238,7 +239,7 @@ function drawSky(g, v, L, B, da) {
 }
 
 // ---------------------------------------------------------------- puppets and props: one sheet of dyed hide per depth, lit by the lamp
-const OLDEN = new Set(['old_town', 'old_room', 'palace', 'river', 'camp', 'shop']);                // (their doors are of planks, under a stone arch)
+const OLDEN = new Set(['old_town', 'old_room', 'old_room~', 'palace', 'river', 'camp', 'shop']);                // (their doors are of planks, under a stone arch)
 const FOOT_AT = { camel: [-10, 330], palm: [6, 130], fire: [0, 190], plane: [0, 0], boat: [0, 0], baby: [0, 60], tray: [0, 60], stretcher: [0, 330], mail_coat: [0, 165], mudbrick: [0, 200], date: [0, 34] };   // middle and half width of what touches the floor
 const footOf = (it) => { const b = OBJECT_BOX[it.kind]; return FOOT_AT[it.kind] || (b ? [0.93 * (b[0] + b[2]), 0.93 * (b[2] - b[0]) * 1.04] : [0, 120]); };
 function boxOf(v, it) {
@@ -377,7 +378,7 @@ const FXS = {
 };
 
 export default {
-  sets: Object.keys(SETS),
+  sets: Object.keys(SETS).filter((k) => !k.endsWith('~')),
   LOOK: { accent: '#E8AE50', ink: '#FCEBCB', plate: 'rgba(38,16,8,0.9)', call: '#FFE0A6', mote: '#FFF0C8', bird: '#2A1208', sweep: '#100703', cover: '#180A05', good: '#9ED6A6', bad: '#F4866A' },
   CAP: { ink: '#FCEBCB', key: '#FFC860', dim: 0.42, plate: 'rgba(38,16,8,0.9)', maxW: 820 },
   POST: { grain: 0.05, vignette: 0.34 },
@@ -388,12 +389,12 @@ export default {
   },
   async init(k, D, scenes) {
     scenes.forEach((s, i) => { for (const p of D.scenes[i].props || []) if (p.kind === 'tray' && p.state == null) s.props[p.id].st[0][1] = 1; });   // a tray without a state is full, as always
-    K = k; SCN = scenes; const pad = (d) => { const c = cv(W / d, SH / d); return [c, ctxOf(c)]; }; [LC, LG] = pad(2); [LA, AG] = pad(2); [EM, EG] = pad(3); if (!WD) { [LAY, YG] = pad(1); [LIT, IG] = pad(1); [SM, SG] = pad(6); [BL, BG] = pad(3); } buildTheatre();
+    K = k; SCN = scenes; OPEN = scenes.some((s) => s.variant?.open); const pad = (d) => { const c = cv(W / d, SH / d); return [c, ctxOf(c)]; }; [LC, LG] = pad(2); [LA, AG] = pad(2); [EM, EG] = pad(3); if (!WD) { [LAY, YG] = pad(1); [LIT, IG] = pad(1); [SM, SG] = pad(6); [BL, BG] = pad(3); } buildTheatre();
   },
   project,
   fx: FXS,
   draw(g, S, v0) {
-    const v = near(v0), L = lamp(v); paintLamp(v, L); g.save(); g.beginPath(); g.rect(X, Y, W, SH + 1); g.clip();
+    const v1 = near(v0), v = v1.set === 'old_room' && v1.variant.plain ? { ...v1, set: 'old_room~' } : v1, L = lamp(v); paintLamp(v, L); g.save(); g.beginPath(); g.rect(X, Y, W, SH + 1); g.clip();
     const { B, G } = drawPlace(g, v, L); g.save(); drawCast(g, v, L); g.restore();
     // the ground this side of the puppets
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; const front = SETS[v.set]?.front; if (front) { g.save(); front(helper(g, v, L, B), g); at(g, v, 0); LIP = [FLOOR, g.getTransform()]; g.restore(); } else for (const t of ['b', 'c']) { g.save(); ground(g, v, G, t); g.restore(); }

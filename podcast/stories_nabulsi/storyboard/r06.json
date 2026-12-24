@@ -2,7 +2,7 @@
  "clip": "r06",
  "style": "cinematic_25d",
  "title": "رصاصة في السوق",
- "summary": "A stranger stops the teacher over a cup of coffee: a cloth merchant put his head out of his shop at the sound of shots and never walked again, so what was his sin? He does not know. Twenty-two days later a door that closed on three orphans, and an envelope on a counter, lead back to the same shop.",
+ "summary": "A stranger stops the teacher over a cup of coffee: a cloth merchant put his head out of his shop at the sound of shots and never walked again, so what was his sin? He does not know. Twenty-two days later a door that closed on orphans, and an envelope on a counter, lead back to the same shop.",
  "emphasis": [
   "رصاصة",
   "ذنبه",
@@ -16,10 +16,6 @@
   [
    7.1,
    8.0
-  ],
-  [
-   64.0,
-   67.9
   ],
   [
    77.1,
@@ -90,7 +86,7 @@
   [
    52.4,
    "أعلم",
-   "أعلم"
+   "أعلم."
   ],
   [
    58.72,
@@ -223,6 +219,11 @@
    60.96,
    64.1,
    "أن يكون لي علم كعلم الله."
+  ],
+  [
+   64.1,
+   68.0,
+   "أنا أعلم أن الله عادل."
   ],
   [
    68.12,
