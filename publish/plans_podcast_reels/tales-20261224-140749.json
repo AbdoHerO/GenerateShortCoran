@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-140749.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - رصاصة في السوق - r06w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_nabulsi",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "سمع إطلاق الرصاص فأطل من دكانه.. وسألوا الشيخ: ما ذنبه؟"
+    },
+    {
+     "label": "YouTube description",
+     "text": "في أحد أسواق دمشق المسقوفة سمع تاجر أقمشة صوت رصاص، فأخرج رأسه من دكانه بدافع الفضول، فأصيب ولم يعد يمشي. حمل رجل هذا السؤال إلى الشيخ على فنجان قهوة: ما الذي فعله؟ لقد جاء يكسب قوت عياله. فلم يجد الشيخ إلا جوابا واحدا: لا أعلم، وأعلم أن الله عادل.\n\nقصة عن أمرين معا: عن حق اليتامى الذي لا يجوز أن يؤكل، وعن التواضع أمام ما لا نعرفه. فلا أحد منا يعرف لماذا أصيب إنسان بعينه، وليس لنا أن نحكم على مصاب ولا أن نظن به السوء.\n\n⏱️ فصول القصة:\n0:00 سؤال على فنجان قهوة\n0:18 السوق المسقوف\n0:52 والله لا أعلم\n1:11 بعد اثنين وعشرين يوما\n1:39 أجرة البيت\n2:02 عند أحد علماء الشام\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nIn a covered market in Damascus a cloth merchant heard shots, put his head out of his shop, and never walked again. What had he done? The sheikh who was asked could only say: I do not know, I know that God is just. Twenty-two days later a friend told him about a dead man's children and the rent of their father's house. A true story about the money of orphans, and about not judging those who suffer.\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصص مؤثرة, قصص وعبر, محمد راتب النابلسي, قصص النابلسي, حق اليتيم, أموال اليتامى, سوق مدحت باشا, دمشق القديمة, العدل, رسوم متحركة, true stories, Islamic stories, orphans, Damascus"
+    },
+    {
+     "label": "Note",
+     "text": "«رصاصة في السوق» · قصص حقيقية · r06w\nد. محمد راتب النابلسي\nRecording 902.8–1062.4 s · A man stops the sheikh in the street with a question that torments him: yesterday a cloth merchant in the covered market heard shots, put his head out of his shop, and a bullet lodged in his spine. He had come to earn his children's bread: what was his sin? « By God, I do not know. I know only that God is just. » Twenty-two days later a friend tells him about a neighbour: an uncle who collected the rent of his dead brother's house and gave the orphans nothing. A scholar had told the children: do not take your uncle to court, complain to God. It was the same man.\n\nFor the reviewer: The sheikh's own « I do not know, I know only that God is just » stays: it carries the film. The film never says that every wounded man deserved it. No weapon, no wound, no flag, no year.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-nabulsi",
+    "desktop-16x9",
+    "cinematic_25d",
+    "r06w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "r06w · stories_nabulsi · video sha256 a2c1c292d819",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r06w/pub/qisas_r06w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r06w/pub/qisas_r06w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r06w/pub/qisas_r06w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r06w/pub/qisas_r06w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - رصاصة في السوق - r06r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_nabulsi",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🕊️ أطل برأسه من دكانه ليرى ما يحدث.. فتغيرت حياته في لحظة\n\nأوقف رجل الشيخ في الطريق ودعاه إلى فنجان قهوة، ثم سأله سؤالا يحيره: تاجر أقمشة جاء إلى السوق ليكسب خبز عياله، فما ذنبه؟ قال الشيخ: والله لا أعلم. وبعد اثنين وعشرين يوما جاءه صديق بحكاية جار له.\n\nلو كنت مكان الشيخ، بماذا كنت ستجيب؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #حق_اليتيم #النابلسي\n\n━━━━━━━━━━━━\n\n🕊️ He put his head out of his shop to see what was happening\n\nA stranger stops the sheikh over a cup of coffee with a question that puzzles him: a cloth merchant had only come to earn his children's bread, so what was his fault? The sheikh says: by God, I do not know. Twenty-two days later a friend tells him about a neighbour.\n\nWhat would you have answered him? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Orphans #IslamicStories"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🕊️ أطل برأسه من دكانه ليرى ما يحدث.. فتغيرت حياته في لحظة\n\nأوقف رجل الشيخ في الطريق ودعاه إلى فنجان قهوة، ثم سأله سؤالا يحيره: تاجر أقمشة جاء إلى السوق ليكسب خبز عياله، فما ذنبه؟ قال الشيخ: والله لا أعلم. وبعد اثنين وعشرين يوما جاءه صديق بحكاية جار له.\n\nلو كنت مكان الشيخ، بماذا كنت ستجيب؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #حق_اليتيم #النابلسي\n\n━━━━━━━━━━━━\n\n🕊️ He put his head out of his shop to see what was happening\n\nA stranger stops the sheikh over a cup of coffee with a question that puzzles him: a cloth merchant had only come to earn his children's bread, so what was his fault? The sheikh says: by God, I do not know. Twenty-two days later a friend tells him about a neighbour.\n\nWhat would you have answered him? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Orphans #IslamicStories"
+    },
+    {
+     "label": "YouTube title",
+     "text": "رصاصة في السوق | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🕊️ أطل برأسه من دكانه ليرى ما يحدث.. فتغيرت حياته في لحظة\n\nأوقف رجل الشيخ في الطريق ودعاه إلى فنجان قهوة، ثم سأله سؤالا يحيره: تاجر أقمشة جاء إلى السوق ليكسب خبز عياله، فما ذنبه؟ قال الشيخ: والله لا أعلم. وبعد اثنين وعشرين يوما جاءه صديق بحكاية جار له.\n\nلو كنت مكان الشيخ، بماذا كنت ستجيب؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #حق_اليتيم #النابلسي\n\n━━━━━━━━━━━━\n\n🕊️ He put his head out of his shop to see what was happening\n\nA stranger stops the sheikh over a cup of coffee with a question that puzzles him: a cloth merchant had only come to earn his children's bread, so what was his fault? The sheikh says: by God, I do not know. Twenty-two days later a friend tells him about a neighbour.\n\nWhat would you have answered him? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Orphans #IslamicStories"
+    },
+    {
+     "label": "Note",
+     "text": "«رصاصة في السوق» · قصص حقيقية · r06r\nد. محمد راتب النابلسي\nRecording 902.8–1062.4 s · A man stops the sheikh in the street with a question that torments him: yesterday a cloth merchant in the covered market heard shots, put his head out of his shop, and a bullet lodged in his spine. He had come to earn his children's bread: what was his sin? « By God, I do not know. I know only that God is just. » Twenty-two days later a friend tells him about a neighbour: an uncle who collected the rent of his dead brother's house and gave the orphans nothing. A scholar had told the children: do not take your uncle to court, complain to God. It was the same man.\n\nFor the reviewer: The sheikh's own « I do not know, I know only that God is just » stays: it carries the film. The film never says that every wounded man deserved it. No weapon, no wound, no flag, no year.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-nabulsi",
+    "reel-9x16",
+    "cinematic_25d",
+    "r06r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "r06r · stories_nabulsi · video sha256 b43f121234bc",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r06r/pub/qisas_r06r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r06r/pub/qisas_r06r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r06r/pub/qisas_r06r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r06r/pub/qisas_r06r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "r06w",
+  "r06r"
+ ],
+ "_video_sha256": {
+  "r06w": "a2c1c292d81928f0749d6cc08e71886013543a2c4bbde2e35c430ea8ade1b77e",
+  "r06r": "b43f121234bc2bc4ec824cbb0b3a98290cb73963443e171d8b7ff8854b763b01"
+ }
+}
