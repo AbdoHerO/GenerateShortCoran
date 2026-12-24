@@ -443,7 +443,7 @@ def cmd_publish(story, _n=None):
 
 
 def cmd_schedule_yt(story, _n=None):
-    """YouTube only: the Shorts one a day at 12:00 UTC from --from, the long film at 20:00 UTC on the last day (public)."""
+    """YouTube only: the Shorts one a day at 12:00 UTC from --from, the long film at 20:00 UTC on the last day, or --long-at 2027-01-07T12:00 (public)."""
     import datetime as dt
     import hub_schedule as H
     d0 = dt.date.fromisoformat(sys.argv[sys.argv.index("--from") + 1])
@@ -451,7 +451,8 @@ def cmd_schedule_yt(story, _n=None):
     plan, nparts = [], len(story["parts"])
     for pt in story["parts"]:
         plan.append((f"{story['id']}_part{pt['n']}_yt", "YT_SHORT", H.iso(d0 + dt.timedelta(days=pt["n"] - 1), "12:00")))
-    plan.append((f"{story['id']}_long_yt", "YT_VIDEO", H.iso(d0 + dt.timedelta(days=nparts - 1), "20:00")))
+    day, hour = sys.argv[sys.argv.index("--long-at") + 1].split("T") if "--long-at" in sys.argv else (str(d0 + dt.timedelta(days=nparts - 1)), "20:00")
+    plan.append((f"{story['id']}_long_yt", "YT_VIDEO", H.iso(dt.date.fromisoformat(day), hour)))
     plan = [(SB.latest_key(ledger, k), kind, at) for k, kind, at in plan]           # always the newest upload (@v2, ...)
     rec_p = ROOT / "publish" / "schedule" / f"youtube_{story['id']}.json"
     rec = SB.load(rec_p) if rec_p.exists() else {"note": "narration-only version on YouTube (owner 2026-12-22)", "items": {}}
