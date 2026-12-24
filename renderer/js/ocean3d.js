@@ -56,7 +56,7 @@ float side(vec3 w, out float lx) {                                             /
   return u > 1.0 ? length(vec2((u - 1.0) * 6.6, ly)) * hull2.x : (abs(ly) - hb) * hull2.x; }
 void main() {
   vec3 v = cP - wp; float dist = length(v); v /= dist; float foot = dist * px / max(abs(v.z), 0.06);           // size of a pixel on the water
-  float lx = 0.0, out_ = hull2.x > 0.0 ? side(wp, lx) : 1e3; if (out_ < -0.05 - 0.55 * smoothstep(3.4, 5.8, abs(lx))) discard;
+  float lx = 0.0, out_ = hull2.x > 0.0 ? side(wp, lx) : 1e3; if (out_ < (form > 0.5 ? 0.10 : -0.05) - 0.55 * smoothstep(3.4, 5.8, abs(lx))) discard;      // (nuh: nothing of the water inside the thickness of the planks, or a wave outside draws a hairline on the inner side)
   float xx = 1.0, yy = 1.0, xy = 0.0, sx = 0.0, sy = 0.0, lag = 1.0;
   for (int i = 0; i < ${NW}; i++) { float f = smoothstep(1.2, 4.0, wq[i].z / foot * 1.0); if (f < 0.01) continue; float th = dot(wv[i].xy, p0) + wv[i].w, s = sin(th), c = cos(th), A = wv[i].z * f, q = wq[i].x * A / wq[i].y;
     xx -= q * wv[i].x * wv[i].x * c; yy -= q * wv[i].y * wv[i].y * c; xy -= q * wv[i].x * wv[i].y * c; sx -= A * wv[i].x * s; sy -= A * wv[i].y * s;

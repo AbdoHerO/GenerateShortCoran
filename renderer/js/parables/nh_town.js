@@ -8,7 +8,7 @@ const RANK = { back: 0, far: 1, houses: 2, gear: 3 };
 export const order = (l) => [...l].sort((a, b) => (RANK[a] ?? 3) - (RANK[b] ?? 3));
 
 // his place in the square, and the look of the hours
-export const DAY = { sat: 1.10, con: 0.30, expo: 1.08, tint: [1.02, 1, 0.98] }, NIGHT = { sat: 0.84, con: 0.24, expo: 1.14, tint: [1.12, 1, 0.80] }, LATE = { sat: 1.10, con: 0.30, expo: 1.08, tint: [1.03, 1, 0.96] };
+export const DAY = { sat: 1.10, con: 0.30, expo: 1.08, tint: [1.02, 1, 0.98] }, NIGHT = { sat: 0.66, con: 0.24, expo: 1.08, tint: [1.12, 0.99, 0.94] }, LATE = { sat: 1.10, con: 0.30, expo: 1.08, tint: [1.03, 1, 0.96] };
 // the men by night: cool and dark, the sprites are lit by the sun
 export const byNight = (g) => ({ ...g, sat: g.sat * 0.55, expo: g.expo * 0.42, tint: [0.72, 0.88, 1.22] });
 // the warm glow of a small lamp behind a window, from its world point; it breathes a little
