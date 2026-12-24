@@ -1,5 +1,5 @@
 // Ibrahim, Part 1 «حوار تحت النجوم» (6:76-77) as a 3D film. Place: pipeline/plates3d/ib_night.py (ib_hills.py): open land with low rocky hills at the edge of
-// a small settlement; the houses of pale stone are far, an old low wall stands beside the open ground. Men: people_nuh.py (seated) in other wool.
+// a small settlement; the houses of pale stone are far, an old low wall stands beside the open ground. Men: their backs people_nuh.py (seated1, seated3), their fronts people_sit.py (hearer1-6).
 // LOOK: deep night, sky #0f1b2e, sand #6b5a47; the only warm light is a small clay lamp on the ground and one far window. His light is the only blue.
 // PICTURE RULES: Ibrahim (peace be upon him) is only the blue labelled light: no person, no shadow of a person. «هذا ربي» is a debate with his people, to
 // bind them to tawhid; the narrator says so before the words, and the picture supports it: the men sit round the lamp and listen in every shot of the star
@@ -39,7 +39,7 @@ async function setup(K_, D) {
   const T = { dark: hook + 0.12, debate: said('ناظر قومه') - 0.12, star: said('وكانوا يعبدون') - 0.12, say: at('6:76', 6, 'فقال -مستدرجا', 0.10), set: at('6:76', 9, 'فلما غاب الكوكب', 0.20), love: at('6:76', 11, 'قال: لا أحب', 0.06),
     moon: at('6:77', 0, 'فلما رأى إبراهيم القمر', 0.34), set2: at('6:77', 7, 'فافتقر غاية', rec.length ? 0.20 : 2.85), ask: at('6:77', 9, 'فافتقر غاية', 0.06), ask2: at('6:77', 14, 'إن لم يهده', 0.12), place: said('المقام مقام مناظرة') - 0.40, worth: said('المعبود لا بد') - 0.40, last: said('فأما الذي يمضي') - 0.12, end: out - 0.50 };
   // set2 on YouTube: a second before «فلما غاب», the last words of that sentence; the moon is down in the pause before «فافتقر»
-  const P = await people(K, ['seated1:sit', 'seated2:sit', ...[1, 2, 3, 4, 5, 6].map((n) => `hearer${n}:stand,stir`)], { grade: NIGHT, sun: null, base: D.basePeople });
+  const P = await people(K, ['seated1:sit', 'seated3:sit', ...[1, 2, 3, 4, 5, 6].map((n) => `hearer${n}:stand,stir`)], { grade: NIGHT, sun: null, base: D.basePeople });
   const st = () => F.sets.ib_night, him = (t, o = {}) => light('ibrahim', 0, { at: HIM, tilt: 0.02 * Math.sin(t * 1.3), ...o }), head = () => [HIM[0], HIM[1], st().groundZ('w', ...HIM) + 0.9];
   // his light swells on his own words only: not on the narrator, not on As-Sa'di, not on «فلما رأى» or «فلما أفل» (it would look like an answer to the star). Reel: his words in the recitation; YouTube: what Al-Muyassar quotes
   const quote = (i, a, b) => { const s = speech({ ...K, told: [K.told[i]], warp: K.warp }, D).said; return [s(a), b ? s(b) : film_(K.told[i].end)]; }, film_ = (v) => { const w = K.warp, i = Math.max(1, w.findIndex(([a], k) => k && v <= a)), [a0, f0] = w[i - 1], [a1, f1] = w[i]; return f0 + (v - a0) * (f1 - f0) / (a1 - a0); };

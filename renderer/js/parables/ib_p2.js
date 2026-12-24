@@ -34,7 +34,7 @@ async function setup(K_, D) {
   const T = { talk: hook + 0.12, grey: said('وبيان بطلان') - 0.12, rise: at('6:78', 0, 'فلما رأى الشمس', 0.30), great: at('6:78', 4, 'قال لقومه: هذا ربي', 0.10), set: at('6:78', 9, 'فلما غابت', 0.25), say: at('6:78', 11, 'قال لقومه', 0.04), wide: at('6:79', 0, 'فهو الذي خلق', 0.12), end: out - 0.50 };
   if (!rec.length) { T.rise = said('فلما رأى الشمس', -0.7); T.set = said('فلما غابت', -0.75); T.say = said('، قال لقومه', 0.6); }         // short sentences there: the sun gets the pauses round them too
   T.free = rec.length ? word('6:78', 14) + 0.9 : said('إني توج') + 1.9; T.last = rec.length ? word('6:79', 7) - 0.15 : said('مقبلا عليه') - 0.12;
-  const P = await people(K, ['seated1:sit', 'seated2:sit', ...[1, 2, 3, 4, 5, 6].map((n) => `hearer${n}:stand,stir`)], { grade: DAY, sun: [0.34, 0.62, -0.72], base: D.basePeople });
+  const P = await people(K, ['seated1:sit', 'seated3:sit', ...[1, 2, 3, 4, 5, 6].map((n) => `hearer${n}:stand,stir`)], { grade: DAY, sun: [0.34, 0.62, -0.72], base: D.basePeople });
   const him = (t, o = {}) => light('ibrahim', 0, { at: HIM, tilt: 0.02 * Math.sin(t * 1.3), ...o }), st = (h) => F.sets[SETS[h]], head = (h, id) => [HIM[0], HIM[1], st(h).groundZ(id, ...HIM) + 0.9];
   // his light swells on his own words only (see Part 1): not on the narrator, not on As-Sa'di, not on «فلما رأى» or «فلما أفلت»
   const film_ = (v) => { const w = K.warp, i = Math.max(1, w.findIndex(([a], k) => k && v <= a)), [a0, f0] = w[i - 1], [a1, f1] = w[i]; return f0 + (v - a0) * (f1 - f0) / (a1 - a0); }, quote = (i, a) => [speech({ ...K, told: [K.told[i]], warp: K.warp }, D).said(a), film_(K.told[i].end)];

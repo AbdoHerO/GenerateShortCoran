@@ -43,10 +43,10 @@ async function setup(K_, D) {
   const on = (id, set = id === 'i3' ? 'ib_hall_door' : 'ib_hall') => ({ set, id, grade: INSIDE, drift: 0.0005 }), B = 'ib_hall_broken';
 
   const SOFT = [['villager1', -0.42, 5.15, 'd', { blur: 9, shade: 0.72 }]];
-  const THERE = [['villager1', 0.62, 1.30, 'a'], ['villager2', -0.58, 0.95, 'c'], ['villager3', 0.10, 0.35, 'b'], ['villager3', -1.55, 2.60, 'd', { blur: 3 }]];                              // in the door and just inside it
+  const THERE = [['villager1', 0.62, 1.30, 'a'], ['villager3', -0.58, 0.95, 'c'], ['elder1', 0.10, 0.35, 'b'], ['villager3', -1.55, 2.60, 'd', { blur: 3 }]];                              // in the door and just inside it
   const BACKS = [['villager1', -0.05, 5.05, 'a', { still: 16, blur: 7, shade: 0.62 }], ['villager3', 2.02, 5.55, 'c', { still: 16, blur: 7, shade: 0.62 }]];                                    // near the lens, their backs to us, cut by the frame
   // the men turn round and go out by the door: [man, metres ahead of the lens, to its right, when he goes, wool]
-  const GO = [['villager2', 5.6, 0.62, 0.25, 'c'], ['villager1', 6.9, -0.35, -0.35, 'a'], ['villager3', 7.6, 0.55, -1.1, 'b'], ['villager3', 4.4, 1.05, 0.9, 'd']];
+  const GO = [['villager3', 5.6, 0.62, 0.25, 'c'], ['villager1', 6.9, -0.35, -0.35, 'a'], ['elder1', 7.6, 0.55, -1.1, 'b'], ['villager3', 4.4, 1.05, 0.9, 'd']];
   const leaving = (t) => together(GO.map(([man, a, r, g, k]) => goer(P, man, [a, r], { t, goes: T.leave + g, flip: man === 'villager1', grade: wool(against, k), shadow: 0 })));
   const doors = (list) => () => together(stands(P, list, 'door'));
 

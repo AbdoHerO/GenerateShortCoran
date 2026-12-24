@@ -9,7 +9,7 @@ symmetry, a foot in its sandal under the hem. Three postures, two men each (thei
   lean    he leans on one hand beside him, the other lies on the half raised knee
   hands   both hands on his knees, bent forward a little and turned to his neighbour
 Actions (people3d.js): stand  at rest, sitting: he breathes and slowly turns the head;  stir  he turns to his neighbour, one hand comes up, open, and goes back (when they are answered).
-Faceless adult men as always; three of the six have a short beard (hair round the jaw, the face stays empty).
+Faceless adult men as always. No beard and no round white cap on this people (lead, 24 Dec: they worship idols and stars; both read as signs of a Muslim of today): a wound cloth or a tied one.
 Build all six: one simulation of 2 minutes for each build, then about 20 small drawings a man."""
 import math
 import sys
@@ -77,11 +77,11 @@ HANDS = dict(sit="hands", tall=1.00, girth=1.02, seed=179, hem=.14, flare=.258, 
 does = ("stand", "stir")
 MEN = {
     "hearer1": dict(KNEE, does=does, skin="#93694f", base="#d9cbab", trim="#7b3b2a", trim_w=.030, coat=dict(col="#74392a", trim="#c39a58"), head=dict(wound="#efe6d0", end=-152, tail=.13)),
-    "hearer2": dict(LEAN, does=does, skin="#7f5a45", beard="#1f1611", base="#4f4a45", trim="#c9a768", trim_w=.028, sash=dict(col="#b8772f"), head=dict(wound="#c9b58c", end=150, tail=.12)),
-    "hearer3": dict(HANDS, does=does, skin="#a37a60", base="#5f6a52", trim="#e2d3a8", trim_w=.028, sash=dict(col="#e3d3ac"), head=dict(cap="#f0e8d6")),
-    "hearer4": dict(KNEE, does=does, skin="#7f5a45", base="#c2a05c", trim="#5b3325", trim_w=.028, sash=dict(col="#4a2c20"), head=dict(cap="#e6dabd")),
-    "hearer5": dict(LEAN, does=does, skin="#9c745b", beard="#2b1c15", base="#cfc0a0", trim="#5c4030", trim_w=.030, coat=dict(col="#59503f", trim="#a98a58"), head=dict(wound="#8a4a30", end=-150, tail=.12)),
-    "hearer6": dict(HANDS, does=does, skin="#a88068", beard="#3a2a20", base="#74302a", trim="#dcc088", trim_w=.030, sash=dict(col="#cdb27c"), head=dict(wound="#e2d6b8", end=152, tail=.13)),
+    "hearer2": dict(LEAN, does=does, skin="#7f5a45", base="#4f4a45", trim="#c9a768", trim_w=.028, sash=dict(col="#b8772f"), head=dict(wound="#c9b58c", end=150, tail=.12)),
+    "hearer3": dict(HANDS, does=does, skin="#a37a60", base="#5f6a52", trim="#e2d3a8", trim_w=.028, sash=dict(col="#e3d3ac"), head=dict(wound="#a9793f", end=-154, tail=.12)),
+    "hearer4": dict(KNEE, does=does, skin="#7f5a45", base="#c2a05c", trim="#5b3325", trim_w=.028, sash=dict(col="#4a2c20"), head=dict(kerchief="#6d4a36")),
+    "hearer5": dict(LEAN, does=does, skin="#9c745b", base="#cfc0a0", trim="#5c4030", trim_w=.030, coat=dict(col="#59503f", trim="#a98a58"), head=dict(wound="#8a4a30", end=-150, tail=.12)),
+    "hearer6": dict(HANDS, does=does, skin="#a88068", base="#74302a", trim="#dcc088", trim_w=.030, sash=dict(col="#cdb27c"), head=dict(wound="#e2d6b8", end=152, tail=.13)),
 }
 P.MEN.update(MEN)
 
@@ -149,19 +149,9 @@ class Man(Base):
         super().__init__(man); (v, f), _ = P.foot_mesh(False); v = v * V(1, 1, 1); up = v[:, 2] > .004; v[up] = v[up] * V(.55, .55, 0) + V(0, .012 * .45, .004)
         for s, k in ((1, "L"), (-1, "R")):                                                          # no shin: it would stand up through the cloth
             m = self.o["foot" + k].data.materials[0]; P.bpy.data.objects.remove(self.o["foot" + k]); self.put("foot" + k, v * V(s, 1, 1) + P.J["foot" + k], f if s > 0 else [q[::-1] for q in f], m)
-        if self.w.get("beard"):
-            self.beard()
-
-    def beard(self):
-        """A short beard round the jaw: hair only, the face stays empty."""
-        hv, hf = P.head_mesh(False); x, y, z = np.abs(hv[:, 0]), hv[:, 1], hv[:, 2]; top = np.interp(x, [0, .030, .055, .075, .090, .10], [1.520, 1.526, 1.548, 1.580, 1.620, 1.640]); m = sm(-.004, .010, top - z) * sm(.050, .020, y) * sm(1.462, 1.470, z); keep = m > .01
-        F = [q for q in hf if all(keep[i] for i in q)]; use = np.unique(np.array([i for q in F for i in q])); idx = -np.ones(len(hv), int); idx[use] = np.arange(len(use)); d = hv - V(0, .0, 1.60); d /= np.linalg.norm(d, axis=1, keepdims=True); v = hv + d * (.0125 * m - .0015)[:, None] * (1 + .25 * np.sin(hv[:, :1] * 310) * np.sin(hv[:, 2:] * 170))
-        self.put("beard", v[use], [[int(idx[i]) for i in q] for q in F], P.flat_mat("beard", self.w["beard"], .85))
 
     def pose(self, action, rv, hs, M, p, t):
         super().pose("listen", rv, hs, M, p, t); k = self.w["tall"]; S = SIT[self.w["sit"]]
-        if "beard" in self.o:
-            self.move("beard", rigid(self.rest["beard"], "head", M) * k)
         for s in "LR":
             kind = "open" if (action == "stir" and s == S["hand"] and t > .30) or (self.w["sit"] == "lean" and s == "R") else "rest"
             for q in ("rest", "open", "grip", "hold", "point"):
