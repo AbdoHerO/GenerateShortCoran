@@ -1,8 +1,8 @@
-# True stories: progress (generated 2026-12-24 17:45 UTC by `pipeline/tales_progress.py`)
+# True stories: progress (generated 2026-12-24 18:02 UTC by `pipeline/tales_progress.py`)
 
 `built` counts films on this machine (out/ is not committed); `draft` = uploaded to Creative Hub (`publish/ledger_podcast_reels.json`).
 
-**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 65 · uploaded 70 of 72
+**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 66 · uploaded 70 of 72
 
 | id | title | desktop | reel | style | words | gate | texts | desktop film | reel |
 |---|---|---|---|---|---|---|---|---|---|
@@ -35,7 +35,7 @@
 | e04 | بلال النمساوي | 177 s | 177 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | e05 | بعد عشرين سنة | 174 s | 174 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | t01 | واحد من ثلاثين | 549 s | 172 s | cinematic_25d | yes | PASSED | yes | draft | draft |
-| t02 | وعد الطبيب | 250 s | 172 s | cinematic_25d | yes | PASSED | yes | draft | draft |
+| t02 | وعد الطبيب | 250 s | 172 s | cinematic_25d | yes | PASSED | yes | draft | draft v2 |
 | t03 | أمي التي لم أعرفها | 253 s | 173 s | shadow_play | yes | PASSED | yes | draft | draft |
 | t04 | البحث عن فرح | 621 s | 171 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | t05 | رقم في المنام | 351 s | 172 s | cinematic_25d | yes | PASSED | yes | - | built |
