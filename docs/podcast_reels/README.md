@@ -14,7 +14,8 @@ and `publish/ledger_podcast_reels.json` stay flat; every script finds the projec
 |---|---|---|---|---|
 | `fanjan_277` | Fanjan 277, «كيف تنجح العلاقات مع ياسر الحزيمي» (Thmanyah) | `c01`–`c38` | «علاقات» | 38 published, branded « - v2 »; c03 and c25 « - v3 » (Quran phrase hidden) |
 | `fahem_36` | Fahem Podcast 36, «سلسلة تذوق العبادات - (1) الصلاة» with Dr Ahmed Al-Arabi (Egyptian dialect) | `f01`… | «تذوق العبادات» | owner request 2026-12-22: same treatment, drafts with the brand; see `podcast/fahem_36/PROGRESS.md` |
-| `badwaraq_qalb`, `glassroom_calm`, `badwaraq_compass` | three episodes given on 2026-12-23 | `q…`, `h…`, `b…` | «صفاء القلب», «حياة هادئة», «تربية النفس» | in production in the **cinematic styles**: `CINEMATIC_PRODUCTION.md` |
+| `badwaraq_qalb`, `glassroom_calm`, `badwaraq_compass` | three episodes given on 2026-12-23 | `q…`, `h…`, `b…` | «صفاء القلب», «حياة هادئة», «تربية النفس» | 52 reels in the **cinematic styles**, uploaded and in the calendar: `CINEMATIC_PRODUCTION.md` |
+| `fahem_54`, `badwaraq_quwwa`, `fanjan_hadara`, `fanjan_design`, `harami_qadar` | five episodes given on 2026-12-23 | `g…`, `n…`, `a…`, `l…`, `d…` | «التحرر من الغفلة», «القوة النفسية», «حكاية العلم», «صمم حياتك», «القضاء والقدر» | 81 reels in the **cinematic styles**, uploaded as drafts, not in the calendar yet: `CINEMATIC_PRODUCTION.md` |
 
 - New episode: create `podcast/<project>/source.json` (copy `fahem_36`), download the audio (section 5), run pass 1,
   pick clips, then follow the same steps. Build one project only with `PREFIX=f bash scripts/podcast_queue.sh`.

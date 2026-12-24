@@ -22,3 +22,7 @@ cartoon styles stay for the reels already made.
 The rules that never change: faceless people; nothing for Allah, the Prophet Muhammad ﷺ, prophets, Companions, angels or
 the unseen; no act of worship acted out; the call to prayer is light and sound only; no Quran or hadith text on screen;
 nothing crosses the face shape; the guest's words exactly as said; Creative Hub drafts only.
+
+Two checks learned on 24 December 2026: read the captions **line by line** (the name of Allah must not hang from the previous
+sentence; add «.» to the word before it with `caption_fix`), and in the shadow style never stand a person at the centre of the
+set `void`, whose rosette then looks like a halo.
