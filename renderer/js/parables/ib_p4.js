@@ -21,9 +21,9 @@
 // YOUTUBE: leave «فلما تولوا»; alone «ذهب إليها»; pieces «وجعلها قطعا»; big «وترك كبيرها»; see «ورأوا أصنامهم»; name «فسأل بعضهم» and the last sentence
 import { film, light, onWords, talk } from '../story3d.js';
 import { people } from '../people3d.js';
-import { aim, band, birds, dust, goer, order, together } from './yn_town.js';
+import { aim, band, birds, dust, goer, together } from './yn_town.js';
 import { speech, wool } from './nh_town.js';
-import { BRIGHT, CAST, HIM, INSIDE, airy, against, stands } from './ib_hall.js';
+import { BRIGHT, CAST, HIM, INSIDE, against, airy, layered, stands } from './ib_hall.js';
 
 let F, K;
 
@@ -33,6 +33,7 @@ async function setup(K_, D) {
   const Q = rec.flatMap((q) => q.words), word = (v, i) => rec.find((q) => (q.verse || q.key || '') === v).words[i].s, at = (v, i, x, d = 0) => (rec.length ? word(v, i) : said(x)) - d;
   const T = { need: hook + 0.12, oath: rec.length ? word('21:57', 0) - 0.25 : null, leave: at('21:57', 3, 'فلما تولوا', 0.12), alone: rec.length ? word('21:57', 6) + 1.7 : said('ذهب إليها') - 0.10, pieces: at('21:58', 1, 'وجعلها قطع', 0.08), big: at('21:58', 2, 'وترك كبيرها', 0.10),
     why: said('ترك إبراهيم تكسير') - 0.25, back: at('21:59', 0, 'ورجع القوم', 0.25), see: at('21:59', 5, 'ورأوا أصنامهم', 0.12), name: at('21:60', 0, 'فسأل بعضهم', 0.15), end: out - 0.50 };
+  if (!rec.length) { T.leave = said('فلما تولوا', -1.0); T.back = said('ورجع القوم', -0.9); }                                               // short sentences there: the men get the silence before them too
   const P = await people(K, CAST, { grade: INSIDE, sun: null, base: D.basePeople });
   const st = (s) => F.sets[s], z = (s, id, q) => st(s).groundZ(id, ...q), NEXT = [1.35, 9.15];                                           // NEXT: on the other side, by the big stone
   const him = (t, o = {}, q = HIM) => light('ibrahim', 0, { at: q, tilt: 0.02 * Math.sin(t * 1.3), ...o }), look = (s, id, sx, sy, base, q = HIM, up = 0.9) => aim(st(s), id, [q[0], q[1], z(s, id, q) + up], sx, sy, base);
@@ -62,9 +63,9 @@ async function setup(K_, D) {
     { a: T.back, b: T.see, ...on('i3'), cam: (u) => ({ x: L(-0.10, 0.10, u), z: L(0.2, 1.5, io(u)), yaw: L(0.6, -0.2, u), pitch: L(-0.4, -1.0, u) }), focus: { dist: 8.4, k: 0.8 }, under: air, cast: doors(THERE) },
     { a: T.see, b: T.name, ...on('i1', B), cam: (u) => ({ x: L(0.05, -0.08, u), z: L(0, 0.7, io(u)), yaw: L(0.6, 0.0, u), pitch: L(-0.6, -1.0, u) }), focus: { dist: 9.0, k: 1.0 }, under: air, cast: () => together(stands(P, BACKS)) },
     { a: T.name, b: T.end, ...on('i3'), cam: (u) => ({ x: L(-0.12, 0.14, u), z: L(1.0, 2.0, io(u)), yaw: L(0.4, -0.5, u), pitch: L(-1.0, -1.5, u) }), focus: { dist: 4.8, k: 1.2 }, under: air, cast: doors(PAIRS) },
-    { a: T.end, b: dur + 1, set: 'ib_hall_out', id: 'o1', grade: BRIGHT, drift: 0.0007, get layers() { return order(F.sets.ib_hall_out.layers('o1')); }, cam: (u) => ({ x: L(0.20, -0.15, u), z: L(0.0, 0.8, io(u)), yaw: L(0.8, 0.0, io(u)) }), focus: { dist: 18, k: 0.5 }, under: (c, api, t) => wind(c, api, t, [2, -7, 0.2]), over: (c, api, t) => birds(c, K, t, { n: 5, y: 420, v: 74, x0: 30, s: 9, from: T.end, seed: 4, col: 'rgba(70,64,64,0.6)' }), cast: () => [] },
+    { a: T.end, b: dur + 1, set: 'ib_hall_out', id: 'o1', grade: BRIGHT, drift: 0.0007, cam: (u) => ({ x: L(0.20, -0.15, u), z: L(0.0, 0.8, io(u)), yaw: L(0.8, 0.0, io(u)) }), focus: { dist: 18, k: 0.5 }, under: (c, api, t) => wind(c, api, t, [2, -7, 0.2]), over: (c, api, t) => birds(c, K, t, { n: 5, y: 420, v: 74, x0: 30, s: 9, from: T.end, seed: 4, col: 'rgba(70,64,64,0.6)' }), cast: () => [] },
   ];
-  F = await film(K, D, { base: D.base3d, sets: { ib_hall: ['i1', 'i2', 'i3'], ib_hall_broken: ['i1', 'i2'], ib_hall_out: ['o1'] }, shots });
+  F = await film(K, D, { base: D.base3d, sets: { ib_hall: ['i1', 'i2', 'i3'], ib_hall_broken: ['i1', 'i2'], ib_hall_out: ['o1'] }, shots: layered(shots, () => F) });
 }
 
 export default {

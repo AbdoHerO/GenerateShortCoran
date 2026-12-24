@@ -19,9 +19,9 @@
 // YOUTUBE: his question is longer there: minds «وأين عقولكم» nearer to his light, carved «والحال أنكم» nearer to the blocks; the sky comes at «بل ربكم»
 import { film, light, onWords, talk } from '../story3d.js';
 import { people } from '../people3d.js';
-import { aim, band, birds, dust, order, together } from './yn_town.js';
+import { aim, band, birds, dust, together } from './yn_town.js';
 import { speech } from './nh_town.js';
-import { BRIGHT, CAST, HIM, INSIDE, airy, stands } from './ib_hall.js';
+import { BRIGHT, CAST, HIM, INSIDE, airy, layered, stands } from './ib_hall.js';
 
 let F, K;
 
@@ -38,7 +38,7 @@ async function setup(K_, D) {
   const says = (t, a, b, k = 0.42) => k * talk(K, t, a, b), reads = (t, k = 0.38) => (rec.length ? k * onWords(Q, t) : 0);
   const motes = (c, api, t, q = [0, 6.5, 0.4], a = 0.10) => dust(c, K, api, t, { at: q, t0: -4, t1: dur, n: 70, spread: [4, 4.5], rise: 0.45, wind: 0.10, size: 0.30, a, life: 6, col: '246,232,206' }), air = (c, api, t) => { motes(c, api, t); airy(c, K, api, t, [0.2, 2.6, 0.1]); };
   const wind = (c, api, t, q) => dust(c, K, api, t, { at: q, t0: -4, t1: dur, n: 70, spread: [9, 5], rise: 0.35, wind: 0.8, size: 0.9, a: 0.09, life: 5, col: '240,224,196' });
-  const on = (id) => ({ set: 'ib_hall', id, grade: INSIDE, drift: 0.0005 }), open = (id) => ({ set: 'ib_hall_out', id, grade: BRIGHT, drift: 0.0007, get layers() { return order(F.sets.ib_hall_out.layers(id)); } });
+  const on = (id) => ({ set: 'ib_hall', id, grade: INSIDE, drift: 0.0005 }), open = (id) => ({ set: 'ib_hall_out', id, grade: BRIGHT, drift: 0.0007 });
 
   // the men: [man, x, y, wool, options]
   const SIDES = [['villager1', -2.25, 9.00, 'a'], ['villager2', 1.92, 9.05, 'c'], ['villager3', 1.30, 9.75, 'b']], SOFT = [['villager1', -0.42, 5.15, 'd', { blur: 9, shade: 0.72 }], ['villager3', 1.98, 5.35, 'a', { blur: 9, shade: 0.72 }]];
@@ -52,17 +52,17 @@ async function setup(K_, D) {
     { a: T.ask, b: T.blocks, ...on('i1'), cam: (u) => look('i1', L(420, 470, io(u)), 900, { x: L(0.10, -0.10, u), z: L(0.8, 1.7, io(u)) }), focus: { dist: 7.4, k: 1.2 }, under: air, cast: (t) => hall(t, { say: reads(t) || says(t, T.ask, T.blocks) }) },
     { a: T.blocks, b: T.minds ?? T.reply, ...on('i2'), cam: (u) => look('i2', L(215, 250, io(u)), 905, { x: L(0.14, -0.14, u), z: L(0, 0.75, io(u)) }), focus: { dist: 6.6, k: 0.9 }, under: (c, api, t) => motes(c, api, t, [-0.5, 9.0, 0.4], 0.07), cast: (t) => [him(t, { say: reads(t) || says(t, T.blocks, T.minds) })] },
     ...(T.minds ? [
-      { a: T.minds, b: T.carved, ...on('i1'), cam: (u) => look('i1', L(560, 520, io(u)), 880, { x: L(-0.12, 0.12, u), z: L(1.8, 2.8, io(u)), zoom: 1.12 }), focus: { dist: 5.8, k: 1.4 }, under: air, cast: (t) => hall(t, { say: says(t, T.minds, T.carved) }, []) },
+      { a: T.minds, b: T.carved, ...on('i1'), cam: (u) => look('i1', L(480, 450, io(u)), 880, { x: L(-0.12, 0.12, u), z: L(1.8, 2.7, io(u)), zoom: 1.08 }), focus: { dist: 5.8, k: 1.4 }, under: air, cast: (t) => hall(t, { say: says(t, T.minds, T.carved) }, []) },
       { a: T.carved, b: T.reply, ...on('i2'), cam: (u) => look('i2', L(120, 165, io(u)), 930, { x: L(-0.16, 0.10, u), z: L(1.0, 1.7, io(u)) }), focus: { dist: 6.0, k: 1.0 }, under: (c, api, t) => motes(c, api, t, [-0.5, 9.0, 0.4], 0.07), cast: (t) => [him(t, { say: says(t, T.carved, T.reply - 0.4) })] }] : []),
     { a: T.reply, b: T.plain, ...on('i3'), cam: (u) => ({ x: L(0.12, -0.12, u), z: L(0, 0.7, io(u)), yaw: L(-0.5, 0.5, u) }), focus: { dist: 6.4, k: 0.9 }, under: air, cast: door(FACING) },
-    { a: T.plain, b: T.wrong, ...on('i1'), cam: (u) => look('i1', L(600, 560, io(u)), 870, { x: L(-0.12, 0.10, u), z: L(1.9, 2.8, io(u)), zoom: 1.10 }), focus: { dist: 5.8, k: 1.4 }, under: air, cast: (t) => hall(t, { say: reads(t) || says(t, T.plain, T.wrong) }, []) },
+    { a: T.plain, b: T.wrong, ...on('i1'), cam: (u) => look('i1', L(490, 460, io(u)), 875, { x: L(-0.12, 0.10, u), z: L(1.9, 2.7, io(u)), zoom: 1.08 }), focus: { dist: 5.8, k: 1.4 }, under: air, cast: (t) => hall(t, { say: reads(t) || says(t, T.plain, T.wrong) }, []) },
     { a: T.wrong, b: T.doubt, ...on('i2'), cam: (u) => look('i2', L(330, 290, io(u)), 890, { x: L(-0.14, 0.12, u), z: L(1.0, 0.3, io(u)) }), focus: { dist: 5.6, k: 1.3 }, under: (c, api, t) => motes(c, api, t, [-0.5, 9.0, 0.4], 0.07), cast: (t) => [him(t, { say: reads(t) || says(t, T.wrong, T.doubt - 0.4) })] },
     { a: T.doubt, b: T.again ?? T.sky, ...on('i3'), cam: (u) => ({ x: L(-0.10, 0.12, u), z: L(1.2, 1.9, io(u)), yaw: L(0.4, -0.4, u), pitch: L(-1.0, -1.4, u) }), focus: { dist: 4.6, k: 1.3 }, under: air, cast: door(PAIRS) },
-    ...(T.again ? [{ a: T.again, b: T.sky, ...on('i1'), cam: (u) => look('i1', L(520, 540, io(u)), 880, { x: L(0.10, 0, u), z: L(1.6, 2.1, io(u)) }), focus: { dist: 6.4, k: 1.3 }, under: air, cast: (t) => hall(t, { say: says(t, T.again, T.sky) }, []) }] : []),
+    ...(T.again ? [{ a: T.again, b: T.sky, ...on('i1'), cam: (u) => look('i1', L(480, 490, io(u)), 880, { x: L(0.10, 0, u), z: L(1.6, 2.1, io(u)) }), focus: { dist: 6.4, k: 1.3 }, under: air, cast: (t) => hall(t, { say: says(t, T.again, T.sky) }, []) }] : []),
     { a: T.sky, b: T.bears, ...open('o2'), cam: (u) => ({ x: L(-0.25, 0.25, u), z: L(0.8, -0.2, io(u)), y: L(-0.05, 0.25, u), yaw: L(-1.4, 1.2, io(u)), pitch: L(-1.2, 1.0, io(u)) }), focus: { dist: 30, k: 0.3 }, under: (c, api, t) => wind(c, api, t, [-1, -14, 0.2]), over: (c, api, t) => birds(c, K, t, { n: 6, y: 520, v: 66, x0: -20, s: 8, from: T.sky, seed: 9, col: 'rgba(70,64,64,0.55)' }), cast: () => [] },
     { a: T.bears, b: dur + 1, ...on('i1'), cam: (u, t) => { const e = io(K.prog(t, T.bears, dur)); return look('i1', L(845, 868, e), 905, { x: L(0.02, 0.16, e), z: L(0.1, 0.9, e) }, TWO); }, focus: { dist: 7.0, k: 1.1 }, under: air, cast: (t) => together([him(t, { say: reads(t) }, TWO), ...stands(P, [SIDES[0], ['villager1', -2.75, 8.10, 'c']]), ...stands(P, [SOFT[0]])]) },
   ];
-  F = await film(K, D, { base: D.base3d, sets: { ib_hall: ['i1', 'i2', 'i3'], ib_hall_out: ['o1', 'o2'] }, shots });
+  F = await film(K, D, { base: D.base3d, sets: { ib_hall: ['i1', 'i2', 'i3'], ib_hall_out: ['o1', 'o2'] }, shots: layered(shots, () => F) });
 }
 
 export default {
