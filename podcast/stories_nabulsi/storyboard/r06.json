@@ -364,7 +364,9 @@
   {
    "at": 0,
    "set": "street",
-   "variant": {"open": true},
+   "variant": {
+    "open": true
+   },
    "mood": "day",
    "transition": "cut",
    "light": 1.0,
@@ -385,7 +387,7 @@
      "dir": -1
     },
     "E1": {
-     "x": 620,
+     "x": 860,
      "dir": 1,
      "depth": 1.7
     }
@@ -597,7 +599,7 @@
     {
      "at": 11.4,
      "do": "shot",
-     "shot": "medium",
+     "shot": "close",
      "on": "Q",
      "side": 0.3,
      "drift": "in"
@@ -619,7 +621,7 @@
     {
      "at": 12.7,
      "do": "shot",
-     "shot": "medium",
+     "shot": "close",
      "on": "N",
      "side": -0.3,
      "drift": "in"
@@ -1329,7 +1331,7 @@
    "light": 1.0,
    "extras": 1,
    "camera": {
-    "shot": "medium",
+    "shot": "close",
     "on": "Q",
     "side": -0.3,
     "drift": "in"
@@ -1951,7 +1953,7 @@
     {
      "at": 80.4,
      "do": "shot",
-     "shot": "medium",
+     "shot": "close",
      "on": "F",
      "side": 0.4,
      "drift": "in",
@@ -2119,7 +2121,7 @@
    "transition": "whip",
    "light": 1.0,
    "camera": {
-    "shot": "medium",
+    "shot": "close",
     "on": "N",
     "side": -0.3,
     "drift": "in"

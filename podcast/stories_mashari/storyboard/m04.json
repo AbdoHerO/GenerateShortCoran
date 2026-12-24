@@ -62,7 +62,7 @@
   [
    13.7,
    15.72,
-   "علي بن أبي طالب طلع يعمل."
+   "علي بن أبي طالب، طلع يعمل."
   ],
   [
    16.28,
@@ -2096,7 +2096,10 @@
    "extras": 0,
    "camera": {
     "shot": "medium",
-    "on": "l",
+    "on": [
+     "l",
+     "r"
+    ],
     "side": 0.3,
     "drift": "in"
    },
@@ -2214,10 +2217,10 @@
   },
   {
    "at": 66.0,
-   "set": "old_town",
-   "mood": "night",
-   "transition": "dip",
-   "light": 0.75,
+   "set": "old_room",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 0.9,
    "extras": 0,
    "camera": {
     "shot": "wide",
@@ -2227,48 +2230,75 @@
    "cast": {},
    "props": [
     {
+     "id": "l",
+     "kind": "basket",
+     "x": 430,
+     "state": 0,
+     "s": 0.95
+    },
+    {
+     "id": "ld",
+     "kind": "dates",
+     "x": 430,
+     "y": 51,
+     "s": 0.798,
+     "depth": 0.02
+    },
+    {
+     "id": "r",
+     "kind": "basket",
+     "x": 660,
+     "state": 0,
+     "s": 0.95
+    },
+    {
+     "id": "rd",
+     "kind": "dates",
+     "x": 660,
+     "y": 51,
+     "s": 0.798,
+     "depth": 0.02
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 860,
+     "state": 1,
+     "s": 0.85,
+     "depth": 0.4
+    },
+    {
      "id": "d",
      "kind": "door",
-     "x": 540,
-     "state": 0.6
-    },
-    {
-     "id": "ln",
-     "kind": "lantern",
-     "x": 800,
-     "y": 340,
-     "state": 0
-    },
-    {
-     "id": "wj",
-     "kind": "water_jar",
-     "x": 300,
-     "state": 0,
-     "s": 0.65
+     "x": 105,
+     "state": 1,
+     "depth": 0.7
     }
    ],
    "beats": [
     {
      "at": 66.05,
      "do": "fx",
-     "kind": "stars",
+     "kind": "motes",
      "dur": 1.8
     },
     {
-     "at": 66.15,
-     "do": "prop",
-     "id": "ln",
-     "state": 1,
-     "dur": 0.5
-    },
-    {
-     "at": 66.55,
+     "at": 66.3,
      "do": "prop",
      "id": "d",
-     "state": 0.4,
+     "state": 0.1,
      "dur": 1.1
+    },
+    {
+     "at": 66.9,
+     "do": "light",
+     "to": 0.72,
+     "dur": 0.8
     }
-   ]
+   ],
+   "variant": {
+    "plain": true
+   }
   }
  ]
 }

@@ -3587,10 +3587,10 @@
     {
      "at": 94.0,
      "do": "shot",
-     "shot": "medium",
+     "shot": "full",
      "on": [
       "K1",
-      "box"
+      "E"
      ],
      "side": 0.3,
      "drift": "in"

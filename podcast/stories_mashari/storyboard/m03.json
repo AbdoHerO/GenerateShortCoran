@@ -289,9 +289,9 @@
    "transition": "cut",
    "light": 0.85,
    "camera": {
-    "shot": "medium",
+    "shot": "close",
     "on": "F",
-    "side": 0.3,
+    "side": 0.2,
     "drift": "in"
    },
    "cast": {
@@ -463,9 +463,9 @@
     {
      "at": 3.05,
      "do": "shot",
-     "shot": "medium",
+     "shot": "close",
      "on": "F",
-     "side": -0.3,
+     "side": -0.2,
      "drift": "in"
     },
     {
@@ -1255,13 +1255,6 @@
      "depth": 1.5,
      "s": 1.4,
      "state": 1
-    },
-    {
-     "id": "ct",
-     "kind": "cat",
-     "x": 1240,
-     "depth": 1.2,
-     "dir": -1
     }
    ],
    "beats": [
@@ -1285,13 +1278,6 @@
      "drift": "in"
     },
     {
-     "at": 37.6,
-     "do": "move",
-     "id": "ct",
-     "x": 1080,
-     "dur": 1.6
-    },
-    {
      "at": 38.6,
      "do": "mood",
      "to": "warm",
@@ -1308,32 +1294,28 @@
      "at": 40.3,
      "do": "move",
      "id": "br",
-     "x": 905,
+     "x": 820,
      "dur": 1.0
     },
     {
      "at": 41.3,
      "do": "shot",
      "shot": "medium",
-     "on": [
-      "br",
-      "ct"
-     ],
+     "on": "dc",
      "side": -0.3,
      "drift": "in"
     },
     {
-     "at": 41.5,
-     "do": "move",
-     "id": "ct",
-     "x": 1015,
-     "dur": 0.8
+     "at": 41.4,
+     "do": "fx",
+     "kind": "dust",
+     "dur": 2.0
     },
     {
      "at": 42.6,
      "do": "move",
      "id": "br",
-     "x": 860,
+     "x": 720,
      "dur": 0.6
     }
    ]
@@ -2219,9 +2201,9 @@
     {
      "at": 71.6,
      "do": "shot",
-     "shot": "medium",
+     "shot": "close",
      "on": "F",
-     "side": 0.3,
+     "side": 0.2,
      "drift": "in"
     },
     {
@@ -2315,7 +2297,7 @@
      "at": 76.7,
      "do": "walk_to",
      "who": "F",
-     "x": 400,
+     "x": 500,
      "dur": 0.9
     },
     {

@@ -390,13 +390,18 @@
   {
    "at": 0,
    "set": "hospital",
-   "variant": {"open": true},
+   "variant": {
+    "open": true
+   },
    "mood": "night",
    "transition": "cut",
    "light": 0.5,
    "camera": {
-    "shot": "detail",
-    "on": "m",
+    "shot": "full",
+    "on": [
+     "H",
+     "m"
+    ],
     "side": 0.2,
     "drift": "in"
    },
@@ -580,7 +585,7 @@
    "at": 10.0,
    "set": "shore",
    "mood": "dawn",
-   "transition": "push",
+   "transition": "dip",
    "light": 1.0,
    "camera": {
     "shot": "wide",
@@ -1490,7 +1495,8 @@
    "cast": {
     "D": {
      "x": 640,
-     "dir": -1
+     "dir": -1,
+     "hidden": true
     },
     "P": {
      "x": 330,
@@ -1585,6 +1591,12 @@
      "do": "show",
      "id": "mo2",
      "dur": 0.15
+    },
+    {
+     "at": 56.72,
+     "do": "show",
+     "who": "D",
+     "dur": 0.05
     },
     {
      "at": 56.75,
@@ -2057,14 +2069,7 @@
      "do": "gesture",
      "who": "P",
      "g": "sad",
-     "dur": 1.4
-    },
-    {
-     "at": 77.0,
-     "do": "gesture",
-     "who": "P",
-     "g": "reach",
-     "dur": 3.6
+     "dur": 2.1
     },
     {
      "at": 77.3,
@@ -2171,7 +2176,8 @@
     "W": {
      "x": 1010,
      "dir": -1,
-     "depth": -0.9
+     "depth": -0.9,
+     "hidden": true
     }
    },
    "props": [
@@ -2209,6 +2215,14 @@
      "who": "H",
      "g": "startle",
      "dur": 0.9
+    },
+    {
+     "at": 85.1,
+     "do": "enter",
+     "who": "W",
+     "from": "right",
+     "x": 1010,
+     "dur": 1.5
     },
     {
      "at": 86.4,

@@ -123,7 +123,7 @@
   [
    34.84,
    "الله",
-   "الله،"
+   "الله."
   ],
   [
    37.12,
@@ -515,11 +515,11 @@
     5.88
    ],
    [
-    9.05,
+    9.04,
     51.87
    ],
    [
-    56.92,
+    56.9,
     64.75
    ],
    [
@@ -755,7 +755,7 @@
      "dur": 1.2
     },
     {
-     "at": 9.2,
+     "at": 9.04,
      "do": "shot",
      "shot": "medium",
      "on": "T",
@@ -984,7 +984,8 @@
     {
      "id": "sv",
      "kind": "shovel",
-     "held_by": "M"
+     "held_by": "M",
+     "s": 0.8
     },
     {
      "id": "bs",
@@ -1065,7 +1066,7 @@
     {
      "at": 35.9,
      "do": "shot",
-     "shot": "close",
+     "shot": "medium",
      "on": "M",
      "side": -0.2,
      "drift": "in"
@@ -1370,7 +1371,7 @@
      "dur": 1.5
     },
     {
-     "at": 57.0,
+     "at": 56.9,
      "do": "shot",
      "shot": "wide",
      "side": 0.3,
@@ -1452,11 +1453,11 @@
      "dir": 1
     },
     "V3": {
-     "x": 860,
+     "x": 930,
      "dir": -1
     },
     "V2": {
-     "x": 700,
+     "x": 770,
      "dir": -1,
      "depth": 0.7
     }
@@ -1561,11 +1562,11 @@
    ]
   },
   {
-   "at": 65.75,
+   "at": 65.66,
    "set": "old_room",
    "mood": "night",
    "transition": "light",
-   "light": 0.6,
+   "light": 0.7,
    "camera": {
     "shot": "wide",
     "side": -0.25,
@@ -1757,7 +1758,7 @@
    "set": "old_town",
    "mood": "night",
    "transition": "cut",
-   "light": 0.45,
+   "light": 0.55,
    "extras": 0,
    "camera": {
     "shot": "wide",
@@ -1849,7 +1850,7 @@
    "set": "old_room",
    "mood": "night",
    "transition": "cut",
-   "light": 0.5,
+   "light": 0.62,
    "camera": {
     "shot": "wide",
     "side": 0.3,
@@ -2369,7 +2370,7 @@
    ]
   },
   {
-   "at": 108.9,
+   "at": 108.75,
    "set": "old_town",
    "mood": "night",
    "transition": "cut",
@@ -3481,12 +3482,12 @@
    },
    "cast": {
     "T": {
-     "x": 330,
+     "x": 380,
      "dir": 1,
      "pose": "sit"
     },
     "M": {
-     "x": 690,
+     "x": 660,
      "dir": -1,
      "pose": "sit"
     }
@@ -3495,14 +3496,14 @@
     {
      "id": "ol",
      "kind": "oil_lamp",
-     "x": 510,
+     "x": 520,
      "state": 1,
      "s": 0.75
     },
     {
      "id": "dt",
      "kind": "dates",
-     "x": 510,
+     "x": 520,
      "s": 0.7,
      "hidden": true
     }
@@ -3657,7 +3658,7 @@
      "at": 179.8,
      "do": "walk_to",
      "who": "T",
-     "x": 1010,
+     "x": 930,
      "dur": 3.0
     },
     {

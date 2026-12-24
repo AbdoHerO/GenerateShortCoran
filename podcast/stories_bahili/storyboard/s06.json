@@ -524,7 +524,7 @@
     {
      "at": 13.25,
      "do": "shot",
-     "shot": "medium",
+     "shot": "close",
      "on": "H",
      "side": 0.35,
      "drift": "in"
@@ -650,10 +650,10 @@
     {
      "at": 16.65,
      "do": "shot",
-     "shot": "medium",
+     "shot": "full",
      "on": [
       "H",
-      "b"
+      "W"
      ],
      "side": 0.3,
      "drift": "in"
