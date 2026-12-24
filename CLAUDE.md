@@ -144,6 +144,12 @@ The owner wants the production to run without stopping and without their action:
   (which version to publish, open questions). New recordings of this kind: the same steps.
 - The owner wants perfect quality and creativity, no stopping, and the tokens used before the weekly reset (Saturday 26 Dec 2026, 17:00 UTC).
 
+## Horror stories told by a narrator: desktop films (owner request 2026-12-24)
+- Six recordings → one **16:9 film each for YouTube**, no reels, original voice, animated scenes, quiet synthesised sound effects (no music), Creative Hub drafts.
+  Ids `j01`–`j06`. Read `docs/podcast_reels/HORROR_PRODUCTION.md` (state, steps) and `HORROR_STORYBOARD.md` (direction: jinn and the unseen are never drawn).
+- Usage rule for this job: stop the token work at **90 %** of the five-hour window and resume at the reset + 1 minute. The owner's API credit is used
+  first (text requests only), then the subscription; the key is never written anywhere in the repo.
+
 ## Side project: « بدون رياء » hadith reels (owner requests 2026-12-18)
 - A separate series, published as Creative Hub **drafts** on the platform **`without_riyaa`**. Its ledger is
   `publish/ledger_without_riyaa.json`.

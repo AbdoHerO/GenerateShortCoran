@@ -17,7 +17,10 @@
   1,
   2,
   3,
-  4
+  4,
+  5,
+  6,
+  7
  ],
  "sets": {
   "home": "living room: sofa, window with the evening outside, lamp, rug",
@@ -49,7 +52,10 @@
   "kitchen": "kitchen of a home: counter, stove with a pot, shelves, window, a table with chairs",
   "hall": "celebration hall: string lights, flowers, round tables and chairs, a curtain",
   "shop": "merchant's shop: shelves of goods, a counter with a scale, fabrics, open door to the street",
-  "lightwell": "light shaft of a block of flats, cut open like a doll's house: three tall walls with the kitchen windows of two storeys, pipes, a line with towels, a floor with a round drain (x 540, depth 0.65), sky light from above, the flats at both sides. People at the windows: depth 2.7 = first storey, 3.7 = second (left window x 200..450, right window x 630..880; put a shot on two people or on a prop); depth 0..2 = on the floor of the shaft. Rain (fx rain) falls inside it and runs to the drain; props that stand on the floor float up with the water of flood (3D only)"
+  "lightwell": "light shaft of a block of flats, cut open like a doll's house: three tall walls with the kitchen windows of two storeys, pipes, a line with towels, a floor with a round drain (x 540, depth 0.65), sky light from above, the flats at both sides. People at the windows: depth 2.7 = first storey, 3.7 = second (left window x 200..450, right window x 630..880; put a shot on two people or on a prop); depth 0..2 = on the floor of the shaft. Rain (fx rain) falls inside it and runs to the drain; props that stand on the floor float up with the water of flood (3D only)",
+  "fort": "2.5D only: an old square stone fort alone in the desert, seen from outside: one arched gate with dark wooden leaves at x 540, torches at x 400 and 682 (lit when it is dark), corner towers, an army tent at x -330 with a lantern, sandbags and oil drums at x 1150..1800",
+  "cell": "2.5D only: cell in a stone fort: low vault, small barred window high up at x 800 (its light falls on the floor at x 450), iron door with a grating at x 1130..1290, stone bench along the wall at x -330..120 (depth 1.9), straw on the floor, a lantern on a chain at x 430; the ceiling is above the frame of a normal shot",
+  "shelter": "2.5D only: soldiers' shelter dug into the sand: earth walls, sandbags, a roof of logs on posts, three long slits to look out at x -80..200, 330..690, 820..1040 (y about 490..560, sky and dunes behind them), way out with earth steps at x 1200..1370, a lantern at x 236, three blankets on the floor at x 130, 620, 1010, crates at the edges; people sit or lie on the floor"
  },
  "props": {
   "phone": "held or lying; state 0..1 = screen glow",
@@ -184,7 +190,8 @@
   "helmet": "yellow site helmet, can be held (3D only)",
   "hen": "toy hens that peck and step in their place; \"look\": \"hen\" or \"chick\"; \"count\" 1..8 = a small flock about 1.8 m wide, x = its middle (3D only)",
   "coop": "wooden hen house on legs with a ramp, 1.5 m high; state 0..1 = how much of it is built (3D only)",
-  "train": "toy locomotive with two carriages, round lit windows, smoke, on its own track; 6.5 m long at size 1, x = its middle; drives with move, state = headlamp (3D only)"
+  "train": "toy locomotive with two carriages, round lit windows, smoke, on its own track; 6.5 m long at size 1, x = its middle; drives with move, state = headlamp (3D only)",
+  "truck": "2.5D only: open lorry of a camel driver seen from the side, 1180 units long, with a flat railed bed and a small orange crane behind the cab; \"look\": \"camel\" = a she-camel kneels tied on the bed; move it with move; state 0..1 = headlights lit"
  },
  "gestures": [
   "phone",
@@ -264,7 +271,7 @@
   "focus": "on (actor id, prop id or set), [dur]: pull the focus",
   "slow": "dur, [to 0..1, default 0.04]: the world almost stops (dust, fire, water); at most once in a film",
   "light": "to 0..1.3, [dur]: the set's light goes down or up",
-    "fear": "to 0..1, [dur, default 1.6]: horror stories: the dark closes in from the edges and breathes, colours turn cold, mist crawls over the ground (a scene may start with \"fear\": 0.4)",
+  "fear": "to 0..1, [dur, default 1.6]: horror stories: the dark closes in from the edges and breathes, colours turn cold, mist crawls over the ground (a scene may start with \"fear\": 0.4)",
   "call": "x, y: the call to prayer as rings of light from a minaret (mosque_out, street, rooftop or a window only)",
   "hug": "who, with, [dur]: two men, two women, or a parent and a child (never a man and a woman)"
  },
@@ -333,5 +340,6 @@
   "medium",
   "close",
   "detail"
- ]
+ ],
+ "look_notes": "looks 1-4 for everybody. Men only, 2.5D only: 5 = soldier (olive uniform, red beret), 6 = man in shirt and trousers, 7 = officer (uniform, peaked cap)"
 }

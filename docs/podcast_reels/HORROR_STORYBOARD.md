@@ -39,6 +39,8 @@ and 340 high: people who get in or out stand in front of its doors (its x −190
 - When the teller comments, repeats himself or greets the listeners, do not illustrate the words: stay with the story (the road goes on, the fire burns down, the friend waits).
 - **The teller himself is never shown.**
 - People keep `kind` and `look`, places keep their furniture, objects keep their place from scene to scene. What was dropped stays on the floor.
+- **For these films the 2.5D style has more:** the places `fort`, `cell`, `shelter` (catalogue), and for men the `look` 5 (soldier: olive uniform, red beret), 6 (shirt and
+  trousers: the ordinary man of a modern city) and 7 (officer with a peaked cap). Soldiers of one group are told apart by depth, pose and what they hold.
 - The desktop frame is wide (x −420 to 1500): put depth and life at the edges (palms, tents, parked cars, rocks, neighbours), and in the frightening scenes leave one side
   empty and dark on purpose.
 

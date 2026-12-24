@@ -100,6 +100,7 @@ def verify(cid, project=None, facts=None):
     for k, c in cast.items():
         if c.get("kind") not in CAT["kinds"]: E(f"cast {k}: kind {c.get('kind')}")
         if c.get("look", 1) not in CAT["looks"]: E(f"cast {k}: look {c.get('look')}")
+        if c.get("look", 1) > 4 and (c.get("kind") != "man" or sb.get("style") != "cinematic_25d"): E(f"cast {k}: look {c['look']} is only for a man in the 2.5D style")
     scenes = sb.get("scenes", [])
     need = 2 if dur < 40 else 3
     if len(scenes) < need: E(f"{len(scenes)} scenes, need {need}")
@@ -111,6 +112,7 @@ def verify(cid, project=None, facts=None):
         if not (0 <= t0 < dur): E(f"scene {i} at {t0} outside the clip")
         if i and t0 <= scenes[i - 1]["at"]: E(f"scene {i} not after scene {i - 1}")
         if sc.get("set") not in CAT["sets"]: E(f"scene {i}: set {sc.get('set')}")
+        if sc.get("set") in ("fort", "cell", "shelter") and sb.get("style") != "cinematic_25d": E(f"scene {i}: the place {sc['set']} exists only in the 2.5D style")
         if sc.get("mood", "day") not in CAT["moods"]: E(f"scene {i}: mood {sc.get('mood')}")
         if sc.get("transition", "cut") not in CAT["transitions"]: E(f"scene {i}: transition {sc.get('transition')}")
         times.append(t0)

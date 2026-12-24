@@ -201,7 +201,7 @@ function actorState(A, t, tau) {
 }
 // things that move by themselves: how far one step cycle or one wheel turn goes, in stage px at size 1. While such a prop is moved, `state` for its
 // drawing is K.st(p) = n + 2 + state / 2.001 with n = 1..24, the 24th parts of the step or the turn (0 = standing). podcast_world.js: gait(st).
-const GAIT = { camel: 300, sheep: 95, cow: 190, cat: 80, bus: 526, pickup: 480, ambulance: 515, bicycle: 643, wheelchair: 620, stretcher: 140 };
+const GAIT = { camel: 300, sheep: 95, cow: 190, cat: 80, bus: 526, pickup: 480, truck: 560, ambulance: 515, bicycle: 643, wheelchair: 620, stretcher: 140 };
 function gaitOf(P, t) {
   const L = GAIT[P.kind] * P.s; if (!L) return 0;
   for (let i = 1; i < P.x.length; i++) { const [t0, x0] = P.x[i - 1], [t1, x1] = P.x[i]; if (t > t0 && t < t1 && Math.abs(x1 - x0) > 4) { const u = (keyed(P.x, t) - x0) / (x1 - x0), c = Math.max(1, Math.round(Math.abs(x1 - x0) / L)); return 1 + Math.floor((u * c % 1) * 24); } }
