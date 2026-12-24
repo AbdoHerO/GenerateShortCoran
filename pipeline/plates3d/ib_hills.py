@@ -163,8 +163,8 @@ def old_wall(s, pts, h=0.95, seed=0, layer="gear", t=0.24):
 
 
 def lamp(s, x, y, lit, layer="gear"):
-    """The small clay lamp of the gathering on a flat stone; its flame (night only) is a finger high."""
-    g = s.gz(x, y); n.stones(s, "lampstone", [(x, y, g + 0.06, 0.24, 0.17, 0.085, 0.4)], layer, 90, rough=0.02)
+    """The small clay lamp of the gathering, on the bare ground: on a block of stone, with the men round it, it looked like an altar (review, 24 Dec). Its flame (night only) is a finger high."""
+    g = s.gz(x, y) - 0.139                                                          # (measured from the top of the old block)
     o = v.lathe("lampbowl", [(0.0, 0), (0.045, 0), (0.075, 0.020), (0.095, 0.045), (0.090, 0.062), (0.070, 0.060), (0.055, 0.040), (0.0, 0.032)], None, 28); v.jar(s, 1e4, 1e4, 0.3, 1, "gear") if "jar" not in v._M else None
     o.data.materials.append(v._M["jar"]); o.location = (x, y, g + 0.142); o.scale = (1.25, 1.0, 1.1); s.add(o, layer)
     if lit:

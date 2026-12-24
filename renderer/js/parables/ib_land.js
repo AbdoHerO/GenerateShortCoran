@@ -10,7 +10,7 @@ export const CLOTHS = { night: { ...NIGHT, sat: 0.80, expo: 0.55, tint: [0.86, 0
 const WOOL = { a: { tint: [1.10, 1.04, 0.94], sat: 0.62, expo: 1.04 }, b: { tint: [1.12, 0.86, 0.66], sat: 0.88, expo: 0.76 }, c: { tint: [0.88, 0.94, 0.96], sat: 0.74, expo: 0.86 }, d: { tint: [1.0, 1.0, 0.84], sat: 0.80, expo: 0.96 } };
 
 // ---- places (metres in the world, ib_hills.py)
-export const HIM = [1.40, 0.50], LAMP = [0.085, 0, 0.34], ROOM = { w: [-9.75, 32.95, 1.62], e: [-9.43, -26.56, 1.62] };      // his light, the flame of the small lamp, the lit window of a house
+export const HIM = [1.40, 0.50], LAMP = [0.085, 0, 0.20], ROOM = { w: [-9.75, 32.95, 1.62], e: [-9.43, -26.56, 1.62] };      // his light, the flame of the small lamp, the lit window of a house
 
 // The lamps breathe a little: the flame on its stone and the light in the far window
 export function lamps(c, api, t) { glow(c, api, t, LAMP, 1.5, 0.30, 0); if (ROOM[api.id]) glow(c, api, t, ROOM[api.id], 1.1, 0.26, 2.1); }
