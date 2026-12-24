@@ -5,9 +5,9 @@ YouTube's Videos tab, with the original voice, animated scenes, quiet self-made 
 
 | id | project | recording | length | state |
 |---|---|---|---|---|
-| j01 | `stories_ifrit` | 114 | 23.9 min | see `git log` and `out/tales/queue.log` |
+| j01 | `stories_ifrit` | 114 | 23.9 min → film 18.8 min | «سجن القلعة المهجورة» |
 | j02 | `stories_taxi` | 141 | 33.9 min | |
-| j03 | `stories_sahra` | 163 | 29.4 min | |
+| j03 | `stories_sahra` | 163 | 29.4 min → film 9.4 min | «نور في الصحراء»: only the horror story of this recording; its three other stories (an endowment in Buraydah, the watch and the fly, al-Mansur and the old man) can become a film of their own (`j07`) |
 | j04 | `stories_sham` | 306 | ? | the file on Drive is empty (4 bytes): the owner must upload it again |
 | j05 | `stories_e318` | 318 | 28.5 min | |
 | j06 | `stories_aras` | gn | 38.6 min | |
@@ -25,4 +25,6 @@ YouTube's Videos tab, with the original voice, animated scenes, quiet self-made 
 4. `tales_look.py` sheets: look at every scene, correct, second reader for religion and logic.
 5. `PREFIX=j ONLY=wide LANE=n bash scripts/tales_queue.sh`; look at frames of the film; copy file; `tales_publish.py` (drafts only).
 
-New for these films: beat and scene field `fear`, the 2.5D saloon car with `look`, `"sound"` cues (`tales_sound.py`), `"only": "wide"`.
+Narrator of 114 and 163: **Ali Al-Tamimi** (credit «يرويها علي التميمي»); series on the cover «قصص رعب» (`series` in `clips.json`). `idea`, copy and labels never carry the family name of the person whose story it is.
+
+New for these films: the places `fort`, `cell`, `shelter` (`style_25d_dark.js`), men's `look` 5 soldier, 6 shirt and trousers, 7 officer, the prop `truck` (camel lorry), standing lanterns, beat and scene field `fear`, the 2.5D saloon car with `look`, `"sound"` cues (`tales_sound.py`), `"only": "wide"`.
