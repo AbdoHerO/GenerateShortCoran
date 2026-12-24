@@ -437,7 +437,7 @@ def cmd_long(story, _n=None):
         return (n, name), (clip, f0, f1)
     with ThreadPoolExecutor(int(os.environ.get("RENDER_WORKERS", "2"))) as ex:
         clips = dict(ex.map(draw, long_plan(story)))
-    ins, fc, k = [], [], 0
+    ins, fc, cuts, k = [], [], [], 0
     vf = "fps=30,scale=1080:1920,setsar=1,format=yuv420p"
     for i, n in enumerate(parts):
         rd = SB.load(ROOT / "data" / "story_movie" / f"{story['id']}_p{n}{TAG}" / "render_data.json")
@@ -449,12 +449,15 @@ def cmd_long(story, _n=None):
             fc += [f"[{k + 2}:v]{vf},setpts=PTS-STARTPTS[t{i}]", f"[h{i}][m{i}][t{i}]concat=n=3:v=1:a=0[v{i}]"]
         else:
             fc.append(f"[h{i}][m{i}]concat=n=2:v=1:a=0[v{i}]")
-        fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo" + ("" if last else f",atrim=end={end / 30:.4f},afade=t=out:st={end / 30 - 0.25:.4f}:d=0.25") + f"[a{i}]")
-        k += 3 if last else 2
+        cuts.append(None if last else end / 30); k += 3 if last else 2
+    for i, (n, end) in enumerate(zip(parts, cuts)):         # the sound from the masters, coded once: taken from the films (coded twice) the rain of Nuh got a click
+        ins += ["-i", ROOT / "data" / "story_movie" / f"{story['id']}_p{n}{TAG}" / "audio_master.wav"]
+        fc.append(f"[{k + i}:a]aresample=48000,aformat=channel_layouts=stereo,"
+                  + (f"atrim=end={end:.4f},afade=t=out:st={end - 0.25:.4f}:d=0.25" if end else f"atrim=end={SB.probe_dur(out / f'{story['id']}_part{n}{TAG}.mp4'):.4f}") + f"[a{i}]")
     fc.append("".join(f"[v{i}][a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[v][a]")
     long = out / f"{story['id']}_long{TAG}.mp4"
     run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-c:v", "libx264",
-         "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", long], "long version")
+         "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-aac_pns", "0", "-aac_tns", "0", "-movflags", "+faststart", long], "long version")
     if not TAG:
         fit_size(long)
     run(["ffmpeg", "-v", "error", "-y", "-i", long, "-frames:v", "1", "-q:v", "2", long.with_name(long.stem + "_cover.jpg")], "cover")
