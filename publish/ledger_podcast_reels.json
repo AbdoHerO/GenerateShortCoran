@@ -71,6 +71,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0p1pbp04s60utjcfejb7qj",
   "video_sha256": "63223e43264ab38bc20ad9be0567358e23d6f0813744fb38f9728192664a8152"
  },
+ "a09": {
+  "creative": "حكاية العلم - مثلث على كرة - a09",
+  "import_id": "cmy0somwk04pp3dqbouil8gyx",
+  "published_at": "2026-12-24T00:01:03+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0spk9o04z00utjfsnym6y0",
+  "video_sha256": "aecaba9a7cbcec1011eaddf2d767ccdc60267036e693b2179c8852468d556d99"
+ },
  "a10": {
   "creative": "حكاية العلم - قمر لم يره أحد - a10",
   "import_id": "cmy0oztb804li3dqbev8eogu6",
@@ -1164,6 +1172,22 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0qjjn704vk0utj3orkmjyh",
   "video_sha256": "4bf99e14355dbe1165d9794bd03f623f1298dc160e3d3df315e1f14cecd0b0fc"
+ },
+ "d04": {
+  "creative": "القضاء والقدر - مطعم بلا طباخ - d04",
+  "import_id": "cmy0somwk04pp3dqbouil8gyx",
+  "published_at": "2026-12-24T00:01:03+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0sppot04zb0utjz5f20d5y",
+  "video_sha256": "a1d8920b0f85a515bf0e21c2a8ab9de244a6bd16b40b1f8d9421c496718a5f2a"
+ },
+ "d09": {
+  "creative": "القضاء والقدر - طائر رفع رجليه - d09",
+  "import_id": "cmy0somwk04pp3dqbouil8gyx",
+  "published_at": "2026-12-24T00:01:03+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0spzju04zm0utj1rs8w7yk",
+  "video_sha256": "b5e5df09f879c42bf521aeb27d1c19912fe8d6d1bc2eeea46a370c21403a7343"
  },
  "d11": {
   "creative": "القضاء والقدر - خدش يؤلم صاحبه - d11",

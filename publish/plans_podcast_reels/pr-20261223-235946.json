@@ -1,0 +1,189 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261223-235946.zip",
+ "badges": [
+  {
+   "name": "حكاية العلم",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "القضاء والقدر",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "حكاية العلم - مثلث على كرة - a09",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حكاية العلم/عالم مصغر",
+   "badges": [
+    "حكاية العلم",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«مثلث على كرة» · سلسلة حكاية العلم\nد. جورج صليبا · بودكاست فنجان\nلماذا خسر المسلمون الحضارة العربية | بودكاست فنجان\nEpisode time 3707.5–3759.6 s · Far from Makkah, finding one direction became a problem of triangles on a round Earth, and it pushed scholars to new mathematics.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-hadara",
+    "diorama_3d",
+    "a09"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "a09 · fanjan_hadara · video sha256 aecaba9a7cbc",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a09/pub/alaqat_a09.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a09/pub/alaqat_a09_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a09/pub/alaqat_a09_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a09/pub/alaqat_a09_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القضاء والقدر - مطعم بلا طباخ - d04",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القضاء والقدر/عالم مصغر",
+   "badges": [
+    "القضاء والقدر",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«مطعم بلا طباخ» · سلسلة القضاء والقدر\nد. عبدالرحمن الحرمي · بودكاست محفوف\nالقضاء والقدر: بين الإيمان والعمل | د. عبدالرحمن الحرمي\nEpisode time 1933.5–1967.7 s · Accepting the result comes after you have knocked on every door; opening a restaurant with no cook and no advertising and calling it trust in Allah is only neglect.\n\nAudio rights: Owned by the show that recorded it. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "harami-qadar",
+    "diorama_3d",
+    "d04"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "d04 · harami_qadar · video sha256 a1d8920b0f85",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d04/pub/alaqat_d04.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d04/pub/alaqat_d04_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d04/pub/alaqat_d04_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d04/pub/alaqat_d04_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القضاء والقدر - طائر رفع رجليه - d09",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القضاء والقدر/خيال الظل",
+   "badges": [
+    "القضاء والقدر",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«طائر رفع رجليه» · سلسلة القضاء والقدر\nد. عبدالرحمن الحرمي · بودكاست محفوف\nالقضاء والقدر: بين الإيمان والعمل | د. عبدالرحمن الحرمي\nEpisode time 6033.1–6066.4 s · A tiny bird lies on its back with its legs raised because it heard the sky will fall; asked what such legs could do, it answers: this is what I can do, and I do my part.\n\nAudio rights: Owned by the show that recorded it. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "harami-qadar",
+    "shadow_play",
+    "d09"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "d09 · harami_qadar · video sha256 b5e5df09f879",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d09/pub/alaqat_d09.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d09/pub/alaqat_d09_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d09/pub/alaqat_d09_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d09/pub/alaqat_d09_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "a09",
+  "d04",
+  "d09"
+ ],
+ "_video_sha256": {
+  "a09": "aecaba9a7cbcec1011eaddf2d767ccdc60267036e693b2179c8852468d556d99",
+  "d04": "a1d8920b0f85a515bf0e21c2a8ab9de244a6bd16b40b1f8d9421c496718a5f2a",
+  "d09": "b5e5df09f879c42bf521aeb27d1c19912fe8d6d1bc2eeea46a370c21403a7343"
+ }
+}
