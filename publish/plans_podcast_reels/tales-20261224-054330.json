@@ -1,0 +1,294 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-054330.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - جرة العجوز - e01w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_singles",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "شاب دفع عجوزا ليضحك أصحابه.. فقالت له كلمة لا تنسى"
+    },
+    {
+     "label": "YouTube description",
+     "text": "سئل العائدون من الحبشة عن أعجب ما رأوا في تلك البلاد، فلم يحكوا عن قصر ولا عن كنز، بل عن عجوز فقيرة تحمل على رأسها جرة ماء، وعن شاب تسلل خلفها ليضحك عليها.\n\nقصة قصيرة عن حق الضعيف: المجتمع الذي لا ينصف ضعيفه لا يصلح حاله، والظلم الصغير الذي يضحك منه الناس ليس صغيرا.\n\n⏱️ فصول القصة:\n0:00 العائدون من الحبشة\n0:41 عجوز وجرة ماء\n1:13 كلمتها للشاب\n\n🎙️ قصة العجوز المظلومة في الحبشة\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nTravellers who came back from Abyssinia were asked what amazed them most. They told of a poor old woman carrying water, a young man who crept up behind her, a broken jar, and the sentence she said to him. A short true story about the right of the weak.\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصص مؤثرة, قصص وعبر, قصة العجوز والجرة, مهاجرو الحبشة, العدل, الظلم, قصص إسلامية, رسوم متحركة, خيال الظل, true stories, Islamic stories, justice, shadow theatre"
+    },
+    {
+     "label": "Note",
+     "text": "«جرة العجوز» · قصص حقيقية · e01w\nقصة العجوز المظلومة في الحبشة\nRecording 0.0–114.2 s · Muslims back from Abyssinia told what amazed them there: a young man pushed an old woman from behind, her jar broke, and she answered that he will know her case and his on the day God gathers everyone. A people who do not take the weak one's right from the strong are not purified.\n\nFor the reviewer: A hadith story (Ibn Majah 4010): the narrator quotes the Prophet's words. The Prophet and the Companions are never shown: only the emigration as a road and a ship, and the event in the Abyssinian lane. The push is not acted as violence: the jar breaks. Quran-like words at 94-100 stay without captions.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-singles",
+    "desktop-16x9",
+    "shadow_play",
+    "e01w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "e01w · stories_singles · video sha256 180d8f723041",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e01w/pub/qisas_e01w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e01w/pub/qisas_e01w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e01w/pub/qisas_e01w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e01w/pub/qisas_e01w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - جرة العجوز - e01r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_singles",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🏺 عجوز تحمل جرتها.. وشاب يتسلل خلفها\n\nرجع قوم من الحبشة، فسئلوا عن أعجب ما رأوا هناك. فحكوا عن عجوز كانت تحمل جرة ماء، وعن شاب أراد أن يضحك أصحابه عليها. لم تصرخ ولم تشتم، لكنها قالت له كلمة لا تنسى.\n\nماذا كنت ستفعل لو كنت جالسا معهم؟ 👇\n\n🎙️ قصة العجوز المظلومة في الحبشة\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_حقيقية #قصص_وعبر #العدل #نصرة_الضعيف\n\n━━━━━━━━━━━━\n\n🏺 An old woman carries her jar, and a young man creeps up behind her\n\nTravellers back from Abyssinia are asked for the most striking thing they saw there. They tell of an old woman, a broken jar and the one sentence she said to the man who did it.\n\nWhat would you have done if you had been sitting with them? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #TrueStories #Justice #IslamicStories"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🏺 عجوز تحمل جرتها.. وشاب يتسلل خلفها\n\nرجع قوم من الحبشة، فسئلوا عن أعجب ما رأوا هناك. فحكوا عن عجوز كانت تحمل جرة ماء، وعن شاب أراد أن يضحك أصحابه عليها. لم تصرخ ولم تشتم، لكنها قالت له كلمة لا تنسى.\n\nماذا كنت ستفعل لو كنت جالسا معهم؟ 👇\n\n🎙️ قصة العجوز المظلومة في الحبشة\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_حقيقية #قصص_وعبر #العدل #نصرة_الضعيف\n\n━━━━━━━━━━━━\n\n🏺 An old woman carries her jar, and a young man creeps up behind her\n\nTravellers back from Abyssinia are asked for the most striking thing they saw there. They tell of an old woman, a broken jar and the one sentence she said to the man who did it.\n\nWhat would you have done if you had been sitting with them? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #TrueStories #Justice #IslamicStories"
+    },
+    {
+     "label": "YouTube title",
+     "text": "جرة العجوز | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🏺 عجوز تحمل جرتها.. وشاب يتسلل خلفها\n\nرجع قوم من الحبشة، فسئلوا عن أعجب ما رأوا هناك. فحكوا عن عجوز كانت تحمل جرة ماء، وعن شاب أراد أن يضحك أصحابه عليها. لم تصرخ ولم تشتم، لكنها قالت له كلمة لا تنسى.\n\nماذا كنت ستفعل لو كنت جالسا معهم؟ 👇\n\n🎙️ قصة العجوز المظلومة في الحبشة\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_حقيقية #قصص_وعبر #العدل #نصرة_الضعيف\n\n━━━━━━━━━━━━\n\n🏺 An old woman carries her jar, and a young man creeps up behind her\n\nTravellers back from Abyssinia are asked for the most striking thing they saw there. They tell of an old woman, a broken jar and the one sentence she said to the man who did it.\n\nWhat would you have done if you had been sitting with them? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #TrueStories #Justice #IslamicStories"
+    },
+    {
+     "label": "Note",
+     "text": "«جرة العجوز» · قصص حقيقية · e01r\nقصة العجوز المظلومة في الحبشة\nRecording 0.0–114.2 s · Muslims back from Abyssinia told what amazed them there: a young man pushed an old woman from behind, her jar broke, and she answered that he will know her case and his on the day God gathers everyone. A people who do not take the weak one's right from the strong are not purified.\n\nFor the reviewer: A hadith story (Ibn Majah 4010): the narrator quotes the Prophet's words. The Prophet and the Companions are never shown: only the emigration as a road and a ship, and the event in the Abyssinian lane. The push is not acted as violence: the jar breaks. Quran-like words at 94-100 stay without captions.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-singles",
+    "reel-9x16",
+    "shadow_play",
+    "e01r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "e01r · stories_singles · video sha256 fb05fa1b44a8",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e01r/pub/qisas_e01r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e01r/pub/qisas_e01r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e01r/pub/qisas_e01r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e01r/pub/qisas_e01r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - أمي التي لم أعرفها - t03w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_tamimi",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "سأل أباه وهو في التاسعة عن أمه.. فتغيرت حياته سنوات طويلة"
+    },
+    {
+     "label": "YouTube description",
+     "text": "في بث مباشر دخل شاب وقال: عندي قصة بسيطة. ثم تبين أن قصته سمع بها الناس قبل سنوات طويلة، وأنه الطفل الذي بقي بعدها. كيف كبر؟ وماذا حدث له حين عرف الحقيقة؟\n\nقصة عن الفقد وعن امرأة صالحة ربت طفلا ليس ابنها، وعن باب ظل مغلقا سنوات. وفيها أن الإنسان لا ييأس مهما طال حزنه، فقد تتبدل حاله حين يلجأ إلى الله.\n\n⏱️ فصول القصة:\n0:00 شاب يدخل البث\n0:40 خبر قديم من الرياض\n1:30 البيت الجديد\n2:07 الباب المغلق\n2:53 لحظة في الغرفة\n3:40 سؤال أخير\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA young man joins a live broadcast and says he has a simple story. He was three when he lost his mother and his sister, and nine when he learned the truth. He closed his door on the world for years, until one day in his room something changed. A true story about loss, a kind woman who raised a child who was not her own, and never giving up hope.\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصص مؤثرة, قصص وعبر, قصة عن الأم, فقد الأم, قصة شاب والصلاة, الصلاة تغير الحياة, الأمل بعد الحزن, قصص إسلامية, رسوم متحركة, خيال الظل, true stories, Islamic stories, losing a mother, shadow theatre"
+    },
+    {
+     "label": "Note",
+     "text": "«أمي التي لم أعرفها» · قصص حقيقية · t03w\nالراوي علي التميمي\nRecording 957.3–1232.1 s · On a live broadcast a young man from Hail says that his mother and his sister were killed by a car; the teller remembers that accident of twenty years ago in Riyadh. Faisal was three, grew up calling his father's second wife mother, learned the truth at nine and shut himself away until university. One prayer in his room, the first of his life, turns him round: he graduates among the best, asks for the only old photograph of his mother, and his grief becomes prayers for her.\n\nFor the reviewer: Death of a mother and a sister on the road: heard, never shown. The prayer is not acted out.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-tamimi",
+    "desktop-16x9",
+    "shadow_play",
+    "t03w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "t03w · stories_tamimi · video sha256 71b50f445c03",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t03w/pub/qisas_t03w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t03w/pub/qisas_t03w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t03w/pub/qisas_t03w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t03w/pub/qisas_t03w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - أمي التي لم أعرفها - t03r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_tamimi",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🌙 اتصل شاب في منتصف البث.. وقال: عندي قصة بسيطة\n\nكان في الثالثة من عمره يوم فقد أمه وأخته، وكبر وهو لا يعرف أن أمه رحلت. في التاسعة سأل أباه، فسمع الحقيقة، وأغلق باب غرفته على نفسه سنوات طويلة. ثم جاء يوم أحس فيه، وهو جالس في غرفته، بشيء لم يعرفه من قبل.\n\nلو كان هذا الشاب صديقك، ماذا كنت ستقول له؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_حقيقية #قصص_مؤثرة #الأم #الصلاة #الأمل\n\n━━━━━━━━━━━━\n\n🌙 A young man joins a live broadcast and says: I have a simple story\n\nHe was three when he lost his mother and his sister, and he grew up without knowing it. At nine he asked his father, heard the truth, and closed the door of his room for years. Then one day, sitting alone in that room, he felt something he had never felt before.\n\nIf he were your friend, what would you have told him? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #TrueStories #Mother #Hope #IslamicStories"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🌙 اتصل شاب في منتصف البث.. وقال: عندي قصة بسيطة\n\nكان في الثالثة من عمره يوم فقد أمه وأخته، وكبر وهو لا يعرف أن أمه رحلت. في التاسعة سأل أباه، فسمع الحقيقة، وأغلق باب غرفته على نفسه سنوات طويلة. ثم جاء يوم أحس فيه، وهو جالس في غرفته، بشيء لم يعرفه من قبل.\n\nلو كان هذا الشاب صديقك، ماذا كنت ستقول له؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_حقيقية #قصص_مؤثرة #الأم #الصلاة #الأمل\n\n━━━━━━━━━━━━\n\n🌙 A young man joins a live broadcast and says: I have a simple story\n\nHe was three when he lost his mother and his sister, and he grew up without knowing it. At nine he asked his father, heard the truth, and closed the door of his room for years. Then one day, sitting alone in that room, he felt something he had never felt before.\n\nIf he were your friend, what would you have told him? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #TrueStories #Mother #Hope #IslamicStories"
+    },
+    {
+     "label": "YouTube title",
+     "text": "أمي التي لم أعرفها | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🌙 اتصل شاب في منتصف البث.. وقال: عندي قصة بسيطة\n\nكان في الثالثة من عمره يوم فقد أمه وأخته، وكبر وهو لا يعرف أن أمه رحلت. في التاسعة سأل أباه، فسمع الحقيقة، وأغلق باب غرفته على نفسه سنوات طويلة. ثم جاء يوم أحس فيه، وهو جالس في غرفته، بشيء لم يعرفه من قبل.\n\nلو كان هذا الشاب صديقك، ماذا كنت ستقول له؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_حقيقية #قصص_مؤثرة #الأم #الصلاة #الأمل\n\n━━━━━━━━━━━━\n\n🌙 A young man joins a live broadcast and says: I have a simple story\n\nHe was three when he lost his mother and his sister, and he grew up without knowing it. At nine he asked his father, heard the truth, and closed the door of his room for years. Then one day, sitting alone in that room, he felt something he had never felt before.\n\nIf he were your friend, what would you have told him? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #TrueStories #Mother #Hope #IslamicStories"
+    },
+    {
+     "label": "Note",
+     "text": "«أمي التي لم أعرفها» · قصص حقيقية · t03r\nالراوي علي التميمي\nRecording 957.3–1232.1 s · On a live broadcast a young man from Hail says that his mother and his sister were killed by a car; the teller remembers that accident of twenty years ago in Riyadh. Faisal was three, grew up calling his father's second wife mother, learned the truth at nine and shut himself away until university. One prayer in his room, the first of his life, turns him round: he graduates among the best, asks for the only old photograph of his mother, and his grief becomes prayers for her.\n\nFor the reviewer: Death of a mother and a sister on the road: heard, never shown. The prayer is not acted out.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-tamimi",
+    "reel-9x16",
+    "shadow_play",
+    "t03r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "t03r · stories_tamimi · video sha256 9b3c0bb352c6",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t03r/pub/qisas_t03r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t03r/pub/qisas_t03r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t03r/pub/qisas_t03r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t03r/pub/qisas_t03r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "e01w",
+  "e01r",
+  "t03w",
+  "t03r"
+ ],
+ "_video_sha256": {
+  "e01w": "180d8f723041e5e64f937b276ff4f5be5bff6e7e3c2117b4901491d17b6510a8",
+  "e01r": "fb05fa1b44a87b15da3968d13706175e525f378f42b1e088b35efa54a4ea6ee6",
+  "t03w": "71b50f445c03ad089b3542acf86df30cca71066c45dfa710bbf796ad6f6a93d9",
+  "t03r": "9b3c0bb352c6d9556cea975bad7871aca50be561edc91a638055a8da4d91a315"
+ }
+}
