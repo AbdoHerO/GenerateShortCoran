@@ -52,7 +52,7 @@ export function project(v, x, y, depth = 0) {
   const k = v.cam.z / (1 + depth * 0.16), cx = v.cam.x;
   return { x: 540 + (x - cx) * k + v.cam.side * depth * 40, y: VIEW_CY + (v.cam.y - y) * k - (depth > 0 ? depth * 26 * v.cam.z : 0), k };
 }
-export const K = { W, H, V: VIEW, stageCtx, TAU, clamp, lerp, prog, ease, hash, rnd, n1, flicker, rgba, hex2rgb, mixHex, env, keyed, sm, cv, glow, oldProp, project, hands, BONE, POSE,
+export const K = { W, H, V: VIEW, stageCtx, TAU, clamp, lerp, prog, ease, hash, rnd, n1, flicker, rgba, hex2rgb, mixHex, env, keyed, sm, cv, glow, oldProp, st, project, hands, BONE, POSE,
   CHAR_H, VIEW_CY, FLOOR_WIDE, CAP_CY, HAND_PROPS: PW.HAND_PROPS, PROP_KINDS: PW.PROP_KINDS };
 
 // ================================================================ init, timeline
@@ -198,6 +198,15 @@ function actorState(A, t, tau) {
   return { id: A.id, kind: A.kind, look: A.look, ks: A.ks, seed: A.seed, depth: A.depth, x, dir, flip, walking, run, phase, sit, lie, seatH: A.seatH, pose, talk, gesture, alpha: keyed(A.a, t),
     h: CHAR_H * A.ks, two: A.gest.some(([a, b, g]) => TWO_HANDS.has(g) && t >= a && t <= b), held: [] };
 }
+// things that move by themselves: how far one step cycle or one wheel turn goes, in stage px at size 1. While such a prop is moved, `state` for its
+// drawing is K.st(p) = n + 2 + state / 2.001 with n = 0..23, the 24th parts of the step or the turn (0 = standing). podcast_world.js: gait(st).
+const GAIT = { camel: 300, sheep: 95, cow: 190, cat: 80, bus: 420, pickup: 420, ambulance: 420, bicycle: 520, wheelchair: 480, stretcher: 90 };
+function gaitOf(P, t) {
+  const L = GAIT[P.kind] * P.s; if (!L) return 0;
+  for (let i = 1; i < P.x.length; i++) { const [t0, x0] = P.x[i - 1], [t1, x1] = P.x[i]; if (t > t0 && t < t1 && Math.abs(x1 - x0) > 4) { const u = (keyed(P.x, t) - x0) / (x1 - x0), c = Math.max(1, Math.round(Math.abs(x1 - x0) / L)); return Math.floor((u * c % 1) * 24); } }
+  return 0;
+}
+function st(p) { return p.gait > 0 ? p.gait + 2 + clamp(p.state) / 2.001 : p.state; }
 const carryY = (A, on) => CHAR_H * A.ks * (on === 'head' ? 0.985 : 0.8);     // foot of a thing carried on the head or the shoulder
 const holderAt = (p, t) => { let h = null; for (const [tk, v] of p.holder) if (tk <= t) h = v; return h; };
 const PROP_H = { door: 520, tree: 520, lamp: 420, clock: 120, window: 300, bed: 180, desk: 200, table: 150, car: 200, signpost: 380, bridge: 200, stairs: 220, ladder: 460, tv: 220, scale: 300, seesaw: 180, cage: 240 };
@@ -232,7 +241,7 @@ export function view(S, t) {
   const tau = CLOCK(t), acts = {}, props = {};
   for (const A of Object.values(S.actors)) acts[A.id] = actorState(A, t, tau);
   for (const P of Object.values(S.props)) {
-    const p = { id: P.id, kind: P.kind, s: P.s, dir: P.dir, depth: P.depth, x: keyed(P.x, t), y: keyed(P.y, t), state: keyed(P.st, t), alpha: keyed(P.a, t), x2: P.x2, y2: P.y2, holder: holderAt(P, t) };
+    const p = { id: P.id, kind: P.kind, s: P.s, dir: P.dir, depth: P.depth, x: keyed(P.x, t), y: keyed(P.y, t), state: keyed(P.st, t), alpha: keyed(P.a, t), x2: P.x2, y2: P.y2, holder: holderAt(P, t), gait: gaitOf(P, t) };
     if (p.holder && acts[p.holder] && P.on) { const A = acts[p.holder], L = A.h * 0.8 * Math.sin(A.pose.lean || 0);
       p.x = A.x + A.dir * (L + (P.on === 'head' ? 6 : -26) * A.ks); p.y = carryY(A, P.on) - (A.pose.drop || 0) * (CHAR_H / 290) * A.ks + (A.pose.bob || 0) * 0.6; p.dir = A.dir; p.depth = A.depth + (P.on === 'head' ? 0 : 0.01); p.alpha = Math.min(p.alpha, A.alpha); p.holder = null; }
     else if (p.holder && acts[p.holder]) { acts[p.holder].held.push(p); p.x = acts[p.holder].x + acts[p.holder].dir * 60; p.y = 300; p.depth = acts[p.holder].depth; } else p.holder = null;

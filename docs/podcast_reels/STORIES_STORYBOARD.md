@@ -47,6 +47,16 @@ car (inside, driving to the right), villa (front of a house), kitchen, hall (cel
   gestures cradle (with the prop `baby`), help_up, hold_hand, eat, pour, knock, drive, write, work, wipe_tears, startle, call_out, listen, look_up, doze.
 - A vehicle that passes or arrives: `car`, `bus`, `pickup`, `ambulance` at depth 1 with `move`; hide the people who get in, show them when they get out.
 
+### Where things stand in the new places (x in stage px)
+**shadow_play.** Night: `mood night` with `light` 0.5–0.65 is the strongest picture (windows, lanterns, fire glow, the moon). Lamps and fires die below 0.3.
+- old_town: lit door at 20 (ajar), arch with a lantern in the middle (540), second door at 1040; desktop also a well at 1400, doors at −520 and 1510. `extras` walk.
+- old_room: people sit on the floor anywhere 200–800, chest 900–1150, book stand 836, door to the yard −150.
+- palace: the governor's empty seat in the middle (540, behind the people: keep 430–650 free to show it); people sit on the floor at 100–300 and 780–980.
+- river: people stand on the bank; steps to the water and the moon's path at 240–780, loaded boat at 130, boat with a lantern at 1000.
+- camp: fire at 540 (burns with light > 0.3), coffee pots 700–850; people sit on the floor at 150–400 and 700–950.
+- corridor: three waiting chairs, people sit without a prop at 280, 436, 592 (desktop also 1504, 1660); door −30, reception far behind at 800–1300.
+- lie: in bedroom and hospital the sleeper goes to the pillow of the bed by itself (within 400 px); with `bed` or `stretcher` the head goes to its pillow. Sit up with `pose sit`.
+
 ## 3. The reel
 A story of up to 178 s: the reel is the whole story, write nothing. A longer one: choose the parts that tell it completely:
 `"reel": {"keep": [[a, b], …], "thumb_at": …, "title": …}` in story time (`thumb_at` and `title` only if they must differ).
