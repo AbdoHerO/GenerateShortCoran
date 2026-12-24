@@ -1879,7 +1879,7 @@
   [
    406.74,
    407.96,
-   "يضغط رجليه وأحس بألم."
+   "يضغط رجلي وأحس بألم."
   ],
   [
    473.13,
@@ -8155,8 +8155,8 @@
      "at": 363.2,
      "do": "shot",
      "shot": "medium",
-     "on": "wc",
-     "side": -0.2,
+     "on": "B",
+     "side": -0.3,
      "drift": "in"
     },
     {
@@ -8412,8 +8412,8 @@
    "at": 383.45,
    "set": "hospital",
    "mood": "night",
-   "transition": "light",
-   "light": 0.7,
+   "transition": "push",
+   "light": 0.8,
    "camera": {
     "shot": "wide",
     "side": 0.2,
@@ -11867,10 +11867,10 @@
    ]
   },
   {
-   "at": 522.3,
+   "at": 522.0,
    "set": "home",
    "mood": "dawn",
-   "transition": "light",
+   "transition": "dip",
    "light": 1,
    "camera": {
     "shot": "medium",

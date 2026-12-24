@@ -65,7 +65,7 @@ def render_data(project, clip, sb, fmt, out):
     wide = fmt == "wide"
     rd = {"kind": "podcast", "id": clip["id"] + ("w" if wide else "r"), "style": sb["style"], "fps": 24, "W": 1920 if wide else 1080, "H": 1080 if wide else 1920,
           "thumb_at": R.get("thumb_at", PB.thumb_time(sb, dur)), "cover": T.COVER, "clip_duration": dur, "duration": round(T.COVER + film + T.TAIL, 3),
-          "title": R.get("title", sb["title"]), "series": src["series"], "credit": clip.get("credit", src["credit"]), "emphasis": sb.get("emphasis", []),
+          "title": R.get("title", sb["title"]), "series": clip.get("series", src["series"]), "credit": clip.get("credit", src["credit"]), "emphasis": sb.get("emphasis", []),
           "cast": sb["cast"], "scenes": sb["scenes"], "words": ws, "audio": {"file": "audio.wav"},
           "brand": {"mark": BR.watermark(ROOT / "out" / "brand" / f"watermark_v{BR.BRAND['version']}.png").relative_to(ROOT).as_posix()},
           "source": {"project": project, "clip": clip["id"], "start": clip["start"], "end": clip["end"], "words": name}}

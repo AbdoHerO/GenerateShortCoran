@@ -34,26 +34,33 @@ def stamp(t):
     return f"{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}" if t >= 3600 else f"{t // 60}:{t % 60:02d}"
 
 
+def tags(L, clip):
+    """Every hashtag once; « true stories » only for the stories that are told as true ones."""
+    return " ".join(dict.fromkeys(x for x in L if not (clip.get("series") and x in ("#قصص_حقيقية", "#TrueStories"))))
+
+
 def texts(project, clip, fmt, title):
     c = json.loads((ROOT / "podcast" / project / "copy" / f"{clip['id']}.json").read_text(encoding="utf-8"))
     ar, en = teller(project, clip)
+    ser, ser_en = clip.get("series", "قصص حقيقية"), clip.get("series_en", "True Stories")      # a tale or a story of the Seerah is not sold as « real story »
+    tag, tag_en = "#" + ser.replace(" ", "_"), "#" + "".join(w.capitalize() for w in ser_en.split())
     if fmt == "reel":
         r = c["reel"]
-        a = "\n\n".join([*r["ar"], f"🎙️ {ar}\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: {HANDLE}", " ".join(["#قصص_حقيقية", "#قصص_مؤثرة", *r["tags_ar"]])])
-        e = "\n\n".join([*r["en"], f"🎙️ {en}\n🎬 «True Stories» series\n📲 Follow us on Instagram: {HANDLE}", " ".join(["#TrueStories", "#Storytelling", *r["tags_en"]])])
+        a = "\n\n".join([*r["ar"], f"🎙️ {ar}\n🎬 سلسلة «{ser}»\n📲 تابعنا على إنستغرام: {HANDLE}", tags([tag, "#قصص_مؤثرة", *r["tags_ar"]], clip)])
+        e = "\n\n".join([*r["en"], f"🎙️ {en}\n🎬 «{ser_en}» series\n📲 Follow us on Instagram: {HANDLE}", tags([tag_en, "#Storytelling", *r["tags_en"]], clip)])
         cap = f"{a}\n\n{SEP}\n\n{e}"
         if len(cap) > 2200:
             raise SystemExit(f"{clip['id']}: the reel caption has {len(cap)} letters, Instagram takes 2200")
         return [{"label": "Instagram caption", "text": cap}, {"label": "Facebook caption", "text": cap},
-                {"label": "YouTube title", "text": f"{title} | قصص حقيقية #Shorts"[:100]}, {"label": "YouTube description", "text": cap}]
+                {"label": "YouTube title", "text": f"{title} | {ser} #Shorts"[:100]}, {"label": "YouTube description", "text": cap}]
     y = c["youtube"]
     ch = y.get("chapters") or []
     lines = [f"{stamp(0 if i == 0 else t + T.COVER)} {name}" for i, (t, name) in enumerate(ch)]     # YouTube wants the first chapter at 0:00
-    body = "\n\n".join([*y["ar"], *(["⏱️ فصول القصة:\n" + "\n".join(lines)] if len(ch) >= 3 else []), f"🎙️ {ar}\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: {HANDLE}",
-                        SEP, y["en"], f"🎙️ {en}\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: {HANDLE}", "#قصص_حقيقية #قصص_مؤثرة #TrueStories"])
+    body = "\n\n".join([*y["ar"], *(["⏱️ فصول القصة:\n" + "\n".join(lines)] if len(ch) >= 3 else []), f"🎙️ {ar}\n🎬 سلسلة «{ser}»\n📲 تابعنا على إنستغرام: {HANDLE}",
+                        SEP, y["en"], f"🎙️ {en}\n🎬 «{ser_en}» series · illustrated film, original voice\n📲 Instagram: {HANDLE}", f"{tag} #قصص_مؤثرة {tag_en}"])
     if len(y["title"]) > 100 or len(body) > 4900:
         raise SystemExit(f"{clip['id']}: YouTube title or description too long ({len(y['title'])}, {len(body)})")
-    return [{"label": "YouTube title", "text": y["title"]}, {"label": "YouTube description", "text": body}, {"label": "YouTube tags", "text": ", ".join(y.get("tags", []))[:480]}]
+    return [{"label": "YouTube title", "text": y["title"]}, {"label": "YouTube description", "text": body}, {"label": "YouTube tags", "text": ", ".join(x for x in y.get("tags", []) if not (clip.get("series") and x in ("قصص حقيقية", "true stories")))[:480]}]
 
 
 def creative(key, rel, d, project, clip):

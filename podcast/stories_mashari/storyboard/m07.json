@@ -1829,112 +1829,20 @@
      "do": "light",
      "to": 0.55,
      "dur": 1.4
-    }
-   ]
-  },
-  {
-   "at": 75.4,
-   "set": "villa",
-   "mood": "warm",
-   "transition": "cut",
-   "light": 1.1,
-   "camera": {
-    "shot": "wide",
-    "side": 0.3,
-    "drift": "in"
-   },
-   "cast": {
-    "F": {
-     "x": 250,
-     "dir": 1,
-     "pose": "sit"
-    },
-    "D": {
-     "x": 880,
-     "dir": -1
-    }
-   },
-   "props": [
-    {
-     "id": "bn",
-     "kind": "bench",
-     "x": 250,
-     "depth": 0.35
     },
     {
-     "id": "ph",
-     "kind": "phone",
-     "held_by": "F",
-     "state": 1
-    },
-    {
-     "id": "bu",
-     "kind": "bus",
-     "x": 1090,
-     "depth": 1.5,
-     "s": 0.85
-    },
-    {
-     "id": "fl",
-     "kind": "flowers",
-     "held_by": "D",
-     "s": 0.6
-    }
-   ],
-   "beats": [
-    {
-     "at": 75.42,
-     "do": "run_to",
-     "who": "D",
-     "x": 570,
-     "dur": 0.95
-    },
-    {
-     "at": 75.45,
-     "do": "drop",
-     "who": "F",
-     "id": "ph",
-     "x": 175
-    },
-    {
-     "at": 75.5,
-     "do": "pose",
-     "who": "F",
-     "p": "stand",
-     "dur": 0.35
-    },
-    {
-     "at": 75.75,
-     "do": "walk_to",
-     "who": "F",
-     "x": 400,
-     "dur": 0.5
-    },
-    {
-     "at": 76.2,
-     "do": "drop",
-     "who": "D",
-     "id": "fl",
-     "x": 640
-    },
-    {
-     "at": 76.3,
-     "do": "hug",
-     "who": "F",
-     "with": "D",
-     "dur": 4
-    },
-    {
-     "at": 76.35,
+     "at": 75.55,
      "do": "shot",
      "shot": "full",
-     "on": [
-      "F",
-      "D"
-     ],
-     "side": -0.2,
-     "drift": "in",
-     "dur": 0.7
+     "on": "pl",
+     "side": 0.25,
+     "drift": "in"
+    },
+    {
+     "at": 76.0,
+     "do": "light",
+     "to": 0.8,
+     "dur": 1.6
     }
    ]
   }

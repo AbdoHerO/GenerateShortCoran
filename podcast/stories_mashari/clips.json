@@ -21,7 +21,9 @@
    "publish": "care",
    "status": "words",
    "duration": 123.8,
-   "snapped": true
+   "snapped": true,
+   "series": "قصص من السيرة",
+   "series_en": "Stories from the Seerah"
   },
   {
    "id": "m02",
@@ -37,7 +39,9 @@
    "publish": "care",
    "status": "words",
    "duration": 62.3,
-   "snapped": true
+   "snapped": true,
+   "series": "حكاية وعبرة",
+   "series_en": "Tales with a Lesson"
   },
   {
    "id": "m03",
@@ -58,7 +62,9 @@
    "publish": "care",
    "status": "words",
    "duration": 91.9,
-   "snapped": true
+   "snapped": true,
+   "series": "قصص من السيرة",
+   "series_en": "Stories from the Seerah"
   },
   {
    "id": "m04",
@@ -79,7 +85,9 @@
    "publish": "care",
    "status": "words",
    "duration": 73.5,
-   "snapped": true
+   "snapped": true,
+   "series": "قصص من السيرة",
+   "series_en": "Stories from the Seerah"
   },
   {
    "id": "m05",
@@ -128,7 +136,9 @@
    "publish": "yes",
    "status": "words",
    "duration": 68.7,
-   "snapped": true
+   "snapped": true,
+   "series": "قصص من السيرة",
+   "series_en": "Stories from the Seerah"
   },
   {
    "id": "m07",
@@ -153,7 +163,9 @@
    "publish": "care",
    "status": "words",
    "duration": 77.4,
-   "snapped": true
+   "snapped": true,
+   "series": "قصص من السيرة",
+   "series_en": "Stories from the Seerah"
   }
  ],
  "not_made": [

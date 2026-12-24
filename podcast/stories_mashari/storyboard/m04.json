@@ -2,7 +2,7 @@
  "clip": "m04",
  "style": "shadow_play",
  "title": "أجرة من تمر",
- "summary": "The last ember dies in a bare room and a door opens to the daylight. A bucket goes down a well and comes up until evening, water darkens the clay of a wall, and twice the whole wage is a few dates in a basket. They run home and become two small heaps on one mat. Nobody is ever on screen: well, jars, bricks, doors and dates tell the story.",
+ "summary": "The last ember dies in a bare room and a door opens to the daylight. A bucket goes down a well and comes up until evening, water darkens the clay of a wall, and twice the whole wage is a few dates in a basket. They come home and become two small heaps on one mat. Nobody is ever on screen: well, jars, bricks, doors and dates tell the story.",
  "emphasis": [
   "عشر",
   "لقمة",
@@ -687,94 +687,123 @@
   },
   {
    "at": 28.4,
-   "set": "desert",
-   "mood": "night",
+   "set": "old_town",
+   "mood": "dawn",
    "transition": "push",
-   "light": 0.8,
+   "light": 0.85,
    "extras": 0,
    "camera": {
-    "shot": "full",
-    "on": "c1",
-    "side": 0.2,
+    "shot": "medium",
+    "on": "d1",
+    "side": -0.2,
     "drift": "right"
    },
    "cast": {},
    "props": [
     {
-     "id": "c1",
-     "kind": "camel",
-     "x": 330,
-     "state": 1,
-     "s": 0.85
+     "id": "d1",
+     "kind": "door",
+     "x": 190,
+     "state": 0
     },
     {
-     "id": "c2",
-     "kind": "camel",
-     "x": -40,
-     "state": 1,
-     "depth": 1.0,
-     "s": 0.8
+     "id": "d2",
+     "kind": "door",
+     "x": 520,
+     "state": 0
     },
     {
-     "id": "fp",
-     "kind": "palm",
-     "x": 900,
-     "depth": 0.9
+     "id": "d3",
+     "kind": "door",
+     "x": 860,
+     "state": 0
+    },
+    {
+     "id": "wj",
+     "kind": "water_jar",
+     "x": 355,
+     "state": 0,
+     "s": 0.6
+    },
+    {
+     "id": "bk",
+     "kind": "basket",
+     "x": 690,
+     "state": 0,
+     "s": 0.7
     }
    ],
    "beats": [
     {
-     "at": 28.6,
-     "do": "prop",
-     "id": "c1",
-     "state": 0,
-     "dur": 1.0
+     "at": 28.5,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 3.8
     },
     {
-     "at": 28.8,
-     "do": "mood",
-     "to": "dawn",
-     "dur": 2.0
+     "at": 28.65,
+     "do": "prop",
+     "id": "d1",
+     "state": 0.4,
+     "dur": 0.35
     },
     {
      "at": 29.1,
      "do": "prop",
-     "id": "c2",
+     "id": "d1",
      "state": 0,
-     "dur": 1.0
+     "dur": 0.35
     },
     {
-     "at": 29.8,
-     "do": "move",
-     "id": "c1",
-     "x": 720,
-     "dur": 2.7
-    },
-    {
-     "at": 30.3,
+     "at": 29.3,
      "do": "shot",
-     "shot": "wide",
-     "side": -0.3,
-     "drift": "right"
+     "shot": "medium",
+     "on": "d2",
+     "side": 0.0,
+     "drift": "right",
+     "dur": 0.8
     },
     {
-     "at": 30.3,
-     "do": "move",
-     "id": "c2",
-     "x": 330,
-     "dur": 2.3
+     "at": 29.95,
+     "do": "prop",
+     "id": "d2",
+     "state": 0.4,
+     "dur": 0.35
     },
     {
      "at": 30.4,
-     "do": "fx",
-     "kind": "birds",
-     "dur": 2
+     "do": "prop",
+     "id": "d2",
+     "state": 0,
+     "dur": 0.35
     },
     {
-     "at": 30.5,
+     "at": 30.7,
+     "do": "shot",
+     "shot": "full",
+     "on": "d3",
+     "side": -0.2,
+     "drift": "right",
+     "dur": 0.8
+    },
+    {
+     "at": 30.9,
+     "do": "mood",
+     "to": "day",
+     "dur": 1.2
+    },
+    {
+     "at": 31.3,
+     "do": "prop",
+     "id": "d3",
+     "state": 1,
+     "dur": 0.8
+    },
+    {
+     "at": 31.3,
      "do": "fx",
-     "kind": "dust",
-     "dur": 2
+     "kind": "birds",
+     "dur": 1.1
     }
    ]
   },
@@ -1017,39 +1046,51 @@
    "set": "desert",
    "mood": "dusk",
    "transition": "sweep",
-   "light": 0.9,
+   "light": 0.95,
    "extras": 0,
    "camera": {
-    "shot": "wide",
-    "side": 0.4,
+    "shot": "medium",
+    "on": "a",
+    "side": 0.0,
     "drift": "right"
    },
    "cast": {},
    "props": [
     {
-     "id": "s1",
-     "kind": "sheep",
-     "x": 420,
-     "dir": -1
+     "id": "a",
+     "kind": "stones",
+     "x": 60,
+     "s": 0.7
     },
     {
-     "id": "s2",
-     "kind": "sheep",
-     "x": 620,
-     "depth": 0.5
-    },
-    {
-     "id": "s3",
-     "kind": "sheep",
-     "x": 240,
-     "depth": 1.0,
-     "dir": -1
-    },
-    {
-     "id": "pm",
+     "id": "p1",
      "kind": "palm",
-     "x": 860,
-     "depth": 1.2
+     "x": 250,
+     "depth": 0.4
+    },
+    {
+     "id": "fw",
+     "kind": "firewood",
+     "x": 450
+    },
+    {
+     "id": "p2",
+     "kind": "palm",
+     "x": 640,
+     "depth": 1.6
+    },
+    {
+     "id": "fp",
+     "kind": "palm",
+     "x": 560,
+     "depth": -1.4
+    },
+    {
+     "id": "z",
+     "kind": "water_jar",
+     "x": 960,
+     "state": 0,
+     "s": 0.8
     }
    ],
    "beats": [
@@ -1057,34 +1098,28 @@
      "at": 40.3,
      "do": "fx",
      "kind": "dust",
-     "dur": 2.4
+     "dur": 2.0
     },
     {
-     "at": 40.6,
+     "at": 40.3,
+     "do": "fx",
+     "kind": "leaves",
+     "dur": 2.0
+    },
+    {
+     "at": 40.45,
+     "do": "shot",
+     "shot": "medium",
+     "on": "z",
+     "side": 0.0,
+     "drift": "right",
+     "dur": 1.6
+    },
+    {
+     "at": 40.8,
      "do": "fx",
      "kind": "birds",
-     "dur": 1.9
-    },
-    {
-     "at": 40.9,
-     "do": "move",
-     "id": "s1",
-     "x": -60,
-     "dur": 1.0
-    },
-    {
-     "at": 41.1,
-     "do": "move",
-     "id": "s3",
-     "x": -260,
-     "dur": 1.1
-    },
-    {
-     "at": 41.2,
-     "do": "move",
-     "id": "s2",
-     "x": 1180,
-     "dur": 1.0
+     "dur": 1.5
     }
    ]
   },
@@ -1848,11 +1883,6 @@
      "x": 300,
      "state": 0,
      "s": 0.65
-    },
-    {
-     "id": "ct",
-     "kind": "cat",
-     "x": 700
     }
    ],
    "beats": [
