@@ -99,6 +99,11 @@ def verify(sid):
         return [f"storyboard unreadable: {e}"], []
     ws, name = T.raw_words(project, clip)
     errs, warns = PV.verify(sid, project, (dur, [w["w"] for w in ws], name))
+    notices = clip.get("notices") or []                           # clips.json: an honest note of the editor («الحوار بأبيات قصيدة»), shown word for word
+    for i, sc in enumerate(sb.get("scenes") or []):
+        labels = [str(b.get("text", "")) for b in sc.get("beats", []) if b.get("do") == "label"]
+        free = {w for x in labels if x in notices for w in x.split()} - {w for x in labels if x not in notices for w in x.split()}
+        errs = [e for e in errs if not any(e == f"scene {i}: label word not in the transcript: {w}" for w in free)]
     if sb.get("scenes"):
         film(sb, dur, ws, T.other_hearing(project, clip), errs.append)
         reel(sb, dur, ws, errs.append)

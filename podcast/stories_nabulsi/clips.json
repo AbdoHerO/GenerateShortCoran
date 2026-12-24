@@ -59,7 +59,7 @@
    "visual": "",
    "review": "No name, brand or country of the sweet maker. Our texts speak of pride and respect for bread and workers, never « he fell ill because … ».",
    "publish": "yes",
-   "status": "words",
+   "status": "storyboard",
    "duration": 76.8,
    "snapped": true
   },
@@ -81,7 +81,7 @@
    "visual": "",
    "review": "The deaths are the third partner's own reading, and are not shown. No recognisable building.",
    "publish": "yes",
-   "status": "words",
+   "status": "storyboard",
    "duration": 105.0,
    "snapped": true
   },
@@ -103,11 +103,14 @@
    "visual": "",
    "review": "A well-known history told by al-Baladhuri and others without a sound chain; the dialogue is a modern poem, so Umar's words are the poet's: said on screen and in the texts. Umar and every Companion are never shown. The line about killing the apostate is cut out. Scholar or owner decides.",
    "publish": "care",
-   "status": "words",
+   "status": "storyboard",
    "duration": 166.7,
    "snapped": true,
    "series": "قصص من التراث",
-   "series_en": "Stories from Our Heritage"
+   "series_en": "Stories from Our Heritage",
+   "notices": [
+    "الحوار بأبيات قصيدة"
+   ]
   },
   {
    "id": "r06",
@@ -170,7 +173,7 @@
    "visual": "",
    "review": "It reached the sheikh as a video, probably acted: series « حكاية وعبرة », never « true ». The text never says « adopted ». The Quran is closed, on its stand, above the money.",
    "publish": "yes",
-   "status": "words",
+   "status": "storyboard",
    "duration": 160.6,
    "snapped": true,
    "series": "حكاية وعبرة",
@@ -206,13 +209,13 @@
    "visual": "",
    "review": "A true project of a village in Egypt; no names, no numbers that could not be confirmed (cut out). « God is with us as a partner » has no caption: our word is « share ».",
    "publish": "yes",
-   "status": "words",
+   "status": "storyboard",
    "duration": 96.6,
    "snapped": true
   },
   {
    "id": "r10",
-   "start": 2130.08,
+   "start": 2131.88,
    "end": 2181.1,
    "cut": [],
    "title": "شاة من القطيع",
@@ -223,8 +226,8 @@
    "visual": "",
    "review": "The better-known version has Ibn Umar, the sheikh says Umar: texts say « a Companion on the road », « it is told ». The Companion is never shown.",
    "publish": "care",
-   "status": "words",
-   "duration": 51.0,
+   "status": "storyboard",
+   "duration": 49.2,
    "snapped": true,
    "series": "قصص من التراث",
    "series_en": "Stories from Our Heritage"
