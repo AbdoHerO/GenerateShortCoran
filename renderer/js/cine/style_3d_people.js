@@ -126,7 +126,7 @@ const HANDS = {
 };
 const LYING = { n: R([-0.15, 0.2, 0.175], [1, -0.3, -0.45]), f: R([-0.12, 0.27, 0.18], [1, -0.3, -0.45]) };   // on the back: the hands rest on the blanket
 // how a thing is carried when nothing else is going on
-export const TWO = new Set(['gift', 'suitcase_', 'ball', 'bag', 'laptop', 'stones', 'toolbox_', 'crown', 'book_stand', 'plant', 'trophy', 'calendar', 'clock', 'heart', 'hourglass', 'device', 'pedestal', 'frame', 'puzzle', 'battery', 'prayer_rug', 'cage', 'baby', 'tray', 'basket', 'cloak', 'firewood', 'scroll']);
+export const TWO = new Set(['gift', 'suitcase_', 'ball', 'bag', 'laptop', 'stones', 'toolbox_', 'crown', 'book_stand', 'plant', 'trophy', 'calendar', 'clock', 'heart', 'hourglass', 'device', 'pedestal', 'frame', 'puzzle', 'battery', 'prayer_rug', 'cage', 'baby', 'tray', 'basket', 'cloak', 'firewood', 'scroll', 'packet', 'helmet', 'dough']);
 const LOWH = new Set(['suitcase', 'toolbox', 'lantern', 'misbaha', 'sword', 'shield', 'balloon', 'chain', 'magnet']);
 const _E = new THREE.Euler(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _d = new THREE.Vector3(), _x = new THREE.Vector3(), _y = new THREE.Vector3(), _z = new THREE.Vector3(), _M = new THREE.Matrix4(), _Q = new THREE.Quaternion();
 const armFK = (q, sd, p, o, tw) => q.setFromEuler(_E.set(-p, -sd * tw, sd * o, 'XZY'));

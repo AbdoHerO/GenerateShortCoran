@@ -2,7 +2,7 @@
  "clip": "s05",
  "style": "diorama_3d",
  "title": "سر في المنور",
- "summary": "The light shaft between two houses is blocked, and in one night of heavy rain the water rises in it until it runs into a family's kitchen, where the neighbours come with their buckets. In the morning a small tied packet lies among the leaves; the imam looks at it and shakes his head. The film then asks who it was meant for, shows a sick person at a window as the speaker's perhaps, and ends with the light falling down the shaft again.",
+ "summary": "The light shaft of a block of flats: rain runs away through its drain, until leaves and an old board cover it. In one night of heavy rain the water rises in the shaft and runs in at a family's kitchen window, where the neighbours come with their buckets. In the morning a small tied packet lies among the leaves; the imam looks at it and shakes his head. The film then asks who it was meant for, shows a sick person at a window as the speaker's perhaps, and ends with the light falling down the clean shaft again.",
  "emphasis": [
   "المنور",
   "المطر",
@@ -12,7 +12,7 @@
   "اشفني",
   "فنثق"
  ],
- "thumb_at": 43.9,
+ "thumb_at": 22.5,
  "no_captions": [
   [
    61.6,
@@ -213,7 +213,7 @@
  "scenes": [
   {
    "at": 0,
-   "set": "street",
+   "set": "lightwell",
    "mood": "dusk",
    "transition": "cut",
    "light": 1.0,
@@ -224,30 +224,23 @@
    },
    "cast": {
     "M": {
-     "x": 130,
-     "dir": 1
+     "x": 220,
+     "dir": 1,
+     "depth": 2.7
     },
     "N": {
-     "x": 960,
-     "dir": -1
+     "x": 860,
+     "dir": -1,
+     "depth": 2.7
     }
    },
    "props": [
     {
-     "id": "g",
-     "kind": "glass",
+     "id": "li",
+     "kind": "litter",
      "x": 540,
-     "depth": 4.3,
-     "s": 12,
-     "state": 0.017
-    },
-    {
-     "id": "fl",
-     "kind": "plant",
-     "x": 540,
-     "depth": 2.95,
-     "s": 1.7,
-     "state": 0.9
+     "depth": 0.65,
+     "state": 0
     },
     {
      "id": "br",
@@ -258,8 +251,17 @@
     {
      "id": "ct",
      "kind": "cat",
-     "x": 330,
-     "depth": 0.8
+     "x": 700,
+     "depth": 0.7,
+     "dir": -1
+    },
+    {
+     "id": "pt",
+     "kind": "plant",
+     "x": 380,
+     "depth": 1.4,
+     "s": 0.9,
+     "state": 0.8
     }
    ],
    "beats": [
@@ -267,21 +269,22 @@
      "at": 0.1,
      "do": "walk_to",
      "who": "M",
-     "x": 250,
-     "dur": 2.2
+     "x": 315,
+     "dur": 1.2
     },
     {
      "at": 0.2,
      "do": "walk_to",
      "who": "N",
-     "x": 860,
-     "dur": 2.0
+     "x": 765,
+     "dur": 1.2
     },
     {
-     "at": 0.2,
-     "do": "fx",
-     "kind": "birds",
-     "dur": 2.6
+     "at": 0.9,
+     "do": "move",
+     "id": "ct",
+     "x": 560,
+     "dur": 1.6
     },
     {
      "at": 1.4,
@@ -293,47 +296,62 @@
     {
      "at": 1.75,
      "do": "shot",
-     "shot": "full",
-     "on": "fl",
+     "shot": "medium",
+     "on": [
+      "M",
+      "N"
+     ],
      "side": -0.2,
      "drift": "in"
+    },
+    {
+     "at": 2.2,
+     "do": "gesture",
+     "who": "M",
+     "g": "nod",
+     "dur": 0.8
     }
    ]
   },
   {
    "at": 3.2,
-   "set": "street",
+   "set": "lightwell",
    "mood": "cold",
    "transition": "dip",
    "light": 0.95,
    "camera": {
-    "shot": "full",
-    "on": "fl",
+    "shot": "wide",
     "side": 0.25,
     "drift": "in"
    },
    "cast": {
     "K": {
-     "x": 930,
-     "dir": -1
+     "x": 330,
+     "dir": 1,
+     "depth": 2.7
     }
    },
    "props": [
     {
-     "id": "g",
-     "kind": "glass",
+     "id": "li",
+     "kind": "litter",
      "x": 540,
-     "depth": 4.3,
-     "s": 12,
-     "state": 0.025
+     "depth": 0.65,
+     "state": 0
     },
     {
-     "id": "fl",
+     "id": "pt",
      "kind": "plant",
-     "x": 540,
-     "depth": 2.95,
-     "s": 1.7,
+     "x": 380,
+     "depth": 1.4,
+     "s": 0.9,
      "state": 0.7
+    },
+    {
+     "id": "u",
+     "kind": "cup",
+     "x": 0,
+     "held_by": "K"
     }
    ],
    "beats": [
@@ -344,116 +362,116 @@
      "dur": 5.6
     },
     {
-     "at": 3.9,
-     "do": "prop",
-     "id": "g",
-     "state": 0.183,
+     "at": 3.6,
+     "do": "gesture",
+     "who": "K",
+     "g": "look_up",
      "dur": 1.2
     },
     {
      "at": 4.6,
      "do": "prop",
-     "id": "fl",
+     "id": "pt",
      "state": 1,
      "dur": 1.6
     },
     {
-     "at": 5.7,
+     "at": 4.75,
+     "do": "shot",
+     "shot": "medium",
+     "on": "li",
+     "side": -0.25,
+     "drift": "in"
+    },
+    {
+     "at": 6.4,
      "do": "shot",
      "shot": "wide",
      "side": -0.25,
      "drift": "in"
     },
     {
-     "at": 6.3,
-     "do": "prop",
-     "id": "g",
-     "state": 0.017,
-     "dur": 1.4
+     "at": 6.5,
+     "do": "gesture",
+     "who": "K",
+     "g": "drink",
+     "dur": 1.0
     },
     {
-     "at": 6.6,
-     "do": "turn",
-     "who": "K"
-    },
-    {
-     "at": 6.7,
+     "at": 7.6,
      "do": "walk_to",
      "who": "K",
-     "x": 1160,
-     "dur": 1.6
+     "x": 130,
+     "dur": 1.1
     }
    ]
   },
   {
    "at": 8.8,
-   "set": "street",
+   "set": "lightwell",
    "mood": "night",
    "transition": "sweep",
    "light": 0.9,
    "camera": {
-    "shot": "full",
-    "on": "fl",
+    "shot": "wide",
     "side": -0.25,
     "drift": "in"
    },
    "cast": {},
    "props": [
     {
-     "id": "g",
-     "kind": "glass",
+     "id": "li",
+     "kind": "litter",
      "x": 540,
-     "depth": 4.3,
-     "s": 12,
-     "state": 0.017
+     "depth": 0.65,
+     "state": 0
     },
     {
-     "id": "fl",
-     "kind": "plant",
+     "id": "f",
+     "kind": "flood",
      "x": 540,
-     "depth": 2.95,
-     "s": 1.7,
-     "state": 0.6
+     "depth": 0.9,
+     "state": 0
     },
     {
      "id": "cr",
      "kind": "crate",
-     "x": 500,
+     "x": 330,
      "y": 1750,
-     "depth": 2.95,
-     "s": 1.3
+     "depth": 0.35,
+     "s": 0.8
     },
     {
      "id": "bk",
      "kind": "basket",
-     "x": 590,
+     "x": 790,
      "y": 1750,
-     "depth": 2.95,
-     "s": 1.3,
+     "depth": 1.0,
+     "s": 0.85,
      "state": 0
     },
     {
-     "id": "jr",
-     "kind": "water_jar",
-     "x": 545,
-     "y": 1750,
-     "depth": 2.95,
-     "s": 1.0,
-     "state": 0
+     "id": "pt",
+     "kind": "plant",
+     "x": 380,
+     "depth": 1.4,
+     "s": 0.9,
+     "state": 0.6
     }
    ],
    "beats": [
     {
-     "at": 8.9,
-     "do": "fx",
-     "kind": "leaves",
-     "dur": 6.8
+     "at": 8.95,
+     "do": "prop",
+     "id": "li",
+     "state": 0.64,
+     "dur": 2.6
     },
     {
      "at": 9.7,
      "do": "move",
      "id": "cr",
-     "x": 500,
+     "x": 330,
      "dur": 0.75,
      "y": 0
     },
@@ -463,38 +481,34 @@
      "dur": 0.2
     },
     {
-     "at": 10.9,
-     "do": "move",
-     "id": "bk",
-     "x": 592,
-     "dur": 0.75,
-     "y": 0
-    },
-    {
-     "at": 10.9,
-     "do": "prop",
-     "id": "fl",
-     "state": 0.15,
-     "dur": 0.8
-    },
-    {
-     "at": 11.3,
+     "at": 10.7,
      "do": "shot",
      "shot": "medium",
-     "on": "cr",
+     "on": "li",
      "side": 0.25,
      "drift": "in"
     },
     {
-     "at": 12.0,
-     "do": "move",
-     "id": "jr",
-     "x": 545,
-     "dur": 0.7,
-     "y": 150
+     "at": 10.9,
+     "do": "prop",
+     "id": "pt",
+     "state": 0.15,
+     "dur": 0.8
     },
     {
-     "at": 12.6,
+     "at": 11.75,
+     "do": "prop",
+     "id": "li",
+     "state": 1,
+     "dur": 0.75
+    },
+    {
+     "at": 12.4,
+     "do": "shake_screen",
+     "dur": 0.25
+    },
+    {
+     "at": 12.45,
      "do": "fx",
      "kind": "dust",
      "dur": 0.9
@@ -513,67 +527,84 @@
      "dur": 2.9
     },
     {
-     "at": 13.6,
+     "at": 13.2,
+     "do": "move",
+     "id": "bk",
+     "x": 790,
+     "dur": 0.75,
+     "y": 0
+    },
+    {
+     "at": 13.8,
      "do": "prop",
-     "id": "g",
-     "state": 0.15,
-     "dur": 2.2
+     "id": "f",
+     "state": 0.11,
+     "dur": 2.0
     },
     {
      "at": 14.4,
      "do": "light",
-     "to": 0.75,
+     "to": 0.8,
      "dur": 0.8
     }
    ]
   },
   {
    "at": 15.95,
-   "set": "street",
+   "set": "lightwell",
    "mood": "night",
    "transition": "cut",
    "light": 0.85,
    "camera": {
     "shot": "full",
-    "on": "cr",
+    "on": "li",
     "side": 0.25,
     "drift": "in"
    },
-   "cast": {},
+   "cast": {
+    "M": {
+     "x": 325,
+     "dir": 1,
+     "depth": 2.7,
+     "hidden": true
+    }
+   },
    "props": [
     {
-     "id": "g",
-     "kind": "glass",
+     "id": "li",
+     "kind": "litter",
      "x": 540,
-     "depth": 4.3,
-     "s": 12,
-     "state": 0.167
+     "depth": 0.65,
+     "state": 1
+    },
+    {
+     "id": "f",
+     "kind": "flood",
+     "x": 540,
+     "depth": 0.9,
+     "state": 0.12
     },
     {
      "id": "cr",
      "kind": "crate",
-     "x": 478,
-     "y": 120,
-     "depth": 2.95,
-     "s": 0.95
+     "x": 340,
+     "depth": 0.35,
+     "s": 0.8
     },
     {
      "id": "bk",
      "kind": "basket",
-     "x": 622,
-     "y": 130,
-     "depth": 2.95,
-     "s": 0.95,
+     "x": 780,
+     "depth": 1.0,
+     "s": 0.85,
      "state": 0
     },
     {
      "id": "b",
-     "kind": "bag",
-     "x": 552,
-     "y": 135,
-     "depth": 2.4,
-     "s": 0.55,
-     "state": 0
+     "kind": "packet",
+     "x": 600,
+     "depth": 0.45,
+     "s": 0.8
     }
    ],
    "beats": [
@@ -585,157 +616,123 @@
     },
     {
      "at": 16.1,
-     "do": "fx",
-     "kind": "leaves",
-     "dur": 6.8
-    },
-    {
-     "at": 17.2,
-     "do": "prop",
-     "id": "g",
-     "state": 0.3,
-     "dur": 0.45
-    },
-    {
-     "at": 17.2,
-     "do": "move",
-     "id": "cr",
-     "x": 473,
-     "dur": 0.45,
-     "y": 285
-    },
-    {
-     "at": 17.2,
      "do": "move",
      "id": "bk",
-     "x": 622,
-     "dur": 0.45,
-     "y": 295
+     "x": 740,
+     "dur": 1.0
     },
     {
-     "at": 17.2,
-     "do": "move",
-     "id": "b",
-     "x": 556,
-     "dur": 0.45,
-     "y": 300
-    },
-    {
-     "at": 17.76,
-     "do": "prop",
-     "id": "g",
-     "state": 0.417,
-     "dur": 0.55
-    },
-    {
-     "at": 17.76,
-     "do": "move",
-     "id": "cr",
-     "x": 480,
-     "dur": 0.55,
-     "y": 430
-    },
-    {
-     "at": 17.76,
-     "do": "move",
-     "id": "bk",
-     "x": 616,
-     "dur": 0.55,
-     "y": 440
-    },
-    {
-     "at": 17.76,
-     "do": "move",
-     "id": "b",
-     "x": 549,
-     "dur": 0.55,
-     "y": 445
-    },
-    {
-     "at": 18.52,
-     "do": "prop",
-     "id": "g",
-     "state": 0.55,
-     "dur": 0.6
-    },
-    {
-     "at": 18.52,
-     "do": "move",
-     "id": "cr",
-     "x": 473,
-     "dur": 0.6,
-     "y": 595
-    },
-    {
-     "at": 18.52,
-     "do": "move",
-     "id": "bk",
-     "x": 624,
-     "dur": 0.6,
-     "y": 605
-    },
-    {
-     "at": 18.52,
-     "do": "move",
-     "id": "b",
-     "x": 554,
-     "dur": 0.6,
-     "y": 610
-    },
-    {
-     "at": 19.2,
+     "at": 17.1,
      "do": "shot",
      "shot": "wide",
-     "side": -0.25,
+     "side": -0.2,
      "drift": "in"
     },
     {
-     "at": 19.7,
+     "at": 17.2,
+     "do": "prop",
+     "id": "f",
+     "state": 0.32,
+     "dur": 0.45
+    },
+    {
+     "at": 17.3,
      "do": "move",
      "id": "cr",
-     "x": 483,
-     "dur": 1.6,
-     "y": 615
+     "x": 365,
+     "dur": 0.6
     },
     {
-     "at": 19.8,
+     "at": 17.76,
+     "do": "prop",
+     "id": "f",
+     "state": 0.55,
+     "dur": 0.55
+    },
+    {
+     "at": 17.8,
      "do": "move",
      "id": "bk",
-     "x": 614,
-     "dur": 1.6,
-     "y": 590
+     "x": 715,
+     "dur": 0.7
     },
     {
-     "at": 20.0,
+     "at": 18.52,
+     "do": "prop",
+     "id": "f",
+     "state": 0.78,
+     "dur": 0.6
+    },
+    {
+     "at": 18.6,
+     "do": "show",
+     "who": "M"
+    },
+    {
+     "at": 18.6,
+     "do": "move",
+     "id": "cr",
+     "x": 385,
+     "dur": 1.2
+    },
+    {
+     "at": 19.2,
+     "do": "gesture",
+     "who": "M",
+     "g": "startle",
+     "dur": 0.9
+    },
+    {
+     "at": 19.9,
      "do": "move",
      "id": "b",
      "x": 560,
-     "dur": 1.6,
-     "y": 630
+     "dur": 1.2,
+     "y": 400
     },
     {
-     "at": 21.1,
+     "at": 20.3,
+     "do": "prop",
+     "id": "f",
+     "state": 0.88,
+     "dur": 1.4
+    },
+    {
+     "at": 20.4,
+     "do": "gesture",
+     "who": "M",
+     "g": "call_out",
+     "dur": 0.9
+    },
+    {
+     "at": 21.15,
      "do": "shot",
      "shot": "medium",
      "on": "b",
-     "side": 0.2,
+     "side": 0.25,
      "drift": "in"
     },
     {
      "at": 21.4,
      "do": "move",
-     "id": "cr",
-     "x": 475,
-     "dur": 1.4,
-     "y": 597
+     "id": "b",
+     "x": 535,
+     "dur": 1.5,
+     "y": 440
     },
     {
      "at": 21.5,
      "do": "move",
-     "id": "b",
-     "x": 546,
-     "dur": 1.4,
-     "y": 612
+     "id": "bk",
+     "x": 690,
+     "dur": 1.4
+    },
+    {
+     "at": 22.2,
+     "do": "prop",
+     "id": "f",
+     "state": 0.97,
+     "dur": 0.9
     }
    ]
   },
@@ -860,63 +857,43 @@
    },
    "props": [
     {
-     "id": "dr",
-     "kind": "door",
-     "x": 60,
-     "depth": 2.0,
+     "id": "sp",
+     "kind": "spill",
+     "x": 255,
+     "depth": 3.0,
+     "state": 0.35
+    },
+    {
+     "id": "pd",
+     "kind": "puddle",
+     "x": 360,
+     "depth": 1.3,
+     "s": 1.25,
+     "state": 0.2
+    },
+    {
+     "id": "k1",
+     "kind": "bucket",
+     "x": 0,
+     "held_by": "W",
      "state": 0
-    },
-    {
-     "id": "p1",
-     "kind": "glass",
-     "x": -260,
-     "y": -78,
-     "depth": 1.15,
-     "s": 11,
-     "state": 0.03
-    },
-    {
-     "id": "p2",
-     "kind": "glass",
-     "x": -420,
-     "y": -78,
-     "depth": 1.55,
-     "s": 11,
-     "state": 0.03
-    },
-    {
-     "id": "cr",
-     "kind": "crate",
-     "x": -150,
-     "y": 6,
-     "depth": 0.9,
-     "s": 0.9
     },
     {
      "id": "bk",
      "kind": "basket",
-     "x": -300,
-     "y": 6,
-     "depth": 0.3,
-     "s": 0.9,
-     "state": 0
-    },
-    {
-     "id": "k1",
-     "kind": "glass",
-     "x": 0,
-     "held_by": "W",
-     "s": 2.0,
+     "x": 470,
+     "depth": 1.3,
+     "s": 0.8,
      "state": 0
     }
    ],
    "beats": [
     {
-     "at": 26.2,
+     "at": 26.15,
      "do": "prop",
-     "id": "dr",
+     "id": "sp",
      "state": 1,
-     "dur": 0.4
+     "dur": 0.6
     },
     {
      "at": 26.3,
@@ -926,17 +903,11 @@
      "dur": 3.4
     },
     {
-     "at": 26.5,
-     "do": "move",
-     "id": "p1",
-     "x": 300,
-     "dur": 1.5
-    },
-    {
-     "at": 26.5,
-     "do": "fx",
-     "kind": "leaves",
-     "dur": 3.6
+     "at": 26.6,
+     "do": "prop",
+     "id": "pd",
+     "state": 1,
+     "dur": 2.6
     },
     {
      "at": 26.6,
@@ -944,34 +915,18 @@
      "dur": 0.35
     },
     {
-     "at": 26.6,
-     "do": "move",
-     "id": "cr",
-     "x": 380,
-     "dur": 1.7,
-     "y": 6
-    },
-    {
-     "at": 26.9,
-     "do": "move",
-     "id": "p2",
-     "x": 560,
-     "dur": 1.8
-    },
-    {
-     "at": 27.0,
-     "do": "move",
-     "id": "bk",
-     "x": 560,
-     "dur": 2.0,
-     "y": 6
-    },
-    {
      "at": 27.0,
      "do": "gesture",
      "who": "M",
      "g": "startle",
      "dur": 0.9
+    },
+    {
+     "at": 27.1,
+     "do": "move",
+     "id": "bk",
+     "x": 610,
+     "dur": 2.0
     },
     {
      "at": 28.1,
@@ -1032,26 +987,26 @@
     },
     {
      "id": "k1",
-     "kind": "glass",
+     "kind": "bucket",
      "x": 0,
      "held_by": "M",
-     "s": 2.1,
+     "s": 1.0,
      "state": 0.75
     },
     {
      "id": "k2",
-     "kind": "glass",
+     "kind": "bucket",
      "x": 0,
      "held_by": "N",
-     "s": 2.1,
+     "s": 1.0,
      "state": 0.75
     },
     {
      "id": "k3",
-     "kind": "glass",
+     "kind": "bucket",
      "x": 0,
      "held_by": "N2",
-     "s": 1.7,
+     "s": 0.8,
      "state": 0.75
     }
    ],
@@ -1140,14 +1095,6 @@
    },
    "props": [
     {
-     "id": "jr",
-     "kind": "water_jar",
-     "x": 690,
-     "depth": 0.45,
-     "s": 0.8,
-     "state": 1
-    },
-    {
      "id": "sv",
      "kind": "shovel",
      "x": 0,
@@ -1155,18 +1102,19 @@
     },
     {
      "id": "k1",
-     "kind": "glass",
+     "kind": "bucket",
      "x": 0,
      "held_by": "N",
-     "s": 2.1,
+     "s": 1.0,
      "state": 0.6
     },
     {
      "id": "k2",
-     "kind": "glass",
+     "kind": "bucket",
      "x": 800,
-     "s": 2.1,
-     "state": 0.5
+     "s": 1.0,
+     "state": 0.5,
+     "depth": 0.2
     },
     {
      "id": "bk",
@@ -1178,11 +1126,24 @@
     },
     {
      "id": "b",
-     "kind": "bag",
+     "kind": "packet",
      "x": 585,
      "depth": 0.05,
-     "s": 0.38,
-     "state": 0
+     "s": 0.7
+    },
+    {
+     "id": "pd",
+     "kind": "puddle",
+     "x": 700,
+     "depth": 0.8,
+     "state": 0.62
+    },
+    {
+     "id": "lv",
+     "kind": "litter",
+     "x": 600,
+     "depth": 0.3,
+     "state": 0.6
     }
    ],
    "beats": [
@@ -1212,6 +1173,13 @@
      "do": "fx",
      "kind": "motes",
      "dur": 3.2
+    },
+    {
+     "at": 32.3,
+     "do": "prop",
+     "id": "pd",
+     "state": 0.3,
+     "dur": 2.8
     },
     {
      "at": 32.4,
@@ -1267,14 +1235,6 @@
    },
    "props": [
     {
-     "id": "jr",
-     "kind": "water_jar",
-     "x": 700,
-     "depth": 0.55,
-     "s": 0.8,
-     "state": 1
-    },
-    {
      "id": "sv",
      "kind": "shovel",
      "x": 250,
@@ -1282,26 +1242,39 @@
     },
     {
      "id": "k2",
-     "kind": "glass",
+     "kind": "bucket",
      "x": 1010,
      "depth": 0.3,
-     "s": 2.1,
+     "s": 1.0,
      "state": 0.8
     },
     {
      "id": "b",
-     "kind": "bag",
+     "kind": "packet",
      "x": 560,
      "depth": 0.0,
-     "s": 0.46,
-     "state": 0
+     "s": 0.85
+    },
+    {
+     "id": "pd",
+     "kind": "puddle",
+     "x": 760,
+     "depth": 0.9,
+     "state": 0.3
+    },
+    {
+     "id": "lv",
+     "kind": "litter",
+     "x": 560,
+     "depth": 0.12,
+     "state": 0.6
     }
    ],
    "beats": [
     {
      "at": 35.4,
      "do": "fx",
-     "kind": "leaves",
+     "kind": "motes",
      "dur": 4.0
     },
     {
@@ -1422,18 +1395,17 @@
     },
     {
      "id": "b",
-     "kind": "bag",
+     "kind": "packet",
      "x": 480,
      "y": 152,
-     "s": 0.46,
-     "state": 0
+     "s": 0.95
     },
     {
      "id": "k2",
-     "kind": "glass",
+     "kind": "bucket",
      "x": 980,
      "depth": 0.3,
-     "s": 2.1,
+     "s": 1.0,
      "state": 0.8
     }
    ],
@@ -1490,20 +1462,11 @@
    },
    "props": [
     {
-     "id": "g",
-     "kind": "glass",
-     "x": 540,
-     "depth": 4.3,
-     "s": 12,
-     "state": 0.017
-    },
-    {
      "id": "b",
-     "kind": "bag",
+     "kind": "packet",
      "x": 0,
      "held_by": "M",
-     "s": 0.38,
-     "state": 0
+     "s": 0.85
     },
     {
      "id": "ct",
@@ -1511,6 +1474,13 @@
      "x": 880,
      "depth": 0.7,
      "dir": -1
+    },
+    {
+     "id": "k2",
+     "kind": "bucket",
+     "x": 330,
+     "depth": 1.6,
+     "state": 0
     }
    ],
    "beats": [
@@ -1578,11 +1548,10 @@
    "props": [
     {
      "id": "b",
-     "kind": "bag",
+     "kind": "packet",
      "x": 0,
      "held_by": "M",
-     "s": 0.38,
-     "state": 0
+     "s": 0.85
     }
    ],
    "beats": [
@@ -1691,11 +1660,10 @@
    "props": [
     {
      "id": "b",
-     "kind": "bag",
+     "kind": "packet",
      "x": 0,
      "held_by": "M",
-     "s": 0.38,
-     "state": 0
+     "s": 0.85
     },
     {
      "id": "dr",
@@ -1768,11 +1736,10 @@
     },
     {
      "id": "b",
-     "kind": "bag",
+     "kind": "packet",
      "x": 500,
      "y": 152,
-     "s": 0.42,
-     "state": 0
+     "s": 0.95
     },
     {
      "id": "ol",
@@ -2015,7 +1982,7 @@
   },
   {
    "at": 68.3,
-   "set": "street",
+   "set": "lightwell",
    "mood": "night",
    "transition": "dip",
    "light": 0.85,
@@ -2027,38 +1994,42 @@
    "cast": {},
    "props": [
     {
-     "id": "g",
-     "kind": "glass",
+     "id": "li",
+     "kind": "litter",
      "x": 540,
-     "depth": 4.3,
-     "s": 12,
-     "state": 0.025
+     "depth": 0.65,
+     "state": 0
+    },
+    {
+     "id": "f",
+     "kind": "flood",
+     "x": 540,
+     "depth": 0.9,
+     "state": 0
     },
     {
      "id": "cr",
      "kind": "crate",
-     "x": 478,
+     "x": 340,
      "y": 1750,
-     "depth": 2.95,
-     "s": 0.95
+     "depth": 0.35,
+     "s": 0.8
     },
     {
      "id": "bk",
      "kind": "basket",
-     "x": 622,
+     "x": 770,
      "y": 1750,
-     "depth": 2.95,
-     "s": 0.95,
+     "depth": 1.0,
+     "s": 0.85,
      "state": 0
     },
     {
      "id": "b",
-     "kind": "bag",
-     "x": 552,
-     "y": 0,
-     "depth": 2.4,
-     "s": 0.55,
-     "state": 0
+     "kind": "packet",
+     "x": 660,
+     "depth": 1.5,
+     "s": 0.8
     }
    ],
    "beats": [
@@ -2069,120 +2040,109 @@
      "dur": 5.1
     },
     {
-     "at": 70.6,
-     "do": "fx",
-     "kind": "leaves",
-     "dur": 2.8
+     "at": 69.6,
+     "do": "prop",
+     "id": "li",
+     "state": 1,
+     "dur": 1.5
     },
     {
-     "at": 70.9,
+     "at": 70.7,
      "do": "move",
      "id": "cr",
-     "x": 478,
+     "x": 340,
      "dur": 0.6,
      "y": 0
     },
     {
-     "at": 71.0,
+     "at": 70.9,
      "do": "shot",
      "shot": "full",
-     "on": "b",
+     "on": "li",
      "side": -0.2,
      "drift": "in"
     },
     {
-     "at": 71.4,
-     "do": "move",
-     "id": "bk",
-     "x": 622,
-     "dur": 0.6,
-     "y": 0
-    },
-    {
-     "at": 71.5,
+     "at": 71.1,
      "do": "shake_screen",
      "dur": 0.2
     },
     {
-     "at": 71.9,
-     "do": "prop",
-     "id": "g",
-     "state": 0.375,
-     "dur": 1.5
-    },
-    {
-     "at": 72.0,
-     "do": "move",
-     "id": "b",
-     "x": 554,
-     "dur": 1.4,
-     "y": 400
-    },
-    {
-     "at": 72.1,
-     "do": "move",
-     "id": "cr",
-     "x": 474,
-     "dur": 1.4,
-     "y": 385
-    },
-    {
-     "at": 72.1,
+     "at": 71.3,
      "do": "move",
      "id": "bk",
-     "x": 626,
-     "dur": 1.4,
-     "y": 395
+     "x": 770,
+     "dur": 0.6,
+     "y": 0
+    },
+    {
+     "at": 71.8,
+     "do": "prop",
+     "id": "f",
+     "state": 0.7,
+     "dur": 1.6
+    },
+    {
+     "at": 72.1,
+     "do": "move",
+     "id": "b",
+     "x": 590,
+     "dur": 1.3,
+     "y": 250
+    },
+    {
+     "at": 72.2,
+     "do": "move",
+     "id": "cr",
+     "x": 370,
+     "dur": 1.2
     }
    ]
   },
   {
    "at": 73.5,
-   "set": "street",
+   "set": "lightwell",
    "mood": "day",
    "transition": "rewind",
-   "light": 0.95,
+   "light": 1.0,
    "camera": {
-    "shot": "full",
-    "on": "b",
+    "shot": "wide",
     "side": 0.25,
     "drift": "in"
    },
    "cast": {
     "K": {
-     "x": 1000,
+     "x": 440,
      "dir": -1,
-     "depth": 1.5
+     "depth": 2.7
     },
     "N": {
-     "x": 60,
+     "x": 640,
      "dir": 1,
-     "depth": 1.8
+     "depth": 2.7
     }
    },
    "props": [
     {
-     "id": "g",
-     "kind": "glass",
-     "x": 540,
-     "depth": 4.3,
-     "s": 12,
-     "state": 0.008
+     "id": "lv",
+     "kind": "litter",
+     "x": 800,
+     "depth": 1.6,
+     "state": 0.36
     },
     {
      "id": "b",
-     "kind": "bag",
-     "x": 552,
-     "depth": 2.4,
-     "s": 0.55,
-     "state": 0
+     "kind": "packet",
+     "x": 800,
+     "depth": 1.45,
+     "s": 0.85
     },
     {
-     "id": "fl",
+     "id": "pt",
      "kind": "plant",
-     "x": 470,
-     "depth": 2.95,
-     "s": 1.1,
+     "x": 330,
+     "depth": 1.5,
+     "s": 0.8,
      "state": 0.3
     }
    ],
@@ -2191,49 +2151,43 @@
      "at": 73.55,
      "do": "walk_to",
      "who": "K",
-     "x": 100,
-     "dur": 2.4
+     "x": 150,
+     "dur": 1.4
     },
     {
-     "at": 73.55,
+     "at": 73.6,
      "do": "walk_to",
      "who": "N",
-     "x": 980,
-     "dur": 2.4
+     "x": 930,
+     "dur": 1.6
     },
     {
      "at": 73.6,
      "do": "prop",
-     "id": "fl",
+     "id": "pt",
      "state": 0.8,
      "dur": 1.0
-    },
-    {
-     "at": 73.6,
-     "do": "fx",
-     "kind": "leaves",
-     "dur": 2.6
     },
     {
      "at": 74.4,
      "do": "mood",
      "to": "night",
-     "dur": 0.7
+     "dur": 0.6
     },
     {
-     "at": 74.8,
-     "do": "prop",
-     "id": "fl",
-     "state": 0.2,
-     "dur": 0.8
-    },
-    {
-     "at": 75.0,
+     "at": 74.55,
      "do": "shot",
      "shot": "medium",
      "on": "b",
      "side": -0.2,
      "drift": "in"
+    },
+    {
+     "at": 74.8,
+     "do": "prop",
+     "id": "pt",
+     "state": 0.2,
+     "dur": 0.8
     },
     {
      "at": 75.3,
@@ -2270,45 +2224,43 @@
    },
    "props": [
     {
-     "id": "p1",
-     "kind": "glass",
-     "x": 200,
-     "y": -78,
-     "depth": 1.2,
-     "s": 11,
-     "state": 0.03
+     "id": "sp",
+     "kind": "spill",
+     "x": 255,
+     "depth": 3.0,
+     "state": 0.8
+    },
+    {
+     "id": "pd",
+     "kind": "puddle",
+     "x": 400,
+     "depth": 1.0,
+     "state": 0.5
     },
     {
      "id": "b",
-     "kind": "bag",
-     "x": 140,
+     "kind": "packet",
+     "x": 230,
      "y": 2,
-     "depth": 0.0,
-     "s": 0.38,
-     "state": 0
+     "depth": 0.6,
+     "s": 0.75
     }
    ],
    "beats": [
     {
      "at": 76.3,
-     "do": "move",
-     "id": "p1",
-     "x": 400,
-     "dur": 1.7
+     "do": "prop",
+     "id": "pd",
+     "state": 0.95,
+     "dur": 1.8
     },
     {
      "at": 76.3,
      "do": "move",
      "id": "b",
-     "x": 560,
-     "dur": 1.9,
+     "x": 540,
+     "dur": 1.8,
      "y": 2
-    },
-    {
-     "at": 76.4,
-     "do": "fx",
-     "kind": "leaves",
-     "dur": 2.0
     },
     {
      "at": 77.3,
@@ -2411,151 +2363,169 @@
   },
   {
    "at": 81.2,
-   "set": "street",
+   "set": "lightwell",
    "mood": "day",
    "transition": "dip",
    "light": 1.05,
    "camera": {
-    "shot": "full",
-    "on": "fl",
+    "shot": "wide",
     "side": 0.25,
     "drift": "in"
    },
    "cast": {
     "M": {
-     "x": 60,
-     "dir": 1
-    },
-    "N": {
-     "x": 1030,
-     "dir": -1
+     "x": 200,
+     "dir": 1,
+     "depth": 2.7
     },
     "W": {
-     "x": -240,
-     "dir": 1
+     "x": 90,
+     "dir": 1,
+     "depth": 2.7
     },
-    "K": {
-     "x": 1240,
-     "dir": -1
+    "N": {
+     "x": 880,
+     "dir": -1,
+     "depth": 2.7
     },
     "P": {
-     "x": 1420,
-     "dir": -1
+     "x": 990,
+     "dir": -1,
+     "depth": 2.7
     }
    },
    "props": [
     {
-     "id": "g",
-     "kind": "glass",
+     "id": "li",
+     "kind": "litter",
      "x": 540,
-     "depth": 4.3,
-     "s": 12,
-     "state": 0.008
+     "depth": 0.65,
+     "state": 0
     },
     {
      "id": "fl",
      "kind": "plant",
-     "x": 540,
-     "depth": 2.95,
-     "s": 1.7,
+     "x": 640,
+     "depth": 1.1,
+     "s": 1.25,
      "state": 0.1
     },
     {
      "id": "ct",
      "kind": "cat",
-     "x": 400,
-     "depth": 1.5
+     "x": 360,
+     "depth": 0.7
+    },
+    {
+     "id": "k2",
+     "kind": "bucket",
+     "x": 760,
+     "depth": 1.5,
+     "s": 0.9,
+     "state": 0
     }
    ],
    "beats": [
     {
      "at": 81.3,
      "do": "fx",
-     "kind": "birds",
+     "kind": "motes",
      "dur": 7.2
+    },
+    {
+     "at": 81.9,
+     "do": "shot",
+     "shot": "full",
+     "on": "fl",
+     "side": -0.2,
+     "drift": "in"
     },
     {
      "at": 82.2,
      "do": "prop",
      "id": "fl",
      "state": 1,
-     "dur": 2.2
+     "dur": 2.0
     },
     {
-     "at": 83.75,
+     "at": 83.7,
      "do": "walk_to",
      "who": "M",
-     "x": 250,
+     "x": 385,
      "dur": 1.0
     },
     {
-     "at": 83.75,
+     "at": 83.7,
      "do": "walk_to",
      "who": "N",
-     "x": 850,
+     "x": 695,
      "dur": 1.0
     },
     {
      "at": 83.8,
+     "do": "walk_to",
+     "who": "W",
+     "x": 262,
+     "dur": 1.0
+    },
+    {
+     "at": 83.9,
+     "do": "walk_to",
+     "who": "P",
+     "x": 815,
+     "dur": 1.0
+    },
+    {
+     "at": 84.1,
      "do": "shot",
      "shot": "wide",
      "side": -0.25,
      "drift": "in"
     },
     {
-     "at": 83.8,
-     "do": "walk_to",
-     "who": "W",
-     "x": -20,
-     "dur": 1.2
-    },
-    {
-     "at": 84.6,
-     "do": "walk_to",
-     "who": "P",
-     "x": 1100,
-     "dur": 1.8
-    },
-    {
-     "at": 84.8,
+     "at": 84.9,
      "do": "gesture",
      "who": "M",
      "g": "wave_small",
      "dur": 1.2
     },
     {
-     "at": 85.0,
+     "at": 85.1,
      "do": "gesture",
      "who": "N",
      "g": "wave_small",
      "dur": 1.2
     },
     {
-     "at": 85.2,
-     "do": "walk_to",
-     "who": "K",
-     "x": 700,
-     "dur": 1.5
-    },
-    {
-     "at": 86.4,
+     "at": 86.0,
      "do": "shot",
-     "shot": "wide",
+     "shot": "medium",
+     "on": [
+      "M",
+      "N"
+     ],
      "side": 0.15,
-     "drift": "out"
+     "drift": "in"
     },
     {
-     "at": 86.6,
+     "at": 86.3,
      "do": "gesture",
-     "who": "M",
+     "who": "P",
      "g": "chest",
      "dur": 1.3
     },
     {
      "at": 86.6,
      "do": "light",
-     "to": 1.15,
+     "to": 1.2,
      "dur": 1.4
+    },
+    {
+     "at": 87.4,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.15,
+     "drift": "out"
     }
    ]
   }

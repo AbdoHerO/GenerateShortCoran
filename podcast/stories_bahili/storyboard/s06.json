@@ -2,7 +2,7 @@
  "clip": "s06",
  "style": "diorama_3d",
  "title": "ملعقة ملح",
- "summary": "A small comic tragedy: a man explains to a friend that he divorced his wife because of the salt. At every sentence of the quarrel the little sack of salt on the table grows and the table between the two gets longer, until even their mothers stand in the kitchen. Then the same evening once more: he drinks the glass of water that stood there all the time, and the water that is left makes a flower grow at their door.",
+ "summary": "A small comic tragedy: a man explains to a friend that he divorced his wife because of the salt. At every sentence of the quarrel the little bowl of salt on the table grows and the table between the two gets longer, until even their mothers stand in the kitchen. Then the same evening once more: he drinks the glass of water that stood there all the time, and the water that is left makes a flower grow at their door.",
  "emphasis": [
   "الملح",
   "التافه",
@@ -396,12 +396,12 @@
     },
     {
      "id": "b",
-     "kind": "bag",
+     "kind": "salt",
      "x": 505,
      "y": 152,
-     "s": 0.36,
-     "state": 0.2,
-     "depth": -0.05
+     "depth": -0.05,
+     "s": 0.7,
+     "state": 0
     },
     {
      "id": "gl",
@@ -593,22 +593,12 @@
     },
     {
      "id": "b",
-     "kind": "bag",
+     "kind": "salt",
      "x": 498,
      "y": 152,
-     "s": 0.36,
-     "state": 0.2,
      "depth": 0.05,
-     "hidden": true
-    },
-    {
-     "id": "b2",
-     "kind": "bag",
-     "x": 498,
-     "y": 152,
-     "s": 0.55,
-     "state": 0.4,
-     "depth": 0.05,
+     "s": 0.7,
+     "state": 0,
      "hidden": true
     },
     {
@@ -719,21 +709,16 @@
      "at": 19.45,
      "do": "shot",
      "shot": "close",
-     "on": "b2",
+     "on": "b",
      "side": 0.25,
      "drift": "in"
     },
     {
      "at": 19.6,
-     "do": "hide",
+     "do": "prop",
      "id": "b",
-     "dur": 0.15
-    },
-    {
-     "at": 19.62,
-     "do": "show",
-     "id": "b2",
-     "dur": 0.2
+     "state": 0.22,
+     "dur": 0.5
     }
    ]
   },
@@ -792,22 +777,12 @@
     },
     {
      "id": "b",
-     "kind": "bag",
+     "kind": "salt",
      "x": 545,
      "y": 152,
-     "s": 0.75,
-     "state": 0.6,
-     "depth": 0.1
-    },
-    {
-     "id": "b2",
-     "kind": "bag",
-     "x": 545,
-     "y": 152,
-     "s": 1.0,
-     "state": 0.8,
-     "depth": 0.1,
-     "hidden": true
+     "depth": 0.05,
+     "s": 0.8,
+     "state": 0.24
     },
     {
      "id": "gl",
@@ -832,6 +807,13 @@
      "who": "H",
      "g": "point",
      "dur": 1.3
+    },
+    {
+     "at": 20.5,
+     "do": "prop",
+     "id": "b",
+     "state": 0.34,
+     "dur": 1.2
     },
     {
      "at": 21.9,
@@ -869,15 +851,10 @@
     },
     {
      "at": 22.7,
-     "do": "hide",
+     "do": "prop",
      "id": "b",
-     "dur": 0.15
-    },
-    {
-     "at": 22.72,
-     "do": "show",
-     "id": "b2",
-     "dur": 0.2
+     "state": 0.55,
+     "dur": 0.5
     },
     {
      "at": 23.3,
@@ -960,32 +937,12 @@
     },
     {
      "id": "b",
-     "kind": "bag",
+     "kind": "salt",
      "x": 545,
      "y": 152,
-     "s": 1.15,
-     "state": 0.8,
-     "depth": 0.1
-    },
-    {
-     "id": "b2",
-     "kind": "bag",
-     "x": 545,
-     "y": 152,
-     "s": 1.5,
-     "state": 0.9,
-     "depth": 0.1,
-     "hidden": true
-    },
-    {
-     "id": "b3",
-     "kind": "bag",
-     "x": 545,
-     "y": 152,
-     "s": 1.95,
-     "state": 1,
-     "depth": 0.1,
-     "hidden": true
+     "depth": 0.05,
+     "s": 0.9,
+     "state": 0.55
     },
     {
      "id": "gl",
@@ -1016,6 +973,13 @@
      "who": "W",
      "g": "point",
      "dur": 1.2
+    },
+    {
+     "at": 24.6,
+     "do": "prop",
+     "id": "b",
+     "state": 0.62,
+     "dur": 0.8
     },
     {
      "at": 25.3,
@@ -1061,15 +1025,10 @@
     },
     {
      "at": 26.4,
-     "do": "hide",
+     "do": "prop",
      "id": "b",
-     "dur": 0.15
-    },
-    {
-     "at": 26.419999999999998,
-     "do": "show",
-     "id": "b2",
-     "dur": 0.2
+     "state": 0.8,
+     "dur": 0.5
     },
     {
      "at": 27.45,
@@ -1122,15 +1081,10 @@
     },
     {
      "at": 28.65,
-     "do": "hide",
-     "id": "b2",
-     "dur": 0.15
-    },
-    {
-     "at": 28.669999999999998,
-     "do": "show",
-     "id": "b3",
-     "dur": 0.2
+     "do": "prop",
+     "id": "b",
+     "state": 1,
+     "dur": 0.5
     },
     {
      "at": 28.75,
@@ -1200,12 +1154,12 @@
     },
     {
      "id": "b",
-     "kind": "bag",
+     "kind": "salt",
      "x": 545,
      "y": 152,
-     "s": 2.3,
-     "state": 1,
-     "depth": 0.1
+     "depth": 0.05,
+     "s": 0.95,
+     "state": 1
     }
    ],
    "beats": [
@@ -1273,11 +1227,12 @@
     },
     {
      "id": "b",
-     "kind": "bag",
+     "kind": "salt",
      "x": 470,
      "y": 152,
-     "s": 0.36,
-     "state": 0.2
+     "depth": 0.05,
+     "s": 0.7,
+     "state": 0
     },
     {
      "id": "rg",
@@ -1364,12 +1319,12 @@
     },
     {
      "id": "b",
-     "kind": "bag",
+     "kind": "salt",
      "x": 498,
      "y": 152,
-     "s": 0.36,
-     "state": 0.2,
-     "depth": 0.05
+     "depth": 0.05,
+     "s": 0.7,
+     "state": 0
     },
     {
      "id": "gl",
