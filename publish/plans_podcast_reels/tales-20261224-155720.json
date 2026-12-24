@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-155720.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - لو زارك الليلة - m03w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_mashari",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "كل بيت أراد أن يستضيف النبي ﷺ يوم الهجرة، ففي أي بيت نزل؟"
+    },
+    {
+     "label": "YouTube description",
+     "text": "يوم وصل النبي صلى الله عليه وسلم مهاجرا، فتحت البيوت أبوابها، وتمنى كل واحد أن تكون الضيافة من نصيبه. وبينما الناس حول الزمام، حمل أبو أيوب الأنصاري رضي الله عنه الرحل إلى بيته. ثم ينتقل السؤال من ذلك اليوم إلى بيوتنا: لو كانت الزيارة الليلة، كيف سيكون حالنا؟\n\nالحكاية تدعونا إلى أن ننظر إلى بيوتنا بعين جديدة: إلى صلاتنا، وكلامنا مع من نحب، ووقتنا مع أبنائنا. وقد رويناها في عالم مصغر تتحرك فيه الأشياء وحدها في مشاهد السيرة، من غير تصوير النبي صلى الله عليه وسلم ولا أحد من أصحابه، أما الأسرة التي تظهر فهي أسرة من يومنا.\n\n⏱️ فصول القصة:\n0:00 سؤال في بيت\n0:26 أمام باب الدار\n0:50 انزل عندنا\n1:09 لو كانت الليلة\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nOn the day of the Hijra every house in the town hoped to host the Prophet, peace be upon him. Abu Ayyub al-Ansari carried the luggage into his house. Then the question turns to us: if we were told that the visit is tonight, what would change in our home, in our prayer, with our wife or husband and with our children? Told as an animated miniature world: neither the Prophet, peace be upon him, nor any of his companions is ever shown; the family on screen is a family of today.\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #StoriesFromTheSeerah"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص من السيرة, قصص وعبر, السيرة النبوية, الهجرة النبوية, أبو أيوب الأنصاري, ضيافة النبي, قصص الصحابة, الأسرة المسلمة, تربية الأبناء, بدر المشاري, رسوم متحركة, Hijra story, Abu Ayyub al-Ansari, Islamic stories, animated story"
+    },
+    {
+     "label": "Note",
+     "text": "«لو زارك الليلة» · قصص حقيقية · m03w\nالشيخ بدر المشاري\nRecording 1154.8–1262.0 s · « If the Messenger of God came to your house, how would you receive him? » On the day of the Hijra everybody wanted to be the host; the camel knelt, rose, turned back and knelt again, and Abu Ayyub quietly carried the luggage into his house: « a man is where his luggage is ». Then the question goes to us: what would change in your home tonight, your prayer, your way with your wife and children?\n\nFor the reviewer: The Prophet ﷺ, Abu Ayyub and the Ansar are never shown, nor the camel with a rider: tracks, rope, open door, luggage. The people on screen are a family of today. Sira report (stay with Abu Ayyub is sound).\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-mashari",
+    "desktop-16x9",
+    "diorama_3d",
+    "m03w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "m03w · stories_mashari · video sha256 96c7ebb01af3",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m03w/pub/qisas_m03w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m03w/pub/qisas_m03w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m03w/pub/qisas_m03w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m03w/pub/qisas_m03w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - لو زارك الليلة - m03r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_mashari",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🚪 لو قيل لك: سيزور النبي صلى الله عليه وسلم بيتك الليلة، فماذا ستغير؟\n\nيوم الهجرة فتحت البيوت أبوابها، وكل بيت يتمنى أن يكون هو بيت الضيافة. وفي تلك الزحمة حمل أبو أيوب الأنصاري رضي الله عنه الرحل إلى بيته. ثم يعود السؤال إلينا: كيف سيكون حالنا في بيوتنا، مع صلاتنا وأهلنا وأبنائنا؟\n\nما أول شيء ستغيره في بيتك الليلة؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_وعبر #الهجرة_النبوية #أبو_أيوب_الأنصاري #الأسرة\n\n━━━━━━━━━━━━\n\n🚪 If you were told that the Prophet, peace be upon him, would visit your home tonight, what would you change?\n\nOn the day of the Hijra every house opened its door and hoped to be the host. In the middle of it all, Abu Ayyub carried the luggage into his own house. Then the question comes back to us: how would we be tonight, in our prayer, with our husband or wife, with our children?\n\nWhat is the first thing you would change at home tonight? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromTheSeerah #Storytelling #Hijra #AbuAyyub #IslamicStories #Family"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🚪 لو قيل لك: سيزور النبي صلى الله عليه وسلم بيتك الليلة، فماذا ستغير؟\n\nيوم الهجرة فتحت البيوت أبوابها، وكل بيت يتمنى أن يكون هو بيت الضيافة. وفي تلك الزحمة حمل أبو أيوب الأنصاري رضي الله عنه الرحل إلى بيته. ثم يعود السؤال إلينا: كيف سيكون حالنا في بيوتنا، مع صلاتنا وأهلنا وأبنائنا؟\n\nما أول شيء ستغيره في بيتك الليلة؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_وعبر #الهجرة_النبوية #أبو_أيوب_الأنصاري #الأسرة\n\n━━━━━━━━━━━━\n\n🚪 If you were told that the Prophet, peace be upon him, would visit your home tonight, what would you change?\n\nOn the day of the Hijra every house opened its door and hoped to be the host. In the middle of it all, Abu Ayyub carried the luggage into his own house. Then the question comes back to us: how would we be tonight, in our prayer, with our husband or wife, with our children?\n\nWhat is the first thing you would change at home tonight? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromTheSeerah #Storytelling #Hijra #AbuAyyub #IslamicStories #Family"
+    },
+    {
+     "label": "YouTube title",
+     "text": "لو زارك الليلة | قصص من السيرة #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🚪 لو قيل لك: سيزور النبي صلى الله عليه وسلم بيتك الليلة، فماذا ستغير؟\n\nيوم الهجرة فتحت البيوت أبوابها، وكل بيت يتمنى أن يكون هو بيت الضيافة. وفي تلك الزحمة حمل أبو أيوب الأنصاري رضي الله عنه الرحل إلى بيته. ثم يعود السؤال إلينا: كيف سيكون حالنا في بيوتنا، مع صلاتنا وأهلنا وأبنائنا؟\n\nما أول شيء ستغيره في بيتك الليلة؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_وعبر #الهجرة_النبوية #أبو_أيوب_الأنصاري #الأسرة\n\n━━━━━━━━━━━━\n\n🚪 If you were told that the Prophet, peace be upon him, would visit your home tonight, what would you change?\n\nOn the day of the Hijra every house opened its door and hoped to be the host. In the middle of it all, Abu Ayyub carried the luggage into his own house. Then the question comes back to us: how would we be tonight, in our prayer, with our husband or wife, with our children?\n\nWhat is the first thing you would change at home tonight? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromTheSeerah #Storytelling #Hijra #AbuAyyub #IslamicStories #Family"
+    },
+    {
+     "label": "Note",
+     "text": "«لو زارك الليلة» · قصص حقيقية · m03r\nالشيخ بدر المشاري\nRecording 1154.8–1262.0 s · « If the Messenger of God came to your house, how would you receive him? » On the day of the Hijra everybody wanted to be the host; the camel knelt, rose, turned back and knelt again, and Abu Ayyub quietly carried the luggage into his house: « a man is where his luggage is ». Then the question goes to us: what would change in your home tonight, your prayer, your way with your wife and children?\n\nFor the reviewer: The Prophet ﷺ, Abu Ayyub and the Ansar are never shown, nor the camel with a rider: tracks, rope, open door, luggage. The people on screen are a family of today. Sira report (stay with Abu Ayyub is sound).\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-mashari",
+    "reel-9x16",
+    "diorama_3d",
+    "m03r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "m03r · stories_mashari · video sha256 19429aac2fb7",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m03r/pub/qisas_m03r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m03r/pub/qisas_m03r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m03r/pub/qisas_m03r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m03r/pub/qisas_m03r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "m03w",
+  "m03r"
+ ],
+ "_video_sha256": {
+  "m03w": "96c7ebb01af3d4be144ce4376da2067a324edf2b46eca6d480ef79fb6ad75b44",
+  "m03r": "19429aac2fb7cc0c168a1f47a2968ad0aa8e4dff72b4b722901c3d50799154a0"
+ }
+}
