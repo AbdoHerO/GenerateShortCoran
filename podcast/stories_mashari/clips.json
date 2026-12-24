@@ -1,0 +1,197 @@
+{
+ "project": "stories_mashari",
+ "made_by": "One recording (sermons on the Prophet's life and the Companions): seven stories that can be told in pictures without showing anyone who may not be shown. Edges lie on measured dips of the sound.",
+ "clips": [
+  {
+   "id": "m01",
+   "start": 830.96,
+   "end": 980.86,
+   "cut": [
+    [
+     858.76,
+     884.9
+    ]
+   ],
+   "title": "خاطب بلا مال",
+   "style": "shadow_play",
+   "credit": "الشيخ بدر المشاري",
+   "idea": "Two great men ask for Fatima's hand and are gently refused. Ali, who owns nothing, is told « why don't you ask? », puts on his cloak, goes in and cannot say a word. He is asked: « did you come to ask for Fatima? » He has no money: only a coat of mail worth a few hundred dirhams, and that becomes the dowry. A home can begin with one honest possession.",
+   "visual": "",
+   "review": "All the people of the story are Companions or the Prophet ﷺ: nobody is shown, only places and objects. Known report, disputed chain (parts are sound): owner or scholar decides.",
+   "publish": "care",
+   "status": "words",
+   "duration": 123.8,
+   "snapped": true
+  },
+  {
+   "id": "m02",
+   "start": 994.22,
+   "end": 1056.55,
+   "cut": [],
+   "title": "ملح في الماء",
+   "style": "cinematic_25d",
+   "credit": "الشيخ بدر المشاري",
+   "idea": "A man wants to see the Prophet ﷺ in a dream. His teacher (ash-Shafi'i, says the speaker) gives him a strange order: drink little, and put salt in your water. After some days, dry with thirst, he comes back: every night he has dreamt of rivers. « If you longed for him as you long for water, you would have seen him. » Love is a longing, not a claim.",
+   "visual": "",
+   "review": "A popular teaching story, source not known: publish as « it is told »; ash-Shafi'i only heard, not in title or text. Salted water is no advice. No dream of the Prophet ﷺ is shown, only rivers.",
+   "publish": "care",
+   "status": "words",
+   "duration": 62.3,
+   "snapped": true
+  },
+  {
+   "id": "m03",
+   "start": 1154.82,
+   "end": 1262.0,
+   "cut": [
+    [
+     1204.0,
+     1219.3
+    ]
+   ],
+   "title": "لو زارك الليلة",
+   "style": "diorama_3d",
+   "credit": "الشيخ بدر المشاري",
+   "idea": "« If the Messenger of God came to your house, how would you receive him? » On the day of the Hijra everybody wanted to be the host; the camel knelt, rose, turned back and knelt again, and Abu Ayyub quietly carried the luggage into his house: « a man is where his luggage is ». Then the question goes to us: what would change in your home tonight, your prayer, your way with your wife and children?",
+   "visual": "",
+   "review": "The Prophet ﷺ, Abu Ayyub and the Ansar are never shown, nor the camel with a rider: tracks, rope, open door, luggage. The people on screen are a family of today. Sira report (stay with Abu Ayyub is sound).",
+   "publish": "care",
+   "status": "words",
+   "duration": 91.9,
+   "snapped": true
+  },
+  {
+   "id": "m04",
+   "start": 1608.02,
+   "end": 1698.52,
+   "cut": [
+    [
+     1619.68,
+     1636.7
+    ]
+   ],
+   "title": "أجرة من تمر",
+   "style": "shadow_play",
+   "credit": "الشيخ بدر المشاري",
+   "idea": "There is no food in the house of the best of people. Ali goes out to look for work: he waters a farm for twelve dates, he wets the clay of mud bricks for fourteen, and runs home with his wages. « Eat, Ali. » « Eat you, Messenger of God. » Poverty with dignity: work is no shame, and the one who is hungry shares.",
+   "visual": "",
+   "review": "The Prophet ﷺ, Ali and Fatima are never shown: the work is told by bucket, bricks and dates. Weak chains in known books: owner or scholar decides. The joke about the date stones (no known source) is left out.",
+   "publish": "care",
+   "status": "words",
+   "duration": 73.5,
+   "snapped": true
+  },
+  {
+   "id": "m05",
+   "start": 1836.45,
+   "end": 2422.22,
+   "cut": [
+    [
+     2007.77,
+     2071.06
+    ],
+    [
+     2081.57,
+     2153.86
+    ],
+    [
+     2245.19,
+     2326.1
+    ],
+    [
+     2395.36,
+     2412.68
+    ]
+   ],
+   "title": "تلميذ بلا أجرة",
+   "style": "cinematic_25d",
+   "credit": "الشيخ بدر المشاري",
+   "idea": "A poor widow takes her orphan son by the ear: « I have promised you to knowledge. » She cannot pay the teacher, so the boy is ignored; she tells him to sit near the rich men's sons, listen, learn by heart and never be a burden. He soon explains the lesson to the others, the teacher lets him teach instead of paying, and at thirteen he knows the Quran, its explanation and the hadith: he is Imam ash-Shafi'i. A mother's aim and good manners open a door that money keeps shut.",
+   "visual": "",
+   "review": "Ash-Shafi'i, his mother and his teachers are scholars after the Companions: faceless people are allowed. The core is sound in his biographies; dialogues are a storyteller's detail. No claim that he knew all hadith at thirteen.",
+   "publish": "yes",
+   "status": "words",
+   "duration": 352.0,
+   "snapped": true
+  },
+  {
+   "id": "m06",
+   "start": 2650.66,
+   "end": 2719.4,
+   "cut": [],
+   "title": "أمنية عمر",
+   "style": "diorama_3d",
+   "credit": "الشيخ بدر المشاري",
+   "idea": "Umar, now caliph, asks his companions: « make a wish! » One wishes this house were full of gold to give away, another wishes it full of emeralds and pearls. « That is not what I mean. » What does Umar wish for? The same house, full of men like Abu Ubayda, Hudhayfa and Mu'adh. The wealth of a nation is its people.",
+   "visual": "",
+   "review": "Umar and the Companions are never shown, also not as silhouettes or named lamps. The report is accepted (al-Hakim, Ahmad in Fada'il as-Sahaba).",
+   "publish": "yes",
+   "status": "words",
+   "duration": 68.7,
+   "snapped": true
+  },
+  {
+   "id": "m07",
+   "start": 2905.18,
+   "end": 2989.27,
+   "cut": [
+    [
+     2908.02,
+     2911.96
+    ],
+    [
+     2966.22,
+     2969.01
+    ]
+   ],
+   "title": "دمعة ثم ابتسامة",
+   "style": "cinematic_25d",
+   "credit": "الشيخ بدر المشاري",
+   "idea": "Whenever Fatima came in, her father ﷺ rose, kissed her between the eyes and gave her his own place. One day he did not rise. He whispered something to her and she wept, whispered again and she smiled: he was going to die, and she would be the first of his family to follow him. A father's love is shown while there is time: « embrace your daughter, tell her you love her ».",
+   "visual": "",
+   "review": "The Prophet ﷺ, Fatima and Aisha are never shown; a father and daughter of today carry the tenderness. The two whispers are sound (al-Bukhari, Muslim). His ﷺ last illness: owner or scholar agrees with the empty room.",
+   "publish": "care",
+   "status": "words",
+   "duration": 77.4,
+   "snapped": true
+  }
+ ],
+ "not_made": [
+  {
+   "from": 375.4,
+   "to": 514.9,
+   "title": "قصر في المنام",
+   "why": "a dream of Paradise told by the Prophet ﷺ himself: nothing may be drawn"
+  },
+  {
+   "from": 1287.03,
+   "to": 1512.0,
+   "title": "اليوم الأصعب",
+   "why": "death and washing of the Prophet ﷺ, with a very weak report told as fact"
+  },
+  {
+   "from": 2721.6,
+   "to": 2853.6,
+   "title": "الطريق بين مدينتين",
+   "why": "sentences without a source given to the Prophet ﷺ"
+  },
+  {
+   "from": 3011.3,
+   "to": 3159.5,
+   "title": "درهم واحد",
+   "why": "the main event is historically wrong as told"
+  },
+  {
+   "from": 3644.98,
+   "to": 3759.9,
+   "title": "عطاء عمر",
+   "why": "contradicts al-Bukhari (« I was at Uhud »)"
+  },
+  {
+   "from": 3904.72,
+   "to": 4354.95,
+   "title": "نداء إلى الحبيب",
+   "why": "an address, not a story"
+  }
+ ]
+}
