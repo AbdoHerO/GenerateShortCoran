@@ -1,8 +1,8 @@
-# True stories: progress (generated 2026-12-24 19:05 UTC by `pipeline/tales_progress.py`)
+# True stories: progress (generated 2026-12-24 20:24 UTC by `pipeline/tales_progress.py`)
 
 `built` counts films on this machine (out/ is not committed); `draft` = uploaded to Creative Hub (`publish/ledger_podcast_reels.json`).
 
-**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 70 · uploaded 72 of 72
+**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 66 · uploaded 72 of 72
 
 | id | title | desktop | reel | style | words | gate | texts | desktop film | reel |
 |---|---|---|---|---|---|---|---|---|---|
@@ -31,14 +31,14 @@
 | r10 | شاة من القطيع | 49 s | 49 s | shadow_play | yes | PASSED | yes | draft | draft |
 | e01 | جرة العجوز | 114 s | 114 s | shadow_play | yes | PASSED | yes | draft v2 | draft v2 |
 | e02 | تحت سور النيل | 81 s | 81 s | cinematic_25d | yes | PASSED | yes | draft | draft |
-| e03 | صدقة ردت العافية | 178 s | 178 s | cinematic_25d | yes | PASSED | yes | draft | draft |
-| e04 | بلال النمساوي | 177 s | 177 s | diorama_3d | yes | PASSED | yes | draft | draft |
+| e03 | صدقة ردت العافية | 178 s | 174 s | cinematic_25d | yes | PASSED | yes | draft | draft |
+| e04 | بلال النمساوي | 177 s | 172 s | diorama_3d | yes | PASSED | yes | draft | draft v2 |
 | e05 | بعد عشرين سنة | 174 s | 174 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | t01 | واحد من ثلاثين | 549 s | 172 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | t02 | وعد الطبيب | 250 s | 172 s | cinematic_25d | yes | PASSED | yes | draft | draft v2 |
 | t03 | أمي التي لم أعرفها | 253 s | 173 s | shadow_play | yes | PASSED | yes | draft v2 | draft v2 |
 | t04 | البحث عن فرح | 621 s | 171 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | t05 | رقم في المنام | 351 s | 172 s | cinematic_25d | yes | PASSED | yes | draft | draft |
-| t06 | الحافلة الثانية | 362 s | 175 s | diorama_3d | yes | PASSED | yes | draft | draft v2 |
+| t06 | الحافلة الثانية | 362 s | 175 s | diorama_3d | yes | PASSED | yes | draft | draft v3 |
 | t07 | السجين العشرون | 492 s | 172 s | shadow_play | yes | PASSED | yes | draft | draft v2 |
 | t08 | انتهت المقابلة | 565 s | 167 s | diorama_3d | yes | PASSED | yes | draft | draft |

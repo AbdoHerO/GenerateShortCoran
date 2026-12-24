@@ -1,0 +1,80 @@
+{
+ "summary": {
+  "from": "2027-01-07",
+  "to": "2027-01-07",
+  "slot_utc": "18:00",
+  "stories": 1,
+  "note": "True stories, one a day: desktop film on YouTube, reel on Facebook, Instagram, TikTok and YouTube Shorts (owner, 2026-12-24)."
+ },
+ "items": [
+  {
+   "at": "2027-01-07T18:00:00+00:00",
+   "story": "e04",
+   "film": "e04w",
+   "ledger_key": "e04w",
+   "creative_id": "cmy1g1uh705jy0utjz431gknu",
+   "name": "قصص حقيقية - بلال النمساوي - e04w",
+   "title": "بلال النمساوي",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-07T18:00:00+00:00",
+   "story": "e04",
+   "film": "e04r",
+   "ledger_key": "e04r@v2",
+   "creative_id": "cmy20boi606ow0utjs0ebmqzi",
+   "name": "قصص حقيقية - بلال النمساوي - e04r - v2",
+   "title": "بلال النمساوي",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "😳 «أنا نمساوي».. قالها الطالب، فظن الأستاذ أنه يمزح!\n\nطالب طويل متفوق في أقصى زاوية الفصل، لا يفارقه مسواكه، ولهجته سعودية مئة في المئة. مازحه أستاذه: أنت من حلب؟ فضحك الفصل كله. وفي اليوم التالي سأله من جديد، فسمع حكاية بدأت قبل خمسة أجيال، مع بعثة تنقيب سافرت إلى العراق.\n\nهل اكتشفت يوما أن لزميل لك أصلا لم تكن تتوقعه؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #النمسا #العراق\n\n━━━━━━━━━━━━\n\n😳 \"Sir, I am Austrian.\" The teacher was sure it was a joke\n\nA tall, brilliant student in the far corner of the class, always with his miswak, and with a perfect Saudi accent. His teacher teases him: you are from Aleppo, aren't you? The next day he asks again, and hears a story that began five generations ago, with an expedition of archaeologists on its way to Iraq.\n\nHave you ever found out that a classmate came from somewhere you never expected? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  }
+ ]
+}

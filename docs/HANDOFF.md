@@ -484,7 +484,7 @@ works, the 5 styles).
   - **True stories (owner, 2026-12-24): a slot of their own, 18:00 UTC, one story a day** from 26 Dec 2026, planned with
     `pipeline/tales_schedule.py plan --ids … --from …` (then `check <plan>`): the desktop film on YouTube as a normal video
     (`YT_VIDEO`), the reel on Facebook, Instagram, TikTok and YouTube Shorts. Twelve stories until 6 Jan 2027
-    (`plan-2026-12-26_2027-01-06_stories.json`), e04 follows on 7 Jan. The other 23 wait for the owner's decisions
+    (`plan-2026-12-26_2027-01-06_stories.json`), e04 on 7 Jan (`plan-2027-01-07_2027-01-07_stories.json`). The other 23 wait for the owner's decisions
     (`docs/podcast_reels/STORIES_REVIEW.md`): the script refuses them unless `--decided` names them. A reel longer than 180 s is
     not a Short and is left off YouTube.
 - **Problems:**
