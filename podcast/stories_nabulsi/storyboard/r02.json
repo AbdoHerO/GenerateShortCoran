@@ -1,0 +1,4945 @@
+{
+ "clip": "r02",
+ "style": "cinematic_25d",
+ "title": "قبر على الجبل",
+ "summary": "A very rich man builds himself a marvel of a tomb on a green mountain above the sea, over which he flies his own plane. The plane never comes back; his wife pays the best divers fortune after fortune, and the gate stays empty. The answer comes from a Bedouin with a herd of camels.",
+ "emphasis": [
+  "الملايين",
+  "البحر",
+  "الإبل"
+ ],
+ "thumb_at": 23.4,
+ "cast": {
+  "R": {
+   "kind": "man",
+   "look": 1
+  },
+  "A": {
+   "kind": "man",
+   "look": 3
+  },
+  "W": {
+   "kind": "woman",
+   "look": 3
+  },
+  "K1": {
+   "kind": "man",
+   "look": 2
+  },
+  "K2": {
+   "kind": "man",
+   "look": 4
+  },
+  "V1": {
+   "kind": "man",
+   "look": 2
+  },
+  "V2": {
+   "kind": "man",
+   "look": 4
+  },
+  "O": {
+   "kind": "elder",
+   "look": 1
+  },
+  "N": {
+   "kind": "man",
+   "look": 4
+  },
+  "Y": {
+   "kind": "boy",
+   "look": 4
+  },
+  "B": {
+   "kind": "elder",
+   "look": 2
+  },
+  "V": {
+   "kind": "man",
+   "look": 2
+  }
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "set": "office",
+   "mood": "night",
+   "transition": "cut",
+   "light": 0.35,
+   "camera": {
+    "shot": "detail",
+    "on": "mc11",
+    "side": 0.2,
+    "drift": "in"
+   },
+   "cast": {
+    "R": {
+     "x": 300,
+     "dir": 1
+    },
+    "A": {
+     "x": 880,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "t",
+     "kind": "table",
+     "x": 560
+    },
+    {
+     "id": "l",
+     "kind": "lamp",
+     "x": 735,
+     "state": 0,
+     "depth": 0.5
+    },
+    {
+     "id": "mb0",
+     "kind": "pedestal",
+     "x": 482.7,
+     "depth": 0.02,
+     "y": 152,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mb1",
+     "kind": "pedestal",
+     "x": 492.4,
+     "depth": 0.02,
+     "y": 152,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mb2",
+     "kind": "pedestal",
+     "x": 502.1,
+     "depth": 0.02,
+     "y": 152,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mb3",
+     "kind": "pedestal",
+     "x": 511.7,
+     "depth": 0.02,
+     "y": 152,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mb4",
+     "kind": "pedestal",
+     "x": 521.4,
+     "depth": 0.02,
+     "y": 152,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mb5",
+     "kind": "pedestal",
+     "x": 531.0,
+     "depth": 0.02,
+     "y": 152,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mb6",
+     "kind": "pedestal",
+     "x": 540.7,
+     "depth": 0.02,
+     "y": 152,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mb7",
+     "kind": "pedestal",
+     "x": 550.3,
+     "depth": 0.02,
+     "y": 152,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mb8",
+     "kind": "pedestal",
+     "x": 560.0,
+     "depth": 0.02,
+     "y": 152,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mb9",
+     "kind": "pedestal",
+     "x": 569.7,
+     "depth": 0.02,
+     "y": 152,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mb10",
+     "kind": "pedestal",
+     "x": 579.3,
+     "depth": 0.02,
+     "y": 152,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mb11",
+     "kind": "pedestal",
+     "x": 589.0,
+     "depth": 0.02,
+     "y": 152,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mb12",
+     "kind": "pedestal",
+     "x": 598.6,
+     "depth": 0.02,
+     "y": 152,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mb13",
+     "kind": "pedestal",
+     "x": 608.3,
+     "depth": 0.02,
+     "y": 152,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mb14",
+     "kind": "pedestal",
+     "x": 617.9,
+     "depth": 0.02,
+     "y": 152,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mb15",
+     "kind": "pedestal",
+     "x": 627.6,
+     "depth": 0.02,
+     "y": 152,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mb16",
+     "kind": "pedestal",
+     "x": 637.3,
+     "depth": 0.02,
+     "y": 152,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mc00",
+     "kind": "pedestal",
+     "x": 501.4,
+     "depth": 0.0,
+     "y": 160.4,
+     "s": 0.09,
+     "state": 1.6
+    },
+    {
+     "id": "mc01",
+     "kind": "pedestal",
+     "x": 501.4,
+     "depth": 0.0,
+     "y": 205.9,
+     "s": 0.09,
+     "state": 1.6
+    },
+    {
+     "id": "mc10",
+     "kind": "pedestal",
+     "x": 540.5,
+     "depth": 0.0,
+     "y": 160.4,
+     "s": 0.09,
+     "state": 1.6
+    },
+    {
+     "id": "mc11",
+     "kind": "pedestal",
+     "x": 540.5,
+     "depth": 0.0,
+     "y": 205.9,
+     "s": 0.09,
+     "state": 1.6
+    },
+    {
+     "id": "mc20",
+     "kind": "pedestal",
+     "x": 579.5,
+     "depth": 0.0,
+     "y": 160.4,
+     "s": 0.09,
+     "state": 1.6
+    },
+    {
+     "id": "mc21",
+     "kind": "pedestal",
+     "x": 579.5,
+     "depth": 0.0,
+     "y": 205.9,
+     "s": 0.09,
+     "state": 1.6
+    },
+    {
+     "id": "mc30",
+     "kind": "pedestal",
+     "x": 618.6,
+     "depth": 0.0,
+     "y": 160.4,
+     "s": 0.09,
+     "state": 1.6
+    },
+    {
+     "id": "mc31",
+     "kind": "pedestal",
+     "x": 618.6,
+     "depth": 0.0,
+     "y": 205.9,
+     "s": 0.09,
+     "state": 1.6
+    },
+    {
+     "id": "mt0",
+     "kind": "pedestal",
+     "x": 487.7,
+     "depth": -0.02,
+     "y": 252.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mt1",
+     "kind": "pedestal",
+     "x": 497.4,
+     "depth": -0.02,
+     "y": 252.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mt2",
+     "kind": "pedestal",
+     "x": 507.0,
+     "depth": -0.02,
+     "y": 252.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mt3",
+     "kind": "pedestal",
+     "x": 516.6,
+     "depth": -0.02,
+     "y": 252.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mt4",
+     "kind": "pedestal",
+     "x": 526.3,
+     "depth": -0.02,
+     "y": 252.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mt5",
+     "kind": "pedestal",
+     "x": 535.9,
+     "depth": -0.02,
+     "y": 252.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mt6",
+     "kind": "pedestal",
+     "x": 545.5,
+     "depth": -0.02,
+     "y": 252.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mt7",
+     "kind": "pedestal",
+     "x": 555.2,
+     "depth": -0.02,
+     "y": 252.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mt8",
+     "kind": "pedestal",
+     "x": 564.8,
+     "depth": -0.02,
+     "y": 252.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mt9",
+     "kind": "pedestal",
+     "x": 574.5,
+     "depth": -0.02,
+     "y": 252.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mt10",
+     "kind": "pedestal",
+     "x": 584.1,
+     "depth": -0.02,
+     "y": 252.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mt11",
+     "kind": "pedestal",
+     "x": 593.7,
+     "depth": -0.02,
+     "y": 252.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mt12",
+     "kind": "pedestal",
+     "x": 603.4,
+     "depth": -0.02,
+     "y": 252.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mt13",
+     "kind": "pedestal",
+     "x": 613.0,
+     "depth": -0.02,
+     "y": 252.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mt14",
+     "kind": "pedestal",
+     "x": 622.6,
+     "depth": -0.02,
+     "y": 252.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mt15",
+     "kind": "pedestal",
+     "x": 632.3,
+     "depth": -0.02,
+     "y": 252.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mu0",
+     "kind": "pedestal",
+     "x": 520.3,
+     "depth": -0.01,
+     "y": 260.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mu1",
+     "kind": "pedestal",
+     "x": 530.2,
+     "depth": -0.01,
+     "y": 260.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mu2",
+     "kind": "pedestal",
+     "x": 540.1,
+     "depth": -0.01,
+     "y": 260.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mu3",
+     "kind": "pedestal",
+     "x": 550.1,
+     "depth": -0.01,
+     "y": 260.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mu4",
+     "kind": "pedestal",
+     "x": 560.0,
+     "depth": -0.01,
+     "y": 260.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mu5",
+     "kind": "pedestal",
+     "x": 569.9,
+     "depth": -0.01,
+     "y": 260.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mu6",
+     "kind": "pedestal",
+     "x": 579.9,
+     "depth": -0.01,
+     "y": 260.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mu7",
+     "kind": "pedestal",
+     "x": 589.8,
+     "depth": -0.01,
+     "y": 260.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mu8",
+     "kind": "pedestal",
+     "x": 599.7,
+     "depth": -0.01,
+     "y": 260.4,
+     "s": 0.05,
+     "state": 0.2
+    },
+    {
+     "id": "mgate",
+     "kind": "door",
+     "x": 560,
+     "depth": 0.05,
+     "y": 160.4,
+     "s": 0.121,
+     "state": 0.8,
+     "look": "iron"
+    },
+    {
+     "id": "sr",
+     "kind": "scroll",
+     "held_by": "A",
+     "state": 0,
+     "s": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": 0.12,
+     "do": "prop",
+     "id": "l",
+     "state": 1,
+     "dur": 0.5
+    },
+    {
+     "at": 0.12,
+     "do": "light",
+     "to": 1.0,
+     "dur": 0.8
+    },
+    {
+     "at": 1.9,
+     "do": "shot",
+     "shot": "medium",
+     "on": "R",
+     "side": 0.35,
+     "drift": "in"
+    },
+    {
+     "at": 2.1,
+     "do": "gesture",
+     "who": "R",
+     "g": "think",
+     "dur": 1.5
+    },
+    {
+     "at": 3.9,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.3,
+     "drift": "in"
+    },
+    {
+     "at": 4.1,
+     "do": "prop",
+     "id": "sr",
+     "state": 1,
+     "dur": 0.8
+    },
+    {
+     "at": 4.2,
+     "do": "talk",
+     "who": "A",
+     "dur": 1.6
+    },
+    {
+     "at": 5.0,
+     "do": "gesture",
+     "who": "R",
+     "g": "nod",
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": 6.4,
+   "set": "garden",
+   "mood": "day",
+   "transition": "push",
+   "light": 1.0,
+   "camera": {
+    "shot": "wide",
+    "side": -0.3,
+    "drift": "in"
+   },
+   "cast": {
+    "R": {
+     "x": 180,
+     "dir": 1
+    },
+    "K1": {
+     "x": 1000,
+     "dir": -1,
+     "depth": 0.9
+    },
+    "K2": {
+     "x": 1240,
+     "dir": -1,
+     "depth": 0.6
+    },
+    "A": {
+     "x": 390,
+     "dir": 1,
+     "depth": 0.3,
+     "hidden": true
+    }
+   },
+   "props": [
+    {
+     "id": "cb0",
+     "kind": "pedestal",
+     "x": 130.8,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.275,
+     "state": 0.2
+    },
+    {
+     "id": "cb1",
+     "kind": "pedestal",
+     "x": 184.4,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.275,
+     "state": 0.2
+    },
+    {
+     "id": "cb2",
+     "kind": "pedestal",
+     "x": 238.1,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.275,
+     "state": 0.2
+    },
+    {
+     "id": "cb3",
+     "kind": "pedestal",
+     "x": 291.7,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.275,
+     "state": 0.2
+    },
+    {
+     "id": "cb4",
+     "kind": "pedestal",
+     "x": 345.4,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.275,
+     "state": 0.2
+    },
+    {
+     "id": "cb5",
+     "kind": "pedestal",
+     "x": 399.0,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.275,
+     "state": 0.2
+    },
+    {
+     "id": "cb6",
+     "kind": "pedestal",
+     "x": 452.7,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.275,
+     "state": 0.2
+    },
+    {
+     "id": "cb7",
+     "kind": "pedestal",
+     "x": 506.3,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.275,
+     "state": 0.2
+    },
+    {
+     "id": "cb8",
+     "kind": "pedestal",
+     "x": 560.0,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.275,
+     "state": 0.2
+    },
+    {
+     "id": "cb9",
+     "kind": "pedestal",
+     "x": 613.7,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.275,
+     "state": 0.2
+    },
+    {
+     "id": "cb10",
+     "kind": "pedestal",
+     "x": 667.3,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.275,
+     "state": 0.2
+    },
+    {
+     "id": "cb11",
+     "kind": "pedestal",
+     "x": 721.0,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.275,
+     "state": 0.2
+    },
+    {
+     "id": "cb12",
+     "kind": "pedestal",
+     "x": 774.6,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.275,
+     "state": 0.2
+    },
+    {
+     "id": "cb13",
+     "kind": "pedestal",
+     "x": 828.3,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.275,
+     "state": 0.2
+    },
+    {
+     "id": "cb14",
+     "kind": "pedestal",
+     "x": 881.9,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.275,
+     "state": 0.2
+    },
+    {
+     "id": "cb15",
+     "kind": "pedestal",
+     "x": 935.6,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.275,
+     "state": 0.2
+    },
+    {
+     "id": "cb16",
+     "kind": "pedestal",
+     "x": 989.2,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.275,
+     "state": 0.2
+    },
+    {
+     "id": "cc00",
+     "kind": "pedestal",
+     "x": 234.3,
+     "depth": 2.2,
+     "y": 46.5,
+     "s": 0.5,
+     "state": 1.6,
+     "hidden": true
+    },
+    {
+     "id": "cc10",
+     "kind": "pedestal",
+     "x": 451.4,
+     "depth": 2.2,
+     "y": 46.5,
+     "s": 0.5,
+     "state": 1.6,
+     "hidden": true
+    },
+    {
+     "id": "cc20",
+     "kind": "pedestal",
+     "x": 668.6,
+     "depth": 2.2,
+     "y": 46.5,
+     "s": 0.5,
+     "state": 1.6,
+     "hidden": true
+    },
+    {
+     "id": "cc30",
+     "kind": "pedestal",
+     "x": 885.7,
+     "depth": 2.2,
+     "y": 46.5,
+     "s": 0.5,
+     "state": 1.6,
+     "hidden": true
+    },
+    {
+     "id": "cc01",
+     "kind": "pedestal",
+     "x": 234.3,
+     "depth": 2.2,
+     "y": 299.6,
+     "s": 0.5,
+     "state": 1.6,
+     "hidden": true
+    },
+    {
+     "id": "cc11",
+     "kind": "pedestal",
+     "x": 451.4,
+     "depth": 2.2,
+     "y": 299.6,
+     "s": 0.5,
+     "state": 1.6,
+     "hidden": true
+    },
+    {
+     "id": "cc21",
+     "kind": "pedestal",
+     "x": 668.6,
+     "depth": 2.2,
+     "y": 299.6,
+     "s": 0.5,
+     "state": 1.6,
+     "hidden": true
+    },
+    {
+     "id": "cc31",
+     "kind": "pedestal",
+     "x": 885.7,
+     "depth": 2.2,
+     "y": 299.6,
+     "s": 0.5,
+     "state": 1.6,
+     "hidden": true
+    },
+    {
+     "id": "ct0",
+     "kind": "pedestal",
+     "x": 158.5,
+     "depth": 2.18,
+     "y": 558.0,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "ct1",
+     "kind": "pedestal",
+     "x": 212.1,
+     "depth": 2.18,
+     "y": 558.0,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "ct2",
+     "kind": "pedestal",
+     "x": 265.6,
+     "depth": 2.18,
+     "y": 558.0,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "ct3",
+     "kind": "pedestal",
+     "x": 319.1,
+     "depth": 2.18,
+     "y": 558.0,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "ct4",
+     "kind": "pedestal",
+     "x": 372.6,
+     "depth": 2.18,
+     "y": 558.0,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "ct5",
+     "kind": "pedestal",
+     "x": 426.2,
+     "depth": 2.18,
+     "y": 558.0,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "ct6",
+     "kind": "pedestal",
+     "x": 479.7,
+     "depth": 2.18,
+     "y": 558.0,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "ct7",
+     "kind": "pedestal",
+     "x": 533.2,
+     "depth": 2.18,
+     "y": 558.0,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "ct8",
+     "kind": "pedestal",
+     "x": 586.8,
+     "depth": 2.18,
+     "y": 558.0,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "ct9",
+     "kind": "pedestal",
+     "x": 640.3,
+     "depth": 2.18,
+     "y": 558.0,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "ct10",
+     "kind": "pedestal",
+     "x": 693.8,
+     "depth": 2.18,
+     "y": 558.0,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "ct11",
+     "kind": "pedestal",
+     "x": 747.4,
+     "depth": 2.18,
+     "y": 558.0,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "ct12",
+     "kind": "pedestal",
+     "x": 800.9,
+     "depth": 2.18,
+     "y": 558.0,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "ct13",
+     "kind": "pedestal",
+     "x": 854.4,
+     "depth": 2.18,
+     "y": 558.0,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "ct14",
+     "kind": "pedestal",
+     "x": 907.9,
+     "depth": 2.18,
+     "y": 558.0,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "ct15",
+     "kind": "pedestal",
+     "x": 961.5,
+     "depth": 2.18,
+     "y": 558.0,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "cu0",
+     "kind": "pedestal",
+     "x": 339.2,
+     "depth": 2.1900000000000004,
+     "y": 602.2,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "cu1",
+     "kind": "pedestal",
+     "x": 394.4,
+     "depth": 2.1900000000000004,
+     "y": 602.2,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "cu2",
+     "kind": "pedestal",
+     "x": 449.6,
+     "depth": 2.1900000000000004,
+     "y": 602.2,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "cu3",
+     "kind": "pedestal",
+     "x": 504.8,
+     "depth": 2.1900000000000004,
+     "y": 602.2,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "cu4",
+     "kind": "pedestal",
+     "x": 560.0,
+     "depth": 2.1900000000000004,
+     "y": 602.2,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "cu5",
+     "kind": "pedestal",
+     "x": 615.2,
+     "depth": 2.1900000000000004,
+     "y": 602.2,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "cu6",
+     "kind": "pedestal",
+     "x": 670.4,
+     "depth": 2.1900000000000004,
+     "y": 602.2,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "cu7",
+     "kind": "pedestal",
+     "x": 725.6,
+     "depth": 2.1900000000000004,
+     "y": 602.2,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "cu8",
+     "kind": "pedestal",
+     "x": 780.8,
+     "depth": 2.1900000000000004,
+     "y": 602.2,
+     "s": 0.275,
+     "state": 0.2,
+     "hidden": true
+    },
+    {
+     "id": "cgate",
+     "kind": "door",
+     "x": 560,
+     "depth": 2.25,
+     "y": 46.5,
+     "s": 0.675,
+     "state": 0,
+     "look": "iron",
+     "hidden": true
+    },
+    {
+     "id": "bg",
+     "kind": "bag",
+     "held_by": "K1",
+     "on": "shoulder",
+     "s": 0.8,
+     "state": 0.6
+    },
+    {
+     "id": "cr",
+     "kind": "crate",
+     "x": 1180,
+     "depth": 1.4,
+     "state": 1
+    },
+    {
+     "id": "no",
+     "kind": "money",
+     "held_by": "R",
+     "hidden": true
+    }
+   ],
+   "beats": [
+    {
+     "at": 6.5,
+     "do": "walk_to",
+     "who": "K1",
+     "x": 800,
+     "dur": 2.8
+    },
+    {
+     "at": 6.6,
+     "do": "fx",
+     "kind": "dust",
+     "dur": 3.2
+    },
+    {
+     "at": 6.7,
+     "do": "show",
+     "id": "cc00",
+     "dur": 0.35
+    },
+    {
+     "at": 6.7,
+     "do": "walk_to",
+     "who": "K2",
+     "x": 960,
+     "dur": 2.8
+    },
+    {
+     "at": 6.92,
+     "do": "show",
+     "id": "cc10",
+     "dur": 0.35
+    },
+    {
+     "at": 7.14,
+     "do": "show",
+     "id": "cc20",
+     "dur": 0.35
+    },
+    {
+     "at": 7.36,
+     "do": "show",
+     "id": "cc30",
+     "dur": 0.35
+    },
+    {
+     "at": 7.7,
+     "do": "show",
+     "id": "cc01",
+     "dur": 0.35
+    },
+    {
+     "at": 7.92,
+     "do": "show",
+     "id": "cc11",
+     "dur": 0.35
+    },
+    {
+     "at": 8.14,
+     "do": "show",
+     "id": "cc21",
+     "dur": 0.35
+    },
+    {
+     "at": 8.36,
+     "do": "show",
+     "id": "cc31",
+     "dur": 0.35
+    },
+    {
+     "at": 8.7,
+     "do": "show",
+     "id": "ct0",
+     "dur": 0.2
+    },
+    {
+     "at": 8.77,
+     "do": "show",
+     "id": "ct1",
+     "dur": 0.2
+    },
+    {
+     "at": 8.84,
+     "do": "show",
+     "id": "ct2",
+     "dur": 0.2
+    },
+    {
+     "at": 8.91,
+     "do": "show",
+     "id": "ct3",
+     "dur": 0.2
+    },
+    {
+     "at": 8.98,
+     "do": "show",
+     "id": "ct4",
+     "dur": 0.2
+    },
+    {
+     "at": 9.05,
+     "do": "show",
+     "id": "ct5",
+     "dur": 0.2
+    },
+    {
+     "at": 9.12,
+     "do": "show",
+     "id": "ct6",
+     "dur": 0.2
+    },
+    {
+     "at": 9.19,
+     "do": "show",
+     "id": "ct7",
+     "dur": 0.2
+    },
+    {
+     "at": 9.2,
+     "do": "show",
+     "id": "cu0",
+     "dur": 0.2
+    },
+    {
+     "at": 9.26,
+     "do": "show",
+     "id": "ct8",
+     "dur": 0.2
+    },
+    {
+     "at": 9.27,
+     "do": "show",
+     "id": "cu1",
+     "dur": 0.2
+    },
+    {
+     "at": 9.33,
+     "do": "show",
+     "id": "ct9",
+     "dur": 0.2
+    },
+    {
+     "at": 9.34,
+     "do": "show",
+     "id": "cu2",
+     "dur": 0.2
+    },
+    {
+     "at": 9.4,
+     "do": "show",
+     "id": "ct10",
+     "dur": 0.2
+    },
+    {
+     "at": 9.41,
+     "do": "show",
+     "id": "cu3",
+     "dur": 0.2
+    },
+    {
+     "at": 9.47,
+     "do": "show",
+     "id": "ct11",
+     "dur": 0.2
+    },
+    {
+     "at": 9.48,
+     "do": "show",
+     "id": "cu4",
+     "dur": 0.2
+    },
+    {
+     "at": 9.54,
+     "do": "show",
+     "id": "ct12",
+     "dur": 0.2
+    },
+    {
+     "at": 9.55,
+     "do": "show",
+     "id": "cu5",
+     "dur": 0.2
+    },
+    {
+     "at": 9.6,
+     "do": "show",
+     "id": "cgate",
+     "dur": 0.4
+    },
+    {
+     "at": 9.61,
+     "do": "show",
+     "id": "ct13",
+     "dur": 0.2
+    },
+    {
+     "at": 9.62,
+     "do": "show",
+     "id": "cu6",
+     "dur": 0.2
+    },
+    {
+     "at": 9.68,
+     "do": "show",
+     "id": "ct14",
+     "dur": 0.2
+    },
+    {
+     "at": 9.69,
+     "do": "show",
+     "id": "cu7",
+     "dur": 0.2
+    },
+    {
+     "at": 9.7,
+     "do": "shot",
+     "shot": "full",
+     "on": "cgate",
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 9.75,
+     "do": "show",
+     "id": "ct15",
+     "dur": 0.2
+    },
+    {
+     "at": 9.76,
+     "do": "show",
+     "id": "cu8",
+     "dur": 0.2
+    },
+    {
+     "at": 10.0,
+     "do": "fx",
+     "kind": "sparkle",
+     "dur": 2.6
+    },
+    {
+     "at": 10.9,
+     "do": "gesture",
+     "who": "K1",
+     "g": "look_up",
+     "dur": 1.6
+    },
+    {
+     "at": 12.6,
+     "do": "shot",
+     "shot": "medium",
+     "on": "R",
+     "side": -0.3,
+     "drift": "in"
+    },
+    {
+     "at": 12.7,
+     "do": "show",
+     "id": "no",
+     "dur": 0.2
+    },
+    {
+     "at": 12.7,
+     "do": "show",
+     "who": "A",
+     "dur": 0.2
+    },
+    {
+     "at": 13.0,
+     "do": "give",
+     "from": "R",
+     "to": "A",
+     "id": "no"
+    }
+   ]
+  },
+  {
+   "at": 14.4,
+   "set": "mountain",
+   "mood": "warm",
+   "transition": "dip",
+   "light": 1.05,
+   "camera": {
+    "shot": "wide",
+    "side": 0.3,
+    "drift": "in"
+   },
+   "cast": {
+    "R": {
+     "x": 120,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "g0",
+     "kind": "tree",
+     "x": -330,
+     "depth": 3.2,
+     "s": 1.1,
+     "state": 1
+    },
+    {
+     "id": "g1",
+     "kind": "tree",
+     "x": -90,
+     "depth": 3.6,
+     "s": 0.9,
+     "state": 1
+    },
+    {
+     "id": "g2",
+     "kind": "tree",
+     "x": 150,
+     "depth": 3.0,
+     "s": 1.0,
+     "state": 1
+    },
+    {
+     "id": "g3",
+     "kind": "tree",
+     "x": 1010,
+     "depth": 3.2,
+     "s": 0.8,
+     "state": 1
+    },
+    {
+     "id": "cb0",
+     "kind": "pedestal",
+     "x": 259.4,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb1",
+     "kind": "pedestal",
+     "x": 304.5,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb2",
+     "kind": "pedestal",
+     "x": 349.6,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb3",
+     "kind": "pedestal",
+     "x": 394.6,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb4",
+     "kind": "pedestal",
+     "x": 439.7,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb5",
+     "kind": "pedestal",
+     "x": 484.8,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb6",
+     "kind": "pedestal",
+     "x": 529.9,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb7",
+     "kind": "pedestal",
+     "x": 574.9,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb8",
+     "kind": "pedestal",
+     "x": 620.0,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb9",
+     "kind": "pedestal",
+     "x": 665.1,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb10",
+     "kind": "pedestal",
+     "x": 710.1,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb11",
+     "kind": "pedestal",
+     "x": 755.2,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb12",
+     "kind": "pedestal",
+     "x": 800.3,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb13",
+     "kind": "pedestal",
+     "x": 845.4,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb14",
+     "kind": "pedestal",
+     "x": 890.4,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb15",
+     "kind": "pedestal",
+     "x": 935.5,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb16",
+     "kind": "pedestal",
+     "x": 980.6,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cc00",
+     "kind": "pedestal",
+     "x": 346.4,
+     "depth": 2.2,
+     "y": 39.0,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc01",
+     "kind": "pedestal",
+     "x": 346.4,
+     "depth": 2.2,
+     "y": 251.7,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc10",
+     "kind": "pedestal",
+     "x": 528.8,
+     "depth": 2.2,
+     "y": 39.0,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc11",
+     "kind": "pedestal",
+     "x": 528.8,
+     "depth": 2.2,
+     "y": 251.7,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc20",
+     "kind": "pedestal",
+     "x": 711.2,
+     "depth": 2.2,
+     "y": 39.0,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc21",
+     "kind": "pedestal",
+     "x": 711.2,
+     "depth": 2.2,
+     "y": 251.7,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc30",
+     "kind": "pedestal",
+     "x": 893.6,
+     "depth": 2.2,
+     "y": 39.0,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc31",
+     "kind": "pedestal",
+     "x": 893.6,
+     "depth": 2.2,
+     "y": 251.7,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "ct0",
+     "kind": "pedestal",
+     "x": 282.8,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct1",
+     "kind": "pedestal",
+     "x": 327.7,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct2",
+     "kind": "pedestal",
+     "x": 372.7,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct3",
+     "kind": "pedestal",
+     "x": 417.7,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct4",
+     "kind": "pedestal",
+     "x": 462.6,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct5",
+     "kind": "pedestal",
+     "x": 507.6,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct6",
+     "kind": "pedestal",
+     "x": 552.6,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct7",
+     "kind": "pedestal",
+     "x": 597.5,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct8",
+     "kind": "pedestal",
+     "x": 642.5,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct9",
+     "kind": "pedestal",
+     "x": 687.4,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct10",
+     "kind": "pedestal",
+     "x": 732.4,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct11",
+     "kind": "pedestal",
+     "x": 777.4,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct12",
+     "kind": "pedestal",
+     "x": 822.3,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct13",
+     "kind": "pedestal",
+     "x": 867.3,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct14",
+     "kind": "pedestal",
+     "x": 912.3,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct15",
+     "kind": "pedestal",
+     "x": 957.2,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu0",
+     "kind": "pedestal",
+     "x": 434.5,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu1",
+     "kind": "pedestal",
+     "x": 480.9,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu2",
+     "kind": "pedestal",
+     "x": 527.3,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu3",
+     "kind": "pedestal",
+     "x": 573.6,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu4",
+     "kind": "pedestal",
+     "x": 620.0,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu5",
+     "kind": "pedestal",
+     "x": 666.4,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu6",
+     "kind": "pedestal",
+     "x": 712.7,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu7",
+     "kind": "pedestal",
+     "x": 759.1,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu8",
+     "kind": "pedestal",
+     "x": 805.5,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cgate",
+     "kind": "door",
+     "x": 620,
+     "depth": 2.25,
+     "y": 39.0,
+     "s": 0.567,
+     "state": 0,
+     "look": "iron"
+    },
+    {
+     "id": "b1",
+     "kind": "boat",
+     "x": 1500,
+     "depth": 14,
+     "y": -250,
+     "s": 0.8
+    },
+    {
+     "id": "b2",
+     "kind": "boat",
+     "x": 1900,
+     "depth": 17,
+     "y": -300,
+     "s": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": 14.5,
+     "do": "walk_to",
+     "who": "R",
+     "x": 330,
+     "dur": 2.6
+    },
+    {
+     "at": 14.6,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 2.8
+    },
+    {
+     "at": 16.4,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "R",
+      "cgate"
+     ],
+     "side": -0.3,
+     "drift": "right"
+    }
+   ]
+  },
+  {
+   "at": 17.6,
+   "set": "shore",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.05,
+   "camera": {
+    "shot": "wide",
+    "side": -0.3,
+    "drift": "right"
+   },
+   "cast": {
+    "R": {
+     "x": 545,
+     "dir": 1,
+     "depth": 0.5
+    }
+   },
+   "props": [
+    {
+     "id": "cb0",
+     "kind": "pedestal",
+     "x": -70.1,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb1",
+     "kind": "pedestal",
+     "x": -5.3,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb2",
+     "kind": "pedestal",
+     "x": 59.4,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb3",
+     "kind": "pedestal",
+     "x": 124.1,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb4",
+     "kind": "pedestal",
+     "x": 188.9,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb5",
+     "kind": "pedestal",
+     "x": 253.6,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb6",
+     "kind": "pedestal",
+     "x": 318.4,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb7",
+     "kind": "pedestal",
+     "x": 383.1,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb8",
+     "kind": "pedestal",
+     "x": 447.9,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb9",
+     "kind": "pedestal",
+     "x": 512.6,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb10",
+     "kind": "pedestal",
+     "x": 577.4,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb11",
+     "kind": "pedestal",
+     "x": 642.1,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb12",
+     "kind": "pedestal",
+     "x": 706.9,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb13",
+     "kind": "pedestal",
+     "x": 771.6,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb14",
+     "kind": "pedestal",
+     "x": 836.4,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb15",
+     "kind": "pedestal",
+     "x": 901.1,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb16",
+     "kind": "pedestal",
+     "x": 965.9,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb17",
+     "kind": "pedestal",
+     "x": 1030.6,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb18",
+     "kind": "pedestal",
+     "x": 1095.3,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cb19",
+     "kind": "pedestal",
+     "x": 1160.1,
+     "depth": 1.22,
+     "y": 0,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cc00",
+     "kind": "pedestal",
+     "x": 54.1,
+     "depth": 1.2,
+     "y": 55.8,
+     "s": 0.6,
+     "state": 1.6
+    },
+    {
+     "id": "cc01",
+     "kind": "pedestal",
+     "x": 54.1,
+     "depth": 1.2,
+     "y": 359.6,
+     "s": 0.6,
+     "state": 1.6
+    },
+    {
+     "id": "cc10",
+     "kind": "pedestal",
+     "x": 381.4,
+     "depth": 1.2,
+     "y": 55.8,
+     "s": 0.6,
+     "state": 1.6
+    },
+    {
+     "id": "cc11",
+     "kind": "pedestal",
+     "x": 381.4,
+     "depth": 1.2,
+     "y": 359.6,
+     "s": 0.6,
+     "state": 1.6
+    },
+    {
+     "id": "cc20",
+     "kind": "pedestal",
+     "x": 708.6,
+     "depth": 1.2,
+     "y": 55.8,
+     "s": 0.6,
+     "state": 1.6
+    },
+    {
+     "id": "cc21",
+     "kind": "pedestal",
+     "x": 708.6,
+     "depth": 1.2,
+     "y": 359.6,
+     "s": 0.6,
+     "state": 1.6
+    },
+    {
+     "id": "cc30",
+     "kind": "pedestal",
+     "x": 1035.9,
+     "depth": 1.2,
+     "y": 55.8,
+     "s": 0.6,
+     "state": 1.6
+    },
+    {
+     "id": "cc31",
+     "kind": "pedestal",
+     "x": 1035.9,
+     "depth": 1.2,
+     "y": 359.6,
+     "s": 0.6,
+     "state": 1.6
+    },
+    {
+     "id": "ct0",
+     "kind": "pedestal",
+     "x": -36.8,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "ct1",
+     "kind": "pedestal",
+     "x": 27.9,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "ct2",
+     "kind": "pedestal",
+     "x": 92.5,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "ct3",
+     "kind": "pedestal",
+     "x": 157.2,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "ct4",
+     "kind": "pedestal",
+     "x": 221.8,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "ct5",
+     "kind": "pedestal",
+     "x": 286.4,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "ct6",
+     "kind": "pedestal",
+     "x": 351.1,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "ct7",
+     "kind": "pedestal",
+     "x": 415.7,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "ct8",
+     "kind": "pedestal",
+     "x": 480.4,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "ct9",
+     "kind": "pedestal",
+     "x": 545.0,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "ct10",
+     "kind": "pedestal",
+     "x": 609.6,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "ct11",
+     "kind": "pedestal",
+     "x": 674.3,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "ct12",
+     "kind": "pedestal",
+     "x": 738.9,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "ct13",
+     "kind": "pedestal",
+     "x": 803.6,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "ct14",
+     "kind": "pedestal",
+     "x": 868.2,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "ct15",
+     "kind": "pedestal",
+     "x": 932.8,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "ct16",
+     "kind": "pedestal",
+     "x": 997.5,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "ct17",
+     "kind": "pedestal",
+     "x": 1062.1,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "ct18",
+     "kind": "pedestal",
+     "x": 1126.8,
+     "depth": 1.18,
+     "y": 669.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cu0",
+     "kind": "pedestal",
+     "x": 225.0,
+     "depth": 1.19,
+     "y": 722.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cu1",
+     "kind": "pedestal",
+     "x": 296.1,
+     "depth": 1.19,
+     "y": 722.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cu2",
+     "kind": "pedestal",
+     "x": 367.2,
+     "depth": 1.19,
+     "y": 722.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cu3",
+     "kind": "pedestal",
+     "x": 438.3,
+     "depth": 1.19,
+     "y": 722.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cu4",
+     "kind": "pedestal",
+     "x": 509.4,
+     "depth": 1.19,
+     "y": 722.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cu5",
+     "kind": "pedestal",
+     "x": 580.6,
+     "depth": 1.19,
+     "y": 722.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cu6",
+     "kind": "pedestal",
+     "x": 651.7,
+     "depth": 1.19,
+     "y": 722.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cu7",
+     "kind": "pedestal",
+     "x": 722.8,
+     "depth": 1.19,
+     "y": 722.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cu8",
+     "kind": "pedestal",
+     "x": 793.9,
+     "depth": 1.19,
+     "y": 722.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "cu9",
+     "kind": "pedestal",
+     "x": 865.0,
+     "depth": 1.19,
+     "y": 722.6,
+     "s": 0.33,
+     "state": 0.2
+    },
+    {
+     "id": "g0",
+     "kind": "tree",
+     "x": -330,
+     "depth": 1.4,
+     "s": 1.1,
+     "state": 1
+    },
+    {
+     "id": "g1",
+     "kind": "tree",
+     "x": 1330,
+     "depth": 1.6,
+     "s": 1.1,
+     "state": 1
+    },
+    {
+     "id": "b1",
+     "kind": "boat",
+     "x": 900,
+     "depth": 9,
+     "s": 0.9,
+     "state": 0.4
+    }
+   ],
+   "beats": [
+    {
+     "at": 17.7,
+     "do": "move",
+     "id": "b1",
+     "x": 640,
+     "dur": 3.0
+    },
+    {
+     "at": 18.2,
+     "do": "gesture",
+     "who": "R",
+     "g": "open",
+     "dur": 1.8
+    },
+    {
+     "at": 19.6,
+     "do": "shot",
+     "shot": "medium",
+     "on": "R",
+     "side": 0.3,
+     "drift": "in"
+    }
+   ]
+  },
+  {
+   "at": 20.8,
+   "set": "mountain",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "camera": {
+    "shot": "medium",
+    "on": "cgate",
+    "side": -0.25,
+    "drift": "in"
+   },
+   "cast": {
+    "R": {
+     "x": 430,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "g0",
+     "kind": "tree",
+     "x": -330,
+     "depth": 3.2,
+     "s": 1.1,
+     "state": 1
+    },
+    {
+     "id": "g1",
+     "kind": "tree",
+     "x": -90,
+     "depth": 3.6,
+     "s": 0.9,
+     "state": 1
+    },
+    {
+     "id": "g2",
+     "kind": "tree",
+     "x": 150,
+     "depth": 3.0,
+     "s": 1.0,
+     "state": 1
+    },
+    {
+     "id": "g3",
+     "kind": "tree",
+     "x": 1010,
+     "depth": 3.2,
+     "s": 0.8,
+     "state": 1
+    },
+    {
+     "id": "cb0",
+     "kind": "pedestal",
+     "x": 259.4,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb1",
+     "kind": "pedestal",
+     "x": 304.5,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb2",
+     "kind": "pedestal",
+     "x": 349.6,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb3",
+     "kind": "pedestal",
+     "x": 394.6,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb4",
+     "kind": "pedestal",
+     "x": 439.7,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb5",
+     "kind": "pedestal",
+     "x": 484.8,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb6",
+     "kind": "pedestal",
+     "x": 529.9,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb7",
+     "kind": "pedestal",
+     "x": 574.9,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb8",
+     "kind": "pedestal",
+     "x": 620.0,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb9",
+     "kind": "pedestal",
+     "x": 665.1,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb10",
+     "kind": "pedestal",
+     "x": 710.1,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb11",
+     "kind": "pedestal",
+     "x": 755.2,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb12",
+     "kind": "pedestal",
+     "x": 800.3,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb13",
+     "kind": "pedestal",
+     "x": 845.4,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb14",
+     "kind": "pedestal",
+     "x": 890.4,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb15",
+     "kind": "pedestal",
+     "x": 935.5,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb16",
+     "kind": "pedestal",
+     "x": 980.6,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cc00",
+     "kind": "pedestal",
+     "x": 346.4,
+     "depth": 2.2,
+     "y": 39.0,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc01",
+     "kind": "pedestal",
+     "x": 346.4,
+     "depth": 2.2,
+     "y": 251.7,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc10",
+     "kind": "pedestal",
+     "x": 528.8,
+     "depth": 2.2,
+     "y": 39.0,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc11",
+     "kind": "pedestal",
+     "x": 528.8,
+     "depth": 2.2,
+     "y": 251.7,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc20",
+     "kind": "pedestal",
+     "x": 711.2,
+     "depth": 2.2,
+     "y": 39.0,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc21",
+     "kind": "pedestal",
+     "x": 711.2,
+     "depth": 2.2,
+     "y": 251.7,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc30",
+     "kind": "pedestal",
+     "x": 893.6,
+     "depth": 2.2,
+     "y": 39.0,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc31",
+     "kind": "pedestal",
+     "x": 893.6,
+     "depth": 2.2,
+     "y": 251.7,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "ct0",
+     "kind": "pedestal",
+     "x": 282.8,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct1",
+     "kind": "pedestal",
+     "x": 327.7,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct2",
+     "kind": "pedestal",
+     "x": 372.7,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct3",
+     "kind": "pedestal",
+     "x": 417.7,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct4",
+     "kind": "pedestal",
+     "x": 462.6,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct5",
+     "kind": "pedestal",
+     "x": 507.6,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct6",
+     "kind": "pedestal",
+     "x": 552.6,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct7",
+     "kind": "pedestal",
+     "x": 597.5,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct8",
+     "kind": "pedestal",
+     "x": 642.5,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct9",
+     "kind": "pedestal",
+     "x": 687.4,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct10",
+     "kind": "pedestal",
+     "x": 732.4,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct11",
+     "kind": "pedestal",
+     "x": 777.4,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct12",
+     "kind": "pedestal",
+     "x": 822.3,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct13",
+     "kind": "pedestal",
+     "x": 867.3,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct14",
+     "kind": "pedestal",
+     "x": 912.3,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct15",
+     "kind": "pedestal",
+     "x": 957.2,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu0",
+     "kind": "pedestal",
+     "x": 434.5,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu1",
+     "kind": "pedestal",
+     "x": 480.9,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu2",
+     "kind": "pedestal",
+     "x": 527.3,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu3",
+     "kind": "pedestal",
+     "x": 573.6,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu4",
+     "kind": "pedestal",
+     "x": 620.0,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu5",
+     "kind": "pedestal",
+     "x": 666.4,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu6",
+     "kind": "pedestal",
+     "x": 712.7,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu7",
+     "kind": "pedestal",
+     "x": 759.1,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu8",
+     "kind": "pedestal",
+     "x": 805.5,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cgate",
+     "kind": "door",
+     "x": 620,
+     "depth": 2.25,
+     "y": 39.0,
+     "s": 0.567,
+     "state": 0,
+     "look": "iron"
+    },
+    {
+     "id": "b1",
+     "kind": "boat",
+     "x": 1500,
+     "depth": 14,
+     "y": -250,
+     "s": 0.8
+    },
+    {
+     "id": "b2",
+     "kind": "boat",
+     "x": 1900,
+     "depth": 17,
+     "y": -300,
+     "s": 0.8
+    },
+    {
+     "id": "ln",
+     "kind": "lantern",
+     "x": 620,
+     "y": 330,
+     "depth": 2.05,
+     "s": 0.6,
+     "state": 1
+    }
+   ],
+   "beats": [
+    {
+     "at": 20.9,
+     "do": "prop",
+     "id": "cgate",
+     "state": 0.9,
+     "dur": 1.5
+    },
+    {
+     "at": 21.0,
+     "do": "gesture",
+     "who": "R",
+     "g": "reach",
+     "dur": 1.2
+    },
+    {
+     "at": 22.6,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.3,
+     "drift": "out"
+    },
+    {
+     "at": 22.7,
+     "do": "fx",
+     "kind": "leaves",
+     "dur": 1.8
+    },
+    {
+     "at": 22.7,
+     "do": "mood",
+     "to": "dusk",
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "at": 24.5,
+   "set": "road",
+   "mood": "day",
+   "transition": "cut",
+   "light": 1.0,
+   "camera": {
+    "shot": "wide",
+    "side": -0.3,
+    "drift": "in"
+   },
+   "cast": {
+    "R": {
+     "x": 120,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "p",
+     "kind": "plane",
+     "x": 780,
+     "y": 130,
+     "depth": 2.2,
+     "s": 2.0
+    },
+    {
+     "id": "st",
+     "kind": "stairs",
+     "x": 480,
+     "depth": 1.7,
+     "s": 0.62
+    }
+   ],
+   "beats": [
+    {
+     "at": 24.55,
+     "do": "walk_to",
+     "who": "R",
+     "x": 400,
+     "dur": 2.4
+    },
+    {
+     "at": 25.8,
+     "do": "shot",
+     "shot": "medium",
+     "on": "R",
+     "side": 0.35,
+     "drift": "right",
+     "angle": "low"
+    },
+    {
+     "at": 26.9,
+     "do": "light",
+     "to": 1.1,
+     "dur": 0.4
+    }
+   ]
+  },
+  {
+   "at": 27.2,
+   "set": "shore",
+   "mood": "day",
+   "transition": "whip",
+   "light": 1.05,
+   "camera": {
+    "shot": "wide",
+    "side": 0.3,
+    "drift": "right"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "p",
+     "kind": "plane",
+     "x": 140,
+     "y": 640,
+     "depth": 8,
+     "s": 1.0
+    },
+    {
+     "id": "k",
+     "kind": "cloud",
+     "x": 930,
+     "y": 560,
+     "depth": 7,
+     "s": 2.8,
+     "state": 0
+    },
+    {
+     "id": "k2",
+     "kind": "cloud",
+     "x": 1230,
+     "y": 520,
+     "depth": 7.2,
+     "s": 2.4,
+     "state": 0
+    },
+    {
+     "id": "bo",
+     "kind": "boat",
+     "x": 420,
+     "depth": 4,
+     "s": 0.9,
+     "state": 0.2
+    }
+   ],
+   "beats": [
+    {
+     "at": 27.22,
+     "do": "move",
+     "id": "p",
+     "x": 900,
+     "dur": 2.0
+    },
+    {
+     "at": 27.3,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 2.2
+    },
+    {
+     "at": 28.9,
+     "do": "mood",
+     "to": "gray",
+     "dur": 2.2
+    },
+    {
+     "at": 29.0,
+     "do": "hide",
+     "id": "p",
+     "dur": 0.15
+    },
+    {
+     "at": 29.2,
+     "do": "light",
+     "to": 0.62,
+     "dur": 2.6
+    },
+    {
+     "at": 30.4,
+     "do": "shot",
+     "shot": "full",
+     "on": "bo",
+     "side": -0.3,
+     "drift": "in"
+    },
+    {
+     "at": 30.5,
+     "do": "prop",
+     "id": "bo",
+     "state": 1,
+     "dur": 1.0
+    },
+    {
+     "at": 32.3,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.3,
+     "drift": "out"
+    }
+   ]
+  },
+  {
+   "at": 33.5,
+   "set": "home",
+   "mood": "night",
+   "transition": "dip",
+   "light": 0.85,
+   "camera": {
+    "shot": "full",
+    "on": "W",
+    "side": 0.3,
+    "drift": "in"
+   },
+   "cast": {
+    "W": {
+     "x": 420,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "ph",
+     "kind": "phone",
+     "held_by": "W",
+     "state": 1
+    }
+   ],
+   "beats": [
+    {
+     "at": 33.6,
+     "do": "gesture",
+     "who": "W",
+     "g": "phone",
+     "dur": 3.4
+    },
+    {
+     "at": 35.2,
+     "do": "shot",
+     "shot": "medium",
+     "on": "W",
+     "side": -0.3,
+     "drift": "in"
+    }
+   ]
+  },
+  {
+   "at": 37.1,
+   "set": "shore",
+   "mood": "night",
+   "transition": "cut",
+   "light": 1.0,
+   "camera": {
+    "shot": "wide",
+    "side": -0.3,
+    "drift": "left"
+   },
+   "cast": {
+    "W": {
+     "x": 160,
+     "dir": 1,
+     "depth": -0.3
+    },
+    "V1": {
+     "x": 700,
+     "dir": 1,
+     "depth": 2.7
+    },
+    "V2": {
+     "x": 880,
+     "dir": -1,
+     "depth": 2.7
+    }
+   },
+   "props": [
+    {
+     "id": "b",
+     "kind": "boat",
+     "x": 780,
+     "depth": 2.6,
+     "s": 1.5,
+     "state": 0.4
+    },
+    {
+     "id": "l1",
+     "kind": "oil_lamp",
+     "x": 780,
+     "depth": 2.65,
+     "y": 250,
+     "s": 0.9,
+     "state": 1
+    },
+    {
+     "id": "b2",
+     "kind": "boat",
+     "x": 1400,
+     "depth": 5,
+     "s": 1.4,
+     "state": 0.4
+    },
+    {
+     "id": "l2",
+     "kind": "oil_lamp",
+     "x": 1400,
+     "depth": 5.05,
+     "y": 230,
+     "s": 1.2,
+     "state": 1
+    },
+    {
+     "id": "b3",
+     "kind": "boat",
+     "x": 330,
+     "depth": 8,
+     "s": 1.4,
+     "state": 0.4
+    },
+    {
+     "id": "l3",
+     "kind": "oil_lamp",
+     "x": 330,
+     "depth": 8.05,
+     "y": 230,
+     "s": 1.2,
+     "state": 1
+    }
+   ],
+   "beats": [
+    {
+     "at": 37.2,
+     "do": "move",
+     "id": "b2",
+     "x": 1050,
+     "dur": 6
+    },
+    {
+     "at": 37.2,
+     "do": "move",
+     "id": "l2",
+     "x": 1050,
+     "dur": 6
+    },
+    {
+     "at": 37.2,
+     "do": "move",
+     "id": "b3",
+     "x": 560,
+     "dur": 6
+    },
+    {
+     "at": 37.2,
+     "do": "move",
+     "id": "l3",
+     "x": 560,
+     "dur": 6
+    },
+    {
+     "at": 37.4,
+     "do": "gesture",
+     "who": "V1",
+     "g": "point",
+     "dur": 1.8
+    },
+    {
+     "at": 39.5,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "V1",
+      "V2"
+     ],
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 39.8,
+     "do": "gesture",
+     "who": "V2",
+     "g": "listen",
+     "dur": 1.4
+    },
+    {
+     "at": 41.2,
+     "do": "gesture",
+     "who": "V1",
+     "g": "look_up",
+     "dur": 0.8
+    },
+    {
+     "at": 41.8,
+     "do": "shot",
+     "shot": "medium",
+     "on": "W",
+     "side": 0.35,
+     "drift": "in"
+    },
+    {
+     "at": 41.9,
+     "do": "gesture",
+     "who": "W",
+     "g": "think",
+     "dur": 1.8
+    }
+   ]
+  },
+  {
+   "at": 43.9,
+   "set": "shore",
+   "mood": "dawn",
+   "transition": "dip",
+   "light": 1.0,
+   "camera": {
+    "shot": "wide",
+    "side": 0.3,
+    "drift": "in"
+   },
+   "cast": {
+    "W": {
+     "x": 330,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "cr",
+     "kind": "table",
+     "x": 610
+    },
+    {
+     "id": "m0",
+     "kind": "money",
+     "x": 555,
+     "y": 150,
+     "s": 0.62,
+     "depth": 0.0,
+     "hidden": true
+    },
+    {
+     "id": "m1",
+     "kind": "money",
+     "x": 665,
+     "y": 150,
+     "s": 0.62,
+     "depth": 0.02,
+     "hidden": true
+    },
+    {
+     "id": "m2",
+     "kind": "money",
+     "x": 555,
+     "y": 198,
+     "s": 0.62,
+     "depth": 0.0,
+     "hidden": true
+    },
+    {
+     "id": "m3",
+     "kind": "money",
+     "x": 665,
+     "y": 198,
+     "s": 0.62,
+     "depth": 0.02,
+     "hidden": true
+    },
+    {
+     "id": "m4",
+     "kind": "money",
+     "x": 555,
+     "y": 246,
+     "s": 0.62,
+     "depth": 0.0,
+     "hidden": true
+    },
+    {
+     "id": "m5",
+     "kind": "money",
+     "x": 665,
+     "y": 246,
+     "s": 0.62,
+     "depth": 0.02,
+     "hidden": true
+    },
+    {
+     "id": "b",
+     "kind": "boat",
+     "x": 1250,
+     "depth": 3.4,
+     "s": 1.3,
+     "state": 0.4
+    },
+    {
+     "id": "bo",
+     "kind": "boat",
+     "x": 900,
+     "depth": 7,
+     "s": 1.1,
+     "state": 0.4
+    }
+   ],
+   "beats": [
+    {
+     "at": 44.0,
+     "do": "move",
+     "id": "b",
+     "x": 300,
+     "dur": 5.6
+    },
+    {
+     "at": 44.0,
+     "do": "move",
+     "id": "bo",
+     "x": 1300,
+     "dur": 5.6
+    },
+    {
+     "at": 44.3,
+     "do": "gesture",
+     "who": "W",
+     "g": "reach",
+     "dur": 4.6
+    },
+    {
+     "at": 44.6,
+     "do": "show",
+     "id": "m0",
+     "dur": 0.12
+    },
+    {
+     "at": 45.35,
+     "do": "show",
+     "id": "m1",
+     "dur": 0.12
+    },
+    {
+     "at": 45.4,
+     "do": "mood",
+     "to": "day",
+     "dur": 0.5
+    },
+    {
+     "at": 46.1,
+     "do": "show",
+     "id": "m2",
+     "dur": 0.12
+    },
+    {
+     "at": 46.3,
+     "do": "mood",
+     "to": "dusk",
+     "dur": 0.5
+    },
+    {
+     "at": 46.4,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "W",
+      "cr"
+     ],
+     "side": -0.3,
+     "drift": "in"
+    },
+    {
+     "at": 46.85,
+     "do": "show",
+     "id": "m3",
+     "dur": 0.12
+    },
+    {
+     "at": 47.2,
+     "do": "mood",
+     "to": "night",
+     "dur": 0.5
+    },
+    {
+     "at": 47.6,
+     "do": "show",
+     "id": "m4",
+     "dur": 0.12
+    },
+    {
+     "at": 48.35,
+     "do": "show",
+     "id": "m5",
+     "dur": 0.12
+    },
+    {
+     "at": 48.4,
+     "do": "mood",
+     "to": "gray",
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "at": 49.7,
+   "set": "shore",
+   "mood": "gray",
+   "transition": "dip",
+   "light": 0.9,
+   "camera": {
+    "shot": "wide",
+    "side": -0.3,
+    "drift": "in"
+   },
+   "cast": {
+    "W": {
+     "x": 230,
+     "dir": 1
+    },
+    "V1": {
+     "x": 720,
+     "dir": -1
+    },
+    "V2": {
+     "x": 920,
+     "dir": -1,
+     "depth": 0.6
+    }
+   },
+   "props": [
+    {
+     "id": "b",
+     "kind": "boat",
+     "x": 1000,
+     "depth": 2.6,
+     "s": 1.5,
+     "state": 0.2
+    },
+    {
+     "id": "ln",
+     "kind": "lantern",
+     "x": 1170,
+     "y": 200,
+     "depth": 2.5,
+     "s": 0.6,
+     "state": 1
+    }
+   ],
+   "beats": [
+    {
+     "at": 49.8,
+     "do": "walk_to",
+     "who": "V1",
+     "x": 600,
+     "dur": 1.0
+    },
+    {
+     "at": 51.2,
+     "do": "gesture",
+     "who": "V1",
+     "g": "shake_head",
+     "dur": 1.8
+    },
+    {
+     "at": 51.5,
+     "do": "shot",
+     "shot": "medium",
+     "on": "V1",
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 53.6,
+     "do": "prop",
+     "id": "ln",
+     "state": 0,
+     "dur": 0.6
+    },
+    {
+     "at": 53.8,
+     "do": "shot",
+     "shot": "medium",
+     "on": "W",
+     "side": -0.35,
+     "drift": "in"
+    },
+    {
+     "at": 54.0,
+     "do": "gesture",
+     "who": "W",
+     "g": "wipe_tears",
+     "dur": 2.2
+    },
+    {
+     "at": 54.6,
+     "do": "gesture",
+     "who": "V1",
+     "g": "sad",
+     "dur": 2.0
+    },
+    {
+     "at": 55.4,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.3,
+     "drift": "out"
+    }
+   ]
+  },
+  {
+   "at": 56.9,
+   "set": "mountain",
+   "mood": "dusk",
+   "transition": "dip",
+   "light": 0.95,
+   "camera": {
+    "shot": "wide",
+    "side": 0.3,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "g0",
+     "kind": "tree",
+     "x": -330,
+     "depth": 3.2,
+     "s": 1.1,
+     "state": 1
+    },
+    {
+     "id": "g1",
+     "kind": "tree",
+     "x": -90,
+     "depth": 3.6,
+     "s": 0.9,
+     "state": 1
+    },
+    {
+     "id": "g2",
+     "kind": "tree",
+     "x": 150,
+     "depth": 3.0,
+     "s": 1.0,
+     "state": 1
+    },
+    {
+     "id": "g3",
+     "kind": "tree",
+     "x": 1010,
+     "depth": 3.2,
+     "s": 0.8,
+     "state": 1
+    },
+    {
+     "id": "cb0",
+     "kind": "pedestal",
+     "x": 259.4,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb1",
+     "kind": "pedestal",
+     "x": 304.5,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb2",
+     "kind": "pedestal",
+     "x": 349.6,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb3",
+     "kind": "pedestal",
+     "x": 394.6,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb4",
+     "kind": "pedestal",
+     "x": 439.7,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb5",
+     "kind": "pedestal",
+     "x": 484.8,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb6",
+     "kind": "pedestal",
+     "x": 529.9,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb7",
+     "kind": "pedestal",
+     "x": 574.9,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb8",
+     "kind": "pedestal",
+     "x": 620.0,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb9",
+     "kind": "pedestal",
+     "x": 665.1,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb10",
+     "kind": "pedestal",
+     "x": 710.1,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb11",
+     "kind": "pedestal",
+     "x": 755.2,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb12",
+     "kind": "pedestal",
+     "x": 800.3,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb13",
+     "kind": "pedestal",
+     "x": 845.4,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb14",
+     "kind": "pedestal",
+     "x": 890.4,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb15",
+     "kind": "pedestal",
+     "x": 935.5,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cb16",
+     "kind": "pedestal",
+     "x": 980.6,
+     "depth": 2.22,
+     "y": 0,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cc00",
+     "kind": "pedestal",
+     "x": 346.4,
+     "depth": 2.2,
+     "y": 39.0,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc01",
+     "kind": "pedestal",
+     "x": 346.4,
+     "depth": 2.2,
+     "y": 251.7,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc10",
+     "kind": "pedestal",
+     "x": 528.8,
+     "depth": 2.2,
+     "y": 39.0,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc11",
+     "kind": "pedestal",
+     "x": 528.8,
+     "depth": 2.2,
+     "y": 251.7,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc20",
+     "kind": "pedestal",
+     "x": 711.2,
+     "depth": 2.2,
+     "y": 39.0,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc21",
+     "kind": "pedestal",
+     "x": 711.2,
+     "depth": 2.2,
+     "y": 251.7,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc30",
+     "kind": "pedestal",
+     "x": 893.6,
+     "depth": 2.2,
+     "y": 39.0,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "cc31",
+     "kind": "pedestal",
+     "x": 893.6,
+     "depth": 2.2,
+     "y": 251.7,
+     "s": 0.42,
+     "state": 1.6
+    },
+    {
+     "id": "ct0",
+     "kind": "pedestal",
+     "x": 282.8,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct1",
+     "kind": "pedestal",
+     "x": 327.7,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct2",
+     "kind": "pedestal",
+     "x": 372.7,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct3",
+     "kind": "pedestal",
+     "x": 417.7,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct4",
+     "kind": "pedestal",
+     "x": 462.6,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct5",
+     "kind": "pedestal",
+     "x": 507.6,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct6",
+     "kind": "pedestal",
+     "x": 552.6,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct7",
+     "kind": "pedestal",
+     "x": 597.5,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct8",
+     "kind": "pedestal",
+     "x": 642.5,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct9",
+     "kind": "pedestal",
+     "x": 687.4,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct10",
+     "kind": "pedestal",
+     "x": 732.4,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct11",
+     "kind": "pedestal",
+     "x": 777.4,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct12",
+     "kind": "pedestal",
+     "x": 822.3,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct13",
+     "kind": "pedestal",
+     "x": 867.3,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct14",
+     "kind": "pedestal",
+     "x": 912.3,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "ct15",
+     "kind": "pedestal",
+     "x": 957.2,
+     "depth": 2.18,
+     "y": 468.7,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu0",
+     "kind": "pedestal",
+     "x": 434.5,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu1",
+     "kind": "pedestal",
+     "x": 480.9,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu2",
+     "kind": "pedestal",
+     "x": 527.3,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu3",
+     "kind": "pedestal",
+     "x": 573.6,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu4",
+     "kind": "pedestal",
+     "x": 620.0,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu5",
+     "kind": "pedestal",
+     "x": 666.4,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu6",
+     "kind": "pedestal",
+     "x": 712.7,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu7",
+     "kind": "pedestal",
+     "x": 759.1,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cu8",
+     "kind": "pedestal",
+     "x": 805.5,
+     "depth": 2.1900000000000004,
+     "y": 505.8,
+     "s": 0.231,
+     "state": 0.2
+    },
+    {
+     "id": "cgate",
+     "kind": "door",
+     "x": 620,
+     "depth": 2.25,
+     "y": 39.0,
+     "s": 0.567,
+     "state": 0.9,
+     "look": "iron"
+    },
+    {
+     "id": "b1",
+     "kind": "boat",
+     "x": 1500,
+     "depth": 14,
+     "y": -250,
+     "s": 0.8
+    },
+    {
+     "id": "b2",
+     "kind": "boat",
+     "x": 1900,
+     "depth": 17,
+     "y": -300,
+     "s": 0.8
+    },
+    {
+     "id": "ln",
+     "kind": "lantern",
+     "x": 620,
+     "y": 330,
+     "depth": 2.05,
+     "s": 0.6,
+     "state": 1
+    }
+   ],
+   "beats": [
+    {
+     "at": 57.0,
+     "do": "fx",
+     "kind": "leaves",
+     "dur": 6.6
+    },
+    {
+     "at": 59.4,
+     "do": "shot",
+     "shot": "medium",
+     "on": "cgate",
+     "side": -0.25,
+     "drift": "in"
+    },
+    {
+     "at": 60.2,
+     "do": "prop",
+     "id": "cgate",
+     "state": 0.45,
+     "dur": 1.8
+    },
+    {
+     "at": 61.2,
+     "do": "prop",
+     "id": "ln",
+     "state": 0,
+     "dur": 0.7
+    },
+    {
+     "at": 61.4,
+     "do": "light",
+     "to": 0.6,
+     "dur": 1.6
+    },
+    {
+     "at": 62.0,
+     "do": "shot",
+     "shot": "full",
+     "on": "cgate",
+     "side": 0.3,
+     "drift": "out"
+    }
+   ]
+  },
+  {
+   "at": 63.65,
+   "set": "villa",
+   "mood": "warm",
+   "transition": "light",
+   "light": 1.05,
+   "camera": {
+    "shot": "wide",
+    "side": -0.3,
+    "drift": "in"
+   },
+   "cast": {
+    "O": {
+     "x": 420,
+     "dir": 1
+    },
+    "N": {
+     "x": 1050,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "k",
+     "kind": "key",
+     "held_by": "O",
+     "s": 1.4
+    }
+   ],
+   "beats": [
+    {
+     "at": 63.7,
+     "do": "gesture",
+     "who": "O",
+     "g": "chest",
+     "dur": 1.0
+    },
+    {
+     "at": 63.7,
+     "do": "walk_to",
+     "who": "N",
+     "x": 700,
+     "dur": 1.5
+    },
+    {
+     "at": 65.3,
+     "do": "give",
+     "from": "O",
+     "to": "N",
+     "id": "k"
+    },
+    {
+     "at": 65.6,
+     "do": "shot",
+     "shot": "medium",
+     "on": [
+      "O",
+      "N"
+     ],
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 67.0,
+     "do": "exit",
+     "who": "O",
+     "to": "left",
+     "dur": 1.6
+    },
+    {
+     "at": 67.1,
+     "do": "shot",
+     "shot": "full",
+     "on": "N",
+     "side": -0.3,
+     "drift": "left"
+    }
+   ]
+  },
+  {
+   "at": 68.5,
+   "set": "road",
+   "mood": "dusk",
+   "transition": "dip",
+   "light": 0.95,
+   "camera": {
+    "shot": "wide",
+    "side": 0.3,
+    "drift": "out"
+   },
+   "cast": {
+    "O": {
+     "x": 430,
+     "dir": 1,
+     "depth": 1.0
+    }
+   },
+   "props": [
+    {
+     "id": "su",
+     "kind": "suitcase",
+     "x": 330,
+     "depth": 0.8,
+     "s": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": 68.7,
+     "do": "walk_to",
+     "who": "O",
+     "x": 800,
+     "dur": 3.6
+    },
+    {
+     "at": 69.4,
+     "do": "light",
+     "to": 0.7,
+     "dur": 2.4
+    },
+    {
+     "at": 70.6,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "su",
+      "O"
+     ],
+     "side": -0.3,
+     "drift": "out"
+    }
+   ]
+  },
+  {
+   "at": 72.3,
+   "set": "villa",
+   "mood": "day",
+   "transition": "cut",
+   "light": 1.05,
+   "camera": {
+    "shot": "full",
+    "on": [
+     "N",
+     "c"
+    ],
+    "side": 0.3,
+    "drift": "right"
+   },
+   "cast": {
+    "N": {
+     "x": 480,
+     "dir": 1
+    },
+    "Y": {
+     "x": -40,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "c",
+     "kind": "car",
+     "x": 900,
+     "depth": 0.9
+    },
+    {
+     "id": "k",
+     "kind": "key",
+     "held_by": "N",
+     "s": 1.4
+    }
+   ],
+   "beats": [
+    {
+     "at": 72.6,
+     "do": "gesture",
+     "who": "N",
+     "g": "open",
+     "dur": 1.8
+    },
+    {
+     "at": 74.4,
+     "do": "shot",
+     "shot": "medium",
+     "on": "N",
+     "side": -0.3,
+     "drift": "in"
+    },
+    {
+     "at": 75.0,
+     "do": "gesture",
+     "who": "N",
+     "g": "look_up",
+     "dur": 1.4
+    },
+    {
+     "at": 75.4,
+     "do": "walk_to",
+     "who": "Y",
+     "x": 210,
+     "dur": 1.6
+    },
+    {
+     "at": 76.6,
+     "do": "face",
+     "who": "N",
+     "dir": -1
+    },
+    {
+     "at": 76.9,
+     "do": "shot",
+     "shot": "medium",
+     "on": [
+      "Y",
+      "N"
+     ],
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 77.8,
+     "do": "give",
+     "from": "N",
+     "to": "Y",
+     "id": "k"
+    },
+    {
+     "at": 78.9,
+     "do": "shot",
+     "shot": "close",
+     "on": "Y",
+     "side": 0.3,
+     "drift": "in"
+    }
+   ]
+  },
+  {
+   "at": 80.0,
+   "set": "desert",
+   "mood": "dusk",
+   "transition": "sweep",
+   "light": 1.0,
+   "camera": {
+    "shot": "wide",
+    "side": -0.3,
+    "drift": "left"
+   },
+   "cast": {
+    "B": {
+     "x": 900,
+     "dir": -1
+    },
+    "V": {
+     "x": 170,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "h0",
+     "kind": "camel",
+     "x": 1430,
+     "depth": 0.8,
+     "dir": -1,
+     "s": 0.9
+    },
+    {
+     "id": "h1",
+     "kind": "camel",
+     "x": 1750,
+     "depth": 1.6,
+     "dir": -1,
+     "s": 0.9
+    },
+    {
+     "id": "h2",
+     "kind": "camel",
+     "x": 1180,
+     "depth": 3.4,
+     "dir": -1,
+     "s": 0.9
+    },
+    {
+     "id": "h3",
+     "kind": "camel",
+     "x": 1570,
+     "depth": 4.4,
+     "dir": -1,
+     "s": 0.9
+    },
+    {
+     "id": "h4",
+     "kind": "camel",
+     "x": 840,
+     "depth": 5.4,
+     "dir": -1,
+     "s": 0.9
+    },
+    {
+     "id": "h5",
+     "kind": "camel",
+     "x": 2070,
+     "depth": 2.6,
+     "dir": -1,
+     "s": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": 80.05,
+     "do": "move",
+     "id": "h0",
+     "x": 1090,
+     "dur": 6.6
+    },
+    {
+     "at": 80.05,
+     "do": "move",
+     "id": "h1",
+     "x": 1410,
+     "dur": 6.6
+    },
+    {
+     "at": 80.05,
+     "do": "move",
+     "id": "h2",
+     "x": 840,
+     "dur": 6.6
+    },
+    {
+     "at": 80.05,
+     "do": "move",
+     "id": "h3",
+     "x": 1230,
+     "dur": 6.6
+    },
+    {
+     "at": 80.05,
+     "do": "move",
+     "id": "h4",
+     "x": 500,
+     "dur": 6.6
+    },
+    {
+     "at": 80.05,
+     "do": "move",
+     "id": "h5",
+     "x": 1730,
+     "dur": 6.6
+    },
+    {
+     "at": 80.05,
+     "do": "walk_to",
+     "who": "B",
+     "x": 740,
+     "dur": 6.0
+    },
+    {
+     "at": 80.1,
+     "do": "fx",
+     "kind": "dust",
+     "dur": 6.5
+    },
+    {
+     "at": 83.2,
+     "do": "shot",
+     "shot": "medium",
+     "on": "B",
+     "side": 0.3,
+     "drift": "left"
+    },
+    {
+     "at": 85.4,
+     "do": "shot",
+     "shot": "full",
+     "on": "h0",
+     "side": -0.3,
+     "drift": "left"
+    }
+   ]
+  },
+  {
+   "at": 87.0,
+   "set": "desert",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.05,
+   "camera": {
+    "shot": "wide",
+    "side": 0.3,
+    "drift": "in"
+   },
+   "cast": {
+    "B": {
+     "x": 740,
+     "dir": -1
+    },
+    "V": {
+     "x": 330,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "h0",
+     "kind": "camel",
+     "x": 1070,
+     "depth": 0.8,
+     "dir": -1,
+     "s": 0.9
+    },
+    {
+     "id": "h1",
+     "kind": "camel",
+     "x": 1390,
+     "depth": 1.6,
+     "dir": -1,
+     "s": 0.9
+    },
+    {
+     "id": "h2",
+     "kind": "camel",
+     "x": 820,
+     "depth": 3.4,
+     "dir": -1,
+     "s": 0.9
+    },
+    {
+     "id": "h3",
+     "kind": "camel",
+     "x": 1210,
+     "depth": 4.4,
+     "dir": -1,
+     "s": 0.9
+    },
+    {
+     "id": "h4",
+     "kind": "camel",
+     "x": 480,
+     "depth": 5.4,
+     "dir": -1,
+     "s": 0.9
+    },
+    {
+     "id": "h5",
+     "kind": "camel",
+     "x": 1710,
+     "depth": 2.6,
+     "dir": -1,
+     "s": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": 87.1,
+     "do": "walk_to",
+     "who": "V",
+     "x": 430,
+     "dur": 1.0
+    },
+    {
+     "at": 87.3,
+     "do": "gesture",
+     "who": "B",
+     "g": "wave_small",
+     "dur": 1.3
+    },
+    {
+     "at": 89.6,
+     "do": "shot",
+     "shot": "medium",
+     "on": "V",
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 90.3,
+     "do": "talk",
+     "who": "V",
+     "dur": 1.9
+    },
+    {
+     "at": 91.2,
+     "do": "gesture",
+     "who": "V",
+     "g": "point",
+     "dur": 1.0
+    },
+    {
+     "at": 92.2,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "V",
+      "B"
+     ],
+     "side": -0.25,
+     "drift": "out"
+    },
+    {
+     "at": 92.3,
+     "do": "talk",
+     "who": "B",
+     "dur": 1.7
+    },
+    {
+     "at": 92.3,
+     "do": "move",
+     "id": "h1",
+     "x": 1170,
+     "dur": 3.4
+    },
+    {
+     "at": 92.3,
+     "do": "move",
+     "id": "h2",
+     "x": 600,
+     "dur": 3.4
+    },
+    {
+     "at": 92.3,
+     "do": "move",
+     "id": "h3",
+     "x": 990,
+     "dur": 3.4
+    },
+    {
+     "at": 92.3,
+     "do": "move",
+     "id": "h4",
+     "x": 260,
+     "dur": 3.4
+    },
+    {
+     "at": 92.3,
+     "do": "move",
+     "id": "h5",
+     "x": 1490,
+     "dur": 3.4
+    },
+    {
+     "at": 92.5,
+     "do": "gesture",
+     "who": "B",
+     "g": "open",
+     "dur": 2.4
+    }
+   ]
+  }
+ ]
+}
