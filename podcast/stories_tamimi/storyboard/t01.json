@@ -5896,7 +5896,7 @@
    "set": "bedroom",
    "mood": "night",
    "transition": "cut",
-   "light": 0.75,
+   "light": 0.92,
    "camera": {
     "shot": "medium",
     "on": "A",
@@ -10663,7 +10663,7 @@
     {
      "at": 451.9,
      "do": "shot",
-     "shot": "medium",
+     "shot": "close",
      "on": "cr",
      "side": 0.2,
      "drift": "in"
@@ -10804,7 +10804,7 @@
    "set": "bedroom",
    "mood": "night",
    "transition": "dip",
-   "light": 0.75,
+   "light": 0.95,
    "camera": {
     "shot": "wide",
     "side": 0.25,
@@ -10992,45 +10992,44 @@
      "dur": 1.0
     },
     {
-     "at": 471.1,
+     "at": 471.0,
      "do": "hug",
      "who": "M",
      "with": "W",
-     "dur": 1.2
+     "dur": 1.0
     },
     {
      "at": 472.0,
+     "do": "walk_to",
+     "who": "M",
+     "x": 1010,
+     "dur": 0.7
+    },
+    {
+     "at": 472.4,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.25,
+     "drift": "in"
+    },
+    {
+     "at": 472.5,
      "do": "hold",
      "who": "M",
      "id": "ph"
     },
     {
-     "at": 472.0,
-     "do": "shot",
-     "shot": "medium",
-     "on": "M",
-     "side": 0.25,
-     "drift": "in"
-    },
-    {
-     "at": 472.2,
+     "at": 472.7,
      "do": "gesture",
      "who": "M",
      "g": "phone",
-     "dur": 3.6
+     "dur": 3.2
     },
     {
-     "at": 472.3,
+     "at": 472.8,
      "do": "talk",
      "who": "M",
      "dur": 2.0
-    },
-    {
-     "at": 473.2,
-     "do": "shot",
-     "shot": "wide",
-     "side": 0.25,
-     "drift": "in"
     },
     {
      "at": 473.3,
