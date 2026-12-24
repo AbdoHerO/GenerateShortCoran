@@ -48,7 +48,7 @@ def build(s):
     import sys
     n.seen = lambda *a, **k: 1.0; u = np.linspace(-1, 1, 900); q = np.sign(u) * (70 * np.abs(u) + 4200 * np.abs(u) ** 6); X, Y = np.meshgrid(q, q + 26, indexing="ij"); Z = ground(X, Y)
     g = lib3d.mesh_grid("land", X, Y, Z, {"dry": np.clip((fbm(X * .035 + 5, Y * .035, 5) - .52) / .22 + .5 * np.clip((fbm(X * .5, Y * .5 + 4, 4) - .55) / .2, 0, 1), 0, 1) * .62}); g.data.materials.append(meadow()); s.add(g, "back")
-    mat = bpy.data.materials.new("far"); b = nodes(mat)[0]["Principled BSDF"]; b.inputs["Base Color"].default_value = (.16, .19, .17, 1); b.inputs["Roughness"].default_value = 1
+    mat = bpy.data.materials.new("far"); b = nodes(mat)[0]["Principled BSDF"]; b.inputs["Base Color"].default_value = (.075, .105, .090, 1); b.inputs["Roughness"].default_value = 1
     for k, (dist, hgt) in enumerate(((1900, 110), (3000, 260))):
         a, r = np.linspace(-3.14, 3.14, 900), np.linspace(0, 1, 18); A, RR = np.meshgrid(a, r, indexing="ij"); tp = hgt * (.15 + 1.1 * fbm(np.cos(A) * 5 + 31 * k + 3, np.sin(A) * 5 + 2.2 * k + 5, 5)); R = dist * (1 + .20 * RR); h = lib3d.mesh_grid(f"ghill{k}", np.sin(A) * R, np.cos(A) * R, tp * np.sin(np.pi * RR) - 8); h.data.materials.append(mat); s.add(h, "back")
     rg = np.random.default_rng(6); cams = [c for k, c in SHOTS.items() if k in sys.argv] or list(SHOTS.values())
@@ -64,4 +64,4 @@ def build(s):
             if rg.random() > np.clip((k - .26) / .34, .10, 1) * np.clip((66 - d) / 30, .1, 1) or m < .55:                     # thinner little by little, no edge
                 continue
             o = tpl[rg.integers(len(tpl))]; h = rg.uniform(.08, .27) * np.clip(.35 + 1.5 * (k - .22), .35, 1.15) * min(1, .45 + m / 5); s.put(o, x, y, h / o["size"][2] * (1 + d / 60), rg.uniform(0, 6.3), .02, (rg.normal(0, .12), rg.normal(0, .12)), "front" if d < 9 else "back")
-    s.light(hdr="kloofendal_48d_partly_cloudy_puresky", turn=200, sun=5.6, sun_col=(1.0, .87, .68), sun_dir=(.72, .30, -.46), sky_tint=(.95, 1.0, 1.04), seen=.95, fill=.60, exposure=.12); bpy.data.objects["sun"].data.angle = math.radians(2.5); v.haze((.61, .70, .77), 620, .60, 20); v.finer(1.12, 14, ("g3", "g4", "e3"))
+    s.light(hdr="kloofendal_48d_partly_cloudy_puresky", turn=200, sun=5.6, sun_col=(1.0, .87, .68), sun_dir=(.72, .30, -.46), sky_tint=(.95, 1.0, 1.04), seen=.95, fill=.60, exposure=.12); bpy.data.objects["sun"].data.angle = math.radians(2.5); v.haze((.55, .64, .72), 620, .54, 20); v.finer(1.12, 14, ("g3", "g4", "e3"))
