@@ -40,7 +40,7 @@ MARKS = {"e3": [(8.4, 1.4)], "g3": [(50, -6), (80, 8)]}
 def meadow():
     """Short grass seen from far: green, drier on the backs of the hills, the earth between."""
     mat = bpy.data.materials.new("meadow"); N, L = nodes(mat); b = N["Principled BSDF"]; b.inputs["Roughness"].default_value = .96; b.inputs["Specular IOR Level"].default_value = .10
-    a, c = v._box(N, L, "dirt_floor_diff.jpg", .30), v._box(N, L, "rocky_terrain_02_diff.jpg", .055, rot=(0, 0, .8)); bw = N.new("ShaderNodeRGBToBW"); L.new(mixc(N, L, .5, a, c), bw.inputs[0]); g = lib3d.ramp(N, L, bw.outputs[0], [(.05, (.045, .062, .022)), (.22, (.125, .150, .055)), (.50, (.26, .27, .115))])
+    a, c = v._box(N, L, "dirt_floor_diff.jpg", .30), v._box(N, L, "rocky_terrain_02_diff.jpg", .055, rot=(0, 0, .8)); bw = N.new("ShaderNodeRGBToBW"); L.new(mixc(N, L, .5, a, c), bw.inputs[0]); g = lib3d.ramp(N, L, bw.outputs[0], [(.05, (.040, .056, .018)), (.22, (.105, .135, .042)), (.50, (.21, .235, .085))])
     dry = lib3d.ramp(N, L, bw.outputs[0], [(.05, (.10, .075, .040)), (.25, (.26, .20, .105)), (.55, (.42, .34, .19))]); col = mixc(N, L, attr(N, "dry"), g, dry); L.new(col, b.inputs["Base Color"]); L.new(v._bump(N, L, v._noise(N, L, 9.0, 6), .8, .10), b.inputs["Normal"]); return mat
 
 
@@ -56,12 +56,12 @@ def build(s):
         x, y = rg.uniform(-170, 170), rg.uniform(34, 330); f = fbm(np.array([x * .02 + 3]), np.array([y * .02 + 8]), 3)[0]
         if f > .47 and min(math.hypot(x - c[0][0], y - c[0][1]) for c in SHOTS.values()) > 34:
             n.thorn(s, x, y, rg.uniform(3.2, 5.2), k, "back")
-    tpl = good_grass(s.load("grass_medium_01")); recolor(tpl, .70, (.30, .40, .12, 1), 1.25); marks = [(c[0][0] + d * f[0] + w * f[1], c[0][1] + d * f[1] - w * f[0]) for k, c in SHOTS.items() for f in [((c[1][0] - c[0][0]) / math.dist(c[0][:2], c[1][:2]), (c[1][1] - c[0][1]) / math.dist(c[0][:2], c[1][:2]))] for d, w in MARKS.get(k, ()) if k == "e3"]
+    tpl = good_grass(s.load("grass_medium_01")); recolor(tpl, .62, (.50, .68, .20, 1), 2.7); marks = [(c[0][0] + d * f[0] + w * f[1], c[0][1] + d * f[1] - w * f[0]) for k, c in SHOTS.items() for f in [((c[1][0] - c[0][0]) / math.dist(c[0][:2], c[1][:2]), (c[1][1] - c[0][1]) / math.dist(c[0][:2], c[1][:2]))] for d, w in MARKS.get(k, ()) if k == "e3"]
     for c in cams:                                                                            # grass: thick near the lens, thinner with the distance; low where a light stands
         f = np.array([c[1][0] - c[0][0], c[1][1] - c[0][1]]); f = f / np.linalg.norm(f); w = np.array([f[1], -f[0]])
-        for _ in range(7600):
-            d = 1.9 + 46 * rg.random() ** 1.9; t = rg.uniform(-1, 1) * (1.0 + .52 * d); x, y = c[0][0] + d * f[0] + t * w[0], c[0][1] + d * f[1] + t * w[1]; m = min([math.hypot(x - q[0], y - q[1]) for q in marks] or [99]); k = fbm(np.array([x * .30]), np.array([y * .30 + 5]), 3)[0]
-            if k < .36 or m < .55:
+        for _ in range(9000):
+            d = 1.9 + 62 * rg.random() ** 1.9; t = rg.uniform(-1, 1) * (1.0 + .52 * d); x, y = c[0][0] + d * f[0] + t * w[0], c[0][1] + d * f[1] + t * w[1]; m = min([math.hypot(x - q[0], y - q[1]) for q in marks] or [99]); k = fbm(np.array([x * .30]), np.array([y * .30 + 5]), 3)[0]
+            if rg.random() > np.clip((k - .26) / .34, .10, 1) * np.clip((66 - d) / 30, .1, 1) or m < .55:                     # thinner little by little, no edge
                 continue
-            o = tpl[rg.integers(len(tpl))]; h = rg.uniform(.10, .30) * (.65 + .9 * k) * min(1, .45 + m / 5); s.put(o, x, y, h / o["size"][2] * (1 + d / 60), rg.uniform(0, 6.3), .02, (rg.normal(0, .12), rg.normal(0, .12)), "front" if d < 9 else "back")
+            o = tpl[rg.integers(len(tpl))]; h = rg.uniform(.08, .27) * np.clip(.35 + 1.5 * (k - .22), .35, 1.15) * min(1, .45 + m / 5); s.put(o, x, y, h / o["size"][2] * (1 + d / 60), rg.uniform(0, 6.3), .02, (rg.normal(0, .12), rg.normal(0, .12)), "front" if d < 9 else "back")
     s.light(hdr="kloofendal_48d_partly_cloudy_puresky", turn=200, sun=5.6, sun_col=(1.0, .87, .68), sun_dir=(.72, .30, -.46), sky_tint=(.95, 1.0, 1.04), seen=.95, fill=.60, exposure=.12); bpy.data.objects["sun"].data.angle = math.radians(2.5); v.haze((.73, .80, .84), 520, .70, 20); v.finer(1.12, 14, ("g3", "g4", "e3"))

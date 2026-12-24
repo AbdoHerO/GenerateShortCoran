@@ -4,6 +4,7 @@
 //   const H = await herd(K, ['sheep_m:up,by', 'oven:o1'], { base, grade });
 //   cast: (t) => [ H.beast('sheep_m', 'up', { at: [x, y, z], ph }) ]        at: where it walks in the world; ph: how many steps it has done (any number)
 //   H.step(kind, view)     { stride (m), T (s) } of one full step: ph = metres / stride keeps the feet from sliding, at any pace
+//   a loop without a stride (an animal that grazes, herd.py `graze`): ph = seconds / T
 //   go: [x, y, z]          the way of one metre of its walk, in the world. Between two drawings the feet then stay where they stand and only the body goes on
 // Options of beast(): alpha, blur (px), grade, k (its size; 1). Pure functions of t.
 const BASE = '../data/plates3d/herd', GRADE = { sat: 1, con: 0.3, expo: 1, tint: [1, 1, 1] };
@@ -18,7 +19,7 @@ export async function herd(K, names, { base = BASE, grade: G0 = {} } = {}) {
     for (let i = 0; i < p.length; i += 4) { if (!p[i + 3]) continue; const r = p[i] / 255 * expo * tint[0], q = p[i + 1] / 255 * expo * tint[1], b = p[i + 2] / 255 * expo * tint[2], l = 0.299 * r + 0.587 * q + 0.114 * b; [r, q, b].forEach((v, j) => { v = clamp(l + (v - l) * sat); p[i + j] = 255 * (v + (v * v * (3 - 2 * v) - v) * con); }); }
     x.putImageData(im, 0, 0); return c;
   };
-  for (const n of names) { const [kind, list] = n.split(':'); for (const v of list.split(',')) { const d = `${base}/${kind}/${v}`, m = await (await get(`${d}/meta.json`)).json(); LIB[`${kind}/${v}`] = { m, look: await Promise.all(Array.from({ length: m.n }, async (_, i) => { const b = await createImageBitmap(await (await get(`${d}/${String(i).padStart(2, '0')}.png`)).blob()), g = graded(b, { ...GRADE, ...G0 }, m.stride ? 0.12 * m.ppm * Math.min(1, m.tall) : 0); b.close(); return g; })) }; } }
+  for (const n of names) { const [kind, list] = n.split(':'); for (const v of list.split(',')) { const d = `${base}/${kind}/${v}`, m = await (await get(`${d}/meta.json`)).json(); LIB[`${kind}/${v}`] = { m, look: await Promise.all(Array.from({ length: m.n }, async (_, i) => { const b = await createImageBitmap(await (await get(`${d}/${String(i).padStart(2, '0')}.png`)).blob()), g = graded(b, { ...GRADE, ...G0 }, m.tall ? 0.12 * m.ppm * Math.min(1, m.tall) : 0); b.close(); return g; })) }; } }
   const big = Object.values(LIB).reduce((a, s) => [Math.max(a[0], s.m.w), Math.max(a[1], s.m.h)], [2, 2]), [BUF, BX] = K.mk(big[0] + 2 * M, big[1] + 2 * M);
   const sheet = (kind, v) => { const s = LIB[`${kind}/${v}`]; if (!s) throw new Error(`herd3d: load '${kind}:${v}' first`); return s; };
   function draw(c, api, f) {

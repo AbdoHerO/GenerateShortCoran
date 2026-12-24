@@ -27,7 +27,12 @@ ROOT = P.ROOT
 SLOPE = 19.1                                                                    # degrees, nuh_yard_ramp.py
 N = 16                                                                          # drawings of one full step (24 in the close view `by`)
 # yaw: 0 = it walks away from the lens, 90 = to the right; dist, eye: how far the lens is and how high above the place where it walks; ppm: pixels of a metre
+# down: a standing animal, its neck bent down by so many degrees (it grazes; Part 7), n drawings of a slow loop; sun: where the light goes (right, away, up), power
 VIEWS = {"up": dict(yaw=37, dist=14.0, eye=-1.9, ppm=230), "by": dict(yaw=90, dist=3.5, eye=.38, ppm=430)}
+_far = dict(dist=45.0, eye=2.6, ppm=120, slope=0, sun=(.55, .50, -.46), power=5.2, n=12)
+VIEWS |= {"graze": dict(yaw=76, down=1, **_far), "grazel": dict(yaw=-68, down=1, **_far), "stand": dict(yaw=118, down=0, **_far)}
+SHOWN = dict(camel_m=("up",), camel_f=("up", "stand"), cattle_m=("up", "graze"), cattle_f=("up", "by", "grazel"), sheep_f=("up", "by", "graze", "grazel"), sheep_m=("up", "by", "stand"), goat_f=("up", "by", "graze"))      # only what the films show; the others: up, by
+GRAZE = dict(sheep=74, goat=78, cattle=66, camel=60)
 
 
 # ------------------------------------------------------------------ the kinds
@@ -57,8 +62,8 @@ GOAT = dict(
 CATTLE = dict(
     quad(1.32, [(-.57, .165, 1.02), (-.40, .20, .75), (-.690, .155, .500), (-.625, .155, .145), (-.575, .155, .024)], [(.50, .13, .92), (.39, .160, .70), (.415, .150, .405), (.415, .150, .140), (.47, .150, .024)], ((.20, .140, .063, .044, .052), (.150, .108, .060, .043, .052)), 1.12, lift=.050, flex=18, thin=.24, T=1.55),
     body=rows((-.845, 1.21, 1.02, .04), (-.80, 1.262, .90, .13), (-.70, 1.298, .80, .205), (-.52, 1.312, .735, .268), (-.30, 1.300, .660, .292), (-.05, 1.292, .590, .335), (.20, 1.294, .560, .332), (.42, 1.318, .560, .285), (.58, 1.322, .590, .232), (.70, 1.285, .650, .168), (.785, 1.20, .74, .09), (.815, 1.10, .85, .03)),
-    neck=([(.46, 1.02), (.70, 1.115), (.88, 1.200), (1.050, 1.275)], (.32, .250, .170, .100), (.21, .160, .118, .088)), head=((1.085, 1.345), (1.462, .985)), hr=(.125, .115, .090, .082), look="cattle", ear=(.180, .115, -.42, .50), tail=("tuft", (-.80, 1.245), .030, .90),
-    lap=[(1.095, 1.135, .035), (.95, .985, .070), (.82, .820, .098), (.715, .690, .105), (.60, .605, .085), (.47, .565, .045)],
+    neck=([(.46, 1.02), (.70, 1.115), (.88, 1.200), (1.050, 1.275)], (.32, .250, .170, .100), (.21, .160, .118, .088)), head=((1.085, 1.345), (1.462, .985)), hr=(.125, .115, .090, .082), look="cattle", ear=(.200, .125, -.46, .42), tail=("tuft", (-.80, 1.245), .030, .90),
+    lap=[(1.095, 1.135, .035), (.95, .975, .080), (.82, .800, .115), (.715, .670, .120), (.60, .595, .090), (.47, .565, .045)],
     mass=[((-.615, .150, .960), (.205, .100, .290)), ((-.635, .160, .735), (.120, .072, .190)), ((.490, .150, .960), (.175, .085, .290))],
     wool=.003, coat=("#80583d", "#62422d"), face="#6d4931", legc="#6b4a34", hoof="#2b221c", light="#b89a78")
 CAMEL = dict(
@@ -120,6 +125,16 @@ def pitch(a):
     c, s = math.cos(math.radians(a)), math.sin(math.radians(a)); return np.array([[c, 0, -s], [0, 1, 0], [s, 0, c]])
 
 
+def still(k, ph, down):
+    """It stands on its four feet; the neck hangs down to the grass (down = degrees; 0: the head is up) and moves a little."""
+    Q = bones(k); M = {"body": (pitch(0), Q["body"][0])}; nod = math.sin(2 * math.pi * ph) + .5 * math.sin(4 * math.pi * ph + 1); a = -down + (3.2 if down else 1.6) * nod; at = Q["neck"][0]; Rn = pitch(a); M["neck"] = (Rn, at); M["head"] = (pitch((-34 if down else -4) + (5.0 if down else 2.0) * math.sin(4 * math.pi * ph)), Rn @ (Q["head"][0] - Q["neck"][0]) + at)
+    for (kind, side, i), u in zip(LEGS, (.27, .36, .40, .29)):
+        J = leg_pose(k, kind, side, u, 0, 0)
+        for j in range(4):
+            n = f"{kind}{side}{j}"; a, b, _ = Q[n]; M[n] = (turn(b - a, J[j + 1] - J[j]), J[j])
+    return M
+
+
 def pose(k, ph):
     """name -> (R, t): where every bone is at the phase ph of the step."""
     Q = bones(k); w = k["w"]; lean = .10 * w; bz = -.012 * w + .010 * w * math.cos(4 * math.pi * (ph + .06)); M = {"body": (pitch(-2.2 + .8 * math.sin(4 * math.pi * ph)), Q["body"][0] + V(lean, 0, bz))}
@@ -155,10 +170,10 @@ def face(k):
     n = 2.35; sq = (np.abs(np.cos(th)) ** n + np.abs(np.sin(th)) ** n) ** (-1 / n); parts = [loft([a + d * L * q + u * L * (x + y) / 2 for q, x, y in zip(t, hi, lo)], L * w[:, None] * sq * (1 + .10 * np.sin(th)), L * ((hi - lo) / 2)[:, None] * sq, (0, 1, 0), u, 32)]; hard = []
     at = lambda q, h, s, out=1.0: a + d * L * q + u * L * h + V(0, s * out * L * float(np.interp(q, t, w)) * max(0, 1 - abs((h - np.interp(q, t, hi) / 2 - np.interp(q, t, lo) / 2) / ((np.interp(q, t, hi) - np.interp(q, t, lo)) / 2)) ** n) ** (1 / n), 0)      # noqa: E731    a place on the skin
     for s in (1, -1):
-        e = at(.35, .085, s, .97); parts.append(ball(e + u * .040 * L - V(0, s * .020 * L, 0), (.085 * L, .040 * L, .038 * L))); parts.append(ball(e - u * .055 * L - V(0, s * .030 * L, 0), (.080 * L, .040 * L, .030 * L)))
+        e = at(.35, .050 if cow else .085, s, .97); parts.append(ball(e + u * .040 * L - V(0, s * .020 * L, 0), (.085 * L, .040 * L, .038 * L))); parts.append(ball(e - u * .055 * L - V(0, s * .030 * L, 0), (.080 * L, .040 * L, .030 * L)))
         hard.append((ball(e + V(0, s * .004 * L, 0), ((.040 if cow else .042) * L,) * 3, 14), "head", "#120c09"))
         no = at(.945, .040 if cow else -.010, s, .90); hard.append((ball(no, ((.034 if cow else .026) * L, .020 * L, (.030 if cow else .016) * L), 10), "head", "#17100d"))
-        q = np.linspace(.64 + .08 * cow, .985, 14); h = -.075 - .030 * cow - (.045 if cow else .045) * np.clip((q - .64) / .3, 0, 1) - .018 * np.sin(np.pi * np.clip((q - .64) / .34, 0, 1)); hard.append((pipe([at(x, y, s, 1.004) for x, y in zip(q, h)], np.interp(q, (.64, .70, 1), (.003, .010, .011)) * L, 8), "head", "#1d1410"))
+        q = np.linspace(.64 + .08 * cow, .985, 14); h = -.075 - .030 * cow - (.045 if cow else .045) * np.clip((q - .64) / .3, 0, 1) - .018 * np.sin(np.pi * np.clip((q - .64) / .34, 0, 1)); h = np.maximum(h, np.interp(q, t, lo) + .20 * (np.interp(q, t, hi) - np.interp(q, t, lo))); hard.append((pipe([at(x, y, s, 1.004) for x, y in zip(q, h)], np.interp(q, (.64, .70, 1), (.003, .010, .011)) * L, 8), "head", "#1d1410"))
     return parts, a, d, u, L, hard
 
 
@@ -217,7 +232,7 @@ def shapes(k, ears):
 
 def tuft(k):
     """The long tail: it hangs free behind the thighs and ends in long dark hair. Its own skin, so that no leg pulls it along."""
-    (x, z), w, h = k["tail"][1:]; q = np.array([(.06, .012, 1.25), (-.035, -.012, 1.10), (-.075, -.12, .85), (-.082, -.33, .62), (-.078, -.58, .52), (-.074, -.68, .62), (-.070, -.76, 1.30), (-.066, -.86, 1.40), (-.062, -.95, .95), (-.060, -1.0, .30)]); return union([pipe([(x + a, 0, z + b * h) for a, b, _ in q], q[:, 2] * w, 14)], .008, 3)
+    (x, z), w, h = k["tail"][1:]; q = np.array([(.06, .012, 1.25), (-.035, -.012, 1.10), (-.075, -.12, .85), (-.082, -.33, .62), (-.078, -.58, .52), (-.074, -.68, .62), (-.070, -.76, 1.30), (-.066, -.86, 1.40), (-.062, -.95, .95), (-.060, -1.0, .30)]); i = np.linspace(0, len(q) - 1, 46); q = np.stack([np.convolve(np.pad(np.interp(i, np.arange(len(q)), c), 4, "edge"), np.ones(9) / 9, "valid") for c in q.T], -1); return union([pipe([(x + a, 0, z + b * h) for a, b, _ in q], q[:, 2] * w, 14)], .008, 3)
 
 
 def horns(k, at):
@@ -229,7 +244,7 @@ def horns(k, at):
         elif o in ("long", "short"):
             h = .20 if o == "long" else .11; c = b[None] + np.outer(h * .95 * np.sin(q * 1.75) * .72, u) + np.outer(-h * .95 * (1 - np.cos(q * 1.75)) * .80 - .10 * h * q, d) + np.outer(.34 * h * q ** 1.3, y); w = (.018 if o == "long" else .013) * (1 - .85 * q)
         else:
-            h = .30 if o == "bull" else .25; c = b[None] - u * .02 + np.outer(h * .85 * np.sin(q * 1.45), y) + np.outer(h * .46 * q ** 2.0, V(0, 0, 1)) + np.outer(h * .14 * q ** 1.4, V(1, 0, 0)); w = (.042 if o == "bull" else .034) * (1 - .84 * q)
+            h = .25 if o == "bull" else .205; c = b[None] - u * .02 + np.outer(h * .85 * np.sin(q * 1.45), y) + np.outer(h * .46 * q ** 2.0, V(0, 0, 1)) + np.outer(h * .14 * q ** 1.4, V(1, 0, 0)); w = (.042 if o == "bull" else .034) * (1 - .84 * q)
         out.append((pipe(c, np.maximum(w, .003), 14), "head", "#75654f" if o in ("bull", "cow") else "#5f5040"))
     return out
 
@@ -264,7 +279,7 @@ class Beast:
         if k.get("look"):                                                                          # the muzzle: cattle a dark pad in a pale ring, sheep a little darker
             a, d, u, L = at; t = (v - a) @ d / L; h_ = (v - a) @ u / L; put = lambda q, h: col * (1 - (q * (hw[:, 0] > .3))[:, None]) + c(h) * (q * (hw[:, 0] > .3))[:, None]      # noqa: E731
             if k["look"] == "cattle":
-                col = put(.62 * sm(.76, .87, t), k["light"]); col = put(.92 * sm(.885, .925, t + .30 * np.minimum(h_ + .06, 0)), "#241b17")
+                col = put(.50 * sm(.70, .90, t), k["light"]); col = put(.92 * sm(.885, .925, t + .30 * np.minimum(h_ + .06, 0)), "#241b17")
             else:
                 col = put(.70 * sm(.90, .97, t), "#33231c"); col = put(.30 * sm(.45, .10, t) * sm(-.02, .12, h_), k["coat"][1])
         if name.startswith("partridge"):                                                          # bars on its side
@@ -274,8 +289,13 @@ class Beast:
             tv, tf = tuft(k); g = sm(.42, .58, (k["tail"][1][1] - tv[:, 2]) / k["tail"][3])[:, None]; tc = c(k["coat"][1]) * (1 - g) + c("#1f1611") * g; ob = mesh_ob("tail", tv, tf); q = ob.data.attributes.new("col", "FLOAT_COLOR", "POINT"); q.data.foreach_set("color", np.concatenate([tc, 0 * tc[:, :1] + 1], 1).astype(np.float32).ravel()); P.rest_uv(ob, tv * (.74 / k["w"])); ob.data.materials.append(o.data.materials[0]); self.tail = (ob, tv, V(k["tail"][1][0], 0, k["tail"][1][1]))
         for vf, b, h in hard + horns(k, at):
             ob = mesh_ob("hard", *vf); m = bpy.data.materials.new("hard"); bs = nodes(m)[0]["Principled BSDF"]; bs.inputs["Base Color"].default_value = srgb(h); bs.inputs["Roughness"].default_value = .55 if h != "#120c09" else .2; ob.data.materials.append(m); self.hard.append((ob, vf[0], b))
-        self.root = V(0, 0, 0); al = math.radians(SLOPE); self.S = z * np.array([[math.cos(al), 0, -math.sin(al)], [0, 1, 0], [math.sin(al), 0, math.cos(al)]]); w = 1.25
-        fl = mesh_ob("boards", (np.array([(-3.5, -w, 0), (3.5, -w, 0), (3.5, w, 0), (-3.5, w, 0)]) @ self.S.T) / z, [[0, 1, 2, 3]]); m = bpy.data.materials.new("boards"); bs = nodes(m)[0]["Principled BSDF"]; bs.inputs["Base Color"].default_value = srgb("#a8733f"); bs.inputs["Roughness"].default_value = 1; fl.data.materials.append(m); fl.is_shadow_catcher = True; self.boards = fl
+        self.lean(SLOPE); fl = mesh_ob("boards", self.floor(), [[0, 1, 2, 3]]); m = bpy.data.materials.new("boards"); bs = nodes(m)[0]["Principled BSDF"]; bs.inputs["Base Color"].default_value = srgb("#a8733f"); bs.inputs["Roughness"].default_value = 1; fl.data.materials.append(m); fl.is_shadow_catcher = True; self.boards = fl
+
+    def lean(self, deg):
+        al = math.radians(deg); self.S = self.k["size"] * np.array([[math.cos(al), 0, -math.sin(al)], [0, 1, 0], [math.sin(al), 0, math.cos(al)]])
+
+    def floor(self, w=1.25):
+        return (np.array([(-3.5, -w, 0), (3.5, -w, 0), (3.5, w, 0), (-3.5, w, 0)]) @ self.S.T) / self.k["size"]
 
     def coat(self, k):
         m = bpy.data.materials.new("coat"); N_, L = nodes(m); b = N_["Principled BSDF"]; b.inputs["Roughness"].default_value = .82; b.inputs["Specular IOR Level"].default_value = .22; b.inputs["Sheen Weight"].default_value = .16; b.inputs["Sheen Roughness"].default_value = .5
@@ -284,7 +304,7 @@ class Beast:
         s = N_.new("ShaderNodeVectorMath"); s.operation = "SCALE"; L.new(a.outputs["Color"], s.inputs[0]); L.new(mr.outputs[0], s.inputs["Scale"]); L.new(s.outputs[0], b.inputs["Base Color"]); bp = N_.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = .75 if woolly else .40; bp.inputs["Distance"].default_value = .014 if woolly else .005; L.new(n.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs[0], b.inputs["Normal"]); return m
 
     def step(self, ph):
-        M = pose(self.k, ph); o = np.zeros_like(self.v)
+        q = VIEWS[self.vw]; M = pose(self.k, ph) if "down" not in q else still(self.k, ph, GRAZE[self.name.split("_")[0]] * q["down"]); o = np.zeros_like(self.v)
         for i, b in enumerate(self.B):
             R, t = M[b]; o += self.W[:, i:i + 1] * ((self.v - self.Q[b][0]) @ R.T + t)
         put = lambda ob, v: (ob.data.vertices.foreach_set("co", (v @ self.S.T).astype(np.float32).ravel()), ob.data.update())      # noqa: E731
@@ -295,10 +315,10 @@ class Beast:
             R, t = M[b]; q = (v - self.Q[b][0]) @ R.T + t; put(ob, q); self.now.append(q @ self.S.T)
 
     def view(self, vw, res=1.0):
-        q = VIEWS[vw]; a = math.radians(90 - q["yaw"]); c = V(-math.sin(math.radians(90 - q["yaw"])), 0, 0) * 0; f = V(math.cos(math.radians(q["yaw"])), math.sin(math.radians(q["yaw"])), 0); _ = a, c      # the lens looks along f; yaw 0: along the way of the animal, 90: it walks to the right
+        q = VIEWS[vw]; self.vw = vw; self.lean(q.get("slope", SLOPE)); self.boards.data.vertices.foreach_set("co", self.floor(1.25 if "slope" not in q else 3.0).astype(np.float32).ravel()); self.boards.data.update(); self.sun.data.energy = q.get("power", 1.5); self.sun.data.angle = math.radians(3 if "sun" in q else 40); a = math.radians(90 - q["yaw"]); c = V(-math.sin(math.radians(90 - q["yaw"])), 0, 0) * 0; f = V(math.cos(math.radians(q["yaw"])), math.sin(math.radians(q["yaw"])), 0); _ = a, c      # the lens looks along f; yaw 0: along the way of the animal, 90: it walks to the right
         p = -f * q["dist"] + V(0, 0, q["eye"]); r = unit(np.cross(f, V(0, 0, 1))); u = np.cross(r, f); self.cv = (p, f, r, u); self.ppm = q["ppm"] * res; self.dist = q["dist"]
         from mathutils import Matrix, Vector
-        self.cam.matrix_world = Matrix(np.vstack([np.c_[r, u, -f, p], [0, 0, 0, 1]]).tolist()); g = math.degrees(math.atan2(f[1], f[0])) - 90; sd = P.rot(g) @ V(.55, .60, -.70); self.sun.rotation_euler = Vector(sd).to_track_quat("-Z", "Y").to_euler(); mp = next(n for n in self.sc.world.node_tree.nodes if n.type == "MAPPING"); mp.inputs["Rotation"].default_value = (0, 0, math.radians(150) - math.radians(g))
+        self.cam.matrix_world = Matrix(np.vstack([np.c_[r, u, -f, p], [0, 0, 0, 1]]).tolist()); g = math.degrees(math.atan2(f[1], f[0])) - 90; sd = P.rot(g) @ V(*q.get("sun", (.55, .60, -.70))); self.sun.rotation_euler = Vector(sd).to_track_quat("-Z", "Y").to_euler(); mp = next(n for n in self.sc.world.node_tree.nodes if n.type == "MAPPING"); mp.inputs["Rotation"].default_value = (0, 0, math.radians(150) - math.radians(g))
 
     def px(self, v):
         p, f, r, u = self.cv; d = np.asarray(v, float) - p; z = d @ f; return (d @ r) * self.ppm * self.dist / z, -(d @ u) * self.ppm * self.dist / z
@@ -322,14 +342,14 @@ def build(kinds, lo):
     out = ROOT / "data/plates3d" / ("_lo/herd" if lo else "herd")
     for name in kinds or KINDS:
         B = None
-        for vw in VIEWS if name not in ("camel_m", "camel_f", "cattle_m") else ("up",):              # only what the film shows
+        for vw in SHOWN.get(name, ("up", "by")):
             d = out / name / vw
             if (d / "meta.json").exists() and not (lo and kinds):              # a draft of a named kind is always drawn again
                 continue
-            t0 = time.time(); B = B or Beast(name, lo); shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True); B.view(vw, .5 if lo else 1); n = 24 if vw == "by" else 12 if lo else N; box = B.frame([i / n for i in range(n)])
+            t0 = time.time(); B = B or Beast(name, lo); shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True); B.view(vw, .5 if lo else 1); n = VIEWS[vw].get("n") or (24 if vw == "by" else 12 if lo else N); box = B.frame([i / n for i in range(n)])
             for i in range(n):
                 B.step(i / n); B.shoot(d / f"{i:02d}.png", box, 5 if lo else 10)
-            z = B.k["size"]; (d / "meta.json").write_text(json.dumps({"kind": name, "view": vw, "n": n, "T": B.k["T"] * z ** .5, "stride": round(B.k["stride"] * z, 4), "ppm": B.ppm, "w": box[2] - box[0], "h": box[3] - box[1], "foot": [-box[0], -box[1]], "tall": round(B.k["w"] * z, 3)})); print(name, vw, n, "drawings", box[2] - box[0], "x", box[3] - box[1], round(time.time() - t0), "s", flush=True)
+            z = B.k["size"]; (d / "meta.json").write_text(json.dumps({"kind": name, "view": vw, "n": n, "T": B.k["T"] * z ** .5 if "down" not in VIEWS[vw] else 5.0, "stride": round(B.k["stride"] * z, 4) if "down" not in VIEWS[vw] else 0, "ppm": B.ppm, "w": box[2] - box[0], "h": box[3] - box[1], "foot": [-box[0], -box[1]], "tall": round(B.k["w"] * z, 3)})); print(name, vw, n, "drawings", box[2] - box[0], "x", box[3] - box[1], round(time.time() - t0), "s", flush=True)
 
 
 def look(out, jobs):
@@ -338,7 +358,7 @@ def look(out, jobs):
         name, vw, *ph = j.split(":"); ph = [float(q) for q in ph] or [.1]
         if was is None or was.name != name:
             was = Beast(name)
-        was.view(vw, .8 if vw == "by" else 1.4); box = was.frame(ph)
+        was.view(vw, .8 if vw == "by" else 1.4 if vw == "up" else 2.6); box = was.frame(ph)
         for q in ph:
             t0 = time.time(); was.step(q); was.shoot(out / f"herd_{name}_{vw}_{q}.png", box, 12); print(name, vw, q, box, round(time.time() - t0, 1), "s", flush=True)
 
