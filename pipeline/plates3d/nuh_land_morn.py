@@ -37,8 +37,10 @@ def vale(s):
     ridge = 1 - np.abs(2 * fbm(X * .0014 + 3, Y * .0014 + 8, 5) - 1); Z = ld.W0 - 13.4 + k * (26 * (fbm(X * .0050 + 5, Y * .0050 + 2, 5) - .52) + 210 * np.clip(ridge - .74, 0, 1) * np.clip((d - 700) / 1500, 0, 1))
     wet = np.clip((ld.W0 - 13.0 - Z) / 4 + .35, 0, 1); g = lib3d.mesh_grid("vale", X, Y, Z, {"st": (.98 - .45 * wet) * (.80 + .5 * (fbm(X * .02, Y * .02 + 9, 4) - .3)), "road": 0 * X, "rut": 0 * X}); g.data.materials.append(v.dirt_mat(False, .0, (.56, .52, .44))); s.add(g, "land")
     w = lib3d.mesh_grid("pools", *np.meshgrid(np.linspace(-9000, 9000, 40), np.linspace(-9000, 9000, 40), indexing="ij"), np.full((40, 40), ld.W0 - 15.0)); mat = bpy.data.materials.new("pools"); b = lib3d.nodes(mat)[0]["Principled BSDF"]; b.inputs["Base Color"].default_value = (.05, .06, .06, 1); b.inputs["Roughness"].default_value = .10; w.data.materials.append(mat); s.add(w, "land")
-    mat = bpy.data.materials.new("far"); b = lib3d.nodes(mat)[0]["Principled BSDF"]; b.inputs["Base Color"].default_value = (.085, .080, .085, 1); b.inputs["Roughness"].default_value = 1
-    for k, (dist, hgt) in enumerate(((5200, 330), (7600, 760))):
+    # the far mountains, nearer than 6 km: set3d.js draws nothing beyond, and cuts what reaches over it in steps. Their own air (v.haze leaves "hills" out): a little darker than the sky behind them
+    for k, (dist, hgt, air) in enumerate(((3700, 205, .66), (4850, 390, .80))):
+        mat = bpy.data.materials.new(f"hills{k}"); N, L = lib3d.nodes(mat); b = N["Principled BSDF"]; b.inputs["Base Color"].default_value = (.20, .17, .15, 1); b.inputs["Roughness"].default_value = 1
+        em = N.new("ShaderNodeEmission"); em.inputs[0].default_value = (.42, .47, .56, 1); m = N.new("ShaderNodeMixShader"); m.inputs[0].default_value = air; L.new(b.outputs[0], m.inputs[1]); L.new(em.outputs[0], m.inputs[2]); L.new(m.outputs[0], next(n for n in N if n.type == "OUTPUT_MATERIAL").inputs[0])
         a, r = np.linspace(-3.14, 3.14, 1200), np.linspace(0, 1, 22); A, RR = np.meshgrid(a, r, indexing="ij"); tp = hgt * (.15 + 1.15 * fbm(np.cos(A) * 7 + 31 * k + 8, np.sin(A) * 7 + 2.2 * k + 9, 6)); R = dist * (1 + .20 * RR); h = lib3d.mesh_grid(f"fhill{k}", np.sin(A) * R, np.cos(A) * R, ld.W0 - 16 + tp * np.sin(np.pi * RR) * (.8 + .4 * fbm(A * 40, RR * 6 + k, 4))); h.data.materials.append(mat); s.add(h, "land")
 
 

@@ -6,7 +6,7 @@
 //   H.step(kind, view)     { stride (m), T (s) } of one full step: ph = metres / stride keeps the feet from sliding, at any pace
 //   a loop without a stride (an animal that grazes, herd.py `graze`): ph = seconds / T
 //   go: [x, y, z]          the way of one metre of its walk, in the world. Between two drawings the feet then stay where they stand and only the body goes on
-// Options of beast(): alpha, blur (px), grade, k (its size; 1). Pure functions of t.
+// Options of beast(): alpha, blur (px), grade, k (its size; 1), crisp (near the lens: one drawing at a time, so no leg shows double). Pure functions of t.
 const BASE = '../data/plates3d/herd', GRADE = { sat: 1, con: 0.3, expo: 1, tint: [1, 1, 1] };
 const clamp = (x) => Math.min(1, Math.max(0, x));
 export async function herd(K, names, { base = BASE, grade: G0 = {} } = {}) {
@@ -23,7 +23,7 @@ export async function herd(K, names, { base = BASE, grade: G0 = {} } = {}) {
   const big = Object.values(LIB).reduce((a, s) => [Math.max(a[0], s.m.w), Math.max(a[1], s.m.h)], [2, 2]), [BUF, BX] = K.mk(big[0] + 2 * M, big[1] + 2 * M);
   const sheet = (kind, v) => { const s = LIB[`${kind}/${v}`]; if (!s) throw new Error(`herd3d: load '${kind}:${v}' first`); return s; };
   function draw(c, api, f) {
-    const s = sheet(f.kind, f.view), { m, look } = s, p = api.project(f.at); if (p.z < 0.5 || f.alpha <= 0.01) return; const x = ((f.ph % 1) + 1) % 1 * m.n, a = Math.floor(x) % m.n, v = x - Math.floor(x), u = m.stride ? clamp((v - 0.5) * 3 + 0.5) : v, k = p.k / m.ppm * f.k;      // legs change quickly from one drawing to the next: no double feet
+    const s = sheet(f.kind, f.view), { m, look } = s, p = api.project(f.at); if (p.z < 0.5 || f.alpha <= 0.01) return; const x = ((f.ph % 1) + 1) % 1 * m.n, a = Math.floor(x) % m.n, v = x - Math.floor(x), u = !m.stride ? v : f.crisp ? +(v >= 0.5) : clamp((v - 0.5) * 3 + 0.5), k = p.k / m.ppm * f.k;      // legs change quickly from one drawing to the next: no double feet
     const x0 = p.x - m.foot[0] * k, y0 = p.y - m.foot[1] * k; if (x0 > 1090 + M * k || x0 + m.w * k < -10 - M * k) return;
     // each drawing has its feet where they stood when it was their turn, its body where it is now; the legs lean between them
     const H = Math.round(0.5 * (m.tall || 1) * m.ppm), top = Math.max(1, m.foot[1] - H), put = (i, q, al) => {

@@ -48,7 +48,7 @@ async function setup(K_, D) {
   const R = { set: 'nuh_yard_ramp', grade: GREY, drift: 0.0010 }, PACE = 0.62;
   // the pairs: [kind, metres from the foot, metres to the right] at the first picture of the shot; every foot stands where it is put
   const RISE = Math.hypot(1, 8.58 / LEN), WAY = [DIR[0] / RISE, DIR[1] / RISE, 8.58 / LEN / RISE];                  // one metre along the boards
-  const walk = (view, a, list) => (t) => list.map(([k, s, r]) => { const d = s + PACE * (own(t) - own(a)); return H.beast(k, view, { at: on(d, r), go: WAY, ph: d * RISE / H.step(k, view).stride + r }); });
+  const walk = (view, a, list) => (t) => list.map(([k, s, r]) => { const d = s + PACE * (own(t) - own(a)); return H.beast(k, view, { at: on(d, r), go: WAY, ph: d * RISE / H.step(k, view).stride + r, crisp: view === 'by' }); });
   const UP = [['camel_m', 17.0, -0.55], ['camel_f', 15.6, 0.45], ['cattle_m', 12.4, -0.55], ['cattle_f', 11.3, 0.50], ['goat_m', 8.9, -0.50], ['goat_f', 8.3, 0.42], ['sheep_m', 6.4, -0.48], ['sheep_f', 5.7, 0.45], ['partridge_m', 4.2, -0.15], ['partridge_f', 3.8, 0.4]];
   const BY = [['cattle_f', 5.55, -0.60], ['sheep_m', 3.80, 0.30], ['sheep_f', 3.15, -0.55], ['partridge_m', 2.80, 0.75], ['partridge_f', 2.50, 0.35], ['goat_m', 1.40, -0.45], ['goat_f', 0.75, 0.35]];
   const men = await people(K, ['villager1:~stand,~turn', 'villager2:stand,turn', 'villager3:stand,turn'], { grade: { ...GREY, sat: 0.80, expo: 0.98, con: 0.24 }, sun: null, base: D.basePeople });
