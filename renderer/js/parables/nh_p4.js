@@ -3,9 +3,8 @@
 // LOOK: grey daylight, still air; clay #a8784c, wood #a8733f, muddy water #6f6552. His light is the only blue.
 // PICTURE RULES: Nuh (peace be upon him) is only the blue labelled light. At «جاء أمرنا» and at «من سبق عليه القول» nothing changes and nobody is shown: his family
 // is never drawn. The pairs are what lives there (sheep, goats, cattle, camels, partridges), calm, from behind or beside; none looks out of the ship. The
-// believers are only backs and shoulders very near the lens, soft, in one cloth, laid over each other and cut by both edges: nobody can count them; they are
-// in one shot only. No plank, no tool and no ramp moves by itself. The water is only water:
-// it spreads over the ground and reaches the wood.
+// believers are not drawn either: every group that could be seen could be counted, and the number is not told. There the ramp stands empty. No plank, no tool
+// and no ramp moves by itself. The water is only water: it spreads over the ground and reaches the wood.
 // Every time comes from render_data (recited words, the marks of the narration, cards).
 //
 // SHOTS   cover   the oven, water comes over its mouth and runs over the clay floor
@@ -15,14 +14,13 @@
 //   load   «قلنا احمل فيها ...»            hard cut: the hull; pairs walk up the ramp, seen from behind
 //   by     «... زوجين اثنين»               beside the ramp: their legs and backs pass
 //   hull   «وأهلك إلا من سبق عليه القول»    the hull alone and the still sky; nothing changes
-//   men    «ومن آمن وما آمن معه إلا قليل»   between backs and shoulders that stand close to the lens: the ship and the empty ramp
+//   men    «ومن آمن وما آمن معه إلا قليل»   beside the ramp again, now empty: a slow way along the boards; nobody is shown
 //   say    «وقال نوح لمن آمن معه: اركبوا»    his light alone at the ramp
 //   still  «باسم الله يكون جريها ...»       the ramp is empty; the water comes over the plain and reaches the wood
 //   end card                              the same picture, his light on the ramp at the rail
 import { film, light, talk } from '../story3d.js';
 import { herd } from '../herd3d.js';
 import { ocean } from '../ocean3d.js';
-import { people } from '../people3d.js';
 import { aim, boil, real, toScene } from './nh_ship.js';
 
 let F, K;
@@ -51,16 +49,10 @@ async function setup(K_, D) {
   const walk = (view, a, list) => (t) => list.map(([k, s, r]) => { const d = s + PACE * (own(t) - own(a)); return H.beast(k, view, { at: on(d, r), go: WAY, ph: d * RISE / H.step(k, view).stride + r, crisp: view === 'by' }); });
   const UP = [['camel_m', 17.0, -0.55], ['camel_f', 15.6, 0.45], ['cattle_m', 12.4, -0.55], ['cattle_f', 11.3, 0.50], ['goat_m', 8.9, -0.50], ['goat_f', 8.3, 0.42], ['sheep_m', 6.4, -0.48], ['sheep_f', 5.7, 0.45], ['partridge_m', 4.2, -0.15], ['partridge_f', 3.8, 0.4]];
   const BY = [['cattle_f', 5.55, -0.60], ['sheep_m', 3.80, 0.30], ['sheep_f', 3.15, -0.55], ['partridge_m', 2.80, 0.75], ['partridge_f', 2.50, 0.35], ['goat_m', 1.40, -0.45], ['goat_f', 0.75, 0.35]];
-  const men = await people(K, ['villager2:turn', 'villager3:turn'], { grade: { ...GREY, sat: 0.80, expo: 0.98, con: 0.24 }, sun: null, base: D.basePeople });
   const flat = ocean({ seed: 3, waves: [[7, 0.018, 0], [4.1, 0.014, 35], [2.2, 0.009, -45]], chop: 0.12, wind: 160 }), tide = (t) => t < T.still ? -0.6 : L(-0.16, 0.40, io(P(t, T.still - 1.5, T.out + 2.5)));
   const him = (at, t, o = {}) => light('nuh', 0, { at, tilt: 0.012 * Math.sin(own(t) * 1.1), ...o }), HERE = [-12.6, -0.6], HIGH = on(15.6, 0);
   // his light on the boards and, softly, on the water below
   const gloss = (c, api, p, r = 1.4, a = 0.42) => { const q = api.project(p), g = c.createRadialGradient(0, 0, 0, 0, 0, r * q.k); g.addColorStop(0, `rgba(140,200,255,${a})`); g.addColorStop(0.5, `rgba(111,192,255,${0.4 * a})`); g.addColorStop(1, 'rgba(111,192,255,0)'); c.save(); c.translate(q.x, q.y); c.rotate(-0.30); c.scale(1, 0.34); c.fillStyle = g; c.fillRect(-r * q.k, -r * q.k, 2 * r * q.k, 2 * r * q.k); c.restore(); };
-  // the simple men of Part 2, now on their feet: at each edge a close group from behind, soft, in light wool; the outer ones are cut by the frame, the inner ones
-  // covered by the man beside them: nobody can count them. They stand still and only shift their weight a little. [who, metres ahead, metres right, blur, cloth]
-  const CLOTH = { a: [0.40, 1.95, [1.06, 0.99, 0.86]], b: [0.55, 1.70, [1.05, 0.97, 0.82]], c: [0.35, 1.60, [1.02, 0.99, 0.92]], d: [0.30, 2.15, [1.05, 1.0, 0.90]] };
-  const crowd = (list) => (t) => list.map(([m, a, r, blur, k], i) => men.man(m, 'turn', [a, r + 0.010 * Math.sin(own(t) * 0.7 + i * 2.1)], { still: 16, shade: 0.86, blur, grade: { ...GREY, con: 0.20, sat: CLOTH[k][0], expo: CLOTH[k][1], tint: CLOTH[k][2] } }));
-  const PASS = (u) => ({ x: L(0.12, -0.10, u), z: L(-0.2, 0.35, io(u)), yaw: L(0.5, -0.5, u), pitch: L(-0.6, 0, u), zoom: 1.04 });
 
   const shots = [
     { a: 0, b: T.near, ...O, ...pool(), cam: (u) => ({ x: L(-0.12, 0.12, u), y: 0, z: L(0.0, 0.25, io(u)), yaw: 0, pitch: L(-3.4, -3.6, u), zoom: 1.12 }) },
@@ -70,8 +62,7 @@ async function setup(K_, D) {
     { a: T.load, b: T.by, ...R, id: 'b1', cam: (u) => ({ x: L(-0.3, 0.3, u), z: L(0, 0.8, io(u)), yaw: L(-1.0, 0.6, u), pitch: L(1.2, 1.8, u), zoom: L(1.10, 1.16, u) }), cast: walk('up', T.load, UP) },
     { a: T.by, b: T.hull, ...R, id: 'b2', focus: { dist: 3.5, k: 1.0 }, cam: (u) => ({ x: L(-0.16, 0.30, u), y: 0, yaw: L(-0.8, 0.8, u), pitch: L(-1.0, -0.6, u), zoom: 1.02 }), cast: walk('by', T.by, BY) },
     { a: T.hull, b: T.men, ...R, id: 'b1', cam: (u) => ({ x: L(-0.2, 0.2, u), y: L(0, 0.5, io(u)), z: L(2.0, 3.4, io(u)), yaw: L(-5.0, -6.0, io(u)), pitch: L(6.0, 7.4, io(u)), zoom: L(1.40, 1.46, io(u)) }) },
-    { a: T.men, b: T.say, ...R, id: 'b1', focus: { dist: 13, k: 1.3 }, cam: PASS, cast: crowd([['villager3', 6.95, -1.97, 5, 'c'], ['villager2', 6.45, -1.61, 5, 'a'], ['villager3', 5.85, -1.23, 6, 'b'], ['villager2', 5.40, -1.31, 7, 'd'], ['villager3', 4.95, -1.39, 8, 'a'], ['villager3', 4.45, -1.42, 10, 'c'], ['villager2', 3.60, -1.36, 13, 'b'],
-      ['villager3', 7.15, 2.01, 5, 'b'], ['villager3', 6.65, 1.64, 5, 'd'], ['villager2', 6.05, 1.25, 6, 'c'], ['villager3', 5.55, 1.33, 7, 'a'], ['villager2', 5.10, 1.41, 8, 'b'], ['villager3', 4.65, 1.46, 10, 'd'], ['villager3', 3.70, 1.40, 13, 'c']]) },
+    { a: T.men, b: T.say, ...R, id: 'b2', focus: { dist: 5, k: 0.8 }, cam: (u) => ({ x: L(0.30, -0.16, io(u)), y: L(0, 0.12, io(u)), z: L(0, 0.35, io(u)), yaw: L(0.8, -0.6, io(u)), pitch: L(-0.4, 0.4, io(u)), zoom: 1.04 }) },
     { a: T.say, b: T.still, ...R, id: 'b1', cam: (u) => aim(st('nuh_yard_ramp'), 'b1', { x: L(0.2, 0, u), z: L(0.6, 1.2, io(u)), zoom: L(1.12, 1.18, io(u)) }, [HERE[0], HERE[1], 0.9], L(400, 370, u), 905),
       cast: (t) => [him(HERE, t, { say: 0.35 * talk(K, own(t), own(last.start), own(T.still)) })] },
     { a: T.still, b: dur + 1, ...R, id: 'b1', layers: ['water', 'back', 'far', 'shipb', 'ship', 'poles', 'ramp', 'front'], world: (t) => ({ z: -tide(t) }), water: (t) => flat.at(own(t) + 90, { ...MUD, deep: '#6f6552', crest: '#8b8068', foamK: 0.5, ripple: 0.4 }),
