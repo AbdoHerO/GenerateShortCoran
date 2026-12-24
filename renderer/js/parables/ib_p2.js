@@ -48,19 +48,22 @@ async function setup(K_, D) {
   const down = (c, api, t) => { const u = (t - T.set) / (T.say - 0.05 - T.set); if (u < 1.2) sun(c, api, L(9.6, 10.6, u), L(3.3, 1.45, u), [255, 224, 176]); }, low = (c, api, t) => sun(c, api, L(9.0, 9.2, t / hook), L(4.9, 4.5, t / hook), [255, 224, 176]);
   const flock = (from, seed) => (c, api, t) => birds(c, K, t, { n: 5, y: 430, v: 84, x0: -30, s: 9, from, seed, col: 'rgba(66,58,60,0.65)' });
 
-  const calm = rec.length ? 1 : 2;                                                                             // YouTube runs the film twice as fast here (yt_rate): the dissolves keep their length
+  // the sun comes and goes, his light never does: a change of view is a cut. Only first light turns into day in a dissolve: the camera stands still in it, so his light keeps
+  // its place, its size and its strength while the hour changes round it; then the camera goes nearer. The end card goes on in the same view, so its cut is not seen
+  const calm = rec.length ? 1 : 2, turn = 0.6 * calm, near = (t) => io(pr(t, T.great + turn, L(T.great + turn, T.set, 0.9)));      // YouTube runs the film twice as fast here (yt_rate): the dissolve keeps its length
+  const early = (u) => ({ x: L(0.20, -0.05, u), z: L(0, 0.6, io(u)), yaw: L(-3.6, -3.0, io(u)), pitch: L(-0.6, 0.3, io(u)) });
   const shots = [
     { a: 0, b: T.talk, ...on('dusk', 'w'), sky: low, cam: (u) => ({ x: L(-0.25, 0.05, u), z: L(-0.3, 0.6, io(u)), yaw: L(0.4, 0.8, io(u)) }), focus: { dist: 11, k: 0.8 }, under: air('dusk'), over: (c, api, t) => band(c, 0.5 * (1 - ss(hook - 0.6, hook, t)), [200, 150, 120]), cast: cast('dusk', 'w') },
     { a: T.talk, b: T.grey, ...on('night', 'c'), cam: (u) => look('night', 'c', L(720, 660, io(u)), 860, { x: L(-0.30, 0.15, u), z: L(0, 1.1, io(u)) }), focus: { dist: 6.0, k: 1.3 }, under: air('night'), cast: cast('night', 'c', { 7: [T.talk + 1.6, T.grey + 1] }) },
-    { a: T.grey, b: T.rise, ...on('dawn', 'e'), x: 0.5, cam: (u) => look('dawn', 'e', L(335, 365, io(u)), 850, { x: L(0.25, 0.05, u), z: L(0.9, 1.5, io(u)), zoom: 1.10 }), focus: { dist: 8.2, k: 1.1 }, under: air('dawn'), cast: cast('dawn', 'e', { 0: [T.grey + 0.5, T.rise + 1] }) },
-    { a: T.rise, b: T.great, ...on('dawn', 'e'), sky: up, cam: (u) => ({ x: L(0.20, -0.05, u), z: L(0, 0.6, io(u)), yaw: L(-3.6, -3.0, io(u)), pitch: L(-0.6, 0.3, io(u)) }), focus: { dist: 10, k: 0.7 }, under: air('dawn'), cast: cast('dawn', 'e') },
-    { a: T.great, b: T.set, ...on('day', 'e'), x: 0.5 * calm, cam: (u) => look('day', 'e', L(345, 375, io(u)), 860, { x: L(0.30, 0.0, u), z: L(0.9, 1.7, io(u)), zoom: 1.12 }), focus: { dist: 8.0, k: 1.2 }, under: air('day'), over: flock(T.great, 3), cast: cast('day', 'e', { 4: [T.great + 0.8, T.set + 1] }) },
-    { a: T.set, b: T.say, ...on('dusk', 'w'), x: 0.45 * calm, sky: down, cam: (u) => ({ x: L(0.20, 0.0, u), z: L(0.3, 0.8, io(u)), yaw: L(-0.4, -0.7, io(u)), zoom: 1.10 }), focus: { dist: 11, k: 0.7 }, under: air('dusk'), cast: cast('dusk', 'w') },
+    { a: T.grey, b: T.rise, ...on('dawn', 'e'), cam: (u) => look('dawn', 'e', L(335, 365, io(u)), 850, { x: L(0.25, 0.05, u), z: L(0.9, 1.5, io(u)), zoom: 1.10 }), focus: { dist: 8.2, k: 1.1 }, under: air('dawn'), cast: cast('dawn', 'e', { 0: [T.grey + 0.5, T.rise + 1] }) },
+    { a: T.rise, b: T.great, ...on('dawn', 'e'), sky: up, cam: early, focus: { dist: 10, k: 0.7 }, under: air('dawn'), cast: cast('dawn', 'e') },
+    { a: T.great, b: T.set, ...on('day', 'e'), x: turn, cam: (u, t) => { const k = near(t), A = early(1), B = look('day', 'e', L(345, 375, io(u)), 860, { x: L(0.30, 0.0, u), z: L(0.9, 1.7, io(u)), zoom: 1.12 }), m = (q, d = 0) => L(A[q] ?? d, B[q] ?? d, k); return { x: m('x'), y: m('y'), z: m('z'), yaw: m('yaw'), pitch: m('pitch'), zoom: m('zoom', 1) }; }, focus: (u, t) => ({ dist: L(10, 8, near(t)), k: L(0.7, 1.2, near(t)) }), under: air('day'), over: flock(T.great, 3), cast: cast('day', 'e', { 4: [T.great + 0.8, T.set + 1] }) },
+    { a: T.set, b: T.say, ...on('dusk', 'w'), sky: down, cam: (u) => ({ x: L(0.20, 0.0, u), z: L(0.3, 0.8, io(u)), yaw: L(-0.4, -0.7, io(u)), zoom: 1.10 }), focus: { dist: 11, k: 0.7 }, under: air('dusk'), cast: cast('dusk', 'w') },
     { a: T.say, b: T.free, ...on('dusk', 'w'), cam: (u) => look('dusk', 'w', L(620, 590, io(u)), 860, { x: L(0.30, 0.05, u), z: L(1.4, 2.3, io(u)), zoom: 1.20 }), focus: { dist: 8.6, k: 1.3 }, under: air('dusk'), cast: cast('dusk', 'w', { 1: [T.say + 0.6, T.free + 1] }) },
-    { a: T.free, b: T.wide, ...on('night', 'c'), x: 0.5 * calm, cam: (u) => look('night', 'c', L(600, 680, io(u)), rec.length ? 850 : 815, { x: L(0.25, -0.20, u), z: L(1.3, 0.5, io(u)) - (rec.length ? 0 : 0.45) }), focus: { dist: 5.6, k: 1.4 }, under: air('night'), cast: cast('night', 'c', { 0: [T.free + 0.9, T.wide + 1] }) },
-    { a: T.wide, b: T.last, ...on('night', 'w'), x: 0.5 * calm, cam: (u) => ({ x: L(0.10, 0.35, u), z: L(1.0, -0.2, io(u)), y: L(-0.05, 0.25, u), yaw: L(-1.0, 4.6, io(u)), pitch: L(-0.8, 1.6, io(u)) }), focus: { dist: 14, k: 0.5 }, under: air('night'), cast: cast('night', 'w') },
-    { a: T.last, b: T.end, ...on('night', 'e'), x: 0.6 * calm, cam: (u) => ({ x: L(0.25, 0.0, u), z: L(0.9, 0.4, io(u)), y: L(-0.05, 0.15, u), yaw: L(-4.6, -2.6, io(u)), pitch: L(-1.0, 1.0, io(u)) }), focus: { dist: 10, k: 0.7 }, under: air('night'), cast: cast('night', 'e', { 6: [T.last + 1.0, T.end + 1] }) },
-    { a: T.end, b: dur + 1, ...on('night', 'e'), x: 0.6, cam: (u, t) => { const e = io(pr(t, T.end, dur)); return { x: L(0.0, -0.15, e), z: L(0.4, 0, e), y: L(0.15, 0.4, e), yaw: L(-2.6, -0.8, e), pitch: L(1.0, 3.4, e) }; }, focus: { dist: 10, k: 0.7 }, under: air('night'), cast: cast('night', 'e') },
+    { a: T.free, b: T.wide, ...on('night', 'c'), cam: (u) => look('night', 'c', L(600, 680, io(u)), rec.length ? 850 : 815, { x: L(0.25, -0.20, u), z: L(1.3, 0.5, io(u)) - (rec.length ? 0 : 0.45) }), focus: { dist: 5.6, k: 1.4 }, under: air('night'), cast: cast('night', 'c', { 0: [T.free + 0.9, T.wide + 1] }) },
+    { a: T.wide, b: T.last, ...on('night', 'w'), cam: (u) => ({ x: L(0.10, 0.35, u), z: L(1.0, -0.2, io(u)), y: L(-0.05, 0.25, u), yaw: L(-1.0, 4.6, io(u)), pitch: L(-0.8, 1.6, io(u)) }), focus: { dist: 14, k: 0.5 }, under: air('night'), cast: cast('night', 'w') },
+    { a: T.last, b: T.end, ...on('night', 'e'), cam: (u) => ({ x: L(0.25, 0.0, u), z: L(0.9, 0.4, io(u)), y: L(-0.05, 0.15, u), yaw: L(-4.6, -2.6, io(u)), pitch: L(-1.0, 1.0, io(u)) }), focus: { dist: 10, k: 0.7 }, under: air('night'), cast: cast('night', 'e', { 6: [T.last + 1.0, T.end + 1] }) },
+    { a: T.end, b: dur + 1, ...on('night', 'e'), cam: (u, t) => { const e = io(pr(t, T.end, dur)); return { x: L(0.0, -0.15, e), z: L(0.4, 0, e), y: L(0.15, 0.4, e), yaw: L(-2.6, -0.8, e), pitch: L(1.0, 3.4, e) }; }, focus: { dist: 10, k: 0.7 }, under: air('night'), cast: cast('night', 'e', { 6: [T.last + 1.0, T.end + 1] }) },
   ];
   skies(shots, (s) => F.sets[s.set]);
   F = await film(K, D, { base: D.base3d, sets: { ib_night: ['w', 'e', 'c'], ib_dawn: ['e'], ib_day: ['e'], ib_dusk: ['w'] }, shots });
@@ -69,5 +72,5 @@ async function setup(K_, D) {
 export default {
   style: 'story', setup, draw: (c, t) => drawn(F, c, t), empty: (t) => F.empty(t),
   hookRegion: { top: 250, bottom: 690 }, hookBias: 0.12, endRegion: { top: 220, bottom: 1180 }, endBias: 0.2,
-  scrim: 0.22, hookScrim: 0.05, hookShimmer: 0, vignette: 0.26, grain: 0.02,
+  scrim: 0.22, hookScrimUp: true, hookScrim: 0.46, hookScrimCol: '46,18,22', hookLabel: '#ffeec2', hookShimmer: 0, vignette: 0.26, grain: 0.02,
 };
