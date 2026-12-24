@@ -220,8 +220,20 @@ def cloak(w, e):
 _cloth = P.simulate
 
 
+def calm(rs, action):
+    """While he holds the gesture his robe hangs still below the belt (the mean of the drawings of the hold) and does not go on swinging as in a wind."""
+    i0, i1 = P.ACTIONS[action]["loop"]; rs = np.array(rs, float)
+    if len(rs) <= i1:
+        return rs
+    m = rs[i0:i1 + 1].mean(0); w = .92 * sm(1.10, .80, rs[0][:, 2])[:, None]
+    for i in range(i0 - 3, len(rs)):
+        k = w * min(1, (i - i0 + 4) / 4); rs[i] = rs[i] * (1 - k) + m * k
+    return rs
+
+
 def _simulate(man, action, times=None, tag=None):
     rs, hs, MS, PS = _cloth(man, action, times, tag)
+    rs = calm(rs, action) if action == "point" else rs
     return (sleeves(rs, MS, P.MEN[man]) if action in ("ears", "cover", "point", "laugh", "talk") else rs), hs, MS, PS
 
 

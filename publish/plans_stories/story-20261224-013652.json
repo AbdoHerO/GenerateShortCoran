@@ -1,0 +1,448 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/story-20261224-013652.zip",
+ "badges": [
+  {
+   "name": "قصص الأنبياء",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "موسى والخضر",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "YouTube version",
+   "color": "#7C3AED"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Voice flagged",
+   "color": "#BE185D"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Story YouTube - موسى والخضر - 1-6 رحلة ملتقى البحرين - musa_khidr_part1_yt - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/musa_khidr",
+   "badges": [
+    "قصص الأنبياء",
+    "موسى والخضر",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "موسى والخضر · الجزء ١ من ٦: رحلة ملتقى البحرين | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "موسى والخضر · الجزء ١ من ٦: رحلة ملتقى البحرين\nسورة الكهف ٦٠–٦٤\n\nالقصة بصوت الراوي من التفسير الميسر\nتابع الجزء التالي 👇\n\nMusa and al-Khidr · part 1/6: Journey to the junction of the two seas\nSurah Al-Kahf 60–64 · narration: Tafsir Al-Muyassar (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "موسى والخضر · الجزء ١ من ٦: رحلة ملتقى البحرين\nسورة الكهف ٦٠–٦٤\n\nالقصة بصوت الراوي من التفسير الميسر\nتابع الجزء التالي 👇\n\nMusa and al-Khidr · part 1/6: Journey to the junction of the two seas\nSurah Al-Kahf 60–64 · narration: Tafsir Al-Muyassar (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Musa and al-Khidr (Surah Al-Kahf 60–64). An AI Arabic voice reads Tafsir Al-Muyassar. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it). Voice pieces to listen to: p1_01, p1_02, p1_05.\n- المبيت بعد الصخرة (١٨:٦٢) غير مذكور في التفسير الميسر ولا في تفسير السعدي. مصدره الحديث الذي أورده ابن كثير في تفسير الآية ١٨:٦٥: «فانطلقا بقية يومهما وليلتهما ، حتى إذا كان من الغد قال موسى لفتاه».\n- عند الصخرة يظهر النهار، وعبارة السعدي في ١٨:٦٣ «حين آوانا الليل إلى تلك الصخرة». المطلوب رأي المراجع: هل يبقى المشهد نهارا؟"
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "musa_khidr",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] musa_khidr_part1_yt · verbatim slices of Tafsir Al-Muyassar · Surah Al-Kahf 60–64 · video sha256 8c4bf5fec8be",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part1_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part1_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part1_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part1_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Story YouTube - موسى والخضر - 2-6 شرط الصبر - musa_khidr_part2_yt - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/musa_khidr",
+   "badges": [
+    "قصص الأنبياء",
+    "موسى والخضر",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "موسى والخضر · الجزء ٢ من ٦: شرط الصبر | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "موسى والخضر · الجزء ٢ من ٦: شرط الصبر\nسورة الكهف ٦٥–٧٠\n\nالقصة بصوت الراوي من التفسير الميسر\nتابع الجزء التالي 👇\n\nMusa and al-Khidr · part 2/6: The condition of patience\nSurah Al-Kahf 65–70 · narration: Tafsir Al-Muyassar (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "موسى والخضر · الجزء ٢ من ٦: شرط الصبر\nسورة الكهف ٦٥–٧٠\n\nالقصة بصوت الراوي من التفسير الميسر\nتابع الجزء التالي 👇\n\nMusa and al-Khidr · part 2/6: The condition of patience\nSurah Al-Kahf 65–70 · narration: Tafsir Al-Muyassar (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Musa and al-Khidr (Surah Al-Kahf 65–70). An AI Arabic voice reads Tafsir Al-Muyassar. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it)."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "musa_khidr",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] musa_khidr_part2_yt · verbatim slices of Tafsir Al-Muyassar · Surah Al-Kahf 65–70 · video sha256 e23fdc83d34e",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part2_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part2_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part2_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part2_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Story YouTube - موسى والخضر - 3-6 خرق السفينة - musa_khidr_part3_yt - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/musa_khidr",
+   "badges": [
+    "قصص الأنبياء",
+    "موسى والخضر",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "موسى والخضر · الجزء ٣ من ٦: خرق السفينة | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "موسى والخضر · الجزء ٣ من ٦: خرق السفينة\nسورة الكهف ٧١–٧٣\n\nالقصة بصوت الراوي من التفسير الميسر\nالحكمة من هذا الفعل في الجزء ٦\nتابع الجزء التالي 👇\n\nMusa and al-Khidr · part 3/6: The ship\nSurah Al-Kahf 71–73 · narration: Tafsir Al-Muyassar (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "موسى والخضر · الجزء ٣ من ٦: خرق السفينة\nسورة الكهف ٧١–٧٣\n\nالقصة بصوت الراوي من التفسير الميسر\nالحكمة من هذا الفعل في الجزء ٦\nتابع الجزء التالي 👇\n\nMusa and al-Khidr · part 3/6: The ship\nSurah Al-Kahf 71–73 · narration: Tafsir Al-Muyassar (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Musa and al-Khidr (Surah Al-Kahf 71–73). An AI Arabic voice reads Tafsir Al-Muyassar. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it). Voice pieces to listen to: p3_03."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "musa_khidr",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] musa_khidr_part3_yt · verbatim slices of Tafsir Al-Muyassar · Surah Al-Kahf 71–73 · video sha256 28fad80a6d76",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part3_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part3_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part3_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part3_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Story YouTube - موسى والخضر - 4-6 السؤال الثاني - musa_khidr_part4_yt - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/musa_khidr",
+   "badges": [
+    "قصص الأنبياء",
+    "موسى والخضر",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "موسى والخضر · الجزء ٤ من ٦: السؤال الثاني | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "موسى والخضر · الجزء ٤ من ٦: السؤال الثاني\nسورة الكهف ٧٤–٧٦\n\nالقصة بصوت الراوي من التفسير الميسر\nالحكمة من هذا الفعل في الجزء ٦\nتابع الجزء التالي 👇\n\nMusa and al-Khidr · part 4/6: The second question\nSurah Al-Kahf 74–76 · narration: Tafsir Al-Muyassar (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "موسى والخضر · الجزء ٤ من ٦: السؤال الثاني\nسورة الكهف ٧٤–٧٦\n\nالقصة بصوت الراوي من التفسير الميسر\nالحكمة من هذا الفعل في الجزء ٦\nتابع الجزء التالي 👇\n\nMusa and al-Khidr · part 4/6: The second question\nSurah Al-Kahf 74–76 · narration: Tafsir Al-Muyassar (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Musa and al-Khidr (Surah Al-Kahf 74–76). An AI Arabic voice reads Tafsir Al-Muyassar. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it)."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "musa_khidr",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] musa_khidr_part4_yt · verbatim slices of Tafsir Al-Muyassar · Surah Al-Kahf 74–76 · video sha256 1be008f5cab2",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part4_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part4_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part4_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part4_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Story YouTube - موسى والخضر - 5-6 الجدار والفراق - musa_khidr_part5_yt - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/musa_khidr",
+   "badges": [
+    "قصص الأنبياء",
+    "موسى والخضر",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "موسى والخضر · الجزء ٥ من ٦: الجدار والفراق | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "موسى والخضر · الجزء ٥ من ٦: الجدار والفراق\nسورة الكهف ٧٧–٧٨\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nالحكمة من الأفعال الثلاثة في الجزء ٦\nتابع الجزء التالي 👇\n\nMusa and al-Khidr · part 5/6: The wall and the parting\nSurah Al-Kahf 77–78 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "موسى والخضر · الجزء ٥ من ٦: الجدار والفراق\nسورة الكهف ٧٧–٧٨\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nالحكمة من الأفعال الثلاثة في الجزء ٦\nتابع الجزء التالي 👇\n\nMusa and al-Khidr · part 5/6: The wall and the parting\nSurah Al-Kahf 77–78 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Musa and al-Khidr (Surah Al-Kahf 77–78). An AI Arabic voice reads Tafsir Al-Muyassar and Tafsir As-Sa'di. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it). Voice pieces to listen to: p5_03.\n- التفسيران يختلفان في إقامة الجدار (١٨:٧٧): الميسر «فعدَّل الخَضِر مَيْلَه حتى صار مستويًا»، والسعدي «بناه وأعاده جديدا». الصورة تتبع الميسر، وهو النص المقروء: يعتدل الجدار وتبقى شقوقه القديمة."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "musa_khidr",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] musa_khidr_part5_yt · verbatim slices of Tafsir Al-Muyassar and Tafsir As-Sa'di · Surah Al-Kahf 77–78 · video sha256 35db5e7094a4",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part5_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part5_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part5_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part5_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Story YouTube - موسى والخضر - 6-6 حكمة الأفعال الثلاثة - musa_khidr_part6_yt - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/musa_khidr",
+   "badges": [
+    "قصص الأنبياء",
+    "موسى والخضر",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "موسى والخضر · الجزء ٦ من ٦: حكمة الأفعال الثلاثة | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "موسى والخضر · الجزء ٦ من ٦: حكمة الأفعال الثلاثة\nسورة الكهف ٧٩–٨٢\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\n\nMusa and al-Khidr · part 6/6: The wisdom of the three deeds\nSurah Al-Kahf 79–82 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "موسى والخضر · الجزء ٦ من ٦: حكمة الأفعال الثلاثة\nسورة الكهف ٧٩–٨٢\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\n\nMusa and al-Khidr · part 6/6: The wisdom of the three deeds\nSurah Al-Kahf 79–82 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Musa and al-Khidr (Surah Al-Kahf 79–82). An AI Arabic voice reads Tafsir Al-Muyassar and Tafsir As-Sa'di. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it). Voice pieces to listen to: p6_05.\n- في ١٨:٨٢ يقول السعدي على لسان الخضر «هدمت الجدار، واستخرجت ما تحته من كنزهما، وأعدته مجانا». الفيلم يعرض الجدار قائما والكنز تحته، ولا يصور هدما ولا استخراجا."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "musa_khidr",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] musa_khidr_part6_yt · verbatim slices of Tafsir Al-Muyassar and Tafsir As-Sa'di · Surah Al-Kahf 79–82 · video sha256 71e50df114ee",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part6_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part6_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part6_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_part6_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "musa_khidr_part1_yt@v2",
+  "musa_khidr_part2_yt@v2",
+  "musa_khidr_part3_yt@v2",
+  "musa_khidr_part4_yt@v2",
+  "musa_khidr_part5_yt@v2",
+  "musa_khidr_part6_yt@v2"
+ ],
+ "_video_sha256": {
+  "musa_khidr_part1_yt@v2": "8c4bf5fec8be561f2830802056d02b1875eee8b5c3485b7c2b6862ddaad84155",
+  "musa_khidr_part2_yt@v2": "e23fdc83d34e21ccc844f75531ad8afdb4424f8e560b678e231bdf5fd07b8a4c",
+  "musa_khidr_part3_yt@v2": "28fad80a6d7651c095500da833a9669182b7aa8ed0fc24b5606db45a15057cde",
+  "musa_khidr_part4_yt@v2": "1be008f5cab2bec1c3c8b4a22f495f60671424baf3e26d1d2f4cf98d65e09851",
+  "musa_khidr_part5_yt@v2": "35db5e7094a4ec8f4dc3e55ba8335570914ac668deeb1c9f4e8d0d433f9f609e",
+  "musa_khidr_part6_yt@v2": "71e50df114ee35cc70a2d32a6a056afb8ee68bd0feb76a75ee3532d4d41383cb"
+ }
+}

@@ -30,9 +30,8 @@ STEP = (10.35, 0.22)                                                            
 #        x, y, half width, half depth, height, turn, seed
 ROW = [(-3.95, 11.35, 0.42, 0.36, 1.30, 0.2, 3), (-2.72, 11.45, 0.46, 0.38, 1.72, -0.3, 8), (-1.42, 11.30, 0.40, 0.36, 1.12, 0.5, 14),
        (2.05, 11.35, 0.44, 0.40, 1.55, 0.1, 21), (3.15, 11.45, 0.38, 0.34, 1.05, -0.4, 27), (4.10, 11.40, 0.40, 0.34, 1.38, 0.3, 33)]
-BIG = (0.32, 11.25, 0.66, 0.54, 2.55, 0.10, 40)
+BIG = (0.32, 11.25, 0.68, 0.58, 2.50, 0.35, 43)
 PILLARS = [(x, y) for x in (-2.75, 2.75) for y in (4.5, 8.4)]
-_land = ib.ground
 ib.HILLS[:] = [(h[0] - OFF[0], h[1] - OFF[1], *h[2:]) for h in ib.HILLS]
 
 
@@ -52,7 +51,11 @@ def _raw(x, y):                                                                 
     return z
 
 
-v.ground = ib.ground = ground
+def _land(x, y):                                                                   # the same, but the earth stays well below the floor and the walls
+    return ground(x, y) - 0.45 * ib.ss((np.minimum(W / 2 + T - np.abs(x), D / 2 + T - np.abs(y - D / 2)) - 0.12) / 0.25)
+
+
+v.ground, ib.ground = ground, _land
 _g = lambda x, y: float(ground(np.array([float(x)]), np.array([float(y)]))[0])     # noqa: E731
 
 
@@ -64,7 +67,7 @@ def view(c, to, hz, fov, over):
 INSIDE = {
     "i1": view((1.9, 1.7, 1.75), (-0.55, 11.0), 0.41, 56, (1.50, 1.16)),            # from the door: the room, the row of stones, the big one
     "i2": view((3.9, 5.6, 1.65), (-0.19, 9.99), 0.375, 54, (1.50, 1.16)),            # from the side, along the row
-    "i3": view((-2.7, 10.0, 1.70), (0.75, 0.0), 0.40, 56, (1.50, 1.16)),            # the other way: the open door and the daylight, no stone in the picture
+    "i3": view((-1.25, 9.7, 1.70), (0.55, 0.0), 0.40, 56, (1.50, 1.16)),            # the other way: the open door and the daylight, no stone in the picture
 }
 SHOTS = INSIDE
 MARKS = {"i1": [(7.9, -0.7)], "i2": [(6.0, -1.0)], "i3": [(6.2, 0.2), (5.0, -1.3)]}
@@ -80,7 +83,7 @@ def wall(s, name, a, b, out, seed, layer="back", hole=None, z0=-0.02, z1=H, off=
             parts = [e for p, q in parts for e in ((p, min(q, hole[0])), (max(p, hole[1]), q)) if e[1] - e[0] > 0.10]
         for p, q in parts:
             m, w = (p + q) / 2, 0.15 - rg.normal(0, 0.008); Q.append((a[0] + u[0] * m - out[0] * w + out[0] * off, a[1] + u[1] * m - out[1] * w + out[1] * off, zz, (q - p) / 2 - 0.004, 0.15, hz, rz))
-    ib.stones(s, name, Q, layer, seed)
+    ib.stones(s, name, Q, layer, seed, rough=0.020, r=0.036)
 
 
 def box(s, name, c, h, mat, tone=0.3, r=0.02, layer="back", rz=0.0, seed=0):
@@ -234,7 +237,7 @@ def inside(s, broken):
     one = [k for k in SHOTS if k in sys.argv] or list(SHOTS); room(s); row(s, broken)
     if "i3" in one:
         outside(s, {"i3": INSIDE["i3"]}); s.add(dome(), "back")
-    s.light(hdr="kloofendal_48d_partly_cloudy_puresky", turn=300, seen=1.0, fill=0.55, sun=6.0, sun_col=(1.0, 0.90, 0.74), sun_dir=(0.08, 0.80, -0.44), sky_tint=(0.96, 1.0, 1.03), exposure=1.35)
+    s.light(hdr="kloofendal_48d_partly_cloudy_puresky", turn=300, seen=1.0, fill=0.55, sun=6.0, sun_col=(1.0, 0.90, 0.74), sun_dir=(0.08, 0.80, -0.44), sky_tint=(0.96, 1.0, 1.03), exposure=1.75 if one == ["i3"] else 1.35)
     area(s, "daydoor", (0, 0.35, 1.7), (2.2, 2.8), 300, (0.93, 0.97, 1.0), (0.05, 1, -0.10)); area(s, "bounce", (0, 5.0, 0.35), (3.4, 5.0), 70, (1.0, 0.86, 0.66), (0, 0.15, 1)); area(s, "soft", (0, 6.0, H - 0.35), (7.5, 9.0), 46, (1.0, 0.93, 0.84), (0, 0.1, -1))
     s.sc.cycles.max_bounces = 6; s.sc.cycles.diffuse_bounces = 4; lib3d.SAMPLES = 40; v.finer(1.10, 34, ("i1", "i2"))
 
