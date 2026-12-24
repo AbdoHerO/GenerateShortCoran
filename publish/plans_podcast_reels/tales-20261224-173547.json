@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-173547.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - أجرة من تمر - m04w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_mashari",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "لم تكن في البيت لقمة واحدة.. فخرج يعمل بأجرة من تمر"
+    },
+    {
+     "label": "YouTube description",
+     "text": "القصة كما يحكيها الشيخ بدر المشاري: بيت هو خير البيوت، وليس فيه ما يؤكل. فخرج علي رضي الله عنه يبحث عن عمل، واشتغل بيده في مزرعة، ثم مع من يبنون بالطين، وكانت أجرته تمرات معدودة. فكيف رجع بها، ومع من أكلها؟ رويت القصة بأسانيد فيها ضعف، وثبت عند بعض العلماء أن عليا كان يسقي بأجرة من تمر.\n\nفيلم قصير بخيال الظل، لا يظهر فيه أحد: البئر والجرار والأبواب والتمر هي التي تحكي. وفيه أن العمل باليد شرف وليس عيبا، وأن القليل إذا قسم بمحبة صار كثيرا.\n\n⏱️ فصول القصة:\n0:00 بيت بلا طعام\n0:29 من عنده عمل؟\n0:47 طين وماء\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nAs Sheikh Badr al-Mashari tells it: in the best of homes there was nothing to eat. So Ali, may Allah be pleased with him, went out to look for work; he worked with his hands on a farm and then for people who were building with clay, and his wage was a few counted dates. A short film in the style of Arab shadow theatre in which nobody is shown: a well, clay jars, doors and dates tell the story of honest work and of sharing the little one has.\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #StoriesFromTheSeerah"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص من السيرة, قصص الصحابة, علي بن أبي طالب, العمل شرف, الكسب الحلال, قصص عن الإيثار, الشيخ بدر المشاري, خيال الظل, رسوم متحركة, stories from the Seerah, Islamic stories, honest work, shadow theatre, animated story"
+    },
+    {
+     "label": "Note",
+     "text": "«أجرة من تمر» · قصص حقيقية · m04w\nالشيخ بدر المشاري\nRecording 1608.0–1698.5 s · There is no food in the house of the best of people. Ali goes out to look for work: he waters a farm for twelve dates, he wets the clay of mud bricks for fourteen, and runs home with his wages. « Eat, Ali. » « Eat you, Messenger of God. » Poverty with dignity: work is no shame, and the one who is hungry shares.\n\nFor the reviewer: The Prophet ﷺ, Ali and Fatima are never shown: the work is told by bucket, bricks and dates. Weak chains in known books: owner or scholar decides. The joke about the date stones (no known source) is left out.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-mashari",
+    "desktop-16x9",
+    "shadow_play",
+    "m04w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "m04w · stories_mashari · video sha256 2996e90aed88",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m04w/pub/qisas_m04w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m04w/pub/qisas_m04w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m04w/pub/qisas_m04w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m04w/pub/qisas_m04w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - أجرة من تمر - m04r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_mashari",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🌴 لم تكن في البيت لقمة واحدة، فخرج يبحث عن عمل، وكانت أجرته تمرات!\n\nالقصة كما يحكيها الشيخ: رأى علي رضي الله عنه أثر الجوع في خير بيت، فلم يجلس ينتظر. خرج يطلب عملا بيده، فاشتغل في مزرعة رجل، ثم بلل الطين لمن يبني، وأجرته في كل مرة تمرات معدودة. فماذا فعل بها حين رجع؟\n\nما أول أجرة كسبتها بيدك، وماذا فعلت بها؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_الصحابة #خيال_الظل #بدر_المشاري\n\n━━━━━━━━━━━━\n\n🌴 There was not one bite of food in the house, so he went out to look for work, and his wage was a few dates\n\nAs the sheikh tells it: Ali, may Allah be pleased with him, saw the marks of hunger in the best of homes, and he did not sit and wait. He went out to work with his own hands, first on a man's farm, then wetting clay for people who were building, each time for a few counted dates. What did he do with them when he came home?\n\nWhat was the first money you earned with your own hands, and what did you do with it? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromTheSeerah #Storytelling #IslamicStories #ShadowTheatre"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🌴 لم تكن في البيت لقمة واحدة، فخرج يبحث عن عمل، وكانت أجرته تمرات!\n\nالقصة كما يحكيها الشيخ: رأى علي رضي الله عنه أثر الجوع في خير بيت، فلم يجلس ينتظر. خرج يطلب عملا بيده، فاشتغل في مزرعة رجل، ثم بلل الطين لمن يبني، وأجرته في كل مرة تمرات معدودة. فماذا فعل بها حين رجع؟\n\nما أول أجرة كسبتها بيدك، وماذا فعلت بها؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_الصحابة #خيال_الظل #بدر_المشاري\n\n━━━━━━━━━━━━\n\n🌴 There was not one bite of food in the house, so he went out to look for work, and his wage was a few dates\n\nAs the sheikh tells it: Ali, may Allah be pleased with him, saw the marks of hunger in the best of homes, and he did not sit and wait. He went out to work with his own hands, first on a man's farm, then wetting clay for people who were building, each time for a few counted dates. What did he do with them when he came home?\n\nWhat was the first money you earned with your own hands, and what did you do with it? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromTheSeerah #Storytelling #IslamicStories #ShadowTheatre"
+    },
+    {
+     "label": "YouTube title",
+     "text": "أجرة من تمر | قصص من السيرة #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🌴 لم تكن في البيت لقمة واحدة، فخرج يبحث عن عمل، وكانت أجرته تمرات!\n\nالقصة كما يحكيها الشيخ: رأى علي رضي الله عنه أثر الجوع في خير بيت، فلم يجلس ينتظر. خرج يطلب عملا بيده، فاشتغل في مزرعة رجل، ثم بلل الطين لمن يبني، وأجرته في كل مرة تمرات معدودة. فماذا فعل بها حين رجع؟\n\nما أول أجرة كسبتها بيدك، وماذا فعلت بها؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_الصحابة #خيال_الظل #بدر_المشاري\n\n━━━━━━━━━━━━\n\n🌴 There was not one bite of food in the house, so he went out to look for work, and his wage was a few dates\n\nAs the sheikh tells it: Ali, may Allah be pleased with him, saw the marks of hunger in the best of homes, and he did not sit and wait. He went out to work with his own hands, first on a man's farm, then wetting clay for people who were building, each time for a few counted dates. What did he do with them when he came home?\n\nWhat was the first money you earned with your own hands, and what did you do with it? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromTheSeerah #Storytelling #IslamicStories #ShadowTheatre"
+    },
+    {
+     "label": "Note",
+     "text": "«أجرة من تمر» · قصص حقيقية · m04r\nالشيخ بدر المشاري\nRecording 1608.0–1698.5 s · There is no food in the house of the best of people. Ali goes out to look for work: he waters a farm for twelve dates, he wets the clay of mud bricks for fourteen, and runs home with his wages. « Eat, Ali. » « Eat you, Messenger of God. » Poverty with dignity: work is no shame, and the one who is hungry shares.\n\nFor the reviewer: The Prophet ﷺ, Ali and Fatima are never shown: the work is told by bucket, bricks and dates. Weak chains in known books: owner or scholar decides. The joke about the date stones (no known source) is left out.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-mashari",
+    "reel-9x16",
+    "shadow_play",
+    "m04r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "m04r · stories_mashari · video sha256 33f044ce8e57",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m04r/pub/qisas_m04r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m04r/pub/qisas_m04r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m04r/pub/qisas_m04r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m04r/pub/qisas_m04r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "m04w",
+  "m04r"
+ ],
+ "_video_sha256": {
+  "m04w": "2996e90aed889abac312f7d6edc5f8106e9ab9c7cb327eab024f4f36302c95a2",
+  "m04r": "33f044ce8e57d30d8ef51869ef9c642ede3bc4c435f788147514cb86ae3201d4"
+ }
+}
