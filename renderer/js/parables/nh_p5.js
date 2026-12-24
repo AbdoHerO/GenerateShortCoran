@@ -44,8 +44,9 @@ async function setup(K_, D) {
 
   // ---- the flood
   const W = flood(), LOW = flood({ seed: 21, waves: [[84, 1.7, 0], [47, 0.9, 20], [30, 0.5, -25]], chop: 0.75 }), HIGH = flood({ seed: 4, waves: [[104, 6.4, 0], [66, 3.0, 15], [41, 1.5, -22]], chop: 1.1 });
-  // every shot looks at the sea at its own moment, counted from its first picture: the same waves in both versions, at their real speed
-  const CLOCK = [[0, 396], [T.wood, 261.7], [T.sail, 91.6], [T.call, 337], [T.deny, 314.2], [T.answer, 361], [T.wave, D.clockWave ?? 376]];
+  // every shot looks at the sea at its own moment, counted from its first picture: the same waves in both versions, at their real speed.
+  // The moments of plate f1 (0, T.sail, T.deny) are chosen so that the lens never looks down over the rail (the plate has no inside) and the keel stays in the water
+  const CLOCK = [[0, 373.9], [T.wood, 261.7], [T.sail, 532.8], [T.call, 337], [T.deny, 893.3], [T.answer, 361], [T.wave, D.clockWave ?? 376]];
   const now = (t) => { let a = CLOCK[0]; for (const q of CLOCK) if (t >= q[0]) a = q; return a[1] + own(t) - own(a[0]); };
   const lean = (id, r) => ({ roll: r.pitch, r: O('nuh_flood').meta(id).r, pivot: -Z0 });
   const ship = (sea, id, x, low = 0) => ({ move: (t) => { const r = sea.ride(now(t), x(t)); return { ship: { x: x(t), z: r.z - low, roll: r.pitch, pivot: [0, 0, 0] } }; }, water: (t) => { const r = sea.ride(now(t), x(t)); return sea.at(now(t), { hull: { kind: 'nuh', x: x(t), heading: 0, z: r.z - low + Z0, foam: 0.9, lean: lean(id, r) } }); } });
@@ -75,10 +76,10 @@ async function setup(K_, D) {
     { a: T.wells, b: T.wood, ...G, layers: ['water', 'back', 'far', 'front'], world: (t) => ({ z: -level(t) }), water: pools, cam: (u) => ({ x: L(0.30, -0.25, u), y: L(-0.35, 0.15, io(u)), z: L(0.7, 1.5, io(u)), zoom: L(1.20, 1.10, io(u)), yaw: L(1.0, -0.8, u), pitch: L(-3.0, -3.6, io(u)) }),
       under: (c, api, t) => { boil(K, c, api, own(t), { at: wells(t), level: level(t) }); strike(c, api, t, 1); }, over: wet(0.9) },
     { a: T.wood, b: T.sail, ...S, id: 'n1', layers: ['water', 'ship'], ...ship(LOW, 'n1', () => 0), cam: (u, t) => ({ x: L(-0.8, 0.8, io(u)), y: 0.35 * io(u), z: L(0, 0.9, io(u)), yaw: L(-1.0, 1.0, io(u)), pitch: L(0.5, -1.0, io(u)) }), over: wet(0.8) },
-    { a: T.sail, b: T.call, ...S, id: 'f1', layers: ['water', 'ship'], ...ship(W, 'f1', (t) => -9 + 1.25 * (t - T.sail)), cam: (u, t) => rise('f1', { x: L(-0.8, 0.8, u), z: L(0, 2.0, io(u)), zoom: L(1.10, 1.16, u), yaw: L(-3.0, 1.0, io(u)), pitch: -1.4 }, Math.max(0, W.clear(41, -52, -32, 52, now(t)) - 3.0)), over: wet(0.85) },
+    { a: T.sail, b: T.call, ...S, id: 'f1', layers: ['water', 'ship'], ...ship(W, 'f1', (t) => -9 + 1.25 * (t - T.sail)), cam: (u, t) => rise('f1', { x: L(-0.8, 0.8, u), z: L(0, 2.0, io(u)), zoom: L(1.10, 1.16, u), yaw: L(-3.0, 1.0, io(u)), pitch: -1.4 }, Math.max(-1.0, W.clear(41, -52, -32, 52, now(t)) - 3.0)), over: wet(0.85) },
     deck(T.call, T.mount, (u) => ({ x: L(0.12, -0.10, u), z: L(-0.1, 0.5, io(u)), yaw: L(-1.0, 0.6, io(u)), pitch: L(-0.4, 0.2, u) }), { him: HIM, say: says(1), focus: { dist: 9, k: 0.8 } }),
     deck(T.mount, T.deny, (u) => ({ x: L(-0.2, 0.2, u), z: L(0.6, 1.4, io(u)), zoom: L(1.25, 1.55, io(u)), yaw: L(2.6, 1.6, io(u)), pitch: L(4.0, 5.4, io(u)) }), { veil: 0.16, k: 1 }),
-    { a: T.deny, b: T.answer, ...S, id: 'f1', layers: ['water', 'ship'], ...ship(HIGH, 'f1', (t) => 1 + 0.5 * (t - T.deny), 0.7), cam: (u, t) => rise('f1', { x: L(0.8, -0.8, u), z: L(1, 3, io(u)), zoom: L(1.34, 1.44, u), yaw: L(-5, -3.6, io(u)), pitch: -1.2 }, Math.max(0, HIGH.clear(41, -52, -32, 52, now(t)) - 3.0)), over: wet(0.9) },
+    { a: T.deny, b: T.answer, ...S, id: 'f1', layers: ['water', 'ship'], ...ship(HIGH, 'f1', (t) => 1 + 0.5 * (t - T.deny), 0.7), cam: (u, t) => rise('f1', { x: L(0.8, -0.8, u), z: L(1, 3, io(u)), zoom: L(1.34, 1.44, u), yaw: L(-5, -3.6, io(u)), pitch: -1.2 }, Math.max(-1.5, HIGH.clear(41, -52, -32, 52, now(t)) - 3.0)), over: wet(0.9) },
     deck(T.answer, T.board, (u) => ({ x: L(0.15, -0.15, u), z: L(1.0, 1.9, io(u)), zoom: L(1.10, 1.18, io(u)), yaw: L(-3.0, 0.6, io(u)), pitch: L(-0.8, -0.2, u) }), { him: HIM, say: says(6), focus: { dist: 7.5, k: 1.0 } }),
     deck(T.board, T.wave, (u) => aim(O('nuh_flood'), 'd1', { x: L(-0.1, 0.1, u), z: L(1.8, 2.3, io(u)), zoom: L(1.30, 1.36, io(u)) }, [HIM[0], HIM[1], deckZ(HIM[0]) + 0.9], L(690, 660, io(u)), 860), { him: HIM, say: says(7), focus: { dist: 6.5, k: 1.4 } }),
     deck(T.wave, T.off, (u, t) => ({ x: 0.1, z: L(0.4, 0.7, io(P(t, T.wave, T.out))), yaw: -5.0, pitch: L(1.6, 1.2, io(P(t, T.wave, T.out))) }), { him: LAST }),
