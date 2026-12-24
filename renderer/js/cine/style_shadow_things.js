@@ -75,3 +75,67 @@ export function tent(p, t, o = {}) {
   for (const s of [-1, 1]) p.cut(cr([s * 250, -356, 1], [s * 348, -200], [s * 400, 4, 1], [s * 262, 4, 1], [s * 246, -110], [s * 214, -230], [s * 170, -330, 1]), c, { holes: P((q) => { for (let i = 0; i < 4; i++) diamond(q, s * (292 + i * 12), -60 - i * 58, 5, 11); }) });
   p.cut(cr([-404, -232, 1], [-262, -372], [-150, -402], [0, -470, 1], [150, -402], [262, -372], [404, -232, 1], [250, -326], [150, -346], [0, -398], [-150, -346], [-250, -326]), c); p.line(P((q) => { q.moveTo(-392, -238); q.bezierCurveTo(-262, -350, -160, -372, 0, -430); q.bezierCurveTo(160, -372, 262, -350, 392, -238); }), CREAM, 5, 0.85); p.line(P((q) => { q.moveTo(-380, -236); q.bezierCurveTo(-258, -340, -156, -360, 0, -415); q.bezierCurveTo(156, -360, 258, -340, 380, -236); }), MAD, 6, 0.9);
 }
+// the mesh of chain mail over a box: small open rings in staggered rows, the links under them, and the glints sorted in slanting bands
+const MESH = new Map(), GLINT = 34;
+function mesh(x0, y0, x1, y1, sag) {
+  const id = `${x0},${y0},${x1},${y1},${sag}`; let m = MESH.get(id); if (m) return m; m = { holes: new Path2D(), links: new Path2D(), bands: [] };
+  for (let r = 0, y = y0; y <= y1; r++, y += 8) for (let x = x0 + (r % 2 ? 5 : 0); x <= x1; x += 10) {
+    const u = (x - x0) / (x1 - x0), q = y + sag * Math.sin(u * Math.PI), b = Math.floor((x * 0.62 + q + 400) / GLINT); dot(m.holes, x, q, 1.9); m.links.moveTo(x + 5.2, q + 0.4); m.links.arc(x, q + 0.4, 5.2, 0.1, Math.PI - 0.1);
+    const B = (m.bands[b] ||= new Path2D()); B.moveTo(x - 4.2, q - 0.6); B.arc(x, q, 4.2, Math.PI + 0.15, TAU - 0.5);
+  }
+  MESH.set(id, m); return m;
+}
+// a coat of chain mail (never worn by anybody). on = 0: folded in a heap, 92 px high … 1: hanging on a low rack between two posts,
+// 300 px high; `chest`: the heap lies on its own low chest. The light runs over the rings (t, x); between 0 and 1 the coat is drawn out of the heap
+export function mail(p, t, on = 0, x = 0, chest = false) {
+  const g = p.g, STEEL = '#66727F', DIM = '#46505C', wave = ((t * 0.21 + x * 0.0017) % 1 + 1) % 1, q0 = Math.min(1, Math.max(0, on)), q = q0 * q0 * (3 - 2 * q0), low = chest ? 84 * (1 - q) : 0;
+  const cloth = (path, box, sag, col = STEEL) => {
+    p.cut(path, col, { lw: 0 }); const m = mesh(...box, sag), n = wave * 34 - 3; g.save(); g.clip(path); p.line(m.links, INK, 1.7, 0.6); p.punch(m.holes);
+    m.bands.forEach((b, i) => { const a = 1 - Math.abs(i - n) / 2.4; p.line(b, a > 0.05 ? '#FFFBEF' : '#C9D3DC', a > 0.05 ? 2.4 : 1.6, a > 0 ? 0.45 + 0.55 * a : 0.45); }); g.restore(); p.line(path, INK, 3.2);
+  };
+  const band = (pts, w = 9) => { const l = LN(...pts); p.line(l, INK, w + 3.6); p.line(l, BRASS, w); p.punch(P((k) => { for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]], d = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(d / 13)); for (let j = 0; j < n; j++) { const u = (j + 0.5) / n; dot(k, lerp(a[0], b[0], u), lerp(a[1], b[1], u), 1.9); } } })); };
+  if (q > 0) {
+    const post = Math.min(1, q0 / 0.4); g.save(); g.scale(1, post);
+    for (const s of [-1, 1]) { p.cut(cr([s * 132 - 34, 0, 1], [s * 132 + 34, 0, 1], [s * 132 + 26, -12], [s * 132 + 8, -20], [s * 132 - 8, -20], [s * 132 - 26, -12]), DARK); p.cut(rr(s * 132 - 7, -292, 14, 276, 3), WOOD, { holes: P((k) => { for (const y of [-70, -140, -210]) diamond(k, s * 132, y, 2.6, 7); }) }); p.cut(circ(s * 132, -298, 11), BRASS); }
+    p.cut(rr(-132, -38, 264, 11, 3), DARK); p.cut(rr(-146, -284, 292, 13, 5), WOOD); g.restore();
+    g.save(); g.beginPath(); g.rect(-200, -420, 400, 420 - low - 74 * (1 - q)); g.clip(); g.translate(0, (1 - q) * 230 - low); g.transform(1, 0, 0.01 * Math.sin(t * 0.9), 1, 0, 0);
+    p.cut(cr([-34, -284, 1], [34, -284, 1], [26, -262], [0, -252], [-26, -262]), '#3A3D42', { lw: 2.4 }); p.cut(rr(-40, -284, 80, 13, 5), WOOD);
+    cloth(cr([-36, -288, 1], [-30, -268], [0, -246], [30, -268], [36, -288, 1], [70, -276], [95, -232], [108, -170, 1], [76, -160, 1], [66, -200, 1], [70, -120], [84, -60, 1], ...row(-72, 72, -44, 24).reverse().flatMap(([a]) => [[a, -42, 1], [a - 12, -58, 1]]), [-70, -120], [-66, -200, 1], [-76, -160, 1], [-108, -170, 1], [-95, -232], [-70, -276]), [-112, -290, 112, -40], 5);
+    for (const s of [-1, 1]) { p.line(QN(s * 66, -200, s * 60, -240, s * 70, -274), INK, 2.6, 0.55); band([[s * 108, -171], [s * 76, -161]]); p.line(QN(s * 34, -200, s * 28, -130, s * 38, -70), INK, 2.4, 0.4); }
+    band([[-83, -66], [-40, -62], [40, -62], [83, -66]], 10); band([[-36, -286], [-30, -268], [-16, -254], [0, -248], [16, -254], [30, -268], [36, -286]], 8); g.restore();
+  }
+  if (q < 1) {
+    g.save(); g.scale(1, 1 - q);
+    if (chest) { for (const s of [-1, 1]) p.cut(rr(s * 96 - 9, -14, 18, 14, 2), DARK); p.cut(rr(-114, -72, 228, 62, 4), WOOD, { holes: P((k) => { for (let i = -2; i <= 2; i++) star(k, i * 40, -40, 8, 3.6); }) }); p.cut(rr(-122, -86, 244, 17, 6), DARK, { holes: dots(row(-104, 104, -77.5, 26), 2.6) }); for (const s of [-1, 1]) p.cut(rr(s * 78 - 6, -86, 12, 76, 2), BRASS, { lw: 2.2 }); g.translate(0, -84); }
+    cloth(cr([-92, 0, 1], [92, 0, 1], [106, -10], [100, -32], [60, -42], [0, -40], [-62, -42], [-100, -34], [-106, -12]), [-110, -44, 110, 4], 3, DIM); band([[-94, -5], [-40, -3], [40, -3], [94, -5]], 7);
+    cloth(cr([-86, -30], [-40, -25], [0, -24], [50, -25], [90, -31], [94, -46], [66, -62], [4, -67], [-60, -62], [-92, -48]), [-96, -68, 96, -20], 4, '#56616E');
+    cloth(cr([-62, -50], [0, -45], [62, -51], [74, -66], [48, -83], [28, -88], [-26, -88], [-52, -82], [-74, -66]), [-78, -90, 78, -42], 4);
+    p.cut(P((k) => { k.ellipse(2, -85, 30, 8, 0, 0, TAU); }), '#33363B', { lw: 0 }); band([[-28, -86], [-18, -79], [2, -76.5], [22, -79], [32, -86]], 6);
+    cloth(cr([-70, -70], [-46, -74], [-32, -62], [-38, -34], [-48, -9, 1], [-84, -16, 1], [-80, -44]), [-90, -78, -26, -4], 2); band([[-84, -16], [-48, -9]], 7); g.restore();
+  }
+}
+// four mud bricks in their wooden mould, seen a little from above. w = 0: dry and light, cracked … 1: wet and dark. 400 px long, 96 high
+export function mudbricks(p, t, w = 0) {
+  const top = mix('#E3BA86', '#85502E', w), side = mix('#B98650', '#57301A', w), Y = (v) => lerp(-90, -46, v);
+  if (w > 0.02) p.cut(P((k) => { k.ellipse(0, 2, 196, 10, 0, 0, TAU); }), '#4E7F86', { lw: 0, a: 0.55 * w });
+  p.cut(pg([-166, -80], [166, -80], [170, -66], [-170, -66]), DARK); for (const s of [-1, 1]) p.cut(pg([s * 162, -80], [s * 176, -80], [s * 196, -24], [s * 180, -24]), WOOD);
+  for (let i = 0; i < 4; i++) {
+    const X = (u, v) => (-1 + (i + u) / 2) * lerp(160, 181, v), h = [0, 4, -2, 3][i], q = (u, v, k) => [X(u, v), Y(v) - h, k], c = 0.3 + 0.13 * ((i * 3) % 4);
+    p.cut(cr([X(0.035, 1), -46 - h, 1], [X(0.965, 1), -46 - h, 1], [X(0.96, 1), -14, 1], [X(0.04, 1), -14, 1]), side, { holes: P((k) => { for (let j = 0; j < 4; j++) almond(k, X(0.2 + 0.2 * j, 1), -36 - h + 9 * hash(j, i + 11), 11, 1.8, hash(j, i + 21) * 2 - 1); }) });
+    p.cut(cr(q(0.05, 0.05), q(0.09, -0.02), q(0.5, 0), q(0.92, -0.02), q(0.95, 0.05), q(0.975, 0.93), q(0.94, 1), q(0.5, 0.97), q(0.06, 1), q(0.025, 0.93)), top, { holes: P((k) => { for (let j = 0; j < 7; j++) { const v = 0.14 + 0.72 * hash(j, i + 40); almond(k, X(0.14 + 0.72 * hash(j, i + 3), v), Y(v) - h, 13, 2, hash(j, i + 70) * 3); } }) });
+    if (w < 0.98) p.line(LN(q(c, 0), q(c + 0.05, 0.22), q(c - 0.02, 0.45), q(c + 0.06, 0.68)), INK, 2.2, 0.65 * (1 - w));      // the sun has split them
+    if (w > 0.02) for (let j = 0; j < 3; j++) { const u = 0.22 + 0.26 * j, v = 0.25 + 0.5 * hash(j, i + 9), z = 0.6 + 0.4 * Math.sin(t * 1.7 + i * 2 + j * 1.9); p.cut(P((k) => { k.ellipse(X(u, v), Y(v) - h, 11, 3.2, 0, 0, TAU); }), '#FFF0D0', { lw: 0, flat: 1, a: 0.7 * w * z }); }
+  }
+  p.cut(pg([-184, -25], [184, -25], [187, 0], [-187, 0]), WOOD, { holes: dots(row(-150, 150, -12, 50), 3) }); for (const s of [-1, 1]) { p.cut(rr(s * 192 - 10, -32, 20, 33, 3), DARK); p.cut(rr(s * 212 - 13, -23, 26, 13, 5), DARK); }
+  if (w > 0.02) for (let i = 0; i < 8; i++) { const u = (t * 0.45 + hash(i, 5)) % 1; p.cut(P((k) => { k.ellipse(-154 + i * 44, -38 + 34 * u, 2.8, 5, 0, 0, TAU); }), '#9CC8C8', { lw: 0, a: w * Math.sin(u * Math.PI) }); }
+}
+// one date. It lies at y 0; higher up it turns over as it falls, so a heap of them never lies in rows. 62 px long
+export function date(p, x = 0, y = 0) {
+  p.g.save(); p.g.translate(0, -16); p.g.rotate(y > 0 ? y * 0.031 + x : 0.12 * Math.sin(x)); p.cut(cr([-31, 1], [-22, -12], [0, -16], [22, -12], [31, 0], [22, 13], [0, 16], [-22, 13]), '#7C3A1A');
+  p.line(P((k) => { for (const s of [-1, 1]) { k.moveTo(-20, s * 5); k.quadraticCurveTo(0, s * 9, 21, s * 4); } }), INK, 1.8, 0.5); p.punch(P((k) => almond(k, -3, -7, 26, 5, -0.08))); p.cut(cr([25, -7, 1], [35, -5], [35, 6], [25, 8, 1]), '#D9A860', { lw: 2.2 }); p.g.restore();
+}
+// a large round tray with nothing on it
+export function platter(p) {
+  const E = (y, a, b) => P((k) => { k.ellipse(0, y, a, b, 0, 0, TAU); }); p.cut(E(-15, 112, 15), '#6A3D1E'); p.cut(E(-30, 160, 28), BRASS, { holes: P((k) => { for (let i = -5; i <= 5; i++) dot(k, i * 26, -10.5 - i * i * 0.42, 2.8); }) }); p.cut(E(-35, 147, 22), mix(BRASS, '#FFE9B8', 0.35), { lw: 2.6 });
+  p.line(E(-34, 112, 15), INK, 2, 0.45); p.punch(P((k) => { for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU; k.moveTo(130 * Math.cos(a) + 4, -34.5 + 18.4 * Math.sin(a)); k.ellipse(130 * Math.cos(a), -34.5 + 18.4 * Math.sin(a), 4, 1.9, 0, 0, TAU); } for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; k.moveTo(52 * Math.cos(a) + 13, -34 + 7 * Math.sin(a)); k.ellipse(52 * Math.cos(a), -34 + 7 * Math.sin(a), 13, 2.6, 0, 0, TAU); } }));
+}

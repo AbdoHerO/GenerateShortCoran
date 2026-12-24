@@ -7,6 +7,7 @@ in story time, and those of a long film and of its reel: scenes that change, pla
 whose cuts fall in silences between two words, captions that say no line of the Quran. Never weaken a check to make a
 storyboard pass: fix the storyboard.
 """
+import re
 import sys
 from pathlib import Path
 
@@ -31,6 +32,12 @@ def film(sb, dur, ws, other, E):
                 if not ka or not kb: E(f"scene {i}: hug at {b.get('at')} needs who and with")
                 elif "boy" not in (ka, kb) and "girl" not in (ka, kb) and (ka in PV.FEMALE) != (kb in PV.FEMALE): E(f"scene {i}: a man and a woman never touch (hug at {b.get('at')})")
             if b.get("do") == "exit" and b.get("to") not in ("left", "right"): E(f"scene {i}: exit without to left|right at {b.get('at')}")
+        for p in s.get("props", []):
+            k, look, text = p.get("kind"), p.get("look"), p.get("text")
+            if (k in ("censer", "handbag") or look or text) and sb.get("style") != "cinematic_25d": E(f"scene {i}: {k}: censer, handbag, \"look\" and \"text\" exist only in the 2.5D style")
+            if k in ("mail_coat", "mudbrick", "date") and sb.get("style") != "shadow_play": E(f"scene {i}: {k} exists only in the shadow style")
+            if look is not None and (k, look) != ("door", "iron"): E(f"scene {i}: {k}: \"look\" is only \"iron\", for a door")
+            if text is not None and (k != "contract" or not re.fullmatch("[0-9]{1,4}", str(text))): E(f"scene {i}: {k}: \"text\" is a number of 1 to 4 digits, for a contract")
         # people on stage at once: each needs room to be seen
         xs = sorted((c.get("x", 540), k) for k, c in s.get("cast", {}).items() if not c.get("hidden"))
         for (a, ka), (b, kb) in zip(xs, xs[1:]):

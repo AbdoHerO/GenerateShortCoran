@@ -3713,7 +3713,7 @@
     {
      "at": 183.1,
      "do": "shot",
-     "shot": "close",
+     "shot": "medium",
      "on": "B",
      "side": 0.3,
      "drift": "in"
@@ -3767,8 +3767,11 @@
     {
      "at": 190.1,
      "do": "shot",
-     "shot": "close",
-     "on": "R1",
+     "shot": "medium",
+     "on": [
+      "R1",
+      "T"
+     ],
      "side": -0.3,
      "drift": "in"
     },
@@ -3782,7 +3785,7 @@
     {
      "at": 191.2,
      "do": "shot",
-     "shot": "close",
+     "shot": "medium",
      "on": "R2",
      "side": 0.3,
      "drift": "in"
@@ -3797,7 +3800,7 @@
     {
      "at": 192.4,
      "do": "shot",
-     "shot": "close",
+     "shot": "medium",
      "on": "B",
      "side": -0.3,
      "drift": "in"
@@ -3995,7 +3998,7 @@
      "at": 204.2,
      "do": "walk_to",
      "who": "R3",
-     "x": 905,
+     "x": 880,
      "dur": 1.7
     },
     {
@@ -4059,16 +4062,20 @@
     },
     {
      "at": 208.0,
-     "do": "walk_to",
+     "do": "enter",
      "who": "T",
-     "x": 1010,
-     "dur": 1.2
+     "from": "right",
+     "x": 985,
+     "dur": 1.6
     },
     {
      "at": 209.1,
      "do": "shot",
-     "shot": "medium",
-     "on": "T",
+     "shot": "full",
+     "on": [
+      "B",
+      "T"
+     ],
      "side": -0.3,
      "drift": "in"
     },
@@ -4096,8 +4103,8 @@
      "at": 212.8,
      "do": "walk_to",
      "who": "T",
-     "x": 925,
-     "dur": 0.5
+     "x": 950,
+     "dur": 0.4
     },
     {
      "at": 213.0,
@@ -4127,7 +4134,14 @@
      "p": "stand"
     },
     {
-     "at": 214.0,
+     "at": 214.05,
+     "do": "walk_to",
+     "who": "B",
+     "x": 762,
+     "dur": 0.3
+    },
+    {
+     "at": 214.4,
      "do": "face",
      "who": "B",
      "dir": 1
@@ -4135,7 +4149,7 @@
     {
      "at": 214.5,
      "do": "shot",
-     "shot": "full",
+     "shot": "medium",
      "on": [
       "B",
       "T"
@@ -4158,9 +4172,9 @@
     {
      "at": 217.2,
      "do": "shot",
-     "shot": "medium",
+     "shot": "close",
      "on": "T",
-     "side": 0.3,
+     "side": 0.2,
      "drift": "in"
     },
     {
