@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-114859.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - العفو على الباب - s02w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_bahili",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "حضر جلد الإمام أحمد.. ثم جاء يطرق بابه في آخر أيامه يطلب العفو"
+    },
+    {
+     "label": "YouTube description",
+     "text": "جلد الإمام أحمد بن حنبل جلدا شديدا في المحنة المعروفة بفتنة خلق القرآن. وفي آخر أيامه طرق بابه رجل ممن حضروا ضربه، وقال لابنه: استسمح لي من أبيك. فماذا يقول المظلوم لمن ظلمه؟\n\nقصة قصيرة عن العفو: من يعفو لا يضيع حقه، بل يطلب أجره ممن هو أكرم. فهل بينك وبين أحد باب مغلق تستطيع أن تفتحه اليوم؟\n\n⏱️ فصول القصة:\n0:00 المحنة\n0:17 طرق على الباب\n0:56 سؤال الابن\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nImam Ahmad ibn Hanbal was cruelly flogged in the trial about the Quran. In his last days a man who had been present at his flogging knocked at his door and asked the son to beg his father's forgiveness. A short story about the beauty of forgiveness, told in the style of an Arab shadow theatre.\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Stories from Our Heritage» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #StoriesFromOurHeritage"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص من التراث, قصص مؤثرة, قصص وعبر, الإمام أحمد بن حنبل, فتنة خلق القرآن, العفو, التسامح, قصص العلماء, قصص إسلامية, خيال الظل, Imam Ahmad, forgiveness, Islamic history, Islamic stories, shadow theatre"
+    },
+    {
+     "label": "Note",
+     "text": "«العفو على الباب» · قصص حقيقية · s02w\nالشيخ عبد الرحمن الباهلي\nRecording 677.6–778.8 s · Imam Ahmad ibn Hanbal was cruelly flogged for his belief. In his last days one of the floggers knocks at his door and asks the son: « ask your father to forgive me. » The answer comes at once: « I have forgiven him, for God alone. » The son is astonished: so simply? And his father explains whose reward lies with God Himself. To forgive is not to lose one's right but to change the one who pays it.\n\nFor the reviewer: Imam Ahmad is a scholar after the Companions: a faceless old man is allowed. Flogging heard, never shown. The saying about the caller on the Day of Resurrection is known from al-Hasan al-Basri: not presented as a hadith. Quran words have no captions.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-bahili",
+    "desktop-16x9",
+    "shadow_play",
+    "s02w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "s02w · stories_bahili · video sha256 5f3a3f3f5035",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s02w/pub/qisas_s02w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s02w/pub/qisas_s02w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s02w/pub/qisas_s02w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s02w/pub/qisas_s02w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - العفو على الباب - s02r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_bahili",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🚪 حضر جلده يوم المحنة.. ويقف الآن على بابه\n\nفي آخر أيام الإمام أحمد بن حنبل طرق الباب رجل ممن حضروا جلده. لم يطلب إلا كلمة واحدة: أن يعفو عنه. فجاء العفو من فراش المرض، ومعه سبب لا ينسى.\n\nلو كنت مكان الابن، ماذا كنت ستقول؟ 👇\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #الإمام_أحمد #العفو #قصص_وعبر\n\n━━━━━━━━━━━━\n\n🚪 He was there when the Imam was flogged. Now he stands at his door\n\nIn the last days of Imam Ahmad ibn Hanbal, a man who had been present at his flogging knocks at his door. He asks for one thing only: to be forgiven. The pardon comes from the sickbed, and with it a reason you will not forget.\n\nWhat would you have said in the son's place? 👇\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Stories from Our Heritage» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromOurHeritage #Storytelling #IslamicHistory #Forgiveness #ImamAhmad #IslamicStories"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🚪 حضر جلده يوم المحنة.. ويقف الآن على بابه\n\nفي آخر أيام الإمام أحمد بن حنبل طرق الباب رجل ممن حضروا جلده. لم يطلب إلا كلمة واحدة: أن يعفو عنه. فجاء العفو من فراش المرض، ومعه سبب لا ينسى.\n\nلو كنت مكان الابن، ماذا كنت ستقول؟ 👇\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #الإمام_أحمد #العفو #قصص_وعبر\n\n━━━━━━━━━━━━\n\n🚪 He was there when the Imam was flogged. Now he stands at his door\n\nIn the last days of Imam Ahmad ibn Hanbal, a man who had been present at his flogging knocks at his door. He asks for one thing only: to be forgiven. The pardon comes from the sickbed, and with it a reason you will not forget.\n\nWhat would you have said in the son's place? 👇\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Stories from Our Heritage» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromOurHeritage #Storytelling #IslamicHistory #Forgiveness #ImamAhmad #IslamicStories"
+    },
+    {
+     "label": "YouTube title",
+     "text": "العفو على الباب | قصص من التراث #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🚪 حضر جلده يوم المحنة.. ويقف الآن على بابه\n\nفي آخر أيام الإمام أحمد بن حنبل طرق الباب رجل ممن حضروا جلده. لم يطلب إلا كلمة واحدة: أن يعفو عنه. فجاء العفو من فراش المرض، ومعه سبب لا ينسى.\n\nلو كنت مكان الابن، ماذا كنت ستقول؟ 👇\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #الإمام_أحمد #العفو #قصص_وعبر\n\n━━━━━━━━━━━━\n\n🚪 He was there when the Imam was flogged. Now he stands at his door\n\nIn the last days of Imam Ahmad ibn Hanbal, a man who had been present at his flogging knocks at his door. He asks for one thing only: to be forgiven. The pardon comes from the sickbed, and with it a reason you will not forget.\n\nWhat would you have said in the son's place? 👇\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Stories from Our Heritage» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromOurHeritage #Storytelling #IslamicHistory #Forgiveness #ImamAhmad #IslamicStories"
+    },
+    {
+     "label": "Note",
+     "text": "«العفو على الباب» · قصص حقيقية · s02r\nالشيخ عبد الرحمن الباهلي\nRecording 677.6–778.8 s · Imam Ahmad ibn Hanbal was cruelly flogged for his belief. In his last days one of the floggers knocks at his door and asks the son: « ask your father to forgive me. » The answer comes at once: « I have forgiven him, for God alone. » The son is astonished: so simply? And his father explains whose reward lies with God Himself. To forgive is not to lose one's right but to change the one who pays it.\n\nFor the reviewer: Imam Ahmad is a scholar after the Companions: a faceless old man is allowed. Flogging heard, never shown. The saying about the caller on the Day of Resurrection is known from al-Hasan al-Basri: not presented as a hadith. Quran words have no captions.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-bahili",
+    "reel-9x16",
+    "shadow_play",
+    "s02r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "s02r · stories_bahili · video sha256 f3df97e3c12a",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s02r/pub/qisas_s02r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s02r/pub/qisas_s02r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s02r/pub/qisas_s02r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s02r/pub/qisas_s02r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "s02w",
+  "s02r"
+ ],
+ "_video_sha256": {
+  "s02w": "5f3a3f3f5035cacde7983384bca5aa377deec3a6aed7f813bcc2b8f61326e65e",
+  "s02r": "f3df97e3c12a67bcf86a21a1e9d69a10d77105c4db08cd372f67cba01974f697"
+ }
+}
