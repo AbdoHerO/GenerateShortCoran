@@ -7,14 +7,14 @@ import { edges, inD, cut, lantern, litLantern } from './style_25d_places.js';
 
 const MUD = '#c79a6c', WOOD = '#6f4a30';
 // an uneven mud-brick wall: patches of plaster, a few open courses of brick, a soft worn edge at the top
-function mud(x, R, X, Y, w, Yb, c, o = {}) {
+export function mud(x, R, X, Y, w, Yb, c, o = {}) {
   const top = [[X, Yb], [X, Y + 6]]; for (let a = X; a <= X + w; a += 34) top.push([Math.min(a, X + w), Y + (R() - 0.5) * 9]); top.push([X + w, Y + 5], [X + w, Yb]); mat(x, R, poly(top), c, [X, Y, w, Yb - Y], { n: Math.min(900, (w * (Yb - Y)) / 420), s1: 13, blobs: 12, form: [X, 0, X + w, 0, o.side ?? 0.14] });
   for (let i = 0; i < (o.bricks ?? 3); i++) { const bx = X + R() * (w - 110), by = Y + 40 + R() * (Yb - Y - 160); for (let j = 0; j < 4; j++) for (let k = 0; k < 3; k++) if (R() > 0.24) { x.fillStyle = rgba(R() < 0.5 ? dk(c, 0.24) : lt(c, 0.14), 0.7); x.fill(box(bx + k * 32 + (j % 2) * 14, by + j * 15, 28, 11, 3)); } } fade(x, X, Yb - 70, w, 70, '#4a2e1c', 0, 0.34);
 }
 // roof beams that stick out of the wall
-const beams = (x, X, Y, n, dx) => { for (let i = 0; i < n; i++) { fade(x, X + i * dx - 5, Y + 6, 12, 34, '#2a160c', 0.45, 0); x.fillStyle = '#4e3322'; x.fill(oval(X + i * dx, Y, 7.5, 7.5)); x.fillStyle = '#8a6242'; x.fill(oval(X + i * dx - 1, Y - 1, 5, 5)); } };
+export const beams = (x, X, Y, n, dx) => { for (let i = 0; i < n; i++) { fade(x, X + i * dx - 5, Y + 6, 12, 34, '#2a160c', 0.45, 0); x.fillStyle = '#4e3322'; x.fill(oval(X + i * dx, Y, 7.5, 7.5)); x.fillStyle = '#8a6242'; x.fill(oval(X + i * dx - 1, Y - 1, 5, 5)); } };
 // a wooden door with nails, in an arched frame of light plaster
-function oldDoor(x, R, X, Yb, w, h, c = WOOD, fr = '#e0c29a') {
+export function oldDoor(x, R, X, Yb, w, h, c = WOOD, fr = '#e0c29a') {
   mat(x, R, archP(X - 16, Yb - h - 22, w + 32, h + 22), fr, [X - 16, Yb - h - 22, w + 32, h + 22], { n: 60 }); x.fillStyle = '#2a1a12'; x.fill(archP(X - 3, Yb - h - 5, w + 6, h + 5)); const p = archP(X, Yb - h, w, h); mat(x, R, p, c, [X, Yb - h, w, h], { n: 90, ang: 1.57, angJ: 0.05, el: 11, form: [X, 0, X + w, 0, 0.3] }); x.save(); x.clip(p); for (let i = 1; i < 5; i++) line(x, [[X + (w * i) / 5, Yb - h], [X + (w * i) / 5, Yb]], '#1e100a', i === 2 || i === 3 ? 1.5 : 2.4, 0.5);
   for (const u of [0.2, 0.52, 0.82]) { x.fillStyle = dk(c, 0.3); x.fillRect(X, Yb - h * (1 - u) - 6, w, 13); for (let i = 0; i < 7; i++) { x.fillStyle = '#c9a468'; x.fill(oval(X + ((i + 0.5) * w) / 7, Yb - h * (1 - u), 2.8, 2.8)); } } x.restore(); x.strokeStyle = '#c9a468'; x.lineWidth = 3; x.stroke(oval(X + w * 0.68, Yb - h * 0.42, 7, 8));
 }
@@ -27,7 +27,7 @@ const oilFlame = (x, X, Y, s, a) => { if (a < 0.02) return; const u = X + 32 * s
 const matStraw = (x, R, xa, xb, da, db, c) => { const p = fq(xa, xb, da, db), [ax, ay] = at(xa, 0, db), [bx, by] = at(xb, 0, da); mat(x, R, p, c, [Math.min(ax, at(xa, 0, da)[0]), ay, Math.max(bx, at(xb, 0, db)[0]) - ax + 60, by - ay], { n: 300, ang: 0, angJ: 0.03, el: 14 }); x.save(); x.clip(p); for (let i = 0; i <= 9; i++) x.fillStyle = rgba(i % 3 ? dk(c, 0.35) : '#9a4a34', 0.45), x.fill(fq(lerp(xa, xb, i / 9) - 5, lerp(xa, xb, i / 9) + 5, da, db)); for (let d = da; d < db; d += 0.09) line(x, [at(xa, 0, d), at(xb, 0, d)], dk(c, 0.4), 1.4, 0.3); x.restore(); };
 
 // what an opening w = [X, Y, w, h] in the wall at depth wd shows: sky and `paint` at depth d, as far to the sides as the camera needs
-const beyond = (w, wd, d, paint) => { const b = WIDE ? [w[0] - 900, w[1] - 480, w[0] + w[2] + 900, w[1] + w[3] + 560] : [w[0] - 330, w[1] - 260, w[0] + w[2] + 330, w[1] + w[3] + 300], o = WIDE ? { win: w, wd, res: 0.5 } : {}; return [{ ...sky(b), ...o }, { d, b, hz: 1, ...o, paint: (x, R, em) => paint(x, R, em, b) }]; };
+export const beyond = (w, wd, d, paint) => { const b = WIDE ? [w[0] - 900, w[1] - 480, w[0] + w[2] + 900, w[1] + w[3] + 560] : [w[0] - 330, w[1] - 260, w[0] + w[2] + 330, w[1] + w[3] + 300], o = WIDE ? { win: w, wd, res: 0.5 } : {}; return [{ ...sky(b), ...o }, { d, b, hz: 1, ...o, paint: (x, R, em) => paint(x, R, em, b) }]; };
 
 // what an early house keeps instead of books: a pile of folded cloths, a clay bowl, a waterskin on its peg, a mat rolled up and tied
 function cloths(x, R, X, Yb, w, h, cols) {

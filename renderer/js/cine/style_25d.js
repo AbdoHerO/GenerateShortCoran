@@ -10,11 +10,12 @@ import { SETS, G1 } from './style_25d_sets.js';
 import { DRESS } from './style_25d_wide.js';
 import { PLACES } from './style_25d_places.js';
 import { OLD_PLACES } from './style_25d_old.js';
+import { DARK_PLACES } from './style_25d_dark.js';
 import { lying, person } from './style_25d_people.js';
 import { sprite, held, lampOf, rim } from './style_25d_props.js';
 import { idlePose, walkPose } from '../puppet.js';
 
-let K, tidy = false, OPEN = false; const ALL = { ...SETS, ...PLACES, ...OLD_PLACES };
+let K, tidy = false, OPEN = false; const ALL = { ...SETS, ...PLACES, ...OLD_PLACES, ...DARK_PLACES };
 // ---------------------------------------------------------------- the hour: sky, sun, ambient (outdoors, indoors), key, window light, lamps, air
 const MOOD = {
   day: { top: '#3f84ba', mid: '#8dbedb', hor: '#f3e9d2', sun: [850, 130], sunC: '#fff7e0', sunA: 0.7, disc: 0, stars: 0, ambO: [0.6, 0.65, 0.74], ambI: [0.5, 0.51, 0.55], key: '#ffeccb', keyA: 0.56, win: '#fff0d2', winA: 0.86, lamp: 0, air: '#d5e3e8', hz: 0.62, edge: '#fff4dc', edgeA: 0.6, sh: 0.4 },
@@ -117,9 +118,9 @@ const swap = (L) => ({ ...L, l: L.r, r: L.l, rl: L.rr, rr: L.rl });
 // where someone who lies down lies: on a bed or a stretcher near by, on the bed that stands in the set, on the sofa or on the floor. fl = the side the
 // figure faces (its head is at -x), so that the head comes on the pillow whatever `dir` says; off = distance of the pillow from the middle
 // props that stand behind the people of their lane (so does a load on a shoulder: core.js puts it 0.01 behind the one who carries it)
-const BACK = new Set('door frame clock window bed mirror tree lamp chair bench prayer_rug stairs circles sun moon cloud tent palm well bus pickup ambulance boat camel cow wheelchair stretcher cradle fire bicycle monitor'.split(' '));
+const BACK = new Set('door frame clock window bed mirror tree lamp chair bench prayer_rug stairs circles sun moon cloud tent palm well bus pickup truck ambulance boat camel cow wheelchair stretcher cradle fire bicycle monitor'.split(' '));
 // where wheels and feet touch the ground: [half width of the dark spot, x in the units of the base drawings]
-const FEET = { ...(WIDE ? { car: [58, [-141, 144]] } : {}), bus: [66, [-196, 192]], pickup: [60, [-142, 146]], ambulance: [64, [-180, 182]], bicycle: [34, [-84, 86]], camel: [42, [-172, -126, 126]], cow: [36, [-122, 84]], sheep: [24, [-30, 34]], stretcher: [26, [-118, 118]] };
+const FEET = { ...(WIDE ? { car: [58, [-141, 144]], truck: [64, [-204, 188]] } : {}), bus: [66, [-196, 192]], pickup: [60, [-142, 146]], ambulance: [64, [-180, 182]], bicycle: [34, [-84, 86]], camel: [42, [-172, -126, 126]], cow: [36, [-122, 84]], sheep: [24, [-30, 34]], stretcher: [26, [-118, 118]] };
 const BED = { bedroom: [824, 0.42, '#5f8790'], hospital: [824, 0.42, '#86b3ad'], home: [764, 0.42, '#b5573c', 122, 205] }, MATS = new Set(['home', 'bedroom', 'majlis', 'camp', 'old_room', 'palace', 'rooftop', 'mosque_in', 'void', 'classroom']);
 function bedOf(S, v, a) {
   const p = v.props.filter((q) => (q.kind === 'bed' || q.kind === 'stretcher') && !q.holder && Math.abs(q.x - a.x) < 340 * q.s).sort((q, r) => Math.abs(q.x - a.x) - Math.abs(r.x - a.x))[0], b = BED[S.name], bed = p?.kind === 'bed';
@@ -153,7 +154,7 @@ function drawProp(g, S, v, p, C, W, blurPx) {
   if (p.kind === 'bars') { const L = lightAt(S, W, v, 540, 400, p.depth), k = C.k(p.depth); g.save(); g.globalAlpha = p.alpha; const col = (h) => css(L3(h).map((q, i) => q * L.m[i] * 1.2)); for (let i = WIDE ? -16 : -9; i <= (WIDE ? 16 : 9); i++) { const X = C.X(540 + i * 124, p.depth), w = 20 * k; if (X < V.x0 - w || X > V.x1 + w) continue; const q = g.createLinearGradient(X - w / 2, 0, X + w / 2, 0); q.addColorStop(0, col('#141219')); q.addColorStop(0.3, col('#8b8792')); q.addColorStop(0.55, col('#4b4853')); q.addColorStop(1, col('#131118')); g.fillStyle = q; g.fillRect(X - w / 2, -10, w, C.Y(0, p.depth) + 10); } for (const y of [60, 760]) { const Y = C.Y(y, p.depth); g.fillStyle = col('#55515c'); g.fillRect(V.x0 - 10, Y, V.w + 20, 26 * k); g.fillStyle = col('#9a95a2'); g.fillRect(V.x0 - 10, Y, V.w + 20, 5 * k); } g.restore(); return; }
   const k = C.k(p.depth) * p.s, X = C.X(p.x, p.depth), Y = C.Y(p.y, p.depth) + (v.actors.some((a) => p.y > 200 && p.depth === a.depth && Math.abs(p.x - a.x) < 40) ? 15 * C.k(p.depth) : 0), L0 = lightAt(S, W, v, p.x, p.y + 120, p.depth, p), L = p.dir < 0 ? swap(L0) : L0, y0 = C.Y(0, p.depth);
   g.save(); g.globalAlpha = p.alpha; const wide = { bed: 300, car: WIDE ? 430 : 330, bull: 260, table: 130, desk: 190, bench: 180, door: 160, stairs: 260, bridge: 380, seesaw: 90, tree: 90, mirror: 110, plant: 60, chair: 66, lamp: 50, gift: 66, bag: 74, laptop: 100,
-    water_jar: 66, boat: 390, bus: 560, pickup: 430, ambulance: 520, plane: 300, bicycle: 250, fire: 170, camel: 330, sheep: 120, cow: 300, cat: 74, puppies: 130, baby: 110, cradle: 150, wheelchair: 140, medicine: 110, honey: 44, tray: 140, bread: 56, dates: 50, basket: 84, envelope: 90, photo: 86, scroll: 100, flowers: 50, cloak: 116, censer: 44, handbag: 72, ring: 60, purse: 84, oil_lamp: 60, well: 200, tent: 640, palm: 120, shovel: 80, crate: 140, firewood: 150, monitor: 120, stretcher: 280, microphone: 90 }[p.kind] ?? 70;
+    water_jar: 66, boat: 390, bus: 560, pickup: 430, truck: 620, ambulance: 520, plane: 300, bicycle: 250, fire: 170, camel: 330, sheep: 120, cow: 300, cat: 74, puppies: 130, baby: 110, cradle: 150, wheelchair: 140, medicine: 110, honey: 44, tray: 140, bread: 56, dates: 50, basket: 84, envelope: 90, photo: 86, scroll: 100, flowers: 50, cloak: 116, censer: 44, handbag: 72, ring: 60, purse: 84, oil_lamp: 60, well: 200, tent: 640, palm: 120, shovel: 80, crate: 140, firewood: 150, monitor: 120, stretcher: 280, microphone: 90 }[p.kind] ?? 70;
   const feet = p.y < 40 && !(p.kind === 'camel' && p.state > 0.4) && (p.look === 'form' ? [46, [-113, 113]] : FEET[p.kind]), flat = ['clock', 'frame', 'window', 'lantern', 'cloud', 'sun', 'moon', 'heart', 'circles', 'balloon', 'lightbulb', 'prayer_rug'].includes(p.kind), hgt = clamp(1 - p.y / 500); if (feet) { shadow(g, X, y0, wide * k * 0.92, wide * k * 0.045 + 3, 0.42); for (const f of feet[1]) shadow(g, X + f * 1.862 * k * p.dir, y0 + 1, feet[0] * k, feet[0] * k * 0.2, 0.62); }
   else if (!(p.kind === 'clock' || p.kind === 'frame' || p.kind === 'window')) shadow(g, X - L.bal * p.y * 0.12, p.y > 90 && p.y < 260 && !flat ? Y : y0, wide * k * (flat ? 0.8 : 1), wide * k * 0.13 + 3, (flat ? 0.3 : 0.6) * (p.y > 90 && !flat && !(OPEN && p.y >= 260) ? 0.7 : hgt));
   else { g.globalAlpha = p.alpha * 0.4; shadow(g, X + 10 * k, Y - 58 * k, 82 * k, 84 * k, 0.8); g.globalAlpha = p.alpha; }
@@ -164,7 +165,7 @@ function drawProp(g, S, v, p, C, W, blurPx) {
   const q = lampOf(p); if (q && q[3] > 0.03) { const fl = 0.93 + 0.07 * K.n1(v.tau * 6, p.id.charCodeAt(0)); K.glow(g, X, C.Y(p.y + q[0], p.depth), q[1] * 0.62 * C.k(p.depth), q[2], q[3] * 0.72 * fl * (0.35 + 0.65 * L.dark) * p.alpha); }
 }
 // headlights: a cone of light in front of the car, its pool on the road; the ambulance adds its blue lamps, which flash in turn as in the drawing
-const HEAD = { car: [228, -84], bus: [301, -102], pickup: [235, -98], ambulance: [273, -106] };
+const HEAD = { car: [228, -84], truck: [290, -110], bus: [301, -102], pickup: [235, -98], ambulance: [273, -106] };
 function headlights(g, X, Y, k, p, tau, dark) {
   const f = 1.862 * k, D = p.dir < 0 ? -1 : 1, a = clamp(p.state) * dark * p.alpha * (p.kind === 'ambulance' ? 0.6 : 1), x = X + HEAD[p.kind][0] * f * D, y = Y + HEAD[p.kind][1] * f; g.save(); g.globalCompositeOperation = 'screen'; g.filter = `blur(${(7 * k).toFixed(1)}px)`;
   const q = g.createLinearGradient(x, 0, x + D * 620 * k, 0); q.addColorStop(0, rgba('#ffe9b0', 0.62 * a)); q.addColorStop(0.35, rgba('#ffe0a0', 0.24 * a)); q.addColorStop(1, 'rgba(255,220,150,0)'); g.fillStyle = q; g.beginPath(); g.moveTo(x, y - 14 * k); g.lineTo(x + D * 620 * k, y - 120 * k); g.lineTo(x + D * 620 * k, Y + 60 * k); g.lineTo(x, y + 16 * k); g.fill(); g.restore();
@@ -193,7 +194,7 @@ export default {
   // (clips e, m, r, t, s, j + number) a glass that is at state 1 at some moment holds milk; the older films keep their water, and the car of the street its old form
   // tidy: the street of the reels without its near post
   // OPEN (variant {"open": true} on the first scene, for the whole film): the floor shadow of a thing hung high fades with its height
-  async init(k, D, SC) { K = k; const story = /^[emrtsj]\d/.test(D.id); tidy = story; OPEN = D.scenes.some((s) => s.variant?.open); SC.forEach((S, i) => { for (const p of D.scenes[i].props || []) { const q = S.props[p.id]; q.look = p.kind === 'door' ? p.look : p.kind === 'contract' && p.text ? 'sheet:' + p.text : p.kind === 'car' && WIDE ? p.look : p.kind === 'car' && story && S.set !== 'street' ? 'form' : p.kind === 'tray' && p.state != null ? 'dish' : p.kind === 'glass' && story && q.st.some(([, s]) => s === 1) ? 'milk' : undefined; } }); },
+  async init(k, D, SC) { K = k; const story = /^[emrtsj]\d/.test(D.id); tidy = story; OPEN = D.scenes.some((s) => s.variant?.open); SC.forEach((S, i) => { for (const p of D.scenes[i].props || []) { const q = S.props[p.id]; q.look = p.kind === 'door' ? p.look : p.kind === 'contract' && p.text ? 'sheet:' + p.text : (p.kind === 'car' || p.kind === 'truck') && WIDE ? p.look : p.kind === 'car' && story && S.set !== 'street' ? 'form' : p.kind === 'lantern' && D.id[0] === 'j' && (p.y || 0) < 130 ? 'stand' : p.kind === 'tray' && p.state != null ? 'dish' : p.kind === 'glass' && story && q.st.some(([, s]) => s === 1) ? 'milk' : undefined; } }); },
   project(v, x, y, d) { const C = camera(v); return { x: C.X(x, d), y: C.Y(y, d), k: C.k(d) }; },
   draw(g, SC, v) {
     for (const p of v.props) p.look = v.S.props[p.id].look;

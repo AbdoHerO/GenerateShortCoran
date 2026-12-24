@@ -3,12 +3,63 @@
  "clips": [
   {
    "id": "j01",
-   "start": 0.0,
-   "end": 1434.7,
-   "cut": [],
-   "title": "episode 114, a soldier's story",
-   "style": "",
-   "idea": ""
+   "start": 47.41,
+   "end": 1354.15,
+   "cut": [
+    [
+     58.77,
+     118.67
+    ],
+    [
+     150.5,
+     157.13
+    ],
+    [
+     172.07,
+     181.47
+    ],
+    [
+     306.27,
+     327.48
+    ],
+    [
+     358.32,
+     370.51
+    ],
+    [
+     375.85,
+     377.66
+    ],
+    [
+     487.12,
+     498.52
+    ],
+    [
+     1219.12,
+     1237.68
+    ],
+    [
+     1270.44,
+     1293.23
+    ],
+    [
+     1308.33,
+     1316.36
+    ],
+    [
+     1335.17,
+     1343.82
+    ]
+   ],
+   "title": "سجن القلعة المهجورة",
+   "style": "cinematic_25d",
+   "idea": "Iraq, 1996: a battalion camps by an abandoned stone fort. A soldier sees something in the wadi, nobody believes him, until the corporal meets it himself.",
+   "snapped": true,
+   "duration": 1119.75,
+   "series": "قصص رعب",
+   "series_en": "Horror Stories",
+   "credit": "يرويها علي التميمي",
+   "credit_en": "Told by Ali Al-Tamimi"
   }
  ]
 }

@@ -20,7 +20,7 @@ OUT = ROOT / "out" / "tales"
 NAMES = {"stories_mashari": ("الشيخ بدر المشاري", "Sheikh Badr Al-Mashari"), "stories_nabulsi": ("د. محمد راتب النابلسي", "Dr Muhammad Ratib An-Nabulsi"),
          "stories_tamimi": ("علي التميمي · برنامج الأجاويد", "Ali Al-Tamimi · Al-Ajawid programme"), "stories_bahili": ("الشيخ عبد الرحمن الباهلي", "Sheikh Abdulrahman Al-Bahili")}
 SEP, HANDLE = "━━━━━━━━━━━━", "@without_riya2"
-COLORS = {"قصص حقيقية": "#7A2B2B", "Desktop 16:9": "#1D4ED8", "Reel 9:16": "#0F766E", "Needs review": "#CA8A04"}
+COLORS = {"قصص رعب": "#312E4A", "قصص حقيقية": "#7A2B2B", "Desktop 16:9": "#1D4ED8", "Reel 9:16": "#0F766E", "Needs review": "#CA8A04"}
 arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 
 
@@ -37,6 +37,9 @@ def stamp(t):
 def tags(L, clip):
     """Every hashtag once; « true stories » only for the stories that are told as true ones."""
     return " ".join(dict.fromkeys(x for x in L if not (clip.get("series") and x in ("#قصص_حقيقية", "#TrueStories"))))
+
+
+horror = lambda clip: clip.get("series") == "قصص رعب"            # ids j…: docs/podcast_reels/HORROR_PRODUCTION.md
 
 
 def texts(project, clip, fmt, title):
@@ -57,7 +60,7 @@ def texts(project, clip, fmt, title):
     ch = y.get("chapters") or []
     lines = [f"{stamp(0 if i == 0 else t + T.COVER)} {name}" for i, (t, name) in enumerate(ch)]     # YouTube wants the first chapter at 0:00
     body = "\n\n".join([*y["ar"], *(["⏱️ فصول القصة:\n" + "\n".join(lines)] if len(ch) >= 3 else []), f"🎙️ {ar}\n🎬 سلسلة «{ser}»\n📲 تابعنا على إنستغرام: {HANDLE}",
-                        SEP, y["en"], f"🎙️ {en}\n🎬 «{ser_en}» series · illustrated film, original voice\n📲 Instagram: {HANDLE}", f"{tag} #قصص_مؤثرة {tag_en}"])
+                        SEP, y["en"], f"🎙️ {en}\n🎬 «{ser_en}» series · illustrated film, original voice\n📲 Instagram: {HANDLE}", f"{tag} {'#قصص_مرعبة #رعب' if horror(clip) else '#قصص_مؤثرة'} {tag_en}"])
     if len(y["title"]) > 100 or len(body) > 4900:
         raise SystemExit(f"{clip['id']}: YouTube title or description too long ({len(y['title'])}, {len(body)})")
     return [{"label": "YouTube title", "text": y["title"]}, {"label": "YouTube description", "text": body}, {"label": "YouTube tags", "text": ", ".join(x for x in y.get("tags", []) if not (clip.get("series") and x in ("قصص حقيقية", "true stories")))[:480]}]
@@ -65,16 +68,16 @@ def texts(project, clip, fmt, title):
 
 def creative(key, rel, d, project, clip):
     fmt, wide = rel["format"], rel["format"] == "wide"
-    ver = key.partition("@v")[2]
-    note = "\n".join([f"«{rel['title']}» · قصص حقيقية · {rel['id']}", teller(project, clip)[0], f"Recording {clip['start']:.1f}–{clip['end']:.1f} s · {clip['idea']}", "",
+    ver, ser = key.partition("@v")[2], clip.get("series") if horror(clip) else "قصص حقيقية"
+    note = "\n".join([f"«{rel['title']}» · {ser} · {rel['id']}", teller(project, clip)[0], f"Recording {clip['start']:.1f}–{clip['end']:.1f} s · {clip['idea']}", "",
                       f"For the reviewer: {clip.get('review', '')}", f"Audio rights: {PC.source(project).get('rights', '')}",
                       ("Desktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short." if wide else "Reel (9:16): Instagram, Facebook, TikTok, YouTube Shorts."),
                       "Check the captions by ear (speech recognition of dialect): see the review sheet."])
     U = lambda n, new: str(PP.unique(d, n, f"qisas_{rel['id']}{new}"))
-    return {"name": f"قصص حقيقية - {rel['title']} - {rel['id']}" + (f" - v{ver}" if ver else ""), "category": "MARKETING_VIDEO",
-            "folder": f"stories/{'desktop' if wide else 'reels'}/{project}", "badges": ["قصص حقيقية", "Desktop 16:9" if wide else "Reel 9:16", "Needs review"],
+    return {"name": f"{ser} - {rel['title']} - {rel['id']}" + (f" - v{ver}" if ver else ""), "category": "MARKETING_VIDEO",
+            "folder": f"{'horror' if horror(clip) else 'stories'}/{'desktop' if wide else 'reels'}/{project}", "badges": [ser, "Desktop 16:9" if wide else "Reel 9:16", "Needs review"],
             "channels": ["YOUTUBE"] if wide else ["INSTAGRAM", "FACEBOOK", "TIKTOK", "YOUTUBE"], "copies": [*texts(project, clip, fmt, rel["title"]), {"label": "Note", "text": note}],
-            "tags": ["true-stories", project.replace("_", "-"), "desktop-16x9" if wide else "reel-9x16", rel["style"], rel["id"]], "keywords": ["true stories", "animated story", "faceless"],
+            "tags": ["horror-stories" if horror(clip) else "true-stories", project.replace("_", "-"), "desktop-16x9" if wide else "reel-9x16", rel["style"], rel["id"]], "keywords": ["horror stories" if horror(clip) else "true stories", "animated story", "faceless"],
             "description": f"{rel['id']} · {project} · video sha256 {rel['video_sha256'][:12]}",
             "files": [{"source": U(rel["video"], ".mp4")}, {"source": U(rel["preview"], "_preview.mp4"), "versionType": "PREVIEW"},
                       {"source": U(rel["cover"], "_cover.jpg"), "label": "Cover"}, {"source": U(rel["review"], "_review_sheet.pdf"), "label": "Review sheet"}]}

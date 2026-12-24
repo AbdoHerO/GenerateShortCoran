@@ -218,6 +218,10 @@ def cmd_join(sid, project, clip):
     sb["scenes"][0]["at"] = 0.0
     out = ROOT / "podcast" / project / "storyboard" / f"{sid}.json"
     save(out, sb)
+    cp = ROOT / "podcast" / project / "copy" / f"{sid}.json"
+    if not cp.exists():                                       # the texts for YouTube: written with the plan, polished by hand afterwards
+        cp.parent.mkdir(exist_ok=True)
+        save(cp, {"youtube": {**plan["copy"]["youtube"], "chapters": plan["chapters"]}})
     gate = subprocess.run([PY, "-I", "-X", "utf8", str(ROOT / "pipeline" / "tales_verify.py"), sid], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
     text = gate.stdout + gate.stderr
     save(d / "gate.json", {"first": first, "text": text})

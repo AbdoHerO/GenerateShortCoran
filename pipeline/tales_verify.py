@@ -42,13 +42,13 @@ def film(sb, dur, ws, other, E):
             elif b.get("who") in gone: E(f"scene {i}: {b['who']} left at {gone[b['who']]} and is invisible at {b.get('at')} ({b.get('do')}): bring him back with enter")
         for p in s.get("props", []):
             k, look, text = p.get("kind"), p.get("look"), p.get("text")
-            if (k in ("censer", "handbag") or look and k not in LOOK_3D or text) and sb.get("style") != "cinematic_25d": E(f"scene {i}: {k}: censer, handbag, \"look\" and \"text\" exist only in the 2.5D style")
+            if (k in ("censer", "handbag", "truck") or look and k not in LOOK_3D or text) and sb.get("style") != "cinematic_25d": E(f"scene {i}: {k}: censer, handbag, truck, \"look\" and \"text\" exist only in the 2.5D style")
             if k in ("mail_coat", "mudbrick", "date", "royal_cloak") and sb.get("style") != "shadow_play": E(f"scene {i}: {k} exists only in the shadow style")
             if k in ONLY_3D and sb.get("style") != "diorama_3d": E(f"scene {i}: {k} exists only in the miniature style")
             if k in LOOK_3D:
                 if look is not None and look not in LOOK_3D[k]: E(f"scene {i}: {k}: look is one of {', '.join(LOOK_3D[k])}")
                 if not (isinstance(p.get("count", 1), int) and 1 <= p.get("count", 1) <= 8): E(f"scene {i}: {k}: count is 1..8")
-            elif look is not None and (k, look) != ("door", "iron") and not (k == "car" and look in ("taxi", "white", "red", "black")): E(f"scene {i}: {k}: \"look\" is only \"iron\", for a door, and taxi, white, red or black, for a car")
+            elif look is not None and (k, look) != ("door", "iron") and not (k == "car" and look in ("taxi", "white", "red", "black")) and (k, look) != ("truck", "camel"): E(f"scene {i}: {k}: \"look\" is only \"iron\", for a door, taxi, white, red or black, for a car, and camel, for a truck")
             if text is not None and (k != "contract" or not re.fullmatch("[0-9]{1,4}", str(text))): E(f"scene {i}: {k}: \"text\" is a number of 1 to 4 digits, for a contract")
         # people on stage at once: each needs room to be seen
         xs = sorted((c.get("x", 540), k) for k, c in s.get("cast", {}).items() if not c.get("hidden"))
