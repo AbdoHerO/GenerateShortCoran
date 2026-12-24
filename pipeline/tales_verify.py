@@ -32,6 +32,11 @@ def film(sb, dur, ws, other, E):
                 if not ka or not kb: E(f"scene {i}: hug at {b.get('at')} needs who and with")
                 elif "boy" not in (ka, kb) and "girl" not in (ka, kb) and (ka in PV.FEMALE) != (kb in PV.FEMALE): E(f"scene {i}: a man and a woman never touch (hug at {b.get('at')})")
             if b.get("do") == "exit" and b.get("to") not in ("left", "right"): E(f"scene {i}: exit without to left|right at {b.get('at')}")
+        gone = {}
+        for b in sorted(s.get("beats", []), key=lambda b: b.get("at", 0)):
+            if b.get("do") == "exit": gone[b.get("who")] = b.get("at")
+            elif b.get("do") == "enter": gone.pop(b.get("who"), None)
+            elif b.get("who") in gone: E(f"scene {i}: {b['who']} left at {gone[b['who']]} and is invisible at {b.get('at')} ({b.get('do')}): bring him back with enter")
         for p in s.get("props", []):
             k, look, text = p.get("kind"), p.get("look"), p.get("text")
             if (k in ("censer", "handbag") or look or text) and sb.get("style") != "cinematic_25d": E(f"scene {i}: {k}: censer, handbag, \"look\" and \"text\" exist only in the 2.5D style")
