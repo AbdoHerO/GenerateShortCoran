@@ -43,15 +43,16 @@ export function skies(shots, setOf) {
 }
 
 // ---- the men who sit round the lamp and listen: [man, x, y, his wool, how soft]. Each looks at his light; the camera decides whether we see his back or his front.
+// Each breathes and turns his head in his own time (speed) and has his own size: no two of them move together.
 export const ROUND = [['seated1', -1.55, 0.55, 'a'], ['seated2', -0.85, 2.55, 'c'], ['seated2', 2.75, 2.45, 'b'], ['seated1', 3.25, -1.65, 'd'], ['seated2', -0.95, -2.20, 'b'], ['seated1', 2.25, -2.20, 'c'], ['seated1', -2.85, -1.75, 'b'], ['seated2', -3.10, -0.35, 'a'], ['seated2', 4.10, 1.40, 'a']];
 const HIDDEN = { e: [5], c: [3, 8] };                                                                        // a man who would sit behind or before his light in that view: nobody covers the name
 // the small lamp warms the side of a man that is turned to it (night)
 const warm = (api, at, turned) => (x, o) => { const m = api.project([at[0], at[1], 0.4]), l = api.project(LAMP), d = Math.hypot(at[0], at[1]), side = (Math.sign(l.x - m.x) || 1) * (turned ? -1 : 1), w = 0.60 * o.ppm, g = x.createLinearGradient(o.x + side * w, 0, o.x - side * w * 0.6, 0), a = 0.46 * Math.min(1, 2.1 / d); g.addColorStop(0, `rgba(255,168,88,${a})`); g.addColorStop(0.55, `rgba(255,150,70,${a * 0.30})`); g.addColorStop(1, 'rgba(255,140,60,0)'); x.globalCompositeOperation = 'source-atop'; x.fillStyle = g; x.fillRect(o.x - 1.2 * o.ppm, o.y - 1.3 * o.ppm, 2.4 * o.ppm, 1.5 * o.ppm); };
 export function round(P, st, id, hour, list = ROUND, o = {}) {
   const f = st.meta(id).f, n = Math.hypot(f[0], f[1]), F = [f[0] / n, f[1] / n], R = [F[1], -F[0]];
-  return list.filter((_, i) => list !== ROUND || !(HIDDEN[id] || []).includes(i)).map(([man, x, y, k, blur = 0]) => {
+  return list.map((q, i) => [...q.slice(0, 4), q[4] || 0, i]).filter((q) => list !== ROUND || !(HIDDEN[id] || []).includes(q[5])).map(([man, x, y, k, blur, i]) => {
     const v = [HIM[0] - x, HIM[1] - y], d = Math.hypot(...v), away = (v[0] * F[0] + v[1] * F[1]) / d > 0.12, right = v[0] * R[0] + v[1] * R[1] > 0;
-    const m = P.man(man, away ? 'sit' : 'listen', { at: [x, y] }, { grade: wool(CLOTHS[hour], k), blur, shadow: hour === 'day' ? 1 : 0, ...o }), turned = away ? !right : right, q = turned ? mirrored(m) : m;
+    const m = P.man(man, away ? 'sit' : 'listen', { at: [x, y] }, { grade: wool(CLOTHS[hour], k), blur, shadow: hour === 'day' ? 1 : 0, speed: 0.80 + 0.07 * (i * 4 % 7), h: (man === 'seated1' ? 1.755 : 1.70) * (0.97 + 0.012 * (i * 3 % 7)), ...o }), turned = away ? !right : right, q = turned ? mirrored(m) : m;
     return hour === 'night' ? { ...q, draw(c, api, me) { me.lit = warm(api, [x, y], turned); q.draw(c, api, me); } } : q;
   });
 }

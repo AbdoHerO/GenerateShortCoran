@@ -7,7 +7,7 @@ New movements, each one from the verses or the tafsir of the story:
   cover   a man in a cloak draws its edge across his face and holds it there (71:7: "they covered themselves with their clothes")
   talk    a chief speaks: one open hand at the height of the belt, small and calm (11:27, 11:32)
   sit     a simple man sits on the ground, seen from behind only (11:29: the believers; soft in the picture, never countable)
-  listen  the same two men seen from the front, their hands in their lap, no face: the people of Ibrahim who listen to him (6:76-79)
+  listen  the same two men seen from the front, no face; they breathe and slowly turn the head: the people of Ibrahim who listen to him (6:76-79)
 """
 import hashlib
 import sys
@@ -90,15 +90,19 @@ def a_laugh(t, w):
 def a_sit(t, w):
     """On the ground, the legs crossed before him, the hands in his lap; only his breath and a small move of the head."""
     u = float(sm(-3.4, -1.6, t)); s = math.sin(2 * math.pi * t / 3.8)
-    S = dict(pel=V(0, .02, -.775), pelR=V(0, 4, 0), spi=V(0, 9, 0), che=V(0, 6 - .9 * s, 0), hed=V(2.0 * s, 4 + .8 * s, 0), HL=V(.17, -.30, .40), HR=V(-.17, -.30, .40), PL=V(.9, .35, .1), PR=V(-.9, .35, .1), FL=V(-.7, -.6, -.35), FR=V(.7, -.6, -.35), NL=V(-.3, 0, -.95), NR=V(.3, 0, -.95),
+    S = dict(pel=V(0, .02, -.775), pelR=V(0, 4, 0), spi=V(0, 9, 0), che=V(0, 6 - .9 * s, 0), hed=V(*w.get("look", (0, 0, 0))) * .8 + V(4.0 * s, 4 + .8 * s, 0), HL=V(.17, -.30, .40), HR=V(-.17, -.30, .40), PL=V(.9, .35, .1), PR=V(-.9, .35, .1), FL=V(-.7, -.6, -.35), FR=V(.7, -.6, -.35), NL=V(-.3, 0, -.95), NR=V(.3, 0, -.95),
              AL=V(-.12, -.34, .10), AR=V(.12, -.30, .10), foL=V(58, 0, 0), foR=V(-58, 0, 0), shL=V(0, -.004, .004 * s), shR=V(0, -.004, .004 * s)); return mix(P_(), P_(**S), u)
 
 
 def a_listen(t, w):
-    """As a_sit, seen from the front (Ibrahim, Parts 1 and 2): he looks up a little at the one who speaks, his hands rest in his lap."""
-    p = a_sit(t, w); u = float(sm(-3.4, -1.6, t)); h = P.solve(p)["pelvis"][1]
-    S = dict(che=V(0, 3, 0), hed=V(3, -5, 2), cL=V(0), cR=V(0), HL=h + V(.055, -.285, .085), HR=h + V(-.060, -.262, .072), PL=V(.95, .20, -.15), PR=V(-.95, .20, -.15), FL=V(-.86, -.42, -.18), FR=V(.86, -.42, -.18), NL=V(-.10, -.30, -.95), NR=V(.10, -.30, -.95))
-    return mix(p, P_(**{**{k: p[k] for k in p}, **S}), u)
+    """As a_sit, seen from the front (Ibrahim, Parts 1 and 2): he looks up a little at the one who speaks and slowly turns his head; he breathes. One man has
+    both hands in his lap, the other (`knee`) sits a little more forward with his right hand on his knee."""
+    q = min(1, max(0, t / 2.4)); s = math.sin(2 * math.pi * q); k = w.get("knee"); p = a_sit(-1.0, w); u = float(sm(-3.4, -1.6, t)); h = P.solve(p)["pelvis"][1]; look = V(*w.get("look", (0, 0, 0)))
+    S = dict(che=V(0, (8 if k else 3) - 1.3 * s, 0), hed=look + V(-3 + 8 * q, -5 + .9 * s - 1.5 * q, 1.5 * q), shL=V(0, -.004, .005 * s), shR=V(0, -.004, .005 * s), cL=V(0), cR=V(0), HL=h + V(.055, -.265, .070), HR=h + V(-.060, -.242, .058), PL=V(.95, .20, -.15), PR=V(-.95, .20, -.15),
+             FL=V(-.86, -.42, -.18), FR=V(.86, -.42, -.18), NL=V(-.10, -.30, -.95), NR=V(.10, -.30, -.95))
+    if k:
+        S.update(HR=h + V(-.300, -.200, .072), PR=V(-.70, .40, -.50), FR=unit(V(-.42, -.84, -.30)), NR=unit(V(-.05, -.32, -.94)), HL=h + V(.035, -.255, .062))
+    return mix(a_sit(t, w), P_(**{**p, **S}), u)
 
 
 # Only what the villagers and sailors of people.py do not have: 11 actions. The rest of the crowd are villagers in other cloth colours; a second
@@ -111,7 +115,7 @@ P.ACTIONS.update({
     "point": dict(pose=a_point, lead=3.0, t=[.80 * i / 8 for i in range(8)] + P.swing(.80, 1.4, 3), fps=8 / .80, loop=[8, 11], mode="pingpong", swing=1.4, yaw=-30),
     "laugh": dict(pose=a_laugh, lead=3.0, t=[.60 * i / 6 for i in range(6)] + P.swing(.60, 1.25, 14), fps=6 / .60, loop=[6, 20], mode="pingpong", swing=1.25, yaw=-30),
     "sit": dict(pose=a_sit, lead=4.0, t=[1.9 * i / 4 for i in range(5)], fps=2.1, loop=[0, 4], mode="pingpong", swing=2.6, yaw=-205),
-    "listen": dict(pose=a_listen, lead=4.0, t=[0.2], fps=1, loop=[0, 0], mode="pingpong", swing=2.6, yaw=-34),                          # Ibrahim, Parts 1 and 2: the same men seen from the front, one still picture each
+    "listen": dict(pose=a_listen, lead=4.0, t=[.4 * i for i in range(7)], fps=2.5, loop=[0, 6], mode="pingpong", swing=2.9, yaw=-34),                          # Ibrahim, Parts 1 and 2: the same men seen from the front
 })
 MEN = {
     # Nuh's people: undyed and earth-dyed wool, shorter and plainer than the villagers
@@ -122,33 +126,36 @@ MEN = {
     "elder1": dict(does=("stand", "talk", "turn", "point"), tall=1.03, girth=1.13, skin="#a67d64", seed=101, base="#cbb48c", trim="#7a4230", trim_w=.045, hem=.085, flare=.275, cuff=.098, coat=dict(col="#6c382b", trim="#b88f54"), head=dict(wound="#dcc79e", end=-152, tail=.16)),
     "elder2": dict(does=("stand", "turn", "laugh"), tall=1.00, girth=1.17, skin="#93694f", seed=113, base="#a4572f", trim="#e2c68a", trim_w=.050, hem=.085, flare=.272, cuff=.100, sash=dict(col="#e0bd78"), head=dict(wound="#7a4a30", end=150, tail=.15)),
     # simple men who sit with their backs to us
-    "seated1": dict(does=("sit", "listen"), tall=1.00, girth=1.05, skin="#a37a60", seed=131, base="#b39a74", trim="#8a7050", hem=.16, flare=.26, cuff=.074, head=dict(wound="#d0bb94", end=160, tail=.10)),
-    "seated2": dict(does=("sit", "listen"), tall=.97, girth=1.10, skin="#93694f", seed=139, base="#8a6a4a", trim="#6a4e36", hem=.16, flare=.26, cuff=.074, head=dict(cap="#b79a6c")),
+    "seated1": dict(does=("sit", "listen"), tall=1.00, girth=1.05, skin="#a37a60", seed=131, base="#b39a74", trim="#8a7050", hem=.16, flare=.26, cuff=.074, look=(3, 0, 2), sash=dict(col="#5a3626"), head=dict(wound="#e2d3b2", end=160, tail=.10)),
+    "seated2": dict(does=("sit", "listen"), tall=.97, girth=1.10, skin="#93694f", seed=139, base="#8a6a4a", trim="#6a4e36", hem=.16, flare=.26, cuff=.074, look=(-7, 4, -4), knee=True, sash=dict(col="#c9a769"), head=dict(cap="#d9c79c")),
 }
 P.MEN.update(MEN)
 
 
-def on_floor(rs, seed):
-    """A sitting man, his legs folded: the cloth below the hips goes out over the knees (wide at the sides) and lies on the ground in soft folds."""
-    rs = np.array(rs, float); top = .17; z = rs[..., 2]; d = np.maximum(0, top - z); low = np.sum(d > 0, 1, keepdims=True).clip(1); c = np.sum(rs[..., :2] * (d > 0)[..., None], 1, keepdims=True) / low[..., None]
-    q = rs[..., :2] - c; r = np.maximum(np.linalg.norm(q, axis=-1), 1e-6); a = np.arctan2(q[..., 1], q[..., 0]); u = np.clip(d / .62, 0, 1); side = np.abs(np.cos(a)) ** 1.5
-    R = (.27 + .19 * side) * (1 + .05 * np.sin(5 * a + seed) + .035 * np.sin(11 * a + 2 * seed)); out = np.maximum(r, r + (R - r) * u ** .62); fold = .010 * np.sin(17 * a + seed) + .008 * np.sin(29 * a + 3 * seed)
-    h = top * (1 - u ** 1.7) + (.030 + .075 * side) * np.sin(np.pi * u ** .8) + fold * np.sin(np.pi * u) + .010; on = d > 0
-    rs[..., :2] = np.where(on[..., None], c + q / r[..., None] * out[..., None], rs[..., :2]); rs[..., 2] = np.where(on, np.maximum(h, .008), z); return rs
+LEGS = [(V(.10, .0, .165), V(.345, -.185, .185), .125), (V(.345, -.185, .170), V(.03, -.350, .115), .100), (V(0, .04, .16), V(0, -.02, .16), .17), (V(0, -.10, .140), V(0, -.26, .125), .13)]
+LEGS += [(a * V(-1, 1, 1), b * V(-1, 1, 1), k) for a, b, k in LEGS[:2]]                               # crossed legs: thigh, shin, the hips, and the cloth stretched between the thighs
+
+
+def lap(x, y):
+    """How high the cloth lies over the folded legs at this place of the ground."""
+    q = np.stack([x, y], -1); H = 0
+    for a, b, k in LEGS:
+        d = (b - a)[:2]; u = np.clip(((q - a[:2]) @ d) / max(d @ d, 1e-9), 0, 1); H = H + ((a[2] + (b[2] - a[2]) * u) * np.exp(-(np.linalg.norm(q - a[:2] - u[..., None] * d, axis=-1) / k) ** 2.6)) ** 5
+    return H ** .2
 
 
 def on_lap(rs, w):
-    """The same man seen from the front: from the hips the cloth goes out over the folded legs (a knee at each side, the shins across before him) and
-    comes down to the ground all round, so that nobody looks in under it. Each point keeps its bearing and its way down from the cut of the robe."""
+    """From the hips down the cloth of a sitting man lies over his crossed legs (lap) and ends on the ground all round in loose folds, so that nobody looks
+    in under it. Each point keeps its bearing and its way down from the cut of the robe."""
     R = P.robe(w); v0 = R["v"]; z0 = v0[:, 2]; arm = np.maximum(P.on_arm(v0, 1), P.on_arm(v0, -1)) > .04; hip, hem = .93, w["hem"]; on = np.nonzero((z0 < hip) & ~arm)[0]; ring = np.nonzero((np.abs(z0 - hip) < .022) & ~arm)[0]; sd = w["seed"]
-    a = np.arctan2(v0[on, 1], v0[on, 0]); u = np.clip((hip - z0[on]) / (hip - hem), 0, 1); ar = np.arctan2(v0[ring, 1], v0[ring, 0]); near = lambda x, y, s: np.exp(-((np.angle(np.exp(1j * (x - y))) / s) ** 2)); rs = np.array(rs, float)
-    front = sm(.45, -.35, np.sin(a)); knee = near(a, math.radians(-27), .40) + near(a, math.radians(-153), .40); mid = near(a, math.radians(-90), .62)
+    a = np.arctan2(v0[on, 1], v0[on, 0]); s = np.clip((hip - z0[on]) / (hip - hem), 0, 1) ** .85; ar = np.arctan2(v0[ring, 1], v0[ring, 0]); near = lambda x, y, k: np.exp(-((np.angle(np.exp(1j * (x - y))) / k) ** 2)); rs = np.array(rs, float)
+    front = sm(.45, -.35, np.sin(a)); knee = near(a, math.radians(-27), .42) + near(a, math.radians(-153), .42)
+    hemr = (.300 + .165 * front + .075 * knee + .06 * near(a, 0, .5) + .06 * near(a, math.pi, .5)) * (1 + .035 * np.sin(5 * a + sd) + .026 * np.sin(8 * a + 2.3 * sd) + .014 * np.sin(15 * a + sd))                            # where the hem lies: never a clean circle
+    fold = .010 * np.sin(12 * a + sd + 2.6 * s) + .0075 * np.sin(21 * a + 2 * sd - 3 * s) + .0045 * np.sin(34 * a + 3 * sd + 2 * s)
     for r in rs:
-        W = near(a[:, None], ar[None], .07); W /= np.maximum(W.sum(1, keepdims=True), 1e-9); top = W @ r[ring]; c = r[ring][:, :2].mean(0); q = top[:, :2] - c; r0 = np.linalg.norm(q, axis=1); d = q / np.maximum(r0, 1e-6)[:, None]
-        out = (.235 + .165 * front + .075 * knee + .02 * mid) * (1 + .030 * np.sin(5 * a + sd) + .018 * np.sin(11 * a + 2 * sd)); s = u ** .80; rr = r0 + (np.maximum(out, r0 + .03) - r0) * s
-        fall = 1 - np.clip(s, 0, 1) ** (1.6 + 3.2 * front); fold = (.0085 * np.sin(9 * a + sd + 3.5 * s) + .0060 * np.sin(17 * a + 2 * sd - 2 * s) + .0035 * np.sin(31 * a + 3 * sd)) * np.sin(np.pi * np.clip(s, 0, 1) ** .8)
-        h = top[:, 2] * fall + (.050 * knee * np.sin(np.pi * s ** 1.2) - .050 * mid * np.exp(-((s - .34) / .20) ** 2) + .022 * mid * np.exp(-((s - .74) / .16) ** 2)) + fold + .006
-        r[on, :2] = c + d * rr[:, None]; r[on, 2] = np.maximum(h, .006 + .004 * (1 + np.sin(13 * a + sd)) * (s > .9))
+        W = near(a[:, None], ar[None], .07); W /= np.maximum(W.sum(1, keepdims=True), 1e-9); top = W @ r[ring]; c = r[ring][:, :2].mean(0); q = top[:, :2] - c; r0 = np.linalg.norm(q, axis=1); d = q / np.maximum(r0, 1e-6)[:, None]; k = sm(0, .45, s)[:, None]; d = d * (1 - k) + np.stack([np.cos(a), np.sin(a)], -1) * k; d /= np.linalg.norm(d, axis=1, keepdims=True)      # the pleats of the belt end before the hem
+        rr = r0 + (np.maximum(hemr, r0 + .03) - r0) * s + 1.1 * fold * sm(.30, .75, s); xy = c + d * rr[:, None]; k = sm(0, .22, s); h = lap(*(xy - c + V(0, .02)).T)
+        z = top[:, 2] * (1 - k) + (h + fold * (.35 + .65 * sm(.02, .12, h))) * k * (1 - sm(.76, .97, s)); r[on, :2] = xy; r[on, 2] = np.maximum(z, .007 + .006 * (1 + np.sin(13 * a + sd)) * sm(.55, .9, s))
     return rs
 
 
@@ -222,7 +229,7 @@ def simulate(man, action, times=None, tag=None):
     """As in people.py; the cloak of a cloaked man falls on his clothed body while its edge is drawn (the cloth slides over the head)."""
     w = P.MEN[man]
     if "cloth" not in w["head"]:
-        rs, hs, MS, PS = _simulate(man, action, times, tag); return (on_floor(rs, w["seed"]) if action == "sit" else on_lap(rs, w) if action == "listen" else rs), hs, MS, PS
+        rs, hs, MS, PS = _simulate(man, action, times, tag); return (on_lap(sleeves(rs, MS, w) if action == "listen" and w.get("knee") else rs, w) if action in ("sit", "listen") else rs), hs, MS, PS
     ts = list(times if times is not None else P.ACTIONS[action]["t"]); fps = P.FPS; pre, lead = 20, 1.6; at = [pre + (t + lead) * fps for t in ts]; n = int(max(at)) + 2; T = [(k - pre) / fps - lead for k in range(n)]
     head = w["head"]; w["head"] = {"cap": "#8a6a48"}; rv, *_ = _simulate(man, action, T[pre:], f"{tag or action}_robe"); w["head"] = head                                  # the robe alone, at every moment
     rv = np.concatenate([np.repeat(rv[:1], pre, 0), rv]); rs = np.array([rv[int(x)] * (1 - x % 1) + rv[int(x) + 1] * (x % 1) for x in at]); pose = P.ACTIONS[action]["pose"]; PS = [pose(t, w) for t in ts]; MS = [P.solve(p) for p in PS]; DR = [edge_at(t) if action == "cover" else 0.0 for t in ts]
