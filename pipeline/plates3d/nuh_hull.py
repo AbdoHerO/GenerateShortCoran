@@ -177,13 +177,14 @@ def _shores(m, state, rg, heights=(.52, .72)):
             u = x / 21.0; v0 = heights[int(abs(x)) % 2]; p = shell(u, v0); n = normal(u, v0); p = p + n * .20; g = np.array([p[0] + rg.normal(0, .25), p[1] + 2.5 + .5 * rg.random(), -.5]); sh.spar(m, g * [1, y, 1], p * [1, y, 1], .115, .085)
 
 
-def hull(s, x, y, heading, state="whole", z=0.0, near="ship", far=None, shores=True, wet=False, seed=5, cut=None):
+def hull(s, x, y, heading, state="whole", z=0.0, near="ship", far=None, shores=True, wet=False, seed=5, cut=None, poles=None):
+    """poles: a layer of their own for the shores, drawn after the hull: in one layer with the inside of the far wall their edges are torn and the sky shines through."""
     rg = np.random.default_rng(seed); sh.rng = np.random.default_rng(seed + 60); M = _matrix(x, y, heading, z); far = far or near
     kinds = [sh.wood(f"nh_new{i}", tint=c, lo=.66, hi=1.16, wet=wet) for i, c in enumerate(((1.66, 1.52, 1.24), (1.46, 1.30, 1.03), (1.84, 1.74, 1.50)))]; new = kinds[0]; rib = sh.wood("nh_rib", tint=(1.50, 1.30, 1.02), lo=.68, hi=1.10, wet=wet); nail = sh.plain("nh_nail", srgb("#2c2724"), .55); pole = sh.wood("nh_pole", tint=(1.24, 1.10, .92), lo=.65, hi=1.0)
     b = nail.node_tree.nodes["Principled BSDF"]; b.inputs["Metallic"].default_value = .55
     m = sh.Mesh(); _keel(m, rg); s.add(m.object("nh_keel", rib, M), near)
     if shores:
-        m = sh.Mesh(); _shores(m, state, rg); s.add(m.object("nh_shores", pole, M), near)
+        prop = sh.Mesh(); _shores(prop, state, rg)
     for side, layer in ((1, near), (-1, far)):
         r = sh.Mesh()
         if state == "keel":
@@ -207,6 +208,8 @@ def hull(s, x, y, heading, state="whole", z=0.0, near="ship", far=None, shores=T
         for side, layer in ((1, near), (-1, far)):
             d = sh.Mesh(); _seams(d, side, len(V) - 1 if state == "whole" else UP["planks"] - 3); s.add(d.object(f"nh_seam{side}", dark, M), layer)
         sh.rng = keep
+    if shores:
+        s.add(prop.object("nh_shores", pole, M), poles or near)                    # last: what is drawn last lies softly on what is behind it
 
 
 def outside(PX, PY, x, y, heading, zw):

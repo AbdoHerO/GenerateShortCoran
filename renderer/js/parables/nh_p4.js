@@ -56,10 +56,11 @@ async function setup(K_, D) {
   const him = (at, t, o = {}) => light('nuh', 0, { at, tilt: 0.012 * Math.sin(own(t) * 1.1), ...o }), HERE = [-12.6, -0.6], HIGH = on(15.6, 0);
   // his light on the boards and, softly, on the water below
   const gloss = (c, api, p, r = 1.4, a = 0.42) => { const q = api.project(p), g = c.createRadialGradient(0, 0, 0, 0, 0, r * q.k); g.addColorStop(0, `rgba(140,200,255,${a})`); g.addColorStop(0.5, `rgba(111,192,255,${0.4 * a})`); g.addColorStop(1, 'rgba(111,192,255,0)'); c.save(); c.translate(q.x, q.y); c.rotate(-0.30); c.scale(1, 0.34); c.fillStyle = g; c.fillRect(-r * q.k, -r * q.k, 2 * r * q.k, 2 * r * q.k); c.restore(); };
-  // those who stand close to the lens, from behind: one mass of shoulders at each edge, in one cloth, the heads cut by the frame. They keep their place before the
-  // lens (cam: its way) and only breathe and shift their weight a little. [who, metres ahead of the lens, metres right, blur, shade]
-  const crowd = (list, cam) => (t) => { const v = own(t), o = cam(P(t, T.men, T.say)); return list.map(([m, a, r, blur, shade], i) => men.man(m, 'turn', [a + (o.z || 0), r + (o.x || 0) + 0.012 * Math.sin(v * 0.8 + i * 2.1)], { still: 16, shade, blur, shadow: 0, lift: 0.42 + 0.007 * Math.sin(v * 1.3 + i * 1.7) })); };
-  const PASS = (u) => ({ x: L(0.2, -0.1, u), z: L(-0.2, 0.6, io(u)), yaw: L(0.8, -0.8, u), pitch: L(-0.6, 0, u), zoom: 1.04 });
+  // the simple men of Part 2, now on their feet: at each edge a close group from behind, soft, in light wool; the outer ones are cut by the frame, the inner ones
+  // covered by the man beside them: nobody can count them. They stand still and only shift their weight a little. [who, metres ahead, metres right, blur, cloth]
+  const CLOTH = { a: [0.40, 1.95, [1.06, 0.99, 0.86]], b: [0.55, 1.70, [1.05, 0.97, 0.82]], c: [0.35, 1.60, [1.02, 0.99, 0.92]], d: [0.30, 2.15, [1.05, 1.0, 0.90]] };
+  const crowd = (list) => (t) => list.map(([m, a, r, blur, k], i) => men.man(m, 'turn', [a, r + 0.010 * Math.sin(own(t) * 0.7 + i * 2.1)], { still: 16, shade: 0.86, blur, grade: { ...GREY, con: 0.20, sat: CLOTH[k][0], expo: CLOTH[k][1], tint: CLOTH[k][2] } }));
+  const PASS = (u) => ({ x: L(0.12, -0.10, u), z: L(-0.2, 0.35, io(u)), yaw: L(0.5, -0.5, u), pitch: L(-0.6, 0, u), zoom: 1.04 });
 
   const shots = [
     { a: 0, b: T.near, ...O, ...pool(), cam: (u) => ({ x: L(-0.12, 0.12, u), y: 0, z: L(0.0, 0.25, io(u)), yaw: 0, pitch: L(-3.4, -3.6, u), zoom: 1.12 }) },
@@ -69,10 +70,11 @@ async function setup(K_, D) {
     { a: T.load, b: T.by, ...R, id: 'b1', cam: (u) => ({ x: L(-0.3, 0.3, u), z: L(0, 0.8, io(u)), yaw: L(-1.0, 0.6, u), pitch: L(1.2, 1.8, u), zoom: L(1.10, 1.16, u) }), cast: walk('up', T.load, UP) },
     { a: T.by, b: T.hull, ...R, id: 'b2', focus: { dist: 3.5, k: 1.0 }, cam: (u) => ({ x: L(-0.16, 0.30, u), y: 0, yaw: L(-0.8, 0.8, u), pitch: L(-1.0, -0.6, u), zoom: 1.02 }), cast: walk('by', T.by, BY) },
     { a: T.hull, b: T.men, ...R, id: 'b1', cam: (u) => ({ x: L(-0.2, 0.2, u), y: L(0, 0.5, io(u)), z: L(2.0, 3.4, io(u)), yaw: L(-5.0, -6.0, io(u)), pitch: L(6.0, 7.4, io(u)), zoom: L(1.40, 1.46, io(u)) }) },
-    { a: T.men, b: T.say, ...R, id: 'b1', focus: { dist: 13, k: 1.3 }, cam: PASS, cast: crowd([['villager3', 2.50, -0.67, 11, 0.50], ['villager2', 2.05, -0.60, 12, 0.42], ['villager3', 1.60, -0.60, 14, 0.36], ['villager2', 1.12, -0.53, 16, 0.30], ['villager2', 2.70, 0.80, 11, 0.50], ['villager3', 2.10, 0.67, 12, 0.42], ['villager2', 1.62, 0.63, 14, 0.36], ['villager3', 1.15, 0.55, 16, 0.30]], PASS) },
+    { a: T.men, b: T.say, ...R, id: 'b1', focus: { dist: 13, k: 1.3 }, cam: PASS, cast: crowd([['villager3', 6.95, -1.97, 5, 'c'], ['villager2', 6.45, -1.61, 5, 'a'], ['villager3', 5.85, -1.23, 6, 'b'], ['villager2', 5.40, -1.31, 7, 'd'], ['villager3', 4.95, -1.39, 8, 'a'], ['villager3', 4.45, -1.42, 10, 'c'], ['villager2', 3.60, -1.36, 13, 'b'],
+      ['villager3', 7.15, 2.01, 5, 'b'], ['villager3', 6.65, 1.64, 5, 'd'], ['villager2', 6.05, 1.25, 6, 'c'], ['villager3', 5.55, 1.33, 7, 'a'], ['villager2', 5.10, 1.41, 8, 'b'], ['villager3', 4.65, 1.46, 10, 'd'], ['villager3', 3.70, 1.40, 13, 'c']]) },
     { a: T.say, b: T.still, ...R, id: 'b1', cam: (u) => aim(st('nuh_yard_ramp'), 'b1', { x: L(0.2, 0, u), z: L(0.6, 1.2, io(u)), zoom: L(1.12, 1.18, io(u)) }, [HERE[0], HERE[1], 0.9], L(400, 370, u), 905),
       cast: (t) => [him(HERE, t, { say: 0.35 * talk(K, own(t), own(last.start), own(T.still)) })] },
-    { a: T.still, b: dur + 1, ...R, id: 'b1', layers: ['water', 'back', 'far', 'shipb', 'ship', 'ramp', 'front'], world: (t) => ({ z: -tide(t) }), water: (t) => flat.at(own(t) + 90, { ...MUD, deep: '#6f6552', crest: '#8b8068', foamK: 0.5, ripple: 0.4 }),
+    { a: T.still, b: dur + 1, ...R, id: 'b1', layers: ['water', 'back', 'far', 'shipb', 'ship', 'poles', 'ramp', 'front'], world: (t) => ({ z: -tide(t) }), water: (t) => flat.at(own(t) + 90, { ...MUD, deep: '#6f6552', crest: '#8b8068', foamK: 0.5, ripple: 0.4 }),
       cam: (u, t) => { const e = io(P(t, T.still, T.out + 0.4)), g = io(P(t, T.out - 0.2, dur)); return aim(st('nuh_yard_ramp'), 'b1', { x: L(-0.4, 0.3, e), y: 0, z: L(0.2, 1.6, e) + 0.3 * g, zoom: L(1.16, 1.28, e) }, [HIGH[0], HIGH[1], HIGH[2] + 0.9], L(800, 868, e), L(400, 330, e)); },
       under: (c, api) => gloss(c, api, HIGH), cast: (t) => [him(HIGH, t, { float: true, name: 1 })] },
   ];
