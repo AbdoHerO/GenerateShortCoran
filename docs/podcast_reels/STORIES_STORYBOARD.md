@@ -72,6 +72,13 @@ car (inside, driving to the right), villa (front of a house), kitchen, hall (cel
 - farm: water channel at 580–690 behind the people; farmhouse behind 750–1150; baskets at 960 and 1050.
 - lie: on a `bed`, or in bedroom and hospital, the head comes on the pillow by itself (within ≈340 px); in home the sofa; in majlis, camp and other rooms a mat and a blanket appear; outdoors the
   person lies on the ground without a blanket.
+- kitchen: chairs 620 (faces right) and 900 (faces left), table 760, sink 240, stove 590, fridge 1100, window 225; desktop also a glass door 1425.
+- hall: seats 215 and 575 at a table 395, curtain 200–870. shop: door 170, rug 140–600, customer 380–520, counter 610–1230 with the scale 706,
+  merchant at 880–940 in depth 1.
+- old_town: doors 210 and 860 (desktop also −275 and 1330), lane 440–680, awning 60–390, well 1026.
+- old_room: people sit on the floor at 300–800; lamp 280, books 420–710, window 860, book stand 214, chest 550; desktop also a curtain door 1285.
+- palace: cushioned seat 540, cushions 110 and 950. Parked car: scene `"variant": {"still": true}`.
+- States: `tray` 1 full / 0 empty (always give it), `tent` 1 closed flap / 0.5 half, `glass` 0…0.9 water / exactly 1 milk.
 
 **diorama_3d.**
 - villa: front door 240, gate 1100–1500 (desktop) open to the street, a car fits at 700–1300. No built-in seat.
@@ -82,6 +89,14 @@ car (inside, driving to the right), villa (front of a house), kitchen, hall (cel
 - camp: fire 540 (burns from light ≈0.4), coffee pots 700–850; floor seats 150–400 and 700–950; tent poles near 540 and 1000.
 - lie: in bedroom and hospital cast the sleeper at 200–500 (he goes to the pillow, the bed turns along the stage; `pose sit` afterwards = on the edge of the bed), helpers at 750 or more; prop `bed`
   within 300 px; elsewhere a mattress appears. A sleeper is ≈540 px long.
+- river: steps to the water 240–780, low walls below 200 and above 825, boats about 105 and 1000, palms −195 and 1215, jars 930 and 1026.
+- old_town: lit door 20, door 1040, arch with lantern 540, clay bench 1300–1350, jars 240–355; desktop also a well 1434, doors −520 and 1695.
+- old_room: window 255, lamp 546, books 855, book stand 837, chest 1026; desktop also a door −810 and a clay bench 1470; people sit on the floor.
+- palace: empty seat 540 (keep 430–650 free), carpets 0–400 and 680–1080; people sit on the floor.
+- kitchen: sink 255, stove 770, table 825, chairs 560 and 1100, fridge 1200. hall: aisle 315–765, flower arch 540, tables 54 and 1026
+  (desktop also −465, −585, 1545, 1665). In both sitting brings its own chair.
+- mountain: snow and firs; `"variant": {"dry": true}` = ochre rock, acacias, terraces, a dry valley. Parked car: `"variant": {"still": true}`.
+- Two sleepers: at least 600 px apart.
 
 ## 3. The reel
 A story of up to 178 s: the reel is the whole story, write nothing. A longer one: choose the parts that tell it completely:

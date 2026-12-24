@@ -426,8 +426,9 @@ function drawCoverWide(t) {
   // one line when it is still large, else the most even split in two
   const ws = D.title.split(' '); let px = 176, lines = [D.title]; F(px); if (wd(D.title) > maxW && ws.length > 1) { let best = null; for (let i = 1; i < ws.length; i++) { const L = [ws.slice(0, i).join(' '), ws.slice(i).join(' ')], m = Math.max(...L.map(wd)); if (!best || m < best[0]) best = [m, L]; } lines = best[1]; }
   const m = Math.max(...lines.map(wd)); if (m > maxW) { px = Math.floor(px * maxW / m); F(px); } const lh = px * 1.24, mid = y0 + h * 0.5, top = mid - (lines.length - 1) * lh / 2;
-  ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 26; ctx.fillStyle = c.ink; lines.forEach((l, i) => ctx.fillText(l, cx, top + i * lh)); ctx.shadowBlur = 0;
-  const ys = top - px * 0.5 - 96, yc = top + (lines.length - 1) * lh + px * 0.5 + 92; ctx.font = '700 50px "Tajawal"'; ctx.fillStyle = c.key; ctx.fillText(D.series, cx, ys); const sw = wd(D.series) / 2 + 32;
+  ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 26; ctx.fillStyle = c.ink; const asc = ctx.measureText(lines[0]).actualBoundingBoxAscent; lines.forEach((l, i) => ctx.fillText(l, cx, top + i * lh)); ctx.shadowBlur = 0;
+  const ys = Math.min(top - px * 0.5 - 96, top - asc - 52),   // tall letters (the calligraphic lam) stay clear of the series name
+    yc = top + (lines.length - 1) * lh + px * 0.5 + 92; ctx.font = '700 50px "Tajawal"'; ctx.fillStyle = c.key; ctx.fillText(D.series, cx, ys); const sw = wd(D.series) / 2 + 32;
   ctx.strokeStyle = rgba(c.key, 0.7); ctx.lineWidth = 2.5; for (const s2 of [-1, 1]) { ctx.beginPath(); ctx.moveTo(cx + s2 * sw, ys); ctx.lineTo(cx + s2 * (sw + 110), ys); ctx.stroke(); }
   ctx.font = '700 38px "Tajawal"'; ctx.fillStyle = rgba(c.ink, 0.86); ctx.fillText(D.credit, cx, yc); ctx.restore();
 }
