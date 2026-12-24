@@ -401,6 +401,8 @@ def cmd_long(story, _n=None):
         rd = SB.load(d / "render_data.json")
         rd["cover"].update(label_ar=label, title_ar=title, title_en=en); rd["cards"][0].update(ar=title, en=en)
         var = d / f"render_data_long_{name}.json"; clip = work / f"{name}{n}.mp4"; SB.dump(var, rd)
+        if "--join" in sys.argv and clip.exists() and SB.probe_dur(clip) > (f1 - f0 - 1) / 30:         # only put together again: the drawn pieces are kept
+            return (n, name), (clip, f0, f1)
         run(["node", "renderer/render.mjs", "video", "--page", "parable.html", "--data", var.relative_to(ROOT).as_posix(), "--crf", "16", "--frame0", f0,
              "--frame1", f1, "--segment", clip, "--out", work / f"_{name}{n}.mp4"], f"{name} of part {n}", env=chrome_env())
         return (n, name), (clip, f0, f1)
@@ -411,14 +413,14 @@ def cmd_long(story, _n=None):
     for i, n in enumerate(parts):
         rd = SB.load(ROOT / "data" / "story_movie" / f"{story['id']}_p{n}{TAG}" / "render_data.json")
         film, (head, _, f1) = out / f"{story['id']}_part{n}{TAG}.mp4", clips[n, "head"]
-        last = n == parts[-1]; end = clips[n, "tail"][1] if last else round((rd["story"]["story_end"] + 0.3) * 30)
+        last = n == parts[-1]; end = clips[n, "tail"][1] if last else round((rd["story"]["story_end"] - 0.3) * 30)      # the brand card comes up from here on
         ins += ["-i", film, "-i", head] + (["-i", clips[n, "tail"][0]] if last else [])
-        fc += [f"[{k + 1}:v]{vf},setpts=PTS-STARTPTS[h{i}]", f"[{k}:v]{vf},trim=start_frame={f1}:end_frame={end},setpts=PTS-STARTPTS[m{i}]"]
+        fc += [f"[{k + 1}:v]{vf},setpts=PTS-STARTPTS[h{i}]", f"[{k}:v]{vf},trim=start_frame={f1}:end_frame={end},setpts=PTS-STARTPTS" + ("" if last else f",fade=t=out:start_frame={end - f1 - 8}:nb_frames=8") + f"[m{i}]"]
         if last:
             fc += [f"[{k + 2}:v]{vf},setpts=PTS-STARTPTS[t{i}]", f"[h{i}][m{i}][t{i}]concat=n=3:v=1:a=0[v{i}]"]
         else:
             fc.append(f"[h{i}][m{i}]concat=n=2:v=1:a=0[v{i}]")
-        fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo" + ("" if last else f",atrim=end={end / 30:.4f}") + f"[a{i}]")
+        fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo" + ("" if last else f",atrim=end={end / 30:.4f},afade=t=out:st={end / 30 - 0.25:.4f}:d=0.25") + f"[a{i}]")
         k += 3 if last else 2
     fc.append("".join(f"[v{i}][a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[v][a]")
     long = out / f"{story['id']}_long{TAG}.mp4"

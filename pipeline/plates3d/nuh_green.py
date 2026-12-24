@@ -30,9 +30,9 @@ def view(c, to, hz, fov, over, up):
 
 
 SHOTS = {
-    "g3": view((0.0, 0.0), (6.0, 60.0), .34, 52, (1.42, 1.20), 2.4),
-    "g4": view((-26.0, 14.0), (20.0, 58.0), .40, 52, (1.42, 1.18), 1.35),
-    "e3": view((14.0, 16.0), (-6.0, 50.0), .42, 54, (1.60, 1.18), 1.85),
+    "g3": view((0.0, 0.0), (6.0, 60.0), .34, 52, (1.74, 1.20), 2.4),
+    "g4": view((-26.0, 14.0), (20.0, 58.0), .40, 52, (1.80, 1.18), 1.35),
+    "e3": view((14.0, 16.0), (-6.0, 50.0), .42, 54, (2.00, 1.28), 1.85),
 }
 MARKS = {"e3": [(8.4, 1.4)], "g3": [(50, -6), (80, 8)]}
 
@@ -64,4 +64,4 @@ def build(s):
             if rg.random() > np.clip((k - .26) / .34, .10, 1) * np.clip((66 - d) / 30, .1, 1) or m < .55:                     # thinner little by little, no edge
                 continue
             o = tpl[rg.integers(len(tpl))]; h = rg.uniform(.08, .27) * np.clip(.35 + 1.5 * (k - .22), .35, 1.15) * min(1, .45 + m / 5); s.put(o, x, y, h / o["size"][2] * (1 + d / 60), rg.uniform(0, 6.3), .02, (rg.normal(0, .12), rg.normal(0, .12)), "front" if d < 9 else "back")
-    s.light(hdr="kloofendal_48d_partly_cloudy_puresky", turn=200, sun=5.6, sun_col=(1.0, .87, .68), sun_dir=(.72, .30, -.46), sky_tint=(.95, 1.0, 1.04), seen=.95, fill=.60, exposure=.12); bpy.data.objects["sun"].data.angle = math.radians(2.5); v.haze((.73, .80, .84), 520, .70, 20); v.finer(1.12, 14, ("g3", "g4", "e3"))
+    s.light(hdr="kloofendal_48d_partly_cloudy_puresky", turn=200, sun=5.6, sun_col=(1.0, .87, .68), sun_dir=(.72, .30, -.46), sky_tint=(.95, 1.0, 1.04), seen=.95, fill=.60, exposure=.12); bpy.data.objects["sun"].data.angle = math.radians(2.5); v.haze((.61, .70, .77), 620, .60, 20); v.finer(1.12, 14, ("g3", "g4", "e3"))
