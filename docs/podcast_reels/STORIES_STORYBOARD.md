@@ -2,7 +2,7 @@
 
 Read `CINEMATIC_STORYBOARD.md` first (the format, the names, the hard rules), then this page. One storyboard per story,
 `podcast/<project>/storyboard/<story>.json`; it makes **two films**: the desktop film (16:9, the whole story, for YouTube's
-Videos tab) and the reel (9:16, at most 178 s). The voice is the sheikh's recording; you direct the picture.
+Videos tab) and the reel (9:16, at most 175 s). The voice is the sheikh's recording; you direct the picture.
 
 ```bash
 P=".venv/bin/python -I -X utf8"
@@ -101,7 +101,7 @@ car (inside, driving to the right), villa (front of a house), kitchen, hall (cel
 - Two sleepers: at least 600 px apart.
 
 ## 3. The reel
-A story of up to 178 s: the reel is the whole story, write nothing. A longer one: choose the parts that tell it completely:
+A story of up to 175 s: the reel is the whole story, write nothing. A longer one: choose the parts that tell it completely:
 `"reel": {"keep": [[a, b], …], "thumb_at": …, "title": …}` in story time (`thumb_at` and `title` only if they must differ).
 
 **Cover of a Sira story (series «قصص من السيرة»):** the picture at `thumb_at` has no person at all, not even a man of today. Under that

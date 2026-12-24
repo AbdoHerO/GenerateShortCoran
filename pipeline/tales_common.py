@@ -20,7 +20,7 @@ import podcast_common as PC
 
 ROOT = PC.ROOT
 COVER, TAIL = 1.0, 0.25
-REEL_MAX = 178.0                                  # YouTube Shorts and Instagram reels end at 3 minutes; the end card needs none of it
+REEL_MAX = 175.0                                  # the whole reel with its cover, tail and 3.6 s end card stays under 180 s: longer is not a YouTube Short
 PROJECTS = [p for p in PC.projects() if p.startswith("stories_")]
 
 

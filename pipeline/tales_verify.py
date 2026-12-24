@@ -3,7 +3,7 @@
   tales_verify.py <story> [<story> ...]
 
 All the checks of podcast_verify.py (names of the catalogue, beats, framings, titles, labels, handshakes, project rules),
-in story time, and those of a long film and of its reel: scenes that change, places that vary, a reel of at most 178 s
+in story time, and those of a long film and of its reel: scenes that change, places that vary, a reel of at most 175 s
 whose cuts fall in silences between two words, captions that say no line of the Quran. Never weaken a check to make a
 storyboard pass: fix the storyboard.
 """

@@ -6,7 +6,7 @@ last time », the desktop film « to publish it to YouTube, not in the short but
 creativity », « don't stop until you finish all things ». The token budget may be spent freely until the weekly reset on **Saturday 26 Dec
 2026, 17:00 UTC**: aim to finish everything before it.
 
-For **every** story: one 16:9 desktop film with the whole story (id `m01w`) and one 9:16 reel of at most 178 s (id `m01r`), the sheikh's
+For **every** story: one 16:9 desktop film with the whole story (id `m01w`) and one 9:16 reel of at most 175 s (id `m01r`), the sheikh's
 own voice, one of the three cinematic styles, captions, cover, brand watermark and end card, Creative Hub **drafts**, bilingual texts.
 
 | Project | Ids | Recording | Length |
