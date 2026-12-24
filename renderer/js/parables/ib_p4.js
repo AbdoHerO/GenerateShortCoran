@@ -37,7 +37,7 @@ async function setup(K_, D) {
   const P = await people(K, CAST, { grade: INSIDE, sun: null, base: D.basePeople });
   const st = (s) => F.sets[s], z = (s, id, q) => st(s).groundZ(id, ...q), NEXT = [1.80, 9.00];                                           // NEXT: on the other side, by the big stone
   const him = (t, o = {}, q = HIM) => light('ibrahim', 0, { at: q, tilt: 0.02 * Math.sin(t * 1.3), ...o }), look = (s, id, sx, sy, base, q = HIM, up = 0.9) => aim(st(s), id, [q[0], q[1], z(s, id, q) + up], sx, sy, base);
-  const says = (t, a, b, k = 0.42) => k * talk(K, t, a, b), reads = (t, k = 0.38) => (rec.length ? k * onWords(Q, t) : 0);
+  const says = (t, a, b, k = 0.42) => k * talk(K, t, a, b), reads = (t, k = 0.38) => (rec.length ? k * onWords(Q, t, 0, 6) : 0);                  // 0..6: his oath in 21:57; the words after it are not his
   const motes = (c, api, t, q = [0, 6.5, 0.4], a = 0.10) => dust(c, K, api, t, { at: q, t0: -4, t1: dur, n: 70, spread: [4, 4.5], rise: 0.45, wind: 0.10, size: 0.30, a, life: 6, col: '246,232,206' }), air = (c, api, t) => { motes(c, api, t); airy(c, K, api, t, [0.2, 2.6, 0.1]); }, still = (c, api, t) => motes(c, api, t, [-0.5, 9.0, 0.4], 0.07);
   const wind = (c, api, t, q) => dust(c, K, api, t, { at: q, t0: -4, t1: dur, n: 70, spread: [9, 5], rise: 0.35, wind: 0.8, size: 0.9, a: 0.09, life: 5, col: '240,224,196' });
   const on = (id, set = id === 'i3' ? 'ib_hall_door' : 'ib_hall') => ({ set, id, grade: INSIDE, drift: 0.0005 }), B = 'ib_hall_broken';

@@ -16,7 +16,7 @@
 //   doubt   21:55                        the men look at one another
 //   sky     21:56                        the wide land and the sky
 //   bears   «وأنا على ذلكم»               his light before the open door, sky and earth behind him, no stone in the picture; end card there
-// YOUTUBE: his question is longer there: minds «وأين عقولكم» nearer to his light, carved «والحال أنكم» nearer to the blocks; again «قال لهم إبراهيم عليه الصلاة والسلام» his light; the sky comes at «بل ربكم»
+// YOUTUBE: again «قال لهم إبراهيم عليه الصلاة والسلام» his light; the sky comes at «بل ربكم»
 import { film, light, onWords, talk } from '../story3d.js';
 import { people } from '../people3d.js';
 import { aim, band, birds, dust, together } from './yn_town.js';
@@ -29,9 +29,9 @@ async function setup(K_, D) {
   K = K_;
   const L = K.lerp, io = K.ease.inOutSine, ss = K.sstep, dur = D.duration, { rec, said } = speech(K, D), hook = K.card('hook').end, out = K.card('outro').start;
   const Q = rec.flatMap((q) => q.words), word = (v, i) => rec.find((q) => (q.verse || q.key || '') === v).words[i].s, at = (v, i, x, d = 0) => (rec.length ? word(v, i) : said(x)) - d;
-  const T = { place: hook + 0.12, ask: at('21:52', 0, 'حين قال', 0.25), blocks: at('21:52', 5, 'هذه الأصنام', 0.12), reply: at('21:53', 0, 'قالوا: وجدنا', 0.18), plain: at('21:54', 0, 'قال لهم إبراهيم', 0.22), wrong: at('21:54', 5, 'وقد اشتركتم', 0.10),
+  const T = { place: hook + 0.12, ask: at('21:52', 0, 'حين قال', 0.25), blocks: at('21:52', 5, 'ما هذه الأصنام', 0.12), reply: at('21:53', 0, 'قالوا: وجدنا', 0.18), plain: at('21:54', 0, 'قال لهم إبراهيم', 0.22), wrong: at('21:54', 5, 'وقد اشتركتم', 0.10),
     doubt: said('قالوا: أهذا') - 0.30, sky: at('21:56', 0, 'بل ربكم', 0.18), bears: rec.length ? word('21:56', 8) - 0.10 : out - 1.4, end: out - 0.50 };
-  if (!rec.length) { T.minds = said('وأين عقولكم') - 0.12; T.carved = said('والحال') - 0.10; T.again = said('عليه الصلاة') - 1.72; }
+  if (!rec.length) T.again = said('عليه الصلاة') - 1.72;
   const P = await people(K, CAST, { grade: INSIDE, sun: null, base: D.basePeople });
   const st = () => F.sets.ib_hall, z = (id, q) => st().groundZ(id, ...q), DOOR = [-0.22, 1.70];                                    // DOOR: where he stands at the end: before the open door, sky and earth behind him
   const him = (t, o = {}, q = HIM) => light('ibrahim', 0, { at: q, tilt: 0.02 * Math.sin(t * 1.3), ...o }), look = (id, sx, sy, base, q = HIM, up = 0.9) => aim(st(), id, [q[0], q[1], z(id, q) + up], sx, sy, base);
@@ -51,10 +51,7 @@ async function setup(K_, D) {
     { a: 0, b: T.place, ...on('i1'), cam: (u) => ({ x: L(-0.15, 0.10, io(u)), z: L(0, 0.8, io(u)), yaw: L(0.6, 0.2, u) }), focus: { dist: 8.2, k: 1.0 }, under: air, over: (c, api, t) => band(c, 0.55 * (1 - ss(hook - 0.6, hook, t)), [120, 116, 116]), cast: (t) => hall(t) },
     { a: T.place, b: T.ask, ...open('o1'), cam: (u) => ({ x: L(0.22, -0.25, u), z: L(0.1, 1.5, io(u)), yaw: L(0.8, -0.4, io(u)), pitch: L(0.4, -0.4, u) }), focus: { dist: 18, k: 0.5 }, under: (c, api, t) => wind(c, api, t, [2, -7, 0.2]), over: (c, api, t) => birds(c, K, t, { n: 5, y: 420, v: 74, x0: 30, s: 9, from: T.place, seed: 4, col: 'rgba(70,64,64,0.6)' }), cast: (t) => [him(t, {}, way(t))] },
     { a: T.ask, b: T.blocks, ...on('i1'), cam: (u) => look('i1', L(450, 520, io(u)), 900, { x: L(0.05, -0.20, u), z: L(0.8, 1.5, io(u)) }), focus: { dist: 7.4, k: 1.2 }, under: air, cast: (t) => hall(t, { say: reads(t) || says(t, T.ask, T.blocks) }, SOFT.slice(0, 1), BESIDE) },
-    { a: T.blocks, b: T.minds ?? T.reply, ...on('i2'), cam: (u) => look('i2', L(215, 250, io(u)), 905, { x: L(0.14, -0.14, u), z: L(0, 0.75, io(u)) }), focus: { dist: 6.6, k: 0.9 }, under: (c, api, t) => motes(c, api, t, [-0.5, 9.0, 0.4], 0.07), cast: (t) => [him(t, { say: reads(t) || says(t, T.blocks, T.minds) })] },
-    ...(T.minds ? [
-      { a: T.minds, b: T.carved, ...on('i1'), cam: (u) => look('i1', L(560, 575, io(u)), 880, { x: L(-0.35, -0.15, u), z: L(1.7, 2.5, io(u)), zoom: 1.04 }), focus: { dist: 5.8, k: 1.4 }, under: air, cast: (t) => hall(t, { say: says(t, T.minds, T.carved) }, []) },
-      { a: T.carved, b: T.reply, ...on('i2'), cam: (u) => look('i2', L(205, 230, io(u)), 852, { x: L(-0.16, 0.10, u), z: L(0.7, 1.3, io(u)) }), focus: { dist: 6.0, k: 1.0 }, under: (c, api, t) => motes(c, api, t, [-0.5, 9.0, 0.4], 0.07), cast: (t) => [him(t, { say: says(t, T.carved, T.reply - 0.4) })] }] : []),
+    { a: T.blocks, b: T.reply, ...on('i2'), cam: (u) => look('i2', L(215, 250, io(u)), 905, { x: L(0.14, -0.14, u), z: L(0, 0.75, io(u)) }), focus: { dist: 6.6, k: 0.9 }, under: (c, api, t) => motes(c, api, t, [-0.5, 9.0, 0.4], 0.07), cast: (t) => [him(t, { say: reads(t) || says(t, T.blocks, T.reply - 0.4) })] },
     { a: T.reply, b: T.plain, ...on('i3'), cam: (u) => ({ x: L(0.12, -0.12, u), z: L(0, 0.7, io(u)), yaw: L(-0.5, 0.5, u) }), focus: { dist: 6.4, k: 0.9 }, under: air, cast: door(FACING) },
     { a: T.plain, b: T.wrong, ...on('i1'), cam: (u) => look('i1', L(560, 580, io(u)), 875, { x: L(-0.35, -0.15, u), z: L(1.8, 2.5, io(u)), zoom: 1.04 }), focus: { dist: 5.8, k: 1.4 }, under: air, cast: (t) => hall(t, { say: reads(t) || says(t, T.plain, T.wrong) }, []) },
     { a: T.wrong, b: T.doubt, ...on('i2'), cam: (u) => look('i2', L(330, 290, io(u)), 890, { x: L(-0.14, 0.12, u), z: L(1.0, 0.3, io(u)) }), focus: { dist: 5.6, k: 1.3 }, under: (c, api, t) => motes(c, api, t, [-0.5, 9.0, 0.4], 0.07), cast: (t) => [him(t, { say: reads(t) || says(t, T.wrong, T.doubt - 0.4) })] },
