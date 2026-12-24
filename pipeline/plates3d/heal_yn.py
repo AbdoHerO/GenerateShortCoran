@@ -8,6 +8,8 @@ ropes   storm_deck/k2: the loose rope in front of the bales is laid on what is b
 seams, level   storm_deck: the gaps between the planks and the small steps at their ends tear in the same way (heal_p3.py).
 sky     bare3d/e1, r1 (Part 5): the lens looks higher than the sky that was rendered, and its last row is drawn out into streaks. The empty dawn sky
         goes on upwards in its own colours (those of e1, which sees higher); no cloud and nothing else is added. The render is kept as sky_render.jpg.
+specks  bare3d/r1, gourd3d/g2: a few tiny pebbles are so dark that they look like holes in the picture: the sand beside them is laid over them
+        (the picture before it is kept as back_specks.png; for gourd3d run it after shade_yn.py).
 """
 import json
 import math
@@ -34,6 +36,20 @@ def _sky(name):
     return d, m, im, tilt + np.degrees(np.arctan(T * (1 - 2 * (np.arange(len(im)) + 0.5) / len(im)))), T, tilt
 
 
+def specks(name, most=16):
+    d = PLATES / name; src = d / "back_specks.png"
+    if not src.exists():
+        shutil.copy(d / "back.png", src)
+    a = np.asarray(Image.open(src).convert("RGBA")).astype(float); g = a[..., :3].mean(-1); lab, _ = nd.label(nd.binary_dilation((g < 0.50 * nd.uniform_filter(g, 41)) & (a[..., 3] > 250), iterations=2)); k = 0
+    for i, o in enumerate(nd.find_objects(lab), 1):
+        h, w = o[0].stop - o[0].start, o[1].stop - o[1].start
+        if max(h, w) > most:                                                         # a stone, not a speck
+            continue
+        y0, y1, x0, x1 = max(o[0].start - 12, 0), o[0].stop + 12, max(o[1].start - 12, 0), o[1].stop + 12; m = nd.gaussian_filter(nd.binary_dilation(lab[y0:y1, x0:x1] == i, iterations=3).astype(float), 1.6)[..., None].clip(0, 1); sh = w + 26 if x1 + w + 26 < a.shape[1] else -w - 26
+        P, B = a[y0:y1, x0:x1, :3], a[y0:y1, x0 + sh:x1 + sh, :3]; ring = (m[..., 0] < 0.05); B = B + (P[ring].mean(0) - B[ring].mean(0)); a[y0:y1, x0:x1, :3] = P * (1 - np.minimum(1, 1.6 * m)) + B * np.minimum(1, 1.6 * m); k += 1
+    Image.fromarray(a.clip(0, 255).round().astype(np.uint8)).save(d / "back.png"); print(name, "specks:", k)
+
+
 def sky(name, top=34.0, like="bare3d/e1"):
     """Draw the sky of a plate up to `top` degrees over the horizon."""
     d, m, im, el, T, tilt = _sky(name); _, _, im1, el1, _, _ = _sky(like); c1 = nd.gaussian_filter1d(im1.mean(1), 6, axis=0, mode="nearest"); k = (el1 > el1[0] - 8) & (el1 < el1[0] - 0.5); fit = [np.polyfit(el1[k], c1[k, q], 1) for q in range(3)]
@@ -47,9 +63,13 @@ def sky(name, top=34.0, like="bare3d/e1"):
 
 RECIPE = {"storm3d/s2": [("flat", -1.2, "ship"), ("flat", -1.5, "lamp")], "storm_deck/k1": [("seams", 25), ("level", 60)], "storm_deck/k2": [("ropes", 41), ("seams", 25), ("level", 60)]}
 if __name__ == "__main__":
-    for name in sys.argv[1:] or [*RECIPE, "bare3d/e1", "bare3d/r1"]:
+    for name in sys.argv[1:] or [*RECIPE, "bare3d/e1", "bare3d/r1", "gourd3d/g2"]:
+        if name in ("bare3d/r1", "gourd3d/g2"):
+            specks(name)
         if name.startswith("bare3d/"):
-            sky(name); continue
+            sky(name)
+        if name not in RECIPE:
+            continue
         s = heal.Shot(name)
         for step, *args in RECIPE[name]:
             getattr(heal_p3, step)(s, *args)
