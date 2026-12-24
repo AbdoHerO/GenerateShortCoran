@@ -11,9 +11,9 @@
 //   r3     «قال الله: يا نوح اهبط من السفينة ...»       his light comes down the way of boards to the bare ground, and stands there
 //   g3     «فبارك الله في الجميع، حتى ملأوا ...»        clean cut, a later time: wide green land, animals graze far off
 //   o3     37:75-76 (Quran version)                 his light before the ship, the same morning as r3
-//   g4     37:77 «وجعلنا ذريته هم الباقين»             another side of the green land; only the land and what grazes on it
+//   g4     37:77 «وجعلنا ذريته هم الباقين»             another side of the green land, empty: no animals here, the verse is about his children
 //   e3     37:78-79, end card                       his light on the open grass, the morning grows; a still end
-import { film, light, onWords, talk } from '../story3d.js';
+import { film, light } from '../story3d.js';
 import { herd } from '../herd3d.js';
 import { aim, real, toScene } from './nh_ship.js';
 
@@ -30,9 +30,8 @@ async function setup(K_, D) {
   const MORN = { sat: 0.92, con: 0.26, expo: 1.06, tint: [1.01, 1, 0.99] }, GREEN = { sat: 0.92, con: 0.26, expo: 1.05, tint: [1, 1, 0.99] };
   const BEASTS = ['sheep_f:graze,grazel', 'sheep_m:stand', 'goat_f:graze', 'cattle_f:grazel', 'cattle_m:graze', 'camel_f:stand'], H = await herd(K, BEASTS, { base: D.baseHerd, grade: { ...GREEN, con: 0.2 } });
 
-  // ---- his light. It swells a little while the narrator speaks and on each recited word; it never answers and nothing answers it
-  const say = (t) => 0.35 * (yt ? talk(K, own(t), own(T.last) + 0.3, own(T.out) - 0.8) : t < T.green ? 0 : Math.max(...Q.slice(1).map((q) => onWords(q.words, t))));
-  const him = (at, t, o = {}) => light('nuh', 0, { at, tilt: 0.014 * Math.sin(own(t) * 1.1), say: say(t), ...o });
+  // ---- his light. It never speaks here (say = 0): 37:75-79 and what is told after them are the words of Allah, not his
+  const him = (at, t, o = {}) => light('nuh', 0, { at, tilt: 0.014 * Math.sin(own(t) * 1.1), say: 0, ...o });
   // the morning grows: a cool shade over the land that goes away slowly (nothing shines, nothing appears)
   const shade = (c, k) => { if (k <= 0.004) return; c.save(); c.globalCompositeOperation = 'multiply'; c.fillStyle = `rgba(150,164,190,${k.toFixed(3)})`; c.fillRect(0, 0, 1080, 1920); c.restore(); };
   // thin mist over the wet ground and the low land, always the same, it only drifts
@@ -47,7 +46,6 @@ async function setup(K_, D) {
   // world metres on nuh_green.py's ground, each seen from the camera of its shot (no hill in between)
   const HERDS = {
     g3: [[0, -1.2, 34.3, -0.07], [1, 1.1, 37.1, -0.27], [2, -4.9, 46.7, -0.83], [3, -2.5, 41.5, -0.56], [0, 10.6, 54.2, -0.49], [1, 13.3, 57.0, -0.53], [0, 9.3, 62.4, -0.80], [4, -8.0, 71.1, -0.67], [5, -1.7, 78.6, -0.06], [4, -12.1, 89.7, 0.26], [1, 21.1, 90.3, -0.45], [0, 26.1, 94.9, -0.84], [2, 18.0, 99.7, -0.74], [6, 23.4, 118.3, 0.11], [6, 29.6, 124.7, 0.84], [4, -17.7, 134.4, -1.27], [0, -5.0, 141.2, -1.00], [1, -0.4, 146.8, -0.48]],
-    g4: [[4, -4.1, 30.2, 0.24], [5, -3.6, 42.6, -0.62], [4, 1.1, 53.7, -0.85], [0, 8.7, 35.6, -0.06], [1, 12.3, 36.2, -0.12], [3, 13.8, 43.2, -0.10], [2, 16.4, 57.9, -0.42], [0, 21.7, 58.2, -0.26], [6, 35.0, 51.5, 0.41], [6, 32.6, 42.4, 0.55], [1, 19.8, 68.9, -0.59], [0, 40.0, 118.6, 0.34]],
     e3: [[0, -24.0, 60.9, -0.44], [1, -23.6, 67.0, -0.36], [4, -44.0, 77.0, 0.91], [0, -21.0, 88.3, 0.35], [5, -75.9, 125.5, -0.49], [6, -73.3, 138.7, -0.42]],
   };
   // alpha: far away the haze of the land lies on them too
@@ -61,7 +59,7 @@ async function setup(K_, D) {
     base({ a: T.down, b: T.green, set: MO, id: 'r3', grade: MORN, cam: (u, t) => { const q = way(t), p = onWay(q.s, st(MO)); return aim(st(MO), 'r3', { x: L(-0.3, 0.3, u), y: L(0.1, 0, u), z: L(0.2, 0.9, io(u)), zoom: L(1.03, 1.10, io(u)) }, [p[0], p[1], p[2] + 0.9], L(610, 500, io(u)), L(870, 985, io(u))); }, under: (c, api, t) => mist(c, api, t, { k: 0.05 }), cast: (t) => { const q = way(t); return [him(onWay(q.s, st(MO)), t, { walk: 0.7 * q.go })]; } }),
     base({ a: T.green, b: T.call, set: GR, id: 'g3', grade: GREEN, cam: (u) => ({ x: L(-0.65, 0.65, u), y: L(0, 0.7, io(u)), z: L(0, 2.4, io(u)), yaw: L(-0.5, 0.5, u), zoom: L(1.06, 1.15, io(u)) }), cast: field('g3') }),
     ...(yt ? [] : [base({ a: T.call, b: T.kin, set: MO, id: 'o3', grade: MORN, cam: (u) => aim(st(MO), 'o3', { x: L(0.5, -0.3, u), y: L(0.05, 0.2, u), z: L(0.3, 1.2, io(u)), zoom: L(1.03, 1.10, io(u)) }, st(MO).spot('o3', ...HIM_O), L(730, 690, io(u)), L(1150, 1165, u)), under: (c, api, t) => { shade(c, 0.26 * (1 - io(P(t, T.call, T.kin)))); mist(c, api, t, { k: 0.05 }); }, cast: (t) => [him(st(MO).spot('o3', ...HIM_O), t)] })]),
-    base({ a: T.kin, b: T.last, set: GR, id: 'g4', grade: { ...GREEN, sat: 0.85, expo: 1 }, cam: (u) => ({ x: L(0.4, -0.4, u), y: L(0.05, 0.4, io(u)), z: L(0, 1.4, io(u)), yaw: L(0.3, -0.3, u), zoom: L(1.05, 1.14, io(u)) }), cast: field('g4') }),
+    base({ a: T.kin, b: T.last, set: GR, id: 'g4', grade: { ...GREEN, sat: 0.85, expo: 1 }, cam: (u) => ({ x: L(0.4, -0.4, u), y: L(0.05, 0.4, io(u)), z: L(0, 1.4, io(u)), yaw: L(0.3, -0.3, u), zoom: L(1.05, 1.14, io(u)) }) }),
   ];
   // ---- the end: the camera comes slowly nearer, then rests; his light goes to the side of the picture that the end card leaves free
   const end = (a, b, z0, z1, x0, m0, m1) => base({ a, b, set: GR, id: 'e3', grade: GREEN, cam: (u, t) => { const p = st(GR).spot('e3', ...HIM_E), q = io(P(t, a, T.out)), o = io(P(t, T.out - 2.8, T.out + 0.1)), g = P(t, T.out, dur); return aim(st(GR), 'e3', { x: L(L(x0, 0, q), -0.5, o), y: L(0.1, 0, q), z: L(z0, z1, q) - (yt ? 1.4 : 0.5) * o + 0.12 * g, zoom: L(m0, m1, q) - (yt ? 0.12 : 0.05) * o }, [p[0], p[1], p[2] + 0.9], L(L(540, 560, q), 888, o), L(L(960, 985, q), 945, o)); }, under: (c, api, t) => shade(c, 0.30 * (1 - io(P(t, T.last, T.out)))), cast: (t) => [...field('e3')(t), him(st(GR).spot('e3', ...HIM_E), t)] });

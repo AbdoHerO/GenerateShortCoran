@@ -15,6 +15,7 @@ import { loadSet3d } from './set3d.js';
 const W = 1080, H = 1920, AR = '"Scheherazade New"', BASE = '../data/plates3d';
 export const NAMES = { yunus: ['يونس', 'عليه السلام'], musa: ['موسى', 'عليه السلام'], nuh: ['نوح', 'عليه السلام'], ibrahim: ['إبراهيم', 'عليه السلام'], ismail: ['إسماعيل', 'عليه السلام'], khidr: ['الخضر'], yusha: ['يوشع', 'بن نون'] };
 const NAME_K = { ismail: 0.88 };          // a name as wide as the drop is written a little smaller; every other name keeps its size
+const NAME_GAP = { nuh: 35 };             // a name with a deep tail stands higher above the second line (others: 29)
 const KIND = { yunus: 'prophet', musa: 'prophet', nuh: 'prophet', ibrahim: 'prophet', ismail: 'prophet', khidr: 'honored', yusha: 'honored' };          // blue / green labelled lights, never people
 const GLOW = { prophet: ['#6fc0ff', '#0d3f86'], honored: ['#7df0a0', '#0c4a26'] };
 const img = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error('missing ' + url); return createImageBitmap(await r.blob()); };
@@ -57,7 +58,7 @@ export async function film(K, D, { sets, shots, base = BASE }) {
     if (say > 0.02) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.30 * say * f.alpha; c.drawImage(SPR[kind], -iw / 2, -hp / 2 - ih / 2, iw, ih); c.globalAlpha = f.alpha; c.globalCompositeOperation = 'source-over'; }
     if (f.dim) { c.globalCompositeOperation = 'multiply'; c.globalAlpha = f.dim * f.alpha; c.drawImage(SPR[kind], -iw / 2, -hp / 2 - ih / 2, iw, ih); c.globalAlpha = f.alpha; c.globalCompositeOperation = 'source-over'; }      // a weaker light: its own colours, darker
     const ln = NAMES[f.who], s = hp / 178; c.textAlign = 'center'; c.textBaseline = 'middle'; c.direction = 'rtl'; c.fillStyle = ink; if (f.name != null) { c.filter = 'none'; c.globalAlpha = f.name; }
-    ln.forEach((x, i) => { c.font = `700 ${(i ? 18 : 33 * (NAME_K[f.who] || 1)) * s}px ${AR}`; c.fillText(x, 0, -hp * 0.36 + (i - (ln.length - 1) / 2) * 29 * s); });
+    ln.forEach((x, i) => { c.font = `700 ${(i ? 18 : 33 * (NAME_K[f.who] || 1)) * s}px ${AR}`; c.fillText(x, 0, -hp * 0.36 + (i - (ln.length - 1) / 2) * (NAME_GAP[f.who] || 29) * s); });
     c.restore(); c.restore();
   }
   function gulls(c, t, n) {

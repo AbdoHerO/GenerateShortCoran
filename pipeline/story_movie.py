@@ -118,7 +118,7 @@ def cmd_prepare(story, n):
     for item in mv["sequence"]:
         if "narrate" in item:
             vk = item["narrate"]
-            pieces = [pc for pc in by_verse.get(vk) or [] if "pieces" not in item or pc["key"] in item["pieces"]]   # "pieces": only these keys
+            pieces = in_order(by_verse.get(vk) or [], item.get("pieces"))                 # "pieces": only these keys, in this order
             if not pieces:
                 raise SystemExit(f"{vk}: no narration piece (its tafsir holds Quran wording: recite it)")
             t0 = cur
@@ -208,6 +208,11 @@ def add_marks(story, narration):
             print(f"WARNING {n['key']}: no word times (run pipeline/story_words.py): the text is lit evenly")
 
 
+def in_order(pieces, keys=None):
+    """The voiced pieces of a verse: all of them, or only the keys of a sequence item, in the order written there."""
+    return pieces if keys is None else sorted((pc for pc in pieces if pc["key"] in keys), key=lambda pc: keys.index(pc["key"]))
+
+
 def pieces_by_verse(story):
     """Every voiced narration piece of the story, by verse (keys of story_build.py voice: p<part>_<index>)."""
     out = {}
@@ -237,7 +242,7 @@ def cmd_prepare_yt(story, n):
             a, b = (int(x) for x in (rng.split("-") + [rng])[:2])
             verses = [f"{ch}:{v}" for v in range(a, b + 1)]
         only = item.get("yt_pieces", item.get("pieces"))                        # what is told there instead of the recitation
-        take = {v: [pc for pc in by_verse.get(v) or [] if only is None or pc["key"] in only] for v in verses if v not in skip}
+        take = {v: in_order(by_verse.get(v) or [], only) for v in verses if v not in skip}
         told = [v for v in verses if take.get(v)]
         if not told and only != []:                                              # "yt_pieces": [] = the scene is held without words
             raise SystemExit(f"{item}: nothing can be told there (all its verses are skipped)")
