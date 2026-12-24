@@ -974,9 +974,10 @@
     },
     {
      "id": "mail",
-     "kind": "shield",
+     "kind": "mail_coat",
      "x": 700,
-     "y": 160
+     "y": 160,
+     "state": 0
     },
     {
      "id": "c2",
@@ -1130,9 +1131,10 @@
     },
     {
      "id": "mail",
-     "kind": "shield",
+     "kind": "mail_coat",
      "x": 930,
-     "y": 160
+     "y": 160,
+     "state": 0
     }
    ],
    "beats": [
@@ -1257,9 +1259,10 @@
     },
     {
      "id": "e",
-     "kind": "shield",
+     "kind": "mail_coat",
      "x": 748,
      "y": 287,
+     "state": 0,
      "s": 0.6,
      "hidden": true
     }
@@ -1337,9 +1340,10 @@
     },
     {
      "id": "mail",
-     "kind": "shield",
+     "kind": "mail_coat",
      "x": 630,
-     "y": 160
+     "y": 160,
+     "state": 0
     },
     {
      "id": "c2",
@@ -1980,22 +1984,18 @@
    "cast": {},
    "props": [
     {
-     "id": "pd",
-     "kind": "pedestal",
-     "x": 540,
-     "state": 0.3
-    },
-    {
      "id": "mail",
-     "kind": "shield",
+     "kind": "mail_coat",
      "x": 540,
-     "y": 138
+     "y": 0,
+     "state": 1,
+     "s": 1.1
     },
     {
      "id": "ln",
      "kind": "lantern",
      "x": 540,
-     "y": 330,
+     "y": 345,
      "state": 0,
      "s": 0.85
     }
@@ -2071,10 +2071,11 @@
     },
     {
      "id": "mail",
-     "kind": "shield",
+     "kind": "mail_coat",
      "x": 748,
      "y": 497,
-     "s": 0.62,
+     "state": 0,
+     "s": 0.74,
      "hidden": true
     }
    ],
@@ -2147,10 +2148,11 @@
     },
     {
      "id": "mail",
-     "kind": "shield",
-     "x": 720,
+     "kind": "mail_coat",
+     "x": 800,
      "y": 0,
-     "s": 1.1
+     "state": 1,
+     "s": 0.95
     },
     {
      "id": "wj",

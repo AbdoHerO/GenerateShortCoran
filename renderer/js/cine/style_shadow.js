@@ -239,7 +239,7 @@ function drawSky(g, v, L, B, da) {
 
 // ---------------------------------------------------------------- puppets and props: one sheet of dyed hide per depth, lit by the lamp
 const OLDEN = new Set(['old_town', 'old_room', 'palace', 'river', 'camp', 'shop']);                // (their doors are of planks, under a stone arch)
-const FOOT_AT = { camel: [-10, 330], palm: [6, 130], fire: [0, 190], plane: [0, 0], boat: [0, 0], baby: [0, 60], tray: [0, 60], stretcher: [0, 330] };   // middle and half width of what touches the floor
+const FOOT_AT = { camel: [-10, 330], palm: [6, 130], fire: [0, 190], plane: [0, 0], boat: [0, 0], baby: [0, 60], tray: [0, 60], stretcher: [0, 330], mail_coat: [0, 165], mudbrick: [0, 200], date: [0, 34] };   // middle and half width of what touches the floor
 const footOf = (it) => { const b = OBJECT_BOX[it.kind]; return FOOT_AT[it.kind] || (b ? [0.93 * (b[0] + b[2]), 0.93 * (b[2] - b[0]) * 1.04] : [0, 120]); };
 function boxOf(v, it) {
   if (it.kind === 'bars' || it.kind === 'rope') return [X, Y, X1, YB]; const q = project(v, it.x, it.pose ? 0 : it.y, it.depth), O = !it.pose && OBJECT_BOX[it.kind]; if (O) { const k = 1.862 * it.s * q.k, d = it.dir < 0 ? -1 : 1, a = O[0] * d * k, b = O[2] * d * k; return [q.x + Math.min(a, b) - 20, q.y + O[1] * k - 20, q.x + Math.max(a, b) + 20, q.y + O[3] * k + 24]; }
@@ -387,6 +387,7 @@ export default {
     c.fillStyle = '#F2C06A'; c.beginPath(); for (const s of [-1, 1]) star(c, s * (x - 25), 0, 8, 3.6); c.fill(); c.restore();
   },
   async init(k, D, scenes) {
+    scenes.forEach((s, i) => { for (const p of D.scenes[i].props || []) if (p.kind === 'tray' && p.state == null) s.props[p.id].st[0][1] = 1; });   // a tray without a state is full, as always
     K = k; SCN = scenes; const pad = (d) => { const c = cv(W / d, SH / d); return [c, ctxOf(c)]; }; [LC, LG] = pad(2); [LA, AG] = pad(2); [EM, EG] = pad(3); if (!WD) { [LAY, YG] = pad(1); [LIT, IG] = pad(1); [SM, SG] = pad(6); [BL, BG] = pad(3); } buildTheatre();
   },
   project,

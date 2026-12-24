@@ -41,6 +41,7 @@ Series name on the films: «قصص حقيقية». Audio in `media/podcast/stori
 | `pipeline/tales_words.py` | words with story times for the writer; `--captions` = the lines as shown |
 | `pipeline/tales_verify.py` | the gate (rules of `podcast_verify.py` + long films + reel cuts) |
 | `pipeline/tales_look.py` | contact sheets while writing |
+| `pipeline/tales_clean.py` | frees disk space: removes the chunks of films that are uploaded |
 | `pipeline/tales_build.py`, `renderer/tales_render.mjs` | voice, render data, video, cover, preview, review sheet |
 
 The engine's desktop window, reel map and drawn watermark: `CINEMATIC_ENGINE.md` → "Two windows on one stage".
@@ -50,7 +51,14 @@ The 133 cinematic reels of the two podcast batches are finished (`"final": true`
 See the table in `podcast/STORIES_PROGRESS.md` (written by `pipeline/tales_progress.py`). Usage windows: tell the owner at 99 %, then stop the
 token work, leave builds running, keep one pending `send_later` at the window's reset + 1 minute.
 
-## State 2026-12-24 04:52 UTC (paused at 99 % of the five-hour window)
-- Storyboards ready and reviewed: e01 e02 e03 e04 e05 t02 t03. First finished film: `e01r`; `e01w` and `t03` are being built.
-- Stopped agents, to be resumed with SendMessage: the 2.5D and 3D style agents (their `style_25d*`, `style_3d*` files are uncommitted), writers of t06 and t07.
-- Next: resume them, writers for t08 t04 t05 t01 and m01–m07 as their accurate words arrive, finder agents for an-Nabulsi and al-Bahili when their transcripts are complete, then `scripts/tales_queue.sh`.
+## State 2026-12-24 06:45 UTC
+- Storyboards ready, gate passed, reviewed: e01–e05, t01–t08, m01, m02, m04, m05, m07. m03 and m06 wait for the last new things of the 3D style.
+- al-Bahili: six stories chosen (`s01`–`s06`), writers at work; six passages not made (`not_made` in `clips.json`: prophets' stories, one sensitive story).
+- an-Nabulsi: the recording is being read; then `podcast/stories_nabulsi/clips.json` (`r01` …).
+- Builds: two lanes. Published drafts are in the ledger; the table is `podcast/STORIES_PROGRESS.md`.
+- **Series name per story:** `series` / `series_en` in `clips.json`: «قصص من السيرة» for stories of the Companions, «حكاية وعبرة» for popular or teaching
+  tales without a known source, «قصص حقيقية» for the rest. The cover, the texts and the hashtags follow it.
+- **Stories of the Companions show nobody**: things, places and light tell them (`cast` empty).
+- New things: shadow `mail_coat`, `mudbrick`, `date`, empty `tray`; 2.5D `door` with `"look": "iron"`, `handbag`, `censer`, `contract` with a number; 3D car
+  `"state": 2` (on its roof). All in `renderer/js/cine/catalog.json`; places in `STORIES_STORYBOARD.md` → « Where things stand ».
+- The gate also refuses an actor who has left (`exit`) and acts again without `enter`.

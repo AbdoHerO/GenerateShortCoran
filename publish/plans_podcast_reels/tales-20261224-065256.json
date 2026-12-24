@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-065256.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - تحت سور النيل - e02w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_singles",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "رأى شابا وفتاة يختبئان تحت سور النيل.. فقفز وراءهما بجلبابه الأبيض"
+    },
+    {
+     "label": "YouTube description",
+     "text": "في مساء على كورنيش النيل، مر أمامه شاب ومعه فتاة، ثم قفز الشاب من فوق السور ونزلا بين الزرع الطويل عند الماء. وقف وحده يسأل نفسه: أتركهما وأمضي؟ أم أنزل إليهما؟ وماذا أقول لهما؟\n\nقصة قصيرة عن النصيحة بلا فضيحة: كيف يصحح الإنسان خطأ غيره برفق، ويستره، ويحفظ له كرامته، في زمن تكفي فيه صورة واحدة لتهدم حياة كاملة.\n\n⏱️ فصول القصة:\n0:00 على كورنيش النيل\n0:26 أمشي أم أنزل؟\n0:47 من هذه؟\n1:05 حديث على ضفة النهر\n\n🎙️ الشيخ أحمد العزب\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nOne evening by the Nile, a man sees a young man and a girl go down below the river wall and hide among the tall plants. He argues with himself: should he walk away, or go down to them? A short true story about advice without scandal: how to correct someone gently, cover his fault and keep his dignity.\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصص مؤثرة, قصص وعبر, سور النيل, كورنيش النيل, الستر, ستر المسلم, نصيحة للشباب, النصيحة بالرفق, قصص إسلامية, رسوم متحركة, true stories, Islamic stories, mercy, advice for youth"
+    },
+    {
+     "label": "Note",
+     "text": "«تحت سور النيل» · قصص حقيقية · e02w\nالشيخ أحمد العزب\nRecording 117.0–198.5 s · A sheikh sees a boy and a girl hide below the Nile wall, goes down to them, sends her home safely, and speaks to him without a scandal: another man would have filmed him and ruined two lives.\n\nFor the reviewer: Egyptian dialect. Discreet picture: the two only stand far apart behind reeds, nothing is shown or hinted. No filming of people, no shaming. Two lives protected is the point.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-singles",
+    "desktop-16x9",
+    "cinematic_25d",
+    "e02w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "e02w · stories_singles · video sha256 557d4f457e4e",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e02w/pub/qisas_e02w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e02w/pub/qisas_e02w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e02w/pub/qisas_e02w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e02w/pub/qisas_e02w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - تحت سور النيل - e02r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_singles",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🌙 نزلا تحت سور النيل.. فقفز وراءهما بجلبابه الأبيض\n\nرأى شابا وفتاة يختبئان بين الزرع تحت سور النيل. وقف يكلم نفسه: أتركهما وأمضي؟ أم أنزل؟ ثم قفز من فوق السور، ووقف أمامهما، وقال للشاب كلمة ارتجف منها.\n\nلو كنت مكانه، ماذا كنت ستفعل؟ 👇\n\n🎙️ الشيخ أحمد العزب\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #الستر #نصيحة_للشباب\n\n━━━━━━━━━━━━\n\n🌙 They hid below the wall of the Nile. He jumped down after them in his white robe\n\nHe saw a young man and a girl hide among the tall plants below the wall of the Nile. He argued with himself: leave them, or go down? Then he climbed over, stood before them, and said one sentence that made the young man tremble.\n\nWhat would you have done in his place? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Mercy #IslamicStories"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🌙 نزلا تحت سور النيل.. فقفز وراءهما بجلبابه الأبيض\n\nرأى شابا وفتاة يختبئان بين الزرع تحت سور النيل. وقف يكلم نفسه: أتركهما وأمضي؟ أم أنزل؟ ثم قفز من فوق السور، ووقف أمامهما، وقال للشاب كلمة ارتجف منها.\n\nلو كنت مكانه، ماذا كنت ستفعل؟ 👇\n\n🎙️ الشيخ أحمد العزب\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #الستر #نصيحة_للشباب\n\n━━━━━━━━━━━━\n\n🌙 They hid below the wall of the Nile. He jumped down after them in his white robe\n\nHe saw a young man and a girl hide among the tall plants below the wall of the Nile. He argued with himself: leave them, or go down? Then he climbed over, stood before them, and said one sentence that made the young man tremble.\n\nWhat would you have done in his place? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Mercy #IslamicStories"
+    },
+    {
+     "label": "YouTube title",
+     "text": "تحت سور النيل | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🌙 نزلا تحت سور النيل.. فقفز وراءهما بجلبابه الأبيض\n\nرأى شابا وفتاة يختبئان بين الزرع تحت سور النيل. وقف يكلم نفسه: أتركهما وأمضي؟ أم أنزل؟ ثم قفز من فوق السور، ووقف أمامهما، وقال للشاب كلمة ارتجف منها.\n\nلو كنت مكانه، ماذا كنت ستفعل؟ 👇\n\n🎙️ الشيخ أحمد العزب\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #الستر #نصيحة_للشباب\n\n━━━━━━━━━━━━\n\n🌙 They hid below the wall of the Nile. He jumped down after them in his white robe\n\nHe saw a young man and a girl hide among the tall plants below the wall of the Nile. He argued with himself: leave them, or go down? Then he climbed over, stood before them, and said one sentence that made the young man tremble.\n\nWhat would you have done in his place? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Mercy #IslamicStories"
+    },
+    {
+     "label": "Note",
+     "text": "«تحت سور النيل» · قصص حقيقية · e02r\nالشيخ أحمد العزب\nRecording 117.0–198.5 s · A sheikh sees a boy and a girl hide below the Nile wall, goes down to them, sends her home safely, and speaks to him without a scandal: another man would have filmed him and ruined two lives.\n\nFor the reviewer: Egyptian dialect. Discreet picture: the two only stand far apart behind reeds, nothing is shown or hinted. No filming of people, no shaming. Two lives protected is the point.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-singles",
+    "reel-9x16",
+    "cinematic_25d",
+    "e02r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "e02r · stories_singles · video sha256 21a1b85fe574",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e02r/pub/qisas_e02r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e02r/pub/qisas_e02r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e02r/pub/qisas_e02r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e02r/pub/qisas_e02r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "e02w",
+  "e02r"
+ ],
+ "_video_sha256": {
+  "e02w": "557d4f457e4e880e0e1ab356d9d2aa7cf079fcc003e9e1bc3a698312e06d2c4f",
+  "e02r": "21a1b85fe574db831a55895f10d3c635d822a32fb158f74711481fa87bd29303"
+ }
+}

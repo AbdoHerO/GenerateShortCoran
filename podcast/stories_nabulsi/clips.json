@@ -1,0 +1,265 @@
+{
+ "project": "stories_nabulsi",
+ "made_by": "One recording (lessons with stories): ten stories. Edges and cuts lie on measured pauses.",
+ "clips": [
+  {
+   "id": "r01",
+   "start": 8.08,
+   "end": 155.7,
+   "cut": [
+    [
+     102.45,
+     114.62
+    ]
+   ],
+   "title": "إبرة كل أسبوعين",
+   "style": "cinematic_25d",
+   "credit": "د. محمد راتب النابلسي",
+   "credit_en": "Dr Muhammad Ratib An-Nabulsi",
+   "idea": "A man from the coast comes to a great doctor in Damascus with a sore on his shoulder. It is a mild skin cancer that is usually cured, but he comes two years late: another doctor knew the truth, called it « an inflammation » and sold him an expensive injection every two weeks. The patient falls on the clinic floor and cries out to God; eleven months later that same doctor comes to the same clinic with the same illness, in the same shoulder. Never sell a man his fear or his hope.",
+   "visual": "",
+   "review": "Second-hand from the doctor, no names. The patient's cry of despair is cut out. Our texts never call an illness a punishment: a doctor's trust, a wronged man's prayer. No medical number on screen.",
+   "publish": "yes",
+   "status": "words",
+   "duration": 135.4,
+   "snapped": true
+  },
+  {
+   "id": "r02",
+   "start": 330.4,
+   "end": 512.25,
+   "cut": [
+    [
+     394.05,
+     481.32
+    ]
+   ],
+   "title": "قبر على الجبل",
+   "style": "cinematic_25d",
+   "credit": "د. محمد راتب النابلسي",
+   "credit_en": "Dr Muhammad Ratib An-Nabulsi",
+   "idea": "A very rich man builds himself a tomb: a marvel of beauty that costs millions, on a green mountain above the sea. He used to fly his own plane over that sea; it falls. His wife brings the best divers, pays fortune after fortune, and they find only the pilot. Then the other answer, of a Bedouin with a herd of camels: « Whose are they? » « God's, in my hand. »",
+   "visual": "",
+   "review": "The man is not named and nothing hints at who he was; no country. The crash and the tomb are told, not shown. « God's, in my hand » is a saying of a Bedouin, not a hadith.",
+   "publish": "yes",
+   "status": "words",
+   "duration": 94.6,
+   "snapped": true
+  },
+  {
+   "id": "r03",
+   "start": 399.5,
+   "end": 476.3,
+   "cut": [],
+   "title": "عجين تحت الحذاء",
+   "style": "diorama_3d",
+   "credit": "د. محمد راتب النابلسي",
+   "credit_en": "Dr Muhammad Ratib An-Nabulsi",
+   "idea": "A maker of sweets is so successful that a plane full of his boxes leaves every day. One day in his workshop he sees workers who do not knead the dough well. He throws the dough on the floor and kneads it with his shoes: « This is how dough is kneaded. » A few months later he loses both his legs. He who challenges, who looks down, who thinks he is everything, is nothing.",
+   "visual": "",
+   "review": "No name, brand or country of the sweet maker. Our texts speak of pride and respect for bread and workers, never « he fell ill because … ».",
+   "publish": "yes",
+   "status": "words",
+   "duration": 76.8,
+   "snapped": true
+  },
+  {
+   "id": "r04",
+   "start": 547.75,
+   "end": 672.9,
+   "cut": [
+    [
+     560.95,
+     581.15
+    ]
+   ],
+   "title": "أرض بربع الثمن",
+   "style": "diorama_3d",
+   "credit": "د. محمد راتب النابلسي",
+   "credit_en": "Dr Muhammad Ratib An-Nabulsi",
+   "idea": "Jeddah grows until it reaches the land of a Bedouin who does not know what it is worth. Three partners buy it for a quarter of its price, laugh at him, and build a tower on it. The first falls from the top floor, a car runs over the second. The third understands. He searches for the Bedouin for six months, finds him and gives him six times the price. The Bedouin only says: « You see: you caught yourself in time. » As long as the heart beats, you still can.",
+   "visual": "",
+   "review": "The deaths are the third partner's own reading, and are not shown. No recognisable building.",
+   "publish": "yes",
+   "status": "words",
+   "duration": 105.0,
+   "snapped": true
+  },
+  {
+   "id": "r05",
+   "start": 698.62,
+   "end": 873.05,
+   "cut": [
+    [
+     852.95,
+     860.7
+    ]
+   ],
+   "title": "رداء الملك",
+   "style": "shadow_play",
+   "credit": "د. محمد راتب النابلسي",
+   "credit_en": "Dr Muhammad Ratib An-Nabulsi",
+   "idea": "Jabala ibn al-Ayham, king of the Ghassanids, comes to Mecca as a Muslim. While he walks round the House a poor Bedouin steps on his cloak and it slides from his shoulders; the king breaks the man's nose. The Bedouin complains to Umar, and Umar gives the king a choice: satisfy the man, or he does to you what you did. « He is a commoner, I am a throne and a crown! » « We have buried those days: here people are equal. »",
+   "visual": "",
+   "review": "A well-known history told by al-Baladhuri and others without a sound chain; the dialogue is a modern poem, so Umar's words are the poet's: said on screen and in the texts. Umar and every Companion are never shown. The line about killing the apostate is cut out. Scholar or owner decides.",
+   "publish": "care",
+   "status": "words",
+   "duration": 166.7,
+   "snapped": true,
+   "series": "قصص من التراث",
+   "series_en": "Stories from Our Heritage"
+  },
+  {
+   "id": "r06",
+   "start": 902.78,
+   "end": 1062.4,
+   "cut": [],
+   "title": "رصاصة في السوق",
+   "style": "cinematic_25d",
+   "credit": "د. محمد راتب النابلسي",
+   "credit_en": "Dr Muhammad Ratib An-Nabulsi",
+   "idea": "A man stops the sheikh in the street with a question that torments him: yesterday a cloth merchant in the covered market heard shots, put his head out of his shop, and a bullet lodged in his spine. He had come to earn his children's bread: what was his sin? « By God, I do not know. I know only that God is just. » Twenty-two days later a friend tells him about a neighbour: an uncle who collected the rent of his dead brother's house and gave the orphans nothing. A scholar had told the children: do not take your uncle to court, complain to God. It was the same man.",
+   "visual": "",
+   "review": "The sheikh's own « I do not know, I know only that God is just » stays: it carries the film. The film never says that every wounded man deserved it. No weapon, no wound, no flag, no year.",
+   "publish": "yes",
+   "status": "words",
+   "duration": 159.6,
+   "snapped": true
+  },
+  {
+   "id": "r07",
+   "start": 1064.28,
+   "end": 1220.0,
+   "cut": [
+    [
+     1153.62,
+     1161.17
+    ]
+   ],
+   "title": "كل شيء يتحرك",
+   "style": "cinematic_25d",
+   "credit": "د. محمد راتب النابلسي",
+   "credit_en": "Dr Muhammad Ratib An-Nabulsi",
+   "idea": "After a lesson a well-dressed man asks for a little of the sheikh's time. He has a doctorate in computer science, lived in France, denied himself nothing and never prayed. Suddenly everything before his eyes begins to slide from top to bottom and he can only walk on crutches. Thirty doctors in Damascus, a meeting of specialists in France: « one case in 17 million, there is no hope. Try yoga in India. » He goes home, enters the mosque opposite his house, washes, prays for the first time in his life. One day the picture stands still.",
+   "visual": "",
+   "review": "Healing told by the man himself. Texts: his own story, keep to your doctors and ask God. No yoga pose, no acted prayer.",
+   "publish": "yes",
+   "status": "words",
+   "duration": 148.2,
+   "snapped": true
+  },
+  {
+   "id": "r08",
+   "start": 1371.7,
+   "end": 1548.75,
+   "cut": [
+    [
+     1384.95,
+     1394.3
+    ],
+    [
+     1509.55,
+     1516.68
+    ]
+   ],
+   "title": "على الطاولة خياران",
+   "style": "diorama_3d",
+   "credit": "د. محمد راتب النابلسي",
+   "credit_en": "Dr Muhammad Ratib An-Nabulsi",
+   "idea": "A very rich man looks for employees. On his table lie a Quran and 2,000 euros: « Which do you take? » One after the other chooses the money: « we have plenty of Qurans at home ». The last one works at the buffet, the humblest job in the place. « The Quran. » The rich man tries to talk him out of it, again and again; he insists. He opens it, finds a cheque of twenty thousand euros inside and weeps. « From now on you are my son: you will inherit all I have. » Who chooses God, the world comes to him in spite of itself.",
+   "visual": "",
+   "review": "It reached the sheikh as a video, probably acted: series « حكاية وعبرة », never « true ». The text never says « adopted ». The Quran is closed, on its stand, above the money.",
+   "publish": "yes",
+   "status": "words",
+   "duration": 160.6,
+   "snapped": true,
+   "series": "حكاية وعبرة",
+   "series_en": "Tales with a Lesson"
+  },
+  {
+   "id": "r09",
+   "start": 1583.68,
+   "end": 1804.75,
+   "cut": [
+    [
+     1653.85,
+     1764.58
+    ],
+    [
+     1770.95,
+     1776.98
+    ],
+    [
+     1785.35,
+     1790.18
+    ],
+    [
+     1796.75,
+     1799.6
+    ]
+   ],
+   "title": "السهم العاشر",
+   "style": "diorama_3d",
+   "credit": "د. محمد راتب النابلسي",
+   "credit_en": "Dr Muhammad Ratib An-Nabulsi",
+   "idea": "Nine poor agricultural engineers in Egypt want to start a poultry farm, a thousand pounds each, but one partner is missing. They wait, nobody comes. Then one says: « This share is for God. » The farm flourishes; next year the share for God is doubled, then tripled, until the whole project belongs to charity: schools, a university in the village, a railway station so that the train comes to them. A second man, a doctor's life for the poor of Africa. The world has a low ceiling; good work has none.",
+   "visual": "",
+   "review": "A true project of a village in Egypt; no names, no numbers that could not be confirmed (cut out). « God is with us as a partner » has no caption: our word is « share ».",
+   "publish": "yes",
+   "status": "words",
+   "duration": 96.6,
+   "snapped": true
+  },
+  {
+   "id": "r10",
+   "start": 2130.08,
+   "end": 2181.1,
+   "cut": [],
+   "title": "شاة من القطيع",
+   "style": "shadow_play",
+   "credit": "د. محمد راتب النابلسي",
+   "credit_en": "Dr Muhammad Ratib An-Nabulsi",
+   "idea": "On the road a traveller tests a shepherd: « Sell me this sheep. » « It is not mine. » « Tell the owner that it died or that the wolf ate it. » « I need the money more than anything, and he would believe me, for with him I am honest and trusted. But where is God? » This shepherd has no diploma and wrote no books, and he put his hand on the heart of religion.",
+   "visual": "",
+   "review": "The better-known version has Ibn Umar, the sheikh says Umar: texts say « a Companion on the road », « it is told ». The Companion is never shown.",
+   "publish": "care",
+   "status": "words",
+   "duration": 51.0,
+   "snapped": true,
+   "series": "قصص من التراث",
+   "series_en": "Stories from Our Heritage"
+  }
+ ],
+ "not_made": [
+  {
+   "from": 297.95,
+   "to": 329.75,
+   "title": "خلف باب الذهب",
+   "why": "looks like the newspaper legend of Rothschild; 32 s"
+  },
+  {
+   "from": 1294.98,
+   "to": 1334.75,
+   "title": "شهر بين صورتين",
+   "why": "a tumour that vanished without treatment: could lead sick people to leave their doctors"
+  },
+  {
+   "from": 1826.7,
+   "to": 1912.95,
+   "title": "شرق وغرب في بيت",
+   "why": "judges a recognisable dead man by the water in his grave"
+  },
+  {
+   "from": 2602.6,
+   "to": 2686.2,
+   "title": "صديق الموت",
+   "why": "a tale of the angel of death: the unseen, without a source"
+  },
+  {
+   "from": 2733.2,
+   "to": 2842.1,
+   "title": "ليلة بعشرة جنيهات",
+   "why": "a tale of the grave: the unseen, without a source"
+  }
+ ]
+}

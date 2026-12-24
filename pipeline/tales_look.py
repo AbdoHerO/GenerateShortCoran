@@ -18,6 +18,8 @@ arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 
 
 def main():
+    if len(sys.argv) < 2 or sys.argv[1].startswith("-"):
+        raise SystemExit(__doc__)
     sid = sys.argv[1]
     project, clip = T.story(sid)
     sb, dur, src = T.board(project, sid), T.duration(clip), PC.source(project)

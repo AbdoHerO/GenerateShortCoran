@@ -5,8 +5,8 @@
 //            dolly, `side` moves the camera sideways, `pitch` lowers or raises the eye. X/Y/k(d) place everything.
 //   planes : painted once as albedo, then BAKED per mood: light map (ambient + the set's lights), air, sun edges, blur levels.
 //   ground : one painted floor drawn in strips, each strip with its own parallax and focus.
-import { TAU, clamp, lerp, WIDE, FLOOR_B, D0, HOR, EYE, X0, X1, k0, base, at, rng, cv, rgba, mixc, L3, addL, css, blob, grainOver, shadow } from './style_25d_paint.js';
-import { SETS } from './style_25d_sets.js';
+import { TAU, clamp, lerp, WIDE, FLOOR_B, D0, HOR, EYE, X0, X1, k0, base, at, rng, cv, rgba, mixc, L3, addL, css, blob, bush, grainOver, shadow } from './style_25d_paint.js';
+import { SETS, G1 } from './style_25d_sets.js';
 import { DRESS } from './style_25d_wide.js';
 import { PLACES } from './style_25d_places.js';
 import { OLD_PLACES } from './style_25d_old.js';
@@ -14,7 +14,7 @@ import { lying, person } from './style_25d_people.js';
 import { sprite, held, lampOf, rim } from './style_25d_props.js';
 import { idlePose, walkPose } from '../puppet.js';
 
-let K; const ALL = { ...SETS, ...PLACES, ...OLD_PLACES };
+let K, tidy = false; const ALL = { ...SETS, ...PLACES, ...OLD_PLACES };
 // ---------------------------------------------------------------- the hour: sky, sun, ambient (outdoors, indoors), key, window light, lamps, air
 const MOOD = {
   day: { top: '#3f84ba', mid: '#8dbedb', hor: '#f3e9d2', sun: [850, 130], sunC: '#fff7e0', sunA: 0.7, disc: 0, stars: 0, ambO: [0.6, 0.65, 0.74], ambI: [0.5, 0.51, 0.55], key: '#ffeccb', keyA: 0.56, win: '#fff0d2', winA: 0.86, lamp: 0, air: '#d5e3e8', hz: 0.62, edge: '#fff4dc', edgeA: 0.6, sh: 0.4 },
@@ -44,7 +44,7 @@ const CACHE = new Map();
 function getSet(name) {
   let s = CACHE.get(name); if (s) { CACHE.delete(name); CACHE.set(name, s); return s; }
   const def = (ALL[name] || SETS.void)(); s = { name, def, L: {}, long: WIDE || !SETS[name] }; // long: the hem of a seated woman reaches her shoes (portrait films in the first 17 sets keep their frames)
-  if (WIDE) DRESS[name]?.(def);
+  if (WIDE) DRESS[name]?.(def); else if (tidy && name === 'street') def.planes.find((p) => p.fg).paint = (x, R) => bush(x, R, -120, 1470, 480, 240, G1);     // the near post came in as a dark band when the camera went far right
   if (WIDE) for (const p of def.planes) if (!p.sky) p.b = [Math.max(p.b[0], X0), Math.max(p.b[1], -240), Math.min(p.b[2], X1), p.b[3]];     // what no camera of a wide film sees is not painted
   def.floorPl = { ...def.floor, d: 0, b: [X0, Math.floor(base(def.floor.far)) - 2, X1, FLOOR_B], isFloor: 1, seed: 77 };
   def.planes.forEach((p, i) => (p.seed ??= 101 + i * 37)); CACHE.set(name, s); while (CACHE.size > 4) CACHE.delete(CACHE.keys().next().value); return s;
@@ -153,8 +153,8 @@ function drawProp(g, S, v, p, C, W, blurPx) {
   if (p.kind === 'bars') { const L = lightAt(S, W, v, 540, 400, p.depth), k = C.k(p.depth); g.save(); g.globalAlpha = p.alpha; const col = (h) => css(L3(h).map((q, i) => q * L.m[i] * 1.2)); for (let i = WIDE ? -16 : -9; i <= (WIDE ? 16 : 9); i++) { const X = C.X(540 + i * 124, p.depth), w = 20 * k; if (X < V.x0 - w || X > V.x1 + w) continue; const q = g.createLinearGradient(X - w / 2, 0, X + w / 2, 0); q.addColorStop(0, col('#141219')); q.addColorStop(0.3, col('#8b8792')); q.addColorStop(0.55, col('#4b4853')); q.addColorStop(1, col('#131118')); g.fillStyle = q; g.fillRect(X - w / 2, -10, w, C.Y(0, p.depth) + 10); } for (const y of [60, 760]) { const Y = C.Y(y, p.depth); g.fillStyle = col('#55515c'); g.fillRect(V.x0 - 10, Y, V.w + 20, 26 * k); g.fillStyle = col('#9a95a2'); g.fillRect(V.x0 - 10, Y, V.w + 20, 5 * k); } g.restore(); return; }
   const k = C.k(p.depth) * p.s, X = C.X(p.x, p.depth), Y = C.Y(p.y, p.depth) + (v.actors.some((a) => p.y > 200 && p.depth === a.depth && Math.abs(p.x - a.x) < 40) ? 15 * C.k(p.depth) : 0), L0 = lightAt(S, W, v, p.x, p.y + 120, p.depth, p), L = p.dir < 0 ? swap(L0) : L0, y0 = C.Y(0, p.depth);
   g.save(); g.globalAlpha = p.alpha; const wide = { bed: 300, car: 330, bull: 260, table: 130, desk: 190, bench: 180, door: 160, stairs: 260, bridge: 380, seesaw: 90, tree: 90, mirror: 110, plant: 60, chair: 66, lamp: 50, gift: 66, bag: 74, laptop: 100,
-    water_jar: 66, boat: 390, bus: 560, pickup: 430, ambulance: 520, plane: 300, bicycle: 250, fire: 170, camel: 330, sheep: 120, cow: 300, cat: 74, puppies: 130, baby: 110, cradle: 150, wheelchair: 140, medicine: 110, honey: 44, tray: 140, bread: 56, dates: 50, basket: 84, envelope: 90, photo: 86, scroll: 100, flowers: 50, cloak: 116, ring: 60, purse: 84, oil_lamp: 60, well: 200, tent: 640, palm: 120, shovel: 80, crate: 140, firewood: 150, monitor: 120, stretcher: 280, microphone: 90 }[p.kind] ?? 70;
-  const feet = p.y < 40 && !(p.kind === 'camel' && p.state > 0.4) && FEET[p.kind], flat = ['clock', 'frame', 'window', 'lantern', 'cloud', 'sun', 'moon', 'heart', 'circles', 'balloon', 'lightbulb', 'prayer_rug'].includes(p.kind), hgt = clamp(1 - p.y / 500); if (feet) { shadow(g, X, y0, wide * k * 0.92, wide * k * 0.045 + 3, 0.42); for (const f of feet[1]) shadow(g, X + f * 1.862 * k * p.dir, y0 + 1, feet[0] * k, feet[0] * k * 0.2, 0.62); }
+    water_jar: 66, boat: 390, bus: 560, pickup: 430, ambulance: 520, plane: 300, bicycle: 250, fire: 170, camel: 330, sheep: 120, cow: 300, cat: 74, puppies: 130, baby: 110, cradle: 150, wheelchair: 140, medicine: 110, honey: 44, tray: 140, bread: 56, dates: 50, basket: 84, envelope: 90, photo: 86, scroll: 100, flowers: 50, cloak: 116, censer: 44, handbag: 72, ring: 60, purse: 84, oil_lamp: 60, well: 200, tent: 640, palm: 120, shovel: 80, crate: 140, firewood: 150, monitor: 120, stretcher: 280, microphone: 90 }[p.kind] ?? 70;
+  const feet = p.y < 40 && !(p.kind === 'camel' && p.state > 0.4) && (p.look === 'form' ? [46, [-113, 113]] : FEET[p.kind]), flat = ['clock', 'frame', 'window', 'lantern', 'cloud', 'sun', 'moon', 'heart', 'circles', 'balloon', 'lightbulb', 'prayer_rug'].includes(p.kind), hgt = clamp(1 - p.y / 500); if (feet) { shadow(g, X, y0, wide * k * 0.92, wide * k * 0.045 + 3, 0.42); for (const f of feet[1]) shadow(g, X + f * 1.862 * k * p.dir, y0 + 1, feet[0] * k, feet[0] * k * 0.2, 0.62); }
   else if (!(p.kind === 'clock' || p.kind === 'frame' || p.kind === 'window')) shadow(g, X - L.bal * p.y * 0.12, p.y > 90 && p.y < 260 && !flat ? Y : y0, wide * k * (flat ? 0.8 : 1), wide * k * 0.13 + 3, (flat ? 0.3 : 0.6) * (p.y > 90 && !flat ? 0.7 : hgt));
   else { g.globalAlpha = p.alpha * 0.4; shadow(g, X + 10 * k, Y - 58 * k, 82 * k, 84 * k, 0.8); g.globalAlpha = p.alpha; }
   if (p.kind === 'door' && p.state > 0.01) { let col = [0, 0, 0], a = 0; for (const [m, w] of W) { col = addL(col, L3(mixc(MOOD[m].hor, MOOD[m].win, 0.5)), w); a += w * (0.45 + MOOD[m].winA * 0.6); } a = clamp(a); const o = clamp(p.state * 1.2), q = g.createLinearGradient(0, Y - 610 * k, 0, Y); q.addColorStop(0, css(col.map((c) => c * (0.35 + 0.55 * a)))); q.addColorStop(1, css(col.map((c) => c * (0.5 + 0.5 * a)))); g.fillStyle = q; g.fillRect(X - 125 * k, Y - 612 * k, 250 * k, 612 * k);
@@ -188,9 +188,11 @@ export default {
   CAP: { ink: '#fff4e2', key: '#ffc470', plate: 'rgba(16,10,17,0.56)', radius: 28 },
   POST: { grain: 0.05, vignette: 0.5 },
   capPlate(x, cx, cy, w, h, a) { x.save(); x.globalAlpha *= a; const g = x.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0); g.addColorStop(0, 'rgba(16,10,17,0.3)'); g.addColorStop(0.16, 'rgba(16,10,17,0.62)'); g.addColorStop(0.84, 'rgba(16,10,17,0.62)'); g.addColorStop(1, 'rgba(16,10,17,0.3)'); x.fillStyle = g; x.beginPath(); x.roundRect(cx - w / 2, cy - h / 2, w, h, 28); x.fill(); x.restore(); },
-  // the look of a prop that only its storyboard tells: a tray with a `state` shows that much food (without one it is full, as always); in the stories
-  // (clips e, m, r, t, s + number) a glass that is at state 1 at some moment holds milk; the older films keep their water
-  async init(k, D, SC) { K = k; const story = /^[emrts]\d/.test(D.id); SC.forEach((S, i) => { for (const p of D.scenes[i].props || []) { const q = S.props[p.id]; q.look = p.kind === 'tray' && p.state != null ? 'dish' : p.kind === 'glass' && story && q.st.some(([, s]) => s === 1) ? 'milk' : undefined; } }); },
+  // the look of a prop that only its storyboard tells: `look` "iron" of a door, `text` (a number) of a contract; a tray with a `state` shows that much
+  // food (without one it is full, as always); in the stories
+  // (clips e, m, r, t, s + number) a glass that is at state 1 at some moment holds milk; the older films keep their water, and the car of the street its old form
+  // tidy: the street of the reels without its near post; e02 and e03 were being built when this was repaired and keep the post they had
+  async init(k, D, SC) { K = k; const story = /^[emrts]\d/.test(D.id); tidy = story; SC.forEach((S, i) => { for (const p of D.scenes[i].props || []) { const q = S.props[p.id]; q.look = p.kind === 'door' ? p.look : p.kind === 'contract' && p.text ? 'sheet:' + p.text : p.kind === 'car' && story && S.set !== 'street' ? 'form' : p.kind === 'tray' && p.state != null ? 'dish' : p.kind === 'glass' && story && q.st.some(([, s]) => s === 1) ? 'milk' : undefined; } }); },
   project(v, x, y, d) { const C = camera(v); return { x: C.X(x, d), y: C.Y(y, d), k: C.k(d) }; },
   draw(g, SC, v) {
     for (const p of v.props) p.look = v.S.props[p.id].look;
