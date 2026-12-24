@@ -15,7 +15,8 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 CAT = json.loads((ROOT / "renderer" / "js" / "podcast_catalog.json").read_text(encoding="utf-8"))
 CINE_CAT = json.loads((ROOT / "renderer" / "js" / "cine" / "catalog.json").read_text(encoding="utf-8"))
 HAND_PROPS = {"misbaha", "phone", "book", "cup", "money", "gift", "contract", "key", "ball", "bag", "balloon", "lightbulb", "heart", "crown", "glass",
-              "toolbox", "dallah", "laptop", "sword", "shield", "stones", "calendar", "hourglass", "trophy", "magnet", "puzzle", "lock", "chain"}
+              "toolbox", "dallah", "laptop", "sword", "shield", "stones", "calendar", "hourglass", "trophy", "magnet", "puzzle", "lock", "chain",
+              "baby", "bread", "dates", "basket", "envelope", "photo", "scroll", "flowers", "cloak", "ring", "purse", "honey", "medicine", "tray", "oil_lamp", "water_jar", "firewood", "shovel", "crutches"}
 FEMALE = {"woman", "elder_woman", "girl"}
 DIAC = re.compile("[\u064B-\u0652\u0670]")
 norm = lambda w: re.sub(r"[^\u0621-\u064A]", "", w)
@@ -119,6 +120,7 @@ def verify(cid, project=None, facts=None):
             if p.get("id") in ids: E(f"scene {i}: duplicate prop id {p.get('id')}")
             ids.add(p.get("id")); kinds.add(p.get("kind"))
             if p.get("held_by") and p.get("kind") not in HAND_PROPS: E(f"scene {i}: {p.get('kind')} cannot be held")
+            if p.get("on") and (p["on"] not in ("head", "shoulder") or p.get("kind") not in HAND_PROPS): E(f"scene {i}: {p.get('kind')}: \"on\" is \"head\" or \"shoulder\", for things that people carry")
         last = t0
         shakes = []
         for b in sc.get("beats", []):

@@ -73,6 +73,7 @@ def render_data(project, clip, sb, fmt, out):
         rd["format"] = "wide"
     if m:
         rd["map"] = m
+    T.break_lines(ws, wide, [x for _, s0, ln in m or [] for x in (s0, s0 + ln)])
     card = {"kind": "brand_card", "fps": 24, "duration": CARD_S[fmt], "title_ar": rd["title"], "title_en": "", **({"format": "wide"} if wide else {}),
             **{k: BR.BRAND[k] for k in ("handle", "brand_ar", "brand_en", "follow_ar", "follow_en")}}
     (out / "card.json").write_text(json.dumps(card, ensure_ascii=False), encoding="utf-8")

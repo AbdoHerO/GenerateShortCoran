@@ -3,7 +3,7 @@
 import { drawPuppet } from '../puppet.js';
 import { skinFor } from '../podcast_world.js';
 let K;
-const SETS = ['home', 'bedroom', 'office', 'street', 'market', 'road', 'desert', 'mountain', 'garden', 'shore', 'rooftop', 'classroom', 'majlis', 'hospital', 'mosque_out', 'mosque_in', 'void'];
+const SETS = ['home', 'bedroom', 'office', 'street', 'market', 'road', 'desert', 'mountain', 'garden', 'shore', 'rooftop', 'classroom', 'majlis', 'hospital', 'mosque_out', 'mosque_in', 'void', 'old_town', 'old_room', 'palace', 'river', 'camp', 'farm', 'corridor', 'car', 'villa', 'kitchen', 'hall', 'shop'];
 export default {
   sets: SETS, LOOK: { accent: '#ffc46a' }, POST: { grain: 0.05, vignette: 0.4 },
   async init(k) { K = k; },
