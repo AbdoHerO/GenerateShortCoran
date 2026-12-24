@@ -1,8 +1,8 @@
-# Podcast reels (fanjan_hadara): progress (generated 2026-12-24 00:21 UTC by `pipeline/podcast_progress.py`)
+# Podcast reels (fanjan_hadara): progress (generated 2026-12-24 00:22 UTC by `pipeline/podcast_progress.py`)
 
 `built` only counts videos on this machine (out/ is not committed); `published` (publish/ledger_podcast_reels.json) is the durable record.
 
-**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 16 · published 15
+**Totals:** clips 16 · storyboards 16 · gate passed 16 · pass-2 words 16 · built 16 · published 16
 
 | clip | title | length | style | storyboard | gate | words | built | published |
 |---|---|---|---|---|---|---|---|---|
@@ -20,5 +20,5 @@
 | a12 | دائرتان ترسمان خطا | 60 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | a13 | طريق هجرته القوافل | 68 s | cinematic_25d | yes | PASSED | yes | yes | draft |
 | a14 | اختراع خلف الزجاج | 40 s | diorama_3d | yes | PASSED | yes | yes | draft |
-| a15 | تخصص اختاره الأهل | 37 s | diorama_3d | yes | PASSED | yes | yes | - |
+| a15 | تخصص اختاره الأهل | 37 s | diorama_3d | yes | PASSED | yes | yes | draft |
 | a16 | معرفة تعبر الأسوار | 54 s | cinematic_25d | yes | PASSED | yes | yes | draft |
