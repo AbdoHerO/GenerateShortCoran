@@ -269,6 +269,9 @@ class Man(P.Man):
         for k in "LR":                                                                              # more of the forearm than in people.py: the sleeve of a lifted arm slides back from the wrist
             P.bpy.data.objects.remove(self.o["fore" + k]); u = (.72, .60, .45, .30, .16, .06, 0)
             self.put("fore" + k, *P.pipe([J["farm" + k] * q + J["hand" + k] * (1 - q) for q in u], np.array([.010, .026, .032, .032, .030, .0288, .0285])), self.o["face"].data.materials[0])
+        self.arm = {}                                                                              # and as short as in people.py where the arm hangs or the elbow bends: a long one pokes through the sleeve
+        for k in "LR":
+            v = self.rest["fore" + k]; ax = J["farm" + k] - J["hand" + k]; u = (v - J["hand" + k]) @ ax / (ax @ ax); self.arm[k] = (np.where(u[:, None] > .22, J["hand" + k] + ax * .20, v), v)
         for s, k in ((1, "L"), (-1, "R")):
             self.put(f"hand{k}_point", v * V(s, 1, 1) + J["hand" + k], f if s > 0 else [q[::-1] for q in f], self.o["face"].data.materials[0])
 
@@ -276,6 +279,8 @@ class Man(P.Man):
         super().shoot(path, size, crop, samples)
 
     def pose(self, action, rv, hs, M, p, t):
+        for s in "LR":
+            self.rest["fore" + s] = self.arm[s][int(action not in ("stand", "turn", "sit", "listen"))]
         super().pose(action, rv, hs, M, p, t); k = self.w["tall"]
         for s in "LR":
             kind = {"ears": "point" if t > .12 else "rest", "cover": "hold" if s == "R" else "rest", "talk": "open" if s == "R" and t > .15 else "rest", "point": "point" if s == "R" and t > .12 else "rest", "laugh": "open" if s == "R" and t > .15 else "rest"}.get(action) or ("hold" if "cloth" in self.w["head"] and s == "R" else None)
@@ -303,11 +308,14 @@ def point_mesh():
 P.Man, P.simulate = Man, simulate
 
 if __name__ == "__main__":
-    lib3d.gate("plate" if sys.argv[1] == "build" else "look"); P.SOURCE = "nuh1"; mode, rest = sys.argv[1], sys.argv[2:]
+    lib3d.gate("plate" if sys.argv[1] in ("build", "redo") else "look"); P.SOURCE = "nuh1"; mode, rest = sys.argv[1], sys.argv[2:]
     if mode == "look":
         P.look(Path(rest[0]), rest[1:])
     elif mode == "pose":
         P.poses(Path(rest[0]), rest[1], rest[2:] or MEN[rest[1]]["does"])
+    elif mode == "redo":                                                                            # redo man:[~]action:3,4 ...: single drawings, as in people.py
+        for j in rest:
+            man, a, fr = j.split(":"); P.PPM = 400 if a.strip("~") in ("ears", "cover") else 280; P.build(man, [a.strip("~")], a[0] == "~", [int(q) for q in fr.split(",")])
     else:
         for man in MEN:
             for mirror in (False, True):
