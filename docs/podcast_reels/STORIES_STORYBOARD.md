@@ -69,6 +69,16 @@ car (inside, driving to the right), villa (front of a house), kitchen, hall (cel
 - lie: on a `bed`, or in bedroom and hospital, the head comes on the pillow by itself (within ≈340 px); in home the sofa; in majlis, camp and other rooms a mat and a blanket appear; outdoors the
   person lies on the ground without a blanket.
 
+**diorama_3d.**
+- villa: front door 240, gate 1100–1500 (desktop) open to the street, a car fits at 700–1300. No built-in seat.
+- corridor: chairs at 280, 436, 592 (desktop also 1504, 1660), sitting there needs no chair; door −30; opening to the reception 756–1326: keep 700–1300 fairly free. `extras` walk far behind.
+- farm: farmhouse door −270, hay −210…−75, field 150–870, water channel 1005, beehives 1146 and 1356; work in front of any of them.
+- shop: street door 114; counter 490–1080 with the scale at 924: the merchant stands BEHIND it with `depth: 2`, x 600–850, the customer in lane 0 at 250–450; sacks at 385, 1125, 1230.
+- car: seats 250, 540, 830 (desktop also −40), no chair; who sits at 830 holds the wheel by himself; `still: true` works; at night (`light` 0.3) the street lamps sweep through.
+- camp: fire 540 (burns from light ≈0.4), coffee pots 700–850; floor seats 150–400 and 700–950; tent poles near 540 and 1000.
+- lie: in bedroom and hospital cast the sleeper at 200–500 (he goes to the pillow, the bed turns along the stage; `pose sit` afterwards = on the edge of the bed), helpers at 750 or more; prop `bed`
+  within 300 px; elsewhere a mattress appears. A sleeper is ≈540 px long.
+
 ## 3. The reel
 A story of up to 178 s: the reel is the whole story, write nothing. A longer one: choose the parts that tell it completely:
 `"reel": {"keep": [[a, b], …], "thumb_at": …, "title": …}` in story time (`thumb_at` and `title` only if they must differ).
