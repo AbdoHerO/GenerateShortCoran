@@ -4,7 +4,7 @@
 import { TAU, clamp, lerp, noise1, hash, P, cr, pg, rr, dot, dots, row, almond, star, rosette, diamond, ell, arch, poly, mix, Pen, LN, QN, cv, hide, EDGE, HOLE } from './style_shadow_lib.js';
 import { VIEW } from './core.js';
 import { OBJECT_BOX, OBJECT_HAND_BOX, gait } from '../podcast_world.js';
-import { camel, hearth, mail, mudbricks, date, platter } from './style_shadow_things.js';
+import { camel, hearth, mail, mailSparks, mudbricks, date, platter } from './style_shadow_things.js';
 
 const MAD = '#B8301C', TEA = '#17807A', SAF = '#E0982A', IND = '#36489A', CREAM = '#F1DFB6', WOOD = '#8A4E26', DARK = '#4A2412', BRASS = '#D89A34', IRON = '#4B3A34', PAPER = '#F6E8C6';
 const c1 = (v, d = 1) => clamp(v ?? d);
@@ -111,7 +111,7 @@ const OWN = {
   puzzle(p, st) { const g = 46 * (1 - clamp(st)), K = (x, y, s) => [[x, y - 12], [x + s * 10, y - 12], [x + s * 14, y - 24], [x + s * 32, y - 20], [x + s * 36, y], [x + s * 32, y + 20], [x + s * 14, y + 24], [x + s * 10, y + 12], [x, y + 12]]; const L = -g, R = g; p.cut(pg([R, -160], [R + 118, -160], [R + 118, -28], [R, -28], ...K(R, -94, 1).reverse()), TEA, { holes: P((q) => star(q, R + 80, -94, 15, 7)) }); p.cut(P((q) => { q.moveTo(L - 118, -160); q.lineTo(L, -160); for (const k of K(L, -94, 1)) q.lineTo(...k); q.lineTo(L, -28); q.lineTo(L - 118, -28); q.closePath(); }), SAF, { holes: P((q) => star(q, L - 62, -94, 15, 7)) }); },
   contract(p) { p.cut(cr([-62, -168, 1], [62, -168, 1], [58, -80], [64, 0, 1], [-62, 0, 1], [-66, -80]), PAPER); for (let i = 0; i < 6; i++) p.line(LN([-44, -146 + i * 17], [42 - (i % 2) * 22, -146 + i * 17]), '#A9824C', 4); p.line(P((q) => { q.moveTo(-36, -28); q.bezierCurveTo(-18, -52, -8, -8, 6, -34); q.bezierCurveTo(14, -46, 20, -18, 30, -30); }), IND, 4); p.cut(P((q) => star(q, 40, -22, 15, 12, 10)), MAD, { lw: 2 }); },
   camel(p, st, t) { const q = gait(st); camel(p, t, clamp(q.state), q.on ? q.u : null); },
-  mail_coat(p, st, t, x, inHand, y) { mail(p, t, st, x, !(y > 0)); },   // folded it lies on what is under it, on the floor on its own chest
+  mail_coat(p, st, t, x, inHand, y) { mail(p, t, st, !(y > 0)); },   // folded it lies on what is under it, on the floor on its own chest
   mudbrick(p, st, t) { mudbricks(p, t, clamp(st)); },
   date(p, st, t, x, inHand, y) { date(p, x, y || 0); },
   fire(p, st, t) { p.g.save(); p.g.scale(1.45, 1.45); hearth(p, t, c1(st)); if (st > 0.1) for (let i = 0; i < 7; i++) { const u = (t * 0.32 + hash(i, 7)) % 1; p.g.globalAlpha = (1 - u) * c1(st); p.cut(circ(-50 + 100 * hash(i, 8) + 14 * Math.sin(t * 2 + i * 2), -60 - u * 210, 3.4 * (1 - u * 0.5)), '#FFB03C', { lw: 0, flat: 1 }); } p.g.restore(); },
@@ -161,6 +161,7 @@ export function drawRope(g, a, b, k, t) { const sag = Math.min(140, Math.hypot(b
 // light given by a prop: [x, y, radius, colour, strength]; head = a headlamp and what it lights on the road
 const head = (x, y, on) => [[x + 300, y + 90, 460, '#ffd890', 0.36 * on], [x + 20, y, 210, '#ffe3a4', 0.6 * on], [x, y, 60, '#fffbe8', 0.9 * on]];
 export const EMIT = {
+  mail_coat: mailSparks,
   old_door: (st) => [[0, -290, 560, '#ff9a3c', 0.6 * st], [-10, -270, 270, '#ffcf80', 0.7 * st]],
   fire: (st, t) => [[0, -130, 620, '#ff9a3c', (0.5 + 0.06 * noise1(t * 6, 2)) * c1(st)], [0, -150, 230, '#ff8a2c', 0.75 * c1(st)], [0, -80, 130, '#ffe0a0', 0.7 * c1(st)]], oil_lamp: (st, t) => [[112, -116, 300, '#ffae4e', (0.5 + 0.05 * noise1(t * 6, 4)) * c1(st)]], monitor: (st) => [[-10, -272, 210, '#8fe8b8', 0.3 * c1(st)]], bus: (st) => head(566, -187, c1(st)), pickup: (st) => head(437, -180, c1(st)), ambulance: (st, t) => { const b = c1(st) * (0.5 + 0.5 * Math.sin(t * 9)); return [[52, -530, 330, '#4a90ff', 0.6 * c1(st) * (1 - 0.8 * b)], [96, -530, 330, '#4a90ff', 0.75 * b], [96, -530, 70, '#d8ecff', 0.8 * b], ...head(514, -190, 0.7 * c1(st))]; },
   phone: (st) => [[0, 0, 95, '#bfe6ff', 0.5 * st]], book: (st) => (st > 0.5 ? [[0, -60, 130, '#fff0c0', 0.24]] : []), lamp: (st) => [[0, -410, 330, '#ffb85c', 0.62 * st], [0, -410, 110, '#ffe3a4', 0.6 * st]],

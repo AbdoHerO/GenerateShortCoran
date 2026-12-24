@@ -85,13 +85,18 @@ function mesh(x0, y0, x1, y1, sag) {
   }
   MESH.set(id, m); return m;
 }
+// the light that runs over the rings: which band shines at t (the coat covers the bands 1 to 14), and its sparks on a hanging coat
+const shine = (t) => ((t * 0.24 + 0.47) % 1) * 19 - 2;
+export function mailSparks(on, t) {
+  if (on < 0.98) return []; return [-52, 6, 58].flatMap((x, i) => { const y = (shine(t) + 0.5) * GLINT - 400 - 0.62 * x, a = (0.55 + 0.45 * Math.sin(t * 8 + i * 2.1)) * Math.max(0, Math.min(1, (y + 280) / 30, (-60 - y) / 30)); return [[x, y, 52, '#ffffff', 0.34 * a], [x, y, 13, '#ffffff', 0.95 * a]]; });
+}
 // a coat of chain mail (never worn by anybody). on = 0: folded in a heap, 92 px high … 1: hanging on a low rack between two posts,
-// 300 px high; `chest`: the heap lies on its own low chest. The light runs over the rings (t, x); between 0 and 1 the coat is drawn out of the heap
-export function mail(p, t, on = 0, x = 0, chest = false) {
-  const g = p.g, STEEL = '#66727F', DIM = '#46505C', wave = ((t * 0.21 + x * 0.0017) % 1 + 1) % 1, q0 = Math.min(1, Math.max(0, on)), q = q0 * q0 * (3 - 2 * q0), low = chest ? 84 * (1 - q) : 0;
+// 300 px high; `chest`: the heap lies on its own low chest. Between 0 and 1 the coat is drawn out of the heap
+export function mail(p, t, on = 0, chest = false) {
+  const g = p.g, STEEL = '#66727F', DIM = '#46505C', n = shine(t), q0 = Math.min(1, Math.max(0, on)), q = q0 * q0 * (3 - 2 * q0), low = chest ? 84 * (1 - q) : 0;
   const cloth = (path, box, sag, col = STEEL) => {
-    p.cut(path, col, { lw: 0 }); const m = mesh(...box, sag), n = wave * 34 - 3; g.save(); g.clip(path); p.line(m.links, INK, 1.7, 0.6); p.punch(m.holes);
-    m.bands.forEach((b, i) => { const a = 1 - Math.abs(i - n) / 2.4; p.line(b, a > 0.05 ? '#FFFBEF' : '#C9D3DC', a > 0.05 ? 2.4 : 1.6, a > 0 ? 0.45 + 0.55 * a : 0.45); }); g.restore(); p.line(path, INK, 3.2);
+    p.cut(path, col, { lw: 0 }); const m = mesh(...box, sag); g.save(); g.clip(path); p.line(m.links, INK, 1.7, 0.6); p.punch(m.holes);
+    m.bands.forEach((b, i) => { const a = Math.max(0, 1 - Math.abs(i - n) / 2.6); p.line(b, mix('#BCC8D2', '#FFFFFF', a * 3), 1.6 + 1.6 * a, 0.4 + 0.6 * a); }); g.restore(); p.line(path, INK, 3.2);
   };
   const band = (pts, w = 9) => { const l = LN(...pts); p.line(l, INK, w + 3.6); p.line(l, BRASS, w); p.punch(P((k) => { for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]], d = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(d / 13)); for (let j = 0; j < n; j++) { const u = (j + 0.5) / n; dot(k, lerp(a[0], b[0], u), lerp(a[1], b[1], u), 1.9); } } })); };
   if (q > 0) {
@@ -131,7 +136,7 @@ export function mudbricks(p, t, w = 0) {
 }
 // one date. It lies at y 0; higher up it turns over as it falls, so a heap of them never lies in rows. 62 px long
 export function date(p, x = 0, y = 0) {
-  p.g.save(); p.g.translate(0, -16); p.g.rotate(y > 0 ? y * 0.031 + x : 0.12 * Math.sin(x)); p.cut(cr([-31, 1], [-22, -12], [0, -16], [22, -12], [31, 0], [22, 13], [0, 16], [-22, 13]), '#7C3A1A');
+  p.g.save(); p.g.translate(0, -16); p.g.rotate(y > 0 ? y * 0.008 + x : 0.12 * Math.sin(x)); p.cut(cr([-31, 1], [-22, -12], [0, -16], [22, -12], [31, 0], [22, 13], [0, 16], [-22, 13]), '#7C3A1A');
   p.line(P((k) => { for (const s of [-1, 1]) { k.moveTo(-20, s * 5); k.quadraticCurveTo(0, s * 9, 21, s * 4); } }), INK, 1.8, 0.5); p.punch(P((k) => almond(k, -3, -7, 26, 5, -0.08))); p.cut(cr([25, -7, 1], [35, -5], [35, 6], [25, 8, 1]), '#D9A860', { lw: 2.2 }); p.g.restore();
 }
 // a large round tray with nothing on it
