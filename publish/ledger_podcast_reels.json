@@ -1317,6 +1317,24 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0s0q6i04yk0utja2rdg328",
   "video_sha256": "f8ec92c3f150486616dfc0862ee38ccb1ba53227261881a7728e01771ded921c"
  },
+ "e01r": {
+  "creative": "قصص حقيقية - جرة العجوز - e01r",
+  "import_id": "cmy14yrc705gj3dqbvo5r8jzf",
+  "published_at": "2026-12-24T05:54:10+00:00",
+  "recorded_after_cutoff": true,
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy15911f05ar0utj6onwqggk",
+  "video_sha256": "fb05fa1b44a87b15da3968d13706175e525f378f42b1e088b35efa54a4ea6ee6"
+ },
+ "e01w": {
+  "creative": "قصص حقيقية - جرة العجوز - e01w",
+  "import_id": "cmy14yrc705gj3dqbvo5r8jzf",
+  "published_at": "2026-12-24T05:54:10+00:00",
+  "recorded_after_cutoff": true,
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy158a6a05ac0utj8x7pdghl",
+  "video_sha256": "180d8f723041e5e64f937b276ff4f5be5bff6e7e3c2117b4901491d17b6510a8"
+ },
  "f01": {
   "creative": "تذوق العبادات - عبادة على عجل - f01",
   "import_id": "cmxyy6uog02lp3dqblbdm8fwf",
@@ -2236,5 +2254,23 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmxzqhgml03uo0utj5t99ctzj",
   "video_sha256": "29f65fa5a6bb13a321bd081b9aae1abb3950f7e9ae0dd454b76263060e7c925c"
+ },
+ "t03r": {
+  "creative": "قصص حقيقية - أمي التي لم أعرفها - t03r",
+  "import_id": "cmy14yrc705gj3dqbvo5r8jzf",
+  "published_at": "2026-12-24T05:54:10+00:00",
+  "recorded_after_cutoff": true,
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy15balh05bl0utjd70vrzcz",
+  "video_sha256": "9b3c0bb352c6d9556cea975bad7871aca50be561edc91a638055a8da4d91a315"
+ },
+ "t03w": {
+  "creative": "قصص حقيقية - أمي التي لم أعرفها - t03w",
+  "import_id": "cmy14yrc705gj3dqbvo5r8jzf",
+  "published_at": "2026-12-24T05:54:10+00:00",
+  "recorded_after_cutoff": true,
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy159nbp05b70utjrmsms9xt",
+  "video_sha256": "71b50f445c03ad089b3542acf86df30cca71066c45dfa710bbf796ad6f6a93d9"
  }
 }

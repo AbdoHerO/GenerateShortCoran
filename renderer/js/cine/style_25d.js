@@ -159,7 +159,7 @@ function drawProp(g, S, v, p, C, W, blurPx) {
   else { g.globalAlpha = p.alpha * 0.4; shadow(g, X + 10 * k, Y - 58 * k, 82 * k, 84 * k, 0.8); g.globalAlpha = p.alpha; }
   if (p.kind === 'door' && p.state > 0.01) { let col = [0, 0, 0], a = 0; for (const [m, w] of W) { col = addL(col, L3(mixc(MOOD[m].hor, MOOD[m].win, 0.5)), w); a += w * (0.45 + MOOD[m].winA * 0.6); } a = clamp(a); const o = clamp(p.state * 1.2), q = g.createLinearGradient(0, Y - 610 * k, 0, Y); q.addColorStop(0, css(col.map((c) => c * (0.35 + 0.55 * a)))); q.addColorStop(1, css(col.map((c) => c * (0.5 + 0.5 * a)))); g.fillStyle = q; g.fillRect(X - 125 * k, Y - 612 * k, 250 * k, 612 * k);
     g.globalCompositeOperation = 'screen'; const f = g.createLinearGradient(0, Y, 0, Y + 210 * k); f.addColorStop(0, css(col, 0.55 * o * a)); f.addColorStop(1, css(col, 0)); g.fillStyle = f; g.beginPath(); g.moveTo(X - 124 * k, Y); g.lineTo(X + 124 * k, Y); g.lineTo(X + 270 * k, Y + 210 * k); g.lineTo(X - 200 * k, Y + 210 * k); g.fill(); g.globalCompositeOperation = 'source-over'; K.glow(g, X, Y - 300 * k, 520 * k, css2hex(col), 0.34 * o * a); }
-  const sp = sprite(K, p.kind, K.st(p), v.tau, k, L, { y: p.y }); g.translate(X, Y); g.scale(p.dir < 0 ? -1 : 1, 1); if (blurred(g, sp.c, sp.x0 * k, sp.y0 * k, sp.w * k, sp.h * k, blurPx)) g.restore(); else { g.scale(k, k); if (blurPx > 1.3) g.filter = `blur(${blurPx.toFixed(1)}px)`; g.drawImage(sp.c, sp.x0, sp.y0, sp.w, sp.h); g.restore(); }
+  const sp = sprite(K, p.kind, K.st(p), v.tau, k, L, { y: p.y, look: p.look }); g.translate(X, Y); g.scale(p.dir < 0 ? -1 : 1, 1); if (blurred(g, sp.c, sp.x0 * k, sp.y0 * k, sp.w * k, sp.h * k, blurPx)) g.restore(); else { g.scale(k, k); if (blurPx > 1.3) g.filter = `blur(${blurPx.toFixed(1)}px)`; g.drawImage(sp.c, sp.x0, sp.y0, sp.w, sp.h); g.restore(); }
   if (HEAD[p.kind] && p.state > 0.03) headlights(g, X, Y, k, p, v.tau, L.dark);
   const q = lampOf(p); if (q && q[3] > 0.03) { const fl = 0.93 + 0.07 * K.n1(v.tau * 6, p.id.charCodeAt(0)); K.glow(g, X, C.Y(p.y + q[0], p.depth), q[1] * 0.62 * C.k(p.depth), q[2], q[3] * 0.72 * fl * (0.35 + 0.65 * L.dark) * p.alpha); }
 }
@@ -188,9 +188,12 @@ export default {
   CAP: { ink: '#fff4e2', key: '#ffc470', plate: 'rgba(16,10,17,0.56)', radius: 28 },
   POST: { grain: 0.05, vignette: 0.5 },
   capPlate(x, cx, cy, w, h, a) { x.save(); x.globalAlpha *= a; const g = x.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0); g.addColorStop(0, 'rgba(16,10,17,0.3)'); g.addColorStop(0.16, 'rgba(16,10,17,0.62)'); g.addColorStop(0.84, 'rgba(16,10,17,0.62)'); g.addColorStop(1, 'rgba(16,10,17,0.3)'); x.fillStyle = g; x.beginPath(); x.roundRect(cx - w / 2, cy - h / 2, w, h, 28); x.fill(); x.restore(); },
-  async init(k) { K = k; },
+  // the look of a prop that only its storyboard tells: a tray with a `state` shows that much food (without one it is full, as always); in the stories
+  // (clips e, m, r, t, s + number) a glass that is at state 1 at some moment holds milk; the older films keep their water
+  async init(k, D, SC) { K = k; const story = /^[emrts]\d/.test(D.id); SC.forEach((S, i) => { for (const p of D.scenes[i].props || []) { const q = S.props[p.id]; q.look = p.kind === 'tray' && p.state != null ? 'dish' : p.kind === 'glass' && story && q.st.some(([, s]) => s === 1) ? 'milk' : undefined; } }); },
   project(v, x, y, d) { const C = camera(v); return { x: C.X(x, d), y: C.Y(y, d), k: C.k(d) }; },
   draw(g, SC, v) {
+    for (const p of v.props) p.look = v.S.props[p.id].look;
     const V = K.V, S = getSet(v.set), C = camera(v), W = weights(v.mood), foc = focusFn(v, C), F = S.def.floor.far, M0 = MOOD[W[0][0]], items = []; g.fillStyle = '#0b080d'; g.fillRect(V.x0, V.y0, V.w, V.h);
     const add = (d, f) => items.push([d, items.length, f]);
     for (const p of S.def.planes) if (!p.twin || !v.props.some((q) => q.kind === p.twin && !q.holder)) add(p.d, () => drawPlane(g, S, p, C, W, foc, v)); add(F - 0.001, () => drawFloor(g, S, C, W, foc)); if (S.def.live) add(Math.min(F - 0.002, S.def.live.name === 'sea' ? 3.45 : 2.3), () => S.def.live(g, C, v, M0, K)); for (const [d, f] of S.def.lives || []) add(d, () => f(g, C, v, M0, K)); S.now = S.def.flash?.(v, M0) || [];
