@@ -2727,6 +2727,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy1tp6ej06970utjc9fcm3in",
   "video_sha256": "1073c672a5b19523d95ec11952330e0c6ab7e3341f2ee0a450fc8a037fddce86"
  },
+ "t01r@v2": {
+  "creative": "قصص حقيقية - واحد من ثلاثين - t01r - v2",
+  "import_id": "cmy22kdhk05xq3dqb4fm3abpw",
+  "published_at": "2026-12-24T21:26:22+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy22mcbg06qw0utjp7l6k16s",
+  "video_sha256": "fafd34f32d8b0921b50dd2a606bcdb6e2c26f0b7487f986cbc235174d0e20fa6"
+ },
  "t01w": {
   "creative": "قصص حقيقية - واحد من ثلاثين - t01w",
   "import_id": "cmy1tanvs05n33dqbbt0fr93k",
@@ -2872,6 +2880,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy1vx4gv06ew0utjbzl34kjf",
   "video_sha256": "679f106f3b313a03bea5bc9466d163d334247c2756c23de68c6cc32ae1a49cd6"
+ },
+ "t07r@v3": {
+  "creative": "قصص حقيقية - السجين العشرون - t07r - v3",
+  "import_id": "cmy220ouo05xl3dqbkbbfo71f",
+  "published_at": "2026-12-24T21:10:55+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy222lku06qe0utjk8djpefd",
+  "video_sha256": "a87f204df2a9b861a70b72f5dd814d1915d2049b37b7a487d4ca3e38d5f6662c"
  },
  "t07w": {
   "creative": "قصص حقيقية - السجين العشرون - t07w",
