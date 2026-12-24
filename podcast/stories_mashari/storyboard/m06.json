@@ -828,13 +828,6 @@
      "depth": 1.5,
      "s": 0.8,
      "hidden": true
-    },
-    {
-     "id": "ct",
-     "kind": "cat",
-     "x": 1160,
-     "depth": 0.9,
-     "dir": -1
     }
    ],
    "beats": [
@@ -912,13 +905,6 @@
      "shot": "wide",
      "side": -0.3,
      "drift": "right"
-    },
-    {
-     "at": 23.8,
-     "do": "move",
-     "id": "ct",
-     "x": 940,
-     "dur": 2.0
     },
     {
      "at": 24.4,
@@ -1520,13 +1506,6 @@
      "y": 450,
      "depth": 2.45,
      "state": 1
-    },
-    {
-     "id": "ct",
-     "kind": "cat",
-     "x": 980,
-     "depth": 1.95,
-     "dir": -1
     }
    ],
    "beats": [
@@ -1550,13 +1529,6 @@
      "id": "dr",
      "state": 0,
      "dur": 1.1
-    },
-    {
-     "at": 42.6,
-     "do": "move",
-     "id": "ct",
-     "x": 640,
-     "dur": 2.2
     },
     {
      "at": 43.3,
@@ -1694,14 +1666,6 @@
      "hidden": true
     },
     {
-     "id": "sh",
-     "kind": "shovel",
-     "x": 645,
-     "depth": 1.5,
-     "s": 1.0,
-     "hidden": true
-    },
-    {
      "id": "wj",
      "kind": "water_jar",
      "x": 930,
@@ -1810,12 +1774,6 @@
      "dur": 0.35
     },
     {
-     "at": 53.25,
-     "do": "show",
-     "id": "sh",
-     "dur": 0.35
-    },
-    {
      "at": 53.4,
      "do": "show",
      "id": "cr",
@@ -1862,7 +1820,7 @@
   },
   {
    "at": 55.4,
-   "set": "farm",
+   "set": "desert",
    "mood": "dawn",
    "transition": "dip",
    "light": 1.0,
@@ -1896,11 +1854,37 @@
      "s": 0.9
     },
     {
-     "id": "cw",
-     "kind": "cow",
-     "x": 1500,
-     "depth": 1.2,
-     "dir": -1
+     "id": "pa",
+     "kind": "palm",
+     "x": 180,
+     "depth": 1.6
+    },
+    {
+     "id": "pb",
+     "kind": "palm",
+     "x": 700,
+     "depth": 2.2,
+     "s": 0.9
+    },
+    {
+     "id": "pc",
+     "kind": "palm",
+     "x": 930,
+     "depth": 1.5,
+     "s": 1.05
+    },
+    {
+     "id": "pd",
+     "kind": "palm",
+     "x": -260,
+     "depth": 1.9,
+     "s": 0.95
+    },
+    {
+     "id": "pe",
+     "kind": "palm",
+     "x": 1330,
+     "depth": 1.8
     }
    ],
    "beats": [
@@ -1916,13 +1900,6 @@
      "id": "bs",
      "state": 0.52,
      "dur": 0.05
-    },
-    {
-     "at": 55.7,
-     "do": "move",
-     "id": "cw",
-     "x": 1180,
-     "dur": 2.0
     },
     {
      "at": 55.8,
@@ -2129,13 +2106,6 @@
      "x": 770,
      "depth": 0.3,
      "s": 1.6
-    },
-    {
-     "id": "sh",
-     "kind": "shovel",
-     "x": 170,
-     "depth": 1.5,
-     "s": 1.0
     },
     {
      "id": "wj",
