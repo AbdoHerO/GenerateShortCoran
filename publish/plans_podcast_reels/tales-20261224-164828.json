@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-164828.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - البحث عن فرح - t04w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_tamimi",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "عاش عندهم سنة واحدة وبحث عنهم عشرين سنة، وليس معه إلا اسم الأم"
+    },
+    {
+     "label": "YouTube description",
+     "text": "شاب في الثلاثين يسأل أصدقاءه كلما جلس معهم: هل يعرف أحد منكم هذه الأسرة؟ بدأت الحكاية بمشاجرة بين أطفال في المدرسة، ثم بأم جاءت غاضبة، فلما عرفت أن الولد يتيم سامحته وفتحت له بيتها. عاش عمر عندهم أجمل أيامه، ثم جاء يوم الفراق وهو يرجوهم أن يسكن في الملحق. فهل يجدهم بعد عشرين سنة، وليس معه إلا اسم الأم: فرح؟\n\nقصة عن أسرة أعطت يتيما مكانا بين أبنائها نحو سنة، فبقي ذلك في قلبه عمرا كاملا. قد تنسى أنت معروفا صنعته في سنة، ولا ينساه من صنعته له. يذكر الراوي في الفيلم أنه غير الأسماء، ومنها اسما عمر وفرح، حفاظا على خصوصية أصحاب القصة.\n\n⏱️ فصول القصة:\n0:00 صديق اسمه عمر\n0:46 سؤال يتكرر في كل جلسة\n1:40 مشاجرة في المدرسة\n2:38 بيت يفتح بابه\n3:26 يوم الفراق\n4:11 عشرون سنة من البحث\n4:34 حارس عند باب المول\n6:01 خطة في السر\n7:49 في المخيم\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nAt thirty, Omar keeps asking his friends about one family. As a young orphan he had spent about a year in their home, after a school quarrel that ended in forgiveness, and he left them in tears. For twenty years he searched with a single clue: the mother's name, Farah. A true story about what a little kindness can mean to a child; the storyteller changed the names to protect their privacy.\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصة مؤثرة, قصة يتيم, كفالة اليتيم, البحث عن فرح, علي التميمي, قصص واقعية, الوفاء, عشرون سنة من البحث, قصص عربية, true story, orphan story, Arabic stories, kindness, animated story"
+    },
+    {
+     "label": "Note",
+     "text": "«البحث عن فرح» · قصص حقيقية · t04w\nالراوي علي التميمي\nRecording 1323.7–1988.5 s · Omar, an orphan, was ten when a family hosted him for one year; the charity ended it and he left in tears: « let me live in the annexe ». He forgot their name and searched for twenty years with only one clue, the mother's rare first name, Farah. A security guard in a mall, whose daughter has a classmate, leads him to them, and his friends bring him unsuspecting to a desert camp where the man he calls father walks in. One year of kindness can fill a whole life.\n\nFor the reviewer: The names were changed by the teller. Dignity of the orphan. Friends' family names are heard but not written.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-tamimi",
+    "desktop-16x9",
+    "diorama_3d",
+    "t04w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "t04w · stories_tamimi · video sha256 e76bd82ce251",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t04w/pub/qisas_t04w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t04w/pub/qisas_t04w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t04w/pub/qisas_t04w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t04w/pub/qisas_t04w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - البحث عن فرح - t04r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_tamimi",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "عاش عندهم سنة واحدة، وبحث عنهم عشرين سنة 🔎\n\nكان عمر يتيما في الصف الرابع الابتدائي حين فتحت له أسرة كريمة بيتها، ثم انتهت الأيام الجميلة وخرج من عندهم باكيا. كبر ونسي الأسماء، ولم يبق معه إلا اسم الأم: فرح. وفي يوم وقف أمام حارس أمن وسأله سؤالا بريئا غير كل شيء. (غير الراوي الأسماء حفاظا على خصوصية أصحاب القصة.)\n\nمن الذي أحسن إليك وأنت صغير، وما زلت تتمنى أن تراه؟\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #اليتيم #كفالة_اليتيم #الوفاء\n\n━━━━━━━━━━━━\n\nHe lived with them for one year, and searched for them for twenty.\n\nOmar was an orphan in fourth grade when a kind family opened its home to him. Then the good days ended and he left in tears. He grew up and forgot their names, all but one: the mother's, Farah. One day he stopped in front of a security guard and asked an innocent question that changed everything. (The storyteller changed the names to protect their privacy.)\n\nWho was kind to you as a child, and would you still love to see them again?\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #TrueStory #Orphans #Kindness #Gratitude"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "عاش عندهم سنة واحدة، وبحث عنهم عشرين سنة 🔎\n\nكان عمر يتيما في الصف الرابع الابتدائي حين فتحت له أسرة كريمة بيتها، ثم انتهت الأيام الجميلة وخرج من عندهم باكيا. كبر ونسي الأسماء، ولم يبق معه إلا اسم الأم: فرح. وفي يوم وقف أمام حارس أمن وسأله سؤالا بريئا غير كل شيء. (غير الراوي الأسماء حفاظا على خصوصية أصحاب القصة.)\n\nمن الذي أحسن إليك وأنت صغير، وما زلت تتمنى أن تراه؟\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #اليتيم #كفالة_اليتيم #الوفاء\n\n━━━━━━━━━━━━\n\nHe lived with them for one year, and searched for them for twenty.\n\nOmar was an orphan in fourth grade when a kind family opened its home to him. Then the good days ended and he left in tears. He grew up and forgot their names, all but one: the mother's, Farah. One day he stopped in front of a security guard and asked an innocent question that changed everything. (The storyteller changed the names to protect their privacy.)\n\nWho was kind to you as a child, and would you still love to see them again?\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #TrueStory #Orphans #Kindness #Gratitude"
+    },
+    {
+     "label": "YouTube title",
+     "text": "البحث عن فرح | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "عاش عندهم سنة واحدة، وبحث عنهم عشرين سنة 🔎\n\nكان عمر يتيما في الصف الرابع الابتدائي حين فتحت له أسرة كريمة بيتها، ثم انتهت الأيام الجميلة وخرج من عندهم باكيا. كبر ونسي الأسماء، ولم يبق معه إلا اسم الأم: فرح. وفي يوم وقف أمام حارس أمن وسأله سؤالا بريئا غير كل شيء. (غير الراوي الأسماء حفاظا على خصوصية أصحاب القصة.)\n\nمن الذي أحسن إليك وأنت صغير، وما زلت تتمنى أن تراه؟\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #اليتيم #كفالة_اليتيم #الوفاء\n\n━━━━━━━━━━━━\n\nHe lived with them for one year, and searched for them for twenty.\n\nOmar was an orphan in fourth grade when a kind family opened its home to him. Then the good days ended and he left in tears. He grew up and forgot their names, all but one: the mother's, Farah. One day he stopped in front of a security guard and asked an innocent question that changed everything. (The storyteller changed the names to protect their privacy.)\n\nWho was kind to you as a child, and would you still love to see them again?\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #TrueStory #Orphans #Kindness #Gratitude"
+    },
+    {
+     "label": "Note",
+     "text": "«البحث عن فرح» · قصص حقيقية · t04r\nالراوي علي التميمي\nRecording 1323.7–1988.5 s · Omar, an orphan, was ten when a family hosted him for one year; the charity ended it and he left in tears: « let me live in the annexe ». He forgot their name and searched for twenty years with only one clue, the mother's rare first name, Farah. A security guard in a mall, whose daughter has a classmate, leads him to them, and his friends bring him unsuspecting to a desert camp where the man he calls father walks in. One year of kindness can fill a whole life.\n\nFor the reviewer: The names were changed by the teller. Dignity of the orphan. Friends' family names are heard but not written.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-tamimi",
+    "reel-9x16",
+    "diorama_3d",
+    "t04r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "t04r · stories_tamimi · video sha256 1a955896068a",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t04r/pub/qisas_t04r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t04r/pub/qisas_t04r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t04r/pub/qisas_t04r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t04r/pub/qisas_t04r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "t04w",
+  "t04r"
+ ],
+ "_video_sha256": {
+  "t04w": "e76bd82ce251b460c058f2246273fe7d3680984345c2f7686c617aa44cb9a608",
+  "t04r": "1a955896068a3f8e27bddef8d1f13e65f26a5b38bc3057c80de2929ceec11864"
+ }
+}
