@@ -14,7 +14,7 @@ import village3d as v
 from lib3d import bpy, fbm
 from nuh_land import GRID, SEA, ground    # noqa: F401
 
-H = (13.0, 46.0)                                                                  # on the slope above the hull, not the place of nuh_land_dawn.py h2
+H = (34.0, 35.5)                                                                  # on the slope above the hull, not the place of nuh_land_dawn.py h2
 FOOT, TOP, Z0, Z1 = (-20.0, 22.0), (-1.0, 5.8), .16, 7.89                          # the ramp in plan and the heights of its boards (nh_p7.js has the same numbers)
 
 
@@ -24,11 +24,11 @@ def view(c, to, hz, fov, over, up=1.9):
 
 
 SHOTS = {
-    "h3": ((*H, ld._t(*H) + 2.3), (1.5, -6.0, 5.0), 50, (1.50, 1.24)),
+    "h3": view(H, (7.0, 2.0), .37, 52, (1.50, 1.24), 2.6),
     "r3": view((-30.5, 28.6), (-12.0, 14.6), .43, 54, (1.50, 1.20)),
-    "o3": view((33.0, 33.5), (6.0, 2.0), .45, 54, (1.60, 1.20)),
+    "o3": view((26.0, 27.6), (2.0, -1.0), .46, 54, (1.60, 1.20)),
 }
-MARKS = {"r3": [(8.6, -.3)], "o3": [(8.4, 1.6)]}
+MARKS = {"r3": [(8.6, -.3)], "o3": [(8.4, 1.5)]}
 
 
 def vale(s):
@@ -48,7 +48,7 @@ def ramp(s):
 
 def build(s):
     import sys
-    one = [q for q in SHOTS if q in sys.argv] or list(SHOTS); ld.mountain(s, line=.03, near=(-22.0, 21.0, 16.0) if one == ["r3"] else (24.0, 24.0, 16.0) if one == ["o3"] else (H[0] - 2.0, H[1] - 9.0, 13.0), tint=(1.16, 1.04, .86), shine=.26); vale(s); ld.ship(s); ramp(s)
-    rg = np.random.default_rng(22); sp = [(rg.uniform(-60, 60), rg.uniform(-60, 60), rg.uniform(.3, 1.0) ** 2.4 * 2.4) for _ in range(240)]; away = [(H, 6), ((-25, 25), 8), ((-30.5, 28.6), 6), ((27, 27), 7), ((33, 33.5), 6)]
-    ld.boulders(s, [q for q in sp if all(math.hypot(q[0] - c[0], q[1] - c[1]) > d for c, d in away) and not (abs(q[0]) < 23 and -8 < q[1] < 24)])
+    one = [q for q in SHOTS if q in sys.argv] or list(SHOTS); ld.mountain(s, line=.03, near=(-22.0, 21.0, 16.0) if one == ["r3"] else (20.0, 21.0, 16.0) if one == ["o3"] else (H[0] - 2.0, H[1] - 9.0, 13.0), tint=(1.16, 1.04, .86), shine=.26); vale(s); ld.ship(s); ramp(s)
+    rg = np.random.default_rng(22); sp = [(rg.uniform(-60, 60), rg.uniform(-60, 60), rg.uniform(.3, 1.0) ** 2.4 * 2.4) for _ in range(240)]; away = [(H, 6), ((-25, 25), 8), ((-30.5, 28.6), 6), ((20, 21), 8), ((26, 27.6), 5)]
+    ld.boulders(s, [q for q in sp if all(math.hypot(q[0] - c[0], q[1] - c[1]) > d for c, d in away) and not (abs(q[0]) < 23 and -8 < q[1] < 20)])
     s.light(hdr="kloofendal_48d_partly_cloudy_puresky", turn=200, sun=5.4, sun_col=(1.0, .86, .68), sun_dir=(.80, -.30, -.44), sky_tint=(1.10, 1.02, .95), seen=1.25, fill=.70, exposure=.30); bpy.data.objects["sun"].data.angle = math.radians(2.5); v.haze((.60, .68, .74), 2300, .80, 30); v.finer(1.15, 14, ("h3", "r3", "o3"))

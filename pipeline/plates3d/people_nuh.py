@@ -150,12 +150,12 @@ def on_lap(rs, w):
     R = P.robe(w); v0 = R["v"]; z0 = v0[:, 2]; arm = np.maximum(P.on_arm(v0, 1), P.on_arm(v0, -1)) > .04; hip, hem = .93, w["hem"]; on = np.nonzero((z0 < hip) & ~arm)[0]; ring = np.nonzero((np.abs(z0 - hip) < .022) & ~arm)[0]; sd = w["seed"]
     a = np.arctan2(v0[on, 1], v0[on, 0]); s = np.clip((hip - z0[on]) / (hip - hem), 0, 1) ** .85; ar = np.arctan2(v0[ring, 1], v0[ring, 0]); near = lambda x, y, k: np.exp(-((np.angle(np.exp(1j * (x - y))) / k) ** 2)); rs = np.array(rs, float)
     front = sm(.45, -.35, np.sin(a)); knee = near(a, math.radians(-27), .42) + near(a, math.radians(-153), .42)
-    hemr = (.300 + .165 * front + .075 * knee + .06 * near(a, 0, .5) + .06 * near(a, math.pi, .5)) * (1 + .035 * np.sin(5 * a + sd) + .026 * np.sin(8 * a + 2.3 * sd) + .014 * np.sin(15 * a + sd))                            # where the hem lies: never a clean circle
-    fold = .010 * np.sin(12 * a + sd + 2.6 * s) + .0075 * np.sin(21 * a + 2 * sd - 3 * s) + .0045 * np.sin(34 * a + 3 * sd + 2 * s)
+    hemr = (.300 + .165 * front + .075 * knee + .035 * near(a, 0, .5) + .035 * near(a, math.pi, .5)) * (1 + .035 * np.sin(5 * a + sd) + .026 * np.sin(8 * a + 2.3 * sd) + .014 * np.sin(15 * a + sd))                            # where the hem lies: never a clean circle
+    fold = .0065 * np.sin(12 * a + sd + 2.6 * s) + .0075 * np.sin(21 * a + 2 * sd - 3 * s) + .0045 * np.sin(34 * a + 3 * sd + 2 * s)
     for r in rs:
         W = near(a[:, None], ar[None], .07); W /= np.maximum(W.sum(1, keepdims=True), 1e-9); top = W @ r[ring]; c = r[ring][:, :2].mean(0); q = top[:, :2] - c; r0 = np.linalg.norm(q, axis=1); d = q / np.maximum(r0, 1e-6)[:, None]; k = sm(0, .45, s)[:, None]; d = d * (1 - k) + np.stack([np.cos(a), np.sin(a)], -1) * k; d /= np.linalg.norm(d, axis=1, keepdims=True)      # the pleats of the belt end before the hem
         rr = r0 + (np.maximum(hemr, r0 + .03) - r0) * s + 1.1 * fold * sm(.30, .75, s); xy = c + d * rr[:, None]; k = sm(0, .22, s); h = lap(*(xy - c + V(0, .02)).T)
-        z = top[:, 2] * (1 - k) + (h + fold * (.35 + .65 * sm(.02, .12, h))) * k * (1 - sm(.76, .97, s)); r[on, :2] = xy; r[on, 2] = np.maximum(z, .007 + .006 * (1 + np.sin(13 * a + sd)) * sm(.55, .9, s))
+        z = top[:, 2] * (1 - k) + (h + fold * (.35 + .65 * sm(.02, .12, h))) * k * (1 - sm(.86, 1.0, s)); r[on, :2] = xy; r[on, 2] = np.maximum(z, .007 + .006 * (1 + np.sin(13 * a + sd)) * sm(.55, .9, s))
     return rs
 
 

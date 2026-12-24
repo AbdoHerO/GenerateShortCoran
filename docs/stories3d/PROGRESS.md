@@ -153,3 +153,5 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   on stand-ins; Yunus Part 5 goes before everything as soon as `bare3d r1` is done.
 - 23:50: **Ibrahim Parts 1 and 2 accepted on rough plates** (sheet `out/wip/ibrahim_p1_p2_sheet.png`; SET3D and MOTION OK in all four films). Text corrected in the YouTube version of Part 1: the 6:77 sentence was cut inside «قال -مفتقرا إلى هداية ربه-», so that As-Sa'di's words sounded like his own speech. Now Al-Muyassar to «فلما غاب»,
   then As-Sa'di from «فافتقر غاية الافتقار إلى هداية ربه، وعلم أنه…». Check PASSED, both sentences voiced again (heard 100 % and 96 %), word times and `prepare` done; the town writer moves the cuts of the moon to the new times.
+- 24 Dec 00:36: **`musa_khidr_part3_yt.mp4` exported and checked** (50 s, 98 to 99 % heard back, sheet looked at): **all 12 Musa films are done.** `long musa_khidr all` runs since 00:32, then `longyt`, then the upload of 14 drafts. This export took 93 min although drafts had only one core: the ship and live sea are slow by themselves
+  (7 s a frame); looked into before the Yunus films, which have the same sea.
