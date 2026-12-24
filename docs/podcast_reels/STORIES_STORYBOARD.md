@@ -151,3 +151,14 @@ Also write `podcast/<project>/copy/<story>.json`:
 Chapters are in story time, at least 3 when the story is longer than 150 s, each at least 15 s; their names do not give the ending
 away. MSA, warm and simple, no diacritics, no Quran or hadith text, no name of a private person, no medical or legal advice, nothing that the story
 does not say.
+
+## Check the reel with fresh eyes (faults that an independent review found in 12 finished reels, 2026-12-24)
+Look at the reel, not only at the desktop film, before you call a story finished:
+1. **The last five seconds** show what the last sentence says. Not a cat, not somebody eating while the voice says « سم ». Best ending: one wide shot, held.
+2. **The first second** shows the main person or thing whole, not a cat between two headless bodies.
+3. **At the turning point** nobody is cut through the face by the portrait edge: camera `on` both ids, `side` between −0.1 and 0.35.
+4. **A reel cut never drops the sentence that introduces a person**, otherwise « her father » becomes somebody else's father. Read `tales_words.py <id> --captions` (second half) aloud.
+5. In `mosque_in`, `bedroom` and other places with foreground posts, a post must not cover a side of the portrait frame: change `side`.
+6. No staff standing upright held by nobody, no moon or lamp behind a head like a halo.
+7. A married couple does not touch either: on a shared bench 155 units between them (bus: 462 and 618).
+8. The word that names a thing and the thing appear together (the cheque, the letter, the summons go to the person who gets them in the story).
