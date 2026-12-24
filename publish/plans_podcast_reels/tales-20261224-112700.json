@@ -1,0 +1,294 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-112700.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - أرض بربع الثمن - r04w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_nabulsi",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "اشتروا أرض البدوي بربع قيمتها وضحكوا عليه.. ثم خرج أحدهم يبحث عنه ستة أشهر"
+    },
+    {
+     "label": "YouTube description",
+     "text": "توسعت جدة توسعا كبيرا حتى اقتربت من أرض يملكها بدوي، فارتفع ثمنها وهو لا يعلم. اشتراها منه ثلاثة شركاء بربع قيمتها، ورأى هو المبلغ ضخما فباع، وضحكوا هم عليه. قام البناء على الأرض، ثم تغير كل شيء، وبقي من الثلاثة شريك واحد. لماذا خرج يبحث عن صاحب الأرض ستة أشهر؟ وماذا قال له البدوي حين وجده؟\n\nقصة عن البيع حين يدخله الغبن، وعن حق لا ينساه صاحب الضمير مهما ارتفع البناء فوقه. وفيها باب مفتوح لكل من أخذ ما ليس له: أن يراجع نفسه ويرد الحق إلى أهله ما دام في قلبه نبض.\n\n⏱️ فصول القصة:\n0:00 أرض عند طرف المدينة\n0:25 بربع قيمتها\n1:00 واحد من ثلاثة\n1:20 البحث\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA growing city reaches the land of a Bedouin who does not know what it is worth. Three partners buy it for a quarter of its value, laugh at him, and put up a tall building on it. Then only one of them is left, and he spends six months looking for the man they cheated. A true story told by Dr Muhammad Ratib An-Nabulsi about honest trade, a restless conscience and the time we still have to put things right.\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصص واقعية, قصص مؤثرة, قصص وعبر, رد الحقوق, رد المظالم, الغبن في البيع, قصة البدوي والأرض, محمد راتب النابلسي, قصص إسلامية, رسوم متحركة ثلاثية الأبعاد, true stories, honesty story, Islamic stories, 3D animation"
+    },
+    {
+     "label": "Note",
+     "text": "«أرض بربع الثمن» · قصص حقيقية · r04w\nد. محمد راتب النابلسي\nRecording 547.8–672.9 s · Jeddah grows until it reaches the land of a Bedouin who does not know what it is worth. Three partners buy it for a quarter of its price, laugh at him, and build a tower on it. The first falls from the top floor, a car runs over the second. The third understands. He searches for the Bedouin for six months, finds him and gives him six times the price. The Bedouin only says: « You see: you caught yourself in time. » As long as the heart beats, you still can.\n\nFor the reviewer: The deaths are the third partner's own reading, and are not shown. No recognisable building.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-nabulsi",
+    "desktop-16x9",
+    "diorama_3d",
+    "r04w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "r04w · stories_nabulsi · video sha256 c06bfd85a1a5",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r04w/pub/qisas_r04w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r04w/pub/qisas_r04w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r04w/pub/qisas_r04w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r04w/pub/qisas_r04w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - أرض بربع الثمن - r04r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_nabulsi",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🏜️ اشتروا أرضه بربع قيمتها، ثم ضحكوا عليه!\n\nكبرت المدينة حتى وصلت إلى أرض يملكها رجل من البادية لا يعلم الأسعار. اشتراها منه ثلاثة شركاء بربع قيمتها وضحكوا عليه، وارتفع فوقها بناء عال. ثم لم يبق من الثلاثة إلا واحد، فجلس يفكر في تلك الأرض وفي صاحبها، وخرج يبحث عنه..\n\nهل ترى أن الوقت يفوت على من يريد أن يرد حقا لصاحبه؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_واقعية #رد_الحقوق #الأمانة #قصص_وعبر\n\n━━━━━━━━━━━━\n\n🏜️ They bought his land for a quarter of its value, then laughed at him!\n\nThe city grows until it reaches the land of a Bedouin who does not know the prices. Three partners buy it for a quarter of its value, laugh at him, and a tall building rises on it. Then only one of the three is left. He sits alone, thinks of that land and of its owner, and sets out to look for him.\n\nIs it ever too late to give someone back what is theirs? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Honesty #Justice #IslamicStories"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🏜️ اشتروا أرضه بربع قيمتها، ثم ضحكوا عليه!\n\nكبرت المدينة حتى وصلت إلى أرض يملكها رجل من البادية لا يعلم الأسعار. اشتراها منه ثلاثة شركاء بربع قيمتها وضحكوا عليه، وارتفع فوقها بناء عال. ثم لم يبق من الثلاثة إلا واحد، فجلس يفكر في تلك الأرض وفي صاحبها، وخرج يبحث عنه..\n\nهل ترى أن الوقت يفوت على من يريد أن يرد حقا لصاحبه؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_واقعية #رد_الحقوق #الأمانة #قصص_وعبر\n\n━━━━━━━━━━━━\n\n🏜️ They bought his land for a quarter of its value, then laughed at him!\n\nThe city grows until it reaches the land of a Bedouin who does not know the prices. Three partners buy it for a quarter of its value, laugh at him, and a tall building rises on it. Then only one of the three is left. He sits alone, thinks of that land and of its owner, and sets out to look for him.\n\nIs it ever too late to give someone back what is theirs? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Honesty #Justice #IslamicStories"
+    },
+    {
+     "label": "YouTube title",
+     "text": "أرض بربع الثمن | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🏜️ اشتروا أرضه بربع قيمتها، ثم ضحكوا عليه!\n\nكبرت المدينة حتى وصلت إلى أرض يملكها رجل من البادية لا يعلم الأسعار. اشتراها منه ثلاثة شركاء بربع قيمتها وضحكوا عليه، وارتفع فوقها بناء عال. ثم لم يبق من الثلاثة إلا واحد، فجلس يفكر في تلك الأرض وفي صاحبها، وخرج يبحث عنه..\n\nهل ترى أن الوقت يفوت على من يريد أن يرد حقا لصاحبه؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_واقعية #رد_الحقوق #الأمانة #قصص_وعبر\n\n━━━━━━━━━━━━\n\n🏜️ They bought his land for a quarter of its value, then laughed at him!\n\nThe city grows until it reaches the land of a Bedouin who does not know the prices. Three partners buy it for a quarter of its value, laugh at him, and a tall building rises on it. Then only one of the three is left. He sits alone, thinks of that land and of its owner, and sets out to look for him.\n\nIs it ever too late to give someone back what is theirs? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Honesty #Justice #IslamicStories"
+    },
+    {
+     "label": "Note",
+     "text": "«أرض بربع الثمن» · قصص حقيقية · r04r\nد. محمد راتب النابلسي\nRecording 547.8–672.9 s · Jeddah grows until it reaches the land of a Bedouin who does not know what it is worth. Three partners buy it for a quarter of its price, laugh at him, and build a tower on it. The first falls from the top floor, a car runs over the second. The third understands. He searches for the Bedouin for six months, finds him and gives him six times the price. The Bedouin only says: « You see: you caught yourself in time. » As long as the heart beats, you still can.\n\nFor the reviewer: The deaths are the third partner's own reading, and are not shown. No recognisable building.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-nabulsi",
+    "reel-9x16",
+    "diorama_3d",
+    "r04r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "r04r · stories_nabulsi · video sha256 b19cb444651b",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r04r/pub/qisas_r04r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r04r/pub/qisas_r04r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r04r/pub/qisas_r04r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r04r/pub/qisas_r04r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - كل شيء يتحرك - r07w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_nabulsi",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "يحمل دكتوراه في الكمبيوتر.. وفجأة صار كل شيء أمامه يتحرك"
+    },
+    {
+     "label": "YouTube description",
+     "text": "بعد أحد الدروس تبع الشيخ رجل حسن الهيئة، وطلب أن يجلس معه بعض الوقت. حكى له أنه عاش في فرنسا ولم يحرم نفسه من شيء، ثم أصابته حالة نادرة جدا: الصورة أمام عينيه تنزلق من أعلى إلى أسفل، فلا يمشي إلا بمعونة عكازين.\n\nهذه قصته كما رواها هو عن نفسه: تعب وبحث طويل بين الأطباء، ثم خطوة أولى نحو مسجد مقابل بيته. ليست وصفة ولا نصيحة طبية: ابق مع طبيبك، واسأل الله، ولا تيأس.\n\n⏱️ فصول القصة:\n0:00 رجل يتبع الشيخ\n0:21 لم يحرم نفسه من شيء\n0:38 الصورة تنزلق\n1:03 ثلاثون طبيبا\n1:44 العودة إلى الشام\n2:02 مسجد مقابل البيت\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nAfter a lesson a well-dressed man asked the sheikh for a little of his time. He had a doctorate in computer science and a life in France, until one day everything before his eyes began to slide from top to bottom. This is his own story as he told it: thirty doctors, two crutches, and a mosque opposite his house. It is not medical advice: keep to your doctors, and ask God.\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصص مؤثرة, قصص وعبر, محمد راتب النابلسي, قصص النابلسي, التوبة, العودة إلى الله, الأمل, لا تيأس, دمشق, رسوم متحركة, true stories, Islamic stories, hope, repentance"
+    },
+    {
+     "label": "Note",
+     "text": "«كل شيء يتحرك» · قصص حقيقية · r07w\nد. محمد راتب النابلسي\nRecording 1064.3–1220.0 s · After a lesson a well-dressed man asks for a little of the sheikh's time. He has a doctorate in computer science, lived in France, denied himself nothing and never prayed. Suddenly everything before his eyes begins to slide from top to bottom and he can only walk on crutches. Thirty doctors in Damascus, a meeting of specialists in France: « one case in 17 million, there is no hope. Try yoga in India. » He goes home, enters the mosque opposite his house, washes, prays for the first time in his life. One day the picture stands still.\n\nFor the reviewer: Healing told by the man himself. Texts: his own story, keep to your doctors and ask God. No yoga pose, no acted prayer.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-nabulsi",
+    "desktop-16x9",
+    "cinematic_25d",
+    "r07w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "r07w · stories_nabulsi · video sha256 99dddc90395e",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r07w/pub/qisas_r07w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r07w/pub/qisas_r07w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r07w/pub/qisas_r07w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r07w/pub/qisas_r07w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - كل شيء يتحرك - r07r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_nabulsi",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🌀 فجأة صار كل شيء أمامه ينزلق من أعلى إلى أسفل\n\nشاب مثقف يحمل الدكتوراه وعاش في فرنسا، لم يحرم نفسه من شيء. وفجأة لم يعد يستطيع أن يمشي إلا على عكازين. زار ثلاثين طبيبا في دمشق، واجتمع لأجله المختصون في فرنسا، ثم عاد إلى بيته. ومقابل بيته مسجد.\n\nما الباب القريب منك الذي لم تطرقه بعد؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #العودة_إلى_الله #النابلسي\n\n━━━━━━━━━━━━\n\n🌀 Suddenly everything before his eyes was sliding from top to bottom\n\nA young man with a doctorate, a life in France, and nothing he had ever denied himself. Suddenly he can walk only on crutches. Thirty doctors in Damascus and a meeting of specialists in France later, he comes home. Opposite his house there is a mosque.\n\nWhich door near you have you never knocked on? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #ReturnToGod #IslamicStories"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🌀 فجأة صار كل شيء أمامه ينزلق من أعلى إلى أسفل\n\nشاب مثقف يحمل الدكتوراه وعاش في فرنسا، لم يحرم نفسه من شيء. وفجأة لم يعد يستطيع أن يمشي إلا على عكازين. زار ثلاثين طبيبا في دمشق، واجتمع لأجله المختصون في فرنسا، ثم عاد إلى بيته. ومقابل بيته مسجد.\n\nما الباب القريب منك الذي لم تطرقه بعد؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #العودة_إلى_الله #النابلسي\n\n━━━━━━━━━━━━\n\n🌀 Suddenly everything before his eyes was sliding from top to bottom\n\nA young man with a doctorate, a life in France, and nothing he had ever denied himself. Suddenly he can walk only on crutches. Thirty doctors in Damascus and a meeting of specialists in France later, he comes home. Opposite his house there is a mosque.\n\nWhich door near you have you never knocked on? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #ReturnToGod #IslamicStories"
+    },
+    {
+     "label": "YouTube title",
+     "text": "كل شيء يتحرك | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🌀 فجأة صار كل شيء أمامه ينزلق من أعلى إلى أسفل\n\nشاب مثقف يحمل الدكتوراه وعاش في فرنسا، لم يحرم نفسه من شيء. وفجأة لم يعد يستطيع أن يمشي إلا على عكازين. زار ثلاثين طبيبا في دمشق، واجتمع لأجله المختصون في فرنسا، ثم عاد إلى بيته. ومقابل بيته مسجد.\n\nما الباب القريب منك الذي لم تطرقه بعد؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #العودة_إلى_الله #النابلسي\n\n━━━━━━━━━━━━\n\n🌀 Suddenly everything before his eyes was sliding from top to bottom\n\nA young man with a doctorate, a life in France, and nothing he had ever denied himself. Suddenly he can walk only on crutches. Thirty doctors in Damascus and a meeting of specialists in France later, he comes home. Opposite his house there is a mosque.\n\nWhich door near you have you never knocked on? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #ReturnToGod #IslamicStories"
+    },
+    {
+     "label": "Note",
+     "text": "«كل شيء يتحرك» · قصص حقيقية · r07r\nد. محمد راتب النابلسي\nRecording 1064.3–1220.0 s · After a lesson a well-dressed man asks for a little of the sheikh's time. He has a doctorate in computer science, lived in France, denied himself nothing and never prayed. Suddenly everything before his eyes begins to slide from top to bottom and he can only walk on crutches. Thirty doctors in Damascus, a meeting of specialists in France: « one case in 17 million, there is no hope. Try yoga in India. » He goes home, enters the mosque opposite his house, washes, prays for the first time in his life. One day the picture stands still.\n\nFor the reviewer: Healing told by the man himself. Texts: his own story, keep to your doctors and ask God. No yoga pose, no acted prayer.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-nabulsi",
+    "reel-9x16",
+    "cinematic_25d",
+    "r07r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "r07r · stories_nabulsi · video sha256 17032502d605",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r07r/pub/qisas_r07r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r07r/pub/qisas_r07r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r07r/pub/qisas_r07r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r07r/pub/qisas_r07r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "r04w",
+  "r04r",
+  "r07w",
+  "r07r"
+ ],
+ "_video_sha256": {
+  "r04w": "c06bfd85a1a5d445d561b3f90cb808b8bc2792b51575a2fb6a9664327edaceb7",
+  "r04r": "b19cb444651b754f5b735f979e535de0e9aeca0cd80c4e75959bb173e6110f25",
+  "r07w": "99dddc90395ec0b63d341865909a8c3fef27377e3ae3ee5be0b41937f45b193f",
+  "r07r": "17032502d605fabe2c2ba36c9319371dfe791a3c4f7a4975d25d01cce290805e"
+ }
+}

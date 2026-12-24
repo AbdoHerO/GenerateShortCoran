@@ -2319,6 +2319,38 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy1gsn4j05ml0utj94d6801w",
   "video_sha256": "8dd10c77c014fddd98730dfd390c06ba6f5719e152f86679414dd512dd00dd39"
  },
+ "s04r": {
+  "creative": "قصص حقيقية - زيارة وداع - s04r",
+  "import_id": "cmy1gtuoh05ka3dqbow0pq2z3",
+  "published_at": "2026-12-24T11:26:51+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1h6j7d05o00utjt9u376pw",
+  "video_sha256": "5bbd66a9fbd47ec0f628ed72d810a18e9b4ca97aa3c22e40446632a1ce70f7a5"
+ },
+ "s04w": {
+  "creative": "قصص حقيقية - زيارة وداع - s04w",
+  "import_id": "cmy1gtuoh05ka3dqbow0pq2z3",
+  "published_at": "2026-12-24T11:26:51+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1h5m6j05nm0utjo47tj7on",
+  "video_sha256": "f9106f1a97883316128d5c8c3f08896deaf23b4763ec98c592d52071e86690e9"
+ },
+ "s05r": {
+  "creative": "قصص حقيقية - سر في المنور - s05r",
+  "import_id": "cmy1gtuoh05ka3dqbow0pq2z3",
+  "published_at": "2026-12-24T11:26:51+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1h7tj905ot0utjlagxyba3",
+  "video_sha256": "027e4f3d405b2463846a2f10dc5da84873ad6b09bcc012306cf8a03e6cf4701e"
+ },
+ "s05w": {
+  "creative": "قصص حقيقية - سر في المنور - s05w",
+  "import_id": "cmy1gtuoh05ka3dqbow0pq2z3",
+  "published_at": "2026-12-24T11:26:51+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1h7b3905of0utj5e2zrxkn",
+  "video_sha256": "4d11f5916eb4da03103d395cc1380b74e9255d660f75b0f1a03cb8c59ab506b0"
+ },
  "t02r": {
   "creative": "قصص حقيقية - وعد الطبيب - t02r",
   "import_id": "cmy1avmd005jv3dqbaaty10m1",
