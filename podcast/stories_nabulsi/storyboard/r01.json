@@ -390,6 +390,7 @@
   {
    "at": 0,
    "set": "hospital",
+   "variant": {"open": true},
    "mood": "night",
    "transition": "cut",
    "light": 0.5,

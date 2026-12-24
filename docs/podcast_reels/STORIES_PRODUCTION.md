@@ -54,7 +54,7 @@ token work, leave builds running, keep one pending `send_later` at the window's 
 
 ## State 2026-12-24 07:55 UTC
 - All 36 stories (72 films) are written, pass the gate and were read and looked at: e01–e05, t01–t08, m01–m07, s01–s06, r01–r10. The restaged 3D
-  stories (s03, s05, s06, r03, r04, r09, m03, m06) are in the build order. m07 waits for the 2.5D room without books (`old_room` `plain`).
+  stories (s03, s05, s06, r03, r04, r09, m03, m06) are in the build order. m07 has the 2.5D room without books (`old_room` `plain`).
 - The twelve heritage stories were checked against published sources (`STORIES_SOURCES.md`); titles, texts and hidden captions follow the source when
   the sheikh's wording differs. `pipeline/tales_cut.py <story> <a-b> …` takes a passage out of recording, words and storyboard together (m02, m04, m07).
 - To build again and upload as « - v2 »: e01 (caption and text changes), t03 (caption timing).

@@ -521,7 +521,10 @@
      "g": "phone",
      "dur": 0.85
     }
-   ]
+   ],
+   "variant": {
+    "open": true
+   }
   },
   {
    "at": 3.5,

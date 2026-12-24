@@ -145,6 +145,10 @@
   {
    "at": 0.0,
    "set": "old_room",
+   "variant": {
+    "plain": true,
+    "open": true
+   },
    "mood": "day",
    "transition": "cut",
    "light": 1.0,
@@ -327,6 +331,9 @@
   {
    "at": 12.1,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "day",
    "transition": "dip",
    "light": 1.1,
@@ -835,39 +842,26 @@
   {
    "at": 30.05,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "night",
    "transition": "cut",
    "light": 0.95,
    "camera": {
-    "shot": "close",
-    "on": "aw",
+    "shot": "detail",
+    "on": "ol",
     "side": -0.2,
     "drift": "in"
    },
    "cast": {},
    "props": [
     {
-     "id": "aw",
-     "kind": "cup",
-     "x": 940,
-     "y": 500,
-     "depth": 2.5,
-     "hidden": true
-    },
-    {
      "id": "ol",
      "kind": "oil_lamp",
      "x": 470,
      "s": 0.6,
      "state": 0.9
-    },
-    {
-     "id": "bk",
-     "kind": "book",
-     "x": 640,
-     "depth": 0.2,
-     "state": 0,
-     "s": 0.9
     }
    ],
    "beats": [
@@ -985,6 +979,9 @@
   {
    "at": 35.11,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "night",
    "transition": "cut",
    "light": 0.95,
@@ -1138,6 +1135,9 @@
   {
    "at": 40.16,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "dusk",
    "transition": "dip",
    "light": 0.75,
@@ -1379,6 +1379,9 @@
   {
    "at": 54.06,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "dawn",
    "transition": "push",
    "light": 1.0,

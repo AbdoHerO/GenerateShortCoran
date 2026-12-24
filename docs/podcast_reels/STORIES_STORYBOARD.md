@@ -77,7 +77,8 @@ car (inside, driving to the right), villa (front of a house), kitchen, hall (cel
 - hall: seats 215 and 575 at a table 395, curtain 200–870. shop: door 170, rug 140–600, customer 380–520, counter 610–1230 with the scale 706,
   merchant at 880–940 in depth 1.
 - old_town: doors 210 and 860 (desktop also −275 and 1330), lane 440–680, awning 60–390, well 1026.
-- old_room: people sit on the floor at 300–800; lamp 280, books 420–710, window 860, book stand 214, chest 550; desktop also a curtain door 1285.
+- old_room: people sit on the floor at 300–800; lamp 280, books 420–710, window 860, book stand 214, chest 550; desktop also a curtain door 1285. Time of the Companions: `"variant": {"plain": true}` on every old_room scene = no books and no stand (cloths and clay bowls 440–690 on the shelf, waterskin 1000, rolled mat and bowl 120–390, folded cloths 790–960 on the floor).
+- Every new 2.5D story: `"variant": {"open": true}` on its first scene. It counts for the whole film: the floor shadow of a thing hung high (`y` 260 and more: roof beams, lamps) fades with its height.
 - palace: cushioned seat 540, cushions 110 and 950. Parked car: scene `"variant": {"still": true}`.
 - States: `tray` 1 full / 0 empty (always give it), `tent` 1 closed flap / 0.5 half, `glass` 0…0.9 water / exactly 1 milk.
 

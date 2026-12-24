@@ -372,6 +372,7 @@
   {
    "at": 0,
    "set": "mosque_out",
+   "variant": {"open": true},
    "mood": "dusk",
    "transition": "cut",
    "light": 1.0,

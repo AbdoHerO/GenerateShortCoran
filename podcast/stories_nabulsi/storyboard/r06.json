@@ -364,6 +364,7 @@
   {
    "at": 0,
    "set": "street",
+   "variant": {"open": true},
    "mood": "day",
    "transition": "cut",
    "light": 1.0,

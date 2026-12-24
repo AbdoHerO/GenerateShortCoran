@@ -14,7 +14,7 @@ import { lying, person } from './style_25d_people.js';
 import { sprite, held, lampOf, rim } from './style_25d_props.js';
 import { idlePose, walkPose } from '../puppet.js';
 
-let K, tidy = false; const ALL = { ...SETS, ...PLACES, ...OLD_PLACES };
+let K, tidy = false, OPEN = false; const ALL = { ...SETS, ...PLACES, ...OLD_PLACES };
 // ---------------------------------------------------------------- the hour: sky, sun, ambient (outdoors, indoors), key, window light, lamps, air
 const MOOD = {
   day: { top: '#3f84ba', mid: '#8dbedb', hor: '#f3e9d2', sun: [850, 130], sunC: '#fff7e0', sunA: 0.7, disc: 0, stars: 0, ambO: [0.6, 0.65, 0.74], ambI: [0.5, 0.51, 0.55], key: '#ffeccb', keyA: 0.56, win: '#fff0d2', winA: 0.86, lamp: 0, air: '#d5e3e8', hz: 0.62, edge: '#fff4dc', edgeA: 0.6, sh: 0.4 },
@@ -41,13 +41,13 @@ const focusFn = (v, C) => { const kf = C.k(v.focus.depth), a = 2.6 + 40 * v.focu
 
 // ---------------------------------------------------------------- baking the planes
 const CACHE = new Map();
-function getSet(name) {
-  let s = CACHE.get(name); if (s) { CACHE.delete(name); CACHE.set(name, s); return s; }
-  const def = (ALL[name] || SETS.void)(); s = { name, def, L: {}, long: WIDE || !SETS[name] }; // long: the hem of a seated woman reaches her shoes (portrait films in the first 17 sets keep their frames)
+function getSet(key) {                                                      // key = the name of the place, with ~ for its plain variant
+  let s = CACHE.get(key); if (s) { CACHE.delete(key); CACHE.set(key, s); return s; }
+  const name = key.replace('~', ''), def = (ALL[name] || SETS.void)(key !== name); s = { name, def, L: {}, long: WIDE || !SETS[name] }; // long: the hem of a seated woman reaches her shoes (portrait films in the first 17 sets keep their frames)
   if (WIDE) DRESS[name]?.(def); else if (tidy && name === 'street') def.planes.find((p) => p.fg).paint = (x, R) => bush(x, R, -120, 1470, 480, 240, G1);     // the near post came in as a dark band when the camera went far right
   if (WIDE) for (const p of def.planes) if (!p.sky) p.b = [Math.max(p.b[0], X0), Math.max(p.b[1], -240), Math.min(p.b[2], X1), p.b[3]];     // what no camera of a wide film sees is not painted
   def.floorPl = { ...def.floor, d: 0, b: [X0, Math.floor(base(def.floor.far)) - 2, X1, FLOOR_B], isFloor: 1, seed: 77 };
-  def.planes.forEach((p, i) => (p.seed ??= 101 + i * 37)); CACHE.set(name, s); while (CACHE.size > 4) CACHE.delete(CACHE.keys().next().value); return s;
+  def.planes.forEach((p, i) => (p.seed ??= 101 + i * 37)); CACHE.set(key, s); while (CACHE.size > 4) CACHE.delete(CACHE.keys().next().value); return s;
 }
 const lights = (S, m) => (S.L[m] ??= S.def.lights(MOOD[m]));
 function bake(S, pl, mn) {
@@ -155,7 +155,7 @@ function drawProp(g, S, v, p, C, W, blurPx) {
   g.save(); g.globalAlpha = p.alpha; const wide = { bed: 300, car: 330, bull: 260, table: 130, desk: 190, bench: 180, door: 160, stairs: 260, bridge: 380, seesaw: 90, tree: 90, mirror: 110, plant: 60, chair: 66, lamp: 50, gift: 66, bag: 74, laptop: 100,
     water_jar: 66, boat: 390, bus: 560, pickup: 430, ambulance: 520, plane: 300, bicycle: 250, fire: 170, camel: 330, sheep: 120, cow: 300, cat: 74, puppies: 130, baby: 110, cradle: 150, wheelchair: 140, medicine: 110, honey: 44, tray: 140, bread: 56, dates: 50, basket: 84, envelope: 90, photo: 86, scroll: 100, flowers: 50, cloak: 116, censer: 44, handbag: 72, ring: 60, purse: 84, oil_lamp: 60, well: 200, tent: 640, palm: 120, shovel: 80, crate: 140, firewood: 150, monitor: 120, stretcher: 280, microphone: 90 }[p.kind] ?? 70;
   const feet = p.y < 40 && !(p.kind === 'camel' && p.state > 0.4) && (p.look === 'form' ? [46, [-113, 113]] : FEET[p.kind]), flat = ['clock', 'frame', 'window', 'lantern', 'cloud', 'sun', 'moon', 'heart', 'circles', 'balloon', 'lightbulb', 'prayer_rug'].includes(p.kind), hgt = clamp(1 - p.y / 500); if (feet) { shadow(g, X, y0, wide * k * 0.92, wide * k * 0.045 + 3, 0.42); for (const f of feet[1]) shadow(g, X + f * 1.862 * k * p.dir, y0 + 1, feet[0] * k, feet[0] * k * 0.2, 0.62); }
-  else if (!(p.kind === 'clock' || p.kind === 'frame' || p.kind === 'window')) shadow(g, X - L.bal * p.y * 0.12, p.y > 90 && p.y < 260 && !flat ? Y : y0, wide * k * (flat ? 0.8 : 1), wide * k * 0.13 + 3, (flat ? 0.3 : 0.6) * (p.y > 90 && !flat ? 0.7 : hgt));
+  else if (!(p.kind === 'clock' || p.kind === 'frame' || p.kind === 'window')) shadow(g, X - L.bal * p.y * 0.12, p.y > 90 && p.y < 260 && !flat ? Y : y0, wide * k * (flat ? 0.8 : 1), wide * k * 0.13 + 3, (flat ? 0.3 : 0.6) * (p.y > 90 && !flat && !(OPEN && p.y >= 260) ? 0.7 : hgt));
   else { g.globalAlpha = p.alpha * 0.4; shadow(g, X + 10 * k, Y - 58 * k, 82 * k, 84 * k, 0.8); g.globalAlpha = p.alpha; }
   if (p.kind === 'door' && p.state > 0.01) { let col = [0, 0, 0], a = 0; for (const [m, w] of W) { col = addL(col, L3(mixc(MOOD[m].hor, MOOD[m].win, 0.5)), w); a += w * (0.45 + MOOD[m].winA * 0.6); } a = clamp(a); const o = clamp(p.state * 1.2), q = g.createLinearGradient(0, Y - 610 * k, 0, Y); q.addColorStop(0, css(col.map((c) => c * (0.35 + 0.55 * a)))); q.addColorStop(1, css(col.map((c) => c * (0.5 + 0.5 * a)))); g.fillStyle = q; g.fillRect(X - 125 * k, Y - 612 * k, 250 * k, 612 * k);
     g.globalCompositeOperation = 'screen'; const f = g.createLinearGradient(0, Y, 0, Y + 210 * k); f.addColorStop(0, css(col, 0.55 * o * a)); f.addColorStop(1, css(col, 0)); g.fillStyle = f; g.beginPath(); g.moveTo(X - 124 * k, Y); g.lineTo(X + 124 * k, Y); g.lineTo(X + 270 * k, Y + 210 * k); g.lineTo(X - 200 * k, Y + 210 * k); g.fill(); g.globalCompositeOperation = 'source-over'; K.glow(g, X, Y - 300 * k, 520 * k, css2hex(col), 0.34 * o * a); }
@@ -191,12 +191,13 @@ export default {
   // the look of a prop that only its storyboard tells: `look` "iron" of a door, `text` (a number) of a contract; a tray with a `state` shows that much
   // food (without one it is full, as always); in the stories
   // (clips e, m, r, t, s + number) a glass that is at state 1 at some moment holds milk; the older films keep their water, and the car of the street its old form
-  // tidy: the street of the reels without its near post; e02 and e03 were being built when this was repaired and keep the post they had
-  async init(k, D, SC) { K = k; const story = /^[emrts]\d/.test(D.id); tidy = story; SC.forEach((S, i) => { for (const p of D.scenes[i].props || []) { const q = S.props[p.id]; q.look = p.kind === 'door' ? p.look : p.kind === 'contract' && p.text ? 'sheet:' + p.text : p.kind === 'car' && story && S.set !== 'street' ? 'form' : p.kind === 'tray' && p.state != null ? 'dish' : p.kind === 'glass' && story && q.st.some(([, s]) => s === 1) ? 'milk' : undefined; } }); },
+  // tidy: the street of the reels without its near post
+  // OPEN (variant {"open": true} on the first scene, for the whole film): the floor shadow of a thing hung high fades with its height
+  async init(k, D, SC) { K = k; const story = /^[emrts]\d/.test(D.id); tidy = story; OPEN = D.scenes.some((s) => s.variant?.open); SC.forEach((S, i) => { for (const p of D.scenes[i].props || []) { const q = S.props[p.id]; q.look = p.kind === 'door' ? p.look : p.kind === 'contract' && p.text ? 'sheet:' + p.text : p.kind === 'car' && story && S.set !== 'street' ? 'form' : p.kind === 'tray' && p.state != null ? 'dish' : p.kind === 'glass' && story && q.st.some(([, s]) => s === 1) ? 'milk' : undefined; } }); },
   project(v, x, y, d) { const C = camera(v); return { x: C.X(x, d), y: C.Y(y, d), k: C.k(d) }; },
   draw(g, SC, v) {
     for (const p of v.props) p.look = v.S.props[p.id].look;
-    const V = K.V, S = getSet(v.set), C = camera(v), W = weights(v.mood), foc = focusFn(v, C), F = S.def.floor.far, M0 = MOOD[W[0][0]], items = []; g.fillStyle = '#0b080d'; g.fillRect(V.x0, V.y0, V.w, V.h);
+    const V = K.V, S = getSet(v.set === 'old_room' && v.variant.plain ? 'old_room~' : v.set), C = camera(v), W = weights(v.mood), foc = focusFn(v, C), F = S.def.floor.far, M0 = MOOD[W[0][0]], items = []; g.fillStyle = '#0b080d'; g.fillRect(V.x0, V.y0, V.w, V.h);
     const add = (d, f) => items.push([d, items.length, f]);
     for (const p of S.def.planes) if (!p.twin || !v.props.some((q) => q.kind === p.twin && !q.holder)) add(p.d, () => drawPlane(g, S, p, C, W, foc, v)); add(F - 0.001, () => drawFloor(g, S, C, W, foc)); if (S.def.live) add(Math.min(F - 0.002, S.def.live.name === 'sea' ? 3.45 : 2.3), () => S.def.live(g, C, v, M0, K)); for (const [d, f] of S.def.lives || []) add(d, () => f(g, C, v, M0, K)); S.now = S.def.flash?.(v, M0) || [];
     const tf = (X, Y, d) => { const [r, tx, ty] = C.tf(d); return [X * r + tx, Y * r + ty, r]; };

@@ -229,6 +229,7 @@
   {
    "at": 0,
    "set": "office",
+   "variant": {"open": true},
    "mood": "night",
    "transition": "cut",
    "light": 0.35,

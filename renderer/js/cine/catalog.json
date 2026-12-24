@@ -38,7 +38,7 @@
   "mosque_in": "inside a mosque: arches, carpet, hanging lamps (no writing; nobody prays)",
   "void": "an empty dark stage with one pool of light, for ideas and symbols",
   "old_town": "lane of an old Arab town in history: mud-brick houses, arches, wooden doors, palms, clay jars (no cars, no electricity)",
-  "old_room": "room of an old mud house or an old school: niche with an oil lamp, straw mats, a chest, books on a shelf; people sit on the floor. \"variant\": {\"plain\": true} = no books and no stand, for stories from the time of the Companions (3D and shadow_play)",
+  "old_room": "room of an old mud house or an old school: niche with an oil lamp, straw mats, a chest, books on a shelf; people sit on the floor. \"variant\": {\"plain\": true} = no books and no stand, for stories from the time of the Companions (all three styles)",
   "palace": "old hall of a governor or a judge: tall arches, carpets, an empty cushioned seat, hanging lanterns; people sit on cushions",
   "river": "river bank with date palms and a low stone wall, moored wooden boats, a town on the far bank; works for the Nile and the Tigris, old or new",
   "camp": "desert camp: big tent with carpets and cushions, a fire place, lanterns; people sit on the floor",
