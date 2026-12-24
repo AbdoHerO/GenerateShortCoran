@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-131219.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - ملعقة ملح - s06w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_bahili",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "طلق زوجته بسبب الملح! كيف تكبر كلمة صغيرة على مائدة الطعام؟"
+    },
+    {
+     "label": "YouTube description",
+     "text": "سألوه: لماذا طلقتها؟ فأجاب: كان الملح زائدا في الطعام. سبب لا يصدقه أحد، حتى نعود معه إلى تلك الأمسية ونسمع ما دار على المائدة كلمة بعد كلمة. من منهما كان على حق؟ وهل كان ذلك مهما أصلا؟\n\nحكاية صغيرة طريفة عن التغافل بين الزوجين: ليست كل ملاحظة تستحق ردا، ومن يغض الطرف عن الصغائر يحفظ بيته من كبارها.\n\n⏱️ فصول القصة:\n0:00 لماذا طلقتها؟\n0:16 على المائدة\n0:31 لو أنه سكت\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nWhy did you divorce her? There was too much salt in the food. Nobody can believe the answer, until we go back to that evening and hear what was said at the table, word after word. A small, funny tale with a serious lesson about husbands, wives and the art of overlooking small things. Told as an animated miniature world.\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Tales with a Lesson» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #TalesWithALesson"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "حكاية وعبرة, الحياة الزوجية, التغافل بين الزوجين, مشاكل زوجية, الملح والطعام, قصص وعبر, نصائح للمتزوجين, الأسرة السعيدة, عبد الرحمن الباهلي, رسوم متحركة, marriage advice, husband and wife story, short moral story, animated story"
+    },
+    {
+     "label": "Note",
+     "text": "«ملعقة ملح» · قصص حقيقية · s06w\nالشيخ عبد الرحمن الباهلي\nRecording 5185.1–5230.1 s · « Why did you divorce her? » « There was too much salt in the food. » It began with one pinch: he said it is too salty, she said it is not, he spoke of her cooking, she of his mother, and word by word it grew into a divorce. Had he drunk a glass of water and kept silent, he would still have a home: whoever overlooks small things is the real master of the house.\n\nFor the reviewer: A small comic example, perhaps invented: series « حكاية وعبرة », never « true ». Insults are not captioned.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-bahili",
+    "desktop-16x9",
+    "diorama_3d",
+    "s06w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "s06w · stories_bahili · video sha256 d844a9fc063b",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s06w/pub/qisas_s06w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s06w/pub/qisas_s06w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s06w/pub/qisas_s06w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s06w/pub/qisas_s06w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - ملعقة ملح - s06r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_bahili",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🧂 سألوه: لماذا طلقتها؟ فقال: كان الملح زائدا في الطعام!\n\nبدأت الحكاية بلقمة وكلمة: الملح زائد. قالت: لا، ليس زائدا. ثم كلمة وراء كلمة، حتى دخلت الأمهات في الموضوع وضاق البيت بأهله. وعلى المائدة كان هناك كأس ماء لم ينتبه إليه أحد..\n\nمتى كان السكوت أجمل رد في بيتكم؟ 👇\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #الحياة_الزوجية #التغافل #الأسرة\n\n━━━━━━━━━━━━\n\n🧂 They asked him: why did you divorce her? He said: there was too much salt in the food!\n\nIt began with one bite and one word: too salty. No, it is not, she said. Then word followed word, until even the mothers were part of it and the house was too small for everybody. And all that time a glass of water stood on the table, and nobody noticed it.\n\nWhen was silence the best answer in your home? 👇\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2\n\n#TalesWithALesson #Storytelling #Marriage #FamilyLife #LetItGo"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🧂 سألوه: لماذا طلقتها؟ فقال: كان الملح زائدا في الطعام!\n\nبدأت الحكاية بلقمة وكلمة: الملح زائد. قالت: لا، ليس زائدا. ثم كلمة وراء كلمة، حتى دخلت الأمهات في الموضوع وضاق البيت بأهله. وعلى المائدة كان هناك كأس ماء لم ينتبه إليه أحد..\n\nمتى كان السكوت أجمل رد في بيتكم؟ 👇\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #الحياة_الزوجية #التغافل #الأسرة\n\n━━━━━━━━━━━━\n\n🧂 They asked him: why did you divorce her? He said: there was too much salt in the food!\n\nIt began with one bite and one word: too salty. No, it is not, she said. Then word followed word, until even the mothers were part of it and the house was too small for everybody. And all that time a glass of water stood on the table, and nobody noticed it.\n\nWhen was silence the best answer in your home? 👇\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2\n\n#TalesWithALesson #Storytelling #Marriage #FamilyLife #LetItGo"
+    },
+    {
+     "label": "YouTube title",
+     "text": "ملعقة ملح | حكاية وعبرة #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🧂 سألوه: لماذا طلقتها؟ فقال: كان الملح زائدا في الطعام!\n\nبدأت الحكاية بلقمة وكلمة: الملح زائد. قالت: لا، ليس زائدا. ثم كلمة وراء كلمة، حتى دخلت الأمهات في الموضوع وضاق البيت بأهله. وعلى المائدة كان هناك كأس ماء لم ينتبه إليه أحد..\n\nمتى كان السكوت أجمل رد في بيتكم؟ 👇\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #الحياة_الزوجية #التغافل #الأسرة\n\n━━━━━━━━━━━━\n\n🧂 They asked him: why did you divorce her? He said: there was too much salt in the food!\n\nIt began with one bite and one word: too salty. No, it is not, she said. Then word followed word, until even the mothers were part of it and the house was too small for everybody. And all that time a glass of water stood on the table, and nobody noticed it.\n\nWhen was silence the best answer in your home? 👇\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2\n\n#TalesWithALesson #Storytelling #Marriage #FamilyLife #LetItGo"
+    },
+    {
+     "label": "Note",
+     "text": "«ملعقة ملح» · قصص حقيقية · s06r\nالشيخ عبد الرحمن الباهلي\nRecording 5185.1–5230.1 s · « Why did you divorce her? » « There was too much salt in the food. » It began with one pinch: he said it is too salty, she said it is not, he spoke of her cooking, she of his mother, and word by word it grew into a divorce. Had he drunk a glass of water and kept silent, he would still have a home: whoever overlooks small things is the real master of the house.\n\nFor the reviewer: A small comic example, perhaps invented: series « حكاية وعبرة », never « true ». Insults are not captioned.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-bahili",
+    "reel-9x16",
+    "diorama_3d",
+    "s06r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "s06r · stories_bahili · video sha256 48af2bdc99ac",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s06r/pub/qisas_s06r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s06r/pub/qisas_s06r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s06r/pub/qisas_s06r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s06r/pub/qisas_s06r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "s06w",
+  "s06r"
+ ],
+ "_video_sha256": {
+  "s06w": "d844a9fc063b22b1bf3f3b91057afeba70b821d8b651bd16ded80054206e6ce8",
+  "s06r": "48af2bdc99acd0e845b6be174fcd926e338fc6c90fcbf4788fee64c9816c044d"
+ }
+}
