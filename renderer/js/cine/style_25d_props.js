@@ -1,18 +1,20 @@
 // cinematic_25d backend: props. Own painted drawings (OWN) plus every other prop of the old catalogue through K.oldProp;
 // all pass through sprite(): form, canvas grain, the light of the place, rim light, then what shines by itself (EMIT).
 // Units: world px (a standing man is 540), origin at the foot, up = -y. No text: screens, signs and pages stay blank.
-import { WIDE, TAU, clamp, lerp, rng, cv, mixc, lt, dk, rgba, L3, addL, css, blob, box, poly, smooth, oval, mat, block, post, line, fade, shadow, grainOver, tree, leaves } from './style_25d_paint.js';
-const WOOD = '#8a5a3a', BRASS = '#c79a4e', IRON = '#3a383f', GLOW = '#ffc676';
+import { OBJECT_BOX, OBJECT_HAND_BOX } from '../podcast_world.js';
+import { WIDE, TAU, clamp, lerp, rng, cv, mixc, lt, dk, rgba, addL, css, blob, box, poly, smooth, oval, mat, block, post, line, fade, shadow, grainOver, tree, palm } from './style_25d_paint.js';
+const BRASS = '#c79a4e', IRON = '#3a383f', GLOW = '#ffc676';
 const S1 = (n) => rng(n * 977 + 13);
-export const BOX = { phone: [-60, -100, 70, 20], laptop: [-110, -210, 180, 20], door: [-190, -640, 190, 20], lamp: [-110, -460, 110, 16], plant: [-190, -340, 190, 16], clock: [-80, -150, 80, 14], cup: [-40, -110, 50, 14], book: [-120, -120, 120, 16], bed: [-310, -270, 310, 16],
+export const BOX = { ...(WIDE ? { dallah: [-80, -180, 170, 100] } : {}), palm: [-420, -1000, 420, 24], phone: [-60, -100, 70, 20], laptop: [-110, -210, 180, 20], door: [-190, -640, 190, 20], lamp: [-110, -460, 110, 16], plant: [-190, -340, 190, 16], clock: [-80, -150, 80, 14], cup: [-40, -110, 50, 14], book: [-120, -120, 120, 16], bed: [-310, -270, 310, 16],
   bag: [-100, -200, 100, 16], gift: [-150, -230, 90, 16], lantern: [-60, -760, 60, 16], chair: [-90, -290, 90, 16], money: [-80, -90, 90, 14], bench: [-190, -240, 190, 16], table: [-150, -180, 150, 16], desk: [-200, -230, 200, 16], tree: [-330, -790, 330, 24], misbaha: [-30, -60, 30, 10], mirror: [-130, -470, 130, 16], signpost: [-190, -390, 190, 16], prayer_rug: [-190, -110, 190, 16], glass: [-40, -110, 40, 12],
   bull: [-430, -270, 240, 20], car: [-240, -190, 260, 14], bridge: [-320, -240, 320, 14], seesaw: [-320, -190, 320, 14], circles: [-250, -510, 250, 10], stairs: [-210, -320, 230, 10], scale: [-250, -330, 250, 12], tv: [-210, -330, 210, 10], gears: [-190, -300, 180, 14], sword: [-90, -440, 160, 20], ladder: [-70, -430, 70, 10], cage: [-170, -340, 140, 14], heart: [-110, -190, 110, 10], sun: [-190, -400, 190, 10], moon: [-170, -370, 170, 10], cloud: [-190, -340, 190, 10], lightbulb: [-210, -360, 210, 10], balloon: [-170, -380, 170, 10], chain: [-210, -150, 210, -40], pedestal: [-110, -440, 110, 10], device: [-140, -420, 140, 10], trophy: [-160, -320, 160, 10], crown: [-130, -180, 130, 10], window: [-150, -450, 150, 10] };
 // size of the old drawings next to a 540 px man; self = how much of its own colour stays in the dark (symbols must read)
-const OLD = { car: 1.75, bull: 1.5, suitcase: 1.45, ladder: 1.45, bridge: 1.5, stairs: 1.45, tv: 1.35, window: 1.4, dallah: 1, glass: 0.8, bottle: 0.95, money: 1.05, contract: 0.95, key: 1.45, misbaha: 2.4, circles: 1.15 }, SELF = { sun: 0.85, moon: 0.85, lightbulb: 0.6, heart: 0.42, crown: 0.35, trophy: 0.35, circles: 0.5, battery: 0.4, thermometer: 0.35, balloon: 0.3, tv: 0.35, puzzle: 0.3, key: 0.3 };
+const OLD = { car: 1.75, bull: 1.5, suitcase: 1.45, ladder: 1.45, bridge: 1.5, stairs: 1.45, tv: 1.35, window: 1.4, dallah: 1, glass: 0.8, bottle: 0.95, money: 1.05, contract: 0.95, key: 1.45, misbaha: 2.4, circles: 1.15 }, SELF = { sun: 0.85, moon: 0.85, lightbulb: 0.6, heart: 0.42, crown: 0.35, trophy: 0.35, circles: 0.5, battery: 0.4, thermometer: 0.35, balloon: 0.3, tv: 0.35, puzzle: 0.3, key: 0.3, fire: 0.92, oil_lamp: 0.55, monitor: 0.45, baby: 0.2, ambulance: 0.3, bus: 0.2, pickup: 0.2 };
 export const HANG = { bag: 175, lantern: 128, suitcase: 0, toolbox: 0, cage: 0 };
 const HOLD = { phone: [2, 13], cup: [4, 22], book: [0, 10], gift: [0, 56], laptop: [0, 24], plant: [0, 40], clock: [0, 70], glass: [0, 40] };
 
 const OWN = {
+  palm(x) { const R = S1(41); shadow(x, 0, 2, 70, 12, 0.5); palm(x, R, 0, -16, 680, 0.05); for (let i = 0; i < 40; i++) { const a = -Math.PI * (0.08 + 0.84 * R()), l = 40 + R() * 74, q = i % 2 ? '#4f6f3c' : '#7d9a50'; line(x, [[(R() - 0.5) * 90, 4], [Math.cos(a) * l * 0.6, Math.sin(a) * l * 0.8, Math.cos(a) * l * 1.2, Math.sin(a) * l * 0.62]], q, 5); } },
   phone(x, st, T, o) { const R = S1(1); if (o.hand) { x.rotate(-0.22); mat(x, R, box(-22, -82, 44, 82, 8), '#23252e', [-22, -82, 44, 82], { n: 8 }); line(x, [[-20, -76], [-20, -8]], '#8b93a6', 1.6, 0.6); return; }
     x.fillStyle = '#14151b'; x.fill(poly([[-50, 0], [34, 0], [58, -26], [58, -20], [36, 6], [-50, 6]])); mat(x, R, poly([[-50, 0], [34, 0], [58, -26], [-26, -26]]), '#262934', [-50, -26, 110, 26], { n: 8 }); line(x, [[-26, -26], [58, -26]], '#9aa3b8', 1.5, 0.5); },
   laptop(x, st) { const R = S1(2), a = lerp(3.05, 1.32, clamp(st)), dx = Math.cos(a) * 138, dy = -Math.sin(a) * 138; mat(x, R, poly([[-92, 0], [50, 0], [104, -44], [-38, -44]]), '#a9adb5', [-92, -44, 196, 44], { n: 20, form: [-38, -44, 40, 10, 0.35] }); x.fillStyle = '#6c7079'; x.fill(poly([[-92, 0], [50, 0], [104, -44], [104, -38], [50, 7], [-92, 7]]));
@@ -68,8 +70,15 @@ const EMIT = {
   gift(x, st) { if (st > 0.2) { blob(x, 0, -112, 74, 86, '#ffe3a0', 0.8 * clamp((st - 0.2) / 0.6)); } },
   cup(x, st, T) { for (let i = 0; i < 3; i++) { const u = (T * 0.35 + i / 3) % 1; blob(x, -8 + i * 8 + Math.sin(T * 2 + i * 2) * 5, -54 - u * 46, 9 + u * 7, 14 + u * 8, '#fff4e4', 0.34 * Math.sin(u * Math.PI)); } },
 };
+// the brass coffee pot of a wide film: spout forward, the hand on the handle (the reels keep the old drawing)
+if (WIDE) OWN.dallah = (x, st, T, o) => { const R = S1(42), B = [-62, -170, 160, 172]; if (o.hand) x.translate(44, 82); else shadow(x, 0, 2, 44, 8, 0.6);
+  line(x, [[-26, -112], [-66, -126, -62, -76], [-58, -44, -28, -34]], '#8a6428', 11); line(x, [[-26, -114], [-66, -128, -63, -78]], '#e8c678', 3, 0.8);
+  mat(x, R, smooth([[20, -72], [44, -84], [62, -118], [92, -128], [90, -118], [72, -106], [58, -66], [22, -44]]), BRASS, [18, -130, 76, 88], { form: [30, -120, 60, -50, 0.5], n: 14 });
+  mat(x, R, smooth([[-30, 0], [-40, -26], [-34, -56], [-15, -84], [-22, -112], [22, -112], [15, -84], [34, -56], [40, -26], [30, 0]]), BRASS, B, { form: [-40, 0, 44, 0, 0.6], n: 50 });
+  mat(x, R, smooth([[-24, -112], [-16, -130], [-5, -146], [0, -166], [5, -146], [16, -130], [24, -112]]), lt(BRASS, 0.08), B, { form: [-24, 0, 26, 0, 0.55], n: 12 }); x.fillStyle = lt(BRASS, 0.3); x.fill(oval(0, -164, 5, 6));
+  for (const [y, w] of [[-112, 23], [-84, 15], [-22, 39]]) { line(x, [[-w, y], [0, y + 6, w, y]], dk(BRASS, 0.4), 4, 0.7); line(x, [[-w, y - 3], [0, y + 3, w, y - 3]], '#f6e0a0', 1.6, 0.8); } blob(x, -16, -48, 9, 20, '#fff2c8', 0.6); };
 // where a lit prop throws light: [height, reach, colour, strength]
-export function lampOf(p) { const s = p.s, k = clamp(p.state); switch (p.kind) { case 'lamp': return [(p.y > 60 ? 130 : 360) * s, 620, GLOW, 0.95 * k]; case 'lantern': return [48 * s, 560, GLOW, 0.9 * k]; case 'lightbulb': return [200 * s, 480, '#ffe39a', 0.7 * k]; case 'phone': return [50 * s, 190, '#a9d6ff', 0.55 * k]; case 'laptop': return [80 * s, 260, '#a9d6ff', 0.5 * clamp((k - 0.35) / 0.4)]; case 'tv': return [280 * s, 460, '#9fc8ff', 0.55 * k]; case 'sun': return [260 * s, 700, '#ffd98a', 0.7]; case 'moon': return [260 * s, 420, '#cfdcff', 0.4]; case 'gift': return [130 * s, 260, '#ffe0a0', 0.6 * clamp((k - 0.2) / 0.6)]; default: return null; } }
+export function lampOf(p) { const s = p.s, k = clamp(p.state); switch (p.kind) { case 'lamp': return [(p.y > 60 ? 130 : 360) * s, 620, GLOW, 0.95 * k]; case 'lantern': return [48 * s, 560, GLOW, 0.9 * k]; case 'lightbulb': return [200 * s, 480, '#ffe39a', 0.7 * k]; case 'phone': return [50 * s, 190, '#a9d6ff', 0.55 * k]; case 'laptop': return [80 * s, 260, '#a9d6ff', 0.5 * clamp((k - 0.35) / 0.4)]; case 'tv': return [280 * s, 460, '#9fc8ff', 0.55 * k]; case 'fire': return [90 * s, 620, '#ffb45c', 0.95 * k]; case 'oil_lamp': return [110 * s, 420, '#ffc070', 0.75 * k]; case 'monitor': return [270 * s, 240, '#9fffd0', 0.35 * k]; case 'sun': return [260 * s, 700, '#ffd98a', 0.7]; case 'moon': return [260 * s, 420, '#cfdcff', 0.4]; case 'gift': return [130 * s, 260, '#ffe0a0', 0.6 * clamp((k - 0.2) / 0.6)]; default: return null; } }
 
 // ---------------------------------------------------------------- rim light on a finished sprite: a thin edge on the lit side
 export function rim(c, x, rs) {
@@ -86,26 +95,33 @@ function rimWide(c, x, rs) {
 // one prop as a lit sprite. sc = screen px per unit; o = {hand, y, dir}. Returns {c, x0, y0, sc}: draw at (x0, y0) with size/sc
 // A wide film keeps the finished sprites of the props that do not depend on time (compared pixel by pixel at several T; STILL0: only at state 0).
 // Scale goes up to the next of 8 steps an octave and the light to 1/64 before anything is painted, so a key always means the same picture.
-const STILL = new Set('phone book dallah chair bench table desk gift suitcase balloon scale sword shield mirror crown cage pedestal glass trashbin contract money hourglass signpost door ladder lightbulb trophy calendar bag stones window frame lamp laptop bed stairs bridge thermometer battery magnet puzzle key lock seesaw moon prayer_rug misbaha lantern book_stand'.split(' ')), STILL0 = new Set(['car', 'plant', 'device', 'ball', 'tv', 'cloud']), DONE = new Map();
+const STILL = new Set('phone book dallah chair bench table desk gift suitcase balloon scale sword shield mirror crown cage pedestal glass trashbin contract money hourglass signpost door ladder lightbulb trophy calendar bag stones window frame lamp laptop bed stairs bridge thermometer battery magnet puzzle key lock seesaw moon prayer_rug misbaha lantern book_stand bus pickup bicycle wheelchair crutches medicine bread dates basket envelope photo shovel crate firewood stretcher palm'.split(' ')), STILL0 = new Set(['car', 'plant', 'device', 'ball', 'tv', 'cloud', 'water_jar', 'ambulance', 'cradle', 'scroll', 'oil_lamp']), DONE = new Map();
 export function sprite(K, kind, st, T, sc, L, o = {}) {
   if (!WIDE || !(STILL.has(kind) || (st === 0 && STILL0.has(kind)))) return paintSprite(K, kind, st, T, sc, L, o);
   const n = (v) => Math.round(v * 64) / 64, q = { l: L.l.map(n), r: L.r.map(n), m: L.m.map(n), s: L.s.map(n), rl: [L.rl[0], n(L.rl[1])], rr: [L.rr[0], n(L.rr[1])] }, sq = 2 ** (Math.ceil(Math.log2(sc) * 8) / 8), k = JSON.stringify([kind, st, sq, o, q]);
   let p = DONE.get(k); if (p) DONE.delete(k); else { p = paintSprite(K, kind, st, 0, sq, q, o); if (DONE.size > 23) DONE.delete(DONE.keys().next().value); } DONE.set(k, p); return p;
 }
+// soft roundness on a flat drawing A: it gets darker towards its lower right edges and lighter towards the upper left ones
+function volume(x, A, s) {
+  const o = cv(A.width, A.height), y = o.getContext('2d'), r = clamp(15 * s, 2, 22), cut = (c) => { y.globalCompositeOperation = 'source-over'; y.fillStyle = c; y.fillRect(0, 0, A.width, A.height); y.globalCompositeOperation = 'destination-out'; y.drawImage(A, 0, 0); };
+  x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-atop'; x.filter = `blur(${r.toFixed(1)}px)`; for (const [c, k, a] of [['#22101a', -1, 0.5], ['#fff2d8', 0.7, 0.34]]) { cut(c); x.globalAlpha = a; x.drawImage(o, r * 0.7 * k, r * k); } x.restore();
+}
 function paintSprite(K, kind, st, T, sc, L, o) {
-  const own = OWN[kind], hand = o.hand, f = own ? 1 : hand ? 0.93 : OLD[kind] ?? 1.25, B0 = BOX[kind] || [-150, -330, 150, 14], pad = 6 / sc;
-  const b = own ? B0 : [B0[0] * f, B0[1] * f, B0[2] * f, B0[3] * f], hb = own || !hand ? b : [Math.min(-120, b[0]), Math.min(-300, b[1]), Math.max(120, b[2]), 130], q = kind === 'balloon' && hand ? [-150, -640, 150, 60] : hb, w = q[2] - q[0] + 2 * pad, h = q[3] - q[1] + 2 * pad, s = Math.min(sc, 1500 / Math.max(w, h)), c = cv(w * s, h * s), x = c.getContext('2d'), X = q[0] - pad, Y = q[1] - pad;
+  const own = OWN[kind], hand = o.hand, f = own ? 1 : hand ? 0.93 : OLD[kind] ?? (OBJECT_BOX[kind] ? 1.862 : 1.25), B0 = BOX[kind] || (hand ? OBJECT_HAND_BOX[kind] : OBJECT_BOX[kind]) || [-150, -330, 150, 14], pad = 6 / sc;
+  const b = own ? B0 : [B0[0] * f, B0[1] * f, B0[2] * f, B0[3] * f], hb = own || !hand ? b : [Math.min(-120, b[0]), Math.min(-300, b[1]), Math.max(120, b[2]), Math.max(130, b[3])], q = kind === 'balloon' && hand ? [-150, -640, 150, 60] : hb, w = q[2] - q[0] + 2 * pad, h = q[3] - q[1] + 2 * pad, s = Math.min(sc, 1500 / Math.max(w, h)), c = cv(w * s, h * s), x = c.getContext('2d'), X = q[0] - pad, Y = q[1] - pad;
   const org = () => x.setTransform(s, 0, 0, s, -X * s, -Y * s); org(); x.save(); const oy = { ...o };
   if (own) own(x, st, T, oy); else if (hand) { x.scale(1.862, 1.862); K.oldProp(x, kind, st, T, 'painterly', 1, true); } else { x.scale(f, f); if (kind === 'misbaha') x.translate(0, -54); K.oldProp(x, kind, st, T, 'painterly', 1); }
   x.restore(); org(); const A = cv(c.width, c.height); A.getContext('2d').drawImage(c, 0, 0);
-  if (!own) { grainOver(x, [X, Y, w, h], 0.9); x.save(); x.globalCompositeOperation = 'source-atop'; fade(x, X, Y, w, h, '#1a0c18', 0, 0.32); x.restore(); }
+  if (!own) { if (OBJECT_BOX[kind]) volume(x, A, s); grainOver(x, [X, Y, w, h], OBJECT_BOX[kind] ? 0.45 : 0.9); x.save(); x.globalCompositeOperation = 'source-atop'; fade(x, X, Y, w, h, '#1a0c18', 0, 0.32); x.restore(); }
   const self = SELF[kind] ?? (own ? 0.06 : 0.14), g = x.createLinearGradient(q[0], 0, q[2], h * 0.12), m = (v) => css([lerp(v[0], 1, self), lerp(v[1], 1, self), lerp(v[2], 1, self)]); g.addColorStop(0, m(L.l)); g.addColorStop(0.42, m(L.m)); g.addColorStop(0.7, m(addL(L.s, L.m, 0.12))); g.addColorStop(1, m(L.r));
   x.save(); x.globalCompositeOperation = 'multiply'; x.fillStyle = g; x.fillRect(X, Y, w, h); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(A, 0, 0); x.restore();
   const e = clamp(2.2 * s, 1, 6); rim(c, x, [[e, e * 0.5, L.rl[0], L.rl[1] * 0.7, 0], [-e, e * 0.5, L.rr[0], L.rr[1] * 0.7, 0]]); org(); EMIT[kind]?.(x, clamp(st), T, oy);
   return { c, x0: X, y0: Y, w: c.width / s, h: c.height / s };
 }
-// a prop in a hand; x is in the figure's units (290 tall), P = the hand
+// a prop in a hand; x is in the figure's units (290 tall), P = the hand; P.arms = a baby in both arms, P.pour = how far a pot is tilted
 export function held(K, x, P, p, T, sc, L) {
-  const old = !OWN[p.kind], u = 1 / 1.862, sp = sprite(K, p.kind, p.state, T, sc * u, L, { hand: true, y: 0 }), hang = p.kind in HANG, dy = hang ? (HANG[p.kind] || ({ suitcase: 136, toolbox: 104, cage: 300 }[p.kind] ?? 100)) : HOLD[p.kind]?.[1] ?? 14, dx = HOLD[p.kind]?.[0] ?? 0, k = u * p.s;
-  x.save(); x.translate(P.x, P.y); x.scale(k, k); x.globalAlpha *= p.alpha; if (p.kind === 'balloon' && p.state > 0.02 && p.state < 1.55) { line(x, [[0, 0], [10, -90, 0, -182]], '#d8cdb8', 2.4, 0.8); x.translate(0, -180); } x.drawImage(sp.c, sp.x0 + dx, sp.y0 + dy, sp.w, sp.h); x.restore();
+  const u = 1 / 1.862, sp = sprite(K, p.kind, p.state, T, sc * u, L, { hand: true, y: 0 }), hang = p.kind in HANG, dy = OBJECT_HAND_BOX[p.kind] ? 0 : hang ? (HANG[p.kind] || ({ suitcase: 136, toolbox: 104, cage: 300 }[p.kind] ?? 100)) : HOLD[p.kind]?.[1] ?? 14, dx = HOLD[p.kind]?.[0] ?? 0, k = u * p.s;
+  if (P.arms) { const b = sprite(K, p.kind, p.state, T, sc * u, L, { y: 0 }), q = k * 0.8; x.save(); x.translate(P.x, P.y); x.rotate(0.2 + 0.02 * Math.sin(T * 1.7)); x.scale(-q, q); x.globalAlpha *= p.alpha; x.drawImage(b.c, b.x0, b.y0, b.w, b.h); x.restore(); return; }
+  x.save(); x.translate(P.x, P.y); x.scale(k, k); x.globalAlpha *= p.alpha; if (P.pour && WIDE && p.kind === 'dallah') { if (P.pour > 0.9) { const a = (P.pour - 0.9) * 10; line(x, [[126, 66], [133, 74, 135, 96], [135, 176]], '#5a3218', 5, 0.8 * a); line(x, [[127, 64], [134, 74, 136, 94], [136, 170]], '#c98a4a', 1.6, 0.6 * a); } x.rotate(0.62 * P.pour); }
+  if (p.kind === 'balloon' && p.state > 0.02 && p.state < 1.55) { line(x, [[0, 0], [10, -90, 0, -182]], '#d8cdb8', 2.4, 0.8); x.translate(0, -180); } x.drawImage(sp.c, sp.x0 + dx, sp.y0 + dy, sp.w, sp.h); x.restore();
 }
