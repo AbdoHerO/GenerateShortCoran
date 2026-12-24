@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-183659.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - رقم في المنام - t05w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_tamimi",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "ثلاث مرات قال لها ابنها في المنام: لا تنسي الرقم 36"
+    },
+    {
+     "label": "YouTube description",
+     "text": "أم لثلاثة أبناء تحكي عن أصغرهم، شاب في الثامنة عشرة، مؤدب وبار بوالديه. رأته في المنام ثلاث مرات يوصيها برقم واحد، فكتبته في ورقة ووضعتها في حقيبتها. ثم تزوج أخوه الأكبر، وبعد يومين خرج مع خالته إلى العمرة. فما قصة الرقم 36؟\n\nقصة عن قلب الأم حين يمتحن، وعن الرضا بقضاء الله، وعن أخ وفي لأخيه. نرويها كما حكتها الأم. والرؤيا الصادقة بشرى يفرح بها القلب، غير أن أحدا لا يبني عليها علما بالغيب، ولا ينتظر من كل منام أن يتحقق.\n\n⏱️ فصول القصة:\n0:00 أم وثلاثة أبناء\n0:31 رقم في المنام\n1:07 زواج الأخ الأكبر\n1:38 باب على طريق طويل\n2:36 قبل أذان الظهر\n3:04 على طريق مكة\n3:53 الباب مرة أخرى\n4:41 بشت العريس\n5:25 ورقة في الحقيبة\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA mother of three dreams three times that her youngest son, eighteen years old, asks her to remember the number 36. She writes it on a piece of paper and keeps it in her bag. Two days after his brother's wedding he leaves for Umrah with his aunt. This is the mother's own account, a quiet story about love, loss and acceptance of God's decree; a true dream can be glad tidings, but nobody builds knowledge of the unseen on it.\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصص مؤثرة, قصص وعبر, رؤيا في المنام, الرقم 36, قصة أم, الصبر, الرضا بالقضاء, العمرة, بر الوالدين, رسوم متحركة, true stories, Islamic stories, mother and son, patience"
+    },
+    {
+     "label": "Note",
+     "text": "«رقم في المنام» · قصص حقيقية · t05w\nالراوي علي التميمي\nRecording 2047.1–2454.9 s · A mother of three hears her son Saif, 18, tell her in three dreams: « Do not forget the number 36. » Two days after his brother's wedding he leaves for Umrah with his aunt; that morning she sees him in a dream behind an iron door, dressed as a bridegroom, saying goodbye. He dies on the road; the door, the incense and the bridegroom's cloak return one after the other, and 36 is the number of his grave in Makkah. She finds peace in his smile and in God's decree.\n\nFor the reviewer: Owner or scholar decides: the story rests on dreams that come true. No body, no grave, no unseen in the picture; dreams are not presented as knowledge of the unseen.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-tamimi",
+    "desktop-16x9",
+    "cinematic_25d",
+    "t05w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "t05w · stories_tamimi · video sha256 17ee5e6053ca",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t05w/pub/qisas_t05w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t05w/pub/qisas_t05w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t05w/pub/qisas_t05w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t05w/pub/qisas_t05w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - رقم في المنام - t05r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_tamimi",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "📝 قال لها ابنها في المنام: لا تنسي الرقم 36\n\nأم لثلاثة أبناء رأت أصغرهم في المنام ثلاث مرات يوصيها برقم واحد، فكتبته في ورقة ووضعتها في حقيبتها. وبعد زواج أخيه بيومين خرج مع خالته إلى العمرة، وبقيت الأم تسأل: ما هذا الرقم؟ والرؤيا الصادقة بشرى يفرح بها القلب، غير أن أحدا لا يبني عليها علما بالغيب.\n\nما الكلمة التي تقولها لأم تنتظر عودة ابنها من السفر؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #الأم #الصبر #الرضا_بالقدر\n\n━━━━━━━━━━━━\n\n📝 In her dream her son told her: do not forget the number 36\n\nA mother of three dreamt three times that her youngest was asking her to remember one number, so she wrote it down and kept the paper in her bag. Two days after his brother's wedding he set out for Umrah with his aunt, and she still did not know what the number meant. A true dream can be glad tidings for the heart, but nobody builds knowledge of the unseen on it.\n\nWhat would you say to a mother who is waiting for her son to come home? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Mother #Patience #IslamicStories"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "📝 قال لها ابنها في المنام: لا تنسي الرقم 36\n\nأم لثلاثة أبناء رأت أصغرهم في المنام ثلاث مرات يوصيها برقم واحد، فكتبته في ورقة ووضعتها في حقيبتها. وبعد زواج أخيه بيومين خرج مع خالته إلى العمرة، وبقيت الأم تسأل: ما هذا الرقم؟ والرؤيا الصادقة بشرى يفرح بها القلب، غير أن أحدا لا يبني عليها علما بالغيب.\n\nما الكلمة التي تقولها لأم تنتظر عودة ابنها من السفر؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #الأم #الصبر #الرضا_بالقدر\n\n━━━━━━━━━━━━\n\n📝 In her dream her son told her: do not forget the number 36\n\nA mother of three dreamt three times that her youngest was asking her to remember one number, so she wrote it down and kept the paper in her bag. Two days after his brother's wedding he set out for Umrah with his aunt, and she still did not know what the number meant. A true dream can be glad tidings for the heart, but nobody builds knowledge of the unseen on it.\n\nWhat would you say to a mother who is waiting for her son to come home? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Mother #Patience #IslamicStories"
+    },
+    {
+     "label": "YouTube title",
+     "text": "رقم في المنام | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "📝 قال لها ابنها في المنام: لا تنسي الرقم 36\n\nأم لثلاثة أبناء رأت أصغرهم في المنام ثلاث مرات يوصيها برقم واحد، فكتبته في ورقة ووضعتها في حقيبتها. وبعد زواج أخيه بيومين خرج مع خالته إلى العمرة، وبقيت الأم تسأل: ما هذا الرقم؟ والرؤيا الصادقة بشرى يفرح بها القلب، غير أن أحدا لا يبني عليها علما بالغيب.\n\nما الكلمة التي تقولها لأم تنتظر عودة ابنها من السفر؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #الأم #الصبر #الرضا_بالقدر\n\n━━━━━━━━━━━━\n\n📝 In her dream her son told her: do not forget the number 36\n\nA mother of three dreamt three times that her youngest was asking her to remember one number, so she wrote it down and kept the paper in her bag. Two days after his brother's wedding he set out for Umrah with his aunt, and she still did not know what the number meant. A true dream can be glad tidings for the heart, but nobody builds knowledge of the unseen on it.\n\nWhat would you say to a mother who is waiting for her son to come home? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Mother #Patience #IslamicStories"
+    },
+    {
+     "label": "Note",
+     "text": "«رقم في المنام» · قصص حقيقية · t05r\nالراوي علي التميمي\nRecording 2047.1–2454.9 s · A mother of three hears her son Saif, 18, tell her in three dreams: « Do not forget the number 36. » Two days after his brother's wedding he leaves for Umrah with his aunt; that morning she sees him in a dream behind an iron door, dressed as a bridegroom, saying goodbye. He dies on the road; the door, the incense and the bridegroom's cloak return one after the other, and 36 is the number of his grave in Makkah. She finds peace in his smile and in God's decree.\n\nFor the reviewer: Owner or scholar decides: the story rests on dreams that come true. No body, no grave, no unseen in the picture; dreams are not presented as knowledge of the unseen.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-tamimi",
+    "reel-9x16",
+    "cinematic_25d",
+    "t05r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "t05r · stories_tamimi · video sha256 4b9ed305a7bc",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t05r/pub/qisas_t05r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t05r/pub/qisas_t05r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t05r/pub/qisas_t05r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t05r/pub/qisas_t05r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "t05w",
+  "t05r"
+ ],
+ "_video_sha256": {
+  "t05w": "17ee5e6053cafef0b18659589528a94638620e62297f89462a635b017f3030ed",
+  "t05r": "4b9ed305a7bc5086b1c0e9ff949fff486a44dc92112de401f6505daa00d35027"
+ }
+}
