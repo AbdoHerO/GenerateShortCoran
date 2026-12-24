@@ -396,6 +396,23 @@ def long_plan(story):
     return out
 
 
+def fit_size(film, most=300e6, aim=280e6):
+    """Instagram takes 300 MB at most (Meta, IG User Media, read 24 Dec 2026): a bigger film is written again in two passes, the sound stays as it is."""
+    if film.stat().st_size <= most * 0.97:
+        return
+    rate = int((aim * 8 / SB.probe_dur(film) - 200e3) / 1000)
+    log, new = film.parent / f"_{film.stem}_2pass", film.with_suffix(".fit.mp4")
+    two = ["-c:v", "libx264", "-preset", "medium", "-b:v", f"{rate}k", "-maxrate", f"{rate * 3}k", "-bufsize", f"{rate * 6}k", "-pix_fmt", "yuv420p", "-passlogfile", log]
+    run(["ffmpeg", "-v", "error", "-y", "-i", film, "-an", *two, "-pass", "1", "-f", "null", os.devnull], "first pass")
+    run(["ffmpeg", "-v", "error", "-y", "-i", film, *two, "-pass", "2", "-c:a", "copy", "-movflags", "+faststart", new], "second pass")
+    if new.stat().st_size > most * 0.99:
+        raise SystemExit(f"{new.name}: still {new.stat().st_size / 1e6:.0f} MB")
+    print(f"size: {film.stat().st_size / 1e6:.0f} -> {new.stat().st_size / 1e6:.0f} MB (Instagram takes {most / 1e6:.0f})")
+    film.replace(film.with_name(film.stem + "_full_rate.mp4")); new.replace(film)
+    for f in film.parent.glob(f"_{film.stem}_2pass*"):
+        f.unlink()
+
+
 def cmd_long(story, _n=None):
     """All parts in a row, without the end cards between them, as one uncut film (long_plan)."""
     from concurrent.futures import ThreadPoolExecutor
@@ -438,6 +455,8 @@ def cmd_long(story, _n=None):
     long = out / f"{story['id']}_long{TAG}.mp4"
     run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-c:v", "libx264",
          "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", long], "long version")
+    if not TAG:
+        fit_size(long)
     run(["ffmpeg", "-v", "error", "-y", "-i", long, "-frames:v", "1", "-q:v", "2", long.with_name(long.stem + "_cover.jpg")], "cover")
     print(f"long: {SB.probe_dur(long):.1f} s -> {long.relative_to(ROOT)}")
 

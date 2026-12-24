@@ -16,7 +16,9 @@ L=pcm(F); print(loud(),flush=True)
 t=0; starts=[]
 for k in range(1,n+1):
     rd=json.load(open(f'{R}data/story_movie/{S}_p{k}{Y}/render_data.json')); d=rd['duration'] if k==n else round((rd['story']['story_end']-0.3)*30)/30
-    P=pcm(f'{D}{S}_part{k}{Y}.mp4')[:int(d*8000)-(0 if k==n else 2400)]; i=int(round(t*8000)); best=max(((float(np.corrcoef(P[4000:-4000],L[i+o+4000:i+o+len(P)-4000])[0,1]),o/8) for o in range(-160,161,8) if i+o>=0 and i+o+len(P)<=len(L)+1),default=(0,0))
+    P=pcm(f'{D}{S}_part{k}{Y}.mp4')[:int(d*8000)-(0 if k==n else 2400)]; i=int(round(t*8000))
+    fit=lambda off: max(((float(np.corrcoef(P[4000:-4000],L[i+o+4000:i+o+len(P)-4000])[0,1]),o/8) for o in off if i+o>=0 and i+o+len(P)<=len(L)+1),default=(0,0))
+    best=fit(range(-160,161,8)); c=int(best[1]*8); best=fit(range(c-8,c+9))   # whole milliseconds first, then single samples (a join lies between two)
     print(f'part {k}: at {t:.2f} s, sound as in its own film {best[0]:.3f} (shift {best[1]:.0f} ms)'); starts.append(t); t+=d
 print('sum',round(t,2),'film',round(len(L)/8000,2))
 ims=[]
