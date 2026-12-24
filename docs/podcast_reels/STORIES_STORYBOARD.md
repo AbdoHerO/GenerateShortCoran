@@ -103,6 +103,10 @@ car (inside, driving to the right), villa (front of a house), kitchen, hall (cel
 ## 3. The reel
 A story of up to 178 s: the reel is the whole story, write nothing. A longer one: choose the parts that tell it completely:
 `"reel": {"keep": [[a, b], …], "thumb_at": …, "title": …}` in story time (`thumb_at` and `title` only if they must differ).
+
+**Cover of a Sira story (series «قصص من السيرة»):** the picture at `thumb_at` has no person at all, not even a man of today. Under that
+series name every viewer takes him for one of the people of the story (m07 showed a father of today who hugs his daughter, and it read as the
+Prophet ﷺ and Fatima). Take a place or an object. `tales_verify.py` refuses a cover with people.
 - 100–175 s in total, 4–12 parts, each a whole sentence or more. The cut points lie in silences (the `(+0.40)` of `tales_words.py`;
   cut in the middle of it). Start the next part a hair (0.1 s) before its first word.
 - It must be a story by itself: hook, who, trouble, turn, **end**. Drop repetitions, side remarks, formulas and secondary episodes.

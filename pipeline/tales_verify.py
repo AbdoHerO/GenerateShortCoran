@@ -122,6 +122,11 @@ def verify(sid):
         labels = [str(b.get("text", "")) for b in sc.get("beats", []) if b.get("do") == "label"]
         free = {w for x in labels if x in notices for w in x.split()} - {w for x in labels if x not in notices for w in x.split()}
         errs = [e for e in errs if not any(e == f"scene {i}: label word not in the transcript: {w}" for w in free)]
+    if "السيرة" in (clip.get("series") or ""):                     # the title of a Sira story over any person reads as one of its people: the cover shows none
+        for th in {sb.get("thumb_at"), (sb.get("reel") or {}).get("thumb_at")} - {None}:
+            sc = [s for s in sb.get("scenes") or [] if s["at"] <= th + 1e-6]
+            if sc and sc[-1].get("cast"): errs.append(f"cover at {th}: a Sira story opens on a picture without people")
+        if sb.get("thumb_at") is None: errs.append("a Sira story needs thumb_at, on a picture without people")
     if sb.get("scenes"):
         film(sb, dur, ws, T.other_hearing(project, clip), errs.append)
         reel(sb, dur, ws, errs.append, T.cut_levels(project, clip) if (sb.get("reel") or {}).get("keep") else None)
