@@ -47,10 +47,10 @@ async function setup(K_, D) {
   // the men: [man, metres ahead of the lens, to its right, wool, options]; villager1 looks to the right, the others to the left
   const by = (list) => list.map(([man, a, r, k, o = {}]) => P.man(man, o.still != null ? 'turn' : 'stand', [a, r], { flip: man === 'villager1', grade: wool(BRIGHT, k), ...o })), soft = { blur: 9, shade: 0.80, shadow: 0 };
   const ROUND = [['villager1', 8.7, -2.30, 'a'], ['villager1', 9.6, -2.10, 'd', { still: 1 }], ['villager3', 8.0, 1.62, 'c'], ['elder1', 9.3, 2.35, 'b'], ['villager3', 4.3, 1.28, 'a', soft]];                     // d1: at his sides, two and two. The soft ones throw no shadow: nobody would see whose it is
-  const FACE = [['villager1', 7.4, -1.24, 'a'], ['villager3', 8.7, -0.35, 'b'], ['villager3', 7.1, 1.88, 'c'], ['villager1', 9.8, -2.55, 'c'], ['elder1', 11.4, 1.55, 'd'], ['villager3', 3.2, 0.98, 'd', soft]];      // d2: before him
+  const FACE = [['villager1', 7.4, -1.24, 'a'], ['villager3', 8.7, -0.35, 'b'], ['villager3', 7.1, 1.88, 'c'], ['villager1', 9.8, -2.55, 'c'], ['elder1', 11.4, 1.55, 'b'], ['villager3', 3.2, 0.98, 'd', soft]];      // d2: before him
   const PAIRS = [['villager1', 6.1, -0.78, 'a'], ['villager3', 6.35, 0.52, 'c'], ['villager1', 8.9, 0.75, 'd'], ['elder1', 9.1, 2.00, 'b'], ['villager1', 9.6, -2.70, 'c'], ['villager3', 9.9, -1.60, 'a'], ['villager3', 3.3, 1.00, 'd', soft]];   // d2: two and two
   // 21:65: turned half away; each turns back to him in his own time
-  const TURN = [['villager1', 7.4, -1.24, 'a', 0.10], ['villager3', 8.7, -0.35, 'b', 0.45], ['villager3', 7.1, 1.88, 'c', 0.0], ['villager1', 9.8, -2.55, 'c', 0.7], ['elder1', 11.4, 1.55, 'd', 0.3]], away = 4;                    // away: the drawing in which a man has turned half round; his robe hangs still
+  const TURN = [['villager1', 7.4, -1.24, 'a', 0.10], ['villager3', 8.7, -0.35, 'b', 0.45], ['villager3', 7.1, 1.88, 'c', 0.0], ['villager1', 9.8, -2.55, 'c', 0.7], ['elder1', 11.4, 1.55, 'b', 0.3]], away = 4;                    // away: the drawing in which a man has turned half round; his robe hangs still
   const turning = (t) => TURN.map(([man, a, r, k, d]) => { const s = Math.round(away * (1 - io(K.prog(t, T.turned + 0.35 + 1.3 * d, T.turned + 0.80 + 1.3 * d)))); return s > 0 ? P.man(man, 'turn', [a, r], { still: s, flip: man === 'villager1', grade: wool(BRIGHT, k), crisp: true }) : by([[man, a, r, k]])[0]; });
   const before = (t, o = {}, list = ROUND.slice(0, 5)) => together([him(t, o), ...by(list)]);
 
