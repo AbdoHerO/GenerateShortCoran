@@ -25,7 +25,7 @@
 // Sailors:   stand, beckon (come aboard), chest (welcome), haul (a rope), coil (a rope), oar (the steering oar).
 // Villagers: stand, shake (a calm no), turn (turns his back and walks in).           Pure functions of t.
 const BASE = '../data/plates3d/people', DOES = { sailor: ['stand', 'beckon', 'chest', 'haul', 'coil', 'oar'], villager: ['stand', 'shake', 'turn'],
-  settler: ['ears'], cloak: ['cover'], elder: ['stand', 'talk', 'turn', 'point', 'laugh'], seated: ['sit', 'listen'] };      // people_nuh.py
+  settler: ['ears'], cloak: ['cover'], elder: ['stand', 'talk', 'turn', 'point', 'laugh'], seated: ['sit', 'listen'], hearer: ['stand', 'stir'] };      // people_nuh.py; people_sit.py (hearer: he sits; 'stand' is his rest)
 const GRADE = { sat: 1.18, con: 0.35, expo: 1.08, tint: [1.02, 1, 0.97] }, SUN = [0.86, 0.30, -0.46], BLEND = 0.18;
 const get = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error('people3d: missing ' + url); return r; };
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, u) => a + (b - a) * u, sstep = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };

@@ -13,7 +13,7 @@ export const CAST = ['villager1:~stand,~turn', 'villager2:stand,turn', 'villager
 // [man, x, y, wool, options]. BESIDE: two at his side, never one alone: one man could be taken for his father, who is not drawn. PAIRS: before the door, they look at one
 // another, far enough for the text box to reach their feet only; at both edges one near the lens, soft and cut by the frame: no number to count
 export const BESIDE = [['villager1', -2.25, 9.00, 'a'], ['villager3', -2.06, 9.80, 'd', { mirror: true }]];
-export const PAIRS = [['villager1', 0.62, 2.95, 'a'], ['villager3', -0.86, 2.80, 'd'], ['villager2', 0.40, 1.05, 'b'], ['villager1', 1.86, 2.60, 'c', { blur: 4, shade: 0.85 }],
+export const PAIRS = [['villager1', 0.62, 2.95, 'a'], ['villager3', -0.86, 2.80, 'd'], ['villager2', 0.40, 1.05, 'b'], ['villager1', 1.86, 2.60, 'b', { blur: 4, shade: 0.85 }],
   ['villager2', -1.36, 4.60, 'b', { still: 16, blur: 9, shade: 0.70 }]];
 export const stands = (P, list, hour = 'in') => list.map(([man, x, y, k, { mirror, ...o } = {}]) => (mirror ? mirrored : (f) => f)(P.man(man, o.still != null ? 'turn' : o.act || 'stand', { at: [x, y] }, { flip: man === 'villager1', grade: wool(hour === 'door' ? against : hour === 'day' ? BRIGHT : DIM, k), shadow: hour === 'day' ? 1 : 0, ...o })));
 

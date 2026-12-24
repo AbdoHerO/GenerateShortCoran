@@ -44,10 +44,13 @@ export function skies(shots, setOf) {
   }
 }
 
-// ---- the men who sit round the lamp and listen: [man, x, y, his wool, how soft]. Each looks at his light; the camera decides whether we see his back or his front.
-// Each breathes and turns his head in his own time (speed) and has his own size: no two of them move together.
-export const ROUND = [['seated1', -1.80, -0.55, 'a'], ['seated2', -0.85, 2.55, 'c'], ['seated2', 2.75, 2.45, 'b'], ['seated1', 3.25, -1.65, 'd'], ['seated2', -0.95, -2.20, 'b'], ['seated1', 2.25, -2.20, 'c'], ['seated1', -2.85, -1.75, 'b'], ['seated2', -3.10, -0.35, 'a'], ['seated2', 4.10, 1.40, 'a']];
-const HIDDEN = { e: [5], c: [3, 8] };                                                                        // a man who would sit behind or before his light in that view: nobody covers the name
+// ---- the men who sit round the lamp and listen: [his back, x, y, his wool, his front]. Each looks at his light; the camera decides whether we see his back (people_nuh.py) or his front
+// (people_sit.py: a raised knee, a hand on the ground, hands on the knees; never folded hands, never two alike side by side: they must not look like statues or like a rite).
+// Each breathes and turns his head in his own time and has his own size: no two of them move together. `stirs`: { number of a man: [from, to] }: he turns to his neighbour, a hand comes up.
+export const ROUND = [['seated1', -1.80, -0.55, 'a', 'hearer1'], ['seated2', -0.85, 2.55, 'c', 'hearer5'], ['seated2', 2.75, 2.45, 'b', 'hearer6'], ['seated1', 3.25, -1.65, 'd', 'hearer3'], ['seated2', -0.95, -2.20, 'b', 'hearer4'], ['seated1', 2.25, -2.20, 'c', 'hearer2'], ['seated1', -2.85, -1.75, 'b', 'hearer6'], ['seated2', -3.10, -0.35, 'c', 'hearer2'], ['seated2', 4.10, 1.40, 'a', 'hearer3']];
+// from the side (c) the picture is near: no man alone, whole and frontal there. Two overlap and talk, one is only a shoulder and a back at the edge
+const NEAR = { c: { 1: [-1.15, 3.15], 3: [3.30, -2.05], 7: [-2.75, 0.10] } };
+const HIDDEN = { e: [5], c: [5, 8] };                                                                        // a man who would sit behind or before his light in that view: nobody covers the name
 // the small lamp warms the side of a man that is turned to it (night)
 const warm = (api, at, turned) => (x, o) => { const m = api.project([at[0], at[1], 0.4]), l = api.project(LAMP), d = Math.hypot(at[0], at[1]), side = (Math.sign(l.x - m.x) || 1) * (turned ? -1 : 1), w = 0.60 * o.ppm, g = x.createLinearGradient(o.x + side * w, 0, o.x - side * w * 0.6, 0), a = 0.17 * Math.min(1, 2.1 / d); g.addColorStop(0, `rgba(255,190,128,${a})`); g.addColorStop(0.55, `rgba(255,178,112,${a * 0.30})`); g.addColorStop(1, 'rgba(255,170,100,0)'); x.globalCompositeOperation = 'source-atop'; x.fillStyle = g; x.fillRect(o.x - 1.2 * o.ppm, o.y - 1.3 * o.ppm, 2.4 * o.ppm, 1.5 * o.ppm); };
 const skin = (g, k) => ({ ...g, sat: g.sat * WOOL[k].sat, expo: g.expo * WOOL[k].expo, tint: g.tint.map((v, n) => v * WOOL[k].tint[n]) });
@@ -60,11 +63,12 @@ function under(c, api, [x, y], hour) {
     c.fill(); c.restore();
   }
 }
-export function round(P, st, id, hour, list = ROUND, o = {}) {
+export function round(P, st, id, hour, stirs = {}, o = {}) {
   const f = st.meta(id).f, n = Math.hypot(f[0], f[1]), F = [f[0] / n, f[1] / n], R = [F[1], -F[0]];
-  return list.map((q, i) => [...q.slice(0, 4), q[4] || 0, i]).filter((q) => list !== ROUND || !(HIDDEN[id] || []).includes(q[5])).map(([man, x, y, k, blur, i]) => {
-    const v = [HIM[0] - x, HIM[1] - y], d = Math.hypot(...v), away = (v[0] * F[0] + v[1] * F[1]) / d > 0.12, right = v[0] * R[0] + v[1] * R[1] > 0;
-    const m = P.man(man, away ? 'sit' : 'listen', { at: [x, y] }, { grade: skin(CLOTHS[hour], k), blur, shadow: hour === 'day' ? 1 : 0, speed: 0.80 + 0.07 * (i * 4 % 7), h: (man === 'seated1' ? 1.755 : 1.70) * (0.97 + 0.012 * (i * 3 % 7)), ...o }), own = m.ground, turned = away ? !right : right, q = (m.ground = (c, api, f) => { under(c, api, [x, y], hour); own(c, api, f); }, turned ? mirrored(m) : m);
+  return ROUND.map((q, i) => [...q, i]).filter((q) => !(HIDDEN[id] || []).includes(q[5])).map(([man, x0, y0, k, front, i]) => {
+    const [x, y] = NEAR[id]?.[i] || [x0, y0], v = [HIM[0] - x, HIM[1] - y], d = Math.hypot(...v), away = (v[0] * F[0] + v[1] * F[1]) / d > 0.12, right = v[0] * R[0] + v[1] * R[1] > 0;
+    const s = stirs[i], own_ = away ? { grade: skin(CLOTHS[hour], k), h: (man === 'seated1' ? 1.755 : 1.70) * (0.97 + 0.012 * (i * 3 % 7)) } : { grade: CLOTHS[hour] };
+    const m = P.man(away ? man : front, away ? 'sit' : s ? 'stir' : 'stand', { at: [x, y] }, { ...own_, shadow: hour === 'day' ? 1 : 0, speed: away || s ? 0.80 + 0.07 * (i * 4 % 7) : 1, ...(!away && s ? { from: s[0], to: s[1] } : {}), ...o }), own = m.ground, turned = away ? !right : right, q = (m.ground = (c, api, f) => { under(c, api, [x, y], hour); own(c, api, f); }, turned ? mirrored(m) : m);
     return hour === 'night' ? { ...q, draw(c, api, me) { me.lit = warm(api, [x, y], turned); q.draw(c, api, me); } } : q;
   });
 }
