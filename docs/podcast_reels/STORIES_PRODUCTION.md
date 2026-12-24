@@ -53,8 +53,7 @@ The 133 cinematic reels of the two podcast batches are finished (`"final": true`
 See the table in `podcast/STORIES_PROGRESS.md` (written by `pipeline/tales_progress.py`). Usage windows: tell the owner at 99 %, then stop the
 token work, leave builds running, keep one pending `send_later` at the window's reset + 1 minute.
 
-## Final state 2026-12-24 (evening)
-- **IN PROGRESS at 18:27 UTC, not yet true below:** the t05 pair (first version) and t06r « - v2 » are still being built, e01 « - v2 » is uploading. Look at the ledger.
+## Final state 2026-12-24, 19:05 UTC
 - **All 36 stories are built and uploaded: 72 films (36 desktop 16:9, 36 reels), Creative Hub drafts, 0 failed.** Nothing is published; the owner decides with
   `STORIES_REVIEW.md` (Arabic: which version to publish, questions for a scholar, decisions, words and joints to hear).
 - **Second versions (« - v2 », publish these, not the first ones):** e01w, e01r (captions, texts, cover), t03w, t03r (caption timing), t02r, t07r (joints that cut an
@@ -63,6 +62,9 @@ token work, leave builds running, keep one pending `send_later` at the window's 
 - **After any change** run `pipeline/tales_check_builds.py`: it names the finished films that no longer match their storyboard. Then
   `touch out/tales/<film>/REDO` and the queue; the new render goes up as the next version. The films themselves live only in the cloud machine's `out/` and on
   the Hub: on a new machine every film is drawn again from its storyboard (audio from the owner's Drive).
+- Checked on the Hub at 19:05 UTC: 79 creatives (72 first versions, 7 second versions), all DRAFT, each with film, preview, cover, review sheet and texts.
+- No decision needed before publishing (not in parts 1 and 2 of the review list): e04, m06, r01, r02, r03, r04, r06, r07, r09, s03, s06, t02, t03. Their 16:00
+  slot in the calendar is full until 10 July 2027, so the stories need a daily slot of their own.
 - Not done, waiting for the owner: the publishing calendar for these films (YouTube kind `YT_VIDEO` for the desktop films).
 
 ## State 2026-12-24 07:55 UTC
