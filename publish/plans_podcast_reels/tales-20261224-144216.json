@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-144216.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - دمعة ثم ابتسامة - m07w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_mashari",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "كان النبي ﷺ يقوم لابنته فاطمة كلما دخلت.. فماذا أسر إليها في مرضه الأخير؟"
+    },
+    {
+     "label": "YouTube description",
+     "text": "كلما دخلت فاطمة رضي الله عنها على أبيها ﷺ قام لها من مكانه وقبلها وأجلسها فيه. وفي مرضه الأخير جاءت إليه، فأسر إليها كلمتين: بكت بعد الأولى، وابتسمت بعد الثانية. فماذا سمعت؟\n\nقصة عن حنان الأب، يرويها الشيخ بدر المشاري، ومعها كلمة لكل أب: احتضن ابنتك اليوم، وقل لها إنك تحبها. ولا يظهر في الفيلم أحد من أصحاب القصة، فالباب والسراج والزهرة تحكي عنهم، والأب وابنته اللذان تراهما من زماننا.\n\n⏱️ فصول القصة:\n0:00 كلما دخلت قام لها\n0:29 في مرضه الأخير\n0:41 ماذا قال لها؟\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nWhenever Fatima came in, her father, the Prophet ﷺ, rose for her, kissed her and gave her his own place. Then she came to him in his last illness. He whispered to her twice: after the first whisper she wept, after the second she smiled. A story about a father's tenderness, with a word for every father of today. Nobody of the story is shown: a door, a lamp and a flower tell it, and the father and daughter you see are of our own time.\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #StoriesFromTheSeerah"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص وعبر, فاطمة الزهراء, النبي وابنته فاطمة, حب الأب لابنته, حنان الأب, تربية البنات, قصص السيرة, الشيخ بدر المشاري, قصص مؤثرة, رسوم متحركة, Islamic stories, Fatima daughter of the Prophet, father and daughter, animated story"
+    },
+    {
+     "label": "Note",
+     "text": "«دمعة ثم ابتسامة» · قصص حقيقية · m07w\nالشيخ بدر المشاري\nRecording 2905.2–2989.3 s · Whenever Fatima came in, her father ﷺ rose, kissed her between the eyes and gave her his own place. One day he did not rise. He whispered something to her and she wept, whispered again and she smiled: he was going to die, and she would be the first of his family to follow him. A father's love is shown while there is time: « embrace your daughter, tell her you love her ».\n\nFor the reviewer: The Prophet ﷺ, Fatima and Aisha are never shown; a father and daughter of today carry the tenderness. The two whispers are sound (al-Bukhari, Muslim). His ﷺ last illness: owner or scholar agrees with the empty room.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-mashari",
+    "desktop-16x9",
+    "cinematic_25d",
+    "m07w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "m07w · stories_mashari · video sha256 2c700ec8f59a",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m07w/pub/qisas_m07w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m07w/pub/qisas_m07w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m07w/pub/qisas_m07w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m07w/pub/qisas_m07w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - دمعة ثم ابتسامة - m07r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_mashari",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🌸 كانت كلما دخلت قام لها أبوها من مكانه.. ثم جاء مرضه الأخير\n\nهكذا كان النبي ﷺ مع ابنته فاطمة رضي الله عنها: يقوم لها، ويقبلها، ويجلسها في مكانه. ثم جاءته في مرضه الأخير، فأسر إليها كلاما فبكت، ثم أسر إليها كلاما آخر فابتسمت. فماذا قال لها؟\n\nمتى كانت آخر مرة قمت فيها لابنتك واحتضنتها؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_وعبر #فاطمة_الزهراء #حب_الأب #بدر_المشاري\n\n━━━━━━━━━━━━\n\n🌸 Every time she came in, her father stood up for her. Then came his last illness\n\nThis is how the Prophet ﷺ was with his daughter Fatima: he rose for her, kissed her and gave her his own place. Then she came to him in his last illness. He whispered something to her and she wept, then he whispered again and she smiled. What did he tell her?\n\nWhen did you last get up to hug your daughter? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromTheSeerah #Storytelling #IslamicStories #FatherAndDaughter #ProphetMuhammad"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🌸 كانت كلما دخلت قام لها أبوها من مكانه.. ثم جاء مرضه الأخير\n\nهكذا كان النبي ﷺ مع ابنته فاطمة رضي الله عنها: يقوم لها، ويقبلها، ويجلسها في مكانه. ثم جاءته في مرضه الأخير، فأسر إليها كلاما فبكت، ثم أسر إليها كلاما آخر فابتسمت. فماذا قال لها؟\n\nمتى كانت آخر مرة قمت فيها لابنتك واحتضنتها؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_وعبر #فاطمة_الزهراء #حب_الأب #بدر_المشاري\n\n━━━━━━━━━━━━\n\n🌸 Every time she came in, her father stood up for her. Then came his last illness\n\nThis is how the Prophet ﷺ was with his daughter Fatima: he rose for her, kissed her and gave her his own place. Then she came to him in his last illness. He whispered something to her and she wept, then he whispered again and she smiled. What did he tell her?\n\nWhen did you last get up to hug your daughter? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromTheSeerah #Storytelling #IslamicStories #FatherAndDaughter #ProphetMuhammad"
+    },
+    {
+     "label": "YouTube title",
+     "text": "دمعة ثم ابتسامة | قصص من السيرة #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🌸 كانت كلما دخلت قام لها أبوها من مكانه.. ثم جاء مرضه الأخير\n\nهكذا كان النبي ﷺ مع ابنته فاطمة رضي الله عنها: يقوم لها، ويقبلها، ويجلسها في مكانه. ثم جاءته في مرضه الأخير، فأسر إليها كلاما فبكت، ثم أسر إليها كلاما آخر فابتسمت. فماذا قال لها؟\n\nمتى كانت آخر مرة قمت فيها لابنتك واحتضنتها؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_وعبر #فاطمة_الزهراء #حب_الأب #بدر_المشاري\n\n━━━━━━━━━━━━\n\n🌸 Every time she came in, her father stood up for her. Then came his last illness\n\nThis is how the Prophet ﷺ was with his daughter Fatima: he rose for her, kissed her and gave her his own place. Then she came to him in his last illness. He whispered something to her and she wept, then he whispered again and she smiled. What did he tell her?\n\nWhen did you last get up to hug your daughter? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromTheSeerah #Storytelling #IslamicStories #FatherAndDaughter #ProphetMuhammad"
+    },
+    {
+     "label": "Note",
+     "text": "«دمعة ثم ابتسامة» · قصص حقيقية · m07r\nالشيخ بدر المشاري\nRecording 2905.2–2989.3 s · Whenever Fatima came in, her father ﷺ rose, kissed her between the eyes and gave her his own place. One day he did not rise. He whispered something to her and she wept, whispered again and she smiled: he was going to die, and she would be the first of his family to follow him. A father's love is shown while there is time: « embrace your daughter, tell her you love her ».\n\nFor the reviewer: The Prophet ﷺ, Fatima and Aisha are never shown; a father and daughter of today carry the tenderness. The two whispers are sound (al-Bukhari, Muslim). His ﷺ last illness: owner or scholar agrees with the empty room.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-mashari",
+    "reel-9x16",
+    "cinematic_25d",
+    "m07r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "m07r · stories_mashari · video sha256 fae999c884a0",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m07r/pub/qisas_m07r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m07r/pub/qisas_m07r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m07r/pub/qisas_m07r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m07r/pub/qisas_m07r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "m07w",
+  "m07r"
+ ],
+ "_video_sha256": {
+  "m07w": "2c700ec8f59a61725dbfeee30dab12a7831823a6b820950ab1bae87374f30a5d",
+  "m07r": "fae999c884a0533f9cfd559732abd636bfef192f74030cc557616824a8bdc9e4"
+ }
+}
