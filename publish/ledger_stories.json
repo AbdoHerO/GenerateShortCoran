@@ -244,5 +244,68 @@
   "status": "DRAFT (needs human review)",
   "uploaded": "2026-12-24",
   "version": "youtube (narration only)"
+ },
+ "yunus_part1": {
+  "creative": "Story - يونس عليه السلام - 1-6 رحيل إلى البحر - yunus_part1",
+  "url": "https://creatives.abdocloud.com/creatives/cmy18ofe905d40utjk92o7bbm",
+  "import_id": "cmy18j70x05gv3dqbzpp5h9mw",
+  "video_sha256": "f92b53a73f3d3853f2974e3b87b2a09722a3c6a8c6cb4942586f42fc1ece3972",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
+ },
+ "yunus_part2": {
+  "creative": "Story - يونس عليه السلام - 2-6 وسط الأمواج - yunus_part2",
+  "url": "https://creatives.abdocloud.com/creatives/cmy18orsk05dg0utj24yhbg96",
+  "import_id": "cmy18j70x05gv3dqbzpp5h9mw",
+  "video_sha256": "b49d378416c2ebef99e36bb031d2cc55fd7f4efc04e087f71bd92d895da0e1ff",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
+ },
+ "yunus_part3": {
+  "creative": "Story - يونس عليه السلام - 3-6 دعاء في الأعماق - yunus_part3",
+  "url": "https://creatives.abdocloud.com/creatives/cmy18oxm605ds0utj5e9wiioz",
+  "import_id": "cmy18j70x05gv3dqbzpp5h9mw",
+  "video_sha256": "47f24d12b14885cd31d8cd0a45df061b5c58c67523837547f0952561ed19b86d",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
+ },
+ "yunus_part4": {
+  "creative": "Story - يونس عليه السلام - 4-6 نجاة من الشدة - yunus_part4",
+  "url": "https://creatives.abdocloud.com/creatives/cmy18p6hf05e50utjyr6jcr5u",
+  "import_id": "cmy18j70x05gv3dqbzpp5h9mw",
+  "video_sha256": "6d3ca448534d1a90c60b96af960fd9f686351fec3861cd6d8943d35ae41363c9",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
+ },
+ "yunus_part5": {
+  "creative": "Story - يونس عليه السلام - 5-6 ظل في أرض خالية - yunus_part5",
+  "url": "https://creatives.abdocloud.com/creatives/cmy18pgcn05ei0utj766cu8ra",
+  "import_id": "cmy18j70x05gv3dqbzpp5h9mw",
+  "video_sha256": "db316cedffc345a3c4c68ab5e428c468b8b35d21006f26e66568dab4d404d7cc",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
+ },
+ "yunus_part6": {
+  "creative": "Story - يونس عليه السلام - 6-6 العودة إلى قومه - yunus_part6",
+  "url": "https://creatives.abdocloud.com/creatives/cmy18pncw05eu0utj3c3dk7x9",
+  "import_id": "cmy18j70x05gv3dqbzpp5h9mw",
+  "video_sha256": "9081c922b4715a10335f2e5080676b6e05c1cfa1433822847b82f947931be546",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
+ },
+ "yunus_long": {
+  "creative": "Story - يونس عليه السلام - full - yunus_long",
+  "url": "https://creatives.abdocloud.com/creatives/cmy18pxwj05f60utj1qylt5tr",
+  "import_id": "cmy18j70x05gv3dqbzpp5h9mw",
+  "video_sha256": "3a6aa0236405c03389707f08170411bd082134ed29faca8dad0f88d65a05ade0",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
  }
 }

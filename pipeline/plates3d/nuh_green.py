@@ -52,10 +52,10 @@ def build(s):
     for k, (dist, hgt) in enumerate(((1900, 110), (3000, 260))):
         a, r = np.linspace(-3.14, 3.14, 900), np.linspace(0, 1, 18); A, RR = np.meshgrid(a, r, indexing="ij"); tp = hgt * (.15 + 1.1 * fbm(np.cos(A) * 5 + 31 * k + 3, np.sin(A) * 5 + 2.2 * k + 5, 5)); R = dist * (1 + .20 * RR); h = lib3d.mesh_grid(f"ghill{k}", np.sin(A) * R, np.cos(A) * R, tp * np.sin(np.pi * RR) - 8); h.data.materials.append(mat); s.add(h, "back")
     rg = np.random.default_rng(6); cams = [c for k, c in SHOTS.items() if k in sys.argv] or list(SHOTS.values())
-    for k in range(46):                                                                       # trees: single ones and loose groups, none near the lens
+    for k in range(46):                                                                       # trees: single ones and loose groups, none near the lens; a layer of their own, so that no crown is torn where the land ends behind it
         x, y = rg.uniform(-170, 170), rg.uniform(34, 330); f = fbm(np.array([x * .02 + 3]), np.array([y * .02 + 8]), 3)[0]
         if f > .47 and min(math.hypot(x - c[0][0], y - c[0][1]) for c in SHOTS.values()) > 34:
-            n.thorn(s, x, y, rg.uniform(3.2, 5.2), k, "back")
+            n.thorn(s, x, y, rg.uniform(3.2, 5.2), k, "trees")
     tpl = good_grass(s.load("grass_medium_01")); recolor(tpl, .62, (.50, .68, .20, 1), 2.7); marks = [(c[0][0] + d * f[0] + w * f[1], c[0][1] + d * f[1] - w * f[0]) for k, c in SHOTS.items() for f in [((c[1][0] - c[0][0]) / math.dist(c[0][:2], c[1][:2]), (c[1][1] - c[0][1]) / math.dist(c[0][:2], c[1][:2]))] for d, w in MARKS.get(k, ()) if k == "e3"]
     for c in cams:                                                                            # grass: thick near the lens, thinner with the distance; low where a light stands
         f = np.array([c[1][0] - c[0][0], c[1][1] - c[0][1]]); f = f / np.linalg.norm(f); w = np.array([f[1], -f[0]])
