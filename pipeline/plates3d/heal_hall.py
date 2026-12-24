@@ -32,7 +32,7 @@ def doorway(place, cut=0.10, wide=170, half=60):
     z = meta["near"] * 65535 / np.maximum(e[..., 0] * 256 + e[..., 1], 1); P, F, R, U = (np.array(meta[k]) for k in "pfru"); tx, ty = meta["tan"]
     ray = F + (np.arange(w) / w * 2 - 1)[None, :, None] * tx * R + (1 - np.arange(h) / h * 2)[:, None, None] * ty * U; y = P[1] + z * ray[..., 1]; al = a[..., 3] > 127
     far = nd.binary_opening(al & (y > cut), iterations=2); lab, k = nd.label(far); far = lab == 1 + int(np.argmax(nd.sum(far, lab, range(1, k + 1)))); near = al & ~far & (y <= cut); shutil.copy2(d / "hall_d.png", d / "hall_d_raw.png")    # the room: the one great opening
-    joint = nd.binary_opening(nd.binary_closing(al, np.ones((1, 19))) & ~al, np.ones((12, 1))); joint &= np.roll(joint, 6, 0); joint = nd.binary_dilation(joint, np.ones((1, 5))) & (a[..., 3] < 250); joint[np.flatnonzero(far.any(1))[0]:] = False; near |= joint; al |= joint; a[joint] = (34, 27, 20, 255)    # between two stones of the top row the sky was a blue spot
+    rim = nd.median_filter(np.where(al.any(0), al.argmax(0), h), 61); joint = nd.binary_closing(al, np.ones((1, 19))) & (a[..., 3] < 250) & (np.arange(h)[:, None] > rim + 6); joint[np.flatnonzero(far.any(1))[0]:] = False; near |= joint; al |= joint; a[joint] = (34, 27, 20, 255)    # between two stones of the top row the sky was a blue spot
     _, i = nd.distance_transform_edt(joint, return_indices=True); z = z[tuple(i)]
     with np.errstate(divide="ignore", invalid="ignore"):
         hit = lambda axis, v: np.where((v - P[axis]) / ray[..., axis] > 0, (v - P[axis]) / ray[..., axis], 1e3)
