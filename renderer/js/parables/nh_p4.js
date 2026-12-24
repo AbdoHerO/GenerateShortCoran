@@ -60,9 +60,9 @@ async function setup(K_, D) {
     { a: T.floor, b: T.pour, ...O, ...pool(), cam: (u) => ({ x: L(-0.22, 0.10, io(u)), y: L(-0.70, -0.62, io(u)), z: L(0.46, 0.64, u), yaw: L(1.5, 0.0, io(u)), pitch: L(5.0, 4.0, io(u)), zoom: L(1.07, 1.10, u) }) },
     { a: T.pour, b: T.load, ...O, ...pool(), cam: (u) => ({ x: L(0.10, -0.25, u), y: L(0.05, 0.2, io(u)), z: L(0.0, 0.5, io(u)), yaw: L(0.6, 2.2, io(u)), pitch: L(-2.6, -3.4, io(u)), zoom: L(1.06, 1.14, io(u)) }) },
     { a: T.load, b: T.by, ...R, id: 'b1', cam: (u) => ({ x: L(-0.3, 0.3, u), z: L(0, 0.8, io(u)), yaw: L(-1.0, 0.6, u), pitch: L(1.2, 1.8, u), zoom: L(1.10, 1.16, u) }), cast: walk('up', T.load, UP) },
-    { a: T.by, b: T.hull, ...R, id: 'b2', focus: { dist: 3.5, k: 1.0 }, cam: (u) => ({ x: L(-0.16, 0.30, u), y: 0, yaw: L(-0.8, 0.8, u), pitch: L(-1.0, -0.6, u), zoom: 1.02 }), cast: walk('by', T.by, BY) },
-    { a: T.hull, b: T.men, ...R, id: 'b1', cam: (u) => ({ x: L(-0.2, 0.2, u), y: L(0, 0.5, io(u)), z: L(2.0, 3.4, io(u)), yaw: L(-5.0, -6.0, io(u)), pitch: L(6.0, 7.4, io(u)), zoom: L(1.40, 1.46, io(u)) }) },
-    { a: T.men, b: T.say, ...R, id: 'b2', focus: { dist: 5, k: 0.8 }, cam: (u) => ({ x: L(0.05, -0.04, io(u)), y: L(0, 0.05, io(u)), z: L(0, 0.10, io(u)), yaw: L(-3.2, 2.8, io(u)), pitch: L(-1.2, 0.8, io(u)), zoom: 1.24 }) },     // the joints of the boards are 3 m away: the camera turns, it hardly travels
+    { a: T.by, b: T.hull, ...R, id: 'b2', focus: { dist: 3.5, k: 1.0 }, cam: (u) => ({ x: L(-0.05, 0.05, u), y: 0, yaw: L(-1.0, 1.0, u), pitch: L(-1.0, -0.6, u), zoom: 1.04 }), cast: walk('by', T.by, BY) },
+    { a: T.hull, b: T.men, ...R, id: 'b1', cam: (u) => ({ x: L(-0.06, 0.06, u), y: L(0, 0.15, io(u)), z: L(0.5, 1.0, io(u)), yaw: L(-4.4, -5.4, io(u)), pitch: L(5.0, 6.8, io(u)), zoom: L(1.56, 1.76, io(u)) }) },
+    { a: T.men, b: T.say, ...R, id: 'b2', focus: { dist: 5, k: 0.8 }, cam: (u) => ({ x: L(0.02, -0.02, io(u)), y: L(0, 0.03, io(u)), z: L(0, 0.06, io(u)), yaw: L(-3.2, 2.8, io(u)), pitch: L(-1.2, 0.8, io(u)), zoom: 1.24 }) },     // the joints of the boards are 3 m away: the camera turns, it hardly travels
     { a: T.say, b: T.still, ...R, id: 'b1', cam: (u) => aim(st('nuh_yard_ramp'), 'b1', { x: L(0.2, 0, u), z: L(0.6, 1.2, io(u)), zoom: L(1.12, 1.18, io(u)) }, [HERE[0], HERE[1], 0.9], L(400, 370, u), 905),
       cast: (t) => [him(HERE, t, { say: 0.35 * talk(K, own(t), own(last.start), own(T.still)) })] },
     { a: T.still, b: dur + 1, ...R, id: 'b1', layers: ['water', 'back', 'far', 'shipb', 'ship', 'poles', 'ramp', 'front'], world: (t) => ({ z: -tide(t) }), water: (t) => flat.at(own(t) + 90, { ...MUD, deep: '#6f6552', crest: '#8b8068', foamK: 0.5, ripple: 0.4 }),
@@ -75,5 +75,5 @@ async function setup(K_, D) {
 export default {
   style: 'story', setup, draw: (c, t) => F.draw(c, t), empty: (t) => F.empty(t),
   hookRegion: { top: 250, bottom: 690 }, hookBias: 0.12, endRegion: { top: 220, bottom: 1180 }, endBias: 0.2,
-  scrim: 0.20, hookShimmer: 0, hookScrim: 0.5, vignette: 0.22, grain: 0.02,
+  scrim: 0.20, hookShimmer: 0, hookScrimUp: true, hookScrim: 0.5, vignette: 0.22, grain: 0.02,
 };
