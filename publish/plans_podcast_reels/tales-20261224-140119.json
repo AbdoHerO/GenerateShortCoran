@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-140119.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - السهم العاشر - r09w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_nabulsi",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "تسعة مهندسين فقراء نقصهم شريك عاشر، فجعلوا سهمه للخير.. ماذا حدث للقرية؟"
+    },
+    {
+     "label": "YouTube description",
+     "text": "تسعة مهندسين زراعيين في مصر، فقراء لا يملكون إلا شهاداتهم، اتفقوا على إنشاء مزرعة دواجن يدفع كل واحد منهم سهما فيها. نقصهم شريك واحد، فانتظروا كثيرا ولم يأت أحد. عندئذ اقترح واحد منهم أن يكون السهم العاشر للخير. كبرت المزرعة، وكبر معها ذلك السهم عاما بعد عام. إلى أين وصل؟ وما الذي تغير في قريتهم؟\n\nقصة يرويها الدكتور محمد راتب النابلسي عن مال قليل ونية كبيرة، ويختمها بحديث عن محسن وهب حياته لخدمة الفقراء في إفريقيا. فرص الدنيا لها سقف، أما العمل الصالح فبابه مفتوح لكل إنسان، من حيث هو وبما يملك.\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nNine poor agricultural engineers in Egypt want to start a poultry farm, but they are one partner short, and nobody comes. So they give the tenth share to charity. The farm grows, and year after year that share grows with it, until it changes the whole village. A true story told by Dr Muhammad Ratib An-Nabulsi, with a closing word about a man who gave his life to serving the poor of Africa.\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصص واقعية, قصص مؤثرة, قصص وعبر, قصة السهم العاشر, الصدقة, بركة الصدقة, العمل الخيري, محمد راتب النابلسي, قصص إسلامية, رسوم متحركة ثلاثية الأبعاد, true stories, charity story, Islamic stories, 3D animation"
+    },
+    {
+     "label": "Note",
+     "text": "«السهم العاشر» · قصص حقيقية · r09w\nد. محمد راتب النابلسي\nRecording 1583.7–1804.8 s · Nine poor agricultural engineers in Egypt want to start a poultry farm, a thousand pounds each, but one partner is missing. They wait, nobody comes. Then one says: « This share is for God. » The farm flourishes; next year the share for God is doubled, then tripled, until the whole project belongs to charity: schools, a university in the village, a railway station so that the train comes to them. A second man, a doctor's life for the poor of Africa. The world has a low ceiling; good work has none.\n\nFor the reviewer: A true project of a village in Egypt; no names, no numbers that could not be confirmed (cut out). « God is with us as a partner » has no caption: our word is « share ».\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-nabulsi",
+    "desktop-16x9",
+    "diorama_3d",
+    "r09w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "r09w · stories_nabulsi · video sha256 782543040824",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r09w/pub/qisas_r09w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r09w/pub/qisas_r09w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r09w/pub/qisas_r09w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r09w/pub/qisas_r09w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - السهم العاشر - r09r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_nabulsi",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🌾 كانوا تسعة، وانتظروا الشريك العاشر، فلم يأت أحد!\n\nتسعة مهندسين زراعيين من مصر، فقراء لا يملكون إلا شهاداتهم، أرادوا أن ينشئوا مزرعة دواجن يدفع كل واحد منهم سهما فيها. نقصهم واحد، فانتظروا كثيرا ولم يأت. ثم اقترح أحدهم أن يكون السهم العاشر للخير، ومن هنا بدأت الحكاية..\n\nلو كان لك مشروع، فأي سهم منه تجعله للخير؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #الصدقة #البركة #العمل_الصالح #قصص_وعبر\n\n━━━━━━━━━━━━\n\n🌾 There were nine of them, waiting for a tenth partner. Nobody came!\n\nNine agricultural engineers in Egypt, poor, with nothing but their degrees, want to start a poultry farm, one share each. One partner is missing. They wait a long time and nobody comes. Then one of them suggests giving the tenth share to charity, and that is where the story begins.\n\nIf you had a project, which share of it would you give away? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Charity #GoodDeeds #IslamicStories"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🌾 كانوا تسعة، وانتظروا الشريك العاشر، فلم يأت أحد!\n\nتسعة مهندسين زراعيين من مصر، فقراء لا يملكون إلا شهاداتهم، أرادوا أن ينشئوا مزرعة دواجن يدفع كل واحد منهم سهما فيها. نقصهم واحد، فانتظروا كثيرا ولم يأت. ثم اقترح أحدهم أن يكون السهم العاشر للخير، ومن هنا بدأت الحكاية..\n\nلو كان لك مشروع، فأي سهم منه تجعله للخير؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #الصدقة #البركة #العمل_الصالح #قصص_وعبر\n\n━━━━━━━━━━━━\n\n🌾 There were nine of them, waiting for a tenth partner. Nobody came!\n\nNine agricultural engineers in Egypt, poor, with nothing but their degrees, want to start a poultry farm, one share each. One partner is missing. They wait a long time and nobody comes. Then one of them suggests giving the tenth share to charity, and that is where the story begins.\n\nIf you had a project, which share of it would you give away? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Charity #GoodDeeds #IslamicStories"
+    },
+    {
+     "label": "YouTube title",
+     "text": "السهم العاشر | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🌾 كانوا تسعة، وانتظروا الشريك العاشر، فلم يأت أحد!\n\nتسعة مهندسين زراعيين من مصر، فقراء لا يملكون إلا شهاداتهم، أرادوا أن ينشئوا مزرعة دواجن يدفع كل واحد منهم سهما فيها. نقصهم واحد، فانتظروا كثيرا ولم يأت. ثم اقترح أحدهم أن يكون السهم العاشر للخير، ومن هنا بدأت الحكاية..\n\nلو كان لك مشروع، فأي سهم منه تجعله للخير؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #الصدقة #البركة #العمل_الصالح #قصص_وعبر\n\n━━━━━━━━━━━━\n\n🌾 There were nine of them, waiting for a tenth partner. Nobody came!\n\nNine agricultural engineers in Egypt, poor, with nothing but their degrees, want to start a poultry farm, one share each. One partner is missing. They wait a long time and nobody comes. Then one of them suggests giving the tenth share to charity, and that is where the story begins.\n\nIf you had a project, which share of it would you give away? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Charity #GoodDeeds #IslamicStories"
+    },
+    {
+     "label": "Note",
+     "text": "«السهم العاشر» · قصص حقيقية · r09r\nد. محمد راتب النابلسي\nRecording 1583.7–1804.8 s · Nine poor agricultural engineers in Egypt want to start a poultry farm, a thousand pounds each, but one partner is missing. They wait, nobody comes. Then one says: « This share is for God. » The farm flourishes; next year the share for God is doubled, then tripled, until the whole project belongs to charity: schools, a university in the village, a railway station so that the train comes to them. A second man, a doctor's life for the poor of Africa. The world has a low ceiling; good work has none.\n\nFor the reviewer: A true project of a village in Egypt; no names, no numbers that could not be confirmed (cut out). « God is with us as a partner » has no caption: our word is « share ».\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-nabulsi",
+    "reel-9x16",
+    "diorama_3d",
+    "r09r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "r09r · stories_nabulsi · video sha256 0760483429be",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r09r/pub/qisas_r09r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r09r/pub/qisas_r09r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r09r/pub/qisas_r09r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r09r/pub/qisas_r09r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "r09w",
+  "r09r"
+ ],
+ "_video_sha256": {
+  "r09w": "78254304082436d46e157fd56a26752c4ec4599ba42db78acf16ce0173aa20b1",
+  "r09r": "0760483429be797628f53c0ac7c62370db261c73915af3cebba5c2dbe4083624"
+ }
+}
