@@ -43,12 +43,26 @@
    "credit": "من قصص السعودية",
    "idea": "A sick young mother gives her untouched lunch to a Bedouin woman in a tent, and that woman is the one who knows the cause of her illness and how to cure it.",
    "review": "Medical content told as heard (breast inflammation relieved by letting two puppies suckle): the treatment is never shown, only the tent, the food, the two puppies in a basket and the recovery. Owner: decide whether to publish, a doctor would not advise it. Saudi dialect.",
-   "duration": 179.4,
+   "duration": 177.9,
    "visual": "",
    "status": "words",
    "pause_before": 1.75,
    "pause_after": 0.27,
-   "snapped": true
+   "snapped": true,
+   "cut": [
+    [
+     263.95,
+     264.6
+    ],
+    [
+     265.12,
+     265.42
+    ],
+    [
+     370.55,
+     371.1
+    ]
+   ]
   },
   {
    "id": "e04",
