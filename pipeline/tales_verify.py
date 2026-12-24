@@ -75,6 +75,10 @@ def film(sb, dur, ws, other, E):
 
 
 def reel(sb, dur, ws, E, cut=None):
+    if sb.get("sound"):                                                            # HORROR_STORYBOARD.md, section 5
+        import tales_sound as S
+        for x in S.check(sb["sound"], dur): E(x)
+    if sb.get("only") == "wide": return                                            # a long desktop film without a reel
     R = sb.get("reel") or {}
     keep = R.get("keep")
     if not keep:

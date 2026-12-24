@@ -1,0 +1,65 @@
+{
+  "project": "stories_e318",
+  "clip_prefix": "j",
+  "series": "قصص رعب حقيقية",
+  "credit": "",
+  "title": "episode 318",
+  "show": "episode 318",
+  "youtube_id": "",
+  "speakers": {
+    "narrator": ""
+  },
+  "look": "cinematic",
+  "styles": [
+    "cinematic_25d",
+    "shadow_play",
+    "diorama_3d"
+  ],
+  "rights": "Owned by the storyteller or the channel that recorded it. Owner's request 2026-12-24: a 16:9 YouTube film of each story. The audio is never committed.",
+  "audio": {
+    "path": "media/podcast/horror/318.mp3",
+    "format": "mp3 192 kbps",
+    "duration_seconds": 1711.386,
+    "bytes": 41073311,
+    "sha256": "fa5a16fbdb8937cb1a615f734e235b6a2ab87a2daebe6b01eb9d4bacb8c86574",
+    "where": "Owner's Google Drive (link kept out of this public repo: ask the owner for it)"
+  },
+  "transcribe": {
+    "pass1": {
+      "model": "large-v3-turbo",
+      "compute_type": "int8",
+      "beam_size": 1,
+      "chunk_seconds": 600
+    },
+    "pass2": {
+      "model": "large-v3-turbo",
+      "compute_type": "int8",
+      "beam_size": 5
+    }
+  },
+  "rules": {
+    "_why": "A worship episode (prayer): no act of worship is acted out (docs/podcast_reels/STORYBOARD.md rule 4). Kneeling and raised hands read as prayer or takbir; the mosque stays calm.",
+    "forbid_poses": [
+      "kneel"
+    ],
+    "forbid_gestures": [
+      "hands_up"
+    ],
+    "calm_sets": [
+      "mosque_in",
+      "mosque_out"
+    ],
+    "calm_forbid_gestures": [
+      "celebrate",
+      "clap",
+      "wave_big",
+      "push",
+      "pull"
+    ],
+    "calm_forbid_fx": [
+      "confetti",
+      "hearts",
+      "speedlines"
+    ]
+  }
+}
