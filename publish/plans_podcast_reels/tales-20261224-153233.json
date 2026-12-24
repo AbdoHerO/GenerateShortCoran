@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-153233.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - خاطب بلا مال - m01w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_mashari",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "ذهب يخطب وليس في يده مال.. فلما دخل لم يستطع أن يتكلم"
+    },
+    {
+     "label": "YouTube description",
+     "text": "القصة كما يحكيها الشيخ بدر المشاري: تقدم رجلان من خيرة الناس لخطبة فاطمة رضي الله عنها ثم رجعا، وعلي رضي الله عنه فقير في غرفته لا يظن أن الباب يفتح لمثله. ثم سمع سؤالا واحدا غير كل شيء: لماذا لا تخطبها أنت؟ فماذا كان في بيته يقدمه، وماذا حدث حين دخل ولم يجد كلمة واحدة؟ أصل القصة في السنن، وبعض تفاصيل هذا المجلس جاء بإسناد منقطع.\n\nفيلم قصير بخيال الظل، لا يظهر فيه أحد: الأبواب والمصابيح والأشياء هي التي تحكي. وفيه معنى لكل من يخجل من قلة ما عنده: الصدق والشيء اليسير الحلال قد يكونان بداية بيت كريم.\n\n⏱️ فصول القصة:\n0:00 من سبقه إلى الباب؟\n0:46 غرفة بلا مال\n1:16 لبس جبته وذهب\n1:41 السؤال الذي ينتظره\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nAs Sheikh Badr al-Mashari tells it: two of the best men came to ask for the hand of Fatima, may Allah be pleased with her, and went back. Ali, may Allah be pleased with him, was poor and did not think that this door could open for him, until one question changed everything. A short film in the style of Arab shadow theatre in which nobody is shown: the doors, the lamps and the few things in a bare room tell the story.\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #StoriesFromTheSeerah"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص من السيرة, قصص الصحابة, زواج علي وفاطمة, خطبة فاطمة, قصة زواج, قصص مؤثرة, الشيخ بدر المشاري, خيال الظل, رسوم متحركة, stories from the Seerah, Islamic stories, Ali and Fatima, shadow theatre, animated story"
+    },
+    {
+     "label": "Note",
+     "text": "«خاطب بلا مال» · قصص حقيقية · m01w\nالشيخ بدر المشاري\nRecording 831.0–980.9 s · Two great men ask for Fatima's hand and are gently refused. Ali, who owns nothing, is told « why don't you ask? », puts on his cloak, goes in and cannot say a word. He is asked: « did you come to ask for Fatima? » He has no money: only a coat of mail worth a few hundred dirhams, and that becomes the dowry. A home can begin with one honest possession.\n\nFor the reviewer: All the people of the story are Companions or the Prophet ﷺ: nobody is shown, only places and objects. Known report, disputed chain (parts are sound): owner or scholar decides.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-mashari",
+    "desktop-16x9",
+    "shadow_play",
+    "m01w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "m01w · stories_mashari · video sha256 887fa89e18ff",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m01w/pub/qisas_m01w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m01w/pub/qisas_m01w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m01w/pub/qisas_m01w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m01w/pub/qisas_m01w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - خاطب بلا مال - m01r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_mashari",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🚪 ذهب يخطب وليس في يده مال، فلما دخل لم يستطع أن يفتح فمه بكلمة!\n\nالقصة كما يحكيها الشيخ: رجلان من خيرة الناس سبقاه إلى الباب نفسه ثم رجعا. وكان علي رضي الله عنه فقيرا، يجلس في غرفته أعزب ولا يخطر بباله أن يطلب، حتى قيل له: لماذا لا تخطب فاطمة؟ فلبس جبته وذهب، ثم جلس صامتا من الهيبة.\n\nهل منعك الخجل أو قلة المال يوما من طلب شيء تتمناه؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_الصحابة #خيال_الظل #بدر_المشاري\n\n━━━━━━━━━━━━\n\n🚪 He went to ask for her hand with no money, and when he went in he could not say a word\n\nAs the sheikh tells it: two of the best men had come to the same door before him and had gone back. Ali, may Allah be pleased with him, was poor and never thought of asking, until someone said: why don't you ask for Fatima? He put on his cloak and went, and then he sat there in silence, full of awe.\n\nHas shyness or an empty purse ever kept you from asking for something you hoped for? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromTheSeerah #Storytelling #IslamicStories #ShadowTheatre"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🚪 ذهب يخطب وليس في يده مال، فلما دخل لم يستطع أن يفتح فمه بكلمة!\n\nالقصة كما يحكيها الشيخ: رجلان من خيرة الناس سبقاه إلى الباب نفسه ثم رجعا. وكان علي رضي الله عنه فقيرا، يجلس في غرفته أعزب ولا يخطر بباله أن يطلب، حتى قيل له: لماذا لا تخطب فاطمة؟ فلبس جبته وذهب، ثم جلس صامتا من الهيبة.\n\nهل منعك الخجل أو قلة المال يوما من طلب شيء تتمناه؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_الصحابة #خيال_الظل #بدر_المشاري\n\n━━━━━━━━━━━━\n\n🚪 He went to ask for her hand with no money, and when he went in he could not say a word\n\nAs the sheikh tells it: two of the best men had come to the same door before him and had gone back. Ali, may Allah be pleased with him, was poor and never thought of asking, until someone said: why don't you ask for Fatima? He put on his cloak and went, and then he sat there in silence, full of awe.\n\nHas shyness or an empty purse ever kept you from asking for something you hoped for? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromTheSeerah #Storytelling #IslamicStories #ShadowTheatre"
+    },
+    {
+     "label": "YouTube title",
+     "text": "خاطب بلا مال | قصص من السيرة #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🚪 ذهب يخطب وليس في يده مال، فلما دخل لم يستطع أن يفتح فمه بكلمة!\n\nالقصة كما يحكيها الشيخ: رجلان من خيرة الناس سبقاه إلى الباب نفسه ثم رجعا. وكان علي رضي الله عنه فقيرا، يجلس في غرفته أعزب ولا يخطر بباله أن يطلب، حتى قيل له: لماذا لا تخطب فاطمة؟ فلبس جبته وذهب، ثم جلس صامتا من الهيبة.\n\nهل منعك الخجل أو قلة المال يوما من طلب شيء تتمناه؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_الصحابة #خيال_الظل #بدر_المشاري\n\n━━━━━━━━━━━━\n\n🚪 He went to ask for her hand with no money, and when he went in he could not say a word\n\nAs the sheikh tells it: two of the best men had come to the same door before him and had gone back. Ali, may Allah be pleased with him, was poor and never thought of asking, until someone said: why don't you ask for Fatima? He put on his cloak and went, and then he sat there in silence, full of awe.\n\nHas shyness or an empty purse ever kept you from asking for something you hoped for? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromTheSeerah #Storytelling #IslamicStories #ShadowTheatre"
+    },
+    {
+     "label": "Note",
+     "text": "«خاطب بلا مال» · قصص حقيقية · m01r\nالشيخ بدر المشاري\nRecording 831.0–980.9 s · Two great men ask for Fatima's hand and are gently refused. Ali, who owns nothing, is told « why don't you ask? », puts on his cloak, goes in and cannot say a word. He is asked: « did you come to ask for Fatima? » He has no money: only a coat of mail worth a few hundred dirhams, and that becomes the dowry. A home can begin with one honest possession.\n\nFor the reviewer: All the people of the story are Companions or the Prophet ﷺ: nobody is shown, only places and objects. Known report, disputed chain (parts are sound): owner or scholar decides.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-mashari",
+    "reel-9x16",
+    "shadow_play",
+    "m01r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "m01r · stories_mashari · video sha256 cf0d9027ff1f",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m01r/pub/qisas_m01r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m01r/pub/qisas_m01r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m01r/pub/qisas_m01r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/m01r/pub/qisas_m01r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "m01w",
+  "m01r"
+ ],
+ "_video_sha256": {
+  "m01w": "887fa89e18ff0fef6353bbd21fb7a1bda9df95e6fa6f41fbbd4c102d6e5649fb",
+  "m01r": "cf0d9027ff1f83df830fb92a11f2850bc0ca69940a13c815a166b8afc58a5290"
+ }
+}
