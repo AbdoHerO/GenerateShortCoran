@@ -1,0 +1,236 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/story-20261224-184734.zip",
+ "badges": [
+  {
+   "name": "قصص الأنبياء",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "نوح عليه السلام",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "YouTube version",
+   "color": "#7C3AED"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Story YouTube - نوح عليه السلام - 1-7 دعوة طويلة - nuh_part1_yt",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/nuh",
+   "badges": [
+    "قصص الأنبياء",
+    "نوح عليه السلام",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "نوح عليه السلام · الجزء ١ من ٧: دعوة طويلة | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "نوح عليه السلام · الجزء ١ من ٧: دعوة طويلة\nسورة هود ٢٥ · سورة نوح ٢، ٥–٩\n\nالقصة بصوت الراوي من تفسير السعدي والتفسير الميسر\nتابع الجزء التالي 👇\n\nNuh (peace be upon him) · part 1/7: A long call\nSurah Hud 25 · Surah Nuh 2, 5–9 · narration: Tafsir As-Sa'di and Tafsir Al-Muyassar (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_نوح #سورة_هود #سورة_نوح #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "نوح عليه السلام · الجزء ١ من ٧: دعوة طويلة\nسورة هود ٢٥ · سورة نوح ٢، ٥–٩\n\nالقصة بصوت الراوي من تفسير السعدي والتفسير الميسر\nتابع الجزء التالي 👇\n\nNuh (peace be upon him) · part 1/7: A long call\nSurah Hud 25 · Surah Nuh 2, 5–9 · narration: Tafsir As-Sa'di and Tafsir Al-Muyassar (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_نوح #سورة_هود #سورة_نوح #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Nuh (peace be upon him) (Surah Hud 25 · Surah Nuh 2, 5–9). An AI Arabic voice reads Tafsir As-Sa'di and Tafsir Al-Muyassar. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it).\n- العنوان «دعوة طويلة»، ولا يذكر الفيلم عدد السنين."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "nuh",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] nuh_part1_yt · verbatim slices of Tafsir As-Sa'di and Tafsir Al-Muyassar · Surah Hud 25 · Surah Nuh 2, 5–9 · video sha256 2f9a632d8f88",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/nuh/nuh_part1_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/nuh/nuh_part1_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/nuh/nuh_part1_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/nuh/nuh_part1_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Story YouTube - نوح عليه السلام - 2-7 جواب القوم - nuh_part2_yt",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/nuh",
+   "badges": [
+    "قصص الأنبياء",
+    "نوح عليه السلام",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "نوح عليه السلام · الجزء ٢ من ٧: جواب القوم | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "نوح عليه السلام · الجزء ٢ من ٧: جواب القوم\nسورة هود ٢٧–٢٩، ٣٢–٣٣\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nتابع الجزء التالي 👇\n\nNuh (peace be upon him) · part 2/7: His people's answer\nSurah Hud 27–29, 32–33 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_نوح #سورة_هود #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "نوح عليه السلام · الجزء ٢ من ٧: جواب القوم\nسورة هود ٢٧–٢٩، ٣٢–٣٣\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nتابع الجزء التالي 👇\n\nNuh (peace be upon him) · part 2/7: His people's answer\nSurah Hud 27–29, 32–33 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_نوح #سورة_هود #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Nuh (peace be upon him) (Surah Hud 27–29, 32–33). An AI Arabic voice reads Tafsir Al-Muyassar and Tafsir As-Sa'di. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it).\n- من شبهات القوم في الآية ١١:٢٧ ذُكرت الأولى فقط، منسوبة إليهم."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "nuh",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] nuh_part2_yt · verbatim slices of Tafsir Al-Muyassar and Tafsir As-Sa'di · Surah Hud 27–29, 32–33 · video sha256 9a8d1d347e36",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/nuh/nuh_part2_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/nuh/nuh_part2_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/nuh/nuh_part2_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/nuh/nuh_part2_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Story YouTube - نوح عليه السلام - 3-7 بناء السفينة - nuh_part3_yt",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/nuh",
+   "badges": [
+    "قصص الأنبياء",
+    "نوح عليه السلام",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "نوح عليه السلام · الجزء ٣ من ٧: بناء السفينة | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "نوح عليه السلام · الجزء ٣ من ٧: بناء السفينة\nسورة هود ٣٦–٣٩\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nتابع الجزء التالي 👇\n\nNuh (peace be upon him) · part 3/7: Building the ship\nSurah Hud 36–39 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_نوح #سورة_هود #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "نوح عليه السلام · الجزء ٣ من ٧: بناء السفينة\nسورة هود ٣٦–٣٩\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nتابع الجزء التالي 👇\n\nNuh (peace be upon him) · part 3/7: Building the ship\nSurah Hud 36–39 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_نوح #سورة_هود #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Nuh (peace be upon him) (Surah Hud 36–39). An AI Arabic voice reads Tafsir Al-Muyassar and Tafsir As-Sa'di. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it).\n- الجملة الأخيرة في نسخة يوتيوب «فسوف تعلمون إذا جاء أمر الله بذلك ... عذاب دائم» (الميسر، ١١:٣٩) أضيفت في ٢٤ ديسمبر. فحص النطق سمعها كاملة، ولم تُسمع بعد بأذن المراجع."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "nuh",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] nuh_part3_yt · verbatim slices of Tafsir Al-Muyassar and Tafsir As-Sa'di · Surah Hud 36–39 · video sha256 ea93ae15fa43",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/nuh/nuh_part3_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/nuh/nuh_part3_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/nuh/nuh_part3_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/nuh/nuh_part3_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "nuh_part1_yt",
+  "nuh_part2_yt",
+  "nuh_part3_yt"
+ ],
+ "_video_sha256": {
+  "nuh_part1_yt": "2f9a632d8f885240cfd23758369279be092f0f30bd972922ce37d1ea33cdfc0d",
+  "nuh_part2_yt": "9a8d1d347e364673a70be484ed50693fb907969d76261fac92295e0e39ee7551",
+  "nuh_part3_yt": "ea93ae15fa433ae4fdea5864b8925b2ccf61b9dd3853df60ec68a8f5fe704582"
+ }
+}

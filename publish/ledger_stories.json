@@ -370,5 +370,68 @@
   "status": "DRAFT (needs human review)",
   "uploaded": "2026-12-24",
   "version": "youtube (narration only)"
+ },
+ "nuh_part1": {
+  "creative": "Story - نوح عليه السلام - 1-7 دعوة طويلة - nuh_part1",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1wjzm206gb0utjho5pdyn9",
+  "import_id": "cmy1whnsw05oc3dqbi2obmlpu",
+  "video_sha256": "1439bdd57a8f98b97f2e9c231e24907380383b3d89ac8a90de9069ae16bbdef8",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
+ },
+ "nuh_part2": {
+  "creative": "Story - نوح عليه السلام - 2-7 جواب القوم - nuh_part2",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1wkat206gn0utj4y0vul4a",
+  "import_id": "cmy1whnsw05oc3dqbi2obmlpu",
+  "video_sha256": "e42eadfcf57565114427ef454efb9415e74e0b888440a39c189eef44c3660f44",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
+ },
+ "nuh_part3": {
+  "creative": "Story - نوح عليه السلام - 3-7 بناء السفينة - nuh_part3",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1wknxm06gz0utjre5x0v0s",
+  "import_id": "cmy1whnsw05oc3dqbi2obmlpu",
+  "video_sha256": "9ec70809f0e4d3a39eef7cc175b7dbab750f93f7d3481637de578a5d087bd689",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
+ },
+ "nuh_part4": {
+  "creative": "Story - نوح عليه السلام - 4-7 الاستعداد للرحيل - nuh_part4",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1wr6q906hh0utj7cofzmtf",
+  "import_id": "cmy1wl4kx05oh3dqbpj2ggoo9",
+  "video_sha256": "d10f010042db8cfd510e2a896a87dd69277a9005dddf132f9084ab57dd6ea5b3",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
+ },
+ "nuh_part6": {
+  "creative": "Story - نوح عليه السلام - 6-7 سكون الماء - nuh_part6",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1wrjcn06ht0utjlgky0eav",
+  "import_id": "cmy1wl4kx05oh3dqbpj2ggoo9",
+  "video_sha256": "0910d0cb020a93b9c18de95f3d20b0a529d1f6bfb2cf6717d740ad574670b7e1",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
+ },
+ "nuh_part7": {
+  "creative": "Story - نوح عليه السلام - 7-7 بعد الطوفان - nuh_part7",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1ws4qi06i60utjl60xo8mo",
+  "import_id": "cmy1wl4kx05oh3dqbpj2ggoo9",
+  "video_sha256": "3487af2f2b1e0f68dd387f93274b6a858b5ddfad1f3d770b0a6637d3d986fd77",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
+ },
+ "nuh_part5": {
+  "creative": "Story - نوح عليه السلام - 5-7 وسط الطوفان - nuh_part5",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1wxz8906in0utjw8wb73hz",
+  "import_id": "cmy1wslvj05op3dqb6zm5boy4",
+  "video_sha256": "8de45073b00973fa755f31a4d3d7da3306b790538584fc13745590346cf5e7a6",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
  }
 }
