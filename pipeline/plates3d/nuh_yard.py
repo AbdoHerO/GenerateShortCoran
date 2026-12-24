@@ -133,7 +133,7 @@ def yard(s, state=None, tint=(1.34, 1.12, .86), hills=(.55, .55, .60), glow=.6, 
             c, d = math.cos(b), math.sin(b); loose(s, [(a[0] + .9, a[1] - 1.55, .02, b + .06, 4.6, .34, .07), (a[0] + 1.3, a[1] - 1.62, .09, b - .05, 4.0, .30, .07), (a[0] + 2.9, a[1] - 2.35, .02, b + .5, 3.2, .32, .07)], new, seed=1)
             adze(s, a[0] + 1.75 * c + .3 * d, a[1] + 1.75 * d - .3 * c, top + .004, b + 2.5, new, iron); nails(s, a[0] + .75 * c + .3 * d, a[1] + .75 * d - .3 * c, top + .004, 4, iron, 70, spread=.20); chips(s, 120, (a[0] - 1, a[0] + 5, a[1] - 3.6, a[1] - 1.2), 2)
     if state:
-        nh.hull(s, SHIP["x"], SHIP["y"], SHIP["heading"], state, z=.50, near="shipb", far="ship"); chips(s, 200, (-18, 12, 9.0, 15.0), 5)
+        nh.hull(s, SHIP["x"], SHIP["y"], SHIP["heading"], state, z=.50, near="shipb", far="ship", poles="poles"); chips(s, 200, (-18, 12, 9.0, 15.0), 5)
         if state in ("ribs", "planks"):
             timber(s, 13.6, 8.8, -.22, (6, 5, 5), 6.8, .30, .085, 6, mat=new, gap=.02); loose(s, [(4.6, 11.2, .02, .30, 5.2, .34, .08), (5.3, 11.6, .10, .12, 4.8, .32, .08), (-5.2, 11.0, .02, -.24, 5.6, .34, .08)], new, seed=2)
     grass(s, front); v.pebbles(s, 90, (-24, 24, -6, 12), 4, (.03, .12))
