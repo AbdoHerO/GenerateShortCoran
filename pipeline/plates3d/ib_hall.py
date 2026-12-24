@@ -36,11 +36,15 @@ PILLARS = [(x, y) for x in (-2.75, 2.75) for y in (4.5, 8.4)]
 ib.HILLS[:] = [(h[0] - OFF[0], h[1] - OFF[1], *h[2:]) for h in ib.HILLS]
 
 
+def _level(x, y):
+    """The land of ib_hills.py, level under the hall and before its door."""
+    d = np.hypot(np.maximum(np.abs(x) - W / 2 - 0.6, 0), np.maximum(np.abs(y - D / 2) - D / 2 - 0.6, 0)); k = ib.ss((d - 0.5) / 16)
+    return _raw(x, y) * k + (-0.07 + 0.05 * (fbm(x * 0.7 + 2, y * 0.7, 3) - 0.5)) * (1 - k)
+
+
 def ground(x, y):
-    """The land of ib_hills.py, level under the hall and before its door; the floor of the room is 0."""
-    x, y = np.asarray(x, float), np.asarray(y, float); d = np.hypot(np.maximum(np.abs(x) - W / 2 - 0.6, 0), np.maximum(np.abs(y - D / 2) - D / 2 - 0.6, 0)); k = ib.ss((d - 0.5) / 16)
-    inside = (np.abs(x) < W / 2 + T * 0.5) & (y > -T * 0.5) & (y < D + T * 0.5)
-    return np.where(inside, 0.0, _raw(x, y) * k + (-0.07 + 0.05 * (fbm(x * 0.7 + 2, y * 0.7, 3) - 0.5)) * (1 - k))
+    """Where one stands: the land, and in the room its floor (0)."""
+    x, y = np.asarray(x, float), np.asarray(y, float); return np.where((np.abs(x) < W / 2 + T * 0.5) & (y > -T * 0.5) & (y < D + T * 0.5), 0.0, _level(x, y))
 
 
 def _raw(x, y):                                                                    # ib_hills.ground on the moved hills
@@ -52,8 +56,8 @@ def _raw(x, y):                                                                 
     return z
 
 
-def _land(x, y):                                                                   # the same, but the earth stays well below the floor and the walls
-    return ground(x, y) - 0.45 * ib.ss((np.minimum(W / 2 + T - np.abs(x), D / 2 + T - np.abs(y - D / 2)) - 0.12) / 0.25)
+def _land(x, y):                                                                   # the earth itself: under the room a hand lower than the slabs. No pit: the feet of the walls would show in it
+    x, y = np.asarray(x, float), np.asarray(y, float); return _level(x, y) - 0.09 * ib.ss((np.minimum(W / 2 + T - np.abs(x), D / 2 + T - np.abs(y - D / 2)) - 0.25) / 0.35)
 
 
 v.ground, ib.ground = ground, _land
@@ -96,14 +100,14 @@ def dark_wood():
     return v._M["hallwood"]
 
 
-def room(s, layer="back"):
-    """The hall itself, both faces of its walls."""
+def room(s, layer="back", pillars=None):
+    """The hall itself, both faces of its walls. pillars: a layer of their own, for a camera that goes past one (what stands behind it is then there)."""
     w, x, y, t = DOOR[0] / 2, W / 2, D, T; st = ib.pale_stone(); hole = (x - w, x + w, DOOR[1])
     for k, (name, a, b, o, hl) in enumerate((("in_back", (-x, y), (x, y), (0, -1), None), ("in_left", (-x, 0), (-x, y), (1, 0), None), ("in_right", (x, 0), (x, y), (-1, 0), None), ("in_front", (-x, 0), (x, 0), (0, 1), hole))):
         wall(s, name, a, b, o, 1 + k, layer, hl)
     X = x + t
     for k, (name, a, b, o, hl) in enumerate((("out_front", (-X, -t), (X, -t), (0, -1), (X - w, X + w, DOOR[1])), ("out_left", (-X, -t), (-X, y + t), (-1, 0), None), ("out_right", (X, -t), (X, y + t), (1, 0), None), ("out_back", (-X, y + t), (X, y + t), (0, 1), None))):
-        wall(s, name, a, b, o, 5 + k, layer, hl, -0.60, H + 0.45)
+        wall(s, name, a, b, o, 5 + k, layer, hl, -0.17, H + 0.45)
     m = t / 2                                                                       # the earth and small stones inside the walls: no light comes through
     for k, (c, h) in enumerate((((0, y + m, H / 2), (X - 0.1, m - 0.12, H / 2 + 0.2)), ((-x - m, y / 2, H / 2), (m - 0.12, y / 2 + t - 0.1, H / 2 + 0.2)), ((x + m, y / 2, H / 2), (m - 0.12, y / 2 + t - 0.1, H / 2 + 0.2)), ((-(x + w) / 2 - 0.10, -m, H / 2), ((x - w) / 2 - 0.12, m - 0.12, H / 2 + 0.2)), (((x + w) / 2 + 0.10, -m, H / 2), ((x - w) / 2 - 0.12, m - 0.12, H / 2 + 0.2)), ((0, -m, (H + 0.4 + DOOR[1]) / 2 + 0.12), (w + 0.4, m - 0.12, (H + 0.4 - DOOR[1]) / 2 - 0.16)))):
         box(s, f"core{k}", c, h, st, 0.1, layer=layer)
@@ -131,7 +135,7 @@ def room(s, layer="back"):
         z, Q = 0.0, [(px, py, 0.09, 0.42, 0.42, 0.10, 0.0)]; z = 0.19
         while z < H - 0.62:
             h = min(rg.uniform(0.30, 0.46), H - 0.36 - z); Q.append((px + rg.normal(0, 0.008), py + rg.normal(0, 0.008), z + h / 2, 0.30, 0.30, h / 2 - 0.004, rg.normal(0, 0.012))); z += h
-        Q.append((px, py, (z + H - 0.24) / 2, 0.38, 0.38, (H - 0.24 - z) / 2, 0.0)); ib.stones(s, f"pillar{k}", Q, layer, 11 + k, rough=0.016)
+        Q.append((px, py, (z + H - 0.24) / 2, 0.38, 0.38, (H - 0.24 - z) / 2, 0.0)); ib.stones(s, f"pillar{k}", Q, pillars or layer, 11 + k, rough=0.016)
     for k, px in enumerate((-2.75, 2.75)):
         box(s, f"beam{k}", (px, y / 2, H - 0.12), (0.15, y / 2, 0.13), wd, 0.5, 0.03, layer=layer, seed=30 + k)
     C = [(rg.normal(0, 0.03), yy, H + 0.10) for yy in np.arange(0.35, y, 0.62)]; k = len(C)
@@ -232,7 +236,7 @@ def inside(s, broken, door=None):
     if door:
         room(s, "hall"); outside(s, door)
     else:
-        room(s); row(s, broken)
+        room(s, pillars="pillars"); row(s, broken); s.layers["pillars"] = s.layers.pop("pillars")    # the nearest one last
     s.light(hdr="kloofendal_48d_partly_cloudy_puresky", turn=300, seen=0.62 if door else 1.0, fill=0.55, sun=6.0, sun_col=(1.0, 0.90, 0.74), sun_dir=(0.08, 0.80, -0.44), sky_tint=(0.96, 1.0, 1.03), exposure=1.70 if door else 1.35)
     area(s, "daydoor", (0, 0.35, 1.7), (2.2, 2.8), 300, (0.93, 0.97, 1.0), (0.05, 1, -0.10)); area(s, "bounce", (0, 5.0, 0.35), (3.4, 5.0), 70, (1.0, 0.86, 0.66), (0, 0.15, 1)); area(s, "soft", (0, 6.0, H - 0.35), (7.5, 9.0), 46, (1.0, 0.93, 0.84), (0, 0.1, -1))
     s.sc.cycles.max_bounces = 6; s.sc.cycles.diffuse_bounces = 4; lib3d.SAMPLES = 40; v.finer(1.10, 34, ("i1", "i2", "i3"))
