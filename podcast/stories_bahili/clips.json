@@ -1,0 +1,171 @@
+{
+ "project": "stories_bahili",
+ "made_by": "One recording (lessons with stories): six stories. Edges and cuts lie on measured pauses.",
+ "clips": [
+  {
+   "id": "s01",
+   "start": 8.1,
+   "end": 194.5,
+   "cut": [
+    [
+     108.9,
+     112.7
+    ]
+   ],
+   "title": "عمل لا يعلمه أحد",
+   "style": "shadow_play",
+   "credit": "الشيخ عبد الرحمن الباهلي",
+   "credit_en": "Sheikh Abdulrahman Al-Bahili",
+   "idea": "A stranger comes to a village looking for a man he has never met, a man without any special piety, and presses him: « tell me the deed that only God knows. » At last the man tells it: his bride begged him to cover her, she was with child by another; he hid her, left his town for good, laid the newborn at the mosque door, and before everyone took him home « as a foundling », so that his mother could raise him. Only then does the stranger say why he came. How great it is to cover another's fault.",
+   "visual": "",
+   "review": "A teaching story the speaker heard from another sheikh, no older source known: series « حكاية وعبرة », never « true ». Two points for a scholar: the ending rests on one man's dream (nothing of it is shown, no captions), and marrying a woman who is with child by another. The film is about covering faults, not a ruling.",
+   "publish": "care",
+   "status": "words",
+   "duration": 182.6,
+   "snapped": true,
+   "series": "حكاية وعبرة",
+   "series_en": "Tales with a Lesson"
+  },
+  {
+   "id": "s02",
+   "start": 677.6,
+   "end": 778.8,
+   "cut": [
+    [
+     753.6,
+     762.7
+    ]
+   ],
+   "title": "الجلاد على الباب",
+   "style": "shadow_play",
+   "credit": "الشيخ عبد الرحمن الباهلي",
+   "credit_en": "Sheikh Abdulrahman Al-Bahili",
+   "idea": "Imam Ahmad ibn Hanbal was cruelly flogged for his belief. In his last days one of the floggers knocks at his door and asks the son: « ask your father to forgive me. » The answer comes at once: « I have forgiven him, for God alone. » The son is astonished: so simply? And his father explains whose reward lies with God Himself. To forgive is not to lose one's right but to change the one who pays it.",
+   "visual": "",
+   "review": "Imam Ahmad is a scholar after the Companions: a faceless old man is allowed. Flogging heard, never shown. The saying about the caller on the Day of Resurrection is known from al-Hasan al-Basri: not presented as a hadith. Quran words have no captions.",
+   "publish": "yes",
+   "status": "words",
+   "duration": 92.1,
+   "snapped": true
+  },
+  {
+   "id": "s03",
+   "start": 781.2,
+   "end": 870.05,
+   "cut": [
+    [
+     804.75,
+     807.6
+    ],
+    [
+     836.0,
+     848.2
+    ]
+   ],
+   "title": "يمين أبي بكر",
+   "style": "diorama_3d",
+   "credit": "الشيخ عبد الرحمن الباهلي",
+   "credit_en": "Sheikh Abdulrahman Al-Bahili",
+   "idea": "Abu Bakr gives alms every month to a poor relative, Mistah. Then that very man repeats the slander against Abu Bakr's own daughter. When her innocence is clear, the wounded father swears: « not one more dirham. » A verse asks him: « do you not love that God should forgive you? », and the alms go on as before. He put what God wants before what he wanted himself.",
+   "visual": "",
+   "review": "All three persons are Companions: nobody is shown, only places and objects. Sound (al-Bukhari, Muslim; to be checked). The words of the slander are cut out, and the verse that the speaker mixes with his explanation. Quran words have no captions.",
+   "publish": "care",
+   "status": "words",
+   "duration": 73.8,
+   "snapped": true,
+   "series": "قصص من السيرة",
+   "series_en": "Stories from the Seerah"
+  },
+  {
+   "id": "s04",
+   "start": 1846.6,
+   "end": 2001.8,
+   "cut": [],
+   "title": "زيارة وداع",
+   "style": "cinematic_25d",
+   "credit": "الشيخ عبد الرحمن الباهلي",
+   "credit_en": "Sheikh Abdulrahman Al-Bahili",
+   "idea": "A young man who always served the disabled comes to the sheikh: he has a dangerous tumour in his neck, an operation with little hope and the risk of paralysis, and wants to say goodbye to his family in Jizan first. On the road his new car crashes; six people die, and an iron bar strikes him exactly on the tumour. A year of coma, without hearing, sight or speech, paralysed; then sense after sense comes back, and the tumour is gone. Who arranged this? What looked like the end was the cure.",
+   "visual": "",
+   "review": "Told by the sheikh about a young man he knows and telephoned the day before; no name. Medical claims as he tells them: every case is different, no advice. Six people died in the accident: told with respect.",
+   "publish": "care",
+   "status": "words",
+   "duration": 155.2,
+   "snapped": true
+  },
+  {
+   "id": "s05",
+   "start": 2007.45,
+   "end": 2096.1,
+   "cut": [],
+   "title": "سر في المنور",
+   "style": "diorama_3d",
+   "credit": "الشيخ عبد الرحمن الباهلي",
+   "credit_en": "Sheikh Abdulrahman Al-Bahili",
+   "idea": "The light shaft of an apartment building is blocked, and in a heavy rain the dirty water rises until it runs into a family's kitchen. In the morning, among the rubbish, they find a small packet of plastic, wrapped and tied: the imam says it is magic, and it is undone with recitation. Perhaps somebody had prayed « Lord, heal me », and the rain and the blocked shaft were the answer: God arranges what we do not see.",
+   "visual": "",
+   "review": "Magic is the imam's explanation, told second-hand; that somebody was healed is only the speaker's « perhaps », and the captions keep that word. The packet stays closed. Owner or scholar decides.",
+   "publish": "care",
+   "status": "words",
+   "duration": 88.6,
+   "snapped": true
+  },
+  {
+   "id": "s06",
+   "start": 5185.1,
+   "end": 5230.1,
+   "cut": [],
+   "title": "ملعقة ملح",
+   "style": "diorama_3d",
+   "credit": "الشيخ عبد الرحمن الباهلي",
+   "credit_en": "Sheikh Abdulrahman Al-Bahili",
+   "idea": "« Why did you divorce her? » « There was too much salt in the food. » It began with one pinch: he said it is too salty, she said it is not, he spoke of her cooking, she of his mother, and word by word it grew into a divorce. Had he drunk a glass of water and kept silent, he would still have a home: whoever overlooks small things is the real master of the house.",
+   "visual": "",
+   "review": "A small comic example, perhaps invented: series « حكاية وعبرة », never « true ». Insults are not captioned.",
+   "publish": "yes",
+   "status": "words",
+   "duration": 45.0,
+   "snapped": true,
+   "series": "حكاية وعبرة",
+   "series_en": "Tales with a Lesson"
+  }
+ ],
+ "not_made": [
+  {
+   "from": 442.3,
+   "to": 518.2,
+   "title": "إخوة عند الباب",
+   "why": "a prophet's story (Yusuf): belongs to the prophets' series"
+  },
+  {
+   "from": 1418.5,
+   "to": 1617.5,
+   "title": "سلة على النهر",
+   "why": "a prophet's story (Musa's basket): belongs to the prophets' series"
+  },
+  {
+   "from": 1617.5,
+   "to": 1788.6,
+   "title": "من البئر إلى القصر",
+   "why": "a prophet's story (Yusuf): belongs to the prophets' series"
+  },
+  {
+   "from": 2235.0,
+   "to": 2528.0,
+   "title": "الطريق إلى المدينة",
+   "why": "the Hijra: belongs to the prophets' series; some details differ from the sources"
+  },
+  {
+   "from": 2702.1,
+   "to": 2746.7,
+   "title": "دعاء بلا شرط",
+   "why": "44 s; a living child with a disability is told as the bad outcome of a prayer: could hurt families; only with the owner's decision"
+  },
+  {
+   "from": 3411.9,
+   "to": 3606.9,
+   "title": "رجلان أمام فرعون",
+   "why": "a prophet's story (Musa and Pharaoh): belongs to the prophets' series, broken off in the recording"
+  }
+ ]
+}
