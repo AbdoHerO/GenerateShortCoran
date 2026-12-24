@@ -603,7 +603,7 @@
      "x": 540,
      "dir": 1,
      "pose": "sit",
-     "seat": 34
+     "seat": 28
     },
     "P1": {
      "x": 300,
@@ -724,26 +724,25 @@
     {
      "id": "bk",
      "kind": "basket",
-     "x": 880,
-     "depth": 0.3,
+     "x": 800,
+     "depth": 0.5,
      "state": 0
     },
     {
      "id": "ck",
      "kind": "cloak",
-     "x": 560,
-     "y": 92,
-     "depth": 1.7,
+     "x": 935,
+     "y": 100,
+     "depth": 1.75,
      "s": 0.75
     },
     {
      "id": "ol",
      "kind": "oil_lamp",
-     "x": 690,
-     "y": 92,
-     "depth": 1.7,
-     "state": 0.35,
-     "s": 0.7
+     "x": 300,
+     "depth": 0.3,
+     "state": 0.4,
+     "s": 0.95
     },
     {
      "id": "bb",
@@ -758,8 +757,8 @@
      "at": 2.1,
      "do": "move",
      "id": "bl",
-     "x": 880,
-     "dur": 1.1
+     "x": 1030,
+     "dur": 1.2
     },
     {
      "at": 2.15,
@@ -1000,13 +999,14 @@
     },
     "P1": {
      "x": 1300,
-     "dir": -1
+     "dir": -1,
+     "depth": 0.4
     },
     "G": {
      "x": 850,
      "dir": 1,
      "hidden": true,
-     "depth": 0.2
+     "depth": 0.15
     }
    },
    "props": [
@@ -1230,12 +1230,6 @@
      "dir": -1,
      "hidden": true,
      "depth": 1.4
-    },
-    "R1": {
-     "x": 470,
-     "dir": 1,
-     "pose": "sit",
-     "depth": 1.1
     }
    },
    "props": [
@@ -1367,7 +1361,7 @@
      "dir": 1
     },
     "B": {
-     "x": -30,
+     "x": -70,
      "dir": 1
     }
    },
@@ -1398,7 +1392,7 @@
      "at": 40.9,
      "do": "walk_to",
      "who": "B",
-     "x": 470,
+     "x": 420,
      "dur": 5.4
     },
     {
@@ -1453,7 +1447,7 @@
      "do": "drop",
      "who": "B",
      "id": "bk",
-     "x": 300
+     "x": 245
     },
     {
      "at": 47.6,
@@ -1541,12 +1535,6 @@
      "s": 0.8
     },
     {
-     "id": "pu",
-     "kind": "purse",
-     "held_by": "W",
-     "state": 0
-    },
-    {
      "id": "ck",
      "kind": "cloak",
      "x": 560,
@@ -1604,19 +1592,11 @@
      "at": 56.4,
      "do": "gesture",
      "who": "W",
-     "g": "give",
-     "dur": 1.2
+     "g": "shrug",
+     "dur": 1.5
     },
     {
-     "at": 57.1,
-     "do": "shot",
-     "shot": "detail",
-     "on": "pu",
-     "side": 0.1,
-     "drift": "in"
-    },
-    {
-     "at": 57.9,
+     "at": 57.8,
      "do": "shot",
      "shot": "full",
      "on": [
@@ -1670,13 +1650,6 @@
      ],
      "side": 0.3,
      "drift": "in"
-    },
-    {
-     "at": 60.4,
-     "do": "drop",
-     "who": "W",
-     "id": "pu",
-     "x": 250
     },
     {
      "at": 60.5,
@@ -1740,18 +1713,16 @@
     {
      "id": "c1",
      "kind": "camel",
-     "x": 1180,
-     "depth": 4.5,
-     "s": 0.7,
-     "dir": -1
+     "x": 780,
+     "depth": 5,
+     "s": 0.55
     },
     {
      "id": "c2",
      "kind": "camel",
-     "x": 1420,
-     "depth": 5,
-     "s": 0.7,
-     "dir": -1
+     "x": 1010,
+     "depth": 5.4,
+     "s": 0.55
     }
    ],
    "beats": [
@@ -1773,14 +1744,14 @@
      "at": 62.8,
      "do": "move",
      "id": "c1",
-     "x": 800,
+     "x": 1010,
      "dur": 6
     },
     {
      "at": 62.8,
      "do": "move",
      "id": "c2",
-     "x": 1040,
+     "x": 1240,
      "dur": 6
     },
     {
@@ -1867,13 +1838,6 @@
      "held_by": "R2",
      "state": 1,
      "s": 1.2
-    },
-    {
-     "id": "pw",
-     "kind": "purse",
-     "x": 250,
-     "state": 0,
-     "hidden": true
     }
    ],
    "beats": [
@@ -1959,22 +1923,11 @@
      "drift": "in"
     },
     {
-     "at": 71.8,
-     "do": "hold",
-     "who": "W",
-     "id": "pw"
-    },
-    {
-     "at": 71.85,
-     "do": "show",
-     "id": "pw"
-    },
-    {
-     "at": 72.2,
+     "at": 71.9,
      "do": "gesture",
      "who": "W",
-     "g": "shake_head",
-     "dur": 1.6
+     "g": "shrug",
+     "dur": 1.9
     },
     {
      "at": 73.0,
@@ -2048,21 +2001,21 @@
      "seat": 60
     },
     "R1": {
-     "x": 320,
+     "x": 325,
      "dir": 1,
      "pose": "sit"
     },
-    "R2": {
-     "x": 185,
-     "dir": 1,
-     "pose": "sit",
-     "depth": 0.5
-    },
     "R3": {
-     "x": 420,
+     "x": 222,
      "dir": 1,
      "pose": "sit",
      "depth": 0.9
+    },
+    "R2": {
+     "x": 122,
+     "dir": 1,
+     "pose": "sit",
+     "depth": 0.1
     },
     "W": {
      "x": 1160,
@@ -2105,15 +2058,15 @@
      "at": 78.0,
      "do": "walk_to",
      "who": "W",
-     "x": 835,
-     "dur": 1.5
+     "x": 865,
+     "dur": 1.4
     },
     {
      "at": 78.0,
      "do": "walk_to",
      "who": "B",
-     "x": 965,
-     "dur": 1.5
+     "x": 985,
+     "dur": 1.4
     },
     {
      "at": 78.3,
@@ -2132,7 +2085,7 @@
      "at": 79.4,
      "do": "shot",
      "shot": "medium",
-     "on": "W",
+     "on": "B",
      "side": 0.3,
      "drift": "in"
     },
@@ -2166,11 +2119,8 @@
     {
      "at": 82.2,
      "do": "shot",
-     "shot": "medium",
-     "on": [
-      "W",
-      "B"
-     ],
+     "shot": "close",
+     "on": "W",
      "side": 0.3,
      "drift": "in"
     },
@@ -2191,12 +2141,8 @@
     {
      "at": 85.0,
      "do": "shot",
-     "shot": "full",
-     "on": [
-      "T",
-      "W"
-     ],
-     "side": -0.2,
+     "shot": "wide",
+     "side": -0.3,
      "drift": "in"
     },
     {
@@ -2208,7 +2154,7 @@
     {
      "at": 87.5,
      "do": "shot",
-     "shot": "medium",
+     "shot": "close",
      "on": "T",
      "side": 0.3,
      "drift": "in"
@@ -2230,8 +2176,11 @@
     {
      "at": 90.1,
      "do": "shot",
-     "shot": "close",
-     "on": "W",
+     "shot": "full",
+     "on": [
+      "W",
+      "B"
+     ],
      "side": -0.3,
      "drift": "in"
     },
@@ -2240,7 +2189,7 @@
      "do": "gesture",
      "who": "W",
      "g": "think",
-     "dur": 1.8
+     "dur": 1.6
     },
     {
      "at": 92.0,
@@ -2313,17 +2262,16 @@
      "do": "pose",
      "who": "B",
      "p": "sit",
-     "seat": 34
+     "seat": 28
     }
    ]
   },
   {
    "at": 96.0,
-   "set": "market",
+   "set": "shop",
    "mood": "dusk",
    "transition": "sweep",
    "light": 1,
-   "extras": 2,
    "camera": {
     "shot": "wide",
     "side": -0.35,
@@ -2331,37 +2279,40 @@
    },
    "cast": {
     "W": {
-     "x": 130,
+     "x": 150,
      "dir": 1
     },
     "P2": {
-     "x": 880,
+     "x": 900,
      "dir": -1,
-     "depth": 0.7
+     "depth": 1
     }
    },
    "props": [
     {
-     "id": "j",
-     "kind": "water_jar",
+     "id": "b1",
+     "kind": "basket",
      "held_by": "W",
-     "on": "head",
-     "s": 0.65
+     "state": 0,
+     "s": 0.9
     },
     {
-     "id": "cr",
-     "kind": "crate",
-     "x": 700,
-     "state": 1,
-     "s": 0.8
+     "id": "b2",
+     "kind": "basket",
+     "x": 300,
+     "state": 0,
+     "s": 0.75,
+     "depth": 0.4
     },
     {
      "id": "pu",
      "kind": "purse",
-     "x": 700,
-     "y": 92,
-     "state": 0,
-     "s": 1.1
+     "x": 660,
+     "y": 262,
+     "depth": 0.5,
+     "state": 0.05,
+     "s": 0.5,
+     "hidden": true
     }
    ],
    "beats": [
@@ -2369,26 +2320,53 @@
      "at": 96.05,
      "do": "walk_to",
      "who": "W",
-     "x": 500,
-     "dur": 3.2
+     "x": 455,
+     "dur": 1.9
     },
     {
-     "at": 97.5,
-     "do": "shot",
-     "shot": "medium",
-     "on": "W",
-     "side": 0.3,
-     "drift": "right"
-    },
-    {
-     "at": 98.6,
+     "at": 96.3,
      "do": "gesture",
      "who": "P2",
      "g": "nod",
      "dur": 1.0
     },
     {
-     "at": 99.2,
+     "at": 97.6,
+     "do": "shot",
+     "shot": "medium",
+     "on": "W",
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 98.0,
+     "do": "gesture",
+     "who": "W",
+     "g": "give",
+     "dur": 1.0
+    },
+    {
+     "at": 98.5,
+     "do": "drop",
+     "who": "W",
+     "id": "b1",
+     "x": 600,
+     "y": 258
+    },
+    {
+     "at": 98.9,
+     "do": "gesture",
+     "who": "P2",
+     "g": "reach",
+     "dur": 1.0
+    },
+    {
+     "at": 99.0,
+     "do": "show",
+     "id": "pu"
+    },
+    {
+     "at": 99.3,
      "do": "shot",
      "shot": "close",
      "on": "pu",
@@ -2396,29 +2374,35 @@
      "drift": "in"
     },
     {
-     "at": 99.4,
+     "at": 99.5,
      "do": "prop",
      "id": "pu",
-     "state": 1,
-     "dur": 0.7
+     "state": 0.45,
+     "dur": 0.6
     },
     {
-     "at": 100.3,
+     "at": 100.2,
      "do": "shot",
      "shot": "full",
      "on": [
       "W",
-      "pu"
+      "P2"
      ],
      "side": 0.2,
      "drift": "in"
     },
     {
-     "at": 100.5,
+     "at": 100.3,
      "do": "gesture",
      "who": "W",
-     "g": "chest",
-     "dur": 0.7
+     "g": "reach",
+     "dur": 0.8
+    },
+    {
+     "at": 100.5,
+     "do": "hold",
+     "who": "W",
+     "id": "pu"
     }
    ]
   },
@@ -2437,7 +2421,8 @@
     "W": {
      "x": 330,
      "dir": 1,
-     "pose": "sit"
+     "pose": "sit",
+     "depth": 0.25
     },
     "B": {
      "x": 1290,
@@ -2555,27 +2540,27 @@
      "seat": 60
     },
     "R1": {
-     "x": 320,
+     "x": 325,
      "dir": 1,
      "pose": "sit"
     },
-    "R2": {
-     "x": 185,
-     "dir": 1,
-     "pose": "sit",
-     "depth": 0.5
-    },
     "R3": {
-     "x": 420,
+     "x": 222,
      "dir": 1,
      "pose": "sit",
      "depth": 0.9
+    },
+    "R2": {
+     "x": 122,
+     "dir": 1,
+     "pose": "sit",
+     "depth": 0.1
     },
     "B": {
      "x": 950,
      "dir": -1,
      "pose": "sit",
-     "seat": 34
+     "seat": 28
     }
    },
    "props": [
@@ -2607,16 +2592,16 @@
     {
      "id": "p1",
      "kind": "purse",
-     "x": 470,
+     "x": 455,
      "state": 1,
-     "s": 0.9
+     "s": 0.55
     },
     {
      "id": "p2",
      "kind": "purse",
-     "x": 255,
+     "x": 265,
      "state": 1,
-     "s": 0.9,
+     "s": 0.5,
      "depth": -0.2
     }
    ],
@@ -2862,6 +2847,13 @@
      "dur": 1.9
     },
     {
+     "at": 127.4,
+     "do": "move",
+     "id": "jb",
+     "x": 770,
+     "dur": 0.05
+    },
+    {
      "at": 127.5,
      "do": "hold",
      "who": "B",
@@ -2976,11 +2968,6 @@
      "x": -260,
      "dir": 1,
      "depth": 0.7
-    },
-    "T": {
-     "x": 1500,
-     "dir": -1,
-     "depth": 2
     }
    },
    "props": [
@@ -3003,13 +2990,6 @@
      "kind": "water_jar",
      "held_by": "B",
      "s": 0.36
-    },
-    {
-     "id": "bk",
-     "kind": "book",
-     "held_by": "T",
-     "state": 0,
-     "s": 0.8
     }
    ],
    "beats": [
@@ -3132,18 +3112,24 @@
      "drift": "in"
     },
     {
-     "at": 147.6,
-     "do": "walk_to",
-     "who": "T",
-     "x": 560,
-     "dur": 3.4
+     "at": 148.6,
+     "do": "face",
+     "who": "P3",
+     "dir": -1
+    },
+    {
+     "at": 149.2,
+     "do": "gesture",
+     "who": "P3",
+     "g": "pat",
+     "dur": 1.5
     },
     {
      "at": 149.5,
      "do": "gesture",
      "who": "B",
      "g": "chest",
-     "dur": 1.5
+     "dur": 1.2
     },
     {
      "at": 150.6,
@@ -3159,6 +3145,12 @@
      "who": "B",
      "x": 560,
      "dur": 0.5
+    },
+    {
+     "at": 150.7,
+     "do": "face",
+     "who": "P3",
+     "dir": 1
     },
     {
      "at": 151.1,
@@ -3179,7 +3171,7 @@
   {
    "at": 152.6,
    "set": "palace",
-   "mood": "day",
+   "mood": "dawn",
    "transition": "light",
    "light": 1,
    "camera": {
@@ -3195,21 +3187,21 @@
      "seat": 60
     },
     "R1": {
-     "x": 320,
+     "x": 325,
      "dir": 1,
      "pose": "sit"
     },
-    "R2": {
-     "x": 185,
-     "dir": 1,
-     "pose": "sit",
-     "depth": 0.5
-    },
     "R3": {
-     "x": 420,
+     "x": 222,
      "dir": 1,
      "pose": "sit",
      "depth": 0.9
+    },
+    "R2": {
+     "x": 122,
+     "dir": 1,
+     "pose": "sit",
+     "depth": 0.1
     },
     "B": {
      "x": 1000,
@@ -3263,7 +3255,7 @@
      "do": "pose",
      "who": "B",
      "p": "sit",
-     "seat": 34
+     "seat": 28
     },
     {
      "at": 154.7,
@@ -3375,10 +3367,10 @@
      "dir": 1
     },
     "W": {
-     "x": 900,
+     "x": 1000,
      "dir": -1,
      "pose": "sit",
-     "depth": 0.8
+     "depth": 0.7
     }
    },
    "props": [
@@ -3491,11 +3483,10 @@
   },
   {
    "at": 171.1,
-   "set": "market",
-   "mood": "gray",
+   "set": "farm",
+   "mood": "dawn",
    "transition": "cut",
    "light": 1,
-   "extras": 2,
    "camera": {
     "shot": "wide",
     "side": 0.3,
@@ -3503,11 +3494,12 @@
    },
    "cast": {
     "W": {
-     "x": 400,
-     "dir": 1
+     "x": 380,
+     "dir": 1,
+     "pose": "crouch"
     },
     "B": {
-     "x": 570,
+     "x": 700,
      "dir": -1
     }
    },
@@ -3520,33 +3512,33 @@
      "s": 0.62
     },
     {
-     "id": "b1",
-     "kind": "basket",
-     "x": 170,
-     "state": 0.7
+     "id": "pl",
+     "kind": "plant",
+     "x": 505,
+     "state": 0.12,
+     "s": 0.7
     },
     {
-     "id": "b2",
-     "kind": "basket",
-     "x": 275,
-     "state": 0.2,
-     "depth": 0.5
+     "id": "j",
+     "kind": "water_jar",
+     "held_by": "W",
+     "s": 0.45
     },
     {
-     "id": "b3",
+     "id": "bk",
      "kind": "basket",
-     "x": 90,
-     "state": 1,
-     "depth": 0.7
+     "x": 235,
+     "state": 0.3,
+     "depth": 0.4
     }
    ],
    "beats": [
     {
-     "at": 171.4,
+     "at": 171.2,
      "do": "gesture",
      "who": "W",
-     "g": "point",
-     "dur": 1.7
+     "g": "pour",
+     "dur": 2.0
     },
     {
      "at": 173.0,
@@ -3582,56 +3574,69 @@
     },
     {
      "at": 176.5,
-     "do": "pose",
+     "do": "drop",
      "who": "W",
-     "p": "crouch"
+     "id": "j",
+     "x": 300
     },
     {
-     "at": 176.9,
+     "at": 176.6,
      "do": "gesture",
      "who": "W",
-     "g": "pull",
-     "dur": 3.0
+     "g": "stop",
+     "dur": 1.2
     },
     {
-     "at": 177.0,
+     "at": 176.7,
      "do": "talk",
      "who": "W",
-     "dur": 1.0
+     "dur": 0.9
     },
     {
-     "at": 178.3,
-     "do": "mood",
-     "to": "day",
-     "dur": 2.4
-    },
-    {
-     "at": 179.3,
+     "at": 178.2,
      "do": "shot",
      "shot": "close",
-     "on": "W",
-     "side": -0.3,
+     "on": "pl",
+     "side": -0.2,
      "drift": "in"
     },
     {
-     "at": 179.4,
+     "at": 178.4,
+     "do": "prop",
+     "id": "pl",
+     "state": 0.35,
+     "dur": 1.6
+    },
+    {
+     "at": 179.6,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "W",
+      "B"
+     ],
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 179.7,
      "do": "talk",
      "who": "W",
-     "dur": 1.9
+     "dur": 1.7
     },
     {
-     "at": 180.7,
-     "do": "shot",
-     "shot": "wide",
-     "side": 0.2,
-     "drift": "in"
-    },
-    {
-     "at": 180.8,
-     "do": "exit",
+     "at": 180.3,
+     "do": "gesture",
      "who": "B",
-     "to": "right",
-     "dur": 2.6
+     "g": "nod",
+     "dur": 0.7
+    },
+    {
+     "at": 180.95,
+     "do": "walk_to",
+     "who": "B",
+     "x": 1000,
+     "dur": 1.2
     }
    ]
   },
@@ -3654,27 +3659,27 @@
      "seat": 60
     },
     "R1": {
-     "x": 320,
+     "x": 325,
      "dir": 1,
      "pose": "sit"
     },
-    "R2": {
-     "x": 185,
-     "dir": 1,
-     "pose": "sit",
-     "depth": 0.5
-    },
     "R3": {
-     "x": 420,
+     "x": 222,
      "dir": 1,
      "pose": "sit",
      "depth": 0.9
+    },
+    "R2": {
+     "x": 122,
+     "dir": 1,
+     "pose": "sit",
+     "depth": 0.1
     },
     "B": {
      "x": 730,
      "dir": -1,
      "pose": "sit",
-     "seat": 34
+     "seat": 28
     }
    },
    "props": [
@@ -3708,7 +3713,7 @@
     {
      "at": 183.1,
      "do": "shot",
-     "shot": "medium",
+     "shot": "close",
      "on": "B",
      "side": 0.3,
      "drift": "in"
@@ -3762,7 +3767,7 @@
     {
      "at": 190.1,
      "do": "shot",
-     "shot": "medium",
+     "shot": "close",
      "on": "R1",
      "side": -0.3,
      "drift": "in"
@@ -3777,7 +3782,7 @@
     {
      "at": 191.2,
      "do": "shot",
-     "shot": "medium",
+     "shot": "close",
      "on": "R2",
      "side": 0.3,
      "drift": "in"
@@ -3792,7 +3797,7 @@
     {
      "at": 192.4,
      "do": "shot",
-     "shot": "medium",
+     "shot": "close",
      "on": "B",
      "side": -0.3,
      "drift": "in"
@@ -3849,11 +3854,29 @@
      "dur": 2.6
     },
     {
+     "at": 198.5,
+     "do": "shot",
+     "shot": "medium",
+     "on": [
+      "R1",
+      "R2"
+     ],
+     "side": -0.3,
+     "drift": "in"
+    },
+    {
      "at": 198.6,
      "do": "gesture",
-     "who": "T",
-     "g": "nod",
-     "dur": 1.6
+     "who": "R1",
+     "g": "startle",
+     "dur": 1.3
+    },
+    {
+     "at": 198.8,
+     "do": "gesture",
+     "who": "R2",
+     "g": "look_up",
+     "dur": 1.4
     }
    ]
   },
@@ -3876,27 +3899,27 @@
      "seat": 60
     },
     "R1": {
-     "x": 320,
+     "x": 325,
      "dir": 1,
      "pose": "sit"
     },
-    "R2": {
-     "x": 185,
-     "dir": 1,
-     "pose": "sit",
-     "depth": 0.5
-    },
     "R3": {
-     "x": 420,
+     "x": 222,
      "dir": 1,
      "pose": "sit",
      "depth": 0.9
+    },
+    "R2": {
+     "x": 122,
+     "dir": 1,
+     "pose": "sit",
+     "depth": 0.1
     },
     "B": {
      "x": 730,
      "dir": -1,
      "pose": "sit",
-     "seat": 34,
+     "seat": 28,
      "depth": -0.2
     }
    },
@@ -3958,22 +3981,22 @@
      "at": 203.9,
      "do": "walk_to",
      "who": "R1",
-     "x": 545,
+     "x": 555,
      "dur": 1.0
     },
     {
      "at": 204.1,
      "do": "walk_to",
      "who": "R2",
-     "x": 410,
-     "dur": 1.1
+     "x": 425,
+     "dur": 1.3
     },
     {
      "at": 204.2,
      "do": "walk_to",
      "who": "R3",
      "x": 905,
-     "dur": 1.5
+     "dur": 1.7
     },
     {
      "at": 204.6,
@@ -4080,21 +4103,21 @@
      "at": 213.0,
      "do": "run_to",
      "who": "R3",
-     "x": 420,
-     "dur": 1.3
+     "x": 222,
+     "dur": 1.5
     },
     {
      "at": 213.1,
      "do": "run_to",
      "who": "R2",
-     "x": 200,
-     "dur": 1.0
+     "x": 122,
+     "dur": 1.1
     },
     {
      "at": 213.2,
      "do": "run_to",
      "who": "R1",
-     "x": 320,
+     "x": 325,
      "dur": 1.0
     },
     {
@@ -4199,7 +4222,8 @@
     },
     "W": {
      "x": 330,
-     "dir": 1
+     "dir": 1,
+     "depth": 0.25
     },
     "G": {
      "x": 760,
@@ -4412,12 +4436,12 @@
     {
      "at": 235.6,
      "do": "shot",
-     "shot": "full",
+     "shot": "close",
      "on": [
       "W",
       "B"
      ],
-     "side": 0.25,
+     "side": 0.2,
      "drift": "in"
     },
     {
@@ -4443,7 +4467,7 @@
      "x": 540,
      "dir": 1,
      "pose": "sit",
-     "seat": 34
+     "seat": 28
     },
     "R1": {
      "x": 330,
@@ -4732,7 +4756,7 @@
      "do": "pose",
      "who": "B",
      "p": "sit",
-     "seat": 34
+     "seat": 28
     },
     {
      "at": 255.1,
@@ -4816,7 +4840,7 @@
      "x": 470,
      "dir": 1,
      "pose": "sit",
-     "seat": 34
+     "seat": 28
     },
     "P1": {
      "x": -120,
@@ -5510,7 +5534,15 @@
      "do": "pose",
      "who": "B",
      "p": "sit",
-     "seat": 34
+     "seat": 28
+    },
+    {
+     "at": 302.7,
+     "do": "move",
+     "id": "ck",
+     "x": 930,
+     "dur": 0.04,
+     "y": 0
     },
     {
      "at": 303.7,
@@ -5573,6 +5605,14 @@
      "drift": "in"
     },
     {
+     "at": 309.6,
+     "do": "move",
+     "id": "ck",
+     "x": 930,
+     "dur": 0.04,
+     "y": 0
+    },
+    {
      "at": 309.65,
      "do": "hold",
      "who": "B",
@@ -5597,7 +5637,7 @@
      "do": "pose",
      "who": "B",
      "p": "sit",
-     "seat": 34
+     "seat": 28
     },
     {
      "at": 311.1,
@@ -5628,7 +5668,7 @@
      "x": 400,
      "dir": 1,
      "pose": "sit",
-     "seat": 34
+     "seat": 28
     },
     "P1": {
      "x": 1240,
@@ -6021,13 +6061,13 @@
      "x": 540,
      "dir": 1,
      "pose": "sit",
-     "seat": 34
+     "seat": 28
     },
     "I": {
      "x": 540,
      "dir": 1,
      "pose": "sit",
-     "seat": 34,
+     "seat": 28,
      "hidden": true
     },
     "P1": {

@@ -1,0 +1,1942 @@
+{
+ "clip": "m07",
+ "style": "cinematic_25d",
+ "title": "دمعة ثم ابتسامة",
+ "summary": "Whenever Fatima came in, her father, peace be upon him, rose for her; one day he did not rise. Nobody of the story is shown: a door, water in a glass, a lamp that trembles at a whisper, a flower in the rain tell it. A father of today, busy with his phone, learns from it to get up for his little daughter.",
+ "emphasis": [
+  "مكانه",
+  "بنتك",
+  "زهرتي",
+  "بالحمى",
+  "ابتسمت",
+  "فراقه"
+ ],
+ "thumb_at": 17.95,
+ "no_captions": [
+  [
+   34.75,
+   36.65
+  ],
+  [
+   45.3,
+   47.08
+  ],
+  [
+   64.99,
+   66.39
+  ],
+  [
+   69.59,
+   73.59
+  ]
+ ],
+ "caption_fix": {},
+ "caption_fix_at": [],
+ "caption_text": [
+  [
+   0.0,
+   2.6,
+   "شوفوا التعامل مع فاطمة. فاطمة"
+  ],
+  [
+   2.64,
+   6.9,
+   "تقول: ما دخلت على رسول الله إلا وقام من مكانه،"
+  ],
+  [
+   6.98,
+   10.65,
+   "فابتدرني، يعني تقدم مباشرة، تقدم لي،"
+  ],
+  [
+   10.7,
+   14.0,
+   "وقبل ما بين عيني، وأجلسني في مكانه."
+  ],
+  [
+   14.04,
+   16.1,
+   "من من الآباء يفعل هذا؟"
+  ],
+  [
+   16.14,
+   18.25,
+   "يا أخي احتضن بنتك، قبلها،"
+  ],
+  [
+   18.28,
+   20.25,
+   "قلها أحبك، دلعها،"
+  ],
+  [
+   20.3,
+   22.6,
+   "قل: أنت زهرتي، أنت وردتي، أنت عمري."
+  ],
+  [
+   22.62,
+   26.3,
+   "هذه من الكلمات الطيبة التي تجعلها تتقرب إليك."
+  ],
+  [
+   26.56,
+   29.6,
+   "هذا فعل النبي. تقول: إلا مرة واحدة،"
+  ],
+  [
+   29.98,
+   31.8,
+   "دخلت عليه فما قام."
+  ],
+  [
+   32.3,
+   34.5,
+   "فوالله إني علمت أنه ما قام…"
+  ],
+  [
+   34.8,
+   36.7,
+   "إلا من أذى قد أصابه."
+  ],
+  [
+   39.3,
+   41.9,
+   "تقول: دخلت عليه، فما قام. فاقتربت منه،"
+  ],
+  [
+   42.2,
+   45.0,
+   "فإذا بالحمى في جسده عليه الصلاة والسلام."
+  ],
+  [
+   45.36,
+   45.98,
+   "ثم قال:"
+  ],
+  [
+   47.12,
+   50.35,
+   "تقول: فكلمني رسول الله، عليه الصلاة والسلام،"
+  ],
+  [
+   50.6,
+   51.8,
+   "ثم بكيت."
+  ],
+  [
+   52.1,
+   55.1,
+   "ثم إنه دعاني مرة ثانية فسارني، يعني سر،"
+  ],
+  [
+   55.12,
+   56.95,
+   "ثم تقول: ابتسمت."
+  ],
+  [
+   56.98,
+   58.1,
+   "تقول عائشة: سألتها،"
+  ],
+  [
+   58.15,
+   61.05,
+   "قلت: يا فاطمة، كلمك رسول الله قبل موته،"
+  ],
+  [
+   61.09,
+   63.08,
+   "فابتسمت، ثم كلمك فبكيت؟"
+  ],
+  [
+   63.11,
+   64.98,
+   "قالت: أما المرة الأولى"
+  ],
+  [
+   66.45,
+   68.35,
+   "فبكيت على فراقه."
+  ],
+  [
+   68.39,
+   69.58,
+   "وأما الثانية"
+  ],
+  [
+   73.63,
+   77.3,
+   "وبالفعل ماتت فاطمة، بعد وفاة النبي بستة أشهر."
+  ]
+ ],
+ "cast": {
+  "F": {
+   "kind": "man",
+   "look": 1
+  },
+  "D": {
+   "kind": "girl",
+   "look": 1
+  }
+ },
+ "scenes": [
+  {
+   "at": 0.0,
+   "set": "old_room",
+   "mood": "day",
+   "transition": "cut",
+   "light": 1.0,
+   "camera": {
+    "shot": "medium",
+    "on": "d",
+    "side": 0.3,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "d",
+     "kind": "door",
+     "x": 1240,
+     "depth": 2.4,
+     "s": 1.05,
+     "state": 0
+    },
+    {
+     "id": "pl",
+     "kind": "plant",
+     "x": 905,
+     "depth": 1.25,
+     "s": 0.8,
+     "state": 0.35
+    },
+    {
+     "id": "g",
+     "kind": "glass",
+     "x": 470,
+     "s": 1.1,
+     "state": 0.6
+    },
+    {
+     "id": "da",
+     "kind": "dates",
+     "x": 610,
+     "s": 0.8
+    },
+    {
+     "id": "br",
+     "kind": "bread",
+     "x": 352,
+     "s": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": 0.05,
+     "do": "prop",
+     "id": "d",
+     "state": 0.95,
+     "dur": 0.55
+    },
+    {
+     "at": 0.4,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 3.8
+    },
+    {
+     "at": 1.5,
+     "do": "light",
+     "to": 1.12,
+     "dur": 0.8
+    },
+    {
+     "at": 2.65,
+     "do": "shot",
+     "shot": "full",
+     "on": "pl",
+     "side": -0.3,
+     "drift": "right"
+    },
+    {
+     "at": 4.5,
+     "do": "shot",
+     "shot": "close",
+     "on": "g",
+     "side": 0.25,
+     "drift": "in"
+    },
+    {
+     "at": 4.65,
+     "do": "prop",
+     "id": "g",
+     "state": 0.68,
+     "dur": 0.2
+    },
+    {
+     "at": 4.9,
+     "do": "prop",
+     "id": "g",
+     "state": 0.53,
+     "dur": 0.2
+    },
+    {
+     "at": 5.2,
+     "do": "prop",
+     "id": "g",
+     "state": 0.66,
+     "dur": 0.2
+    },
+    {
+     "at": 5.5,
+     "do": "prop",
+     "id": "g",
+     "state": 0.55,
+     "dur": 0.2
+    },
+    {
+     "at": 5.8,
+     "do": "prop",
+     "id": "g",
+     "state": 0.63,
+     "dur": 0.2
+    },
+    {
+     "at": 6.1,
+     "do": "prop",
+     "id": "g",
+     "state": 0.58,
+     "dur": 0.2
+    },
+    {
+     "at": 6.4,
+     "do": "prop",
+     "id": "g",
+     "state": 0.6,
+     "dur": 0.2
+    },
+    {
+     "at": 6.95,
+     "do": "shot",
+     "shot": "medium",
+     "on": "d",
+     "side": 0.2,
+     "drift": "right",
+     "dur": 1.5
+    },
+    {
+     "at": 8.8,
+     "do": "shot",
+     "shot": "medium",
+     "on": "pl",
+     "side": -0.3,
+     "drift": "in"
+    },
+    {
+     "at": 9.0,
+     "do": "prop",
+     "id": "pl",
+     "state": 0.55,
+     "dur": 1.2
+    },
+    {
+     "at": 10.65,
+     "do": "shot",
+     "shot": "close",
+     "on": "pl",
+     "side": 0.2,
+     "drift": "in"
+    },
+    {
+     "at": 10.7,
+     "do": "prop",
+     "id": "pl",
+     "state": 1,
+     "dur": 1.3
+    },
+    {
+     "at": 10.9,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": 12.1,
+   "set": "old_room",
+   "mood": "day",
+   "transition": "dip",
+   "light": 1.1,
+   "camera": {
+    "shot": "full",
+    "on": "pl",
+    "side": 0.35,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "d",
+     "kind": "door",
+     "x": 1240,
+     "depth": 2.4,
+     "s": 1.05,
+     "state": 0.95
+    },
+    {
+     "id": "pl",
+     "kind": "plant",
+     "x": 430,
+     "s": 0.8,
+     "state": 1
+    },
+    {
+     "id": "g",
+     "kind": "glass",
+     "x": 585,
+     "depth": 0.05,
+     "s": 1.05,
+     "state": 0.6
+    },
+    {
+     "id": "da",
+     "kind": "dates",
+     "x": 690,
+     "s": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": 12.4,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 1.7
+    },
+    {
+     "at": 12.9,
+     "do": "prop",
+     "id": "d",
+     "state": 0.7,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": 14.04,
+   "set": "home",
+   "mood": "cold",
+   "transition": "cut",
+   "light": 0.95,
+   "camera": {
+    "shot": "full",
+    "on": [
+     "D",
+     "F"
+    ],
+    "side": 0.3,
+    "drift": "in"
+   },
+   "cast": {
+    "F": {
+     "x": 760,
+     "dir": -1,
+     "pose": "sit"
+    },
+    "D": {
+     "x": 400,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "ph",
+     "kind": "phone",
+     "held_by": "F",
+     "state": 1
+    },
+    {
+     "id": "fl",
+     "kind": "flowers",
+     "held_by": "D",
+     "s": 0.7
+    },
+    {
+     "id": "bl",
+     "kind": "ball",
+     "x": -230,
+     "depth": 0.4
+    }
+   ],
+   "beats": [
+    {
+     "at": 14.06,
+     "do": "gesture",
+     "who": "F",
+     "g": "type",
+     "dur": 2.1
+    },
+    {
+     "at": 14.08,
+     "do": "gesture",
+     "who": "D",
+     "g": "give",
+     "dur": 1.2
+    },
+    {
+     "at": 15.1,
+     "do": "shot",
+     "shot": "medium",
+     "on": [
+      "D",
+      "F"
+     ],
+     "side": -0.3,
+     "drift": "in"
+    },
+    {
+     "at": 15.3,
+     "do": "gesture",
+     "who": "D",
+     "g": "sad",
+     "dur": 1.2
+    },
+    {
+     "at": 15.65,
+     "do": "turn",
+     "who": "D"
+    },
+    {
+     "at": 15.75,
+     "do": "walk_to",
+     "who": "D",
+     "x": 330,
+     "dur": 0.6
+    },
+    {
+     "at": 16.15,
+     "do": "shot",
+     "shot": "medium",
+     "on": "F",
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 16.2,
+     "do": "gesture",
+     "who": "F",
+     "g": "startle",
+     "dur": 0.5
+    },
+    {
+     "at": 16.3,
+     "do": "drop",
+     "who": "F",
+     "id": "ph",
+     "x": 900
+    },
+    {
+     "at": 16.45,
+     "do": "pose",
+     "who": "F",
+     "p": "stand",
+     "dur": 0.4
+    },
+    {
+     "at": 16.7,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "D",
+      "F"
+     ],
+     "side": -0.25,
+     "drift": "in"
+    },
+    {
+     "at": 16.72,
+     "do": "walk_to",
+     "who": "F",
+     "x": 560,
+     "dur": 0.45
+    },
+    {
+     "at": 16.8,
+     "do": "turn",
+     "who": "D"
+    },
+    {
+     "at": 16.9,
+     "do": "drop",
+     "who": "D",
+     "id": "fl",
+     "x": 235
+    },
+    {
+     "at": 17.0,
+     "do": "mood",
+     "to": "warm",
+     "dur": 1.0
+    },
+    {
+     "at": 17.15,
+     "do": "hug",
+     "who": "F",
+     "with": "D",
+     "dur": 2.6
+    },
+    {
+     "at": 17.75,
+     "do": "shot",
+     "shot": "medium",
+     "on": [
+      "D",
+      "F"
+     ],
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 18.3,
+     "do": "light",
+     "to": 1.15,
+     "dur": 0.7
+    }
+   ]
+  },
+  {
+   "at": 19.15,
+   "set": "garden",
+   "mood": "day",
+   "transition": "cut",
+   "light": 1.0,
+   "camera": {
+    "shot": "full",
+    "on": [
+     "D",
+     "F"
+    ],
+    "side": 0.3,
+    "drift": "in"
+   },
+   "cast": {
+    "F": {
+     "x": 660,
+     "dir": -1,
+     "pose": "crouch"
+    },
+    "D": {
+     "x": 250,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "bn",
+     "kind": "balloon",
+     "x": 905,
+     "y": 0,
+     "depth": 0.5,
+     "state": 1
+    },
+    {
+     "id": "fl",
+     "kind": "flowers",
+     "held_by": "F",
+     "s": 0.7
+    }
+   ],
+   "beats": [
+    {
+     "at": 19.17,
+     "do": "run_to",
+     "who": "D",
+     "x": 440,
+     "dur": 0.7
+    },
+    {
+     "at": 19.2,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 3.2
+    },
+    {
+     "at": 19.85,
+     "do": "gesture",
+     "who": "D",
+     "g": "celebrate",
+     "dur": 0.7
+    },
+    {
+     "at": 20.3,
+     "do": "shot",
+     "shot": "medium",
+     "on": [
+      "D",
+      "F"
+     ],
+     "side": -0.25,
+     "drift": "in"
+    },
+    {
+     "at": 20.45,
+     "do": "give",
+     "from": "F",
+     "to": "D",
+     "id": "fl"
+    },
+    {
+     "at": 20.5,
+     "do": "talk",
+     "who": "F",
+     "dur": 0.6
+    },
+    {
+     "at": 21.3,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "D",
+      "F"
+     ],
+     "side": 0.3,
+     "drift": "out"
+    },
+    {
+     "at": 21.4,
+     "do": "turn",
+     "who": "D"
+    },
+    {
+     "at": 21.8,
+     "do": "turn",
+     "who": "D"
+    },
+    {
+     "at": 21.9,
+     "do": "gesture",
+     "who": "F",
+     "g": "chest",
+     "dur": 0.9
+    }
+   ]
+  },
+  {
+   "at": 22.62,
+   "set": "home",
+   "mood": "night",
+   "transition": "sweep",
+   "light": 1.05,
+   "camera": {
+    "shot": "full",
+    "on": [
+     "D",
+     "F"
+    ],
+    "side": -0.3,
+    "drift": "in"
+   },
+   "cast": {
+    "F": {
+     "x": 880,
+     "dir": -1,
+     "pose": "sit"
+    },
+    "D": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit"
+    }
+   },
+   "props": [
+    {
+     "id": "fl",
+     "kind": "flowers",
+     "held_by": "D",
+     "s": 0.7
+    },
+    {
+     "id": "bl",
+     "kind": "ball",
+     "x": 250,
+     "depth": 0.2
+    }
+   ],
+   "beats": [
+    {
+     "at": 22.9,
+     "do": "talk",
+     "who": "F",
+     "dur": 1.6
+    },
+    {
+     "at": 23.0,
+     "do": "gesture",
+     "who": "D",
+     "g": "listen",
+     "dur": 1.2
+    },
+    {
+     "at": 24.0,
+     "do": "shot",
+     "shot": "medium",
+     "on": [
+      "D",
+      "F"
+     ],
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 24.1,
+     "do": "gesture",
+     "who": "D",
+     "g": "nod",
+     "dur": 0.7
+    },
+    {
+     "at": 24.6,
+     "do": "pose",
+     "who": "D",
+     "p": "stand",
+     "dur": 0.3
+    },
+    {
+     "at": 24.75,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "D",
+      "F"
+     ],
+     "side": -0.3,
+     "drift": "left"
+    },
+    {
+     "at": 24.8,
+     "do": "walk_to",
+     "who": "D",
+     "x": 735,
+     "dur": 0.65
+    },
+    {
+     "at": 25.45,
+     "do": "pose",
+     "who": "D",
+     "p": "sit",
+     "dur": 0.4
+    },
+    {
+     "at": 25.6,
+     "do": "gesture",
+     "who": "F",
+     "g": "pat",
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "at": 26.55,
+   "set": "old_town",
+   "mood": "gray",
+   "transition": "dip",
+   "light": 1.0,
+   "camera": {
+    "shot": "wide",
+    "side": 0.3,
+    "drift": "left"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "pl",
+     "kind": "plant",
+     "x": 330,
+     "depth": 1.0,
+     "s": 0.95,
+     "state": 0.9
+    },
+    {
+     "id": "ap",
+     "kind": "cup",
+     "x": 335,
+     "y": 95,
+     "depth": 1.0,
+     "hidden": true
+    },
+    {
+     "id": "ln",
+     "kind": "lantern",
+     "x": 640,
+     "y": 340,
+     "depth": 1.2,
+     "state": 1
+    }
+   ],
+   "beats": [
+    {
+     "at": 26.6,
+     "do": "fx",
+     "kind": "leaves",
+     "dur": 3.3
+    },
+    {
+     "at": 27.9,
+     "do": "light",
+     "to": 0.72,
+     "dur": 1.4
+    },
+    {
+     "at": 28.2,
+     "do": "shot",
+     "shot": "close",
+     "on": "ap",
+     "side": -0.3,
+     "drift": "in"
+    },
+    {
+     "at": 28.6,
+     "do": "prop",
+     "id": "pl",
+     "state": 0.5,
+     "dur": 1.3
+    }
+   ]
+  },
+  {
+   "at": 29.95,
+   "set": "old_room",
+   "mood": "gray",
+   "transition": "cut",
+   "light": 0.85,
+   "camera": {
+    "shot": "medium",
+    "on": "d",
+    "side": -0.2,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "d",
+     "kind": "door",
+     "x": 1240,
+     "depth": 2.4,
+     "s": 1.05,
+     "state": 0
+    },
+    {
+     "id": "g",
+     "kind": "glass",
+     "x": 470,
+     "s": 1.1,
+     "state": 0.6
+    },
+    {
+     "id": "da",
+     "kind": "dates",
+     "x": 610,
+     "s": 0.8
+    },
+    {
+     "id": "br",
+     "kind": "bread",
+     "x": 352,
+     "s": 0.8
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 770,
+     "depth": 0.1,
+     "s": 0.55,
+     "state": 1
+    },
+    {
+     "id": "pl",
+     "kind": "plant",
+     "x": 905,
+     "depth": 1.25,
+     "s": 0.8,
+     "state": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": 30.0,
+     "do": "prop",
+     "id": "d",
+     "state": 0.6,
+     "dur": 1.1
+    },
+    {
+     "at": 31.1,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "g",
+      "pl"
+     ],
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 31.4,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 1.6
+    },
+    {
+     "at": 32.3,
+     "do": "shot",
+     "shot": "close",
+     "on": "g",
+     "side": -0.25,
+     "drift": "in"
+    },
+    {
+     "at": 32.6,
+     "do": "light",
+     "to": 0.7,
+     "dur": 1.6
+    },
+    {
+     "at": 34.7,
+     "do": "shot",
+     "shot": "close",
+     "on": "ol",
+     "side": 0.25,
+     "drift": "in"
+    },
+    {
+     "at": 34.9,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.6,
+     "dur": 0.2
+    },
+    {
+     "at": 35.2,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.8,
+     "dur": 0.2
+    },
+    {
+     "at": 35.5,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.45,
+     "dur": 0.2
+    },
+    {
+     "at": 35.9,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.55,
+     "dur": 0.2
+    },
+    {
+     "at": 36.3,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.3,
+     "dur": 0.2
+    }
+   ]
+  },
+  {
+   "at": 36.95,
+   "set": "desert",
+   "mood": "dusk",
+   "transition": "dip",
+   "light": 1.0,
+   "camera": {
+    "shot": "wide",
+    "side": -0.3,
+    "drift": "right"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "pm",
+     "kind": "palm",
+     "x": 1330,
+     "depth": 1.2
+    }
+   ],
+   "beats": [
+    {
+     "at": 37.0,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 2.0
+    },
+    {
+     "at": 37.2,
+     "do": "mood",
+     "to": "night",
+     "dur": 1.9
+    }
+   ]
+  },
+  {
+   "at": 39.2,
+   "set": "old_room",
+   "mood": "night",
+   "transition": "cut",
+   "light": 0.9,
+   "camera": {
+    "shot": "full",
+    "on": "wj",
+    "side": 0.35,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "d",
+     "kind": "door",
+     "x": 1240,
+     "depth": 2.4,
+     "s": 1.05,
+     "state": 0.5
+    },
+    {
+     "id": "wj",
+     "kind": "water_jar",
+     "x": 745,
+     "depth": 0.2,
+     "s": 0.75,
+     "state": 0
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 560,
+     "s": 0.55,
+     "state": 0.5
+    },
+    {
+     "id": "g",
+     "kind": "glass",
+     "x": 420,
+     "s": 1.05,
+     "state": 0.6
+    }
+   ],
+   "beats": [
+    {
+     "at": 39.6,
+     "do": "prop",
+     "id": "d",
+     "state": 0.8,
+     "dur": 0.9
+    },
+    {
+     "at": 40.95,
+     "do": "shot",
+     "shot": "close",
+     "on": "ol",
+     "side": 0.2,
+     "drift": "in",
+     "dur": 1.7
+    },
+    {
+     "at": 42.3,
+     "do": "prop",
+     "id": "ol",
+     "state": 1.0,
+     "dur": 0.2
+    },
+    {
+     "at": 42.3,
+     "do": "light",
+     "to": 1.2,
+     "dur": 0.5
+    },
+    {
+     "at": 42.7,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.8,
+     "dur": 0.2
+    },
+    {
+     "at": 43.0,
+     "do": "prop",
+     "id": "ol",
+     "state": 1.0,
+     "dur": 0.2
+    },
+    {
+     "at": 43.0,
+     "do": "light",
+     "to": 0.95,
+     "dur": 0.5
+    },
+    {
+     "at": 43.4,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.85,
+     "dur": 0.2
+    },
+    {
+     "at": 43.6,
+     "do": "light",
+     "to": 1.15,
+     "dur": 0.6
+    },
+    {
+     "at": 43.7,
+     "do": "shot",
+     "shot": "medium",
+     "on": [
+      "g",
+      "wj"
+     ],
+     "side": -0.3,
+     "drift": "in"
+    },
+    {
+     "at": 43.8,
+     "do": "prop",
+     "id": "ol",
+     "state": 1.0,
+     "dur": 0.2
+    }
+   ]
+  },
+  {
+   "at": 45.3,
+   "set": "old_room",
+   "mood": "night",
+   "transition": "cut",
+   "light": 0.95,
+   "camera": {
+    "shot": "close",
+    "on": "aw",
+    "side": -0.2,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "aw",
+     "kind": "cup",
+     "x": 940,
+     "y": 500,
+     "depth": 2.5,
+     "hidden": true
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 470,
+     "s": 0.6,
+     "state": 0.9
+    },
+    {
+     "id": "bk",
+     "kind": "book",
+     "x": 640,
+     "depth": 0.2,
+     "state": 0,
+     "s": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": 45.4,
+     "do": "light",
+     "to": 0.8,
+     "dur": 1.4
+    },
+    {
+     "at": 47.1,
+     "do": "shot",
+     "shot": "detail",
+     "on": "ol",
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 47.9,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.55,
+     "dur": 0.2
+    },
+    {
+     "at": 48.15,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.9,
+     "dur": 0.2
+    },
+    {
+     "at": 48.4,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.5,
+     "dur": 0.2
+    },
+    {
+     "at": 48.65,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.85,
+     "dur": 0.2
+    },
+    {
+     "at": 48.95,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.6,
+     "dur": 0.2
+    },
+    {
+     "at": 49.2,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.95,
+     "dur": 0.2
+    },
+    {
+     "at": 49.5,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.65,
+     "dur": 0.2
+    },
+    {
+     "at": 49.8,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.9,
+     "dur": 0.2
+    }
+   ]
+  },
+  {
+   "at": 50.45,
+   "set": "old_town",
+   "mood": "gray",
+   "transition": "cut",
+   "light": 0.9,
+   "camera": {
+    "shot": "close",
+    "on": "ap",
+    "side": 0.3,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "pl",
+     "kind": "plant",
+     "x": 330,
+     "depth": 1.0,
+     "s": 0.95,
+     "state": 0.5
+    },
+    {
+     "id": "ap",
+     "kind": "cup",
+     "x": 335,
+     "y": 95,
+     "depth": 1.0,
+     "hidden": true
+    }
+   ],
+   "beats": [
+    {
+     "at": 50.45,
+     "do": "fx",
+     "kind": "rain",
+     "dur": 2.1
+    },
+    {
+     "at": 50.7,
+     "do": "prop",
+     "id": "pl",
+     "state": 0.25,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": 52.05,
+   "set": "old_room",
+   "mood": "night",
+   "transition": "cut",
+   "light": 0.95,
+   "camera": {
+    "shot": "medium",
+    "on": [
+     "pl",
+     "ol"
+    ],
+    "side": -0.35,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "pl",
+     "kind": "plant",
+     "x": 690,
+     "depth": 0.25,
+     "s": 0.8,
+     "state": 0.25
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 450,
+     "s": 0.6,
+     "state": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": 52.3,
+     "do": "light",
+     "to": 1.05,
+     "dur": 0.8
+    },
+    {
+     "at": 53.6,
+     "do": "shot",
+     "shot": "close",
+     "on": [
+      "ol",
+      "pl"
+     ],
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 54.0,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.6,
+     "dur": 0.2
+    },
+    {
+     "at": 54.1,
+     "do": "prop",
+     "id": "pl",
+     "state": 0.45,
+     "dur": 0.9
+    },
+    {
+     "at": 54.25,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.95,
+     "dur": 0.2
+    },
+    {
+     "at": 54.5,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.65,
+     "dur": 0.2
+    },
+    {
+     "at": 54.75,
+     "do": "prop",
+     "id": "ol",
+     "state": 1.0,
+     "dur": 0.2
+    }
+   ]
+  },
+  {
+   "at": 55.1,
+   "set": "old_town",
+   "mood": "gray",
+   "transition": "cut",
+   "light": 0.95,
+   "camera": {
+    "shot": "close",
+    "on": "ap",
+    "side": 0.3,
+    "drift": "out"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "pl",
+     "kind": "plant",
+     "x": 330,
+     "depth": 1.0,
+     "s": 0.95,
+     "state": 0.25
+    },
+    {
+     "id": "ap",
+     "kind": "cup",
+     "x": 335,
+     "y": 95,
+     "depth": 1.0,
+     "hidden": true
+    }
+   ],
+   "beats": [
+    {
+     "at": 55.1,
+     "do": "fx",
+     "kind": "rain",
+     "dur": 0.9
+    },
+    {
+     "at": 55.3,
+     "do": "mood",
+     "to": "dawn",
+     "dur": 1.0
+    },
+    {
+     "at": 55.5,
+     "do": "prop",
+     "id": "pl",
+     "state": 1,
+     "dur": 1.3
+    },
+    {
+     "at": 55.9,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 1.6
+    },
+    {
+     "at": 56.1,
+     "do": "light",
+     "to": 1.15,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "at": 57.1,
+   "set": "old_room",
+   "mood": "dusk",
+   "transition": "dip",
+   "light": 0.75,
+   "camera": {
+    "shot": "close",
+    "on": [
+     "g",
+     "g2"
+    ],
+    "side": 0.3,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "d",
+     "kind": "door",
+     "x": 1240,
+     "depth": 2.4,
+     "s": 1.05,
+     "state": 0.6
+    },
+    {
+     "id": "g",
+     "kind": "glass",
+     "x": 450,
+     "s": 1.0,
+     "state": 1
+    },
+    {
+     "id": "g2",
+     "kind": "glass",
+     "x": 580,
+     "s": 1.0,
+     "state": 1
+    },
+    {
+     "id": "da",
+     "kind": "dates",
+     "x": 700,
+     "s": 0.8
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 320,
+     "s": 0.6,
+     "state": 0
+    }
+   ],
+   "beats": [
+    {
+     "at": 57.3,
+     "do": "prop",
+     "id": "ol",
+     "state": 1,
+     "dur": 0.5
+    },
+    {
+     "at": 57.4,
+     "do": "light",
+     "to": 1.05,
+     "dur": 0.8
+    },
+    {
+     "at": 58.95,
+     "do": "shot",
+     "shot": "full",
+     "on": "d",
+     "side": -0.25,
+     "drift": "in"
+    },
+    {
+     "at": 59.3,
+     "do": "prop",
+     "id": "d",
+     "state": 0,
+     "dur": 1.3
+    },
+    {
+     "at": 61.05,
+     "do": "shot",
+     "shot": "medium",
+     "on": [
+      "ol",
+      "g2"
+     ],
+     "side": -0.3,
+     "drift": "right"
+    },
+    {
+     "at": 61.2,
+     "do": "prop",
+     "id": "ol",
+     "state": 1.0,
+     "dur": 0.2
+    },
+    {
+     "at": 61.5,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.75,
+     "dur": 0.2
+    },
+    {
+     "at": 61.8,
+     "do": "prop",
+     "id": "ol",
+     "state": 1.0,
+     "dur": 0.2
+    },
+    {
+     "at": 62.3,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.7,
+     "dur": 0.2
+    },
+    {
+     "at": 62.6,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.95,
+     "dur": 0.2
+    }
+   ]
+  },
+  {
+   "at": 63.05,
+   "set": "farm",
+   "mood": "dusk",
+   "transition": "dip",
+   "light": 1.0,
+   "camera": {
+    "shot": "wide",
+    "side": -0.3,
+    "drift": "right"
+   },
+   "cast": {},
+   "props": [],
+   "beats": [
+    {
+     "at": 63.1,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 3.2
+    },
+    {
+     "at": 64.3,
+     "do": "mood",
+     "to": "night",
+     "dur": 2.2
+    }
+   ]
+  },
+  {
+   "at": 66.4,
+   "set": "old_town",
+   "mood": "night",
+   "transition": "cut",
+   "light": 0.95,
+   "camera": {
+    "shot": "medium",
+    "on": "ap",
+    "side": -0.3,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "pl",
+     "kind": "plant",
+     "x": 330,
+     "depth": 1.0,
+     "s": 0.95,
+     "state": 0.6
+    },
+    {
+     "id": "ap",
+     "kind": "cup",
+     "x": 335,
+     "y": 95,
+     "depth": 1.0,
+     "hidden": true
+    },
+    {
+     "id": "ln",
+     "kind": "lantern",
+     "x": 640,
+     "y": 340,
+     "depth": 1.2,
+     "state": 1
+    }
+   ],
+   "beats": [
+    {
+     "at": 66.42,
+     "do": "fx",
+     "kind": "rain",
+     "dur": 2.4
+    },
+    {
+     "at": 66.8,
+     "do": "prop",
+     "id": "pl",
+     "state": 0.25,
+     "dur": 1.3
+    }
+   ]
+  },
+  {
+   "at": 68.35,
+   "set": "farm",
+   "mood": "night",
+   "transition": "dip",
+   "light": 1.0,
+   "camera": {
+    "shot": "wide",
+    "side": 0.3,
+    "drift": "left"
+   },
+   "cast": {},
+   "props": [],
+   "beats": [
+    {
+     "at": 68.4,
+     "do": "mood",
+     "to": "dawn",
+     "dur": 2.1
+    },
+    {
+     "at": 69.4,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 1.8
+    }
+   ]
+  },
+  {
+   "at": 71.0,
+   "set": "old_room",
+   "mood": "dawn",
+   "transition": "push",
+   "light": 1.0,
+   "camera": {
+    "shot": "full",
+    "on": "pl",
+    "side": 0.3,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "pl",
+     "kind": "plant",
+     "x": 430,
+     "s": 0.8,
+     "state": 0.3
+    },
+    {
+     "id": "g",
+     "kind": "glass",
+     "x": 585,
+     "depth": 0.05,
+     "s": 1.05,
+     "state": 0.6
+    },
+    {
+     "id": "da",
+     "kind": "dates",
+     "x": 690,
+     "s": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": 71.2,
+     "do": "prop",
+     "id": "pl",
+     "state": 1,
+     "dur": 1.8
+    },
+    {
+     "at": 71.4,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 4.0
+    },
+    {
+     "at": 73.6,
+     "do": "shot",
+     "shot": "medium",
+     "on": "pl",
+     "side": -0.25,
+     "drift": "out"
+    },
+    {
+     "at": 73.7,
+     "do": "mood",
+     "to": "dusk",
+     "dur": 1.4
+    },
+    {
+     "at": 73.9,
+     "do": "light",
+     "to": 0.55,
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "at": 75.4,
+   "set": "villa",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.1,
+   "camera": {
+    "shot": "wide",
+    "side": 0.3,
+    "drift": "in"
+   },
+   "cast": {
+    "F": {
+     "x": 250,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "D": {
+     "x": 880,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "bn",
+     "kind": "bench",
+     "x": 250,
+     "depth": 0.35
+    },
+    {
+     "id": "ph",
+     "kind": "phone",
+     "held_by": "F",
+     "state": 1
+    },
+    {
+     "id": "bu",
+     "kind": "bus",
+     "x": 1090,
+     "depth": 1.5,
+     "s": 0.85
+    },
+    {
+     "id": "fl",
+     "kind": "flowers",
+     "held_by": "D",
+     "s": 0.6
+    }
+   ],
+   "beats": [
+    {
+     "at": 75.42,
+     "do": "run_to",
+     "who": "D",
+     "x": 570,
+     "dur": 0.95
+    },
+    {
+     "at": 75.45,
+     "do": "drop",
+     "who": "F",
+     "id": "ph",
+     "x": 175
+    },
+    {
+     "at": 75.5,
+     "do": "pose",
+     "who": "F",
+     "p": "stand",
+     "dur": 0.35
+    },
+    {
+     "at": 75.75,
+     "do": "walk_to",
+     "who": "F",
+     "x": 400,
+     "dur": 0.5
+    },
+    {
+     "at": 76.2,
+     "do": "drop",
+     "who": "D",
+     "id": "fl",
+     "x": 640
+    },
+    {
+     "at": 76.3,
+     "do": "hug",
+     "who": "F",
+     "with": "D",
+     "dur": 4
+    },
+    {
+     "at": 76.35,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "F",
+      "D"
+     ],
+     "side": -0.2,
+     "drift": "in",
+     "dur": 0.7
+    }
+   ]
+  }
+ ]
+}

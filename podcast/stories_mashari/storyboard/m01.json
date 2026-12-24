@@ -40,7 +40,7 @@
   ],
   [
    104.4,
-   107.0
+   107.1
   ],
   [
    108.81,
@@ -261,7 +261,7 @@
   [
    107.08,
    108.8,
-   "قال: والله ما عندي شيء،"
+   "قال والله ما عندي شيء،"
   ],
   [
    110.44,
@@ -1638,15 +1638,15 @@
     {
      "id": "ln",
      "kind": "lantern",
-     "x": 640,
+     "x": 690,
      "y": 300,
      "state": 1
     },
     {
-     "id": "we",
-     "kind": "well",
-     "x": 880,
-     "depth": 0.4,
+     "id": "wj",
+     "kind": "water_jar",
+     "x": 690,
+     "state": 0,
      "s": 0.8
     }
    ],
@@ -1661,7 +1661,10 @@
      "at": 91.7,
      "do": "shot",
      "shot": "medium",
-     "on": "we",
+     "on": [
+      "ln",
+      "wj"
+     ],
      "side": -0.2,
      "drift": "in"
     },
@@ -1687,15 +1690,104 @@
   },
   {
    "at": 95.0,
+   "set": "farm",
+   "mood": "dim",
+   "transition": "dip",
+   "light": 0.95,
+   "extras": 0,
+   "camera": {
+    "shot": "full",
+    "on": "we",
+    "side": -0.3,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "we",
+     "kind": "well",
+     "x": 540
+    },
+    {
+     "id": "j",
+     "kind": "water_jar",
+     "x": 600,
+     "y": 258,
+     "s": 0.45,
+     "depth": -0.02,
+     "hidden": true
+    },
+    {
+     "id": "r",
+     "kind": "rope",
+     "x": 600,
+     "y": 352,
+     "x2": 562,
+     "y2": 490,
+     "s": 0.5,
+     "depth": -0.01
+    },
+    {
+     "id": "pm",
+     "kind": "palm",
+     "x": 130,
+     "depth": 1
+    }
+   ],
+   "beats": [
+    {
+     "at": 95.2,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 5
+    },
+    {
+     "at": 96.9,
+     "do": "shot",
+     "shot": "close",
+     "on": "j",
+     "side": 0.2,
+     "drift": "in"
+    },
+    {
+     "at": 97.6,
+     "do": "show",
+     "id": "j",
+     "dur": 0.4
+    },
+    {
+     "at": 97.8,
+     "do": "move",
+     "id": "j",
+     "y": 336,
+     "dur": 1.9
+    },
+    {
+     "at": 97.8,
+     "do": "move",
+     "id": "r",
+     "y": 430,
+     "dur": 1.9
+    },
+    {
+     "at": 98.6,
+     "do": "light",
+     "to": 1.2,
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "at": 100.6,
    "set": "old_town",
    "mood": "night",
    "transition": "cut",
    "light": 0.5,
    "extras": 0,
    "camera": {
-    "shot": "close",
+    "shot": "full",
     "on": "d",
-    "side": -0.2,
+    "side": 0.2,
     "drift": "in"
    },
    "cast": {},
@@ -1731,31 +1823,17 @@
    ],
    "beats": [
     {
-     "at": 95.2,
-     "do": "fx",
-     "kind": "motes",
-     "dur": 6.6
-    },
-    {
-     "at": 97.5,
-     "do": "shot",
-     "shot": "full",
-     "on": "d",
-     "side": 0.2,
-     "drift": "in"
-    },
-    {
-     "at": 99.6,
-     "do": "light",
-     "to": 0.65,
-     "dur": 1
-    },
-    {
-     "at": 101.3,
+     "at": 101.35,
      "do": "prop",
      "id": "d",
      "state": 1,
      "dur": 0.9
+    },
+    {
+     "at": 101.4,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 2.8
     },
     {
      "at": 102.4,
@@ -1763,6 +1841,12 @@
      "shot": "wide",
      "side": -0.2,
      "drift": "out"
+    },
+    {
+     "at": 102.6,
+     "do": "light",
+     "to": 0.75,
+     "dur": 1.2
     },
     {
      "at": 103.05,
