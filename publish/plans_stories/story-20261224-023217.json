@@ -1,0 +1,105 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/story-20261224-023217.zip",
+ "badges": [
+  {
+   "name": "قصص الأنبياء",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "موسى والخضر",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Long video",
+   "color": "#0F766E"
+  },
+  {
+   "name": "YouTube version",
+   "color": "#7C3AED"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Voice flagged",
+   "color": "#BE185D"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Story YouTube - موسى والخضر - full - musa_khidr_long_yt - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/musa_khidr",
+   "badges": [
+    "قصص الأنبياء",
+    "موسى والخضر",
+    "Long video",
+    "YouTube version",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "موسى والخضر · القصة كاملة | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "موسى والخضر · القصة كاملة\nسورة الكهف ٦٠–٨٢\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\n\nMusa and al-Khidr · the full story\nSurah Al-Kahf 60–82 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "موسى والخضر · القصة كاملة\nسورة الكهف ٦٠–٨٢\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\n\nMusa and al-Khidr · the full story\nSurah Al-Kahf 60–82 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Musa and al-Khidr (Surah Al-Kahf 60–82). An AI Arabic voice reads Tafsir Al-Muyassar and Tafsir As-Sa'di. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it). Voice pieces to listen to: p1_01, p1_02, p1_05, p3_03, p5_03, p6_05.\n- المبيت بعد الصخرة (١٨:٦٢) غير مذكور في التفسير الميسر ولا في تفسير السعدي. مصدره الحديث الذي أورده ابن كثير في تفسير الآية ١٨:٦٥: «فانطلقا بقية يومهما وليلتهما ، حتى إذا كان من الغد قال موسى لفتاه».\n- عند الصخرة يظهر النهار، وعبارة السعدي في ١٨:٦٣ «حين آوانا الليل إلى تلك الصخرة». المطلوب رأي المراجع: هل يبقى المشهد نهارا؟\n- التفسيران يختلفان في إقامة الجدار (١٨:٧٧): الميسر «فعدَّل الخَضِر مَيْلَه حتى صار مستويًا»، والسعدي «بناه وأعاده جديدا». الصورة تتبع الميسر، وهو النص المقروء: يعتدل الجدار وتبقى شقوقه القديمة.\n- في ١٨:٨٢ يقول السعدي على لسان الخضر «هدمت الجدار، واستخرجت ما تحته من كنزهما، وأعدته مجانا». الفيلم يعرض الجدار قائما والكنز تحته، ولا يصور هدما ولا استخراجا."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "musa_khidr",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] musa_khidr_long_yt · verbatim slices of Tafsir Al-Muyassar and Tafsir As-Sa'di · Surah Al-Kahf 60–82 · video sha256 5f1479c1e912",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_long_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_long_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_long_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_long_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "musa_khidr_long_yt@v2"
+ ],
+ "_video_sha256": {
+  "musa_khidr_long_yt@v2": "5f1479c1e912a604935278ac6c9b460dc7b925d5312eb2e47f1543d67d5a5e73"
+ }
+}

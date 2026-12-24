@@ -39,7 +39,7 @@ async function setup(K, D) {
   const him = (t, w, o = {}) => light('yunus', 0, { at: HIM, h: 1.75 - 0.14 * w, dip: 20 * w, say: -0.24 * w, alpha: 1 - 0.12 * w, tilt: 0.07 * w + 0.015 * Math.sin(t * 0.9), ...o });
   const weak = (t) => 0.55 * (1 - io(P(t, T.cool, T.strong))), rest = (t) => him(t, weak(t), { say: L(-0.09, 0.14, io(P(t, T.cool, T.strong))) });
   const plant = (id, a, b, cam, cast, extra = {}) => ({ a, b, set: 'gourd3d', id, layers: ['back', 'shade', 'pc', 'pb', 'pa'], grade: NOON, drift: 0.0006, cam, cast, move: wind, under: (c, api, t) => drift(c, api, t, 60, '246,232,206', 0.30), ...extra });
-  const wideCam = (u, t) => { const e = io(P(t, T.end - 0.75, T.end + 0.7)); return see('gourd3d', 'p1', { z: L(1.6, -0.2, u), x: L(-0.4, 0.3, u), zoom: L(1.10, 1.0, u) }, L(780, 850, e), 1140); };
+  const wideCam = (u, t) => { const e = io(P(t, T.end - 0.75, T.end + 0.7)); return see('gourd3d', 'p1', { z: L(1.6, -0.2, u), x: L(-0.4, 0.3, u), zoom: L(1.10, 1.0, u) }, L(780, 868, e), 1140); };
 
   const shots = [
     plant('p1', 0, T.ground, (u) => see('gourd3d', 'p1', { z: L(0.05, 0.85, u), x: L(0.12, -0.10, u) }, 770, 1140), (t) => [him(t, 0)]),
@@ -49,7 +49,7 @@ async function setup(K, D) {
       water: (t) => calm.at(60 + t, { sky: { dir: [0.9, -0.1, 0.10], k: 0.10, dark: '#8a9095', low: '#b9a096', light: '#d8c6bb' }, deep: '#2c4a4c', crest: '#3c6a62', body: 0.3, mist: '#a8938c', haze: 0.0012, foamK: 0, ripple: 0.5, foam: '#e6e2da', shore: { line: [2.2, 19, 0.7, 1.1, 7.3, 2.1], slope: 0.075, sand: '#a08a68' } }),
       under: (c, api, t) => drift(c, api, t, 80, '240,214,184', 0.26), cast: (t) => [him(t, 1)] },
     plant('g1', T.plant, T.shade, (u) => see('gourd3d', 'g1', { z: L(0.05, 1.05, u), x: L(-0.08, 0.20, u), y: L(0.05, 0, u) }, L(560, 540, u), 1060), (t) => [rest(t)]),
-    plant('g2', T.shade, T.land, (u) => see('gourd3d', 'g2', { z: L(0.05, 0.80, u), x: L(0.10, -0.18, u), y: L(0, 0.14, u) }, 560, L(960, 990, u)), (t) => [rest(t)]),
+    plant('g2', T.shade, T.land, (u) => see('gourd3d', 'g2', { z: L(0.05, 0.80, u), x: L(0.10, -0.18, u), y: L(0, 0.14, u) }, 560, L(848, 900, u)), (t) => [rest(t)]),
     plant('p1', T.land, dur + 1, wideCam, (t) => [him(t, 0, { say: 0.14 })]),
   ];
   F = await film(K, D, { base: D.base3d, sets: { bare3d: ['e1', 'r1'], gourd3d: ['p1', 'g1', 'g2'] }, shots });

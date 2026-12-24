@@ -473,7 +473,8 @@ works, the 5 styles).
     the 2D version was postponed on 2026-12-23 (`hub_schedule.py postpone`) and stays on the hub as drafts: do not
     schedule it. **The 3D version (« - v2 ») is in the calendar since 2026-12-24 at the owner's request:** Parts 1–6 on
     25–30 Dec and the uncut film on 31 Dec, 12:00 UTC, Facebook, Instagram and TikTok; seven hadith reels moved to
-    1–7 Feb 2027.
+    1–7 Feb 2027. Its YouTube version (narration only): Shorts on 25–30 Dec 12:00, the uncut film on 30 Dec 20:00 UTC
+    (`publish/schedule/youtube_musa_khidr.json`).
 - **Problems:**
   - 401: the token is wrong. Stop and tell the owner.
   - 403: not allowed. Report what was refused.

@@ -6,17 +6,50 @@ flat    storm3d/s2: the lens rises and falls with the waves, and ropes, sail, oa
         between them tears. The whole ship is laid on one upright plane a little before its middle, the lamp that swings at the mast just before it.
 ropes   storm_deck/k2: the loose rope in front of the bales is laid on what is behind it.
 seams, level   storm_deck: the gaps between the planks and the small steps at their ends tear in the same way (heal_p3.py).
+sky     bare3d/e1, r1 (Part 5): the lens looks higher than the sky that was rendered, and its last row is drawn out into streaks. The empty dawn sky
+        goes on upwards in its own colours (those of e1, which sees higher); no cloud and nothing else is added. The render is kept as sky_render.jpg.
 """
+import json
+import math
+import shutil
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import heal  # noqa: E402
 import heal_p3  # noqa: E402
+import numpy as np  # noqa: E402
+from PIL import Image  # noqa: E402
+from scipy import ndimage as nd  # noqa: E402
+
+PLATES = Path(__file__).resolve().parent.parent.parent / "data" / "plates3d"
+
+
+def _sky(name):
+    """The rendered sky, the height (degrees over the horizon) of each of its rows in the middle column, its half height as a tangent."""
+    d = PLATES / name; src = d / "sky_render.jpg"
+    if not src.exists():
+        shutil.copy(d / "sky.jpg", src)
+    m = json.loads((d / "meta.json").read_text()); im = np.asarray(Image.open(src).convert("RGB")).astype(float); T = m.setdefault("skyTan0", m["skyTan"])[1]; tilt = math.degrees(math.asin(m["f"][2]))
+    return d, m, im, tilt + np.degrees(np.arctan(T * (1 - 2 * (np.arange(len(im)) + 0.5) / len(im)))), T, tilt
+
+
+def sky(name, top=34.0, like="bare3d/e1"):
+    """Draw the sky of a plate up to `top` degrees over the horizon."""
+    d, m, im, el, T, tilt = _sky(name); _, _, im1, el1, _, _ = _sky(like); c1 = nd.gaussian_filter1d(im1.mean(1), 6, axis=0, mode="nearest"); k = (el1 > el1[0] - 8) & (el1 < el1[0] - 0.5); fit = [np.polyfit(el1[k], c1[k, q], 1) for q in range(3)]
+    T2 = math.tan(math.radians(top - tilt)); h, w = im.shape[:2]; pad = int(math.ceil(h / 2 * (T2 / T - 1))); T2 = T * (h + 2 * pad) / h; e2 = tilt + np.degrees(np.arctan(T2 * (1 - 2 * (np.arange(pad) + 0.5) / (h + 2 * pad))))
+    tone = lambda e: np.stack([np.where(e < el1[0] - 0.5, np.interp(e, el1[::-1], c1[::-1, q]), np.polyval(fit[q], np.minimum(e, el1[0] + 4))) for q in range(3)], -1)      # noqa: E731   the colour of the dawn sky at this height
+    gap = im[:40].mean((0, 1)) - tone(el[:40]).mean(0); more = tone(e2) + gap * np.exp(-(e2 - el[0]) / 7.0)[:, None]; u = np.clip(np.arange(h) / (0.16 * h), 0, 1)[:, None, None] ** 0.7            # what differs between the two pictures fades out upwards; so do the columns
+    flat = nd.gaussian_filter1d(im, w / 5, axis=1, mode="nearest"); im = im * u + flat * (1 - u); side = im[:12].mean(0) - im[:12].mean((0, 1)); grow = more[:, None] + side[None] * np.exp(-(e2 - el[0]) / 5.0)[:, None, None]
+    out = np.concatenate([grow, im, np.repeat(im[-1:], pad, 0)]); rg = np.random.default_rng(5); out += rg.normal(0, 0.8, out.shape); Image.fromarray(out.clip(0, 255).round().astype(np.uint8)).save(d / "sky.jpg", quality=95)
+    m["skyTan"] = [m["skyTan0"][0], T2]; (d / "meta.tmp").write_text(json.dumps(m)); (d / "meta.tmp").replace(d / "meta.json"); print(name, "sky up to", round(float(e2[0]), 1), "degrees", out.shape[:2])
+
 
 RECIPE = {"storm3d/s2": [("flat", -1.2, "ship"), ("flat", -1.5, "lamp")], "storm_deck/k1": [("seams", 25), ("level", 60)], "storm_deck/k2": [("ropes", 41), ("seams", 25), ("level", 60)]}
 if __name__ == "__main__":
-    for name in sys.argv[1:] or RECIPE:
+    for name in sys.argv[1:] or [*RECIPE, "bare3d/e1", "bare3d/r1"]:
+        if name.startswith("bare3d/"):
+            sky(name); continue
         s = heal.Shot(name)
         for step, *args in RECIPE[name]:
             getattr(heal_p3, step)(s, *args)

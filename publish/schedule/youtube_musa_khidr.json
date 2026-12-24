@@ -70,6 +70,69 @@
    ],
    "creative_id": "cmxz8niva03qf0utjwren3ccg",
    "cancelled": true
+  },
+  "musa_khidr_part1_yt@v2": {
+   "done": true,
+   "kind": "YT_SHORT",
+   "at": "2026-12-25T12:00:00+00:00",
+   "post_ids": [
+    "cmy0ya1j305fy3dqbu0vd0y02"
+   ],
+   "creative_id": "cmy0wa7xr05750utj23icc5rn"
+  },
+  "musa_khidr_part2_yt@v2": {
+   "done": true,
+   "kind": "YT_SHORT",
+   "at": "2026-12-26T12:00:00+00:00",
+   "post_ids": [
+    "cmy0ya25a05g13dqb2df4e73t"
+   ],
+   "creative_id": "cmy0waohv057j0utj6poei5me"
+  },
+  "musa_khidr_part3_yt@v2": {
+   "done": true,
+   "kind": "YT_SHORT",
+   "at": "2026-12-27T12:00:00+00:00",
+   "post_ids": [
+    "cmy0ya2lk05g43dqbeyhkjikx"
+   ],
+   "creative_id": "cmy0wayme057x0utjrb5qskmy"
+  },
+  "musa_khidr_part4_yt@v2": {
+   "done": true,
+   "kind": "YT_SHORT",
+   "at": "2026-12-28T12:00:00+00:00",
+   "post_ids": [
+    "cmy0ya2zr05g73dqbmtegwm40"
+   ],
+   "creative_id": "cmy0wbbfu058b0utje6rl5uhw"
+  },
+  "musa_khidr_part5_yt@v2": {
+   "done": true,
+   "kind": "YT_SHORT",
+   "at": "2026-12-29T12:00:00+00:00",
+   "post_ids": [
+    "cmy0ya3d005ga3dqblk5pwa32"
+   ],
+   "creative_id": "cmy0wbled058q0utjq335p3er"
+  },
+  "musa_khidr_part6_yt@v2": {
+   "done": true,
+   "kind": "YT_SHORT",
+   "at": "2026-12-30T12:00:00+00:00",
+   "post_ids": [
+    "cmy0ya3ps05gd3dqbt4rh5ig7"
+   ],
+   "creative_id": "cmy0wbyd905940utj7rbcznnu"
+  },
+  "musa_khidr_long_yt@v2": {
+   "done": true,
+   "kind": "YT_VIDEO",
+   "at": "2026-12-30T20:00:00+00:00",
+   "post_ids": [
+    "cmy0ya42505gg3dqb914p3axz"
+   ],
+   "creative_id": "cmy0y8e27059q0utjb5dngsqz"
   }
  },
  "postponed": "2026-12-23: all posts cancelled (owner: the story is remade in 3D first)"
