@@ -33,7 +33,7 @@ def main():
         if arg("--only", f) != f:
             continue
         rd = {"kind": "podcast", "id": sid + f, "style": arg("--style", sb["style"]), "fps": 24, "W": 1080, "H": 1920, "thumb_at": PB.thumb_time(sb, dur), "cover": T.COVER,
-              "clip_duration": dur, "duration": round(T.COVER + dur + T.TAIL, 3), "title": sb["title"], "series": src["series"], "credit": clip.get("credit", src["credit"]),
+              "clip_duration": dur, "duration": round(T.COVER + dur + T.TAIL, 3), "title": sb["title"], "series": clip.get("series", src["series"]), "credit": clip.get("credit", src["credit"]),
               "emphasis": sb.get("emphasis", []), "cast": sb["cast"], "scenes": sb["scenes"], "words": T.break_lines([dict(w) for w in ws], wide), "audio": {"file": "x"}, **({"format": "wide"} if wide else {})}
         data = out / f"{sid}_{f}.json"
         data.write_text(json.dumps(rd, ensure_ascii=False), encoding="utf-8")
