@@ -38,6 +38,7 @@ Series name on the films: «قصص حقيقية». Audio in `media/podcast/stori
 |---|---|
 | `pipeline/tales_common.py` | the three clocks (recording, story, film), cuts, caption words, reel map |
 | `pipeline/tales_snap.py` | cuts onto pauses, joints printed |
+| `pipeline/tales_cut.py` | removes a passage from a written story: recording, words and pictures together |
 | `pipeline/tales_words.py` | words with story times for the writer; `--captions` = the lines as shown |
 | `pipeline/tales_verify.py` | the gate (rules of `podcast_verify.py` + long films + reel cuts) |
 | `pipeline/tales_look.py` | contact sheets while writing |
@@ -51,9 +52,12 @@ The 133 cinematic reels of the two podcast batches are finished (`"final": true`
 See the table in `podcast/STORIES_PROGRESS.md` (written by `pipeline/tales_progress.py`). Usage windows: tell the owner at 99 %, then stop the
 token work, leave builds running, keep one pending `send_later` at the window's reset + 1 minute.
 
-## State 2026-12-24 07:35 UTC
-- All 36 stories (72 films) are written, pass the gate and were read and looked at: e01–e05, t01–t08, m01–m07, s01–s06, r01–r10. s03, s05, s06, r03,
-  r04, r09 (3D) and r05 (shadow) still receive new things (well shaft, flood, crane, chickens, train, the king's cloak) before they are built.
+## State 2026-12-24 07:55 UTC
+- All 36 stories (72 films) are written, pass the gate and were read and looked at: e01–e05, t01–t08, m01–m07, s01–s06, r01–r10. The restaged 3D
+  stories (s03, s05, s06, r03, r04, r09, m03, m06) are in the build order. m07 waits for the 2.5D room without books (`old_room` `plain`).
+- The twelve heritage stories were checked against published sources (`STORIES_SOURCES.md`); titles, texts and hidden captions follow the source when
+  the sheikh's wording differs. `pipeline/tales_cut.py <story> <a-b> …` takes a passage out of recording, words and storyboard together (m02, m04, m07).
+- To build again and upload as « - v2 »: e01 (caption and text changes), t03 (caption timing).
 - Passages not made, with the reason: `not_made` in each `clips.json`. Points for the owner: `STORIES_REVIEW.md` (Arabic); sources: `STORIES_SOURCES.md`.
 - Builds: three lanes. Published drafts are in the ledger; the table is `podcast/STORIES_PROGRESS.md`.
 - **Captions follow the voice:** the recogniser starts a word after a pause up to 1.8 s too early. `tales_common.on_voice` moves it to the measured
