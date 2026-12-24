@@ -1,0 +1,294 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-104345.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - بلال النمساوي - e04w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_singles",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "ظنه أستاذه من حلب، فقال: أنا نمساوي! وحكى له قصة جده الخامس"
+    },
+    {
+     "label": "YouTube description",
+     "text": "في مدرسة ثانوية في السعودية طالب طويل متفوق، لا يفارقه مسواكه، ولهجته سعودية خالصة. كان أستاذه واثقا أنه ليس سعوديا، فمازحه أمام زملائه: أنت من حلب؟ ضحك الجميع، وبقي في نفس الأستاذ سؤال. وفي اليوم التالي ناداه ليعرف الحقيقة.\n\nحكاية مرحة عن رحلة واحدة غيرت بيتا كاملا: كلمة طيبة وعشرة حسنة مع الناس قد يبقى أثرهما في الأبناء والأحفاد جيلا بعد جيل.\n\n⏱️ فصول القصة:\n0:00 طالب في أقصى الزاوية\n0:34 سؤال أضحك الفصل\n0:56 من أين أنت؟\n1:33 رحلة الجد الخامس\n2:19 الطريق إلى الرياض\n2:39 مفاجأة المساء\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA teacher in Saudi Arabia jokes with the tall fair student in the far corner of his class: you must be from Aleppo. The whole class laughs. The next day the boy tells him where he really comes from, and why: a story that began five generations ago with an archaeological expedition to Iraq. A joyful true story, told as an animated miniature world.\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصص وعبر, قصص مؤثرة, قصص إسلامية, قصة إسلام, طالب نمساوي, النمسا, العراق, الأنبار, الرياض, رسوم متحركة, true stories, Austrian Muslim, convert story, animated story"
+    },
+    {
+     "label": "Note",
+     "text": "«بلال النمساوي» · قصص حقيقية · e04w\nالراوي علي التميمي\nRecording 385.3–565.0 s · A teacher in Riyadh jokes that his fair-haired student Bilal must be from Aleppo; the boy is Austrian. His fifth grandfather came to Iraq with an expedition, became Muslim and married there, and his family stayed Muslim for five generations.\n\nFor the reviewer: Living persons are named only by the first name Bilal, as in the audio. No flags with text.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-singles",
+    "desktop-16x9",
+    "diorama_3d",
+    "e04w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "e04w · stories_singles · video sha256 b9389ace1a6e",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e04w/pub/qisas_e04w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e04w/pub/qisas_e04w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e04w/pub/qisas_e04w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e04w/pub/qisas_e04w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - بلال النمساوي - e04r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_singles",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "😳 «أنا نمساوي».. قالها الطالب، فظن الأستاذ أنه يمزح!\n\nطالب طويل متفوق في أقصى زاوية الفصل، لا يفارقه مسواكه، ولهجته سعودية مئة في المئة. مازحه أستاذه: أنت من حلب؟ فضحك الفصل كله. وفي اليوم التالي سأله من جديد، فسمع حكاية بدأت قبل خمسة أجيال، مع بعثة تنقيب سافرت إلى العراق.\n\nهل اكتشفت يوما أن لزميل لك أصلا لم تكن تتوقعه؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #النمسا #العراق\n\n━━━━━━━━━━━━\n\n😳 \"Sir, I am Austrian.\" The teacher was sure it was a joke\n\nA tall, brilliant student in the far corner of the class, always with his miswak, and with a perfect Saudi accent. His teacher teases him: you are from Aleppo, aren't you? The next day he asks again, and hears a story that began five generations ago, with an expedition of archaeologists on its way to Iraq.\n\nHave you ever found out that a classmate came from somewhere you never expected? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Austria #Iraq #IslamicStories"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "😳 «أنا نمساوي».. قالها الطالب، فظن الأستاذ أنه يمزح!\n\nطالب طويل متفوق في أقصى زاوية الفصل، لا يفارقه مسواكه، ولهجته سعودية مئة في المئة. مازحه أستاذه: أنت من حلب؟ فضحك الفصل كله. وفي اليوم التالي سأله من جديد، فسمع حكاية بدأت قبل خمسة أجيال، مع بعثة تنقيب سافرت إلى العراق.\n\nهل اكتشفت يوما أن لزميل لك أصلا لم تكن تتوقعه؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #النمسا #العراق\n\n━━━━━━━━━━━━\n\n😳 \"Sir, I am Austrian.\" The teacher was sure it was a joke\n\nA tall, brilliant student in the far corner of the class, always with his miswak, and with a perfect Saudi accent. His teacher teases him: you are from Aleppo, aren't you? The next day he asks again, and hears a story that began five generations ago, with an expedition of archaeologists on its way to Iraq.\n\nHave you ever found out that a classmate came from somewhere you never expected? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Austria #Iraq #IslamicStories"
+    },
+    {
+     "label": "YouTube title",
+     "text": "بلال النمساوي | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "😳 «أنا نمساوي».. قالها الطالب، فظن الأستاذ أنه يمزح!\n\nطالب طويل متفوق في أقصى زاوية الفصل، لا يفارقه مسواكه، ولهجته سعودية مئة في المئة. مازحه أستاذه: أنت من حلب؟ فضحك الفصل كله. وفي اليوم التالي سأله من جديد، فسمع حكاية بدأت قبل خمسة أجيال، مع بعثة تنقيب سافرت إلى العراق.\n\nهل اكتشفت يوما أن لزميل لك أصلا لم تكن تتوقعه؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #النمسا #العراق\n\n━━━━━━━━━━━━\n\n😳 \"Sir, I am Austrian.\" The teacher was sure it was a joke\n\nA tall, brilliant student in the far corner of the class, always with his miswak, and with a perfect Saudi accent. His teacher teases him: you are from Aleppo, aren't you? The next day he asks again, and hears a story that began five generations ago, with an expedition of archaeologists on its way to Iraq.\n\nHave you ever found out that a classmate came from somewhere you never expected? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Austria #Iraq #IslamicStories"
+    },
+    {
+     "label": "Note",
+     "text": "«بلال النمساوي» · قصص حقيقية · e04r\nالراوي علي التميمي\nRecording 385.3–565.0 s · A teacher in Riyadh jokes that his fair-haired student Bilal must be from Aleppo; the boy is Austrian. His fifth grandfather came to Iraq with an expedition, became Muslim and married there, and his family stayed Muslim for five generations.\n\nFor the reviewer: Living persons are named only by the first name Bilal, as in the audio. No flags with text.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-singles",
+    "reel-9x16",
+    "diorama_3d",
+    "e04r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "e04r · stories_singles · video sha256 6f14de295e90",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e04r/pub/qisas_e04r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e04r/pub/qisas_e04r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e04r/pub/qisas_e04r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/e04r/pub/qisas_e04r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - السجين العشرون - t07w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_tamimi",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "هرب السجين العشرون في منتصف الليل.. فأخذوا مكانه رجلا من تحت الجسر"
+    },
+    {
+     "label": "YouTube description",
+     "text": "حكاية عجيبة من كتب التراث، يرويها القاضي التنوخي عن رجل من جند بغداد. عشرون سجينا في حراسة الجند، يهرب واحد منهم والحراس نائمون، فيخاف قائد الجند أن يتهم، ويبحث في ظلام المدينة عن رجل يكمل به العدد. من هو الملاح الذي وجدوه عند دجلة؟ ولماذا أمر قائد الشرطة برده بعد أن أطلقه؟\n\nقصة عن الخوف حين يدفع الناس إلى ظلم غيرهم، وعن فراسة رجل لم يتجاهل ما وجده في نفسه، وعن حق لا يضيع عند الله وإن لم يره أحد من الناس.\n\n⏱️ فصول القصة:\n0:00 حكاية من بغداد القديمة\n0:18 عشرون في السجن\n1:25 منتصف الليل\n1:59 خوف قائد الجند\n2:51 اقتراح ثان\n3:24 رجل عند الجسر\n4:14 صباح اليوم الثاني\n5:19 ردوا لي الملاح\n6:00 سؤال قائد الشرطة\n6:50 قبيل الغروب\n7:31 رسالة لكل ظالم\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA strange tale from the old Arabic books, told by Judge al-Tanukhi about a soldier of Baghdad. Twenty prisoners are under guard, one escapes at midnight, and the terrified commander looks for any man to complete the number. Under a bridge on the Tigris they find a boatman beside his boat. The chief of police sets him free, then calls him back, because something about him does not feel right. A story about fear, insight, and a justice that misses nothing.\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصص من التراث, قصص التنوخي, قصص بغداد القديمة, قصص وعبر, قصص غموض, الفراسة, الظلم والعدل, نهر دجلة, خيال الظل, رسوم متحركة, true stories, Baghdad history, Arabic folktales, shadow theatre"
+    },
+    {
+     "label": "Note",
+     "text": "«السجين العشرون» · قصص حقيقية · t07w\nالراوي علي التميمي\nRecording 3011.3–3609.0 s · Baghdad, year 350 of the Hijra: of twenty condemned men one escapes at night, and the frightened guards seize an innocent-looking boatman under the bridge to make up the number. The police chief believes the boatman and frees him, but something about the man troubles him; he calls him back and patiently draws out the truth: at sunset he had taken a mother in his boat, she had cried « fear God », and he had thrown her into the river. No one had seen it, and God brought him to justice by the hand of men who meant only to save themselves.\n\nFor the reviewer: The confession is shortened: the film says less than the teller (crimes against the two daughters are left out). No execution, no violence in the picture.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-tamimi",
+    "desktop-16x9",
+    "shadow_play",
+    "t07w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "t07w · stories_tamimi · video sha256 152ffeaa0dc5",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t07w/pub/qisas_t07w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t07w/pub/qisas_t07w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t07w/pub/qisas_t07w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t07w/pub/qisas_t07w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - السجين العشرون - t07r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_tamimi",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🏮 عشرون سجينا في الليل.. وفي الصباح لا بد أن يكونوا عشرين\n\nحكاية من كتب التراث يرويها القاضي التنوخي عن بغداد قبل أكثر من ألف سنة: هرب سجين في منتصف الليل، فخاف قائد الجند على نفسه، وأخذ رجاله ملاحا وجدوه تحت الجسر ووضعوه مكان الهارب. صدقه قائد الشرطة وأطلقه، لكن شيئا في نفسه قال له: ردوا لي الملاح.\n\nلو كنت مكان قائد الشرطة، ما أول سؤال تسأله للملاح؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_التراث #بغداد #قصص_وعبر #الفراسة\n\n━━━━━━━━━━━━\n\n🏮 Twenty prisoners at night.. and in the morning there must still be twenty\n\nA tale from the old Arabic books, told by Judge al-Tanukhi about Baghdad more than a thousand years ago. One prisoner slips away at midnight, and the frightened guards seize a boatman under the bridge to fill his place. The chief of police believes the boatman and lets him go, but something in his heart says: bring him back.\n\nIf you were the chief, what would be your first question? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Baghdad #IslamicHistory"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🏮 عشرون سجينا في الليل.. وفي الصباح لا بد أن يكونوا عشرين\n\nحكاية من كتب التراث يرويها القاضي التنوخي عن بغداد قبل أكثر من ألف سنة: هرب سجين في منتصف الليل، فخاف قائد الجند على نفسه، وأخذ رجاله ملاحا وجدوه تحت الجسر ووضعوه مكان الهارب. صدقه قائد الشرطة وأطلقه، لكن شيئا في نفسه قال له: ردوا لي الملاح.\n\nلو كنت مكان قائد الشرطة، ما أول سؤال تسأله للملاح؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_التراث #بغداد #قصص_وعبر #الفراسة\n\n━━━━━━━━━━━━\n\n🏮 Twenty prisoners at night.. and in the morning there must still be twenty\n\nA tale from the old Arabic books, told by Judge al-Tanukhi about Baghdad more than a thousand years ago. One prisoner slips away at midnight, and the frightened guards seize a boatman under the bridge to fill his place. The chief of police believes the boatman and lets him go, but something in his heart says: bring him back.\n\nIf you were the chief, what would be your first question? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Baghdad #IslamicHistory"
+    },
+    {
+     "label": "YouTube title",
+     "text": "السجين العشرون | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🏮 عشرون سجينا في الليل.. وفي الصباح لا بد أن يكونوا عشرين\n\nحكاية من كتب التراث يرويها القاضي التنوخي عن بغداد قبل أكثر من ألف سنة: هرب سجين في منتصف الليل، فخاف قائد الجند على نفسه، وأخذ رجاله ملاحا وجدوه تحت الجسر ووضعوه مكان الهارب. صدقه قائد الشرطة وأطلقه، لكن شيئا في نفسه قال له: ردوا لي الملاح.\n\nلو كنت مكان قائد الشرطة، ما أول سؤال تسأله للملاح؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_التراث #بغداد #قصص_وعبر #الفراسة\n\n━━━━━━━━━━━━\n\n🏮 Twenty prisoners at night.. and in the morning there must still be twenty\n\nA tale from the old Arabic books, told by Judge al-Tanukhi about Baghdad more than a thousand years ago. One prisoner slips away at midnight, and the frightened guards seize a boatman under the bridge to fill his place. The chief of police believes the boatman and lets him go, but something in his heart says: bring him back.\n\nIf you were the chief, what would be your first question? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Baghdad #IslamicHistory"
+    },
+    {
+     "label": "Note",
+     "text": "«السجين العشرون» · قصص حقيقية · t07r\nالراوي علي التميمي\nRecording 3011.3–3609.0 s · Baghdad, year 350 of the Hijra: of twenty condemned men one escapes at night, and the frightened guards seize an innocent-looking boatman under the bridge to make up the number. The police chief believes the boatman and frees him, but something about the man troubles him; he calls him back and patiently draws out the truth: at sunset he had taken a mother in his boat, she had cried « fear God », and he had thrown her into the river. No one had seen it, and God brought him to justice by the hand of men who meant only to save themselves.\n\nFor the reviewer: The confession is shortened: the film says less than the teller (crimes against the two daughters are left out). No execution, no violence in the picture.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-tamimi",
+    "reel-9x16",
+    "shadow_play",
+    "t07r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "t07r · stories_tamimi · video sha256 10c55917de3b",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t07r/pub/qisas_t07r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t07r/pub/qisas_t07r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t07r/pub/qisas_t07r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t07r/pub/qisas_t07r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "e04w",
+  "e04r",
+  "t07w",
+  "t07r"
+ ],
+ "_video_sha256": {
+  "e04w": "b9389ace1a6efdccc60debf5b3f071b2857d2c6c1299e0b48d9295dc0241843c",
+  "e04r": "6f14de295e90afbe3204f1f5a21247b5eda3c11a3e7d30535ad7460ec5b43aa5",
+  "t07w": "152ffeaa0dc5427f2013e24d2b1b71eaf4eb1c55cb2b5da3169a521236b97fc9",
+  "t07r": "10c55917de3b54aaabf2698f6a69881f807897674ab88f624f64ca57bfb6f305"
+ }
+}
