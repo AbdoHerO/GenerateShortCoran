@@ -62,7 +62,7 @@ async function setup(K_, D) {
     { a: T.load, b: T.by, ...R, id: 'b1', cam: (u) => ({ x: L(-0.3, 0.3, u), z: L(0, 0.8, io(u)), yaw: L(-1.0, 0.6, u), pitch: L(1.2, 1.8, u), zoom: L(1.10, 1.16, u) }), cast: walk('up', T.load, UP) },
     { a: T.by, b: T.hull, ...R, id: 'b2', focus: { dist: 3.5, k: 1.0 }, cam: (u) => ({ x: L(-0.16, 0.30, u), y: 0, yaw: L(-0.8, 0.8, u), pitch: L(-1.0, -0.6, u), zoom: 1.02 }), cast: walk('by', T.by, BY) },
     { a: T.hull, b: T.men, ...R, id: 'b1', cam: (u) => ({ x: L(-0.2, 0.2, u), y: L(0, 0.5, io(u)), z: L(2.0, 3.4, io(u)), yaw: L(-5.0, -6.0, io(u)), pitch: L(6.0, 7.4, io(u)), zoom: L(1.40, 1.46, io(u)) }) },
-    { a: T.men, b: T.say, ...R, id: 'b2', focus: { dist: 5, k: 0.8 }, cam: (u) => ({ x: L(0.30, -0.16, io(u)), y: L(0, 0.12, io(u)), z: L(0, 0.35, io(u)), yaw: L(0.8, -0.6, io(u)), pitch: L(-0.4, 0.4, io(u)), zoom: 1.04 }) },
+    { a: T.men, b: T.say, ...R, id: 'b2', focus: { dist: 5, k: 0.8 }, cam: (u) => ({ x: L(0.05, -0.04, io(u)), y: L(0, 0.05, io(u)), z: L(0, 0.10, io(u)), yaw: L(-3.2, 2.8, io(u)), pitch: L(-1.2, 0.8, io(u)), zoom: 1.24 }) },     // the joints of the boards are 3 m away: the camera turns, it hardly travels
     { a: T.say, b: T.still, ...R, id: 'b1', cam: (u) => aim(st('nuh_yard_ramp'), 'b1', { x: L(0.2, 0, u), z: L(0.6, 1.2, io(u)), zoom: L(1.12, 1.18, io(u)) }, [HERE[0], HERE[1], 0.9], L(400, 370, u), 905),
       cast: (t) => [him(HERE, t, { say: 0.35 * talk(K, own(t), own(last.start), own(T.still)) })] },
     { a: T.still, b: dur + 1, ...R, id: 'b1', layers: ['water', 'back', 'far', 'shipb', 'ship', 'poles', 'ramp', 'front'], world: (t) => ({ z: -tide(t) }), water: (t) => flat.at(own(t) + 90, { ...MUD, deep: '#6f6552', crest: '#8b8068', foamK: 0.5, ripple: 0.4 }),
