@@ -135,11 +135,29 @@
   "pull",
   "reach",
   "beckon",
-  "stop"
+  "stop",
+  "pat",
+  "hold_hand",
+  "help_up",
+  "cradle",
+  "eat",
+  "pour",
+  "knock",
+  "drive",
+  "write",
+  "work",
+  "wipe_tears",
+  "startle",
+  "call_out",
+  "listen",
+  "look_up",
+  "doze"
  ],
  "poses": [
   "stand",
-  "sit"
+  "sit",
+  "crouch",
+  "lie"
  ],
  "verbs": {
   "walk_to": "who, x, [dur]",
@@ -150,7 +168,7 @@
   "face": "who, dir (1 right | -1 left)",
   "gesture": "who, g, dur",
   "talk": "who, dur",
-  "pose": "who, p (stand|sit)",
+  "pose": "who, p (stand|sit|crouch|lie), [seat: height in px of what they lie or sit on]",
   "show": "who | id",
   "hide": "who | id",
   "prop": "id, state, [dur]",
@@ -168,7 +186,8 @@
   "focus": "on (actor id, prop id or set), [dur]: pull the focus",
   "slow": "dur, [to 0..1, default 0.04]: the world almost stops (dust, fire, water); at most once in a film",
   "light": "to 0..1.3, [dur]: the set's light goes down or up",
-  "call": "x, y: the call to prayer as rings of light from a minaret (mosque_out, street, rooftop or a window only)"
+  "call": "x, y: the call to prayer as rings of light from a minaret (mosque_out, street, rooftop or a window only)",
+  "hug": "who, with, [dur]: two men, two women, or a parent and a child (never a man and a woman)"
  },
  "icons": [
   "dots",

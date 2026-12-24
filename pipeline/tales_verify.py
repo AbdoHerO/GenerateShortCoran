@@ -26,6 +26,10 @@ def film(sb, dur, ws, E):
         if t1 - s["at"] > SCENE_MAX: E(f"scene {i} at {s['at']} lasts {t1 - s['at']:.0f} s (max {SCENE_MAX:.0f}): the picture must move on")
         for b in s.get("beats", []):
             if b.get("do") == "enter" and b.get("from") not in ("left", "right"): E(f"scene {i}: enter without from left|right at {b.get('at')}")
+            if b.get("do") == "hug":
+                ka, kb = (sb["cast"].get(b.get(k), {}).get("kind") for k in ("who", "with"))
+                if not ka or not kb: E(f"scene {i}: hug at {b.get('at')} needs who and with")
+                elif "boy" not in (ka, kb) and "girl" not in (ka, kb) and (ka in PV.FEMALE) != (kb in PV.FEMALE): E(f"scene {i}: a man and a woman never touch (hug at {b.get('at')})")
             if b.get("do") == "exit" and b.get("to") not in ("left", "right"): E(f"scene {i}: exit without to left|right at {b.get('at')}")
         # people on stage at once: each needs room to be seen
         xs = sorted((c.get("x", 540), k) for k, c in s.get("cast", {}).items() if not c.get("hidden"))

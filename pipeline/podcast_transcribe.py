@@ -53,8 +53,12 @@ def run(model, audio, start, dur, beam, prompt=None):
 
 def model_for(cfg):
     from faster_whisper import WhisperModel
-    return WhisperModel(cfg["model"], device="cpu", compute_type=cfg.get("compute_type", "int8"),
-                        cpu_threads=int(os.environ.get("ASR_THREADS") or os.cpu_count() or 4))   # ASR_THREADS=2 to run two lanes
+    m = WhisperModel(cfg["model"], device="cpu", compute_type=cfg.get("compute_type", "int8"),
+                     cpu_threads=int(os.environ.get("ASR_THREADS") or os.cpu_count() or 4))   # ASR_THREADS=2 to run two lanes
+    if sys.platform == "linux":                   # large-v3 is converted to int8 while loading: give the 3 GB it needed for that back
+        import ctypes
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    return m
 
 
 def pass1(project, src, audio):

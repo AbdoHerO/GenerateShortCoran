@@ -87,7 +87,7 @@ const OFF_L = -300, OFF_R = 1380, WIDE_L = -760, WIDE_R = 1840, KS = { boy: 0.64
 const SEAT = { chair: 60, bench: 60 }, SOFT_SEAT = { home: 60, bedroom: 60, hospital: 60 };
 const mkActor = (id, meta, t0, c) => ({
   id, kind: meta.kind || 'man', look: meta.look || 1, ks: KS[meta.kind] || 1, seed: hash(id.charCodeAt(0) * 13) * 6, depth: c.depth ?? 0, elder: /^elder/.test(meta.kind || ''),
-  x: [[t0, c.x ?? 540]], dir: [[t0, c.dir ?? 1]], gest: [], sit: [[t0, c.pose === 'sit' ? 1 : 0]], a: [[t0, c.hidden ? 0 : 1]], runs: [], talks: [], seatH: 60 });
+  x: [[t0, c.x ?? 540]], dir: [[t0, c.dir ?? 1]], gest: [], sit: [[t0, c.pose === 'sit' ? 1 : 0]], low: [[t0, c.pose === 'crouch' ? 1 : 0]], lie: [[t0, c.pose === 'lie' ? 1 : 0]], a: [[t0, c.hidden ? 0 : 1]], runs: [], talks: [], seatH: 60 });
 
 // a wide frame would see the start of an entrance: lengthen the walk back to WIDE_L / WIDE_R at the same pace. When the scene
 // is too young for that, the actor is already on the way when the scene opens.
@@ -110,8 +110,8 @@ function compile() {
       if (SEAT[p.kind]) seats.push([p.x ?? 540, SEAT[p.kind] * (p.s ?? 1)]);
     }
     const seatAt = (x) => { const n = seats.filter((s) => Math.abs(s[0] - x) < 150).sort((a, b) => Math.abs(a[0] - x) - Math.abs(b[0] - x))[0]; return n ? n[1] : sc.set === 'majlis' || sc.set === 'mosque_in' ? 14 : SOFT_SEAT[sc.set] ?? 14; };
-    for (const [id, c] of Object.entries(sc.cast || {})) { actors[id] = mkActor(id, D.cast[id] || {}, t0, c); if (c.pose === 'sit') actors[id].seatH = seatAt(c.x ?? 540); }
-    for (const b of sc.beats || []) for (const who of [b.who, b.from, b.to]) if (who && !actors[who] && D.cast[who]) actors[who] = mkActor(who, D.cast[who], t0, { x: OFF_R, dir: -1, hidden: true });
+    for (const [id, c] of Object.entries(sc.cast || {})) { actors[id] = mkActor(id, D.cast[id] || {}, t0, c); if (c.pose === 'sit' || c.pose === 'lie') actors[id].seatH = c.seat ?? seatAt(c.x ?? 540); }
+    for (const b of sc.beats || []) for (const who of [b.who, b.from, b.to, b.with]) if (who && !actors[who] && D.cast[who]) actors[who] = mkActor(who, D.cast[who], t0, { x: OFF_R, dir: -1, hidden: true });
     const S = { ...sc, i, t0, t1, actors, props, seats, shots: [], focus: [], slow: [], lights: [[t0, sc.light ?? 1]], ui: { bubbles: [], fx: [], labels: [], counters: [], shakes: [], moods: [], waves: [] } };
     const c0 = typeof sc.camera === 'string' ? { shot: sc.camera } : sc.camera || {};
     S.shots.push({ t0, cut: true, shot: c0.shot || 'wide', on: c0.on ?? null, angle: c0.angle || 'eye', side: c0.side ?? 0, drift: c0.drift || 'in', dur: 0.01 });
@@ -121,7 +121,7 @@ function compile() {
       const cur = keyed(A.x, t), d = dur ?? Math.max(0.5, Math.abs(x - cur) / ((run ? 330 : A.elder ? 105 : 150) * A.ks ** 0.5));
       if (Math.abs(x - cur) > 2) setDir(A, t, x > cur ? 1 : -1);
       ramp(A.x, t, x, d); if (run) A.runs.push([t, t + d]);
-      if (keyed(A.sit, t) > 0.01) ramp(A.sit, t - 0.01, 0, 0.5);
+      for (const q of [A.sit, A.low, A.lie]) if (keyed(q, t) > 0.01) ramp(q, t - 0.01, 0, 0.5);
       return d;
     };
     for (const b of (sc.beats || []).slice().sort((p, q) => p.at - q.at)) {
@@ -135,7 +135,11 @@ function compile() {
         case 'face': if (A) setDir(A, t, b.dir >= 0 ? 1 : -1); break;
         case 'gesture': if (A) A.gest.push([t, t + (dur ?? 1.6), b.g]); break;
         case 'talk': if (A) { A.gest.push([t, t + (dur ?? 2), 'talk']); A.talks.push([t, t + (dur ?? 2)]); } break;
-        case 'pose': if (A) { if (b.p === 'sit') { A.seatH = seatAt(keyed(A.x, t)); ramp(A.sit, t, 1, 0.7); } else ramp(A.sit, t, 0, 0.6); } break;
+        case 'pose': if (A) { if (b.p === 'sit' || b.p === 'lie') A.seatH = b.seat ?? seatAt(keyed(A.x, t));
+          for (const [q, p, d] of [[A.sit, 'sit', 0.7], [A.low, 'crouch', 0.6], [A.lie, 'lie', 0.9]]) if (b.p === p) ramp(q, t, 1, dur ?? d); else if (p === 'sit' || keyed(q, t) > 0) ramp(q, t, 0, dur ?? 0.6); } break;
+        case 'hug': { const B = actors[b.with]; if (A && B) {   // two people meet: close the distance, face each other, arms round each other (a grown-up crouches to a child)
+          const d = dur ?? 3, xa = keyed(A.x, t), xb = keyed(B.x, t), big = Math.max(A.ks, B.ks), gap = 92 * (A.ks + B.ks) / 2, m = (xa + xb) / 2, sg = xa < xb ? 1 : -1;
+          for (const [P0, x1, dr] of [[A, m - sg * gap / 2, sg], [B, m + sg * gap / 2, -sg]]) { ramp(P0.x, t, x1, 0.55); setDir(P0, t, dr); P0.gest.push([t + 0.3, t + d, 'hug']); if (P0.ks === big && A.ks !== B.ks && Math.min(A.ks, B.ks) < 0.8) { ramp(P0.low, t + 0.1, 1, 0.5); ramp(P0.low, t + d - 0.1, 0, 0.6); } } } break; }
         case 'show': if (A) ramp(A.a, t, 1, dur ?? 0.4); else if (P) ramp(P.a, t, 1, dur ?? 0.4); break;
         case 'hide': if (A) ramp(A.a, t, 0, dur ?? 0.4); else if (P) ramp(P.a, t, 0, dur ?? 0.4); break;
         case 'prop': if (P) ramp(P.st, t, b.state, dur ?? 1); break;
@@ -187,10 +191,11 @@ function actorState(A, t, tau) {
     pose = blendPose(pose, gestureOver(name, t + A.seed), clamp(sm(w) * over)); gesture = name;
   }
   if (A.elder) pose.lean += 0.07;
-  const sit = keyed(A.sit, t) * (1 - walking);
+  const sit = keyed(A.sit, t) * (1 - walking), low = keyed(A.low, t) * (1 - walking), lie = keyed(A.lie, t);
   pose = seatLegs(pose, sit, 0, A.seatH);
+  if (low > 0) Object.assign(pose, { tNear: lerp(pose.tNear, 1.62, low), kNear: lerp(pose.kNear, 1.95, low), tFar: lerp(pose.tFar, 0.35, low), kFar: lerp(pose.kFar, 1.75, low), lean: pose.lean + 0.1 * low, drop: Math.max(pose.drop || 0, 62 * low) });
   const talk = Math.max(0, ...A.talks.map(([a, b]) => env(t, a, b, 0.2, 0.2)));
-  return { id: A.id, kind: A.kind, look: A.look, ks: A.ks, seed: A.seed, depth: A.depth, x, dir, flip, walking, run, phase, sit, seatH: A.seatH, pose, talk, gesture, alpha: keyed(A.a, t),
+  return { id: A.id, kind: A.kind, look: A.look, ks: A.ks, seed: A.seed, depth: A.depth, x, dir, flip, walking, run, phase, sit, lie, seatH: A.seatH, pose, talk, gesture, alpha: keyed(A.a, t),
     h: CHAR_H * A.ks, two: A.gest.some(([a, b, g]) => TWO_HANDS.has(g) && t >= a && t <= b), held: [] };
 }
 const holderAt = (p, t) => { let h = null; for (const [tk, v] of p.holder) if (tk <= t) h = v; return h; };
