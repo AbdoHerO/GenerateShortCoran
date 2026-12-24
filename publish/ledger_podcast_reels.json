@@ -2793,6 +2793,22 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy1sx0n6067v0utjaie9u6d7",
   "video_sha256": "e76bd82ce251b460c058f2246273fe7d3680984345c2f7686c617aa44cb9a608"
  },
+ "t05r": {
+  "creative": "قصص حقيقية - رقم في المنام - t05r",
+  "import_id": "cmy1wlfn905ok3dqbop553h9s",
+  "published_at": "2026-12-24T18:58:09+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1xbrkf06ku0utjr464e1ua",
+  "video_sha256": "4b9ed305a7bc5086b1c0e9ff949fff486a44dc92112de401f6505daa00d35027"
+ },
+ "t05w": {
+  "creative": "قصص حقيقية - رقم في المنام - t05w",
+  "import_id": "cmy1wlfn905ok3dqbop553h9s",
+  "published_at": "2026-12-24T18:58:09+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1x8nj306ke0utjo34gk8io",
+  "video_sha256": "17ee5e6053cafef0b18659589528a94638620e62297f89462a635b017f3030ed"
+ },
  "t06r": {
   "creative": "قصص حقيقية - الحافلة الثانية - t06r",
   "import_id": "cmy1kbb6e05l43dqbgcpz271a",
@@ -2800,6 +2816,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy1kky6z05vo0utjy4u2u77n",
   "video_sha256": "7b684e70c43df47fc18b628b9bffcdb99224be23ea629917b659b954ddad587f"
+ },
+ "t06r@v2": {
+  "creative": "قصص حقيقية - الحافلة الثانية - t06r - v2",
+  "import_id": "cmy1xcm0v05p53dqblx7trs4l",
+  "published_at": "2026-12-24T19:05:06+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1xks5v06mm0utj09ctrc4c",
+  "video_sha256": "30b5af3ae8377eaa756f1650b499708bc530a816fc79030c87f0b5ea10eaba4c"
  },
  "t06w": {
   "creative": "قصص حقيقية - الحافلة الثانية - t06w",
