@@ -287,6 +287,10 @@ works, the 5 styles).
   1–19 March 2027, h01–h16 from 20 March to 4 April, b01–b17 without b09 on 5–20 April. b09 (Ramadan) posts on 7 Feb 2027
   at 18:00 UTC, beside the usual slots. Plans: `publish/schedule/plan-2027-0[234]-…`. State and method: `docs/podcast_reels/CINEMATIC_PRODUCTION.md`; notes for the human reviewer:
   `podcast/<project>/REVIEW.md`.
+- **Five more cinematic podcasts (owner, 2026-12-23), last reels being built on 2026-12-24:** «التحرر من الغفلة» (`fahem_54`, 17 reels),
+  «القوة النفسية» (`badwaraq_quwwa`, 17), «حكاية العلم» (`fanjan_hadara`, 16), «صمم حياتك» (`fanjan_design`, 16) and
+  «القضاء والقدر» (`harami_qadar`, 15): 81 drafts with captions, **not in the calendar yet** (the owner decides). A scholar
+  should hear d01, d04, d08, d13 and d15 before publication. State: `docs/podcast_reels/CINEMATIC_PRODUCTION.md`.
 - **Calendar (owner, 2026-12-22):** the 28 «تذوق العبادات» reels post one a day at 16:00 UTC from 1 to 28 Feb 2027,
   after the Fanjan reels (c38 on 27 Jan), on Facebook, Instagram, TikTok and YouTube (title «<reel title> | تذوق
   العبادات»). `pipeline/podcast_schedule.py <project> --from <date>` planned them; plan and state:

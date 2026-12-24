@@ -1,0 +1,185 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261224-004101.zip",
+ "badges": [
+  {
+   "name": "القضاء والقدر",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "القضاء والقدر - تهنئة لكل بيت - d01",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القضاء والقدر/سينما بعمق",
+   "badges": [
+    "القضاء والقدر",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«تهنئة لكل بيت» · سلسلة القضاء والقدر\nد. عبدالرحمن الحرمي · بودكاست محفوف\nالقضاء والقدر: بين الإيمان والعمل | د. عبدالرحمن الحرمي\nEpisode time 186.8–247.3 s · When you start the morning thanking Allah for what other people were given, there is no room left for envy: you are glad for everyone who has something and you share the load of everyone who is worried.\n\nAudio rights: Owned by the show that recorded it. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "harami-qadar",
+    "cinematic_25d",
+    "d01"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "d01 · harami_qadar · video sha256 86629f69c34e",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d01/pub/alaqat_d01.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d01/pub/alaqat_d01_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d01/pub/alaqat_d01_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d01/pub/alaqat_d01_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القضاء والقدر - لص تذكر الوليمة - d10",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القضاء والقدر/خيال الظل",
+   "badges": [
+    "القضاء والقدر",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«لص تذكر الوليمة» · سلسلة القضاء والقدر\nد. عبدالرحمن الحرمي · بودكاست محفوف\nالقضاء والقدر: بين الإيمان والعمل | د. عبدالرحمن الحرمي\nEpisode time 6105.6–6157.8 s · A thief orders his gang out of a house because he remembers he once ate at its owner's table; so how should we behave with the One whose bounty we eat from every day?\n\nAudio rights: Owned by the show that recorded it. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "harami-qadar",
+    "shadow_play",
+    "d10"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "d10 · harami_qadar · video sha256 415cdac8778f",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d10/pub/alaqat_d10.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d10/pub/alaqat_d10_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d10/pub/alaqat_d10_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d10/pub/alaqat_d10_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القضاء والقدر - حزن يحمله اثنان - d12",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القضاء والقدر/سينما بعمق",
+   "badges": [
+    "القضاء والقدر",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«حزن يحمله اثنان» · سلسلة القضاء والقدر\nد. عبدالرحمن الحرمي · بودكاست محفوف\nالقضاء والقدر: بين الإيمان والعمل | د. عبدالرحمن الحرمي\nEpisode time 6461.2–6508.7 s · With a grieving person, first say I feel your pain, because pain shared is divided by two; only then does the door open for words about the decree.\n\nAudio rights: Owned by the show that recorded it. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "harami-qadar",
+    "cinematic_25d",
+    "d12"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "d12 · harami_qadar · video sha256 b4872bd86691",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d12/pub/alaqat_d12.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d12/pub/alaqat_d12_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d12/pub/alaqat_d12_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d12/pub/alaqat_d12_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "d01",
+  "d10",
+  "d12"
+ ],
+ "_video_sha256": {
+  "d01": "86629f69c34eeedde8863cfa7119ecfb9b893d14bd1e46c5c78479c66cb98564",
+  "d10": "415cdac8778fb1584d31b93965119bfe04236c038a164b1570b1b03ca92554f9",
+  "d12": "b4872bd86691f38920ccdeae15a276a9a07cc6b9364e13e5d39eac31134540b7"
+ }
+}

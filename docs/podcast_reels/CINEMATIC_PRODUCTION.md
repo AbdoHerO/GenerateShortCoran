@@ -40,16 +40,24 @@ transcription and builds running, schedule the resume at that window's reset + 1
 26 Dec 2026, 17:00 UTC. Keep the writers' reading short and give one writer 8–10 clips.
 
 ## State of the second batch
-Updated 2026-12-23 18:56 UTC. Live numbers: `podcast/<project>/PROGRESS.md`.
+Updated 2026-12-24 00:45 UTC: 77 of the 81 reels are built; **still to build and upload: d03, d05, d07, d14 and a11 « - v2 »**. Live numbers: `podcast/<project>/PROGRESS.md`.
 
-| Project | Clips | Storyboards | Captions | Builds and uploads |
-|---|---|---|---|---|
-| `fahem_54` | 17 | 17, all PASSED | 17 | running |
-| `badwaraq_quwwa` | 17 | 17, all PASSED | 17 | running |
-| `fanjan_hadara` | 16 | 16, all PASSED | 16 | after `badwaraq_quwwa` |
-| `fanjan_design` | 16 | 16 PASSED | done | after `fanjan_hadara` |
-| `harami_qadar` | 15 | 15 PASSED | done | last |
+| Project | Series | Clips | Storyboards | Captions | Builds and uploads |
+|---|---|---|---|---|---|
+| `fahem_54` | «التحرر من الغفلة» | 17 | 17, all PASSED | 17 | **done, all 17 uploaded** |
+| `badwaraq_quwwa` | «القوة النفسية» | 17 | 17, all PASSED | 17 | **done, all 17 uploaded** (n12 « - v2 ») |
+| `fanjan_hadara` | «حكاية العلم» | 16 | 16, all PASSED | 16 | **all 16 uploaded** (a06 « - v2 »; a11 « - v2 » to come) |
+| `fanjan_design` | «صمم حياتك» | 16 | 16, all PASSED | 16 | **done, all 16 uploaded** |
+| `harami_qadar` | «القضاء والقدر» | 15 | 15, all PASSED | 15 | running (last four) |
 
+What to do next: the owner reviews the drafts (`podcast/<project>/REVIEW.md`); the 81 reels are **not** in the publishing
+calendar yet (the 16:00 slot is taken until 20 April 2027): the owner decides when. Lessons of this batch:
+- **Caption lines:** a new line starts after 4 words, 24 letters, a pause over 0.35 s, or a word ending in `.` `؟` `!`. Read the
+  captions line by line: the name of Allah must not hang from the previous sentence («ولا أعرف الساساني الله»). A `caption_fix`
+  that adds «.» to the word before it forces the break (a06, n12, d06).
+- **Shadow theatre, set `void`:** its wall has a big rosette in the middle. A person standing at the centre seems to wear a
+  halo: use another set or move the person (d13, a11).
+- Before starting a lane again, check `out/podcast/queue.log`: a clip that the other lane has just redrawn must not be built twice.
 - After each writer: print the captions, view the previews, write `captions.json` (Arabic first) and `REVIEW.md`, commit.
 - `fanjan_hadara`: the facts were checked outside (notes in each clip's `review`); a caption must give his own theories as his.
 - `harami_qadar`: creed. A scholar should hear d01, d04, d08, d13 and d15 before publication (see each clip's `review`). In d04 the
