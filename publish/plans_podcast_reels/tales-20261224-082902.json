@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-082902.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - وعد الطبيب - t02w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_tamimi",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "قال لأم تبكي على ابنتها: ستدعينني إلى عرسها.. ثم دخل غرفة العمليات"
+    },
+    {
+     "label": "YouTube description",
+     "text": "سئل جراح قلب معروف عن موقف يفرح كلما تذكره، فعاد إلى ممر في المستشفى وامرأة واقفة تبكي بكاء مرا. ابنتها في الثالثة، والأطباء يقولون لها: استعدي. كان في طريقه إلى مواعيده، فلماذا توقف؟ وماذا قال لها قبل أن يدخل غرفة العمليات؟\n\nقصة عن كلمة طيبة تقال في أصعب ساعة، وعن طبيب عمل بيديه ودعا بقلبه، وعن رجاء في الله لا ينقطع مهما ضاقت الأرقام.\n\n⏱️ فصول القصة:\n0:00 سؤال في مجلس\n0:27 امرأة تبكي في الممر\n1:02 استعدي\n1:37 غرفة الطفلة\n2:08 وعد أمام الباب\n2:26 ساعات من الانتظار\n3:11 رقم يتصل منذ يومين\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA well-known heart surgeon is asked for the moment that still fills him with joy. He goes back to a hospital corridor, where a mother is weeping: her three-year-old daughter is behind the door, and she has been told to prepare for the worst. He was on his way to his appointments, but he stopped. A true story about one kind sentence, a team that worked and prayed, and hope in God.\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصص مؤثرة, قصص وعبر, قصة طبيب, جراح قلب, قصة أم, وعد في المستشفى, الأمل بالله, جبر الخواطر, الدعاء, رسوم متحركة, true stories, Islamic stories, surgeon story, hope"
+    },
+    {
+     "label": "Note",
+     "text": "«وعد الطبيب» · قصص حقيقية · t02w\nالراوي علي التميمي\nRecording 660.1–924.1 s · A famous heart surgeon passes a woman weeping in the corridor: her three-year-old daughter is given up by the team. He takes the operation with a chance of 10 to 15 % and tells the mother: « God willing, you will invite me to her wedding. » Nineteen years later an insistent caller wakes him: it is the mother, and the wedding is on Thursday.\n\nFor the reviewer: Illness of a child: discreet, no operation. The thanks to God are suggested, no worship acted out.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-tamimi",
+    "desktop-16x9",
+    "cinematic_25d",
+    "t02w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "t02w · stories_tamimi · video sha256 476feb07154c",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t02w/pub/qisas_t02w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t02w/pub/qisas_t02w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t02w/pub/qisas_t02w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t02w/pub/qisas_t02w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - وعد الطبيب - t02r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_tamimi",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🎈 أم تبكي في ممر المستشفى.. وجراح يمر بها وهو مستعجل\n\nقالوا لها: استعدي، ابنتك لن تعيش. عمرها ثلاث سنوات، وليس لأمها بعد الله غيرها. كان الجراح ذاهبا إلى مواعيده وعملياته، لكنه توقف، ثم قال لها جملة واحدة لم تتوقعها ودخل غرفة العمليات.\n\nما الكلمة التي قيلت لك في شدتك ولم تنسها إلى اليوم؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #الأمل_بالله #الأم #جبر_الخواطر\n\n━━━━━━━━━━━━\n\n🎈 A mother weeps in a hospital corridor, and a surgeon in a hurry walks past her\n\nThey told her to prepare herself: her little girl would not live. The child was three, and after God she was all her mother had. The surgeon was on his way to his appointments, but he stopped, said one sentence she never expected, and went into the operating room.\n\nWhich words, said to you in a hard hour, have you never forgotten? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Hope #Mother #Kindness"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🎈 أم تبكي في ممر المستشفى.. وجراح يمر بها وهو مستعجل\n\nقالوا لها: استعدي، ابنتك لن تعيش. عمرها ثلاث سنوات، وليس لأمها بعد الله غيرها. كان الجراح ذاهبا إلى مواعيده وعملياته، لكنه توقف، ثم قال لها جملة واحدة لم تتوقعها ودخل غرفة العمليات.\n\nما الكلمة التي قيلت لك في شدتك ولم تنسها إلى اليوم؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #الأمل_بالله #الأم #جبر_الخواطر\n\n━━━━━━━━━━━━\n\n🎈 A mother weeps in a hospital corridor, and a surgeon in a hurry walks past her\n\nThey told her to prepare herself: her little girl would not live. The child was three, and after God she was all her mother had. The surgeon was on his way to his appointments, but he stopped, said one sentence she never expected, and went into the operating room.\n\nWhich words, said to you in a hard hour, have you never forgotten? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Hope #Mother #Kindness"
+    },
+    {
+     "label": "YouTube title",
+     "text": "وعد الطبيب | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🎈 أم تبكي في ممر المستشفى.. وجراح يمر بها وهو مستعجل\n\nقالوا لها: استعدي، ابنتك لن تعيش. عمرها ثلاث سنوات، وليس لأمها بعد الله غيرها. كان الجراح ذاهبا إلى مواعيده وعملياته، لكنه توقف، ثم قال لها جملة واحدة لم تتوقعها ودخل غرفة العمليات.\n\nما الكلمة التي قيلت لك في شدتك ولم تنسها إلى اليوم؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #الأمل_بالله #الأم #جبر_الخواطر\n\n━━━━━━━━━━━━\n\n🎈 A mother weeps in a hospital corridor, and a surgeon in a hurry walks past her\n\nThey told her to prepare herself: her little girl would not live. The child was three, and after God she was all her mother had. The surgeon was on his way to his appointments, but he stopped, said one sentence she never expected, and went into the operating room.\n\nWhich words, said to you in a hard hour, have you never forgotten? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Hope #Mother #Kindness"
+    },
+    {
+     "label": "Note",
+     "text": "«وعد الطبيب» · قصص حقيقية · t02r\nالراوي علي التميمي\nRecording 660.1–924.1 s · A famous heart surgeon passes a woman weeping in the corridor: her three-year-old daughter is given up by the team. He takes the operation with a chance of 10 to 15 % and tells the mother: « God willing, you will invite me to her wedding. » Nineteen years later an insistent caller wakes him: it is the mother, and the wedding is on Thursday.\n\nFor the reviewer: Illness of a child: discreet, no operation. The thanks to God are suggested, no worship acted out.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-tamimi",
+    "reel-9x16",
+    "cinematic_25d",
+    "t02r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "t02r · stories_tamimi · video sha256 e7f061aa1e21",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t02r/pub/qisas_t02r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t02r/pub/qisas_t02r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t02r/pub/qisas_t02r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t02r/pub/qisas_t02r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "t02w",
+  "t02r"
+ ],
+ "_video_sha256": {
+  "t02w": "476feb07154c5fd57cfd747775363ca0a25d3a8412022496593e83073a223277",
+  "t02r": "e7f061aa1e2142dd63180138caeeebf497a71eb60b4f7df56fe8f9bef5286466"
+ }
+}

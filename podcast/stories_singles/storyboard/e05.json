@@ -3565,9 +3565,12 @@
     {
      "at": 127.2,
      "do": "shot",
-     "shot": "medium",
-     "on": "W3",
-     "side": -0.3,
+     "shot": "full",
+     "on": [
+      "W3",
+      "E"
+     ],
+     "side": 0.2,
      "drift": "in"
     },
     {
@@ -3582,17 +3585,6 @@
      "who": "E",
      "g": "listen",
      "dur": 2.4
-    },
-    {
-     "at": 129.9,
-     "do": "shot",
-     "shot": "full",
-     "on": [
-      "W3",
-      "E"
-     ],
-     "side": 0.2,
-     "drift": "in"
     },
     {
      "at": 130.6,

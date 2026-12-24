@@ -3,7 +3,7 @@
  "style": "shadow_play",
  "title": "شاة من القطيع",
  "summary": "Evening on a desert road: a traveller, who is never on screen, has stopped beside a flock; a kneeling camel, a waterskin and an open purse stand for him. A poor shepherd looks at the coins, thinks of the man who trusts him, bows his head, and the one sheep that had wandered off comes back to his hand.",
- "thumb_at": 38.9,
+ "thumb_at": 36.5,
  "emphasis": [
   "الذئب",
   "الحاجة",
@@ -183,16 +183,6 @@
      "s": 0.9,
      "state": 0,
      "hidden": true
-    },
-    {
-     "id": "st",
-     "kind": "rope",
-     "x": 840,
-     "y": 0,
-     "x2": 840,
-     "y2": 560,
-     "s": 0.5,
-     "depth": 0.05
     },
     {
      "id": "one",
@@ -499,13 +489,9 @@
     {
      "at": 16.9,
      "do": "shot",
-     "shot": "full",
+     "shot": "wide",
      "side": -0.3,
-     "drift": "left",
-     "on": [
-      "s1",
-      "s3"
-     ]
+     "drift": "left"
     },
     {
      "at": 17.1,
@@ -566,16 +552,6 @@
      "x": 385,
      "s": 0.9,
      "state": 1
-    },
-    {
-     "id": "st",
-     "kind": "rope",
-     "x": 840,
-     "y": 0,
-     "x2": 840,
-     "y2": 560,
-     "s": 0.5,
-     "depth": 0.05
     },
     {
      "id": "one",
@@ -656,8 +632,8 @@
     {
      "at": 22.5,
      "do": "shot",
-     "shot": "medium",
-     "side": 0.3,
+     "shot": "detail",
+     "side": 0,
      "drift": "in",
      "on": "pu"
     }
@@ -827,16 +803,6 @@
      "x": 330,
      "s": 0.8,
      "state": 1
-    },
-    {
-     "id": "st",
-     "kind": "rope",
-     "x": 800,
-     "y": 0,
-     "x2": 800,
-     "y2": 560,
-     "s": 0.5,
-     "depth": 0.05
     },
     {
      "id": "one",

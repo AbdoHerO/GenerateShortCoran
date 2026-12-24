@@ -372,15 +372,16 @@
   {
    "at": 0,
    "set": "mosque_out",
-   "variant": {"open": true},
+   "variant": {
+    "open": true
+   },
    "mood": "dusk",
    "transition": "cut",
    "light": 1.0,
    "camera": {
-    "shot": "close",
-    "on": "ct",
-    "side": 0.3,
-    "drift": "in"
+    "shot": "wide",
+    "side": -0.3,
+    "drift": "left"
    },
    "cast": {
     "A": {
@@ -451,13 +452,6 @@
      "who": "A",
      "g": "look_up",
      "dur": 0.8
-    },
-    {
-     "at": 1.5,
-     "do": "shot",
-     "shot": "wide",
-     "side": -0.3,
-     "drift": "left"
     },
     {
      "at": 1.6,
@@ -3340,7 +3334,7 @@
    "light": 1.0,
    "camera": {
     "shot": "wide",
-    "side": -0.3,
+    "side": -0.1,
     "drift": "in"
    },
    "cast": {
@@ -3396,8 +3390,11 @@
      "at": 131.2,
      "do": "shot",
      "shot": "medium",
-     "on": "A",
-     "side": -0.35,
+     "on": [
+      "A",
+      "E3"
+     ],
+     "side": 0.35,
      "drift": "in"
     },
     {
@@ -3472,8 +3469,11 @@
    "light": 1.0,
    "camera": {
     "shot": "full",
-    "on": "A",
-    "side": -0.3,
+    "on": [
+     "A",
+     "E1"
+    ],
+    "side": 0.35,
     "drift": "in"
    },
    "cast": {
@@ -3563,7 +3563,8 @@
     {
      "id": "ct",
      "kind": "cat",
-     "x": 790
+     "x": 900,
+     "depth": 2.8
     },
     {
      "id": "k",
@@ -3652,16 +3653,14 @@
      "at": 145.5,
      "do": "walk_to",
      "who": "A",
-     "x": 1120,
-     "dur": 2.9
+     "x": 860,
+     "dur": 3.4
     },
     {
-     "at": 146.85,
-     "do": "shot",
-     "shot": "close",
-     "on": "ct",
-     "side": 0.2,
-     "drift": "none"
+     "at": 146.6,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 2.6
     }
    ]
   }

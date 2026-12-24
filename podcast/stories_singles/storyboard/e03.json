@@ -1159,9 +1159,12 @@
    "light": 1.0,
    "camera": {
     "shot": "full",
-    "on": "H",
-    "side": 0.35,
-    "drift": "left"
+    "on": [
+     "H",
+     "W"
+    ],
+    "side": 0.1,
+    "drift": "in"
    },
    "cast": {
     "W": {
@@ -1240,8 +1243,11 @@
      "at": 35.25,
      "do": "shot",
      "shot": "medium",
-     "on": "H",
-     "side": 0.3,
+     "on": [
+      "H",
+      "W"
+     ],
+     "side": 0.1,
      "drift": "in"
     },
     {
@@ -3574,11 +3580,18 @@
      "who": "B",
      "g": "sad",
      "dur": 1.2
+    },
+    {
+     "at": 174.15,
+     "do": "gesture",
+     "who": "W",
+     "g": "sad",
+     "dur": 0.95
     }
    ]
   },
   {
-   "at": 174.05,
+   "at": 175.1,
    "set": "car",
    "mood": "dusk",
    "transition": "dip",
@@ -3606,11 +3619,6 @@
    },
    "props": [
     {
-     "id": "br",
-     "kind": "bread",
-     "held_by": "W"
-    },
-    {
      "id": "fl",
      "kind": "flowers",
      "x": 250,
@@ -3619,26 +3627,26 @@
    ],
    "beats": [
     {
-     "at": 174.1,
+     "at": 175.15,
      "do": "gesture",
      "who": "H",
      "g": "drive",
      "dur": 4.5
     },
     {
-     "at": 174.2,
-     "do": "gesture",
-     "who": "W",
-     "g": "eat",
-     "dur": 4.2
-    },
-    {
-     "at": 175.2,
+     "at": 175.9,
      "do": "shot",
      "shot": "wide",
      "side": 0.0,
      "drift": "out",
      "dur": 1.6
+    },
+    {
+     "at": 176.0,
+     "do": "gesture",
+     "who": "W",
+     "g": "look_up",
+     "dur": 1.2
     }
    ]
   }

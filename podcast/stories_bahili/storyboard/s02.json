@@ -1085,7 +1085,8 @@
     "A": {
      "x": 850,
      "dir": -1,
-     "pose": "sit"
+     "pose": "sit",
+     "seat": 60
     }
    },
    "props": [
@@ -1096,18 +1097,9 @@
      "state": 0
     },
     {
-     "id": "ol",
-     "kind": "oil_lamp",
-     "x": 672,
-     "state": 0.9,
-     "s": 0.8
-    },
-    {
-     "id": "bs",
-     "kind": "book_stand",
-     "x": 1040,
-     "state": 0.2,
-     "depth": 0.6
+     "id": "bd",
+     "kind": "bed",
+     "x": 850
     }
    ],
    "beats": [
