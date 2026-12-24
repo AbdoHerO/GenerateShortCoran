@@ -1,0 +1,294 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-111537.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - زيارة وداع - s04w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_bahili",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "خرج ليودع أهله قبل عملية خطيرة، فدخل في غيبوبة سنة كاملة"
+    },
+    {
+     "label": "YouTube description",
+     "text": "كان شابا يحب خدمة ذوي الإعاقة، ثم جاء يوما إلى الشيخ وفي رقبته ورم خطير، ونسبة الشفاء ضعيفة جدا. أراد أن يودع أهله في جيزان ثم يعود إلى العملية، فوقع في الطريق ما لم يكن في حسابه. فماذا حدث له بعد سنة كاملة من الغيبوبة؟\n\nتذكرنا القصة بأن الإنسان يخطط، والله يدبر الأمر بلطفه، وأن الأمل لا ينقطع مهما طال الانتظار. ونسأل الله الرحمة لمن توفوا في الحادث. هذه قصة شاب واحد كما يرويها الشيخ، وليست نصيحة طبية: كل حالة تختلف عن غيرها، والمرجع في العلاج هو الطبيب.\n\n⏱️ فصول القصة:\n0:00 مكالمة للتأكد\n0:25 ورم في الرقبة\n0:56 الطريق إلى جيزان\n1:24 سنة من الغيبوبة\n1:53 الليلة الصعبة\n2:14 ما الذي حدث؟\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA young man who loved serving people with disabilities was told that he had a dangerous tumour in his neck. Before the operation he set out to say goodbye to his family in Jizan, but an accident on the road changed everything, and he spent a whole year in a coma. The sheikh tells what happened to him after that year. This is one man's story as the sheikh tells it, not medical advice: every case is different.\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصة مؤثرة, قصة وعبرة, زيارة وداع, لطف الله, تدبير الله, قصص الشيوخ, غيبوبة سنة كاملة, جيزان, الأمل, true story, Islamic stories, coma story, faith and hope"
+    },
+    {
+     "label": "Note",
+     "text": "«زيارة وداع» · قصص حقيقية · s04w\nالشيخ عبد الرحمن الباهلي\nRecording 1846.6–2001.8 s · A young man who always served the disabled comes to the sheikh: he has a dangerous tumour in his neck, an operation with little hope and the risk of paralysis, and wants to say goodbye to his family in Jizan first. On the road his new car crashes; six people die, and an iron bar strikes him exactly on the tumour. A year of coma, without hearing, sight or speech, paralysed; then sense after sense comes back, and the tumour is gone. Who arranged this? What looked like the end was the cure.\n\nFor the reviewer: Told by the sheikh about a young man he knows and telephoned the day before; no name. Medical claims as he tells them: every case is different, no advice. Six people died in the accident: told with respect.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-bahili",
+    "desktop-16x9",
+    "cinematic_25d",
+    "s04w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "s04w · stories_bahili · video sha256 f9106f1a9788",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s04w/pub/qisas_s04w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s04w/pub/qisas_s04w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s04w/pub/qisas_s04w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s04w/pub/qisas_s04w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - زيارة وداع - s04r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_bahili",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "خرج ليودع أهله قبل عملية خطيرة، فتغير كل شيء في الطريق 🚗\n\nشاب أحب خدمة ذوي الإعاقة، ثم عرف أن في رقبته ورما خطيرا. حزم حقيبته ليزور أهله في جيزان زيارة وداع، لكن رحلته لم تسر كما أراد. قصة كما يرويها الشيخ، ولكل حالة ظروفها.\n\nهل مر بك أمر صعب ثم وجدت فيه لطفا لم تتوقعه؟\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصة_وعبرة #لطف_الله #جيزان\n\n━━━━━━━━━━━━\n\nHe left to say goodbye to his family before a dangerous operation. The road had something else waiting.\n\nA young man who loved serving people with disabilities learned that he had a dangerous tumour in his neck. He packed a suitcase for a farewell visit to his family in Jizan, but the journey did not go as he planned. The story is told as the sheikh tells it, and every case is different.\n\nHas a hard moment ever turned into a kindness you did not expect?\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #TrueStory #IslamicStories #Hope #Faith"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "خرج ليودع أهله قبل عملية خطيرة، فتغير كل شيء في الطريق 🚗\n\nشاب أحب خدمة ذوي الإعاقة، ثم عرف أن في رقبته ورما خطيرا. حزم حقيبته ليزور أهله في جيزان زيارة وداع، لكن رحلته لم تسر كما أراد. قصة كما يرويها الشيخ، ولكل حالة ظروفها.\n\nهل مر بك أمر صعب ثم وجدت فيه لطفا لم تتوقعه؟\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصة_وعبرة #لطف_الله #جيزان\n\n━━━━━━━━━━━━\n\nHe left to say goodbye to his family before a dangerous operation. The road had something else waiting.\n\nA young man who loved serving people with disabilities learned that he had a dangerous tumour in his neck. He packed a suitcase for a farewell visit to his family in Jizan, but the journey did not go as he planned. The story is told as the sheikh tells it, and every case is different.\n\nHas a hard moment ever turned into a kindness you did not expect?\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #TrueStory #IslamicStories #Hope #Faith"
+    },
+    {
+     "label": "YouTube title",
+     "text": "زيارة وداع | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "خرج ليودع أهله قبل عملية خطيرة، فتغير كل شيء في الطريق 🚗\n\nشاب أحب خدمة ذوي الإعاقة، ثم عرف أن في رقبته ورما خطيرا. حزم حقيبته ليزور أهله في جيزان زيارة وداع، لكن رحلته لم تسر كما أراد. قصة كما يرويها الشيخ، ولكل حالة ظروفها.\n\nهل مر بك أمر صعب ثم وجدت فيه لطفا لم تتوقعه؟\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصة_وعبرة #لطف_الله #جيزان\n\n━━━━━━━━━━━━\n\nHe left to say goodbye to his family before a dangerous operation. The road had something else waiting.\n\nA young man who loved serving people with disabilities learned that he had a dangerous tumour in his neck. He packed a suitcase for a farewell visit to his family in Jizan, but the journey did not go as he planned. The story is told as the sheikh tells it, and every case is different.\n\nHas a hard moment ever turned into a kindness you did not expect?\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #TrueStory #IslamicStories #Hope #Faith"
+    },
+    {
+     "label": "Note",
+     "text": "«زيارة وداع» · قصص حقيقية · s04r\nالشيخ عبد الرحمن الباهلي\nRecording 1846.6–2001.8 s · A young man who always served the disabled comes to the sheikh: he has a dangerous tumour in his neck, an operation with little hope and the risk of paralysis, and wants to say goodbye to his family in Jizan first. On the road his new car crashes; six people die, and an iron bar strikes him exactly on the tumour. A year of coma, without hearing, sight or speech, paralysed; then sense after sense comes back, and the tumour is gone. Who arranged this? What looked like the end was the cure.\n\nFor the reviewer: Told by the sheikh about a young man he knows and telephoned the day before; no name. Medical claims as he tells them: every case is different, no advice. Six people died in the accident: told with respect.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-bahili",
+    "reel-9x16",
+    "cinematic_25d",
+    "s04r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "s04r · stories_bahili · video sha256 5bbd66a9fbd4",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s04r/pub/qisas_s04r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s04r/pub/qisas_s04r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s04r/pub/qisas_s04r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s04r/pub/qisas_s04r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - سر في المنور - s05w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_bahili",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "ليلة مطر انسد فيها المنور.. فماذا وجدوا في مطبخهم عند الصباح؟"
+    },
+    {
+     "label": "YouTube description",
+     "text": "عمارة هادئة لها منور لا يلتفت إليه أحد، ومطر غزير في ليلة واحدة، وماء يرتفع حتى يدخل المطبخ. أزعجهم الأمر كثيرا، ثم قاموا في الصباح ينظفون فوجدوا بين المخلفات شيئا صغيرا لم يخطر لهم على بال. فلماذا انسد المنور في تلك الليلة بالذات؟\n\nقصة يرويها الشيخ عبد الرحمن الباهلي، ثم يتأمل فيها: ربما كان وراء هذا كله دعاء إنسان لا نعرفه. والدرس فيها هو الثقة بالله وحسن تدبيره لأمورنا، لا الخوف من الناس ولا سوء الظن بالجيران. وقد رويناها في عالم مصغر من غير إظهار أي تفاصيل عن السحر.\n\n⏱️ فصول القصة:\n0:00 المنور والمطر\n0:33 صباح التنظيف\n1:00 ربما كان هناك من يدعو\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA quiet building with a light shaft nobody ever looks at, one night of heavy rain, and water that rises until it runs into a family's kitchen. In the morning, among the rubbish, they find something they never expected. Why was the shaft blocked on that very night? Sheikh Abdulrahman Al-Bahili tells the story and wonders whether somebody's prayer may have been behind it: a story about trusting God, told as an animated miniature world.\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Tales with a Lesson» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #TalesWithALesson"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص وعبر, الثقة بالله, تدبير الله, الدعاء, قصص مؤثرة, حكاية وعبرة, عبد الرحمن الباهلي, قصة المنور, ليلة ماطرة, رسوم متحركة, trust in God, power of prayer, Islamic stories, story with a lesson, animated story"
+    },
+    {
+     "label": "Note",
+     "text": "«سر في المنور» · قصص حقيقية · s05w\nالشيخ عبد الرحمن الباهلي\nRecording 2007.5–2096.1 s · The light shaft of an apartment building is blocked, and in a heavy rain the dirty water rises until it runs into a family's kitchen. In the morning, among the rubbish, they find a small packet of plastic, wrapped and tied: the imam says it is magic, and it is undone with recitation. Perhaps somebody had prayed « Lord, heal me », and the rain and the blocked shaft were the answer: God arranges what we do not see.\n\nFor the reviewer: Magic is the imam's explanation, told second-hand; that somebody was healed is only the speaker's « perhaps », and the captions keep that word. The packet stays closed. Owner or scholar decides.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-bahili",
+    "desktop-16x9",
+    "diorama_3d",
+    "s05w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "s05w · stories_bahili · video sha256 4d11f5916eb4",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s05w/pub/qisas_s05w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s05w/pub/qisas_s05w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s05w/pub/qisas_s05w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s05w/pub/qisas_s05w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - سر في المنور - s05r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_bahili",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🌧️ انسد المنور في ليلة ماطرة، فماذا حملت المياه إلى مطبخهم؟\n\nكان المطر ينزل كل مرة ويجد طريقه إلى التصريف، حتى جاءت ليلة انسد فيها المنور وارتفع الماء حتى دخل مطبخ أحد البيوت. وفي الصباح، بين الأوراق والمخلفات، وجد أهل البيت شيئا صغيرا ملفوفا ومربوطا لم يعرفوا صاحبه، فأخذوه إلى إمام المسجد..\n\nهل مر بكم أمر أزعجكم ثم ظهر لكم فيه خير؟ 👇\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #قصص_وعبر #الثقة_بالله #تدبير_الله #مطر\n\n━━━━━━━━━━━━\n\n🌧️ The light shaft was blocked on a night of heavy rain. What did the water carry into their kitchen?\n\nThe rain had always found its way down the drain, until one night the shaft of the building was blocked and the water rose and rose, into a family's kitchen. In the morning, among the leaves and the rubbish, they found something small, wrapped and tied. Nobody knew whose it was, so they took it to the imam of the mosque.\n\nHas something that troubled you ever turned out to be good? 👇\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2\n\n#TalesWithALesson #Storytelling #TrustInGod #IslamicStories #StoriesWithALesson #Rain"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🌧️ انسد المنور في ليلة ماطرة، فماذا حملت المياه إلى مطبخهم؟\n\nكان المطر ينزل كل مرة ويجد طريقه إلى التصريف، حتى جاءت ليلة انسد فيها المنور وارتفع الماء حتى دخل مطبخ أحد البيوت. وفي الصباح، بين الأوراق والمخلفات، وجد أهل البيت شيئا صغيرا ملفوفا ومربوطا لم يعرفوا صاحبه، فأخذوه إلى إمام المسجد..\n\nهل مر بكم أمر أزعجكم ثم ظهر لكم فيه خير؟ 👇\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #قصص_وعبر #الثقة_بالله #تدبير_الله #مطر\n\n━━━━━━━━━━━━\n\n🌧️ The light shaft was blocked on a night of heavy rain. What did the water carry into their kitchen?\n\nThe rain had always found its way down the drain, until one night the shaft of the building was blocked and the water rose and rose, into a family's kitchen. In the morning, among the leaves and the rubbish, they found something small, wrapped and tied. Nobody knew whose it was, so they took it to the imam of the mosque.\n\nHas something that troubled you ever turned out to be good? 👇\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2\n\n#TalesWithALesson #Storytelling #TrustInGod #IslamicStories #StoriesWithALesson #Rain"
+    },
+    {
+     "label": "YouTube title",
+     "text": "سر في المنور | حكاية وعبرة #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🌧️ انسد المنور في ليلة ماطرة، فماذا حملت المياه إلى مطبخهم؟\n\nكان المطر ينزل كل مرة ويجد طريقه إلى التصريف، حتى جاءت ليلة انسد فيها المنور وارتفع الماء حتى دخل مطبخ أحد البيوت. وفي الصباح، بين الأوراق والمخلفات، وجد أهل البيت شيئا صغيرا ملفوفا ومربوطا لم يعرفوا صاحبه، فأخذوه إلى إمام المسجد..\n\nهل مر بكم أمر أزعجكم ثم ظهر لكم فيه خير؟ 👇\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #قصص_وعبر #الثقة_بالله #تدبير_الله #مطر\n\n━━━━━━━━━━━━\n\n🌧️ The light shaft was blocked on a night of heavy rain. What did the water carry into their kitchen?\n\nThe rain had always found its way down the drain, until one night the shaft of the building was blocked and the water rose and rose, into a family's kitchen. In the morning, among the leaves and the rubbish, they found something small, wrapped and tied. Nobody knew whose it was, so they took it to the imam of the mosque.\n\nHas something that troubled you ever turned out to be good? 👇\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2\n\n#TalesWithALesson #Storytelling #TrustInGod #IslamicStories #StoriesWithALesson #Rain"
+    },
+    {
+     "label": "Note",
+     "text": "«سر في المنور» · قصص حقيقية · s05r\nالشيخ عبد الرحمن الباهلي\nRecording 2007.5–2096.1 s · The light shaft of an apartment building is blocked, and in a heavy rain the dirty water rises until it runs into a family's kitchen. In the morning, among the rubbish, they find a small packet of plastic, wrapped and tied: the imam says it is magic, and it is undone with recitation. Perhaps somebody had prayed « Lord, heal me », and the rain and the blocked shaft were the answer: God arranges what we do not see.\n\nFor the reviewer: Magic is the imam's explanation, told second-hand; that somebody was healed is only the speaker's « perhaps », and the captions keep that word. The packet stays closed. Owner or scholar decides.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-bahili",
+    "reel-9x16",
+    "diorama_3d",
+    "s05r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "s05r · stories_bahili · video sha256 027e4f3d405b",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s05r/pub/qisas_s05r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s05r/pub/qisas_s05r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s05r/pub/qisas_s05r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s05r/pub/qisas_s05r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "s04w",
+  "s04r",
+  "s05w",
+  "s05r"
+ ],
+ "_video_sha256": {
+  "s04w": "f9106f1a97883316128d5c8c3f08896deaf23b4763ec98c592d52071e86690e9",
+  "s04r": "5bbd66a9fbd47ec0f628ed72d810a18e9b4ca97aa3c22e40446632a1ce70f7a5",
+  "s05w": "4d11f5916eb4da03103d395cc1380b74e9255d660f75b0f1a03cb8c59ab506b0",
+  "s05r": "027e4f3d405b2463846a2f10dc5da84873ad6b09bcc012306cf8a03e6cf4701e"
+ }
+}

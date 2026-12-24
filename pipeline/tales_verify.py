@@ -74,7 +74,7 @@ def film(sb, dur, ws, other, E):
         if d > 0.45: E(f"caption_text at {a}: «{text}» does not sound like what was heard («{heard}»" + (f" / «{second}»" if second else "") + f", {d:.0%} different, max 45 %): only the words that were spoken")
 
 
-def reel(sb, dur, ws, E):
+def reel(sb, dur, ws, E, cut=None):
     R = sb.get("reel") or {}
     keep = R.get("keep")
     if not keep:
@@ -88,7 +88,18 @@ def reel(sb, dur, ws, E):
             hit = next((w for w in ws if w["s"] + 0.04 < x < w["e"] - 0.04), None)
             if hit and 0.05 < x < dur - 0.05: E(f"reel cut at {x} is inside the word «{hit['w']}» ({hit['s']}-{hit['e']})")
         last = b
-    n = sum(b - a for a, b in keep)
+    parts, heard = T.reel_parts(sb), R.get("cut_heard") or []                     # where the film is really cut: the voice must be quiet there
+    names = {round(x, 2) for p in keep for x in p}
+    for k, v in (R.get("cut_at") or {}).items():
+        if round(float(k), 2) not in names: E(f"reel cut_at {k}: `keep` has no such time")
+        elif abs(float(k) - v) > 0.41: E(f"reel cut_at {k} -> {v}: more than 0.4 s away")
+    for (a, b), nxt in zip(parts, parts[1:] + [[dur + 1, 0]]):
+        if b - a < 1.4 or nxt[0] < b - 1e-6: E(f"reel part [{a}, {b}]: cut_at makes it too short or puts it over the next part")
+        for x in (a, b) if cut else ():
+            level, lo, hi = cut
+            if 0.1 < x < dur - 0.1 and x not in heard and level(x) > lo + 0.45 * (hi - lo):
+                E(f"reel cut at {x} is in the voice ({level(x):.0f} dB; quiet is {lo:.0f}): run tales_cuts.py, or listen to it and list it in reel.cut_heard")
+    n = sum(b - a for a, b in parts)
     if n > T.REEL_MAX: E(f"the reel lasts {n:.0f} s, max {T.REEL_MAX:.0f}")
     if n < 25: E(f"the reel lasts only {n:.0f} s")
     th = R.get("thumb_at")
@@ -113,7 +124,7 @@ def verify(sid):
         errs = [e for e in errs if not any(e == f"scene {i}: label word not in the transcript: {w}" for w in free)]
     if sb.get("scenes"):
         film(sb, dur, ws, T.other_hearing(project, clip), errs.append)
-        reel(sb, dur, ws, errs.append)
+        reel(sb, dur, ws, errs.append, T.cut_levels(project, clip) if (sb.get("reel") or {}).get("keep") else None)
     if name != "pass2":
         warns.append("words are from the fast first pass: transcribe the story accurately before building")
     return errs, warns

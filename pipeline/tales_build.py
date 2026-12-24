@@ -73,8 +73,10 @@ def render_data(project, clip, sb, fmt, out):
         rd["format"] = "wide"
     if m:
         rd["map"] = m
-    T.break_lines(ws, wide, [x for _, s0, ln in m or [] for x in (s0, s0 + ln)])
+    T.break_lines(ws, wide, [x for part in (R.get("keep") or [] if m else []) for x in part])
     T.on_voice(project, clip, ws, [[s0, s0 + ln] for _, s0, ln in m or []])          # after the breaks: they were read and approved
+    if m:
+        rd["words"] = T.reel_words(ws, sb)
     card = {"kind": "brand_card", "fps": 24, "duration": CARD_S[fmt], "title_ar": rd["title"], "title_en": "", **({"format": "wide"} if wide else {}),
             **{k: BR.BRAND[k] for k in ("handle", "brand_ar", "brand_en", "follow_ar", "follow_en")}}
     (out / "card.json").write_text(json.dumps(card, ensure_ascii=False), encoding="utf-8")
@@ -87,7 +89,7 @@ def film_words(rd):
     """The caption words of this film with their times in the film (a reel cut from the story keeps only some of them)."""
     if "map" not in rd:
         return rd["words"]
-    return [{**w, "s": round(o + w["s"] - s0, 2), "e": round(o + w["e"] - s0, 2)} for o, s0, ln in rd["map"] for w in rd["words"] if s0 - 0.05 <= w["s"] < s0 + ln - 0.05]
+    return [{**w, "s": round(o + w["s"] - s0, 2), "e": round(o + w["e"] - s0, 2)} for o, s0, ln in rd["map"] for w in rd["words"] if s0 - 0.001 <= w["s"] < s0 + ln - 0.04]
 
 
 def film_times(rd, n):

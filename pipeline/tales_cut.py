@@ -78,6 +78,7 @@ def main(sid, ranges):
     if "caption_fix_at" in sb: sb["caption_fix_at"] = [[new(x[0]), *x[1:]] for x in sb["caption_fix_at"] if not inside(x[0])]
     R = sb.get("reel") or {}
     if R.get("keep"): R["keep"] = span(R["keep"])
+    if R.get("cut_at"): R["cut_at"] = {str(new(float(k))): new(v) for k, v in R["cut_at"].items()}
     if "thumb_at" in R: R["thumb_at"] = new(R["thumb_at"])
     f.write_text(json.dumps(sb, ensure_ascii=False, indent=1), encoding="utf-8")
     g.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
