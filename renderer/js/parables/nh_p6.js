@@ -11,7 +11,7 @@
 //   last   «وقال الله للأرض ...»          the ship on flat water: the last drops, their rings
 //   down   «ونقص الماء ونضب»             a slope of rock: the edge of the water goes down, the rock it leaves is wet
 //   rest   «ورست السفينة على جبل الجودي»   the hull rests on the mountain
-//   call   11:45 «ونادى نوح ربه ...»       his light on the deck, pale first light over the still water; the camera goes round him to the front
+//   call   11:45 «ونادى نوح ربه ...» to «وأعدلهم»  his light on the deck, pale first light over the still water; the camera goes round him to the front
 //   slope  «لعله ... حملته الشفقة ...»     from the slope above: the hull at rest, his light small on its deck, the water far below
 //   deck   «فلذلك دعا ربه ...», 11:46, 47   on the deck again: it comes near, stands still for the whole answer, then goes round him and back in his plea
 //   end card                             the same picture
@@ -24,8 +24,8 @@ const W0 = -26, HULL = -0.35, deckZ = (x) => HULL + 0.62 + 7.4 - 1.15 + 0.55 * M
 async function setup(K_, D) {
   K = K_;
   const L = K.lerp, io = K.ease.inOutSine, P = K.prog, dur = D.duration, N = D.narration, Q = D.quran, end = (q) => q.words[q.words.length - 1].e, mid = (a, b) => (a + b) / 2, mk = (n, i) => N[n].marks[i][1], own = real(K);
-  const T = { last: K.card('hook').end + 0.15, down: mk(0, 16) - 0.10, rest: mid(N[0].end, N[1].start), deck: mid(N[1].end, N[2].start), slope: mid(N[4].end, N[5].start), back: mk(5, 20) - 0.12, hold: mid(N[5].end, Q[0].words[0].s), plea: mid(end(Q[0]), Q[1].words[0].s), out: K.card('outro').start };
-  if (K.told?.length === 11) { const V = K.told, at = toScene(K); T.hold = at(mid(V[5].end, V[6].start)); T.plea = at(mid(V[7].end, V[8].start)); }
+  const T = { last: K.card('hook').end + 0.15, down: mk(0, 16) - 0.10, rest: mid(N[0].end, N[1].start), deck: mid(N[1].end, N[2].start), slope: mid(N[5].end, N[6].start), back: mk(6, 20) - 0.12, hold: mid(N[6].end, Q[0].words[0].s), plea: mid(end(Q[0]), Q[1].words[0].s), out: K.card('outro').start };
+  if (K.told?.length === 12) { const V = K.told, at = toScene(K); T.hold = at(mid(V[6].end, V[7].start)); T.plea = at(mid(V[8].end, V[9].start)); }
   const O = (n) => F.sets[n];
 
   // ---- on the water: a low, long breath of the sea, the last rain
@@ -50,7 +50,7 @@ async function setup(K_, D) {
   const mist = (c, api, t, k = 1, z = W0, col = '222,214,212') => { const v = own(t), m = api.cam; c.save(); for (let i = 0; i < 9; i++) { const d = 260 + 90 * i, x = ((K.rnd(i, 41) + v * (0.0035 + 0.003 * K.rnd(i, 42))) % 1 - 0.5) * 1.6 * d, h = Math.hypot(m.f[0], m.f[1]), f = [m.f[0] / h, m.f[1] / h], p = api.project([m.p[0] + f[0] * d + f[1] * x, m.p[1] + f[1] * d - f[0] * x, z + 2]); if (p.z < 5) continue; const R = 60 * p.k, g = c.createRadialGradient(0, 0, 0, 0, 0, R), e = 1 - Math.abs(2 * ((K.rnd(i, 41) + v * (0.0035 + 0.003 * K.rnd(i, 42))) % 1) - 1); g.addColorStop(0, `rgba(${col},${(0.20 * k * Math.min(1, 3 * e)).toFixed(3)})`); g.addColorStop(1, `rgba(${col},0)`); c.save(); c.translate(p.x, p.y); c.scale(1, 0.10); c.fillStyle = g; c.fillRect(-R, -R, 2 * R, 2 * R); c.restore(); } c.restore(); };
   // a little haze where the water meets the clouds
   const edge = (c, api, k = 1) => { const m = api.cam, h = Math.hypot(m.f[0], m.f[1]), q = api.project([m.p[0] + m.f[0] / h * 9000, m.p[1] + m.f[1] / h * 9000, W0]), g = c.createLinearGradient(0, q.y - 46, 0, q.y + 60); g.addColorStop(0, 'rgba(150,138,146,0)'); g.addColorStop(0.44, `rgba(150,138,146,${0.22 * k})`); g.addColorStop(1, 'rgba(150,138,146,0)'); c.save(); c.fillStyle = g; c.fillRect(0, q.y - 46, 1080, 106); c.restore(); };
-  const say = (t) => 0.35 * (t < T.hold ? Math.max(talk(K, own(t), own(N[2].start), own(N[4].end))) : t < T.plea ? 0 : K.told ? talk(K, own(t), own(T.plea) + 6, own(T.out) - 0.8) : onWords(Q[1].words, t, 1));
+  const say = (t) => 0.35 * (t < T.hold ? Math.max(talk(K, own(t), own(N[2].start), own(N[5].end))) : t < T.plea ? 0 : K.told ? talk(K, own(t), K.told[10].start, K.told[11].end) : onWords(Q[1].words, t, 1));
   // the camera on the deck: from place to place (x, y, z, zoom), his light always at a given point of the picture; no move at all from T.hold to T.plea
   const CALL = [[T.deck, { x: -1.25, y: 0.35, z: 0, zoom: 1.02 }, 720, 1010], [T.slope + 0.4, { x: 1.2, y: 0, z: 1.5, zoom: 1.10 }, 640, 985]];
   const DECK = [[T.back - 0.3, { x: 1.4, y: 0.35, z: 0.8, zoom: 1.06 }, 470, 1000], [T.hold - 0.5, { x: -0.05, y: 0, z: 1.6, zoom: 1.13 }, 730, 908], [T.plea, null], [T.out + 0.8, { x: -1.45, y: 0.45, z: 0.6, zoom: 1.02 }, 880, 1000]];
