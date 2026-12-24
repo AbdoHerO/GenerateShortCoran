@@ -2,10 +2,13 @@
 // floor in perspective. Everything here paints ALBEDO once on an offscreen canvas; light is added later by the bake in
 // style_25d.js. Seeded random only.
 // Canonical view: planes are painted as the wide shot sees them (1080x1920). A thing standing at depth d has its foot
-// at Y = base(d) and the scale k0(d); the vanishing point is (540, HOR).
+// at Y = base(d) and the scale k0(d); the vanishing point is (540, HOR). Planes run from X0 to X1. A wide film sees
+// X -420..1500 from the middle and up to 390 px more on each side when the camera moves, but the floor only down to 1400.
 import { TAU, clamp, lerp } from '../util.js';
+import { VIEW } from './core.js';
 export { TAU, clamp, lerp };
-export const FLOOR_B = 2320, D0 = 6.25, HOR = 570, EYE = 520, X0 = -320, X1 = 1400;
+export const WIDE = VIEW.wide, FLOOR_B = WIDE ? 1400 : 2320, D0 = 6.25, HOR = 570, EYE = 520, X0 = WIDE ? -900 : -320, X1 = WIDE ? 2100 : 1400;
+export const DW = (X1 - X0) / 1720;                       // how much more paint a full-width plane needs (portrait: 1)
 export const k0 = (d) => 1 / (1 + d / D0), base = (d) => HOR + EYE * k0(d);
 export const at = (xw, yw, d) => [540 + (xw - 540) * k0(d), HOR + (EYE - yw) * k0(d)];      // world -> canonical
 
@@ -22,7 +25,8 @@ export const lt = (c, k) => mixc(c, '#ffffff', k), dk = (c, k) => mixc(c, '#0c08
 // light arithmetic: L = [r,g,b] in 0..1+ (what falls on the cloth); mul = the colour we see
 export const L3 = (h, a = 1) => rgb(h).map((v) => (v / 255) * a);
 export const addL = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
-export const mulc = (h, L) => { const c = rgb(h); return hex(c.map((v, i) => v * Math.min(1.25, L[i]))); };
+export const mulc = (h, L) => { const c = rgb(h); if (WIDE) { const p = c.map((v, i) => v * L[i]), m = Math.max(...p), k = m > 225 ? (225 + 27 * (1 - Math.exp((225 - m) / 27))) / m : 1; return hex(p.map((v) => v * k)); }   // bright cloth keeps its hue
+  return hex(c.map((v, i) => v * Math.min(1.25, L[i]))); };
 export const css = (L, a = 1) => `rgba(${L.map((v) => clamp(Math.round(v * 255), 0, 255)).join(',')},${a})`;
 
 // ---------------------------------------------------------------- brush
@@ -53,10 +57,10 @@ export function line(x, pts, col, w, a = 1) { x.save(); x.globalAlpha *= a; x.st
 // paint a path: flat colour, then soft blobs and brush dabs of neighbouring tones, then a form gradient (o.form: [x0,y0,x1,y1,dark])
 export function mat(x, R, path, col, b, o = {}) {
   x.fillStyle = col; x.fill(path); x.save(); x.clip(path);
-  const cols = o.cols || [lt(col, 0.14), dk(col, 0.16), mixc(col, '#c08a58', 0.16), mixc(col, '#5a6478', 0.14), col], [bx, by, bw, bh] = b, area = bw * bh;
-  const nb = o.blobs ?? Math.min(26, Math.round(area / 22000) + 2), br = o.br ?? clamp(Math.sqrt(area) * 0.25, 8, 150);
+  const cols = o.cols || [lt(col, 0.14), dk(col, 0.16), mixc(col, '#c08a58', 0.16), mixc(col, '#5a6478', 0.14), col], [bx, by, bw, bh] = b, area = bw * bh, dw = WIDE && bw > 1900 ? DW : 1;
+  const nb = (o.blobs ?? Math.min(26, Math.round(area / 22000) + 2)) * dw, br = o.br ?? clamp(Math.sqrt(area) * 0.25, 8, 150);
   for (let i = 0; i < nb; i++) blob(x, bx + R() * bw, by + R() * bh, br * (0.5 + R()), br * (0.4 + R() * 0.8), cols[i % cols.length], o.ba ?? 0.32, R() * 3);
-  dabs(x, R, o.n ?? Math.min(900, Math.round(area / 420)), bx, by, bw, bh, cols, o.s0 ?? 2.5, o.s1 ?? 11, { el: 3, angJ: 0.6, ...o });
+  dabs(x, R, (o.n ?? Math.min(900, Math.round(area / 420))) * dw, bx, by, bw, bh, cols, o.s0 ?? 2.5, o.s1 ?? 11, { el: 3, angJ: 0.6, ...o });
   if (o.form) { const [ax, ay, cx, cy, k] = o.form, g = x.createLinearGradient(ax, ay, cx, cy); g.addColorStop(0, 'rgba(255,240,215,0.16)'); g.addColorStop(0.35, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(14,8,16,${k ?? 0.42})`); x.fillStyle = g; x.fillRect(bx - 4, by - 4, bw + 8, bh + 8); }
   x.restore();
 }
@@ -97,14 +101,14 @@ export const fq = (xa, xb, da, db) => poly([at(xa, 0, da), at(xb, 0, da), at(xb,
 export function ground(x, R, dF, col, o = {}) {
   const Y = base(dF) - 2, h = FLOOR_B - Y; mat(x, R, box(X0, Y, X1 - X0, h), col, [X0, Y, X1 - X0, h], { blobs: 30, br: 150, n: 0, ...o });
   // dabs flatten with distance
-  for (let i = 0; i < (o.dabs ?? 1500); i++) { const u = R() ** 1.6, y = Y + u * h, s = (4 + R() * 16) * lerp(0.35, 1.9, u); x.globalAlpha = 0.05 + R() * 0.12; x.fillStyle = [lt(col, 0.18), dk(col, 0.22), mixc(col, '#c98f5a', 0.25), mixc(col, '#51607a', 0.2)][i & 3]; x.beginPath(); x.ellipse(X0 + R() * (X1 - X0), y, s, s * lerp(0.12, 0.3, u), 0, 0, TAU); x.fill(); }
+  const hu = (FLOOR_B - Y) / (2320 - Y); for (let i = 0; i < (o.dabs ?? 1500) * DW * hu ** 0.625; i++) { const u = R() ** 1.6 * hu, y = Y + u * (2320 - Y), s = (4 + R() * 16) * lerp(0.35, 1.9, u); x.globalAlpha = 0.05 + R() * 0.12; x.fillStyle = [lt(col, 0.18), dk(col, 0.22), mixc(col, '#c98f5a', 0.25), mixc(col, '#51607a', 0.2)][i & 3]; x.beginPath(); x.ellipse(X0 + R() * (X1 - X0), y, s, s * lerp(0.12, 0.3, u), 0, 0, TAU); x.fill(); }
   x.globalAlpha = 1;
 }
 // tiles or long boards: quads between lines that meet at the vanishing point
 export function tiles(x, R, dF, w, dd, col, o = {}) {
   const j = o.j ?? 0.12, off = o.brick ? 0.5 : 0;
-  for (let r = 0, d = -4.45; d < dF; r++) {
-    const e = Math.min(dF, d + dd * (d > 12 ? 4 : d > 5 ? 2 : 1)), kk = k0(e), n = Math.ceil(900 / kk / w);
+  for (let r = 0, d = WIDE ? -2.4 : -4.45; d < dF; r++) {
+    const e = Math.min(dF, d + dd * (d > 12 ? 4 : d > 5 ? 2 : 1)), kk = k0(e), n = Math.ceil((WIDE ? 1600 : 900) / kk / w);
     for (let i = -n; i < n; i++) { const a = 540 + (i + (r % 2) * off) * w; const X = at(a, 0, d)[0], X2 = at(a + w, 0, e)[0]; if (Math.max(X, X2, at(a, 0, e)[0]) < X0 || Math.min(X, X2) > X1) continue;
       const p = fq(a, a + w, d, e), t = R(); x.fillStyle = rgba(t < 0.5 ? dk(col, j * (0.5 + R())) : lt(col, j * 0.8 * R()), 0.75); x.fill(p); x.strokeStyle = rgba(dk(col, 0.55), o.line ?? 0.4); x.lineWidth = clamp(4 * k0(d), 0.6, 5); x.stroke(p); }
     d = e;
@@ -127,7 +131,7 @@ export function wall(x, R, col, bY, o = {}) {
   block(x, R, X0, bY - 18, X1 - X0, 66, o.skirt || dk(col, 0.45), { flat: 1, n: 80 });
   if (o.ceil !== undefined) { const y = o.ceil; fade(x, X0, y, X1 - X0, 170, '#160c12', 0.42, 0); block(x, R, X0, y - 16, X1 - X0, 30, lt(col, 0.1), { n: 60 });
     const cc = o.ccol || dk(col, 0.45); mat(x, R, box(X0, top, X1 - X0, y - 16 - top), cc, [X0, top, X1 - X0, y - top], { n: 200 });
-    if (o.beams !== false) for (let i = -5; i <= 5; i++) { const a = 540 + i * 190, b = 540 + i * 470; x.fillStyle = rgba(dk(cc, 0.5), 0.75); x.fill(poly([[a - 16, y - 16], [a + 16, y - 16], [b + 46, top], [b - 46, top]])); x.fillStyle = rgba(lt(cc, 0.3), 0.3); x.fill(poly([[a - 16, y - 16], [a - 11, y - 16], [b - 34, top], [b - 46, top]])); }
+    if (o.beams !== false) for (let i = WIDE ? -9 : -5; i <= (WIDE ? 9 : 5); i++) { const a = 540 + i * 190, b = 540 + i * 470; x.fillStyle = rgba(dk(cc, 0.5), 0.75); x.fill(poly([[a - 16, y - 16], [a + 16, y - 16], [b + 46, top], [b - 46, top]])); x.fillStyle = rgba(lt(cc, 0.3), 0.3); x.fill(poly([[a - 16, y - 16], [a - 11, y - 16], [b - 34, top], [b - 46, top]])); }
     fade(x, X0, top, X1 - X0, y - top, '#0a0610', 0.85, 0.2); }
 }
 // a window: a hole in the wall, a frame, a sill; the outside shows through
