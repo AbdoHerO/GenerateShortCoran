@@ -1,8 +1,8 @@
-# True stories: progress (generated 2026-12-24 15:59 UTC by `pipeline/tales_progress.py`)
+# True stories: progress (generated 2026-12-24 16:56 UTC by `pipeline/tales_progress.py`)
 
 `built` counts films on this machine (out/ is not committed); `draft` = uploaded to Creative Hub (`publish/ledger_podcast_reels.json`).
 
-**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 51 · uploaded 58 of 72
+**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 54 · uploaded 60 of 72
 
 | id | title | desktop | reel | style | words | gate | texts | desktop film | reel |
 |---|---|---|---|---|---|---|---|---|---|
@@ -16,7 +16,7 @@
 | m02 | ملح في الماء | 54 s | 54 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | m03 | لو زارك الليلة | 92 s | 92 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | m04 | أجرة من تمر | 68 s | 68 s | shadow_play | yes | PASSED | yes | - | - |
-| m05 | تلميذ بلا أجرة | 352 s | 170 s | cinematic_25d | yes | PASSED | yes | - | - |
+| m05 | تلميذ بلا أجرة | 352 s | 170 s | cinematic_25d | yes | PASSED | yes | - | built |
 | m06 | أمنية عمر | 69 s | 69 s | diorama_3d | yes | PASSED | yes | - | - |
 | m07 | دمعة ثم ابتسامة | 60 s | 60 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | r01 | إبرة كل أسبوعين | 135 s | 135 s | cinematic_25d | yes | PASSED | yes | draft | draft |
@@ -34,10 +34,10 @@
 | e03 | صدقة ردت العافية | 178 s | 178 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | e04 | بلال النمساوي | 177 s | 177 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | e05 | بعد عشرين سنة | 174 s | 174 s | diorama_3d | yes | PASSED | yes | draft | draft |
-| t01 | واحد من ثلاثين | 549 s | 172 s | cinematic_25d | yes | PASSED | yes | - | - |
+| t01 | واحد من ثلاثين | 549 s | 172 s | cinematic_25d | yes | PASSED | yes | - | built |
 | t02 | وعد الطبيب | 250 s | 172 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | t03 | أمي التي لم أعرفها | 253 s | 173 s | shadow_play | yes | PASSED | yes | draft | draft |
-| t04 | البحث عن فرح | 621 s | 171 s | diorama_3d | yes | PASSED | yes | - | built |
+| t04 | البحث عن فرح | 621 s | 171 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | t05 | رقم في المنام | 351 s | 172 s | cinematic_25d | yes | PASSED | yes | - | - |
 | t06 | الحافلة الثانية | 362 s | 175 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | t07 | السجين العشرون | 492 s | 172 s | shadow_play | yes | PASSED | yes | draft | draft |
