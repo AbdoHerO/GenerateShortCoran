@@ -53,8 +53,8 @@ def heap(s, burnt=0.0, R=3.7, H=2.55, count=230, layer="gear"):
         for u in (p, e):
             u[2] = max(u[2], s.gz(u[0], u[1]) + 0.05)
         r0 = rg.uniform(0.055, 0.115) if q < 0.55 else rg.uniform(0.022, 0.060); B.append((p, e, r0, r0 * rg.uniform(0.45, 0.8), rg.uniform(0.03, 0.16), rg.uniform(0.15, 0.9), burnt * rg.uniform(0.75, 1.0)))
-    for i in range(84):                                                                                             # thick boughs flat on the ground, all round
-        a = i * 2.39996; r = R * rg.uniform(0.62, 1.02); c = np.array([cx + r * math.cos(a), cy + r * math.sin(a)]); t = a + math.pi / 2 + rg.normal(0, 0.55); d = 0.5 * rg.uniform(0.9, 2.0) * np.array([math.cos(t), math.sin(t)]); p, e = c - d, c + d; r0 = rg.uniform(0.055, 0.105); lift = rg.uniform(0.0, 0.22) if i % 2 else 0.0
+    for i in range(150):                                                                                            # thick boughs flat on the ground, all round, and a second storey on them
+        a = i * 2.39996; r = R * (rg.uniform(0.62, 1.02) if i < 84 else rg.uniform(0.35, 0.92)); c = np.array([cx + r * math.cos(a), cy + r * math.sin(a)]); t = a + math.pi / 2 + rg.normal(0, 0.55); d = 0.5 * rg.uniform(0.9, 2.0) * np.array([math.cos(t), math.sin(t)]); p, e = c - d, c + d; r0 = rg.uniform(0.055, 0.105); lift = rg.uniform(0.22, 0.85) * (1.25 - r / R) + 0.10 if i >= 84 else rg.uniform(0.0, 0.22) if i % 2 else 0.0
         B.append(((*p, s.gz(*p) + r0 * 0.7 + lift), (*e, s.gz(*e) + r0 * 0.6 + lift * rg.uniform(0.0, 1.0)), r0, r0 * rg.uniform(0.55, 0.85), rg.uniform(0.02, 0.10), rg.uniform(0.15, 0.9), burnt))
     for i in range(150):                                                                                            # brushwood: thin twigs that stick out
         a, q = rg.uniform(0, 6.283), rg.uniform(0.0, 0.95); r = R * q; z = H * (1 - q ** 1.5) * rg.uniform(0.6, 1.0) + 0.05; c = np.array([cx + r * math.cos(a), cy + r * math.sin(a), g + z]); t = a + rg.normal(0, 0.8); L = rg.uniform(0.5, 1.2); B.append((c, c + L * np.array([math.cos(t) * 0.85, math.sin(t) * 0.85, rg.uniform(-0.1, 0.55)]), 0.016, 0.006, 0.08, rg.uniform(0.2, 0.7), burnt))
@@ -71,14 +71,14 @@ def coal_mat(power):
     vo = N.new("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 9.0
     bend = N.new("ShaderNodeVectorMath"); bend.operation = "MULTIPLY_ADD"; nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 5.0; nz.inputs["Detail"].default_value = 6.0; co = N.new("ShaderNodeTexCoord").outputs["Object"]; L.new(co, nz.inputs["Vector"]); L.new(nz.outputs["Color"], bend.inputs[0]); bend.inputs[1].default_value = (0.42, 0.42, 0.42); L.new(co, bend.inputs[2]); L.new(bend.outputs[0], vo.inputs["Vector"])      # the cracks run crooked
     m = lambda a, c: (lambda q: (L.new(a, q.inputs[0]), L.new(c, q.inputs[1]), setattr(q, "operation", "MULTIPLY"), q.outputs[0])[-1])(N.new("ShaderNodeMath"))                    # noqa: E731
-    k = m(m(v._rng(N, L, vo.outputs[0], 0.0, 0.085, 1.0, 0.0), v._rng(N, L, v._noise(N, L, 1.1, 6), 0.44, 0.66)), attr(N, "hot")); e = N.new("ShaderNodeMath"); e.operation = "MULTIPLY"; L.new(k, e.inputs[0]); e.inputs[1].default_value = power
+    k = m(m(v._rng(N, L, vo.outputs[0], 0.0, 0.085, 1.0, 0.0), v._rng(N, L, v._noise(N, L, 1.1, 6), 0.47, 0.72)), attr(N, "hot")); e = N.new("ShaderNodeMath"); e.operation = "MULTIPLY"; L.new(k, e.inputs[0]); e.inputs[1].default_value = power
     L.new(ramp(N, L, k, [(0.0, (0.60, 0.030, 0.002)), (0.45, (1.0, 0.115, 0.008)), (1.0, (1.0, 0.36, 0.06))]), b.inputs["Emission Color"]); L.new(e.outputs[0], b.inputs["Emission Strength"]); return mat
 
 
 def bed(s, power, thick=0.16, R=4.3, layer="gear"):
     """What lies on the ground under the fire and after it: ash, coals, charred ends. Bare in the middle, where his light stands."""
-    cx, cy = P0; k = int(300 / h.ROUGH ** 0.7); u = np.linspace(-1.25 * R, 1.25 * R, k); X, Y = np.meshgrid(cx + u, cy + u, indexing="ij"); r = np.hypot(X - cx, Y - cy) + 1.5 * (fbm(X * 0.55, Y * 0.55, 4) - 0.5); m = h.ss((R - r) / 0.9); mid = h.ss((np.hypot(X - cx, Y - cy) - 0.55) / 0.7)
-    lump = thick * (0.25 + 1.5 * (fbm(X * 1.6 + 5, Y * 1.6, 5) - 0.25)) + 0.05 * (fbm(X * 7, Y * 7 + 3, 3) - 0.5); Z = ground(X, Y) - 0.05 + m * (0.055 + lump * (0.25 + 0.75 * mid)); o = lib3d.mesh_grid("bed", X, Y, Z, {"hot": m * (0.12 + 0.88 * mid)}); o.data.materials.append(coal_mat(power)); s.add(o, layer)
+    cx, cy = P0; k = int(300 / h.ROUGH ** 0.7); u = np.linspace(-1.25 * R, 1.25 * R, k); X, Y = np.meshgrid(cx + u, cy + u, indexing="ij"); r = np.hypot(X - cx, Y - cy) + 1.6 * (fbm(X * 0.55, Y * 0.55, 4) - 0.5) + 1.3 * (fbm(X * 2.6 + 9, Y * 2.6, 4) - 0.5); m = h.ss((R - r) / 1.5); mid = h.ss((np.hypot(X - cx, Y - cy) - 0.55) / 0.7)
+    lump = thick * (0.25 + 1.5 * (fbm(X * 1.6 + 5, Y * 1.6, 5) - 0.25)) + 0.05 * (fbm(X * 7, Y * 7 + 3, 3) - 0.5); Z = ground(X, Y) - 0.05 + m * (0.055 + lump * (0.25 + 0.75 * mid)); o = lib3d.mesh_grid("bed", X, Y, Z, {"hot": m ** 2 * (0.12 + 0.88 * mid)}); o.data.materials.append(coal_mat(power)); s.add(o, layer)
     rg = np.random.default_rng(41); B = []
     for _ in range(int(120)):
         a, q = rg.uniform(0, 6.283), R * rg.uniform(0.32, 0.98); x, y = cx + q * math.cos(a), cy + q * math.sin(a); z = s.gz(x, y) + thick * 0.55; t, L = rg.uniform(0, 6.283), rg.uniform(0.18, 0.75); r0 = rg.uniform(0.03, 0.085); B.append(((x, y, z), (x + L * math.cos(t), y + L * math.sin(t), z + rg.uniform(-0.05, 0.16)), r0, r0 * 0.7, 0.03, 0.1, rg.uniform(0.80, 1.0)))
@@ -89,7 +89,8 @@ def bed(s, power, thick=0.16, R=4.3, layer="gear"):
 
 def place(s, tint=(1.36, 1.20, 0.96), far=(0.55, 0.52, 0.56), glow=0.6):
     """The land of ib_hills.py as these cameras see it, with stones, dry shrubs and grass round the open ground."""
-    h.CAMS, h.WANT = CAMS, WANT; h.place(s, 0.0, tint, far, glow); rg = np.random.default_rng(93); cams = [CAMS[k][0] for k in WANT]; near = lambda x, y: min(math.hypot(x - c[0], y - c[1]) for c in cams)         # noqa: E731
+    h.CAMS, h.WANT = CAMS, WANT; free = lambda x, y: math.hypot(x - P0[0], y - P0[1]) > 9 and all(math.hypot(x - c[0][0], y - c[0][1]) > 9 for c in CAMS.values())                 # noqa: E731
+    keep = h.bush; h.bush = lambda s, x, y, *a, **k: keep(s, x, y, *a, **k) if free(x, y) else None; h.place(s, 0.0, tint, far, glow); h.bush = keep; rg = np.random.default_rng(93); cams = [CAMS[k][0] for k in WANT]; near = lambda x, y: min(math.hypot(x - c[0], y - c[1]) for c in cams)         # noqa: E731
     for x, y, q, sd in ((38.6, 21.6, 0.8, 0), (39.4, 22.2, 0.45, 3), (24.0, 14.0, 0.9, 1), (36.4, 31.8, 1.2, 2), (22.0, 30.5, 1.1, 6), (28.6, 8.2, 0.55, 4), (41.5, 26.5, 0.7, 5), (34.6, 6.0, 0.6, 8), (25.3, 36.0, 1.3, 9)):
         h.rock(s, x, y, q, sd)
     v.pebbles(s, int(520 / h.ROUGH), (18, 46, 0, 38), 5, (0.03, 0.16), keep=lambda x, y: h.seen(x, y, 0.5) < 30 and math.hypot(x - P0[0], y - P0[1]) > 5.0)
