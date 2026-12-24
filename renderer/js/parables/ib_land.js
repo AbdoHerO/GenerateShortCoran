@@ -1,11 +1,13 @@
 // The open land of Ibrahim, Parts 1 and 2 (6:76-79): what both films share (places of pipeline/plates3d/ib_hills.py, the men, the sky).
-import { glow, wool } from './nh_town.js';
+import { glow } from './nh_town.js';
 import { mirrored } from './yn_town.js';
 
 // ---- the hours
 export const NIGHT = { sat: 0.84, con: 0.24, expo: 1.14, tint: [1.12, 1, 0.80] }, DAWN = { sat: 1.12, con: 0.28, expo: 1.10, tint: [1.02, 1, 0.98] }, DAY = { sat: 1.08, con: 0.30, expo: 1.06, tint: [1.02, 1, 0.98] }, DUSK = { sat: 1.12, con: 0.28, expo: 1.12, tint: [1.02, 1, 0.98] };
 const low = (g) => ({ ...g, sat: g.sat * 0.80, expo: g.expo * 0.62 });                                    // the men before the sun is up and after it is gone: the sprites are lit by a full sun
-export const CLOTHS = { night: { ...NIGHT, sat: 1.00, expo: 0.50, tint: [0.88, 0.95, 1.12] }, dawn: { ...low(DAWN), sat: 1.3, tint: [1.06, 0.95, 0.88] }, day: { ...DAY, expo: DAY.expo * 0.96 }, dusk: { ...low(DUSK), sat: 1.3, tint: [1.14, 0.93, 0.82] } };
+export const CLOTHS = { night: { ...NIGHT, sat: 0.80, expo: 0.55, tint: [0.86, 0.97, 1.22] }, dawn: { ...low(DAWN), sat: 1.0, tint: [1.02, 0.97, 0.98] }, day: { ...DAY, sat: 1.0, expo: DAY.expo * 0.96 }, dusk: { ...low(DUSK), sat: 1.05, tint: [1.10, 0.95, 0.88] } };
+// their clothes, the same at every hour: a undyed, b red-brown, c dark grey, d olive. Without them robe, skin and head cloth are one brown, like figures of clay
+const WOOL = { a: { tint: [1.10, 1.04, 0.94], sat: 0.62, expo: 1.04 }, b: { tint: [1.12, 0.86, 0.66], sat: 0.88, expo: 0.76 }, c: { tint: [0.88, 0.94, 0.96], sat: 0.74, expo: 0.86 }, d: { tint: [1.0, 1.0, 0.84], sat: 0.80, expo: 0.96 } };
 
 // ---- places (metres in the world, ib_hills.py)
 export const HIM = [1.40, 0.50], LAMP = [0.085, 0, 0.34], ROOM = { w: [-9.75, 32.95, 1.62], e: [-9.43, -26.56, 1.62] };      // his light, the flame of the small lamp, the lit window of a house
@@ -47,8 +49,8 @@ export function skies(shots, setOf) {
 export const ROUND = [['seated1', -1.80, -0.55, 'a'], ['seated2', -0.85, 2.55, 'c'], ['seated2', 2.75, 2.45, 'b'], ['seated1', 3.25, -1.65, 'd'], ['seated2', -0.95, -2.20, 'b'], ['seated1', 2.25, -2.20, 'c'], ['seated1', -2.85, -1.75, 'b'], ['seated2', -3.10, -0.35, 'a'], ['seated2', 4.10, 1.40, 'a']];
 const HIDDEN = { e: [5], c: [3, 8] };                                                                        // a man who would sit behind or before his light in that view: nobody covers the name
 // the small lamp warms the side of a man that is turned to it (night)
-const warm = (api, at, turned) => (x, o) => { const m = api.project([at[0], at[1], 0.4]), l = api.project(LAMP), d = Math.hypot(at[0], at[1]), side = (Math.sign(l.x - m.x) || 1) * (turned ? -1 : 1), w = 0.60 * o.ppm, g = x.createLinearGradient(o.x + side * w, 0, o.x - side * w * 0.6, 0), a = 0.30 * Math.min(1, 2.1 / d); g.addColorStop(0, `rgba(255,168,88,${a})`); g.addColorStop(0.55, `rgba(255,150,70,${a * 0.30})`); g.addColorStop(1, 'rgba(255,140,60,0)'); x.globalCompositeOperation = 'source-atop'; x.fillStyle = g; x.fillRect(o.x - 1.2 * o.ppm, o.y - 1.3 * o.ppm, 2.4 * o.ppm, 1.5 * o.ppm); };
-const skin = (g, k) => { const q = wool(g, k); return { ...q, sat: Math.max(q.sat, g.sat * 0.88) }; };                    // their wool, but never so pale that the hands and the head turn to clay
+const warm = (api, at, turned) => (x, o) => { const m = api.project([at[0], at[1], 0.4]), l = api.project(LAMP), d = Math.hypot(at[0], at[1]), side = (Math.sign(l.x - m.x) || 1) * (turned ? -1 : 1), w = 0.60 * o.ppm, g = x.createLinearGradient(o.x + side * w, 0, o.x - side * w * 0.6, 0), a = 0.17 * Math.min(1, 2.1 / d); g.addColorStop(0, `rgba(255,190,128,${a})`); g.addColorStop(0.55, `rgba(255,178,112,${a * 0.30})`); g.addColorStop(1, 'rgba(255,170,100,0)'); x.globalCompositeOperation = 'source-atop'; x.fillStyle = g; x.fillRect(o.x - 1.2 * o.ppm, o.y - 1.3 * o.ppm, 2.4 * o.ppm, 1.5 * o.ppm); };
+const skin = (g, k) => ({ ...g, sat: g.sat * WOOL[k].sat, expo: g.expo * WOOL[k].expo, tint: g.tint.map((v, n) => v * WOOL[k].tint[n]) });
 // the dark ground under a man who sits (his robe covers the small shadow of people3d.js); at night it lies on the side away from the small lamp
 function under(c, api, [x, y], hour) {
   const l = Math.hypot(x, y), u = [x / l, y / l], far = hour === 'night' ? 0.62 : 0.10, z = api.set.groundZ(api.id, x, y); if (api.project([x, y, z]).z < 0.8) return;
