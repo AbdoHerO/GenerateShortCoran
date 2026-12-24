@@ -1,10 +1,13 @@
 """Test films for the cinematic engine (renderer/cine.html): no voice, no transcript.
 
-  cine_test.py story|sets|props|people|moods <style> [--frames] -> data/cine_test/<what>_<style>.json
-  --frames also renders a contact sheet: out/cine/test/<what>_<style>.png   (CHROME_PATH must be set)
+  cine_test.py story|sets|props|people|moods|shots <style> [--wide] [--sets a,b] [--mood m] [--frames]
+                                                          -> data/cine_test/<what>_<style>[_wide].json
+  --frames also renders a contact sheet: out/cine/test/<what>_<style>[_wide].jpg   (CHROME_PATH must be set)
+  --wide = the desktop frame (1920x1080); --sets limits `sets` and `shots` to some sets; --mood changes their hour
 
 story  = a 24 s film that uses every shot size, a cut inside a scene, a slowed moment, each transition, talk, give, labels
-sets   = every set of the cinematic catalogue, 2 s each, with one person; props / people / moods = the same idea
+sets   = every set of the cinematic catalogue, 2 s each, with one person; shots = each set in five framings (wide with the
+camera at both sides, medium on a person at the left edge and at the right edge, low angle); props / people / moods = the same idea
 """
 import json
 import subprocess
@@ -20,9 +23,16 @@ GEST = [g for g in CAT["gestures"]]
 def film(what):
     cast = {"A": {"kind": "man", "look": 1}, "B": {"kind": "man", "look": 2}, "W": {"kind": "woman", "look": 1}, "E": {"kind": "elder", "look": 3}, "C": {"kind": "boy", "look": 2}, "G": {"kind": "girl", "look": 1}, "O": {"kind": "elder_woman", "look": 2}}
     sc = []
-    if what == "sets":
-        for i, s in enumerate(CAT["sets"]):
-            sc.append({"at": i * 2.0, "set": s, "mood": "day", "transition": "cut", "cast": {"A": {"x": 430, "dir": 1}}, "props": [], "camera": {"shot": "wide", "side": 0.3}, "beats": [{"at": i * 2.0 + 0.4, "do": "gesture", "who": "A", "g": "open", "dur": 1.4}]})
+    only = sys.argv[sys.argv.index("--sets") + 1].split(",") if "--sets" in sys.argv else list(CAT["sets"])
+    mood = sys.argv[sys.argv.index("--mood") + 1] if "--mood" in sys.argv else "day"
+    if what == "shots":
+        for s in only:
+            for cam in ({"shot": "wide", "side": -1}, {"shot": "wide", "side": 1, "drift": "right"}, {"shot": "medium", "on": "A"}, {"shot": "medium", "on": "B"}, {"shot": "full", "on": "A", "angle": "low"}):
+                sc.append({"at": len(sc) * 2.0, "set": s, "mood": mood, "transition": "cut", "cast": {"A": {"x": 200, "dir": -1}, "B": {"x": 900, "dir": 1}}, "props": [], "camera": cam, "beats": []})
+        times = [i * 2.0 + 1.0 for i in range(len(sc))]
+    elif what == "sets":
+        for i, s in enumerate(only):
+            sc.append({"at": i * 2.0, "set": s, "mood": mood, "transition": "cut", "cast": {"A": {"x": 430, "dir": 1}}, "props": [], "camera": {"shot": "wide", "side": 0.3}, "beats": [{"at": i * 2.0 + 0.4, "do": "gesture", "who": "A", "g": "open", "dur": 1.4}]})
         times = [i * 2.0 + 1.0 for i in range(len(sc))]
     elif what == "props":
         ks = list(CAT["props"])
@@ -68,9 +78,10 @@ def film(what):
 def main():
     what, style = sys.argv[1], sys.argv[2]
     d, times = film(what)
-    d.update(style=style, id=f"test_{what}")
+    wide = "--wide" in sys.argv
+    d.update(style=style, id=f"test_{what}", **({"format": "wide", "W": 1920, "H": 1080} if wide else {}))
     OUT.mkdir(parents=True, exist_ok=True)
-    f = OUT / f"{what}_{style}.json"
+    f = OUT / f"{what}_{style}{'_wide' if wide else ''}.json"
     f.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
     if not (OUT / "audio.wav").exists():
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "80", str(OUT / "audio.wav")], check=True)
@@ -78,7 +89,9 @@ def main():
     if "--frames" in sys.argv:
         o = ROOT / "out/cine/test"
         o.mkdir(parents=True, exist_ok=True)
-        r = subprocess.run(["node", str(ROOT / "renderer/render.mjs"), "sheet", "--page", "cine.html", "--data", str(f.relative_to(ROOT)), "--t", ",".join(map(str, times)), "--cols", "6" if len(times) < 19 else "8", "--out", f"out/cine/test/{what}_{style}.png"], cwd=ROOT, capture_output=True, text=True)
+        cols = ("5" if what == "shots" else "4") if wide else "5" if what == "shots" else "6" if len(times) < 19 else "8"
+        r = subprocess.run(["node", str(ROOT / "renderer/tales_render.mjs"), "sheet", "--data", str(f.relative_to(ROOT)), "--t", ",".join(map(str, times)), "--cols", cols, "--thumb", "480" if wide else "300",
+                            "--out", f"out/cine/test/{f.stem}.jpg"], cwd=ROOT, capture_output=True, text=True)
         print((r.stdout + r.stderr).strip()[-600:])
         sys.exit(r.returncode)
 

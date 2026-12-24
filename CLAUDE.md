@@ -136,6 +136,12 @@ The owner wants the production to run without stopping and without their action:
   `fanjan_design` (`l…`), `fanjan_hadara` (`a…`), `harami_qadar` (`d…`). For this batch the owner wants to be **told at 99 %**
   of a usage window, so that they can use a free reset; then stop the token work and keep one pending resume.
 
+## True stories told by sheikhs: reel + desktop film (owner request 2026-12-24)
+- Nine recordings (« قصص حقيقية ») → **every** real story becomes a 9:16 reel **and** a 16:9 desktop film for YouTube's Videos tab, in the
+  three cinematic styles, with the original voice, the brand and Creative Hub drafts. Projects `stories_*`, ids `e m r t s` + number.
+- Read `docs/podcast_reels/STORIES_PRODUCTION.md` (state, steps, how to resume) and `STORIES_STORYBOARD.md` (writers).
+- The owner wants perfect quality and creativity, no stopping, and the tokens used before the weekly reset (Saturday 26 Dec 2026, 17:00 UTC).
+
 ## Side project: « بدون رياء » hadith reels (owner requests 2026-12-18)
 - A separate series, published as Creative Hub **drafts** on the platform **`without_riyaa`**. Its ledger is
   `publish/ledger_without_riyaa.json`.

@@ -57,12 +57,13 @@ def cinematic(sb, scenes, cast, CAT, dur, E):
     for a, b in zip(fs, fs[1:]):
         if b - a > 7.0: E(f"the same framing for {b - a:.1f} s after {a:.1f} s (max 7): add a shot")
     if len(sizes) < 3: E(f"only {len(sizes)} shot sizes, need 3")
-    if slows > 1: E(f"{slows} slowed moments, at most 1")
+    if slows > 1 + dur // 120: E(f"{slows} slowed moments, at most {1 + dur // 120:.0f}")   # one per film, one more for every two minutes of a long story
     tr = [s.get("transition", "cut") for s in scenes[1:]]
     if len(tr) >= 3 and len(set(tr)) < 2: E("use at least 2 kinds of transitions")
 
 
-def verify(cid, project=None):
+def verify(cid, project=None, facts=None):
+    """facts = (duration, words, pass): a true story (tales_verify.py) gives its own, because parts of the recording are cut out."""
     errs, warns = [], []
     import podcast_common as PC
     project = project or PC.project_of(cid)
@@ -77,8 +78,7 @@ def verify(cid, project=None):
         return [f"storyboard unreadable: {e}"], []
     cine = sb.get("style") in CINE_CAT["styles"]
     CAT = CINE_CAT if cine else globals()["CAT"]          # cinematic styles have their own catalogue (CINEMATIC_ENGINE.md)
-    dur = clip["end"] - clip["start"]
-    words, src = clip_words(project, cid, clip)
+    dur, words, src = facts or (clip["end"] - clip["start"], *clip_words(project, cid, clip))
     vocab = {norm(w) for w in words}
     E = errs.append
     if sb.get("clip") != cid: E(f"clip field {sb.get('clip')} != {cid}")
@@ -87,7 +87,7 @@ def verify(cid, project=None):
     if not (2 <= len(title.split()) <= 4): E(f"title must be 2-4 words: {title!r}")
     if DIAC.search(title): E("title has diacritics")
     emph = sb.get("emphasis", [])
-    if not (1 <= len(emph) <= 6): E("emphasis must list 1-6 words")
+    if not (1 <= len(emph) <= max(6, dur / 12)): E(f"emphasis must list 1-{max(6, dur / 12):.0f} words")
     for w in emph:
         if norm(w) not in vocab: warns.append(f"emphasis word not in the {src} transcript: {w}")
     for a, b in sb.get("caption_fix", {}).items():

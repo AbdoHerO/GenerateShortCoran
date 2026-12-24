@@ -1,0 +1,65 @@
+{
+  "project": "stories_nabulsi",
+  "clip_prefix": "r",
+  "series": "قصص حقيقية",
+  "credit": "د. محمد راتب النابلسي",
+  "title": "قصص واقعية مدهشة - قصص قبل النوم للشيخ محمد راتب النابلسي",
+  "show": "قصص واقعية مدهشة - قصص قبل النوم للشيخ محمد راتب النابلسي",
+  "youtube_id": "",
+  "speakers": {
+    "narrator": "د. محمد راتب النابلسي"
+  },
+  "look": "cinematic",
+  "styles": [
+    "cinematic_25d",
+    "shadow_play",
+    "diorama_3d"
+  ],
+  "rights": "Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.",
+  "audio": {
+    "path": "media/podcast/stories/nabulsi.mp3",
+    "format": "mp3 192 kbps",
+    "duration_seconds": 2902.308542,
+    "bytes": 69655450,
+    "sha256": "afdbcc49915e4f3026dd770d947b3cd8bb941a89a93148b46541f2957f2ae9bb",
+    "where": "Owner's Google Drive (link kept out of this public repo: ask the owner for it)"
+  },
+  "transcribe": {
+    "pass1": {
+      "model": "large-v3-turbo",
+      "compute_type": "int8",
+      "beam_size": 1,
+      "chunk_seconds": 600
+    },
+    "pass2": {
+      "model": "large-v3",
+      "compute_type": "int8",
+      "beam_size": 5
+    }
+  },
+  "rules": {
+    "_why": "A worship episode (prayer): no act of worship is acted out (docs/podcast_reels/STORYBOARD.md rule 4). Kneeling and raised hands read as prayer or takbir; the mosque stays calm.",
+    "forbid_poses": [
+      "kneel"
+    ],
+    "forbid_gestures": [
+      "hands_up"
+    ],
+    "calm_sets": [
+      "mosque_in",
+      "mosque_out"
+    ],
+    "calm_forbid_gestures": [
+      "celebrate",
+      "clap",
+      "wave_big",
+      "push",
+      "pull"
+    ],
+    "calm_forbid_fx": [
+      "confetti",
+      "hearts",
+      "speedlines"
+    ]
+  }
+}

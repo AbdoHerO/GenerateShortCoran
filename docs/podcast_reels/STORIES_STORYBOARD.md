@@ -1,0 +1,86 @@
+# True stories («قصص حقيقية»): how to write the film
+
+Read `CINEMATIC_STORYBOARD.md` first (the format, the names, the hard rules), then this page. One storyboard per story,
+`podcast/<project>/storyboard/<story>.json`; it makes **two films**: the desktop film (16:9, the whole story, for YouTube's
+Videos tab) and the reel (9:16, at most 178 s). The voice is the sheikh's recording; you direct the picture.
+
+```bash
+P=".venv/bin/python -I -X utf8"
+$P pipeline/tales_words.py <story> --words      # the words with their times (story time: the cuts are already taken out)
+$P pipeline/tales_verify.py <story>             # the gate: must print PASSED
+$P pipeline/tales_look.py <story> --at 0-40     # contact sheet of that part, both formats -> out/tales/look/<story>_{w,r}.jpg
+```
+
+## 1. A story of 3 to 10 minutes that nobody leaves
+1. **Plan before you write.** Read the whole story, then note for yourself: who are the 2–5 people (kind, look, name used in the
+   story), the 4–8 places, the acts (situation → trouble → turn → end), the object that carries the story, the three images that
+   must be unforgettable, and where the listener's heart changes. Then write scene by scene.
+2. **Stage what is told, when it is told.** The narrator says « he knocked and she opened »: the knock falls on « knocked ». This is
+   a story, not an idea: no symbols and no `void` where a real place exists. Symbols (rope, scale, heart) at most once or twice.
+3. **The first 5 seconds are a hook:** begin inside the story's strongest question or its first event, never with a man standing.
+4. **Rhythm:** a scene lasts 5–24 s; a new framing every 3–6 s; a beat at least every 3 s. Alternate: wide with movement → medium
+   talk → close on a hand, a phone, a door. After a heavy moment, let one shot breathe (5–6 s, slow drift, only small beats).
+   Never use the same composition twice in a row; vary who stands left, the side, the drift, sitting and standing, near and far.
+5. **People act.** They walk in, sit down, hand over, turn away, carry, wait, drive off. Whoever speaks has `talk`, and the listener
+   reacts (`nod`, `sad`, `think`, a step back). In a dialogue cut between the two (medium on A, medium on B), then both.
+6. **Continuity.** The same person keeps `kind` and `look` in the whole film. Someone who grows up: `boy` → `man` with the same look
+   number; who grows old: `elder`. A place that returns looks the same, with another mood or hour. Entrances and exits keep their side.
+7. **Time passes on screen:** `dip` with another mood, a `calendar`, a plant that grew, a boy who is now a man.
+8. **The end:** the last sentence gets the image that answers the first one, slow and wide, 3 s or more after the last action.
+9. **Life in the background:** `extras` in streets, markets, corridors; birds, dust, snow, leaves where they belong; something small in
+   the foreground (`depth: -1`) now and then.
+
+## 2. One storyboard, two frames
+- The stage is x 0–1080 in both. **Everything the story needs stays between x 130 and 950** in wide shots.
+- The desktop film sees more: x −420 to 1500 in a wide shot. Things placed at x −380…−60 or 1140…1460 are seen only there: use it
+  for free richness (a second palm, a parked car, neighbours, a waiting relative, tables). Never put something the story needs there,
+  never repeat the middle. One or two such additions in about every second scene.
+- `drift: "left" | "right"` and moving shots look best on desktop; two people 300–420 px apart fill both frames well.
+
+## 3. The reel
+A story of up to 178 s: the reel is the whole story, write nothing. A longer one: choose the parts that tell it completely:
+`"reel": {"keep": [[a, b], …], "thumb_at": …, "title": …}` in story time (`thumb_at` and `title` only if they must differ).
+- 100–175 s in total, 4–12 parts, each a whole sentence or more. The cut points lie in silences (the `(+0.40)` of `tales_words.py`;
+  cut in the middle of it). Start the next part a hair (0.1 s) before its first word.
+- It must be a story by itself: hook, who, trouble, turn, **end**. Drop repetitions, side remarks, formulas and secondary episodes.
+  Read the kept words aloud one after the other: every pronoun must have its noun, no « then » without a before.
+- The picture follows by itself; check that no kept part starts in the middle of a movement that looks odd.
+
+## 4. What must never happen
+- All hard rules of `CINEMATIC_STORYBOARD.md` §2. In these stories also:
+- **The Prophet ﷺ, prophets and Companions** are never shown, not even as a light: show the place, the road, the object.
+- **Death, accidents, illness, violence**: told, never shown. An accident = the car alone on the road, brakes, the light goes out, a hospital
+  corridor. A death = an empty chair, a folded garment, people who come to console. No body, no grave, no washing, no blood, no blow.
+- **The unseen, dreams of the dead, Paradise**: the teller's face-to-face listener, a window, dawn; never the thing itself.
+- **Women**: always in an abaya and hijab, faceless; never alone in a bedroom with a man who is not her husband or family; never touched by a
+  man; births and illnesses only as a door, a lamp, a waiting room, a wrapped cradle.
+- **Sins told in a story** (theft, drink, an affair): one discreet image (a closed door, a turned back), never attractive, never detailed.
+- **Quran, hadith, supplications quoted as text**: heard, not captioned. Quran phrases are hidden automatically (⟦ ⟧ in the words list); for
+  the rest add `"no_captions": [[from, to]]` (story time), with a calm neutral picture. Everyday formulas (« الحمد لله », « الله يرحمه ») stay.
+- **Real people** (also the teller, his guests, a named doctor or sheikh) are never portrayed: a generic faceless man. A name is written only if
+  the story itself says it and it is harmless.
+
+## 5. Captions are read by people: make them right
+The words come from speech recognition of dialect. Read **every line** of the words list:
+- a plain misspelling or a mis-heard ending of a certain word: `"caption_fix": {"heard": "right"}` (everywhere) or
+  `"caption_fix_at": [[time, "heard", "right"], …]` (one place). At most two letters may change; a missing space may be added.
+- a word that is wrong and cannot be repaired this way: hide it with `no_captions` (that word's time only).
+- add «.» or «؟» to the last word of a sentence where the caption line would otherwise run into the next one (`caption_fix_at`). The name of
+  Allah must not hang from the sentence before. A negation must never be lost.
+- keep the dialect as it is spoken: you correct the machine, not the sheikh.
+
+## 6. The text that goes with the films
+Also write `podcast/<project>/copy/<story>.json`:
+```json
+{
+ "reel": {"ar": ["hook line with one emoji", "2–3 sentences: the story without its ending", "a question for the comments"],
+          "tags_ar": ["#…", "3 to 5"], "en": ["hook", "2–3 sentences", "question"], "tags_en": ["#…", "3 to 5"]},
+ "youtube": {"title": "40–85 letters: the most gripping true sentence of the story, no clickbait that the film does not keep",
+             "ar": ["paragraph 1: the situation and the question", "paragraph 2: what the story teaches"],
+             "en": "3–4 sentences", "tags": ["10 to 15 Arabic and English search words"],
+             "chapters": [[0, "short name"], [45.0, "…"]]}
+}
+```
+Chapters are in story time, at least 3 when the story is longer than 150 s, each at least 15 s; their names do not give the ending
+away. MSA, warm and simple, no diacritics, no Quran or hadith text, no name of a private person, no medical or legal advice, nothing that the story
+does not say.

@@ -41,6 +41,24 @@ export const POSE = {
   hands_up: { aNear: 2.9, eNear: 0.1, aFar: 2.85, eFar: 0.15, head: -0.2 },
   beckon: { aNear: 1.0, eNear: 1.4, head: 0.02 },
   stop: { aNear: 1.45, eNear: 0.55, head: -0.02, lean: -0.03 },
+  // true stories (2026-12-24)
+  hug: { aNear: 1.42, eNear: 0.62, aFar: 1.28, eFar: 0.8, lean: 0.11, head: 0.2, nod: 0.06 },
+  pat: { aNear: 1.12, eNear: 0.5, lean: 0.05, head: 0.08 },
+  hold_hand: { aNear: 0.62, eNear: 0.06, head: 0.14 },
+  help_up: { aNear: 0.8, eNear: 0.08, aFar: 0.72, eFar: 0.12, lean: 0.3, head: 0.12 },
+  cradle: { aNear: 0.42, eNear: 1.78, aFar: 0.5, eFar: 1.7, head: 0.3, nod: 0.08 },
+  eat: { aNear: 0.5, eNear: 1.75, head: 0.16, nod: 0.05 },
+  pour: { aNear: 0.95, eNear: 0.95, aFar: 0.5, eFar: 1.1, lean: 0.05, head: 0.16 },
+  knock: { aNear: 1.15, eNear: 0.95, lean: 0.04 },
+  drive: { aNear: 0.98, eNear: 0.72, aFar: 0.94, eFar: 0.68 },
+  write: { aNear: 0.5, eNear: 1.32, aFar: 0.42, eFar: 1.4, head: 0.36, nod: 0.1, lean: 0.06 },
+  work: { aNear: 0.95, eNear: 0.4, aFar: 0.8, eFar: 0.5, lean: 0.3, head: 0.12 },
+  wipe_tears: { aNear: 0.42, eNear: 2.5, head: 0.34, nod: 0.12, lean: 0.04 },
+  startle: { aNear: 0.5, eNear: 2.15, aFar: 0.46, eFar: 2.1, lean: -0.1, head: -0.12, shrug: 0.8 },
+  call_out: { aNear: 0.78, eNear: 2.25, aFar: 0.7, eFar: 2.3, head: -0.12, lean: 0.04 },
+  listen: { aNear: 0.1, eNear: 0.35, aFar: 0.1, eFar: 0.4, lean: 0.09, head: 0.16 },
+  look_up: { head: -0.36, lean: -0.05 },
+  doze: { aNear: 0.2, eNear: 1.6, aFar: 0.24, eFar: 1.6, head: 0.5, nod: 0.2, lean: 0.05 },
 };
 // oscillations layered on top of a gesture: [joint, amplitude, speed rad/s]
 const WIGGLE = {
@@ -50,9 +68,12 @@ const WIGGLE = {
   celebrate: [['aNear', 0.15, 10], ['aFar', 0.15, 10.5]], clap: [['aNear', 0.14, 14], ['aFar', -0.14, 14]],
   type: [['eNear', 0.08, 18], ['eFar', 0.08, 17]], beckon: [['eNear', 0.45, 7]], head_in_hands: [['head', 0.03, 2]],
   shrug: [['shrug', 0.25, 4]],
+  pat: [['aNear', 0.09, 7]], hold_hand: [['aNear', 0.06, 3.2]], cradle: [['lean', 0.03, 1.7], ['head', 0.03, 1.7]], eat: [['eNear', 0.6, 2.4], ['nod', 0.05, 2.4]],
+  knock: [['eNear', 0.24, 15]], drive: [['aNear', 0.05, 1.7], ['aFar', -0.05, 1.7]], write: [['aNear', 0.05, 8], ['eNear', 0.06, 11]], work: [['aNear', 0.36, 3.6], ['aFar', 0.36, 3.6], ['lean', 0.08, 3.6]],
+  wipe_tears: [['eNear', 0.1, 4.5], ['shrug', 0.35, 5]], doze: [['nod', 0.05, 1.3]],
 };
 // gestures that hold a two-hand prop between the hands
-export const TWO_HANDS = new Set(['carry', 'read', 'type']);
+export const TWO_HANDS = new Set(['carry', 'read', 'type', 'cradle']);
 
 export function blendPose(base, over, w) {
   if (!over || w <= 0) return base;

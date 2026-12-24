@@ -23,6 +23,17 @@ Owner request 2026-12-23: new podcasts in the first three cinematic styles (`cin
 - **Captions are drawn by the core at y 1244–1364.** Below y 1400 the apps put names, captions and buttons: fill it with ground,
   foreground shapes and darkness, never with something the viewer must see.
 
+## 1b. Two windows on one stage (portrait reel and desktop film)
+- `render_data.format: "wide"` = 1920×1080. The stage, the scale and all coordinates stay those of the portrait frame; only the **window** differs:
+  portrait shows x 0–1080, y 0–1920; desktop shows x −420–1500, y 300–1380. `VIEW` (exported by `core.js`, also `K.V`) =
+  `{wide, x0, y0, x1, y1, w, h, cap}` is filled before a backend is imported, so module constants may depend on it.
+- Contexts made with `K.stageCtx(canvas)` (and the `g` given to `draw`) shift every `setTransform` by the window's origin: draw in stage coordinates.
+- A backend must fill the whole window in every set and shot, and leave portrait pixel-identical when it changes something for desktop.
+- `render_data.map = [[film s, story s, length s], …]`: a reel cut out of a longer story; scenes, beats and captions stay in story time, each cut is
+  a short dark dip.
+- `render_data.brand.mark` = path of the watermark picture, drawn by the engine. `render_data.card = {data, duration}`: the brand end card
+  (`renderer/brand_card.html`, also in desktop format), added by `renderer/tales_render.mjs`.
+
 ## 2. Backend contract
 ```js
 export default {

@@ -1,0 +1,96 @@
+"""Gate for the storyboard of a true story (docs/podcast_reels/STORIES_PRODUCTION.md). Must print PASSED before a build.
+
+  tales_verify.py <story> [<story> ...]
+
+All the checks of podcast_verify.py (names of the catalogue, beats, framings, titles, labels, handshakes, project rules),
+in story time, and those of a long film and of its reel: scenes that change, places that vary, a reel of at most 178 s
+whose cuts fall in silences between two words, captions that say no line of the Quran. Never weaken a check to make a
+storyboard pass: fix the storyboard.
+"""
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "pipeline"))
+import podcast_common as PC  # noqa: E402
+import podcast_verify as PV  # noqa: E402
+import tales_common as T  # noqa: E402
+
+SCENE_MAX = 24.0                                  # s
+
+
+def film(sb, dur, ws, E):
+    sc = sb.get("scenes", [])
+    for i, s in enumerate(sc):
+        t1 = sc[i + 1]["at"] if i + 1 < len(sc) else dur
+        if t1 - s["at"] > SCENE_MAX: E(f"scene {i} at {s['at']} lasts {t1 - s['at']:.0f} s (max {SCENE_MAX:.0f}): the picture must move on")
+        for b in s.get("beats", []):
+            if b.get("do") == "enter" and b.get("from") not in ("left", "right"): E(f"scene {i}: enter without from left|right at {b.get('at')}")
+            if b.get("do") == "hug":
+                ka, kb = (sb["cast"].get(b.get(k), {}).get("kind") for k in ("who", "with"))
+                if not ka or not kb: E(f"scene {i}: hug at {b.get('at')} needs who and with")
+                elif "boy" not in (ka, kb) and "girl" not in (ka, kb) and (ka in PV.FEMALE) != (kb in PV.FEMALE): E(f"scene {i}: a man and a woman never touch (hug at {b.get('at')})")
+            if b.get("do") == "exit" and b.get("to") not in ("left", "right"): E(f"scene {i}: exit without to left|right at {b.get('at')}")
+        # people on stage at once: each needs room to be seen
+        xs = sorted((c.get("x", 540), k) for k, c in s.get("cast", {}).items() if not c.get("hidden"))
+        for (a, ka), (b, kb) in zip(xs, xs[1:]):
+            if b - a < 90 and abs(s["cast"][ka].get("depth", 0) - s["cast"][kb].get("depth", 0)) < 0.5: E(f"scene {i}: {ka} and {kb} stand on the same spot (x {a}, {b})")
+    sets = [s.get("set") for s in sc]
+    need = min(6, 2 + int(dur // 45))
+    if len(set(sets)) < need: E(f"only {len(set(sets))} different places for {dur:.0f} s, need {need}")
+    for t, a, b in sb.get("caption_fix_at", []):
+        near = [w for w in ws if abs(w["s"] - t) < 0.35 and w["w"].strip(".،؟?! ") == a]
+        if not near: E(f"caption_fix_at: «{a}» is not heard at {t}")
+        # one place, the same word: at most 2 letters differ (a missing space between two words is not a letter)
+        if PV.DIAC.search(b) or PC._ed(PV.norm(a), PV.norm(b)) > 2: E(f"caption_fix_at {a} -> {b}: only the spelling of the same word")
+
+
+def reel(sb, dur, ws, E):
+    R = sb.get("reel") or {}
+    keep = R.get("keep")
+    if not keep:
+        if dur > T.REEL_MAX: E(f"the story lasts {dur:.0f} s: give a reel (\"reel\": {{\"keep\": [[a, b], ...]}}) of at most {T.REEL_MAX:.0f} s")
+        return
+    last = -1
+    for a, b in keep:
+        if not (0 <= a < b <= dur + 0.05) or a < last - 1e-6: E(f"reel part [{a}, {b}] is outside the story or not in order"); return
+        if b - a < 1.5: E(f"reel part [{a}, {b}] is shorter than 1.5 s")
+        for x in (a, b):
+            hit = next((w for w in ws if w["s"] + 0.04 < x < w["e"] - 0.04), None)
+            if hit and 0.05 < x < dur - 0.05: E(f"reel cut at {x} is inside the word «{hit['w']}» ({hit['s']}-{hit['e']})")
+        last = b
+    n = sum(b - a for a, b in keep)
+    if n > T.REEL_MAX: E(f"the reel lasts {n:.0f} s, max {T.REEL_MAX:.0f}")
+    if n < 25: E(f"the reel lasts only {n:.0f} s")
+    th = R.get("thumb_at")
+    if th is not None and not 0 <= th < dur: E(f"reel thumb_at {th} outside the story")
+    ti = R.get("title")
+    if ti and not 2 <= len(ti.split()) <= 4: E(f"reel title must be 2-4 words: {ti!r}")
+
+
+def verify(sid):
+    project, clip = T.story(sid)
+    dur = T.duration(clip)
+    try:
+        sb = T.board(project, sid)
+    except Exception as e:
+        return [f"storyboard unreadable: {e}"], []
+    ws, name = T.raw_words(project, clip)
+    errs, warns = PV.verify(sid, project, (dur, [w["w"] for w in ws], name))
+    if sb.get("scenes"):
+        film(sb, dur, ws, errs.append)
+        reel(sb, dur, ws, errs.append)
+    if name != "pass2":
+        warns.append("words are from the fast first pass: transcribe the story accurately before building")
+    return errs, warns
+
+
+if __name__ == "__main__":
+    bad = 0
+    for sid in sys.argv[1:]:
+        errs, warns = verify(sid)
+        for w in warns: print("  warn:", w)
+        for e in errs: print("  FAIL:", e)
+        print(f"{sid} " + ("PASSED" if not errs else f"FAILED ({len(errs)})"))
+        bad += bool(errs)
+    sys.exit(1 if bad else 0)
