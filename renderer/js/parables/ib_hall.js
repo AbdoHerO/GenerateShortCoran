@@ -1,0 +1,18 @@
+// The stone hall of Ibrahim's people (21:51-67), Parts 3 to 5: what the three films share (places of pipeline/plates3d/ib_hall.py, the men, the light in it).
+// The men are the men of the open land (Parts 1 and 2): the same drawings in the same wool, standing. Nobody bows, kneels or turns to the stones: the men look at
+// his light or at one another. Some are cut by the frame or soft: nobody can count "his people". No man stands apart from the others.
+import { wool } from './nh_town.js';
+
+export const INSIDE = { sat: 1.10, con: 0.28, expo: 1.10, tint: [1.02, 1, 0.98] }, BRIGHT = { sat: 1.08, con: 0.30, expo: 1.06, tint: [1.02, 1, 0.98] };
+const DIM = { ...INSIDE, sat: 1.22, expo: 0.74, tint: [1.03, 0.98, 0.94] }, AGAINST = { ...INSIDE, sat: 1.10, expo: 0.52, tint: [1.02, 0.97, 0.95] };      // the men in the hall; the men with the bright door behind them
+export const HIM = [-0.92, 9.31];                                                                            // where his light stands: before the step
+
+// the men who stand in the hall: [man, x, y, his wool, options]; villager1 looks to the right, the others to the left. Each breathes in his own time.
+export const CAST = ['villager1:~stand,~turn', 'villager2:stand,turn', 'villager3:stand,turn'];
+export const stands = (P, list, hour = 'in') => list.map(([man, x, y, k, o = {}]) => P.man(man, o.still != null ? 'turn' : o.act || 'stand', { at: [x, y] }, { flip: man === 'villager1', grade: wool(hour === 'door' ? AGAINST : hour === 'day' ? BRIGHT : DIM, k), shadow: hour === 'day' ? 1 : 0, ...o }));
+
+// a very soft daylight on the floor and in the air before the door: no beam, only the air a little brighter there
+export function airy(c, K, api, t, at, k = 0.10, r = 2.6) {
+  const p = api.project(at); if (p.z < 0.8) return; const R = r * p.k, a = k * (0.94 + 0.06 * Math.sin(t * 0.7)), g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, R);
+  g.addColorStop(0, `rgba(255,240,214,${a})`); g.addColorStop(0.5, `rgba(255,238,212,${a * 0.42})`); g.addColorStop(1, 'rgba(255,238,212,0)'); c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = g; c.fillRect(p.x - R, p.y - R, 2 * R, 2 * R); c.restore();
+}
