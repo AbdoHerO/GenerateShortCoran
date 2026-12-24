@@ -28,6 +28,10 @@
    71.2
   ],
   [
+   100.8,
+   101.0
+  ],
+  [
    153.9,
    154.3
   ]
@@ -335,6 +339,14 @@
   "Y": {
    "kind": "boy",
    "look": 1
+  },
+  "M": {
+   "kind": "man",
+   "look": 3
+  },
+  "H2": {
+   "kind": "man",
+   "look": 4
   }
  },
  "scenes": [
@@ -1303,7 +1315,7 @@
      "dir": 1,
      "depth": 0.8
     },
-    "H": {
+    "H2": {
      "x": 800,
      "dir": -1,
      "depth": 0.8
@@ -1397,7 +1409,7 @@
     {
      "id": "s2",
      "kind": "shield",
-     "held_by": "H"
+     "held_by": "H2"
     },
     {
      "id": "cu",
@@ -1431,7 +1443,7 @@
     {
      "at": 48.1,
      "do": "gesture",
-     "who": "H",
+     "who": "H2",
      "g": "nod",
      "dur": 1.2
     },
@@ -1710,139 +1722,75 @@
     "side": 0.3,
     "drift": "in",
     "on": [
-     "K",
-     "tr"
+     "B",
+     "fr"
     ]
    },
    "cast": {
-    "K": {
-     "x": 815,
+    "B": {
+     "x": 690,
      "dir": -1,
      "pose": "sit"
     },
-    "H": {
-     "x": 960,
+    "E": {
+     "x": 890,
      "dir": -1,
-     "depth": 0.9
+     "pose": "sit",
+     "depth": 0.8
     },
-    "G": {
+    "M": {
      "x": 20,
      "dir": 1
     }
    },
    "props": [
     {
-     "id": "crK",
-     "kind": "crown",
-     "held_by": "K",
-     "on": "head",
-     "s": 0.4
-    },
-    {
-     "id": "p0",
-     "kind": "rope",
-     "x": -250,
-     "y": 0,
-     "x2": -250,
-     "y2": 720,
-     "s": 0.7,
-     "depth": 1.2
-    },
-    {
-     "id": "p1",
-     "kind": "rope",
-     "x": 130,
-     "y": 0,
-     "x2": 130,
-     "y2": 720,
-     "s": 0.7,
-     "depth": 1.2
-    },
-    {
-     "id": "p2",
-     "kind": "rope",
-     "x": 950,
-     "y": 0,
-     "x2": 950,
-     "y2": 720,
-     "s": 0.7,
-     "depth": 1.2
-    },
-    {
-     "id": "p3",
-     "kind": "rope",
-     "x": 1330,
-     "y": 0,
-     "x2": 1330,
-     "y2": 720,
-     "s": 0.7,
-     "depth": 1.2
-    },
-    {
-     "id": "q0",
-     "kind": "crown",
-     "x": -250,
-     "y": 712,
-     "s": 0.5,
-     "depth": 1.19
-    },
-    {
-     "id": "q1",
-     "kind": "crown",
-     "x": 130,
-     "y": 712,
-     "s": 0.5,
-     "depth": 1.19
-    },
-    {
-     "id": "q2",
-     "kind": "crown",
-     "x": 950,
-     "y": 712,
-     "s": 0.5,
-     "depth": 1.19
-    },
-    {
-     "id": "q3",
-     "kind": "crown",
-     "x": 1330,
-     "y": 712,
-     "s": 0.5,
-     "depth": 1.19
-    },
-    {
-     "id": "tr",
-     "kind": "tray",
-     "x": 612,
+     "id": "fr",
+     "kind": "fire",
+     "x": 520,
      "state": 1,
-     "s": 0.75
+     "s": 0.8,
+     "depth": 0.7
+    },
+    {
+     "id": "dl",
+     "kind": "dallah",
+     "x": 600,
+     "s": 0.8,
+     "depth": 0.4
+    },
+    {
+     "id": "cu",
+     "kind": "cup",
+     "held_by": "E"
     },
     {
      "id": "sc",
      "kind": "scroll",
-     "held_by": "G",
+     "held_by": "M",
      "state": 0.2
-    },
-    {
-     "id": "s2",
-     "kind": "shield",
-     "held_by": "H"
     }
    ],
    "beats": [
     {
      "at": 68.8,
      "do": "walk_to",
-     "who": "G",
-     "x": 430,
+     "who": "M",
+     "x": 420,
      "dur": 1.7
     },
     {
-     "at": 68.95,
+     "at": 68.9,
+     "do": "fx",
+     "kind": "embers",
+     "dur": 4
+    },
+    {
+     "at": 69.7,
      "do": "gesture",
-     "who": "K",
-     "g": "eat",
-     "dur": 1.4
+     "who": "B",
+     "g": "look_up",
+     "dur": 0.8
     },
     {
      "at": 70.55,
@@ -1851,15 +1799,15 @@
      "side": -0.3,
      "drift": "in",
      "on": [
-      "G",
-      "K"
+      "M",
+      "B"
      ]
     },
     {
      "at": 70.65,
      "do": "give",
-     "from": "G",
-     "to": "K",
+     "from": "M",
+     "to": "B",
      "id": "sc"
     },
     {
@@ -1870,45 +1818,37 @@
      "dur": 0.5
     },
     {
+     "at": 71.45,
+     "do": "exit",
+     "who": "M",
+     "to": "left"
+    },
+    {
      "at": 71.75,
      "do": "gesture",
-     "who": "K",
+     "who": "B",
      "g": "read",
-     "dur": 1.8
+     "dur": 1.7
     },
     {
-     "at": 72.25,
-     "do": "shot",
-     "shot": "medium",
-     "side": 0.3,
-     "drift": "in",
-     "on": "K"
-    },
-    {
-     "at": 72.75,
-     "do": "light",
-     "to": 0.6,
-     "dur": 1.5
-    },
-    {
-     "at": 73.65,
-     "do": "pose",
-     "who": "K",
-     "p": "stand",
-     "dur": 0.9
-    },
-    {
-     "at": 73.75,
+     "at": 73.4,
      "do": "shot",
      "shot": "wide",
      "side": -0.3,
      "drift": "out"
     },
     {
+     "at": 73.5,
+     "do": "pose",
+     "who": "B",
+     "p": "stand",
+     "dur": 0.7
+    },
+    {
      "at": 73.85,
      "do": "gesture",
-     "who": "H",
-     "g": "startle",
+     "who": "E",
+     "g": "nod",
      "dur": 0.9
     }
    ]
@@ -3471,10 +3411,9 @@
     {
      "at": 156.8,
      "do": "shot",
-     "shot": "close",
+     "shot": "wide",
      "side": 0.2,
-     "drift": "in",
-     "on": "m3"
+     "drift": "in"
     },
     {
      "at": 156.9,

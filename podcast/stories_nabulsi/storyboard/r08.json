@@ -2808,12 +2808,12 @@
     {
      "at": 84.8,
      "do": "shot",
-     "shot": "medium",
+     "shot": "full",
      "on": [
-      "q",
+      "R",
       "Y"
      ],
-     "side": -0.35,
+     "side": 0.3,
      "drift": "in"
     },
     {
@@ -2844,11 +2844,14 @@
    "set": "office",
    "mood": "night",
    "transition": "cut",
-   "light": 0.38,
+   "light": 0.5,
    "camera": {
-    "shot": "close",
-    "on": "q",
-    "side": 0.25,
+    "shot": "medium",
+    "on": [
+     "q",
+     "Y"
+    ],
+    "side": -0.1,
     "drift": "in"
    },
    "cast": {
@@ -2930,7 +2933,7 @@
      "x": 706,
      "y": 290,
      "depth": 0.56,
-     "s": 0.55,
+     "s": 0.75,
      "hidden": true
     }
    ],
@@ -2994,18 +2997,22 @@
      "id": "ch"
     },
     {
-     "at": 91.9,
+     "at": 90.95,
      "do": "shot",
-     "shot": "medium",
-     "on": [
-      "q",
-      "Y"
-     ],
-     "side": 0.35,
+     "shot": "close",
+     "on": "Y",
+     "side": -0.2,
      "drift": "in"
     },
     {
-     "at": 92.8,
+     "at": 91.1,
+     "do": "gesture",
+     "who": "Y",
+     "g": "read",
+     "dur": 2.0
+    },
+    {
+     "at": 93.2,
      "do": "gesture",
      "who": "Y",
      "g": "startle",
@@ -3293,54 +3300,19 @@
      "who": "C2",
      "g": "shrug",
      "dur": 1.2
-    },
-    {
-     "at": 114.6,
-     "do": "shot",
-     "shot": "full",
-     "on": [
-      "C2",
-      "dr"
-     ],
-     "side": 0.35,
-     "drift": "in"
-    },
-    {
-     "at": 114.9,
-     "do": "gesture",
-     "who": "C2",
-     "g": "look_up",
-     "dur": 1.8
-    },
-    {
-     "at": 115.2,
-     "do": "move",
-     "id": "cat",
-     "x": 790,
-     "dur": 1.4
-    },
-    {
-     "at": 115.6,
-     "do": "gesture",
-     "who": "C1",
-     "g": "look_up",
-     "dur": 1.4
     }
    ]
   },
   {
-   "at": 117.0,
+   "at": 114.45,
    "set": "office",
    "mood": "night",
    "transition": "cut",
    "light": 0.85,
    "camera": {
-    "shot": "full",
-    "on": [
-     "R",
-     "Y"
-    ],
-    "side": 0.35,
+    "shot": "medium",
+    "on": "Y",
+    "side": 0.3,
     "drift": "in"
    },
    "cast": {
@@ -3351,7 +3323,8 @@
     },
     "Y": {
      "x": 930,
-     "dir": -1
+     "dir": -1,
+     "pose": "sit"
     }
    },
    "props": [
@@ -3410,12 +3383,50 @@
     {
      "id": "yc",
      "kind": "chair",
-     "x": 1060,
+     "x": 930,
      "s": 1.2,
      "dir": -1
+    },
+    {
+     "id": "ch",
+     "kind": "contract",
+     "held_by": "Y",
+     "s": 0.9
     }
    ],
    "beats": [
+    {
+     "at": 114.6,
+     "do": "pose",
+     "who": "Y",
+     "p": "stand",
+     "dur": 0.7
+    },
+    {
+     "at": 114.8,
+     "do": "move",
+     "id": "yc",
+     "x": 1060,
+     "dur": 0.6
+    },
+    {
+     "at": 115.3,
+     "do": "gesture",
+     "who": "Y",
+     "g": "read",
+     "dur": 1.6
+    },
+    {
+     "at": 117.05,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "R",
+      "Y"
+     ],
+     "side": 0.35,
+     "drift": "in"
+    },
     {
      "at": 117.2,
      "do": "gesture",
