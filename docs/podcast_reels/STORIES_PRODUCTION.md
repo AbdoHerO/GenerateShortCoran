@@ -65,6 +65,9 @@ token work, leave builds running, keep one pending `send_later` at the window's 
 - Checked on the Hub at 19:05 UTC: 79 creatives (72 first versions, 7 second versions), all DRAFT, each with film, preview, cover, review sheet and texts.
 - **Reels under three minutes (20:20 UTC):** three reels lasted 180.3–182.8 s with cover and end card, too long for a YouTube Short. e04r (v2), t06r (v3) and
   e03r (v2) were shortened in silences and small talk; `REEL_MAX` in `tales_common.py` is now 175 s of story, so the gate keeps the whole reel under 180 s.
+- **No scene flashes at reel joints (21:30 UTC):** where a scene changed within 0.7 s of a cut, the other scene flashed for a moment. `tales_common.reel_scenes`
+  moves such a scene start to the joint. t01r (v2), t05r (v2), t07r (v3) and e03r (v2) were drawn again; the other reels had none.
+- **Newest versions:** v2 = e01w, e01r, e03r, e04r, t01r, t02r, t03w, t03r, t05r; v3 = t06r, t07r; every other film has one version.
 - **Scheduled (owner, 2026-12-24):** the 13 stories that need no decision, one a day at 18:00 UTC, 26 Dec 2026 → 7 Jan 2027, in this order: t02, r04, r01, s03,
   r06, t03, r09, r02, m06, r07, s06, r03, e04. Desktop film `YT_VIDEO`, reel on Facebook, Instagram, TikTok and YouTube Shorts; compared with the Hub
   calendar, no difference. Script `pipeline/tales_schedule.py`, plans `publish/schedule/plan-*_stories.json`.
