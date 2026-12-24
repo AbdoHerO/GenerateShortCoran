@@ -95,6 +95,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0tfp1605010utj36yoaain",
   "video_sha256": "7388fc1e8cd9a7ba733cdfad30ceaa0e754932aa1c23f0c57a04edefce47ae22"
  },
+ "a11@v2": {
+  "creative": "حكاية العلم - كواكب لا تقرر مصيرك - a11 - v2",
+  "import_id": "cmy0uvpb604s33dqbh6nfvkp7",
+  "published_at": "2026-12-24T01:03:51+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0uxvmc052u0utj1c0ao51q",
+  "video_sha256": "3db91cee92f19fbf70797c18def7c002945cfec0151011fc9f0cf40921097dce"
+ },
  "a12": {
   "creative": "حكاية العلم - دائرتان ترسمان خطا - a12",
   "import_id": "cmy0pqg4304mb3dqb1nphtio7",
@@ -1205,6 +1213,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0qjjn704vk0utj3orkmjyh",
   "video_sha256": "4bf99e14355dbe1165d9794bd03f623f1298dc160e3d3df315e1f14cecd0b0fc"
  },
+ "d03": {
+  "creative": "القضاء والقدر - حكيم يسأل الأرض - d03",
+  "import_id": "cmy0uvpb604s33dqbh6nfvkp7",
+  "published_at": "2026-12-24T01:03:51+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0uy3n705350utjsrt6ibho",
+  "video_sha256": "ede4f88cefc9adedb8edff8bd01f63baee89738dbf0ee9446ed076a2ae952ae4"
+ },
  "d04": {
   "creative": "القضاء والقدر - مطعم بلا طباخ - d04",
   "import_id": "cmy0somwk04pp3dqbouil8gyx",
@@ -1213,6 +1229,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0sppot04zb0utjz5f20d5y",
   "video_sha256": "a1d8920b0f85a515bf0e21c2a8ab9de244a6bd16b40b1f8d9421c496718a5f2a"
  },
+ "d05": {
+  "creative": "القضاء والقدر - أمس وغد واليوم - d05",
+  "import_id": "cmy0uvpb604s33dqbh6nfvkp7",
+  "published_at": "2026-12-24T01:03:51+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0uyf6w053h0utj8hmnl891",
+  "video_sha256": "7efbdbf191297ce063cee69bf8eb42fd165795ee414ac90dbf93111b501214c5"
+ },
  "d06": {
   "creative": "القضاء والقدر - سيارة بنصف مليون - d06",
   "import_id": "cmy0tdwwg04qc3dqbqy93qd11",
@@ -1220,6 +1244,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0tgc26050o0utjf6f57lp4",
   "video_sha256": "90da594e08b9342053ae83efa514b5a04aba9e8181c6abcd3ac3878795090547"
+ },
+ "d07": {
+  "creative": "القضاء والقدر - بديل في الجيب - d07",
+  "import_id": "cmy0uvpb604s33dqbh6nfvkp7",
+  "published_at": "2026-12-24T01:03:51+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0uykji053s0utj2s013bqu",
+  "video_sha256": "e053a58fb3ca558ec4772586851f9ed39e590b128ca28563c3ac3d5278ab135b"
  },
  "d08": {
   "creative": "القضاء والقدر - قبل الموعد بنصف ساعة - d08",
@@ -1268,6 +1300,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0s0j1m04y90utjz8elgzkt",
   "video_sha256": "6fb43638674e5ad848a351593d8c130421703447cf8357b69571cbad9273ee92"
+ },
+ "d14": {
+  "creative": "القضاء والقدر - تذكرة من أجل مريض - d14",
+  "import_id": "cmy0uvpb604s33dqbh6nfvkp7",
+  "published_at": "2026-12-24T01:03:51+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0uyrt005430utjfmfzin0d",
+  "video_sha256": "1a6c168af07e63f889ee25a6e1e4e6a47adefa62a19815c38238d962afd5f581"
  },
  "d15": {
   "creative": "القضاء والقدر - تاجر صار بوابا - d15",
