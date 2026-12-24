@@ -54,6 +54,7 @@ export async function film(K, D, { sets, shots, base = BASE }) {
     g.addColorStop(0, K.rgba(glow, 0.34 + 0.36 * say)); g.addColorStop(0.5, K.rgba(glow, 0.08 + 0.13 * say)); g.addColorStop(1, K.rgba(glow, 0)); c.fillStyle = g; c.fillRect(-r, cy - r, 2 * r, 2 * r);
     const ih = hp * 2.4 / 2.2, iw = ih * 0.7; c.filter = soft; c.drawImage(SPR[kind], -iw / 2, -hp / 2 - ih / 2, iw, ih);
     if (say > 0.02) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.30 * say * f.alpha; c.drawImage(SPR[kind], -iw / 2, -hp / 2 - ih / 2, iw, ih); c.globalAlpha = f.alpha; c.globalCompositeOperation = 'source-over'; }
+    if (f.dim) { c.globalCompositeOperation = 'multiply'; c.globalAlpha = f.dim * f.alpha; c.drawImage(SPR[kind], -iw / 2, -hp / 2 - ih / 2, iw, ih); c.globalAlpha = f.alpha; c.globalCompositeOperation = 'source-over'; }      // a weaker light: its own colours, darker
     const ln = NAMES[f.who], s = hp / 178; c.textAlign = 'center'; c.textBaseline = 'middle'; c.direction = 'rtl'; c.fillStyle = ink; if (f.name != null) { c.filter = 'none'; c.globalAlpha = f.name; }
     ln.forEach((x, i) => { c.font = `700 ${(i ? 18 : 33) * s}px ${AR}`; c.fillText(x, 0, -hp * 0.36 + (i - (ln.length - 1) / 2) * 29 * s); });
     c.restore(); c.restore();

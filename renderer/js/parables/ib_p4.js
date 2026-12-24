@@ -40,7 +40,7 @@ async function setup(K_, D) {
   const says = (t, a, b, k = 0.42) => k * talk(K, t, a, b), reads = (t, k = 0.38) => (rec.length ? k * onWords(Q, t) : 0);
   const motes = (c, api, t, q = [0, 6.5, 0.4], a = 0.10) => dust(c, K, api, t, { at: q, t0: -4, t1: dur, n: 70, spread: [4, 4.5], rise: 0.45, wind: 0.10, size: 0.30, a, life: 6, col: '246,232,206' }), air = (c, api, t) => { motes(c, api, t); airy(c, K, api, t, [0.2, 2.6, 0.1]); }, still = (c, api, t) => motes(c, api, t, [-0.5, 9.0, 0.4], 0.07);
   const wind = (c, api, t, q) => dust(c, K, api, t, { at: q, t0: -4, t1: dur, n: 70, spread: [9, 5], rise: 0.35, wind: 0.8, size: 0.9, a: 0.09, life: 5, col: '240,224,196' });
-  const on = (id, set = 'ib_hall') => ({ set, id, grade: INSIDE, drift: 0.0005 }), B = 'ib_hall_broken';
+  const on = (id, set = id === 'i3' ? 'ib_hall_door' : 'ib_hall') => ({ set, id, grade: INSIDE, drift: 0.0005 }), B = 'ib_hall_broken';
 
   const SIDES = [['villager1', -2.25, 9.00, 'a'], ['villager2', 1.92, 9.05, 'c'], ['villager3', 1.30, 9.75, 'b']], SOFT = [['villager1', -0.42, 5.15, 'd', { blur: 9, shade: 0.72 }]];
   const THERE = [['villager1', 0.62, 1.30, 'a'], ['villager2', -0.58, 0.95, 'c'], ['villager3', 0.10, 0.35, 'b'], ['villager3', -1.55, 2.60, 'd', { blur: 3 }]];                              // in the door and just inside it
@@ -65,7 +65,7 @@ async function setup(K_, D) {
     { a: T.name, b: T.end, ...on('i3'), cam: (u) => ({ x: L(-0.12, 0.14, u), z: L(1.0, 2.0, io(u)), yaw: L(0.4, -0.5, u), pitch: L(-1.0, -1.5, u) }), focus: { dist: 4.8, k: 1.2 }, under: air, cast: doors(PAIRS) },
     { a: T.end, b: dur + 1, set: 'ib_hall_out', id: 'o1', grade: BRIGHT, drift: 0.0007, cam: (u) => ({ x: L(0.20, -0.15, u), z: L(0.0, 0.8, io(u)), yaw: L(0.8, 0.0, io(u)) }), focus: { dist: 18, k: 0.5 }, under: (c, api, t) => wind(c, api, t, [2, -7, 0.2]), over: (c, api, t) => birds(c, K, t, { n: 5, y: 420, v: 74, x0: 30, s: 9, from: T.end, seed: 4, col: 'rgba(70,64,64,0.6)' }), cast: () => [] },
   ];
-  F = await film(K, D, { base: D.base3d, sets: { ib_hall: ['i1', 'i2', 'i3'], ib_hall_broken: ['i1', 'i2'], ib_hall_out: ['o1'] }, shots: layered(shots, () => F) });
+  F = await film(K, D, { base: D.base3d, sets: { ib_hall: ['i1', 'i2'], ib_hall_door: ['i3'], ib_hall_broken: ['i1', 'i2'], ib_hall_out: ['o1'] }, shots: layered(shots, () => F) });
 }
 
 export default {
