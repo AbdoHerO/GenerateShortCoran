@@ -238,7 +238,7 @@ def rest_cloth(rs, MS, w):
 
 def _simulate(man, action, times=None, tag=None):
     rs, hs, MS, PS = _cloth(man, action, times, tag)
-    rs = calm(rs, action) if action == "point" else rest_cloth(rs, MS, P.MEN[man]) if action in ("sit", "listen") else rs
+    rs = calm(rs, action) if action in ("point", "ears", "talk") else rest_cloth(rs, MS, P.MEN[man]) if action in ("sit", "listen") else rs
     return (sleeves(rs, MS, P.MEN[man]) if action in ("ears", "cover", "point", "laugh", "talk") else rs), hs, MS, PS
 
 
