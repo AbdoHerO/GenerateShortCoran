@@ -7,7 +7,7 @@ YouTube's Videos tab, with the original voice, animated scenes, quiet self-made 
 |---|---|---|---|---|
 | j01 | `stories_ifrit` | 114 | 23.9 min → film 18.8 min | «سجن القلعة المهجورة» |
 | j02 | `stories_taxi` | 141 | 33.9 min | |
-| j03 | `stories_sahra` | 163 | 29.4 min → film 9.4 min | «نور في الصحراء»: only the horror story of this recording; its three other stories (an endowment in Buraydah, the watch and the fly, al-Mansur and the old man) can become a film of their own (`j07`) |
+| j03 | `stories_sahra` | 163 | 29.4 min → film 9.4 min | «النور الذي يبتعد»: only the horror story of this recording; its three other stories (an endowment in Buraydah, the watch and the fly, al-Mansur and the old man) can become a film of their own (`j07`) |
 | j04 | `stories_sham` | 306 | ? | the file on Drive is empty (4 bytes): the owner must upload it again |
 | j05 | `stories_e318` | 318 | 28.5 min | |
 | j06 | `stories_aras` | gn | 38.6 min | |
