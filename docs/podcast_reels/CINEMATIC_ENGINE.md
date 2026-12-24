@@ -34,6 +34,10 @@ Owner request 2026-12-23: new podcasts in the first three cinematic styles (`cin
 - `render_data.brand.mark` = path of the watermark picture, drawn by the engine. `render_data.card = {data, duration}`: the brand end card
   (`renderer/brand_card.html`, also in desktop format), added by `renderer/tales_render.mjs`.
 
+Story additions to the core: a prop with `on: "head" | "shoulder"` and a holder stands in the stage at that height above the person (all backends draw it like any
+free prop); `drop` then lets it fall. `scene.variant` reaches the backend as `v.variant`. Caption words may carry `br` (last word of a line): the lines are chosen by
+`tales_common.break_lines` (no single words, no hanging negation or preposition); without `br` the old greedy rule applies, so older films stay the same.
+
 ## 2. Backend contract
 ```js
 export default {

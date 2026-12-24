@@ -2,6 +2,7 @@
 
 Pass 1 (whole episode, fast):   podcast_transcribe.py <project>            -> data/podcast/<project>/transcript.json
 Pass 2 (one clip, accurate):    podcast_transcribe.py <project> --clip <clip_id>|all
+Repair pass 2 words:            podcast_transcribe.py <project> --clip <clip_id>|all --repair      (speech the recogniser jumped over)
 
 The audio file and model are read from podcast/<project>/source.json. Work is checkpointed in chunks of about
 10 minutes (data/podcast/<project>/chunks/), so a reclaimed VM resumes where it stopped. Each chunk ends on a
@@ -99,15 +100,50 @@ def pass1(project, src, audio):
     print(f"TRANSCRIPT OK: {len(merged)} segments, {sum(len(s['words']) for s in merged)} words -> {work}")
 
 
-def pass2(project, src, audio, clip_id, model=None, prompt=None):
+def fill_holes(model, audio, segs, start, end, beam, prompt=None):
+    """The recogniser sometimes jumps over several seconds of speech: the word before it then seems to last that long, or there is a gap.
+    Listen again to every such place where the recording is not silent, and put the words found there back."""
+    import numpy as np
+    words = [w for s in segs for w in s["words"]]
+    if not words:
+        return segs
+    pcm = decode(audio, start, end - start)
+    rms = lambda a, b: float(np.sqrt(np.mean(pcm[int((a - start) * SR):max(int((a - start) * SR) + 1, int((b - start) * SR))] ** 2) + 1e-12))
+    level = rms(start, end)
+    holes = [(start, words[0]["s"], None)] + [(w["s"] + min(0.7, w["e"] - w["s"]), n["s"], w) for w, n in zip(words, words[1:])] + [(words[-1]["s"] + min(0.7, words[-1]["e"] - words[-1]["s"]), end, words[-1])]
+    for a, b, w in holes:
+        if b - a < 2.2 or rms(a, b) < 0.35 * level:
+            continue
+        found, _ = model.transcribe(decode(audio, max(start, a - 0.15), b - max(start, a - 0.15) + 0.1), language="ar", beam_size=beam, word_timestamps=True,
+                                    vad_filter=False, condition_on_previous_text=False, initial_prompt=prompt, no_speech_threshold=None)
+        o = max(start, a - 0.15)
+        new = [{"w": x.word.strip(), "s": round(o + x.start, 2), "e": round(min(b, o + x.end), 2), "p": round(x.probability, 3)}
+               for g in found for x in (g.words or []) if x.word.strip() and a - 0.1 <= o + x.start < b - 0.05]
+        print(f"  hole {a:.2f}-{b:.2f} s: {' '.join(x['w'] for x in new) or 'nothing found'}", flush=True)
+        if new:
+            if w:
+                w["e"] = round(min(w["e"], max(w["s"] + 0.25, new[0]["s"])), 2)
+            segs.append({"s": new[0]["s"], "e": new[-1]["e"], "text": " ".join(x["w"] for x in new), "words": new, "refilled": True})
+    # a segment that contained the hole is split so that the words stay in order of time
+    allw = sorted((x for s in segs for x in s["words"]), key=lambda x: x["s"])
+    out = []
+    for x in allw:
+        if out and x["s"] - out[-1]["words"][-1]["e"] < 0.5 and out[-1]["words"][-1]["w"][-1] not in ".؟?!" and len(out[-1]["words"]) < 40:
+            out[-1]["words"].append(x)
+        else:
+            out.append({"words": [x]})
+    return [{"s": s["words"][0]["s"], "e": s["words"][-1]["e"], "text": " ".join(x["w"] for x in s["words"]), "words": s["words"]} for s in out] if any(s.get("refilled") for s in segs) else segs
+
+
+def pass2(project, src, audio, clip_id, model=None, prompt=None, repair=False):
     """clip_id may be "all": every clip without words yet, one model load."""
     cfg = src["transcribe"]["pass2"]
     plan = json.loads((ROOT / "podcast" / project / "clips.json").read_text(encoding="utf-8"))
     if clip_id == "all":
         model = model_for(cfg)
         for c in plan["clips"]:
-            if not (ROOT / "data" / "podcast" / project / "clips" / f"{c['id']}.words.json").exists():
-                pass2(project, src, audio, c["id"], model)
+            if (ROOT / "data" / "podcast" / project / "clips" / f"{c['id']}.words.json").exists() == repair:
+                pass2(project, src, audio, c["id"], model, repair=repair)
         print("PASS2 ALL OK")
         return
     clip = next((c for c in plan["clips"] if c["id"] == clip_id), None)
@@ -115,8 +151,10 @@ def pass2(project, src, audio, clip_id, model=None, prompt=None):
         sys.exit(f"no clip {clip_id} in podcast/{project}/clips.json")
     start, end = clip["start"], clip["end"]
     t0 = time.time()
-    segs = run(model or model_for(cfg), audio, start, end - start, cfg.get("beam_size", 5), prompt)
     out = ROOT / "data" / "podcast" / project / "clips" / f"{clip_id}.words.json"
+    model = model or model_for(cfg)
+    segs = json.loads(out.read_text(encoding="utf-8"))["segments"] if repair else run(model, audio, start, end - start, cfg.get("beam_size", 5), prompt)
+    segs = fill_holes(model, audio, segs, start, end, cfg.get("beam_size", 5), prompt)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"clip": clip_id, "start": start, "end": end, "model": cfg["model"], "segments": segs},
                               ensure_ascii=False, indent=1), encoding="utf-8")
@@ -128,6 +166,7 @@ if __name__ == "__main__":
     ap.add_argument("project")
     ap.add_argument("--clip")
     ap.add_argument("--prompt", help="with --clip <id>: a dialect hint, for when the recogniser turns a dialect into MSA")
+    ap.add_argument("--repair", action="store_true", help="with --clip: keep the words and only listen again where speech was jumped over")
     a = ap.parse_args()
     src, audio = load_source(a.project)
-    pass2(a.project, src, audio, a.clip, prompt=a.prompt) if a.clip else pass1(a.project, src, audio)
+    pass2(a.project, src, audio, a.clip, prompt=a.prompt, repair=a.repair) if a.clip else pass1(a.project, src, audio)
