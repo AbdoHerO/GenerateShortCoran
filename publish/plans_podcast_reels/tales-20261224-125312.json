@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-125312.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - الحافلة الثانية - t06w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_tamimi",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "أحسوا جميعا أن عليهم الرجوع فجأة.. وفي منتصف الطريق عرفوا السبب"
+    },
+    {
+     "label": "YouTube description",
+     "text": "عائلة من صنعاء تزور قريبا لها في مدينة تبعد ساعة، والزيارة ثلاثة أيام. لكن الجميع أحسوا في اليوم الثاني برغبة غريبة في الرجوع، ولم يعرف أحد منهم لماذا. تركوا الحافلة الأولى وركبوا الثانية، ثم توقفت بهم في الليل عند نقطة تفتيش بعيدة ليس بجانبها إلا بقالة. فماذا حدث هناك؟\n\nقصة عن تدبير الله الذي يجمع الناس من حيث لا يعلمون، وعن أناس أعانوا غيرهم بما يحسنون، ولم يطلبوا على ذلك أجرا. وفيها أن الأمر الذي لا نفهمه في ساعته قد نرى الخير فيه بعد ساعات.\n\n⏱️ فصول القصة:\n0:00 عائلة من صنعاء\n0:44 الخروج إلى معبر\n1:25 رغبة غريبة في الرجوع\n2:05 الحافلة الأولى والثانية\n2:49 راكبة متعبة\n3:14 نقطة تفتيش في الليل\n4:26 بقية الطريق\n5:22 الوصول إلى صنعاء\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA family from Sanaa is on a three-day visit to a relative, one hour away by road. On the second day all of them feel, without knowing why, that they must go home. They leave the first minibus, take the second, and in the night it stops at a lonely checkpoint next to one small grocery. A true story about how people are brought together when they are needed, and about helping without asking for anything in return.\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص حقيقية, قصص واقعية, قصص مؤثرة, قصص وعبر, تدبير الله, قصة من اليمن, صنعاء, قصص السفر, مساعدة الناس, قصص إسلامية, رسوم متحركة ثلاثية الأبعاد, true stories, Yemen, helping others, 3D animation"
+    },
+    {
+     "label": "Note",
+     "text": "«الحافلة الثانية» · قصص حقيقية · t06w\nالراوي علي التميمي\nRecording 2513.0–2994.3 s · Majid's family leaves Sanaa for three days with cousins in the town of Ma'bar, and on the second day all of them feel, without a reason, that they must go home. They give up the first minibus and take the second, where a villager sits with his wife, who is in pain. At a checkpoint in the dark, beside the only grocery on the road, she gives birth: Majid's mother is a midwife, his sisters are nurses, and two nursing mothers are on board for the twins. They came to that bus for her, and refuse any payment.\n\nFor the reviewer: A birth: only the closed bus with its light. Nursing of the twins by two women: a word on milk kinship may be added in the text.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-tamimi",
+    "desktop-16x9",
+    "diorama_3d",
+    "t06w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "t06w · stories_tamimi · video sha256 fa66c19173f2",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t06w/pub/qisas_t06w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t06w/pub/qisas_t06w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t06w/pub/qisas_t06w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t06w/pub/qisas_t06w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - الحافلة الثانية - t06r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_tamimi",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🚌 أحسوا فجأة أن عليهم الرجوع.. وتركوا الحافلة الأولى وركبوا الثانية\n\nخرج شاب من صنعاء مع أمه وزوجته وأختيه وعائلة ابن عمه في زيارة إلى مدينة قريبة، وفي اليوم الثاني تغيرت حاله وأراد أن يرجع، فإذا بابن عمه يحس بمثل ما أحس به. كان ثمن الحافلة الأولى غاليا عليهم، فركبوا الثانية، وكانت فيها امرأة متعبة تستند إلى زوجها. وفي الليل، عند نقطة تفتيش بعيدة، قالت الأم فجأة: انزلوا يا رجال!\n\nهل مر بك موقف لم تفهم حكمته إلا بعد حين؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_واقعية #تدبير_الله #صنعاء #اليمن\n\n━━━━━━━━━━━━\n\n🚌 They suddenly felt they had to go home, left the first bus and took the second\n\nA young man from Sanaa is visiting a nearby town with his mother, his wife, his two sisters and his cousin's family. On the second day he feels that he must go back, and his cousin feels exactly the same. They take the second minibus, where a tired woman is leaning on her husband. Then, at a lonely checkpoint in the night, his mother calls out: all the men, get off!\n\nHave you ever understood the wisdom of something only later? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Yemen #Kindness #IslamicStories"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🚌 أحسوا فجأة أن عليهم الرجوع.. وتركوا الحافلة الأولى وركبوا الثانية\n\nخرج شاب من صنعاء مع أمه وزوجته وأختيه وعائلة ابن عمه في زيارة إلى مدينة قريبة، وفي اليوم الثاني تغيرت حاله وأراد أن يرجع، فإذا بابن عمه يحس بمثل ما أحس به. كان ثمن الحافلة الأولى غاليا عليهم، فركبوا الثانية، وكانت فيها امرأة متعبة تستند إلى زوجها. وفي الليل، عند نقطة تفتيش بعيدة، قالت الأم فجأة: انزلوا يا رجال!\n\nهل مر بك موقف لم تفهم حكمته إلا بعد حين؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_واقعية #تدبير_الله #صنعاء #اليمن\n\n━━━━━━━━━━━━\n\n🚌 They suddenly felt they had to go home, left the first bus and took the second\n\nA young man from Sanaa is visiting a nearby town with his mother, his wife, his two sisters and his cousin's family. On the second day he feels that he must go back, and his cousin feels exactly the same. They take the second minibus, where a tired woman is leaning on her husband. Then, at a lonely checkpoint in the night, his mother calls out: all the men, get off!\n\nHave you ever understood the wisdom of something only later? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Yemen #Kindness #IslamicStories"
+    },
+    {
+     "label": "YouTube title",
+     "text": "الحافلة الثانية | قصص حقيقية #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🚌 أحسوا فجأة أن عليهم الرجوع.. وتركوا الحافلة الأولى وركبوا الثانية\n\nخرج شاب من صنعاء مع أمه وزوجته وأختيه وعائلة ابن عمه في زيارة إلى مدينة قريبة، وفي اليوم الثاني تغيرت حاله وأراد أن يرجع، فإذا بابن عمه يحس بمثل ما أحس به. كان ثمن الحافلة الأولى غاليا عليهم، فركبوا الثانية، وكانت فيها امرأة متعبة تستند إلى زوجها. وفي الليل، عند نقطة تفتيش بعيدة، قالت الأم فجأة: انزلوا يا رجال!\n\nهل مر بك موقف لم تفهم حكمته إلا بعد حين؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_واقعية #تدبير_الله #صنعاء #اليمن\n\n━━━━━━━━━━━━\n\n🚌 They suddenly felt they had to go home, left the first bus and took the second\n\nA young man from Sanaa is visiting a nearby town with his mother, his wife, his two sisters and his cousin's family. On the second day he feels that he must go back, and his cousin feels exactly the same. They take the second minibus, where a tired woman is leaning on her husband. Then, at a lonely checkpoint in the night, his mother calls out: all the men, get off!\n\nHave you ever understood the wisdom of something only later? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2\n\n#TrueStories #Storytelling #Yemen #Kindness #IslamicStories"
+    },
+    {
+     "label": "Note",
+     "text": "«الحافلة الثانية» · قصص حقيقية · t06r\nالراوي علي التميمي\nRecording 2513.0–2994.3 s · Majid's family leaves Sanaa for three days with cousins in the town of Ma'bar, and on the second day all of them feel, without a reason, that they must go home. They give up the first minibus and take the second, where a villager sits with his wife, who is in pain. At a checkpoint in the dark, beside the only grocery on the road, she gives birth: Majid's mother is a midwife, his sisters are nurses, and two nursing mothers are on board for the twins. They came to that bus for her, and refuse any payment.\n\nFor the reviewer: A birth: only the closed bus with its light. Nursing of the twins by two women: a word on milk kinship may be added in the text.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-tamimi",
+    "reel-9x16",
+    "diorama_3d",
+    "t06r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "t06r · stories_tamimi · video sha256 7b684e70c43d",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t06r/pub/qisas_t06r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t06r/pub/qisas_t06r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t06r/pub/qisas_t06r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/t06r/pub/qisas_t06r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "t06w",
+  "t06r"
+ ],
+ "_video_sha256": {
+  "t06w": "fa66c19173f2cda7fff2fc0cbb21462c99b7cfd3aa0ba91216c0bc7154edd454",
+  "t06r": "7b684e70c43df47fc18b628b9bffcdb99224be23ea629917b659b954ddad587f"
+ }
+}
