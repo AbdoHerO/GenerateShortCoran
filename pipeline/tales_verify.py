@@ -20,6 +20,8 @@ import tales_common as T  # noqa: E402
 SCENE_MAX = 24.0                                  # s
 
 
+LOOK_3D = {"building": ("house", "block", "tower"), "hen": ("hen", "chick")}   # things of the miniature style with several looks
+
 def film(sb, dur, ws, other, E):
     sc = sb.get("scenes", [])
     for i, s in enumerate(sc):
@@ -39,9 +41,12 @@ def film(sb, dur, ws, other, E):
             elif b.get("who") in gone: E(f"scene {i}: {b['who']} left at {gone[b['who']]} and is invisible at {b.get('at')} ({b.get('do')}): bring him back with enter")
         for p in s.get("props", []):
             k, look, text = p.get("kind"), p.get("look"), p.get("text")
-            if (k in ("censer", "handbag") or look or text) and sb.get("style") != "cinematic_25d": E(f"scene {i}: {k}: censer, handbag, \"look\" and \"text\" exist only in the 2.5D style")
+            if (k in ("censer", "handbag") or look and k not in LOOK_3D or text) and sb.get("style") != "cinematic_25d": E(f"scene {i}: {k}: censer, handbag, \"look\" and \"text\" exist only in the 2.5D style")
             if k in ("mail_coat", "mudbrick", "date", "royal_cloak") and sb.get("style") != "shadow_play": E(f"scene {i}: {k} exists only in the shadow style")
-            if look is not None and (k, look) != ("door", "iron"): E(f"scene {i}: {k}: \"look\" is only \"iron\", for a door")
+            if k in LOOK_3D:
+                if look is not None and look not in LOOK_3D[k]: E(f"scene {i}: {k}: look is one of {', '.join(LOOK_3D[k])}")
+                if not (isinstance(p.get("count", 1), int) and 1 <= p.get("count", 1) <= 8): E(f"scene {i}: {k}: count is 1..8")
+            elif look is not None and (k, look) != ("door", "iron"): E(f"scene {i}: {k}: \"look\" is only \"iron\", for a door")
             if text is not None and (k != "contract" or not re.fullmatch("[0-9]{1,4}", str(text))): E(f"scene {i}: {k}: \"text\" is a number of 1 to 4 digits, for a contract")
         # people on stage at once: each needs room to be seen
         xs = sorted((c.get("x", 540), k) for k, c in s.get("cast", {}).items() if not c.get("hidden"))
