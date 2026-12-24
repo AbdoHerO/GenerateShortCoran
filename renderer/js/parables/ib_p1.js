@@ -52,6 +52,7 @@ async function setup(K_, D) {
   const rise = (c, api, t) => moon(c, api, L(178.0, 178.9, pr(t, T.moon, T.set2)), L(0.3, 6.3, pr(t, T.moon + 0.3, T.set2))), sink = (c, api, t) => { const u = (t - T.set2) / (T.ask - 0.05 - T.set2); if (u < 1.3) moon(c, api, L(10.4, 11.8, u), L(5.0, 1.65, u)); };
   const cast = (id, stirs) => (t) => together([him(t, { say: own(t) }), ...men(id, stirs)]);
 
+  // cuts only: the star and the moon go, his light never does. A dissolve between two views would let it fade or show his name twice; the end card goes on in the same view, so its cut is not seen
   const shots = [
     { a: 0, b: T.dark, ...at_('w'), sky: theStar, cam: (u) => ({ x: L(-0.25, 0.05, u), z: L(-0.3, 0.6, io(u)), yaw: L(-2.6, -2.0, io(u)) }), focus: { dist: 11, k: 0.8 }, under: air, over: (c, api, t) => band(c, 0.5 * (1 - ss(hook - 0.6, hook, t)), [150, 160, 190]), cast: cast('w') },
     { a: T.dark, b: T.debate, ...at_('c'), cam: (u) => look('c', L(700, 670, io(u)), 860, { x: L(-0.30, 0.10, u), z: L(-0.2, 0.7, io(u)) }), focus: { dist: 6.4, k: 1.3 }, under: air, cast: cast('c', { 7: [T.dark + 2.2, T.debate + 1] }) },
@@ -65,9 +66,9 @@ async function setup(K_, D) {
     { a: T.ask, b: T.ask2, ...at_('c'), cam: (u) => look('c', L(720, 610, io(u)), rec.length ? 835 : 815, { x: L(-0.30, 0.10, io(u)), z: L(0.1, 1.1, io(u)) }), focus: { dist: 5.6, k: 1.4 }, under: air, cast: cast('c', { 0: [T.ask + 3.0, T.ask2 + 1] }) },
     { a: T.ask2, b: T.place, ...at_('e'), cam: (u) => look('e', L(340, 365, io(u)), 860, { x: L(0.30, 0.0, u), z: L(1.0, 1.8, io(u)), zoom: 1.12 }), focus: { dist: 7.8, k: 1.3 }, under: air, cast: cast('e', { 6: [T.ask2 + 1.2, T.place + 1] }) },
     { a: T.place, b: T.worth, ...at_('w'), cam: (u) => look('w', L(560, 590, io(u)), 860, { x: L(-0.35, 0.10, u), z: L(1.2, 2.1, io(u)), zoom: 1.16 }), focus: { dist: 9.0, k: 1.2 }, under: air, cast: cast('w', { 1: [T.place + 0.6, T.worth + 1], 2: [T.place + 1.6, T.worth + 1] }) },
-    { a: T.worth, b: T.last, ...at_('c'), x: 0.5, cam: (u) => look('c', L(600, 660, io(u)), 835, { x: L(0.30, -0.25, io(u)), z: L(0.8, 0.2, io(u)) }), focus: { dist: 6.0, k: 1.3 }, under: air, cast: cast('c', { 0: [T.worth + 2.0, T.last + 1], 7: [T.worth + 4.2, T.last + 1] }) },
+    { a: T.worth, b: T.last, ...at_('c'), cam: (u) => look('c', L(600, 660, io(u)), 835, { x: L(0.30, -0.25, io(u)), z: L(0.8, 0.2, io(u)) }), focus: { dist: 6.0, k: 1.3 }, under: air, cast: cast('c', { 0: [T.worth + 2.0, T.last + 1], 7: [T.worth + 4.2, T.last + 1] }) },
     { a: T.last, b: T.end, ...at_('w'), cam: (u) => ({ x: L(0.25, -0.05, u), z: L(1.2, 0.3, io(u)), y: L(-0.05, 0.15, u), yaw: L(-3.0, -2.2, io(u)), pitch: L(-1.2, 1.2, io(u)) }), focus: { dist: 11, k: 0.7 }, under: air, cast: cast('w') },
-    { a: T.end, b: dur + 1, ...at_('w'), x: 0.6, cam: (u, t) => { const e = io(pr(t, T.end, dur)); return { x: L(-0.05, -0.20, e), z: L(0.3, -0.1, e), y: L(0.15, 0.4, e), yaw: L(-2.2, -7.4, e), pitch: L(1.2, 3.4, e) }; }, focus: { dist: 11, k: 0.7 }, under: air, cast: cast('w') },
+    { a: T.end, b: dur + 1, ...at_('w'), cam: (u, t) => { const e = io(pr(t, T.end, dur)); return { x: L(-0.05, -0.20, e), z: L(0.3, -0.1, e), y: L(0.15, 0.4, e), yaw: L(-2.2, -7.4, e), pitch: L(1.2, 3.4, e) }; }, focus: { dist: 11, k: 0.7 }, under: air, cast: cast('w') },
   ];
   skies(shots, (s) => F.sets[s.set]);
   F = await film(K, D, { base: D.base3d, sets: { ib_night: ['w', 'e', 'c'] }, shots });

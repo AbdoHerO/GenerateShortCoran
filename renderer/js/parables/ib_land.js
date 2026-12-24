@@ -34,9 +34,6 @@ const RANK = { back: 0, far: 1, gear: 2 };
 let drawing = false;
 export const drawn = (F, c, t) => { drawing = true; try { F.draw(c, t); } finally { drawing = false; } };
 export function skies(shots, setOf) {
-  // in a dissolve his light goes out in the old picture before it comes up in the new one: the name never stands there twice
-  const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
-  shots.forEach((s, i) => { const cast = s.cast, n = shots[i + 1]; s.cast = (t, u) => { const k = (s.x > 0 ? ss(0.45, 0.95, (t - s.a) / s.x) : 1) * (n?.x > 0 ? 1 - ss(0.05, 0.45, (t - n.a) / n.x) : 1); return cast(t, u).map((f) => (f.who && k < 1 ? { ...f, alpha: (f.alpha ?? 1) * k } : f)); }; });
   for (const s of shots) {
     const all = () => [...setOf(s).layers(s.id)].sort((a, b) => (RANK[a] ?? 2) - (RANK[b] ?? 2)), under = s.under;
     Object.defineProperty(s, 'layers', { get: () => (drawing && s.sky ? [] : all()) });
