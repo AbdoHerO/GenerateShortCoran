@@ -213,8 +213,9 @@
     {
      "id": "cr",
      "kind": "crate",
-     "x": 860,
-     "state": 1
+     "x": 850,
+     "state": 1,
+     "s": 0.7
     },
     {
      "id": "ln",
@@ -292,7 +293,8 @@
      "id": "j",
      "kind": "water_jar",
      "x": 820,
-     "state": 0
+     "state": 0,
+     "s": 0.65
     }
    ],
    "beats": [
@@ -356,13 +358,15 @@
      "id": "c1",
      "kind": "camel",
      "x": 240,
-     "depth": 0.6
+     "depth": 0.6,
+     "s": 0.8
     },
     {
      "id": "c2",
      "kind": "camel",
      "x": -260,
-     "depth": 1.6
+     "depth": 1.6,
+     "s": 0.8
     }
    ],
    "beats": [
@@ -389,9 +393,9 @@
     {
      "at": 17.0,
      "do": "shot",
-     "shot": "medium",
+     "shot": "full",
      "on": "c1",
-     "side": 0.4,
+     "side": 0.3,
      "drift": "right"
     },
     {
@@ -571,18 +575,21 @@
      "id": "ol",
      "kind": "oil_lamp",
      "x": 300,
-     "state": 0
+     "state": 0,
+     "s": 0.8
     },
     {
      "id": "da",
      "kind": "dates",
-     "x": 560
+     "x": 540,
+     "s": 0.8
     },
     {
      "id": "wj",
      "kind": "water_jar",
-     "x": 820,
-     "state": 0
+     "x": 780,
+     "state": 0,
+     "s": 0.7
     }
    ],
    "beats": [
@@ -646,7 +653,7 @@
      "kind": "water_jar",
      "held_by": "W",
      "on": "head",
-     "s": 0.8
+     "s": 0.6
     },
     {
      "id": "pm",
@@ -756,7 +763,7 @@
      "kind": "water_jar",
      "held_by": "W",
      "on": "head",
-     "s": 0.8
+     "s": 0.6
     }
    ],
    "beats": [
@@ -845,13 +852,10 @@
      "drift": "in"
     },
     {
-     "at": 65.3,
+     "at": 65.25,
      "do": "shot",
      "shot": "medium",
-     "on": [
-      "B",
-      "C"
-     ],
+     "on": "C",
      "side": 0.2,
      "drift": "in"
     },
@@ -863,52 +867,65 @@
      "dur": 1.4
     },
     {
-     "at": 65.5,
-     "do": "shake_screen",
-     "dur": 0.5
-    },
-    {
-     "at": 66.7,
+     "at": 66.35,
      "do": "shot",
-     "shot": "detail",
-     "on": "j",
+     "shot": "full",
+     "on": "W",
      "side": 0.2,
      "drift": "in"
     },
     {
-     "at": 66.8,
-     "do": "drop",
-     "who": "W",
-     "id": "j",
-     "x": 960,
-     "fall": 0.9
-    },
-    {
-     "at": 67.0,
+     "at": 66.5,
      "do": "pose",
      "who": "W",
      "p": "crouch",
-     "dur": 0.8
+     "dur": 0.9
     },
     {
-     "at": 67.1,
+     "at": 66.7,
+     "do": "shake_screen",
+     "dur": 0.4
+    },
+    {
+     "at": 67.75,
+     "do": "drop",
+     "who": "W",
+     "id": "j",
+     "x": 1000,
+     "fall": 0.8
+    },
+    {
+     "at": 68.45,
+     "do": "shot",
+     "shot": "detail",
+     "on": "j",
+     "side": 0.1,
+     "drift": "in"
+    },
+    {
+     "at": 68.55,
      "do": "prop",
      "id": "j",
      "state": 0.5,
-     "dur": 0.6
+     "dur": 0.35
     },
     {
-     "at": 67.8,
-     "do": "prop",
-     "id": "j",
-     "state": 0.85,
-     "dur": 1.6
+     "at": 68.6,
+     "do": "shake_screen",
+     "dur": 0.3
     },
     {
-     "at": 67.8,
+     "at": 68.7,
      "do": "fx",
      "kind": "dust",
      "dur": 1.6
+    },
+    {
+     "at": 68.9,
+     "do": "prop",
+     "id": "j",
+     "state": 0.85,
+     "dur": 1.0
     },
     {
      "at": 70.0,
@@ -976,9 +993,9 @@
     {
      "id": "j",
      "kind": "water_jar",
-     "x": 960,
+     "x": 1000,
      "state": 1,
-     "s": 0.8
+     "s": 0.6
     }
    ],
    "beats": [
@@ -1104,7 +1121,15 @@
      "id": "j",
      "kind": "water_jar",
      "x": 420,
-     "state": 1
+     "state": 1,
+     "s": 0.75
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 690,
+     "state": 0,
+     "s": 0.9
     }
    ],
    "beats": [
@@ -1118,16 +1143,23 @@
      "at": 91.0,
      "do": "mood",
      "to": "night",
-     "dur": 6
+     "dur": 5
     },
     {
      "at": 93.6,
      "do": "shot",
      "shot": "medium",
      "on": "j",
-     "side": -0.3,
+     "side": 0.3,
      "drift": "in",
      "dur": 2.4
+    },
+    {
+     "at": 96.0,
+     "do": "prop",
+     "id": "ol",
+     "state": 1,
+     "dur": 1.4
     },
     {
      "at": 96.4,
@@ -1174,14 +1206,16 @@
     {
      "id": "wj",
      "kind": "water_jar",
-     "x": 860,
-     "state": 0
+     "x": 880,
+     "state": 0,
+     "s": 0.7
     },
     {
      "id": "we",
      "kind": "well",
-     "x": 200,
-     "depth": 0.8
+     "x": 100,
+     "depth": 0.9,
+     "s": 0.8
     }
    ],
    "beats": [

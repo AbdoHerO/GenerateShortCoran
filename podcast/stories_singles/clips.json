@@ -73,12 +73,26 @@
    "credit": "الراوي علي التميمي",
    "idea": "A teacher in Riyadh jokes that his fair-haired student Bilal must be from Aleppo; the boy is Austrian. His fifth grandfather came to Iraq with an expedition, became Muslim and married there, and his family stayed Muslim for five generations.",
    "review": "Living persons are named only by the first name Bilal, as in the audio. No flags with text.",
-   "duration": 179.7,
+   "duration": 177.4,
    "visual": "",
    "status": "words",
    "pause_before": 2.14,
    "pause_after": 2.3,
-   "snapped": true
+   "snapped": true,
+   "cut": [
+    [
+     418.55,
+     419.15
+    ],
+    [
+     427.75,
+     428.45
+    ],
+    [
+     433.3,
+     434.3
+    ]
+   ]
   },
   {
    "id": "e05",
