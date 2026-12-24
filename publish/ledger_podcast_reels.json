@@ -1351,6 +1351,22 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy17ichi05c70utjkub42qcp",
   "video_sha256": "557d4f457e4e880e0e1ab356d9d2aa7cf079fcc003e9e1bc3a698312e06d2c4f"
  },
+ "e04r": {
+  "creative": "قصص حقيقية - بلال النمساوي - e04r",
+  "import_id": "cmy1fox6j05k03dqbwnwxtu2w",
+  "published_at": "2026-12-24T10:58:09+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1g2mx805kc0utjkkcn263s",
+  "video_sha256": "6f14de295e90afbe3204f1f5a21247b5eda3c11a3e7d30535ad7460ec5b43aa5"
+ },
+ "e04w": {
+  "creative": "قصص حقيقية - بلال النمساوي - e04w",
+  "import_id": "cmy1fox6j05k03dqbwnwxtu2w",
+  "published_at": "2026-12-24T10:58:09+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1g1uh705jy0utjz431gknu",
+  "video_sha256": "b9389ace1a6efdccc60debf5b3f071b2857d2c6c1299e0b48d9295dc0241843c"
+ },
  "f01": {
   "creative": "تذوق العبادات - عبادة على عجل - f01",
   "import_id": "cmxyy6uog02lp3dqblbdm8fwf",
@@ -2304,5 +2320,21 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy159nbp05b70utjrmsms9xt",
   "video_sha256": "71b50f445c03ad089b3542acf86df30cca71066c45dfa710bbf796ad6f6a93d9"
+ },
+ "t07r": {
+  "creative": "قصص حقيقية - السجين العشرون - t07r",
+  "import_id": "cmy1fox6j05k03dqbwnwxtu2w",
+  "published_at": "2026-12-24T10:58:09+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1g6fg205l60utjjjljdyaa",
+  "video_sha256": "10c55917de3b54aaabf2698f6a69881f807897674ab88f624f64ca57bfb6f305"
+ },
+ "t07w": {
+  "creative": "قصص حقيقية - السجين العشرون - t07w",
+  "import_id": "cmy1fox6j05k03dqbwnwxtu2w",
+  "published_at": "2026-12-24T10:58:09+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy1g3a3t05kr0utjo83rxnk5",
+  "video_sha256": "152ffeaa0dc5427f2013e24d2b1b71eaf4eb1c55cb2b5da3169a521236b97fc9"
  }
 }

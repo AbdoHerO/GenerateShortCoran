@@ -1,0 +1,294 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-105825.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - رداء الملك - r05w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_nabulsi",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "بدوي فقير داس رداء ملك.. فوقف الاثنان أمام باب واحد"
+    },
+    {
+     "label": "YouTube description",
+     "text": "تروى في كتب التاريخ، بروايات تختلف في مكانها وتفاصيلها، ولم نقف على حكم لأهل الحديث في إسنادها، قصة جبلة بن الأيهم ملك الغساسنة: جاء إلى مكة مسلما، فداس بدوي من قبيلة فزارة طرف ردائه خطأ، فسقط الرداء عن كتفيه، فغضب الملك وضرب الرجل. فماذا يفعل فقير ضربه ملك؟ وماذا يقول الملك حين يقف إلى جانبه أمام باب واحد؟\n\nقصة عن العدل حين لا يفرق بين تاج وثوب مرقع: الناس أمام الحق سواء. والحوار في هذا الفيلم بأبيات قصيدة معاصرة يرويها الدكتور محمد راتب النابلسي، فالكلمات كلمات الشاعر وليست نصا منقولا عن سيدنا عمر، ولم يصور في الفيلم أحد من الصحابة. وتذكر الروايات أن جبلة لم يقبل الحكم ورحل إلى بلاد الروم.\n\n⏱️ فصول القصة:\n0:00 ملك في طريق مكة\n0:27 الرداء على الأرض\n1:01 شكوى أمام باب\n1:43 عرش وتاج\n2:26 الملك وحده\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nHistory books tell, in versions that differ in place and detail (we have not found a scholar's grading of the chain), how Jabala ibn al-Ayham, king of the Ghassanids, came to Mecca as a Muslim, and how a poor Bedouin trod on the hem of his cloak by mistake. The king struck him, and the man took his complaint to Umar. A story about justice that does not look at crowns, retold by Dr Muhammad Ratib An-Nabulsi. The dialogue is in the verses of a modern poem, not a historical quotation, and no Companion is depicted.\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «Stories from Our Heritage» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #StoriesFromOurHeritage"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "جبلة بن الأيهم, ملك الغساسنة, عمر بن الخطاب, عدل عمر, قصص من التراث, قصص إسلامية, قصص وعبر, محمد راتب النابلسي, العدل والمساواة, خيال الظل, رسوم متحركة, Jabala ibn al-Ayham, Islamic history stories, justice, shadow theatre"
+    },
+    {
+     "label": "Note",
+     "text": "«رداء الملك» · قصص حقيقية · r05w\nد. محمد راتب النابلسي\nRecording 698.6–873.0 s · Jabala ibn al-Ayham, king of the Ghassanids, comes to Mecca as a Muslim. While he walks round the House a poor Bedouin steps on his cloak and it slides from his shoulders; the king breaks the man's nose. The Bedouin complains to Umar, and Umar gives the king a choice: satisfy the man, or he does to you what you did. « He is a commoner, I am a throne and a crown! » « We have buried those days: here people are equal. »\n\nFor the reviewer: A well-known history told by al-Baladhuri and others without a sound chain; the dialogue is a modern poem, so Umar's words are the poet's: said on screen and in the texts. Umar and every Companion are never shown. The line about killing the apostate is cut out. Scholar or owner decides.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-nabulsi",
+    "desktop-16x9",
+    "shadow_play",
+    "r05w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "r05w · stories_nabulsi · video sha256 4a3dea956daf",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r05w/pub/qisas_r05w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r05w/pub/qisas_r05w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r05w/pub/qisas_r05w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r05w/pub/qisas_r05w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - رداء الملك - r05r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_nabulsi",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "👑 داس طرف رداء الملك.. وهو لا يدري\n\nتروى في كتب التاريخ قصة جبلة بن الأيهم، ملك الغساسنة، حين جاء إلى مكة. داس بدوي فقير طرف ردائه خطأ، فسقط الرداء عن كتفي الملك، فضربه. ورفع البدوي شكواه إلى سيدنا عمر، فوقف الملك والفقير أمام باب واحد. (الحوار بأبيات قصيدة معاصرة)\n\nلو كنت مكان الملك، ماذا كنت ستختار؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #قصص_وعبر #العدل #المساواة\n\n━━━━━━━━━━━━\n\n👑 A poor man steps on the king's cloak, and he does not even know it\n\nHistory books tell of Jabala ibn al-Ayham, king of the Ghassanids, who came to Mecca on pilgrimage. A poor Bedouin trod on the hem of his cloak by mistake, and the king struck him. The Bedouin took his complaint to Umar, and the king and the poor man stood before the same door. (The dialogue is in the verses of a modern poem.)\n\nWhat would you have chosen in the king's place? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «Stories from Our Heritage» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromOurHeritage #Storytelling #Justice #Equality #IslamicHistory"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "👑 داس طرف رداء الملك.. وهو لا يدري\n\nتروى في كتب التاريخ قصة جبلة بن الأيهم، ملك الغساسنة، حين جاء إلى مكة. داس بدوي فقير طرف ردائه خطأ، فسقط الرداء عن كتفي الملك، فضربه. ورفع البدوي شكواه إلى سيدنا عمر، فوقف الملك والفقير أمام باب واحد. (الحوار بأبيات قصيدة معاصرة)\n\nلو كنت مكان الملك، ماذا كنت ستختار؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #قصص_وعبر #العدل #المساواة\n\n━━━━━━━━━━━━\n\n👑 A poor man steps on the king's cloak, and he does not even know it\n\nHistory books tell of Jabala ibn al-Ayham, king of the Ghassanids, who came to Mecca on pilgrimage. A poor Bedouin trod on the hem of his cloak by mistake, and the king struck him. The Bedouin took his complaint to Umar, and the king and the poor man stood before the same door. (The dialogue is in the verses of a modern poem.)\n\nWhat would you have chosen in the king's place? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «Stories from Our Heritage» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromOurHeritage #Storytelling #Justice #Equality #IslamicHistory"
+    },
+    {
+     "label": "YouTube title",
+     "text": "رداء الملك | قصص من التراث #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "👑 داس طرف رداء الملك.. وهو لا يدري\n\nتروى في كتب التاريخ قصة جبلة بن الأيهم، ملك الغساسنة، حين جاء إلى مكة. داس بدوي فقير طرف ردائه خطأ، فسقط الرداء عن كتفي الملك، فضربه. ورفع البدوي شكواه إلى سيدنا عمر، فوقف الملك والفقير أمام باب واحد. (الحوار بأبيات قصيدة معاصرة)\n\nلو كنت مكان الملك، ماذا كنت ستختار؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #قصص_وعبر #العدل #المساواة\n\n━━━━━━━━━━━━\n\n👑 A poor man steps on the king's cloak, and he does not even know it\n\nHistory books tell of Jabala ibn al-Ayham, king of the Ghassanids, who came to Mecca on pilgrimage. A poor Bedouin trod on the hem of his cloak by mistake, and the king struck him. The Bedouin took his complaint to Umar, and the king and the poor man stood before the same door. (The dialogue is in the verses of a modern poem.)\n\nWhat would you have chosen in the king's place? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «Stories from Our Heritage» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromOurHeritage #Storytelling #Justice #Equality #IslamicHistory"
+    },
+    {
+     "label": "Note",
+     "text": "«رداء الملك» · قصص حقيقية · r05r\nد. محمد راتب النابلسي\nRecording 698.6–873.0 s · Jabala ibn al-Ayham, king of the Ghassanids, comes to Mecca as a Muslim. While he walks round the House a poor Bedouin steps on his cloak and it slides from his shoulders; the king breaks the man's nose. The Bedouin complains to Umar, and Umar gives the king a choice: satisfy the man, or he does to you what you did. « He is a commoner, I am a throne and a crown! » « We have buried those days: here people are equal. »\n\nFor the reviewer: A well-known history told by al-Baladhuri and others without a sound chain; the dialogue is a modern poem, so Umar's words are the poet's: said on screen and in the texts. Umar and every Companion are never shown. The line about killing the apostate is cut out. Scholar or owner decides.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-nabulsi",
+    "reel-9x16",
+    "shadow_play",
+    "r05r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "r05r · stories_nabulsi · video sha256 c56b9d073920",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r05r/pub/qisas_r05r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r05r/pub/qisas_r05r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r05r/pub/qisas_r05r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r05r/pub/qisas_r05r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - شاة من القطيع - r10w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_nabulsi",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "قل لصاحبها إن الذئب أكلها.. فبماذا أجاب الراعي الفقير؟"
+    },
+    {
+     "label": "YouTube description",
+     "text": "يروى أن أحد الصحابة، وهو عبد الله بن عمر رضي الله عنهما في الرواية المشهورة، كان ماشيا في الطريق فرأى راعيا فقيرا مع قطيعه، فأراد أن يختبره: بعني هذه الشاة وخذ ثمنها. الشاة ليست له، لكنه في أشد الحاجة إلى المال، ولو قال لصاحبها إن الذئب أكلها لصدقه. فماذا يقول رجل يعرف أن كذبته لن تنكشف؟\n\nقصة قصيرة عن الأمانة حين يغيب الناس: لم يكن مع هذا الراعي شهادة ولا كتاب، وكان معه ما هو أثمن. ويروى في كتب التراث أن الصحابي بكى حين سمع جوابه، ثم اشتراه من سيده وأعتقه. ولم يصور في الفيلم أحد من الصحابة.\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nIt is told that a Companion on the road tested a poor shepherd: sell me this sheep, and tell its owner that the wolf ate it. The shepherd needs the money and would be believed. A short story about honesty when nobody is watching, retold by Dr Muhammad Ratib An-Nabulsi. The books add, as it is told, that the traveller wept, bought the shepherd's freedom and let him go. No Companion is depicted.\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «Stories from Our Heritage» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #StoriesFromOurHeritage"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصة الراعي والشاة, أين الله, الأمانة, مراقبة الله, قصص الصحابة, قصص من التراث, قصص إسلامية قصيرة, قصص وعبر, محمد راتب النابلسي, خيال الظل, رسوم متحركة, the honest shepherd, Islamic stories, honesty, shadow theatre"
+    },
+    {
+     "label": "Note",
+     "text": "«شاة من القطيع» · قصص حقيقية · r10w\nد. محمد راتب النابلسي\nRecording 2131.9–2181.1 s · On the road a traveller tests a shepherd: « Sell me this sheep. » « It is not mine. » « Tell the owner that it died or that the wolf ate it. » « I need the money more than anything, and he would believe me, for with him I am honest and trusted. But where is God? » This shepherd has no diploma and wrote no books, and he put his hand on the heart of religion.\n\nFor the reviewer: The better-known version has Ibn Umar, the sheikh says Umar: texts say « a Companion on the road », « it is told ». The Companion is never shown.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-nabulsi",
+    "desktop-16x9",
+    "shadow_play",
+    "r10w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "r10w · stories_nabulsi · video sha256 8dd10c77c014",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r10w/pub/qisas_r10w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r10w/pub/qisas_r10w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r10w/pub/qisas_r10w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r10w/pub/qisas_r10w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - شاة من القطيع - r10r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_nabulsi",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🐑 قل لصاحبها إن الذئب أكلها.. من سيعرف؟\n\nيروى أن أحد الصحابة مر في الطريق براع فقير، فقال له: بعني هذه الشاة وخذ ثمنها. الراعي في أشد الحاجة إلى المال، وصاحب الغنم يثق به ويصدقه في كل ما يقول.\n\nبماذا كنت ستجيب لو كنت مكان الراعي؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #الأمانة #قصص_وعبر #مراقبة_الله\n\n━━━━━━━━━━━━\n\n🐑 Say that the wolf ate it. Who would ever know?\n\nIt is told that a Companion on the road met a poor shepherd and said: sell me this sheep and take its price. The shepherd needs the money badly, and the owner trusts his every word.\n\nWhat would you have answered in the shepherd's place? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «Stories from Our Heritage» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromOurHeritage #Storytelling #Honesty #IslamicStories"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🐑 قل لصاحبها إن الذئب أكلها.. من سيعرف؟\n\nيروى أن أحد الصحابة مر في الطريق براع فقير، فقال له: بعني هذه الشاة وخذ ثمنها. الراعي في أشد الحاجة إلى المال، وصاحب الغنم يثق به ويصدقه في كل ما يقول.\n\nبماذا كنت ستجيب لو كنت مكان الراعي؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #الأمانة #قصص_وعبر #مراقبة_الله\n\n━━━━━━━━━━━━\n\n🐑 Say that the wolf ate it. Who would ever know?\n\nIt is told that a Companion on the road met a poor shepherd and said: sell me this sheep and take its price. The shepherd needs the money badly, and the owner trusts his every word.\n\nWhat would you have answered in the shepherd's place? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «Stories from Our Heritage» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromOurHeritage #Storytelling #Honesty #IslamicStories"
+    },
+    {
+     "label": "YouTube title",
+     "text": "شاة من القطيع | قصص من التراث #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🐑 قل لصاحبها إن الذئب أكلها.. من سيعرف؟\n\nيروى أن أحد الصحابة مر في الطريق براع فقير، فقال له: بعني هذه الشاة وخذ ثمنها. الراعي في أشد الحاجة إلى المال، وصاحب الغنم يثق به ويصدقه في كل ما يقول.\n\nبماذا كنت ستجيب لو كنت مكان الراعي؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #الأمانة #قصص_وعبر #مراقبة_الله\n\n━━━━━━━━━━━━\n\n🐑 Say that the wolf ate it. Who would ever know?\n\nIt is told that a Companion on the road met a poor shepherd and said: sell me this sheep and take its price. The shepherd needs the money badly, and the owner trusts his every word.\n\nWhat would you have answered in the shepherd's place? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «Stories from Our Heritage» series\n📲 Follow us on Instagram: @without_riya2\n\n#StoriesFromOurHeritage #Storytelling #Honesty #IslamicStories"
+    },
+    {
+     "label": "Note",
+     "text": "«شاة من القطيع» · قصص حقيقية · r10r\nد. محمد راتب النابلسي\nRecording 2131.9–2181.1 s · On the road a traveller tests a shepherd: « Sell me this sheep. » « It is not mine. » « Tell the owner that it died or that the wolf ate it. » « I need the money more than anything, and he would believe me, for with him I am honest and trusted. But where is God? » This shepherd has no diploma and wrote no books, and he put his hand on the heart of religion.\n\nFor the reviewer: The better-known version has Ibn Umar, the sheikh says Umar: texts say « a Companion on the road », « it is told ». The Companion is never shown.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-nabulsi",
+    "reel-9x16",
+    "shadow_play",
+    "r10r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "r10r · stories_nabulsi · video sha256 48209ee292bb",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r10r/pub/qisas_r10r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r10r/pub/qisas_r10r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r10r/pub/qisas_r10r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/r10r/pub/qisas_r10r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "r05w",
+  "r05r",
+  "r10w",
+  "r10r"
+ ],
+ "_video_sha256": {
+  "r05w": "4a3dea956dafb0bd5c052ad611a0f35f637f09b1cdd192a0f29b79e6fe4c9341",
+  "r05r": "c56b9d073920b05aee31ff8c636101e95ed0dc12cbfcca52f1d7d1f7cffeaf20",
+  "r10w": "8dd10c77c014fddd98730dfd390c06ba6f5719e152f86679414dd512dd00dd39",
+  "r10r": "48209ee292bbfbfb5a3717aad4b8f2a05ce322385f4ab386146d4fdceef093f4"
+ }
+}
