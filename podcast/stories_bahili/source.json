@@ -1,0 +1,65 @@
+{
+  "project": "stories_bahili",
+  "clip_prefix": "s",
+  "series": "قصص حقيقية",
+  "credit": "الشيخ عبد الرحمن الباهلي",
+  "title": "اسمع أجمل القصص العجيبة - قصص مدهشة قبل النوم مع الشيخ عبد الرحمن الباهلي",
+  "show": "اسمع أجمل القصص العجيبة - قصص مدهشة قبل النوم مع الشيخ عبد الرحمن الباهلي",
+  "youtube_id": "",
+  "speakers": {
+    "narrator": "الشيخ عبد الرحمن الباهلي"
+  },
+  "look": "cinematic",
+  "styles": [
+    "cinematic_25d",
+    "shadow_play",
+    "diorama_3d"
+  ],
+  "rights": "Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.",
+  "audio": {
+    "path": "media/podcast/stories/bahili.mp3",
+    "format": "mp3 192 kbps",
+    "duration_seconds": 5760.757542,
+    "bytes": 138258226,
+    "sha256": "1f79ed02c835862ca12fb7798ed7a63566f78595bf9dab06b62b63ecad8ac6a3",
+    "where": "Owner's Google Drive (link kept out of this public repo: ask the owner for it)"
+  },
+  "transcribe": {
+    "pass1": {
+      "model": "large-v3-turbo",
+      "compute_type": "int8",
+      "beam_size": 1,
+      "chunk_seconds": 600
+    },
+    "pass2": {
+      "model": "large-v3",
+      "compute_type": "int8",
+      "beam_size": 5
+    }
+  },
+  "rules": {
+    "_why": "A worship episode (prayer): no act of worship is acted out (docs/podcast_reels/STORYBOARD.md rule 4). Kneeling and raised hands read as prayer or takbir; the mosque stays calm.",
+    "forbid_poses": [
+      "kneel"
+    ],
+    "forbid_gestures": [
+      "hands_up"
+    ],
+    "calm_sets": [
+      "mosque_in",
+      "mosque_out"
+    ],
+    "calm_forbid_gestures": [
+      "celebrate",
+      "clap",
+      "wave_big",
+      "push",
+      "pull"
+    ],
+    "calm_forbid_fx": [
+      "confetti",
+      "hearts",
+      "speedlines"
+    ]
+  }
+}
