@@ -12,15 +12,17 @@
 //   fire   21:68 end - 21:69 (YouTube: from «فيها», before Allah's help is named)             the great fire from far, his light calm in it: one long shot, unchanged
 //   near   «لم ينله فيها أذى»             the same, nearer (YouTube)
 //   night  21:70                         the same place at night: embers, his light where it was
-//   calm   «جعل الله خليله»              near, from the side: his light, the embers round it; end card
+//   calm   «جعل الله خليله»              near, from the side: his light, the embers round it
+//   end card                            the wide night again, sky behind the text, his light and the embers low in the picture, clear of the words
 import { film, light } from '../story3d.js';
 import { people } from '../people3d.js';
 import { blaze } from '../fire3d.js';
+import { NIGHT } from './ib_land.js';
 import { aim, back, band, dust, goer, speech, together, wool } from './nh_town.js';
 
 let F, K;
 const W = 'ib_wood', B = 'ib_fire', E = 'ib_ember', P0 = [30, 24];
-const EVE = { sat: 1.06, con: 0.26, expo: 1.10, tint: [1.0, 1, 1.02] }, FIRE = { sat: 1.10, con: 0.28, expo: 1.06, tint: [1.02, 1, 1] }, NIGHT = { sat: 1.05, con: 0.24, expo: 1.12, tint: [0.98, 1, 1.03] };
+const EVE = { sat: 1.06, con: 0.26, expo: 1.10, tint: [1.0, 1, 1.02] }, FIRE = { sat: 1.10, con: 0.28, expo: 1.06, tint: [1.02, 1, 1] };
 const MEN = { ...EVE, sat: 1.0, expo: 0.62, tint: [0.96, 0.96, 1.08] }, DARK = { ...EVE, sat: 0.55, expo: 0.24, tint: [0.92, 0.94, 1.16] };                       // the men after sunset; their backs before the fire
 
 // the great fire: [metres to the right, metres further away, size, moment of the loop, strength]; behind him and at his sides, low ones before him, none in front of his name
@@ -31,7 +33,7 @@ async function setup(K_, D) {
   K = K_;
   const L = K.lerp, io = K.ease.inOutSine, ss = K.sstep, pr = K.prog, dur = D.duration, { rec, said } = speech(K, D), hook = K.card('hook').end, out = K.card('outro').start, yt = !rec.length;
   const word = (v, i) => rec.find((q) => (q.verse || q.key || '') === v).words[i].s;
-  const T = { talk: hook + 0.12, turn: said('عدلوا'), heap: yt ? null : word('21:68', 0) - 0.15, light: yt ? said('فأش') - 0.35 : word('21:68', 2) + 0.95, fire: yt ? said('فيها') - 0.30 : word('21:68', 6) - 0.18, near: yt ? said('لم ينله') - 0.25 : null, night: yt ? said('وأراد القوم') - 0.75 : word('21:70', 0) - 0.90, calm: said('جعل الله') - 0.45, end: out - 0.50 };
+  const T = { talk: hook + 0.12, turn: said('عدلوا'), heap: yt ? null : word('21:68', 0) - 0.15, light: yt ? said('فأش') - 0.35 : word('21:68', 2) + 0.95, fire: yt ? said('فيها') - 0.30 : word('21:68', 6) - 0.18, near: yt ? said('لم ينله') - 0.25 : null, night: yt ? said('وأراد القوم') - 0.75 : word('21:70', 0) - 0.90, calm: said('جعل الله') - 0.45, end: out - 0.25 };
   if (!yt) T.light = word('21:68', 3) - 0.12;
   // the clock on the wall: the YouTube version plays the film faster in places, the flames must not
   const w = K.warp, clock = (t) => { if (!w) return t; const i = Math.max(1, w.findIndex((q, k) => k && t <= q[1])), [a0, f0] = w[i - 1], [a1, f1] = w[i]; return a0 + (t - f0) * (a1 - a0) / (f1 - f0); };
@@ -67,7 +69,7 @@ async function setup(K_, D) {
     ...(T.near ? [{ a: T.near, b: T.night, set: B, id: 'f', grade: FIRE, drift: 0.0004, cam: (u) => look(B, 'f', L(560, 540, u), 930, { x: L(-0.8, 0.2, u), z: L(6.6, 8.4, io(u)), zoom: 1.30 }), focus: { dist: 18, k: 0.9 }, under: rear(), over: front(), cast: (t) => [inFire(t)] }] : []),
     { a: T.night, b: T.calm, set: E, id: 'f', x: 0.9, grade: NIGHT, drift: 0.0003, cam: (u) => look(E, 'f', 540, L(930, 950, io(u)), { x: L(-0.25, 0.30, u), z: L(yt ? 8.0 : 6.4, 4.6, io(u)), zoom: L(yt ? 1.25 : 1.05, 1.0, io(u)) }), focus: { dist: 22, k: 0.6 }, under: embers(), cast: (t) => [him(t)] },
     { a: T.calm, b: T.end, set: E, id: 'n', grade: NIGHT, drift: 0.0003, cam: (u) => look(E, 'n', L(600, 560, io(u)), 880, { x: L(0.40, -0.15, u), z: L(0.2, 1.8, io(u)) }), focus: { dist: 10.4, k: 1.2 }, under: embers(34), cast: (t) => [him(t)] },
-    { a: T.end, b: dur + 1, set: E, id: 'n', x: 0.6, grade: NIGHT, drift: 0.0003, cam: (u, t) => { const e = io(pr(t, T.end, dur)), q = look(E, 'n', 560, L(880, 1060, e), { x: L(-0.15, -0.35, e), z: L(1.8, 0.6, e), y: L(0, 0.25, e) }); return q; }, focus: { dist: 10.4, k: 1.0 }, under: embers(34), cast: (t) => [him(t)] },
+    { a: T.end, b: dur + 1, set: E, id: 'f', grade: NIGHT, drift: 0.0003, cam: (u, t) => look(E, 'f', 540, L(1440, 1500, io(pr(t, T.end, dur))), { x: L(-0.15, 0.15, u), zoom: 1.34 }), focus: { dist: 22, k: 0.5 }, under: embers(), cast: (t) => [him(t)] },
   ];
   F = await film(K, D, { base: D.base3d, sets: { [W]: ['m', 'w'], [B]: ['f'], [E]: ['f', 'n'] }, shots });
 }

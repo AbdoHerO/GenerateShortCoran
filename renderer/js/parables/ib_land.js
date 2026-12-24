@@ -3,9 +3,9 @@ import { glow, wool } from './nh_town.js';
 import { mirrored } from './yn_town.js';
 
 // ---- the hours
-export const NIGHT = { sat: 1.05, con: 0.24, expo: 1.14, tint: [0.98, 1, 1.03] }, DAWN = { sat: 1.12, con: 0.28, expo: 1.10, tint: [1.02, 1, 0.98] }, DAY = { sat: 1.08, con: 0.30, expo: 1.06, tint: [1.02, 1, 0.98] }, DUSK = { sat: 1.12, con: 0.28, expo: 1.12, tint: [1.02, 1, 0.98] };
+export const NIGHT = { sat: 0.84, con: 0.24, expo: 1.14, tint: [1.12, 1, 0.80] }, DAWN = { sat: 1.12, con: 0.28, expo: 1.10, tint: [1.02, 1, 0.98] }, DAY = { sat: 1.08, con: 0.30, expo: 1.06, tint: [1.02, 1, 0.98] }, DUSK = { sat: 1.12, con: 0.28, expo: 1.12, tint: [1.02, 1, 0.98] };
 const low = (g) => ({ ...g, sat: g.sat * 0.80, expo: g.expo * 0.62 });                                    // the men before the sun is up and after it is gone: the sprites are lit by a full sun
-export const CLOTHS = { night: { ...NIGHT, sat: 1.35, expo: 0.56, tint: [0.88, 0.93, 1.12] }, dawn: { ...low(DAWN), sat: 1.3, tint: [1.06, 0.95, 0.88] }, day: { ...DAY, expo: DAY.expo * 0.96 }, dusk: { ...low(DUSK), sat: 1.3, tint: [1.14, 0.93, 0.82] } };
+export const CLOTHS = { night: { ...NIGHT, sat: 1.00, expo: 0.50, tint: [0.88, 0.95, 1.12] }, dawn: { ...low(DAWN), sat: 1.3, tint: [1.06, 0.95, 0.88] }, day: { ...DAY, expo: DAY.expo * 0.96 }, dusk: { ...low(DUSK), sat: 1.3, tint: [1.14, 0.93, 0.82] } };
 
 // ---- places (metres in the world, ib_hills.py)
 export const HIM = [1.40, 0.50], LAMP = [0.085, 0, 0.34], ROOM = { w: [-9.75, 32.95, 1.62], e: [-9.43, -26.56, 1.62] };      // his light, the flame of the small lamp, the lit window of a house
