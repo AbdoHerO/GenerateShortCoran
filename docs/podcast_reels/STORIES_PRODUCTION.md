@@ -42,7 +42,8 @@ Series name on the films: «قصص حقيقية». Audio in `media/podcast/stori
 | `pipeline/tales_words.py` | words with story times for the writer; `--captions` = the lines as shown |
 | `pipeline/tales_verify.py` | the gate (rules of `podcast_verify.py` + long films + reel cuts) |
 | `pipeline/tales_look.py` | contact sheets while writing |
-| `pipeline/tales_clean.py` | frees disk space: removes the chunks of films that are uploaded |
+| `pipeline/tales_clean.py` | frees disk space: removes the chunks of films that are uploaded and not being built again |
+| `pipeline/tales_check_builds.py` | compares every finished film with its storyboard, words and texts of today: which films need a new version |
 | `pipeline/tales_build.py`, `renderer/tales_render.mjs` | voice, render data, video, cover, preview, review sheet |
 
 The engine's desktop window, reel map and drawn watermark: `CINEMATIC_ENGINE.md` → "Two windows on one stage".
