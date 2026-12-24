@@ -4,6 +4,7 @@ The joists stand 10 cm before the boards: where the camera travels, the mesh of 
  2. the two long beams under it become a layer of their own (<layer>_n) with a soft edge; behind them the wall and the ceiling go on.
  3. seen from outside through the open door (ib_hall_out/d1), the wall with the door (<layer>_n) and what lies in the hall behind it become two layers:
     the side of the door was drawn out into the room where the camera goes forward. Behind the wall the room goes on for a hand's breadth.
+    The joints of the top row of stones are closed: the sky was a blue spot in them.
 A second time: python heal_hall.py --again <set>/<shot> ... (it starts from the rendered pictures and runs heal.py first; heal.py alone would take the opened
 wall for the whole one and leave the black ground under it)."""
 import json
@@ -31,6 +32,8 @@ def doorway(place, cut=0.10, wide=170, half=60):
     z = meta["near"] * 65535 / np.maximum(e[..., 0] * 256 + e[..., 1], 1); P, F, R, U = (np.array(meta[k]) for k in "pfru"); tx, ty = meta["tan"]
     ray = F + (np.arange(w) / w * 2 - 1)[None, :, None] * tx * R + (1 - np.arange(h) / h * 2)[:, None, None] * ty * U; y = P[1] + z * ray[..., 1]; al = a[..., 3] > 127
     far = nd.binary_opening(al & (y > cut), iterations=2); lab, k = nd.label(far); far = lab == 1 + int(np.argmax(nd.sum(far, lab, range(1, k + 1)))); near = al & ~far & (y <= cut); shutil.copy2(d / "hall_d.png", d / "hall_d_raw.png")    # the room: the one great opening
+    joint = nd.binary_opening(nd.binary_closing(al, np.ones((1, 19))) & ~al, np.ones((12, 1))); joint &= np.roll(joint, 6, 0); joint = nd.binary_dilation(joint, np.ones((1, 5))) & (a[..., 3] < 250); joint[np.flatnonzero(far.any(1))[0]:] = False; near |= joint; al |= joint; a[joint] = (34, 27, 20, 255)    # between two stones of the top row the sky was a blue spot
+    _, i = nd.distance_transform_edt(joint, return_indices=True); z = z[tuple(i)]
     with np.errstate(divide="ignore", invalid="ignore"):
         hit = lambda axis, v: np.where((v - P[axis]) / ray[..., axis] > 0, (v - P[axis]) / ray[..., axis], 1e3)
         s0, s1 = hit(1, STEP[0]), hit(2, STEP[1]); s0[P[2] + s0 * ray[..., 2] > STEP[1]] = 1e3; s1[P[1] + s1 * ray[..., 1] < STEP[0]] = 1e3; room = np.minimum.reduce([hit(0, -W / 2), hit(0, W / 2), hit(1, D), hit(2, CEIL), hit(2, 0.0), s0, s1])
