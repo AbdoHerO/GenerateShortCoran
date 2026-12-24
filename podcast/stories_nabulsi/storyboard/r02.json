@@ -3303,8 +3303,12 @@
     {
      "at": 22.4,
      "do": "shot",
-     "shot": "wide",
-     "side": 0.3,
+     "shot": "full",
+     "on": [
+      "R",
+      "cgate"
+     ],
+     "side": 0.0,
      "drift": "out"
     },
     {
@@ -5181,7 +5185,7 @@
      "do": "gesture",
      "who": "B",
      "g": "open",
-     "dur": 1.7
+     "dur": 3.2
     }
    ]
   }

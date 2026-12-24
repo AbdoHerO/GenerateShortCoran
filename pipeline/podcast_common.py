@@ -138,6 +138,9 @@ def quran_ngrams(n=3):
 
 # everyday formulas that are speech, not a quotation, when they stand alone (a longer Quran run stays hidden)
 EVERYDAY = {("ان", "شاء", "الله"), ("ما", "شاء", "الله")}
+# whole sentences of a speaker, read by a person, that share three words with a verse by chance (a dialect «there is no hope»): the
+# exact sentence only, never part of it, and only when the matching run does not reach beyond the sentence
+SPEECH = ["قال له ما في امل ابدا", "انا اعلم ان الله عادل", "انا اعلم ان الله عاد"]
 
 
 def quran_mask(words, n=3):
@@ -174,6 +177,10 @@ def quran_mask(words, n=3):
             if tuple(run) in EVERYDAY or takbir:
                 for k in range(i, j):
                     mask[k] = False
+            for s in (x.split() for x in SPEECH):
+                if any(nw[k:k + len(s)] == s and k + len(s) >= j for k in range(max(0, j - len(s)), i + 1)):
+                    for k in range(i, j):
+                        mask[k] = False
             i = j
         else:
             i += 1
