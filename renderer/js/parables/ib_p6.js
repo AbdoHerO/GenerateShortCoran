@@ -7,9 +7,9 @@
 //
 // SHOTS   cover   the great fire from far, the soft backs of men, his light in it
 //   talk   «لما بطلت حجتهم»              evening: his light and the men; at «عدلوا» they turn away towards the wood
-//   heap   21:68 «قالوا حرقوه»           the wood in a heap (the reel)
+//   heap   21:68 «قالوا حرقوه»           the men's backs before the heap of wood (the reel)
 //   light  «وانصروا» / «فأشعلوا نارا»     low before the heap: the fire takes hold
-//   fire   21:68 end - 21:69             the great fire from far, his light calm in it: one long shot, unchanged
+//   fire   21:68 end - 21:69 (YouTube: from «فيها», before Allah's help is named)             the great fire from far, his light calm in it: one long shot, unchanged
 //   near   «لم ينله فيها أذى»             the same, nearer (YouTube)
 //   night  21:70                         the same place at night: embers, his light where it was
 //   calm   «جعل الله خليله»              near, from the side: his light, the embers round it; end card
@@ -31,7 +31,7 @@ async function setup(K_, D) {
   K = K_;
   const L = K.lerp, io = K.ease.inOutSine, ss = K.sstep, pr = K.prog, dur = D.duration, { rec, said } = speech(K, D), hook = K.card('hook').end, out = K.card('outro').start, yt = !rec.length;
   const word = (v, i) => rec.find((q) => (q.verse || q.key || '') === v).words[i].s;
-  const T = { talk: hook + 0.12, turn: said('عدلوا'), heap: yt ? null : word('21:68', 0) - 0.15, light: yt ? said('فأش') - 0.35 : word('21:68', 2) + 0.95, fire: yt ? said('فانتصر') - 0.30 : word('21:68', 6) - 0.18, near: yt ? said('لم ينله') - 0.25 : null, night: yt ? said('وأراد القوم') - 0.75 : word('21:70', 0) - 0.90, calm: said('جعل الله') - 0.45, end: out - 0.50 };
+  const T = { talk: hook + 0.12, turn: said('عدلوا'), heap: yt ? null : word('21:68', 0) - 0.15, light: yt ? said('فأش') - 0.35 : word('21:68', 2) + 0.95, fire: yt ? said('فيها') - 0.30 : word('21:68', 6) - 0.18, near: yt ? said('لم ينله') - 0.25 : null, night: yt ? said('وأراد القوم') - 0.75 : word('21:70', 0) - 0.90, calm: said('جعل الله') - 0.45, end: out - 0.50 };
   if (!yt) T.light = word('21:68', 3) - 0.12;
   // the clock on the wall: the YouTube version plays the film faster in places, the flames must not
   const w = K.warp, clock = (t) => { if (!w) return t; const i = Math.max(1, w.findIndex((q, k) => k && t <= q[1])), [a0, f0] = w[i - 1], [a1, f1] = w[i]; return a0 + (t - f0) * (a1 - a0) / (f1 - f0); };
@@ -61,7 +61,7 @@ async function setup(K_, D) {
   const shots = [
     { a: 0, b: T.talk, set: B, id: 'f', grade: FIRE, drift: 0.0004, cam: (u) => look(B, 'f', 540, L(1012, 1000, io(u)), { x: L(-0.30, 0.05, u), z: L(0, 1.0, io(u)), zoom: 0.90 }), focus: { dist: 25, k: 0.7 }, under: rear(), over: (c, api, t) => { front()(c, api, t); band(c, 0.55 * (1 - ss(hook - 0.6, hook, t)), [120, 116, 140]); }, cast: (t) => [inFire(t), ...backs(BACKS)] },
     { a: T.talk, b: T.heap ?? T.light, set: W, id: 'm', grade: EVE, drift: 0.0006, cam: (u) => look(W, 'm', L(330, 300, io(u)), 900, { x: L(-0.25, 0.10, u), z: L(0, 0.9, io(u)) }, HIM), focus: { dist: 7.0, k: 0.9 }, under: haze, cast: (t) => together([hisLight(t), ...few(t)]) },
-    ...(T.heap ? [{ a: T.heap, b: T.light, set: W, id: 'm', grade: EVE, drift: 0.0006, cam: (u) => look(W, 'm', L(560, 520, io(u)), 900, { x: L(0.40, -0.10, u), z: L(1.8, 3.6, io(u)), zoom: 1.35 }, P0), focus: { dist: 13, k: 1.0 }, under: haze, cast: () => backs([['villager3', 6.6, -0.86, 7, -1, 'c'], ['villager2', 8.6, 2.10, 4, -1, 'a']], { ...MEN, expo: 0.40 }, false) }] : []),
+    ...(T.heap ? [{ a: T.heap, b: T.light, set: W, id: 'm', grade: EVE, drift: 0.0006, cam: (u) => look(W, 'm', L(560, 520, io(u)), 900, { x: L(0.40, -0.10, u), z: L(1.8, 3.6, io(u)), zoom: 1.35 }, P0), focus: { dist: 13, k: 1.0 }, under: haze, cast: () => backs([['villager3', 9.0, -0.92, 5, -1, 'c'], ['villager2', 10.4, 1.12, 3, -1, 'a']], { ...MEN, expo: 0.40 }, false) }] : []),
     { a: T.light, b: T.fire, set: W, id: 'w', grade: EVE, drift: 0.0006, cam: (u) => ({ x: L(0.20, -0.20, u), z: L(0.35, 1.2, io(u)), y: L(0, 0.10, u), yaw: L(-0.3, 0.3, io(u)), pitch: L(0.1, 0.9, io(u)) }), focus: { dist: 9.0, k: 1.0 }, under: haze, over: kindle(T.light + (yt ? 0.5 : 0.2), T.fire + 0.6), cast: () => [] },
     { a: T.fire, b: T.near ?? T.night, set: B, id: 'f', grade: FIRE, drift: 0.0004, cam: (u) => look(B, 'f', 540, L(985, 945, io(u)), { x: L(0.35, -0.25, u), z: L(0.4, yt ? 3.4 : 6.4, u * 0.6 + 0.4 * io(u)), zoom: 1.0 }), focus: { dist: 24, k: 0.7 }, under: rear(), over: front(), cast: (t) => [inFire(t), ...backs(BACKS)] },
     ...(T.near ? [{ a: T.near, b: T.night, set: B, id: 'f', grade: FIRE, drift: 0.0004, cam: (u) => look(B, 'f', L(560, 540, u), 930, { x: L(-0.8, 0.2, u), z: L(6.6, 8.4, io(u)), zoom: 1.30 }), focus: { dist: 18, k: 0.9 }, under: rear(), over: front(), cast: (t) => [inFire(t)] }] : []),
