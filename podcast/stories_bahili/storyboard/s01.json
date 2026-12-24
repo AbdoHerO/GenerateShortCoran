@@ -574,6 +574,9 @@
   {
    "at": 0,
    "set": "old_town",
+   "variant": {
+    "open": true
+   },
    "mood": "warm",
    "transition": "cut",
    "light": 0.95,

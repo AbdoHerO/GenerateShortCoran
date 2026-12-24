@@ -235,6 +235,9 @@
   {
    "at": 0,
    "set": "desert",
+   "variant": {
+    "open": true
+   },
    "mood": "dusk",
    "transition": "cut",
    "light": 0.75,

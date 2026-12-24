@@ -2,7 +2,7 @@
  "clip": "m06",
  "style": "diorama_3d",
  "title": "أمنية عمر",
- "summary": "Umar asks his companions for a wish, and one small mud house answers: an empty basket stands in the middle of it, gold pours in up to the window, then green stones and pearls, and twice everything is gone again. The third time the door opens and the same house fills with light, books, bread and tools. Only things act; nobody is shown.",
+ "summary": "Umar asks his companions for a wish, and one small mud house answers: an empty basket stands in the middle of it, gold pours in up to the window, then green stones and pearls, and twice everything is gone again. The third time the door opens and the same house fills with light, a lamp, bread and tools. Only things act; nobody is shown.",
  "emphasis": [
   "تتمنون",
   "ذهبا",
@@ -340,6 +340,9 @@
   {
    "at": 3.05,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "night",
    "transition": "push",
    "light": 0.95,
@@ -477,6 +480,9 @@
   {
    "at": 10.2,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "night",
    "transition": "cut",
    "light": 0.8,
@@ -544,6 +550,9 @@
   {
    "at": 13.8,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "night",
    "transition": "cut",
    "light": 0.9,
@@ -922,6 +931,9 @@
   {
    "at": 26.55,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "warm",
    "transition": "whip",
    "light": 1.0,
@@ -1088,6 +1100,9 @@
   {
    "at": 30.65,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "night",
    "transition": "cut",
    "light": 0.95,
@@ -1398,6 +1413,9 @@
   {
    "at": 39.2,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "night",
    "transition": "whip",
    "light": 0.75,
@@ -1600,6 +1618,9 @@
   {
    "at": 48.8,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "night",
    "transition": "push",
    "light": 0.45,
@@ -1632,19 +1653,18 @@
     },
     {
      "id": "st",
-     "kind": "book_stand",
+     "kind": "cloak",
      "x": 330,
      "depth": 0.9,
-     "state": 0,
      "s": 1.0,
      "hidden": true
     },
     {
      "id": "b1",
-     "kind": "book",
+     "kind": "oil_lamp",
      "x": 190,
      "depth": 0.45,
-     "s": 1.5,
+     "s": 1.0,
      "state": 1,
      "hidden": true
     },
@@ -2065,6 +2085,9 @@
   {
    "at": 63.0,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "dawn",
    "transition": "push",
    "light": 0.95,

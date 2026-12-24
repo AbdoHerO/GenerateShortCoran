@@ -1046,6 +1046,9 @@
   {
    "at": 31.9,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "dusk",
    "transition": "cut",
    "light": 0.85,
@@ -1726,6 +1729,9 @@
   {
    "at": 55.05,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "night",
    "transition": "cut",
    "light": 0.95,
@@ -1808,6 +1814,9 @@
   {
    "at": 59.05,
    "set": "old_room",
+   "variant": {
+    "plain": true
+   },
    "mood": "warm",
    "transition": "cut",
    "light": 1.0,
