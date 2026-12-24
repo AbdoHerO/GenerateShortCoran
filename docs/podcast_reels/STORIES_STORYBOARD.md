@@ -58,6 +58,17 @@ car (inside, driving to the right), villa (front of a house), kitchen, hall (cel
 - corridor: three waiting chairs, people sit without a prop at 280, 436, 592 (desktop also 1504, 1660); door −30, reception far behind at 800–1300.
 - lie: in bedroom and hospital the sleeper goes to the pillow of the bed by itself (within 400 px); with `bed` or `stretcher` the head goes to its pillow. Sit up with `pose sit`.
 
+
+**cinematic_25d.**
+- corridor: chairs at 120, 245, 365 (no chair prop needed), door ≈960, the lit passage at 480–800 (desktop: doors at −260 and 1730, second row of chairs 1180–1470 further back).
+- car: seats at 250, 540, 830 (desktop also −40); driver at 830 with gesture `drive`, dir 1.
+- villa: front door at 330; a car fits at 700–1300; gate at 1240 (desktop).
+- camp: people sit on the carpet at 100–700; fire at 850 (keep 760–940 free; it needs light > 0.3); someone can stand at 1010.
+- river: people stand anywhere; low wall from 520 to the right with a lantern at 742; mooring post at 390.
+- farm: water channel at 580–690 behind the people; farmhouse behind 750–1150; baskets at 960 and 1050.
+- lie: on a `bed`, or in bedroom and hospital, the head comes on the pillow by itself (within ≈340 px); in home the sofa; in majlis, camp and other rooms a mat and a blanket appear; outdoors the
+  person lies on the ground without a blanket.
+
 ## 3. The reel
 A story of up to 178 s: the reel is the whole story, write nothing. A longer one: choose the parts that tell it completely:
 `"reel": {"keep": [[a, b], …], "thumb_at": …, "title": …}` in story time (`thumb_at` and `title` only if they must differ).
