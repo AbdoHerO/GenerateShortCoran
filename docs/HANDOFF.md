@@ -477,8 +477,10 @@ works, the 5 styles).
     (`publish/schedule/youtube_musa_khidr.json`).
   - **Yunus (3D cinematic style, 2026-12-24):** 14 films on the hub (6 parts and the uncut film, with recitation and for
     YouTube), **in the calendar at the owner's request (24 Dec)**: Parts 1–6 on 1–6 Jan 2027 and the uncut film on 7 Jan, 12:00 UTC, both
-    versions; seven hadith reels moved to 8–14 Feb 2027 (`publish/schedule/youtube_yunus.json`). Nuh and Ibrahim are being built. State, how to go on:
-    `docs/stories3d/PROGRESS.md` (last lines first).
+    versions; seven hadith reels moved to 8–14 Feb 2027 (`publish/schedule/youtube_yunus.json`).
+  - **Nuh (3D cinematic style, 2026-12-24):** 16 films on the hub (7 parts and the uncut film, both versions), **in the calendar at the owner's
+    request (24 Dec)**: Parts 1–7 on 8–14 Jan 2027 and the uncut film on 15 Jan, 12:00 UTC; eight hadith reels moved to 15–22 Feb 2027
+    (`publish/schedule/youtube_nuh.json`). Ibrahim is being built. State, how to go on: `docs/stories3d/PROGRESS.md` (last lines first).
 - **Problems:**
   - 401: the token is wrong. Stop and tell the owner.
   - 403: not allowed. Report what was refused.
