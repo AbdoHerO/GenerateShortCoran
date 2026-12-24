@@ -91,7 +91,7 @@ export async function film(K, D, { sets, shots, base = BASE }) {
     // what lies below the horizon counts (above it an empty pixel is sky); a set without a sky (interior) counts whole.
     empty(t) {
       const S = shots[at(t)], u = prog(S, t), st = SET[S.set], cam = st.camera(S.id, S.cam ? S.cam(u, t) : {}), [c, x] = K.mk(135, 240), wd = S.world?.(t, u);
-      x.drawImage(st.render(S.id, cam, t, S.layers || st.layers(S.id), { move: S.move?.(t, u), water: S.water?.(t, u), world: wd }), 0, 0, 135, 240);
+      const all = st.render(S.id, cam, t, S.layers || st.layers(S.id), { move: S.move?.(t, u), water: S.water?.(t, u), world: wd }); x.drawImage(all, 0, 0, 135, 240); look.at = `${S.set}/${S.id}`; look.slits = slits(K, all, st.hasSky(S.id));
       const hz = st.project(cam, [cam.p[0] + cam.f[0] * 1e4, cam.p[1] + cam.f[1] * 1e4, cam.p[2]]).y / 8, y0 = st.hasSky(S.id) ? Math.min(238, Math.max(0, Math.ceil(hz + 5 + (wd ? (120 * Math.abs(wd.pitch || 0) / cam.tan[1] + 68 * Math.abs(wd.roll || 0)) / 57.3 : 0)))) : 0;      // on board: the sea leans
       const p = x.getImageData(0, y0, 135, 240 - y0).data; let n = 0; for (let k = 3; k < p.length; k += 4) if (p[k] < 250) n++;
       // on board the live sea would fill a missing corner of the deck and hide it: the lowest quarter must be deck without the sea
@@ -100,6 +100,22 @@ export async function film(K, D, { sets, shots, base = BASE }) {
     },
   };
 }
+
+// For renderer/tests/set3d_check.mjs, filled by empty(t) at every picture: the thin openings through which the sky (or nothing) is seen where the plates should
+// meet, above the horizon too: an open joint of planks, a seam between a far mountain and the sea. The open sky is what can be reached from the top of the
+// frame through empty points; whatever else is empty, long and thin is an opening [x, y, width, height, points] in the 1080 x 1920 frame.
+export const look = { at: '', slits: null };
+const slits = (K, cv, sky) => {
+  const W = 1080, H = 1920, [, x] = (look.cv ??= K.mk(W, H)); x.clearRect(0, 0, W, H); x.drawImage(cv, 0, 0, W, H);
+  const a = x.getImageData(0, 0, W, H).data, m = new Uint8Array(W * H), q = new Int32Array(W * H), out = []; for (let i = 0; i < m.length; i++) m[i] = a[i * 4 + 3] < 250 ? 1 : 0;
+  const fill = (seeds) => { let n = 0, h = 0, x0 = W, y0 = H, x1 = 0, y1 = 0; for (const i of seeds) if (m[i]) { m[i] = 0; q[n++] = i; }
+    while (h < n) { const i = q[h++], X = i % W, Y = (i / W) | 0; if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y;
+      for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) { const u = X + dx, v = Y + dy; if (u >= 0 && v >= 0 && u < W && v < H && m[v * W + u]) { m[v * W + u] = 0; q[n++] = v * W + u; } } }
+    return [x0, y0, x1 - x0 + 1, y1 - y0 + 1, n]; };
+  if (sky) fill(Array.from({ length: W }, (_, i) => i));
+  for (let i = 0; i < m.length; i++) if (m[i]) { const o = fill([i]), len = Math.max(o[2], o[3]), thick = o[4] / len; if (len >= 10 && thick <= 6 && len >= 3 * thick) out.push(o); }
+  return out;
+};
 
 // helpers for the speakers: the light breathes with the narrator's voice, or swells on each recited word
 export const talk = (K, t, a, b) => K.env(t, a, b, 0.4, 0.5) * (0.45 + 0.55 * K.vn1(t * 3.1, 3));
