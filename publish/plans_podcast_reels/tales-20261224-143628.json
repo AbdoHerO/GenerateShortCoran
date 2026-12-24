@@ -1,0 +1,161 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261224-143628.zip",
+ "badges": [
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - عمل لا يعلمه أحد - s01w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_bahili",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "غريب يسأل عن رجل عادي: أخبرني بالعمل الذي لا يعلمه إلا الله"
+    },
+    {
+     "label": "YouTube description",
+     "text": "وصل غريب إلى قرية يسأل عن رجل لم يره من قبل. لم يجد عنده ما يميزه عن الناس، ومع ذلك ألح عليه حتى سمع سره: زوجة قالت له بعد الزواج استرني، وبلدة تركها من أجلها، وطفل ينتظر من يحمله. فماذا فعل؟\n\nحكاية يرويها الشيخ عن ستر العيوب وعن العمل الذي يبقى بين الإنسان وربه. قد لا يرى الناس في أحدهم شيئا مميزا، وعنده باب من الخير لا يعرفه أحد.\n\n⏱️ فصول القصة:\n0:00 رجل يسأل عن رجل\n0:26 السؤال الغريب\n1:02 بعد الزواج\n1:41 البلدة الجديدة\n2:10 أمام الناس\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA stranger comes to a village looking for a man he has never met, and finds someone whom nobody thinks remarkable. He insists until he hears the deed that no one knows but God. It begins with a bride who begged to be covered and a man who left his town for good. A story told by the sheikh about covering the faults of others, in the style of an Arab shadow theatre.\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Tales with a Lesson» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #TalesWithALesson"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "حكاية وعبرة, قصص مؤثرة, قصص وعبر, الستر, ستر العيوب, عمل السر, الخبيئة الصالحة, قصص إسلامية, خيال الظل, covering faults, good deeds in secret, Islamic stories, Arabic storytelling, shadow theatre"
+    },
+    {
+     "label": "Note",
+     "text": "«عمل لا يعلمه أحد» · قصص حقيقية · s01w\nالشيخ عبد الرحمن الباهلي\nRecording 8.1–194.5 s · A stranger comes to a village looking for a man he has never met, a man without any special piety, and presses him: « tell me the deed that only God knows. » At last the man tells it: his bride begged him to cover her, she was with child by another; he hid her, left his town for good, laid the newborn at the mosque door, and before everyone took him home « as a foundling », so that his mother could raise him. Only then does the stranger say why he came. How great it is to cover another's fault.\n\nFor the reviewer: A teaching story the speaker heard from another sheikh, no older source known: series « حكاية وعبرة », never « true ». Two points for a scholar: the ending rests on one man's dream (nothing of it is shown, no captions), and marrying a woman who is with child by another. The film is about covering faults, not a ruling.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-bahili",
+    "desktop-16x9",
+    "shadow_play",
+    "s01w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "s01w · stories_bahili · video sha256 ff9898d14493",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s01w/pub/qisas_s01w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s01w/pub/qisas_s01w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s01w/pub/qisas_s01w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s01w/pub/qisas_s01w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "قصص حقيقية - عمل لا يعلمه أحد - s01r",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/reels/stories_bahili",
+   "badges": [
+    "قصص حقيقية",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK",
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "🚪 غريب يسأل قرية كاملة عن رجل لا يميزه شيء\n\nدلوه على رجل بسيط، فقال له: أخبرني بالعمل الذي لا يعلمه أحد إلا الله. ألح عليه حتى حكى له ما كان بعد زواجه، والكلمة التي قالتها له زوجته: استرني. فترك بلدته كلها وحمل السر وحده، حتى جاء يوم كان عليه أن يقف فيه أمام الناس.\n\nهل عرفت يوما إنسانا ستر غيره ولم يخبر أحدا؟ 👇\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #الستر #قصص_وعبر\n\n━━━━━━━━━━━━\n\n🚪 A stranger asks a whole village for a man nobody finds remarkable\n\nThey point him to a simple man. Tell me, he says, the deed that no one knows but God. He insists until he hears of a marriage and of a bride who begged: cover me. The man left his town for good and carried the secret alone, until the day he had to stand before everyone.\n\nHave you ever known someone who protected another person's secret and never spoke of it? 👇\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2\n\n#TalesWithALesson #Storytelling #Kindness #IslamicStories #ShadowTheatre"
+    },
+    {
+     "label": "Facebook caption",
+     "text": "🚪 غريب يسأل قرية كاملة عن رجل لا يميزه شيء\n\nدلوه على رجل بسيط، فقال له: أخبرني بالعمل الذي لا يعلمه أحد إلا الله. ألح عليه حتى حكى له ما كان بعد زواجه، والكلمة التي قالتها له زوجته: استرني. فترك بلدته كلها وحمل السر وحده، حتى جاء يوم كان عليه أن يقف فيه أمام الناس.\n\nهل عرفت يوما إنسانا ستر غيره ولم يخبر أحدا؟ 👇\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #الستر #قصص_وعبر\n\n━━━━━━━━━━━━\n\n🚪 A stranger asks a whole village for a man nobody finds remarkable\n\nThey point him to a simple man. Tell me, he says, the deed that no one knows but God. He insists until he hears of a marriage and of a bride who begged: cover me. The man left his town for good and carried the secret alone, until the day he had to stand before everyone.\n\nHave you ever known someone who protected another person's secret and never spoke of it? 👇\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2\n\n#TalesWithALesson #Storytelling #Kindness #IslamicStories #ShadowTheatre"
+    },
+    {
+     "label": "YouTube title",
+     "text": "عمل لا يعلمه أحد | حكاية وعبرة #Shorts"
+    },
+    {
+     "label": "YouTube description",
+     "text": "🚪 غريب يسأل قرية كاملة عن رجل لا يميزه شيء\n\nدلوه على رجل بسيط، فقال له: أخبرني بالعمل الذي لا يعلمه أحد إلا الله. ألح عليه حتى حكى له ما كان بعد زواجه، والكلمة التي قالتها له زوجته: استرني. فترك بلدته كلها وحمل السر وحده، حتى جاء يوم كان عليه أن يقف فيه أمام الناس.\n\nهل عرفت يوما إنسانا ستر غيره ولم يخبر أحدا؟ 👇\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #الستر #قصص_وعبر\n\n━━━━━━━━━━━━\n\n🚪 A stranger asks a whole village for a man nobody finds remarkable\n\nThey point him to a simple man. Tell me, he says, the deed that no one knows but God. He insists until he hears of a marriage and of a bride who begged: cover me. The man left his town for good and carried the secret alone, until the day he had to stand before everyone.\n\nHave you ever known someone who protected another person's secret and never spoke of it? 👇\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2\n\n#TalesWithALesson #Storytelling #Kindness #IslamicStories #ShadowTheatre"
+    },
+    {
+     "label": "Note",
+     "text": "«عمل لا يعلمه أحد» · قصص حقيقية · s01r\nالشيخ عبد الرحمن الباهلي\nRecording 8.1–194.5 s · A stranger comes to a village looking for a man he has never met, a man without any special piety, and presses him: « tell me the deed that only God knows. » At last the man tells it: his bride begged him to cover her, she was with child by another; he hid her, left his town for good, laid the newborn at the mosque door, and before everyone took him home « as a foundling », so that his mother could raise him. Only then does the stranger say why he came. How great it is to cover another's fault.\n\nFor the reviewer: A teaching story the speaker heard from another sheikh, no older source known: series « حكاية وعبرة », never « true ». Two points for a scholar: the ending rests on one man's dream (nothing of it is shown, no captions), and marrying a woman who is with child by another. The film is about covering faults, not a ruling.\nAudio rights: Owned by the sheikh or the channel that recorded it. Owner's request 2026-12-24: every real story as a 9:16 reel and a 16:9 YouTube video, in the cinematic styles, with the owner's brand. The audio is never committed.\nReel (9:16): Instagram, Facebook, TikTok, YouTube Shorts.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-bahili",
+    "reel-9x16",
+    "shadow_play",
+    "s01r"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "s01r · stories_bahili · video sha256 1c17e788126c",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s01r/pub/qisas_s01r.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s01r/pub/qisas_s01r_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s01r/pub/qisas_s01r_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/s01r/pub/qisas_s01r_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "s01w",
+  "s01r"
+ ],
+ "_video_sha256": {
+  "s01w": "ff9898d14493e44ad53790927f5f69d5b9bdca14b43d3d12a1fbd179ae41b804",
+  "s01r": "1c17e788126cb1d1a0152e95dcb9b84e8d191a45fac954c6f16e0faa1b4d0dcc"
+ }
+}
