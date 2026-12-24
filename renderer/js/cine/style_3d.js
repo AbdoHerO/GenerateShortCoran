@@ -1,16 +1,20 @@
 // diorama_3d: the podcast world as a handmade miniature, filmed with a macro lens (docs/podcast_reels/CINEMATIC_ENGINE.md).
 // This file: renderer, camera, light and moods, what stands where, post processing (soft contact shade, depth of field, grade).
-// Helpers: style_3d_kit.js (clay, shapes), style_3d_people.js, style_3d_props.js, style_3d_sets.js.
+// Helpers: style_3d_kit.js (clay, shapes), style_3d_people.js, style_3d_props.js, style_3d_sets.js, style_3d_wide.js (the sides of a wide film).
 // draw() is a pure function of v. Units: 300 stage px = 1 m, one step of depth = 1.1 m back.
 // LOOK: blue dusk #6F86C6 against one warm light #FF8A3D; plaster #CDB092; text #FFF4E2; one accent #FFB547.
 import { THREE, K, PX, STEP, X, U, mats, make, sky, glow, setGlow, addMat, patchTex, shaftTex, blob, rbox, cyl, smooth, seeded } from './style_3d_kit.js';
 import { makePerson, posePerson, heldPoint } from './style_3d_people.js';
 import { PROP, HANG, WALL, HOLD, TOP, card } from './style_3d_props.js';
 import { SETS, seatFor } from './style_3d_sets.js';
+import { dress } from './style_3d_wide.js';
 import { idlePose, walkPose } from '../puppet.js';
+import { VIEW } from './core.js';
 
-const GW = 810, GH = 1440, FAR = 200, NEAR = 0.12;
-let rtP, R, scene, cam, SKY, hemi, key, fill, rim, pts, rtS, rtB, rtC, rtB2, rtC2, rtA, rtA2, post, quad, P = {}, gl;
+// the picture is drawn at 3/4 size: 810 x 1440 for the portrait frame, 1440 x 810 for a wide one. Both are windows on the same stage
+// at the same scale: a person has the same size and the same place in both (x0, y0 = the window's corner, OC = the optical centre)
+const WIDE = VIEW.wide, { x0: VX, y0: VY, w: VW, h: VH } = VIEW, GW = VW * 0.75, GH = VH * 0.75, OC = VH / 2 - (760 - VY), FAR = 200, NEAR = 0.12;
+let rtP, R, scene, cam, SKY, hemi, key, fill, rim, pts, rtS, rtB, rtC, rtB2, rtC2, rtA, rtA2, post, quad, P = {}, gl, FPS;
 const C = (h) => new THREE.Color(h), V3 = () => new THREE.Vector3();
 
 // ================================================================ moods: the hour of the day, outside and in a room
@@ -40,8 +44,8 @@ function mixMood(mood, room) {
 // ================================================================ sets, people and props are built when a scene first needs them
 const sets = {}, people = new Map(), things = new Map(), extrasG = new THREE.Group(), stageG = new THREE.Group(), autoG = new Map();
 function getSet(name) {
-  if (sets[name]) return sets[name]; const W = sets[name] = (SETS[name] || SETS.void)(); W.name = name; W.g.visible = false; scene.add(W.g);
-  if (W.patch) { const p = W.patch, z = (p.z ?? W.wallZ), t = 1.12, sh = -0.32, n = p.n || 1; W.beam = [];
+  if (sets[name]) return sets[name]; const W = sets[name] = (SETS[name] || SETS.void)(); if (WIDE) dress(name, W); W.name = name; W.g.visible = false; scene.add(W.g);
+  for (const p of W.patch || []) { const z = (p.z ?? W.wallZ), t = 1.12, sh = -0.32, n = p.n || 1; W.beam ??= [];
     for (let i = 0; i < n; i++) { const cx = p.x + (i - (n - 1) / 2) * (p.gap || 0), y0 = p.y - p.h / 2, y1 = p.y + p.h / 2, w = p.w / 2, fx = (y) => cx + sh * y * t, fz = (y) => z + y * t;
       const q = (pts4, tex, a, ro) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts4.flat(), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 0, 0, 1, 0], 2)); g.setIndex([0, 2, 1, 1, 2, 3]); const m = new THREE.Mesh(g, addMat('#fff', tex)); m.userData.a = a; m.renderOrder = ro; W.g.add(m); W.beam.push(m); };
       q([[fx(y0) - w, 0.047, fz(y0)], [fx(y0) + w, 0.047, fz(y0)], [fx(y1) - w, 0.047, fz(y1)], [fx(y1) + w, 0.047, fz(y1)]], patchTex(), 0.62, 2);
@@ -64,10 +68,10 @@ const zOf = (W, d, pad = 0.1) => { const z = -(d || 0) * STEP; return W.room ? M
 function setCamera(v, W) {
   const c = v.cam, z = Math.max(0.3, c.z), D = 6.9 / z ** 0.72, f = 300 * z * D, p = K.clamp(c.pitch, -1, 2); let el = 8; for (let i = 0; i < 3; i++) if (p >= EL[i][0]) el = K.lerp(EL[i][1], EL[i + 1][1], p - EL[i][0]); if (p > -0.5 && p < 0.5) el *= K.lerp(1, 0.6, smooth(1.3, 2.4, z));
   const yaw = K.clamp(c.side, -1.6, 1.6) * 0.29; el *= Math.PI / 180; T0.set(X(c.x), c.y * PX, zOf(W, c.depth)); cam.position.set(T0.x + D * Math.sin(yaw) * Math.cos(el), Math.max(0.2, T0.y + D * Math.sin(el)), T0.z + D * Math.cos(yaw) * Math.cos(el));
-  cam.fov = 2 * Math.atan(960 / f) * 180 / Math.PI; cam.aspect = 1080 / 1920; cam.setViewOffset(1080, 1920, 0, 200, 1080, 1920); cam.lookAt(T0); cam.updateMatrixWorld(true); cam.userData = { yaw, f, D, el }; return cam;
+  cam.fov = 2 * Math.atan(VH / 2 / f) * 180 / Math.PI; cam.aspect = VW / VH; cam.setViewOffset(VW, VH, 0, OC, VW, VH); cam.lookAt(T0); cam.updateMatrixWorld(true); cam.userData = { yaw, f, D, el }; return cam;
 }
 const _p = V3(), _q = V3(), _w = V3();
-function toScreen(x, y, z) { _p.set(x, y, z).applyMatrix4(cam.matrixWorldInverse); const d = -_p.z; _p.applyMatrix4(cam.projectionMatrix); return { x: (_p.x + 1) * 540, y: (1 - _p.y) * 960, d, k: cam.userData.f / Math.max(0.05, d) / 300 }; }
+function toScreen(x, y, z) { _p.set(x, y, z).applyMatrix4(cam.matrixWorldInverse); const d = -_p.z; _p.applyMatrix4(cam.projectionMatrix); return { x: VX + (_p.x + 1) * VW / 2, y: VY + (1 - _p.y) * VH / 2, d, k: cam.userData.f / Math.max(0.05, d) / 300 }; }
 
 // ================================================================ frame
 const deg = Math.PI / 180, SEATTOP = { chair: 0.345, bench: 0.325 }, BIGY = 90;
@@ -81,21 +85,22 @@ function supports(S) {
   return (S._sup = out);
 }
 const EXTRA = { street: [-2.2, 1], market: [-3.5, 1], garden: [-3.3, 1], shore: [-1.45, 0.8], mosque_out: [-4.3, 1], road: [-6.5, 0.8], desert: [-6, 0.7], rooftop: null };
+if (WIDE) Object.assign(EXTRA, { street: [-2.1, 0.3], market: [-3.35, 0.4], shore: [-1.15, 0.18], mosque_out: [-4.25, 0.25] });   // their way is seen from end to end: it keeps clear of the shops, the boat and the steps
 
 function draw(g, S, v) {
   const W = getSet(v.set), room = !!W.room; mixMood(v.t > S.t1 - 1e-4 ? { [S.ui.moods.length ? S.ui.moods[S.ui.moods.length - 1].to : S.mood || 'day']: 1 } : v.mood, room || W.stage); const L = K.clamp(v.light, 0, 1.3), amb = 0.28 + 0.72 * L, lamp = M.lamp * L; setCamera(v, W); const cd = cam.userData;
   for (const k in cnt) cnt[k] = 0; for (const s of Object.values(sets)) s.g.visible = s === W; for (const f of people.values()) f.root.visible = false; for (const t of things.values()) t.root.visible = false; for (const a of autoG.values()) a.visible = false;
 
-  // light: one key with shadows, sky and ground, a soft fill, a cool or warm edge from behind, up to three lamps
+  // light: one key with shadows, sky and ground, a soft fill, a cool or warm edge from behind, up to three lamps (in a wide film one more at each side)
   if (W.stage) { M.ki = M.ki * 0.75 + 1.15; M.az = K.lerp(M.az, -38, 0.75); M.el = 50; M.hi = M.hi * 0.8 + 0.25; }
   const th = M.az * deg, el = M.el * deg; key.color.copy(M.key); key.intensity = M.ki * L; key.target.position.set(T0.x * 0.55, 0.7, room ? -0.9 : -1.2); key.position.set(Math.sin(th) * Math.cos(el), Math.sin(el), Math.cos(th) * Math.cos(el)).multiplyScalar(13).add(key.target.position);
-  const sr = room ? 4.8 : 5.2; if (key.shadow.camera.right !== sr) { Object.assign(key.shadow.camera, { left: -sr, right: sr, top: sr, bottom: -sr }); key.shadow.camera.updateProjectionMatrix(); }
+  const sr = room ? (WIDE ? 6.5 : 4.8) : WIDE ? 8.6 : 5.2, st = WIDE ? (room ? 5.5 : 6) : sr; if (key.shadow.camera.right !== sr) { Object.assign(key.shadow.camera, { left: -sr, right: sr, top: st, bottom: -st }); key.shadow.camera.updateProjectionMatrix(); }
   hemi.color.copy(M.sky); hemi.groundColor.copy(M.gnd); hemi.intensity = M.hi * amb; fill.color.copy(M.sky).lerp(M.key, 0.25); fill.intensity = (room ? 0.7 : 0.55) * amb; fill.position.set(-Math.sin(th) * 4, 2.2, 6);
   rim.color.copy(M.rim); rim.intensity = M.ri * 1.5 * (0.4 + 0.6 * L); rim.position.set(-Math.sin(th) * 5, 4.5, -6); U.rim.value.copy(M.rim).multiplyScalar(0.55 * M.ri * amb);
-  const src = W.lamps.slice(0, 2).map((q) => [q.x, q.y, q.z, 5.2 * q.k * lamp]);
+  const src = W.lamps.slice(0, 2).map((q) => [q.x, q.y, q.z, 5.2 * q.k * lamp * (WIDE ? smooth(0.06, 0.3, lamp) : 1)]); if (WIDE) for (const q of W.side) src.push([q.x, q.y, q.z, 4.2 * q.k * smooth(0.12, 0.6, lamp)]);
   mats().l.color.setRGB(0.2 + 0.12 * M.lum, 0.24 + 0.14 * M.lum, 0.32 + 0.16 * M.lum).lerp(C1.setRGB(1.75, 1.5, 1.2), smooth(0, 0.9, lamp)); mats().w.color.setScalar(0.45 + 0.75 * L);
   const fl = K.flicker(v.tau, 7); W.lamps.forEach((q, i) => { if (q.g) setGlow(q.g, 0.62 * lamp * (0.96 + 0.04 * fl)); }); W.small.forEach((q) => { if (q.userData.win) q.material.color.copy(M.pat); setGlow(q, q.userData.win ? 0.7 * M.pi * L : q.userData.always ? L : 0.75 * lamp); });
-  if (W.winGlow) { W.winGlow.material.color.copy(M.pat); setGlow(W.winGlow, 0.42 * M.pi * L); } W.beam?.forEach((m) => { m.material.color.copy(M.pat); m.material.opacity = m.userData.a * M.pi * L; }); if (W.cone) { W.cone.material.color.copy(M.key); W.cone.material.opacity = 0.2 * L; W.cone.position.x = 0; }
+  for (const q of W.winGlow || []) { q.material.color.copy(M.pat); setGlow(q, 0.42 * M.pi * L); } W.beam?.forEach((m) => { m.material.color.copy(M.pat); m.material.opacity = m.userData.a * M.pi * L; }); if (W.cone) { W.cone.material.color.copy(M.key); W.cone.material.opacity = 0.2 * L; W.cone.position.x = 0; }
   if (W.ceil) W.ceil.visible = cam.position.y < W.ceilY;
 
   // sky and air
@@ -135,14 +140,14 @@ function draw(g, S, v) {
     q.position.set(low ? X(o.x) : (xa + xb) / 2, 0, zOf(W, o.depth, 0.4) - (low ? 0 : 0.04)); q.scale.set(low ? Math.min(2.4, w * 1.15) : (xb - xa) * 1.0, h, low ? Math.min(1.5, Math.max(0.7, w * 0.8)) : 1); q.rotation.y = -0.06; q.userData.shadow.position.y = 0.012 / h; }
 
   // people passing far behind
-  const ex = EXTRA[v.set]; if (ex && v.extras) for (let i = 0; i < Math.min(4, v.extras); i++) { const d = i % 2 ? 1 : -1, sp = 0.42 + 0.14 * seeded(i, 51), span = 9, x = ((((seeded(i, 52) * span + d * sp * v.tau) % span) + span) % span) - span / 2, F = person(['man', 'man', 'woman', 'elder'][i], (i * 2 + 2) % 4 + 1), ph = x * 300 / 34; posePerson(F, { x: 540 + x * 300, flip: d, dir: d, ks: 1, walking: 1, run: 0, sit: 0, seatH: 60, seed: i, phase: ph * d, talk: 0, held: [], pose: walkPose(idlePose(v.tau, i), ph * d, 1, 0) }, null, v, { z: ex[0] - 0.45 * i * ex[1], camYaw: 0 }); fade(F, 1); }
+  const ex = EXTRA[v.set]; if (ex && v.extras) for (let i = 0; i < Math.min(4, v.extras); i++) { const d = i % 2 ? 1 : -1, sp = 0.42 + 0.14 * seeded(i, 51), span = WIDE ? 11.6 - 2 * ex[0] : 9, x = ((((seeded(i, 52) * span + d * sp * v.tau) % span) + span) % span) - span / 2, F = person(['man', 'man', 'woman', 'elder'][i], (i * 2 + 2) % 4 + 1), ph = x * 300 / 34; posePerson(F, { x: 540 + x * 300, flip: d, dir: d, ks: 1, walking: 1, run: 0, sit: 0, seatH: 60, seed: i, phase: ph * d, talk: 0, held: [], pose: walkPose(idlePose(v.tau, i), ph * d, 1, 0) }, null, v, { z: ex[0] - 0.45 * i * ex[1], camYaw: 0 }); if (WIDE && W.ground) F.root.position.y += W.ground(x, ex[0] - 0.45 * i * ex[1]); fade(F, 1); }
 
   // the near pieces stay at the edge of the frame, whatever the camera does
-  for (const f of W.fg) { f.g.position.x = f.side * f.x; const e = toScreen(f.side * (f.x - f.w), 0.5, f.z), lim = f.side > 0 ? 1080 * 0.86 : 1080 * 0.14, over = f.side > 0 ? lim - e.x : e.x - lim; f.g.visible = e.d > 0.9 && cd.D > 2.6; if (over > 0) f.g.position.x += f.side * over / (e.k * 300); }
+  for (const f of W.fg) { f.g.position.x = f.side * f.x; const e = toScreen(f.side * (f.x - f.w), 0.5, f.z), lim = f.side > 0 ? VIEW.x1 - 151.2 : VX + 151.2, over = f.side > 0 ? lim - e.x : e.x - lim; f.g.visible = e.d > 0.9 && cd.D > 2.6; if (over > 0) f.g.position.x += f.side * over / (e.k * 300); }
 
   // lamps: the lit thing on stage first, then the lamps of the place
   const all = lit ? [lit, ...src] : src; pts.forEach((p, i) => { const q = all[i]; p.intensity = q ? q[3] : 0; if (q) p.position.set(q[0], q[1], q[2]); });
-  render(v, W, L); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(gl, 0, 0, 1080, 1920);
+  render(v, W, L); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(gl, VX, VY, VW, VH);
 }
 const C1 = C('#fff');
 const FADES = new Map();
@@ -156,33 +161,37 @@ function fade(F, a) {                                     // a person who appear
 // ================================================================ post: contact shade from the depth buffer, macro depth of field, bloom, grade
 function render(v, W, L) {
   const u = post.uniforms, tz = zOf(W, v.focus.depth), cd = cam.userData; _p.set(T0.x, T0.y, tz).applyMatrix4(cam.matrixWorldInverse); const fd = Math.max(0.6, -_p.z);
-  R.setRenderTarget(rtS); R.clear(); R.render(scene, cam);
+  R.setRenderTarget(rtS); R.render(scene, cam);
   const pass = (m, to) => { quad.material = m; R.setRenderTarget(to); R.render(P.scene, P.cam); };
-  P.ao.uniforms.f.value = cd.f / 1080; pass(P.ao, rtA); P.blur.uniforms.tex.value = rtA.texture; P.blur.uniforms.dir.value.set(1 / rtA.width, 0); pass(P.blur, rtA2); P.blur.uniforms.tex.value = rtA2.texture; P.blur.uniforms.dir.value.set(0, 1 / rtA.height); pass(P.blur, rtA);
+  P.ao.uniforms.f.value = cd.f / VW; pass(P.ao, rtA); P.blur.uniforms.tex.value = rtA.texture; P.blur.uniforms.dir.value.set(1 / rtA.width, 0); pass(P.blur, rtA2); P.blur.uniforms.tex.value = rtA2.texture; P.blur.uniforms.dir.value.set(0, 1 / rtA.height); pass(P.blur, rtA);
   const bl = (src, a, b, r) => { P.blur.uniforms.tex.value = src.texture; P.blur.uniforms.dir.value.set(r / a.width, 0); pass(P.blur, a); P.blur.uniforms.tex.value = a.texture; P.blur.uniforms.dir.value.set(0, r / a.height); pass(P.blur, b); };
-  Object.assign(P.pre.uniforms.fk.value, { x: fd, y: K.lerp(1.5, 5.2, v.focus.k) }); pass(P.pre, rtP); bl(rtP, rtB, rtC, 1); bl(rtC, rtB2, rtC2, 1); bl(rtC2, rtB2, rtC2, 1.6);
-  u.focusDist.value = fd; u.dofK.value = K.lerp(1.5, 5.2, v.focus.k); u.tilt.value = K.lerp(0.55, 0.12, v.focus.k); u.exposure.value = M.exp * (W.stage ? 1.05 : W.room ? 1.08 : 1); u.sat.value = M.sat; u.tint.value.copy(M.sky).lerp(C1.set('#ffffff'), 0.82); u.ao.value = W.stage ? 0.7 : 0.85; pass(post, null);
+  Object.assign(P.pre.uniforms.fk.value, { x: fd, y: K.lerp(1.5, 5.2, v.focus.k) }); pass(P.pre, rtP); bl(rtP, rtB, rtC, WIDE ? 0.7 : 1); bl(rtC, rtB2, rtC2, 1); bl(rtC2, rtB2, rtC2, 1.6);
+  u.focusDist.value = fd; u.dofK.value = K.lerp(1.5, 5.2, v.focus.k); u.tilt.value = K.lerp(0.55, 0.12, v.focus.k); u.exposure.value = M.exp * (W.stage ? 1.05 : W.room ? 1.08 : 1); u.sat.value = M.sat; u.tint.value.copy(M.sky).lerp(C1.set('#ffffff'), 0.82); u.ao.value = W.stage ? 0.7 : 0.85; if (WIDE) { const n = Math.floor(v.t * FPS + 1e-6); u.gr.value.set(seeded(n, 71), seeded(n, 72)); } pass(post, null);
 }
 function buildPost() {
-  const RT = (w, h, o = {}) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false, ...o }); rtS = RT(GW, GH, { samples: 4, depthBuffer: true, depthTexture: new THREE.DepthTexture(GW, GH) }); rtP = RT(GW / 2, GH / 2); rtB = RT(GW / 2, GH / 2); rtC = RT(GW / 2, GH / 2); rtB2 = RT(GW / 5, GH / 5); rtC2 = RT(GW / 5, GH / 5); rtA = RT(GW / 3, GH / 3, { type: THREE.UnsignedByteType }); rtA2 = RT(GW / 3, GH / 3, { type: THREE.UnsignedByteType });
+  const RT = (w, h, o = {}) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false, ...o }); rtS = RT(GW, GH, { samples: 4, depthBuffer: true, depthTexture: new THREE.DepthTexture(GW, GH) }); const hb = WIDE ? 3 : 2, ha = WIDE ? 4 : 3; rtP = RT(GW / hb, GH / hb); rtB = RT(GW / hb, GH / hb); rtC = RT(GW / hb, GH / hb); rtB2 = RT(GW / 5, GH / 5); rtC2 = RT(GW / 5, GH / 5); rtA = RT(GW / ha, Math.ceil(GH / ha), { type: THREE.UnsignedByteType }); rtA2 = RT(GW / ha, Math.ceil(GH / ha), { type: THREE.UnsignedByteType });
   const vs = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }', mat = (uniforms, fragmentShader) => new THREE.ShaderMaterial({ uniforms, vertexShader: vs, fragmentShader, depthTest: false, depthWrite: false });
   P.blur = mat({ tex: { value: null }, dir: { value: new THREE.Vector2() } }, `uniform sampler2D tex; uniform vec2 dir; varying vec2 vUv; void main(){ vec4 c = texture2D(tex, vUv) * 0.2270; c += (texture2D(tex, vUv + dir*1.3846) + texture2D(tex, vUv - dir*1.3846)) * 0.3162; c += (texture2D(tex, vUv + dir*3.2308) + texture2D(tex, vUv - dir*3.2308)) * 0.0703; gl_FragColor = c; }`);
   // what is sharp must not bleed into the blur around it: each pixel counts by how much it is out of focus
-  P.pre = mat({ tS: { value: rtS.texture }, tD: { value: rtS.depthTexture }, fk: { value: new THREE.Vector2(1, 1) } }, `uniform sampler2D tS, tD; uniform vec2 fk; varying vec2 vUv; void main(){ float z = texture2D(tD, vUv).x, dist = ${(NEAR * FAR).toFixed(4)} / (${FAR.toFixed(1)} - (${FAR.toFixed(1)} - ${NEAR}) * z), c = abs(1.0 / fk.x - 1.0 / dist) * fk.y * fk.x * 0.5, w = 0.004 + smoothstep(0.03, 0.3, c); gl_FragColor = vec4(min(texture2D(tS, vUv).rgb, vec3(6.0)) * w, w); }`);
+  P.pre = mat({ tS: { value: rtS.texture }, tD: { value: rtS.depthTexture }, fk: { value: new THREE.Vector2(1, 1) } }, `uniform sampler2D tS, tD; uniform vec2 fk; varying vec2 vUv; void main(){ float z = texture2D(tD, vUv).x, dist = ${(NEAR * FAR).toFixed(4)} / (${FAR.toFixed(1)} - (${FAR.toFixed(1)} - ${NEAR}) * z), c = abs(1.0 / fk.x - 1.0 / dist) * fk.y * fk.x * 0.5, w = 0.004 + smoothstep(0.03, 0.3, c); gl_FragColor = vec4(min(${WIDE ? `(${[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => `texture2D(tS, vUv + vec2(${(a * 0.75 / GW).toFixed(7)}, ${(b * 0.75 / GH).toFixed(7)})).rgb`).join(' + ')}) * 0.25` : 'texture2D(tS, vUv).rgb'}, vec3(6.0)) * w, w); }`);
   // curvature of the inverse depth over opposite pairs of samples: flat surfaces give exactly 0, corners and contacts turn dark
-  P.ao = mat({ tD: { value: rtS.depthTexture }, f: { value: 1 } }, `uniform sampler2D tD; uniform float f; varying vec2 vUv; float inv(vec2 p){ float z = texture2D(tD, p).x; return (${FAR.toFixed(1)} - (${FAR.toFixed(1)} - ${NEAR}) * z) / ${(NEAR * FAR).toFixed(4)}; }
+  const AN = WIDE ? 6 : 7, dirs = Array.from({ length: AN }, (_, k) => `vec3(${Math.cos(k * 2.39996).toFixed(5)}, ${Math.sin(k * 2.39996).toFixed(5)}, ${(0.04 + 0.22 * Math.sqrt((k + 0.5) / AN)).toFixed(5)})`);
+  P.ao = mat({ tD: { value: rtS.depthTexture }, f: { value: 1 } }, `uniform sampler2D tD; uniform float f; varying vec2 vUv; ${WIDE ? `const vec3 DIR[${AN}] = vec3[${AN}](${dirs.join(', ')});` : ''} float inv(vec2 p){ float z = texture2D(tD, p).x; return (${FAR.toFixed(1)} - (${FAR.toFixed(1)} - ${NEAR}) * z) / ${(NEAR * FAR).toFixed(4)}; }
     void main(){ float i0 = inv(vUv), d = 1.0 / i0; if (d > 60.0) { gl_FragColor = vec4(1.0); return; } float o = 0.0; float rn = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
-      for (int k = 0; k < 7; k++) { float a = (float(k) + rn) * 2.39996, rr = 0.04 + 0.22 * sqrt((float(k) + 0.5) / 7.0); vec2 q = vec2(cos(a), sin(a) * 0.5625) * rr * f / d; float a1 = inv(vUv + q), a2 = inv(vUv - q);
+      ${WIDE ? 'vec2 t = vec2(cos(rn * 2.39996), sin(rn * 2.39996)); ' : ''}for (int k = 0; k < ${AN}; k++) { ${WIDE ? 'float rr = DIR[k].z; vec2 q = vec2(t.x * DIR[k].x - t.y * DIR[k].y, (t.y * DIR[k].x + t.x * DIR[k].y) * ' : 'float a = (float(k) + rn) * 2.39996, rr = 0.04 + 0.22 * sqrt((float(k) + 0.5) / 7.0); vec2 q = vec2(cos(a), sin(a) * '}${(VW / VH).toFixed(4)}) * rr * f / d; float a1 = inv(vUv + q), a2 = inv(vUv - q);
         float m1 = (a1 - i0) * d * d, m2 = (a2 - i0) * d * d; m1 = m1 > 0.0 ? m1 * (1.0 - smoothstep(0.06, 0.2, m1)) : max(m1, -0.5); m2 = m2 > 0.0 ? m2 * (1.0 - smoothstep(0.06, 0.2, m2)) : max(m2, -0.5); o += clamp((m1 + m2) / rr * 0.9 - 0.03, 0.0, 1.0); }
-      gl_FragColor = vec4(vec3(1.0 - clamp(o / 7.0 * 1.55, 0.0, 0.85)), 1.0); }`);
-  const v1 = () => ({ value: 1 });
-  post = mat({ tS: { value: rtS.texture }, t1: { value: rtC.texture }, t2: { value: rtC2.texture }, tA: { value: rtA.texture }, tD: { value: rtS.depthTexture }, focusDist: v1(), dofK: v1(), tilt: v1(), exposure: v1(), sat: v1(), ao: v1(), tint: { value: C('#fff') } }, `uniform sampler2D tS, t1, t2, tA, tD; uniform float focusDist, dofK, tilt, exposure, sat, ao; uniform vec3 tint; varying vec2 vUv;
+      gl_FragColor = vec4(vec3(1.0 - clamp(o / ${AN}.0 * 1.55, 0.0, 0.85)), 1.0); }`);
+  const v1 = () => ({ value: 1 }), noise = new Uint8Array(65536); for (let i = 0; i < 65536; i++) noise[i] = 33 + 190 * seeded(i, 73); const tG = new THREE.DataTexture(noise, 256, 256, THREE.RedFormat); tG.wrapS = tG.wrapT = THREE.RepeatWrapping; tG.needsUpdate = true;
+  // the wide picture carries its own grain (POST), reads the blur only where the lens blurs, lets a warm lamp bleed in its own
+  // colour (not in red alone) and takes the root 1 / 2.2 from square roots (half a level off at most)
+  const blurs = 'vec4 a4 = texture2D(t1, vUv); vec3 a = a4.rgb / max(a4.a, 1e-4); c = m < 0.45 ? mix(s, a, m / 0.45) : mix(a, b, (m - 0.45) / 0.55);';
+  post = mat({ tS: { value: rtS.texture }, t1: { value: rtC.texture }, t2: { value: rtC2.texture }, tA: { value: rtA.texture }, tD: { value: rtS.depthTexture }, focusDist: v1(), dofK: v1(), tilt: v1(), exposure: v1(), sat: v1(), ao: v1(), tint: { value: C('#fff') }, tG: { value: tG }, gr: { value: new THREE.Vector2() } }, `uniform sampler2D tS, t1, t2, tA, tD, tG; uniform float focusDist, dofK, tilt, exposure, sat, ao; uniform vec3 tint; uniform vec2 gr; varying vec2 vUv;
     vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0.0, 1.0); }
     void main(){ float z = texture2D(tD, vUv).x, dist = ${(NEAR * FAR).toFixed(4)} / (${FAR.toFixed(1)} - (${FAR.toFixed(1)} - ${NEAR}) * z);
-      float coc = abs(1.0 / focusDist - 1.0 / dist) * dofK * focusDist * 0.5; float m = smoothstep(0.1, 1.15, coc) * (dist > focusDist ? 0.86 : 1.0); m = max(m, tilt * smoothstep(0.2, 0.52, abs(vUv.y - 0.585)));
-      vec3 s = texture2D(tS, vUv).rgb; vec4 a4 = texture2D(t1, vUv), b4 = texture2D(t2, vUv); vec3 a = a4.rgb / max(a4.a, 1e-4), b = b4.rgb / max(b4.a, 1e-4); vec3 c = m < 0.45 ? mix(s, a, m / 0.45) : mix(a, b, (m - 0.45) / 0.55);
-      float o = mix(1.0, texture2D(tA, vUv).r, ao); c *= mix(vec3(o), vec3(1.0), vec3(0.12, 0.03, 0.06)); c += max(b - 0.95, 0.0) * 0.3 * smoothstep(0.0, 0.5, b4.a); c *= exposure * tint; c = aces(c * 0.92);
-      float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = max(mix(vec3(l), c, sat), 0.0); c = pow(c, vec3(1.0 / 2.2)); gl_FragColor = vec4(c, 1.0); }`);
+      float coc = abs(1.0 / focusDist - 1.0 / dist) * dofK * focusDist * 0.5; float m = smoothstep(0.1, 1.15, coc) * (dist > focusDist ? 0.86 : 1.0); m = max(m, tilt * ${WIDE ? 'smoothstep(0.38, 0.72, abs(vUv.y - 0.54))' : 'smoothstep(0.2, 0.52, abs(vUv.y - 0.585))'});
+      vec3 s = texture2D(tS, vUv).rgb, c = s; vec4 b4 = texture2D(t2, vUv); vec3 b = b4.rgb / max(b4.a, 1e-4); ${WIDE ? `if (m > 0.0) { ${blurs} }` : blurs}
+      float o = mix(1.0, texture2D(tA, vUv).r, ao); c *= mix(vec3(o), vec3(1.0), vec3(0.12, 0.03, 0.06)); ${WIDE ? 'float e = max(b.r, max(b.g, b.b)); c += b * (max(e - 0.95, 0.0) / max(e, 0.01))' : 'c += max(b - 0.95, 0.0)'} * 0.3 * smoothstep(0.0, 0.5, b4.a); c *= exposure * tint; c = aces(c * 0.92);
+      float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = max(mix(vec3(l), c, sat), 0.0); ${WIDE ? 'vec3 q = sqrt(c), h = sqrt(q); c = q * 1.065681 + h * 0.066314 - q * h * 0.133008; c += (texture2D(tG, gl_FragCoord.xy / 256.0 + gr).r * 2.0 - 1.0) * 0.045 * min(c, 1.0 - c);' : 'c = pow(c, vec3(1.0 / 2.2));'} gl_FragColor = vec4(c, 1.0); }`);
   P.scene = new THREE.Scene(); P.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post); quad.frustumCulled = false; P.scene.add(quad);
 }
 
@@ -190,12 +199,12 @@ export default {
   sets: Object.keys(SETS),
   LOOK: { accent: '#FFB547', ink: '#FFF4E2', plate: 'rgba(28,20,30,0.66)', call: '#FFDCA0', mote: '#FFE2B4', bird: '#3A3140', sweep: '#1A1016', cover: '#160E14', good: '#A9DBA0', bad: '#FF8F73' },
   CAP: { ink: '#FFF4E2', key: '#FFB547', plate: 'rgba(28,19,26,0.6)', edge: 'rgba(255,214,150,0.16)', radius: 34 },
-  POST: { grain: 0.035, vignette: 0.4 },
+  POST: { grain: WIDE ? 0 : 0.035, vignette: 0.4 },   // (a wide picture has its grain already)
   async init(k, D, scenes) {
-    Object.assign(K, k); gl = new OffscreenCanvas(GW, GH); R = new THREE.WebGLRenderer({ canvas: gl, antialias: false, preserveDrawingBuffer: true, alpha: false }); R.setPixelRatio(1); R.setSize(GW, GH, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace;
-    scene = new THREE.Scene(); scene.fog = new THREE.Fog('#7C6A86', 10, 44); cam = new THREE.PerspectiveCamera(40, 9 / 16, NEAR, FAR); SKY = sky(); scene.add(SKY, stageG, extrasG);
-    hemi = new THREE.HemisphereLight('#fff', '#fff', 1); key = new THREE.DirectionalLight('#fff', 1); fill = new THREE.DirectionalLight('#fff', 1); rim = new THREE.DirectionalLight('#fff', 1); key.castShadow = true; key.shadow.mapSize.set(1280, 1280); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.022; key.shadow.radius = 3.2; Object.assign(key.shadow.camera, { near: 2, far: 26, left: -4, right: 4, top: 4, bottom: -4 }); key.shadow.camera.updateProjectionMatrix();
-    pts = [0, 1, 2].map(() => new THREE.PointLight('#FFA24E', 0, 7.5, 1.7)); scene.add(hemi, key, key.target, fill, rim, ...pts); buildPost(); for (const S of scenes) getSet(S.set);
+    Object.assign(K, k); FPS = D.fps; gl = new OffscreenCanvas(GW, GH); R = new THREE.WebGLRenderer({ canvas: gl, antialias: false, preserveDrawingBuffer: true, alpha: false }); R.setPixelRatio(1); R.setSize(GW, GH, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace;
+    scene = new THREE.Scene(); scene.fog = new THREE.Fog('#7C6A86', 10, 44); cam = new THREE.PerspectiveCamera(40, VW / VH, NEAR, FAR); SKY = sky(); scene.add(SKY, stageG, extrasG);
+    hemi = new THREE.HemisphereLight('#fff', '#fff', 1); key = new THREE.DirectionalLight('#fff', 1); fill = new THREE.DirectionalLight('#fff', 1); rim = new THREE.DirectionalLight('#fff', 1); key.castShadow = true; key.shadow.mapSize.set(...(WIDE ? [1664, 1152] : [1280, 1280])); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.022; key.shadow.radius = 3.2; Object.assign(key.shadow.camera, { near: 2, far: 26, left: -4, right: 4, top: 4, bottom: -4 }); key.shadow.camera.updateProjectionMatrix();
+    pts = (WIDE ? [0, 1, 2, 3, 4] : [0, 1, 2]).map(() => new THREE.PointLight('#FFA24E', 0, 7.5, 1.7)); scene.add(hemi, key, key.target, fill, rim, ...pts); buildPost(); for (const S of scenes) getSet(S.set);
   },
   draw,
   // the call to prayer always leaves the model's own minaret, whatever point the storyboard gives
