@@ -55,7 +55,7 @@ def deck(lx, ly, up=0.0):
     return (lx, ly, HULL_Z + float(nh.deck_z(lx)) + up)
 
 
-def rock(wet=None, tint=(1.0, 1.0, 1.0), k=1.0):
+def rock(wet=None, tint=(1.0, 1.0, 1.0), k=1.0, shine=.56):
     """Bare grey-brown rock; what lay under the water a moment ago is dark and shines (attribute `wet`)."""
     mat = bpy.data.materials.new("rock"); N, L = nodes(mat); b = N["Principled BSDF"]; co = N.new("ShaderNodeTexCoord").outputs["Object"]
 
@@ -65,7 +65,7 @@ def rock(wet=None, tint=(1.0, 1.0, 1.0), k=1.0):
         bw = N.new("ShaderNodeRGBToBW"); L.new(q, bw.inputs[0]); return ramp(N, L, bw.outputs[0], [(.05, (a,) * 3), (.35, (1, 1, 1)), (.7, (c,) * 3)])
     far, near = grey(box("rocky_terrain_02_diff.jpg", .045 * k), .40, 1.6), box("rocky_terrain_02_diff.jpg", .30 * k); nb = N.new("ShaderNodeRGBToBW"); L.new(near, nb.inputs[0]); near = mixc(N, L, .84, near, mixc(N, L, 1.0, nb.outputs[0], (1.10, .98, .86, 1), "MULTIPLY"))
     col = mixc(N, L, 1.0, mixc(N, L, 1.0, near, far, "MULTIPLY"), (1.62 * tint[0], 1.40 * tint[1], 1.30 * tint[2], 1), "MULTIPLY"); col = mixc(N, L, 1.0, col, ramp(N, L, attr(N, "cav"), [(0, (.58, .58, .60)), (1, (1.14, 1.12, 1.08))]), "MULTIPLY"); w = attr(N, "wet")
-    col = mixc(N, L, w, col, mixc(N, L, 1.0, col, (.50, .47, .45, 1), "MULTIPLY")); L.new(col, b.inputs["Base Color"]); L.new(ramp(N, L, w, [(0, (.92,) * 3), (1, (.56,) * 3)]), b.inputs["Roughness"]); b.inputs["Specular IOR Level"].default_value = .26
+    col = mixc(N, L, w, col, mixc(N, L, 1.0, col, (.50, .47, .45, 1), "MULTIPLY")); L.new(col, b.inputs["Base Color"]); L.new(ramp(N, L, w, [(0, (.92,) * 3), (1, (shine,) * 3)]), b.inputs["Roughness"]); b.inputs["Specular IOR Level"].default_value = .26
     b1, b2 = N.new("ShaderNodeBump"), N.new("ShaderNodeBump"); b1.inputs["Strength"].default_value, b1.inputs["Distance"].default_value = .9, 2.8; b2.inputs["Strength"].default_value, b2.inputs["Distance"].default_value = .38, .10; L.new(box("rocky_terrain_02_disp.jpg", .045 * k, True), b1.inputs["Height"]); L.new(box("rocky_terrain_02_disp.jpg", .30 * k, True), b2.inputs["Height"]); L.new(b1.outputs[0], b2.inputs["Normal"]); L.new(b2.outputs[0], b.inputs["Normal"]); return mat
 
 
@@ -73,9 +73,9 @@ def wetness(x, y, z, line):
     return np.clip((line - z + .5 * (fbm(x * .8, y * .8, 3) - .5)) / .35, 0, 1)
 
 
-def mountain(s, line=W0 + .5, near=None, tint=(1, 1, 1), layer="land"):
+def mountain(s, line=W0 + .5, near=None, tint=(1, 1, 1), layer="land", shine=.56):
     """near: (x, y, half size) of a fine patch where the lens stands. line: how high the rock is still wet."""
-    u, w = np.linspace(-1, 1, 860), np.linspace(-1, 1, 860); X, Y = np.meshgrid(np.sign(u) * (95 * np.abs(u) + 330 * np.abs(u) ** 4), -20 + np.sign(w) * (105 * np.abs(w) + 330 * np.abs(w) ** 4), indexing="ij"); Z = terrain(X, Y); m = rock(tint=tint)
+    u, w = np.linspace(-1, 1, 860), np.linspace(-1, 1, 860); X, Y = np.meshgrid(np.sign(u) * (95 * np.abs(u) + 330 * np.abs(u) ** 4), -20 + np.sign(w) * (105 * np.abs(w) + 330 * np.abs(w) ** 4), indexing="ij"); Z = terrain(X, Y); m = rock(tint=tint, shine=shine)
     at = lambda x, y, z: {"cav": np.clip((1 - np.abs(2 * fbm(x * .17 + 9, y * .17 + 7, 4) - 1) - .45) * 2.2, 0, 1), "wet": wetness(x, y, z, line)}      # noqa: E731
     if near:
         q = np.maximum(np.abs(X - near[0]), np.abs(Y - near[1])); Z = np.where(q < near[2] - .7, Z - .6, Z)

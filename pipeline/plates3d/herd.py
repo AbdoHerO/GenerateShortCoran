@@ -31,16 +31,23 @@ VIEWS = {"up": dict(yaw=37, dist=14.0, eye=-1.9, ppm=230), "by": dict(yaw=90, di
 
 
 # ------------------------------------------------------------------ the kinds
-# body: rings along the back (x, height of the middle, half width, half height). neck: (points, radii). head: from, to. legs: rest joints (x, y, z)
-def quad(w, hind, fore, r, st, lift=.070, pace=False, T=1.3):
-    """hind: hip, stifle, hock, fetlock, toe; fore: shoulder, elbow, knee, fetlock, toe. r: radii at these joints. st: stride (m), T: its time (s)."""
-    return dict(w=w, hind=hind, fore=fore, r=r, stride=st, lift=lift, ph=(0, .10, .50, .60) if pace else (0, .25, .50, .75), T=T)
+# body: rings along the back (x, height of the middle, half width, half height). neck: (points, radii) or, for a deep neck, (points, half heights, half widths).
+# head: from the poll to the nose. face: its true outline from the side, (along the head, top, bottom, half width), all in lengths of the head. legs: rest joints (x, y, z)
+FACES = dict(                                                                   # a deep cheek, a soft bend of the nose line, a short deep muzzle; cattle: a flat front and a square, broad muzzle
+    sheep=[(-.10, .10, -.04, .10), (0, .170, -.13, .165), (.14, .215, -.245, .215), (.28, .225, -.300, .235), (.42, .226, -.285, .200), (.56, .218, -.245, .160), (.70, .196, -.212, .138), (.82, .164, -.205, .132), (.91, .128, -.198, .124), (.97, .080, -.165, .104), (1.0, .030, -.125, .07)],
+    cattle=[(-.08, .10, -.04, .10), (0, .165, -.12, .165), (.13, .195, -.255, .210), (.27, .195, -.325, .228), (.42, .182, -.305, .190), (.56, .172, -.250, .152), (.70, .168, -.222, .142), (.82, .170, -.226, .160), (.92, .152, -.222, .170), (.985, .105, -.185, .150), (1.02, .04, -.12, .10)])
+rows = lambda *q: [(x, (a + b) / 2, w, (a - b) / 2) for x, a, b, w in q]           # a body from its lines: x, back, belly, half width
+
+
+def quad(w, hind, fore, r, st, lift=.070, pace=False, T=1.3, flex=44, thin=.14):
+    """hind: hip, stifle, hock, fetlock, toe; fore: shoulder, elbow, knee, fetlock, toe. r: radii at these joints. st: stride (m), T: its time (s). flex: how far the knee bends (degrees); thin: how slim the cannon is."""
+    return dict(w=w, hind=hind, fore=fore, r=r, stride=st, lift=lift, ph=(0, .10, .50, .60) if pace else (0, .25, .50, .75), T=T, flex=flex, thin=thin)
 
 
 SHEEP = dict(
-    quad(.74, [(-.30, .10, .54), (-.21, .115, .40), (-.375, .10, .245), (-.345, .10, .075), (-.315, .10, .012)], [(.285, .080, .50), (.21, .095, .39), (.225, .10, .215), (.225, .10, .072), (.255, .10, .012)], ((.12, .085, .032, .023, .026), (.080, .056, .030, .023, .026)), .62, T=1.12),
+    quad(.74, [(-.30, .10, .54), (-.21, .115, .40), (-.375, .10, .245), (-.345, .10, .075), (-.315, .10, .012)], [(.285, .080, .50), (.21, .095, .39), (.225, .10, .215), (.225, .10, .072), (.255, .10, .012)], ((.12, .085, .029, .0195, .024), (.080, .054, .027, .0195, .024)), .62, lift=.050, flex=18, T=1.12),
     body=[(-.47, .57, .05, .06), (-.44, .57, .13, .14), (-.34, .56, .19, .19), (-.15, .54, .222, .212), (.05, .53, .222, .212), (.22, .54, .20, .205), (.33, .56, .165, .18), (.41, .58, .10, .12), (.45, .59, .03, .04)],
-    neck=([(.24, .60), (.36, .68), (.445, .755)], (.155, .125, .085)), head=((.435, .795), (.665, .640)), hr=(.076, .068, .048, .038), ear=(.135, .050, -.50), tail=("fat", (-.485, .47), .105, .15),
+    neck=([(.24, .60), (.36, .68), (.450, .765)], (.155, .125, .080)), head=((.474, .812), (.700, .655)), hr=(.076, .068, .048, .038), look="sheep", ear=(.112, .062, -.88, .30), tail=("fat", (-.485, .47), .105, .15),
     wool=.020, coat=("#d8c8a8", "#b39c78"), face="#5a3a26", legc="#8a6a4c", hoof="#2e241d")
 GOAT = dict(
     quad(.76, [(-.31, .085, .57), (-.22, .10, .42), (-.385, .085, .265), (-.355, .085, .078), (-.325, .085, .012)], [(.275, .066, .53), (.20, .080, .41), (.215, .085, .230), (.215, .085, .075), (.245, .085, .012)], ((.095, .070, .029, .021, .025), (.066, .048, .028, .021, .025)), .66, T=1.08),
@@ -48,10 +55,12 @@ GOAT = dict(
     neck=([(.27, .64), (.38, .78), (.455, .90)], (.115, .085, .062)), head=((.445, .935), (.67, .815)), hr=(.062, .056, .038, .030), ear=(.150, .036, -.95), tail=("up", (-.45, .68), .030, .13),
     wool=.007, coat=("#33261e", "#1f1713"), face="#2a1e18", legc="#2b2019", hoof="#211a16")
 CATTLE = dict(
-    quad(1.32, [(-.55, .17, .98), (-.39, .20, .74), (-.66, .165, .470), (-.60, .165, .145), (-.55, .165, .024)], [(.48, .12, .88), (.37, .155, .69), (.39, .160, .400), (.39, .160, .140), (.445, .160, .024)], ((.21, .145, .058, .040, .050), (.135, .094, .054, .040, .050)), 1.12, lift=.085, T=1.55),
-    body=[(-.82, 1.10, .06, .07), (-.77, 1.07, .19, .19), (-.62, 1.03, .27, .275), (-.32, .96, .325, .345), (.03, .93, .335, .365), (.34, .95, .295, .360), (.56, .98, .215, .300), (.70, .99, .13, .19), (.76, .99, .04, .06)],
-    neck=([(.50, 1.04), (.76, 1.14), (.98, 1.25)], (.285, .235, .165)), head=((.955, 1.295), (1.32, .985)), hr=(.150, .138, .108, .098), ear=(.215, .072, -.22), tail=("long", (-.80, 1.17), .030, .78),
-    wool=.004, coat=("#8d6c4e", "#6d5139"), face="#6b5039", legc="#7d6048", hoof="#2b221c")
+    quad(1.32, [(-.57, .165, 1.02), (-.40, .20, .75), (-.690, .155, .500), (-.625, .155, .145), (-.575, .155, .024)], [(.50, .13, .92), (.39, .160, .70), (.415, .150, .405), (.415, .150, .140), (.47, .150, .024)], ((.20, .140, .063, .044, .052), (.150, .108, .060, .043, .052)), 1.12, lift=.050, flex=18, thin=.24, T=1.55),
+    body=rows((-.845, 1.21, 1.02, .04), (-.80, 1.262, .90, .13), (-.70, 1.298, .80, .205), (-.52, 1.312, .735, .268), (-.30, 1.300, .660, .292), (-.05, 1.292, .590, .335), (.20, 1.294, .560, .332), (.42, 1.318, .560, .285), (.58, 1.322, .590, .232), (.70, 1.285, .650, .168), (.785, 1.20, .74, .09), (.815, 1.10, .85, .03)),
+    neck=([(.46, 1.02), (.70, 1.115), (.88, 1.200), (1.050, 1.275)], (.32, .250, .170, .100), (.21, .160, .118, .088)), head=((1.085, 1.345), (1.462, .985)), hr=(.125, .115, .090, .082), look="cattle", ear=(.180, .115, -.42, .50), tail=("tuft", (-.80, 1.245), .030, .90),
+    lap=[(1.095, 1.135, .035), (.95, .985, .070), (.82, .820, .098), (.715, .690, .105), (.60, .605, .085), (.47, .565, .045)],
+    mass=[((-.615, .150, .960), (.205, .100, .290)), ((-.635, .160, .735), (.120, .072, .190)), ((.490, .150, .960), (.175, .085, .290))],
+    wool=.003, coat=("#80583d", "#62422d"), face="#6d4931", legc="#6b4a34", hoof="#2b221c", light="#b89a78")
 CAMEL = dict(
     quad(1.85, [(-.55, .15, 1.42), (-.40, .17, 1.08), (-.66, .145, .690), (-.60, .145, .170), (-.53, .145, .035)], [(.46, .11, 1.27), (.36, .14, 1.04), (.38, .145, .610), (.38, .145, .165), (.455, .145, .035)], ((.20, .130, .062, .045, .070), (.125, .088, .062, .045, .070)), 1.45, lift=.10, pace=True, T=1.90),
     body=[(-.78, 1.52, .05, .07), (-.73, 1.48, .15, .18), (-.56, 1.46, .225, .255), (-.25, 1.43, .295, .330), (.08, 1.39, .310, .365), (.34, 1.37, .270, .370), (.55, 1.38, .195, .315), (.69, 1.40, .11, .18), (.74, 1.41, .03, .05)],
@@ -64,7 +73,7 @@ PARTRIDGE = dict(
     wool=.0015, coat=("#a58c6e", "#7f7365"), face="#c9b28e", legc="#8f4c3b", hoof="#8f4c3b")
 KINDS = {}
 for _n, _b, _m, _f in (("sheep", SHEEP, dict(horn="ram", size=1.06), dict(size=.97, coat=("#d2bf9c", "#a98f69"))), ("goat", GOAT, dict(horn="long", beard=1, size=1.06), dict(horn="short", size=.96, coat=("#4a3324", "#2f2018"), face="#3a281d", legc="#3d2a1e")),
-                       ("cattle", CATTLE, dict(horn="bull", size=1.05, hump=(((.40, 1.235), (.27, .14, .15)),), coat=("#5d4536", "#3f2d23"), face="#403026", legc="#493629"), dict(horn="cow", size=.98)), ("camel", CAMEL, dict(size=1.04), dict(size=.97, coat=("#c7a473", "#9f7c4c"))), ("partridge", PARTRIDGE, dict(size=1.05), dict(size=.95))):
+                       ("cattle", CATTLE, dict(horn="bull", size=1.05, hump=(((.50, 1.285), (.25, .11, .105)), ((.78, 1.29), (.20, .085, .10))), coat=("#4a3527", "#33241b"), face="#35261d", legc="#3a2a20", light="#a58c70"), dict(horn="cow", size=.98)), ("camel", CAMEL, dict(size=1.04), dict(size=.97, coat=("#c7a473", "#9f7c4c"))), ("partridge", PARTRIDGE, dict(size=1.05), dict(size=.95))):
     KINDS[_n + "_m"] = {**_b, **_m}; KINDS[_n + "_f"] = {**_b, **_f}
 LEGS = [("hind", 1, 0), ("fore", 1, 1), ("hind", -1, 2), ("fore", -1, 3)]          # left hind, left fore, right hind, right fore: the order of a walk
 
@@ -81,7 +90,7 @@ def leg_pose(k, kind, side, ph, lean, bz):
     foot = J[4] + V(x, 0, z); a = math.radians(tip); pas = J[3] - J[4]; pas = V(pas[0] * math.cos(a) - pas[2] * -math.sin(a) * 1.0, pas[1], pas[2] * math.cos(a) - pas[0] * math.sin(a)); f = foot + pas      # the toe is the last to leave
     top = J[0] + V(lean, 0, bz); up = J[2] - J[3]; r0 = math.atan2(up[0], up[2])
     if kind == "fore":
-        e = J[1] + V(lean + .18 * x, 0, bz); th = math.atan2(e[0] - f[0], e[2] - f[2]) + math.radians(44) * fl
+        e = J[1] + V(lean + .18 * x, 0, bz); th = math.atan2(e[0] - f[0], e[2] - f[2]) + math.radians(k.get("flex", 44)) * fl
         top = top + V(.05 * x, 0, 0)
     else:
         t0 = math.atan2(J[0][0] - J[3][0], J[0][2] - J[3][2]); th = r0 + .72 * (math.atan2(top[0] - f[0], top[2] - f[2]) - t0) + math.radians(30) * fl
@@ -92,7 +101,7 @@ def leg_pose(k, kind, side, ph, lean, bz):
 def bones(k):
     """name -> (a, b, radius) at rest; the point a is where it turns."""
     q = {"body": (V(k["body"][1][0], 0, k["body"][1][1]), V(k["body"][-3][0], 0, k["body"][-3][1]), max(b[2] for b in k["body"]))}
-    p, r = k["neck"]; q["neck"] = (V(p[0][0], 0, p[0][1]), V(p[-1][0], 0, p[-1][1]), r[1]); a, b = k["head"]; q["head"] = (V(a[0], 0, a[1]), V(b[0], 0, b[1]), k["hr"][0])
+    p, r = k["neck"][:2]; q["neck"] = (V(p[0][0], 0, p[0][1]), V(p[-1][0], 0, p[-1][1]), r[1]); a, b = k["head"]; q["head"] = (V(a[0], 0, a[1]), V(b[0], 0, b[1]), k["hr"][0])
     for kind, side, i in LEGS:
         if k[kind]:
             J, r = [V(*c) * V(1, side, 1) for c in k[kind]], k["r"][0 if kind == "hind" else 1]
@@ -139,16 +148,35 @@ def head(k):
     return [loft([a + d * L * q - u * (.02 * L * math.sin(q * 3)) for q in t], B, H, (0, 1, 0), u, 24)], a, d, u, L
 
 
-def shapes(k):
+def face(k):
+    """A head with its true outline (FACES), brows, eyes, nostrils and the line of the mouth."""
+    a, b = (V(q[0], 0, q[1]) for q in k["head"]); d = unit(b - a); u = unit(np.cross(d, V(0, 1, 0))); u = u if u[2] > 0 else -u; L = float(np.linalg.norm(b - a)); F = np.array(FACES[k["look"]]); cow = k["look"] == "cattle"
+    t = np.linspace(F[0, 0], F[-1, 0], 60); sf = lambda c: np.convolve(np.pad(np.interp(t, F[:, 0], F[:, c]), 3, "edge"), np.ones(7) / 7, "valid"); hi, lo, w = sf(1), sf(2), sf(3); th = np.linspace(0, 2 * np.pi, 32, endpoint=False)      # noqa: E731
+    n = 2.35; sq = (np.abs(np.cos(th)) ** n + np.abs(np.sin(th)) ** n) ** (-1 / n); parts = [loft([a + d * L * q + u * L * (x + y) / 2 for q, x, y in zip(t, hi, lo)], L * w[:, None] * sq * (1 + .10 * np.sin(th)), L * ((hi - lo) / 2)[:, None] * sq, (0, 1, 0), u, 32)]; hard = []
+    at = lambda q, h, s, out=1.0: a + d * L * q + u * L * h + V(0, s * out * L * float(np.interp(q, t, w)) * max(0, 1 - abs((h - np.interp(q, t, hi) / 2 - np.interp(q, t, lo) / 2) / ((np.interp(q, t, hi) - np.interp(q, t, lo)) / 2)) ** n) ** (1 / n), 0)      # noqa: E731    a place on the skin
+    for s in (1, -1):
+        e = at(.35, .085, s, .97); parts.append(ball(e + u * .040 * L - V(0, s * .020 * L, 0), (.085 * L, .040 * L, .038 * L))); parts.append(ball(e - u * .055 * L - V(0, s * .030 * L, 0), (.080 * L, .040 * L, .030 * L)))
+        hard.append((ball(e + V(0, s * .004 * L, 0), ((.040 if cow else .042) * L,) * 3, 14), "head", "#120c09"))
+        no = at(.945, .040 if cow else -.010, s, .90); hard.append((ball(no, ((.034 if cow else .026) * L, .020 * L, (.030 if cow else .016) * L), 10), "head", "#17100d"))
+        q = np.linspace(.64 + .08 * cow, .985, 14); h = -.075 - .030 * cow - (.045 if cow else .045) * np.clip((q - .64) / .3, 0, 1) - .018 * np.sin(np.pi * np.clip((q - .64) / .34, 0, 1)); hard.append((pipe([at(x, y, s, 1.004) for x, y in zip(q, h)], np.interp(q, (.64, .70, 1), (.003, .010, .011)) * L, 8), "head", "#1d1410"))
+    return parts, a, d, u, L, hard
+
+
+def shapes(k, ears):
     """The skin at rest, and hard parts (horns, eyes, hooves) with the bone that carries them."""
-    parts = [ring_loft(k["body"])]; p, r = k["neck"]; q = np.linspace(0, 1, 14); i = np.linspace(0, 1, len(p)); parts.append(pipe([(np.interp(c, i, [a[0] for a in p]), 0, np.interp(c, i, [a[1] for a in p])) for c in q], [np.interp(c, i, r) for c in q], 24)); hd, a, d, u, L = head(k); parts += hd; hard = []
+    parts = [ring_loft(k["body"])]; p, r, *wd = k["neck"]; q = np.linspace(0, 1, 14); i = np.linspace(0, 1, len(p)); parts.append(pipe([(np.interp(c, i, [a[0] for a in p]), 0, np.interp(c, i, [a[1] for a in p])) for c in q], [np.interp(c, i, r) for c in q], 24)) if not wd else None; hd, a, d, u, L, *hard = face(k) if k.get("look") else head(k); parts += hd; hard = hard[0] if hard else []
+    if wd:                                                                                    # a neck deeper than it is wide
+        P_ = np.array([(np.interp(c, i, [a_[0] for a_ in p]), 0, np.interp(c, i, [a_[1] for a_ in p])) for c in q]); T = unit(P_[-1] - P_[0]); parts.append(loft(P_, [np.interp(c, i, wd[0]) for c in q], [np.interp(c, i, r) for c in q], (0, 1, 0), unit(np.cross(T, V(0, 1, 0))), 32))
+    if k.get("lap"):                                                                          # the loose skin under the throat
+        l = np.array(k["lap"]); i = np.arange(len(l)); c = np.linspace(0, len(l) - 1, 26); C = np.stack([np.interp(c, i, l[:, 0]), 0 * c, np.interp(c, i, l[:, 1])], -1); T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); parts.append(loft(C, .024 + 0 * c, np.interp(c, i, l[:, 2]) * (1 + .06 * np.sin(c * 5)), (0, 1, 0), np.cross(T, V(0, 1, 0)), 20))
     if k.get("hump"):
         parts += [ball((x, 0, z), q) for (x, z), q in k["hump"]]
     if k["ear"]:
-        le, we, an = k["ear"]
+        le, we, an, bk = (*k["ear"], .20)[:4]
         for s in (1, -1):
-            o = a + d * .10 * L + u * k["hr"][0] * .42 + V(0, s * k["hr"][0] * .60, 0); le = le * 1.30; e = unit(V(-.20, s * math.cos(an), math.sin(an))); n = unit(np.cross(e, V(1, 0, .2))); c = np.linspace(0, 1, 9); parts.append(loft([o + e * le * q for q in c], np.maximum(we * np.sin(np.pi * np.clip(.12 + .88 * c, 0, 1)) ** .7 * .55, .004), .010 + 0 * c, unit(np.cross(n, e)), n, 14))
-            hard.append((ball(a + d * .32 * L + u * k["hr"][0] * .30 + V(0, s * k["hr"][1] * .66, 0), (.0062 * (k["w"] / .74) ** .6 + .002,) * 3, 10), "head", "#120c09"))
+            o = a + d * .10 * L + u * k["hr"][0] * (.42 if k.get("look") != "cattle" else .05) + V(0, s * k["hr"][0] * (.60 if k.get("look") != "cattle" else .72), 0); le = le * 1.30; e = unit(V(-bk, s * math.cos(an), math.sin(an))); ears.append((o, e * le, we)); n = unit(np.cross(e, V(1, 0, .2))); c = np.linspace(0, 1, 9); parts.append(loft([o + e * le * q for q in c], np.maximum(we * np.sin(np.pi * np.clip(.12 + .88 * c, 0, 1)) ** .7 * .55, .004), .010 + 0 * c, unit(np.cross(n, e)), n, 14))
+            if not k.get("look"):
+                hard.append((ball(a + d * .32 * L + u * k["hr"][0] * .30 + V(0, s * k["hr"][1] * .66, 0), (.0062 * (k["w"] / .74) ** .6 + .002,) * 3, 10), "head", "#120c09"))
     else:
         hard.append((pipe([a + d * L * .80, a + d * L * 1.22 - u * .004], (.0085, .0015), 10), "head", "#9c3b28"))
         for s in (1, -1):
@@ -158,7 +186,9 @@ def shapes(k):
     tl = k["tail"]
     if tl:
         (x, z), tw, h = tl[1:]
-        if tl[0] == "fat":
+        if tl[0] == "tuft":
+            pass
+        elif tl[0] == "fat":
             parts.append(ball((x, 0, z), (.055, tw, h)))
         elif tl[0] == "up":
             parts.append(pipe([(x + .03, 0, z - .02), (x - .04, 0, z + .03), (x - .065, 0, z + h * .75)], (tw, tw * .8, .010), 14))
@@ -167,9 +197,11 @@ def shapes(k):
     for kind, side, _ in LEGS:
         if not k[kind]:
             continue
-        J, r = np.array(k[kind]) * (1, side, 1), k["r"][0 if kind == "hind" else 1]; q = np.linspace(0, 3, 26); i = np.arange(4); c = np.stack([np.interp(q, i, J[:4, j]) for j in range(3)], -1); rr = np.interp(q, i, r[:4]) * (1 - .10 * np.sin(np.pi * np.clip(q - 1, 0, 1)) * (q < 2) - .14 * np.sin(np.pi * np.clip(q - 2, 0, 1)))
+        J, r = np.array(k[kind]) * (1, side, 1), k["r"][0 if kind == "hind" else 1]; q = np.linspace(0, 3, 26); i = np.arange(4); c = np.stack([np.interp(q, i, J[:4, j]) for j in range(3)], -1); rr = np.interp(q, i, r[:4]) * (1 - .10 * np.sin(np.pi * np.clip(q - 1, 0, 1)) * (q < 2) - k.get("thin", .14) * np.sin(np.pi * np.clip(q - 2, 0, 1)))
         parts.append(pipe(c, rr, 18))
-        if kind == "hind" and k["w"] > .4:
+        for c, m in k.get("mass", ()) if kind == "hind" else ():
+            parts.append(ball((c[0], c[1] * side, c[2]), m))
+        if kind == "hind" and k["w"] > .4 and not k.get("mass"):
             parts.append(ball(J[0] * .66 + J[1] * .34 + V(-.015 * k["w"], -.045 * side * k["w"], 0), (.165 * k["w"], .070 * k["w"], .20 * k["w"])))
         if k["w"] > .4:                                                                          # a cloven hoof (the camel: a broad pad)
             f, t = J[3], J[4]; wd = r[4]
@@ -183,17 +215,22 @@ def shapes(k):
     return parts, hard, (a, d, u, L)
 
 
+def tuft(k):
+    """The long tail: it hangs free behind the thighs and ends in long dark hair. Its own skin, so that no leg pulls it along."""
+    (x, z), w, h = k["tail"][1:]; q = np.array([(.06, .012, 1.25), (-.035, -.012, 1.10), (-.075, -.12, .85), (-.082, -.33, .62), (-.078, -.58, .52), (-.074, -.68, .62), (-.070, -.76, 1.30), (-.066, -.86, 1.40), (-.062, -.95, .95), (-.060, -1.0, .30)]); return union([pipe([(x + a, 0, z + b * h) for a, b, _ in q], q[:, 2] * w, 14)], .008, 3)
+
+
 def horns(k, at):
     a, d, u, L = at; o, r = k.get("horn"), k["hr"][0]; q = np.linspace(0, 1, 26); out = []
     for s in (1, -1) if o else ():
         b = a + d * .02 * L + u * r * .72 + V(0, s * r * .36, 0); y = V(0, s, 0)
         if o == "ram":                                                                        # one turn beside the cheek
-            t = 4.4 * q; R = .075 * (1 - .35 * q); c = b[None] + np.outer(R * np.sin(t) * -1.0, d) + np.outer(R * (1 - np.cos(t)) * -.9 + .045 * np.sin(np.pi * np.minimum(q * 2, 1)), u) + np.outer(.012 + .075 * q, y); w = .023 * (1 - .82 * q)
+            t = 4.4 * q; R = .080 * (1 - .35 * q); c = b[None] + np.outer(R * np.sin(t) * -1.0, d) + np.outer(R * (1 - np.cos(t)) * -.9 + .045 * np.sin(np.pi * np.minimum(q * 2, 1)), u) + np.outer(.012 + .075 * q, y); w = .028 * (1 - .80 * q) * (1 + .045 * np.sin(q * 74))
         elif o in ("long", "short"):
             h = .20 if o == "long" else .11; c = b[None] + np.outer(h * .95 * np.sin(q * 1.75) * .72, u) + np.outer(-h * .95 * (1 - np.cos(q * 1.75)) * .80 - .10 * h * q, d) + np.outer(.34 * h * q ** 1.3, y); w = (.018 if o == "long" else .013) * (1 - .85 * q)
         else:
-            h = .27 if o == "bull" else .22; c = b[None] + np.outer(h * .92 * np.sin(q * 1.5) + .03, y) + np.outer(h * .52 * q ** 2.0, u) + np.outer(.34 * h * q ** 1.5, d); w = (.034 if o == "bull" else .025) * (1 - .84 * q)
-        out.append((pipe(c, np.maximum(w, .003), 14), "head", "#57483a"))
+            h = .30 if o == "bull" else .25; c = b[None] - u * .02 + np.outer(h * .85 * np.sin(q * 1.45), y) + np.outer(h * .46 * q ** 2.0, V(0, 0, 1)) + np.outer(h * .14 * q ** 1.4, V(1, 0, 0)); w = (.042 if o == "bull" else .034) * (1 - .84 * q)
+        out.append((pipe(c, np.maximum(w, .003), 14), "head", "#75654f" if o in ("bull", "cow") else "#5f5040"))
     return out
 
 
@@ -205,23 +242,36 @@ class Beast:
         env = next(q for q in sc.world.node_tree.nodes if q.type == "TEX_ENVIRONMENT").image; env.scale(1024, 512)
         sc.render.engine = "CYCLES"; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 4; sc.render.film_transparent = True; sc.render.use_persistent_data = True
         cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = self.cam = cam
-        parts, hard, at = shapes(k); v, f = union(parts, max(.0032, .0125 * k["w"] / .74) * (1.35 if lo else 1), 5); Q = self.Q = bones(k); self.B = list(Q); self.f = f
+        self.ears = []; parts, hard, at = shapes(k, self.ears); v, f = union(parts, max(.0032, (.0068 if k.get("look") else .0125) * k["w"] / .74) * (1.35 if lo else 1), (14 if k["look"] == "cattle" else 7) if k.get("look") else 5); Q = self.Q = bones(k); self.B = list(Q); self.f = f
         W = []                                                                                 # each leg moves only its own side and end
         for b in self.B:
             a, c, r = Q[b]; d = c - a; u = np.clip((v - a) @ d / (d @ d), 0, 1); e = (np.linalg.norm(v - a - u[:, None] * d, axis=1) / r + .08) ** -4.2
             if b[:4] in ("hind", "fore"):
                 sd = int(b[4:-1]); mid = .5 * (k["hind"][0][0] + (k["fore"][0][0] if k["fore"] else k["hind"][0][0] + .5)); e = e * (v[:, 1] * sd > -.004 * k["w"]) * ((v[:, 0] < mid) == (b[:4] == "hind"))
             W.append(e)
-        W = np.stack(W, 1); W[:, 0] *= 1.6; self.W = W / W.sum(1, keepdims=True)
+        W = np.stack(W, 1); W[:, 0] *= 1.6; bare = 0 * v[:, 0]
+        if k.get("look"):
+            a, d, u, L = at; t = (v - a) @ d / L; h_ = (v - a) @ u / L; bare = sm(.02, .13, t + .10 * np.sin(h_ * 30) * .25) * (np.abs(h_) < .55) * (t < 1.3)
+            for o, e, we in self.ears if k["look"] == "sheep" else ():
+                q = np.clip((v - o) @ e / (e @ e), .10, 1); bare = np.maximum(bare, np.linalg.norm(v - o - q[:, None] * e, axis=1) < .62 * we)
+        self.W = W / W.sum(1, keepdims=True)
         n = v - np.stack([np.clip(v[:, 0], k["body"][1][0], k["body"][-2][0]), 0 * v[:, 1], np.interp(v[:, 0], [q[0] for q in k["body"]], [q[1] for q in k["body"]])], -1); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-6)
         F = 1 / k["w"]; ns = lambda a, o: fbm(v[:, 0] * a * F + o + v[:, 1] * a * F * .7, v[:, 2] * a * F + o * 2 - v[:, 1] * a * F * .6, 4)      # noqa: E731
-        onb = self.W[:, 0] + .55 * self.W[:, 1] + sum(.8 * self.W[:, i] for i, b in enumerate(self.B) if b.endswith("0")); fluff = np.clip(onb, 0, 1) ** 1.5; self.v = v + n * (k["wool"] * fluff * (2.0 * ns(9, 3) - .55) + .4 * k["wool"] * fluff * (ns(26, 7) - .5))[:, None]
+        onb = self.W[:, 0] + .55 * self.W[:, 1] + sum(.8 * self.W[:, i] for i, b in enumerate(self.B) if b.endswith("0")); fluff = np.clip(onb, 0, 1) ** 1.5 * (1 - bare); self.v = v + n * (k["wool"] * fluff * (2.0 * ns(9, 3) - .55) + .4 * k["wool"] * fluff * (ns(26, 7) - .5))[:, None]
         # colours: the coat, darker below and in patches; the face; the legs
         c = lambda h: np.array(srgb(h)[:3]); g = np.clip((ns(3.2, 11) - .34) / .32, 0, 1)[:, None]; col = c(k["coat"][0]) * (1 - .75 * g) + c(k["coat"][1]) * .75 * g; ix = {b: i for i, b in enumerate(self.B)}
-        hw = np.clip((self.W[:, ix["head"]] - .45) / .30, 0, 1)[:, None]; lw = np.clip((sum(self.W[:, i] for b, i in ix.items() if b[-1] in "123" and b[:4] in ("hind", "fore")) - .35) / .4, 0, 1)[:, None]; col = col * (1 - hw) + c(k["face"]) * hw; col = col * (1 - lw) + c(k["legc"]) * lw; col = col * (.86 + .30 * ns(14, 5))[:, None]
+        hw = np.clip((self.W[:, ix["head"]] - .45) / .30, 0, 1)[:, None]; hw = np.maximum(hw * (0 if k.get("look") == "sheep" else 1), bare[:, None]); lw = np.clip((sum(self.W[:, i] for b, i in ix.items() if b[-1] in "123" and b[:4] in ("hind", "fore")) - .35) / .4, 0, 1)[:, None]; col = col * (1 - hw) + c(k["face"]) * hw; col = col * (1 - lw) + c(k["legc"]) * lw; col = col * (.86 + .30 * ns(14, 5))[:, None]
+        if k.get("look"):                                                                          # the muzzle: cattle a dark pad in a pale ring, sheep a little darker
+            a, d, u, L = at; t = (v - a) @ d / L; h_ = (v - a) @ u / L; put = lambda q, h: col * (1 - (q * (hw[:, 0] > .3))[:, None]) + c(h) * (q * (hw[:, 0] > .3))[:, None]      # noqa: E731
+            if k["look"] == "cattle":
+                col = put(.62 * sm(.76, .87, t), k["light"]); col = put(.92 * sm(.885, .925, t + .30 * np.minimum(h_ + .06, 0)), "#241b17")
+            else:
+                col = put(.70 * sm(.90, .97, t), "#33231c"); col = put(.30 * sm(.45, .10, t) * sm(-.02, .12, h_), k["coat"][1])
         if name.startswith("partridge"):                                                          # bars on its side
             bar = np.clip(np.sin((v[:, 0] * 1.0 + v[:, 2] * .35) * 260) * 2.2, 0, 1) * np.clip((np.abs(v[:, 1]) - .036) / .015, 0, 1) * (np.abs(v[:, 2] - .139) < .040) * (np.abs(v[:, 0] - .005) < .07); col = col * (1 - .75 * bar[:, None]) + c("#33261d") * .75 * bar[:, None]
-        o = mesh_ob("skin", self.v, f); q = o.data.attributes.new("col", "FLOAT_COLOR", "POINT"); q.data.foreach_set("color", np.concatenate([col, 0 * col[:, :1] + 1], 1).astype(np.float32).ravel()); P.rest_uv(o, v * (.74 / k["w"])); o.data.materials.append(self.coat(k)); self.o = o; self.hard = []
+        o = mesh_ob("skin", self.v, f); q = o.data.attributes.new("col", "FLOAT_COLOR", "POINT"); q.data.foreach_set("color", np.concatenate([col, 0 * col[:, :1] + 1], 1).astype(np.float32).ravel()); P.rest_uv(o, v * (.74 / k["w"])); o.data.materials.append(self.coat(k)); self.o = o; self.hard = []; self.tail = None
+        if k["tail"] and k["tail"][0] == "tuft":
+            tv, tf = tuft(k); g = sm(.42, .58, (k["tail"][1][1] - tv[:, 2]) / k["tail"][3])[:, None]; tc = c(k["coat"][1]) * (1 - g) + c("#1f1611") * g; ob = mesh_ob("tail", tv, tf); q = ob.data.attributes.new("col", "FLOAT_COLOR", "POINT"); q.data.foreach_set("color", np.concatenate([tc, 0 * tc[:, :1] + 1], 1).astype(np.float32).ravel()); P.rest_uv(ob, tv * (.74 / k["w"])); ob.data.materials.append(o.data.materials[0]); self.tail = (ob, tv, V(k["tail"][1][0], 0, k["tail"][1][1]))
         for vf, b, h in hard + horns(k, at):
             ob = mesh_ob("hard", *vf); m = bpy.data.materials.new("hard"); bs = nodes(m)[0]["Principled BSDF"]; bs.inputs["Base Color"].default_value = srgb(h); bs.inputs["Roughness"].default_value = .55 if h != "#120c09" else .2; ob.data.materials.append(m); self.hard.append((ob, vf[0], b))
         self.root = V(0, 0, 0); al = math.radians(SLOPE); self.S = z * np.array([[math.cos(al), 0, -math.sin(al)], [0, 1, 0], [math.sin(al), 0, math.cos(al)]]); w = 1.25
@@ -239,6 +289,8 @@ class Beast:
             R, t = M[b]; o += self.W[:, i:i + 1] * ((self.v - self.Q[b][0]) @ R.T + t)
         put = lambda ob, v: (ob.data.vertices.foreach_set("co", (v @ self.S.T).astype(np.float32).ravel()), ob.data.update())      # noqa: E731
         put(self.o, o); self.now = [o @ self.S.T]
+        if self.tail:
+            ob, v, e = self.tail; R, t = M["body"]; q = ((v - e) @ pitch(3.5 * math.sin(2 * math.pi * ph) + 1).T + e - self.Q["body"][0]) @ R.T + t; put(ob, q); self.now.append(q @ self.S.T)
         for ob, v, b in self.hard:
             R, t = M[b]; q = (v - self.Q[b][0]) @ R.T + t; put(ob, q); self.now.append(q @ self.S.T)
 
