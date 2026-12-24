@@ -13,7 +13,7 @@
    "quran": 84,
    "hadith": 46,
    "podcast": 38,
-   "story": 0
+   "story": 7
   },
   "quran_moved": 54,
   "quran_new": 30,
@@ -59,6 +59,56 @@
       "reel": "h5866_P",
       "from": "2026-12-29T12:00:00+00:00",
       "to": "2027-02-06T12:00:00+00:00"
+     }
+    ]
+   },
+   {
+    "ledger": "ledger_stories.json",
+    "ids": [
+     "musa_khidr_part1@v2",
+     "musa_khidr_part2@v2",
+     "musa_khidr_part3@v2",
+     "musa_khidr_part4@v2",
+     "musa_khidr_part5@v2",
+     "musa_khidr_part6@v2",
+     "musa_khidr_long@v2"
+    ],
+    "from": "2026-12-25",
+    "hadith_moved": [
+     {
+      "reel": "h6258_P",
+      "from": "2026-12-25T12:00:00+00:00",
+      "to": "2027-02-01T12:00:00+00:00"
+     },
+     {
+      "reel": "h6211_P",
+      "from": "2026-12-26T12:00:00+00:00",
+      "to": "2027-02-02T12:00:00+00:00"
+     },
+     {
+      "reel": "h5932_P",
+      "from": "2026-12-27T12:00:00+00:00",
+      "to": "2027-02-03T12:00:00+00:00"
+     },
+     {
+      "reel": "h5906_P",
+      "from": "2026-12-28T12:00:00+00:00",
+      "to": "2027-02-04T12:00:00+00:00"
+     },
+     {
+      "reel": "h5866_P",
+      "from": "2026-12-29T12:00:00+00:00",
+      "to": "2027-02-05T12:00:00+00:00"
+     },
+     {
+      "reel": "h5808_P",
+      "from": "2026-12-30T12:00:00+00:00",
+      "to": "2027-02-06T12:00:00+00:00"
+     },
+     {
+      "reel": "h5735_P",
+      "from": "2026-12-31T12:00:00+00:00",
+      "to": "2027-02-07T12:00:00+00:00"
      }
     ]
    }
@@ -348,11 +398,11 @@
   },
   {
    "at": "2026-12-25T12:00:00+00:00",
-   "series": "hadith",
+   "series": "story",
    "source": "new",
-   "reel": "h6258_P",
-   "ledger_key": "h6258_P",
-   "creative_id": "cmxvqbjgy02380utj8szb47os"
+   "story": "musa_khidr_part1@v2",
+   "creative_id": "cmy0vt7nx054j0utjhqex4no2",
+   "name": "Story - موسى والخضر - 1-6 رحلة ملتقى البحرين - musa_khidr_part1 - v2"
   },
   {
    "at": "2026-12-25T16:00:00+00:00",
@@ -409,11 +459,11 @@
   },
   {
    "at": "2026-12-26T12:00:00+00:00",
-   "series": "hadith",
+   "series": "story",
    "source": "new",
-   "reel": "h6211_P",
-   "ledger_key": "h6211_P@v2",
-   "creative_id": "cmxvve9ts02bq0utjbnmjjiqo"
+   "story": "musa_khidr_part2@v2",
+   "creative_id": "cmy0vtmnw054v0utj2pfyhrvi",
+   "name": "Story - موسى والخضر - 2-6 شرط الصبر - musa_khidr_part2 - v2"
   },
   {
    "at": "2026-12-26T16:00:00+00:00",
@@ -470,11 +520,11 @@
   },
   {
    "at": "2026-12-27T12:00:00+00:00",
-   "series": "hadith",
+   "series": "story",
    "source": "new",
-   "reel": "h5932_P",
-   "ledger_key": "h5932_P@v2",
-   "creative_id": "cmxvvdrsp02bd0utjtd8oddib"
+   "story": "musa_khidr_part3@v2",
+   "creative_id": "cmy0vtyo005570utjfrfgrens",
+   "name": "Story - موسى والخضر - 3-6 خرق السفينة - musa_khidr_part3 - v2"
   },
   {
    "at": "2026-12-27T16:00:00+00:00",
@@ -531,11 +581,11 @@
   },
   {
    "at": "2026-12-28T12:00:00+00:00",
-   "series": "hadith",
+   "series": "story",
    "source": "new",
-   "reel": "h5906_P",
-   "ledger_key": "h5906_P@v2",
-   "creative_id": "cmxvvd8gv02b00utje8f8ccgy"
+   "story": "musa_khidr_part4@v2",
+   "creative_id": "cmy0vu8rs055j0utjjx4zeaeo",
+   "name": "Story - موسى والخضر - 4-6 السؤال الثاني - musa_khidr_part4 - v2"
   },
   {
    "at": "2026-12-28T16:00:00+00:00",
@@ -592,11 +642,11 @@
   },
   {
    "at": "2026-12-29T12:00:00+00:00",
-   "series": "hadith",
+   "series": "story",
    "source": "new",
-   "reel": "h5866_P",
-   "ledger_key": "h5866_P@v2",
-   "creative_id": "cmxvvcub702an0utjcricxjfb"
+   "story": "musa_khidr_part5@v2",
+   "creative_id": "cmy0vuik3055w0utji9xw5ct8",
+   "name": "Story - موسى والخضر - 5-6 الجدار والفراق - musa_khidr_part5 - v2"
   },
   {
    "at": "2026-12-29T16:00:00+00:00",
@@ -653,11 +703,11 @@
   },
   {
    "at": "2026-12-30T12:00:00+00:00",
-   "series": "hadith",
+   "series": "story",
    "source": "new",
-   "reel": "h5808_P",
-   "ledger_key": "h5808_P",
-   "creative_id": "cmxvqb0y8022u0utjnv8y7oz7"
+   "story": "musa_khidr_part6@v2",
+   "creative_id": "cmy0vuvhh05690utj1c6k2pqj",
+   "name": "Story - موسى والخضر - 6-6 حكمة الأفعال الثلاثة - musa_khidr_part6 - v2"
   },
   {
    "at": "2026-12-30T16:00:00+00:00",
@@ -714,11 +764,11 @@
   },
   {
    "at": "2026-12-31T12:00:00+00:00",
-   "series": "hadith",
+   "series": "story",
    "source": "new",
-   "reel": "h5735_P",
-   "ledger_key": "h5735_P@v2",
-   "creative_id": "cmxvxj1ow02sa0utj0l62eew1"
+   "story": "musa_khidr_long@v2",
+   "creative_id": "cmy0vvbvf056l0utjl8w8mopy",
+   "name": "Story - موسى والخضر - full - musa_khidr_long - v2"
   },
   {
    "at": "2026-12-31T16:00:00+00:00",
@@ -2217,6 +2267,69 @@
    "name": "Reel - 3:10-13 Ali 'Imran - عبرة الفئتين - Dussary - v3",
    "source": "new",
    "posts": []
+  },
+  {
+   "at": "2027-02-01T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h6258_P",
+   "ledger_key": "h6258_P",
+   "creative_id": "cmxvqbjgy02380utj8szb47os",
+   "moved_from": "2026-12-25T12:00:00+00:00"
+  },
+  {
+   "at": "2027-02-02T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h6211_P",
+   "ledger_key": "h6211_P@v2",
+   "creative_id": "cmxvve9ts02bq0utjbnmjjiqo",
+   "moved_from": "2026-12-26T12:00:00+00:00"
+  },
+  {
+   "at": "2027-02-03T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5932_P",
+   "ledger_key": "h5932_P@v2",
+   "creative_id": "cmxvvdrsp02bd0utjtd8oddib",
+   "moved_from": "2026-12-27T12:00:00+00:00"
+  },
+  {
+   "at": "2027-02-04T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5906_P",
+   "ledger_key": "h5906_P@v2",
+   "creative_id": "cmxvvd8gv02b00utje8f8ccgy",
+   "moved_from": "2026-12-28T12:00:00+00:00"
+  },
+  {
+   "at": "2027-02-05T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5866_P",
+   "ledger_key": "h5866_P@v2",
+   "creative_id": "cmxvvcub702an0utjcricxjfb",
+   "moved_from": "2026-12-29T12:00:00+00:00"
+  },
+  {
+   "at": "2027-02-06T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5808_P",
+   "ledger_key": "h5808_P",
+   "creative_id": "cmxvqb0y8022u0utjnv8y7oz7",
+   "moved_from": "2026-12-30T12:00:00+00:00"
+  },
+  {
+   "at": "2027-02-07T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5735_P",
+   "ledger_key": "h5735_P@v2",
+   "creative_id": "cmxvxj1ow02sa0utj0l62eew1",
+   "moved_from": "2026-12-31T12:00:00+00:00"
   }
  ]
 }

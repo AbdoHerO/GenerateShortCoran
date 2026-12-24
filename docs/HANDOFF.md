@@ -470,9 +470,10 @@ works, the 5 styles).
   - Prophet stories (owner, 2026-12-22): `hub_schedule.py insert <plan> publish/ledger_stories.json --ids … --from …`
     puts one part a day in the 12:00 slot. The hadith reel that held the slot is moved (not cancelled) to the first
     free 12:00 slot after the plan. Stories hold Quran recitation, so they **never go to YouTube**. Musa and al-Khidr:
-    **postponed on 2026-12-23** (owner: the whole story is remade with 3D sets first, `docs/stories3d/BRIEF.md`).
-    `hub_schedule.py postpone` cancelled its 25 queued posts and put the six hadith reels back on 24–29 Dec. The 2D
-    versions stay on the hub as drafts: do not schedule them.
+    the 2D version was postponed on 2026-12-23 (`hub_schedule.py postpone`) and stays on the hub as drafts: do not
+    schedule it. **The 3D version (« - v2 ») is in the calendar since 2026-12-24 at the owner's request:** Parts 1–6 on
+    25–30 Dec and the uncut film on 31 Dec, 12:00 UTC, Facebook, Instagram and TikTok; seven hadith reels moved to
+    1–7 Feb 2027.
 - **Problems:**
   - 401: the token is wrong. Stop and tell the owner.
   - 403: not allowed. Report what was refused.
