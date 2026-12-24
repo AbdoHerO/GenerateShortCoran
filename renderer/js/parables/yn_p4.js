@@ -4,7 +4,8 @@
 // PICTURE RULES: Yunus (peace be upon him) is only the blue labelled light. The fish is not seen. What Allah does has no picture: the water has
 // already grown lighter, by itself, when «نجّاه الله تعالى» is said, and it stands still there; at «وكذلك ينجي الله المؤمنين» one unchanged sea; no ray, no sun
 // disc, no glow from above. He is never seen on the land in this part: 68:49 is a condition (he was not thrown there in blame), so the bare coast is empty while
-// it is recited; at 68:50 his light is on the calm water, still, from the first picture, and nothing changes at any word. No plant yet, no tree, no building.
+// it is recited, and it stays empty at 68:50: he came from the belly of the fish straight to the land (al-Muyassar and as-Sa'di on 37:145), never on the open sea,
+// and his arrival is the first picture of Part 5. No plant yet, no tree, no building.
 // Every time comes from render_data (narration marks, recited words, cards).
 //
 // SHOTS   cover   the light under the pale calm surface
@@ -13,7 +14,7 @@
 //          «نجّاه الله تعالى»                 nothing changes
 //   dawn   «وكذلك ينجي الله المؤمنين»         hard cut between the two sentences: one still sea at dawn, unchanged to the end
 //   coast  68:49                            hard cut: the bare coast from the sea in the first daylight, nobody on it; the lens goes towards it, slowly
-//   water  68:50                            hard cut in the pause between the two verses: farther out on the calm water, his light on it, clear; the same coast far behind
+//   land   68:50                            hard cut in the pause between the two verses: the same land seen from above its sand, empty, the calm sea beside it; nothing changes at any word
 //   end card                                 the same picture
 import { film, light } from '../story3d.js';
 import { ocean } from '../ocean3d.js';
@@ -45,12 +46,10 @@ async function setup(K, D) {
   const HIM = [0, 15];
   const coastCam = (t) => { const u = P(t, T.coast, T.near), st = F.sets.bare3d, z = st.groundZ('c1', ...HIM); return aim(st, 'c1', { z: L(16, 22, u), x: L(-0.8, 0.8, u), y: 0.05 * Math.sin(t * 0.7) - 0.30, zoom: L(1.22, 1.42, u), roll: 0.25 * Math.sin(t * 0.45) }, [...HIM, z], L(800, 830, u), 905); };
 
-  // on the calm water, far before the same coast: his light lies a little in the water, it does not come nearer to the land
-  const AFLOAT = [7.03, -38.46], swim = (t) => -0.16 + 0.8 * calm.height(...AFLOAT, 60 + t, 3);
-  const nearCam = (t) => { const u = P(t, T.near, dur + 1), e = io(P(t, T.near + 1.2, T.end + 0.3)); return aim(F.sets.bare3d, 'c1', { z: L(0, 1.6, u), x: L(0.3, -0.3, u), y: 0.04 * Math.sin(t * 0.8) - 0.2, roll: 0.3 * Math.sin(t * 0.45) }, [...AFLOAT, 0.7], L(800, 885, e), 960); };
-  // his light on the water under him, long and soft
-  const mirror = (c, api, t) => { const p = api.project([...AFLOAT, 0]), w = 0.62 * p.k, h = 1.5 * p.k; c.save(); c.translate(p.x + 3 * Math.sin(t * 1.1), p.y); c.scale(w, h); const g = c.createRadialGradient(0, 0.12, 0, 0, 0.12, 1); g.addColorStop(0, 'rgba(120,196,255,0.62)'); g.addColorStop(0.4, 'rgba(111,192,255,0.26)'); g.addColorStop(1, 'rgba(111,192,255,0)'); c.beginPath(); c.rect(-1, 0, 2, 1.2); c.clip(); c.fillStyle = g; c.fillRect(-1, -1, 2, 2.4); c.restore(); };
+  // the same land from above its sand (Part 5 begins there): empty, only the small waves at its edge and the wind
+  const landCam = (t) => { const u = P(t, T.near, dur + 1); return aim(F.sets.bare3d, 'r1', { y: L(-1.6, 0.5, io(u)), z: L(4.2, -0.4, u), x: L(0.4, -0.1, u) }, [...HIM, F.sets.bare3d.groundZ('r1', ...HIM)], L(600, 640, u), L(1060, 1085, u)); };
   const LAND = { sat: 1.06, con: 0.22, expo: 1, tint: [1, 1, 1] };
+  const landSea = (t) => calm.at(60 + t, { sky: { dir: [0.9, -0.1, 0.10], k: 0.10, dark: '#8a9095', low: '#b9a096', light: '#d8c6bb' }, deep: '#2c4a4c', crest: '#3c6a62', body: 0.3, mist: '#a8938c', haze: 0.0012, foamK: 0, ripple: 0.5, foam: '#e6e2da', shore: { line: [2.2, 19, 0.7, 1.1, 7.3, 2.1], slope: 0.075, sand: '#a08a68' } });      // as in Part 5
   const shoreSea = (t) => calm.at(60 + t, { sky: { dir: [-0.6, 0.75, 0.10], k: 0.12, dark: '#8d969b', low: '#c7ab9e', light: '#d8c6bb' }, deep: '#274548', crest: '#3c6a62', body: 0.3, mist: '#b9a197', haze: 0.0010, foamK: 0, ripple: 0.55, foam: '#e6e2da', shore: { line: [2.2, 19, 0.7, 1.1, 7.3, 2.1], slope: 0.075, sand: '#a99472', k: 1 } });
 
   const shots = [
@@ -65,9 +64,9 @@ async function setup(K, D) {
       cast: () => [light('yunus', 0, { at: GLOW(), float: true, blur: 2, alpha: 0.88, name: 1 })] },
     { a: T.dawn, b: T.coast, set: 'bare3d', id: 'a1', layers: ['water'], grade: DAWN, drift: 0.0006, cam: dawnCam, water: (t) => still(t, 1) },
     { a: T.coast, b: T.near, set: 'bare3d', id: 'c1', layers: ['back', 'water'], drift: 0.0006, cam: (u, t) => coastCam(t), grade: LAND, water: shoreSea },
-    { a: T.near, b: dur + 1, set: 'bare3d', id: 'c1', layers: ['back', 'water'], drift: 0.0006, cam: (u, t) => nearCam(t), grade: LAND, water: shoreSea, under: mirror, cast: (t) => [light('yunus', 0, { at: [...AFLOAT, swim(t)], float: true, tilt: 0.015 * Math.sin(t * 0.8) })] },
+    { a: T.near, b: dur + 1, set: 'bare3d', id: 'r1', layers: ['back', 'water'], drift: 0.0006, cam: (u, t) => landCam(t), grade: { sat: 1.10, con: 0.26, expo: 0.98, tint: [1, 1, 1] }, water: landSea },
   ];
-  F = await film(K, D, { base: D.base3d, sets: { deep3d: ['d1'], bare3d: ['a1', 'c1'] }, shots });
+  F = await film(K, D, { base: D.base3d, sets: { deep3d: ['d1'], bare3d: ['a1', 'c1', 'r1'] }, shots });
 }
 
 export default {

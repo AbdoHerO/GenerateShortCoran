@@ -5,7 +5,7 @@ import { wool } from './nh_town.js';
 import { order } from './yn_town.js';
 
 export const INSIDE = { sat: 1.10, con: 0.28, expo: 1.10, tint: [1.02, 1, 0.98] }, BRIGHT = { sat: 1.08, con: 0.30, expo: 1.06, tint: [1.02, 1, 0.98] };
-export const DIM = { ...INSIDE, sat: 1.22, expo: 0.74, tint: [1.03, 0.98, 0.94] }, against = { ...INSIDE, sat: 1.10, expo: 0.52, tint: [1.02, 0.97, 0.95] };      // the men in the hall; the men with the bright door behind them
+export const DIM = { ...INSIDE, sat: 1.22, expo: 0.86, tint: [1.03, 0.98, 0.94] }, against = { ...INSIDE, sat: 1.16, expo: 0.74, tint: [1.02, 0.98, 0.95] };      // the men in the hall; the men with the bright door behind them
 export const HIM = [-0.92, 9.31];                                                                            // where his light stands: before the step
 
 // the men who stand in the hall: [man, x, y, his wool, options]; villager1 looks to the right, the others to the left. Each breathes in his own time.
@@ -19,4 +19,4 @@ export function airy(c, K, api, t, at, k = 0.10, r = 2.6) {
 }
 
 // the pictures from outside have several layers: drawn from far to near (known only once the film has its plates)
-export const layered = (shots, F) => { for (const s of shots) if (s.set === 'ib_hall_out') Object.defineProperty(s, 'layers', { get: () => order(F().sets[s.set].layers(s.id)) }); return shots; };
+export const layered = (shots, F) => { for (const s of shots) if (/_(out|door)$/.test(s.set)) Object.defineProperty(s, 'layers', { get: () => order(F().sets[s.set].layers(s.id)) }); return shots; };

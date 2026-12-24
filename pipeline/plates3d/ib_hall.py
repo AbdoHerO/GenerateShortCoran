@@ -4,7 +4,8 @@ things the verse calls images: here only rough blocks of grey stone, as they cam
 altar before them, no writing: nothing that makes them look like something. Nobody is in the pictures.
 
 ib_hall.py = the hall from inside, whole (Part 3, and Part 4 before the cut); ib_hall_broken.py = small pieces lie where the stones stood, the big one is as it
-was; ib_hall_out.py = the hall from outside, by day (its stones broken: Part 5 looks in at the door). How they were broken is not told in a picture: no tool lies there.
+was; ib_hall_door.py = from the stones
+to the open door; ib_hall_out.py = the hall from outside, by day (its stones broken: Part 5 looks in at the door). How they were broken is not told in a picture: no tool lies there.
 
 Plan (metres; x right, y away = into the hall): the door is in the front wall, its middle (0, 0); the room is 9.6 wide and 12.4 deep. Two pairs of square pillars.
 The hills are those of ib_hills.py; the gathering place of Parts 1 and 2 is 46 m to the left (-46, -8).
@@ -67,10 +68,9 @@ def view(c, to, hz, fov, over):
 INSIDE = {
     "i1": view((1.9, 1.7, 1.75), (-0.55, 11.0), 0.41, 56, (1.50, 1.16)),            # from the door: the room, the row of stones, the big one
     "i2": view((3.9, 5.6, 1.65), (-0.19, 9.99), 0.375, 54, (1.50, 1.16)),            # from the side, along the row
-    "i3": view((-1.25, 9.7, 1.70), (0.55, 0.0), 0.40, 56, (1.50, 1.16)),            # the other way: the open door and the daylight, no stone in the picture
 }
 SHOTS = INSIDE
-MARKS = {"i1": [(7.9, -0.7)], "i2": [(6.0, -1.0)], "i3": [(6.2, 0.2), (5.0, -1.3)]}
+MARKS = {"i1": [(7.9, -0.7)], "i2": [(6.0, -1.0)]}
 
 
 # ------------------------------------------------------------------ walls, floor, roof
@@ -99,8 +99,11 @@ def dark_wood():
 def room(s, layer="back"):
     """The hall itself, both faces of its walls."""
     w, x, y, t = DOOR[0] / 2, W / 2, D, T; st = ib.pale_stone(); hole = (x - w, x + w, DOOR[1])
-    wall(s, "in_back", (-x, y), (x, y), (0, -1), 1); wall(s, "in_left", (-x, 0), (-x, y), (1, 0), 2); wall(s, "in_right", (x, 0), (x, y), (-1, 0), 3); wall(s, "in_front", (-x, 0), (x, 0), (0, 1), 4, hole=hole)
-    X = x + t; wall(s, "out_front", (-X, -t), (X, -t), (0, -1), 5, hole=(X - w, X + w, DOOR[1]), z0=-0.25, z1=H + 0.45); wall(s, "out_left", (-X, -t), (-X, y + t), (-1, 0), 6, z0=-0.25, z1=H + 0.45); wall(s, "out_right", (X, -t), (X, y + t), (1, 0), 7, z0=-0.25, z1=H + 0.45); wall(s, "out_back", (-X, y + t), (X, y + t), (0, 1), 8, z0=-0.25, z1=H + 0.45)
+    for k, (name, a, b, o, hl) in enumerate((("in_back", (-x, y), (x, y), (0, -1), None), ("in_left", (-x, 0), (-x, y), (1, 0), None), ("in_right", (x, 0), (x, y), (-1, 0), None), ("in_front", (-x, 0), (x, 0), (0, 1), hole))):
+        wall(s, name, a, b, o, 1 + k, layer, hl)
+    X = x + t
+    for k, (name, a, b, o, hl) in enumerate((("out_front", (-X, -t), (X, -t), (0, -1), (X - w, X + w, DOOR[1])), ("out_left", (-X, -t), (-X, y + t), (-1, 0), None), ("out_right", (X, -t), (X, y + t), (1, 0), None), ("out_back", (-X, y + t), (X, y + t), (0, 1), None))):
+        wall(s, name, a, b, o, 5 + k, layer, hl, -0.25, H + 0.45)
     m = t / 2                                                                       # the earth and small stones inside the walls: no light comes through
     for k, (c, h) in enumerate((((0, y + m, H / 2), (X - 0.1, m - 0.12, H / 2 + 0.2)), ((-x - m, y / 2, H / 2), (m - 0.12, y / 2 + t - 0.1, H / 2 + 0.2)), ((x + m, y / 2, H / 2), (m - 0.12, y / 2 + t - 0.1, H / 2 + 0.2)), ((-(x + w) / 2 - 0.10, -m, H / 2), ((x - w) / 2 - 0.12, m - 0.12, H / 2 + 0.2)), (((x + w) / 2 + 0.10, -m, H / 2), ((x - w) / 2 - 0.12, m - 0.12, H / 2 + 0.2)), ((0, -m, (H + 0.4 + DOOR[1]) / 2 + 0.12), (w + 0.4, m - 0.12, (H + 0.4 - DOOR[1]) / 2 - 0.16)))):
         box(s, f"core{k}", c, h, st, 0.1, layer=layer)
@@ -200,15 +203,6 @@ def row(s, broken=False, layer="stones"):
             rough_block(s, *q, layer=layer)
 
 
-def dome():
-    """What one sees of the sky through the open door from inside: pale, even, no sun and no cloud. It gives no light."""
-    a, b = np.meshgrid(np.linspace(-0.2, math.pi / 2, 24), np.linspace(0, 2 * math.pi, 48, endpoint=False), indexing="ij"); P = np.stack([np.cos(a) * np.cos(b), np.cos(a) * np.sin(b), np.sin(a)], -1) * 9000
-    mat = bpy.data.materials.new("paleday"); N, L = nodes(mat); e = N.new("ShaderNodeEmission"); e.inputs[0].default_value = (0.62, 0.76, 0.92, 1); e.inputs[1].default_value = 1.5; L.new(e.outputs[0], N["Material Output"].inputs[0]); o = v.mesh("dome", P.reshape(-1, 3), v.quads(24, 48, True), {}, mat)
-    for k in ("diffuse", "glossy", "shadow", "transmission", "volume_scatter"):
-        setattr(o, f"visible_{k}", False)
-    return o
-
-
 def area(s, name, loc, size, energy, col, to):
     """A soft helper light where the daylight comes from; the camera never sees it."""
     o = bpy.data.objects.new(name, bpy.data.lights.new(name, "AREA")); s.sc.collection.objects.link(o); o.data.shape = "RECTANGLE"; o.data.size, o.data.size_y = size; o.data.energy, o.data.color = energy, col; o.location = loc; o.rotation_euler = lib3d.Vector(to).to_track_quat("-Z", "Y").to_euler(); o.visible_camera = False
@@ -231,15 +225,17 @@ def outside(s, cams):
             ib.bush(s, x, y, rg.uniform(0.35, 0.95), int(rg.integers(1000)))
 
 
-def inside(s, broken):
+def inside(s, broken, door=None):
+    """The hall by daylight. door: the shots that look out at the open door (ib_hall_door.py): there the hall is a layer before the land."""
     if ib.ROUGH > 1:
         s.sc.render.use_simplify = True; s.sc.cycles.texture_limit_render = "1024"
-    one = [k for k in SHOTS if k in sys.argv] or list(SHOTS); room(s); row(s, broken)
-    if "i3" in one:
-        outside(s, {"i3": INSIDE["i3"]}); s.add(dome(), "back")
-    s.light(hdr="kloofendal_48d_partly_cloudy_puresky", turn=300, seen=1.0, fill=0.55, sun=6.0, sun_col=(1.0, 0.90, 0.74), sun_dir=(0.08, 0.80, -0.44), sky_tint=(0.96, 1.0, 1.03), exposure=1.75 if one == ["i3"] else 1.35)
+    if door:
+        room(s, "hall"); outside(s, door)
+    else:
+        room(s); row(s, broken)
+    s.light(hdr="kloofendal_48d_partly_cloudy_puresky", turn=300, seen=0.62 if door else 1.0, fill=0.55, sun=6.0, sun_col=(1.0, 0.90, 0.74), sun_dir=(0.08, 0.80, -0.44), sky_tint=(0.96, 1.0, 1.03), exposure=1.70 if door else 1.35)
     area(s, "daydoor", (0, 0.35, 1.7), (2.2, 2.8), 300, (0.93, 0.97, 1.0), (0.05, 1, -0.10)); area(s, "bounce", (0, 5.0, 0.35), (3.4, 5.0), 70, (1.0, 0.86, 0.66), (0, 0.15, 1)); area(s, "soft", (0, 6.0, H - 0.35), (7.5, 9.0), 46, (1.0, 0.93, 0.84), (0, 0.1, -1))
-    s.sc.cycles.max_bounces = 6; s.sc.cycles.diffuse_bounces = 4; lib3d.SAMPLES = 40; v.finer(1.10, 34, ("i1", "i2"))
+    s.sc.cycles.max_bounces = 6; s.sc.cycles.diffuse_bounces = 4; lib3d.SAMPLES = 40; v.finer(1.10, 34, ("i1", "i2", "i3"))
 
 
 def build(s):

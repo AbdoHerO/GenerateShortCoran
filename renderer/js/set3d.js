@@ -30,7 +30,7 @@ vec3 grade(vec3 c) { c *= expo * tint; float l = dot(c, vec3(0.299, 0.587, 0.114
   return mix(c, c * c * (3.0 - 2.0 * c), con); }`;
 const FS = `#version 300 es
 precision highp float; centroid in vec2 uv; centroid in vec3 wp; in float vz;   // centroid: never read the texture outside a triangle (hairlines in the sky)
- uniform sampler2D uC, uD; uniform float t, sea; uniform vec3 cP; uniform vec2 uTan; out vec4 o;${NOISE}${GRADE}
+ uniform sampler2D uC, uD; uniform float t, sea, cut; uniform vec3 cP; uniform vec2 uTan; out vec4 o;${NOISE}${GRADE}
 void main() {
   vec4 c = texture(uC, uv); vec3 g = vec3(0.0);
   if (sea > 0.5) {
@@ -46,8 +46,8 @@ void main() {
       g += vec3(1.0, 0.97, 0.88) * smoothstep(0.62, 0.86, sp) * 0.55 * m * exp(-dist / 55.0);
     }
   }
-  if (c.a < 0.004) discard;
-  vec3 k = grade(c.rgb / c.a + g); o = vec4(k * c.a, c.a);
+  if (c.a < 0.004 || (cut > 0.5 && (c.a >= 0.6) == (cut > 1.5))) discard;
+  vec3 k = grade(c.rgb / c.a + g); if (cut > 0.5 && cut < 1.5) c.a = 1.0; o = vec4(k * c.a, c.a);
 }`;
 const SKY_VS = `#version 300 es
 in vec2 a; out vec2 s; void main() { s = vec2(a.x * 2.0 - 1.0, 1.0 - a.y * 2.0); gl_Position = vec4(s, 0.0, 1.0); }`;
@@ -153,6 +153,8 @@ export async function loadSet3d(base, shots, W, H) {
     },
     project(cam, q) { const d = add(q, cam.p, -1), z = dot(d, cam.f); return { x: W / 2 * (1 + dot(d, cam.r) / z / cam.tan[0]), y: H / 2 * (1 - dot(d, cam.u) / z / cam.tan[1]), k: H / 2 / cam.tan[1] / z, z }; },
     // o.focus: { dist: metres in focus, k: 2 (gentle) .. 6 (miniature), size: 1.6 }: lens blur from the real depth
+    // o.soft: [layers that stand inside each other, like the stems of a plant]: first the solid part of all of them, then all their soft edges; otherwise the soft
+    //   edge of a leaf keeps out the leaf behind it and the bright ground shines through as a white line
     // o.move: { <layer>: { x, y, z: metres in the world, roll: radians in the picture plane, pivot: [x, y, z], sway: 0.. (leaves in the wind) } } (a ship that rocks and sails)
     render(id, cam, t, layers, o = {}) {
       const { m, L, g, mesh } = S[id];
@@ -167,14 +169,16 @@ export async function loadSet3d(base, shots, W, H) {
         for (const [n, v] of Object.entries({ F: m.f, R: m.r, U: m.u, cF: v0.f, cR: v0.r, cU: v0.u, cTan: v0.tan, sat: o.sat ?? 1.18, con: o.con ?? 0.35, expo: o.expo ?? 1.08, tint: o.tint ?? [1.02, 1, 0.97], t })) s(n, v); return s; };
       const bind = (P, n, unit, tx) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tx); gl.uniform1i(P.u[n], unit); };
       // the ground hides whatever is buried in it (the foot of the rock, the roots of the grass)
-      const mesh3 = (k, seen) => {
+      const mesh3 = (k, seen, cut = 0) => {
         gl.enable(gl.DEPTH_TEST); gl.colorMask(seen, seen, seen, seen); const s = common(PM);
-        for (const [n, v] of Object.entries({ uSize: [m.w, m.h], uTan: m.tan, P: m.p, cP: cam.p, near: m.near, sway: k === 'front' ? 1 : o.move?.[k]?.sway || 0, sea: k === 'back' && seen ? 1 : 0, gO: [m.ground.x0, m.ground.y0] })) s(n, v);
+        for (const [n, v] of Object.entries({ uSize: [m.w, m.h], uTan: m.tan, P: m.p, cP: cam.p, near: m.near, sway: k === 'front' ? 1 : o.move?.[k]?.sway || 0, sea: k === 'back' && seen ? 1 : 0, gO: [m.ground.x0, m.ground.y0], cut })) s(n, v);
         const q = o.move?.[k]; s('mv', q ? [q.x || 0, q.y || 0, q.z || 0, q.roll || 0] : [0, 0, 0, 0]); s('pv', q ? [...(q.pivot || [0, 0, 0]), 1] : [0, 0, 0, 0]);
         bind(PM, 'uC', 0, L[k].c); bind(PM, 'uD', 1, L[k].d); bind(PM, 'uG', 2, g);
         gl.drawElements(gl.TRIANGLES, mesh.n, gl.UNSIGNED_INT, 0); gl.colorMask(true, true, true, true);
       };
+      const soft = (o.soft || []).filter((k) => layers.includes(k) && L[k]);
       for (const k of layers) {
+        if (soft.includes(k)) { if (k !== soft[0]) continue; if (L.back && !layers.includes('back')) mesh3('back', false); soft.forEach((j) => mesh3(j, true, 1)); gl.depthMask(false); soft.forEach((j) => mesh3(j, true, 2)); gl.depthMask(true); continue; }
         if (k === 'water') { o.water.draw(gl, { cam: out, t, W, H, grade: o }); gl.bindVertexArray(mesh.vao); continue; }      // a live sea (ocean3d.js, deep3d.js)
         if (k !== 'sky') { if (L.back && k !== 'back' && !layers.includes('back')) mesh3('back', false); if (L[k]) mesh3(k, true); continue; }
         if (!L.sky) continue;

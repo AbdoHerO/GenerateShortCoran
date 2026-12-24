@@ -10,6 +10,7 @@ sky     bare3d/e1, r1 (Part 5): the lens looks higher than the sky that was rend
         goes on upwards in its own colours (those of e1, which sees higher); no cloud and nothing else is added. The render is kept as sky_render.jpg.
 specks  bare3d/r1, gourd3d/g2: a few tiny pebbles are so dark that they look like holes in the picture: the sand beside them is laid over them
         (the picture before it is kept as back_specks.png; for gourd3d run it after shade_yn.py).
+horizon bare3d/r1: a thin shred of far land hangs in the horizon beyond the open sea (it looked like a boat, and like a crack in the sky): taken away.
 """
 import json
 import math
@@ -61,11 +62,23 @@ def sky(name, top=34.0, like="bare3d/e1"):
     m["skyTan"] = [m["skyTan0"][0], T2]; (d / "meta.tmp").write_text(json.dumps(m)); (d / "meta.tmp").replace(d / "meta.json"); print(name, "sky up to", round(float(e2[0]), 1), "degrees", out.shape[:2])
 
 
+def horizon(name, gap=8):
+    """Columns whose first land hangs over a strip of open water: that first piece goes (run it after specks, which starts from the render)."""
+    d = PLATES / name; a = np.asarray(Image.open(d / "back.png").convert("RGBA")).copy(); on = a[..., 3] > 6; k = 0
+    for x in range(on.shape[1]):
+        r = np.flatnonzero(on[:, x])
+        if len(r) and len(c := np.flatnonzero(np.diff(r) > gap)) and c[0] < 40:
+            a[r[0]:r[c[0]] + 1, x] = 0; k += 1
+    Image.fromarray(a).save(d / "back.png"); print(name, "horizon: columns cleaned", k)
+
+
 RECIPE = {"storm3d/s2": [("flat", -1.2, "ship"), ("flat", -1.5, "lamp")], "storm_deck/k1": [("seams", 25), ("level", 60)], "storm_deck/k2": [("ropes", 41), ("seams", 25), ("level", 60)]}
 if __name__ == "__main__":
     for name in sys.argv[1:] or [*RECIPE, "bare3d/e1", "bare3d/r1", "gourd3d/g2"]:
         if name in ("bare3d/r1", "gourd3d/g2"):
             specks(name)
+        if name == "bare3d/r1":
+            horizon(name)
         if name.startswith("bare3d/"):
             sky(name)
         if name not in RECIPE:
