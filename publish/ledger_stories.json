@@ -118,5 +118,68 @@
   "video_sha256": "256a7799784d74af4b1a025a6f51740699582d3de06911f7c9bd6304c049d9de",
   "uploaded": "2026-12-22",
   "version": "youtube (narration only)"
+ },
+ "musa_khidr_part1@v2": {
+  "creative": "Story - موسى والخضر - 1-6 رحلة ملتقى البحرين - musa_khidr_part1 - v2",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0vt7nx054j0utjhqex4no2",
+  "import_id": "cmy0vlazi05de3dqbxndyuogc",
+  "video_sha256": "aa44c41ee9ba0581b8c31eeb240a6a32c37e3cdc5d11b48a72d5b7427840c2dd",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
+ },
+ "musa_khidr_part2@v2": {
+  "creative": "Story - موسى والخضر - 2-6 شرط الصبر - musa_khidr_part2 - v2",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0vtmnw054v0utj2pfyhrvi",
+  "import_id": "cmy0vlazi05de3dqbxndyuogc",
+  "video_sha256": "05071ae9e9216a066ffe3556002f96e559d7b0f89685d717a6a06c5f015c42bf",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
+ },
+ "musa_khidr_part3@v2": {
+  "creative": "Story - موسى والخضر - 3-6 خرق السفينة - musa_khidr_part3 - v2",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0vtyo005570utjfrfgrens",
+  "import_id": "cmy0vlazi05de3dqbxndyuogc",
+  "video_sha256": "29b59b85c8f299026515f3734cc1fa363b6bd09aa36c32b6aa80010cc82e152d",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
+ },
+ "musa_khidr_part4@v2": {
+  "creative": "Story - موسى والخضر - 4-6 السؤال الثاني - musa_khidr_part4 - v2",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0vu8rs055j0utjjx4zeaeo",
+  "import_id": "cmy0vlazi05de3dqbxndyuogc",
+  "video_sha256": "efa25f263142e0404cdf41205867791818705ba96e1a54223ac8ca3a79b2a072",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
+ },
+ "musa_khidr_part5@v2": {
+  "creative": "Story - موسى والخضر - 5-6 الجدار والفراق - musa_khidr_part5 - v2",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0vuik3055w0utji9xw5ct8",
+  "import_id": "cmy0vlazi05de3dqbxndyuogc",
+  "video_sha256": "6904d78502faeddfbabf873d9256c77812b571ddba486a6fa30e7886dbc78b05",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
+ },
+ "musa_khidr_part6@v2": {
+  "creative": "Story - موسى والخضر - 6-6 حكمة الأفعال الثلاثة - musa_khidr_part6 - v2",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0vuvhh05690utj1c6k2pqj",
+  "import_id": "cmy0vlazi05de3dqbxndyuogc",
+  "video_sha256": "8c3be95d0523c0a14c63bfe3926b8182d868d2414d875656d204e5c14fa2571b",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
+ },
+ "musa_khidr_long@v2": {
+  "creative": "Story - موسى والخضر - full - musa_khidr_long - v2",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0vvbvf056l0utjl8w8mopy",
+  "import_id": "cmy0vlazi05de3dqbxndyuogc",
+  "video_sha256": "9b00145240f66699b404fe7edf4fb30e48b5e5bbc0dc684f37c46c7fedc3cc9f",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-24",
+  "version": "recitation (never YouTube)"
  }
 }
