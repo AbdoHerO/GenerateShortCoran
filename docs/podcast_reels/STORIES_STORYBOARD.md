@@ -7,6 +7,7 @@ Videos tab) and the reel (9:16, at most 178 s). The voice is the sheikh's record
 ```bash
 P=".venv/bin/python -I -X utf8"
 $P pipeline/tales_words.py <story> --words      # the words with their times (story time: the cuts are already taken out)
+$P pipeline/tales_words.py <story> --captions   # the caption lines of both films, exactly as they will be shown: proofread every one
 $P pipeline/tales_verify.py <story>             # the gate: must print PASSED
 $P pipeline/tales_look.py <story> --at 0-40     # contact sheet of that part, both formats -> out/tales/look/<story>_{w,r}.jpg
 ```
@@ -36,6 +37,25 @@ $P pipeline/tales_look.py <story> --at 0-40     # contact sheet of that part, bo
   for free richness (a second palm, a parked car, neighbours, a waiting relative, tables). Never put something the story needs there,
   never repeat the middle. One or two such additions in about every second scene.
 - `drift: "left" | "right"` and moving shots look best on desktop; two people 300–420 px apart fill both frames well.
+
+### Places, objects and actions made for the stories
+All names are in `renderer/js/cine/catalog.json`. New places: old_town, old_room, palace (history: no cars, no electricity), river, camp, farm, corridor (hospital),
+car (inside, driving to the right), villa (front of a house), kitchen, hall (celebration), shop.
+- `car`: people sit (`pose: "sit"`) at x 250, 540 and 830 (the driver). `"variant": {"still": true}` on the scene = it has stopped.
+- Carried on the head or the shoulder: `{"id": "j", "kind": "water_jar", "held_by": "W", "on": "head"}`; `drop` lets it fall (`fall` = seconds in the air).
+- `pose lie` (bed of `bedroom` or `hospital`, props `bed`, `stretcher`), `pose crouch`, `hug` (who, with, dur: parent and child, or two of the same sex),
+  gestures cradle (with the prop `baby`), help_up, hold_hand, eat, pour, knock, drive, write, work, wipe_tears, startle, call_out, listen, look_up, doze.
+- A vehicle that passes or arrives: `car`, `bus`, `pickup`, `ambulance` at depth 1 with `move`; hide the people who get in, show them when they get out.
+
+### Where things stand in the new places (x in stage px)
+**shadow_play.** Night: `mood night` with `light` 0.5–0.65 is the strongest picture (windows, lanterns, fire glow, the moon). Lamps and fires die below 0.3.
+- old_town: lit door at 20 (ajar), arch with a lantern in the middle (540), second door at 1040; desktop also a well at 1400, doors at −520 and 1510. `extras` walk.
+- old_room: people sit on the floor anywhere 200–800, chest 900–1150, book stand 836, door to the yard −150.
+- palace: the governor's empty seat in the middle (540, behind the people: keep 430–650 free to show it); people sit on the floor at 100–300 and 780–980.
+- river: people stand on the bank; steps to the water and the moon's path at 240–780, loaded boat at 130, boat with a lantern at 1000.
+- camp: fire at 540 (burns with light > 0.3), coffee pots 700–850; people sit on the floor at 150–400 and 700–950.
+- corridor: three waiting chairs, people sit without a prop at 280, 436, 592 (desktop also 1504, 1660); door −30, reception far behind at 800–1300.
+- lie: in bedroom and hospital the sleeper goes to the pillow of the bed by itself (within 400 px); with `bed` or `stretcher` the head goes to its pillow. Sit up with `pose sit`.
 
 ## 3. The reel
 A story of up to 178 s: the reel is the whole story, write nothing. A longer one: choose the parts that tell it completely:

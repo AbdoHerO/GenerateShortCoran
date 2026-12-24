@@ -99,6 +99,51 @@ def words(project, clip, sb):
     return ws, name
 
 
+# words that must not stand at the end of a caption line: what follows belongs to them (a negation, a preposition, a vocative ...)
+CLINGS = set("في من على إلى الى عن مع ثم أو او يا لا ما لم لن ليس مو مش مهو إن أن ان إنه أنه كان كانت قال قالت يقول تقول قلت قالوا هذا هذه ذا هو هي بعد قبل عند كل أي اي غير بين حتى لما إذا اذا لو يعني اللي الذي التي "
+             "أبو ابو أم ام ابن بن عبد بنت والله صلى الله عليه عليها إلا الا بس لكن ولكن وفي ومن ولا وما ولم وقال وقالت فقال فقالت وهو وهي سبحانه رضي رحمه ست سبع ثلاث أربع خمس".split())
+STICKS = {("صلى", "الله"), ("الله", "عليه"), ("عليه", "وسلم"), ("عليه", "الصلاة"), ("الصلاة", "والسلام"), ("رضي", "الله"), ("الله", "عنه"), ("الله", "عنها"), ("سبحانه", "وتعالى"), ("عز", "وجل"), ("رحمه", "الله"), ("إن", "شاء"), ("شاء", "الله"),
+          ("لا", "إله"), ("إلا", "الله"), ("الحمد", "لله"), ("جزاك", "الله"), ("رسول", "الله")}
+
+
+def break_lines(ws, wide, cuts=()):
+    """Mark the last word of every caption line with `br`. Lines end at a full stop or a real pause; between those the words are
+    shared out so that no word stands alone, no line ends on a word that needs the next one, and lines are about equally long.
+    `cuts`: story times where the reel jumps; a line never runs across one."""
+    per, letters = (7, 42) if wide else (4, 24)
+    seen, segs, cur = [w for w in ws if not w.get("hide")], [], []
+    bare = lambda w: w["w"].strip(".،؟?! ")
+    for w in seen:
+        w.pop("br", None)
+        if cur:
+            gap, p = w["s"] - cur[-1]["e"], cur[-1]
+            if p["w"][-1] in ".؟?!" or any(p["s"] < c <= w["s"] + 0.05 for c in cuts) or gap > 0.8 or (gap > 0.35 and bare(p) not in CLINGS):
+                segs.append(cur); cur = []
+        cur.append(w)
+    if cur:
+        segs.append(cur)
+    size = lambda a: sum(len(w["w"]) for w in a)
+    for g in segs:
+        n, aim = len(g), size(g) / max(1, -(-size(g) // (letters * 0.86)))
+        best = [0.0] + [1e9] * n; prev = [0] * (n + 1)
+        for j in range(1, n + 1):
+            for i in range(max(0, j - per), j):
+                a = g[i:j]
+                if size(a) > letters and j - i > 1:
+                    continue
+                c = 1.0 + ((size(a) - aim) / aim) ** 2 * 2
+                if j < n:
+                    c += 2.5 * (bare(a[-1]) in CLINGS) + 6 * ((bare(a[-1]), bare(g[j])) in STICKS) - 0.8 * min(1, (g[j]["s"] - a[-1]["e"]) / 0.25) - 0.8 * (a[-1]["w"][-1] == "،")
+                c += (3 if j - i == 1 and n > 1 else 0) + (1.5 if a[-1]["e"] - a[0]["s"] < 0.7 and n > 1 else 0)
+                if best[i] + c < best[j]:
+                    best[j], prev[j] = best[i] + c, i
+        j = n
+        while j:
+            g[j - 1]["br"] = True
+            j = prev[j]
+    return ws
+
+
 def reel_map(sb, dur):
     """The reel as [[film time, story time, length], ...], or None when the reel is the whole story."""
     keep = (sb.get("reel") or {}).get("keep")

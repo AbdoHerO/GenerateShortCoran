@@ -35,7 +35,7 @@ def film(what):
             sc.append({"at": i * 2.0, "set": s, "mood": mood, "transition": "cut", "cast": {"A": {"x": 430, "dir": 1}}, "props": [], "camera": {"shot": "wide", "side": 0.3}, "beats": [{"at": i * 2.0 + 0.4, "do": "gesture", "who": "A", "g": "open", "dur": 1.4}]})
         times = [i * 2.0 + 1.0 for i in range(len(sc))]
     elif what == "props":
-        ks = list(CAT["props"])
+        ks = sys.argv[sys.argv.index("--props") + 1].split(",") if "--props" in sys.argv else list(CAT["props"])
         for i in range(0, len(ks), 4):
             t = i / 4 * 2.0
             sc.append({"at": t, "set": "void", "mood": "day", "transition": "cut", "cast": {}, "camera": {"shot": "wide"}, "beats": [],
@@ -52,6 +52,14 @@ def film(what):
         sc.append({"at": t, "set": "home", "mood": "day", "transition": "cut", "cast": {"A": {"x": 330, "dir": 1, "pose": "sit"}, "W": {"x": 760, "dir": -1, "pose": "sit"}}, "camera": {"shot": "full"}, "props": [{"id": "c1", "kind": "chair", "x": 330}, {"id": "c2", "kind": "chair", "x": 760}, {"id": "cup", "kind": "cup", "held_by": "A"}, {"id": "bk", "kind": "book", "held_by": "W", "state": 1}], "beats": [{"at": t + 0.1, "do": "gesture", "who": "A", "g": "drink", "dur": 1.8}, {"at": t + 0.1, "do": "gesture", "who": "W", "g": "read", "dur": 1.8}]})
         sc.append({"at": t + 2, "set": "road", "mood": "day", "transition": "cut", "cast": {"A": {"x": 200, "dir": 1}, "C": {"x": 900, "dir": -1}}, "camera": {"shot": "wide"}, "props": [], "beats": [{"at": t + 2.05, "do": "walk_to", "who": "A", "x": 640, "dur": 2}, {"at": t + 2.05, "do": "run_to", "who": "C", "x": 420, "dur": 2}]})
         times = [s["at"] + 1.0 for s in sc]
+    elif what == "poses":                                                 # lying on a bed, crouching, hugging, holding a baby, sitting in a car
+        lie = lambda set_, who, x: {"at": len(sc) * 3.0, "set": set_, "mood": mood, "transition": "cut", "cast": {who: {"x": x, "dir": 1, "pose": "lie"}, "B": {"x": 860, "dir": -1}}, "camera": {"shot": "full"},
+                                    "props": [{"id": "bd", "kind": "bed", "x": x}] if set_ == "home" else [], "beats": [{"at": len(sc) * 3.0 + 2.0, "do": "pose", "who": who, "p": "sit", "dur": 0.8}]}
+        sc.append(lie("bedroom", "A", 480)); sc.append(lie("hospital", "W", 480)); sc.append(lie("home", "C", 420))
+        sc.append({"at": 9.0, "set": "home", "mood": mood, "transition": "cut", "cast": {"A": {"x": 300, "dir": 1}, "C": {"x": 760, "dir": -1}}, "camera": {"shot": "full"}, "props": [], "beats": [{"at": 9.2, "do": "hug", "who": "A", "with": "C", "dur": 2.4}]})
+        sc.append({"at": 12.0, "set": "home", "mood": mood, "transition": "cut", "cast": {"W": {"x": 330, "dir": 1}, "G": {"x": 760, "dir": -1, "pose": "crouch"}}, "camera": {"shot": "full"}, "props": [{"id": "b", "kind": "baby", "held_by": "W"}, {"id": "c", "kind": "cradle", "x": 560, "state": 1}], "beats": [{"at": 12.1, "do": "gesture", "who": "W", "g": "cradle", "dur": 2.6}]})
+        sc.append({"at": 15.0, "set": "car", "mood": mood, "transition": "cut", "cast": {"A": {"x": 830, "dir": 1, "pose": "sit"}, "W": {"x": 540, "dir": 1, "pose": "sit"}, "C": {"x": 250, "dir": 1, "pose": "sit"}}, "camera": {"shot": "wide"}, "props": [], "beats": [{"at": 15.1, "do": "gesture", "who": "A", "g": "drive", "dur": 2.8}]})
+        times = [1.0, 2.6, 4.0, 5.6, 7.0, 8.6, 9.6, 11.0, 13.0, 16.0]
     elif what == "moods":
         i = 0
         for s in ("home", "desert"):
@@ -69,7 +77,7 @@ def film(what):
               {"at": 19.0, "set": "home", "mood": "warm", "transition": "light", "camera": {"shot": "medium", "on": "W"}, "cast": {"W": {"x": 700, "dir": -1}, "A": {"x": 300, "dir": 1, "hidden": True}, "G": {"x": 860, "dir": -1}}, "props": [{"id": "d", "kind": "door", "x": 200, "state": 0}, {"id": "l", "kind": "lamp", "x": 960, "state": 1}, {"id": "p", "kind": "plant", "x": 560, "state": 0.2}],
                "beats": [{"at": 19.8, "do": "prop", "id": "d", "state": 1, "dur": 0.7}, {"at": 20.2, "do": "enter", "who": "A", "from": "left", "x": 420}, {"at": 20.8, "do": "shot", "shot": "wide", "drift": "out"}, {"at": 21.4, "do": "gesture", "who": "W", "g": "open", "dur": 1.6}, {"at": 21.8, "do": "prop", "id": "p", "state": 1, "dur": 1.6}, {"at": 22.0, "do": "focus", "on": "p"}]}]
         times = [0.5, 2.0, 3.6, 5.4, 6.62, 7.6, 9.2, 10.8, 12.9, 14.4, 16.4, 18.0, 19.3, 20.4, 22.0, 23.5]
-    dur = {"story": 24.0}.get(what, len(sc) * 2.0)
+    dur = {"story": 24.0, "poses": len(sc) * 3.0}.get(what, len(sc) * 2.0)
     words = [{"w": w, "s": round(0.2 + i * 0.42, 2), "e": round(0.58 + i * 0.42, 2)} for i, w in enumerate((["تجربة", "الكتابة", "هنا."] * 40)[: int(dur / 0.42) - 2])] if what == "story" else []
     return {"kind": "podcast", "fps": 24, "W": 1080, "H": 1920, "cover": 1.0, "clip_duration": dur, "duration": dur + 1.0, "thumb_at": 3.2 if what == "story" else 0.5,
             "title": "تجربة الأسلوب", "series": "تجربة", "credit": "تجربة", "emphasis": ["الكتابة"], "cast": cast, "scenes": sc, "words": words, "audio": {"file": "audio.wav"}}, [round(t + 1.0, 2) for t in times]

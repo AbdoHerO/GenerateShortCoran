@@ -52,7 +52,7 @@ export function project(v, x, y, depth = 0) {
   const k = v.cam.z / (1 + depth * 0.16), cx = v.cam.x;
   return { x: 540 + (x - cx) * k + v.cam.side * depth * 40, y: VIEW_CY + (v.cam.y - y) * k - (depth > 0 ? depth * 26 * v.cam.z : 0), k };
 }
-export const K = { W, H, V: VIEW, stageCtx, TAU, clamp, lerp, prog, ease, hash, rnd, n1, flicker, rgba, hex2rgb, mixHex, env, keyed, sm, cv, glow, oldProp, project, hands, BONE, POSE,
+export const K = { W, H, V: VIEW, stageCtx, TAU, clamp, lerp, prog, ease, hash, rnd, n1, flicker, rgba, hex2rgb, mixHex, env, keyed, sm, cv, glow, oldProp, st, project, hands, BONE, POSE,
   CHAR_H, VIEW_CY, FLOOR_WIDE, CAP_CY, HAND_PROPS: PW.HAND_PROPS, PROP_KINDS: PW.PROP_KINDS };
 
 // ================================================================ init, timeline
@@ -84,7 +84,7 @@ function ramp(keys, t, v, dur) {
 // off stage: just outside the portrait frame. A wide frame sees farther: whoever enters or leaves walks the same line at the
 // same pace, only longer (from WIDE_L / to WIDE_R), and the walk starts earlier or ends later
 const OFF_L = -300, OFF_R = 1380, WIDE_L = -760, WIDE_R = 1840, KS = { boy: 0.64, girl: 0.64, elder: 0.96, elder_woman: 0.96 };
-const SEAT = { chair: 60, bench: 60 }, SOFT_SEAT = { home: 60, bedroom: 60, hospital: 60 };
+const SEAT = { chair: 60, bench: 60, wheelchair: 60 }, SOFT_SEAT = { home: 60, bedroom: 60, hospital: 60, corridor: 60, hall: 60, kitchen: 60, shop: 60, car: 60 };
 const mkActor = (id, meta, t0, c) => ({
   id, kind: meta.kind || 'man', look: meta.look || 1, ks: KS[meta.kind] || 1, seed: hash(id.charCodeAt(0) * 13) * 6, depth: c.depth ?? 0, elder: /^elder/.test(meta.kind || ''),
   x: [[t0, c.x ?? 540]], dir: [[t0, c.dir ?? 1]], gest: [], sit: [[t0, c.pose === 'sit' ? 1 : 0]], low: [[t0, c.pose === 'crouch' ? 1 : 0]], lie: [[t0, c.pose === 'lie' ? 1 : 0]], a: [[t0, c.hidden ? 0 : 1]], runs: [], talks: [], seatH: 60 });
@@ -106,7 +106,7 @@ function compile() {
     const t0 = sc.at, t1 = i + 1 < D.scenes.length ? D.scenes[i + 1].at : end + 10, props = {}, actors = {}, seats = [];
     for (const p of sc.props || []) {
       props[p.id] = { id: p.id, kind: p.kind, s: p.s ?? 1, dir: p.dir ?? 1, depth: p.depth ?? 0, x: [[t0, p.x ?? 540]], y: [[t0, p.y ?? 0]], st: [[t0, p.state ?? (p.kind === 'gears' ? 1 : 0)]],
-        a: [[t0, p.hidden ? 0 : 1]], holder: [[t0, p.held_by || null]], x2: p.x2, y2: p.y2 };
+        a: [[t0, p.hidden ? 0 : 1]], holder: [[t0, p.held_by || null]], on: p.on || null, x2: p.x2, y2: p.y2 };   // on: 'head' | 'shoulder' = carried there, not in the hand
       if (SEAT[p.kind]) seats.push([p.x ?? 540, SEAT[p.kind] * (p.s ?? 1)]);
     }
     const seatAt = (x) => { const n = seats.filter((s) => Math.abs(s[0] - x) < 150).sort((a, b) => Math.abs(a[0] - x) - Math.abs(b[0] - x))[0]; return n ? n[1] : sc.set === 'majlis' || sc.set === 'mosque_in' ? 14 : SOFT_SEAT[sc.set] ?? 14; };
@@ -145,7 +145,7 @@ function compile() {
         case 'prop': if (P) ramp(P.st, t, b.state, dur ?? 1); break;
         case 'move': if (P) { if (b.x !== undefined) ramp(P.x, t, b.x, dur ?? 1); if (b.y !== undefined) ramp(P.y, t, b.y, dur ?? 1); } break;
         case 'hold': if (P) P.holder.push([t, b.who]); break;
-        case 'drop': if (P) { P.holder.push([t, null]); P.x.push([t, b.x ?? keyed(A?.x || [[0, 540]], t)]); P.y.push([t, b.y ?? 0]); } break;
+        case 'drop': if (P) { P.holder.push([t, null]); P.x.push([t, b.x ?? keyed(A?.x || [[0, 540]], t)]); if (P.on && A) { const y0 = carryY(A, P.on), d = b.fall ?? 0.36; for (let i = 0; i <= 6; i++) P.y.push([t + d * i / 6, lerp(y0, b.y ?? 0, (i / 6) ** 2)]); } else P.y.push([t, b.y ?? 0]); } break;
         case 'give': { const F = actors[b.from], T = actors[b.to]; if (F) F.gest.push([t, t + 1.1, 'give']); if (T) T.gest.push([t + 0.15, t + 1.25, 'reach']); if (P) P.holder.push([t + 0.6, b.to]); } break;
         case 'shot': S.shots.push({ t0: t, cut: b.cut !== false && !dur, shot: b.shot || 'medium', on: b.on ?? null, angle: b.angle || 'eye', side: b.side ?? 0, drift: b.drift || 'in', dur: dur ?? 0.01 }); break;
         case 'focus': S.focus.push({ t0: t, dur: dur ?? 0.7, on: b.on ?? null }); break;
@@ -198,6 +198,16 @@ function actorState(A, t, tau) {
   return { id: A.id, kind: A.kind, look: A.look, ks: A.ks, seed: A.seed, depth: A.depth, x, dir, flip, walking, run, phase, sit, lie, seatH: A.seatH, pose, talk, gesture, alpha: keyed(A.a, t),
     h: CHAR_H * A.ks, two: A.gest.some(([a, b, g]) => TWO_HANDS.has(g) && t >= a && t <= b), held: [] };
 }
+// things that move by themselves: how far one step cycle or one wheel turn goes, in stage px at size 1. While such a prop is moved, `state` for its
+// drawing is K.st(p) = n + 2 + state / 2.001 with n = 1..24, the 24th parts of the step or the turn (0 = standing). podcast_world.js: gait(st).
+const GAIT = { camel: 300, sheep: 95, cow: 190, cat: 80, bus: 526, pickup: 480, ambulance: 515, bicycle: 643, wheelchair: 620, stretcher: 140 };
+function gaitOf(P, t) {
+  const L = GAIT[P.kind] * P.s; if (!L) return 0;
+  for (let i = 1; i < P.x.length; i++) { const [t0, x0] = P.x[i - 1], [t1, x1] = P.x[i]; if (t > t0 && t < t1 && Math.abs(x1 - x0) > 4) { const u = (keyed(P.x, t) - x0) / (x1 - x0), c = Math.max(1, Math.round(Math.abs(x1 - x0) / L)); return 1 + Math.floor((u * c % 1) * 24); } }
+  return 0;
+}
+function st(p) { return p.gait > 0 ? p.gait + 2 + clamp(p.state) / 2.001 : p.state; }
+const carryY = (A, on) => CHAR_H * A.ks * (on === 'head' ? 0.985 : 0.8);     // foot of a thing carried on the head or the shoulder
 const holderAt = (p, t) => { let h = null; for (const [tk, v] of p.holder) if (tk <= t) h = v; return h; };
 const PROP_H = { door: 520, tree: 520, lamp: 420, clock: 120, window: 300, bed: 180, desk: 200, table: 150, car: 200, signpost: 380, bridge: 200, stairs: 220, ladder: 460, tv: 220, scale: 300, seesaw: 180, cage: 240 };
 const SHOT = { wide: 1, full: 1.22, medium: 1.62, close: 2.35, detail: 3.0 };
@@ -231,8 +241,10 @@ export function view(S, t) {
   const tau = CLOCK(t), acts = {}, props = {};
   for (const A of Object.values(S.actors)) acts[A.id] = actorState(A, t, tau);
   for (const P of Object.values(S.props)) {
-    const p = { id: P.id, kind: P.kind, s: P.s, dir: P.dir, depth: P.depth, x: keyed(P.x, t), y: keyed(P.y, t), state: keyed(P.st, t), alpha: keyed(P.a, t), x2: P.x2, y2: P.y2, holder: holderAt(P, t) };
-    if (p.holder && acts[p.holder]) { acts[p.holder].held.push(p); p.x = acts[p.holder].x + acts[p.holder].dir * 60; p.y = 300; p.depth = acts[p.holder].depth; } else p.holder = null;
+    const p = { id: P.id, kind: P.kind, s: P.s, dir: P.dir, depth: P.depth, x: keyed(P.x, t), y: keyed(P.y, t), state: keyed(P.st, t), alpha: keyed(P.a, t), x2: P.x2, y2: P.y2, holder: holderAt(P, t), gait: gaitOf(P, t) };
+    if (p.holder && acts[p.holder] && P.on) { const A = acts[p.holder], L = A.h * 0.8 * Math.sin(A.pose.lean || 0);
+      p.x = A.x + A.dir * (L + (P.on === 'head' ? 6 : -26) * A.ks); p.y = carryY(A, P.on) - (A.pose.drop || 0) * (CHAR_H / 290) * A.ks + (A.pose.bob || 0) * 0.6; p.dir = A.dir; p.depth = A.depth + (P.on === 'head' ? 0 : 0.01); p.alpha = Math.min(p.alpha, A.alpha); p.holder = null; }
+    else if (p.holder && acts[p.holder]) { acts[p.holder].held.push(p); p.x = acts[p.holder].x + acts[p.holder].dir * 60; p.y = 300; p.depth = acts[p.holder].depth; } else p.holder = null;
     props[P.id] = p;
   }
   let cam = null, cur = S.shots[0];
@@ -360,8 +372,9 @@ const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩', arNum = (n) => String(n).replace(/\d/g
 const norm = (w) => w.replace(/[^\u0621-\u064A]/g, ''), isKey = (w) => { const n = norm(w); return (D.emphasis || []).some((k) => n === norm(k) || (norm(k).length > 3 && n.includes(norm(k)))); };
 const CAP = () => ({ font: '800 {px}px "Tajawal"', px: 74, maxW: 850, lineWords: 4, lineLetters: 24, ink: '#fff3df', dim: 0.3, key: '#ffc46a', plate: 'rgba(10,8,14,0.52)', edge: null, radius: 30, ...(B.CAP || {}), ...(VIEW.wide ? { px: 58, maxW: 1280, lineWords: 7, lineLetters: 42 } : {}) });
 function phrases(ws) {
-  const out = [], { lineWords, lineLetters } = CAP(); let cur = [];
+  const out = [], { lineWords, lineLetters } = CAP(), told = ws.some((w) => w.br); let cur = [];      // told: tales_common.break_lines has already chosen the lines
   for (const w of ws) {
+    if (told) { cur.push(w); if (w.br) { out.push(cur); cur = []; } continue; }
     const p = cur[cur.length - 1], len = cur.reduce((a, b) => a + b.w.length, 0);
     if (cur.length && (cur.length >= lineWords || len + w.w.length > lineLetters || w.s - p.e > 0.35 || /[.؟?!]$/.test(p.w))) { out.push(cur); cur = []; }
     cur.push(w);

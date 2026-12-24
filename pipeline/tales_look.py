@@ -1,6 +1,6 @@
 """Contact sheets of a story while it is being written: a frame every few seconds, in both formats, no voice.
 
-  tales_look.py <story> [--at 0-40] [--step 2.5] [--only w|r] [--big 12.4]     -> out/tales/look/<story>_{w,r}.jpg
+  tales_look.py <story> [--at 0-40] [--step 2.5] [--only w|r] [--big 12.4] [--style other]     -> out/tales/look/<story>_{w,r}.jpg
 
 --at: a part of the story (seconds of story time); --big: one full-size frame of each format at that time.
 Both sheets show the same story times, whether or not the reel keeps them.
@@ -32,9 +32,9 @@ def main():
     for f, wide in (("w", True), ("r", False)):
         if arg("--only", f) != f:
             continue
-        rd = {"kind": "podcast", "id": sid + f, "style": sb["style"], "fps": 24, "W": 1080, "H": 1920, "thumb_at": PB.thumb_time(sb, dur), "cover": T.COVER,
+        rd = {"kind": "podcast", "id": sid + f, "style": arg("--style", sb["style"]), "fps": 24, "W": 1080, "H": 1920, "thumb_at": PB.thumb_time(sb, dur), "cover": T.COVER,
               "clip_duration": dur, "duration": round(T.COVER + dur + T.TAIL, 3), "title": sb["title"], "series": src["series"], "credit": clip.get("credit", src["credit"]),
-              "emphasis": sb.get("emphasis", []), "cast": sb["cast"], "scenes": sb["scenes"], "words": ws, "audio": {"file": "x"}, **({"format": "wide"} if wide else {})}
+              "emphasis": sb.get("emphasis", []), "cast": sb["cast"], "scenes": sb["scenes"], "words": T.break_lines([dict(w) for w in ws], wide), "audio": {"file": "x"}, **({"format": "wide"} if wide else {})}
         data = out / f"{sid}_{f}.json"
         data.write_text(json.dumps(rd, ensure_ascii=False), encoding="utf-8")
         cmd = ["still", "--t", str(T.COVER + float(big)), "--out", out / f"{sid}_{f}_big"] if big else \

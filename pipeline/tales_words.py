@@ -1,6 +1,7 @@
 """The words of a story with their times (story time), for the storyboard writer: one line per breath.
 
   tales_words.py <story> [--words]      -> data/podcast/<project>/clips/<story>.lines.txt (and printed)
+  tales_words.py <story> --captions     the caption lines of both films exactly as they will be shown (corrections in, hidden words out)
 
   12.35-15.10 (+0.62) خرج من البيت ...      start-end, the silence before the line in seconds, then the words as heard
 `--words` adds the start of every word. ⟦ ⟧ = matches the Quran: heard, never captioned. ‖ = a cut of the recording.
@@ -42,7 +43,24 @@ def lines(sid, each=False):
     return project, [head, *out]
 
 
+def captions(sid):
+    project, clip = T.story(sid)
+    ws, _ = T.words(project, clip, T.board(project, sid))
+    for name, wide in (("16:9 film", True), ("9:16 film", False)):
+        print(f"== {name}")
+        cur = []
+        for w in T.break_lines([dict(w) for w in ws], wide):
+            if not w.get("hide"):
+                cur.append(w)
+                if w.get("br"):
+                    print(f"{cur[0]['s']:7.2f}  {' '.join(x['w'] for x in cur)}")
+                    cur = []
+
+
 if __name__ == "__main__":
+    if "--captions" in sys.argv:
+        captions(sys.argv[1])
+        sys.exit()
     project, L = lines(sys.argv[1], "--words" in sys.argv)
     f = ROOT / "data" / "podcast" / project / "clips" / f"{sys.argv[1]}.lines.txt"
     f.parent.mkdir(parents=True, exist_ok=True)

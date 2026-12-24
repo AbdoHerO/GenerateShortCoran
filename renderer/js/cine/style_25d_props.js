@@ -1,7 +1,7 @@
 // cinematic_25d backend: props. Own painted drawings (OWN) plus every other prop of the old catalogue through K.oldProp;
 // all pass through sprite(): form, canvas grain, the light of the place, rim light, then what shines by itself (EMIT).
 // Units: world px (a standing man is 540), origin at the foot, up = -y. No text: screens, signs and pages stay blank.
-import { TAU, clamp, lerp, rng, cv, mixc, lt, dk, rgba, L3, addL, css, blob, box, poly, smooth, oval, mat, block, post, line, fade, shadow, grainOver, tree, leaves } from './style_25d_paint.js';
+import { WIDE, TAU, clamp, lerp, rng, cv, mixc, lt, dk, rgba, L3, addL, css, blob, box, poly, smooth, oval, mat, block, post, line, fade, shadow, grainOver, tree, leaves } from './style_25d_paint.js';
 const WOOD = '#8a5a3a', BRASS = '#c79a4e', IRON = '#3a383f', GLOW = '#ffc676';
 const S1 = (n) => rng(n * 977 + 13);
 export const BOX = { phone: [-60, -100, 70, 20], laptop: [-110, -210, 180, 20], door: [-190, -640, 190, 20], lamp: [-110, -460, 110, 16], plant: [-190, -340, 190, 16], clock: [-80, -150, 80, 14], cup: [-40, -110, 50, 14], book: [-120, -120, 120, 16], bed: [-310, -270, 310, 16],
@@ -73,11 +73,26 @@ export function lampOf(p) { const s = p.s, k = clamp(p.state); switch (p.kind) {
 
 // ---------------------------------------------------------------- rim light on a finished sprite: a thin edge on the lit side
 export function rim(c, x, rs) {
+  if (WIDE) return rimWide(c, x, rs.filter((r) => r[3] >= 0.03));
   const w = c.width, h = c.height; for (const [dx, dy, col, a, b] of rs) { if (a < 0.03 || w < 4) continue; const t = cv(w, h), y = t.getContext('2d'); y.drawImage(c, 0, 0); y.globalCompositeOperation = 'source-in'; y.fillStyle = col; y.fillRect(0, 0, w, h); y.globalCompositeOperation = 'destination-out'; y.drawImage(c, dx, dy);
     x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = Math.min(1, a); if (b > 0.7) x.filter = `blur(${b.toFixed(1)}px)`; x.drawImage(t, 0, 0); x.restore(); }
 }
+// the same edges cut at half size from one small copy of the sprite: scaling them up is the softness the blur filter gives above
+function rimWide(c, x, rs) {
+  if (c.width < 4 || !rs.length) return; const w = Math.ceil(c.width / 2), h = Math.ceil(c.height / 2), m = cv(w, h); m.getContext('2d').drawImage(c, 0, 0, w, h);
+  const ts = rs.map(([dx, dy, col]) => { const t = cv(w, h), y = t.getContext('2d'); y.fillStyle = col; y.fillRect(0, 0, w, h); y.globalCompositeOperation = 'destination-in'; y.drawImage(m, 0, 0); y.globalCompositeOperation = 'destination-out'; y.drawImage(m, dx / 2, dy / 2); return t; });
+  x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-atop'; ts.forEach((t, i) => { x.globalAlpha = Math.min(1, rs[i][3]); x.drawImage(t, 0, 0, w * 2, h * 2); }); x.restore();
+}
 // one prop as a lit sprite. sc = screen px per unit; o = {hand, y, dir}. Returns {c, x0, y0, sc}: draw at (x0, y0) with size/sc
+// A wide film keeps the finished sprites of the props that do not depend on time (compared pixel by pixel at several T; STILL0: only at state 0).
+// Scale goes up to the next of 8 steps an octave and the light to 1/64 before anything is painted, so a key always means the same picture.
+const STILL = new Set('phone book dallah chair bench table desk gift suitcase balloon scale sword shield mirror crown cage pedestal glass trashbin contract money hourglass signpost door ladder lightbulb trophy calendar bag stones window frame lamp laptop bed stairs bridge thermometer battery magnet puzzle key lock seesaw moon prayer_rug misbaha lantern book_stand'.split(' ')), STILL0 = new Set(['car', 'plant', 'device', 'ball', 'tv', 'cloud']), DONE = new Map();
 export function sprite(K, kind, st, T, sc, L, o = {}) {
+  if (!WIDE || !(STILL.has(kind) || (st === 0 && STILL0.has(kind)))) return paintSprite(K, kind, st, T, sc, L, o);
+  const n = (v) => Math.round(v * 64) / 64, q = { l: L.l.map(n), r: L.r.map(n), m: L.m.map(n), s: L.s.map(n), rl: [L.rl[0], n(L.rl[1])], rr: [L.rr[0], n(L.rr[1])] }, sq = 2 ** (Math.ceil(Math.log2(sc) * 8) / 8), k = JSON.stringify([kind, st, sq, o, q]);
+  let p = DONE.get(k); if (p) DONE.delete(k); else { p = paintSprite(K, kind, st, 0, sq, q, o); if (DONE.size > 23) DONE.delete(DONE.keys().next().value); } DONE.set(k, p); return p;
+}
+function paintSprite(K, kind, st, T, sc, L, o) {
   const own = OWN[kind], hand = o.hand, f = own ? 1 : hand ? 0.93 : OLD[kind] ?? 1.25, B0 = BOX[kind] || [-150, -330, 150, 14], pad = 6 / sc;
   const b = own ? B0 : [B0[0] * f, B0[1] * f, B0[2] * f, B0[3] * f], hb = own || !hand ? b : [Math.min(-120, b[0]), Math.min(-300, b[1]), Math.max(120, b[2]), 130], q = kind === 'balloon' && hand ? [-150, -640, 150, 60] : hb, w = q[2] - q[0] + 2 * pad, h = q[3] - q[1] + 2 * pad, s = Math.min(sc, 1500 / Math.max(w, h)), c = cv(w * s, h * s), x = c.getContext('2d'), X = q[0] - pad, Y = q[1] - pad;
   const org = () => x.setTransform(s, 0, 0, s, -X * s, -Y * s); org(); x.save(); const oy = { ...o };

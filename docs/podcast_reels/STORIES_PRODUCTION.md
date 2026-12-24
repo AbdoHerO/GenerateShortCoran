@@ -23,7 +23,9 @@ Series name on the films: «قصص حقيقية». Audio in `media/podcast/stori
 ## How it works
 1. **First pass:** `podcast_transcribe.py <project>` (fast model, resumable). 2. **Stories:** read the transcript, list every real story →
    `podcast/<project>/clips.json` (`start`, `end`, `cut` = ranges taken out: programme talk, applause, filler; `credit`; `idea`; `review`), then
-   `podcast_clips.py <project> snap`. 3. **Accurate pass:** `podcast_transcribe.py <project> --clip all`.
+   `tales_snap.py <story> …` puts the start, the end and every cut onto a measured pause and prints each joint: read them aloud.
+3. **Accurate pass:** `podcast_transcribe.py <project> --clip all` (speech that the recogniser jumped over is found by its loudness and listened to again;
+   `--repair` does only that for words that exist).
 4. **Storyboards** (one per story, for both films) and texts (`copy/<story>.json`): writers read `CINEMATIC_STORYBOARD.md`,
    `STORIES_STORYBOARD.md` and the output of `tales_words.py <story> --words`.
 5. **Gate:** `tales_verify.py <story>` must print PASSED. **Look:** `tales_look.py <story>`.
@@ -35,7 +37,8 @@ Series name on the films: «قصص حقيقية». Audio in `media/podcast/stori
 | Script | What it does |
 |---|---|
 | `pipeline/tales_common.py` | the three clocks (recording, story, film), cuts, caption words, reel map |
-| `pipeline/tales_words.py` | words with story times for the writer |
+| `pipeline/tales_snap.py` | cuts onto pauses, joints printed |
+| `pipeline/tales_words.py` | words with story times for the writer; `--captions` = the lines as shown |
 | `pipeline/tales_verify.py` | the gate (rules of `podcast_verify.py` + long films + reel cuts) |
 | `pipeline/tales_look.py` | contact sheets while writing |
 | `pipeline/tales_build.py`, `renderer/tales_render.mjs` | voice, render data, video, cover, preview, review sheet |
