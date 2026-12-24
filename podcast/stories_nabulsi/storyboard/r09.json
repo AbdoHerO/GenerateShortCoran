@@ -772,33 +772,40 @@
    },
    "props": [
     {
-     "id": "c1",
-     "kind": "crate",
+     "id": "cp",
+     "kind": "coop",
+     "x": 480,
+     "depth": 1.1,
+     "state": 0.08
+    },
+    {
+     "id": "k1",
+     "kind": "hen",
      "x": 380,
-     "depth": 0.9,
-     "state": 0
+     "depth": -0.2,
+     "s": 0.78,
+     "look": "chick",
+     "count": 4,
+     "dir": 1,
+     "hidden": true
     },
     {
-     "id": "c2",
-     "kind": "crate",
-     "x": 560,
-     "depth": 0.9,
-     "state": 0
-    },
-    {
-     "id": "c3",
-     "kind": "crate",
-     "x": 470,
-     "y": 128,
-     "depth": 0.9,
-     "state": 0
+     "id": "k2",
+     "kind": "hen",
+     "x": 600,
+     "depth": 0.25,
+     "s": 0.78,
+     "look": "chick",
+     "count": 3,
+     "dir": -1,
+     "hidden": true
     },
     {
      "id": "ln",
      "kind": "lantern",
-     "x": 470,
-     "y": 520,
-     "depth": 0.9,
+     "x": 720,
+     "y": 560,
+     "depth": 1.3,
      "state": 0
     },
     {
@@ -814,6 +821,13 @@
      "who": "A",
      "g": "open",
      "dur": 1.4
+    },
+    {
+     "at": 16.9,
+     "do": "prop",
+     "id": "cp",
+     "state": 1,
+     "dur": 2.3
     },
     {
      "at": 17.0,
@@ -856,6 +870,18 @@
      "who": "A",
      "g": "point",
      "dur": 1.1
+    },
+    {
+     "at": 19.0,
+     "do": "show",
+     "id": "k1",
+     "dur": 0.25
+    },
+    {
+     "at": 19.18,
+     "do": "show",
+     "id": "k2",
+     "dur": 0.25
     }
    ]
   },
@@ -1552,6 +1578,36 @@
      "kind": "bag",
      "held_by": "B1",
      "state": 0.7
+    },
+    {
+     "id": "cp",
+     "kind": "coop",
+     "x": 20,
+     "depth": 2.2,
+     "s": 1.0,
+     "state": 1
+    },
+    {
+     "id": "n1",
+     "kind": "hen",
+     "x": 250,
+     "depth": -0.35,
+     "s": 0.78,
+     "look": "hen",
+     "count": 3,
+     "dir": 1,
+     "hidden": true
+    },
+    {
+     "id": "n2",
+     "kind": "hen",
+     "x": 640,
+     "depth": -0.45,
+     "s": 0.78,
+     "look": "hen",
+     "count": 3,
+     "dir": -1,
+     "hidden": true
     }
    ],
    "beats": [
@@ -1616,10 +1672,22 @@
      "dur": 0.2
     },
     {
+     "at": 35.1,
+     "do": "show",
+     "id": "n1",
+     "dur": 0.25
+    },
+    {
      "at": 35.16,
      "do": "show",
      "id": "b1",
      "dur": 0.2
+    },
+    {
+     "at": 35.28,
+     "do": "show",
+     "id": "n2",
+     "dur": 0.25
     },
     {
      "at": 35.32,
@@ -1841,6 +1909,44 @@
      "depth": 1.0,
      "s": 1.2,
      "state": 0
+    },
+    {
+     "id": "cp",
+     "kind": "coop",
+     "x": 60,
+     "depth": 2.5,
+     "s": 1.0,
+     "state": 1
+    },
+    {
+     "id": "n1",
+     "kind": "hen",
+     "x": 180,
+     "depth": -0.4,
+     "s": 0.78,
+     "look": "hen",
+     "count": 5,
+     "dir": 1
+    },
+    {
+     "id": "n2",
+     "kind": "hen",
+     "x": 560,
+     "depth": -0.45,
+     "s": 0.78,
+     "look": "chick",
+     "count": 5,
+     "dir": -1
+    },
+    {
+     "id": "n3",
+     "kind": "hen",
+     "x": 1190,
+     "depth": 0.3,
+     "s": 0.78,
+     "look": "hen",
+     "count": 3,
+     "dir": -1
     }
    ],
    "beats": [
@@ -2090,6 +2196,62 @@
      "depth": 1.0,
      "s": 1.2,
      "state": 0
+    },
+    {
+     "id": "cp",
+     "kind": "coop",
+     "x": 20,
+     "depth": 2.5,
+     "s": 1.0,
+     "state": 1
+    },
+    {
+     "id": "cq",
+     "kind": "coop",
+     "x": 480,
+     "depth": 2.6,
+     "s": 1.0,
+     "state": 1
+    },
+    {
+     "id": "n1",
+     "kind": "hen",
+     "x": 40,
+     "depth": -0.45,
+     "s": 0.78,
+     "look": "hen",
+     "count": 8,
+     "dir": 1
+    },
+    {
+     "id": "n2",
+     "kind": "hen",
+     "x": 440,
+     "depth": -0.6,
+     "s": 0.78,
+     "look": "chick",
+     "count": 7,
+     "dir": -1
+    },
+    {
+     "id": "n3",
+     "kind": "hen",
+     "x": 1130,
+     "depth": -0.1,
+     "s": 0.78,
+     "look": "hen",
+     "count": 7,
+     "dir": -1
+    },
+    {
+     "id": "n4",
+     "kind": "hen",
+     "x": 860,
+     "depth": 1.9,
+     "s": 0.78,
+     "look": "hen",
+     "count": 5,
+     "dir": -1
     }
    ],
    "beats": [
@@ -2285,6 +2447,62 @@
      "kind": "bag",
      "held_by": "B5",
      "state": 0.5
+    },
+    {
+     "id": "cp",
+     "kind": "coop",
+     "x": 700,
+     "depth": 2.4,
+     "s": 1.0,
+     "state": 1
+    },
+    {
+     "id": "cq",
+     "kind": "coop",
+     "x": 250,
+     "depth": 2.7,
+     "s": 1.0,
+     "state": 1
+    },
+    {
+     "id": "n1",
+     "kind": "hen",
+     "x": 60,
+     "depth": -0.6,
+     "s": 0.78,
+     "look": "hen",
+     "count": 8,
+     "dir": 1
+    },
+    {
+     "id": "n2",
+     "kind": "hen",
+     "x": 560,
+     "depth": -0.65,
+     "s": 0.78,
+     "look": "chick",
+     "count": 7,
+     "dir": -1
+    },
+    {
+     "id": "n3",
+     "kind": "hen",
+     "x": 1190,
+     "depth": 0.6,
+     "s": 0.78,
+     "look": "hen",
+     "count": 7,
+     "dir": -1
+    },
+    {
+     "id": "n4",
+     "kind": "hen",
+     "x": 860,
+     "depth": 1.3,
+     "s": 0.78,
+     "look": "hen",
+     "count": 6,
+     "dir": -1
     }
    ],
    "beats": [
@@ -2770,30 +2988,11 @@
    },
    "props": [
     {
-     "id": "t0",
-     "kind": "bus",
-     "x": -420.0,
-     "y": -132,
-     "depth": 1.45,
-     "s": 1.1,
-     "state": 1
-    },
-    {
-     "id": "t1",
-     "kind": "bus",
-     "x": -1017.08,
-     "y": -132,
-     "depth": 1.45,
-     "s": 1.1,
-     "state": 1
-    },
-    {
-     "id": "t2",
-     "kind": "bus",
-     "x": -1614.16,
-     "y": -132,
-     "depth": 1.45,
-     "s": 1.1,
+     "id": "tr",
+     "kind": "train",
+     "x": -1700,
+     "depth": 1.9,
+     "s": 1.2,
      "state": 1
     },
     {
@@ -2830,35 +3029,25 @@
      "y": 500,
      "depth": 0.7,
      "state": 1
+    },
+    {
+     "id": "n1",
+     "kind": "hen",
+     "x": 560,
+     "depth": -0.5,
+     "s": 0.78,
+     "look": "hen",
+     "count": 4,
+     "dir": 1
     }
    ],
    "beats": [
     {
      "at": 65.25,
      "do": "move",
-     "id": "t0",
-     "x": 1240.0,
+     "id": "tr",
+     "x": 420,
      "dur": 2.9
-    },
-    {
-     "at": 65.25,
-     "do": "move",
-     "id": "t1",
-     "x": 642.92,
-     "dur": 2.9
-    },
-    {
-     "at": 65.25,
-     "do": "move",
-     "id": "t2",
-     "x": 45.83999999999992,
-     "dur": 2.9
-    },
-    {
-     "at": 65.4,
-     "do": "fx",
-     "kind": "smoke",
-     "dur": 4.0
     },
     {
      "at": 65.8,
@@ -3335,6 +3524,34 @@
      "kind": "purse",
      "held_by": "K1",
      "state": 0.6
+    },
+    {
+     "id": "n1",
+     "kind": "hen",
+     "x": 300,
+     "depth": -0.45,
+     "s": 0.78,
+     "look": "chick",
+     "count": 4,
+     "dir": 1
+    },
+    {
+     "id": "n2",
+     "kind": "hen",
+     "x": 1060,
+     "depth": -0.35,
+     "s": 0.78,
+     "look": "hen",
+     "count": 4,
+     "dir": -1
+    },
+    {
+     "id": "cp",
+     "kind": "coop",
+     "x": 230,
+     "depth": 2.3,
+     "s": 1.0,
+     "state": 1
     }
    ],
    "beats": [

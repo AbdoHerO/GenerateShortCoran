@@ -27,9 +27,18 @@
   },
   {
    "id": "m02",
-   "start": 994.22,
+   "start": 994.92,
    "end": 1056.55,
-   "cut": [],
+   "cut": [
+    [
+     1001.22,
+     1004.02
+    ],
+    [
+     1029.62,
+     1034.12
+    ]
+   ],
    "title": "ملح في الماء",
    "style": "cinematic_25d",
    "credit": "الشيخ بدر المشاري",
@@ -38,7 +47,7 @@
    "review": "A popular teaching story, source not known: publish as « it is told »; ash-Shafi'i only heard, not in title or text. Salted water is no advice. No dream of the Prophet ﷺ is shown, only rivers.",
    "publish": "care",
    "status": "words",
-   "duration": 62.3,
+   "duration": 54.33,
    "snapped": true,
    "series": "حكاية وعبرة",
    "series_en": "Tales with a Lesson"
@@ -74,6 +83,10 @@
     [
      1619.68,
      1636.7
+    ],
+    [
+     1689.54,
+     1695.39
     ]
    ],
    "title": "أجرة من تمر",
@@ -84,7 +97,7 @@
    "review": "The Prophet ﷺ, Ali and Fatima are never shown: the work is told by bucket, bricks and dates. Weak chains in known books: owner or scholar decides. The joke about the date stones (no known source) is left out.",
    "publish": "care",
    "status": "words",
-   "duration": 73.5,
+   "duration": 67.63,
    "snapped": true,
    "series": "قصص من السيرة",
    "series_en": "Stories from the Seerah"
@@ -120,7 +133,9 @@
    "publish": "yes",
    "status": "words",
    "duration": 352.0,
-   "snapped": true
+   "snapped": true,
+   "series": "قصص من التراث",
+   "series_en": "Stories from Our Heritage"
   },
   {
    "id": "m06",
@@ -150,6 +165,14 @@
      2911.96
     ],
     [
+     2936.7,
+     2945.74
+    ],
+    [
+     2948.42,
+     2956.32
+    ],
+    [
      2966.22,
      2969.01
     ]
@@ -162,7 +185,7 @@
    "review": "The Prophet ﷺ, Fatima and Aisha are never shown; a father and daughter of today carry the tenderness. The two whispers are sound (al-Bukhari, Muslim). His ﷺ last illness: owner or scholar agrees with the empty room.",
    "publish": "care",
    "status": "words",
-   "duration": 77.4,
+   "duration": 60.42,
    "snapped": true,
    "series": "قصص من السيرة",
    "series_en": "Stories from the Seerah"

@@ -9,6 +9,8 @@ import { PROP, HANG, WALL, HOLD, TOP, card } from './style_3d_props.js';
 import { THINGS } from './style_3d_things.js';
 import { SETS, seatFor } from './style_3d_sets.js';
 import { PLACES } from './style_3d_places.js';
+import { lightwell, WELL } from './style_3d_well.js';
+import { TOYS } from './style_3d_toys.js';
 import { dress } from './style_3d_wide.js';
 import { idlePose, walkPose } from '../puppet.js';
 import { VIEW, FX } from './core.js';
@@ -44,11 +46,11 @@ function mixMood(mood, room) {
 }
 
 // ================================================================ sets, people and props are built when a scene first needs them
-const ALL = { ...SETS, ...PLACES }, sets = {}, people = new Map(), things = new Map(), extrasG = new THREE.Group(), stageG = new THREE.Group(), autoG = new Map();
+const ALL = { ...SETS, ...PLACES, lightwell }, KINDS = { ...THINGS, ...TOYS, ...WELL, ...PROP }, sets = {}, people = new Map(), things = new Map(), extrasG = new THREE.Group(), stageG = new THREE.Group(), autoG = new Map();
 // a scene in which someone lies in the bed of the place gets the place with its bed turned along the stage
 const sleeps = (S) => (S._sleeps ??= Object.values(S.actors).some((A) => A.lie.some(([, q]) => q > 0.5)));
 function getSet(set, S) {
-  const turn = set === 'mountain' ? !!S?.variant?.dry : (set === 'bedroom' || set === 'hospital') && sleeps(S), name = turn ? set + '~' : set; if (sets[name]) return sets[name]; const W = sets[name] = (ALL[set] || SETS.void)(turn); if (WIDE) dress(set, W); W.name = set; W.g.visible = false; scene.add(W.g);
+  const turn = set === 'mountain' ? !!S?.variant?.dry : set === 'old_room' ? !!S?.variant?.plain : (set === 'bedroom' || set === 'hospital') && sleeps(S), name = turn ? set + '~' : set; if (sets[name]) return sets[name]; const W = sets[name] = (ALL[set] || SETS.void)(turn); if (WIDE) dress(set, W); W.name = set; W.g.visible = false; scene.add(W.g);
   for (const p of W.patch || []) { const z = (p.z ?? W.wallZ), t = 1.12, sh = -0.32, n = p.n || 1; W.beam ??= [];
     for (let i = 0; i < n; i++) { const cx = p.x + (i - (n - 1) / 2) * (p.gap || 0), y0 = p.y - p.h / 2, y1 = p.y + p.h / 2, w = p.w / 2, fx = (y) => cx + sh * y * t, fz = (y) => z + y * t;
       const q = (pts4, tex, a, ro) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts4.flat(), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 0, 0, 1, 0], 2)); g.setIndex([0, 2, 1, 1, 2, 3]); const m = new THREE.Mesh(g, addMat('#fff', tex)); m.userData.a = a; m.renderOrder = ro; W.g.add(m); W.beam.push(m); };
@@ -58,8 +60,8 @@ function getSet(set, S) {
 }
 const cnt = {}; const slot = (kind) => `${kind}#${(cnt[kind] = (cnt[kind] || 0) + 1)}`;
 function person(kind, look) { const k = slot(kind + look); let F = people.get(k); if (!F) { people.set(k, F = makePerson(kind, look)); stageG.add(F.root); } F.root.visible = true; return F; }
-function thing(kind) {
-  const k = slot(kind); let T = things.get(k); if (!T) { T = (PROP[kind] || THINGS[kind] || (() => card(kind)))(); T.root = new THREE.Group(); T.root.add(T.g); stageG.add(T.root); T.set?.(0.8, { t: 1, tau: 1, p: { x: 540, y: 0, dir: 1 }, S: { t0: 0, props: {} }, M }); T.root.updateMatrixWorld(true);
+function thing(kind, look = '') {
+  const k = slot(kind + look); let T = things.get(k); if (!T) { T = (KINDS[kind] || (() => card(kind)))(look); T.root = new THREE.Group(); T.root.add(T.g); stageG.add(T.root); T.set?.(0.8, { t: 1, tau: 1, p: { x: 540, y: 0, dir: 1 }, S: { t0: 0, props: {} }, M }); T.root.updateMatrixWorld(true);
     const b = new THREE.Box3(), q = new THREE.Box3(); T.g.traverse((o) => { if (o.isMesh && !(o.material.blending === THREE.AdditiveBlending)) b.union(q.setFromObject(o)); }); T.w = Math.min(2.6, b.max.x - b.min.x); T.d = Math.min(1.4, b.max.z - b.min.z); T.h = b.max.y; T.shadow = blob(T.root, T.w * 1.45 + 0.1, T.d * 1.5 + 0.12, 0.42);
     T.thr = make((q2) => { for (const s of [-1, 1]) q2.add(cyl(0.0045, 0.0045, 6, 5), '#E8DCC4', s * Math.max(0.02, T.w * 0.22), 3, -0.02, { m: 'n', j: 0 }); }, T.root); things.set(k, T); }
   T.root.visible = true; return T;
@@ -70,8 +72,8 @@ const auto = (key, fn) => { const k = slot('auto' + key); let g = autoG.get(k); 
 const T0 = V3(), EL = [[-1, -3], [0, 8], [1, 27], [2, 52]];
 const zOf = (W, d, pad = 0.1) => { const z = -(d || 0) * STEP; return W.room || W.clamp ? Math.max(z, W.wallZ + pad) : z; };
 function setCamera(v, W) {
-  const c = v.cam, z = Math.max(0.3, c.z), D = 6.9 / z ** 0.72, f = 300 * z * D, p = K.clamp(c.pitch, -1, 2); let el = 8; for (let i = 0; i < 3; i++) if (p >= EL[i][0]) el = K.lerp(EL[i][1], EL[i + 1][1], p - EL[i][0]); if (p > -0.5 && p < 0.5) el *= K.lerp(1, 0.6, smooth(1.3, 2.4, z));
-  const yaw = K.clamp(c.side, -1.6, 1.6) * 0.29; el *= Math.PI / 180; T0.set(X(c.x), c.y * PX, zOf(W, c.depth)); cam.position.set(T0.x + D * Math.sin(yaw) * Math.cos(el), Math.max(0.2, T0.y + D * Math.sin(el)), T0.z + D * Math.cos(yaw) * Math.cos(el));
+  const c = v.cam, ln = W.lens?.(c.z), z = Math.max(0.3, c.z) * (ln ? ln[0] : 1), D = 6.9 / z ** 0.72, f = 300 * z * D, p = K.clamp(c.pitch, -1, 2); let el = 8; for (let i = 0; i < 3; i++) if (p >= EL[i][0]) el = K.lerp(EL[i][1], EL[i + 1][1], p - EL[i][0]); if (p > -0.5 && p < 0.5) el *= K.lerp(1, 0.6, smooth(1.3, 2.4, z));
+  const yaw = K.clamp(c.side, -1.6, 1.6) * 0.29; el *= Math.PI / 180; const rw = W.row?.(c.depth); T0.set(X(c.x), c.y * PX + (ln ? ln[1] : 0) + (rw ? rw.y : 0), rw ? rw.z : zOf(W, c.depth)); cam.position.set(T0.x + D * Math.sin(yaw) * Math.cos(el), Math.max(0.2, T0.y + D * Math.sin(el)), T0.z + D * Math.cos(yaw) * Math.cos(el));
   cam.fov = 2 * Math.atan(VH / 2 / f) * 180 / Math.PI; cam.aspect = VW / VH; cam.setViewOffset(VW, VH, 0, OC, VW, VH); cam.lookAt(T0); cam.updateMatrixWorld(true); cam.userData = { yaw, f, D, el }; return cam;
 }
 const _p = V3(), _q = V3(), _w = V3();
@@ -93,6 +95,8 @@ function bedOf(S, W, A, v) {
 const inSky = (v) => TALE && v.set === 'old_town', starry = (S, v) => (inSky(v) ? Math.max(0, ...S.ui.fx.filter((f) => f.kind === 'stars').map((f) => K.env(v.t, f.t0, f.t1, 0.5, 0.6))) : 0);
 // the props whose state the storyboard says
 const given = (S) => (S._given ??= new Set([...(DATA.scenes[S.i].props || []).filter((p) => p.state !== undefined).map((p) => p.id), ...(S.beats || []).filter((b) => b.do === 'prop').map((b) => b.id)]));
+// a prop as the storyboard wrote it: its "look", "count"
+const spec = (S, id) => (S._spec ??= new Map((DATA.scenes[S.i].props || []).map((p) => [p.id, p]))).get(id) || {};
 // who was on his knees before a hug stays there while the two come together (the timeline moves both, which would make him get up and walk)
 function kneeling(S, a, v) {
   const A = S.actors[a.id], H = (A._knelt ??= TALE ? A.gest.filter(([g0, , n]) => n === 'hug' && K.keyed(A.low, g0 - 0.32) > 0.98) : []); if (!H.length) return a;
@@ -114,6 +118,7 @@ function draw(g, S, v) {
 
   // light: one key with shadows, sky and ground, a soft fill, a cool or warm edge from behind, up to three lamps (in a wide film one more at each side)
   if (W.stage) { M.ki = M.ki * 0.75 + 1.15; M.az = K.lerp(M.az, -38, 0.75); M.el = 50; M.hi = M.hi * 0.8 + 0.25; }
+  if (W.row) { M.az *= 0.5; M.el = K.lerp(M.el, 64, 0.8); }   // into the light shaft it falls from above
   const th = M.az * deg, el = M.el * deg; key.color.copy(M.key); key.intensity = M.ki * L; key.target.position.set(T0.x * 0.55, 0.7, room ? -0.9 : -1.2); key.position.set(Math.sin(th) * Math.cos(el), Math.sin(el), Math.cos(th) * Math.cos(el)).multiplyScalar(13).add(key.target.position);
   const sr = room ? (WIDE ? 6.5 : 4.8) : WIDE ? 8.6 : 5.2, st = WIDE ? (room ? 5.5 : 6) : sr; if (key.shadow.camera.right !== sr) { Object.assign(key.shadow.camera, { left: -sr, right: sr, top: st, bottom: -st }); key.shadow.camera.updateProjectionMatrix(); }
   hemi.color.copy(M.sky); hemi.groundColor.copy(M.gnd); hemi.intensity = M.hi * amb; fill.color.copy(M.sky).lerp(M.key, 0.25); fill.intensity = (room ? 0.7 : 0.55) * amb; fill.position.set(-Math.sin(th) * 4, 2.2, 6);
@@ -134,10 +139,11 @@ function draw(g, S, v) {
   const fig = {}, seats = sits(S), byX = (p) => seats.find((s) => Math.abs(s.x - p.x) < 150 && Math.abs(s.depth - p.depth) < 0.9);
   for (const a of v.actors) {
     const bed = bedOf(S, W, S.actors[a.id], v), F = person(a.kind, a.look), near = v.props.find((p) => !p.holder && SEATTOP[p.kind] && Math.abs(p.x - a.x) < 150), top = near ? SEATTOP[near.kind] * near.s + near.y * PX : a.seatH < 30 ? null : (builtIn(W, a.x)?.top ?? 0.33);
-    const work = v.props.find((p) => !p.holder && ['laptop', 'desk', 'table', 'book', 'phone'].includes(p.kind) && (p.x - a.x) * a.dir > 30 && Math.abs(p.x - a.x) < 270 && (p.kind === 'desk' || p.kind === 'table' || p.y > 60)), bs = a.sit > 0 && !near && builtIn(W, a.x), z = K.lerp(zOf(W, a.depth, 0.5) + (near ? 0.02 : 0), bs ? bs.z : 0, bs ? smooth(0, 1, a.sit) : 0);
+    const work = v.props.find((p) => !p.holder && ['laptop', 'desk', 'table', 'book', 'phone'].includes(p.kind) && (p.x - a.x) * a.dir > 30 && Math.abs(p.x - a.x) < 270 && (p.kind === 'desk' || p.kind === 'table' || p.y > 60)), bs = a.sit > 0 && !near && builtIn(W, a.x), row = W.row?.(a.depth), z = row ? row.z : K.lerp(zOf(W, a.depth, 0.5) + (near ? 0.02 : 0), bs ? bs.z : 0, bs ? smooth(0, 1, a.sit) : 0);
     const eg = bed && !near && Math.abs(X(a.x) - bed.x) < 1.4 ? Math.max(a.sit, smooth(0, 0.3, a.lie)) : 0;   // who gets up from the bed sits on its edge
     const tiny = a.gesture === 'hug' && a.ks < 0.8 && v.actors.some((b) => b.gesture === 'hug' && b.ks > 0.8 && Math.abs(b.x - a.x) < 130) ? K.clamp((a.pose.aNear - 0.5) / 0.8) : 0;   // a child in the arms of a grown-up stays in sight
-    posePerson(F, kneeling(S, a, v), S.actors[a.id], v, { x: (eg ? K.lerp(X(a.x), bed.x + 0.12, eg) : X(a.x)) - 0.13 * a.flip * tiny, seat: eg ? bed.y - 0.03 : top, z: eg ? K.lerp(z, bed.z + bed.w / 2 - 0.12, eg) : z + 0.1 * tiny, camYaw: cd.yaw, ride: bs && bs.yaw ? bs : null, bed, surface: work && work.kind !== 'book' && work.kind !== 'phone' ? { y: work.kind === 'laptop' ? work.y * PX + 0.02 : 0.5 + work.y * PX, x: work.x } : null }); fig[a.id] = F; if (W.bob) F.root.position.y += W.bob;
+    posePerson(F, kneeling(S, a, v), S.actors[a.id], v, { x: (eg ? K.lerp(X(a.x), bed.x + 0.12, eg) : X(a.x)) - 0.13 * a.flip * tiny, seat: eg ? bed.y - 0.03 : top, z: eg ? K.lerp(z, bed.z + bed.w / 2 - 0.12, eg) : z + 0.1 * tiny, camYaw: cd.yaw, ride: bs && bs.yaw ? bs : null, bed, surface: work && work.kind !== 'book' && work.kind !== 'phone' ? { y: work.kind === 'laptop' ? work.y * PX + 0.02 : 0.5 + work.y * PX, x: work.x } : null }); fig[a.id] = F; if (W.bob) F.root.position.y += W.bob; if (row) F.root.position.y += row.y + 1.5 * (1 - a.ks);   // (behind a window a child stands on a stool)
+   
     if (a.seatH < 30 && (W.name === 'majlis' || W.name === 'mosque_in')) F.root.position.y += (W.name === 'majlis' ? 0.08 : 0.0) * a.sit; fade(F, a.alpha);
   }
   for (const s of seats) { const has = Object.values(S.props).some((p) => SEATTOP[p.kind] && Math.abs(p.x[0][1] - s.x) < 150); const bd = bedOf(S, W, S.actors[s.id], v); if (has || builtIn(W, s.x) || (bd && Math.abs(X(s.x) - bd.x) < 1.4) || (s.h < 30 && W.name !== 'majlis' && !W.floorSeat)) continue; const kd = s.h < 30 ? 'floor' : v.set, fn = seatFor(kd) || seatFor('bedroom'); if (seats.find((q) => Math.abs(q.x - s.x) < 40) !== s) continue; const q = auto('seat' + kd, fn); q.position.set(X(s.x), 0.012 * (kd === 'floor' ? 1 : 0), zOf(W, s.depth, 0.5)); q.rotation.y = s.dir * (Math.PI / 2 - 0.62) + cd.yaw * 0.35; q.userData.shadow.scale.set(1.35, 1, 1.25); }
@@ -147,15 +153,15 @@ function draw(g, S, v) {
 
   // props
   let lit = null; const place = (p, held) => {
-    const T = thing(p.kind), ks = p.alpha < 1 ? p.alpha * (1 + 0.22 * Math.sin(p.alpha * Math.PI)) : 1; T.g.rotation.set(0, 0, 0); T.g.scale.setScalar(1); T.g.position.set(0, T.up || 0, 0); T.set?.(p.state, { t: v.t, tau: v.tau, p, S, M, held: !!held, given: given(S).has(p.id), sky: TALE && !room && !W.stage }); T.root.scale.setScalar(Math.max(0.001, p.s * ks)); T.root.rotation.set(0, 0, 0); T.shadow.visible = !held; T.thr.visible = false; let z = zOf(W, p.depth, 0.34);
+    const sp = spec(S, p.id), T = thing(p.kind, TOYS[p.kind] ? sp.look : p.kind === 'shoes' ? sp.tone : undefined), ks = p.alpha < 1 ? p.alpha * (1 + 0.22 * Math.sin(p.alpha * Math.PI)) : 1; T.g.rotation.set(0, 0, 0); T.g.scale.setScalar(1); T.g.position.set(0, T.up || 0, 0); T.set?.(p.state, { t: v.t, tau: v.tau, p, S, M, held: !!held, spec: sp, given: given(S).has(p.id), sky: TALE && !room && !W.stage }); T.root.scale.setScalar(Math.max(0.001, p.s * ks)); T.root.rotation.set(0, 0, 0); T.shadow.visible = !held; T.thr.visible = false; let z = zOf(W, p.depth, 0.34);
     if (held) { const F = fig[p.holder], a = v.byId[p.holder], H = HOLD[p.kind] || [0.7, 0.15, 0, 0, 0.04]; heldPoint(F, _w); const yaw = F.root.rotation.y; T.root.scale.multiplyScalar(H[0] * (a.ks < 0.8 ? 0.8 : 1)); T.root.rotation.set(H[2] ? -H[2] * Math.cos(H[3]) : 0, yaw + H[3], 0, 'YXZ'); if (H[2]) T.root.rotation.x = H[3] === Math.PI ? H[2] : -H[2]; if (T.near && yaw > 0) T.root.scale.x *= -1;   // (near: its +x end, the head of a baby, on the side of the viewer)
       _q.set(Math.sin(yaw), 0, Math.cos(yaw)).multiplyScalar(H[4]); T.root.position.copy(_w).add(_q); T.root.position.y -= H[1] * T.root.scale.y / H[0]; if (T.lift) T.root.position.y += T.lift;
       const hs = S.props[p.id].holder, i = hs.reduce((m, h, j) => (h[0] <= v.t ? j : m), 0), pr = i > 0 ? fig[hs[i - 1][1]] : null, u = i > 0 ? K.sm(K.clamp((v.t - hs[i][0]) / 0.28)) : 1; if (pr && u < 1) { heldPoint(pr, _w); _w.y -= H[1] * p.s; T.root.position.lerpVectors(_w, _q.copy(T.root.position), u); }
     } else {
       let y = p.y * PX, wallM = room && z <= W.wallZ + 0.36 && WALL.has(p.kind); const s = byX(p); let yaw = (T.yaw ?? -0.2) * (T.side ? 1 : p.dir); if ((p.kind === 'chair' || p.kind === 'wheelchair') && s) yaw = s.dir * (Math.PI / 2 - 0.62) + cd.yaw * 0.35; else if (p.kind === 'chair') yaw = p.dir * (Math.PI / 2 - 0.75); if (p.kind === 'bench' || p.kind === 'table' || p.kind === 'desk') yaw = -0.08 * p.dir;
       if (p.kind === 'laptop' || p.kind === 'book_stand') { const u = v.actors.filter((a) => Math.abs(a.x - p.x) < 300 && Math.abs(a.depth - p.depth) < 0.9).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0]; yaw = u ? (u.x < p.x ? -1.02 : 1.02) : -0.3 * p.dir; } if (T.side && p.dir < 0) yaw = Math.PI - yaw; if (HANG.has(p.kind)) yaw = -0.08 * p.dir; if (wallM) { yaw = 0; z = W.wallZ + 0.07; }
-      if (T.abs) yaw = 0; if (T.wide) z += 0; T.root.position.set(X(p.x), y, z); const far = TALE && p.kind === 'moon' && !room && !W.stage; T.root.rotation.y = yaw + (wallM || T.abs || T.wide ? 0 : cd.yaw * 0.25);
-      const air = ['sun', 'moon', 'cloud', 'heart'].includes(p.kind), hang = !far && !wallM && HANG.has(p.kind) && (air || p.y > BIGY); T.thr.visible = hang; if (hang) T.thr.position.y = (TOP[p.kind] ?? T.h) - 0.02; T.shadow.visible = !hang && !wallM && !T.abs && !T.wide && !far; T.shadow.material.opacity = T.shadow.userData.a * (0.6 + 0.4 * L) * (T.foot ?? 1); T.shadow.position.y = 0.012 / T.root.scale.y;
+      if (T.abs) yaw = 0; if (T.wide) z += 0; const sw = !T.abs && W.swim?.(X(p.x), y, z, T.h * p.s, v.tau, X(p.x)); if (sw) y += sw[0]; T.root.position.set(X(p.x), y, z); if (sw) T.root.rotation.z = sw[1]; const far = TALE && p.kind === 'moon' && !room && !W.stage; T.root.rotation.y = yaw + (wallM || T.abs || T.wide ? 0 : cd.yaw * 0.25);
+      const air = ['sun', 'moon', 'cloud', 'heart'].includes(p.kind), hang = !far && !wallM && HANG.has(p.kind) && (air || p.y > BIGY) && !(TALE && p.kind === 'window'); T.thr.visible = hang; if (hang) T.thr.position.y = (TOP[p.kind] ?? T.h) - 0.02; T.shadow.visible = !sw && !hang && !wallM && !T.abs && !T.wide && !far; T.shadow.material.opacity = T.shadow.userData.a * (0.6 + 0.4 * L) * (T.foot ?? 1); T.shadow.position.y = 0.012 / T.root.scale.y;
       if (far) { T.root.position.set((p.x - 540) / 2070, Math.tan(K.lerp(5.5, 12, K.clamp((p.y - 500) / 500)) * deg), -1).multiplyScalar(70).add(cam.position); T.root.scale.multiplyScalar(8); T.root.rotation.y = 0; }   // the moon out of doors stands in the sky behind the roofs
       const hs = S.props[p.id].holder, i = hs.reduce((m, h, j) => (h[0] <= v.t ? j : m), 0), pr = i > 0 ? fig[hs[i - 1][1]] : null, u = i > 0 ? K.clamp((v.t - hs[i][0]) / 0.3) : 1; if (pr && u < 1) { heldPoint(pr, _w); T.root.position.lerpVectors(_w, _q.set(X(p.x), y, z), u * u); T.shadow.visible = false; }
     }
@@ -227,7 +233,7 @@ function buildPost() {
 
 export default {
   sets: Object.keys(ALL),
-  fx: { stars: (g, v, e) => { if (!inSky(v)) FX.stars(g, v, e); } },
+  fx: { stars: (g, v, e) => { if (!inSky(v)) FX.stars(g, v, e); }, rain: (g, v, e) => { if (v.set !== 'lightwell') FX.rain(g, v, e); } },   // (the light shaft has its own rain)
   LOOK: { accent: '#FFB547', ink: '#FFF4E2', plate: 'rgba(28,20,30,0.66)', call: '#FFDCA0', mote: '#FFE2B4', bird: '#3A3140', sweep: '#1A1016', cover: '#160E14', good: '#A9DBA0', bad: '#FF8F73' },
   CAP: { ink: '#FFF4E2', key: '#FFB547', plate: 'rgba(28,19,26,0.6)', edge: 'rgba(255,214,150,0.16)', radius: 34 },
   POST: { grain: WIDE ? 0 : 0.035, vignette: 0.4 },   // (a wide picture has its grain already)
