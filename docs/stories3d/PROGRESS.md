@@ -242,3 +242,4 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
   - p1_06 listened to in pieces: both words «المقام مقام» are there. **p6_06 (0.75, «حرقوا» heard as «حرق») sent to the owner's ear**: `out/wip/ibrahim_two_sentences.mp3`. No answer = it stays, with a note for the reviewer.
   - Scenes: town writer Parts 1, 2, 6, 7 (light swells only on his own words, seated men, lamp on the ground), sea writer Parts 3, 4 (shots `minds` and `carved` out, doorway men).
 - **Openings, Musa 1-6 and Yunus 1-6 (recitation versions, one picture every 2 s): no torn joint, no seam;** what the check names is sky between palm leaves, reeds and ropes. Nothing changed, the calendar stays.
+- 15:48: **Film Nuh 3 (reel) exported and accepted** (77.4 s, 20 min, -16.0 LUFS, no black or frozen frames, narration heard back 100 %, sheet seen). Seven of the 14 part films are done (1, 1yt, 2, 2yt, 3, 5, 5yt); `videoyt nuh 3` runs.
