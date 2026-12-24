@@ -1,8 +1,8 @@
-# True stories: progress (generated 2026-12-24 15:12 UTC by `pipeline/tales_progress.py`)
+# True stories: progress (generated 2026-12-24 15:31 UTC by `pipeline/tales_progress.py`)
 
 `built` counts films on this machine (out/ is not committed); `draft` = uploaded to Creative Hub (`publish/ledger_podcast_reels.json`).
 
-**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 46 · uploaded 52 of 72
+**Totals:** stories 36 · accurate words 36 · storyboards PASSED 36 · texts 36 · films built here 48 · uploaded 54 of 72
 
 | id | title | desktop | reel | style | words | gate | texts | desktop film | reel |
 |---|---|---|---|---|---|---|---|---|---|
@@ -12,7 +12,7 @@
 | s04 | زيارة وداع | 155 s | 155 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | s05 | سر في المنور | 89 s | 89 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | s06 | ملعقة ملح | 45 s | 45 s | diorama_3d | yes | PASSED | yes | draft | draft |
-| m01 | خاطب بلا مال | 124 s | 124 s | shadow_play | yes | PASSED | yes | - | - |
+| m01 | خاطب بلا مال | 124 s | 124 s | shadow_play | yes | PASSED | yes | - | built |
 | m02 | ملح في الماء | 54 s | 54 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | m03 | لو زارك الليلة | 92 s | 92 s | diorama_3d | yes | PASSED | yes | - | - |
 | m04 | أجرة من تمر | 68 s | 68 s | shadow_play | yes | PASSED | yes | - | - |
@@ -41,4 +41,4 @@
 | t05 | رقم في المنام | 351 s | 172 s | cinematic_25d | yes | PASSED | yes | - | - |
 | t06 | الحافلة الثانية | 362 s | 175 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | t07 | السجين العشرون | 492 s | 172 s | shadow_play | yes | PASSED | yes | draft | draft |
-| t08 | انتهت المقابلة | 565 s | 167 s | diorama_3d | yes | PASSED | yes | - | built |
+| t08 | انتهت المقابلة | 565 s | 167 s | diorama_3d | yes | PASSED | yes | draft | draft |
