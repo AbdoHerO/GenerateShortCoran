@@ -2,6 +2,7 @@
 // The common props have their own cut; every other one is the old catalogue drawing (parchment skin) tanned into hide.
 // No prop carries text: pages, screens, signs and dials are blank or abstract.
 import { TAU, clamp, lerp, noise1, hash, P, cr, pg, rr, dot, dots, row, almond, star, rosette, diamond, ell, arch, poly, mix, Pen, LN, QN, cv, hide, rng, EDGE, HOLE } from './style_shadow_lib.js';
+import { VIEW } from './core.js';
 
 const MAD = '#B8301C', TEA = '#17807A', SAF = '#E0982A', IND = '#36489A', CREAM = '#F1DFB6', WOOD = '#8A4E26', DARK = '#4A2412', BRASS = '#D89A34', IRON = '#4B3A34', PAPER = '#F6E8C6';
 const c1 = (v, d = 1) => clamp(v ?? d);
@@ -124,7 +125,7 @@ const HANG = { book: 24, gift: 46, money: 28, contract: 70, heart: 60, clock: 10
 export function drawProp(K, g, pr, t, inHand = false) {
   if (pr.kind === 'rope') return; const pen = new Pen(g), st = pr.state ?? 0; pen.lw = 3.2;
   g.save(); if (inHand && HANG[pr.kind]) g.translate(0, HANG[pr.kind]); if (inHand && pr.kind === 'book') g.scale(0.8, 0.8); if (!inHand && pr.kind === 'phone') g.translate(0, -32); if (!inHand && pr.kind === 'misbaha') { g.translate(0, -48); g.scale(1.9, 0.6); }
-  if (pr.kind === 'bars') { for (let i = -5; i <= 5; i++) pen.cut(rr(i * 112 - 13, -1300, 26, 1310, 8), IRON, { holes: dots([[i * 112, -420, 3.5], [i * 112, -820, 3.5]]) }); pen.cut(rr(-620, -1010, 1240, 28, 6), IRON); pen.cut(rr(-620, -70, 1240, 28, 6), IRON); }
+  if (pr.kind === 'bars') { const n = VIEW.wide ? 15 : 5, w = n * 112 + 60; for (let i = -n; i <= n; i++) pen.cut(rr(i * 112 - 13, -1300, 26, 1310, 8), IRON, { holes: dots([[i * 112, -420, 3.5], [i * 112, -820, 3.5]]) }); for (const y of [-1010, -70]) pen.cut(rr(-w, y, 2 * w, 28, 6), IRON); }
   else if (OWN[pr.kind]) OWN[pr.kind](pen, st, t, pr.x, inHand); else tanned(K, g, pr.kind, st, t, inHand);
   g.restore();
 }
