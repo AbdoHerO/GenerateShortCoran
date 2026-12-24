@@ -1,0 +1,49 @@
+"""The wooden ceiling of the hall (ib_hall.py) for a camera that moves, after heal.py (no render): python heal_hall.py <set>/<shot> ...
+The joists stand 10 cm before the boards: where the camera travels, the mesh of the plate broke at every joist and its edge became a stair. So
+ 1. the ceiling is one flat plane at the under side of the joists (the picture stays, only its depth is smooth); it meets the walls without a step;
+ 2. the two long beams under it become a layer of their own (<layer>_n) with a soft edge; behind them the wall and the ceiling go on.
+Run heal.py again first if this has to be done a second time (it takes the layer <layer>_n away)."""
+import json
+import shutil
+import sys
+
+import numpy as np
+import scipy.ndimage as nd
+from PIL import Image
+
+from heal import O, fill
+
+W, D, H = 9.6, 12.4, 4.2                                                            # the room of ib_hall.py
+CEIL, BEAM, BX = H + 0.005, (H - 0.25, 0.15), (-2.75, 2.75)                          # under side of the joists; under side and half width of a beam; where they are
+
+
+def flat(place):
+    d = O / place; meta = json.loads((d / "meta.json").read_text()); L = meta["layers"]; n = "hall" if "hall" in L else "back"
+    if f"{n}_n" in L:
+        raise SystemExit(f"{place}: done already, run heal.py first")
+    a = np.asarray(Image.open(d / f"{n}.png").convert("RGBA")).astype(float); e = np.asarray(Image.open(d / f"{n}_d.png").convert("RGB")).astype(np.int64); h, w = a.shape[:2]
+    z = meta["near"] * 65535 / np.maximum(e[..., 0] * 256 + e[..., 1], 1); P, F, R, U = (np.array(meta[k]) for k in "pfru"); tx, ty = meta["tan"]
+    sx = (np.arange(w) / w * 2 - 1)[None, :, None]; sy = (1 - np.arange(h) / h * 2)[:, None, None]; ray = F + sx * tx * R + sy * ty * U; q = P + z[..., None] * ray; al = a[..., 3] > 127    # as in set3d.js
+    inside = al & (np.abs(q[..., 0]) < W / 2 + 0.3) & (q[..., 1] > -0.3) & (q[..., 1] < D + 0.3)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        hit = lambda axis, v: np.where((v - P[axis]) / ray[..., axis] > 0, (v - P[axis]) / ray[..., axis], np.inf)
+        top = hit(2, CEIL); room = np.minimum.reduce([top, hit(0, -W / 2), hit(0, W / 2), hit(1, 0.0 if F[1] < 0 else D)])
+        N = np.zeros(al.shape, bool); own = z.copy()                                   # own: the smooth sides of the beam itself
+        for x in BX:
+            t = np.stack([(np.array(c) - P) / ray for c in ((x - BEAM[1], 0.0, BEAM[0]), (x + BEAM[1], D, CEIL))]); near, far = t.min(0).max(-1), t.max(0).min(-1); on = al & (near < far) & (near > 0) & (np.abs(z - near) < 0.10) & (np.abs(P[1] + near * ray[..., 1] - (0.0 if F[1] < 0 else D)) > 0.02); N |= on; own[on] = near[on]
+    N = nd.binary_closing(nd.binary_opening(N, iterations=2), iterations=4) & al; new = z.copy(); up = inside & (q[..., 2] >= CEIL - 0.03) & ~N; new[up] = np.minimum(top, 1e3)[up]
+    if not (d / f"{n}_d_raw.png").exists():
+        shutil.copy2(d / f"{n}_d.png", d / f"{n}_d_raw.png")
+
+    def save(name, rgba, dist):
+        v = np.clip(np.round(meta["near"] / dist * 65535), 0, 65535).astype(np.int64)
+        Image.fromarray(np.clip(rgba, 0, 255).round().astype(np.uint8), "RGBA").save(d / f"{name}.png"); Image.fromarray(np.dstack([v >> 8, v & 255, e[..., 2]]).astype(np.uint8)).save(d / f"{name}_d.png")
+    _, i = nd.distance_transform_edt(~N, return_indices=True); i = tuple(i); soft = np.where(N, 255.0, 0.0); soft = np.clip(2 * nd.gaussian_filter(soft, 1.0) - 255, 0, 255)    # the edge fades inwards: no wall in it
+    save(f"{n}_n", np.dstack([a[..., :3][i], soft]), own[i])
+    bad = nd.binary_dilation(N, iterations=4) & al; rgb = fill(a[..., :3], al & ~bad, bad); new[bad] = np.minimum(room, 1e3)[bad]; save(n, np.dstack([rgb, a[..., 3]]), new)
+    L.insert(L.index(n) + 1, f"{n}_n"); (d / "meta.json").write_text(json.dumps(meta)); print(place, n, f"ceiling {up.mean() * 100:.1f} %", f"beams {N.mean() * 100:.1f} %", flush=True)
+
+
+if __name__ == "__main__":
+    for k in sys.argv[1:]:
+        flat(k)
