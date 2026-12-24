@@ -33,9 +33,9 @@ function curtain(p, x, w, yt, yb, col, s = 1) {
 const FOOT = WD ? 640 : 0;
 function skyline(p, seed, o = {}) {
   if (WD && o.x0 === undefined) skyline(p, seed + 500, { ...o, x0: -3200, x1: -1640 });
-  const R = rng(seed), [h0, h1] = o.h || [180, 520], col = o.col || MUD, holes = new Path2D(), lit = new Path2D();
+  const R = rng(seed), [h0, h1] = o.h || [180, 520], col = o.col || MUD, holes = new Path2D(), lit = new Path2D(), foot = o.foot ?? FOOT;
   for (let x = o.x0 ?? -1500; x < (o.x1 ?? (WD ? 4000 : 2700));) {
-    const w = 90 + R() * 130, h = h0 + R() * (h1 - h0), top = [[x, FOOT]]; if (R() > 0.45) { top.push([x, -h]); for (let q = x; q < x + w - 14; q += 26) top.push([q, -h], [q, -h - 13], [q + 13, -h - 13], [q + 13, -h]); top.push([x + w, -h]); } else top.push([x, -h], [x + w * 0.2, -h], [x + w * 0.2, -h - 30], [x + w * 0.62, -h - 30], [x + w * 0.62, -h], [x + w, -h]); top.push([x + w, FOOT]);
+    const w = 90 + R() * 130, h = h0 + R() * (h1 - h0), top = [[x, foot]]; if (R() > 0.45) { top.push([x, -h]); for (let q = x; q < x + w - 14; q += 26) top.push([q, -h], [q, -h - 13], [q + 13, -h - 13], [q + 13, -h]); top.push([x + w, -h]); } else top.push([x, -h], [x + w * 0.2, -h], [x + w * 0.2, -h - 30], [x + w * 0.62, -h - 30], [x + w * 0.62, -h], [x + w, -h]); top.push([x + w, foot]);
     p.cut(pg(...top), mix(col, R() > 0.5 ? CLAY : '#C08A50', 0.4 * R())); if (o.dome && R() > 0.72) p.cut(cr([x + w * 0.22, -h, 1], [x + w * 0.2, -h - w * 0.22], [x + w * 0.5, -h - w * 0.52, 1], [x + w * 0.8, -h - w * 0.22], [x + w * 0.78, -h, 1]), col);
     for (let y = -h + 40; y < -60; y += 58) for (let q = x + 18; q < x + w - 24; q += 34) { const r = R(); if (r > 0.4) { const a = P((k) => arch(k, q, q + 14, y + 26, y + 9, y)); holes.addPath(a); if (r > 0.62) lit.addPath(a); } } x += w + (R() > 0.8 ? 30 + R() * 60 : 2);
   }
@@ -241,4 +241,4 @@ export const SETS = {
   },
 };
 // the pieces the wide dressing is cut from
-export { win, curtain, palm, lattice, cushion, pot, crate, leafyFore, swing, swingHalo, circ, MAD, TEA, SAF, IND, CREAM, WOOD, DARK, BRASS, IRON, MUD, CLAY, LEAF, WARM };
+export { win, curtain, palm, lattice, cushion, pot, crate, leafyFore, swing, swingHalo, dunes, skyline, band, starRow, circ, WD, X0, XW, MAD, TEA, SAF, IND, CREAM, WOOD, DARK, BRASS, IRON, MUD, CLAY, LEAF, WARM };

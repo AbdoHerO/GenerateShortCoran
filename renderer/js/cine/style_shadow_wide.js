@@ -218,12 +218,19 @@ const WIDE = {
       2.2: (p) => { p.cut(rr(-590, -660, 262, 664, 6), '#7A6A58'); p.cut(rr(-572, -642, 226, 646, 4), '#8FAA9E'); pane(p, -494, -560, 70, 150); p.cut(rr(-398, -320, 34, 12, 4), IRON, { lw: 2 }); p.cut(rr(-572, -120, 226, 60, 3), '#6E8A80', { lw: 2 }); p.cut(rr(-240, -760, 150, 190, 6), '#7A6A58'); p.cut(rr(-226, -746, 122, 162, 3), CREAM); for (const [a, c] of [[-0.5, TEA], [0.5, '#5E9A90']]) p.cut(cr([-165, -608, 1], [-165 + a * 60, -650], [-165 + a * 64, -710], [-165, -690]), c, { lw: 2 });
         win(p, 1330, 1600, -400, -860, { n: 1, square: 1, frame: '#7A6A58' }); p.cut(rr(1290, -330, 360, 16, 3), '#7A6A58'); for (const [x, c] of [[1330, TEA], [1400, CREAM], [1450, MAD], [1530, CREAM], [1590, TEA]]) p.cut(rr(x, -370 - (x % 3) * 8, 34, 42 + (x % 3) * 8, 5), c, { lw: 2 }); },
       0.3: (p) => {
-        // a drip stand by the bed, a chair for the visitor, a basin
+        // a drip stand by the bed with the monitor on its arm, a chair for the visitor, a basin
+        p.cut(rr(1012, -462, 146, 112, 10), '#5E6E62'); p.cut(rr(1024, -450, 122, 88, 5), '#1E3A34', { lw: 2.4 }); p.lit(rr(1024, -450, 122, 88, 5), '#3FA080', 0.3); p.cut(rr(1076, -350, 20, 20, 3), IRON, { lw: 2 });
         p.cut(rr(1148, -470, 9, 460, 3), IRON); p.line(QN(1152, -470, 1152, -500, 1184, -492), '#3A2A24', 6); p.line(QN(1152, -470, 1152, -500, 1120, -492), '#3A2A24', 6); p.cut(cr([1164, -486, 1], [1204, -486, 1], [1202, -400], [1184, -384, 1], [1166, -400]), '#CFE0D6', { holes: dots([[1184, -450, 4], [1184, -430, 3]]) }); p.line(P((q) => { q.moveTo(1184, -384); q.bezierCurveTo(1190, -300, 1120, -280, 1060, -210); }), '#3A2A24', 3, 0.7); p.cut(rr(1112, -14, 80, 12, 5), IRON);
         shift(p, 1360, 0, () => { p.cut(rr(-70, -118, 140, 20, 7), '#4E8F88'); p.cut(rr(52, -290, 20, 190, 8), '#4E8F88', { holes: dots([[62, -250, 3.4], [62, -220, 3.4]]) }); for (const x of [-62, 54]) p.cut(rr(x, -98, 11, 98, 3), IRON); });
         plant(p, -120, 1.2, '#8A7058', 43); p.cut(rr(-440, -150, 200, 26, 9), '#79ADA2'); for (const x of [-426, -264]) p.cut(rr(x, -124, 10, 124, 3), IRON); p.cut(rr(-440, -300, 200, 80, 10), '#79ADA2', { holes: P((q) => { for (let i = 0; i < 5; i++) diamond(q, -404 + i * 32, -260, 6, 12); }) }); for (const x of [-426, -264]) p.cut(rr(x, -230, 10, 90, 3), IRON);
       },
     },
+    live(h) {
+      // the line of the monitor runs, the drip falls, a slow fan of light sways in the curtain
+      h.at(0.3, (p) => { const t = h.tau, x0 = 1034, w = 102; p.line(P((q) => { for (let i = 0; i <= 40; i++) { const u = i / 40, b = (((u * 2.2 - t * 0.55) % 1) + 1) % 1, y = -402 - (b < 0.08 ? 7 * Math.sin(b * 39) : b > 0.16 && b < 0.2 ? -9 : b >= 0.2 && b < 0.26 ? 34 * (1 - Math.abs(b - 0.23) / 0.03) : b > 0.38 && b < 0.5 ? 9 * Math.sin((b - 0.38) * 26) : 0); q[i ? 'lineTo' : 'moveTo'](x0 + u * w, y); } }), '#9BE8B4', 4); const k = (t * 0.9) % 1; if (k < 0.7) p.cut(circ(1184, -396 + 26 * k * k, 3), '#E8F6F0', { lw: 0, flat: 1 }); });
+      h.at(2.2, (p) => { for (let i = 1; i < 9; i++) { const x = 762 + i * 48 + 5 * Math.sin(h.tau * 0.7 + i * 0.6); p.line(QN(762 + i * 48, -900, x + 4, -560, x, -222), '#1E4A46', 4, 0.22); } });
+    },
+    halos: [[1086, -400, 0.3, 190, '#8FE8B8', 0.3, 'pool', 0.8]],
     floor(h) { h.tiles(10, 0.16); }, beams: [[1350, 1580, -790, 2.2, -260]],
     fore(p) { for (let i = 0; i < 3; i++) p.cut(cr([-640 + i * 90, -1300, 1], [-540 + i * 90, -1300, 1], [-560 + i * 86, -500], [-550 + i * 84, 420, 1], [-640 + i * 84, 420, 1], [-626 + i * 86, -500]), '#2E5650'); leafyFore(p, 1550, 160, 1.4, 27); },
   },
@@ -247,7 +254,11 @@ const WIDE = {
     fore(p) { lanternBody(p, -330, -860, 1.7); p.line(LN([-330, -1200], [-330, -990]), '#2A1208', 5); },
   },
   void: {
-    add: { 3: (p) => { quiet(p, 0.06, () => { for (const [x, y] of [[-600, -400], [1690, -470]]) { p.line(P((q) => star(q, x, y, 330, 284, 16)), '#5A2A12', 5, 0.4); p.cut(P((q) => rosette(q, x, y, 200, 16)), '#A8683A', { lw: 2 }); for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU; p.cut(P((q) => star(q, x + Math.cos(a) * 270, y + Math.sin(a) * 270, 15, 7)), '#A8683A', { lw: 2 }); } } }); } },
+// the rosette of the portrait would stand behind the head of whoever is in the middle, like a halo: here two half ones grow
+    // from the curtains, a garland of small stars hangs between them, and the middle stays empty
+    replace: { 3: (p) => { quiet(p, 0.06, () => {
+      for (const x of [-780, 1860]) { const y = -430; for (const R of [660, 520]) p.line(P((q) => star(q, x, y, R, R * 0.86, 16)), '#5A2A12', 5, 0.5); p.cut(P((q) => rosette(q, x, y, 430, 16)), '#A8683A', { lw: 2 }); p.line(P((q) => star(q, x, y, 300, 126, 8)), '#5A2A12', 5, 0.6); for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU; p.cut(P((q) => star(q, x + Math.cos(a) * 590, y + Math.sin(a) * 590, 28, 13)), '#A8683A', { lw: 2 }); } }
+      const y = (x) => -930 + 170 * (1 - ((x - 540) / 760) ** 2); p.line(P((q) => { for (let x = -220; x <= 1300; x += 40) q[x > -220 ? 'lineTo' : 'moveTo'](x, y(x)); }), '#5A2A12', 3.4, 0.5); for (let i = 0; i < 13; i++) { const x = -160 + i * 116.7, d = i % 2 ? 40 : 74; p.line(LN([x, y(x)], [x, y(x) + d - 20]), '#5A2A12', 3, 0.5); p.cut(P((q) => star(q, x, y(x) + d, i % 2 ? 17 : 26, i % 2 ? 8 : 12)), '#A8683A', { lw: 2 }); } }); } },
     fore(p) { for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const x = 540 + s * (1150 - i * 62); p.cut(cr([x - 70, -1300, 1], [x + 70, -1300, 1], [x + 44, -500], [x + 58, 500, 1], [x - 58, 500, 1], [x - 44, -500]), ['#1E0D07', '#2A120A', '#3A180C'][i]); } },
   },
 };
@@ -265,3 +276,5 @@ export function dress(SETS) {
     S.live = both(S.live, W.live); if (W.floor) S.floor = W.floor; if (W.fore) S.fore = W.fore; if (W.da) S.ground = { ...S.ground, da: W.da, walk: S.ground.da }; if (W.sun) S.sun = W.sun; if (W.halos) S.halos = [...(S.halos || []), ...W.halos]; if (W.beams) S.beams = [...(S.beams || []), ...W.beams];
   }
 }
+// (pieces that style_shadow_places.js uses too)
+export { shift, pane, door, chest, plant, dallah, lantern, mashrabiya, shrub, sack };

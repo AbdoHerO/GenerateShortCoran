@@ -1,8 +1,10 @@
 // shadow_play backend: props as translucent leather. drawProp draws at the origin (floor point, up is -y, 1 unit = 1 px at s = 1).
 // The common props have their own cut; every other one is the old catalogue drawing (parchment skin) tanned into hide.
 // No prop carries text: pages, screens, signs and dials are blank or abstract.
-import { TAU, clamp, lerp, noise1, hash, P, cr, pg, rr, dot, dots, row, almond, star, rosette, diamond, ell, arch, poly, mix, Pen, LN, QN, cv, hide, rng, EDGE, HOLE } from './style_shadow_lib.js';
+import { TAU, clamp, lerp, noise1, hash, P, cr, pg, rr, dot, dots, row, almond, star, rosette, diamond, ell, arch, poly, mix, Pen, LN, QN, cv, hide, EDGE, HOLE } from './style_shadow_lib.js';
 import { VIEW } from './core.js';
+import { OBJECT_BOX, OBJECT_HAND_BOX, gait } from '../podcast_world.js';
+import { camel, hearth } from './style_shadow_things.js';
 
 const MAD = '#B8301C', TEA = '#17807A', SAF = '#E0982A', IND = '#36489A', CREAM = '#F1DFB6', WOOD = '#8A4E26', DARK = '#4A2412', BRASS = '#D89A34', IRON = '#4B3A34', PAPER = '#F6E8C6';
 const c1 = (v, d = 1) => clamp(v ?? d);
@@ -108,12 +110,28 @@ const OWN = {
   shield(p) { p.cut(circ(0, -100, 96), MAD, { holes: P((q) => { for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU; dot(q, Math.cos(a) * 82, -100 + Math.sin(a) * 82, 4); } }) }); p.cut(circ(0, -100, 66), BRASS, { holes: P((q) => { for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; almond(q, Math.cos(a) * 44, -100 + Math.sin(a) * 44, 32, 7, a); } }) }); p.cut(circ(0, -100, 21), DARK, { holes: P((q) => star(q, 0, -100, 11, 5)) }); },
   puzzle(p, st) { const g = 46 * (1 - clamp(st)), K = (x, y, s) => [[x, y - 12], [x + s * 10, y - 12], [x + s * 14, y - 24], [x + s * 32, y - 20], [x + s * 36, y], [x + s * 32, y + 20], [x + s * 14, y + 24], [x + s * 10, y + 12], [x, y + 12]]; const L = -g, R = g; p.cut(pg([R, -160], [R + 118, -160], [R + 118, -28], [R, -28], ...K(R, -94, 1).reverse()), TEA, { holes: P((q) => star(q, R + 80, -94, 15, 7)) }); p.cut(P((q) => { q.moveTo(L - 118, -160); q.lineTo(L, -160); for (const k of K(L, -94, 1)) q.lineTo(...k); q.lineTo(L, -28); q.lineTo(L - 118, -28); q.closePath(); }), SAF, { holes: P((q) => star(q, L - 62, -94, 15, 7)) }); },
   contract(p) { p.cut(cr([-62, -168, 1], [62, -168, 1], [58, -80], [64, 0, 1], [-62, 0, 1], [-66, -80]), PAPER); for (let i = 0; i < 6; i++) p.line(LN([-44, -146 + i * 17], [42 - (i % 2) * 22, -146 + i * 17]), '#A9824C', 4); p.line(P((q) => { q.moveTo(-36, -28); q.bezierCurveTo(-18, -52, -8, -8, 6, -34); q.bezierCurveTo(14, -46, 20, -18, 30, -30); }), IND, 4); p.cut(P((q) => star(q, 40, -22, 15, 12, 10)), MAD, { lw: 2 }); },
+  camel(p, st, t) { const q = gait(st); camel(p, t, clamp(q.state), q.on ? q.u : null); },
+  fire(p, st, t) { p.g.save(); p.g.scale(1.45, 1.45); hearth(p, t, c1(st)); if (st > 0.1) for (let i = 0; i < 7; i++) { const u = (t * 0.32 + hash(i, 7)) % 1; p.g.globalAlpha = (1 - u) * c1(st); p.cut(circ(-50 + 100 * hash(i, 8) + 14 * Math.sin(t * 2 + i * 2), -60 - u * 210, 3.4 * (1 - u * 0.5)), '#FFB03C', { lw: 0, flat: 1 }); } p.g.restore(); },
 };
+// the door of an old house: planks and iron nails under a striped arch of stone, the lit room behind it when it opens
+function oldDoor(p, st) {
+  const o = clamp(st), A = (w, h, ys = -390) => P((q) => arch(q, -w, w, 2, ys, h)), cy = -390; p.cut(A(142, -636, -394), '#A5754A', { holes: P((q) => { for (let y = -36; y > -380; y -= 58) for (const s of [-1, 1]) diamond(q, s * 124, y, 5, 11); }) });
+  for (let i = 0; i < 13; i++) { const a = (k) => Math.PI + (k / 13) * Math.PI, B = (k, r) => [Math.cos(a(k)) * r, cy + Math.sin(a(k)) * r * 1.68]; p.cut(pg(B(i, 112), B(i, 138), B(i + 0.88, 138), B(i + 0.88, 112)), i % 2 ? '#D8A868' : '#A85A32', { lw: 2 }); }
+  p.cut(rr(-152, -10, 304, 14, 4), '#8A6240', { lw: 2.6 }); p.cut(A(108, -574), mix('#2A130A', '#FFC468', o), { flat: 1, lw: 2.6 });
+  p.g.save(); p.g.clip(A(108, -574)); if (o > 0.05) { p.g.globalAlpha *= 0.55 * o; p.cut(rr(-110, -70, 220, 74), '#C98A48', { lw: 0, flat: 1 }); p.cut(P((q) => arch(q, -84, 14, -70, -300, -390)), '#D99A4C', { lw: 2, flat: 1 }); p.cut(P((q) => arch(q, -66, -4, -70, -290, -366)), '#FFE6A8', { lw: 0, flat: 1 }); p.g.globalAlpha = 1; } p.g.translate(108, 0); p.g.transform(1 - 0.8 * o, 0.06 * o, 0, 1, 0, 0); p.g.translate(-108, 0);
+  p.cut(A(108, -574), '#7A4322'); p.line(P((q) => { for (let x = -72; x < 108; x += 36) { q.moveTo(x, 0); q.lineTo(x, -574); } }), EDGE, 3, 0.75); for (const y of [-70, -250, -420]) p.cut(rr(-110, y - 13, 220, 26, 4), '#4A2412', { lw: 2.2, holes: dots(row(-92, 92, y, 26), 3.6) }); p.punch(P((q) => { rosette(q, 0, -335, 40); for (const x of [-54, 54]) diamond(q, x, -160, 9, 20); })); p.line(circ(-74, -196, 15), EDGE, 9); p.line(circ(-74, -196, 15), BRASS, 5); p.cut(circ(-74, -214, 8), BRASS, { lw: 2 }); p.g.restore();
+}
 const HOLES = { sword: [], shield: [[-52, -100, 5], [52, -100, 5], [0, -152, 5], [0, -48, 5], [-37, -137, 4], [37, -137, 4], [-37, -63, 4], [37, -63, 4]], toolbox: [[-70, -40, 4], [-40, -40, 4], [0, -40, 6], [40, -40, 4], [70, -40, 4]], device: [[70, -140, 3], [58, -36, 3], [70, -36, 3], [82, -36, 3]], trashbin: [[-40, -156, 3], [0, -156, 3], [40, -156, 3]], bottle: [[0, -70, 12], [-20, -40, 4], [20, -40, 4], [-20, -100, 4], [20, -100, 4]], battery: [], magnet: [[0, -190, 5], [-48, -170, 4], [48, -170, 4]], puzzle: [], seesaw: [[0, -26, 6]], bridge: [], chain: [], stones: [], thermometer: [], circles: [] };
 export const OWN_KINDS = Object.keys(OWN);
 
 // ---------------------------------------------------------------- the old catalogue, tanned into hide
 let OC, OX;
+// the things of the true stories: drawn in units of a man of 290 (in the hand 580), so they get the size they have beside him
+function object(K, g, kind, st, t, hand) {
+  const b = (hand ? OBJECT_HAND_BOX : OBJECT_BOX)[kind], u = 1.862, v = hand ? 0.931 : u, m = g.getTransform(), k = Math.min(2.6, Math.hypot(m.a, m.b), 2600 / ((b[2] - b[0]) * v)), X = b[0] * v, Y = b[1] * v, w = (b[2] - b[0]) * v, h = (b[3] - b[1]) * v; if (!OC || OC.width < w * k || OC.height < h * k) { OC = cv(Math.max(w * k, OC?.width || 0), Math.max(h * k, OC?.height || 0)); OX = OC.getContext('2d'); }
+  const x = OX, at = (s) => x.setTransform(k * s, 0, 0, k * s, -X * k, -Y * k); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, w * k + 2, h * k + 2); at(u); K.oldProp(x, kind, st, t, 'parchment', 1, hand);
+  at(1); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = 0.2; x.fillStyle = hide('#8A4A20'); x.fillRect(X, Y, w, h); x.globalAlpha = 1; g.drawImage(OC, 0, 0, w * k, h * k, X, Y, w, h);
+}
 function tanned(K, g, kind, st, t, inHand) {
   const m = g.getTransform(), k = Math.min(2.6, Math.hypot(m.a, m.b)), bw = 720 * k, bh = 640 * k; if (!OC || OC.width < bw || OC.height < bh) { OC = cv(Math.max(bw, OC?.width || 0), Math.max(bh, OC?.height || 0)); OX = OC.getContext('2d'); }
   const x = OX, ox = 360 * k, oy = 560 * k; x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, bw + 2, bh + 2); x.setTransform(k, 0, 0, k, ox, oy); K.oldProp(x, kind, st, t, 'parchment', 1, false);
@@ -122,18 +140,21 @@ function tanned(K, g, kind, st, t, inHand) {
 }
 // props carried at the end of a hanging arm hang from the hand; the rest stand on it
 const HANG = { book: 24, gift: 46, money: 28, contract: 70, heart: 60, clock: 100, calendar: 110, ball: 38, shield: 100, lightbulb: 50, suitcase: 146, toolbox: 108, lantern: 330, bag: 168, cage: 350 };
-export function drawProp(K, g, pr, t, inHand = false) {
-  if (pr.kind === 'rope') return; const pen = new Pen(g), st = pr.state ?? 0; pen.lw = 3.2;
+export function drawProp(K, g, pr, t, inHand = false, old = false) {
+  if (pr.kind === 'rope') return; const pen = new Pen(g), st = K.st(pr) ?? 0; pen.lw = 3.2;
   g.save(); if (inHand && HANG[pr.kind]) g.translate(0, HANG[pr.kind]); if (inHand && pr.kind === 'book') g.scale(0.8, 0.8); if (!inHand && pr.kind === 'phone') g.translate(0, -32); if (!inHand && pr.kind === 'misbaha') { g.translate(0, -48); g.scale(1.9, 0.6); }
   if (pr.kind === 'bars') { const n = VIEW.wide ? 15 : 5, w = n * 112 + 60; for (let i = -n; i <= n; i++) pen.cut(rr(i * 112 - 13, -1300, 26, 1310, 8), IRON, { holes: dots([[i * 112, -420, 3.5], [i * 112, -820, 3.5]]) }); for (const y of [-1010, -70]) pen.cut(rr(-w, y, 2 * w, 28, 6), IRON); }
-  else if (OWN[pr.kind]) OWN[pr.kind](pen, st, t, pr.x, inHand); else tanned(K, g, pr.kind, st, t, inHand);
+  else if (old && pr.kind === 'door') oldDoor(pen, st); else if (OWN[pr.kind]) OWN[pr.kind](pen, st, t, pr.x, inHand); else if (OBJECT_BOX[pr.kind]) object(K, g, pr.kind, st, t, inHand && !!OBJECT_HAND_BOX[pr.kind]); else tanned(K, g, pr.kind, st, t, inHand);
   g.restore();
 }
 // twisted rope hanging between two screen points
 export function drawRope(g, a, b, k, t) { const sag = Math.min(140, Math.hypot(b.x - a.x, b.y - a.y) * 0.16) * (1 + 0.04 * Math.sin(t * 1.5)), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 + sag, pen = new Pen(g), q = QN(a.x, a.y, mx, my + sag, b.x, b.y); pen.line(q, EDGE, 13 * k); pen.line(q, '#B98446', 8 * k); g.save(); g.setLineDash([5 * k, 9 * k]); pen.line(q, '#7A4A20', 5 * k); g.restore(); for (const e of [a, b]) pen.cut(P((p) => dot(p, e.x, e.y, 12 * k)), DARK); }
 
-// light given by a prop: [x, y, radius, colour, strength]
+// light given by a prop: [x, y, radius, colour, strength]; head = a headlamp and what it lights on the road
+const head = (x, y, on) => [[x + 300, y + 90, 460, '#ffd890', 0.36 * on], [x + 20, y, 210, '#ffe3a4', 0.6 * on], [x, y, 60, '#fffbe8', 0.9 * on]];
 export const EMIT = {
+  old_door: (st) => [[0, -290, 560, '#ff9a3c', 0.6 * st], [-10, -270, 270, '#ffcf80', 0.7 * st]],
+  fire: (st, t) => [[0, -130, 620, '#ff9a3c', (0.5 + 0.06 * noise1(t * 6, 2)) * c1(st)], [0, -150, 230, '#ff8a2c', 0.75 * c1(st)], [0, -80, 130, '#ffe0a0', 0.7 * c1(st)]], oil_lamp: (st, t) => [[112, -116, 300, '#ffae4e', (0.5 + 0.05 * noise1(t * 6, 4)) * c1(st)]], monitor: (st) => [[-10, -272, 210, '#8fe8b8', 0.3 * c1(st)]], bus: (st) => head(566, -187, c1(st)), pickup: (st) => head(437, -180, c1(st)), ambulance: (st, t) => { const b = c1(st) * (0.5 + 0.5 * Math.sin(t * 9)); return [[52, -530, 330, '#4a90ff', 0.6 * c1(st) * (1 - 0.8 * b)], [96, -530, 330, '#4a90ff', 0.75 * b], [96, -530, 70, '#d8ecff', 0.8 * b], ...head(514, -190, 0.7 * c1(st))]; },
   phone: (st) => [[0, 0, 95, '#bfe6ff', 0.5 * st]], book: (st) => (st > 0.5 ? [[0, -60, 130, '#fff0c0', 0.24]] : []), lamp: (st) => [[0, -410, 330, '#ffb85c', 0.62 * st], [0, -410, 110, '#ffe3a4', 0.6 * st]],
   lantern: (st, t) => [[0, -100, 300, '#ffae4e', (0.5 + 0.06 * noise1(t * 6, 2)) * c1(st)], [0, -104, 90, '#ffe3a4', 0.55 * c1(st)]], lightbulb: (st) => [[0, -160, 280, '#ffd873', 0.6 * st], [0, -160, 80, '#fff3c4', 0.6 * st]], tv: (st, t) => [[0, -206, 300, '#bfe2ee', (0.32 + 0.05 * noise1(t * 5, 8)) * st]],
   laptop: (st) => [[20, -70, 170, '#cdeaf2', 0.34 * st]], door: (st) => [[0, -220, 340, '#ffd690', 0.55 * st]], sun: () => [[0, -160, 330, '#ffcf70', 0.5]], moon: () => [[0, -160, 260, '#fff0c8', 0.4]], book_stand: (st) => [[0, -130, 200, '#ffe6ae', 0.5 * clamp(st)]], gift: (st) => [[0, -100, 170, '#ffdf96', 0.55 * clamp(st)]],

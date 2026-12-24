@@ -4,13 +4,17 @@
 // Order of a frame: lamp -> places (far to near) x lamp -> windows and lamps lit -> rods, puppets, props x lamp ->
 // one blurred silhouette very near -> the weave of the cloth -> the carved stage front.
 // draw() is a pure function of v: offscreen canvases are scratch or finished textures only.
-import { TAU, clamp, lerp, hash, noise1, rng, rgb, mix, P, cr, rr, dot, dots, row, star, diamond, almond, arch, poly, cv, Pen, LN, QN, hide } from './style_shadow_lib.js';
+import { TAU, clamp, lerp, hash, noise1, rng, rgb, mix, P, cr, rr, dot, row, star, diamond, almond, arch, poly, cv, Pen, LN, QN, hide } from './style_shadow_lib.js';
 import { drawPerson, rodPoints } from './style_shadow_people.js';
 import { drawProp, drawRope, EMIT } from './style_shadow_props.js';
+import { OBJECT_BOX } from '../podcast_world.js';
 import { SETS } from './style_shadow_sets.js';
+import { dress } from './style_shadow_wide.js';
+import { PLACES } from './style_shadow_places.js';
 import { idlePose, walkPose, hands } from '../puppet.js';
 import { VIEW } from './core.js';
-if (VIEW.wide) (await import('./style_shadow_wide.js')).dress(SETS);
+if (VIEW.wide) dress(SETS);
+Object.assign(SETS, PLACES);
 
 // The cloth, in stage coordinates: x X..X1, y Y..YB. Portrait: 1080 x 1500, the carved front is below it. Wide (a desktop film):
 // it fills the window, and a slim carved frame stands before its four edges.
@@ -37,7 +41,7 @@ function lamp(v) {
   const set = SETS[v.set] || {}, m = v.mood; let sum = 0; for (const k of MK) sum += m[k] || 0;
   const w = MK.map((k) => (sum > 0 ? (m[k] || 0) / sum : k === 'warm' ? 1 : 0)), mixN = (f) => MK.reduce((a, k, i) => a + w[i] * f(MOOD[k]), 0);
   const s = [0, 1, 2, 3, 4].map((i) => [0, 1, 2].map((c) => mixN((M) => rgb(M.s[i])[c]))), fl = mixN((M) => M.f), sun = [0, 1, 2, 4].map((i) => mixN((M) => M.sun[i])), sc = [0, 1, 2].map((c) => mixN((M) => rgb(M.sun[3])[c]));
-  if (WD && set.sun) for (const i of [0, 1]) sun[i] = MK.reduce((a, k, j) => a + w[j] * set.sun[HIGH[k] ? 0 : 1][i], 0);
+  if ((WD || set.own) && set.sun) for (const i of [0, 1]) sun[i] = MK.reduce((a, k, j) => a + w[j] * set.sun[HIGH[k] ? 0 : 1][i], 0);
   let cx = mixN((M) => M.c[0]), cy = mixN((M) => M.c[1]), r = mixN((M) => M.r), lev = v.light;
   if (!set.sky) { cx = lerp(cx, 540, 0.65); cy = lerp(cy, WD ? 720 : 620, 0.65); } if (set.pool) { cx = 540; cy = WD ? 780 : 700; r *= 0.8; }
   // the lamp breathes (an oil lamp more than the moon), and at a `light` transition it gutters out and another one is lit
@@ -46,7 +50,7 @@ function lamp(v) {
   if (next && next.transition === 'light' && v.t > S.t1) { const u = clamp((v.t - S.t1) / 0.5); r *= lerp(1, 0.16, u ** 0.8); lev *= 1 - 0.3 * u * Math.max(0, Math.sin(u * 31)); spark = 0.5 * u; }
   if (S.transition === 'light' && S.i > 0 && v.t < S.t0 + 1.5) { const u = clamp((v.t - S.t0 - 0.5) / 0.95), e = 1 - (1 - u) ** 3; r *= lerp(0.14, 1, e) * (1 + 0.05 * Math.sin(u * 26) * (1 - u)); lev *= 1 - 0.34 * (1 - u) * Math.max(0, Math.sin(u * 40)); spark = 1 - u; }
   const dark = clamp((m.night || 0) + 0.95 * (m.dim || 0) + 0.8 * (m.dusk || 0) + 0.45 * (m.dawn || 0) + 0.6 * (m.warm || 0) + 0.5 * (m.cold || 0) + 0.42 * (m.gray || 0) + 0.2 * (m.day || 0) + 0.4 * clamp(1 - v.light));
-  return { s, cx, cy, r: r * (0.62 + 0.38 * Math.min(1, lev)), lev, sun, sc, spark, dark, sky: !!set.sky, stars: set.sky ? clamp((m.night || 0) + 0.35 * (m.dim || 0)) : 0, out: clamp(1.15 - v.light), spill: s[1].map(Math.round).join(',') };
+  return { s, cx, cy, r: r * (0.62 + 0.38 * Math.min(1, lev)), lev, sun, sc, spark, dark, own: WD || !!set.own, burn: clamp((v.light - 0.25) / 0.35), sky: !!set.sky, stars: set.sky ? clamp((m.night || 0) + 0.35 * (m.dim || 0)) : 0, out: clamp(1.15 - v.light), spill: s[1].map(Math.round).join(',') };
 }
 const css = (c, k = 1) => `rgb(${c.map((x) => Math.round(clamp(x * Math.min(1, k) + Math.max(0, k - 1) * 90, 0, 255))).join(',')})`;
 function paintLamp(v, L) {
@@ -55,7 +59,7 @@ function paintLamp(v, L) {
   g.save(); g.translate(L.cx + px * 0.6, L.cy + py * 0.6); g.scale(LSX, LSY); const q = g.createRadialGradient(0, 0, 0, 0, 0, L.r); L.s.forEach((c, i) => q.addColorStop([0, 0.27, 0.58, 0.86, 1][i], css(c, lv))); g.fillStyle = q; g.fillRect(-2600, -2600, 5200, 5200); g.restore();
   if (L.sky) {
     const [sx, sy, sr, sa] = L.sun, x = sx + px, y = sy + py, r = sr * zz, col = L.sc.map(Math.round).join(',');
-    if (WD) { K.glow(g, x, y, r * 4.6, mixRGB(L.sc), 0.5 * sa * lv); L.body = { x, y, r, a: sa * clamp(lv), col, px, py, lv }; }
+    if (L.own) { K.glow(g, x, y, r * 4.6, mixRGB(L.sc), 0.5 * sa * lv); L.body = { x, y, r, a: sa * clamp(lv), col, px, py, lv }; }
     else {
     for (let i = 0; i < 70 && L.stars > 0.02; i++) { const a = L.stars * lv * (0.35 + 0.65 * (0.5 + 0.5 * noise1(v.tau * 1.3 + i * 7, 3))), ax = hash(i, 1) * 1200 - 60 + px * 0.8, ay = hash(i, 2) * (i % 5 ? 760 : 700) + py * 0.8; g.fillStyle = `rgba(240,247,255,${a})`; g.beginPath(); if (i % 5) g.arc(ax, ay, 1.6 + 2 * hash(i, 3), 0, TAU); else star(g, ax, ay, 9, 3, 8, 0); g.fill(); }
     g.globalCompositeOperation = 'screen'; K.glow(g, x, y, r * 4.6, mixRGB(L.sc), 0.5 * sa * lv); g.globalCompositeOperation = 'source-over'; g.fillStyle = `rgba(${col},${sa * clamp(lv)})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
@@ -81,37 +85,37 @@ const CACHE = new Map();
 function reach(d) { const f = 1 + 0.16 * d; if (!WD) { const half = (610 + 40 * d) * f + 360; return [540 - half, 2 * half, 1240 + 150 * d]; } const x0 = 300 - (960 / ZMIN) * f - 48 * d * f; return [x0, 1200 + 960 * f + 68 * d * f - x0, 1200 + 70 * d]; }
 // where a texture (q px per world px, its corner at x0, y0) has something on it: one world box [x0, y0, x1, y1] per group of
 // columns, so that empty cloth is never painted. holes: the openings of a solid wall instead.
-function spans(c, q, x0, y0, holes = false) {
+function spans(c, q, x0, y0, holes = false, rows = !WD) {
   const { width: w, height: h } = c, a = ctxOf(c).getImageData(0, 0, w, h).data, out = [], gap = holes ? 12 : 24, m = holes ? 18 : 4; let r = null;
   for (let x = 0; x < w; x++) {
     let lo = -1, hi = -1; for (let y = 0, i = x * 4 + 3; y < h; y++, i += w * 4) if (holes ? a[i] < 60 : a[i]) { if (lo < 0) lo = y; hi = y; } if (lo < 0) continue;
     if (r && x - r[2] <= gap) { r[1] = Math.min(r[1], lo); r[2] = x; r[3] = Math.max(r[3], hi); } else out.push(r = [x, lo, x, hi]);
   }
-  if (!WD && out.length) return [[-1e5, y0 + (Math.min(...out.map((b) => b[1])) - m) / q, 1e5, y0 + (Math.max(...out.map((b) => b[3])) + 1 + m) / q]];      // (portrait: whole rows, so that the rounding of the pixels never moves)
+  if (rows && out.length) return [[-1e5, y0 + (Math.min(...out.map((b) => b[1])) - m) / q, 1e5, y0 + (Math.max(...out.map((b) => b[3])) + 1 + m) / q]];      // (portrait: whole rows, so that the rounding of the pixels never moves)
   return out.map((b) => [x0 + (b[0] - m) / q, y0 + (b[1] - m) / q, x0 + (b[2] + 1 + m) / q, y0 + (b[3] + 1 + m) / q]);
 }
 // a small map of what covers the sky
 function maskOf(c, q, x, y) { const s = 0.5, w = Math.ceil(c.width * s), h = Math.ceil(c.height * s), d = cv(w, h), g = ctxOf(d); g.drawImage(c, 0, 0, w, h); const p = g.getImageData(0, 0, w, h).data, a = new Uint8Array(w * h); for (let i = 0; i < a.length; i++) a[i] = p[i * 4 + 3]; return { a, w, h, x, y, q: q * s }; }
 const hullOf = (list) => list.reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
 // a finished texture: {c, x, y, w, h}. In a wide film only the painted part is kept (the paper is much longer there).
-function plate(c, q, x0, top, w, h, on) {
-  if (!WD || !on.length) return { c, x: x0, y: -top, w, h }; const b = hullOf(on), px = Math.max(0, Math.floor((b[0] - x0) * q)), py = Math.max(0, Math.floor((b[1] + top) * q)), W2 = Math.min(c.width, Math.ceil((b[2] - x0) * q)) - px, H2 = Math.min(c.height, Math.ceil((b[3] + top) * q)) - py;
+function plate(c, q, x0, top, w, h, on, whole = !WD) {
+  if (whole || !on.length) return { c, x: x0, y: -top, w, h }; const b = hullOf(on), px = Math.max(0, Math.floor((b[0] - x0) * q)), py = Math.max(0, Math.floor((b[1] + top) * q)), W2 = Math.min(c.width, Math.ceil((b[2] - x0) * q)) - px, H2 = Math.min(c.height, Math.ceil((b[3] + top) * q)) - py;
   const d = cv(W2, H2); ctxOf(d).drawImage(c, -px, -py); return { c: d, x: x0 + px / q, y: py / q - top, w: W2 / q, h: H2 / q };
 }
 const put = (g, T) => g.drawImage(T.c, T.x, T.y, T.w, T.h);
 function built(name) {
   if (CACHE.has(name)) { const b = CACHE.get(name); CACHE.delete(name); CACHE.set(name, b); return b; }
-  const set = SETS[name], out = { layers: [], fore: null };
+  const set = SETS[name], out = { layers: [], fore: null }, old = !WD && !set.own;      // (old: the first 17 places in the portrait, whose pixels never move)
   for (const l of set.layers) {
     // (wide: the places behind go on down to where the ground begins)
-    const [x0, w, top] = reach(l.d), h = top + 30 + (WD ? 115 * Math.max(0, l.d - (set.ground.da ?? 2.2)) : 0), q = l.q || (l.d < 1.3 ? 1.2 : l.d < 3.2 ? 0.95 : 0.7);
+    const [x0, w, top] = reach(l.d), h = top + 30 + (!old ? 115 * Math.max(0, l.d - (set.ground.da ?? 2.2)) : 0), q = l.q || (l.d < 1.3 ? 1.2 : l.d < 3.2 ? 0.95 : 0.7);
     const c = cv(w * q, h * q), g = ctxOf(c), e = cv(w * 0.4, h * 0.4), eg = ctxOf(e); for (const [a, s] of [[g, q], [eg, 0.4]]) a.setTransform(s, 0, 0, s, -x0 * s, top * s);
     const pen = new Pen(g, l.u, 'set', eg); let used = false; const lit = pen.lit.bind(pen); pen.lit = (...a) => { used = true; return lit(...a); }; l.paint(pen);
     const soft = (src, s, px) => { const d = cv(w * s, h * s), x = ctxOf(d); x.filter = `blur(${px * s}px)`; x.drawImage(src, 0, 0, w * s, h * s); return d; };
     let em = null; if (used) { em = cv(w * 0.4, h * 0.4); const x = ctxOf(em); x.filter = 'blur(9px)'; x.globalAlpha = 0.9; x.drawImage(e, 0, 0); x.filter = 'blur(1px)'; x.globalAlpha = 1; x.drawImage(e, 0, 0); }
-    const b = soft(c, 0.4, 9 + l.d), on = spans(b, 0.4, x0, -top), P2 = (t, s) => plate(t, s, x0, top, w, h, on), glow = em && spans(em, 0.4, x0, -top);
-    const mask = WD && set.sky ? maskOf(b, 0.4, x0, -top) : null;
-    out.layers.push({ d: l.d, on, mask, c: P2(l.d >= 2.6 ? soft(c, q, 0.5 + l.d * 0.32) : c, q), b: P2(b, 0.4), em: em && plate(em, 0.4, x0, top, w, h, glow), glow, holes: WD && l.solid ? spans(b, 0.4, x0, -top, true) : null });
+    const b = soft(c, 0.4, 9 + l.d), on = spans(b, 0.4, x0, -top, false, old), P2 = (t, s) => plate(t, s, x0, top, w, h, on, old), glow = em && spans(em, 0.4, x0, -top, false, old);
+    const mask = !old && set.sky ? maskOf(b, 0.4, x0, -top) : null;
+    out.layers.push({ d: l.d, on, mask, c: P2(l.d >= 2.6 ? soft(c, q, 0.5 + l.d * 0.32) : c, q), b: P2(b, 0.4), em: em && plate(em, 0.4, x0, top, w, h, glow, old), glow, holes: !old && l.solid ? spans(b, 0.4, x0, -top, true) : null });
   }
   if (set.fore) {
     const s = 0.42, [x0, y0, w, h] = WD ? [-1300, -1300, 3700, 1750] : [-410, -1350, 1900, 2100], a = cv(w * s, h * s), g = ctxOf(a); g.setTransform(s, 0, 0, s, -x0 * s, -y0 * s); set.fore(new Pen(g, 0, 'live')); const b = cv(w * s, h * s), x = ctxOf(b); x.filter = `blur(${15 * s}px)`; x.drawImage(a, 0, 0);
@@ -140,7 +144,7 @@ const ORN = {
   crack: (q, y) => { for (let x = OA; x < OB; x += 74) almond(q, x, y + 26 * hash(Math.round(x), 2), 54, 4.5, 0.7 * hash(Math.round(x), 3) - 0.35); }, bloom: (q, y) => { for (let x = OA; x < OB; x += 52) { almond(q, x, y, 34, 5.5, 1.2); almond(q, x + 18, y + 4, 30, 5, 1.95); } },
   shell: (q, y) => { for (let x = OA; x < OB; x += 88) for (let i = 0; i < 5; i++) { const a = -2.5 + i * 0.48; almond(q, x + Math.cos(a) * 11, y + Math.sin(a) * 11, 17, 3, a); } },
 };
-const ORNP = {}; let LIP = null;
+const ORNP = {}, FLOOR = rr(-4000, 20, 9000, 2000); let LIP = null;      // (LIP: the part of the ground that is nearer than the puppets)
 function ground(g, v, G, tier) {
   if (tier === 'a') { const o = at(g, v, G.da ?? 2.2), e = G.edge === 'grass' ? 'grass' : G.edge === 'dune' ? 'dune' : 'flat', c = mix(G.a, '#fff6e6', 0.3), q = g.createLinearGradient(0, 0, 0, 560 / o.k); q.addColorStop(0, c); q.addColorStop(0.5, mix(G.a, '#2A1208', 0.1)); q.addColorStop(1, mix(G.a, '#2A1208', 0.5)); g.fillStyle = q; const p = ORNP['a' + e] ||= edgePath(e, 0, 0.7); g.fill(p); g.strokeStyle = 'rgba(40,18,8,0.55)'; g.lineWidth = 2.4; g.stroke(p); return; }
   const o = g.getTransform && (at(g, v, tier === 'b' ? 0 : -1.1), g.getTransform()), y = tier === 'b' ? 24 : 118, e = tier === 'b' ? G.edge : 'scallop', key = tier + e, p = ORNP[key] ||= edgePath(e, y), q = g.createLinearGradient(0, y, 0, y + 330); const c = tier === 'b' ? G.b : mix(G.b, '#1A0A04', 0.55); q.addColorStop(0, c); q.addColorStop(1, mix(c, '#150803', 0.7));
@@ -148,13 +152,20 @@ function ground(g, v, G, tier) {
 }
 
 // things that lie on the floor in perspective, and the moving parts of a place
-function helper(g, v, L) {
+function helper(g, v, L, B) {
   const pt = (x, y, d) => { const q = project(v, x, y, d); return [q.x, q.y]; }, scr = () => g.setTransform(1, 0, 0, 1, 0, 0), quad = (x0, x1, d0, d1) => P((p) => poly(p, [pt(x0, 0, d0), pt(x1, 0, d0), pt(x1, 0, d1), pt(x0, 0, d1)]));
   const flatAt = (x, d, sy, fn) => { const q = project(v, x, 0, d); g.setTransform(q.k, 0, 0, q.k * sy, q.x, q.y); fn(); };
   const line = (a, b, w, c, al) => { scr(); g.globalAlpha = al; g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); g.globalAlpha = 1; }, da = (SETS[v.set].ground?.da ?? 2.2);
   const H = {
-    tau: v.tau, t: v.t, lamp: L.dark,
+    tau: v.tau, t: v.t, lamp: L.dark, burn: L.burn, still: !!v.S?.still, pt, flat: flatAt, draw(fn) { scr(); fn(g); }, glow(x, y, r, c, a, sy = 1) { scr(); K.glow(g, x, y, r, c, a, 'screen', sy); },
+    // still water: what stands on its far edge (layer i, foot on the line of depth d) upside down, in strips that waver. light = its lit windows
+    mirror(i, d, h, a, light) {
+      const l = B?.layers[i], T = l && (light ? l.em : l.b); if (!T) return; const o = project(v, 0, 0, d), k = o.k, f = 0.62, st = 9; scr(); g.globalAlpha = a;
+      for (let y = 0; y < h; y += st) { const u = y / h, y0 = -(y + st) / k / f, sy = (y0 - T.y) * (T.c.height / T.h), sh = (st / k / f) * (T.c.height / T.h); if (sy < 0) break; g.globalAlpha = a * (1 - u * 0.75); g.save(); g.translate(0, 2 * (o.y + y) + st); g.scale(1, -1); g.drawImage(T.c, 0, sy, T.c.width, sh, o.x + T.x * k + (1 + 7 * u) * Math.sin(v.tau * 1.7 + y * 0.16), o.y + y, T.w * k, st + 1); g.restore(); } g.globalAlpha = 1;
+    },
     at(d, fn, u = d > 1 ? 0.12 : 0) { g.save(); at(g, v, d); const p = new Pen(g, u, 'live'); fn(p); g.restore(); },
+    // light in something that moves behind the layers (d = its depth); hide = what of it stands before the lights painted so far
+    lights(d, fn, hide) { if (!B || L.dark <= 0.06) return; const o = project(v, 0, 0, d), set = (m, f) => { EG.setTransform(o.k / 3, 0, 0, o.k / 3, (o.x - X) / 3, (o.y - Y) / 3); EG.globalAlpha = 1; EG.globalCompositeOperation = m; f(EG); }; if (hide) set('destination-out', hide); set('lighter', fn); H.lit = 1; },
     // a moving piece that hides the lit windows behind it
     shade(d, path) { if (L.dark <= 0.06) return; const o = project(v, 0, 0, d); EG.setTransform(o.k / 3, 0, 0, o.k / 3, (o.x - X) / 3, (o.y - Y) / 3); EG.globalAlpha = 1; EG.globalCompositeOperation = 'destination-out'; EG.fillStyle = '#000'; EG.fill(path); },
     carpet(x0, x1, d0, d1, A, B, rows = 1) {
@@ -182,23 +193,24 @@ const wrap = (x, m) => ((x % m) + m) % m, LOOP = WD ? 3700 : 2200;
 const STAR = P((p) => { star(p, 0, 0, 42, 19); for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; dot(p, Math.cos(a) * 52, Math.sin(a) * 52, 4); } });
 
 function drawPlace(g, v, L) {
-  const set = SETS[v.set] || SETS.void, B = built(SETS[v.set] ? v.set : 'void'), G = set.ground, da = G.da ?? 2.2, h = helper(g, v, L), fk = v.focus.k, glowOn = L.dark > 0.06;
+  const set = SETS[v.set] || SETS.void, B = built(SETS[v.set] ? v.set : 'void'), G = set.ground, da = G.da ?? 2.2, h = helper(g, v, L, B), fk = v.focus.k, glowOn = L.dark > 0.06;
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = '#fff'; g.fillRect(X, Y, W, SH);
   if (glowOn) { EG.setTransform(1, 0, 0, 1, 0, 0); EG.globalCompositeOperation = 'source-over'; EG.globalAlpha = 1; EG.clearRect(0, 0, W / 3, SH / 3); }
   let lit = null;                                                      // the part of the cloth that has light plates so far
   const layer = (l, open) => {
-    const u = clamp(fk * Math.abs(l.d - v.focus.depth) * 0.62 - 0.08), a = l.d >= 1.5 && !l.holes ? 0.95 : 1, o = project(v, 0, 0, l.d), R = boxes(o.k, o.x, o.y, l.on);
+    const far = fk * Math.abs(l.d - v.focus.depth) * 0.62, u = clamp(set.own ? (far - 0.34) * 1.4 : far - 0.08), a = l.d >= 1.5 && !l.holes ? 0.95 : 1, o = project(v, 0, 0, l.d), R = boxes(o.k, o.x, o.y, l.on);
     for (const r of open ? within(R, open) : R) inBox(g, r, () => { at(g, v, l.d); if (u < 0.96) { g.globalAlpha = a; put(g, l.c); } if (u > 0.03) { g.globalAlpha = a * (u >= 0.96 ? 1 : u); put(g, l.b); } });
     if (glowOn && (lit || l.em)) { EG.setTransform(o.k / 3, 0, 0, o.k / 3, (o.x - X) / 3, (o.y - Y) / 3); if (lit) { EG.globalCompositeOperation = 'destination-out'; put(EG, WD && l.d < 1.3 ? l.c : l.b); } if (l.em) { EG.globalCompositeOperation = 'lighter'; put(EG, l.em); const q = boxes(o.k, o.x, o.y, l.glow, 9); if (q.length) lit = hullOf(lit ? [lit, ...q] : q); } }
   };
   // behind a solid wall only what its openings show is painted
   const S = B.layers.find((l) => l.holes), so = S && project(v, 0, 0, S.d), open = S && boxes(so.k, so.x, so.y, S.holes);
   for (const l of B.layers) if (l.d >= da) layer(l, S && l.d > S.d ? open : null);
-  if (set.sea) set.live(h);
+  if (set.sea) { set.live(h); if (h.lit) lit = [X, Y, X1, YB]; }
   ground(g, v, G, 'a'); g.save(); set.floor?.(h); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0);
   if (lit) { const y = (project(v, 0, 0, da).y - Y) / 3; EG.setTransform(1, 0, 0, 1, 0, 0); EG.globalCompositeOperation = 'destination-out'; EG.fillStyle = '#000'; EG.fillRect(0, y, W / 3, 500); }
   const walk = (G.walk ?? da) * 0.94; for (const l of B.layers) if (l.d < da && l.d > walk) layer(l);
-  for (let i = 0; i < (set.pool ? 0 : Math.min(4, v.extras)); i++) { const d = walk, dir = i % 2 ? -1 : 1, sp = 34 + 10 * i, x = wrap(hash(i, 40) * 2000 + (WD ? 900 * i : 0) + dir * sp * v.tau, LOOP) - (WD ? 1300 : 560), q = project(v, x, 0, d), k = q.k * (540 / 290) * 0.96; g.setTransform(k * dir, 0, 0, k, q.x, q.y); drawPerson(g, { kind: i === 1 ? 'woman' : 'man', look: i + 1, pose: walkPose(idlePose(v.tau, i), (sp * v.tau) / 34, 1), held: [] }, null, mix('#6A3A20', '#fff6e6', 0.42)); }
+  for (let i = 0; i < (set.pool || G.walk === 0 ? 0 : Math.min(4, v.extras)); i++) { const d = walk, far = G.folk || 1, dir = i % 2 ? -1 : 1, sp = (34 + 10 * i) * far, x = wrap(hash(i, 40) * 2000 + (WD ? 900 * i : 0) + dir * sp * v.tau, LOOP) - (WD ? 1300 : 560), q = project(v, x, 0, d), k = q.k * (540 / 290) * 0.96 * far; g.setTransform(k * dir, 0, 0, k, q.x, q.y); const who = { kind: i === 1 ? 'woman' : 'man', look: i + 1, pose: walkPose(idlePose(v.tau, i), (sp * v.tau) / (34 * far), 1), held: [] }; drawPerson(g, who, null, mix('#6A3A20', '#fff6e6', set.own ? 0.16 : 0.42));
+    if (set.own && lit) { EG.save(); EG.setTransform((k * dir) / 3, 0, 0, k / 3, (q.x - X) / 3, (q.y - Y) / 3); EG.globalCompositeOperation = 'destination-out'; drawPerson(EG, who, null, '#000000'); EG.restore(); } }      // (nobody is a ghost: the windows behind them are dark)
   for (const l of B.layers) if (l.d < da && l.d <= walk) layer(l);
   if (!set.sea && set.live) { g.save(); set.live(h); g.restore(); }
   // the lamp shines through everything painted so far
@@ -206,7 +218,8 @@ function drawPlace(g, v, L) {
   g.imageSmoothingEnabled = !WD; g.drawImage(LC, X, Y, W, SH); g.imageSmoothingEnabled = true;      // (wide: the light is smooth, so its half-size plate is laid down unfiltered: three times faster)
   if (L.body) drawSky(g, v, L, B, da);
   const on = clamp(L.dark * 1.05); if (lit) inBox(g, lit, () => { g.globalCompositeOperation = 'screen'; g.globalAlpha = on; g.drawImage(EM, X, Y, W, SH); });
-  for (const [x, y, d, r, c, a] of set.halos || []) { const q = project(v, x, -y, d), f = 1 + 0.07 * noise1(v.tau * 6 + x, 21); K.glow(g, q.x, q.y, r * q.k, c, a * on * f); K.glow(g, q.x, q.y, r * q.k * 0.34, '#fff0c4', a * 0.8 * on * f); }
+  for (const [x, y, d, r, c, a, kind, sy = 1] of set.halos || []) { const q = project(v, x, -y, d), f = (1 + 0.07 * noise1(v.tau * 6 + x, 21)) * (set.own ? L.burn : 1); K.glow(g, q.x, q.y, r * q.k, c, a * on * f, 'screen', sy); if (kind !== 'pool') K.glow(g, q.x, q.y, r * q.k * 0.34, '#fff0c4', a * 0.8 * on * f); }
+  if (set.shine) { g.save(); g.globalCompositeOperation = 'screen'; set.shine(h, g, v, L); g.restore(); }
   for (const [x0, x1, y0, d, sl] of set.beams || []) { const a = project(v, x0, -y0, d), b = project(v, x1, -y0, d), c = project(v, x1 + sl + 130, 0, 0.2), e = project(v, x0 + sl - 40, 0, 0.2), al = (0.2 * ((v.mood.day || 0) + 0.8 * (v.mood.dawn || 0) + 0.7 * (v.mood.warm || 0) + 0.6 * (v.mood.dusk || 0)) + 0.16 * ((v.mood.night || 0) + (v.mood.cold || 0)) + 0.07 * (v.mood.gray || 0)) * clamp(L.lev);
     if (al > 0.01) { const q = g.createLinearGradient(0, a.y, 0, c.y); q.addColorStop(WD ? 0.16 : 0, `rgba(${L.s[0].map(Math.round).join(',')},${al})`); if (WD) q.addColorStop(0, `rgba(${L.s[0].map(Math.round).join(',')},0)`); q.addColorStop(1, `rgba(${L.s[0].map(Math.round).join(',')},0)`); g.fillStyle = q; g.globalCompositeOperation = 'screen'; for (const s of [0, 26]) { g.beginPath(); g.moveTo(a.x + s, a.y); g.lineTo(b.x - s, b.y); g.lineTo(c.x - s * 2, c.y); g.lineTo(e.x + s * 2, e.y); g.fill(); }
       for (let i = 0; i < 16; i++) { const u = (hash(i, 61) + v.tau * 0.022 * (0.5 + hash(i, 62))) % 1, w = 0.1 + 0.8 * hash(i, 63), x = lerp(lerp(a.x, b.x, w), lerp(e.x, c.x, w), u) + 16 * Math.sin(v.tau * 0.6 + i), y = lerp(a.y, c.y, u); K.glow(g, x, y, 7 + 7 * hash(i, 64), '#fff0cc', 0.75 * al * 3 * Math.sin(u * Math.PI)); } } }
@@ -217,29 +230,46 @@ function drawPlace(g, v, L) {
 const covered = (v, B, x, y) => B.layers.some((l) => { const o = project(v, 0, 0, l.d), M = l.mask, i = Math.round(((x - o.x) / o.k - M.x) * M.q), j = Math.round(((y - o.y) / o.k - M.y) * M.q); return i >= 0 && j >= 0 && i < M.w && j < M.h && M.a[j * M.w + i] > 20; });
 function drawSky(g, v, L, B, da) {
   const set = SETS[v.set] || SETS.void, { x, y, r, a, col, px, py, lv } = L.body, R = Math.ceil(r + 40), n = 2 * R, x0 = Math.round(x) - R, y0 = Math.round(y) - R, far = clamp(v.focus.k * 2.4 - 0.5), H = project(v, 0, set.sea ? 34 : 0, set.sea ? 5 : da).y;
-  g.globalCompositeOperation = 'source-over'; for (let i = 0; i < 90 && L.stars > 0.02; i++) { const ax = X + hash(i, 1) * (W + 120) - 60 + px * 0.8, ay = Y + hash(i, 2) * 560 + py * 0.8, b = L.stars * lv * (1 - 0.8 * far) * (0.35 + 0.65 * (0.5 + 0.5 * noise1(v.tau * 1.3 + i * 7, 3))); if (ay > H || Math.hypot(ax - x, ay - y) < r + 24 || covered(v, B, ax, ay)) continue; g.fillStyle = `rgba(240,247,255,${b})`; g.beginPath(); if (i % 5) g.arc(ax, ay, 1.6 + 2 * hash(i, 3), 0, TAU); else star(g, ax, ay, 9, 3, 8, 0); g.fill(); }
+  g.globalCompositeOperation = 'source-over'; for (let i = 0; i < 90 && L.stars > 0.02; i++) { const ax = X + hash(i, 1) * (W + 120) - 60 + px * 0.8, ay = Y + hash(i, 2) * (WD ? 560 : 820) + py * 0.8, b = L.stars * lv * (1 - 0.8 * far) * (0.35 + 0.65 * (0.5 + 0.5 * noise1(v.tau * 1.3 + i * 7, 3))); if (ay > H || Math.hypot(ax - x, ay - y) < r + 24 || covered(v, B, ax, ay)) continue; g.fillStyle = `rgba(240,247,255,${b})`; g.beginPath(); if (i % 5) g.arc(ax, ay, 1.6 + 2 * hash(i, 3), 0, TAU); else star(g, ax, ay, 9, 3, 8, 0); g.fill(); }
   if (y0 > YB || y0 + n < Y || x0 > X1 || x0 + n < X) return; if (!SKY || SKY.c.width < n) { const c = cv(n + 40, n + 40); SKY = { c, g: ctxOf(c) }; roam(SKY.g, SKY); }
   const s = SKY.g, plain = () => s.setTransform(1, 0, 0, 1, 0, 0); SKY.ox = x0; SKY.oy = y0; plain(); s.globalCompositeOperation = 'source-over'; s.globalAlpha = 1; s.clearRect(x0, y0, SKY.c.width, SKY.c.height); s.filter = far > 0.05 ? `blur(${(far * 7).toFixed(2)}px)` : 'none'; s.fillStyle = `rgba(${col},${a})`; s.beginPath(); s.arc(x, y, r, 0, TAU); s.fill(); s.strokeStyle = `rgba(${L.s[2].map(Math.round).join(',')},${0.5 * a * (1 - far)})`; s.lineWidth = 3; for (const q of [r + 1, r + 13]) { s.beginPath(); s.arc(x, y, q, 0, TAU); s.stroke(); }
   s.filter = 'none'; s.globalCompositeOperation = 'destination-out'; for (const l of B.layers) { const o = project(v, 0, 0, l.d); s.setTransform(o.k, 0, 0, o.k, o.x, o.y); put(s, far > 0.5 ? l.b : l.c); }
-  if (set.live) { s.save(); set.live(helper(s, v, L)); s.restore(); } plain(); s.fillStyle = '#000'; s.fillRect(x0, H, n, 2 * n); g.drawImage(SKY.c, 0, 0, n, n, x0, y0, n, n);
+  if (set.live && (!set.own || set.over)) { s.save(); set.live(helper(s, v, L)); s.restore(); } plain(); s.fillStyle = '#000'; s.fillRect(x0, H, n, 2 * n); g.drawImage(SKY.c, 0, 0, n, n, x0, y0, n, n);
 }
 
 // ---------------------------------------------------------------- puppets and props: one sheet of dyed hide per depth, lit by the lamp
+const OLDEN = new Set(['old_town', 'old_room', 'palace', 'river', 'camp', 'shop']);                // (their doors are of planks, under a stone arch)
+const FOOT_AT = { camel: [-10, 330], palm: [6, 130], fire: [0, 190], plane: [0, 0], boat: [0, 0], baby: [0, 60], tray: [0, 60], stretcher: [0, 330] };   // middle and half width of what touches the floor
+const footOf = (it) => { const b = OBJECT_BOX[it.kind]; return FOOT_AT[it.kind] || (b ? [0.93 * (b[0] + b[2]), 0.93 * (b[2] - b[0]) * 1.04] : [0, 120]); };
 function boxOf(v, it) {
-  if (it.kind === 'bars' || it.kind === 'rope') return [X, Y, X1, YB]; const q = project(v, it.x, it.pose ? 0 : it.y, it.depth), s = it.pose ? it.h * q.k : 560 * it.s * q.k, a = it.pose ? 0.62 : 0.72;
+  if (it.kind === 'bars' || it.kind === 'rope') return [X, Y, X1, YB]; const q = project(v, it.x, it.pose ? 0 : it.y, it.depth), O = !it.pose && OBJECT_BOX[it.kind]; if (O) { const k = 1.862 * it.s * q.k, d = it.dir < 0 ? -1 : 1, a = O[0] * d * k, b = O[2] * d * k; return [q.x + Math.min(a, b) - 20, q.y + O[1] * k - 20, q.x + Math.max(a, b) + 20, q.y + O[3] * k + 24]; }
+  const s = it.pose ? it.h * q.k : (it.kind === 'door' && OLDEN.has(v.set) ? 640 : 560) * it.s * q.k, a = it.pose ? (it.lie > 0 ? 0.72 : 0.62) : 0.72;
   return [q.x - s * a - 20, q.y - s * (it.pose ? 1.42 : 1.05) - 20, q.x + s * a + 20, q.y + s * 0.12 + 24];
 }
+// Who lies in the bed of a place or on a bed or stretcher of the storyboard has the head on its pillow, whatever way they face:
+// [middle of the bed, side of the pillow, height of the mattress, blanket]
+const BEDS = { bedroom: [728, 1, 140, '#36489A'], hospital: [724, 1, 140, '#4E8F88'] };
+function lying(v, it) {
+  const near = v.props.filter((p) => (p.kind === 'bed' || p.kind === 'stretcher') && !p.holder && Math.abs(p.x - it.x) < 320).sort((a, b) => Math.abs(a.x - it.x) - Math.abs(b.x - it.x))[0], S = Math.abs(it.depth) < 0.6 && BEDS[v.set], B = near ? [near.x, -(near.dir || 1), (near.kind === 'bed' ? 116 : 168) * near.s + near.y, near.kind === 'bed' ? '#B8301C' : '#4E8F88'] : S && Math.abs(S[0] - it.x) < 420 ? S : null, u = it.h / 290; if (!B) return { ...it, bed: [((it.seatH || 60) * K.CHAR_H) / it.h, '#C98A4A'] };
+  // (an adult's bed: a child lies in its upper half)
+  const turn = clamp(it.lie / 0.3), half = 137 * u, mid = B[0] + B[1] * Math.max(0, 262 - half) * 0.9, k = it.lie * it.lie * (3 - 2 * it.lie); return { ...it, x: lerp(it.x, mid, k), flip: it.flip * -B[1] < 0 ? lerp(it.flip, -B[1], turn) : it.flip, bed: [B[2] / u, B[3]] };
+}
+// two flat puppets that hug: they stand cheek to cheek, not one on the other, and the hands close behind the back of the other
+function hugging(a) { const p = a.pose, w = clamp(p.aNear / 1.42); return { ...a, x: a.x - a.dir * 26 * w, pose: { ...p, lean: lerp(p.lean, 0.03, w), aNear: lerp(p.aNear, 1.24, w), eNear: lerp(p.eNear, -0.1, w), aFar: lerp(p.aFar, 1.5, w), eFar: lerp(p.eFar, -0.25, w) } }; }
+// who cradles a child holds it against the chest
+function cradling(a) { const p = a.pose, w = clamp(p.aNear / 0.42); return { ...a, pose: { ...p, aNear: lerp(p.aNear, -0.14, w), eNear: lerp(p.eNear, 1.74, w), aFar: lerp(p.aFar, 0.06, w), eFar: lerp(p.eFar, 1.6, w) } }; }
+const ACT = { hug: hugging, cradle: cradling };
 function paintItem(g, v, it) {
   if (!it.pose) {
     if (it.kind === 'rope') { g.setTransform(1, 0, 0, 1, 0, 0); const a = project(v, it.x, it.y, it.depth), b = project(v, it.x2 ?? it.x + 200, it.y2 ?? it.y, it.depth); drawRope(g, a, b, a.k * it.s, v.tau); return; }
-    const q = project(v, it.x, it.y, it.depth), k = q.k * it.s; g.setTransform(k * (it.dir || 1), 0, 0, k, q.x, q.y); drawProp(K, g, it, v.tau); return;
+    const q = project(v, it.x, it.y, it.depth), k = q.k * it.s; g.setTransform(k * (it.dir || 1), 0, 0, k, q.x, q.y); drawProp(K, g, it, v.tau, false, OLDEN.has(v.set)); return;
   }
   const q = project(v, it.x, 0, it.depth), s = (it.h / 290) * q.k, f = Math.abs(it.flip) < 0.08 ? 0.08 * (it.flip < 0 ? -1 : 1) : it.flip; g.setTransform(s * f, 0, 0, s, q.x, q.y);
   drawPerson(g, it, it.held.length ? (c, H) => { for (const p of it.held) { const h = it.two ? { x: (H.near.x + H.far.x) / 2, y: (H.near.y + H.far.y) / 2 } : H.near; c.save(); c.translate(h.x, h.y); c.scale(0.5 * (p.s || 1), 0.5 * (p.s || 1)); drawProp(K, c, p, v.tau, true); c.restore(); } } : null);
 }
 // what a figure really covers (units of the 290 px figure: head, hands, knees and shoes of its pose, what it holds); m px of margin
 function reachOf(v, it, m) {
-  const b = boxOf(v, it); if (!it.pose) return [b[0] - m, b[1] - m, b[2] + m, b[3] + m];
+  const b = boxOf(v, it); if (!it.pose || it.lie > 0) return [b[0] - m, b[1] - m, b[2] + m, b[3] + m];
   const p = it.pose, H = hands(p), q = project(v, it.x, 0, it.depth), s = (it.h / 290) * q.k, held = it.held.reduce((a, h) => Math.max(a, h.s || 1), 0), at = [H.near, H.far], foot = (t, k) => Math.max(Math.abs(Math.sin(t)) * 62 + 32, Math.abs(Math.sin(t) * 62 + Math.sin(t - k) * 60) + 44);
   const half = Math.max(66, Math.abs(Math.sin(p.lean)) * 170 + 52, foot(p.tNear, p.kNear), foot(p.tFar, p.kFar), ...at.map((h) => Math.abs(h.x) + 30 + 165 * held), it.elder || /elder/.test(it.kind) ? Math.abs(H.far.x) + 60 : 0), up = Math.max(325, ...at.map((h) => 40 - h.y + 270 * held));
   return [q.x - half * s - m, q.y - up * s - m, q.x + half * s + m, b[3] + m];
@@ -281,19 +311,20 @@ function sheetWide(g, v, items, px, alpha) {
   }
   g.globalAlpha = 1;
 }
-function drawCast(g, v, L) {
+function drawCast(g, v0, L) {
+  const v = v0.actors.some((a) => a.lie > 0 || ACT[a.gesture]) ? { ...v0, actors: v0.actors.map((a) => (a.lie > 0 ? lying(v0, a) : ACT[a.gesture] ? ACT[a.gesture](a) : a)) } : v0;
   const items = [...v.props.filter((p) => !p.holder), ...v.actors].sort((a, b) => b.depth - a.depth || (a.pose ? 1 : 0) - (b.pose ? 1 : 0) || 0);
   g.setTransform(1, 0, 0, 1, 0, 0);
   // where they stand: a soft contact shadow and its fall on the paper ground
-  for (const it of items) { if (it.kind === 'rope' || it.kind === 'bars' || (!it.pose && it.y > 60)) continue; const q = project(v, it.x, 0, it.depth), r = (it.pose ? 118 * (it.h / 540) + (it.sit || 0) * 60 : 120 * it.s) * q.k; g.save(); g.translate(q.x + (it.sit || 0) * 34 * (it.dir || 1) * q.k, q.y + 5 * q.k); g.scale(1, 0.17); const s = g.createRadialGradient(0, 0, 0, 0, 0, r); s.addColorStop(0, `rgba(24,9,4,${0.62 * it.alpha})`); s.addColorStop(0.55, `rgba(24,9,4,${0.3 * it.alpha})`); s.addColorStop(1, 'rgba(24,9,4,0)'); g.fillStyle = s; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore(); }
+  for (const it of items) { if (it.kind === 'rope' || it.kind === 'bars' || (!it.pose && it.y > 60)) continue; const up = 1 - (it.lie || 0), q = project(v, it.x, 0, it.depth), F = it.pose ? null : footOf(it), r = (it.pose ? 118 * (it.h / 540) + (it.sit || 0) * 60 : F[1] * it.s) * q.k; if (!r) continue; g.save(); g.translate(q.x + ((it.sit || 0) * 34 + (F ? F[0] * it.s : 0)) * (it.dir || 1) * q.k, q.y + 5 * q.k); g.scale(1, OBJECT_BOX[it.kind] && r > 200 * q.k ? (34 * q.k) / r : 0.17); const s = g.createRadialGradient(0, 0, 0, 0, 0, r); s.addColorStop(0, `rgba(24,9,4,${0.62 * it.alpha * up})`); s.addColorStop(0.55, `rgba(24,9,4,${0.3 * it.alpha * up})`); s.addColorStop(1, 'rgba(24,9,4,0)'); g.fillStyle = s; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore(); }
   // the puppeteer's rods: behind every figure, so that they can never cross a head
-  for (const a of v.actors) { const q = project(v, a.x, 0, a.depth), s = (a.h / 290) * q.k, R = rodPoints(a); for (const [p, tl] of [[R.hand, 0.2], [R.back, -0.09]]) { const x = q.x + p.x * s * a.flip, y = q.y + p.y * s, e = YB - y; if (e <= 0) continue; g.globalAlpha = 0.62 * a.alpha; g.strokeStyle = '#2A1208'; g.lineWidth = 3.4 * Math.min(1.6, q.k); g.beginPath(); g.moveTo(x, y); g.lineTo(x + e * tl * a.flip, YB); g.stroke(); } } g.globalAlpha = 1;
+  for (const a of v.actors) { const q = project(v, a.x, 0, a.depth), s = (a.h / 290) * q.k, R = rodPoints(a); for (const [p, tl] of [[R.hand, 0.2], [R.back, -0.09]]) { const x = q.x + p.x * s * a.flip, y = q.y + p.y * s, e = YB - y; if (e <= 0) continue; g.globalAlpha = 0.62 * a.alpha * clamp(1 - 2 * (a.lie || 0)); g.strokeStyle = '#2A1208'; g.lineWidth = 3.4 * Math.min(1.6, q.k); g.beginPath(); g.moveTo(x, y); g.lineTo(x + e * tl * a.flip, YB); g.stroke(); } } g.globalAlpha = 1;
   // people and props of one depth share a sheet; prison bars stay behind the people (nothing crosses a face)
   const bars = items.filter((p) => p.kind === 'bars'), rest = items.filter((p) => p.kind !== 'bars'), groups = []; for (const it of [...bars, ...rest]) { const px = clamp(v.focus.k * Math.abs(it.depth - v.focus.depth) * 7.5 * Math.min(1.5, v.cam.z / 1.6), 0, 20), q = groups[groups.length - 1]; if (q && Math.abs(q.px - px) < 0.01 && q.a === it.alpha) q.items.push(it); else groups.push({ px, a: it.alpha, items: [it] }); }
   for (const q of groups) (WD ? sheetWide : sheet)(g, v, q.items, q.px, q.a);
   // what they hold or carry gives light
-  const glow = (kind, st, x, y, s, al) => { for (const [dx, dy, r, c, a] of EMIT[kind]?.(st, v.tau) || []) K.glow(g, x + dx * s, y + dy * s, r * s, c, a * al * lerp(0.45, 1, L.dark)); };
-  g.setTransform(1, 0, 0, 1, 0, 0); for (const it of items) if (!it.pose) { const q = project(v, it.x, it.y, it.depth); glow(it.kind, it.state ?? 0, q.x, q.y, q.k * it.s, it.alpha); } else for (const p of it.held) { const q = project(v, it.x, 0, it.depth), s = (it.h / 290) * q.k, H = K.hands(it.pose), h = it.two ? { x: (H.near.x + H.far.x) / 2, y: (H.near.y + H.far.y) / 2 } : H.near; glow(p.kind, p.state ?? 0, q.x + h.x * s * it.flip, q.y + h.y * s + (p.kind === 'lantern' ? 165 * s : 0), s * 0.5, it.alpha); }
+  const glow = (kind, st, x, y, s, al, dir = 1) => { for (const [dx, dy, r, c, a] of EMIT[kind]?.(st, v.tau) || []) K.glow(g, x + dx * s * dir, y + dy * s, r * s, c, a * al * lerp(0.45, 1, L.dark)); };
+  g.setTransform(1, 0, 0, 1, 0, 0); for (const it of items) if (!it.pose) { const q = project(v, it.x, it.y, it.depth); glow(it.kind === 'door' && OLDEN.has(v.set) ? 'old_door' : it.kind, it.state ?? 0, q.x, q.y, q.k * it.s, it.alpha, OBJECT_BOX[it.kind] ? it.dir || 1 : 1); } else for (const p of it.held) { const q = project(v, it.x, 0, it.depth), s = (it.h / 290) * q.k, H = K.hands(it.pose), h = it.two ? { x: (H.near.x + H.far.x) / 2, y: (H.near.y + H.far.y) / 2 } : H.near; glow(p.kind, p.state ?? 0, q.x + h.x * s * it.flip, q.y + h.y * s + (p.kind === 'lantern' ? 165 * s : 0), s * 0.5, it.alpha); }
 }
 
 // ---------------------------------------------------------------- the theatre: the cloth's weave, the fringe and the carved front
@@ -364,7 +395,7 @@ export default {
     const v = near(v0), L = lamp(v); paintLamp(v, L); g.save(); g.beginPath(); g.rect(X, Y, W, SH + 1); g.clip();
     const { B, G } = drawPlace(g, v, L); g.save(); drawCast(g, v, L); g.restore();
     // the ground this side of the puppets
-    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; for (const t of ['b', 'c']) { g.save(); ground(g, v, G, t); g.restore(); }
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; const front = SETS[v.set]?.front; if (front) { g.save(); front(helper(g, v, L, B), g); at(g, v, 0); LIP = [FLOOR, g.getTransform()]; g.restore(); } else for (const t of ['b', 'c']) { g.save(); ground(g, v, G, t); g.restore(); }
     g.save(); g.setTransform(LIP[1]); g.clip(LIP[0]); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'multiply'; g.globalAlpha = 0.9; g.imageSmoothingEnabled = !WD; g.drawImage(LA, X, Y, W, SH); g.restore();
     if (B.fore) { const m = nearK(v); for (const r of boxes(m[0], m[4], m[5], B.fore.on)) inBox(g, r, () => { g.globalCompositeOperation = 'multiply'; g.setTransform(...m); g.globalAlpha = 0.93; put(g, B.fore); }); }
     g.restore(); drawTheatre(g, v, L); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
