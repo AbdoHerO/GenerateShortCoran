@@ -87,6 +87,14 @@
   "url": "https://creatives.abdocloud.com/creatives/cmy0p1y9u04sh0utjwokv0r3u",
   "video_sha256": "e50e1455a170360d1592864d649c0db69d07766a7e956cf0502b350c71ec219a"
  },
+ "a11": {
+  "creative": "حكاية العلم - كواكب لا تقرر مصيرك - a11",
+  "import_id": "cmy0tdwwg04qc3dqbqy93qd11",
+  "published_at": "2026-12-24T00:21:34+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0tfp1605010utj36yoaain",
+  "video_sha256": "7388fc1e8cd9a7ba733cdfad30ceaa0e754932aa1c23f0c57a04edefce47ae22"
+ },
  "a12": {
   "creative": "حكاية العلم - دائرتان ترسمان خطا - a12",
   "import_id": "cmy0pqg4304mb3dqb1nphtio7",
@@ -94,6 +102,14 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0ps77i04tl0utjtggqyoup",
   "video_sha256": "c562ca823a7a93c82eab6d309cc9af4a7af917234ebc03f23144df4e6a7e0b29"
+ },
+ "a13": {
+  "creative": "حكاية العلم - طريق هجرته القوافل - a13",
+  "import_id": "cmy0tdwwg04qc3dqbqy93qd11",
+  "published_at": "2026-12-24T00:21:34+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0tfzlz050c0utjkblrap1h",
+  "video_sha256": "f36f4dbd94a7fe599633befb5a8165a3d65f6a5cd2f1cd0c52b0bd8b86d7c2ba"
  },
  "a14": {
   "creative": "حكاية العلم - اختراع خلف الزجاج - a14",
@@ -1180,6 +1196,22 @@
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy0sppot04zb0utjz5f20d5y",
   "video_sha256": "a1d8920b0f85a515bf0e21c2a8ab9de244a6bd16b40b1f8d9421c496718a5f2a"
+ },
+ "d06": {
+  "creative": "القضاء والقدر - سيارة بنصف مليون - d06",
+  "import_id": "cmy0tdwwg04qc3dqbqy93qd11",
+  "published_at": "2026-12-24T00:21:34+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0tgc26050o0utjf6f57lp4",
+  "video_sha256": "90da594e08b9342053ae83efa514b5a04aba9e8181c6abcd3ac3878795090547"
+ },
+ "d08": {
+  "creative": "القضاء والقدر - قبل الموعد بنصف ساعة - d08",
+  "import_id": "cmy0tdwwg04qc3dqbqy93qd11",
+  "published_at": "2026-12-24T00:21:34+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy0tgg75050z0utjuwjkhvr9",
+  "video_sha256": "0988d0dcb9633b79e69b36028e85844aa3e29b7a55078530b52f3fa60a1b6903"
  },
  "d09": {
   "creative": "القضاء والقدر - طائر رفع رجليه - d09",

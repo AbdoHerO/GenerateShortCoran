@@ -1,0 +1,244 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/pr-20261224-001926.zip",
+ "badges": [
+  {
+   "name": "حكاية العلم",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "خيال الظل",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Private use",
+   "color": "#475569"
+  },
+  {
+   "name": "سينما بعمق",
+   "color": "#B08A43"
+  },
+  {
+   "name": "القضاء والقدر",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "عالم مصغر",
+   "color": "#B08A43"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "حكاية العلم - كواكب لا تقرر مصيرك - a11",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حكاية العلم/خيال الظل",
+   "badges": [
+    "حكاية العلم",
+    "خيال الظل",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«كواكب لا تقرر مصيرك» · سلسلة حكاية العلم\nد. جورج صليبا · بودكاست فنجان\nلماذا خسر المسلمون الحضارة العربية | بودكاست فنجان\nEpisode time 4667.7–4727.7 s · Scholars gave the study of the sky a new name to separate describing the planets from claiming that they rule our fate.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-hadara",
+    "shadow_play",
+    "a11"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "a11 · fanjan_hadara · video sha256 7388fc1e8cd9",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a11/pub/alaqat_a11.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a11/pub/alaqat_a11_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a11/pub/alaqat_a11_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a11/pub/alaqat_a11_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "حكاية العلم - طريق هجرته القوافل - a13",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/حكاية العلم/سينما بعمق",
+   "badges": [
+    "حكاية العلم",
+    "سينما بعمق",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«طريق هجرته القوافل» · سلسلة حكاية العلم\nد. جورج صليبا · بودكاست فنجان\nلماذا خسر المسلمون الحضارة العربية | بودكاست فنجان\nEpisode time 5173.1–5240.9 s · When trade sailed around Africa instead of crossing the land, taxes dried up and the schools and research they paid for went quiet.\n\nAudio rights: Owned by Thmanyah (Fanjan). Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "fanjan-hadara",
+    "cinematic_25d",
+    "a13"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "a13 · fanjan_hadara · video sha256 f36f4dbd94a7",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a13/pub/alaqat_a13.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a13/pub/alaqat_a13_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a13/pub/alaqat_a13_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/a13/pub/alaqat_a13_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القضاء والقدر - سيارة بنصف مليون - d06",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القضاء والقدر/عالم مصغر",
+   "badges": [
+    "القضاء والقدر",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«سيارة بنصف مليون» · سلسلة القضاء والقدر\nد. عبدالرحمن الحرمي · بودكاست محفوف\nالقضاء والقدر: بين الإيمان والعمل | د. عبدالرحمن الحرمي\nEpisode time 3025.1–3061.2 s · The driver of a half-million car wants the cheap car beside him out of the way; that is how arrogance begins, over a car that is only entrusted to him for a while.\n\nAudio rights: Owned by the show that recorded it. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "harami-qadar",
+    "diorama_3d",
+    "d06"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "d06 · harami_qadar · video sha256 90da594e08b9",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d06/pub/alaqat_d06.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d06/pub/alaqat_d06_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d06/pub/alaqat_d06_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d06/pub/alaqat_d06_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "القضاء والقدر - قبل الموعد بنصف ساعة - d08",
+   "category": "MARKETING_VIDEO",
+   "folder": "reels/القضاء والقدر/عالم مصغر",
+   "badges": [
+    "القضاء والقدر",
+    "عالم مصغر",
+    "Needs review",
+    "Private use"
+   ],
+   "channels": [
+    "OTHER"
+   ],
+   "copies": [
+    {
+     "label": "Note",
+     "text": "«قبل الموعد بنصف ساعة» · سلسلة القضاء والقدر\nد. عبدالرحمن الحرمي · بودكاست محفوف\nالقضاء والقدر: بين الإيمان والعمل | د. عبدالرحمن الحرمي\nEpisode time 5862.6–5901.4 s · Tell a man with a job interview that if it is written for him he will get it, so why go; he is up at half past six and at the company door before time.\n\nAudio rights: Owned by the show that recorded it. Owner's request 2026-12-23 (second batch): same treatment as the previous podcasts, in the cinematic styles (Creative Hub drafts with the owner's brand). The audio is never committed.\nCheck the captions by ear (Whisper errors in dialect) — see the review sheet."
+    }
+   ],
+   "tags": [
+    "podcast",
+    "harami-qadar",
+    "diorama_3d",
+    "d08"
+   ],
+   "keywords": [
+    "relationships",
+    "podcast",
+    "faceless cartoon"
+   ],
+   "description": "d08 · harami_qadar · video sha256 0988d0dcb963",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d08/pub/alaqat_d08.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d08/pub/alaqat_d08_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d08/pub/alaqat_d08_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/podcast/d08/pub/alaqat_d08_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "a11",
+  "a13",
+  "d06",
+  "d08"
+ ],
+ "_video_sha256": {
+  "a11": "7388fc1e8cd9a7ba733cdfad30ceaa0e754932aa1c23f0c57a04edefce47ae22",
+  "a13": "f36f4dbd94a7fe599633befb5a8165a3d65f6a5cd2f1cd0c52b0bd8b86d7c2ba",
+  "d06": "90da594e08b9342053ae83efa514b5a04aba9e8181c6abcd3ac3878795090547",
+  "d08": "0988d0dcb9633b79e69b36028e85844aa3e29b7a55078530b52f3fa60a1b6903"
+ }
+}
