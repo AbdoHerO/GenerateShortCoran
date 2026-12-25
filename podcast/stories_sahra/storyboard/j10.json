@@ -1,1 +1,9476 @@
-{"clip": "j10", "style": "shadow_play", "title": "وشاية عند الخليفة", "thumb_at": 4.5, "only": "wide", "cast": {"C": {"kind": "man", "look": 1}, "R": {"kind": "man", "look": 3}, "O": {"kind": "elder", "look": 1}, "S": {"kind": "man", "look": 4}, "GA": {"kind": "man", "look": 2}, "GB": {"kind": "elder", "look": 3}, "K": {"kind": "boy", "look": 1}, "W": {"kind": "woman", "look": 2}}, "scenes": [{"at": 0.0, "set": "palace", "mood": "day", "transition": "cut", "light": 1.0, "camera": {"shot": "wide"}, "cast": {"C": {"x": 540, "dir": 1, "pose": "sit", "seat": 128, "depth": 1.15}, "R": {"x": 330, "dir": 1}, "O": {"x": 900, "dir": -1}, "GA": {"x": 1120, "dir": -1}, "GB": {"x": 1310, "dir": -1}}, "props": [{"id": "rc", "kind": "royal_cloak", "held_by": "C", "on": "shoulder", "state": 0}, {"id": "t2", "kind": "table", "x": 700, "depth": 1}, {"id": "t1", "kind": "table", "x": 180, "depth": 1}, {"id": "sc", "kind": "scroll", "x": 700, "y": 150, "depth": 1, "state": 0}, {"id": "ol", "kind": "oil_lamp", "x": 180, "y": 150, "depth": 1, "state": 1}, {"id": "dr", "kind": "door", "x": 1420, "depth": 1, "state": 0}, {"id": "sh", "kind": "shield", "x": 1060, "y": 130}], "beats": [], "variant": {"open": true}}, {"at": 4.0, "set": "palace", "mood": "day", "transition": "cut", "light": 1.0, "camera": {"shot": "full", "on": ["C", "O"]}, "cast": {"C": {"x": 540, "dir": 1, "pose": "sit", "seat": 128, "depth": 1.15}, "R": {"x": 330, "dir": 1}, "O": {"x": 900, "dir": -1}, "GA": {"x": 1120, "dir": -1}}, "props": [{"id": "rc", "kind": "royal_cloak", "held_by": "C", "on": "shoulder", "state": 0}, {"id": "t2", "kind": "table", "x": 700, "depth": 1}, {"id": "t1", "kind": "table", "x": 180, "depth": 1}, {"id": "sc", "kind": "scroll", "x": 700, "y": 150, "depth": 1, "state": 0}, {"id": "ol", "kind": "oil_lamp", "x": 180, "y": 150, "depth": 1, "state": 1}, {"id": "dr", "kind": "door", "x": 1420, "depth": 1, "state": 0}, {"id": "sh", "kind": "shield", "held_by": "GA"}], "beats": []}, {"at": 8.0, "set": "palace", "mood": "day", "transition": "cut", "light": 1.0, "camera": {"shot": "medium", "on": "C"}, "cast": {"C": {"x": 540, "dir": 1, "pose": "sit", "seat": 128, "depth": 1.15}, "R": {"x": 330, "dir": 1}}, "props": [{"id": "rc", "kind": "royal_cloak", "held_by": "C", "on": "shoulder", "state": 0}, {"id": "t2", "kind": "table", "x": 700, "depth": 1}, {"id": "t1", "kind": "table", "x": 180, "depth": 1}, {"id": "sc", "kind": "scroll", "x": 700, "y": 150, "depth": 1, "state": 0}, {"id": "ol", "kind": "oil_lamp", "x": 180, "y": 150, "depth": 1, "state": 1}, {"id": "dr", "kind": "door", "x": 1420, "depth": 1, "state": 0}, {"id": "s2", "kind": "scroll", "held_by": "C", "state": 1}], "beats": []}, {"at": 12.0, "set": "palace", "mood": "dusk", "transition": "cut", "light": 1.0, "camera": {"shot": "wide"}, "cast": {"C": {"x": 600, "dir": 1}, "O": {"x": 880, "dir": -1, "pose": "sit"}, "R": {"x": 330, "dir": 1}, "S": {"x": 1120, "dir": -1, "pose": "crouch"}}, "props": [{"id": "rc", "kind": "royal_cloak", "held_by": "C", "on": "shoulder", "state": 0}, {"id": "t2", "kind": "table", "x": 700, "depth": 1}, {"id": "t1", "kind": "table", "x": 180, "depth": 1}, {"id": "sc", "kind": "scroll", "x": 700, "y": 150, "depth": 1, "state": 0}, {"id": "ol", "kind": "oil_lamp", "x": 180, "y": 150, "depth": 1, "state": 1}, {"id": "dr", "kind": "door", "x": 1420, "depth": 1, "state": 1}, {"id": "pu", "kind": "purse", "x": 1000, "state": 0}, {"id": "p2", "kind": "purse", "x": 1060, "state": 1}, {"id": "sh", "kind": "shield", "x": 1230, "depth": 1}], "beats": []}, {"at": 16.0, "set": "palace", "mood": "day", "transition": "cut", "light": 1.0, "camera": {"shot": "medium", "on": ["R", "GA"]}, "cast": {"R": {"x": -250, "dir": 1}, "GA": {"x": 80, "dir": -1}}, "props": [{"id": "l1", "kind": "lantern", "x": -300, "y": 430, "depth": 2, "state": 1}, {"id": "l2", "kind": "lantern", "x": 0, "y": 430, "depth": 2, "state": 1}, {"id": "j", "kind": "water_jar", "x": -420}], "beats": []}, {"at": 20.0, "set": "palace", "mood": "day", "transition": "cut", "light": 1.0, "camera": {"shot": "medium", "on": "R"}, "cast": {"R": {"x": 1200, "dir": -1}}, "props": [{"id": "sc", "kind": "scroll", "held_by": "R", "state": 0}, {"id": "dr", "kind": "door", "x": 1420, "depth": 1, "state": 1}, {"id": "l1", "kind": "lantern", "x": 1250, "y": 430, "depth": 2, "state": 1}], "beats": []}, {"at": 24.0, "set": "farm", "mood": "warm", "transition": "cut", "light": 1.0, "camera": {"shot": "wide"}, "cast": {"C": {"x": 570, "dir": 1, "pose": "sit"}, "O": {"x": 760, "dir": -1}, "R": {"x": 960, "dir": -1}}, "props": [{"id": "rc", "kind": "royal_cloak", "held_by": "C", "on": "shoulder", "state": 0}, {"id": "bn", "kind": "bench", "x": 650}, {"id": "wl", "kind": "well", "x": 1180, "depth": 1}, {"id": "p1", "kind": "palm", "x": -260, "depth": 1}, {"id": "p2", "kind": "palm", "x": 1380, "depth": 1}], "beats": []}, {"at": 28.0, "set": "farm", "mood": "warm", "transition": "cut", "light": 1.0, "camera": {"shot": "full", "on": ["C", "O"]}, "cast": {"C": {"x": 560, "dir": 1, "pose": "sit"}, "O": {"x": 740, "dir": -1, "pose": "sit"}}, "props": [{"id": "rc", "kind": "royal_cloak", "held_by": "C", "on": "shoulder", "state": 0}, {"id": "bn", "kind": "bench", "x": 560}, {"id": "b2", "kind": "bench", "x": 740}], "beats": []}, {"at": 32.0, "set": "old_town", "mood": "day", "transition": "cut", "light": 1.0, "camera": {"shot": "wide"}, "cast": {"S": {"x": 600, "dir": 1, "depth": 1.5}, "GA": {"x": 740, "dir": -1, "depth": 1.2}, "W": {"x": -100, "dir": 1}, "K": {"x": 300, "dir": 1}}, "props": [{"id": "sc", "kind": "scroll", "held_by": "S", "state": 0}, {"id": "wj", "kind": "water_jar", "held_by": "W", "on": "head"}, {"id": "dr", "kind": "door", "x": 170, "depth": 1, "state": 1}], "beats": [], "extras": 4}, {"at": 36.0, "set": "old_town", "mood": "dusk", "transition": "cut", "light": 1.0, "camera": {"shot": "detail", "on": "pu"}, "cast": {"S": {"x": 560, "dir": 1}}, "props": [{"id": "pu", "kind": "purse", "held_by": "S", "state": 0}], "beats": []}, {"at": 40.0, "set": "old_room", "mood": "gray", "transition": "cut", "light": 1.0, "camera": {"shot": "full", "on": "cr"}, "cast": {"O": {"x": 330, "dir": 1, "pose": "sit"}, "R": {"x": -60, "dir": 1}}, "props": [{"id": "cr", "kind": "crate", "x": 600, "state": 0}, {"id": "ck", "kind": "cloak", "x": 600, "y": 110}, {"id": "b1", "kind": "bag", "x": 450, "state": 1}, {"id": "b2", "kind": "bag", "x": 750, "state": 1}], "beats": []}, {"at": 44.0, "set": "old_room", "mood": "warm", "transition": "cut", "light": 1.0, "camera": {"shot": "medium", "on": "cr"}, "cast": {"O": {"x": 330, "dir": 1}}, "props": [{"id": "cr", "kind": "crate", "x": 600, "state": 0}, {"id": "ck", "kind": "cloak", "x": 750, "y": 0}], "beats": []}, {"at": 48.0, "set": "river", "mood": "day", "transition": "cut", "light": 1.0, "camera": {"shot": "wide"}, "cast": {"S": {"x": 700, "dir": 1}, "R": {"x": 950, "dir": -1}}, "props": [{"id": "bo", "kind": "boat", "x": 1000, "depth": 1.6}], "beats": []}, {"at": 52.0, "set": "market", "mood": "day", "transition": "cut", "light": 1.0, "camera": {"shot": "wide"}, "cast": {"GA": {"x": 700, "dir": 1}, "O": {"x": 500, "dir": 1}, "GB": {"x": 250, "dir": 1}}, "props": [{"id": "sh", "kind": "shield", "held_by": "GA"}, {"id": "cm", "kind": "camel", "x": 1300, "depth": 2}, {"id": "bk", "kind": "basket", "x": 100, "state": 1}], "beats": [], "extras": 4}, {"at": 56.0, "set": "mosque_out", "mood": "day", "transition": "cut", "light": 1.0, "camera": {"shot": "wide"}, "cast": {}, "props": [{"id": "c1", "kind": "crate", "x": 380, "state": 1}, {"id": "c2", "kind": "crate", "x": 700, "state": 1}, {"id": "bk", "kind": "basket", "x": 540, "state": 1}], "beats": [], "extras": 4}, {"at": 60.0, "set": "palace", "mood": "dawn", "transition": "cut", "light": 1.0, "camera": {"shot": "wide"}, "cast": {"C": {"x": 470, "dir": 1}, "R": {"x": 300, "dir": 1}}, "props": [{"id": "rc", "kind": "royal_cloak", "held_by": "R"}, {"id": "l1", "kind": "lantern", "x": 330, "y": 420, "state": 1}, {"id": "l2", "kind": "lantern", "x": 750, "y": 420, "state": 0}], "beats": []}]}
+{
+ "clip": "j10",
+ "style": "shadow_play",
+ "title": "وشاية عند الخليفة",
+ "summary": "A calm old man is brought before the caliph al-Mansur, accused of hiding the money of the fallen Umayyads, and asks for only one thing: proof. When he is finally believed he asks to meet the man who denounced him, and the meeting ends in a way nobody in the hall expected.",
+ "emphasis": [
+  "الربيع",
+  "المنصور",
+  "بالشدة",
+  "والذكاء",
+  "والشجاعة",
+  "أنقاض",
+  "خبر",
+  "ودائع",
+  "كبير",
+  "هللة",
+  "وارث",
+  "وكلوك",
+  "فسكت",
+  "وكيل",
+  "دليل",
+  "دليلك",
+  "أثبت",
+  "صدقت",
+  "عفوت",
+  "حاجة",
+  "غلامي",
+  "تعفو",
+  "أعتقته",
+  "تفضلت",
+  "الحلم",
+  "والصبر",
+  "والعفو",
+  "إثم"
+ ],
+ "thumb_at": 152.0,
+ "only": "wide",
+ "no_captions": [
+  [
+   55.42,
+   55.71
+  ],
+  [
+   185.9,
+   187.95
+  ]
+ ],
+ "caption_fix_at": [
+  [
+   3.78,
+   "المنصور",
+   "المنصور."
+  ],
+  [
+   13.46,
+   "السفاح",
+   "السفاح."
+  ],
+  [
+   18.12,
+   "والشجاعة",
+   "والشجاعة."
+  ],
+  [
+   25.04,
+   "الأموية",
+   "الأموية."
+  ],
+  [
+   26.16,
+   "تانت",
+   "كانت"
+  ],
+  [
+   30.14,
+   "بعدها",
+   "بعدها."
+  ],
+  [
+   30.58,
+   "وحاصل",
+   "وحصل"
+  ],
+  [
+   35.12,
+   "والأمويين",
+   "والأمويين."
+  ],
+  [
+   49.3,
+   "أمية",
+   "أمية."
+  ],
+  [
+   51.58,
+   "عندها",
+   "عنده"
+  ],
+  [
+   53.74,
+   "لهم",
+   "لهم."
+  ],
+  [
+   54.02,
+   "هذه",
+   "هذا"
+  ],
+  [
+   57.07,
+   "المنصور",
+   "المنصور."
+  ],
+  [
+   65.19,
+   "الرجل",
+   "الرجل."
+  ],
+  [
+   69.29,
+   "السن",
+   "السن."
+  ],
+  [
+   72.87,
+   "المنصور",
+   "المنصور."
+  ],
+  [
+   73.81,
+   "عليكم",
+   "عليكم."
+  ],
+  [
+   74.65,
+   "السلام",
+   "السلام."
+  ],
+  [
+   77.91,
+   "المؤمنين",
+   "المؤمنين."
+  ],
+  [
+   79.15,
+   "المؤمنين",
+   "المؤمنين."
+  ],
+  [
+   79.95,
+   "لها",
+   "له"
+  ],
+  [
+   81.35,
+   "فلان",
+   "فلان."
+  ],
+  [
+   82.09,
+   "نعم",
+   "نعم."
+  ],
+  [
+   87.03,
+   "أمية",
+   "أمية."
+  ],
+  [
+   92.59,
+   "هللة",
+   "هللة."
+  ],
+  [
+   95.95,
+   "لها",
+   "له"
+  ],
+  [
+   105.25,
+   "أموالهم",
+   "أموالهم؟"
+  ],
+  [
+   108.15,
+   "المنصور",
+   "المنصور."
+  ],
+  [
+   113.47,
+   "لن",
+   "لاني"
+  ],
+  [
+   113.73,
+   "يوارث",
+   "بوارث"
+  ],
+  [
+   114.27,
+   "ولن",
+   "ولاني"
+  ],
+  [
+   115.55,
+   "يواصي",
+   "بواصي"
+  ],
+  [
+   115.95,
+   "عليهم",
+   "عليهم."
+  ],
+  [
+   119.57,
+   "الناس",
+   "الناس."
+  ],
+  [
+   123.21,
+   "وحاكمهم",
+   "وحاكمهم."
+  ],
+  [
+   125.65,
+   "أخذ",
+   "آخذ"
+  ],
+  [
+   126.59,
+   "وحطها",
+   "وأحطها"
+  ],
+  [
+   127.59,
+   "المسلمين",
+   "المسلمين."
+  ],
+  [
+   132.49,
+   "المؤمنين",
+   "المؤمنين."
+  ],
+  [
+   140.57,
+   "الناس",
+   "الناس."
+  ],
+  [
+   143.23,
+   "المال",
+   "المال."
+  ],
+  [
+   146.91,
+   "فيهم",
+   "فيهم."
+  ],
+  [
+   148.93,
+   "أخذه",
+   "أخذوه"
+  ],
+  [
+   149.39,
+   "الناس",
+   "الناس."
+  ],
+  [
+   155.71,
+   "لك",
+   "لك."
+  ],
+  [
+   158.25,
+   "النصور",
+   "المنصور"
+  ],
+  [
+   158.93,
+   "راسه",
+   "راسه."
+  ],
+  [
+   162.03,
+   "صدقت",
+   "صدقت."
+  ],
+  [
+   164.35,
+   "بيّنه",
+   "بينة."
+  ],
+  [
+   166.61,
+   "عنك",
+   "عنك."
+  ],
+  [
+   168.45,
+   "الرجل",
+   "الرجل."
+  ],
+  [
+   169.69,
+   "عنك",
+   "عنك."
+  ],
+  [
+   173.87,
+   "جعف",
+   "جعفر"
+  ],
+  [
+   173.99,
+   "المنصور",
+   "المنصور."
+  ],
+  [
+   174.65,
+   "الرجل",
+   "الرجل."
+  ],
+  [
+   178.83,
+   "المؤمنين",
+   "المؤمنين."
+  ],
+  [
+   180.25,
+   "حاجة",
+   "حاجة."
+  ],
+  [
+   182.21,
+   "منك",
+   "منك."
+  ],
+  [
+   184.01,
+   "قل",
+   "قل."
+  ],
+  [
+   190.45,
+   "أمي",
+   "أمية"
+  ],
+  [
+   190.81,
+   "شيء",
+   "شيء."
+  ],
+  [
+   200.26,
+   "بسوء",
+   "بي سوء."
+  ],
+  [
+   207.9,
+   "أمي",
+   "أمية."
+  ],
+  [
+   209.6,
+   "المؤمنين",
+   "المؤمنين."
+  ],
+  [
+   214.2,
+   "وش",
+   "وشى"
+  ],
+  [
+   215.72,
+   "الكلام",
+   "الكلام."
+  ],
+  [
+   216.8,
+   "منك",
+   "منك."
+  ],
+  [
+   223.94,
+   "وش",
+   "وشى"
+  ],
+  [
+   224.24,
+   "فيه",
+   "فيه."
+  ],
+  [
+   228.38,
+   "الرجل",
+   "الرجل."
+  ],
+  [
+   234.92,
+   "حقي",
+   "حقي."
+  ],
+  [
+   238.8,
+   "المؤمنين",
+   "المؤمنين."
+  ],
+  [
+   240.9,
+   "جعف",
+   "جعفر"
+  ],
+  [
+   243.04,
+   "غلام",
+   "غلام؟"
+  ],
+  [
+   245.0,
+   "كذا",
+   "كذا؟"
+  ],
+  [
+   245.92,
+   "عليها",
+   "عليه"
+  ],
+  [
+   246.34,
+   "جعف",
+   "جعفر"
+  ],
+  [
+   246.5,
+   "المنصور",
+   "المنصور."
+  ],
+  [
+   247.92,
+   "نعم",
+   "نعم."
+  ],
+  [
+   252.1,
+   "دينار",
+   "دينار."
+  ],
+  [
+   258.62,
+   "معادي",
+   "معاد"
+  ],
+  [
+   259.0,
+   "دوره",
+   "يدوره."
+  ],
+  [
+   266.96,
+   "تعفو",
+   "تعفو؟"
+  ],
+  [
+   269.62,
+   "المؤمنين",
+   "المؤمنين."
+  ],
+  [
+   272.02,
+   "عنه",
+   "عنه."
+  ],
+  [
+   273.58,
+   "أعتقته",
+   "أعتقته."
+  ],
+  [
+   275.54,
+   "الاف",
+   "آلاف"
+  ],
+  [
+   277.52,
+   "فيها",
+   "فيها."
+  ],
+  [
+   278.84,
+   "الاف",
+   "آلاف."
+  ],
+  [
+   281.04,
+   "لها",
+   "له"
+  ],
+  [
+   283.54,
+   "وزدت",
+   "وزدت."
+  ],
+  [
+   291.86,
+   "عني",
+   "عني."
+  ],
+  [
+   297.02,
+   "الناس",
+   "الناس."
+  ],
+  [
+   299.12,
+   "لتعلم",
+   "نتعلم"
+  ],
+  [
+   302.7,
+   "المؤمنين",
+   "المؤمنين."
+  ],
+  [
+   306.87,
+   "وخرج",
+   "وخرج."
+  ],
+  [
+   316.37,
+   "عليه",
+   "عليه."
+  ],
+  [
+   316.97,
+   "عقل",
+   "عقله"
+  ],
+  [
+   319.93,
+   "عظيمة",
+   "عظيمة."
+  ],
+  [
+   327.97,
+   "مواضعها",
+   "مواضعها."
+  ],
+  [
+   341.33,
+   "إثم",
+   "إثم."
+  ]
+ ],
+ "caption_text": [],
+ "cast": {
+  "C": {
+   "kind": "man",
+   "look": 1
+  },
+  "R": {
+   "kind": "man",
+   "look": 3
+  },
+  "O": {
+   "kind": "elder",
+   "look": 1
+  },
+  "S": {
+   "kind": "man",
+   "look": 4
+  },
+  "GA": {
+   "kind": "man",
+   "look": 2
+  },
+  "GB": {
+   "kind": "elder",
+   "look": 3
+  },
+  "K": {
+   "kind": "boy",
+   "look": 1
+  },
+  "W": {
+   "kind": "woman",
+   "look": 2
+  }
+ },
+ "sound": [
+  {
+   "at": 0,
+   "to": 9.0,
+   "kind": "fire",
+   "gain": 0.1
+  },
+  {
+   "at": 0.05,
+   "kind": "door",
+   "gain": 0.45
+  },
+  {
+   "at": 0.5,
+   "kind": "steps",
+   "gain": 0.25,
+   "dur": 2.6
+  },
+  {
+   "at": 9.1,
+   "to": 12.9,
+   "kind": "wind",
+   "gain": 0.22
+  },
+  {
+   "at": 13.0,
+   "to": 20.5,
+   "kind": "fire",
+   "gain": 0.1
+  },
+  {
+   "at": 20.6,
+   "to": 30.4,
+   "kind": "wind",
+   "gain": 0.1
+  },
+  {
+   "at": 30.5,
+   "to": 36.8,
+   "kind": "wind",
+   "gain": 0.35
+  },
+  {
+   "at": 37.0,
+   "to": 40.2,
+   "kind": "wind",
+   "gain": 0.15
+  },
+  {
+   "at": 42.4,
+   "kind": "steps",
+   "gain": 0.3,
+   "dur": 0.9
+  },
+  {
+   "at": 43.3,
+   "to": 49.7,
+   "kind": "fire",
+   "gain": 0.1
+  },
+  {
+   "at": 55.8,
+   "to": 60.3,
+   "kind": "fire",
+   "gain": 0.1
+  },
+  {
+   "at": 60.4,
+   "to": 62.6,
+   "kind": "wind",
+   "gain": 0.18
+  },
+  {
+   "at": 60.5,
+   "kind": "steps_sand",
+   "gain": 0.25,
+   "dur": 2.0
+  },
+  {
+   "at": 62.7,
+   "kind": "door",
+   "gain": 0.3
+  },
+  {
+   "at": 66.2,
+   "to": 70.4,
+   "kind": "crowd",
+   "gain": 0.25
+  },
+  {
+   "at": 66.4,
+   "kind": "steps",
+   "gain": 0.2,
+   "dur": 3.8
+  },
+  {
+   "at": 70.45,
+   "to": 84.4,
+   "kind": "fire",
+   "gain": 0.1
+  },
+  {
+   "at": 72.1,
+   "kind": "door",
+   "gain": 0.25
+  },
+  {
+   "at": 88.0,
+   "to": 99.2,
+   "kind": "fire",
+   "gain": 0.1
+  },
+  {
+   "at": 102.3,
+   "to": 106.7,
+   "kind": "fire",
+   "gain": 0.1
+  },
+  {
+   "at": 106.8,
+   "kind": "silence",
+   "gain": 1,
+   "dur": 2.8
+  },
+  {
+   "at": 109.71,
+   "to": 116.8,
+   "kind": "fire",
+   "gain": 0.1
+  },
+  {
+   "at": 116.9,
+   "to": 129.6,
+   "kind": "crowd",
+   "gain": 0.25
+  },
+  {
+   "at": 129.7,
+   "to": 136.1,
+   "kind": "fire",
+   "gain": 0.1
+  },
+  {
+   "at": 140.7,
+   "to": 145.3,
+   "kind": "fire",
+   "gain": 0.12
+  },
+  {
+   "at": 141.5,
+   "kind": "steps",
+   "gain": 0.25,
+   "dur": 2.3
+  },
+  {
+   "at": 149.81,
+   "to": 157.1,
+   "kind": "fire",
+   "gain": 0.12
+  },
+  {
+   "at": 157.2,
+   "kind": "silence",
+   "gain": 1,
+   "dur": 5.6
+  },
+  {
+   "at": 163.0,
+   "to": 177.2,
+   "kind": "fire",
+   "gain": 0.12
+  },
+  {
+   "at": 168.2,
+   "kind": "door",
+   "gain": 0.3
+  },
+  {
+   "at": 176.1,
+   "kind": "steps",
+   "gain": 0.22,
+   "dur": 1.2
+  },
+  {
+   "at": 177.3,
+   "to": 188.3,
+   "kind": "wind",
+   "gain": 0.2
+  },
+  {
+   "at": 177.5,
+   "kind": "steps_sand",
+   "gain": 0.25,
+   "dur": 2.8
+  },
+  {
+   "at": 192.0,
+   "to": 195.5,
+   "kind": "wind",
+   "gain": 0.18
+  },
+  {
+   "at": 200.75,
+   "to": 213.7,
+   "kind": "wind",
+   "gain": 0.2
+  },
+  {
+   "at": 216.1,
+   "to": 218.06,
+   "kind": "wind",
+   "gain": 0.2
+  },
+  {
+   "at": 218.06,
+   "to": 223.0,
+   "kind": "wind",
+   "gain": 0.2
+  },
+  {
+   "at": 222.2,
+   "kind": "steps_sand",
+   "gain": 0.25,
+   "dur": 0.9
+  },
+  {
+   "at": 223.1,
+   "to": 225.8,
+   "kind": "crowd",
+   "gain": 0.3
+  },
+  {
+   "at": 225.9,
+   "to": 228.2,
+   "kind": "wind",
+   "gain": 0.22
+  },
+  {
+   "at": 228.3,
+   "to": 235.2,
+   "kind": "fire",
+   "gain": 0.1
+  },
+  {
+   "at": 228.4,
+   "kind": "steps",
+   "gain": 0.25,
+   "dur": 1.8
+  },
+  {
+   "at": 235.3,
+   "to": 239.3,
+   "kind": "wind",
+   "gain": 0.35
+  },
+  {
+   "at": 235.4,
+   "kind": "steps_sand",
+   "gain": 0.35,
+   "dur": 2.0
+  },
+  {
+   "at": 239.4,
+   "to": 252.7,
+   "kind": "fire",
+   "gain": 0.1
+  },
+  {
+   "at": 252.8,
+   "to": 259.9,
+   "kind": "night",
+   "gain": 0.25
+  },
+  {
+   "at": 254.6,
+   "kind": "door",
+   "gain": 0.2
+  },
+  {
+   "at": 260.0,
+   "to": 311.1,
+   "kind": "fire",
+   "gain": 0.1
+  },
+  {
+   "at": 265.9,
+   "kind": "silence",
+   "gain": 0.8,
+   "dur": 1.0
+  },
+  {
+   "at": 267.55,
+   "kind": "silence",
+   "gain": 0.8,
+   "dur": 1.2
+  },
+  {
+   "at": 273.6,
+   "kind": "door",
+   "gain": 0.35
+  },
+  {
+   "at": 306.8,
+   "kind": "door",
+   "gain": 0.3
+  },
+  {
+   "at": 308.6,
+   "to": 311.1,
+   "kind": "wind",
+   "gain": 0.15
+  },
+  {
+   "at": 308.6,
+   "kind": "steps_sand",
+   "gain": 0.2,
+   "dur": 2.6
+  },
+  {
+   "at": 311.2,
+   "to": 316.9,
+   "kind": "night",
+   "gain": 0.25
+  },
+  {
+   "at": 317.0,
+   "to": 327.9,
+   "kind": "wind",
+   "gain": 0.2
+  },
+  {
+   "at": 328.0,
+   "to": 341.96,
+   "kind": "night",
+   "gain": 0.18
+  },
+  {
+   "at": 331.3,
+   "kind": "steps",
+   "gain": 0.18,
+   "dur": 3.2
+  },
+  {
+   "at": 333.0,
+   "kind": "door",
+   "gain": 0.15
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0.0,
+   "set": "palace",
+   "mood": "dawn",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "full",
+    "side": 0.2,
+    "drift": "in",
+    "on": "dr"
+   },
+   "cast": {
+    "C": {
+     "x": 440,
+     "dir": 1,
+     "depth": 1.15
+    },
+    "R": {
+     "x": 1400,
+     "dir": -1,
+     "depth": 0.6,
+     "hidden": true
+    },
+    "GA": {
+     "x": 1120,
+     "dir": 1
+    },
+    "GB": {
+     "x": 1310,
+     "dir": 1,
+     "depth": 1.2
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 180,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "depth": 1,
+     "held_by": "GA"
+    },
+    {
+     "id": "rh",
+     "kind": "royal_cloak",
+     "held_by": "R"
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder",
+     "hidden": true
+    }
+   ],
+   "beats": [
+    {
+     "at": 0.05,
+     "do": "prop",
+     "id": "dr",
+     "state": 1,
+     "dur": 0.45
+    },
+    {
+     "at": 0.25,
+     "do": "show",
+     "who": "R",
+     "dur": 0.2
+    },
+    {
+     "at": 0.4,
+     "do": "walk_to",
+     "who": "R",
+     "x": 640,
+     "dur": 3.0
+    },
+    {
+     "at": 1.3,
+     "do": "face",
+     "who": "GA",
+     "dir": -1
+    },
+    {
+     "at": 1.7,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.25,
+     "drift": "in"
+    },
+    {
+     "at": 1.9,
+     "do": "gesture",
+     "who": "GB",
+     "g": "chest",
+     "dur": 1.2
+    },
+    {
+     "at": 2.6,
+     "do": "face",
+     "who": "GB",
+     "dir": -1
+    },
+    {
+     "at": 2.7,
+     "do": "prop",
+     "id": "dr",
+     "state": 0,
+     "dur": 0.8
+    },
+    {
+     "at": 3.45,
+     "do": "shot",
+     "shot": "full",
+     "side": -0.2,
+     "drift": "in",
+     "on": [
+      "C",
+      "R"
+     ]
+    },
+    {
+     "at": 3.6,
+     "do": "gesture",
+     "who": "C",
+     "g": "open",
+     "dur": 0.9
+    },
+    {
+     "at": 4.42,
+     "do": "hide",
+     "id": "rh",
+     "dur": 0.12
+    },
+    {
+     "at": 4.45,
+     "do": "show",
+     "id": "rc",
+     "dur": 0.12
+    },
+    {
+     "at": 4.7,
+     "do": "gesture",
+     "who": "R",
+     "g": "chest",
+     "dur": 1.0
+    },
+    {
+     "at": 5.5,
+     "do": "walk_to",
+     "who": "C",
+     "x": 540,
+     "dur": 0.7
+    },
+    {
+     "at": 5.6,
+     "do": "walk_to",
+     "who": "R",
+     "x": 800,
+     "dur": 0.9
+    },
+    {
+     "at": 6.2,
+     "do": "pose",
+     "who": "C",
+     "p": "sit",
+     "seat": 128,
+     "dur": 0.8
+    },
+    {
+     "at": 6.3,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.35,
+     "drift": "in",
+     "on": "C",
+     "angle": "low"
+    },
+    {
+     "at": 6.6,
+     "do": "face",
+     "who": "R",
+     "dir": -1
+    },
+    {
+     "at": 7.3,
+     "do": "gesture",
+     "who": "C",
+     "g": "look_up",
+     "dur": 1.4
+    }
+   ],
+   "variant": {
+    "open": true
+   }
+  },
+  {
+   "at": 9.1,
+   "set": "river",
+   "mood": "dawn",
+   "transition": "dip",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": -0.3,
+    "drift": "right"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "b1",
+     "kind": "boat",
+     "x": 1120,
+     "y": 0,
+     "depth": 3.2,
+     "state": 0.5
+    },
+    {
+     "id": "cm",
+     "kind": "camel",
+     "x": -240,
+     "y": 0,
+     "depth": 1.5,
+     "s": 0.9
+    },
+    {
+     "id": "bk",
+     "kind": "basket",
+     "x": -60,
+     "y": 0,
+     "depth": 1,
+     "state": 1
+    }
+   ],
+   "beats": [
+    {
+     "at": 9.2,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 3.6
+    },
+    {
+     "at": 9.3,
+     "do": "move",
+     "id": "b1",
+     "dur": 4,
+     "x": 760
+    },
+    {
+     "at": 10.6,
+     "do": "mood",
+     "to": "warm",
+     "dur": 2
+    },
+    {
+     "at": 11.0,
+     "do": "move",
+     "id": "cm",
+     "dur": 2.4,
+     "x": -60
+    }
+   ],
+   "extras": 4
+  },
+  {
+   "at": 13.0,
+   "set": "palace",
+   "mood": "dawn",
+   "transition": "push",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": -0.4,
+    "drift": "none",
+    "on": [
+     "GA",
+     "GB"
+    ]
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    },
+    "GA": {
+     "x": 1120,
+     "dir": 1
+    },
+    "GB": {
+     "x": 1270,
+     "dir": -1,
+     "depth": 0.3
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 180,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "depth": 1,
+     "held_by": "GA"
+    }
+   ],
+   "beats": [
+    {
+     "at": 13.1,
+     "do": "gesture",
+     "who": "GB",
+     "g": "talk",
+     "dur": 1.7
+    },
+    {
+     "at": 13.4,
+     "do": "gesture",
+     "who": "GA",
+     "g": "nod",
+     "dur": 1.2
+    },
+    {
+     "at": 14.9,
+     "do": "shot",
+     "shot": "full",
+     "side": -0.3,
+     "drift": "in",
+     "on": "C",
+     "angle": "low"
+    },
+    {
+     "at": 15.2,
+     "do": "face",
+     "who": "GA",
+     "dir": -1
+    },
+    {
+     "at": 15.4,
+     "do": "gesture",
+     "who": "C",
+     "g": "look_up",
+     "dur": 0.9
+    },
+    {
+     "at": 16.25,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.3,
+     "drift": "none",
+     "on": [
+      "GA",
+      "GB"
+     ]
+    },
+    {
+     "at": 16.4,
+     "do": "gesture",
+     "who": "GA",
+     "g": "startle",
+     "dur": 0.8
+    },
+    {
+     "at": 16.45,
+     "do": "face",
+     "who": "GB",
+     "dir": -1
+    },
+    {
+     "at": 16.6,
+     "do": "gesture",
+     "who": "GB",
+     "g": "chest",
+     "dur": 1.0
+    },
+    {
+     "at": 17.0,
+     "do": "shot",
+     "shot": "close",
+     "side": 0.3,
+     "drift": "in",
+     "on": "C"
+    },
+    {
+     "at": 17.05,
+     "do": "gesture",
+     "who": "C",
+     "g": "think",
+     "dur": 1.2
+    },
+    {
+     "at": 18.2,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.3,
+     "drift": "in",
+     "angle": "low"
+    },
+    {
+     "at": 18.25,
+     "do": "pose",
+     "who": "C",
+     "p": "stand",
+     "dur": 0.6
+    },
+    {
+     "at": 18.9,
+     "do": "gesture",
+     "who": "C",
+     "g": "point",
+     "dur": 1.2
+    },
+    {
+     "at": 19.2,
+     "do": "exit",
+     "who": "R",
+     "to": "left",
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "at": 20.6,
+   "set": "palace",
+   "mood": "dusk",
+   "transition": "dip",
+   "light": 0.95,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": 0,
+    "drift": "in"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "la",
+     "kind": "lantern",
+     "x": 330,
+     "y": 440,
+     "depth": 1.2,
+     "state": 1,
+     "s": 1.25
+    },
+    {
+     "id": "ra",
+     "kind": "rope",
+     "x": 330,
+     "y": 840,
+     "depth": 1.2,
+     "x2": 330,
+     "y2": 1400,
+     "s": 0.4
+    },
+    {
+     "id": "lb",
+     "kind": "lantern",
+     "x": 750,
+     "y": 30,
+     "depth": 1.2,
+     "state": 0,
+     "s": 1.25
+    },
+    {
+     "id": "rb",
+     "kind": "rope",
+     "x": 750,
+     "y": 430,
+     "depth": 1.2,
+     "x2": 750,
+     "y2": 1400,
+     "s": 0.4
+    }
+   ],
+   "beats": [
+    {
+     "at": 20.8,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 9
+    },
+    {
+     "at": 21.8,
+     "do": "prop",
+     "id": "la",
+     "state": 0.8,
+     "dur": 0.8
+    },
+    {
+     "at": 23.6,
+     "do": "move",
+     "id": "la",
+     "dur": 2.6,
+     "y": 30
+    },
+    {
+     "at": 23.6,
+     "do": "move",
+     "id": "ra",
+     "dur": 2.6,
+     "y": 430
+    },
+    {
+     "at": 23.8,
+     "do": "light",
+     "to": 0.75,
+     "dur": 2.4
+    },
+    {
+     "at": 24.3,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.3,
+     "drift": "in",
+     "on": "la"
+    },
+    {
+     "at": 25.0,
+     "do": "prop",
+     "id": "la",
+     "state": 0,
+     "dur": 1.1
+    },
+    {
+     "at": 26.6,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.25,
+     "drift": "out"
+    },
+    {
+     "at": 27.7,
+     "do": "move",
+     "id": "lb",
+     "dur": 2.2,
+     "y": 440
+    },
+    {
+     "at": 27.7,
+     "do": "move",
+     "id": "rb",
+     "dur": 2.2,
+     "y": 840
+    },
+    {
+     "at": 28.4,
+     "do": "mood",
+     "to": "warm",
+     "dur": 1.4
+    },
+    {
+     "at": 28.6,
+     "do": "prop",
+     "id": "lb",
+     "state": 1,
+     "dur": 0.9
+    },
+    {
+     "at": 28.6,
+     "do": "light",
+     "to": 1.0,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": 30.5,
+   "set": "river",
+   "mood": "gray",
+   "transition": "dip",
+   "light": 0.95,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": 0.3,
+    "drift": "left"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "s1",
+     "kind": "shield",
+     "x": 420,
+     "y": 0,
+     "depth": 0.4
+    },
+    {
+     "id": "s2",
+     "kind": "shield",
+     "x": 560,
+     "y": 0,
+     "depth": 0.8,
+     "s": 0.85
+    },
+    {
+     "id": "bt",
+     "kind": "boat",
+     "x": 980,
+     "y": 0,
+     "depth": 2.6,
+     "state": 0.6
+    }
+   ],
+   "beats": [
+    {
+     "at": 30.6,
+     "do": "fx",
+     "kind": "dust",
+     "dur": 6
+    },
+    {
+     "at": 30.8,
+     "do": "move",
+     "id": "bt",
+     "dur": 5.5,
+     "x": 1240
+    },
+    {
+     "at": 32.0,
+     "do": "shot",
+     "shot": "close",
+     "side": -0.3,
+     "drift": "in",
+     "on": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "at": 33.2,
+     "do": "fx",
+     "kind": "leaves",
+     "dur": 3
+    },
+    {
+     "at": 34.2,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.2,
+     "drift": "out"
+    },
+    {
+     "at": 34.4,
+     "do": "mood",
+     "to": "dawn",
+     "dur": 1.8
+    },
+    {
+     "at": 35.2,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 2
+    }
+   ]
+  },
+  {
+   "at": 37.0,
+   "set": "old_town",
+   "mood": "dusk",
+   "transition": "dip",
+   "light": 0.8,
+   "fear": 0,
+   "camera": {
+    "shot": "detail",
+    "side": 0.2,
+    "drift": "none",
+    "on": "m1"
+   },
+   "cast": {
+    "S": {
+     "x": 470,
+     "dir": 1,
+     "depth": 0.2
+    },
+    "GA": {
+     "x": 900,
+     "dir": -1,
+     "depth": 0.2
+    }
+   },
+   "props": [
+    {
+     "id": "m1",
+     "kind": "cup",
+     "x": 520,
+     "y": 160,
+     "hidden": true
+    },
+    {
+     "id": "m2",
+     "kind": "cup",
+     "x": 790,
+     "y": 207,
+     "hidden": true
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "state": 0,
+     "held_by": "S",
+     "s": 1.3
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "state": 0,
+     "held_by": "S",
+     "hidden": true
+    }
+   ],
+   "beats": [
+    {
+     "at": 37.02,
+     "do": "gesture",
+     "who": "S",
+     "g": "carry",
+     "dur": 1.6
+    },
+    {
+     "at": 37.2,
+     "do": "light",
+     "to": 0.8,
+     "dur": 1
+    },
+    {
+     "at": 38.24,
+     "do": "hide",
+     "id": "pu",
+     "dur": 0.05
+    },
+    {
+     "at": 38.28,
+     "do": "show",
+     "id": "sc",
+     "dur": 0.05
+    },
+    {
+     "at": 38.3,
+     "do": "shot",
+     "shot": "detail",
+     "side": -0.2,
+     "drift": "in",
+     "on": "m2"
+    },
+    {
+     "at": 38.3,
+     "do": "walk_to",
+     "who": "GA",
+     "x": 790,
+     "dur": 0.4
+    },
+    {
+     "at": 38.5,
+     "do": "give",
+     "from": "S",
+     "to": "GA",
+     "id": "sc"
+    },
+    {
+     "at": 39.7,
+     "do": "face",
+     "who": "GA",
+     "dir": 1
+    },
+    {
+     "at": 39.75,
+     "do": "walk_to",
+     "who": "GA",
+     "x": 1100,
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "at": 40.3,
+   "set": "palace",
+   "mood": "dawn",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": -0.3,
+    "drift": "left",
+    "on": "m"
+   },
+   "cast": {
+    "GA": {
+     "x": 160,
+     "dir": -1
+    },
+    "R": {
+     "x": -420,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "l1",
+     "kind": "lantern",
+     "x": -470,
+     "y": 430,
+     "depth": 2,
+     "state": 1
+    },
+    {
+     "id": "l2",
+     "kind": "lantern",
+     "x": -190,
+     "y": 430,
+     "depth": 2,
+     "state": 1
+    },
+    {
+     "id": "l3",
+     "kind": "lantern",
+     "x": 90,
+     "y": 430,
+     "depth": 2,
+     "state": 1
+    },
+    {
+     "id": "wj",
+     "kind": "water_jar",
+     "x": -600,
+     "y": 0,
+     "depth": 0.6,
+     "state": 0
+    },
+    {
+     "id": "m",
+     "kind": "cup",
+     "x": -250,
+     "y": 245,
+     "hidden": true
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "state": 0,
+     "held_by": "GA"
+    }
+   ],
+   "beats": [
+    {
+     "at": 40.32,
+     "do": "walk_to",
+     "who": "GA",
+     "x": -170,
+     "dur": 1.3
+    },
+    {
+     "at": 40.6,
+     "do": "walk_to",
+     "who": "R",
+     "x": -330,
+     "dur": 0.7
+    },
+    {
+     "at": 41.5,
+     "do": "give",
+     "from": "GA",
+     "to": "R",
+     "id": "sc"
+    },
+    {
+     "at": 42.3,
+     "do": "face",
+     "who": "R",
+     "dir": -1
+    },
+    {
+     "at": 42.4,
+     "do": "walk_to",
+     "who": "R",
+     "x": -900,
+     "dur": 1.6
+    },
+    {
+     "at": 42.5,
+     "do": "gesture",
+     "who": "GA",
+     "g": "chest",
+     "dur": 0.9
+    }
+   ]
+  },
+  {
+   "at": 43.3,
+   "set": "palace",
+   "mood": "day",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": 0.35,
+    "drift": "in"
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "R": {
+     "x": 980,
+     "dir": -1,
+     "depth": 0.5
+    },
+    "GA": {
+     "x": 1120,
+     "dir": -1
+    },
+    "GB": {
+     "x": 1310,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 180,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "depth": 1,
+     "held_by": "GA"
+    },
+    {
+     "id": "sr",
+     "kind": "scroll",
+     "state": 0,
+     "held_by": "R",
+     "s": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": 43.32,
+     "do": "walk_to",
+     "who": "R",
+     "x": 770,
+     "dur": 0.9
+    },
+    {
+     "at": 44.4,
+     "do": "shot",
+     "shot": "full",
+     "side": -0.2,
+     "drift": "in",
+     "on": [
+      "C",
+      "R"
+     ]
+    },
+    {
+     "at": 44.5,
+     "do": "give",
+     "from": "R",
+     "to": "C",
+     "id": "sr"
+    },
+    {
+     "at": 45.4,
+     "do": "gesture",
+     "who": "C",
+     "g": "read",
+     "dur": 4.2
+    },
+    {
+     "at": 45.7,
+     "do": "prop",
+     "id": "sr",
+     "state": 1,
+     "dur": 0.7
+    },
+    {
+     "at": 46.2,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.4,
+     "drift": "in",
+     "on": "C"
+    },
+    {
+     "at": 47.2,
+     "do": "gesture",
+     "who": "R",
+     "g": "listen",
+     "dur": 1.4
+    },
+    {
+     "at": 48.2,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.2,
+     "drift": "none",
+     "on": [
+      "R",
+      "GA"
+     ]
+    },
+    {
+     "at": 48.4,
+     "do": "gesture",
+     "who": "GA",
+     "g": "shrug",
+     "dur": 0.9
+    }
+   ]
+  },
+  {
+   "at": 49.76,
+   "set": "old_room",
+   "mood": "gray",
+   "transition": "cut",
+   "light": 0.95,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": 0,
+    "drift": "none",
+    "on": "m"
+   },
+   "cast": {
+    "O": {
+     "x": 190,
+     "dir": 1,
+     "pose": "sit"
+    }
+   },
+   "props": [
+    {
+     "id": "cr",
+     "kind": "crate",
+     "x": 600,
+     "y": 0,
+     "state": 0
+    },
+    {
+     "id": "ck",
+     "kind": "cloak",
+     "x": 600,
+     "y": 110
+    },
+    {
+     "id": "m",
+     "kind": "cup",
+     "x": 350,
+     "y": 160,
+     "hidden": true
+    },
+    {
+     "id": "b1",
+     "kind": "bag",
+     "x": 425,
+     "y": 0,
+     "depth": 0.2,
+     "state": 0.9,
+     "hidden": true
+    },
+    {
+     "id": "b2",
+     "kind": "bag",
+     "x": 790,
+     "y": 0,
+     "depth": 0.2,
+     "state": 0.9,
+     "hidden": true
+    },
+    {
+     "id": "b3",
+     "kind": "bag",
+     "x": 720,
+     "y": 0,
+     "depth": -0.12,
+     "state": 0.8,
+     "hidden": true
+    }
+   ],
+   "beats": [
+    {
+     "at": 50.95,
+     "do": "show",
+     "id": "b1",
+     "dur": 0.35
+    },
+    {
+     "at": 51.2,
+     "do": "gesture",
+     "who": "O",
+     "g": "think",
+     "dur": 1.6
+    },
+    {
+     "at": 51.95,
+     "do": "show",
+     "id": "b2",
+     "dur": 0.35
+    },
+    {
+     "at": 52.85,
+     "do": "show",
+     "id": "b3",
+     "dur": 0.35
+    },
+    {
+     "at": 53.3,
+     "do": "shot",
+     "shot": "close",
+     "side": -0.35,
+     "drift": "in",
+     "on": "cr"
+    },
+    {
+     "at": 53.5,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 2
+    }
+   ]
+  },
+  {
+   "at": 55.73,
+   "set": "palace",
+   "mood": "day",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": -0.35,
+    "drift": "none",
+    "on": "C"
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    },
+    "GA": {
+     "x": 1120,
+     "dir": -1
+    },
+    "GB": {
+     "x": 1310,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 180,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "depth": 1,
+     "held_by": "GA"
+    },
+    {
+     "id": "sr",
+     "kind": "scroll",
+     "x": 690,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "held_by": "C",
+     "s": 0.65
+    }
+   ],
+   "beats": [
+    {
+     "at": 55.75,
+     "do": "gesture",
+     "who": "C",
+     "g": "read",
+     "dur": 1.3
+    },
+    {
+     "at": 56.6,
+     "do": "prop",
+     "id": "sr",
+     "state": 0,
+     "dur": 0.6
+    },
+    {
+     "at": 57.5,
+     "do": "drop",
+     "who": "C",
+     "id": "sr",
+     "x": 690,
+     "y": 150
+    },
+    {
+     "at": 57.9,
+     "do": "face",
+     "who": "C",
+     "dir": -1
+    },
+    {
+     "at": 58.0,
+     "do": "shot",
+     "shot": "full",
+     "side": 0.3,
+     "drift": "in",
+     "on": [
+      "C",
+      "R"
+     ]
+    },
+    {
+     "at": 58.8,
+     "do": "gesture",
+     "who": "C",
+     "g": "point",
+     "dur": 1.3
+    },
+    {
+     "at": 59.5,
+     "do": "gesture",
+     "who": "R",
+     "g": "chest",
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "at": 60.4,
+   "set": "farm",
+   "mood": "day",
+   "transition": "sweep",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": -0.35,
+    "drift": "right"
+   },
+   "cast": {
+    "R": {
+     "x": 700,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "wl",
+     "kind": "well",
+     "x": 1180,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "bn",
+     "kind": "bench",
+     "x": 380
+    },
+    {
+     "id": "p1",
+     "kind": "palm",
+     "x": -260,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p2",
+     "kind": "palm",
+     "x": 1380,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "wj",
+     "kind": "water_jar",
+     "x": 1010,
+     "y": 0,
+     "depth": 0.8,
+     "state": 0
+    }
+   ],
+   "beats": [
+    {
+     "at": 60.42,
+     "do": "walk_to",
+     "who": "R",
+     "x": 1120,
+     "dur": 2.3
+    },
+    {
+     "at": 60.6,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "at": 62.7,
+   "set": "old_room",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": 0,
+    "drift": "none",
+    "on": "m"
+   },
+   "cast": {
+    "O": {
+     "x": 270,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "R": {
+     "x": -180,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "cr",
+     "kind": "crate",
+     "x": 600,
+     "y": 0,
+     "state": 0
+    },
+    {
+     "id": "ck",
+     "kind": "cloak",
+     "x": 600,
+     "y": 110
+    },
+    {
+     "id": "m",
+     "kind": "cup",
+     "x": 350,
+     "y": 160,
+     "hidden": true
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 20,
+     "y": 0,
+     "depth": 1.4,
+     "state": 1
+    }
+   ],
+   "beats": [
+    {
+     "at": 62.72,
+     "do": "walk_to",
+     "who": "R",
+     "x": 30,
+     "dur": 0.8
+    },
+    {
+     "at": 63.5,
+     "do": "gesture",
+     "who": "R",
+     "g": "chest",
+     "dur": 1.0
+    },
+    {
+     "at": 64.0,
+     "do": "face",
+     "who": "O",
+     "dir": -1
+    },
+    {
+     "at": 64.4,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.3,
+     "drift": "in",
+     "on": [
+      "R",
+      "cr"
+     ]
+    },
+    {
+     "at": 64.5,
+     "do": "gesture",
+     "who": "R",
+     "g": "look_up",
+     "dur": 0.2
+    },
+    {
+     "at": 64.9,
+     "do": "pose",
+     "who": "O",
+     "p": "stand",
+     "dur": 0.9
+    },
+    {
+     "at": 65.4,
+     "do": "gesture",
+     "who": "O",
+     "g": "nod",
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "at": 66.2,
+   "set": "old_town",
+   "mood": "day",
+   "transition": "sweep",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "full",
+    "side": -0.3,
+    "drift": "right",
+    "on": [
+     "GA",
+     "GB"
+    ]
+   },
+   "cast": {
+    "R": {
+     "x": 860,
+     "dir": 1
+    },
+    "GA": {
+     "x": 600,
+     "dir": 1
+    },
+    "O": {
+     "x": 330,
+     "dir": 1
+    },
+    "GB": {
+     "x": 70,
+     "dir": 1
+    },
+    "K": {
+     "x": -170,
+     "dir": 1,
+     "depth": 0.5
+    },
+    "W": {
+     "x": 1420,
+     "dir": -1,
+     "depth": 1.2
+    }
+   },
+   "props": [
+    {
+     "id": "sh",
+     "kind": "shield",
+     "held_by": "GA"
+    },
+    {
+     "id": "wj",
+     "kind": "water_jar",
+     "state": 0,
+     "held_by": "W",
+     "on": "head"
+    },
+    {
+     "id": "d1",
+     "kind": "door",
+     "x": 170,
+     "y": 0,
+     "depth": 1.2,
+     "state": 1
+    }
+   ],
+   "beats": [
+    {
+     "at": 66.22,
+     "do": "walk_to",
+     "who": "O",
+     "x": 530,
+     "dur": 4.2
+    },
+    {
+     "at": 66.22,
+     "do": "walk_to",
+     "who": "GA",
+     "x": 800,
+     "dur": 4.2
+    },
+    {
+     "at": 66.22,
+     "do": "walk_to",
+     "who": "GB",
+     "x": 265,
+     "dur": 4.2
+    },
+    {
+     "at": 66.22,
+     "do": "walk_to",
+     "who": "R",
+     "x": 1090,
+     "dur": 3.6
+    },
+    {
+     "at": 66.3,
+     "do": "walk_to",
+     "who": "W",
+     "x": 1290,
+     "dur": 3
+    },
+    {
+     "at": 66.4,
+     "do": "walk_to",
+     "who": "K",
+     "x": 60,
+     "dur": 3.6
+    },
+    {
+     "at": 68.2,
+     "do": "face",
+     "who": "GA",
+     "dir": -1
+    },
+    {
+     "at": 68.7,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.3,
+     "drift": "right",
+     "on": "O"
+    },
+    {
+     "at": 68.9,
+     "do": "gesture",
+     "who": "GA",
+     "g": "look_up",
+     "dur": 0.2
+    },
+    {
+     "at": 69.6,
+     "do": "face",
+     "who": "R",
+     "dir": -1
+    }
+   ],
+   "extras": 5
+  },
+  {
+   "at": 70.45,
+   "set": "palace",
+   "mood": "day",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": 0.2,
+    "drift": "in"
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "R": {
+     "x": 600,
+     "dir": -1,
+     "depth": 0.4
+    },
+    "GA": {
+     "x": 1120,
+     "dir": -1
+    },
+    "O": {
+     "x": 1010,
+     "dir": -1
+    },
+    "GB": {
+     "x": 1440,
+     "dir": -1,
+     "depth": 0.4
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 180,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 690,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "depth": 1,
+     "held_by": "GA"
+    }
+   ],
+   "beats": [
+    {
+     "at": 70.47,
+     "do": "walk_to",
+     "who": "O",
+     "x": 900,
+     "dur": 2.8
+    },
+    {
+     "at": 70.5,
+     "do": "walk_to",
+     "who": "R",
+     "x": 330,
+     "dur": 1.6
+    },
+    {
+     "at": 70.6,
+     "do": "walk_to",
+     "who": "GB",
+     "x": 1310,
+     "dur": 1.6
+    },
+    {
+     "at": 72.0,
+     "do": "prop",
+     "id": "dr",
+     "state": 0,
+     "dur": 0.9
+    },
+    {
+     "at": 72.2,
+     "do": "face",
+     "who": "R",
+     "dir": 1
+    },
+    {
+     "at": 73.25,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.3,
+     "drift": "in",
+     "on": "O"
+    },
+    {
+     "at": 73.35,
+     "do": "gesture",
+     "who": "O",
+     "g": "chest",
+     "dur": 1.4
+    },
+    {
+     "at": 74.3,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.35,
+     "drift": "in",
+     "on": "C"
+    },
+    {
+     "at": 74.35,
+     "do": "gesture",
+     "who": "C",
+     "g": "chest",
+     "dur": 1.3
+    },
+    {
+     "at": 76.3,
+     "do": "shot",
+     "shot": "full",
+     "side": -0.25,
+     "drift": "left",
+     "on": [
+      "C",
+      "O"
+     ]
+    },
+    {
+     "at": 76.6,
+     "do": "gesture",
+     "who": "O",
+     "g": "nod",
+     "dur": 0.9
+    },
+    {
+     "at": 78.0,
+     "do": "face",
+     "who": "GB",
+     "dir": -1
+    },
+    {
+     "at": 78.35,
+     "do": "gesture",
+     "who": "C",
+     "g": "open",
+     "dur": 1.5
+    }
+   ]
+  },
+  {
+   "at": 79.6,
+   "set": "palace",
+   "mood": "day",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "close",
+    "side": 0.4,
+    "drift": "in",
+    "on": "C",
+    "angle": "low"
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    },
+    "O": {
+     "x": 900,
+     "dir": -1
+    },
+    "GA": {
+     "x": 1120,
+     "dir": -1
+    },
+    "GB": {
+     "x": 1310,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 180,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 690,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "depth": 1,
+     "held_by": "GA"
+    }
+   ],
+   "beats": [
+    {
+     "at": 80.1,
+     "do": "talk",
+     "who": "C",
+     "dur": 1.8
+    },
+    {
+     "at": 80.6,
+     "do": "gesture",
+     "who": "R",
+     "g": "listen",
+     "dur": 1.6
+    },
+    {
+     "at": 81.95,
+     "do": "shot",
+     "shot": "close",
+     "side": -0.35,
+     "drift": "none",
+     "on": "O"
+    },
+    {
+     "at": 82.1,
+     "do": "gesture",
+     "who": "O",
+     "g": "nod",
+     "dur": 0.8
+    },
+    {
+     "at": 82.95,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.45,
+     "drift": "in",
+     "on": [
+      "C",
+      "R"
+     ]
+    },
+    {
+     "at": 83.0,
+     "do": "talk",
+     "who": "C",
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "at": 84.5,
+   "set": "old_room",
+   "mood": "gray",
+   "transition": "cut",
+   "light": 0.85,
+   "fear": 0,
+   "camera": {
+    "shot": "close",
+    "side": 0.35,
+    "drift": "in",
+    "on": "cr"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "cr",
+     "kind": "crate",
+     "x": 600,
+     "y": 0,
+     "state": 0
+    },
+    {
+     "id": "ck",
+     "kind": "cloak",
+     "x": 600,
+     "y": 110
+    },
+    {
+     "id": "m",
+     "kind": "cup",
+     "x": 350,
+     "y": 160,
+     "hidden": true
+    },
+    {
+     "id": "b1",
+     "kind": "bag",
+     "x": 425,
+     "y": 0,
+     "depth": 0.2,
+     "state": 0.9
+    },
+    {
+     "id": "b2",
+     "kind": "bag",
+     "x": 790,
+     "y": 0,
+     "depth": 0.2,
+     "state": 0.9
+    },
+    {
+     "id": "b3",
+     "kind": "bag",
+     "x": 720,
+     "y": 0,
+     "depth": -0.12,
+     "state": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": 84.9,
+     "do": "focus",
+     "on": "b1",
+     "dur": 0.5
+    },
+    {
+     "at": 85.9,
+     "do": "focus",
+     "on": "b2",
+     "dur": 0.6
+    },
+    {
+     "at": 86.0,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 2
+    }
+   ]
+  },
+  {
+   "at": 88.0,
+   "set": "palace",
+   "mood": "day",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "close",
+    "side": -0.3,
+    "drift": "in",
+    "on": "C"
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    },
+    "O": {
+     "x": 900,
+     "dir": -1
+    },
+    "GA": {
+     "x": 1120,
+     "dir": -1
+    },
+    "GB": {
+     "x": 1310,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 180,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 690,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "depth": 1,
+     "held_by": "GA"
+    },
+    {
+     "id": "fj",
+     "kind": "water_jar",
+     "x": -150,
+     "y": -90,
+     "depth": -1,
+     "state": 0
+    }
+   ],
+   "beats": [
+    {
+     "at": 88.6,
+     "do": "talk",
+     "who": "C",
+     "dur": 1.9
+    },
+    {
+     "at": 89.9,
+     "do": "gesture",
+     "who": "C",
+     "g": "open",
+     "dur": 1.0
+    },
+    {
+     "at": 90.7,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.3,
+     "drift": "none",
+     "on": "R"
+    },
+    {
+     "at": 90.9,
+     "do": "gesture",
+     "who": "R",
+     "g": "listen",
+     "dur": 1.2
+    },
+    {
+     "at": 91.6,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.5,
+     "drift": "right",
+     "angle": "high"
+    },
+    {
+     "at": 91.7,
+     "do": "gesture",
+     "who": "C",
+     "g": "shake_head",
+     "dur": 1.3
+    },
+    {
+     "at": 92.4,
+     "do": "face",
+     "who": "GA",
+     "dir": 1
+    },
+    {
+     "at": 92.6,
+     "do": "gesture",
+     "who": "C",
+     "g": "stop",
+     "dur": 1.0
+    },
+    {
+     "at": 93.5,
+     "do": "face",
+     "who": "GA",
+     "dir": -1
+    }
+   ]
+  },
+  {
+   "at": 94.6,
+   "set": "palace",
+   "mood": "day",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": -0.4,
+    "drift": "in",
+    "on": "O"
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    },
+    "O": {
+     "x": 900,
+     "dir": -1
+    },
+    "GA": {
+     "x": 1120,
+     "dir": -1
+    },
+    "GB": {
+     "x": 1310,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 180,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 690,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "depth": 1,
+     "held_by": "GA"
+    }
+   ],
+   "beats": [
+    {
+     "at": 94.9,
+     "do": "talk",
+     "who": "O",
+     "dur": 2.6
+    },
+    {
+     "at": 97.2,
+     "do": "gesture",
+     "who": "O",
+     "g": "chest",
+     "dur": 0.9
+    },
+    {
+     "at": 97.8,
+     "do": "shot",
+     "shot": "close",
+     "side": 0.4,
+     "drift": "in",
+     "on": [
+      "sc",
+      "O"
+     ],
+     "angle": "low"
+    },
+    {
+     "at": 98.0,
+     "do": "gesture",
+     "who": "O",
+     "g": "open",
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "at": 99.3,
+   "set": "palace",
+   "mood": "dusk",
+   "transition": "cut",
+   "light": 0.85,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": 0.2,
+    "drift": "in",
+    "on": [
+     "la",
+     "lb"
+    ]
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "la",
+     "kind": "lantern",
+     "x": 400,
+     "y": 20,
+     "depth": 1.0,
+     "state": 0,
+     "s": 1.2
+    },
+    {
+     "id": "lb",
+     "kind": "lantern",
+     "x": 700,
+     "y": 300,
+     "depth": 1.2,
+     "state": 1,
+     "s": 1.2
+    },
+    {
+     "id": "rb",
+     "kind": "rope",
+     "x": 700,
+     "y": 684,
+     "depth": 1.2,
+     "x2": 700,
+     "y2": 1400,
+     "s": 0.4
+    }
+   ],
+   "beats": [
+    {
+     "at": 99.4,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 3
+    },
+    {
+     "at": 100.6,
+     "do": "prop",
+     "id": "la",
+     "state": 0.35,
+     "dur": 0.5
+    },
+    {
+     "at": 101.2,
+     "do": "prop",
+     "id": "la",
+     "state": 0,
+     "dur": 0.7
+    }
+   ]
+  },
+  {
+   "at": 102.3,
+   "set": "palace",
+   "mood": "day",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": 0.35,
+    "drift": "none",
+    "on": [
+     "R",
+     "ol"
+    ]
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    },
+    "O": {
+     "x": 900,
+     "dir": -1
+    },
+    "GA": {
+     "x": 1120,
+     "dir": -1
+    },
+    "GB": {
+     "x": 1310,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 180,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 690,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "depth": 1,
+     "held_by": "GA"
+    }
+   ],
+   "beats": [
+    {
+     "at": 102.5,
+     "do": "gesture",
+     "who": "R",
+     "g": "startle",
+     "dur": 0.8
+    },
+    {
+     "at": 103.4,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.3,
+     "drift": "in",
+     "on": "O"
+    },
+    {
+     "at": 103.45,
+     "do": "talk",
+     "who": "O",
+     "dur": 2.4
+    },
+    {
+     "at": 105.2,
+     "do": "shot",
+     "shot": "close",
+     "side": -0.3,
+     "drift": "in",
+     "on": "C"
+    },
+    {
+     "at": 105.3,
+     "do": "gesture",
+     "who": "C",
+     "g": "think",
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "at": 106.7,
+   "set": "palace",
+   "mood": "day",
+   "transition": "cut",
+   "light": 0.95,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": -0.15,
+    "drift": "in"
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    },
+    "O": {
+     "x": 900,
+     "dir": -1
+    },
+    "GA": {
+     "x": 1120,
+     "dir": -1
+    },
+    "GB": {
+     "x": 1310,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 180,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 690,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "depth": 1,
+     "held_by": "GA"
+    }
+   ],
+   "beats": [
+    {
+     "at": 106.9,
+     "do": "gesture",
+     "who": "C",
+     "g": "think",
+     "dur": 2.7
+    },
+    {
+     "at": 107.2,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.6,
+     "dur": 0.5
+    },
+    {
+     "at": 107.9,
+     "do": "prop",
+     "id": "ol",
+     "state": 1,
+     "dur": 0.5
+    },
+    {
+     "at": 108.7,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.75,
+     "dur": 0.4
+    }
+   ]
+  },
+  {
+   "at": 109.71,
+   "set": "palace",
+   "mood": "day",
+   "transition": "cut",
+   "light": 0.95,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": 0.4,
+    "drift": "in",
+    "on": [
+     "C",
+     "R"
+    ]
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    },
+    "O": {
+     "x": 900,
+     "dir": -1
+    },
+    "GA": {
+     "x": 1120,
+     "dir": -1
+    },
+    "GB": {
+     "x": 1310,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 180,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 690,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "depth": 1,
+     "held_by": "GA"
+    }
+   ],
+   "beats": [
+    {
+     "at": 109.8,
+     "do": "gesture",
+     "who": "C",
+     "g": "look_up",
+     "dur": 0.9
+    },
+    {
+     "at": 111.2,
+     "do": "talk",
+     "who": "C",
+     "dur": 1.2
+    },
+    {
+     "at": 112.15,
+     "do": "gesture",
+     "who": "C",
+     "g": "shake_head",
+     "dur": 1.6
+    },
+    {
+     "at": 113.4,
+     "do": "shot",
+     "shot": "close",
+     "side": -0.35,
+     "drift": "in",
+     "on": "C",
+     "angle": "low"
+    },
+    {
+     "at": 113.7,
+     "do": "talk",
+     "who": "C",
+     "dur": 2.4
+    },
+    {
+     "at": 115.5,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.35,
+     "drift": "none",
+     "on": "O"
+    },
+    {
+     "at": 115.7,
+     "do": "gesture",
+     "who": "O",
+     "g": "nod",
+     "dur": 0.9
+    }
+   ]
+  },
+  {
+   "at": 116.9,
+   "set": "market",
+   "mood": "day",
+   "transition": "push",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": -0.35,
+    "drift": "right"
+   },
+   "cast": {
+    "W": {
+     "x": 330,
+     "dir": -1
+    },
+    "K": {
+     "x": 560,
+     "dir": 1,
+     "depth": 0.2
+    }
+   },
+   "props": [
+    {
+     "id": "wj",
+     "kind": "water_jar",
+     "state": 0,
+     "held_by": "W",
+     "on": "head"
+    },
+    {
+     "id": "bk",
+     "kind": "basket",
+     "x": 700,
+     "y": 0,
+     "depth": 0,
+     "state": 1
+    },
+    {
+     "id": "cm",
+     "kind": "camel",
+     "x": 1290,
+     "y": 0,
+     "depth": 2
+    },
+    {
+     "id": "sk",
+     "kind": "bag",
+     "x": 860,
+     "y": 0,
+     "depth": 0.6,
+     "state": 0.7
+    }
+   ],
+   "beats": [
+    {
+     "at": 116.95,
+     "do": "walk_to",
+     "who": "W",
+     "x": -560,
+     "dur": 4.4
+    },
+    {
+     "at": 117.2,
+     "do": "fx",
+     "kind": "dust",
+     "dur": 3
+    },
+    {
+     "at": 117.6,
+     "do": "gesture",
+     "who": "K",
+     "g": "look_up",
+     "dur": 0.8
+    },
+    {
+     "at": 119.0,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.3,
+     "drift": "in",
+     "on": [
+      "K",
+      "bk"
+     ]
+    },
+    {
+     "at": 119.05,
+     "do": "mood",
+     "to": "gray",
+     "dur": 0.8
+    },
+    {
+     "at": 119.95,
+     "do": "prop",
+     "id": "bk",
+     "state": 0,
+     "dur": 0.8
+    },
+    {
+     "at": 120.4,
+     "do": "gesture",
+     "who": "K",
+     "g": "sad",
+     "dur": 1.2
+    },
+    {
+     "at": 121.1,
+     "do": "mood",
+     "to": "day",
+     "dur": 0.8
+    },
+    {
+     "at": 121.6,
+     "do": "prop",
+     "id": "bk",
+     "state": 1,
+     "dur": 0.9
+    },
+    {
+     "at": 122.0,
+     "do": "gesture",
+     "who": "K",
+     "g": "clap",
+     "dur": 0.8
+    }
+   ],
+   "extras": 5
+  },
+  {
+   "at": 122.95,
+   "set": "mosque_out",
+   "mood": "day",
+   "transition": "sweep",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": 0.3,
+    "drift": "in"
+   },
+   "cast": {
+    "K": {
+     "x": -200,
+     "dir": 1,
+     "depth": 0.8
+    }
+   },
+   "props": [
+    {
+     "id": "c1",
+     "kind": "crate",
+     "x": 350,
+     "y": 0,
+     "depth": 0.3,
+     "state": 0
+    },
+    {
+     "id": "c2",
+     "kind": "crate",
+     "x": 790,
+     "y": 0,
+     "depth": 0.3,
+     "state": 0
+    },
+    {
+     "id": "k1",
+     "kind": "basket",
+     "x": 570,
+     "y": 0,
+     "depth": 0,
+     "state": 0
+    },
+    {
+     "id": "k2",
+     "kind": "basket",
+     "x": 1030,
+     "y": 0,
+     "depth": 0.4,
+     "state": 1
+    },
+    {
+     "id": "k3",
+     "kind": "bag",
+     "x": 110,
+     "y": 0,
+     "depth": 0.4,
+     "state": 0.9
+    }
+   ],
+   "beats": [
+    {
+     "at": 123.1,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 4
+    },
+    {
+     "at": 123.4,
+     "do": "walk_to",
+     "who": "K",
+     "x": -20,
+     "dur": 2.2
+    },
+    {
+     "at": 125.7,
+     "do": "prop",
+     "id": "k1",
+     "state": 1,
+     "dur": 0.7
+    },
+    {
+     "at": 126.3,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.25,
+     "drift": "in",
+     "on": [
+      "c1",
+      "c2"
+     ]
+    },
+    {
+     "at": 126.6,
+     "do": "prop",
+     "id": "c1",
+     "state": 1,
+     "dur": 0.6
+    },
+    {
+     "at": 127.0,
+     "do": "prop",
+     "id": "c2",
+     "state": 1,
+     "dur": 0.6
+    },
+    {
+     "at": 128.3,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.3,
+     "drift": "out"
+    },
+    {
+     "at": 128.4,
+     "do": "fx",
+     "kind": "leaves",
+     "dur": 1.2
+    }
+   ],
+   "extras": 4
+  },
+  {
+   "at": 129.7,
+   "set": "palace",
+   "mood": "day",
+   "transition": "sweep",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "full",
+    "side": -0.35,
+    "drift": "left",
+    "on": [
+     "R",
+     "GA"
+    ],
+    "angle": "low"
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    },
+    "O": {
+     "x": 900,
+     "dir": -1
+    },
+    "GA": {
+     "x": 1120,
+     "dir": -1
+    },
+    "GB": {
+     "x": 1310,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 180,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 690,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "depth": 1,
+     "held_by": "GA"
+    }
+   ],
+   "beats": [
+    {
+     "at": 130.2,
+     "do": "talk",
+     "who": "O",
+     "dur": 1.0
+    },
+    {
+     "at": 131.4,
+     "do": "gesture",
+     "who": "O",
+     "g": "open",
+     "dur": 1.6
+    },
+    {
+     "at": 132.6,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.4,
+     "drift": "in",
+     "on": "O"
+    },
+    {
+     "at": 133.2,
+     "do": "talk",
+     "who": "O",
+     "dur": 1.9
+    },
+    {
+     "at": 133.4,
+     "do": "face",
+     "who": "R",
+     "dir": 1
+    },
+    {
+     "at": 134.8,
+     "do": "shot",
+     "shot": "detail",
+     "side": -0.2,
+     "drift": "in",
+     "on": "sc"
+    },
+    {
+     "at": 134.9,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "at": 136.2,
+   "set": "old_room",
+   "mood": "gray",
+   "transition": "cut",
+   "light": 0.9,
+   "fear": 0,
+   "camera": {
+    "shot": "full",
+    "side": 0.2,
+    "drift": "none",
+    "on": "m2"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "cr",
+     "kind": "crate",
+     "x": 600,
+     "y": 0,
+     "state": 0
+    },
+    {
+     "id": "ck",
+     "kind": "cloak",
+     "x": 600,
+     "y": 110
+    },
+    {
+     "id": "m",
+     "kind": "cup",
+     "x": 350,
+     "y": 160,
+     "hidden": true
+    },
+    {
+     "id": "b1",
+     "kind": "bag",
+     "x": 425,
+     "y": 0,
+     "depth": 0.2,
+     "state": 0.9
+    },
+    {
+     "id": "b2",
+     "kind": "bag",
+     "x": 790,
+     "y": 0,
+     "depth": 0.2,
+     "state": 0.9
+    },
+    {
+     "id": "m2",
+     "kind": "cup",
+     "x": 600,
+     "y": 95,
+     "hidden": true
+    }
+   ],
+   "beats": [
+    {
+     "at": 136.4,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 3
+    },
+    {
+     "at": 138.0,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.3,
+     "drift": "in",
+     "on": "m2"
+    },
+    {
+     "at": 138.2,
+     "do": "focus",
+     "on": "b1",
+     "dur": 0.6
+    },
+    {
+     "at": 139.5,
+     "do": "focus",
+     "on": "b2",
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "at": 140.7,
+   "set": "palace",
+   "mood": "day",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "full",
+    "side": 0.25,
+    "drift": "right",
+    "on": [
+     "R",
+     "O"
+    ]
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "R": {
+     "x": 215,
+     "dir": 1,
+     "depth": 1.9
+    },
+    "O": {
+     "x": 960,
+     "dir": -1
+    },
+    "GA": {
+     "x": 1120,
+     "dir": -1
+    },
+    "GB": {
+     "x": 1310,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "depth": 1,
+     "held_by": "GA"
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 180,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    }
+   ],
+   "beats": [
+    {
+     "at": 140.8,
+     "do": "gesture",
+     "who": "C",
+     "g": "beckon",
+     "dur": 1.2
+    },
+    {
+     "at": 141.35,
+     "do": "hold",
+     "who": "R",
+     "id": "ol"
+    },
+    {
+     "at": 141.5,
+     "do": "walk_to",
+     "who": "R",
+     "x": 770,
+     "dur": 2.3
+    },
+    {
+     "at": 142.2,
+     "do": "gesture",
+     "who": "O",
+     "g": "open",
+     "dur": 1.2
+    },
+    {
+     "at": 143.0,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.3,
+     "drift": "in",
+     "on": [
+      "sc",
+      "R"
+     ]
+    },
+    {
+     "at": 143.4,
+     "do": "gesture",
+     "who": "R",
+     "g": "give",
+     "dur": 1.1
+    },
+    {
+     "at": 143.95,
+     "do": "drop",
+     "who": "R",
+     "id": "ol",
+     "x": 748,
+     "y": 150
+    },
+    {
+     "at": 144.7,
+     "do": "prop",
+     "id": "sc",
+     "state": 0.45,
+     "dur": 0.7
+    }
+   ]
+  },
+  {
+   "at": 145.4,
+   "set": "old_room",
+   "mood": "gray",
+   "transition": "cut",
+   "light": 0.95,
+   "fear": 0,
+   "camera": {
+    "shot": "close",
+    "side": 0.3,
+    "drift": "none",
+    "on": "b1"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "cr",
+     "kind": "crate",
+     "x": 600,
+     "y": 0,
+     "state": 0
+    },
+    {
+     "id": "ck",
+     "kind": "cloak",
+     "x": 600,
+     "y": 110
+    },
+    {
+     "id": "m",
+     "kind": "cup",
+     "x": 350,
+     "y": 160,
+     "hidden": true
+    },
+    {
+     "id": "b1",
+     "kind": "bag",
+     "x": 425,
+     "y": 0,
+     "depth": 0.2,
+     "state": 0.9
+    },
+    {
+     "id": "b2",
+     "kind": "bag",
+     "x": 790,
+     "y": 0,
+     "depth": 0.2,
+     "state": 0.9
+    },
+    {
+     "id": "l1",
+     "kind": "lantern",
+     "x": 425,
+     "y": 175,
+     "depth": 0.25,
+     "state": 0,
+     "s": 0.7
+    },
+    {
+     "id": "l2",
+     "kind": "lantern",
+     "x": 790,
+     "y": 175,
+     "depth": 0.25,
+     "state": 0,
+     "s": 0.7
+    },
+    {
+     "id": "m2",
+     "kind": "cup",
+     "x": 607,
+     "y": 95,
+     "hidden": true
+    }
+   ],
+   "beats": [
+    {
+     "at": 145.95,
+     "do": "prop",
+     "id": "l1",
+     "state": 1,
+     "dur": 0.5
+    },
+    {
+     "at": 147.6,
+     "do": "shot",
+     "shot": "close",
+     "side": -0.3,
+     "drift": "none",
+     "on": "b2",
+     "dur": 0.9
+    },
+    {
+     "at": 147.7,
+     "do": "prop",
+     "id": "l1",
+     "state": 0,
+     "dur": 0.6
+    },
+    {
+     "at": 148.75,
+     "do": "prop",
+     "id": "l2",
+     "state": 1,
+     "dur": 0.5
+    }
+   ]
+  },
+  {
+   "at": 149.81,
+   "set": "palace",
+   "mood": "day",
+   "transition": "cut",
+   "light": 0.95,
+   "fear": 0,
+   "camera": {
+    "shot": "full",
+    "side": -0.2,
+    "drift": "in",
+    "on": [
+     "C",
+     "O"
+    ]
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "R": {
+     "x": 40,
+     "dir": 1
+    },
+    "O": {
+     "x": 900,
+     "dir": -1
+    },
+    "GA": {
+     "x": 1120,
+     "dir": -1
+    },
+    "GB": {
+     "x": 1310,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "depth": 1,
+     "held_by": "GA"
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 748,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.65
+    }
+   ],
+   "beats": [
+    {
+     "at": 150.95,
+     "do": "talk",
+     "who": "O",
+     "dur": 2.6
+    },
+    {
+     "at": 152.4,
+     "do": "gesture",
+     "who": "C",
+     "g": "listen",
+     "dur": 2.0
+    },
+    {
+     "at": 153.7,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.35,
+     "drift": "in",
+     "on": [
+      "ol",
+      "O"
+     ]
+    },
+    {
+     "at": 153.8,
+     "do": "gesture",
+     "who": "O",
+     "g": "chest",
+     "dur": 1.4
+    },
+    {
+     "at": 155.1,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.3,
+     "drift": "none",
+     "on": "GA"
+    },
+    {
+     "at": 155.2,
+     "do": "gesture",
+     "who": "GA",
+     "g": "look_up",
+     "dur": 0.1
+    },
+    {
+     "at": 155.6,
+     "do": "gesture",
+     "who": "GA",
+     "g": "sad",
+     "dur": 1.3
+    },
+    {
+     "at": 155.95,
+     "do": "drop",
+     "who": "GA",
+     "id": "sh",
+     "x": 1060,
+     "y": 0
+    }
+   ]
+  },
+  {
+   "at": 156.95,
+   "set": "palace",
+   "mood": "day",
+   "transition": "cut",
+   "light": 0.92,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": 0.15,
+    "drift": "in"
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "R": {
+     "x": 250,
+     "dir": 1
+    },
+    "O": {
+     "x": 900,
+     "dir": -1
+    },
+    "GA": {
+     "x": 1120,
+     "dir": -1
+    },
+    "GB": {
+     "x": 1310,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "x": 1060,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 748,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.65
+    }
+   ],
+   "beats": [
+    {
+     "at": 157.6,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.7,
+     "dur": 0.5
+    },
+    {
+     "at": 158.3,
+     "do": "prop",
+     "id": "ol",
+     "state": 1,
+     "dur": 0.5
+    },
+    {
+     "at": 158.55,
+     "do": "gesture",
+     "who": "C",
+     "g": "sad",
+     "dur": 2.3
+    },
+    {
+     "at": 159.45,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.3,
+     "drift": "in",
+     "on": "C"
+    },
+    {
+     "at": 160.1,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.8,
+     "dur": 0.5
+    },
+    {
+     "at": 161.0,
+     "do": "gesture",
+     "who": "C",
+     "g": "look_up",
+     "dur": 0.6
+    },
+    {
+     "at": 161.65,
+     "do": "gesture",
+     "who": "C",
+     "g": "nod",
+     "dur": 1.4
+    },
+    {
+     "at": 162.0,
+     "do": "talk",
+     "who": "C",
+     "dur": 0.8
+    },
+    {
+     "at": 162.7,
+     "do": "shot",
+     "shot": "close",
+     "side": -0.3,
+     "drift": "in",
+     "on": [
+      "sc",
+      "ol"
+     ]
+    },
+    {
+     "at": 163.0,
+     "do": "prop",
+     "id": "sc",
+     "state": 0,
+     "dur": 0.9
+    },
+    {
+     "at": 163.0,
+     "do": "gesture",
+     "who": "C",
+     "g": "reach",
+     "dur": 1.0
+    },
+    {
+     "at": 163.2,
+     "do": "mood",
+     "to": "warm",
+     "dur": 1.4
+    },
+    {
+     "at": 164.0,
+     "do": "gesture",
+     "who": "R",
+     "g": "nod",
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "at": 165.1,
+   "set": "palace",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "full",
+    "side": 0.35,
+    "drift": "in",
+    "on": [
+     "C",
+     "O"
+    ],
+    "angle": "low"
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "R": {
+     "x": 250,
+     "dir": 1
+    },
+    "O": {
+     "x": 900,
+     "dir": -1
+    },
+    "GA": {
+     "x": 1120,
+     "dir": -1
+    },
+    "GB": {
+     "x": 1310,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "x": 1060,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 748,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    }
+   ],
+   "beats": [
+    {
+     "at": 165.9,
+     "do": "gesture",
+     "who": "C",
+     "g": "open",
+     "dur": 1.8
+    },
+    {
+     "at": 166.9,
+     "do": "gesture",
+     "who": "O",
+     "g": "chest",
+     "dur": 1.2
+    },
+    {
+     "at": 167.0,
+     "do": "prop",
+     "id": "dr",
+     "state": 1,
+     "dur": 0.5
+    },
+    {
+     "at": 167.5,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.3,
+     "drift": "right",
+     "on": [
+      "GA",
+      "GB"
+     ]
+    },
+    {
+     "at": 167.5,
+     "do": "walk_to",
+     "who": "GB",
+     "x": 1760,
+     "dur": 1.7
+    },
+    {
+     "at": 167.7,
+     "do": "hold",
+     "who": "GA",
+     "id": "sh"
+    },
+    {
+     "at": 167.8,
+     "do": "walk_to",
+     "who": "GA",
+     "x": 1215,
+     "dur": 0.7
+    },
+    {
+     "at": 168.6,
+     "do": "drop",
+     "who": "GA",
+     "id": "sh",
+     "x": 1230,
+     "y": 0
+    },
+    {
+     "at": 168.9,
+     "do": "walk_to",
+     "who": "GA",
+     "x": 1660,
+     "dur": 1.6
+    },
+    {
+     "at": 169.6,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.4,
+     "drift": "in",
+     "on": "R"
+    },
+    {
+     "at": 169.7,
+     "do": "gesture",
+     "who": "R",
+     "g": "open",
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": 170.75,
+   "set": "palace",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": -0.35,
+    "drift": "in"
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "O": {
+     "x": 900,
+     "dir": -1
+    },
+    "R": {
+     "x": 250,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 1
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "x": 1230,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 748,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    }
+   ],
+   "beats": [
+    {
+     "at": 170.9,
+     "do": "pose",
+     "who": "C",
+     "p": "stand",
+     "dur": 0.6
+    },
+    {
+     "at": 171.2,
+     "do": "talk",
+     "who": "C",
+     "dur": 1.1
+    },
+    {
+     "at": 171.9,
+     "do": "walk_to",
+     "who": "C",
+     "x": 730,
+     "dur": 1.3
+    },
+    {
+     "at": 172.6,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 0.5
+    }
+   ]
+  },
+  {
+   "at": 173.4,
+   "set": "palace",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": 0.35,
+    "drift": "in",
+    "on": [
+     "C",
+     "O"
+    ],
+    "angle": "low"
+   },
+   "cast": {
+    "C": {
+     "x": 660,
+     "dir": 1,
+     "depth": 0.2
+    },
+    "O": {
+     "x": 900,
+     "dir": -1
+    },
+    "R": {
+     "x": 250,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 1
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "x": 1230,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 748,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    }
+   ],
+   "beats": [
+    {
+     "at": 173.7,
+     "do": "gesture",
+     "who": "C",
+     "g": "chest",
+     "dur": 1.0
+    },
+    {
+     "at": 174.7,
+     "do": "gesture",
+     "who": "O",
+     "g": "nod",
+     "dur": 0.8
+    },
+    {
+     "at": 175.4,
+     "do": "talk",
+     "who": "C",
+     "dur": 1.0
+    },
+    {
+     "at": 175.9,
+     "do": "face",
+     "who": "O",
+     "dir": 1
+    },
+    {
+     "at": 176.0,
+     "do": "walk_to",
+     "who": "O",
+     "x": 1080,
+     "dur": 1.6
+    },
+    {
+     "at": 176.1,
+     "do": "walk_to",
+     "who": "C",
+     "x": 830,
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "at": 177.3,
+   "set": "farm",
+   "mood": "warm",
+   "transition": "push",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": 0.35,
+    "drift": "left"
+   },
+   "cast": {
+    "C": {
+     "x": 250,
+     "dir": 1
+    },
+    "O": {
+     "x": 40,
+     "dir": 1
+    },
+    "R": {
+     "x": 1000,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "bn",
+     "kind": "bench",
+     "x": 650
+    },
+    {
+     "id": "wl",
+     "kind": "well",
+     "x": 1180,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p1",
+     "kind": "palm",
+     "x": -260,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p2",
+     "kind": "palm",
+     "x": 1380,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    }
+   ],
+   "beats": [
+    {
+     "at": 177.32,
+     "do": "walk_to",
+     "who": "C",
+     "x": 520,
+     "dur": 3.0
+    },
+    {
+     "at": 177.32,
+     "do": "walk_to",
+     "who": "O",
+     "x": 330,
+     "dur": 3.2
+    },
+    {
+     "at": 177.5,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 4
+    },
+    {
+     "at": 178.4,
+     "do": "gesture",
+     "who": "O",
+     "g": "nod",
+     "dur": 0.8
+    },
+    {
+     "at": 180.0,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.3,
+     "drift": "right",
+     "on": [
+      "O",
+      "C"
+     ]
+    },
+    {
+     "at": 180.45,
+     "do": "face",
+     "who": "C",
+     "dir": -1
+    },
+    {
+     "at": 180.6,
+     "do": "talk",
+     "who": "O",
+     "dur": 1.8
+    },
+    {
+     "at": 183.15,
+     "do": "shot",
+     "shot": "close",
+     "side": 0.35,
+     "drift": "in",
+     "on": "C"
+    },
+    {
+     "at": 183.3,
+     "do": "gesture",
+     "who": "C",
+     "g": "open",
+     "dur": 1.3
+    }
+   ],
+   "extras": 2
+  },
+  {
+   "at": 184.9,
+   "set": "farm",
+   "mood": "warm",
+   "transition": "dip",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": -0.35,
+    "drift": "left",
+    "on": "wl"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "wl",
+     "kind": "well",
+     "x": 1180,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p2",
+     "kind": "palm",
+     "x": 1380,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "bk",
+     "kind": "basket",
+     "x": 980,
+     "y": 0,
+     "depth": 0.4,
+     "state": 1
+    },
+    {
+     "id": "wj",
+     "kind": "water_jar",
+     "x": 860,
+     "y": 0,
+     "depth": 0.3,
+     "state": 0
+    }
+   ],
+   "beats": [
+    {
+     "at": 185.0,
+     "do": "fx",
+     "kind": "leaves",
+     "dur": 3.4
+    },
+    {
+     "at": 186.2,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 2
+    },
+    {
+     "at": 186.9,
+     "do": "light",
+     "to": 1.05,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": 188.35,
+   "set": "old_room",
+   "mood": "gray",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": 0,
+    "drift": "none",
+    "on": "m"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "cr",
+     "kind": "crate",
+     "x": 600,
+     "y": 0,
+     "state": 0
+    },
+    {
+     "id": "ck",
+     "kind": "cloak",
+     "x": 600,
+     "y": 110
+    },
+    {
+     "id": "m",
+     "kind": "cup",
+     "x": 350,
+     "y": 160,
+     "hidden": true
+    },
+    {
+     "id": "b1",
+     "kind": "bag",
+     "x": 425,
+     "y": 0,
+     "depth": 0.2,
+     "state": 0.9
+    },
+    {
+     "id": "b2",
+     "kind": "bag",
+     "x": 790,
+     "y": 0,
+     "depth": 0.2,
+     "state": 0.9
+    },
+    {
+     "id": "b3",
+     "kind": "bag",
+     "x": 720,
+     "y": 0,
+     "depth": -0.12,
+     "state": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": 188.55,
+     "do": "mood",
+     "to": "warm",
+     "dur": 0.6
+    },
+    {
+     "at": 188.7,
+     "do": "hide",
+     "id": "b1",
+     "dur": 0.35
+    },
+    {
+     "at": 188.85,
+     "do": "hide",
+     "id": "b3",
+     "dur": 0.35
+    },
+    {
+     "at": 189.0,
+     "do": "hide",
+     "id": "b2",
+     "dur": 0.35
+    },
+    {
+     "at": 189.5,
+     "do": "move",
+     "id": "ck",
+     "dur": 0.55,
+     "x": 800,
+     "y": 60
+    },
+    {
+     "at": 190.05,
+     "do": "move",
+     "id": "ck",
+     "dur": 0.25,
+     "y": 0
+    },
+    {
+     "at": 190.35,
+     "do": "shot",
+     "shot": "close",
+     "side": -0.3,
+     "drift": "in",
+     "on": "cr",
+     "angle": "high"
+    },
+    {
+     "at": 190.4,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 1.8
+    }
+   ]
+  },
+  {
+   "at": 192.0,
+   "set": "farm",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": 0.3,
+    "drift": "in",
+    "on": [
+     "C",
+     "O"
+    ]
+   },
+   "cast": {
+    "C": {
+     "x": 560,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "O": {
+     "x": 740,
+     "dir": -1,
+     "pose": "sit"
+    },
+    "R": {
+     "x": 960,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "bn",
+     "kind": "bench",
+     "x": 650
+    },
+    {
+     "id": "wl",
+     "kind": "well",
+     "x": 1180,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p1",
+     "kind": "palm",
+     "x": -260,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p2",
+     "kind": "palm",
+     "x": 1380,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    }
+   ],
+   "beats": [
+    {
+     "at": 192.2,
+     "do": "gesture",
+     "who": "R",
+     "g": "startle",
+     "dur": 0.9
+    },
+    {
+     "at": 193.1,
+     "do": "talk",
+     "who": "O",
+     "dur": 1.9
+    },
+    {
+     "at": 193.2,
+     "do": "gesture",
+     "who": "C",
+     "g": "look_up",
+     "dur": 0.8
+    },
+    {
+     "at": 194.1,
+     "do": "shot",
+     "shot": "close",
+     "side": -0.35,
+     "drift": "none",
+     "on": "C"
+    },
+    {
+     "at": 194.4,
+     "do": "gesture",
+     "who": "C",
+     "g": "listen",
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": 195.6,
+   "set": "palace",
+   "mood": "gray",
+   "transition": "cut",
+   "light": 0.9,
+   "fear": 0,
+   "camera": {
+    "shot": "full",
+    "side": 0.4,
+    "drift": "in",
+    "on": [
+     "C",
+     "O"
+    ],
+    "angle": "low"
+   },
+   "cast": {
+    "C": {
+     "x": 560,
+     "dir": 1,
+     "depth": 0.8
+    },
+    "O": {
+     "x": 900,
+     "dir": -1
+    },
+    "GA": {
+     "x": 1150,
+     "dir": -1
+    },
+    "GB": {
+     "x": 1310,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "depth": 1,
+     "held_by": "GA"
+    }
+   ],
+   "beats": [
+    {
+     "at": 195.8,
+     "do": "gesture",
+     "who": "C",
+     "g": "point",
+     "dur": 1.8
+    },
+    {
+     "at": 196.6,
+     "do": "walk_to",
+     "who": "GA",
+     "x": 1060,
+     "dur": 0.7
+    },
+    {
+     "at": 197.0,
+     "do": "gesture",
+     "who": "C",
+     "g": "point",
+     "dur": 1.0
+    },
+    {
+     "at": 197.4,
+     "do": "gesture",
+     "who": "O",
+     "g": "shake_head",
+     "dur": 1.0
+    },
+    {
+     "at": 198.8,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.3,
+     "drift": "in",
+     "on": "C"
+    },
+    {
+     "at": 198.95,
+     "do": "gesture",
+     "who": "C",
+     "g": "cross_arms",
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "at": 200.75,
+   "set": "farm",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": -0.3,
+    "drift": "right"
+   },
+   "cast": {
+    "C": {
+     "x": 560,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "O": {
+     "x": 740,
+     "dir": -1,
+     "pose": "sit"
+    },
+    "R": {
+     "x": 1000,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "bn",
+     "kind": "bench",
+     "x": 650
+    },
+    {
+     "id": "wl",
+     "kind": "well",
+     "x": 1180,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p1",
+     "kind": "palm",
+     "x": -260,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p2",
+     "kind": "palm",
+     "x": 1380,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "cm",
+     "kind": "camel",
+     "x": -60,
+     "y": 0,
+     "depth": 1.8
+    }
+   ],
+   "beats": [
+    {
+     "at": 200.9,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 3
+    },
+    {
+     "at": 201.4,
+     "do": "talk",
+     "who": "O",
+     "dur": 1.6
+    },
+    {
+     "at": 201.8,
+     "do": "move",
+     "id": "cm",
+     "dur": 3,
+     "x": 160
+    },
+    {
+     "at": 202.9,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.35,
+     "drift": "in",
+     "on": "O"
+    },
+    {
+     "at": 203.5,
+     "do": "gesture",
+     "who": "O",
+     "g": "open",
+     "dur": 1.5
+    },
+    {
+     "at": 205.3,
+     "do": "shot",
+     "shot": "close",
+     "side": -0.25,
+     "drift": "in",
+     "on": [
+      "C",
+      "O"
+     ]
+    },
+    {
+     "at": 205.6,
+     "do": "gesture",
+     "who": "O",
+     "g": "chest",
+     "dur": 1.4
+    },
+    {
+     "at": 206.8,
+     "do": "gesture",
+     "who": "C",
+     "g": "nod",
+     "dur": 0.8
+    },
+    {
+     "at": 207.2,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.3,
+     "drift": "none",
+     "on": [
+      "O",
+      "R"
+     ]
+    },
+    {
+     "at": 207.3,
+     "do": "talk",
+     "who": "O",
+     "dur": 1.2
+    },
+    {
+     "at": 208.0,
+     "do": "gesture",
+     "who": "R",
+     "g": "sad",
+     "dur": 1.0
+    }
+   ],
+   "extras": 2
+  },
+  {
+   "at": 209.0,
+   "set": "farm",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "full",
+    "side": 0.3,
+    "drift": "in",
+    "on": [
+     "C",
+     "O"
+    ],
+    "angle": "low"
+   },
+   "cast": {
+    "C": {
+     "x": 550,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "O": {
+     "x": 745,
+     "dir": -1,
+     "pose": "sit"
+    },
+    "R": {
+     "x": 1010,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "bn",
+     "kind": "bench",
+     "x": 650
+    },
+    {
+     "id": "wl",
+     "kind": "well",
+     "x": 1180,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p1",
+     "kind": "palm",
+     "x": -260,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p2",
+     "kind": "palm",
+     "x": 1380,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    }
+   ],
+   "beats": [
+    {
+     "at": 209.15,
+     "do": "pose",
+     "who": "O",
+     "p": "stand",
+     "dur": 0.6
+    },
+    {
+     "at": 209.7,
+     "do": "walk_to",
+     "who": "O",
+     "x": 815,
+     "dur": 0.6
+    },
+    {
+     "at": 210.3,
+     "do": "face",
+     "who": "O",
+     "dir": -1
+    },
+    {
+     "at": 210.6,
+     "do": "gesture",
+     "who": "O",
+     "g": "chest",
+     "dur": 1.2
+    },
+    {
+     "at": 211.0,
+     "do": "gesture",
+     "who": "C",
+     "g": "listen",
+     "dur": 1.6
+    },
+    {
+     "at": 212.0,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.35,
+     "drift": "in",
+     "on": "O"
+    },
+    {
+     "at": 212.3,
+     "do": "talk",
+     "who": "O",
+     "dur": 1.3
+    }
+   ]
+  },
+  {
+   "at": 213.8,
+   "set": "old_town",
+   "mood": "dusk",
+   "transition": "cut",
+   "light": 0.8,
+   "fear": 0,
+   "camera": {
+    "shot": "detail",
+    "side": 0.2,
+    "drift": "none",
+    "on": "m1"
+   },
+   "cast": {
+    "S": {
+     "x": 470,
+     "dir": 1,
+     "depth": 0.2
+    },
+    "GA": {
+     "x": 790,
+     "dir": -1,
+     "depth": 0.2
+    }
+   },
+   "props": [
+    {
+     "id": "m1",
+     "kind": "cup",
+     "x": 520,
+     "y": 160,
+     "hidden": true
+    },
+    {
+     "id": "m2",
+     "kind": "cup",
+     "x": 660,
+     "y": 207,
+     "hidden": true
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "state": 0,
+     "held_by": "S",
+     "s": 1.3
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "state": 0,
+     "held_by": "S",
+     "hidden": true
+    }
+   ],
+   "beats": [
+    {
+     "at": 213.82,
+     "do": "gesture",
+     "who": "S",
+     "g": "carry",
+     "dur": 1.1
+    },
+    {
+     "at": 214.72,
+     "do": "hide",
+     "id": "pu",
+     "dur": 0.05
+    },
+    {
+     "at": 214.75,
+     "do": "show",
+     "id": "sc",
+     "dur": 0.05
+    },
+    {
+     "at": 214.8,
+     "do": "shot",
+     "shot": "detail",
+     "side": -0.2,
+     "drift": "in",
+     "on": "m2"
+    },
+    {
+     "at": 214.85,
+     "do": "give",
+     "from": "S",
+     "to": "GA",
+     "id": "sc"
+    }
+   ]
+  },
+  {
+   "at": 216.1,
+   "set": "farm",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": 0.2,
+    "drift": "in"
+   },
+   "cast": {
+    "C": {
+     "x": 570,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "O": {
+     "x": 780,
+     "dir": -1
+    },
+    "R": {
+     "x": 980,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "bn",
+     "kind": "bench",
+     "x": 650
+    },
+    {
+     "id": "wl",
+     "kind": "well",
+     "x": 1180,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p1",
+     "kind": "palm",
+     "x": -260,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p2",
+     "kind": "palm",
+     "x": 1380,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    }
+   ],
+   "beats": [
+    {
+     "at": 216.3,
+     "do": "gesture",
+     "who": "O",
+     "g": "open",
+     "dur": 1.0
+    },
+    {
+     "at": 216.6,
+     "do": "fx",
+     "kind": "leaves",
+     "dur": 1.4
+    },
+    {
+     "at": 217.2,
+     "do": "gesture",
+     "who": "C",
+     "g": "think",
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "at": 218.06,
+   "set": "farm",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": -0.35,
+    "drift": "none",
+    "on": [
+     "C",
+     "O"
+    ]
+   },
+   "cast": {
+    "C": {
+     "x": 570,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "O": {
+     "x": 780,
+     "dir": -1
+    },
+    "R": {
+     "x": 980,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "bn",
+     "kind": "bench",
+     "x": 650
+    },
+    {
+     "id": "wl",
+     "kind": "well",
+     "x": 1180,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p1",
+     "kind": "palm",
+     "x": -260,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p2",
+     "kind": "palm",
+     "x": 1380,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    }
+   ],
+   "beats": [
+    {
+     "at": 218.3,
+     "do": "gesture",
+     "who": "C",
+     "g": "look_up",
+     "dur": 0.8
+    },
+    {
+     "at": 219.55,
+     "do": "shot",
+     "shot": "full",
+     "side": 0.3,
+     "drift": "right",
+     "on": [
+      "C",
+      "R"
+     ]
+    },
+    {
+     "at": 220.3,
+     "do": "talk",
+     "who": "C",
+     "dur": 1.6
+    },
+    {
+     "at": 220.4,
+     "do": "gesture",
+     "who": "R",
+     "g": "listen",
+     "dur": 1.2
+    },
+    {
+     "at": 221.3,
+     "do": "gesture",
+     "who": "C",
+     "g": "point",
+     "dur": 1.1
+    },
+    {
+     "at": 221.6,
+     "do": "gesture",
+     "who": "R",
+     "g": "chest",
+     "dur": 0.8
+    },
+    {
+     "at": 222.2,
+     "do": "walk_to",
+     "who": "R",
+     "x": 1700,
+     "dur": 2.0
+    }
+   ]
+  },
+  {
+   "at": 223.1,
+   "set": "market",
+   "mood": "day",
+   "transition": "sweep",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": -0.4,
+    "drift": "left",
+    "on": "R"
+   },
+   "cast": {
+    "R": {
+     "x": 900,
+     "dir": -1
+    },
+    "K": {
+     "x": 1180,
+     "dir": -1,
+     "depth": 1.2
+    },
+    "W": {
+     "x": -40,
+     "dir": 1,
+     "depth": 1
+    }
+   },
+   "props": [
+    {
+     "id": "bk",
+     "kind": "basket",
+     "x": 380,
+     "y": 0,
+     "depth": 0.4,
+     "state": 1
+    },
+    {
+     "id": "wj",
+     "kind": "water_jar",
+     "state": 0,
+     "held_by": "W",
+     "on": "head"
+    },
+    {
+     "id": "cm",
+     "kind": "camel",
+     "x": -160,
+     "y": 0,
+     "depth": 2,
+     "dir": -1
+    }
+   ],
+   "beats": [
+    {
+     "at": 223.12,
+     "do": "walk_to",
+     "who": "R",
+     "x": 470,
+     "dur": 2.4
+    },
+    {
+     "at": 223.3,
+     "do": "walk_to",
+     "who": "W",
+     "x": 120,
+     "dur": 2
+    },
+    {
+     "at": 223.9,
+     "do": "gesture",
+     "who": "R",
+     "g": "look_up",
+     "dur": 0.9
+    },
+    {
+     "at": 224.6,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.3,
+     "drift": "left"
+    },
+    {
+     "at": 225.2,
+     "do": "gesture",
+     "who": "R",
+     "g": "call_out",
+     "dur": 0.8
+    }
+   ],
+   "extras": 5
+  },
+  {
+   "at": 225.9,
+   "set": "river",
+   "mood": "day",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "full",
+    "side": 0.35,
+    "drift": "in",
+    "on": [
+     "S",
+     "bt"
+    ]
+   },
+   "cast": {
+    "S": {
+     "x": 760,
+     "dir": 1,
+     "depth": 0.6
+    },
+    "R": {
+     "x": 120,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "bt",
+     "kind": "boat",
+     "x": 1080,
+     "y": 0,
+     "depth": 1.6,
+     "state": 0.6
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "state": 0,
+     "held_by": "S",
+     "s": 1.1
+    },
+    {
+     "id": "sk",
+     "kind": "bag",
+     "x": 930,
+     "y": 0,
+     "depth": 0.5,
+     "state": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": 225.95,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 2.5
+    },
+    {
+     "at": 226.0,
+     "do": "walk_to",
+     "who": "S",
+     "x": 880,
+     "dur": 1.0
+    },
+    {
+     "at": 226.1,
+     "do": "walk_to",
+     "who": "R",
+     "x": 560,
+     "dur": 1.2
+    },
+    {
+     "at": 226.9,
+     "do": "gesture",
+     "who": "S",
+     "g": "startle",
+     "dur": 0.7
+    },
+    {
+     "at": 227.2,
+     "do": "face",
+     "who": "S",
+     "dir": -1
+    },
+    {
+     "at": 227.3,
+     "do": "gesture",
+     "who": "R",
+     "g": "stop",
+     "dur": 1.0
+    }
+   ],
+   "extras": 3
+  },
+  {
+   "at": 228.3,
+   "set": "palace",
+   "mood": "warm",
+   "transition": "push",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": 0.3,
+    "drift": "in"
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "O": {
+     "x": 880,
+     "dir": -1,
+     "pose": "sit"
+    },
+    "S": {
+     "x": 1420,
+     "dir": -1,
+     "depth": 0.3
+    },
+    "R": {
+     "x": 1560,
+     "dir": -1,
+     "depth": 0.3
+    },
+    "GB": {
+     "x": 1320,
+     "dir": -1,
+     "depth": 1.4
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 1
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "x": 1230,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 748,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "state": 0,
+     "held_by": "S",
+     "s": 1.1
+    }
+   ],
+   "beats": [
+    {
+     "at": 228.35,
+     "do": "walk_to",
+     "who": "S",
+     "x": 1120,
+     "dur": 1.8
+    },
+    {
+     "at": 228.5,
+     "do": "walk_to",
+     "who": "R",
+     "x": 1290,
+     "dur": 1.9
+    },
+    {
+     "at": 230.0,
+     "do": "face",
+     "who": "O",
+     "dir": 1
+    },
+    {
+     "at": 230.2,
+     "do": "prop",
+     "id": "dr",
+     "state": 0,
+     "dur": 0.7
+    },
+    {
+     "at": 230.35,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.3,
+     "drift": "in",
+     "on": [
+      "O",
+      "S"
+     ]
+    },
+    {
+     "at": 230.5,
+     "do": "pose",
+     "who": "O",
+     "p": "stand",
+     "dur": 0.9
+    },
+    {
+     "at": 231.2,
+     "do": "gesture",
+     "who": "S",
+     "g": "startle",
+     "dur": 0.9
+    },
+    {
+     "at": 231.6,
+     "do": "gesture",
+     "who": "O",
+     "g": "look_up",
+     "dur": 0.5
+    }
+   ]
+  },
+  {
+   "at": 232.1,
+   "set": "palace",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "detail",
+    "side": 0.2,
+    "drift": "none",
+    "on": "m1"
+   },
+   "cast": {
+    "S": {
+     "x": 1120,
+     "dir": -1,
+     "depth": 0.2
+    },
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    }
+   },
+   "props": [
+    {
+     "id": "m1",
+     "kind": "cup",
+     "x": 1070,
+     "y": 160,
+     "hidden": true
+    },
+    {
+     "id": "m2",
+     "kind": "cup",
+     "x": 1000,
+     "y": 275,
+     "hidden": true
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "state": 0,
+     "held_by": "S",
+     "s": 1.3
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    }
+   ],
+   "beats": [
+    {
+     "at": 232.12,
+     "do": "gesture",
+     "who": "S",
+     "g": "carry",
+     "dur": 1.5
+    }
+   ]
+  },
+  {
+   "at": 233.5,
+   "set": "palace",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": 0.35,
+    "drift": "in",
+    "on": [
+     "O",
+     "S"
+    ]
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "O": {
+     "x": 880,
+     "dir": 1
+    },
+    "S": {
+     "x": 1120,
+     "dir": -1
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    },
+    "GB": {
+     "x": 1440,
+     "dir": -1,
+     "depth": 0.8
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "x": 1230,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 748,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "state": 0,
+     "held_by": "S",
+     "s": 1.1
+    }
+   ],
+   "beats": [
+    {
+     "at": 233.55,
+     "do": "gesture",
+     "who": "O",
+     "g": "open",
+     "dur": 1.2
+    },
+    {
+     "at": 234.2,
+     "do": "talk",
+     "who": "O",
+     "dur": 1.0
+    },
+    {
+     "at": 234.4,
+     "do": "gesture",
+     "who": "S",
+     "g": "sad",
+     "dur": 1.1
+    }
+   ]
+  },
+  {
+   "at": 235.3,
+   "set": "desert",
+   "mood": "dusk",
+   "transition": "whip",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": -0.35,
+    "drift": "left"
+   },
+   "cast": {
+    "S": {
+     "x": 880,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "c1",
+     "kind": "camel",
+     "x": 1250,
+     "y": 0,
+     "depth": 2
+    },
+    {
+     "id": "c2",
+     "kind": "camel",
+     "x": 1010,
+     "y": 0,
+     "depth": 2.6,
+     "state": 1,
+     "s": 0.9
+    },
+    {
+     "id": "sk",
+     "kind": "bag",
+     "state": 0.4,
+     "held_by": "S"
+    },
+    {
+     "id": "tn",
+     "kind": "tent",
+     "x": -250,
+     "y": 0,
+     "depth": 2.4,
+     "state": 0.5
+    }
+   ],
+   "beats": [
+    {
+     "at": 235.35,
+     "do": "fx",
+     "kind": "dust",
+     "dur": 3
+    },
+    {
+     "at": 235.35,
+     "do": "run_to",
+     "who": "S",
+     "x": 300,
+     "dur": 2.3
+    },
+    {
+     "at": 235.6,
+     "do": "move",
+     "id": "c1",
+     "dur": 2,
+     "x": 1190
+    }
+   ]
+  },
+  {
+   "at": 237.5,
+   "set": "desert",
+   "mood": "dusk",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "detail",
+    "side": 0.2,
+    "drift": "in",
+    "on": "m1"
+   },
+   "cast": {
+    "S": {
+     "x": 430,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "m1",
+     "kind": "cup",
+     "x": 505,
+     "y": 185,
+     "hidden": true
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "state": 0.3,
+     "held_by": "S",
+     "s": 1.5
+    }
+   ],
+   "beats": [
+    {
+     "at": 237.52,
+     "do": "gesture",
+     "who": "S",
+     "g": "carry",
+     "dur": 2.2
+    },
+    {
+     "at": 237.7,
+     "do": "prop",
+     "id": "pu",
+     "state": 1,
+     "dur": 0.5
+    },
+    {
+     "at": 237.75,
+     "do": "label",
+     "text": "٣٠٠٠ دينار",
+     "x": 1180,
+     "y": 640,
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "at": 239.4,
+   "set": "palace",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "full",
+    "side": 0.3,
+    "drift": "in",
+    "on": [
+     "C",
+     "S"
+    ],
+    "angle": "low"
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "O": {
+     "x": 860,
+     "dir": 1
+    },
+    "S": {
+     "x": 1120,
+     "dir": -1
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    },
+    "GB": {
+     "x": 1470,
+     "dir": -1,
+     "depth": 0.8
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "x": 1230,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 748,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "state": 0,
+     "held_by": "S",
+     "s": 1.1
+    }
+   ],
+   "beats": [
+    {
+     "at": 239.6,
+     "do": "gesture",
+     "who": "C",
+     "g": "look_up",
+     "dur": 0.8
+    },
+    {
+     "at": 240.6,
+     "do": "pose",
+     "who": "C",
+     "p": "stand",
+     "dur": 0.6
+    },
+    {
+     "at": 241.6,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.35,
+     "drift": "in",
+     "on": "C",
+     "angle": "low"
+    },
+    {
+     "at": 242.1,
+     "do": "talk",
+     "who": "C",
+     "dur": 1.4
+    },
+    {
+     "at": 243.4,
+     "do": "gesture",
+     "who": "C",
+     "g": "point",
+     "dur": 1.5
+    },
+    {
+     "at": 244.4,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.3,
+     "drift": "none",
+     "on": "S"
+    },
+    {
+     "at": 244.6,
+     "do": "walk_to",
+     "who": "S",
+     "x": 1180,
+     "dur": 0.6
+    },
+    {
+     "at": 245.25,
+     "do": "face",
+     "who": "S",
+     "dir": -1
+    },
+    {
+     "at": 245.4,
+     "do": "gesture",
+     "who": "S",
+     "g": "sad",
+     "dur": 1.6
+    },
+    {
+     "at": 246.6,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.35,
+     "drift": "in"
+    },
+    {
+     "at": 247.0,
+     "do": "gesture",
+     "who": "R",
+     "g": "listen",
+     "dur": 1.0
+    },
+    {
+     "at": 247.9,
+     "do": "gesture",
+     "who": "S",
+     "g": "nod",
+     "dur": 0.9
+    }
+   ]
+  },
+  {
+   "at": 249.0,
+   "set": "palace",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": -0.35,
+    "drift": "none",
+    "on": [
+     "O",
+     "S"
+    ],
+    "angle": "high"
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "depth": 1.15
+    },
+    "O": {
+     "x": 840,
+     "dir": 1
+    },
+    "S": {
+     "x": 1190,
+     "dir": -1
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    },
+    "GB": {
+     "x": 1470,
+     "dir": -1,
+     "depth": 0.8
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "x": 1230,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 748,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "depth": -0.25,
+     "state": 0,
+     "held_by": "S",
+     "s": 1.1
+    }
+   ],
+   "beats": [
+    {
+     "at": 249.1,
+     "do": "pose",
+     "who": "S",
+     "p": "crouch",
+     "dur": 0.7
+    },
+    {
+     "at": 249.9,
+     "do": "talk",
+     "who": "S",
+     "dur": 0.9
+    },
+    {
+     "at": 251.1,
+     "do": "drop",
+     "who": "S",
+     "id": "pu",
+     "x": 1000,
+     "y": 0
+    },
+    {
+     "at": 251.3,
+     "do": "shot",
+     "shot": "detail",
+     "side": 0.3,
+     "drift": "in",
+     "on": "pu"
+    },
+    {
+     "at": 251.5,
+     "do": "prop",
+     "id": "pu",
+     "state": 1,
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "at": 252.8,
+   "set": "old_town",
+   "mood": "night",
+   "transition": "dip",
+   "light": 0.8,
+   "fear": 0,
+   "camera": {
+    "shot": "full",
+    "side": -0.3,
+    "drift": "in",
+    "on": [
+     "dH",
+     "S"
+    ]
+   },
+   "cast": {
+    "S": {
+     "x": 640,
+     "dir": -1
+    },
+    "O": {
+     "x": 190,
+     "dir": 1,
+     "depth": 0.9,
+     "hidden": true
+    }
+   },
+   "props": [
+    {
+     "id": "dH",
+     "kind": "door",
+     "x": 170,
+     "y": 0,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "cr",
+     "kind": "crate",
+     "x": 555,
+     "y": 0,
+     "depth": 0,
+     "state": 0
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 590,
+     "y": 118,
+     "depth": 0,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 490,
+     "y": 118,
+     "depth": 0.1,
+     "state": 1,
+     "s": 0.45
+    }
+   ],
+   "beats": [
+    {
+     "at": 253.0,
+     "do": "gesture",
+     "who": "S",
+     "g": "write",
+     "dur": 2.6
+    },
+    {
+     "at": 254.6,
+     "do": "prop",
+     "id": "dH",
+     "state": 1,
+     "dur": 0.8
+    },
+    {
+     "at": 254.7,
+     "do": "show",
+     "who": "O",
+     "dur": 0.3
+    },
+    {
+     "at": 255.3,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.35,
+     "drift": "in",
+     "on": "S"
+    },
+    {
+     "at": 255.7,
+     "do": "gesture",
+     "who": "S",
+     "g": "startle",
+     "dur": 0.8
+    },
+    {
+     "at": 256.6,
+     "do": "gesture",
+     "who": "S",
+     "g": "write",
+     "dur": 1.8
+    },
+    {
+     "at": 257.6,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.2,
+     "drift": "out"
+    },
+    {
+     "at": 257.7,
+     "do": "face",
+     "who": "O",
+     "dir": -1
+    },
+    {
+     "at": 258.2,
+     "do": "prop",
+     "id": "dH",
+     "state": 0,
+     "dur": 0.9
+    },
+    {
+     "at": 258.6,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.3,
+     "dur": 0.6
+    },
+    {
+     "at": 258.7,
+     "do": "hide",
+     "who": "O",
+     "dur": 0.3
+    },
+    {
+     "at": 258.75,
+     "do": "face",
+     "who": "S",
+     "dir": 1
+    },
+    {
+     "at": 258.95,
+     "do": "prop",
+     "id": "sc",
+     "state": 0,
+     "dur": 0.3
+    },
+    {
+     "at": 259.0,
+     "do": "hold",
+     "who": "S",
+     "id": "sc"
+    }
+   ]
+  },
+  {
+   "at": 260.0,
+   "set": "palace",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "full",
+    "side": -0.35,
+    "drift": "in",
+    "on": [
+     "C",
+     "O"
+    ]
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "depth": 1.15
+    },
+    "O": {
+     "x": 860,
+     "dir": -1
+    },
+    "S": {
+     "x": 1160,
+     "dir": -1,
+     "pose": "crouch"
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    },
+    "GB": {
+     "x": 1470,
+     "dir": -1,
+     "depth": 0.8
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "x": 1230,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 748,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "x": 1000,
+     "y": 0,
+     "depth": -0.25,
+     "state": 1
+    }
+   ],
+   "beats": [
+    {
+     "at": 260.3,
+     "do": "pose",
+     "who": "C",
+     "p": "sit",
+     "seat": 128,
+     "dur": 0.8
+    },
+    {
+     "at": 261.6,
+     "do": "talk",
+     "who": "C",
+     "dur": 1.0
+    },
+    {
+     "at": 262.75,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.35,
+     "drift": "in",
+     "on": "C"
+    },
+    {
+     "at": 263.0,
+     "do": "talk",
+     "who": "C",
+     "dur": 1.8
+    },
+    {
+     "at": 265.0,
+     "do": "gesture",
+     "who": "C",
+     "g": "open",
+     "dur": 1.6
+    },
+    {
+     "at": 265.6,
+     "do": "face",
+     "who": "O",
+     "dir": 1
+    },
+    {
+     "at": 265.9,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.3,
+     "drift": "in",
+     "on": [
+      "O",
+      "S"
+     ]
+    },
+    {
+     "at": 266.6,
+     "do": "gesture",
+     "who": "S",
+     "g": "look_up",
+     "dur": 1.6
+    },
+    {
+     "at": 267.6,
+     "do": "gesture",
+     "who": "O",
+     "g": "listen",
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": 268.6,
+   "set": "palace",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "close",
+    "side": -0.3,
+    "drift": "in",
+    "on": "O"
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "O": {
+     "x": 860,
+     "dir": 1
+    },
+    "S": {
+     "x": 1160,
+     "dir": -1,
+     "pose": "crouch"
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    },
+    "GB": {
+     "x": 1470,
+     "dir": -1,
+     "depth": 0.8
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "x": 1230,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 748,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "x": 1000,
+     "y": 0,
+     "depth": -0.25,
+     "state": 1
+    }
+   ],
+   "beats": [
+    {
+     "at": 268.9,
+     "do": "gesture",
+     "who": "O",
+     "g": "nod",
+     "dur": 0.9
+    },
+    {
+     "at": 270.0,
+     "do": "shot",
+     "shot": "full",
+     "side": 0.35,
+     "drift": "in",
+     "on": [
+      "O",
+      "S"
+     ]
+    },
+    {
+     "at": 270.1,
+     "do": "walk_to",
+     "who": "O",
+     "x": 975,
+     "dur": 0.9
+    },
+    {
+     "at": 271.2,
+     "do": "gesture",
+     "who": "O",
+     "g": "help_up",
+     "dur": 1.4
+    },
+    {
+     "at": 271.7,
+     "do": "pose",
+     "who": "S",
+     "p": "stand",
+     "dur": 0.7
+    }
+   ]
+  },
+  {
+   "at": 273.0,
+   "set": "palace",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": -0.3,
+    "drift": "right"
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "O": {
+     "x": 960,
+     "dir": 1
+    },
+    "S": {
+     "x": 1160,
+     "dir": -1
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    },
+    "GB": {
+     "x": 1310,
+     "dir": 1,
+     "depth": 0.8
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "x": 1230,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 748,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "x": 1000,
+     "y": 0,
+     "depth": -0.25,
+     "state": 1
+    },
+    {
+     "id": "p2",
+     "kind": "purse",
+     "depth": -0.25,
+     "state": 0,
+     "held_by": "O",
+     "hidden": true
+    }
+   ],
+   "beats": [
+    {
+     "at": 273.6,
+     "do": "prop",
+     "id": "dr",
+     "state": 1,
+     "dur": 0.7
+    },
+    {
+     "at": 273.7,
+     "do": "mood",
+     "to": "dusk",
+     "dur": 1.6
+    },
+    {
+     "at": 273.7,
+     "do": "gesture",
+     "who": "GB",
+     "g": "open",
+     "dur": 0.9
+    },
+    {
+     "at": 274.3,
+     "do": "face",
+     "who": "S",
+     "dir": 1
+    },
+    {
+     "at": 274.8,
+     "do": "gesture",
+     "who": "S",
+     "g": "look_up",
+     "dur": 1.0
+    },
+    {
+     "at": 275.6,
+     "do": "shot",
+     "shot": "detail",
+     "side": 0.3,
+     "drift": "in",
+     "on": "pu"
+    },
+    {
+     "at": 276.7,
+     "do": "prop",
+     "id": "pu",
+     "state": 0.6,
+     "dur": 0.6
+    },
+    {
+     "at": 277.0,
+     "do": "face",
+     "who": "S",
+     "dir": -1
+    },
+    {
+     "at": 277.3,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.3,
+     "drift": "in",
+     "on": [
+      "O",
+      "S"
+     ]
+    },
+    {
+     "at": 277.3,
+     "do": "show",
+     "id": "p2",
+     "dur": 0.2
+    },
+    {
+     "at": 277.35,
+     "do": "gesture",
+     "who": "O",
+     "g": "carry",
+     "dur": 0.9
+    },
+    {
+     "at": 278.2,
+     "do": "drop",
+     "who": "O",
+     "id": "p2",
+     "x": 1085,
+     "y": 0
+    },
+    {
+     "at": 278.3,
+     "do": "prop",
+     "id": "p2",
+     "state": 1,
+     "dur": 0.5
+    },
+    {
+     "at": 278.4,
+     "do": "gesture",
+     "who": "S",
+     "g": "chest",
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": 279.5,
+   "set": "palace",
+   "mood": "dusk",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "full",
+    "side": 0.3,
+    "drift": "in",
+    "on": [
+     "C",
+     "O"
+    ],
+    "angle": "low"
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "depth": 0.6
+    },
+    "O": {
+     "x": 880,
+     "dir": -1
+    },
+    "S": {
+     "x": 1160,
+     "dir": -1
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    },
+    "GB": {
+     "x": 1470,
+     "dir": -1,
+     "depth": 0.8
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 1
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "x": 1230,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 748,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "x": 1000,
+     "y": 0,
+     "depth": -0.25,
+     "state": 1
+    },
+    {
+     "id": "p2",
+     "kind": "purse",
+     "x": 1075,
+     "y": 0,
+     "depth": -0.25,
+     "state": 1
+    }
+   ],
+   "beats": [
+    {
+     "at": 279.6,
+     "do": "walk_to",
+     "who": "C",
+     "x": 620,
+     "dur": 1.2
+    },
+    {
+     "at": 281.6,
+     "do": "talk",
+     "who": "C",
+     "dur": 1.6
+    },
+    {
+     "at": 283.0,
+     "do": "shot",
+     "shot": "close",
+     "side": -0.35,
+     "drift": "in",
+     "on": "C"
+    },
+    {
+     "at": 283.1,
+     "do": "gesture",
+     "who": "C",
+     "g": "chest",
+     "dur": 1.2
+    },
+    {
+     "at": 284.3,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.4,
+     "drift": "none",
+     "on": "O"
+    },
+    {
+     "at": 284.7,
+     "do": "talk",
+     "who": "O",
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "at": 286.3,
+   "set": "palace",
+   "mood": "dusk",
+   "transition": "cut",
+   "light": 0.95,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": -0.35,
+    "drift": "in",
+    "on": [
+     "C",
+     "O"
+    ]
+   },
+   "cast": {
+    "C": {
+     "x": 620,
+     "dir": 1,
+     "depth": 0.3
+    },
+    "O": {
+     "x": 880,
+     "dir": -1
+    },
+    "S": {
+     "x": 1300,
+     "dir": -1,
+     "depth": 0.8
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 1
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "x": 1230,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 748,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    }
+   ],
+   "beats": [
+    {
+     "at": 286.4,
+     "do": "talk",
+     "who": "O",
+     "dur": 1.0
+    },
+    {
+     "at": 286.8,
+     "do": "gesture",
+     "who": "C",
+     "g": "nod",
+     "dur": 0.7
+    }
+   ]
+  },
+  {
+   "at": 287.5,
+   "set": "farm",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": 0.35,
+    "drift": "in",
+    "on": [
+     "C",
+     "O"
+    ]
+   },
+   "cast": {
+    "C": {
+     "x": 560,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "O": {
+     "x": 740,
+     "dir": -1,
+     "pose": "sit"
+    },
+    "R": {
+     "x": 1010,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "bn",
+     "kind": "bench",
+     "x": 650
+    },
+    {
+     "id": "wl",
+     "kind": "well",
+     "x": 1180,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p1",
+     "kind": "palm",
+     "x": -260,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p2",
+     "kind": "palm",
+     "x": 1380,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    }
+   ],
+   "beats": [
+    {
+     "at": 287.7,
+     "do": "talk",
+     "who": "C",
+     "dur": 1.2
+    },
+    {
+     "at": 288.9,
+     "do": "gesture",
+     "who": "O",
+     "g": "nod",
+     "dur": 0.8
+    },
+    {
+     "at": 289.4,
+     "do": "gesture",
+     "who": "C",
+     "g": "open",
+     "dur": 0.9
+    }
+   ]
+  },
+  {
+   "at": 290.3,
+   "set": "palace",
+   "mood": "dusk",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": -0.25,
+    "drift": "in",
+    "on": "sh"
+   },
+   "cast": {
+    "C": {
+     "x": 620,
+     "dir": 1,
+     "depth": 0.3
+    },
+    "O": {
+     "x": 880,
+     "dir": -1
+    },
+    "S": {
+     "x": 1360,
+     "dir": -1,
+     "depth": 0.8
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 1
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "x": 1230,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 748,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    },
+    {
+     "id": "sk",
+     "kind": "bag",
+     "state": 0.4,
+     "held_by": "S",
+     "s": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": 290.9,
+     "do": "gesture",
+     "who": "S",
+     "g": "sad",
+     "dur": 1.4
+    },
+    {
+     "at": 291.0,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "at": 292.6,
+   "set": "palace",
+   "mood": "dusk",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": 0.35,
+    "drift": "in",
+    "on": "R"
+   },
+   "cast": {
+    "C": {
+     "x": 620,
+     "dir": 1,
+     "depth": 0.3
+    },
+    "O": {
+     "x": 880,
+     "dir": -1
+    },
+    "S": {
+     "x": 1330,
+     "dir": 1,
+     "depth": 0.6
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 1
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "x": 1230,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 748,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    },
+    {
+     "id": "sk",
+     "kind": "bag",
+     "state": 0.4,
+     "held_by": "S",
+     "s": 0.8
+    }
+   ],
+   "beats": [
+    {
+     "at": 293.0,
+     "do": "gesture",
+     "who": "R",
+     "g": "listen",
+     "dur": 1.4
+    },
+    {
+     "at": 294.5,
+     "do": "gesture",
+     "who": "R",
+     "g": "nod",
+     "dur": 0.9
+    },
+    {
+     "at": 295.7,
+     "do": "shot",
+     "shot": "close",
+     "side": 0.3,
+     "drift": "in",
+     "on": "O"
+    },
+    {
+     "at": 295.9,
+     "do": "talk",
+     "who": "O",
+     "dur": 1.6
+    },
+    {
+     "at": 297.9,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.35,
+     "drift": "none",
+     "on": "S"
+    },
+    {
+     "at": 298.1,
+     "do": "face",
+     "who": "S",
+     "dir": -1
+    },
+    {
+     "at": 298.6,
+     "do": "gesture",
+     "who": "S",
+     "g": "nod",
+     "dur": 1.0
+    },
+    {
+     "at": 299.8,
+     "do": "shot",
+     "shot": "full",
+     "side": 0.25,
+     "drift": "in",
+     "on": [
+      "C",
+      "O"
+     ]
+    },
+    {
+     "at": 300.0,
+     "do": "gesture",
+     "who": "O",
+     "g": "open",
+     "dur": 1.4
+    },
+    {
+     "at": 301.3,
+     "do": "gesture",
+     "who": "C",
+     "g": "nod",
+     "dur": 1.0
+    },
+    {
+     "at": 302.4,
+     "do": "gesture",
+     "who": "O",
+     "g": "chest",
+     "dur": 1.3
+    }
+   ]
+  },
+  {
+   "at": 304.2,
+   "set": "palace",
+   "mood": "dusk",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": 0.35,
+    "drift": "right"
+   },
+   "cast": {
+    "C": {
+     "x": 620,
+     "dir": 1,
+     "depth": 0.3
+    },
+    "O": {
+     "x": 880,
+     "dir": -1
+    },
+    "R": {
+     "x": 330,
+     "dir": 1
+    },
+    "GB": {
+     "x": 1345,
+     "dir": -1,
+     "depth": 0.9
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "x": 1230,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 748,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    }
+   ],
+   "beats": [
+    {
+     "at": 304.9,
+     "do": "gesture",
+     "who": "O",
+     "g": "nod",
+     "dur": 0.9
+    },
+    {
+     "at": 305.5,
+     "do": "gesture",
+     "who": "C",
+     "g": "open",
+     "dur": 1.0
+    },
+    {
+     "at": 305.95,
+     "do": "walk_to",
+     "who": "O",
+     "x": 1190,
+     "dur": 2.4
+    },
+    {
+     "at": 306.8,
+     "do": "prop",
+     "id": "dr",
+     "state": 1,
+     "dur": 0.7
+    },
+    {
+     "at": 306.8,
+     "do": "gesture",
+     "who": "GB",
+     "g": "chest",
+     "dur": 1.4
+    },
+    {
+     "at": 307.3,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.3,
+     "drift": "in",
+     "on": [
+      "O",
+      "GB"
+     ]
+    },
+    {
+     "at": 307.9,
+     "do": "gesture",
+     "who": "O",
+     "g": "chest",
+     "dur": 0.7
+    }
+   ]
+  },
+  {
+   "at": 308.6,
+   "set": "farm",
+   "mood": "dusk",
+   "transition": "push",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": -0.35,
+    "drift": "left"
+   },
+   "cast": {
+    "O": {
+     "x": 720,
+     "dir": -1
+    },
+    "GB": {
+     "x": 960,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "wl",
+     "kind": "well",
+     "x": 1180,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p1",
+     "kind": "palm",
+     "x": -260,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p2",
+     "kind": "palm",
+     "x": 1380,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "bn",
+     "kind": "bench",
+     "x": 1010,
+     "y": 0,
+     "depth": 1.2
+    },
+    {
+     "id": "ln",
+     "kind": "lantern",
+     "x": 890,
+     "y": 30,
+     "depth": 1.4,
+     "state": 1
+    }
+   ],
+   "beats": [
+    {
+     "at": 308.62,
+     "do": "walk_to",
+     "who": "O",
+     "x": 500,
+     "dur": 2.7
+    },
+    {
+     "at": 308.62,
+     "do": "walk_to",
+     "who": "GB",
+     "x": 745,
+     "dur": 2.7
+    },
+    {
+     "at": 308.9,
+     "do": "fx",
+     "kind": "birds",
+     "dur": 2
+    },
+    {
+     "at": 310.6,
+     "do": "gesture",
+     "who": "O",
+     "g": "nod",
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "at": 311.2,
+   "set": "palace",
+   "mood": "night",
+   "transition": "dip",
+   "light": 0.75,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": 0.2,
+    "drift": "in"
+   },
+   "cast": {
+    "C": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 128,
+     "depth": 1.15
+    },
+    "R": {
+     "x": 250,
+     "dir": 1,
+     "depth": 0.8
+    }
+   },
+   "props": [
+    {
+     "id": "t1",
+     "kind": "table",
+     "x": 180,
+     "depth": 1
+    },
+    {
+     "id": "t2",
+     "kind": "table",
+     "x": 700,
+     "depth": 1
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1420,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "rc",
+     "kind": "royal_cloak",
+     "state": 0,
+     "held_by": "C",
+     "on": "shoulder"
+    },
+    {
+     "id": "sh",
+     "kind": "shield",
+     "x": 1230,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 748,
+     "y": 150,
+     "depth": 1,
+     "state": 1,
+     "s": 0.5
+    },
+    {
+     "id": "sc",
+     "kind": "scroll",
+     "x": 645,
+     "y": 150,
+     "depth": 1,
+     "state": 0,
+     "s": 0.65
+    }
+   ],
+   "beats": [
+    {
+     "at": 311.6,
+     "do": "gesture",
+     "who": "C",
+     "g": "think",
+     "dur": 2.4
+    },
+    {
+     "at": 312.6,
+     "do": "prop",
+     "id": "ol",
+     "state": 0.7,
+     "dur": 0.5
+    },
+    {
+     "at": 313.2,
+     "do": "prop",
+     "id": "ol",
+     "state": 1,
+     "dur": 0.5
+    },
+    {
+     "at": 314.0,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.35,
+     "drift": "in",
+     "on": "C"
+    },
+    {
+     "at": 314.9,
+     "do": "prop",
+     "id": "rc",
+     "state": 1,
+     "dur": 1.6
+    },
+    {
+     "at": 315.5,
+     "do": "gesture",
+     "who": "C",
+     "g": "nod",
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": 316.95,
+   "set": "farm",
+   "mood": "dawn",
+   "transition": "dip",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": 0.35,
+    "drift": "in",
+    "on": [
+     "C",
+     "bn"
+    ]
+   },
+   "cast": {
+    "C": {
+     "x": 570,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "R": {
+     "x": 1010,
+     "dir": -1,
+     "depth": 0.5
+    }
+   },
+   "props": [
+    {
+     "id": "bn",
+     "kind": "bench",
+     "x": 650
+    },
+    {
+     "id": "wl",
+     "kind": "well",
+     "x": 1180,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p1",
+     "kind": "palm",
+     "x": -260,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "p2",
+     "kind": "palm",
+     "x": 1380,
+     "y": 0,
+     "depth": 1
+    }
+   ],
+   "beats": [
+    {
+     "at": 317.1,
+     "do": "fx",
+     "kind": "leaves",
+     "dur": 3
+    },
+    {
+     "at": 317.5,
+     "do": "gesture",
+     "who": "C",
+     "g": "think",
+     "dur": 1.7
+    },
+    {
+     "at": 319.3,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.3,
+     "drift": "out"
+    },
+    {
+     "at": 319.6,
+     "do": "gesture",
+     "who": "C",
+     "g": "nod",
+     "dur": 1.0
+    },
+    {
+     "at": 320.4,
+     "do": "gesture",
+     "who": "R",
+     "g": "nod",
+     "dur": 0.7
+    }
+   ]
+  },
+  {
+   "at": 321.25,
+   "set": "river",
+   "mood": "dusk",
+   "transition": "dip",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "wide",
+    "side": 0.3,
+    "drift": "right"
+   },
+   "cast": {
+    "O": {
+     "x": 300,
+     "dir": 1
+    },
+    "S": {
+     "x": 20,
+     "dir": 1,
+     "depth": 0.3
+    }
+   },
+   "props": [
+    {
+     "id": "bt",
+     "kind": "boat",
+     "x": 1090,
+     "y": 0,
+     "depth": 1.8,
+     "state": 0.5
+    },
+    {
+     "id": "sk",
+     "kind": "bag",
+     "state": 0.5,
+     "held_by": "S"
+    },
+    {
+     "id": "p2",
+     "kind": "purse",
+     "state": 0,
+     "held_by": "O",
+     "hidden": true
+    }
+   ],
+   "beats": [
+    {
+     "at": 321.3,
+     "do": "walk_to",
+     "who": "O",
+     "x": 520,
+     "dur": 3.0
+    },
+    {
+     "at": 321.3,
+     "do": "walk_to",
+     "who": "S",
+     "x": 250,
+     "dur": 3.0
+    },
+    {
+     "at": 321.6,
+     "do": "move",
+     "id": "bt",
+     "dur": 5,
+     "x": 1210
+    },
+    {
+     "at": 324.4,
+     "do": "shot",
+     "shot": "medium",
+     "side": -0.35,
+     "drift": "in",
+     "on": [
+      "S",
+      "O"
+     ]
+    },
+    {
+     "at": 324.5,
+     "do": "face",
+     "who": "O",
+     "dir": -1
+    },
+    {
+     "at": 324.9,
+     "do": "gesture",
+     "who": "O",
+     "g": "chest",
+     "dur": 1.0
+    },
+    {
+     "at": 325.9,
+     "do": "gesture",
+     "who": "S",
+     "g": "nod",
+     "dur": 1.0
+    },
+    {
+     "at": 326.6,
+     "do": "shot",
+     "shot": "full",
+     "side": 0.25,
+     "drift": "in",
+     "on": [
+      "S",
+      "O"
+     ],
+     "angle": "low"
+    },
+    {
+     "at": 326.9,
+     "do": "gesture",
+     "who": "O",
+     "g": "open",
+     "dur": 1.0
+    }
+   ],
+   "extras": 3
+  },
+  {
+   "at": 328.0,
+   "set": "old_town",
+   "mood": "dusk",
+   "transition": "sweep",
+   "light": 0.95,
+   "fear": 0,
+   "camera": {
+    "shot": "medium",
+    "side": 0.3,
+    "drift": "in",
+    "on": [
+     "O",
+     "S"
+    ]
+   },
+   "cast": {
+    "O": {
+     "x": 500,
+     "dir": 1
+    },
+    "S": {
+     "x": 760,
+     "dir": -1
+    },
+    "K": {
+     "x": 120,
+     "dir": 1,
+     "depth": 0.6,
+     "hidden": true
+    }
+   },
+   "props": [
+    {
+     "id": "dH",
+     "kind": "door",
+     "x": 170,
+     "y": 0,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "sk",
+     "kind": "bag",
+     "state": 0.5,
+     "held_by": "S"
+    }
+   ],
+   "beats": [
+    {
+     "at": 328.3,
+     "do": "gesture",
+     "who": "O",
+     "g": "nod",
+     "dur": 0.9
+    },
+    {
+     "at": 329.0,
+     "do": "gesture",
+     "who": "S",
+     "g": "nod",
+     "dur": 1.1
+    },
+    {
+     "at": 330.6,
+     "do": "shot",
+     "shot": "wide",
+     "side": -0.3,
+     "drift": "none"
+    },
+    {
+     "at": 330.8,
+     "do": "face",
+     "who": "S",
+     "dir": 1
+    },
+    {
+     "at": 331.0,
+     "do": "walk_to",
+     "who": "S",
+     "x": 1640,
+     "dur": 7.3
+    },
+    {
+     "at": 331.1,
+     "do": "face",
+     "who": "O",
+     "dir": -1
+    },
+    {
+     "at": 331.3,
+     "do": "walk_to",
+     "who": "O",
+     "x": 310,
+     "dur": 3.4
+    },
+    {
+     "at": 333.0,
+     "do": "prop",
+     "id": "dH",
+     "state": 1,
+     "dur": 0.9
+    },
+    {
+     "at": 333.2,
+     "do": "show",
+     "who": "K",
+     "dur": 0.3
+    },
+    {
+     "at": 333.8,
+     "do": "gesture",
+     "who": "K",
+     "g": "wave_small",
+     "dur": 1.3
+    },
+    {
+     "at": 335.2,
+     "do": "shot",
+     "shot": "medium",
+     "side": 0.35,
+     "drift": "in",
+     "on": [
+      "O",
+      "K"
+     ]
+    },
+    {
+     "at": 335.6,
+     "do": "gesture",
+     "who": "O",
+     "g": "pat",
+     "dur": 1.2
+    },
+    {
+     "at": 336.8,
+     "do": "walk_to",
+     "who": "O",
+     "x": 255,
+     "dur": 0.8
+    },
+    {
+     "at": 337.9,
+     "do": "shot",
+     "shot": "wide",
+     "side": 0.1,
+     "drift": "out"
+    },
+    {
+     "at": 338.4,
+     "do": "fx",
+     "kind": "leaves",
+     "dur": 3.4
+    },
+    {
+     "at": 340.6,
+     "do": "light",
+     "to": 0.92,
+     "dur": 1.2
+    }
+   ]
+  }
+ ]
+}
