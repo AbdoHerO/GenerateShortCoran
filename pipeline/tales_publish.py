@@ -2,6 +2,7 @@
 
   tales_publish.py [--ids m01w,m01r] [--max 12] [--dry]     plan + upload what is built, current and not yet uploaded
   tales_publish.py texts [--ids …]                          rewrite the texts of uploaded films from copy/<story>.json
+  tales_publish.py record <plan.json> <importId>            the upload was cut off here but the Hub completed it: write it in the ledger
 
 Platform « podcast_reels », ledger publish/ledger_podcast_reels.json (keys m01w, m01r, a new render: m01w@v2). A film is ready when its
 storyboard is the one it was built with and copy/<story>.json exists. An existing draft is never replaced or deleted: a new
@@ -120,6 +121,20 @@ def main():
                 for t in texts(project, clip, fmt, title):
                     CP.api("POST", f"/creatives/{ledger[keys[-1]]['url'].rstrip('/').split('/')[-1]}/texts", {"label": t["label"], "body": t["text"]})
                 print(f"{keys[-1]}: texts set")
+        return
+    if sys.argv[1:2] == ["record"]:                      # record <plan.json> <importId>: an upload that this machine lost sight of but the Hub completed
+        import podcast_copy as CP
+        plan, view = json.loads((ROOT / sys.argv[2]).read_text(encoding="utf-8")), CP.api("GET", f"/imports/{sys.argv[3]}?items=problems")
+        urls = {c["name"]: c["url"] for c in view.get("creatives", [])}
+        if view["status"] != "COMPLETED" or view["counts"]["imported"] != sum(len(c["files"]) for c in plan["creatives"]) or set(urls) != {c["name"] for c in plan["creatives"]}:
+            raise SystemExit(f"import {sys.argv[3]} is {view['status']} or is not this plan: nothing recorded")
+        for k, c in zip(plan["_ids"], plan["creatives"]):
+            if k in ledger:
+                raise SystemExit(f"{k} is already in the ledger")
+            ledger[k] = {"creative": c["name"], "url": urls[c["name"]], "import_id": sys.argv[3], "video_sha256": plan["_video_sha256"][k], "status": "DRAFT (needs human review)", "published_at": view["completedAt"][:19] + "+00:00"}
+            print("recorded", k)
+        PP.LEDGER.write_text(json.dumps(ledger, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+        Path(plan["zip"]).unlink(missing_ok=True)
         return
     items = list(ready(ids, ledger))[: int(arg("--max", 12))]
     print("ready:", ", ".join(k for k, *_ in items) or "none")
