@@ -105,7 +105,7 @@ class Set:
     # ---------------------------------------------------------------- things
     def add(self, obs, layer="back"):
         for o in (obs if isinstance(obs, (list, tuple)) else [obs]):
-            if o.name not in self.sc.collection.objects:
+            if not o.users_collection:
                 self.sc.collection.objects.link(o)
             self.layers.setdefault(layer, []).append(o)
         return obs

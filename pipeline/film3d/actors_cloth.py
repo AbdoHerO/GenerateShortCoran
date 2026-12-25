@@ -46,10 +46,29 @@ def relax(x, tri, times=2, k=.5, fixed=None):
     return x
 
 
-def push_out(x, bx, btri, gap=.004, near=.05):
-    """Moves cloth points that lie inside (or closer than gap to) the closed surface below them out of it, along the surface's normal."""
+def push_out(x, bx, btri, gap=.004, near=.05, tri=None):
+    """Moves cloth points that lie inside (or closer than gap to) the closed surface below them out of it, along the surface's normal.
+    With `tri` (the cloth's own triangles) only surface that looks the same way counts: an arm does not push the cloth of the trunk."""
     from scipy.spatial import cKDTree
     from actors_mesh import vnormals
-    n = vnormals(bx, btri); used = np.unique(btri); t = cKDTree(bx[used]); d, i = t.query(x, k=4, distance_upper_bound=near); x = x.copy()
-    ok = np.isfinite(d[:, 0]); i = np.where(np.isfinite(d), i, i[:, :1]); i = np.where(i >= len(used), 0, i); w = 1 / (np.where(np.isfinite(d), d, 1e3) + 1e-4); w /= w.sum(1, keepdims=True)
+    n = vnormals(bx, btri); used = np.unique(btri); t = cKDTree(bx[used]); K = 4 if tri is None else 10; d, i = t.query(x, k=K, distance_upper_bound=near); x = x.copy()
+    fin = np.isfinite(d); i = np.where(fin, i, 0); w = np.where(fin, 1 / (np.where(fin, d, 1) + 1e-4), 0)
+    if tri is not None: c = vnormals(x, tri); w = w * np.clip(np.einsum("nki,ni->nk", n[used][i], c) - .15, 0, 1); w = np.where(w >= np.sort(w, 1)[:, -4:-3], w, 0)
+    s = w.sum(1); ok = s > 1e-9; w = w / np.maximum(s, 1e-9)[:, None]
     P = (bx[used][i] * w[..., None]).sum(1); N = (n[used][i] * w[..., None]).sum(1); N /= np.maximum(1e-9, np.linalg.norm(N, axis=1, keepdims=True)); h = ((x - P) * N).sum(1); m = ok & (h < gap); x[m] += N[m] * (gap - h[m])[:, None]; return x
+
+
+def despike(x, tri, far=.018, rounds=4):
+    """Single points that the simulation threw out of the cloth go back between their neighbours."""
+    from actors_mesh import adjacency
+    a = adjacency(np.asarray(tri), len(x)); d = np.maximum(1, np.asarray(a.sum(1)).ravel())[:, None]; e = np.linalg.norm(x[tri[:, 0]] - x[tri[:, 1]], axis=1); far = max(far, 1.5 * np.median(e))
+    for _ in range(rounds): m = (a @ x) / d; b = np.linalg.norm(x - m, axis=1) > far; x = np.where(b[:, None], m, x)
+    return x
+
+
+def seat(x, bx, btri, share, gap=.003):
+    """Lays points down on a surface (share 0..1 of the way): the seam of a hood, the edge of a pocket."""
+    from scipy.spatial import cKDTree
+    from actors_mesh import vnormals
+    n = vnormals(bx, btri); used = np.unique(btri); d, i = cKDTree(bx[used]).query(x, k=4); w = 1 / (d + 1e-4); w /= w.sum(1, keepdims=True); P = (bx[used][i] * w[..., None]).sum(1); N = (n[used][i] * w[..., None]).sum(1)
+    N /= np.maximum(1e-9, np.linalg.norm(N, axis=1, keepdims=True)); h = ((x - P) * N).sum(1); return x + N * ((gap - h) * np.asarray(share))[:, None]

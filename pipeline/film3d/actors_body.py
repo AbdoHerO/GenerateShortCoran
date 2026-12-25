@@ -199,7 +199,7 @@ def faceless(v, polys, nose=.0045, half=(66, 47), mid=-7.0):
 
     def ray(p): th = np.linalg.norm(p, axis=1); w = p / np.maximum(1e-9, th[:, None]); return np.cos(th)[:, None] * ax + np.sin(th)[:, None] * (w[:, :1] * X + w[:, 1:] * Y)
     mids = np.array([(v[loop[k]] + v[loop[(k + 1) % n]]) / 2 for k in range(n)]); vl = np.stack([v[loop], mids], 1).reshape(-1, 3); n = 2 * n      # the edge twice as fine: no gaps
-    p0 = plane(vl); h = np.radians(2.3); lim = np.abs(p0).max(0) + h; gx, gy = np.meshgrid(np.arange(-lim[0], lim[0], h), np.arange(-lim[1], lim[1], h * .866)); gx[1::2] += h / 2; q = np.stack([gx.ravel(), gy.ravel()], 1)
+    p0 = plane(vl); h = np.radians(3.0); lim = np.abs(p0).max(0) + h; gx, gy = np.meshgrid(np.arange(-lim[0], lim[0], h), np.arange(-lim[1], lim[1], h * .866)); gx[1::2] += h / 2; q = np.stack([gx.ravel(), gy.ravel()], 1)
     inpoly, edge_distance = in_polygon, polygon_distance
     q = q[inpoly(q, p0) & (edge_distance(q, p0) > h * .55)]; p = np.concatenate([p0 * 1.16, p0 * 1.08, p0, q]); D = ray(p); R0 = hits(C, D, v, T)
     from scipy.spatial import Delaunay

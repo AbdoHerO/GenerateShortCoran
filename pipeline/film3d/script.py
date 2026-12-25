@@ -329,7 +329,7 @@ class Film:
                 continue
             h.body = h.body or eg.Body(E, "_quad")
             if h.on:
-                c = np.array(pl.screens[h.on]); X = np.eye(4); X[:3, 0], X[:3, 2] = c[1] - c[0], c[3] - c[0]; X[:3, 1] = -np.cross(X[:3, 0], X[:3, 2]) / max(np.linalg.norm(X[:3, 0]) * np.linalg.norm(X[:3, 2]), 1e-9); X[:3, 3] = c.mean(0) - X[:3, 1] * .003
+                c = np.array(pl.screens[h.on]); X = np.eye(4); X[:3, 0], X[:3, 2] = (c[1] - c[0]) * 1.02, (c[3] - c[0]) * 1.03; X[:3, 1] = -np.cross(X[:3, 0], X[:3, 2]) / max(np.linalg.norm(X[:3, 0]) * np.linalg.norm(X[:3, 2]), 1e-9); X[:3, 3] = c.mean(0) - X[:3, 1] * .003
             else:
                 X = place(val(h.at, t), val(h.rz, t), val(h.tilt, t)); X[:3, 0] *= val(h.size, t)[0]; X[:3, 2] *= val(h.size, t)[1]
             bodies.append(dict(body=h.body, X=X, at=X[:3, 3], skins={"face": s.skin(h.img, t)}, emit={"face": val(h.emit, t) / pl.exposure}, casts=h.casts, tint={"face": h.tint}, r=.5))

@@ -79,15 +79,15 @@ def persp(fov, asp, a=.05, b=60):
 class Look:
     def __init__(self, W, H):
         import moderngl
-        self.gl = moderngl; self.c = moderngl.create_context(standalone=True, backend="egl"); self.W, self.H = W, H; c = self.c
+        self.gl = moderngl; self.t = {}; self.c = moderngl.create_context(standalone=True, backend="egl"); self.W, self.H = W, H; c = self.c
         self.p = c.program(vertex_shader=VS, fragment_shader=FS); self.d = c.program(vertex_shader=DV, fragment_shader=DF)
         self.ms = c.framebuffer([c.renderbuffer((W, H), samples=4)], c.depth_renderbuffer((W, H), samples=4)); self.fb = c.framebuffer([c.renderbuffer((W, H))])
         self.st = c.depth_texture((1536, 1536)); self.st.compare_func = "<="; self.st.filter = (moderngl.LINEAR, moderngl.LINEAR); self.st.repeat_x = self.st.repeat_y = False; self.sb = c.framebuffer(depth_attachment=self.st)
 
     def tex(self, f):
-        if f not in _T:
-            im = Image.open(LIB / f).convert("RGBA").transpose(Image.FLIP_TOP_BOTTOM); t = self.c.texture(im.size, 4, im.tobytes()); t.build_mipmaps(); t.filter = (self.gl.LINEAR_MIPMAP_LINEAR, self.gl.LINEAR); t.anisotropy = 4; _T[f] = t
-        return _T[f]
+        if f not in self.t:
+            im = Image.open(LIB / f).convert("RGBA").transpose(Image.FLIP_TOP_BOTTOM); t = self.c.texture(im.size, 4, im.tobytes()); t.build_mipmaps(); t.filter = (self.gl.LINEAR_MIPMAP_LINEAR, self.gl.LINEAR); t.anisotropy = 4; self.t[f] = t
+        return self.t[f]
 
     def shot(self, x, n, a, eye, to, fov, mode=0, floor=True):
         c = self.c; L = np.array([-.55, -.62, .78]); L /= np.linalg.norm(L); mid = x.mean(0); r = max(1.1, np.abs(x - mid).max() * 1.15)

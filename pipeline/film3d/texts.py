@@ -58,7 +58,7 @@ def title(name, series, a, b):
     def f(E, t, d):
         if a <= t <= b:
             k = ("title", name); im = _get(k, lambda: img(name, "title", 150, (247, 241, 230), pad=90)); s = show(t, a, b, .9, .7); E.text(k, im, (E.w - im.width) // 2, int(E.h * .46 - im.height / 2 - 8 * (t - a) / (b - a)), s)
-            k2 = ("series", series); i2 = _get(k2, lambda: img(series, "text", 40, (222, 84, 62), pad=30)); E.text(k2, i2, (E.w - i2.width) // 2, int(E.h * .46 + im.height / 2 - 78), show(t, a + .5, b, .7, .6))
+            k2 = ("series", series); i2 = _get(k2, lambda: img(series, "text", 44, (232, 222, 200), pad=36, shadow=1.0)); E.text(k2, i2, (E.w - i2.width) // 2, int(E.h * .46 + im.height / 2 - 70), show(t, a + .5, b, .7, .6))
     return f
 
 
