@@ -1,0 +1,236 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/story-20261225-003333.zip",
+ "badges": [
+  {
+   "name": "قصص الأنبياء",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "إبراهيم عليه السلام",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "YouTube version",
+   "color": "#7C3AED"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Story YouTube - إبراهيم عليه السلام - 1-7 حوار تحت النجوم - ibrahim_part1_yt",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/ibrahim",
+   "badges": [
+    "قصص الأنبياء",
+    "إبراهيم عليه السلام",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "إبراهيم عليه السلام · الجزء ١ من ٧: حوار تحت النجوم | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "إبراهيم عليه السلام · الجزء ١ من ٧: حوار تحت النجوم\nسورة الأنعام ٧٦–٧٩\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nتابع الجزء التالي 👇\n\nIbrahim (peace be upon him) · part 1/7: A debate under the stars\nSurah Al-An'am 76–79 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_إبراهيم #سورة_الأنعام #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "إبراهيم عليه السلام · الجزء ١ من ٧: حوار تحت النجوم\nسورة الأنعام ٧٦–٧٩\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nتابع الجزء التالي 👇\n\nIbrahim (peace be upon him) · part 1/7: A debate under the stars\nSurah Al-An'am 76–79 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_إبراهيم #سورة_الأنعام #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Ibrahim (peace be upon him) (Surah Al-An'am 76–79). An AI Arabic voice reads Tafsir Al-Muyassar and Tafsir As-Sa'di. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it).\n- «هذا ربي» قالها إبراهيم في مناظرة قومه، لا اعتقادا منه: هكذا في الميسر وعند السعدي، والراوي يقول ذلك قبل الآيات وبعدها. ويذكر السعدي قولا آخر (نظر في حال الطفولة) ويردّه، والفيلم لا يذكره.\n- مجلس القوم والسراج والبيوت اختيار للصورة: التفسيران لا يصفان المكان. ولا يذكر الفيلم اسم الكوكب."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "ibrahim",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] ibrahim_part1_yt · verbatim slices of Tafsir Al-Muyassar and Tafsir As-Sa'di · Surah Al-An'am 76–79 · video sha256 30cb85233234",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part1_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part1_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part1_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part1_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Story YouTube - إبراهيم عليه السلام - 2-7 الشمس تغيب أيضا - ibrahim_part2_yt",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/ibrahim",
+   "badges": [
+    "قصص الأنبياء",
+    "إبراهيم عليه السلام",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "إبراهيم عليه السلام · الجزء ٢ من ٧: الشمس تغيب أيضا | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "إبراهيم عليه السلام · الجزء ٢ من ٧: الشمس تغيب أيضا\nسورة الأنعام ٧٨–٧٩\n\nالقصة بصوت الراوي من تفسير السعدي والتفسير الميسر\nتابع الجزء التالي 👇\n\nIbrahim (peace be upon him) · part 2/7: The sun sets too\nSurah Al-An'am 78–79 · narration: Tafsir As-Sa'di and Tafsir Al-Muyassar (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_إبراهيم #سورة_الأنعام #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "إبراهيم عليه السلام · الجزء ٢ من ٧: الشمس تغيب أيضا\nسورة الأنعام ٧٨–٧٩\n\nالقصة بصوت الراوي من تفسير السعدي والتفسير الميسر\nتابع الجزء التالي 👇\n\nIbrahim (peace be upon him) · part 2/7: The sun sets too\nSurah Al-An'am 78–79 · narration: Tafsir As-Sa'di and Tafsir Al-Muyassar (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_إبراهيم #سورة_الأنعام #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Ibrahim (peace be upon him) (Surah Al-An'am 78–79). An AI Arabic voice reads Tafsir As-Sa'di and Tafsir Al-Muyassar. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it).\n- الشمس تُرى قرصا صغيرا يطلع ويغيب. ولا يتغير ضوء إبراهيم ولا يتحرك نحو النجم أو القمر أو الشمس في الجزأين ١ و٢.\n- في نسخة يوتيوب جُمع كلامه في ٦:٧٩ من التفسيرين: أوله من الميسر، و«مقبلا عليه، معرضا عن من سواه» من السعدي. واسم المصدر مكتوب مع كل عبارة."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "ibrahim",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] ibrahim_part2_yt · verbatim slices of Tafsir As-Sa'di and Tafsir Al-Muyassar · Surah Al-An'am 78–79 · video sha256 d7e85c7258b4",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part2_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part2_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part2_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part2_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Story YouTube - إبراهيم عليه السلام - 3-7 سؤال عن الأصنام - ibrahim_part3_yt",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/ibrahim",
+   "badges": [
+    "قصص الأنبياء",
+    "إبراهيم عليه السلام",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "إبراهيم عليه السلام · الجزء ٣ من ٧: سؤال عن الأصنام | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "إبراهيم عليه السلام · الجزء ٣ من ٧: سؤال عن الأصنام\nسورة الأنبياء ٥١–٥٦\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nتابع الجزء التالي 👇\n\nIbrahim (peace be upon him) · part 3/7: A question about the idols\nSurah Al-Anbya 51–56 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_إبراهيم #سورة_الأنبياء #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "إبراهيم عليه السلام · الجزء ٣ من ٧: سؤال عن الأصنام\nسورة الأنبياء ٥١–٥٦\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nتابع الجزء التالي 👇\n\nIbrahim (peace be upon him) · part 3/7: A question about the idols\nSurah Al-Anbya 51–56 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_إبراهيم #سورة_الأنبياء #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Ibrahim (peace be upon him) (Surah Al-Anbya 51–56). An AI Arabic voice reads Tafsir Al-Muyassar and Tafsir As-Sa'di. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it).\n- والد إبراهيم مذكور في الكلام فقط ولا يظهر في الصورة، ولا يقف رجل وحده في موضع يوحي بأنه هو.\n- الأصنام أحجار خشنة بلا وجه ولا هيئة. ولا يظهر أحد يعبدها.\n- في نسخة يوتيوب «فليس ما قلتم، يصلح للتمسك به ...» شرح السعدي لمعنى ٢١:٥٤، ويأتي بعد «قال لهم إبراهيم». عبارة الميسر فيها لفظ الآية، والصوت الآلي لا يقرأ القرآن."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "ibrahim",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] ibrahim_part3_yt · verbatim slices of Tafsir Al-Muyassar and Tafsir As-Sa'di · Surah Al-Anbya 51–56 · video sha256 707c40121a09",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part3_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part3_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part3_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part3_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "ibrahim_part1_yt",
+  "ibrahim_part2_yt",
+  "ibrahim_part3_yt"
+ ],
+ "_video_sha256": {
+  "ibrahim_part1_yt": "30cb85233234715100a0230fc2ab3b62f569134c463d8cb20b57ea0c81e87051",
+  "ibrahim_part2_yt": "d7e85c7258b4cdfda0b152360b2e5b4701f72bb1dfc0c55707868e6badab1ea4",
+  "ibrahim_part3_yt": "707c40121a09ab4c82418d6ffe6a1729ae427699c353a0aa48472dfcbe64376f"
+ }
+}
