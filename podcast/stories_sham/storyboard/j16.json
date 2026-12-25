@@ -1621,7 +1621,7 @@
   },
   "G": {
    "kind": "man",
-   "look": 4
+   "look": 5
   }
  },
  "sound": [
@@ -3265,7 +3265,10 @@
      "g": "open",
      "dur": 1.2
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 25.2,
@@ -3404,7 +3407,10 @@
      "g": "chest",
      "dur": 1.3
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 32.6,
@@ -3553,7 +3559,10 @@
      "g": "pat",
      "dur": 1.4
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 41.9,
@@ -3773,7 +3782,10 @@
      "g": "open",
      "dur": 0.9
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 54.16,
@@ -3866,7 +3878,10 @@
      "g": "think",
      "dur": 1.4
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 58.4,
@@ -3983,7 +3998,10 @@
      "g": "nod",
      "dur": 0.7
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 63.06,
@@ -4066,7 +4084,10 @@
      "g": "point",
      "dur": 0.7
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 65.9,
@@ -4199,7 +4220,10 @@
      "g": "sad",
      "dur": 0.8
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 71.2,
@@ -4302,7 +4326,10 @@
      "g": "nod",
      "dur": 0.9
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 76.95,
@@ -4408,7 +4435,10 @@
      "who": "O",
      "dur": 1.0
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 83.7,
@@ -4626,7 +4656,10 @@
      "g": "open",
      "dur": 1.2
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 95.5,
@@ -4832,7 +4865,10 @@
      "who": "T",
      "dir": 1
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 104.45,
@@ -5189,7 +5225,10 @@
      "g": "chest",
      "dur": 1.0
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 125.0,
@@ -5311,7 +5350,10 @@
      "g": "nod",
      "dur": 0.9
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 131.44,
@@ -5386,7 +5428,10 @@
      "g": "nod",
      "dur": 0.7
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 133.2,
@@ -5529,7 +5574,10 @@
      "g": "head_in_hands",
      "dur": 0.9
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 141.7,
@@ -5790,7 +5838,10 @@
      "g": "shrug",
      "dur": 1.2
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 158.3,
@@ -5881,7 +5932,10 @@
      "g": "pat",
      "dur": 1.0
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 162.8,
@@ -5993,7 +6047,10 @@
      "to": 0.8,
      "dur": 1.2
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 168.0,
@@ -6113,7 +6170,10 @@
      "g": "shake_head",
      "dur": 1.0
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 171.3,
@@ -6534,7 +6594,10 @@
      "side": 0.05,
      "drift": "in"
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 200.0,
@@ -6715,7 +6778,10 @@
      "g": "shake_head",
      "dur": 1.0
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 211.5,
@@ -10225,7 +10291,10 @@
      "kind": "motes",
      "dur": 2.6
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 394.6,
@@ -10825,12 +10894,6 @@
      "kind": "tray",
      "held_by": "M",
      "state": 1
-    },
-    {
-     "id": "br",
-     "kind": "bread",
-     "held_by": "F",
-     "hidden": true
     }
    ],
    "beats": [
@@ -10847,34 +10910,119 @@
      "who": "F",
      "g": "look_up",
      "dur": 0.8
+    }
+   ]
+  },
+  {
+   "at": 410.88,
+   "set": "mountain",
+   "variant": {
+    "dry": true
+   },
+   "mood": "night",
+   "transition": "cut",
+   "light": 0.9,
+   "camera": {
+    "shot": "medium",
+    "side": 0.35,
+    "angle": "high",
+    "drift": "in",
+    "on": [
+     "tr",
+     "T"
+    ]
+   },
+   "cast": {
+    "F": {
+     "x": 150,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "T": {
+     "x": 330,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "M": {
+     "x": 780,
+     "dir": -1,
+     "pose": "sit"
+    }
+   },
+   "props": [
+    {
+     "id": "hu",
+     "kind": "stones",
+     "x": 930,
+     "depth": 2.6,
+     "s": 5.2
     },
     {
-     "at": 410.9,
-     "do": "drop",
-     "who": "M",
+     "id": "wd",
+     "kind": "door",
+     "x": 880,
+     "depth": 1.0,
+     "s": 0.78,
+     "state": 0
+    },
+    {
+     "id": "fi",
+     "kind": "fire",
+     "x": 560,
+     "state": 0.8
+    },
+    {
+     "id": "c1",
+     "kind": "camel",
+     "x": -300,
+     "depth": 1.4,
+     "state": 1
+    },
+    {
+     "id": "c2",
+     "kind": "camel",
+     "x": 1400,
+     "depth": 1,
+     "state": 1,
+     "dir": -1
+    },
+    {
+     "id": "s1",
+     "kind": "sheep",
+     "x": 1130,
+     "depth": 0.6
+    },
+    {
+     "id": "s2",
+     "kind": "sheep",
+     "x": 1230,
+     "depth": 1.2
+    },
+    {
+     "id": "fw",
+     "kind": "firewood",
+     "x": 960,
+     "depth": 0.2
+    },
+    {
      "id": "tr",
-     "x": 470
+     "kind": "tray",
+     "x": 455,
+     "depth": -0.55,
+     "state": 1
     },
     {
-     "at": 410.9,
-     "do": "shot",
-     "shot": "close",
-     "side": 0.25,
-     "angle": "high",
-     "drift": "in",
-     "on": "tr"
-    },
+     "id": "br",
+     "kind": "bread",
+     "held_by": "F"
+    }
+   ],
+   "beats": [
     {
      "at": 410.95,
-     "do": "show",
-     "id": "br",
-     "dur": 0.05
-    },
-    {
-     "at": 411.0,
-     "do": "pose",
-     "who": "M",
-     "p": "sit"
+     "do": "fx",
+     "kind": "embers",
+     "dur": 2.0
     },
     {
      "at": 411.2,
@@ -12343,7 +12491,10 @@
      "state": 0.8,
      "dur": 0.6
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 479.0,
@@ -12600,13 +12751,14 @@
    "mood": "warm",
    "transition": "cut",
    "camera": {
-    "shot": "medium",
+    "shot": "full",
     "side": -0.35,
     "angle": "high",
     "drift": "in",
     "on": [
-     "fs",
-     "M"
+     "mk",
+     "M",
+     "sd"
     ]
    },
    "cast": {
@@ -12651,6 +12803,14 @@
      "s": 0.6,
      "dir": 1,
      "state": 0
+    },
+    {
+     "id": "mk",
+     "kind": "footprints",
+     "x": 850,
+     "depth": 0.65,
+     "state": 0,
+     "hidden": true
     }
    ],
    "beats": [
@@ -13155,7 +13315,10 @@
      "g": "look_up",
      "dur": 0.9
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 507.0,
@@ -13316,7 +13479,10 @@
      "g": "reach",
      "dur": 0.7
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 512.1,
@@ -13409,7 +13575,10 @@
      "g": "look_up",
      "dur": 1.2
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 513.55,
@@ -13532,7 +13701,7 @@
    "at": 515.2,
    "set": "old_town",
    "mood": "warm",
-   "transition": "light",
+   "transition": "dip",
    "camera": {
     "shot": "full",
     "side": -0.3,
@@ -14583,7 +14752,10 @@
      "to": "left",
      "dur": 1.0
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 575.3,
@@ -15490,7 +15662,7 @@
    "at": 611.4,
    "set": "camp",
    "mood": "day",
-   "transition": "light",
+   "transition": "dip",
    "camera": {
     "shot": "full",
     "side": -0.35,
@@ -15644,7 +15816,7 @@
    "at": 618.95,
    "set": "camp",
    "mood": "warm",
-   "transition": "light",
+   "transition": "dip",
    "camera": {
     "shot": "full",
     "side": -0.25,
@@ -15807,11 +15979,11 @@
      "dir": 1
     },
     {
-     "at": 630.6,
+     "at": 630.4,
      "do": "gesture",
      "who": "T",
-     "g": "sad",
-     "dur": 1.6
+     "g": "listen",
+     "dur": 1.9
     }
    ]
   },
@@ -15897,7 +16069,7 @@
    "at": 636.5,
    "set": "old_town",
    "mood": "warm",
-   "transition": "light",
+   "transition": "dip",
    "camera": {
     "shot": "medium",
     "side": 0.15,
@@ -15973,6 +16145,7 @@
     "angle": "high",
     "drift": "in",
     "on": [
+     "mk",
      "M",
      "sd"
     ]
@@ -16019,9 +16192,23 @@
      "s": 0.6,
      "dir": 1,
      "state": 0
+    },
+    {
+     "id": "mk",
+     "kind": "footprints",
+     "x": 850,
+     "depth": 0.65,
+     "state": 0,
+     "hidden": true
     }
    ],
    "beats": [
+    {
+     "at": 640.16,
+     "do": "focus",
+     "on": "M",
+     "dur": 0.1
+    },
     {
      "at": 640.2,
      "do": "gesture",
@@ -16049,7 +16236,7 @@
    "at": 644.8,
    "set": "camp",
    "mood": "warm",
-   "transition": "light",
+   "transition": "dip",
    "camera": {
     "shot": "full",
     "side": -0.3,
@@ -16187,7 +16374,7 @@
   {
    "at": 653.75,
    "set": "camp",
-   "mood": "dusk",
+   "mood": "warm",
    "transition": "cut",
    "camera": {
     "shot": "wide",
@@ -16332,15 +16519,15 @@
      "at": 659.5,
      "do": "gesture",
      "who": "T",
-     "g": "sad",
-     "dur": 2.0
+     "g": "listen",
+     "dur": 2.2
     },
     {
      "at": 660.0,
      "do": "gesture",
      "who": "F",
-     "g": "head_in_hands",
-     "dur": 1.2
+     "g": "sad",
+     "dur": 1.4
     }
    ]
   },
@@ -16393,6 +16580,13 @@
     }
    ],
    "beats": [
+    {
+     "at": 661.25,
+     "do": "gesture",
+     "who": "T",
+     "g": "listen",
+     "dur": 1.2
+    },
     {
      "at": 661.4,
      "do": "talk",
@@ -16510,7 +16704,7 @@
      "depth": 2.0
     },
     "F": {
-     "x": 240,
+     "x": 330,
      "dir": 1,
      "depth": 1.6
     }
@@ -16604,8 +16798,8 @@
      "at": 676.4,
      "do": "gesture",
      "who": "T",
-     "g": "sad",
-     "dur": 0.5
+     "g": "listen",
+     "dur": 1.2
     }
    ]
   },
@@ -16616,8 +16810,8 @@
    "transition": "cut",
    "light": 0.92,
    "camera": {
-    "shot": "full",
-    "side": 0.15,
+    "shot": "medium",
+    "side": -0.3,
     "angle": "eye",
     "drift": "in",
     "on": [
@@ -16627,17 +16821,17 @@
    },
    "cast": {
     "C": {
-     "x": 1690,
+     "x": 1680,
      "dir": 1,
      "depth": 2.2
     },
     "B": {
-     "x": 1600,
+     "x": 1775,
      "dir": 1,
-     "depth": 1.6
+     "depth": 1.4
     },
     "F": {
-     "x": 1880,
+     "x": 1960,
      "dir": -1,
      "depth": 1.8
     }
@@ -16752,7 +16946,7 @@
      "x": 450,
      "y": 60,
      "depth": 1.0,
-     "state": 1
+     "state": 0.4
     },
     {
      "id": "a1",
@@ -16917,7 +17111,7 @@
      "x": 450,
      "y": 60,
      "depth": 1.0,
-     "state": 1
+     "state": 0.4
     },
     {
      "id": "a1",
@@ -16950,18 +17144,32 @@
      "dur": 1.0
     },
     {
-     "at": 687.8,
+     "at": 687.6,
      "do": "gesture",
      "who": "C",
      "g": "open",
-     "dur": 1.2
+     "dur": 1.0
     },
     {
-     "at": 689.2,
+     "at": 688.5,
+     "do": "give",
+     "from": "F",
+     "to": "B",
+     "id": "dt"
+    },
+    {
+     "at": 689.3,
      "do": "gesture",
      "who": "T",
      "g": "open",
      "dur": 1.6
+    },
+    {
+     "at": 689.3,
+     "do": "exit",
+     "who": "F",
+     "to": "right",
+     "dur": 1.0
     },
     {
      "at": 690.3,
@@ -16976,18 +17184,18 @@
      ]
     },
     {
-     "at": 690.8,
-     "do": "give",
-     "from": "F",
-     "to": "B",
-     "id": "dt"
+     "at": 690.5,
+     "do": "gesture",
+     "who": "C",
+     "g": "nod",
+     "dur": 0.7
     },
     {
-     "at": 691.9,
+     "at": 691.4,
      "do": "gesture",
      "who": "B",
      "g": "eat",
-     "dur": 1.4
+     "dur": 1.6
     },
     {
      "at": 692.1,
@@ -17053,7 +17261,7 @@
      "x": 450,
      "y": 60,
      "depth": 1.0,
-     "state": 1
+     "state": 0.4
     },
     {
      "id": "a1",
@@ -17199,16 +17407,16 @@
   {
    "at": 706.95,
    "set": "shop",
-   "mood": "gray",
-   "transition": "light",
+   "mood": "dim",
+   "transition": "dip",
    "camera": {
-    "shot": "medium",
+    "shot": "full",
     "side": 0.15,
     "angle": "eye",
     "drift": "in",
     "on": [
      "T",
-     "op"
+     "lg"
     ]
    },
    "cast": {
@@ -17232,6 +17440,15 @@
      "id": "lg",
      "kind": "book",
      "x": 640,
+     "y": 282,
+     "depth": 1.4,
+     "s": 0.8,
+     "state": 1
+    },
+    {
+     "id": "ol",
+     "kind": "oil_lamp",
+     "x": 760,
      "y": 282,
      "depth": 1.4,
      "s": 0.8,
@@ -17322,13 +17539,16 @@
      "g": "pat",
      "dur": 1.4
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 716.95,
    "set": "majlis",
    "mood": "night",
-   "transition": "light",
+   "transition": "dip",
    "camera": {
     "shot": "full",
     "side": 0.25,
@@ -17379,7 +17599,7 @@
      "x": 450,
      "y": 60,
      "depth": 1.0,
-     "state": 1
+     "state": 0.4
     },
     {
      "id": "a1",
@@ -17459,7 +17679,7 @@
      "at": 722.0,
      "do": "gesture",
      "who": "C",
-     "g": "sad",
+     "g": "listen",
      "dur": 0.7
     }
    ]
@@ -17516,7 +17736,7 @@
      "x": 450,
      "y": 60,
      "depth": 1.0,
-     "state": 1
+     "state": 0.4
     },
     {
      "id": "a1",
@@ -17659,7 +17879,7 @@
      "x": 450,
      "y": 60,
      "depth": 1.0,
-     "state": 1
+     "state": 0.4
     },
     {
      "id": "a1",
@@ -17718,15 +17938,15 @@
    "at": 732.7,
    "set": "old_town",
    "mood": "warm",
-   "transition": "light",
+   "transition": "cut",
    "camera": {
     "shot": "medium",
     "side": 0.15,
     "angle": "high",
     "drift": "in",
     "on": [
-     "fb",
-     "fs"
+     "fs",
+     "fb"
     ]
    },
    "cast": {},
@@ -17780,7 +18000,7 @@
    "at": 735.0,
    "set": "majlis",
    "mood": "night",
-   "transition": "light",
+   "transition": "cut",
    "camera": {
     "shot": "close",
     "side": 0.3,
@@ -17828,7 +18048,7 @@
      "x": 450,
      "y": 60,
      "depth": 1.0,
-     "state": 1
+     "state": 0.4
     },
     {
      "id": "a1",
@@ -18063,7 +18283,7 @@
      "x": 450,
      "y": 60,
      "depth": 1.0,
-     "state": 1
+     "state": 0.4
     },
     {
      "id": "a1",
@@ -18144,11 +18364,11 @@
      "p": "stand"
     },
     {
-     "at": 754.4,
+     "at": 754.3,
      "do": "gesture",
      "who": "T",
-     "g": "sad",
-     "dur": 0.6
+     "g": "listen",
+     "dur": 0.7
     },
     {
      "at": 754.9,
@@ -18245,7 +18465,7 @@
      "x": 450,
      "y": 60,
      "depth": 1.0,
-     "state": 1
+     "state": 0.4
     },
     {
      "id": "a1",
@@ -18352,8 +18572,8 @@
      "at": 762.0,
      "do": "gesture",
      "who": "T",
-     "g": "sad",
-     "dur": 1.4
+     "g": "listen",
+     "dur": 1.6
     },
     {
      "at": 763.0,
@@ -18413,7 +18633,7 @@
      "x": 450,
      "y": 60,
      "depth": 1.0,
-     "state": 1
+     "state": 0.4
     },
     {
      "id": "a1",
@@ -18544,7 +18764,7 @@
      "x": 450,
      "y": 60,
      "depth": 1.0,
-     "state": 1
+     "state": 0.4
     },
     {
      "id": "a1",
@@ -18574,8 +18794,8 @@
      "at": 772.8,
      "do": "walk_to",
      "who": "C",
-     "x": 850,
-     "dur": 0.9
+     "x": 910,
+     "dur": 0.8
     },
     {
      "at": 773.4,
@@ -18662,7 +18882,7 @@
      "depth": 1.2
     },
     "C": {
-     "x": 850,
+     "x": 910,
      "dir": -1
     }
    },
@@ -18678,7 +18898,7 @@
      "x": 450,
      "y": 60,
      "depth": 1.0,
-     "state": 1
+     "state": 0.4
     },
     {
      "id": "a1",
@@ -18721,7 +18941,7 @@
      "at": 780.75,
      "do": "walk_to",
      "who": "C",
-     "x": 960,
+     "x": 1010,
      "dur": 0.7
     },
     {
@@ -18747,8 +18967,8 @@
      "at": 782.2,
      "do": "gesture",
      "who": "T",
-     "g": "head_in_hands",
-     "dur": 2.6
+     "g": "listen",
+     "dur": 2.8
     },
     {
      "at": 782.7,
@@ -18822,7 +19042,7 @@
      "depth": 1.2
     },
     "C": {
-     "x": 900,
+     "x": 940,
      "dir": -1
     }
    },
@@ -18838,7 +19058,7 @@
      "x": 450,
      "y": 60,
      "depth": 1.0,
-     "state": 1
+     "state": 0.4
     },
     {
      "id": "a1",
@@ -18907,11 +19127,11 @@
      ]
     },
     {
-     "at": 790.9,
+     "at": 790.7,
      "do": "gesture",
      "who": "T",
-     "g": "sad",
-     "dur": 1.3
+     "g": "listen",
+     "dur": 1.5
     },
     {
      "at": 791.2,
@@ -18940,12 +19160,12 @@
    },
    "cast": {
     "C": {
-     "x": 150,
+     "x": 250,
      "dir": 1,
      "depth": 1.4
     },
     "B": {
-     "x": 470,
+     "x": 480,
      "dir": -1,
      "depth": 0.9
     }
@@ -18990,22 +19210,42 @@
      "at": 792.2,
      "do": "walk_to",
      "who": "C",
-     "x": 360,
-     "dur": 1.2
+     "x": 385,
+     "dur": 0.8
     },
     {
-     "at": 793.3,
+     "at": 793.0,
      "do": "gesture",
      "who": "C",
      "g": "hold_hand",
-     "dur": 1.2
+     "dur": 1.6
     },
     {
-     "at": 793.45,
+     "at": 793.1,
      "do": "gesture",
      "who": "B",
      "g": "hold_hand",
-     "dur": 1.1
+     "dur": 1.5
+    },
+    {
+     "at": 793.4,
+     "do": "face",
+     "who": "B",
+     "dir": 1
+    },
+    {
+     "at": 793.45,
+     "do": "walk_to",
+     "who": "C",
+     "x": 640,
+     "dur": 1.15
+    },
+    {
+     "at": 793.45,
+     "do": "walk_to",
+     "who": "B",
+     "x": 735,
+     "dur": 1.15
     },
     {
      "at": 794.1,
@@ -19033,8 +19273,8 @@
     "angle": "high",
     "drift": "in",
     "on": [
-     "fb",
-     "fs"
+     "fs",
+     "fb"
     ]
    },
    "cast": {},
@@ -21838,7 +22078,10 @@
      "g": "nod",
      "dur": 1.0
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 964.47,
@@ -22036,7 +22279,10 @@
      "to": 0.5,
      "dur": 0.9
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 974.03,
@@ -25056,7 +25302,10 @@
      "x": 470,
      "dur": 0.9
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 1160.48,
@@ -25249,7 +25498,10 @@
      "id": "sh",
      "x": 1140
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 1171.36,
@@ -25339,7 +25591,10 @@
      "g": "nod",
      "dur": 0.9
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 1176.62,
@@ -25508,7 +25763,10 @@
      "g": "chest",
      "dur": 1.0
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 1186.68,
@@ -25615,7 +25873,10 @@
      "g": "reach",
      "dur": 1.6
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 1190.16,
@@ -25780,7 +26041,10 @@
      "g": "wipe_tears",
      "dur": 1.2
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 1198.1,
@@ -25877,7 +26141,10 @@
      "angle": "eye",
      "drift": "out"
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 1202.3,
@@ -26113,7 +26380,10 @@
      "g": "nod",
      "dur": 1.0
     }
-   ]
+   ],
+   "variant": {
+    "old": true
+   }
   },
   {
    "at": 1212.4,
