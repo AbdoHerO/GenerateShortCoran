@@ -1,4 +1,5 @@
 // Fast, resumable renderer for the cinematic engine (renderer/cine.html), portrait and desktop (render_data.format "wide").
+//   node renderer/tales_render.mjs help   --data <render_data.json> [--crf 19]      draws pieces of a film that another process is building
 //   node renderer/tales_render.mjs video  --data <render_data.json> --out <video.mp4> [--lanes 2] [--crf 18] [--upto-chunk N]
 //   node renderer/tales_render.mjs sheet  --data <render_data.json> --t 1,5.5,9 [--cols 4] [--thumb 480] --out <sheet.jpg>
 //   node renderer/tales_render.mjs still  --data <render_data.json> --t 1,5.5 --out <prefix>
@@ -86,13 +87,22 @@ function chunks() {
 }
 function count() { const all = chunks(), todo = all.filter((c) => !fs.existsSync(c.file)); console.log(`engine ${engine()}: ${all.length} pieces, ${todo.length} to draw: ${todo.map((c) => c.k).join(' ')}`); }
 async function video() {
-  const out = path.resolve(ROOT, opt('out')), all = chunks(), lanes = Number(opt('lanes', 1)), t0 = Date.now(), dir = path.join(DIR, 'chunks'); fs.mkdirSync(dir, { recursive: true });
+  const out = path.resolve(ROOT, mode === 'help' ? DIR : opt('out')), all = chunks(), lanes = Number(opt('lanes', 1)), t0 = Date.now(), dir = path.join(DIR, 'chunks'); fs.mkdirSync(dir, { recursive: true });
   const card = CARD && path.join(dir, 'card_' + sha(JSON.stringify([fs.readFileSync(path.join(ROOT, CARD.data), 'utf8'), CARD.dur, FPS, CRF, W, fs.readFileSync(path.join(ROOT, 'renderer/brand_card.html'), 'utf8')])) + '.mp4');
+  // several processes may draw one film (mode help): a piece belongs to the process whose number stands in its .lock
+  const alive = (p) => { try { process.kill(p, 0); return true; } catch { return false; } };
+  const take = (c) => {
+    if (fs.existsSync(c.file)) return false; const l = c.file + '.lock';
+    const mine = () => { try { fs.writeFileSync(l, String(process.pid), { flag: 'wx' }); return true; } catch { return false; } };
+    if (!mine()) { let p = 0, age = 0; try { p = Number(fs.readFileSync(l, 'utf8')); age = Date.now() - fs.statSync(l).mtimeMs; } catch { return false; } if (p ? alive(p) : age < 60000) return false; fs.rmSync(l, { force: true }); if (!mine()) return false; }
+    if (fs.existsSync(c.file)) { fs.rmSync(l, { force: true }); return false; } return true;
+  };
   const todo = all.filter((c) => !fs.existsSync(c.file)), total = todo.reduce((a, c) => a + c.f1 - c.f0, 0); let done = 0; console.log(`${all.length} chunks, ${todo.length} to draw (${total} frames)`);
   const srv = await serve();
   const one = async (o, c) => { const tmp = c.file + `.${process.pid}.tmp.mp4`, enc = encoder(tmp, FPS); try { await draw(o, [...Array(c.f1 - c.f0).keys()].map((i) => (c.f0 + i) / FPS), enc.put); await enc.finish(); } catch (e) { enc.kill(); fs.rmSync(tmp, { force: true }); throw e; } fs.renameSync(tmp, c.file); done += c.f1 - c.f0; const el = (Date.now() - t0) / 1000; console.log('@@ ' + JSON.stringify({ step: 'render', done, total, ms_per_frame: Math.round(el * 1000 / done), eta_s: Math.round(el / done * (total - done)) })); };
   try {
-    if (todo.length) await Promise.all([...Array(Math.min(lanes, todo.length)).keys()].map(async () => { let o = null, n = 0; try { while (todo.length) { const c = todo.shift(); if (!o || n >= 24) { await o?.browser.close(); o = await open(srv, 'cine.html', DATA); n = 0; } await one(o, c); n++; } } finally { await o?.browser.close(); } }));
+    if (todo.length) await Promise.all([...Array(Math.min(lanes, todo.length)).keys()].map(async () => { let o = null, n = 0; try { for (;;) { const c = todo.find(take); if (!c) { if (mode === 'help' || todo.every((q) => fs.existsSync(q.file))) break; await new Promise((ok) => setTimeout(ok, 3000)); continue; } if (!o || n >= 24) { await o?.browser.close(); o = await open(srv, 'cine.html', DATA); n = 0; } try { await one(o, c); } finally { fs.rmSync(c.file + '.lock', { force: true }); } n++; } } finally { await o?.browser.close(); } }));
+    if (mode === 'help') { console.log(`helped: ${done} frames`); return; }
     if (card && !fs.existsSync(card)) { const o = await open(srv, 'brand_card.html', CARD.data), tmp = card + '.tmp.mp4', enc = encoder(tmp, FPS); await draw(o, [...Array(Math.round(CARD.dur * FPS)).keys()].map((i) => i / FPS), enc.put); await enc.finish(); await o.browser.close(); fs.renameSync(tmp, card); }
   } finally { srv.close(); }
   const list = out + '.txt', files = [...all.map((c) => c.file), ...(card ? [card] : [])]; fs.writeFileSync(list, files.map((f) => `file '${f}'`).join('\n') + '\n');
@@ -109,5 +119,5 @@ async function pictures() {
     if (mode === 'sheet') { const cols = Number(opt('cols', W > H ? 3 : 6)), tw = Number(opt('thumb', W > H ? 640 : 300)), rows = Math.ceil(times.length / cols), r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(tmp, 'f_%03d.jpg'), '-vf', `scale=${tw}:-2,pad=iw+4:ih+4:2:2:black,tile=${cols}x${rows}`, '-frames:v', '1', '-q:v', '3', out], { encoding: 'utf8' }); if (r.status) throw new Error(r.stderr); console.log(rel(out)); }
   } finally { await o.browser.close(); srv.close(); fs.rmSync(tmp, { recursive: true, force: true }); }
 }
-if (mode === 'video') await video(); else if (mode === 'count') count(); else if (['sheet', 'still', 'perf'].includes(mode)) await pictures(); else { console.error('modes: video, count, sheet, still, perf'); process.exit(2); }
+if (mode === 'video' || mode === 'help') await video(); else if (mode === 'count') count(); else if (['sheet', 'still', 'perf'].includes(mode)) await pictures(); else { console.error('modes: video, help, count, sheet, still, perf'); process.exit(2); }
 process.exit(0);

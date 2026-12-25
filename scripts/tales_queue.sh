@@ -27,5 +27,12 @@ while true; do
     rm -f $lock
     [ $did = 1 ] && break 2                                      # look at the list again: a newer story may be ready
   done; done
+  if [ $did = 0 ]; then                                          # nothing left to start: help with the films the other lanes are drawing
+    for lock in $LOCKS/*[wr]; do id=$(basename "$lock"); rd=out/tales/$id/render_data.json
+      [ -f "$rd" ] && kill -0 "$(cat "$lock" 2>/dev/null)" 2>/dev/null || continue
+      crf=$([ "${id: -1}" = w ] && echo 19 || echo 20); out=$(node renderer/tales_render.mjs help --crf $crf --data "$rd" 2>&1 | tail -n 1)
+      case "$out" in "helped: 0 frames") ;; helped:*) say "$id $out"; did=1; break;; *) say "help of $id stopped: ${out:0:200}";; esac
+    done
+  fi
   if [ $did = 0 ]; then idle=$((idle+1)); [ $idle -ge ${MAX_IDLE:-110} ] && { say "idle stop"; exit 0; }; sleep 60; else idle=0; fi
 done
