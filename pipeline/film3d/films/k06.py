@@ -196,7 +196,7 @@ FN = dict(sky=(.055, .080, .135), moon=.9, sun=0, hearth=.8)
 
 
 def fj(x, view="wide", cam=None, people=(), things=(), lv=FD, snd=(), **k):
-    return sh(x, "norway_fjord", view, cam or Cam(push=.6), people, things, lv, snd, (("sea", .35), ("wind", .45)), **{**dict(aperture=.45, fog=.45, focus=people[0].id if people else 14.0, expose=1.25 if lv is FN else 1.0), **k})
+    return sh(x, "norway_fjord", view, cam or Cam(push=.6), people, things, lv, snd, (("sea", .35), ("wind", .45)), **{**dict(aperture=.45, fog=.16, haze=.0036, haze_col=(.028, .042, .075) if lv is FN else (.17, .165, .20) if lv is FE else (.38, .41, .45), focus=people[0].id if people else 14.0, expose=1.25 if lv is FN else 1.0), **k})
 
 
 # ---- the town (Chicago; without the shop's name also La Porte)
@@ -287,15 +287,15 @@ shots = [
     fj(163.6, "wide", Cam(push=1.0), snd=[("birds", .4, 2.2, .4)], join="dip.7"),
     tab(166.4, "low", [flat("photo", .02, .03, .014, -9, WOMAN), flat("letter", -.12, .15, .002, 16, form("", "", 9, seed=3, seal=None)), flat("envelope", .22, .15, .004, -20, cover(1)), flat("letter", .30, .02, .0, 40, form("وثيقة", "", 8, seed=8, seal=None), id="l2"), CAND(-.19, .30)], cam=Cam(push=.14, truck=-.05), snd=[("paper", .3, 1.0, .4)]),
     off(172.2, "desk", Cam(push=.35), [man("man_suit3", CH1, 0, "sit-desk-read", "det", look=(0, .75, .8))], [flat("photo", .02, .72, .784, 170, WOMAN)], snd=[("paper", 1.2, .8, .5), ("tick", 0, None, .4)]),
-    fj(177.3, "house", Cam(push=.6), [sister((.05, -11.3), 180, "stand-calm", id="mother"), man("man_jacket2", (-2.6, -11.6), 60, "farm-harvest", "father", True)], snd=[("birds", .5, 3, .4)]),
+    fj(177.3, "house", Cam(push=.6), [sister((.05, -11.3), 180, "stand-calm", id="mother"), man("man_jacket2", (-2.6, -11.6), 60, "farm-harvest", "father", True)], things=[Thing("k06_crate", at=(-2.08, -11.90, .15), rz=32)], snd=[("birds", .5, 3, .4)]),
     fj(185.05, "house", Cam(start=(-.1, .1, -.6), push=.5), [man("man_jacket2", (1.05, -11.1), -40, "stand-calm", "father", True), sister((1.65, -11.55), -48, "stand-calm", id="mother"), *kids(("boy2", -2.75, -10.30, 130, "stand-calm", 1.32, {}), ("girl2", -2.26, -10.77, 142, "stand-calm", 1.22, SKY), ("boy", -1.78, -10.87, 136, "idle-subtle", 1.15, {}), ("girl", -1.29, -11.34, 146, "stand-calm", 1.08, RED), ("boy2", -0.81, -11.44, 132, "stand-calm", 1.02, {"shirt": (.7, .6, .5)}), ("girl2", -0.32, -11.91, 140, "idle-subtle", 0.95, SAND), ("boy", 0.17, -12.02, 137, "stand-calm", 0.88, {}), ("girl", 0.65, -12.48, 144, "stand-calm", 0.78, {}))], focus="kid3"),
     fj(191.4, "pier", Cam(push=.4), [Actor("girl", at=(-3.95, 5.6, .10), face=180, do="stand-calm", id="kid0", scale=.82)]),
     fj(194.3, "wide", Cam(start=(2.2, -.9, 4.4), push=.9, aim=(1.5, -1.6)), [belle((-6.6, -6.4, -.02), 60, [(0, "walk-female", (-4.4, -4.6)), (3.4, "stand-look-down")])], lv={**FE, "sun": .35}),
     fj(201.1, "pier", Cam(start=(.6, -.05, 3.8), push=.5, aim=(0, -.55)), [belle((-3.95, 6.9, .10), 168, "sit-ground-idle")], lv=FN, snd=[("splash", 1.0, 1.0, .2)]),
-    fj(217.4, "house", Cam(start=(.8, .0, .5), push=.35, aim=(.45, 0)), [belle((-.35, -11.4), 60, "farm-harvest")]),
+    fj(217.4, "house", Cam(start=(.8, .0, .5), push=.35, aim=(.45, 0)), [belle((-.35, -11.4), 60, "farm-harvest")], things=[Thing("k06_crate", at=(.17, -11.70, .15), rz=28)]),
     fj(221.3, "house", Cam(start=(.2, .0, .8), push=.5), [man("man_suit2", (-2.35, -12.2), 60, "idle-listening", "n1", True, look=(1, -11, 1.4)), sister((-1.75, -12.6), 100, "idle-talking", id="n2", look=(-2.3, -12.2, 1.5)), belle((-.3, -11.2), 90, [(0, "walk-female", (2.0, -11.1))])], lv={**FD, "sun": .1}),
     fj(228.2, "pier", Cam(start=(.4, .1, .8), push=.9), [belle((-3.95, 4.9, .10), 178, "stand-calm", look=(3, 60, 6))], lv=FE, snd=[("birds", .6, 3, .4)]),
-    fj(235.1, "house", Cam(start=(.3, .05, -.3), push=.4), [belle((-1.9, -11.0), 100, "farm-harvest"), man("man_1900b", (-.3, -11.9), -60, "farm-plantseed", "w1")]),
+    fj(235.1, "house", Cam(start=(.3, .05, -.3), push=.4), [belle((-1.9, -11.0), 100, "farm-harvest"), man("man_1900b", (-.3, -11.9), -60, "farm-plantseed", "w1")], things=[Thing("k06_crate", at=(-1.32, -10.90, .15), rz=80)]),
     tab(239.1, "low", [Thing("k06_moneybox", at=(-.02, .10, 0), rz=14), coins_(.17, .02), coins_(-.02, .10, 60, .012), *[coins_(.17, .02, 33 * i, .021 * i, show=lambda t, i=i: t > .5 + .8 * i) for i in (1, 2)]], cam=Cam(push=.12), snd=[("coins", .5, 1.0, .6), ("coins", 1.9, 1.0, .5)]),
     # ================================================================ America
     sh(243.1, "ship_deck_fog", "rail", Cam(push=.5, truck=.12, hand=.5), [belle((2.55, 1.55), 82, "idle-rail", look=(40, 14, 2)), man("man_1900b", (2.55, 3.4), 90, "idle-rail", "p1"), sister((1.5, 5.6), 60, "stand-calm", id="p2")], [Thing("k06_case_tan", at=(2.0, 1.0, 0), rz=60)], dict(sky=(.66, .72, .80), moon=0, sun=.25, lamp=.7, inside=.6), [("horn", .8, 2.4, .35)], (("sea", .7), ("wind", .5)), fog=1.0, aperture=.5),

@@ -55,10 +55,21 @@
   ],
   "k05": [],
   "k06": [
+   "norway_fjord",
    "park_fog",
    "table_top"
   ],
-  "k07": [],
+  "k07": [
+   "alley_night",
+   "cafe_upstairs",
+   "cafe_window",
+   "car_cabin",
+   "corridor_hotel",
+   "forest_fog",
+   "kitchen_mail",
+   "park_fog",
+   "table_top"
+  ],
   "k08": [
    "bedroom_medina_house",
    "car_cabin",
