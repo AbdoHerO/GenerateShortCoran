@@ -1,0 +1,95 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261225-080119.zip",
+ "badges": [
+  {
+   "name": "قصص رعب",
+   "color": "#312E4A"
+  },
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - ضيف على العشاء - j12w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_e318",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "أم لا تنام وابنها سجين لا تعرف أين، ثم جاء ثلاثة ضيوف إلى بيت جارها"
+    },
+    {
+     "label": "YouTube description",
+     "text": "في مدينة معان بالأردن أم صالحة لا تنام ليلا ولا نهارا. ولدها الوحيد سافر إلى السعودية ليعمل، ثم قال في لحظة غضب كلاما كبيرا، فحكم عليه بالسجن ستة أشهر. ولا أحد من أهله وجيرانه يعرف في أي مدينة هو. فكيف يصل إليه من يريد أن يشفع له؟\n\nوبعد مدة ينزل في معان ثلاثة مسافرين، ويصر شيخ كريم في عمان على أن يضيفهم وهو بعيد عنهم، فيتصل بصاحبه الذي يسكن بجوار تلك الأم. قصة عن حق الجار وكرم الضيافة وعن كلمة تقال ساعة الغضب، نرويها كما سمعناها من راويها.\n\n⏱️ فصول القصة:\n0:00 باب مفتوح في عمان\n1:04 الولد الوحيد\n2:04 أين هو؟\n3:10 ضيافة بالهاتف\n4:14 ثلاثة من السعودية\n5:21 حديث على العشاء\n6:27 ما قالته الأم\n\n🎙️ يرويها علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nIn the Jordanian town of Ma'an, a widow cannot sleep: her only son is in prison somewhere in Saudi Arabia for words he said in anger, and nobody can tell her where. Her neighbour asks a generous sheikh in Amman for help, but without a place there is nothing to begin with. Then three travellers stop in Ma'an, and the sheikh insists on giving them a dinner from far away. A true story, as it was told, about neighbours, hospitality and a light that stays on all night.\n\n🎙️ Told by Ali Al-Tamimi\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصة حقيقية, قصة مؤثرة, قصص واقعية, ضيف على العشاء, حق الجار, كرم الضيافة, قصص الأم, معان, الأردن, السعودية, true story, Arabic stories, animated story"
+    },
+    {
+     "label": "Note",
+     "text": "«ضيف على العشاء» · قصص حقيقية · j12w\nيرويها علي التميمي\nRecording 875.0–1382.9 s · A judge on a journey is received by a stranger near Amman, and a mother asks him for one thing: her son, who is in prison.\n\nFor the reviewer: Names of the persons are left out or first names only; the family name at 35 s has no caption. Mother and son do not embrace in the picture. Four captions were corrected from the sense, not by ear: 171/250 s « معان », 380 s « لها », 407 s « صابته », 433 s « سبه »: please listen once.\nAudio rights: Owned by the storyteller or the channel that recorded it. Owner's request 2026-12-24: a 16:9 YouTube film of each story. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-e318",
+    "desktop-16x9",
+    "cinematic_25d",
+    "j12w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "j12w · stories_e318 · video sha256 5ca3ca839575",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j12w/pub/qisas_j12w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j12w/pub/qisas_j12w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j12w/pub/qisas_j12w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j12w/pub/qisas_j12w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "j12w"
+ ],
+ "_video_sha256": {
+  "j12w": "5ca3ca839575f68f1b02bcb31f28f92398d72642e6b0f3ab56da69dda7e02fe6"
+ }
+}
