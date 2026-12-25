@@ -524,7 +524,20 @@ def _brown_hands(pr):
     z["parts"] = json.dumps(parts); np.savez_compressed(LIB / "k03_hero_hands.npz", **z); print("k03_hero_hands", int(m.sum()), "faces of the hands")
 
 
-THINGS = {"k03_book": _book, "k03_open": _open, "k03_lorry": _lorry, "k03_sand": _sand, "k03_gate": _gate, "k03_stick": _small, "k03_hero_hands": _brown_hands, "k03_mike": _mike}
+def _cover(pr, name="k03_cover", top=.33, seed=5):
+    """The red wool blanket of the bed over somebody who lies on his back, from the chest (or the waist) to the feet, hanging over the free side (+x). Origin: the middle of the body, on the mattress."""
+    r = np.random.default_rng(seed); q = r.uniform(0, 6, 8); nx, ny = 132, int((top + 1.16) / .0125); X, Y = np.linspace(-.62, .86, nx), np.linspace(-1.16, top, ny); x, y = np.meshgrid(X, Y)
+    H = np.interp(y, [-1.16, -1.10, -1.0, -.90, -.72, -.45, -.15, .05, .25, .45], [.06, .30, .36, .32, .21, .22, .22, .225, .215, .17]); W = np.interp(y, [-1.1, -.5, 0, .4], [.27, .29, .34, .40])
+    z = H * np.exp(-(np.abs(x) / W) ** 3.4) + .035 + .012 * np.sin(8 * y + 6 * x + q[0]) + .008 * np.sin(15 * x - 6 * y + q[1]) + .016 * np.sin(5 * y + 11 * x + q[2]) * (np.abs(x) > .22) + .020 * np.exp(-((x + .05 * np.sin(5 * y)) / .05) ** 2) * (y < -.2) * -1
+    z = z + .014 * np.exp(-((y - top + .02) / .03) ** 2); edge = np.maximum(x - .53, 0); px = np.where(x > .53, .53 + .035 * np.sin(np.clip(edge / .33, 0, 1) * 1.6) + .012 * np.sin(14 * y + q[3]) * np.clip(edge / .2, 0, 1), np.maximum(x, -.55)); z = z - edge * 1.15 - np.maximum(-.53 - x, 0) * 2.0; P = np.stack([px, y, z], -1)
+    gy, gx = np.gradient(P, axis=0), np.gradient(P, axis=1); N = np.cross(gx, gy); N /= np.linalg.norm(N, axis=-1, keepdims=True) + 1e-9; P, N = P.reshape(-1, 3), N.reshape(-1, 3); i, j = np.meshgrid(np.arange(nx - 1), np.arange(ny - 1)); a = (j * nx + i); F = np.stack([a, a + 1, a + nx + 1, a, a + nx + 1, a + nx], -1); s = lambda k: np.isin(k % 12, (0, 1, 2, 5))   # noqa: E731
+    K = s(i).astype(int) + s(j).astype(int); C = [(.062, .010, .009), (.020, .006, .007), (.007, .004, .006)]; out = []
+    for k in range(3):
+        f = F[K == k].reshape(-1); out.append(dict(name=f"wool{k}", pos=P[f], nrm=N[f], uv=np.zeros((len(f), 2)), idx=np.arange(len(f)).reshape(-1, 3), col=C[k], rough=.95, kind="cloth"))
+    pr.write(name, out)
+
+
+THINGS = {"k03_book": _book, "k03_open": _open, "k03_lorry": _lorry, "k03_sand": _sand, "k03_gate": _gate, "k03_stick": _small, "k03_hero_hands": _brown_hands, "k03_mike": _mike, "k03_cover": _cover, "k03_cover_low": lambda pr: _cover(pr, "k03_cover_low", .02, 9)}
 
 
 def things(force=False):

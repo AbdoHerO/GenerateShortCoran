@@ -177,8 +177,9 @@ def med(x, view="shop", L="day", actors=(), things=(), man=True, lv=None, shoe_d
 
 
 def bed(x, view="wide", L="lamp", actors=(), things=(), lv=None, ck=None, pc_=None, chair=True, **k):
-    P = [Pic(ck or clock(23, 12), "clock", emit=3.0)] + ([Pic(pc_, "laptop", emit=1.15)] if pc_ else [Pic(lambda t: ("blk", lambda: Image.new("RGB", (8, 8), (3, 3, 4))), "laptop", emit=.2)])
-    return make(x, "bedroom_medina_house", view, {**BED[L], **(lv or {})}, [("room", 0, None, .5)] + ([("insects", 0, None, .35)] if L != "day" else [("birds", .5, 5, .3)]), actors=actors, things=([Thing("wood_chair", at=(1.06, .88, 0), rz=90)] if chair and view != "clock" else []) + list(things), pics=P, **{**dict(fog=.3, aperture=.7, focus=actors[0].id if actors else (CLOCK if view == "clock" else 3.0)), **k})
+    near = pc_ and view == "desk"; things = list(things) + ([Thing("notebook", at=(1.465, .86, .779), rz=-90, s_=1.12, pics={"face": pc_}, emit={"face": 13.0})] if near else [])      # near the camera the laptop of the plate is coarse: a live one stands over it
+    P = [Pic(ck or clock(23, 12), "clock", emit=3.0)] + ([] if near else [Pic(pc_, "laptop", emit=1.15)] if pc_ else [Pic(lambda t: ("blk", lambda: Image.new("RGB", (8, 8), (3, 3, 4))), "laptop", emit=.2)])
+    return make(x, "bedroom_medina_house", view, {**BED[L], **(lv or {})}, [("room", 0, None, .5)] + ([("insects", 0, None, .35)] if L != "day" else [("birds", .5, 5, .3)]), actors=actors, things=([Thing("wood_chair", at=(1.06, .88, 0), rz=90)] if chair and view != "clock" else []) + list(things), pics=P, **{**dict(fog=.3, aperture=.7, bounce=.07 if L in ("day", "bulb") else .17, expose=1.0 if L in ("day", "bulb") else 1.32, focus=actors[0].id if actors else (CLOCK if view == "clock" else 3.0)), **k})
 
 
 def road(x, view="bench", L="dawn", actors=(), things=(), lv=None, **k):
@@ -356,16 +357,16 @@ shots = hook + [
     sal(610.4, "sofa", "night", actors=[mom((-.55, .75), 60, "stand-calm", look=(.0, 1.1, 1.3)), hero(SH, -30, "sit-calm", lift=-.05, look=(-.5, .8, 1.45))], cam=Cam(start=(-.05, .12, .10), aim=(0, .36), push=.25), focus="mom"),
     sal(619.4, "door", "night", actors=[mom((.58, -.22), -80, "stand-calm", look=(.0, -.2, 1.6)), hero((.06, -.20), 85, "help-one-arm", look=(.55, -.2, 1.5))], cam=Cam(push=.35, start=(.1, 0, .3)), focus="hero"),
     # ---- the nights
-    bed(624.8, "bed", "lamp", actors=[hero((-1.38, .95), 0, "lie-back", lift=.50), mom((-.45, 1.05), -95, "sit-calm", lift=0, look=(-1.3, 1.2, .7))], things=[Thing("wood_chair", at=(-.43, 1.05, 0), rz=-90)], chair=False, cam=Cam(push=.2), focus="mom"),
+    bed(624.8, "bed", "lamp", actors=[hero((-1.38, 1.0), 0, "lie-back", lift=.455), mom((-.45, 1.05), -95, "sit-calm", lift=0, look=(-1.3, 1.2, .7))], things=[Thing("k03_cover", at=(-1.38, 1.0, .50)), Thing("wood_chair", at=(-.43, 1.05, 0), rz=-90)], chair=False, cam=Cam(push=.2), focus="mom"),
     court(632.2, "court", "night", actors=[hero((-.2, -.2), 30, [(0, "walk-cautious", (.35, .9)), (3.6, "dizzy")], look=(.3, 1.5, .4))], cam=Cam(start=(-.3, 0, .6), push=.35, roll=(0, 2)), snd=[("dread", 0, None, .4)]),
     bed(638.3, "clock", "dark", ck=clock(11, 40, jump=-31), cam=Cam(push=.2, roll=(0, -2)), snd=[("reverse", .2, 3.6, .5), ("tick", 0, 4.5, .5)]),
-    bed(643.2, "pillow", "dark", actors=[hero((-1.38, .95), 0, [(0, "sleeping"), (1.0, "wake-up")], lift=.50)], ck=clock(1, 48), cam=Cam(push=.2, hand=.8), snd=[("breath", .9, 2.4, .7), ("heartbeat", 0, 3.0, .6)], expose=1.5),
+    bed(643.2, "pillow", "dark", actors=[hero((-1.38, 1.0), 0, [(0, "sleeping"), (1.0, "wake-up")], lift=.455, look=[(1.3, CLOCK)])], things=[Thing("k03_cover_low", at=(-1.38, 1.0, .50))], ck=clock(1, 48), cam=Cam(push=.2, hand=.8), snd=[("breath", .9, 2.4, .7), ("heartbeat", 0, 3.0, .6)], expose=1.5),
     bed(650.8, "cupboard", "day", actors=[hero((-.15, -.45), 150, "idle-foldarms", look=[(0, (.5, .7, .9)), (3.0, (-.9, 1.0, .7))])], cam=Cam(push=.25)),
     lib(657.2, "book", "low", cam=Cam(push=.2), snd=[("dread", 0, None, .5), ("riser", 1.0, 2.6, .4)]),
     bed(661.4, "clock", "dark", ck=clock(2, 59, step=4.2), cam=Cam(push=.26), snd=[("tick", 0, None, .7), ("low_hit", 4.2, None, .6)], join="dip.8"),
     bed(667.2, "bed", "dark", actors=[hero(BEDS, 90, "sit-calm", lift=.05, lean=9, look=[(0, (-.5, .6, .6)), (3.2, (-.7, 1.2, .5))])], things=[Thing("k03_cloth", at=(-1.30, 1.42, .66), rz=20)], lv={"lamp": keys((0, 0), (.9, 0), (1.0, .9))}, ck=clock(3, 0), cam=Cam(push=.25, aim=(0, .12)), snd=[("switch", .9, None, .5), ("breath", .3, 4.0, .6)], expose=1.1),
     court(676.2, "tap", "night", actors=[hero((-2.02, .62), -90, "pickup-table", lean=14, look=(-2.6, .62, .6))], cam=Cam(start=(.1, 0, .1), aim=(0, .14), push=.12), snd=[("splash", .3, 1.2, .5), ("drips", 0, None, .7)], expose=1.4),
-    bed(680.4, "pillow", "dark", actors=[hero((-1.38, .95), 0, "lie-back", lift=.50)], ck=clock(2, 59, step=1.1), cam=Cam(push=.12), snd=[("tick", 0, None, .7), ("low_hit", 1.1, None, .5)], focus=(-1.38, 1.15, .62), expose=1.5),
+    bed(680.4, "pillow", "dark", actors=[hero((-1.38, 1.0), 0, "lie-back", lift=.455, look=CLOCK)], things=[Thing("k03_cover", at=(-1.38, 1.0, .50))], ck=clock(2, 59, step=1.1), cam=Cam(push=.12), snd=[("tick", 0, None, .7), ("low_hit", 1.1, None, .5)], focus=(-1.38, 1.15, .62), expose=1.5),
     bed(683.4, "wide", "lamp", ck=clock(3, 2), actors=[hero(BEDS, 90, "sit-calm", lift=.05, lean=12, look=(-.6, .6, .3))], cam=Cam(push=.3, start=(-.3, 0, .5))),
     tab(689.8, "low", [Thing("k03_cloth", at=(.05, .06, .002)), Thing("k03_glass", at=(-.13, .13, 0))], lamp=.55, cold=1.0, cam=Cam(push=.10, truck=.05), snd=[("cloth", .2, .8, .4)]),
     sal(695.4, "tea", "dusk", actors=[hero(SH, -38, "sitting-talking", lift=-.05, look=(-1.0, 1.3, 1.1)), mom(SM, 30, "sitting-idle", lift=-.05, look=[(0, (-.1, 1.3, 1.2)), (3.2, (-.9, .7, .4))])], cam=Cam(push=.25, start=(-.08, -.02, .2)), focus="mom"),
@@ -407,13 +408,13 @@ shots = hook + [
     bed(891.4, "front", "pc", actors=[hero(DESK, 90, "sit-calm", look=[(0, (1.7, .86, .95)), (3.6, (.4, -.2, .9))])], pc_=group(6, scroll=0, pop=-1), cam=Cam(start=(-.04, 0, .12), push=.12), snd=[("dread", 0, None, .4)]),
     bed(898.3, "cupboard", "dark", actors=[hero((-.05, -.10), 145, "stand-calm", look=(.6, 2, 1.4))], cam=Cam(push=.25, start=(-.1, 0, .05)), expose=1.5),
     # ---- he sleeps no more
-    bed(903.4, "pillow", "dark", actors=[hero((-1.38, .95), 0, "lie-back", lift=.50)], ck=clock(4, 11), cam=Cam(push=.18, start=(.06, .0, .12)), expose=1.5, snd=[("tick", 0, None, .5)]),
+    bed(903.4, "pillow", "dark", actors=[hero((-1.38, 1.0), 0, "lie-back", lift=.455, look=CLOCK)], things=[Thing("k03_cover", at=(-1.38, 1.0, .50))], ck=clock(4, 11), cam=Cam(push=.18, start=(.06, .0, .12)), expose=1.5, snd=[("tick", 0, None, .5)]),
     court(909.2, "court", "dusk", actors=[hero((-.05, 3.95), 0, "sit-calm", lift=0, lean=8, look=(0, 2.6, .2)), mom((-.95, 2.35), 140, "stand-calm", look=(0, 3.8, 1.0))], cam=Cam(start=(-.7, -.1, 1.5), push=.4), things=[Thing("k03_glass", at=(.55, 3.75, .42))], focus="hero"),
     hall(916.3, "rows", "class", actors=[hero((-.31, .69), 180, "sit-calm", lift=.05, lean=8, look=(-.3, 1.6, .4)), Actor(FRIEND, at=(.31, .69), face=165, do="sitting-talking", lift=.05, id="friend", look=(-.3, .7, 1.2)), Actor("man_shirt2", at=(.31, -.36), face=170, do="sitting-idle", lift=.05, id="s1", look=(-.3, .7, 1.2)), Actor("man_teen", at=(-1.55, -.36), face=180, do="sit-calm", lift=.05, id="s2")], cam=Cam(start=(.35, -.05, .9), push=.35), focus="hero"),
     bed(924.4, "clock", "dark", ck=clock(2, 59, step=2.0), cam=Cam(start=(.0, .02, .05), push=.3, roll=(0, 1.5)), snd=[("tick", 0, None, .7), ("low_hit", 2.0, None, .5)]),
     bed(929.4, "door", "dark", actors=[hero((-.10, .10), 0, [(0, "stand-calm"), (2.2, "walk", (.95, -1.7))], look=[(1.6, (1.0, -2, 1.3))])], cam=Cam(push=.25), expose=1.6, snd=[("steps", 2.2, 2.2, .5)]),
     # ---- the last night of silence
-    bed(1009.2, "bed", "dark", actors=[hero((-1.38, .95), 0, "lie-back", lift=.50)], ck=clock(3, 40), cam=Cam(start=(.05, .1, .1), push=.25), join="dip.8", expose=1.5),
+    bed(1009.2, "bed", "dark", actors=[hero((-1.38, 1.0), 0, "lie-back", lift=.455, look=CLOCK)], things=[Thing("k03_cover", at=(-1.38, 1.0, .50))], ck=clock(3, 40), cam=Cam(start=(.05, .1, .1), push=.25), join="dip.8", expose=1.5),
     bed(1013.2, "window", "bulb", actors=[hero((.0, .0), 100, [(0, "stand-calm"), (2.3, "walk", (.62, .55)), (4.0, "stand-look-down", {"face": 80})], look=[(2.0, (1.4, .85, .8))])], things=[Thing("k03_open", at=(1.40, .86, .785), rz=90)], lv={"bulb": keys((0, 0), (1.95, 0), (2.0, 1)), "dawn": keys((0, 0), (3, .05), (6.4, .5))}, ck=clock(4, 30), cam=Cam(push=.2), snd=[("switch", 1.95, None, .6), ("paper", 4.4, 1.0, .5)]),
     bed(1020.6, "cupboard", "bulb", actors=[hero((-.05, -.25), 118, [(0, "stand-look-down"), (1.7, "stand-calm")], look=[(0, (1.4, .85, .8)), (1.8, (.3, 1.6, 1.5))])], lv={"bulb": lambda t: 1.0 if t < 1.05 else 0.0, "moon": 1.2}, cam=Cam(push=.2, hand=1.0), snd=[("power_down", .95, 1.2, .9), ("breath", 1.8, 2.6, .6), ("heartbeat", 1.6, 3.0, .6)], expose=1.35),
     bed(1025.5, "bed", "dark", actors=[hero(BEDS, 90, "sit-calm", lift=.05, lean=12, look=[(0, (.9, -.6, 1.3)), (3.4, (-.4, .5, .5))])], ck=clock(4, 52), cam=Cam(start=(.08, 0, .1), aim=(0, .12), push=.25, hand=.8), snd=[("breath", 0, 5.0, .6)], expose=1.5),
