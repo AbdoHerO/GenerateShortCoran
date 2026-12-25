@@ -270,7 +270,7 @@ function renderAt(t) {
   let i = 0; for (let k = 0; k < SC.length; k++) if (Math.min(tw, D.clip_duration - LAST) >= SC[k].t0) i = k;
   const S = SC[i], d = TR[S.transition]?.[0] ?? 0, u = (tw - S.t0) / Math.max(1e-6, d);
   if (i > 0 && d > 0 && u < 1 && t >= D.cover && shown(S.t0, tc)) transition(S.transition, u, SC[i - 1], S, tw); else scene(ctx, S, tw);
-  dread(t, keyed(S.fears, t, sm)); post(t);
+  const night = VIEW.wide && t < D.cover && /^j\d/.test(D.id); dread(t, keyed(S.fears, t, sm) * (night ? 0.35 : 1)); post(t); if (night) lift();
   if (t >= D.cover) { cutDip(tc); drawLabels(S, tw); drawCounters(S, tw); captions(ts); }
   if (t < D.cover + 0.45) (VIEW.wide ? drawCoverWide : drawCover)(t);
   if (MARK) { const k = VIEW.wide ? 0.62 : 1; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(MARK, VIEW.wide ? VIEW.x0 + 34 : 540 - MARK.width / 2, VIEW.wide ? VIEW.y0 + 30 : 46, MARK.width * k, MARK.height * k); }
@@ -403,6 +403,11 @@ function drawLabels(S, t) {
     const w = ctx.measureText(l.text).width + 64; if (B.capPlate) B.capPlate(ctx, 0, 0, w, 96, 1); else { ctx.fillStyle = c.plate; ctx.beginPath(); ctx.roundRect(-w / 2, -48, w, 96, 26); ctx.fill(); }
     ctx.fillStyle = c.key; ctx.fillText(l.text, 0, 4); ctx.restore(); }
 }
+// the cover of a night story is also a small picture among others: its scene is shown clearly lighter than in the film
+function lift() {
+  const { x0, y0, w, h } = VIEW, c = cv(ctx.canvas.width, ctx.canvas.height), x = c.getContext('2d'); x.drawImage(ctx.canvas, 0, 0);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'brightness(1.62) contrast(1.06) saturate(1.22)'; ctx.drawImage(c, x0, y0, w, h); ctx.restore();
+}
 function drawCounters(S, t) {
   const c = CAP();
   for (const k of S.ui.counters) { const e = env(t, k.t0, k.t1, 0.3, 0.3); if (e <= 0) continue; const n = Math.round(k.n * ease.outCubic(prog(t, k.t0, k.t0 + 0.7)));
@@ -423,11 +428,11 @@ function drawCover(t) {
 
 // the cover of a desktop film (it is also the YouTube thumbnail): the picture on the left, the title large on the right
 function drawCoverWide(t) {
-  const a = t < D.cover ? 1 : 1 - (t - D.cover) / 0.45; if (a <= 0) return; const c = CAP(), dk = B.LOOK?.cover || '#0c0910', { x1, y0, h } = VIEW, cx = x1 - 480, maxW = 820;
-  ctx.save(); ctx.globalAlpha = a; const g = ctx.createLinearGradient(x1, 0, x1 - 1330, 0); g.addColorStop(0, rgba(dk, 0.96)); g.addColorStop(0.62, rgba(dk, 0.84)); g.addColorStop(1, rgba(dk, 0)); ctx.fillStyle = g; ctx.fillRect(x1 - 1330, y0, 1330, h);
+  const a = t < D.cover ? 1 : 1 - (t - D.cover) / 0.45; if (a <= 0) return; const c = CAP(), dk = B.LOOK?.cover || '#0c0910', { x1, y0, h } = VIEW, J = /^j\d/.test(D.id), cx = x1 - (J ? 450 : 480), maxW = J ? 800 : 820;
+  ctx.save(); ctx.globalAlpha = a; const g = ctx.createLinearGradient(x1, 0, x1 - 1330, 0); g.addColorStop(0, rgba(dk, J ? 0.93 : 0.96)); g.addColorStop(J ? 0.56 : 0.62, rgba(dk, J ? 0.74 : 0.84)); g.addColorStop(J ? 0.86 : 1, rgba(dk, 0)); ctx.fillStyle = g; ctx.fillRect(x1 - 1330, y0, 1330, h);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl'; const F = (px) => (ctx.font = `700 ${px}px "Aref Ruqaa"`), wd = (s2) => ctx.measureText(s2).width;
   // one line when it is still large, else the most even split in two
-  const ws = D.title.split(' '); let px = 176, lines = [D.title]; F(px); if (wd(D.title) > maxW && ws.length > 1) { let best = null; for (let i = 1; i < ws.length; i++) { const L = [ws.slice(0, i).join(' '), ws.slice(i).join(' ')], m = Math.max(...L.map(wd)); if (!best || m < best[0]) best = [m, L]; } lines = best[1]; }
+  const ws = D.title.split(' '); let px = J ? 236 : 176, lines = [D.title]; F(px); if (wd(D.title) > maxW && ws.length > 1) { let best = null; for (let i = 1; i < ws.length; i++) { const L = [ws.slice(0, i).join(' '), ws.slice(i).join(' ')], m = Math.max(...L.map(wd)); if (!best || m < best[0]) best = [m, L]; } lines = best[1]; }
   const m = Math.max(...lines.map(wd)); if (m > maxW) { px = Math.floor(px * maxW / m); F(px); } const lh = px * 1.24, mid = y0 + h * 0.5, top = mid - (lines.length - 1) * lh / 2;
   ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 26; ctx.fillStyle = c.ink; const asc = ctx.measureText(lines[0]).actualBoundingBoxAscent; lines.forEach((l, i) => ctx.fillText(l, cx, top + i * lh)); ctx.shadowBlur = 0;
   const ys = Math.min(top - px * 0.5 - 96, top - asc - 52),   // tall letters (the calligraphic lam) stay clear of the series name
