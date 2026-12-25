@@ -1,0 +1,908 @@
+{
+ "summary": {
+  "from": "2027-01-25",
+  "to": "2027-02-06",
+  "slot_utc": "18:00",
+  "stories": 13,
+  "note": "True stories, one a day: desktop film on YouTube, reel (if the story has one) on Facebook, Instagram, TikTok and YouTube Shorts (owner, 2026-12-24)."
+ },
+ "items": [
+  {
+   "at": "2027-01-25T18:00:00+00:00",
+   "story": "t08",
+   "film": "t08w",
+   "ledger_key": "t08w",
+   "creative_id": "cmy1pwxyi064r0utjvtblt376",
+   "name": "قصص حقيقية - انتهت المقابلة - t08w",
+   "title": "انتهت المقابلة",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-25T18:00:00+00:00",
+   "story": "t08",
+   "film": "t08r",
+   "ledger_key": "t08r",
+   "creative_id": "cmy1pynor06550utjmn92gbzw",
+   "name": "قصص حقيقية - انتهت المقابلة - t08r",
+   "title": "انتهت المقابلة",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🚪 دقيقة واحدة ثم قال له المدير: انتهت المقابلة!\n\nشاب في نحو التاسعة عشرة، درجاته عالية وملفه يرفع الرأس، لم يبق أمامه إلا مقابلة المدير العام. سأله عن اسمه فقط، ثم أنهى كل شيء. رجع إليه بعد أيام يسأل عن السبب، فكان الجواب: هذا مزاجي! مشى الشاب وفي صدره كلمات لم يسمعها المدير. وبعد سنتين، سمع صوتا قويا أمام محل أبيه فخرج يجري..\n\nلو كنت مكان هذا الشاب، ماذا كنت ستفعل؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_واقعية #العفو #الظلم\n\n━━━━━━━━━━━━\n\n🚪 One minute, one question, and the manager said: the interview is over!\n\nHe is about nineteen, his marks are excellent, and only the interview with the general manager is left. The manager asks for his name and ends it there. A few days later the young man comes back to ask for a reason, and hears: that is my mood. He walks away with words that nobody hears. Two years later, a loud crash in front of his father's shop makes him run outside.\n\nWhat would you have done in his place? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-26T18:00:00+00:00",
+   "story": "m05",
+   "film": "m05w",
+   "ledger_key": "m05w",
+   "creative_id": "cmy1u4w4c069r0utjw4llr1zw",
+   "name": "قصص حقيقية - تلميذ بلا أجرة - m05w",
+   "title": "تلميذ بلا أجرة",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-26T18:00:00+00:00",
+   "story": "m05",
+   "film": "m05r",
+   "ledger_key": "m05r",
+   "creative_id": "cmy1u77te06a50utj7am7xqkc",
+   "name": "قصص حقيقية - تلميذ بلا أجرة - m05r",
+   "title": "تلميذ بلا أجرة",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🏮 أم فقيرة، وابن يتيم، ومعلم يطلب أجرته\n\nالقصة كما يرويها الشيخ بدر المشاري: أمسكت بأذن ابنها الصغير وقالت له: نذرتك للعلم. ولم يكن في البيت ما يدفع للمعلم، فجلس الولد في طرف الحلقة لا يلتفت إليه أحد، ثم رجع إلى أمه يبكي. فلم تشتك من المعلم، بل أوصت ابنها وصية هادئة غيرت مكانه في الحلقة.\n\nما الوصية التي سمعتها من أمك ولا تزال تذكرها؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #الإمام_الشافعي #فضل_الأم #طلب_العلم\n\n━━━━━━━━━━━━\n\n🏮 A poor mother, an orphan boy and a teacher who wants his fee\n\nAs Sheikh Badr al-Mashari tells it, she held her little boy by the ear and told him: I have promised you to knowledge. There was no money for the teacher, so the boy sat at the edge of the circle and nobody looked at him. When he came home in tears, his mother gave him some quiet advice that changed his place in the class.\n\nWhich advice from your mother do you still remember? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from Our Heritage» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-27T18:00:00+00:00",
+   "story": "r10",
+   "film": "r10w",
+   "ledger_key": "r10w",
+   "creative_id": "cmy1gsn4j05ml0utj94d6801w",
+   "name": "قصص حقيقية - شاة من القطيع - r10w",
+   "title": "شاة من القطيع",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-27T18:00:00+00:00",
+   "story": "r10",
+   "film": "r10r",
+   "ledger_key": "r10r",
+   "creative_id": "cmy1gt1rh05mz0utj2iwk2nca",
+   "name": "قصص حقيقية - شاة من القطيع - r10r",
+   "title": "شاة من القطيع",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🐑 قل لصاحبها إن الذئب أكلها.. من سيعرف؟\n\nيروى أن أحد الصحابة مر في الطريق براع فقير، فقال له: بعني هذه الشاة وخذ ثمنها. الراعي في أشد الحاجة إلى المال، وصاحب الغنم يثق به ويصدقه في كل ما يقول.\n\nبماذا كنت ستجيب لو كنت مكان الراعي؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #الأمانة #قصص_وعبر #مراقبة_الله\n\n━━━━━━━━━━━━\n\n🐑 Say that the wolf ate it. Who would ever know?\n\nIt is told that a Companion on the road met a poor shepherd and said: sell me this sheep and take its price. The shepherd needs the money badly, and the owner trusts his every word.\n\nWhat would you have answered in the shepherd's place? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «Stories from Our Heritage» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-28T18:00:00+00:00",
+   "story": "s02",
+   "film": "s02w",
+   "ledger_key": "s02w",
+   "creative_id": "cmy1i5rga05s60utje6om4awg",
+   "name": "قصص حقيقية - العفو على الباب - s02w",
+   "title": "العفو على الباب",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-28T18:00:00+00:00",
+   "story": "s02",
+   "film": "s02r",
+   "ledger_key": "s02r",
+   "creative_id": "cmy1i6eca05sk0utjvrbgnn1x",
+   "name": "قصص حقيقية - العفو على الباب - s02r",
+   "title": "العفو على الباب",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🚪 حضر جلده يوم المحنة.. ويقف الآن على بابه\n\nفي آخر أيام الإمام أحمد بن حنبل طرق الباب رجل ممن حضروا جلده. لم يطلب إلا كلمة واحدة: أن يعفو عنه. فجاء العفو من فراش المرض، ومعه سبب لا ينسى.\n\nلو كنت مكان الابن، ماذا كنت ستقول؟ 👇\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #الإمام_أحمد #العفو #قصص_وعبر\n\n━━━━━━━━━━━━\n\n🚪 He was there when the Imam was flogged. Now he stands at his door\n\nIn the last days of Imam Ahmad ibn Hanbal, a man who had been present at his flogging knocks at his door. He asks for one thing only: to be forgiven. The pardon comes from the sickbed, and with it a reason you will not forget.\n\nWhat would you have said in the son's place? 👇\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Stories from Our Heritage» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-29T18:00:00+00:00",
+   "story": "t04",
+   "film": "t04w",
+   "ledger_key": "t04w",
+   "creative_id": "cmy1sx0n6067v0utjaie9u6d7",
+   "name": "قصص حقيقية - البحث عن فرح - t04w",
+   "title": "البحث عن فرح",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-29T18:00:00+00:00",
+   "story": "t04",
+   "film": "t04r",
+   "ledger_key": "t04r",
+   "creative_id": "cmy1sz65x06890utjabri040p",
+   "name": "قصص حقيقية - البحث عن فرح - t04r",
+   "title": "البحث عن فرح",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "عاش عندهم سنة واحدة، وبحث عنهم عشرين سنة 🔎\n\nكان عمر يتيما في الصف الرابع الابتدائي حين فتحت له أسرة كريمة بيتها، ثم انتهت الأيام الجميلة وخرج من عندهم باكيا. كبر ونسي الأسماء، ولم يبق معه إلا اسم الأم: فرح. وفي يوم وقف أمام حارس أمن وسأله سؤالا بريئا غير كل شيء. (غير الراوي الأسماء حفاظا على خصوصية أصحاب القصة.)\n\nمن الذي أحسن إليك وأنت صغير، وما زلت تتمنى أن تراه؟\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #اليتيم #كفالة_اليتيم #الوفاء\n\n━━━━━━━━━━━━\n\nHe lived with them for one year, and searched for them for twenty.\n\nOmar was an orphan in fourth grade when a kind family opened its home to him. Then the good days ended and he left in tears. He grew up and forgot their names, all but one: the mother's, Farah. One day he stopped in front of a security guard and asked an innocent question that changed everything. (The storyteller changed the names to protect their privacy.)\n\nWho was kind to you as a child, and would you still love to see them again?\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-30T18:00:00+00:00",
+   "story": "e01",
+   "film": "e01w",
+   "ledger_key": "e01w@v2",
+   "creative_id": "cmy1wb2qx06fe0utjyt7i6wt7",
+   "name": "قصص حقيقية - جرة العجوز - e01w - v2",
+   "title": "جرة العجوز",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-30T18:00:00+00:00",
+   "story": "e01",
+   "film": "e01r",
+   "ledger_key": "e01r@v2",
+   "creative_id": "cmy1wbtwi06fr0utja5beys0v",
+   "name": "قصص حقيقية - جرة العجوز - e01r - v2",
+   "title": "جرة العجوز",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🏺 عجوز تحمل جرتها.. وشاب يتسلل خلفها\n\nرجع قوم من الحبشة، فسئلوا عن أعجب ما رأوا هناك. فحكوا عن عجوز كانت تحمل جرة ماء، وعن شاب دفعها فانكسرت جرتها، فقالت له كلمة لا تنسى.\n\nماذا كنت ستفعل لو كنت جالسا معهم؟ 👇\n\n🎙️ قصة العجوز المظلومة في الحبشة\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #العدل #نصرة_الضعيف\n\n━━━━━━━━━━━━\n\n🏺 An old woman carries her jar, and a young man creeps up behind her\n\nTravellers back from Abyssinia are asked for the most striking thing they saw there. They tell of an old woman, a broken jar and the one sentence she said to the man who did it.\n\nWhat would you have done if you had been sitting with them? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-31T18:00:00+00:00",
+   "story": "r08",
+   "film": "r08w",
+   "ledger_key": "r08w",
+   "creative_id": "cmy1k9zhm05uc0utj9s04su3r",
+   "name": "قصص حقيقية - على الطاولة خياران - r08w",
+   "title": "على الطاولة خياران",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-31T18:00:00+00:00",
+   "story": "r08",
+   "film": "r08r",
+   "ledger_key": "r08r",
+   "creative_id": "cmy1kaie605uq0utj4xhmio7j",
+   "name": "قصص حقيقية - على الطاولة خياران - r08r",
+   "title": "على الطاولة خياران",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🚪 مصحف وألفا يورو على طاولة واحدة، وكل من يدخل يختار واحدا منهما!\n\nرجل من كبار الأغنياء أعلن عن وظائف، فجاءه عدد كبير من المتقدمين. وضع أمام كل واحد منهم خيارين، فأخذ معظمهم المال وقالوا: عندنا مصاحف كثيرة. ثم دخل آخر واحد، شاب يعمل في البوفيه، وسمع السؤال نفسه..\n\nما الشيء الذي لا تبدله مهما كان المقابل؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #قصص_وعبر #قصص_قصيرة #الاختيار\n\n━━━━━━━━━━━━\n\n🚪 A Quran and two thousand euros on one table, and everyone who walks in may take only one!\n\nA very rich man is looking for employees, and a great many people come. He puts the same two things in front of each of them, and most take the money: \"We have plenty of Qurans.\" Then the last one walks in, a young man who works at the buffet, and hears the same question.\n\nWhat would you never trade, whatever the price? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-01T18:00:00+00:00",
+   "story": "t06",
+   "film": "t06w",
+   "ledger_key": "t06w",
+   "creative_id": "cmy1kjs1p05va0utj060rmdga",
+   "name": "قصص حقيقية - الحافلة الثانية - t06w",
+   "title": "الحافلة الثانية",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-01T18:00:00+00:00",
+   "story": "t06",
+   "film": "t06r",
+   "ledger_key": "t06r@v3",
+   "creative_id": "cmy20egv306pe0utj0whlzx6x",
+   "name": "قصص حقيقية - الحافلة الثانية - t06r - v3",
+   "title": "الحافلة الثانية",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🚌 أحسوا فجأة أن عليهم الرجوع.. وتركوا الحافلة الأولى وركبوا الثانية\n\nخرج شاب من صنعاء مع أمه وزوجته وأختيه وعائلة ابن عمه في زيارة إلى مدينة قريبة، وفي اليوم الثاني تغيرت حاله وأراد أن يرجع، فإذا بابن عمه يحس بمثل ما أحس به. كان ثمن الحافلة الأولى غاليا عليهم، فركبوا الثانية، وكانت فيها امرأة متعبة تستند إلى زوجها. وفي الليل، عند نقطة تفتيش بعيدة، قالت الأم فجأة: انزلوا يا رجال!\n\nهل مر بك موقف لم تفهم حكمته إلا بعد حين؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_واقعية #تدبير_الله #صنعاء\n\n━━━━━━━━━━━━\n\n🚌 They suddenly felt they had to go home, left the first bus and took the second\n\nA young man from Sanaa is visiting a nearby town with his mother, his wife, his two sisters and his cousin's family. On the second day he feels that he must go back, and his cousin feels exactly the same. They take the second minibus, where a tired woman is leaning on her husband. Then, at a lonely checkpoint in the night, his mother calls out: all the men, get off!\n\nHave you ever understood the wisdom of something only later? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-02T18:00:00+00:00",
+   "story": "m02",
+   "film": "m02w",
+   "ledger_key": "m02w",
+   "creative_id": "cmy1lptoe05z30utjih485xqa",
+   "name": "قصص حقيقية - ملح في الماء - m02w",
+   "title": "ملح في الماء",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-02T18:00:00+00:00",
+   "story": "m02",
+   "film": "m02r",
+   "ledger_key": "m02r",
+   "creative_id": "cmy1lq99c05zh0utjxyvw1gcu",
+   "name": "قصص حقيقية - ملح في الماء - m02r",
+   "title": "ملح في الماء",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "💧 أخذ معلمه الكأس من يده، وأعطاه كيس ملح!\n\nحكاية متداولة: جاء رجل إلى معلمه بأمنية واحدة، أن يرى النبي ﷺ في المنام. فأمره بأمر غريب: قلل من شرب الماء، وضع فيه ملحا، ثم عد إلي بعد أيام. رجع الرجل وقد جف ريقه، فسأله المعلم: ماذا كنت ترى في منامك؟ (الملح هنا درس في الحكاية، وليس نصيحة لأحد.)\n\nما الشيء الذي تفكر فيه قبل أن تنام كل ليلة؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #قصص_وعبر #حب_النبي #بدر_المشاري\n\n━━━━━━━━━━━━\n\n💧 His teacher took the glass out of his hand and gave him a bag of salt\n\nA story that people tell: a man comes to his teacher with one wish, to see the Prophet ﷺ in a dream. The teacher gives him a strange order: drink little, put salt in your water, and come back after some days. He comes back with a dry mouth, and the teacher asks what he saw at night. (The salt is a lesson in the tale, not advice.)\n\nWhat is on your mind every night before you sleep? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-03T18:00:00+00:00",
+   "story": "s04",
+   "film": "s04w",
+   "ledger_key": "s04w",
+   "creative_id": "cmy1h5m6j05nm0utjo47tj7on",
+   "name": "قصص حقيقية - زيارة وداع - s04w",
+   "title": "زيارة وداع",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-03T18:00:00+00:00",
+   "story": "s04",
+   "film": "s04r",
+   "ledger_key": "s04r",
+   "creative_id": "cmy1h6j7d05o00utjt9u376pw",
+   "name": "قصص حقيقية - زيارة وداع - s04r",
+   "title": "زيارة وداع",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "خرج ليودع أهله قبل عملية خطيرة، فتغير كل شيء في الطريق 🚗\n\nشاب أحب خدمة ذوي الإعاقة، ثم عرف أن في رقبته ورما خطيرا. حزم حقيبته ليزور أهله في جيزان زيارة وداع، لكن رحلته لم تسر كما أراد. قصة كما يرويها الشيخ، ولكل حالة ظروفها.\n\nهل مر بك أمر صعب ثم وجدت فيه لطفا لم تتوقعه؟\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصة_وعبرة #لطف_الله #جيزان\n\n━━━━━━━━━━━━\n\nHe left to say goodbye to his family before a dangerous operation. The road had something else waiting.\n\nA young man who loved serving people with disabilities learned that he had a dangerous tumour in his neck. He packed a suitcase for a farewell visit to his family in Jizan, but the journey did not go as he planned. The story is told as the sheikh tells it, and every case is different.\n\nHas a hard moment ever turned into a kindness you did not expect?\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-04T18:00:00+00:00",
+   "story": "t07",
+   "film": "t07w",
+   "ledger_key": "t07w",
+   "creative_id": "cmy1g3a3t05kr0utjo83rxnk5",
+   "name": "قصص حقيقية - السجين العشرون - t07w",
+   "title": "السجين العشرون",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-04T18:00:00+00:00",
+   "story": "t07",
+   "film": "t07r",
+   "ledger_key": "t07r@v3",
+   "creative_id": "cmy222lku06qe0utjk8djpefd",
+   "name": "قصص حقيقية - السجين العشرون - t07r - v3",
+   "title": "السجين العشرون",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🏮 عشرون سجينا في الليل.. وفي الصباح لا بد أن يكونوا عشرين\n\nحكاية من كتب التراث يرويها القاضي التنوخي عن بغداد قبل أكثر من ألف سنة: هرب سجين في منتصف الليل، فخاف قائد الجند على نفسه، وأخذ رجاله ملاحا وجدوه تحت الجسر ووضعوه مكان الهارب. صدقه قائد الشرطة وأطلقه، لكن شيئا في نفسه قال له: ردوا لي الملاح.\n\nلو كنت مكان قائد الشرطة، ما أول سؤال تسأله للملاح؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_التراث #بغداد #قصص_وعبر\n\n━━━━━━━━━━━━\n\n🏮 Twenty prisoners at night.. and in the morning there must still be twenty\n\nA tale from the old Arabic books, told by Judge al-Tanukhi about Baghdad more than a thousand years ago. One prisoner slips away at midnight, and the frightened guards seize a boatman under the bridge to fill his place. The chief of police believes the boatman and lets him go, but something in his heart says: bring him back.\n\nIf you were the chief, what would be your first question? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-05T18:00:00+00:00",
+   "story": "r05",
+   "film": "r05w",
+   "ledger_key": "r05w",
+   "creative_id": "cmy1gqk2j05ls0utjz2w8m9bg",
+   "name": "قصص حقيقية - رداء الملك - r05w",
+   "title": "رداء الملك",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-05T18:00:00+00:00",
+   "story": "r05",
+   "film": "r05r",
+   "ledger_key": "r05r",
+   "creative_id": "cmy1grr9i05m60utjfml321cu",
+   "name": "قصص حقيقية - رداء الملك - r05r",
+   "title": "رداء الملك",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "👑 داس طرف رداء الملك.. وهو لا يدري\n\nتروى في كتب التاريخ قصة جبلة بن الأيهم، ملك الغساسنة، حين جاء إلى مكة. داس بدوي فقير طرف ردائه خطأ، فسقط الرداء عن كتفي الملك، فضربه. ورفع البدوي شكواه إلى سيدنا عمر، فوقف الملك والفقير أمام باب واحد. (الحوار بأبيات قصيدة معاصرة)\n\nلو كنت مكان الملك، ماذا كنت ستختار؟ 👇\n\n🎙️ د. محمد راتب النابلسي\n🎬 سلسلة «قصص من التراث»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_التراث #قصص_مؤثرة #قصص_وعبر #العدل #المساواة\n\n━━━━━━━━━━━━\n\n👑 A poor man steps on the king's cloak, and he does not even know it\n\nHistory books tell of Jabala ibn al-Ayham, king of the Ghassanids, who came to Mecca on pilgrimage. A poor Bedouin trod on the hem of his cloak by mistake, and the king struck him. The Bedouin took his complaint to Umar, and the king and the poor man stood before the same door. (The dialogue is in the verses of a modern poem.)\n\nWhat would you have chosen in the king's place? 👇\n\n🎙️ Dr Muhammad Ratib An-Nabulsi\n🎬 «Stories from Our Heritage» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-06T18:00:00+00:00",
+   "story": "m03",
+   "film": "m03w",
+   "ledger_key": "m03w",
+   "creative_id": "cmy1qxtje066n0utjfaogqfdx",
+   "name": "قصص حقيقية - لو زارك الليلة - m03w",
+   "title": "لو زارك الليلة",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-06T18:00:00+00:00",
+   "story": "m03",
+   "film": "m03r",
+   "ledger_key": "m03r",
+   "creative_id": "cmy1qy64306710utjr1h8ndar",
+   "name": "قصص حقيقية - لو زارك الليلة - m03r",
+   "title": "لو زارك الليلة",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🚪 لو قيل لك: سيزور النبي صلى الله عليه وسلم بيتك الليلة، فماذا ستغير؟\n\nيوم الهجرة فتحت البيوت أبوابها، وكل بيت يتمنى أن يكون هو بيت الضيافة. وفي تلك الزحمة حمل أبو أيوب الأنصاري رضي الله عنه الرحل إلى بيته. ثم يعود السؤال إلينا: كيف سيكون حالنا في بيوتنا، مع صلاتنا وأهلنا وأبنائنا؟\n\nما أول شيء ستغيره في بيتك الليلة؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_وعبر #الهجرة_النبوية #أبو_أيوب_الأنصاري\n\n━━━━━━━━━━━━\n\n🚪 If you were told that the Prophet, peace be upon him, would visit your home tonight, what would you change?\n\nOn the day of the Hijra every house opened its door and hoped to be the host. In the middle of it all, Abu Ayyub carried the luggage into his own house. Then the question comes back to us: how would we be tonight, in our prayer, with our husband or wife, with our children?\n\nWhat is the first thing you would change at home tonight? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  }
+ ]
+}

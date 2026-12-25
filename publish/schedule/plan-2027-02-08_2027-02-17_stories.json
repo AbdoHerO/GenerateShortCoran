@@ -1,0 +1,701 @@
+{
+ "summary": {
+  "from": "2027-02-08",
+  "to": "2027-02-17",
+  "slot_utc": "18:00",
+  "stories": 10,
+  "note": "True stories, one a day: desktop film on YouTube, reel (if the story has one) on Facebook, Instagram, TikTok and YouTube Shorts (owner, 2026-12-24)."
+ },
+ "items": [
+  {
+   "at": "2027-02-08T18:00:00+00:00",
+   "story": "e05",
+   "film": "e05w",
+   "ledger_key": "e05w",
+   "creative_id": "cmy1kyg7x05w80utjpo2adqq4",
+   "name": "قصص حقيقية - بعد عشرين سنة - e05w",
+   "title": "بعد عشرين سنة",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-08T18:00:00+00:00",
+   "story": "e05",
+   "film": "e05r",
+   "ledger_key": "e05r",
+   "creative_id": "cmy1kz1uh05wm0utjuw39e3m4",
+   "name": "قصص حقيقية - بعد عشرين سنة - e05r",
+   "title": "بعد عشرين سنة",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🌴 عشرون سنة معا.. ثم طلبت منه الفراق، فقال لها: هذا من حقك\n\nمزارع لم يرزق بأولاد، والضعف منه لا من زوجته. حين قالت له إنها تشتاق إلى الأطفال لم يمنعها حقها، وافترقا بالمعروف. وقرب السبعين، حين ظن أن أمر الزواج انتهى، سأله عامله في المزرعة سؤالا تغيرت بعده حياته.\n\nهل رأيت يوما فراقا فيه كل هذا الاحترام؟ 👇\n\n🎙️ من قصص السعودية\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #حسن_الخلق #الزواج\n\n━━━━━━━━━━━━\n\n🌴 Twenty years together. Then she asked to leave, and he said: it is your right\n\nA farmer has no children, and the weakness is his, not his wife's. When she tells him that she longs for children, he does not hold her back, and they part kindly. Near seventy, when he believes that marriage is over for him, his farm worker asks him one question.\n\nHave you ever seen a parting with so much respect? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-09T18:00:00+00:00",
+   "story": "t01",
+   "film": "t01w",
+   "ledger_key": "t01w",
+   "creative_id": "cmy1tm0d9068t0utjegizz4rf",
+   "name": "قصص حقيقية - واحد من ثلاثين - t01w",
+   "title": "واحد من ثلاثين",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-09T18:00:00+00:00",
+   "story": "t01",
+   "film": "t01r",
+   "ledger_key": "t01r@v2",
+   "creative_id": "cmy22mcbg06qw0utjp7l6k16s",
+   "name": "قصص حقيقية - واحد من ثلاثين - t01r - v2",
+   "title": "واحد من ثلاثين",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🏮 ثلاثون شخصا ينتظرون العملية نفسها.. وهو واحد منهم\n\nقال له الطبيب إن الأولاد لن يأتوه، فحمل الخبر وحده ولم يخبر أحدا. ثم وقع حادث على الطريق، ففتح عينيه في المستشفى وهو لا يحس بقدميه. وحين عاد إلى بيته، جاءته زوجته وفي يدها ورقة.\n\nما الشدة التي مرت بك، ثم رأيت بعدها فرجا لم تتوقعه؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #الأمل_بالله #الصبر #الفرج\n\n━━━━━━━━━━━━\n\n🏮 Thirty people waiting for the same operation, and he is one of them\n\nA doctor told him he would not have children, and he carried the news alone. Then came an accident on the road, and he opened his eyes in a hospital, unable to feel his legs. When he was home again, his wife came to him with a paper in her hand.\n\nWhich hardship in your life was followed by a relief you did not expect? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-10T18:00:00+00:00",
+   "story": "e03",
+   "film": "e03w",
+   "ledger_key": "e03w",
+   "creative_id": "cmy1hxkuh05r80utjvi4ql643",
+   "name": "قصص حقيقية - صدقة ردت العافية - e03w",
+   "title": "صدقة ردت العافية",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-10T18:00:00+00:00",
+   "story": "e03",
+   "film": "e03r",
+   "ledger_key": "e03r@v2",
+   "creative_id": "cmy21wnip06pw0utjb0fyss72",
+   "name": "قصص حقيقية - صدقة ردت العافية - e03r - v2",
+   "title": "صدقة ردت العافية",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "⛺ لم تأكل من غدائها لقمة.. فحملته بيدها إلى خيمة على الطريق\n\nامرأة مرضت بعد ولادتها، ولم يجد لها أحد جوابا. وفي طريق العودة من نزهة قصيرة اقترحت على زوجها أن يتصدقا بما بقي من الطعام، فوقفا عند خيمة، وهناك سألتها صاحبة الخيمة عن حالها. قصة كما حكاها راويها، وليست نصيحة طبية.\n\nهل فتحت لك صدقة صغيرة بابا لم تكن تتوقعه؟ 👇\n\n🎙️ من قصص السعودية\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #الصدقة #قصص_من_السعودية\n\n━━━━━━━━━━━━\n\n⛺ She could not eat a bite of her lunch, so she carried it to a tent by the road\n\nA woman fell ill after giving birth, and nobody could tell her why. On the way home from a short outing she asked her husband to give away the food that was left. They stopped at a tent, and the woman who lived there asked how she was. A story as its narrator tells it, not medical advice.\n\nHas a small act of charity ever opened a door you did not expect? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-11T18:00:00+00:00",
+   "story": "e02",
+   "film": "e02w",
+   "ledger_key": "e02w",
+   "creative_id": "cmy17ichi05c70utjkub42qcp",
+   "name": "قصص حقيقية - تحت سور النيل - e02w",
+   "title": "تحت سور النيل",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-11T18:00:00+00:00",
+   "story": "e02",
+   "film": "e02r",
+   "ledger_key": "e02r",
+   "creative_id": "cmy17iwpu05cl0utj1qx32joe",
+   "name": "قصص حقيقية - تحت سور النيل - e02r",
+   "title": "تحت سور النيل",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🌙 نزلا تحت سور النيل.. فقفز وراءهما بجلبابه الأبيض\n\nرأى شابا وفتاة يختبئان بين الزرع تحت سور النيل. وقف يكلم نفسه: أتركهما وأمضي؟ أم أنزل؟ ثم قفز من فوق السور، ووقف أمامهما، وقال للشاب كلمة ارتجف منها.\n\nلو كنت مكانه، ماذا كنت ستفعل؟ 👇\n\n🎙️ الشيخ أحمد العزب\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #قصص_وعبر #الستر #نصيحة_للشباب\n\n━━━━━━━━━━━━\n\n🌙 They hid below the wall of the Nile. He jumped down after them in his white robe\n\nHe saw a young man and a girl hide among the tall plants below the wall of the Nile. He argued with himself: leave them, or go down? Then he climbed over, stood before them, and said one sentence that made the young man tremble.\n\nWhat would you have done in his place? 👇\n\n🎙️ from the sheikhs' stories\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-12T18:00:00+00:00",
+   "story": "m01",
+   "film": "m01w",
+   "ledger_key": "m01w",
+   "creative_id": "cmy1q9wub065p0utjal3ybuyh",
+   "name": "قصص حقيقية - خاطب بلا مال - m01w",
+   "title": "خاطب بلا مال",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-12T18:00:00+00:00",
+   "story": "m01",
+   "film": "m01r",
+   "ledger_key": "m01r",
+   "creative_id": "cmy1qap0a06630utjzn1k0aeh",
+   "name": "قصص حقيقية - خاطب بلا مال - m01r",
+   "title": "خاطب بلا مال",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🚪 ذهب يخطب وليس في يده مال، فلما دخل لم يستطع أن يفتح فمه بكلمة!\n\nالقصة كما يحكيها الشيخ: رجلان من خيرة الناس سبقاه إلى الباب نفسه ثم رجعا. وكان علي رضي الله عنه فقيرا، يجلس في غرفته أعزب ولا يخطر بباله أن يطلب، حتى قيل له: لماذا لا تخطب فاطمة؟ فلبس جبته وذهب، ثم جلس صامتا من الهيبة.\n\nهل منعك الخجل أو قلة المال يوما من طلب شيء تتمناه؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_الصحابة #خيال_الظل #بدر_المشاري\n\n━━━━━━━━━━━━\n\n🚪 He went to ask for her hand with no money, and when he went in he could not say a word\n\nAs the sheikh tells it: two of the best men had come to the same door before him and had gone back. Ali, may Allah be pleased with him, was poor and never thought of asking, until someone said: why don't you ask for Fatima? He put on his cloak and went, and then he sat there in silence, full of awe.\n\nHas shyness or an empty purse ever kept you from asking for something you hoped for? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-13T18:00:00+00:00",
+   "story": "s05",
+   "film": "s05w",
+   "ledger_key": "s05w",
+   "creative_id": "cmy1h7b3905of0utj5e2zrxkn",
+   "name": "قصص حقيقية - سر في المنور - s05w",
+   "title": "سر في المنور",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-13T18:00:00+00:00",
+   "story": "s05",
+   "film": "s05r",
+   "ledger_key": "s05r",
+   "creative_id": "cmy1h7tj905ot0utjlagxyba3",
+   "name": "قصص حقيقية - سر في المنور - s05r",
+   "title": "سر في المنور",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🌧️ انسد المنور في ليلة ماطرة، فماذا حملت المياه إلى مطبخهم؟\n\nكان المطر ينزل كل مرة ويجد طريقه إلى التصريف، حتى جاءت ليلة انسد فيها المنور وارتفع الماء حتى دخل مطبخ أحد البيوت. وفي الصباح، بين الأوراق والمخلفات، وجد أهل البيت شيئا صغيرا ملفوفا ومربوطا لم يعرفوا صاحبه، فأخذوه إلى إمام المسجد..\n\nهل مر بكم أمر أزعجكم ثم ظهر لكم فيه خير؟ 👇\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #قصص_وعبر #الثقة_بالله #تدبير_الله\n\n━━━━━━━━━━━━\n\n🌧️ The light shaft was blocked on a night of heavy rain. What did the water carry into their kitchen?\n\nThe rain had always found its way down the drain, until one night the shaft of the building was blocked and the water rose and rose, into a family's kitchen. In the morning, among the leaves and the rubbish, they found something small, wrapped and tied. Nobody knew whose it was, so they took it to the imam of the mosque.\n\nHas something that troubled you ever turned out to be good? 👇\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-14T18:00:00+00:00",
+   "story": "t05",
+   "film": "t05w",
+   "ledger_key": "t05w",
+   "creative_id": "cmy1x8nj306ke0utjo34gk8io",
+   "name": "قصص حقيقية - رقم في المنام - t05w",
+   "title": "رقم في المنام",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-14T18:00:00+00:00",
+   "story": "t05",
+   "film": "t05r",
+   "ledger_key": "t05r@v2",
+   "creative_id": "cmy22qi9h06re0utjyzmifqkx",
+   "name": "قصص حقيقية - رقم في المنام - t05r - v2",
+   "title": "رقم في المنام",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "📝 قال لها ابنها في المنام: لا تنسي الرقم 36\n\nأم لثلاثة أبناء رأت أصغرهم في المنام ثلاث مرات يوصيها برقم واحد، فكتبته في ورقة ووضعتها في حقيبتها. وبعد زواج أخيه بيومين خرج مع خالته إلى العمرة، وبقيت الأم تسأل: ما هذا الرقم؟ والرؤيا الصادقة بشرى يفرح بها القلب، غير أن أحدا لا يبني عليها علما بالغيب.\n\nما الكلمة التي تقولها لأم تنتظر عودة ابنها من السفر؟ 👇\n\n🎙️ الراوي علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #الأم #الصبر #الرضا_بالقدر\n\n━━━━━━━━━━━━\n\n📝 In her dream her son told her: do not forget the number 36\n\nA mother of three dreamt three times that her youngest was asking her to remember one number, so she wrote it down and kept the paper in her bag. Two days after his brother's wedding he set out for Umrah with his aunt, and she still did not know what the number meant. A true dream can be glad tidings for the heart, but nobody builds knowledge of the unseen on it.\n\nWhat would you say to a mother who is waiting for her son to come home? 👇\n\n🎙️ Ali Al-Tamimi · Al-Ajawid programme\n🎬 «True Stories» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-15T18:00:00+00:00",
+   "story": "m04",
+   "film": "m04w",
+   "ledger_key": "m04w",
+   "creative_id": "cmy1ulu2206bn0utjqxodbnqi",
+   "name": "قصص حقيقية - أجرة من تمر - m04w",
+   "title": "أجرة من تمر",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-15T18:00:00+00:00",
+   "story": "m04",
+   "film": "m04r",
+   "ledger_key": "m04r",
+   "creative_id": "cmy1um9ve06c10utjq386hmrg",
+   "name": "قصص حقيقية - أجرة من تمر - m04r",
+   "title": "أجرة من تمر",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🌴 لم تكن في البيت لقمة واحدة، فخرج يبحث عن عمل، وكانت أجرته تمرات!\n\nالقصة كما يحكيها الشيخ: رأى علي رضي الله عنه أثر الجوع في خير بيت، فلم يجلس ينتظر. خرج يطلب عملا بيده، فاشتغل في مزرعة رجل، ثم بلل الطين لمن يبني، وأجرته في كل مرة تمرات معدودة. فماذا فعل بها حين رجع؟\n\nما أول أجرة كسبتها بيدك، وماذا فعلت بها؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_الصحابة #خيال_الظل #بدر_المشاري\n\n━━━━━━━━━━━━\n\n🌴 There was not one bite of food in the house, so he went out to look for work, and his wage was a few dates\n\nAs the sheikh tells it: Ali, may Allah be pleased with him, saw the marks of hunger in the best of homes, and he did not sit and wait. He went out to work with his own hands, first on a man's farm, then wetting clay for people who were building, each time for a few counted dates. What did he do with them when he came home?\n\nWhat was the first money you earned with your own hands, and what did you do with it? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-16T18:00:00+00:00",
+   "story": "s01",
+   "film": "s01w",
+   "ledger_key": "s01w",
+   "creative_id": "cmy1o5igp061x0utj46frocmm",
+   "name": "قصص حقيقية - عمل لا يعلمه أحد - s01w",
+   "title": "عمل لا يعلمه أحد",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-16T18:00:00+00:00",
+   "story": "s01",
+   "film": "s01r",
+   "ledger_key": "s01r",
+   "creative_id": "cmy1o6mks062b0utjdy2hxwxa",
+   "name": "قصص حقيقية - عمل لا يعلمه أحد - s01r",
+   "title": "عمل لا يعلمه أحد",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🚪 غريب يسأل قرية كاملة عن رجل لا يميزه شيء\n\nدلوه على رجل بسيط، فقال له: أخبرني بالعمل الذي لا يعلمه أحد إلا الله. ألح عليه حتى حكى له ما كان بعد زواجه، والكلمة التي قالتها له زوجته: استرني. فترك بلدته كلها وحمل السر وحده، حتى جاء يوم كان عليه أن يقف فيه أمام الناس.\n\nهل عرفت يوما إنسانا ستر غيره ولم يخبر أحدا؟ 👇\n\n🎙️ الشيخ عبد الرحمن الباهلي\n🎬 سلسلة «حكاية وعبرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#حكاية_وعبرة #قصص_مؤثرة #الستر #قصص_وعبر\n\n━━━━━━━━━━━━\n\n🚪 A stranger asks a whole village for a man nobody finds remarkable\n\nThey point him to a simple man. Tell me, he says, the deed that no one knows but God. He insists until he hears of a marriage and of a bride who begged: cover me. The man left his town for good and carried the secret alone, until the day he had to stand before everyone.\n\nHave you ever known someone who protected another person's secret and never spoke of it? 👇\n\n🎙️ Sheikh Abdulrahman Al-Bahili\n🎬 «Tales with a Lesson» series\n📲 Follow us on Instagram: @without_riya2\n\n#TalesWithALesson"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-17T18:00:00+00:00",
+   "story": "m07",
+   "film": "m07w",
+   "ledger_key": "m07w",
+   "creative_id": "cmy1ofs62062v0utjwgc16t41",
+   "name": "قصص حقيقية - دمعة ثم ابتسامة - m07w",
+   "title": "دمعة ثم ابتسامة",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-17T18:00:00+00:00",
+   "story": "m07",
+   "film": "m07r",
+   "ledger_key": "m07r",
+   "creative_id": "cmy1og9vt06390utjb1axfccq",
+   "name": "قصص حقيقية - دمعة ثم ابتسامة - m07r",
+   "title": "دمعة ثم ابتسامة",
+   "targets": [
+    {
+     "accountId": "cmxb8k37900ec3do2lzzmdf3g",
+     "kind": "FB_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false
+     }
+    },
+    {
+     "accountId": "cmxc1r0bd00003epfy8wuaqe1",
+     "kind": "IG_REEL",
+     "template": {
+      "captionLabel": "Instagram",
+      "hashtags": false,
+      "shareToFeed": true
+     },
+     "overrides": {
+      "caption": "🌸 كانت كلما دخلت قام لها أبوها من مكانه.. ثم جاء مرضه الأخير\n\nهكذا كان النبي ﷺ مع ابنته فاطمة رضي الله عنها: يقوم لها، ويقبلها، ويجلسها في مكانه. ثم جاءته في مرضه الأخير، فأسر إليها كلاما فبكت، ثم أسر إليها كلاما آخر فابتسمت. فماذا قال لها؟\n\nمتى كانت آخر مرة قمت فيها لابنتك واحتضنتها؟ 👇\n\n🎙️ الشيخ بدر المشاري\n🎬 سلسلة «قصص من السيرة»\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_من_السيرة #قصص_مؤثرة #قصص_وعبر #فاطمة_الزهراء #حب_الأب\n\n━━━━━━━━━━━━\n\n🌸 Every time she came in, her father stood up for her. Then came his last illness\n\nThis is how the Prophet ﷺ was with his daughter Fatima: he rose for her, kissed her and gave her his own place. Then she came to him in his last illness. He whispered something to her and she wept, then he whispered again and she smiled. What did he tell her?\n\nWhen did you last get up to hug your daughter? 👇\n\n🎙️ Sheikh Badr Al-Mashari\n🎬 «Stories from the Seerah» series\n📲 Follow us on Instagram: @without_riya2"
+     }
+    },
+    {
+     "accountId": "cmxcb61yr00003dw5ukjp9mbr",
+     "kind": "TIKTOK_VIDEO",
+     "template": {
+      "privacyLevel": "SELF_ONLY"
+     }
+    },
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_SHORT",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  }
+ ]
+}
