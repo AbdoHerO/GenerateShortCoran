@@ -3,7 +3,7 @@ Light groups: lamp (desk lamp), day (window, soft room light), sun (warm stripes
 Desk: owner sits at (.1, 1.42) face 0, visitor at (-.25, -.62) face 180 (both chairs stand there). The board is the screen `board` (2.0 x 1.25 m); someone looks at it from (-1.15, -1.0) face -90."""
 from kit_k06 import *
 
-EXPOSURE, FLOOR = 2.5, 0.0
+EXPOSURE, FLOOR = 3.2, 0.0
 SHOTS = {
     "desk": ((-2.05, -2.35, 1.52), (.75, 1.35, 1.02), 42, 1.24),
     "visitor": ((1.05, 2.05, 1.52), (-.75, -1.9, 1.05), 44, 1.24),

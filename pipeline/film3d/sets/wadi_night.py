@@ -50,7 +50,7 @@ def build(s):
             continue
         h = float(r.uniform(.9, 2.1)); a = float(r.uniform(0, 6.28)); b = float(r.uniform(.05, .38)) * h; w = .011; zz = g(x, y) - .05; e, f = math.cos(a), math.sin(a); n = len(V); V += [(x - f * w, y + e * w, zz), (x + f * w, y - e * w, zz), (x + e * b * .35 + f * w * .8, y + f * b * .35 - e * w * .8, zz + h * .62), (x + e * b * .35 - f * w * .8, y + f * b * .35 + e * w * .8, zz + h * .62), (x + e * b, y + f * b, zz + h)]; F += [(n, n + 1, n + 2, n + 3), (n + 3, n + 2, n + 4)]
     s.mesh("reeds", V, F, s.plain("reed", "#4c5232", .7)); scatter(s, "grass_medium_01", [(float(r.uniform(-6, 7)), float(r.uniform(-4, 14))) for _ in range(46)], (.7, 1.3), seed=5, gz=g, sink=.02)
-    lighter(s, "island_tree_02", .16); s.box(-130, 30, -2, 130, 150, -.36, s.plain("plain", "#2c2a25", .95), name="plain"); s.put("dead_quiver_trunk", -2.6, 2.7, g(-2.6, 2.7) - .05, rz=40, h=.5); s.put("island_tree_02", -7.5, 11.0, g(-7.5, 11) - .1, rz=30, h=5.2)
+    lighter(s, "island_tree_02", .16); s.box(-130, 30, -2, 130, 150, -.36, s.plain("plain", "#2c2a25", .95), name="plain"); s.box(-130, -60, -2, 130, 30, -.62, s.plain("plain", "#2c2a25", .95), name="plain"); s.put("island_tree_02", -7.5, 11.0, g(-7.5, 11) - .1, rz=30, h=5.2)
     # hills and the town: low houses with a few warm windows, a minaret's plain tower far away, lamps
     hill = lambda X, Y: 1.0 + 3.2 * np.exp(-((X + 14) / 16) ** 2) + 2.3 * np.exp(-((X - 22) / 14) ** 2) + .5 * np.sin(X * .21 + Y * .1) + (Y - 60) * .05; field(s, hill, -90, 90, 34, 130, s.plain("hill", "#33302a", .95), 2.4, name="hills"); hm = [s.plain("house" + c, c, .9) for c in ("#6d5c4a", "#5c5348", "#7a6854")]; wn = s.plain("none", "#000000"); k = 0
     for i in range(150):

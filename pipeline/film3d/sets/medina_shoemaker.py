@@ -50,7 +50,7 @@ def build(s):
     for i in range(16):
         slab(s, (.004, .004, .018), (1.52 + r.uniform(0, .42), .5 + r.uniform(0, 1.2), q), r.uniform(0, 180), s.plain("nails", "#9a9a98", .3, .9), "back", 0, "nail", (90, 0))
     lathe(s, [(0, 0), (.05, 0), (.05, .09), (.047, .09), (.047, .01), (0, .01)], (1.60, .54, q), s.plain("can", "#7a3a2c", .5, .4), n=18); [slab(s, (.008, .008, .19), (1.60 + .02 * i, .54 + .012 * i, q + .01), 0, s.plain("tool", "#8a6a44", .6), tilt=(6 * i, 9 * i - 12)) for i in range(3)]
-    s.put("wooden_stool_01", 2.42, 1.08, .30, h=.42); s.put("wicker_basket_02", 2.95, .42, .30, h=.34); s.put("wooden_crate_01", 1.72, 1.92, .0 + .30, h=.28) if False else None
+    s.put("wooden_stool_01", 2.42, 1.08, .30, h=.42); s.put("wicker_basket_02", 2.95, .42, .30, h=.34)
     for y, c, z in ((.32, "#7a4a22", 1.62), (.52, "#5a3218", 1.50), (1.98, "#c9a23c", 1.7)):   # hides and pairs that hang in the opening
         curtain(s, y - .10, y + .10, z, 2.38, R + .16, s.pbr("cotton_jersey", .5, c, key="hide" + c), axis="y", folds=2, depth=.02, seed=int(z * 10))
     s.box(2.44, 1.06, 2.05, 2.45, 1.07, 2.45, s.plain("wire", "#101010", .6)); o = lathe(s, [(0, 0), (.028, .01), (.034, .035), (.022, .07), (.014, .09), (0, .09)], (2.445, 1.065, 1.96), None, n=14); s.glow(o, "bulb", "#ffd29a", 60); s.lamp("bulb", (2.445, 1.065, 1.93), 62, "#ffc17c", size=.05)
@@ -59,12 +59,12 @@ def build(s):
         y = S_ + .4 + i * .36
         if not (19 < i < 23):
             slab(s, (2.9, .07 + .05 * ((i * 7) % 3), .02), (0, y, 4.35 + .04 * ((i * 5) % 4)), ((i * 37) % 9) - 4, old, name="reed")
-    [slab(s, (.10, 17, .09), (x, .5, 4.24), 0, wd) for x in (-.8, .75)]; arch(s, 0, 6.2, 1.9, 3.0, 2.72, 4.2, .5, "x", clay, G, over=1.08); arch(s, 0, -7.2, 1.9, 3.0, 2.72, 4.2, .5, "x", clay2, None, over=1.08) if False else None
+    [slab(s, (.10, 17, .09), (x, .5, 4.24), 0, wd) for x in (-.8, .75)]; arch(s, 0, 6.2, 1.9, 3.0, 2.72, 4.2, .5, "x", clay, G, over=1.08)
     for y, gr, sd in ((-.95, (122, 34, 26), 4), (1.35, (30, 50, 78), 9)):
         p = flat(f"k03_rug{sd}", lambda gr=gr, sd=sd: _rug_(gr, sd)); m = s.picture(p, f"rug{sd}", rough=.95); uvquad(s, [(L + .05, y + .5, 1.02), (L + .05, y - .5, 1.02), (L + .03, y - .5, 2.55), (L + .03, y + .5, 2.55)], m, name="rug", nx=10, ny=20)
-    for x, y, m, h in ((-1.02, -.40, "wicker_basket_01", .30), (-1.0, .22, "wicker_basket_02", .42), (1.02, -1.05, "planter_pot_clay", .38), (1.02, 3.1, "wicker_basket_01", .34), (-1.0, 5.2, "wooden_crate_01", .4), (1.0, -2.35, "wooden_barrels_01", .8) if False else (1.05, -2.6, "ceramic_pot", .45), (1.0, -5.9, "potted_plant_02", 1.0)):
+    for x, y, m, h in ((-1.02, -.40, "wicker_basket_01", .30), (-1.0, .22, "wicker_basket_02", .42), (1.02, -1.05, "planter_pot_clay", .38), (1.02, 3.1, "wicker_basket_01", .34), (-1.0, 5.2, "wooden_crate_01", .4), (1.05, -2.6, "ceramic_pot", .45), (1.0, -5.9, "potted_plant_02", 1.0)):
         s.put(m, x, y, 0, rz=(x * 50 + y * 71) % 360, h=h)
-    s.put("painted_wooden_chair_01", -.98, 1.95, 0, rz=70, h=.86); s.put("plastic_broom", -1.18, 2.55, 0, rz=95, h=1.25, tilt=(0, 7)); s.put("street_rat", 1, 1, 0) if False else None
+    s.put("painted_wooden_chair_01", -.98, 1.95, 0, rz=70, h=.86); s.put("plastic_broom", -1.18, 2.55, 0, rz=95, h=1.25, tilt=(0, 7))
     for q in range(5):                                               # copper and brass on the neighbour's boards
         s.box(R - .34, 2.95, .55 + q * .0, R + .1, 4.75, .60, old) if q == 0 else s.put(("brass_pot_01", "brass_vase_01", "brass_vase_03", "brass_pot_02")[q - 1], R - .14, 3.05 + q * .33, .60, rz=q * 50, h=(.28, .34, .40, .26)[q - 1])
     s.box(R + .10, 2.6, .3, R + .2, 5.1, 2.7, s.plain("dk", "#0b0806", .9))
