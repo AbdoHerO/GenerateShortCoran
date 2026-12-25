@@ -17,7 +17,7 @@ props_k08.things()
 # left out: greeting and copyright, the words the old man mutters, his lesson on kinds and ranks of sorcerers with percentages of a country's people, two « sheikhs » with hints at politics, women of the palace, « Muslim and unbelieving jinn », war duties, travel by jinn,
 # how the jinn live, marry and look, the learned jinn, « like and subscribe »
 CUT = Cut([(194.08, 203.70), .5, (741.92, 746.25), 5.0,
-           (32.50, 179.03), .5, (183.38, 238.92), .55, (260.62, 266.05), .45, (273.115, 399.60), .5, (423.45, 746.25), 1.5, (746.50, 751.97), 3.2, (754.92, 803.98), .6, (809.18, 866.53), .35, (868.93, 872.43), .35, (874.50, 877.58), .6, (881.85, 899.72), .8,
+           (32.50, 179.03), .5, (183.38, 238.92), .55, (260.62, 266.05), .45, (273.115, 399.60), .5, (423.45, 746.25), 1.5, (746.50, 751.97), 3.2, (754.92, 803.98), .6, (809.18, 866.53), .35, (868.93, 872.43), .35, (874.50, 877.41), .77, (881.85, 899.72), .8,
            (1054.12, 1058.68), .5, (1063.28, 1065.76), .4, (1069.44, 1079.62), .5, (1087.40, 1115.06), .5, (1118.32, 1127.72), .9, (1161.95, 1248.85)], lead=2.6)
 H, S = CUT.at, (lambda x: CUT.at(x, -1))                         # H: in the hook (the sentences used twice), S: in the story
 T0 = H(746.25) + .45                                             # title

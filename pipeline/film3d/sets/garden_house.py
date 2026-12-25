@@ -1,5 +1,5 @@
 """The garden behind the house (film k05): a two-floor villa with lit windows (sitting room, kitchen, his room, bath, and a cellar window at the ground), a terrace, a lawn with orange trees and cypresses, a long table with five chairs and a lantern, a high wall with a closed iron gate, bins, a place of bare earth for the fire, the street outside. South = -y; the house stands at y >= 0.
-Light groups: sky (one soft sky: dark blue at night, rose at dawn, white by day, set by the levels), moon, sun (low, from the east), salon, kitchen (orange when it burns), room (his window), hall (the garden door), cellar (the window at the ground), lantern (on the table), street, fire."""
+Light groups: sky (one soft sky: dark blue at night, rose at dawn, white by day, set by the levels), moon, sun (low, from the east), salon, kitchen (orange when it burns), room (his window), hall (the garden door), cellar (the window at the ground), lantern (on the table), street (the lamps of the street and the small one at the gate), fire."""
 from kit import *
 from kit import _rot
 from kit_k03 import lighter
@@ -61,7 +61,7 @@ def build(s):
     # the upstairs landing one looks out from: dark walls beside the window, its curtain
     [s.box(*q, dark) for q in ((-1.7, .32, 3.4, -1.6, 2.6, 6.5), (1.6, .32, 3.4, 1.7, 2.6, 6.5), (-1.7, 2.55, 3.4, 1.7, 2.6, 6.5))]; cl = s.pbr("rough_linen", .9, "#8f8468", key="landcur"); curtain(s, -.98, -.50, 3.55, 5.62, .43, cl, folds=5, depth=.03, seed=8); curtain(s, .52, .98, 3.55, 5.62, .43, cl, folds=5, depth=.03, seed=9); pipes(s, [(np.array([(-1.1, .43, 5.64), (1.1, .43, 5.64)]), np.full(2, .016))], s.plain("rodw", "#4a3020", .5), n=8)
     # the cellar window at the ground
-    s.box(-2.85, -.03, .10, -1.85, .01, .56, tr, bevel=.008); o = s.box(-2.74, -.036, .18, -1.96, -.032, .48, None); s.glow(o, "cellar", "#ffb060", 5.0); [s.box(x - .01, -.052, .16, x + .01, -.036, .50, s.plain("grille", "#1c1a18", .5, .6)) for x in np.arange(-2.63, -1.95, .13)]; s.lamp("cellar", (-2.35, -.10, .33), 9, "#ffa850", size=(.76, .3), kind="AREA", to=(-2.45, -3, .0))
+    s.box(-2.85, -.03, .10, -1.85, .01, .56, tr, bevel=.008); o = s.box(-2.74, -.036, .18, -1.96, -.032, .48, None); s.glow(o, "cellar", "#ffa850", 2.2); [s.box(x - .01, -.052, .16, x + .01, -.036, .50, s.plain("grille", "#1c1a18", .5, .6)) for x in np.arange(-2.63, -1.95, .13)]; s.lamp("cellar", (-2.35, -.10, .33), 9, "#ffa850", size=(.76, .3), kind="AREA", to=(-2.45, -3, .0))
     # terrace, path, lawn, bare earth
     s.box(-X, -2.7, -.1, X, 0, .02, st); s.box(-.75, -.75, 0, .75, 0, .16, tr, bevel=.02); f = lambda X_, Y_: .02 * np.sin(X_ * 1.3) * np.sin(Y_ * 1.1 + 1) - .012; field(s, f, -9.2, 9.2, -13.0, -2.62, s.pbr("brown_mud_leaves_01", 2.0, "#7f8a55", key="lawn5", bump=.8), .22)   # noqa: E731
     for i in range(9):                                                   # stepping stones from the door to the table and on to the gate
@@ -83,11 +83,12 @@ def build(s):
         p = T((a, q, 0)); s.put("painted_wooden_chair_02", p[0], p[1], 0, rz=rz + TZ + 180, h=.88)
     pl = s.plain("plateg", "#d6cdb8", .3); [lathe(s, [(0, .0), (.07, .0), (.105, .016), (.108, .016), (.074, -.004)], T((a, q, .756)), pl, "back", 24) for a, q in ((-.62, .30), (.08, .31), (.70, .30), (.84, -.12))]; from kit_k03 import glasses, teapot
     glasses(s, [tuple(T((a, q, 0))[:2]) for a, q in ((-.42, .24), (.28, .26), (.92, .26), (.80, -.30))], .752); teapot(s, *T((-.18, -.02, .756)), 30); s.put("wooden_bowl_01", *T((.52, -.06, .752)), h=.08)
-    L = T((-.80, -.12, .752)); s.lamp("lantern", (L[0], L[1], L[2] + .20), 30, "#ffb058", size=.05)      # the lantern itself is a live thing (it can fall)
+    L = T((-.80, -.12, .752)); s.lamp("lantern", (L[0], L[1], L[2] + .20), 44, "#ffb058", size=.05)      # the lantern itself is a live thing (it can fall)
     # the wall round the garden, the gate, the bins
     gx0, gx1 = GATE[0] - .95, GATE[0] + .95; [s.box(*q, gw) for q in ((-9.3, -13.24, 0, gx0, -13.0, 2.35), (gx1, -13.24, 0, 9.3, -13.0, 2.35), (-9.44, -13.24, 0, -9.2, .4, 2.35), (9.2, -13.24, 0, 9.44, .4, 2.35))]; [s.box(*q, tr, bevel=.015) for q in ((-9.36, -13.32, 2.35, gx0 - .02, -12.92, 2.45), (gx1 + .02, -13.32, 2.35, 9.36, -12.92, 2.45))]
     for x in (gx0 - .16, gx1 + .16):
         s.box(x - .20, -13.34, 0, x + .20, -12.90, 2.66, gw, bevel=.01); s.box(x - .27, -13.41, 2.66, x + .27, -12.83, 2.78, tr, bevel=.02)
+    x = gx1 + .16; s.box(x - .03, -12.90, 1.98, x + .03, -12.72, 2.02, s.plain("glamp", "#1d1f1e", .45, .6)); o = lathe(s, [(.001, 0), (.05, .01), (.065, .10), (.05, .17), (.001, .18)], (x, -12.70, 1.80), None, "back", 14); s.glow(o, "street", "#ffc27a", 9); s.lamp("street", (x, -12.58, 1.86), 34, "#ffb566", size=.10)      # a small lamp at the gate
     iron = s.plain("giron", "#1d1f1e", .45, .6); [s.box(x - .011, -13.13, .06, x + .011, -13.108, 2.28 + .10 * math.cos((x - GATE[0]) * 1.6), iron) for x in np.arange(gx0 + .05, gx1, .125)]; [s.box(gx0, -13.14, z, gx1, -13.10, z + .045, iron) for z in (.12, .95, 2.06)]; s.box(gx0, -13.125, .12, gx1, -13.115, .95, iron); s.box(GATE[0] - .09, -13.17, 1.02, GATE[0] + .09, -13.07, 1.18, s.plain("glock", "#4d463c", .4, .7), bevel=.01)
     for i, (x, y, c) in enumerate(((*BIN, "#34473c"), (BIN[0] + .78, BIN[1] + .02, "#3a3f46"))):                                        # two bins, the first one open
         m = s.plain("binm" + c, c, .5); lathe(s, [(.001, .05), (.22, .05), (.255, .98), (.285, 1.0), (.285, 1.02), (.245, 1.02), (.21, .10), (.001, .10)], (x, y, 0), m, "back", 28); lathe(s, [(.29, 1.03), (.29, 1.06), (.12, 1.11), (.001, 1.115)], (x, y, 0), m, "back", 28) if i else None; [s.box(x + a - .03, y - .04, 0, x + a + .03, y + .04, .10, s.plain("bwheel", "#111111", .8), bevel=.02) for a in (-.17, .17)]
