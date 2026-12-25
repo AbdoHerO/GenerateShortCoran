@@ -1,7 +1,7 @@
 // diorama_3d, more things of the true stories: water and salt in the kitchen, dough, hens and their house, a train, and buildings that
 // grow storey by storey. TOYS[kind](look) -> { g, set(state, c), ... } like PROP in style_3d_props.js; c.spec = the prop as the storyboard wrote it.
 import { THREE, K, Kit, make, mats, bbox as rbox, cyl, sph, ico, cone, tor, lathe, caps, poly, cache, glow, setGlow, blobTex, smooth, seeded } from './style_3d_kit.js';
-import { lit, own, grp, steam } from './style_3d_props.js';
+import { lit, own, grp, steam, doorTex } from './style_3d_props.js';
 import { WD, WD2, WDL, RED, TEA, CRM, GLD, IRON, CHR, RUB } from './style_3d_things.js';
 
 const two = (fn) => { fn(-1); fn(1); }, four = (fn) => two((a) => two((b) => fn(a, b))), C01 = (x) => K.clamp(x);
@@ -190,6 +190,12 @@ export const TOYS = {
     const inn = lit(g, new THREE.PlaneGeometry(dw * 2, dh), '#E2A860', 0, dh / 2, 0.03), lf = grp(g, -dw, 0, 0.08), gl = glow('#FFC981', 1.9, 0, 0.9, 0.16, g);
     make((k) => { for (let i = 0; i < 5; i++) k.add(rbox(dw * 0.4 - 0.006, dh - 0.04, 0.045, 0.01), i % 2 ? '#7B5232' : '#875C3A', dw * 0.2 + i * dw * 0.4, dh / 2 + 0.01, 0, { j: 0.06 }); for (const y of [0.32, 0.92, 1.44]) k.add(rbox(dw * 2 - 0.05, 0.1, 0.035, 0.01), '#6A452A', dw, y, 0.035, { j: 0 }); for (const y of [0.32, 0.92, 1.44]) for (let i = 0; i < 5; i++) k.add(sph(0.014, 8, 6), IRON, dw * 0.2 + i * dw * 0.4, y, 0.055, { m: 'g', j: 0 }); k.add(tor(0.045, 0.009, 8, 18), IRON, dw * 1.72, 0.82, 0.06, { m: 'g', j: 0 }); }, lf, 5);
     return { g, foot: 0.4, set(st, c) { const o = C01(st), n = 1 - C01(c.M.lum); lf.rotation.y = -1.85 * o; inn.visible = o > 0.01; inn.material.color.set('#4A3524').lerp(_c.set('#F0B468'), n); setGlow(gl, 0.6 * o * n); } };
+  },
+  // an old plank door in a timber frame, as large as the prop "door"; opens into a warm light
+  plank_door() {
+    const g = make((k) => { for (const x of [-0.55, 0.55]) k.add(rbox(0.13, 2.1, 0.17, 0.02), '#5E3E27', x, 1.05, 0, { j: 0 }); k.add(rbox(1.36, 0.15, 0.2, 0.03), '#694730', 0, 2.12, 0, { j: 0 }); k.add(rbox(1.3, 0.05, 0.3, 0.015), '#A79880', 0, 0.025, 0.04, { j: 0 }); }), li = lit(g, cache('pkL', () => new THREE.PlaneGeometry(1.0, 2.04)), '#FFE0A0', 0, 1.04, -0.07, { map: doorTex() });
+    const lf = grp(g, -0.485, 0, 0.0); make((k) => { for (let i = 0; i < 6; i++) k.add(rbox(0.156, 2.0, 0.05, 0.012), i % 2 ? '#7B5232' : '#875C3A', 0.082 + i * 0.161, 1.05, 0, { j: 0.07 }); for (const y of [0.34, 1.05, 1.76]) { k.add(rbox(0.95, 0.12, 0.035, 0.01), '#674428', 0.485, y, 0.035, { j: 0 }); for (let i = 0; i < 6; i++) k.add(sph(0.017, 8, 6), IRON, 0.082 + i * 0.161, y, 0.057, { m: 'g', j: 0 }); } k.add(tor(0.05, 0.01, 8, 18), IRON, 0.84, 0.92, 0.06, { m: 'g', j: 0 }); }, lf, 5); const gl = glow('#FFD08A', 2.4, 0.1, 1.1, 0.05, g);
+    return { g, yaw: 0.16, set(st, c) { const o = C01(st), L = 0.45 + 0.4 * c.M.lum; lf.rotation.y = -1.92 * o; li.visible = o > 0.01; li.material.color.setScalar(L * 1.2); setGlow(gl, 0.42 * o); } };
   },
   // a small coffee cup of the Arabs, without a handle
   finjan() {

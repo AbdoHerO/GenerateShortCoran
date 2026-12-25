@@ -686,7 +686,7 @@
    "props": [
     {
      "id": "sd",
-     "kind": "door",
+     "kind": "plank_door",
      "x": 740,
      "depth": 2,
      "state": 0
@@ -1148,7 +1148,7 @@
    "props": [
     {
      "id": "sd",
-     "kind": "door",
+     "kind": "plank_door",
      "x": 740,
      "depth": 2,
      "state": 0
@@ -1294,7 +1294,7 @@
    "props": [
     {
      "id": "qd",
-     "kind": "door",
+     "kind": "plank_door",
      "x": 540,
      "depth": 2.5,
      "state": 1
@@ -1663,7 +1663,7 @@
    "props": [
     {
      "id": "sd",
-     "kind": "door",
+     "kind": "plank_door",
      "x": 740,
      "depth": 2,
      "state": 0
@@ -1942,7 +1942,7 @@
    "props": [
     {
      "id": "qd",
-     "kind": "door",
+     "kind": "plank_door",
      "x": 540,
      "depth": 2.5,
      "state": 0
@@ -2047,7 +2047,7 @@
    "props": [
     {
      "id": "sd",
-     "kind": "door",
+     "kind": "plank_door",
      "x": 740,
      "depth": 2,
      "state": 0
@@ -2141,7 +2141,7 @@
    "props": [
     {
      "id": "sd",
-     "kind": "door",
+     "kind": "plank_door",
      "x": 740,
      "depth": 2,
      "state": 0
@@ -4899,7 +4899,7 @@
    "props": [
     {
      "id": "sd",
-     "kind": "door",
+     "kind": "plank_door",
      "x": 740,
      "depth": 2,
      "state": 1
@@ -5235,7 +5235,7 @@
    "props": [
     {
      "id": "qd",
-     "kind": "door",
+     "kind": "plank_door",
      "x": 540,
      "depth": 2.5,
      "state": 0.8
