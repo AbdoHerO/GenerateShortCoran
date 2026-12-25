@@ -1,0 +1,95 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261225-071349.zip",
+ "badges": [
+  {
+   "name": "قصص رعب",
+   "color": "#312E4A"
+  },
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - أسير في الجب - j17w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_sham",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "تحمل فدية رجل غريب في الجب وهو لا يصدق وعده… فماذا حدث؟"
+    },
+    {
+     "label": "YouTube description",
+     "text": "في عام 538 للهجرة خرج ابن أمير الطور في رحلة صيد، فلم يعد. سجنه أمير بيت جبريل الصليبي في بئر مغلقة وطلب ألفي دينار ذهبا، ومرت سنة كاملة وأهله لا يعلمون أهو حي أم ميت. ثم فتح الغطاء يوما ونزل إليه رجل بدوي، وقال له: لن يخلصك بعد الله إلا أنا. فهل كان صادقا، أم أراد أن ينجو بنفسه؟\n\nقصة من كتاب «الاعتبار» الذي دون فيه الأمير والفارس والشاعر أسامة بن منقذ ذكرياته في زمن الحروب الصليبية. حكاية عن الوعد حين لا يصدقه أحد، وعن انتظار طويل في الظلام.\n\n⏱️ فصول القصة:\n0:00 فارس يكتب ذكرياته\n1:42 رحلة صيد في سيناء\n2:51 غريب ينزل إلى الجب\n3:57 صفقة في قاع البئر\n5:30 شهران ثم خمسة\n\n🎙️ يرويها علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA story from the memoirs of Usama ibn Munqidh, the knight and poet who lived through the age of the Crusades. In the year 538 of the Hijra the son of the lord of al-Tur is captured on a hunting trip and lowered into a pit until a ransom of two thousand dinars is paid. A year later a Bedouin is let down beside him and makes him a promise that he does not believe. Told by Ali Al-Tamimi, animated in the style of an Arab shadow theatre.\n\n🎙️ Told by Ali Al-Tamimi\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "أسامة بن منقذ, كتاب الاعتبار, قصص تاريخية, قصص العرب, قصص عن الوفاء, الوفاء بالوعد, قصص من التاريخ الإسلامي, بيت جبريل, سيناء, علي التميمي, Usama ibn Munqidh, Arabic storytelling, سجين الجب"
+    },
+    {
+     "label": "Note",
+     "text": "«أسير في الجب» · قصص حقيقية · j17w\nيرويها علي التميمي\nRecording 1618.1–2061.6 s · From Usama ibn Munqidh's memoirs, year 538 of the Hijra: a prince's son lies in a pit for a year; he pays for a stranger's freedom, and the stranger has promised to come back.\n\nFor the reviewer: From the memoirs of Usama ibn Munqidh as the narrator tells them; the recording stops before the story is quite finished. The prisoner is not hurt in the picture. Dates as spoken.\nAudio rights: Owned by the storyteller or the channel that recorded it. Owner's request 2026-12-24: a 16:9 YouTube film of each story. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-sham",
+    "desktop-16x9",
+    "shadow_play",
+    "j17w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "j17w · stories_sham · video sha256 1c80952c2270",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j17w/pub/qisas_j17w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j17w/pub/qisas_j17w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j17w/pub/qisas_j17w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j17w/pub/qisas_j17w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "j17w"
+ ],
+ "_video_sha256": {
+  "j17w": "1c80952c227078ab4f913adcce15b1dd822641520942d8e1fae4eb6481e76d23"
+ }
+}
