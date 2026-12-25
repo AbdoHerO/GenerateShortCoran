@@ -3,16 +3,58 @@
  "clips": [
   {
    "id": "j04",
-   "start": 0.0,
-   "end": 2091.9,
+   "start": 1292.88,
+   "end": 1600.0,
    "cut": [],
    "title": "رحلة جني من الشام",
-   "style": "",
-   "idea": "",
+   "style": "cinematic_25d",
+   "idea": "Buraydah, some ninety years ago: a voice out of a sick girl says that it came from Sham with a merchant's books, and nobody in the town knows yet that the merchant is back.",
    "series": "قصص رعب",
    "series_en": "Horror Stories",
    "credit": "يرويها علي التميمي",
-   "credit_en": "Told by Ali Al-Tamimi"
+   "credit_en": "Told by Ali Al-Tamimi",
+   "snapped": true,
+   "duration": 307.12
+  },
+  {
+   "id": "j16",
+   "start": 59.5,
+   "end": 1287.8,
+   "cut": [
+    [
+     1157.72,
+     1167.9
+    ]
+   ],
+   "title": "قصاص الأثر",
+   "style": "diorama_3d",
+   "idea": "Najd, some 150 years ago: a musket disappears from the shop of a merchant whom everybody trusts; a desert tracker reads the footprints and finds the thief, and beside him something that nobody had asked about.",
+   "series": "قصص حقيقية",
+   "series_en": "True Stories",
+   "credit": "يرويها علي التميمي",
+   "credit_en": "Told by Ali Al-Tamimi",
+   "snapped": true,
+   "duration": 1218.12
+  },
+  {
+   "id": "j17",
+   "start": 1618.09,
+   "end": 2061.55,
+   "cut": [
+    [
+     1715.72,
+     1733.42
+    ]
+   ],
+   "title": "أسير في الجب",
+   "style": "shadow_play",
+   "idea": "From Usama ibn Munqidh's memoirs, year 538 of the Hijra: a prince's son lies in a pit for a year; he pays for a stranger's freedom, and the stranger has promised to come back.",
+   "series": "قصص حقيقية",
+   "series_en": "True Stories",
+   "credit": "يرويها علي التميمي",
+   "credit_en": "Told by Ali Al-Tamimi",
+   "snapped": true,
+   "duration": 425.76
   }
  ]
 }
