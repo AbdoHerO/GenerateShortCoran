@@ -63,9 +63,9 @@ PL = {
     "hutE": ("tin_hut", dict(first=CAN, own=flicker(.45, .16, 4), day=(.40, .20, .09), glow=flicker(.7, .12, 4)), dict(fog=.8), N(("room", .5), ("fire", .16), ("dread", .30))),
     "edge": ("desert_edge", dict(sun=1, sky=1, dawn=0), dict(haze=.0012, haze_col=(.62, .52, .40)), N(("wind", .55))),
     "grey": ("desert_edge", dict(sun=0, sky=(.40, .45, .53), dawn=.30), dict(haze=.009, haze_col=(.27, .30, .34)), N(("wind", .55))),
-    "dune": ("dune_hut", dict(sun=1, sky=1, moon=0, lamp=1, gaps=1), dict(haze=.0016, haze_col=(.62, .40, .25)), N(("wind", .6))),
-    "duneN": ("dune_hut", dict(sun=0, sky=(.024, .050, .125), moon=1.0, lamp=flicker(3.0, .15, 4), gaps=0), dict(haze=.0025, haze_col=(.012, .020, .045)), N(("wind", .55), ("night", .4))),
-    "inside": ("dune_hut", dict(sun=.22, sky=.8, lamp=flicker(1.3, .14, 4), gaps=1.3), dict(expose=3.0, fog=.6), N(("room", .35), ("wind", .35))),
+    "dune": ("dune_hut", dict(sun=1, sky=1, moon=0, glim=0, lamp=1, gaps=1), dict(haze=.0016, haze_col=(.62, .40, .25)), N(("wind", .6))),
+    "duneN": ("dune_hut", dict(sun=0, sky=(.024, .050, .125), moon=(4.4, 5.2, 6.4), glim=flicker(1.0, .15, 4), lamp=flicker(3.0, .15, 4), gaps=0), dict(haze=.0025, haze_col=(.012, .020, .045)), N(("wind", .55), ("night", .4))),
+    "inside": ("dune_hut", dict(sun=.22, sky=.8, moon=0, glim=0, lamp=flicker(1.3, .14, 4), gaps=1.3), dict(expose=3.0, fog=.6), N(("room", .35), ("wind", .35))),
     "hall": ("palace_hall", dict(near=.62, mid=.62, far=.62, moon=.8), dict(fog=.35, fill=(.15, .115, .088)), N(("room", .55), ("drips", .16))),
     "garden": ("palace_garden", dict(moon=1, night=.9, lamps=.8, low=flicker(1.0, .10, 3)), dict(fill=(.085, .080, .080), haze=.0016, haze_col=(.02, .035, .07)), N(("night", .5), ("drips", .35), ("insects", .2))),
     "dining": ("palace_dining", dict(lamps=.62, candles=flicker(1.0, .12, 4), moon=.9), dict(fog=.3, fill=(.07, .055, .042)), N(("room", .5), ("fire", .12))),
@@ -111,7 +111,7 @@ class On(Cam):
 
 def AWAY(t):
     """The car of shot 99 leaves the tar and climbs over the sand: how far, how high."""
-    y = -2.0 + 1.1 * max(t - .5, 0) + .55 * max(t - .5, 0) ** 2; x = .55 + .10 * max(t - .5, 0) + .09 * max(t - .5, 0) ** 2; g = importlib.import_module("sets.desert_edge").ground; return y, max(.03, float(g(np.array([[x - .7, x + .7]] * 2), np.array([[y - 1.2] * 2, [y + 1.2] * 2])).mean())) if y > 1.4 else .03
+    y = -2.0 + 1.1 * max(t - .5, 0) + .55 * max(t - .5, 0) ** 2; x = .55 + .10 * max(t - .5, 0) + .09 * max(t - .5, 0) ** 2; g = importlib.import_module("sets.desert_edge").ground; return y, max(.03, float(g(np.array([[x - .7, x + .7]] * 2), np.array([[y - 1.2] * 2, [y + 1.2] * 2])).mean())) - .13 * ease((y - 1.4) / 1.5) if y > 1.4 else .03
 
 
 shots = []
@@ -409,7 +409,7 @@ two(843.45, FACE("bedu", .0, .02, (1.0, .92), .05, .6), bl=(.4, 4, 1.1), cl="cam
 sh(847.15, "hall", "throne", Cam(push=.35, hand=.2), [king((.15, 21.0), -20, "idle-talking", look=(-1.2, 19.4, 1.5)), hero((-1.15, 19.75), 165, "stand-calm", look=(.15, 21.0, 1.6))], things=[CROWN()], focus="king")
 sh(854.15, "edge", "tracks", Cam(push=.60, zoom=(.86, .80), hand=.15), lv=dict(sun=0, sky=(.035, .055, .12), dawn=0), haze=.004, haze_col=(.010, .016, .036), snd=[("night", 0, None, .4)], focus=14.0, aperture=.2, expose=1.7, things=[CARD((.55, -2.0, .03), 180, emit={"head": 1.5, "tail": 1.2})])
 FL8 = lightning(1.5, 3.1, 3.7, 5.6, v=1.0)
-sh(858.65, "duneN", "far", Cam(push=2.0, truck=-1.0, zoom=(.82, .78), hand=.2), things=[door(0)], lv=dict(sky=lambda t: tuple(v * (1 + 7 * FL8(t)) for v in (.024, .050, .125)), moon=lambda t: 1 + 5 * FL8(t), lamp=0), snd=[("dread", 0, None, .6), ("thunder", 1.8, None, .35), ("thunder", 4.1, None, .45), ("horse", 5.0, None, .15)], focus=60.0, aperture=.15, expose=1.5)
+sh(858.65, "duneN", "far", Cam(push=2.0, truck=-1.0, zoom=(.82, .78), hand=.2), things=[door(0)], lv=dict(sky=lambda t: tuple(v * (1 + 7 * FL8(t)) for v in (.024, .050, .125)), moon=lambda t: tuple(v * (1 + 4 * FL8(t)) for v in (3.6, 4.4, 5.6)), glim=0, lamp=0), snd=[("dread", 0, None, .6), ("thunder", 1.8, None, .35), ("thunder", 4.1, None, .45), ("horse", 5.0, None, .15)], focus=60.0, aperture=.15, expose=1.5)
 sh(868.95, "hall", "gate", On((-6.35, 12.4, .75), .0, .0, push=.45, start=(.0, -.2, .8), zoom=(.56, .48), hand=.2), [cat((-6.05, 11.75), 40, "idle-alert", look="camera")], snd=[("sting", .1, None, .25)], focus="cat")
 sh(874.50, "duneN", "path", Cam(push=.90, zoom=(.90, .84), hand=.2), things=[door(OPEN)], lv=dict(lamp=flicker(1.4, .3, 6), sky=(.05, .08, .16)), snd=[("dread", 0, None, .6)], focus=9.0, aperture=.3, expose=1.6)
 sh(881.90, "garden", "walk", Cam(truck=.25, push=.45, hand=.25), [king((-2.35, -3.2), 172, [(0, "walk-formal", (-2.05, .6))], look=None), hero((-1.70, -3.75), 174, [(0, "walk-relaxed", (-1.45, .2))], look=(-2.2, 1.0, 1.6))], things=[CROWN()], snd=[("steps", 0, None, .35)], focus="hero")
@@ -426,7 +426,7 @@ sh(1072.55, "hall", "throne", Cam(start=(-.10, .10, -.4), push=.40, truck=.20, h
 sh(1087.40, "garden", "lion", On((5.30, 3.5, 1.35), .0, .0, start=(.2, .02, .6), push=.55, zoom=(.62, .52), hand=.2), snd=[("low_hit", .2, None, .6)], focus=(5.30, 3.5, 1.35), aperture=.9)
 sh(1092.30, "garden", "lion", On((4.0, 2.85, 1.5), -.02, .22, push=.25, start=(-.10, .05, -.1), zoom=(.80, .74), hand=.25), [hero((4.35, 2.05), 150, "yes", look=(3.95, 3.2, 1.6)), king((3.75, 3.35), -30, "idle-listening", look=(3.25, 2.1, 1.5))], things=[CROWN()], focus="hero")
 sh(1095.85, "garden", "lion", On("king", .05, .24, push=.24, start=(.1, .05, .4), zoom=(.62, .56), hand=.2), [king((4.15, 3.15), -40, "idle-talking", look=(3.25, 2.1, 1.5))], things=[CROWN()])
-sh(1101.15, "garden", "lion", On((3.75, 3.2, 1.05), .28, .10, push=.25, start=(.0, .0, -.25), zoom=(1.0, .96), hand=.2), [hero((3.75, 2.05), 150, "sit-calm", look=[(0, (3.6, 4.5, 1.2)), (4.4, (5.3, 3.5, 1.3)), (6.4, (3.6, 4.5, 1.2))]), king((3.62, 4.55), 30, "sit-calm", look=(3.75, 2.05, 1.2))], things=[CROWN()], focus="hero")
+sh(1101.15, "garden", "lion", On((3.75, 3.2, 1.05), .28, .20, push=.25, start=(.0, .0, -.10), zoom=(.92, .88), hand=.2), [hero((3.75, 2.05), 150, "sit-calm", look=[(0, (3.6, 4.5, 1.2)), (4.4, (5.3, 3.5, 1.3)), (6.4, (3.6, 4.5, 1.2))]), king((3.62, 4.55), 30, "sit-calm", look=(3.75, 2.05, 1.2))], things=[CROWN()], focus="hero")
 sh(1109.60, "garden", "water", On((2.0, 1.1, 1.5), .10, .18, push=.40, rise=.10, start=(.1, -.1, .4), zoom=(.56, .48), hand=.15), [king((1.75, 1.6), -30, "idle-talking", look=(1.2, -2, 1.4)), hero((2.35, .75), 160, "idle-listening", look=(1.75, 1.6, 1.6))], things=[CROWN()], focus="king")
 sh(1118.35, "hut", "hero", On("hero", .0, .15, push=.22, zoom=(.70, .62), hand=.6), [sat(bend=STIFF, look=(-.3, .6, .5))], lv=dict(own=.2, day=.1), over=[veil((250, 206, 150), .55, .42)], snd=[("whoosh", 0, None, .35), ("heartbeat", 0, None, .5)])
 sh(1122.15, "hall", "arcade", On((-4.7, 3.6, 1.55), .0, .22, push=.45, start=(.0, .0, -.2), zoom=(.92, .84), hand=.2), [hero((-5.10, 3.3), 40, [(0, "stand-hands-pockets")], look=[(0, (-2, 9, 5)), (2.2, (-4.3, 4.1, 1.6))]), king((-4.25, 4.1), -45, "idle-talking", look=(-5.1, 3.3, 1.5))], things=[CROWN()], focus="hero")
@@ -457,7 +457,7 @@ sh(1234.35, "write", "desk", Cam(push=.40, truck=.05, hand=.2), [hero((1.06, .88
 table(1239.25, [sheet(notes("الأدلة", ["- تسجيل", "- صورة", "- شاهد"], -.8, 14, seed=15), .06, .0, .34, .45, -5)], [Thing("button", at=(-.23, -.03, .012), tilt=(-90, 0), s_=1.6)], cam=Cam(start=(.0, .05, .14), push=.06, hand=.3), snd=[("tick", .1, 2.5, .25)], lamp=.7)
 sh(1242.55, "write", "front", On("hero", -.05, .20, push=.25, zoom=(.74, .64), hand=.2), [hero((1.06, .88), 90, "sit-calm", look=[(0, (1.7, .86, .95)), (2.8, (1.1, 2.6, 1.6))])], pc=article("ليلة في قصر الرمال", -20, 9, body=9), snd=[("tick", .5, 5, .35)])
 END = S(1248.85) + .5
-sh(0, "duneN", "far", Cam(push=4.2, rise=.7, hand=.10), at=END, things=[door(0)], lv=dict(lamp=lambda t: flicker(3.2, .15, 4)(t) * ease((t - 1.2) / 1.2)), snd=[("low_hit", 1.3, None, .5)], focus=44.0, aperture=.15, expose=1.5)
+sh(0, "duneN", "far", Cam(push=4.2, rise=.7, hand=.10), at=END, things=[door(0)], lv=dict(glim=lambda t: flicker(1.0, .15, 4)(t) * ease((t - 1.2) / 1.2)), snd=[("low_hit", 1.3, None, .5)], focus=44.0, aperture=.15, expose=1.5)
 
 # ================================================================== words over the pictures
 L_ = lambda a, b, x, n=4.2, side="right": label(a, b, S(x) + .1, S(x) + .1 + n, side)   # noqa: E731

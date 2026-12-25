@@ -1,5 +1,5 @@
 """A small worn wooden hut alone between high dunes: outside in the last sun, inside bare boards and one small mat (film k08).
-Light groups: sun (low, from the left), sky, moon (for the night), lamp (an oil lamp inside), gaps (the light that comes in between the boards).
+Light groups: sun (low, from the left), sky, moon and glim (for the night: the light of the hut from outside), lamp (an oil lamp inside), gaps (the light that comes in between the boards).
 "match" = the same camera place as palace_hall "match" (inside, the camera looks along +y; the hut lies round 0, 0 with its door in the wall behind the camera)."""
 from kit import *
 from kit import _rot
@@ -66,5 +66,8 @@ def build(s):
     # tufts, a dead bush, stones outside
     scatter(s, "dry_branches_medium_01", [(-4.6, -6.6), (3.9, -5.9), (5.4, -10.2)], (.5, .9), seed=3, gz=lambda x, y: float(ground(np.array(x), np.array(y))), sink=.03)
     # light
-    s.world("qwantani_sunset_puresky", .55, "sky", turn=150, seen=.9); s.lamp("sun", (0, 0, 0), 5.2, "#ffb26a", size=.7, kind="SUN", to=(.88, .30, -.30)); s.lamp("moon", (0, 0, 0), .42, "#9db9ff", size=.8, kind="SUN", to=(-.70, -.34, -.60)); s.lamp("lamp", (-1.32, 1.18, .30), 16, "#ffb060", size=.03); s.lamp("gaps", (-X - 1.0, -.7, 1.9), 420, "#ffc48a", size=(4.6, 1.6), kind="AREA", to=(0, -.5, .7), actors=False)
+    s.world("qwantani_sunset_puresky", .55, "sky", turn=150, seen=.9); s.lamp("sun", (0, 0, 0), 5.2, "#ffb26a", size=.7, kind="SUN", to=(.88, .30, -.30)); s.lamp("moon", (0, 0, 0), .42, "#9db9ff", size=.8, kind="SUN", to=(-.70, -.34, -.60)); s.lamp("glim", (.05, Y0 - .75, 1.05), 22, "#ffab58", size=.35, actors=False)      # by night the lamp of the hut shows from far: through the slits, and on the sand before the door
+    for x, z0, z1 in ((.545, .08, 1.95), (-.445, .2, 1.9), (1.12, .3, 1.7), (-1.05, .15, 2.1), (-1.62, .5, 1.5)):
+        s.glow(s.box(x - .014, Y0 - .036, z0, x + .014, Y0 - .032, z1, s.plain("none", "#000000")), "glim", "#ffa24a", 14)
+    s.lamp("lamp", (-1.32, 1.18, .30), 16, "#ffb060", size=.03); s.lamp("gaps", (-X - 1.0, -.7, 1.9), 420, "#ffc48a", size=(4.6, 1.6), kind="AREA", to=(0, -.5, .7), actors=False)
     s.lamp("gaps", (0, -.5, H - .15), 26, "#ffcfa0", size=(2.4, 3.2), kind="AREA", to=(0, -.5, 0))
