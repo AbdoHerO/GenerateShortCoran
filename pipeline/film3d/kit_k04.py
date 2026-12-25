@@ -224,7 +224,7 @@ def mirror_world(s, plane, keep=lambda o: True, layer="mirror"):
     M = Matrix.Translation((2 * plane, 0, 0)) @ Matrix.Scale(-1, 4, (1, 0, 0)); bpy.context.view_layer.update()
     for o in [o for obs in list(s.layers.values()) for o in obs]:
         if keep(o):
-            c = o.copy(); s.add(c, layer); c.matrix_world = M @ o.matrix_world
+            low = {"floor": -.004, "ceiling": .004}.get(o.name.split(".")[0], 0); c = o.copy(); s.add(c, layer); c.matrix_world = Matrix.Translation((0, 0, low)) @ M @ o.matrix_world   # never in one plane with the real floor: it would shine through in black spots
             if o.lightgroup:
                 c.lightgroup = o.lightgroup
     for l in list(s.lights):

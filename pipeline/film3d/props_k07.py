@@ -38,9 +38,9 @@ def tracker(s):
 
 
 def device(s):
-    """A thin strange box with a keypad frame and loose wires (what the man carried to the bank), 17 cm; no detail of any use."""
+    """A thin strange box with a small screen and a cable (what the man carried to the bank), 17 cm; no detail of any use."""
     from kit_k07 import pipes, slab
-    b, m = s.plain("dbox", "#22252a", .4), s.plain("dmet", "#8f9499", .3, .8); slab(s, (.17, .10, .022), (0, 0, 0), 0, b, bevel=.006); slab(s, (.15, .035, .004), (0, .018, .022), 0, m, bevel=.001); slab(s, (.05, .020, .003), (-.045, -.026, .022), 0, s.plain("dglass", "#0d3a2c", .15)); slab(s, (.007, .007, .003), (.06, -.028, .022), 0, s.plain("tlamp", "#ff2a18", .3)); pipes(s, [(np.array([(.08, -.03 + i * .012, .010), (.11, -.04 + i * .018, .018), (.13, .0 + i * .02, .004), (.15, .03 - i * .03, .003)]), np.full(4, .0017)) for i in range(3)], s.plain("dwire", "#a8322a", .5), "back", 6, "wire")
+    b, m = s.plain("dbox", "#22252a", .4), s.plain("dmet", "#8f9499", .3, .8); slab(s, (.17, .10, .022), (0, 0, 0), 0, b, bevel=.006); slab(s, (.15, .035, .004), (0, .018, .022), 0, m, bevel=.001); slab(s, (.05, .020, .003), (-.045, -.026, .022), 0, s.plain("dglass", "#0d3a2c", .15)); slab(s, (.007, .007, .003), (.06, -.028, .022), 0, s.plain("tlamp", "#ff2a18", .3)); pipes(s, [(np.array([(.08, -.03 + i * .012, .010), (.11, -.04 + i * .018, .018), (.13, .0 + i * .02, .004), (.15, .03 - i * .03, .003)]), np.full(4, .0017)) for i in range(1)], s.plain("dwire", "#24262b", .5), "back", 6, "wire")
 
 
 def pawn(col):
