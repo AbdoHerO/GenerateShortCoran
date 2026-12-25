@@ -24,6 +24,61 @@
    "series_en": "Horror Stories",
    "credit": "يرويها علي التميمي",
    "credit_en": "Told by Ali Al-Tamimi"
+  },
+  {
+   "id": "j08",
+   "start": 68.4,
+   "end": 299.28,
+   "cut": [],
+   "title": "وصية منيرة",
+   "style": "diorama_3d",
+   "idea": "Buraydah, year 1282 of the Hijra: Munira leaves a third of what she owns for bread for the poor, and generations later people learn what became of it.",
+   "series": "قصص حقيقية",
+   "series_en": "True Stories",
+   "credit": "يرويها علي التميمي",
+   "credit_en": "Told by Ali Al-Tamimi",
+   "snapped": true,
+   "duration": 230.88
+  },
+  {
+   "id": "j09",
+   "start": 301.95,
+   "end": 606.8,
+   "cut": [
+    [
+     305.95,
+     308.36
+    ]
+   ],
+   "title": "الذبابة والساعة",
+   "style": "diorama_3d",
+   "idea": "A traveller's watch stops far from home; a repairer, a tiny part and a fly decide the rest.",
+   "series": "قصص حقيقية",
+   "series_en": "True Stories",
+   "credit": "يرويها علي التميمي",
+   "credit_en": "Told by Ali Al-Tamimi",
+   "snapped": true,
+   "duration": 303.4
+  },
+  {
+   "id": "j10",
+   "start": 1196.8,
+   "end": 1541.19,
+   "cut": [
+    [
+     1252.53,
+     1254.96
+    ]
+   ],
+   "title": "وشاية عند الخليفة",
+   "style": "shadow_play",
+   "idea": "Al-Mansur is angry with an old man, and ar-Rabi', his servant, finds a small honest trick to get him out.",
+   "series": "قصص حقيقية",
+   "series_en": "True Stories",
+   "credit": "يرويها علي التميمي",
+   "credit_en": "Told by Ali Al-Tamimi",
+   "snapped": true,
+   "duration": 341.96
   }
  ]
 }

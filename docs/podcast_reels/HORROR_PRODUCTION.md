@@ -3,14 +3,30 @@
 Owner request 2026-12-24. Six recordings of a storyteller (owner's Drive folder; the link stays out of this public repo) → one **desktop film (16:9)** each for
 YouTube's Videos tab, with the original voice, animated scenes, quiet self-made sound effects, the brand, and Creative Hub **drafts**. No reels.
 
-| id | project | recording | length | state |
+Each recording holds one to four stories told one after the other, so there is **one film per story**: the horror story of each recording in the series « قصص رعب »
+(j01–j06), the others in the series « قصص حقيقية » as extra desktop films (j07–j15). The owner can still ask for one video per recording: the films of a recording then
+only need to be joined. State of every id: `python pipeline/tales_progress.py`; what is on the Hub: `publish/ledger_podcast.json`.
+
+| id | project | recording | film | title and what is special |
 |---|---|---|---|---|
-| j01 | `stories_ifrit` | 114 | 23.9 min → film 18.8 min | «سجن القلعة المهجورة» |
-| j02 | `stories_taxi` | 141 | 33.9 min | |
-| j03 | `stories_sahra` | 163 | 29.4 min → film 9.4 min | «النور الذي يبتعد»: only the horror story of this recording; its three other stories (an endowment in Buraydah, the watch and the fly, al-Mansur and the old man) can become a film of their own (`j07`) |
-| j04 | `stories_sham` | 306 | ? | the file on Drive is empty (4 bytes): the owner must upload it again |
-| j05 | `stories_e318` | 318 | 28.5 min | |
-| j06 | `stories_aras` | gn | 38.6 min | |
+| j01 | `stories_ifrit` | 114 | 18.8 min | «سجن القلعة»: Iraq 1996, the deserted fort |
+| j02 | `stories_taxi` | 141 | 7.3 min | «راكب المقعد المجاور»: the passenger in the taxi (no animal and no change of shape is shown) |
+| j03 | `stories_sahra` | 163 | 9.4 min | «النور الذي يبتعد»: the driver and the light in the desert |
+| j04 | `stories_sham` | 306 | ? | **the file on Drive is empty (4 bytes): the owner must upload it again** |
+| j05 | `stories_e318` | 318 | 5.8 min | «نافذة الحصن»: a heart that turns; the added end (the woman's conversion) has no source and is cut; **a scholar must look at it** |
+| j06 | `stories_aras` | gn | 11.3 min | «عرس خلف الجبل» (shadow theatre): the piper and the sack of coal |
+| j07 | `stories_taxi` | 141 | 6.9 min | «دعاء العجوز»: the taxi driver and the old woman |
+| j08 | `stories_sahra` | 163 | 3.8 min | «وصية منيرة»: a small shop as an endowment for 160 years |
+| j09 | `stories_sahra` | 163 | 5 min | «الذبابة والساعة»: the watch repairer and the fly |
+| j10 | `stories_sahra` | 163 | 5.7 min | «وشاية عند الخليفة»: al-Mansur and the old man |
+| j11 | `stories_e318` | 318 | 4.7 min | «رسالة إلى كينيا»: a scholar's letter for a boy (no scholar is drawn) |
+| j12 | `stories_e318` | 318 | 8.5 min | «ضيف على العشاء»: the mother in Ma'an and the judge |
+| j13 | `stories_e318` | 318 | 4.9 min | «غلام في مجلس مالك»: Hisham ibn Ammar (Imam Malik is not drawn) |
+| j14 | `stories_aras` | gn | 10.7 min | «كنز تحت المربط»: the dream of the treasure in Iraq |
+| j15 | `stories_aras` | gn | 7 min | «الشايب والسارق»: the old trader and the thief |
+
+Several stories share one project: `data/podcast/<project>/api/` belongs to the first clip of `clips.json`, the others have `api/<id>/`; the words of the whole recording
+are copied as `clips/<id>.words.json`.
 
 ## Rules for this job
 - **Usage:** at **90 %** of the five-hour window stop the token work, leave renders running, schedule the resume at the reset + 1 minute, keep one pending resume.
@@ -27,4 +43,4 @@ YouTube's Videos tab, with the original voice, animated scenes, quiet self-made 
 
 Narrator of 114 and 163: **Ali Al-Tamimi** (credit «يرويها علي التميمي»); series on the cover «قصص رعب» (`series` in `clips.json`). `idea`, copy and labels never carry the family name of the person whose story it is.
 
-New for these films: the places `fort`, `cell`, `shelter` (`style_25d_dark.js`), men's `look` 5 soldier, 6 shirt and trousers, 7 officer, the prop `truck` (camel lorry), standing lanterns, beat and scene field `fear`, the 2.5D saloon car with `look`, `"sound"` cues (`tales_sound.py`), `"only": "wide"`.
+New for these films: the places `fort`, `castle` (a historic castle with a high lit window), `cell`, `shelter` (`style_25d_dark.js`), men's `look` 5 soldier, 6 shirt and trousers, 7 officer, the prop `truck` (camel lorry), standing lanterns, beat and scene field `fear`, the 2.5D saloon car with `look`, `"sound"` cues (`tales_sound.py`), `"only": "wide"`. In the shadow style: `coal` (a sack whose coal turns to gold) and `mizmar` (a reed pipe).

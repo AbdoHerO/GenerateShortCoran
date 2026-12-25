@@ -487,6 +487,8 @@ works, the 5 styles).
     (`plan-2026-12-26_2027-01-06_stories.json`), e04 on 7 Jan (`plan-2027-01-07_2027-01-07_stories.json`). The other 23 wait for the owner's decisions
     (`docs/podcast_reels/STORIES_REVIEW.md`): the script refuses them unless `--decided` names them. A reel longer than 180 s is
     not a Short and is left off YouTube.
+  - **Horror stories and more true stories as desktop films (owner, 2026-12-24):** 16:9 only, for YouTube, ids `j01`–`j15`, one film per story of six recordings.
+    State, steps, titles: `docs/podcast_reels/HORROR_PRODUCTION.md`; direction: `HORROR_STORYBOARD.md`. Drafts; publishing waits for the owner.
 - **Problems:**
   - 401: the token is wrong. Stop and tell the owner.
   - 403: not allowed. Report what was refused.

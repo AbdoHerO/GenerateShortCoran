@@ -16,7 +16,7 @@ CAT = json.loads((ROOT / "renderer" / "js" / "podcast_catalog.json").read_text(e
 CINE_CAT = json.loads((ROOT / "renderer" / "js" / "cine" / "catalog.json").read_text(encoding="utf-8"))
 HAND_PROPS = {"misbaha", "phone", "book", "cup", "money", "gift", "contract", "key", "ball", "bag", "balloon", "lightbulb", "heart", "crown", "glass",
               "toolbox", "dallah", "laptop", "sword", "shield", "stones", "calendar", "hourglass", "trophy", "magnet", "puzzle", "lock", "chain",
-              "baby", "bread", "dates", "basket", "envelope", "photo", "scroll", "flowers", "cloak", "royal_cloak", "ring", "purse", "handbag", "honey", "medicine", "tray", "oil_lamp", "censer", "water_jar", "firewood", "shovel", "crutches", "bucket", "packet", "helmet", "dough"}
+              "baby", "bread", "dates", "basket", "envelope", "photo", "scroll", "flowers", "cloak", "royal_cloak", "ring", "purse", "handbag", "honey", "medicine", "tray", "oil_lamp", "censer", "water_jar", "firewood", "shovel", "crutches", "bucket", "packet", "helmet", "dough", "coal", "mizmar"}
 FEMALE = {"woman", "elder_woman", "girl"}
 DIAC = re.compile("[\u064B-\u0652\u0670]")
 norm = lambda w: re.sub(r"[^\u0621-\u064A]", "", w)
@@ -114,6 +114,7 @@ def verify(cid, project=None, facts=None):
         if sc.get("set") not in CAT["sets"]: E(f"scene {i}: set {sc.get('set')}")
         if sc.get("set") in ("fort", "castle", "cell", "shelter") and sb.get("style") != "cinematic_25d": E(f"scene {i}: the place {sc['set']} exists only in the 2.5D style")
         if sc.get("mood", "day") not in CAT["moods"]: E(f"scene {i}: mood {sc.get('mood')}")
+        if "blackout" in (sc.get("mood"), *(b.get("to") for b in sc.get("beats", []) if b.get("do") == "mood")) and sb.get("style") != "cinematic_25d": E(f"scene {i}: the mood blackout exists only in the 2.5D style")
         if sc.get("transition", "cut") not in CAT["transitions"]: E(f"scene {i}: transition {sc.get('transition')}")
         times.append(t0)
         for a in sc.get("cast", {}):
