@@ -290,3 +290,4 @@ it; **accepted by the owner (23 Dec 13:37) for this verse only** (`VERSE_EQUIVAL
 - 23:58: **Ibrahim Part 4 YouTube exported and accepted** (54 s, 9 min, -15.5 LUFS, peak -2.5 dBFS, narration 97-100 %, no verse text, pictures seen). `video ibrahim 6` renders since 23:56; 8 films of 14 done.
 - 00:04 (25 Dec): **Ibrahim Part 6 with recitation exported and accepted** (46 s, 6 min, -16.0 LUFS, peak -3.6 dBFS, narration 99-100 %, pictures seen). `videoyt ibrahim 6` renders since 00:03; 9 films of 14 done.
 - 00:11: **Ibrahim Part 6 YouTube exported and accepted** (41 s, 6 min, -16.4 LUFS, peak -3.4 dBFS, narration 96-100 %, no verse text, pictures seen). `video ibrahim 7` renders since 00:10; 10 films of 14 done.
+- 00:21: **Ibrahim Part 7 with recitation exported and accepted** (77 s, 10 min, -15.4 LUFS, peak -2.3 dBFS, narration 98-99 %, pictures seen). `videoyt ibrahim 7` renders since 00:20; 11 films of 14 done. Upload rehearsal of the finished parts starts.
