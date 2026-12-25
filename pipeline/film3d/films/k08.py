@@ -79,7 +79,7 @@ class On(Cam):
         if not hasattr(w, "state"):
             return np.array(w, float)
         if s.off is None:                                          # where the head is above the place he stands on, at the start
-            w.world(.05); h = w.bone("head"); s.off = h[:3, 3] + [0, 0, .07 * w.scale if w.kind == "moves" else 0] - w.state(.05)[2]
+            lk, w.look = w.look, None; w.world(.05); w.look = lk; h = w.bone("head"); s.off = h[:3, 3] + [0, 0, .07 * w.scale if w.kind == "moves" else 0] - w.state(.05)[2]
         return (sum(w.state(max(t + q, 0))[2] for q in (-.5, -.25, 0, .25, .5)) / 5 if s.follow else w.state(.05)[2]) + s.off
 
     def at(s, pl, t, d, dist, seed):
