@@ -6,7 +6,7 @@ EXPOSURE, FLOOR, CENTRE, RADIUS = 1.5, 0.0, (0.0, 3.0, 1.0), 13.0
 SHOTS = {
     "valley": ((-9.5, -13.5, 3.0), (2.5, 9.0, 1.7), 40, 1.2),
     "front": ((-3.3, -.4, 1.6), (.9, 7.0, 1.3), 40, 1.22),
-    "yard": ((5.8, 3.4, 1.55), (-7.5, -6.5, 1.1), 40, 1.22),
+    "yard": ((4.6, 2.9, 1.55), (-7.5, -6.5, 1.15), 40, 1.22),
 }
 PROBES = [(x, y) for x in (-6, -3, -.6, 1.6, 4.4) for y in (-7, -3.5, -.4, 2.4, 5.2)] + [(.55, 6.3), (-9, -9)]
 way = lambda y: .55 - 3.2 * np.clip((3.5 - np.asarray(y, float)) / 14, 0, 1.6) ** 1.3   # noqa: E731
@@ -36,7 +36,7 @@ def clay_box(s, x0, y0, x1, y1, h, mat, holes=(), seed=1, z0=-.3, t=.38):
 
 
 def build(s):
-    field(s, ground, -120, 130, -34, 190, s.pbr("rocky_trail_02", 5.0, "#c7ab86", key="hillsoil", bump=.9), 1.0); field(s, lambda x, y: ground(x, y) + .02, -22, 22, -22, 22, s.pbr("dry_ground_rocks", 3.0, "#bfa27c", key="nearsoil", bump=.9), .28)
+    field(s, ground, -120, 130, -34, 190, s.pbr("rocky_trail_02", 5.0, "#b8a488", key="hillsoil", bump=.9), 1.0); field(s, lambda x, y: ground(x, y) + .02, -22, 22, -22, 22, s.pbr("dry_ground_rocks", 3.0, "#b3a083", key="nearsoil", bump=.9), .28)
     clay = s.pbr("clay_plaster", 2.4, "#b98f69", key="clay", bump=.9); clay_box(s, -2.4, 7.0, 3.4, 11.2, 2.75, clay, [(.12, 1.02, -.3, 2.02), (-1.55, -.95, 1.15, 1.75), (2.0, 2.5, 1.2, 1.7)]); clay_box(s, 3.2, 7.9, 6.2, 11.0, 2.15, clay, [(4.3, 5.1, -.3, 1.75)], seed=2)
     wood_ = s.pbr("rough_wood", .9, "#7a5a3e", key="oldwood", bump=.8); pipes(s, [(np.array([(x, 6.72, 2.36), (x, 7.2, 2.38)]), np.array([.05, .055])) for x in np.arange(-2.0, 3.3, .62)], wood_, "house", 10, "beams"); pipes(s, [(np.array([(x, 7.62, 1.84), (x, 8.0, 1.85)]), np.array([.04, .045])) for x in np.arange(3.6, 6.1, .6)], wood_, "house", 10, "beams")
     for a, b in ((.08, .16), (.98, 1.06)):

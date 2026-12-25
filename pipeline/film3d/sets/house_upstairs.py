@@ -43,7 +43,7 @@ def build(s):
     for y, z, w, h, c in ((-3.3, 1.45, .5, .7, "#3f5d73"), (-.55, 1.55, .42, .6, "#8c4a35")):                                  # posters (colours only)
         slab(s, (.008, w, h), (-5.99, y, z), 0, s.plain("post" + c, c, .7)); slab(s, (.010, w * .8, h * .35), (-5.988, y, z + h * .45), 0, s.plain("post2" + c, "#b9a67c", .7))
     # light from outside
-    s.world("#a9c4e6", 1.6, "day", seen=.9); s.lamp("day", (0, -.4, 2.6), 26, "#ffe9cc", size=.8, kind="AREA", to=(0, -.4, 0)); s.lamp("day", (0, -9.6, 2.4), 420, "#ffe2b8", size=1.0, kind="AREA", to=(0, -5, 0)); s.lamp("day", (-7.4, -2.2, 2.6), 520, "#ffe2b8", size=1.0, kind="AREA", to=(-3.5, -2.0, .2))
+    s.world("#a9c4e6", 1.6, "day", seen=.9); s.lamp("day", (0, -.4, 2.6), 40, "#ffe9cc", size=.8, kind="AREA", to=(0, -.4, 0)); s.lamp("day", (-3.7, -2.0, 2.62), 85, "#f4ead8", size=1.6, kind="AREA", to=(-3.7, -2.0, 0)); s.lamp("day", (.1, 4.5, 2.45), 22, "#eef2ee", size=.7, kind="AREA", to=(.1, 4.6, 0)); s.lamp("day", (0, -9.6, 2.4), 420, "#ffe2b8", size=1.0, kind="AREA", to=(0, -5, 0)); s.lamp("day", (-7.4, -2.2, 2.6), 520, "#ffe2b8", size=1.0, kind="AREA", to=(-3.5, -2.0, .2))
     s.lamp("moon", (-9.5, -.9, 4.6), 900, "#8fb2ff", size=.3, kind="SPOT", to=(-4.4, -2.55, .4), angle=24); s.lamp("moon", (.8, -12.5, 5.0), 700, "#8fb2ff", size=.3, kind="SPOT", to=(-.1, -5.0, .2), angle=24); s.lamp("moon", (-4.0, 5.6, 3.6), 160, "#8fb2ff", size=.2, kind="SPOT", to=(.3, 4.7, .9), angle=30)
     def keep(o):                                                   # what the mirror shows: the bathroom without the wall it hangs on
         import mathutils

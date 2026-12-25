@@ -5,6 +5,7 @@ A picture is drawn again only when its key changes (a letter typed, a line more)
 import functools
 import json
 import math
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -17,6 +18,11 @@ MONO = MONO if Path(MONO).exists() else "/usr/share/fonts/truetype/dejavu/DejaVu
 
 
 @functools.lru_cache(None)
+def same(v):
+    """A fingerprint that stays the same in every run (Python's own hash() does not: the drawn shots would never be found again)."""
+    return zlib.crc32(repr(v).encode())
+
+
 def font(n, s):
     return ImageFont.truetype(MONO if n == "mono" else str(F / {"key": "Tajawal-ExtraBold.ttf", "text": "Tajawal-Bold.ttf", "small": "Tajawal-Medium.ttf", "hand": "ArefRuqaa-Regular.ttf", "title": "ArefRuqaa-Bold.ttf", "latin": "Montserrat-SemiBold.ttf"}[n]), s, layout_engine=ImageFont.Layout.RAQM)
 
@@ -94,7 +100,7 @@ def message(text, t0=0.6, rate=14.0, size=(1024, 640), col=(255, 74, 58), bg=(6,
                     X = x - w - fs * .45 if ar(q) else x + w + fs * .1; d.rectangle((X, y + fs * .12, X + fs * .3, y + fs * 1.02), fill=col)
                 y += H
             return glow(crt_lines(im), 12, .9)
-        return (f"msg{hash(text)}{size}{col}{n}{b}", mk)
+        return (f"msg{same(text)}{size}{col}{n}{b}", mk)
     return f
 
 
@@ -137,7 +143,7 @@ def window98(text, title_="", t0=.5, rate=16.0, size=(800, 640), fs=40, button="
                     y += int(fs * 1.55)
                 d.rectangle((x0 + 40, y1 - 66, x0 + 200, y1 - 22), fill=(206, 206, 206), outline=(60, 60, 60)); put(d, (x0 + 120, y1 - 62), button, font("text", 26), (20, 20, 20), "ma")
             return im
-        return (f"w98{hash(text)}{op}{n}", mk)
+        return (f"w98{same(text)}{op}{n}", mk)
     return f
 
 
@@ -162,7 +168,8 @@ def phone(text, who="رقم مجهول", t0=.5, size=(480, 1032), bg=(12, 14, 20
         s = min(max(int((t - t0) / .35 * 6), 0), 6); ring = int(t * 3) % 2 if call else 0
 
         def mk():
-            im = Image.new("RGB", size, bg); d = ImageDraw.Draw(im); W, H = size; g = Image.linear_gradient("L").resize(size); im.paste(Image.new("RGB", size, (28, 34, 58)), mask=g.point(lambda v: v // 2)); d = ImageDraw.Draw(im); d.text((W / 2, 130), time_, font=font("latin", 100), fill=(235, 238, 245), anchor="ma")
+            W, H = size; y, x = np.mgrid[0:H, 0:W]; k = (y / H)[..., None]; c = np.array([20, 30, 74.0]) * (1 - k) + np.array([92, 52, 104.0]) * k      # a wallpaper: night above, a glow below
+            c = c + np.array([90, 60, 40.0]) * np.exp(-((x / W - .5) ** 2 * 3 + (y / H - 1.02) ** 2 * 14))[..., None]; im = Image.fromarray(np.clip(c * (sum(bg) / 46), 0, 255).astype("u1")); d = ImageDraw.Draw(im); d.text((W / 2, 130), time_, font=font("latin", 100), fill=(235, 238, 245), anchor="ma")
             if call:
                 put(d, (W / 2, 330), who, font("key", 58), (245, 245, 250), "ma"); [d.ellipse((W * x - 58, H * .78 - 58, W * x + 58, H * .78 + 58), fill=c) for x, c in ((.27, (205, 48, 44)), (.73, (58, 186, 92) if ring else (44, 146, 72)))]
             elif s:
@@ -171,7 +178,7 @@ def phone(text, who="رقم مجهول", t0=.5, size=(480, 1032), bg=(12, 14, 20
                     put(e, (W1 - 60, yy), q, font("text", fs), (18, 20, 28)); yy += int(fs * 1.45)
                 im.paste(b, (28, y), b)
             return im
-        return (f"ph{hash(text)}{who}{s}{ring}{time_}", mk)
+        return (f"ph{same(text)}{who}{s}{ring}{time_}", mk)
     return f
 
 
@@ -215,7 +222,7 @@ def letter(text, size=(840, 1184), fs=64, font_="hand", col=(38, 30, 34), t0=0.0
                     put(d, (W * .9 if align == "ra" else W / 2 if align == "ma" else W * .1, y), p, font(font_, fs), 255, align)
                 y += fs * lh
             im.paste(Image.new("RGB", size, col), mask=ImageChops.multiply(ink, paper(*size, (255, 255, 255), seed + 5, .2).convert("L"))); return im
-        return (f"let{hash(text)}{size}{font_}{fs}{n}{seed}", mk)
+        return (f"let{same(text)}{size}{font_}{fs}{n}{seed}", mk)
     return f
 
 
@@ -313,7 +320,7 @@ def world(lon=10, lat=22, span=300, size=(1280, 720), style="dark", points=(), l
                 if k:
                     r = 9 * k; e = r + 7 + 4 * b; d.ellipse((x[0] - e, x[1] - e, x[0] + e, x[1] + e), outline=tuple(int(c * .6) for c in C["hot"]), width=3); d.ellipse((x[0] - r, x[1] - r, x[0] + r, x[1] + r), fill=C["hot"]); n and k == 1 and put(d, (x[0], x[1] - fs * 1.75), n, font("key", fs), C["ink"], "ma")
             return glow(im, 6, .35) if style == "dark" else im
-        return (f"map{lon}{lat}{span}{style}{hash(tuple(points))}{q}{b}", mk)
+        return (f"map{lon}{lat}{span}{style}{same(tuple(points))}{q}{b}", mk)
     return f
 
 
@@ -333,4 +340,4 @@ def newspaper(head, sub="", name="THE DAILY NEWS", date="", size=(900, 1180), se
             while yy < H - 50:
                 x = 50 + c * (cw + 20); d.rectangle((x, yy, x + cw * (r.uniform(.4, .8) if r.random() < .14 else 1), yy + 6), fill=(112, 104, 92)); yy += 15
         return im
-    return lambda t: (f"news{hash(head)}{seed}", mk)
+    return lambda t: (f"news{same(head)}{seed}", mk)

@@ -16,7 +16,7 @@ def beams(s, x0, x1, y0, y1, h, mat, step=.55, layer="back"):
     pipes(s, [(np.stack([np.linspace(x0, x1, 6), np.full(6, y), h + .015 * np.sin(np.arange(6) * 2 + y)], -1), np.full(6, .055 + .008 * math.sin(y * 7))) for y in np.arange(y0 + .3, y1, step)], mat, layer, 12, "beam")
 
 
-def mat_(s, x0, y0, x1, y1, col, key, layer="back", z=.012, tex="fabric_pattern_05", size=.8):
+def mat_(s, x0, y0, x1, y1, col, key, layer="back", z=.012, tex="floral_jacquard", size=.8):
     s.cloth(x0, y0, x1, y1, z, s.pbr(tex, size, col, key=key), layer, drop=0, wave=.006, thick=.010)
 
 
@@ -25,15 +25,15 @@ def build(s):
     reed = s.pbr("riet_01", 1.2, "#b89a6c", key="reed"); bw = s.pbr("bark_brown_02", .8, "#8a6f52", key="beamwood"); earth = s.pbr("dirt_floor", 2.2, "#a98862", key="earth", bump=.6)
     # the room of the old man
     s.room(0, 0, 5.0, 4.6, 2.5, wall=clay("#b48c66", "clayA"), floor=earth, ceil=reed, holes={"e": [(1.0, 1.55, 1.25, 1.85)], "s": [(.55, 1.45, 0, 1.98)]}, skirting=None); beams(s, 0, 5.0, 0, 4.6, 2.42, bw); doorway(s, 4.0, -.06, .90, 1.98, col="#5a402a"); window(s, 3.05, 3.60, 1.25, 1.85, 5.0, axis="y", frame="#5a402a", glass=False, bars=1)
-    mat_(s, .35, 1.9, 2.6, 4.4, "#a4553a", "matA"); mat_(s, 1.9, .9, 3.5, 2.7, "#7f6b46", "matB", z=.020, tex="hessian_230"); s.box(.15, 3.05, .0, 1.75, 4.45, .16, s.pbr("fabric_pattern_07", .7, "#6d2f27", key="seatA"), "seat", .05); s.cloth(.25, 3.15, 1.6, 4.3, .17, s.pbr("wool_boucle", .5, "#cdbfa3", key="fleece"), "seat", drop=.05, wave=.05, seed=4)
+    mat_(s, .35, 1.9, 2.6, 4.4, "#a4553a", "matA"); mat_(s, 1.9, .9, 3.5, 2.7, "#7f6b46", "matB", z=.020, tex="hessian_230"); s.box(.15, 3.05, .0, 1.75, 4.45, .16, s.pbr("floral_jacquard", .7, "#6d2f27", key="seatA"), "seat", .05); s.cloth(.25, 3.15, 1.6, 4.3, .17, s.pbr("wool_boucle", .5, "#cdbfa3", key="fleece"), "seat", drop=.05, wave=.05, seed=4)
     for x, y, a, c, t in ((.42, 4.28, 20, "#8d4430", 74), (1.0, 4.36, 2, "#c9a25a", 76), (1.52, 4.33, -10, "#4c5a4a", 74), (.25, 3.55, 88, "#7a2b22", 74)):
         s.pillow(x, y, .30, .56, .42, .16, rz=a, mat=s.pbr("quatrefoil_jacquard_fabric", .5, c, key="cuA" + c), layer="seat", tilt=t)
     round_table(s, 2.02, 3.10, .30, .24, "seat", "#6b4529"); lathe(s, [(.02, 0), (.075, .005), (.03, .05), (.035, .07), (.085, .10), (.095, .15), (.085, .155), (.07, .12)], (2.02, 3.10, .24), s.plain("brass", "#9a7430", .3, .9), "seat", 32); e = [slab(s, (.016, .014, .012), (2.02 + .045 * math.cos(i * 2.4) * (i / 14) ** .5, 3.10 + .045 * math.sin(i * 2.4) * (i / 14) ** .5, .365), i * 31, None, "seat") for i in range(15)]; s.glow(e, "ember", "#ff5a1c", 14); s.lamp("ember", (2.02, 3.10, .43), 2.2, "#ff8436", size=.04)
     s.put("vintage_oil_lamp", .30, 2.75, .0, rz=20, h=.34, layer="seat"); s.lamp("lamp", (.42, 2.72, .36), 17, "#ffb060", size=.05); s.put("tea_set_01", 2.55, 3.72, .025, rz=140, s=.62, layer="seat")
     for i, (x, h) in enumerate(((.4, .34), (.78, .26), (1.15, .38), (1.55, .24))):                      # jars in a niche shelf
         lathe(s, [(.02, 0), (h * .30, .01), (h * .42, h * .4), (h * .26, h * .8), (h * .20, h * .86), (h * .24, h)], (4.55 - .02 * i, 4.35 - x * .85, .0), s.pbr("clay_plaster", .6, ("#a8633f", "#7d8a78", "#b98f69", "#8a4a34")[i], key=f"jar{i}"), "back", 28)
-    s.box(4.42, 3.0, 1.05, 4.98, 4.5, 1.09, s.pbr("rough_wood", .9, "#7a5a3e", key="oldwood"), "back", .006); [s.put("ceramic_vase_01", 4.75, 3.2 + .32 * i, 1.09, h=.14 + .03 * (i % 2)) for i in range(4)]; curtain(s, 2.35, 3.2, .1, 2.2, 4.5, s.pbr("fabric_pattern_07", .9, "#8c5a3a", key="hang"), folds=5, depth=.04, seed=4)
-    s.box(1.0, .06, 0, 3.05, .46, .36, clay("#a88160", "clayB"), "back", .04); s.cloth(1.02, .08, 3.03, .47, .375, s.pbr("fabric_pattern_05", .6, "#8a6b4c", key="benchcl"), "back", drop=.10, wave=.02); s.box(4.55, 1.15, 0, 4.95, 2.9, .36, clay("#a88160", "clayB"), "back", .04)
+    s.box(4.42, 3.0, 1.05, 4.98, 4.5, 1.09, s.pbr("rough_wood", .9, "#7a5a3e", key="oldwood"), "back", .006); [s.put("ceramic_vase_01", 4.75, 3.2 + .32 * i, 1.09, h=.14 + .03 * (i % 2)) for i in range(4)]; curtain(s, 2.35, 3.2, .1, 2.2, 4.5, s.pbr("floral_jacquard", .9, "#8c5a3a", key="hang"), folds=5, depth=.04, seed=4)
+    s.box(1.0, .06, 0, 3.05, .46, .36, clay("#a88160", "clayB"), "back", .04); s.cloth(1.02, .08, 3.03, .47, .375, s.pbr("floral_jacquard", .6, "#8a6b4c", key="benchcl"), "back", drop=.10, wave=.02); s.box(4.55, 1.15, 0, 4.95, 2.9, .36, clay("#a88160", "clayB"), "back", .04)
     # the guest room
     G = 6.0; s.room(G, 0, 10.6, 4.4, 2.5, wall=clay("#c2a27c", "clayC"), floor=earth, ceil=reed, holes={"s": [(1.4, 2.3, 0, 1.98)], "w": [(1.7, 2.3, 1.2, 1.8)]}, skirting=None); beams(s, G, 10.6, 0, 4.4, 2.42, bw); doorway(s, 8.75, -.06, .90, 1.98, col="#5a402a"); window(s, 1.7, 2.3, 1.2, 1.8, 6.0, axis="y", depth=-.12, frame="#5a402a", bars=1)
     mat_(s, 6.25, .55, 9.9, 3.9, "#8d7a52", "matC", tex="hessian_230"); q = lambda c, k: s.pbr("cotton_jersey", .7, c, key=k)   # noqa: E731

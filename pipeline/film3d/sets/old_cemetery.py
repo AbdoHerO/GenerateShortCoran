@@ -41,7 +41,7 @@ def build(s):
     lime = s.pbr("white_rough_plaster", 1.6, "#cfc7b6", key="lime", bump=.6)
     for x in (GATE - 1.62, GATE + 1.62):
         slab(s, (.46, .46, 2.15), (x, -6.5, -.1), 0, lime, "mid", .03); slab(s, (.58, .58, .10), (x, -6.5, 2.05), 0, lime, "mid", .02); s.mesh("cap", [(x - .23, -6.73, 2.15), (x + .23, -6.73, 2.15), (x + .23, -6.27, 2.15), (x - .23, -6.27, 2.15), (x, -6.5, 2.42)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], lime, "mid")
-    iron = s.pbr("rusted_iron" if False else "rough_concrete" if False else "rock_face_03", .5, "#3a2b20", key="rust", rough=.75, bump=.2, metal=.3)      # an old gate of iron bars, one wing stands open
+    iron = s.pbr("rock_face_03", .5, "#3a2b20", key="rust", rough=.75, bump=.2, metal=.3)      # an old gate of iron bars, one wing stands open
     for hx, sg, a in ((GATE - 1.36, 1, 74), (GATE + 1.36, -1, 9)):
         ways = []; w = 1.3
         for i in range(9):

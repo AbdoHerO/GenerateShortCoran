@@ -10,7 +10,7 @@ from script import Actor
 
 # grip: (movement, moment, kind of hold, bone)
 WHAT = {"phone": ("phone-read", .5, "read", "hand_r"), "sit-phone": ("sit-phone-read", .5, "read", "hand_r"), "letter": ("hold-letter", .5, "sheet", "hand_r"), "note": ("hold-letter", .5, "small", "hand_r"), "book": ("hold-letter", .5, "sheet", "hand_r"), "torch": ("hold-flashlight", .5, "point", "hand_r"),
-        "suitcase": ("stand-suitcase", .5, "hang", "hand_r"), "lantern": ("stand-suitcase", .5, "hang", "hand_r"), "bag": ("stand-suitcase", .5, "hang", "hand_r")}
+        "button": ("hold-flashlight", .5, "point", "hand_r"), "suitcase": ("stand-suitcase", .5, "hang", "hand_r"), "lantern": ("stand-suitcase", .5, "hang", "hand_r"), "bag": ("stand-suitcase", .5, "hang", "hand_r")}
 
 
 def frame(x=None, y=None, z=None, at=(0, 0, 0)):

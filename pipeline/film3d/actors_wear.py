@@ -404,7 +404,7 @@ def hoodie(body, J, under, head, col="#26282c", hood="down"):
     top, bot = low + .235, low + .055; gz, gx = np.meshgrid(np.linspace(0, 1, 9), np.linspace(-1, 1, 19), indexing="ij"); wid = J[X['thigh_l']][0] * 1.22 - .045 * sm(.45, 1, gz); px = gx * wid; pz = bot + (top - bot) * gz; o = np.stack([px, np.full_like(px, -1.0), pz], -1).reshape(-1, 3)
     t = ab_ray(o, np.array([0, 1.0, 0]), y, out[0].tri); py = (-1 + t).reshape(gz.shape); edge = np.minimum(np.minimum(1 - np.abs(gx), gz * 1.2), (1 - gz) * 1.2); py = py - .0035 - .011 * sm(0, .30, edge); q, Q = grid(np.stack([px, py, pz], -1)); Q = [p[::-1] for p in Q]
     u = np.stack([px, pz], -1).reshape(-1, 2) / .35; pk = Piece("pocket", q, near_weights(q, out), am.fan(Q)[0], u[am.fan(Q)[0]], **look); pk = turn_out(pk, [0, -1, 0]); out += [pk]
-    out += hood_up(J, head, out[0], look) if hood == "up" else hood_down(J, out[0], look, body)
+    out += [collar(out[0], J, look, stand=.050, lean=.04, name="neck")] + hood_up(J, head, out[0], look) if hood == "up" else hood_down(J, out[0], look, body)
     return out
 
 

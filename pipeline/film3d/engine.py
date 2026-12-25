@@ -200,11 +200,14 @@ class Place:
     def split(q, a, D=56, k=1.12):
         """The edges where the depth jumps: (mask of the near side within D pixels, index of the colour the far side gets there, depth of the far skin, depth of the near skin)."""
         from scipy import ndimage as nd
+        q = nd.grey_closing(q, 7)                                 # slits thinner than a cell stay painted on their surface
         hi, lo = nd.maximum_filter(q, 3), nd.minimum_filter(q, 3); E = (hi > lo * k) & (nd.minimum_filter(a, 3) > 200)
         if E.mean() < 2e-4:
             return None, None, q, q
         mid = np.sqrt(hi * np.maximum(lo, 1e-6)); d, (y, x) = nd.distance_transform_edt(~E, return_indices=True); near = (d < D) & (q > mid[y, x]) & (a > 100); far = ~near & (a > 200); own = np.arange(q.size).reshape(q.shape)
-        y, x = nd.distance_transform_edt(~far, return_distances=False, return_indices=True); i = y * q.shape[1] + x; near &= q.ravel()[i] < q * .97; fill = np.where(near, i, own).astype("i4"); y, x = nd.distance_transform_edt(~near, return_distances=False, return_indices=True); return near, fill, q.ravel()[fill], q[y, x]
+        y, x = nd.distance_transform_edt(~far, return_distances=False, return_indices=True); i = y * q.shape[1] + x; near &= q.ravel()[i] < q * .97; fill = np.where(near, i, own).astype("i4")
+        d, (y, x) = nd.distance_transform_edt(~near, return_indices=True); near |= (d < 16) & (q > q[y, x] * .96) & (a > 100)      # the two skins overlap where the surface goes on: no crack
+        y, x = nd.distance_transform_edt(~near, return_distances=False, return_indices=True); return near, fill, q.ravel()[fill], q[y, x]
 
     def pictures(s, E, levels, moving):
         """Per layer: [(texture, colour factor, group)]: what never changes during the shot is mixed once, the rest stays apart."""

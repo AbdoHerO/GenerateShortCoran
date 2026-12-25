@@ -134,5 +134,42 @@ def stain(seed=4, size=(512, 512), drips=9):
     return lambda t: (f"stain{seed}-{min(int(t * 6), 48)}", lambda: mk(min(int(t * 6), 48) / 2))
 
 
+def friends(size=(900, 600), seed=3):
+    """An old holiday photograph: three friends seen from behind against a low sun."""
+    def mk():
+        w, h = size; X, Y = np.meshgrid(np.linspace(-1.5, 1.5, w), np.linspace(-1, 1, h)); k = np.clip((Y + 1) / 1.25, 0, 1)[..., None]; im = np.array([116, 128, 150.0]) * (1 - k) + np.array([252, 186, 112.0]) * k; d = np.hypot(X - .25, Y + .02); im = im + (np.array([255, 236, 190.0]) - im) * np.exp(-(d / .30) ** 2)[..., None]; hill = Y > .22 - .10 * np.sin(X * 1.7 + 1) - .05 * np.sin(X * 4.1); im = np.where(hill[..., None], np.array([92, 66, 52.0]) * (1.25 - .5 * Y[..., None]), im); im = Image.fromarray(np.clip(im, 0, 255).astype("u1")); q = ImageDraw.Draw(im); c = (44, 32, 34)
+        for x, s in ((.30, 1.0), (.47, 1.07), (.635, .97)):
+            x, b = x * w, h * .93; H = h * .56 * s; r = H * .072; q.ellipse((x - r, b - H, x + r, b - H + 2.25 * r), fill=c); q.rounded_rectangle((x - H * .135, b - H * .835, x + H * .135, b - H * .43), int(H * .06), fill=c); q.rounded_rectangle((x - H * .115, b - H * .47, x - H * .012, b), 7, fill=c); q.rounded_rectangle((x + H * .012, b - H * .47, x + H * .115, b), 7, fill=c)
+        q.line([(w * .30, h * .505), (w * .47, h * .475), (w * .635, h * .515)], fill=c, width=int(h * .055), joint="curve"); im = im.filter(ImageFilter.GaussianBlur(1.6)); f = Image.new("RGB", (w + 80, h + 80), (232, 224, 206)); f.paste(im, (40, 40)); return f
+    return lambda t: ("k04friends", mk)
+
+
+def footprints(n=7, bare=True, size=(256, 1024), seed=3, step=.0):
+    """Small prints of bare feet in dust, one after the other (step = seconds between two; 0: all there)."""
+    def mk(k):                                                     # noqa: E306
+        im = Image.new("RGBA", size, (30, 22, 16, 0)); w, h = size
+        for i in range(k):
+            m = Image.new("L", (90, 150), 0); q = ImageDraw.Draw(m); q.ellipse((24, 84, 62, 146), fill=255); q.ellipse((18, 26, 72, 92), fill=255); q.rectangle((28, 66, 60, 112), fill=235); [q.ellipse((16 + 12 * j, 8 + 3 * abs(j - 1), 30 + 12 * j - j, 26 + 3 * abs(j - 1)), fill=255) for j in range(5)]
+            m = m.transpose(Image.FLIP_LEFT_RIGHT) if i % 2 else m; m = m.rotate((-8 if i % 2 else 8) + 3 * math.sin(i * 2.1), Image.BICUBIC).filter(ImageFilter.GaussianBlur(1.5)); x = int(w / 2 - 45 + (28 if i % 2 else -28)); y = int(h - 150 - i * (h - 160) / max(n - 1, 1)); im.paste(Image.new("RGBA", m.size, (34, 25, 18, 255)), (x, y), m)
+        return im
+    return lambda t: (f"foot{n}{min(int(t / step), n) if step else n}", lambda: mk(min(int(t / step), n) if step else n))
+
+
+def mattress(s):
+    """A sleeping place on the floor: pillow at -y (the head), a blanket over the foot half."""
+    s.box(-.43, -.98, .0, .43, .98, .13, s.plain("mbase", "#cfc6b4", .9), "back", .045); s.box(-.29, -.94, .13, .29, -.56, .22, s.plain("mpillow", "#ded8ca", .9), "back", .042); s.cloth(-.49, -.12, .49, 1.02, .17, s.plain("mblanket", "#5a3b33", .95), "back", drop=.13, wave=.05, seed=5)
+
+
+def chest(s):
+    """A small old wooden box with a rounded lid, iron bands and earth on it (.52 x .32 x .34)."""
+    w, w2, i, e = s.plain("cwood", "#4a3220", .8), s.plain("cwood2", "#3a2718", .85), s.plain("ciron", "#2a2522", .55, .5), s.plain("cearth", "#3b2a1c", .98); s.box(-.25, -.15, .0, .25, .15, .20, w, "back", .008); s.box(-.262, -.162, .0, .262, .162, .03, w2, "back", .006); s.box(-.262, -.162, .185, .262, .162, .205, w2, "back", .005)
+    a = np.linspace(0, np.pi, 15); P = [(x, .158 * np.cos(t), .205 + .115 * np.sin(t)) for x in (-.255, .255) for t in a]; n = len(a); s.mesh("lid", P, [(k, k + 1, n + k + 1, n + k) for k in range(n - 1)] + [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))], w, "back")
+    for x in (-.17, .17):
+        s.box(x - .02, -.157, .0, x + .02, .157, .205, i, "back", .003); P = [(x + d, .164 * np.cos(t), .205 + .121 * np.sin(t)) for d in (-.02, .02) for t in a]; s.mesh("band", P, [(k, k + 1, n + k + 1, n + k) for k in range(n - 1)], i, "back")
+    s.box(-.035, -.176, .15, .035, -.158, .235, i, "back", .004); r = np.random.default_rng(4)
+    for _ in range(16):
+        x, y = r.uniform(-.24, .24), r.uniform(-.12, .12); h = .205 + .112 * np.sqrt(max(0, 1 - (y / .158) ** 2)); q = r.uniform(.010, .026); s.box(x - q, y - q * .8, h - .006, x + q, y + q * .8, h + q * .5, e, "back", q * .24)
+
+
 if __name__ == "__main__":
-    make()
+    make() if len(sys.argv) < 2 else [from_blender("k04_" + n, globals()[n]) for n in sys.argv[1:]]
