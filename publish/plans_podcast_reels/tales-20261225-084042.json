@@ -1,0 +1,95 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261225-084042.zip",
+ "badges": [
+  {
+   "name": "قصص رعب",
+   "color": "#312E4A"
+  },
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - قصاص الأثر - j16w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_sham",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "اختفت أمانة من محله، فقرأ قصاص الأثر في الرمل سرا لم يسأله عنه أحد"
+    },
+    {
+     "label": "YouTube description",
+     "text": "قبل نحو مئة وخمسين سنة كان في إحدى بلدات نجد تاجر يأتمنه الناس على أموالهم وحاجاتهم. ترك عنده مسافر بندقا عزيزة عليه، وبعد أربعة شهور فتح التاجر محله فوجد كل شيء في مكانه إلا هي. ولم ير أحد شيئا. فأخذه صديقه إلى راعي غنم يعيش وحده في الشعيب، ويقرأ آثار الأقدام كما يقرأ غيره الرسائل.\n\nنظر الرجل إلى الرمل وقال: رجل كبير ومعه طفل صغير. فمن هو؟ ولماذا سأل عن الطفل بعد ذلك؟ قصة عن الأمانة والسمعة، وعن خطأ واحد جر وراءه سلسلة من الأخطاء. نرويها كما رويت، ولا نعرف لها مصدرا مكتوبا.\n\n⏱️ فصول القصة:\n0:00 تاجر الأمانات\n1:50 بعد أربعة شهور\n3:40 فكرة الصديق\n5:12 بيت من حجر في الشعيب\n6:38 العشاء قبل الكلام\n7:47 الرمل يتكلم\n8:52 رجل يناظر الأقدام\n11:02 ضيف في الليل\n13:53 صوت ينادي في الليل\n15:58 سؤال لا يتركه ينام\n17:25 باب مفتوح في المجلس\n18:53 الباب الذي فتحته البندق\n\n🎙️ يرويها علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nAbout 150 years ago, a trusted merchant in a small town in Najd kept the valuables of travellers in his shop. One day everything was in its place except a musket that was dear to its owner and could not be replaced. A friend took him to a shepherd in a remote wadi who could read footprints in the sand. He told them who had stood there, and he noticed something else that nobody had asked him about. We present the story as it was told; we know of no written source for it.\n\n🎙️ Told by Ali Al-Tamimi\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصاص الأثر, قصة وعبرة, قص الأثر, القيافة, قصص نجد, قصص قديمة, حكايات الأجداد, قصص عن الأمانة, قصص غامضة, قصص بوليسية, سوالف زمان, footprint tracker, animated Arabic story, Arabic stories"
+    },
+    {
+     "label": "Note",
+     "text": "«قصاص الأثر» · قصص حقيقية · j16w\nيرويها علي التميمي\nRecording 59.5–1287.8 s · Najd, some 150 years ago: a musket disappears from the shop of a merchant whom everybody trusts; a desert tracker reads the footprints and finds the thief, and beside him something that nobody had asked about.\n\nFor the reviewer: A story of a tracker of Najd, some 150 years ago, without a written source. FOR A SCHOLAR before publishing: the story speaks of a waiting period, a marriage and a child's lineage, and of a tracker's word as proof. The point to ask about: she married again inside the waiting period with a pregnancy that she knew of, and the end (1202 s) leaves the couple together without a word that such a marriage is not valid. Nothing of it is acted; the cousin's wife is seen only from afar.\nAudio rights: Owned by the storyteller or the channel that recorded it. Owner's request 2026-12-24: a 16:9 YouTube film of each story. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-sham",
+    "desktop-16x9",
+    "diorama_3d",
+    "j16w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "j16w · stories_sham · video sha256 15edb9add9d3",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j16w/pub/qisas_j16w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j16w/pub/qisas_j16w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j16w/pub/qisas_j16w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j16w/pub/qisas_j16w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "j16w"
+ ],
+ "_video_sha256": {
+  "j16w": "15edb9add9d3a4445ab88bfbbcad0e1b3ad571092ef24a3eacb258252150b4d1"
+ }
+}
