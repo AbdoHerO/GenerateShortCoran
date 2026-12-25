@@ -172,6 +172,21 @@ export const TOYS = {
     const w = own(g, cache('glS', () => new THREE.CircleGeometry(0.086, 24).rotateX(-Math.PI / 2)), '#E8A63E', 0, 0.108, 0), r = new THREE.Mesh(ringG(), shine({ color: '#FFE3A6' })); r.position.y = 0.111; g.add(r);
     return { g, set(st, c) { const f = C01(st), q = (c.tau * 1.4) % 1; w.rotation.x = 0.1 * f * Math.sin(c.tau * 9); r.visible = f > 0.02; r.scale.setScalar(0.085 * (0.15 + 0.8 * q)); r.material.opacity = 0.6 * f * (1 - q); } };
   },
+  // an old long muzzle-loader: carved stock with brass bands, ramrod, leather strap; 1.42 m high, butt on the ground. It leans when nobody holds it.
+  // look "wrapped" = rolled in a striped cloth, tied with cord
+  musket(look) {
+    const g = new THREE.Group(), q = grp(g), W = '#6E4326', W2 = '#4F2E1A', ST = '#5C616B';
+    if (look === 'wrapped') make((k) => { k.add(cyl(0.05, 0.085, 1.4, 14), '#B9A27A', 0, 0.71, 0, { j: 0 }); k.add(sph(0.05, 12, 8), '#A68E66', 0, 1.41, 0, { j: 0 }); k.add(sph(0.084, 14, 8), '#A68E66', 0, 0.03, 0, { s: [1, 0.4, 1], j: 0 }); for (let i = 0; i < 9; i++) k.add(tor(0.081 - i * 0.0037, 0.008, 6, 22), i % 3 ? '#8E3B2C' : '#3F5F6B', 0, 0.14 + i * 0.145, 0, { rx: Math.PI / 2 + 0.22, j: 0 }); for (const y of [0.3, 0.75, 1.2]) { k.add(tor(0.084 - y * 0.026, 0.011, 7, 22), '#E4D3A6', 0, y, 0, { rx: Math.PI / 2, j: 0 }); k.add(sph(0.02, 8, 6), '#E4D3A6', 0.03, y, 0.075 - y * 0.02, { j: 0 }); } }, q);
+    else make((k) => {
+      k.add(poly('mskB', [[-0.02, 0.4], [0.05, 0.42], [0.052, 0.3], [0.085, 0.12], [0.1, 0], [-0.045, 0], [-0.05, 0.13], [-0.028, 0.3]], 0.05, 0.012), W, 0, 0, 0, { j: 0 }); k.add(rbox(0.15, 0.022, 0.058, 0.006), GLD, 0.027, 0.008, 0, { m: 'g', j: 0 });
+      k.add(rbox(0.05, 0.72, 0.046, 0.014, 2), W, 0.022, 0.74, 0, { j: 0 }); k.add(rbox(0.012, 0.6, 0.05, 0.004), W2, 0.046, 0.72, 0, { j: 0 }); k.add(cyl(0.0125, 0.016, 1.0, 12), ST, -0.008, 0.92, 0, { m: 'g', j: 0 }); k.add(cyl(0.019, 0.016, 0.03, 12), ST, -0.008, 1.41, 0, { m: 'g', j: 0 });
+      for (const y of [0.55, 0.74, 0.92, 1.08]) k.add(rbox(0.066, 0.024, 0.056, 0.006), GLD, 0.014, y, 0, { m: 'g', j: 0 }); k.add(cyl(0.004, 0.004, 0.62, 6), '#C9B58E', 0.04, 0.84, 0.026, { j: 0 });
+      k.add(rbox(0.05, 0.13, 0.012, 0.004), ST, 0.018, 0.44, 0.031, { m: 'g', j: 0 }); k.add(cyl(0.011, 0.007, 0.075, 8), ST, -0.018, 0.5, 0.04, { rz: 0.7, m: 'g', j: 0 }); k.add(tor(0.034, 0.005, 6, 16), GLD, 0.066, 0.4, 0, { m: 'g', j: 0 }); k.add(rbox(0.006, 0.034, 0.008, 0.002), ST, 0.062, 0.4, 0, { j: 0 });
+      for (let i = 0; i < 5; i++) k.add(sph(0.0075, 7, 5), GLD, 0.012 + 0.012 * (i % 2), 0.12 + i * 0.045, 0.026, { m: 'g', j: 0 });
+      k.add(cache('mskS', () => new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0.06, 0.2, 0.012], [0.15, 0.36, 0.03], [0.165, 0.62, 0.03], [0.11, 0.86, 0.02], [0.04, 0.98, 0.01]].map((v) => new THREE.Vector3(...v))), 26, 0.009, 6)), '#7A3B22', 0, 0, 0, { j: 0 });
+    }, q);
+    return { g, foot: 0.12, set(st, c) { const h = c.held; q.rotation.z = h ? 0 : -0.17; q.position.x = h ? 0 : -0.12; } };
+  },
   helmet() {
     const g = make((k) => { k.add(cache('hmt', () => { const s = new THREE.SphereGeometry(0.16, 30, 14, 0, Math.PI * 2, 0, Math.PI / 2); s.scale(1.12, 0.95, 0.94); return s; }), '#F6BE2C', 0, 0.02, 0, { m: 'd', j: 0, grad: '#E3A51C' }); k.add(cache('hbr', () => { const s = new THREE.Shape(); for (let i = 0; i <= 48; i++) { const a = i / 48 * Math.PI * 2, r = 1 + 0.36 * smooth(0.3, 1, Math.cos(a)); const x = Math.cos(a) * 0.196 * r, y = Math.sin(a) * 0.168; i ? s.lineTo(x, y) : s.moveTo(x, y); } const q = new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 1 }); return q.rotateX(-Math.PI / 2); }), '#F6BE2C', 0, 0.008, 0, { j: 0 }); for (const z of [-0.05, 0, 0.05]) k.add(cache(`hrd${Math.abs(z)}`, () => { const q = new THREE.TorusGeometry(0.158, 0.011, 7, 30, Math.PI); q.scale(1.12, 0.97 - Math.abs(z) * 1.1, 1); return q; }), '#FFD35A', 0, 0.022, z, { j: 0 }); });
     return { g, yaw: -0.55, set(st, c) { g.scale.setScalar(c.held ? 1 : 1.5); } };

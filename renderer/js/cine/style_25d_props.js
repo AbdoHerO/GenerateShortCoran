@@ -1,7 +1,7 @@
 // cinematic_25d backend: props. Own painted drawings (OWN) plus every other prop of the old catalogue through K.oldProp;
 // all pass through sprite(): form, canvas grain, the light of the place, rim light, then what shines by itself (EMIT).
 // Units: world px (a standing man is 540), origin at the foot, up = -y. No text: screens, signs and pages stay blank.
-import { OBJECT_BOX, OBJECT_HAND_BOX } from '../podcast_world.js';
+import { OBJECT_BOX, OBJECT_HAND_BOX, gait } from '../podcast_world.js';
 import { WIDE, TAU, clamp, lerp, rng, cv, mixc, lt, dk, rgba, addL, css, blob, box, poly, smooth, oval, mat, block, post, line, fade, shadow, grainOver, tree, palm } from './style_25d_paint.js';
 const BRASS = '#c79a4e', IRON = '#3a383f', GLOW = '#ffc676';
 export const AGE = { old: false };                          // a film of an old story (a castle, an old army): the bench is a tree trunk
@@ -179,6 +179,30 @@ if (WIDE) { BOX.truck = [-640, -640, 600, 26]; SELF.truck = 0.16;
     const cab = new Path2D('M178 -146L178 -424Q178 -448 204 -448L432 -448Q462 -448 474 -420L528 -286Q548 -270 552 -230L556 -128Q556 -112 540 -110L440 -108A88 88 0 0 0 262 -108L190 -112Q178 -114 178 -146Z'); mat(x, R, cab, c, [178, -448, 380, 340], { n: 90, form: [0, -448, 0, -110, 0.35] }); const gl = poly([[218, -414], [424, -414], [446, -400], [490, -290], [218, -290]]); x.fillStyle = '#34404a'; x.fill(gl); x.save(); x.clip(gl); x.fillStyle = 'rgba(12,14,22,0.55)'; x.fill(box(236, -368, 62, 90, 14)); line(x, [[420, -290], [396, -340, 384, -350]], '#12141b', 9); x.fillStyle = 'rgba(232,242,250,0.15)'; x.fill(poly([[300, -414], [356, -414], [300, -290], [244, -290]])); x.restore(); line(x, [[392, -414], [398, -290]], dk(c, 0.25), 12);
     line(x, [[214, -288], [214, -130]], dk(c, 0.5), 3, 0.8); line(x, [[398, -288], [404, -200, 420, -150]], dk(c, 0.5), 3, 0.8); block(x, R, 226, -252, 34, 9, '#4a4544', { r: 4, n: 3 }); block(x, R, 178, -216, 374, 16, '#8f3a30', { n: 16 }); block(x, R, 520, -226, 34, 40, '#efe6cf', { r: 7, n: 5 }); block(x, R, 470, -134, 104, 32, '#4a4648', { r: 8, n: 10 }); block(x, R, 500, -392, 14, 62, '#2b282c', { r: 5, n: 4 }); line(x, [[474, -404], [508, -384]], '#2b282c', 5); wheel(-380); wheel(350); };
   EMIT.truck = (x, st) => { if (st < 0.03) return; blob(x, 540, -206, 34, 32, '#fff3cf', 0.95 * st); blob(x, -608, -162, 26, 26, '#ff4a32', 0.75 * st); }; }
+// a donkey, facing right, back 262 px high, with a woven saddle cloth; state 0..1 = the head goes down to the ground. Walks while it is moved (gait).
+if (WIDE) { BOX.donkey = [-250, -470, 330, 24]; SELF.donkey = 0.05;
+  OWN.donkey = (x, st, T, o) => { const R = S1(91), { u, on, state } = gait(st), c = '#8d8078', pale = '#cfc4b4', dark = '#3b332f', low = clamp(state), bob = on ? 4 * Math.sin(u * 2 * TAU) : 1.5 * Math.sin(T * 1.3);
+    const foot = (p) => { if (!on) return [0, 0]; const q = (p + 0.3) % 1; if (q < 0.6) return [62 - q * 207, 0]; const v = (q - 0.6) / 0.4, e = v * v * (3 - 2 * v); return [lerp(-62, 62, e), Math.sin(v * Math.PI) * 26]; };
+    const leg = (X, Y, hind, p, col, seed) => { const [f, l] = foot(p), kx = X + (hind ? -12 : 7) + f * 0.42 + l * (hind ? -0.2 : 0.5), ky = -118 - l * 0.5, ax = X + (hind ? 4 : 0) + f, ay = -20 - l, r = S1(seed), w = hind ? 34 : 27;
+      const P = smooth([[X - w, Y], [kx - 15, ky - 24], [kx - 11, ky + 6], [ax - 10, ay - 22], [ax - 11, ay], [ax + 11, ay], [ax + 11, ay - 22], [kx + 13, ky + 6], [kx + 17, ky - 24], [X + w, Y]]); mat(x, r, P, col, [X - 60, Y, 150, -Y], { n: 26, ang: 1.57, form: [X - 20, 0, X + 24, 0, 0.42] });
+      x.fillStyle = dark; x.fill(poly([[ax - 12, ay - 1], [ax + 13, ay - 1], [ax + 19, 1 - l], [ax - 13, 1 - l]])); };
+    leg(-124, -190, true, u + 0.5, dk(c, 0.34), 921); leg(92, -178, false, u, dk(c, 0.34), 922);
+    // tail
+    const sw = 7 * Math.sin(T * 1.6); line(x, [[-172, -238], [-206, -206, -196 + sw, -140]], dk(c, 0.2), 12); line(x, [[-196 + sw, -146], [-202 + sw, -116, -192 + sw * 1.4, -96]], dark, 15);
+    // body, belly paler, the dark cross over the withers
+    const B = smooth([[-178, -236], [-150, -262], [-60, -256 + bob * 0.3], [20, -254 + bob * 0.3], [92, -268 + bob * 0.4], [132, -246], [142, -196], [112, -150], [40, -126], [-50, -124], [-122, -140], [-172, -178]]);
+    mat(x, R, B, c, [-180, -270, 330, 150], { n: 120, form: [0, -262, 0, -126, 0.5] }); x.save(); x.clip(B); blob(x, -20, -120, 150, 34, pale, 0.55); line(x, [[80, -262], [94, -214, 82, -178]], dark, 9, 0.5); fade(x, -190, -274, 340, 40, '#fff2dc', 0.22, 0, true); x.restore();
+    leg(-138, -196, true, u, c, 923); leg(106, -186, false, u + 0.5, c, 924);
+    // neck and head
+    const hx = lerp(206, 218, low), hy = lerp(-330, -96, low) + bob, nk = smooth([[70, -262], [116, -292 + bob], [hx - 34, hy - 26], [hx + 2, hy - 30], [hx + 6, hy + 16], [160, -224], [136, -178], [92, -182]]); mat(x, S1(925), nk, c, [60, -360, 190, 260], { n: 60, form: [90, -300, 170, -190, 0.45] });
+    line(x, [[78, -268], [118, -302 + bob, hx - 30, hy - 34]], dark, 13, 0.85);
+    x.save(); x.translate(hx, hy); x.rotate(lerp(0.42, 1.05, low)); const ear = (dx, a, col) => { x.save(); x.translate(dx, -24); x.rotate(a + 0.07 * Math.sin(T * 2.3 + dx)); const e = smooth([[-11, 4], [-16, -40], [-3, -96], [8, -58], [11, 2]]); mat(x, S1(926), e, col, [-16, -96, 30, 100], { n: 12 }); line(x, [[-3, -14], [-5, -46, -3, -78]], '#2c2422', 6, 0.55); x.restore(); };
+    ear(-20, -0.62, dk(c, 0.26)); const H = smooth([[-40, -22], [-14, -36], [24, -30], [70, -14], [100, -4], [106, 16], [88, 30], [44, 28], [6, 30], [-28, 20]]); mat(x, S1(927), H, c, [-42, -38, 150, 72], { n: 40, form: [0, -34, 0, 30, 0.4] }); x.save(); x.clip(H); blob(x, 98, 12, 34, 28, pale, 0.95); blob(x, 20, 24, 40, 14, pale, 0.4); x.restore(); ear(-4, -0.34, c);
+    x.fillStyle = '#171214'; x.fill(oval(24, -10, 5.5, 6)); x.fillStyle = '#fff6e6'; x.fill(oval(26, -12, 1.7, 1.7)); x.fillStyle = '#3a2f2e'; x.fill(oval(94, 6, 4, 3)); line(x, [[70, 24], [92, 26]], '#4a3d3a', 2.6, 0.8);
+    line(x, [[60, -18], [58, 30]], '#8f3a30', 6); line(x, [[-14, -36], [2, 4, 6, 30]], '#8f3a30', 6); x.restore(); line(x, [[hx + 40, hy + 24], [150, -210, 60, -262]], '#7c3329', 4.5, 0.9);
+    // the saddle cloth and a pad
+    const S = poly([[-92, -262], [44, -260], [58, -172], [-104, -170]]); mat(x, S1(928), S, '#9a3b2e', [-106, -264, 166, 98], { n: 40, form: [0, -262, 0, -170, 0.35] }); x.save(); x.clip(S); for (const [Y, k, w] of [[-192, '#e0b45c', 7], [-206, '#23404a', 9], [-222, '#e9dcc0', 4]]) line(x, [[-112, Y], [64, Y]], k, w, 0.9); x.restore(); for (let i = 0; i < 17; i++) line(x, [[-102 + i * 10, -171], [-103 + i * 10, -156]], i % 2 ? '#e0b45c' : '#7c2c22', 4);
+    mat(x, S1(929), smooth([[-86, -258], [-70, -280], [20, -280], [40, -258]]), '#c9b58e', [-88, -282, 130, 28], { n: 20 }); }; }
 // where a lit prop throws light: [height, reach, colour, strength]
 export function lampOf(p) { const s = p.s, k = clamp(p.state); switch (p.kind) { case 'lamp': return [(p.y > 60 ? 130 : 360) * s, 620, GLOW, 0.95 * k]; case 'lantern': return [48 * s, 560, GLOW, 0.9 * k]; case 'lightbulb': return [200 * s, 480, '#ffe39a', 0.7 * k]; case 'phone': return [50 * s, 190, '#a9d6ff', 0.55 * k]; case 'laptop': return [80 * s, 260, '#a9d6ff', 0.5 * clamp((k - 0.35) / 0.4)]; case 'tv': return [280 * s, 460, '#9fc8ff', 0.55 * k]; case 'fire': return [90 * s, 620, '#ffb45c', 0.95 * k]; case 'oil_lamp': return [110 * s, 420, '#ffc070', 0.75 * k]; case 'monitor': return [270 * s, 240, '#9fffd0', 0.35 * k]; case 'sun': return [260 * s, 700, '#ffd98a', 0.7]; case 'moon': return [260 * s, 420, '#cfdcff', 0.4]; case 'gift': return [130 * s, 260, '#ffe0a0', 0.6 * clamp((k - 0.2) / 0.6)]; default: return null; } }
 

@@ -20,8 +20,9 @@ import tales_common as T  # noqa: E402
 SCENE_MAX = 24.0                                  # s
 # things that only the miniature style can build, and those with several looks
 ONLY_3D = ("bucket", "packet", "puddle", "salt", "flood", "litter", "spill", "dough", "building", "crane", "helmet", "hen", "coop", "train",
-           "fly", "pocket_watch", "screws", "glue_pot")
-LOOK_3D = {"building": ("house", "block", "tower"), "hen": ("hen", "chick")}
+           "fly", "pocket_watch", "screws", "glue_pot", "musket")
+ONLY_25D = ("donkey",)
+LOOK_3D = {"musket": ("wrapped",), "building": ("house", "block", "tower"), "hen": ("hen", "chick")}
 
 
 def film(sb, dur, ws, other, E):
@@ -36,6 +37,12 @@ def film(sb, dur, ws, other, E):
                 if not ka or not kb: E(f"scene {i}: hug at {b.get('at')} needs who and with")
                 elif "boy" not in (ka, kb) and "girl" not in (ka, kb) and (ka in PV.FEMALE) != (kb in PV.FEMALE): E(f"scene {i}: a man and a woman never touch (hug at {b.get('at')})")
             if b.get("do") == "exit" and b.get("to") not in ("left", "right"): E(f"scene {i}: exit without to left|right at {b.get('at')}")
+        for who, c in s.get("cast", {}).items():
+            if not (isinstance(c, dict) and "ride" in c): continue
+            m = next((p for p in s.get("props", []) if p.get("id") == c["ride"]), None)
+            if not m or m.get("kind") != "donkey" or sb.get("style") != "cinematic_25d": E(f"scene {i}: {who} rides {c['ride']!r}: only a donkey of the same scene, in the 2.5D style")
+            elif abs(c.get("x", 540) - m.get("x", 540)) > 60: E(f"scene {i}: {who} rides {c['ride']}: his x is the donkey's x - 10")
+            if any(b.get("who") == who and b.get("do") in ("walk_to", "run_to", "enter", "exit", "sit", "stand", "crouch", "lie") for b in s.get("beats", [])): E(f"scene {i}: {who} rides for the whole scene: move the donkey, not him")
         gone = {}
         for b in sorted(s.get("beats", []), key=lambda b: b.get("at", 0)):
             if b.get("do") == "exit": gone[b.get("who")] = b.get("at")
@@ -45,6 +52,7 @@ def film(sb, dur, ws, other, E):
             k, look, text = p.get("kind"), p.get("look"), p.get("text")
             if (k in ("censer", "handbag", "truck") or look and k not in LOOK_3D or text) and sb.get("style") != "cinematic_25d": E(f"scene {i}: {k}: censer, handbag, truck, \"look\" and \"text\" exist only in the 2.5D style")
             if k in ("mail_coat", "mudbrick", "date", "royal_cloak", "coal", "mizmar") and sb.get("style") != "shadow_play": E(f"scene {i}: {k} exists only in the shadow style")
+            if k in ONLY_25D and sb.get("style") != "cinematic_25d": E(f"scene {i}: {k} exists only in the 2.5D style")
             if k in ONLY_3D and sb.get("style") != "diorama_3d": E(f"scene {i}: {k} exists only in the miniature style")
             if k == "moon" and sb["clip"][0] == "j" and sb.get("style") == "cinematic_25d": E(f"scene {i}: moon: the night sky of the places has its own moon, two would hang there")
             if k in LOOK_3D:

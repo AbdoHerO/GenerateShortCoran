@@ -87,7 +87,7 @@ const OFF_L = -300, OFF_R = 1380, WIDE_L = -760, WIDE_R = 1840, KS = { boy: 0.64
 const SEAT = { chair: 60, bench: 60, wheelchair: 60 }, SOFT_SEAT = { home: 60, bedroom: 60, hospital: 60, corridor: 60, hall: 60, kitchen: 60, shop: 60, car: 60 };
 const mkActor = (id, meta, t0, c) => ({
   id, kind: meta.kind || 'man', look: meta.look || 1, ks: KS[meta.kind] || 1, seed: hash(id.charCodeAt(0) * 13) * 6, depth: c.depth ?? 0, elder: /^elder/.test(meta.kind || ''),
-  x: [[t0, c.x ?? 540]], dir: [[t0, c.dir ?? 1]], gest: [], sit: [[t0, c.pose === 'sit' ? 1 : 0]], low: [[t0, c.pose === 'crouch' ? 1 : 0]], lie: [[t0, c.pose === 'lie' ? 1 : 0]], a: [[t0, c.hidden ? 0 : 1]], runs: [], talks: [], seatH: 60 });
+  x: [[t0, c.x ?? 540]], dir: [[t0, c.dir ?? 1]], gest: [], ride: c.ride || null, sit: [[t0, c.pose === 'sit' || c.ride ? 1 : 0]], low: [[t0, c.pose === 'crouch' ? 1 : 0]], lie: [[t0, c.pose === 'lie' ? 1 : 0]], a: [[t0, c.hidden ? 0 : 1]], runs: [], talks: [], seatH: 60 });
 
 // a wide frame would see the start of an entrance: lengthen the walk back to WIDE_L / WIDE_R at the same pace. When the scene
 // is too young for that, the actor is already on the way when the scene opens.
@@ -162,6 +162,8 @@ function compile() {
         default: R.warnings.push(`unknown verb ${b.do}`);
       }
     }
+    // `ride`: this person sits on that prop for the whole scene and goes where it goes (its `move`)
+    for (const A of Object.values(actors)) { const P = A.ride && props[A.ride]; if (P) { const o = keyed(A.x, t0) - keyed(P.x, t0), far = Math.abs(o) > 60 * P.s; A.x = P.x.map(([k, v]) => [k, v + (far ? 0 : o)]); A.seatH = (sc.cast[A.id].seat ?? 138) * P.s; } }
     for (const A of Object.values(actors)) A.dir.sort((p, q) => p[0] - q[0]);
     for (const P of Object.values(props)) P.holder.sort((p, q) => p[0] - q[0]);
     S.shots.forEach((s, k) => (s.t1 = k + 1 < S.shots.length ? S.shots[k + 1].t0 : t1 > end + 5 ? end + 0.5 : t1));
@@ -183,7 +185,7 @@ function actorState(A, t, tau) {
   const x = keyed(A.x, t), speed = Math.abs(x - keyed(A.x, t - 1 / 30)) * 30;
   let dir = A.dir[0][1], flip = dir;
   for (let i = 1; i < A.dir.length; i++) { const [tk, d] = A.dir[i]; if (t >= tk) { const u = clamp((t - tk) / 0.26); flip = u < 1 ? lerp(dir, d, sm(u)) : d; dir = d; } }
-  const walking = clamp(speed / (55 * A.ks)), run = A.runs.some(([a, b]) => t >= a && t <= b) ? 1 : 0, phase = distSince(A.x, t) / (34 * A.ks);
+  const walking = A.ride ? 0 : clamp(speed / (55 * A.ks)), run = A.runs.some(([a, b]) => t >= a && t <= b) ? 1 : 0, phase = distSince(A.x, t) / (34 * A.ks);
   let pose = walkPose(idlePose(tau, A.seed), phase, walking, run), gesture = null;
   for (const [t0, t1, name] of A.gest) {
     const w = Math.min(clamp((t - t0) / 0.34), clamp((t1 - t) / 0.34)); if (w <= 0) continue;
@@ -192,6 +194,7 @@ function actorState(A, t, tau) {
     pose = blendPose(pose, gestureOver(name, t + A.seed), clamp(sm(w) * over)); gesture = name;
   }
   if (A.elder) pose.lean += 0.07;
+  if (A.ride && speed > 4) pose.lean += 0.03 * Math.sin(keyed(A.x, t) / 21);
   const sit = keyed(A.sit, t) * (1 - walking), low = keyed(A.low, t) * (1 - walking), lie = keyed(A.lie, t);
   pose = seatLegs(pose, sit, 0, A.seatH);
   if (low > 0) Object.assign(pose, { tNear: lerp(pose.tNear, 1.62, low), kNear: lerp(pose.kNear, 1.95, low), tFar: lerp(pose.tFar, 0.35, low), kFar: lerp(pose.kFar, 1.75, low), lean: pose.lean + 0.1 * low, drop: Math.max(pose.drop || 0, 62 * low) });
@@ -201,7 +204,7 @@ function actorState(A, t, tau) {
 }
 // things that move by themselves: how far one step cycle or one wheel turn goes, in stage px at size 1. While such a prop is moved, `state` for its
 // drawing is K.st(p) = n + 2 + state / 2.001 with n = 1..24, the 24th parts of the step or the turn (0 = standing). podcast_world.js: gait(st).
-const GAIT = { camel: 300, sheep: 95, cow: 190, cat: 80, bus: 526, pickup: 480, truck: 560, ambulance: 515, bicycle: 643, wheelchair: 620, stretcher: 140 };
+const GAIT = { camel: 300, donkey: 210, sheep: 95, cow: 190, cat: 80, bus: 526, pickup: 480, truck: 560, ambulance: 515, bicycle: 643, wheelchair: 620, stretcher: 140 };
 function gaitOf(P, t) {
   const L = GAIT[P.kind] * P.s; if (!L) return 0;
   for (let i = 1; i < P.x.length; i++) { const [t0, x0] = P.x[i - 1], [t1, x1] = P.x[i]; if (t > t0 && t < t1 && Math.abs(x1 - x0) > 4) { const u = (keyed(P.x, t) - x0) / (x1 - x0), c = Math.max(1, Math.round(Math.abs(x1 - x0) / L)); return 1 + Math.floor((u * c % 1) * 24); } }
