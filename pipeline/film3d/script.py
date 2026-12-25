@@ -343,7 +343,7 @@ class Film:
             c0 = q.cam.at(pl, 0.0, q.d, max(dist, .5), q.i); f = np.array(c0[0]) + np.array(c0[1]) / np.linalg.norm(c0[1]) * float(f)
         z = float(f) if np.isscalar(f) else float((np.array(f) - cam[0]) @ (cam[1] / np.linalg.norm(cam[1])))
         S = dict(t=q.t + t, place=pl, cam=cam, levels=lv, moving=mv, bodies=bodies, focus=max(z, .2), aperture=val(q.aperture, t), fog=val(q.fog, t), haze=val(q.haze, t), haze_col=q.haze_col, grade=q.grade or s.F.get("grade") or {}, exposure=pl.exposure * val(q.more.get("expose", 1.0), t), lamps=[val(l, t) for l in q.lamps], fade=val(q.fade, t) if q.fade is not None else 1.0)
-        for k in ("bloom", "vignette", "grain", "fill", "flash", "glow_from"):
+        for k in ("bloom", "vignette", "grain", "fill", "bounce", "flash", "glow_from"):
             if k in q.more or k in s.F.get("look", {}):
                 S[k] = val(q.more.get(k, s.F.get("look", {}).get(k)), t)
         return S

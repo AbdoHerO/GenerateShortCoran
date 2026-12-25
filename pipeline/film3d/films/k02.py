@@ -338,7 +338,7 @@ shots = [
     Shot(S(1179.4) + .5, "table_top", "low", cam=Cam(push=.12), levels={"lamp": .22, "cold": .35}, aperture=1.6, focus=.60, join="dip.8", sound=[("room", 0, None, .6), ("low_hit", .1, None, .5)], things=[flat("letter", .30, .14, .002, 10, struck(t0=-9))]),
 ]
 
-FILM = dict(id="k02", focus_moves=True, audio="data/film3d/films/k02/voice.wav", clean="data/film3d/voice/darkweb.wav", cut=CUT, duration=S(1179.4) + 9.5, shots=shots, over=[
+FILM = dict(id="k02", focus_moves=True, look=dict(bounce=0), audio="data/film3d/films/k02/voice.wav", clean="data/film3d/voice/darkweb.wav", cut=CUT, duration=S(1179.4) + 9.5, shots=shots, over=[
     title("اعتراف مخترق", "قصة يرويها صاحبها", TI + .3, D0 - .5), note("إعادة تمثيل بالرسوم المتحركة · غُيّرت الأسماء والأوقات", D0 + .4, S(163) - .3),
     label("التسعينيات", "غرفة مراهق مولع بالحواسيب", S(163.0) + .4, S(168) - .4), brand(until=S(1179.4) + .4),
     label("إيمبولز", "خبير في فك التشفير", S(318.6), S(322.6)), word("06:00", S(462.6), S(465.4), x=.16, y=.80, size=110), label("سان فرانسيسكو", "المقهى", S(598.0), S(602.6)), label("إيمبولز", "درس البرمجة وعلوم الحاسوب", S(670.4), S(675.0)), label("توم", "صديق الدراسة", S(807.0), S(811.0)),

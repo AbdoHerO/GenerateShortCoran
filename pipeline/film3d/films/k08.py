@@ -146,8 +146,8 @@ SC = -.06
 CARD = lambda at, rz=180, **k: Thing("k04_car", at=at, rz=rz, r=2.4, **{**dict(emit={"head": 0, "tail": 0}), **k})   # noqa: E731
 
 
-FACE = lambda who, fx=0.0, fy=.12, z=(.90, .80), push=.05, hand=.8, side=None: On(who, fx, fy, start=((.24 if (who == "hero") == (side is None) else -.24), .0, -.05), push=push, zoom=z, hand=hand)   # noqa: E731   a face from the front: the camera goes over to his side (hero = driver unless side is given)
-CATC = lambda z=(.80, .70), hand=.6: On("cat", .0, .05, start=(-.25, .05, -.24), push=.06, zoom=z, hand=hand)   # noqa: E731
+FACE = lambda who, fx=0.0, fy=.12, z=(.90, .80), push=.05, hand=.8, side=None: On(who, fx + (.14 if (who == "hero") == (side is None) else -.14), fy, start=((.17 if (who == "hero") == (side is None) else -.17), .0, -.02), push=push, zoom=z, hand=hand)   # noqa: E731   a face from the front: the camera goes over to his side (hero = driver unless side is given)
+CATC = lambda z=(.80, .70), hand=.6: On("cat", .0, .05, start=(-.20, .03, -.20), push=.06, zoom=z, hand=hand)   # noqa: E731
 
 
 def ride(x, place, land, view, cam=None, drv=None, pas=None, left=None, right=None, snd=(), speed=24.0, e=.75, things=(), more=(), **k):
@@ -158,7 +158,7 @@ def ride(x, place, land, view, cam=None, drv=None, pas=None, left=None, right=No
             f, mv, lk = (w if isinstance(w, tuple) else (w,)) + (None,) * (3 - len(w if isinstance(w, tuple) else (w,))); mv = mv or m; P.append(f((at_[0], at_[1] + (.28 if mv.startswith("sitting") else 0)), 180, mv, look=lk, lift=SC))
     q = AHEAD if view == "back" else BEHIND; pic = sandsea(land[4:], speed, q, start=x * 3.0) if land.startswith("sea:") else drive(land, speed, q, start=x * 3.0)
     O = [Thing("k04_ahead" if view == "back" else "k04_behind", at=(0, -.2, 0), pics={"face": pic}, emit={"face": e / 2.4}, casts=False, soft=0.0, r=9.0)]
-    foc = k.pop("focus", None) or (P[0].id if view != "back" and P else 2.2); sh(x, place, view, cam or Cam(push=.10, truck=.05, hand=.7), P + list(more), snd, things=O + list(things), focus=foc, **k)
+    foc = k.pop("focus", None) or (cam.who if isinstance(cam, On) and isinstance(cam.who, str) else None) or (P[0].id if view != "back" and P else 2.2); sh(x, place, view, cam or Cam(push=.10, truck=.05, hand=.7), P + list(more), snd, things=O + list(things), focus=foc, **k)
 
 
 # ------------------------------------------------------------------ things that come again
@@ -315,18 +315,18 @@ ride(506.05, "carS", "sea:noon", "back", Cam(push=.20, zoom=(1.0, .92), hand=.35
 sh(511.75, "edge", "side", Cam(push=.30, truck=.20, zoom=(1.0, .94), hand=.25), things=[CARD((-.55, -1.9, .03), 180)], snd=[("tension", 0, None, .35)], focus=5.0, aperture=.4)
 ride(516.75, "carS", "sea:noon", "front", FACE("hero", .05, .08, (.84, .68), .06, .25), drv=(hero, "sit-calm", (-.2, 3, 1.1)), speed=0.0, bed=False, snd=[("wind", 0, None, .3), ("silence", 2.0, 1.8, 1.0)])
 KN = at(520.75, 520.55) + .15
-ride(520.55, "carS", "sea:noon", "back", On((-.62, .5, 1.24), -.10, .05, push=.10, start=(.10, .03, .0), zoom=(.84, .78), hand=1.0), drv=(hero, "sit-calm", [(0, (-.2, 3, 1.1)), (KN + .15, (-1.4, .7, 1.25))]), more=[bedu((-1.16, .72), 100, [(0, "knock"), (2.4, "stand-calm")], look=(-.36, .2, 1.1), lift=-.34, lean=14)], things=[TURB()], speed=0.0, bed=False, snd=[("wind", 0, None, .5), ("knock", KN, None, 1.0), ("low_hit", KN, None, .8), ("breath", KN + .3, 1.2, .7)])
+ride(520.55, "carS", "sea:noon", "back", On((-.62, .5, 1.24), -.05, .05, push=.10, start=(-.20, .07, .02), zoom=(.80, .74), hand=1.0), drv=(hero, "sit-calm", [(0, (-.2, 3, 1.1)), (KN + .15, (-1.4, .7, 1.25))]), more=[bedu((-1.10, .62), 104, [(0, "knock"), (2.4, "stand-calm")], look=(-.36, .2, 1.1), lift=-.34, lean=14)], things=[TURB()], speed=0.0, bed=False, snd=[("wind", 0, None, .5), ("knock", KN, None, 1.0), ("low_hit", KN, None, .8), ("breath", KN + .3, 1.2, .7)])
 sh(526.55, "edge", "window", Cam(push=.18, truck=.12, hand=.25), [bedu((-1.72, -1.52), 82, "stand-calm", look=(-.9, -1.75, 1.15))], things=[CARD((-.42, -1.95, .03), 180), TURB()], snd=[("cloth", .4, None, .25)], focus="bedu")
 ride(531.75, "carS", "sea:noon", "front", FACE("hero", .0, .12, (.92, .80), .05, .35), drv=(hero, "sit-calm", [(0, (-1.4, .4, 1.25)), (4.6, (-.4, 3, 1.1)), (5.4, (-1.4, .4, 1.25))]), speed=0.0, bed=False, snd=[("wind", 0, None, .55), ("glass", .1, .2, .12)])
 sh(537.70, "edge", "window", On("bedu", .05, .20, start=(.10, .02, .3), push=.12, zoom=(.78, .72), hand=.25), [bedu((-1.72, -1.52), 75, "idle-talking", look=[(0, (-.9, -1.75, 1.15)), (2.0, (6, 9, 1.6)), (3.6, (-.9, -1.75, 1.15))])], things=[CARD((-.42, -1.95, .03), 180), TURB()])
-ride(542.75, "carS", "sea:noon", "back", On((-.62, .5, 1.24), -.15, .05, push=.12, start=(.06, .03, .06), zoom=(.80, .74), hand=.35), drv=(hero, "sit-calm", [(0, (-1.4, .7, 1.25)), (2.2, (.4, 6, 1.1)), (3.4, (-1.4, .7, 1.25))]), more=[bedu((-1.16, .72), 100, "idle-listening", look=(-.36, .2, 1.1), lift=-.34, lean=12)], things=[TURB()], speed=0.0, bed=False, snd=[("wind", 0, None, .5)])
+ride(542.75, "carS", "sea:noon", "back", On((-.62, .5, 1.24), -.10, .05, push=.12, start=(-.18, .07, .08), zoom=(.76, .70), hand=.35), drv=(hero, "sit-calm", [(0, (-1.4, .7, 1.25)), (2.2, (.4, 6, 1.1)), (3.4, (-1.4, .7, 1.25))]), more=[bedu((-1.10, .62), 104, "idle-listening", look=(-.36, .2, 1.1), lift=-.34, lean=12)], things=[TURB()], speed=0.0, bed=False, snd=[("wind", 0, None, .5)])
 sh(547.55, "edge", "side", Cam(push=.10, truck=-.25, hand=.25), [bedu((-1.75, -.9), 180, [(0, "stand-calm"), (1.2, "walk-relaxed", (-1.2, 1.15)), (3.7, "walk-relaxed", (.62, 1.0)), (5.9, "walk-relaxed", (.72, -.9))], look=None)], things=[CARD((-.55, -1.9, .03), 180), TURB()], snd=[("steps_gravel", 1.2, None, .4)], focus="bedu")
 
 # ================================================================== the bedouin and the cat
 LAP = (.40, .335, .60)
 
 
-def two(x, cam, place="carS", land="sea:noon", h="driving", hl=(-.3, 3, 1.1), b="sit-calm", bl=None, c="sit", cl=None, cface=0, snd=(), speed=8.0, bend=None, **k):
+def two(x, cam, place="carS", land="sea:noon", h="driving", hl=(-.3, 3, 1.1), b="sit-calm", bl=None, c="sit", cl=None, cface=180, snd=(), speed=8.0, bend=None, **k):
     """Both in the car from the front, the cat on the bedouin's knees."""
     ride(x, place, land, "front", cam, drv=(hero, h, hl), more=[bedu(PAS, 180, b, look=bl, lift=SC, bend=bend or {}), cat(LAP, cface, c, look=cl, scale=1.0)], things=[TURB()], speed=speed, snd=snd, **k)
 

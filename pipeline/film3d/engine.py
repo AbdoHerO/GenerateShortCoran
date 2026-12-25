@@ -80,7 +80,9 @@ uniform int nL; uniform vec4 Lp[4], Ld[4]; uniform vec3 Lc[4]; uniform vec4 Lx[4
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 const vec2 K6[6] = vec2[6](vec2(0.002465, 0.000000), vec2(-0.003783, 0.003466), vec2(0.000597, -0.006798), vec2(0.004973, 0.006488), vec2(-0.009189, -0.001627), vec2(0.008742, -0.005559));
 float still(int k, vec3 q, float rnd){ vec4 c = Lm[k] * vec4(q, 1); if (c.w <= 0.) return 0.; vec2 u = c.xy / c.w * .5 + .5; if (min(u.x, u.y) < 0. || max(u.x, u.y) > 1.) return 0.; float d = distance(q, Lp[k].xyz), s = 0., a = rnd * 6.283; mat2 R = mat2(cos(a), sin(a), -sin(a), cos(a));
-  for (int i = 0; i < 6; i++) { vec2 e = u + R * K6[i]; float m = Lt[k] == 0 ? texture(D0, e).r : Lt[k] == 1 ? texture(D1, e).r : texture(D2, e).r; s += step(d - .05, m); } return s / 6.; }
+  for (int i = 0; i < 6; i++) { vec2 e = u + R * K6[i]; float m = Lt[k] == 0 ? texture(D0, e).r : Lt[k] == 1 ? texture(D1, e).r : texture(D2, e).r; s += step(d - .05, m); }
+  if (s < .5 || s > 5.5) return s / 6.;      // at the edge of a shadow, under a lattice or leaves: many more points, or the cloth looks like sand
+  for (int i = 0; i < 20; i++) { float g = a + float(i) * 2.39996; vec2 e = u + vec2(cos(g), sin(g)) * .0115 * sqrt((float(i) + .5) / 20.); float m = Lt[k] == 0 ? texture(D0, e).r : Lt[k] == 1 ? texture(D1, e).r : texture(D2, e).r; s += step(d - .05, m); } return s / 26.; }
 void main(){
   vec4 tx = hasT > 0 ? texture(T, uv) : vec4(1); if (cut > 0 && tx.a < .45) discard;
   vec3 a = (hasT > 0 ? pow(tx.rgb, vec3(2.2)) : vec3(1)) * col, V = normalize(cp - w), n = normalize(N); if (!gl_FrontFacing) n = -n; vec3 G = cross(dFdx(w), dFdy(w)); float gg = dot(G, G); G = gg > 1e-24 ? G / sqrt(gg) : n;          /* a sliver thinner than a pixel has no face: without this test it burns as a white spot */ if (dot(G, V) < 0.) G = -G; n = normalize(mix(G, n, smoothstep(.25, .85, dot(n, G))));     /* a robe that swings: its normals turn with the bones and may look away, the face of the cloth does not */ float r = hash(gl_FragCoord.xy + fract(w.xy));
@@ -409,7 +411,10 @@ class Engine:
         kd = [(*a["l"]["dir"], math.cos(math.radians(a["l"]["angle"] / 2))) for a in L]; P["nL"] = len(L); P["Lp"].write(pad([(*a["q"], a["k"]) for a in L], MAXL, (0,) * 4)); P["Ld"].write(pad(kd, MAXL, (0,) * 4)); P["Lc"].write(pad([tuple(a["c"]) for a in L], MAXL, (0,) * 3))
         P["Ls"].write(np.array([a.get("s", -1) for a in L] + [-1] * (MAXL - len(L)), "i4").tobytes()); P["Lt"].write(np.array([a.get("t", -1) for a in L] + [-1] * (MAXL - len(L)), "i4").tobytes()); P["Lm"].write(np.array([a["map"][1].T if a["map"] else np.eye(4) for a in L] + [np.eye(4)] * (MAXL - len(L)), "f4").tobytes())
         for b in B:
-            sh9, vis = pl.soft(np.array(b["at"]), lv); sh9 = sh9 * b.get("soft", 1.0) + np.outer([1.772] + [0] * 8, S.get("fill", (0, 0, 0))); P["sh"].write(sh9.astype("f4").tobytes()); P["Lx"].write(pad([(a["l"]["blend"], a["l"]["size"], float(vis[a["i"]]) if a["i"] < len(vis) else 1.0, 0) for a in L], MAXL, (0,) * 4)); P["X"].write(np.asarray(b["X"]).T.astype("f4").tobytes())
+            sh9, vis = pl.soft(np.array(b["at"]), lv); sh9 = sh9 * b.get("soft", 1.0) + np.outer([1.772] + [0] * 8, S.get("fill", (0, 0, 0)))
+            if S.get("bounce", .07):                              # the room throws a little of its lamps back: a face against the light stays readable
+                e = sum((a["c"] * (1.0 if a["k"] == 3 else 1 / max(float(np.sum((a["q"] - np.array(b["at"])) ** 2)), .5)) * (float(vis[a["i"]]) if a["i"] < len(vis) else 1.0) for a in L), np.zeros(3)); sh9[0] += 1.772 * S.get("bounce", .07) * (e * .6 + e.mean() * .4)
+            P["sh"].write(sh9.astype("f4").tobytes()); P["Lx"].write(pad([(a["l"]["blend"], a["l"]["size"], float(vis[a["i"]]) if a["i"] < len(vis) else 1.0, 0) for a in L], MAXL, (0,) * 4)); P["X"].write(np.asarray(b["X"]).T.astype("f4").tobytes())
             for q in b["body"].m.parts:
                 t = b.get("skins", {}).get(q["name"]) or b["body"].m.tex.get(q.get("tex")); P["hasT"] = 1 if t else 0; P["cut"] = 1 if q.get("cutout") else 0
                 if t:
