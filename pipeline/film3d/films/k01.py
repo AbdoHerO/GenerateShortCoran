@@ -17,7 +17,7 @@ CUT = Cut([(174.10, 177.60), .7, (571.05, 573.95), .88, (646.83, 650.05), 4.9,  
            (715.20, 717.36), .41, (717.58, 732.56), 3.34,                                                             # 7
            (767.60, 769.95), .6, (772.85, 786.08), .24, (788.34, 796.55), 3.4,                                       # 8
            (885.00, 887.76), .49, (888.20, 918.70), 2.6,                                                             # 9
-           (923.25, 926.20), .6, (930.20, 939.25)], lead=1.5)                                                       # 10
+           (923.25, 926.20), 1.12, (930.72, 939.25)], lead=1.5)                                                       # 10
 S = lambda x: CUT.at(x, -1)   # noqa: E731  (a piece used twice: its place in the story)
 H = lambda x: CUT.at(x, 0)   # noqa: E731  (its place in the hook)
 
@@ -231,7 +231,7 @@ sh(9, S(915.75) - .2, "doc", "chair", Cam(push=.40, start=(0, 0, -.05), hand=.5)
 T10 = S(923.25) - .9; s1, s2 = who("woman_abaya", id="s1", tint={"abaya": (9, 5, 7), "abaya hem": (9, 5, 7), "scarf": (14, 7, 6), "scarf hem": (14, 7, 6)}), who("woman_abaya2", id="s2", tint={"abaya": (1.6, 1.4, 1.2), "scarf": (2.4, 2.0, 1.2), "scarf hem": (2.4, 2.0, 1.2)})
 teller = who("woman_abaya3", id="teller", tint={"scarf": (.10, .08, .10), "scarf hem": (.10, .08, .10), "abaya": (.35, .30, .35), "abaya hem": (.35, .30, .35)}); HER = (.14, -.30)
 prop(10, T10, flat("photo", .0, .02, .004, -5, verses(), s_=1.55), zoom=(.54, .47), lamp=fire(1.15), cold=.15, more=[Thing("cup", at=(-.155, .10, .0)), Thing("cup", at=(.165, -.085, .0))], snd=[("glass", .4, None, .35), ("fire", 0, None, .3)], join="dip.5")
-sh(10, S(930.2) - .4, "mor", "door", Cam(push=.35, truck=.06), [s1((1.95, -.92), -110, [(0, "walk-female", (1.05, -.22))], look=(-.3, -.2, 1.0), rate=.62), s2((2.60, -.98), -90, [(0, "walk-female", (1.35, -1.12))], look=(-.3, -.2, 1.1), rate=.62)], snd=[("cloth", .1, 1.2, .5), ("steps", .2, 1.9, .35)], focus="s1")
+sh(10, S(930.72) - .92, "mor", "door", Cam(push=.35, truck=.06), [s1((1.95, -.92), -110, [(0, "walk-female", (1.05, -.22))], look=(-.3, -.2, 1.0), rate=.62), s2((2.60, -.98), -90, [(0, "walk-female", (1.35, -1.12))], look=(-.3, -.2, 1.1), rate=.62)], snd=[("cloth", .1, 1.2, .5), ("steps", .2, 1.9, .35)], focus="s1")
 sh(10, S(934.2) - .2, "mor", "sofa", Cam(push=.28, truck=.05), [s1((-1.28, 1.36), 12, "sitting-talking", look=(-.2, -.4, 1.0)), s2((-.58, 1.40), -8, "sit-calm", look=(-1.2, 1.3, 1.1))], snd=[("glass", 1.3, None, .3)], focus="s1")
 sh(10, S(937.0) - .15, "mor", "tea", Cam(push=.08, truck=-.03, start=(.03, .04, .0), zoom=(.93, .90)), [teller(HER, 208, "sit-ground-idle", look=(-.5, .2, .4)), s1((-1.28, 1.36), 20, "sit-calm", look=(.0, -.6, .8)), s2((-.58, 1.40), 6, [(0, "sit-calm")], look=(.0, -.6, .8))], snd=[("dread", 0, None, .35), ("wind", .8, None, .35)], focus=lambda t: 1.2 + 1.6 * ease((t - .2) / .9), lv=dict(lamp=lambda t: 4.2 * flicker(1.0, .30, 5)(t)))
 sh(10, S(939.25) + .15, "mor", "west", Cam(push=.35, start=(.0, 0, .1), hand=.4), snd=[("wind", 0, None, .5), ("glass", 1.0, None, .5), ("switch", 2.5, None, .3), ("low_hit", 2.6, None, .55)], lv=dict(lamp=lambda t: 4.2 * flicker(1.0, .45, 7)(t) if t < 2.5 else .0, sky=lambda t: (.045, .06, .12) if t < 2.5 else (.10, .14, .26)), focus=3.4, over=[word("لا تصدقوا العرافين", .9, 3.7, .5, .84, 62, "title", (244, 226, 190))])

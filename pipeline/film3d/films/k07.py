@@ -612,6 +612,7 @@ cafe(2654.8, "cafeN", "wide", cam=Cam(start=(.05, .02, .15), push=.35), look=[(0
 chess(2661.8, "low", white=(-1.5, .5), red=(1.5, .5), more=[(2.5, 1.5), (2.5, -.5), (3.5, .5), (1.5, 2.5), (.5, 3.5), (3.5, 2.5)], cam=Cam(start=(0, .02, -.05), push=.14, truck=-.03), lamp=dict(lamp=keys((0, .15), (3.2, .5)), cold=1.2), snd=[("dread", 0, None, .9), ("low_hit", 3.0, None, .5)])
 PEOPLE = lambda: [him((.35, .6), 175, "stand-calm", look=[(0, (6, 0, 1.6)), (3.0, "camera")], id="q1"), who("man_shirt4", id="q2")((1.9, -1.4), 170, "stand-hands-pockets", look=[(0, (-6, 0, 1.6)), (3.7, "camera")]), who("man_suit3", id="q3")((-1.5, -.9), 175, "stand-calm", look=[(0, (5, 4, 1.4)), (4.2, "camera")]), who("man_jacket2", id="q4")((-3.6, -2.2), 90, [(0, "walk-relaxed", (-.4, -3.0)), (4.3, "stand-calm")], look=[(4.4, "camera")])]   # noqa: E731
 sh(2677.1, "x", "front", Cam(start=(.08, .10, .0), push=.40, hand=.3), PEOPLE(), snd=[("crowd", 0, None, .5), ("dread", 0, None, .7), ("silence", 3.0, 2.0, .6)], focus="q1", lv=dict(red=.7))
+WAIT = lambda **k: CAR((-3.5, -2.9, 0), 180, .8, 1.3, id="mine", tint={PAINT: RUST}, **k)   # noqa: E731
 sh(2695.6, "xE", "wheel", Cam(start=(-.02, .02, .15), push=.25), things=[WAIT()], snd=[("birds", 1, 3, .2), ("tick", 2, None, .3)], focus=5.0)
 sh(2701.4, "xE", "signal", Cam(start=(.05, .02, .3), push=.3), things=[WAIT(), CAR(go(3.6, 6.8, (-26, 6.2, 0), (24, 6.2, 0)), 90, .8, .8, id="lady_car", tint={PAINT: PALE})], snd=[("car", 3.4, 3.4, .6)], focus=8.0)
 CR = S(2716.6) - (S(2708.6) - .2)
