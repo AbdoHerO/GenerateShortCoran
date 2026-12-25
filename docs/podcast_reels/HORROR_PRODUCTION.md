@@ -47,3 +47,13 @@ are copied as `clips/<id>.words.json`.
 Narrator of 114 and 163: **Ali Al-Tamimi** (credit «يرويها علي التميمي»); series on the cover «قصص رعب» (`series` in `clips.json`). `idea`, copy and labels never carry the family name of the person whose story it is.
 
 New for these films: the places `fort`, `castle` (a historic castle with a high lit window), `cell`, `shelter` (`style_25d_dark.js`), men's `look` 5 soldier, 6 shirt and trousers, 7 officer, the prop `truck` (camel lorry), standing lanterns, beat and scene field `fear`, the 2.5D saloon car with `look`, `"sound"` cues (`tales_sound.py`), `"only": "wide"`. In the shadow style: `coal` (a sack whose coal turns to gold) and `mizmar` (a reed pipe). The set `pit` with its variants `lid`, `marks`, `tunnel`, `outside` (`style_shadow_pit.js`). In 2.5D: `donkey`, with a rider (`"ride": "<id of the donkey>"` in the scene's cast). In the miniature style: `musket`.
+
+**Scene variants for stories of the past or the wilderness** (texts in `renderer/js/cine/catalog.json`): 2.5D `desert` `{"bare": true}` (no tents; every scene where nobody lives); miniature style
+`shop`, `market`, `shore`, `farm` `{"old": true}`, men's `look` 5 to 7 (robes; looks 2 and 4 are modern clothes, as are boys 1, 2 and 4), `bucket` `look: "copper"`; shadow style `palace` `{"plain": true}`.
+
+**Redrawing little:** a film is drawn in pieces of 10 s named after what they show and after the version of the renderer. When a later change of the renderer does not touch a film, write the older
+versions that drew it into `out/tales/<film>/ENGINES` (one hash per line; `node renderer/tales_render.mjs count --crf 19 --data out/tales/<film>/render_data.json` prints the current one and what
+is still to be drawn). `tales_build.py <id> --only wide --finish` only redoes the cover, preview, review sheet and `release.json`. A file `out/tales/<film>/HOLD` keeps the queue away from a film, `REDO` builds it again.
+
+**Reviews:** each film was read by an independent reviewer before it was drawn (25 Dec 2026). What they find most: a well-known scholar who is played by a figure on stage, modern things in old
+stories, captions that the recogniser misheard.
