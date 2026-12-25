@@ -1,6 +1,7 @@
 """The garden behind the house (film k05): a two-floor villa with lit windows (sitting room, kitchen, his room, bath, and a cellar window at the ground), a terrace, a lawn with orange trees and cypresses, a long table with five chairs and a lantern, a high wall with a closed iron gate, bins, a place of bare earth for the fire, the street outside. South = -y; the house stands at y >= 0.
 Light groups: sky (one soft sky: dark blue at night, rose at dawn, white by day, set by the levels), moon, sun (low, from the east), salon, kitchen (orange when it burns), room (his window), hall (the garden door), cellar (the window at the ground), lantern (on the table), street, fire."""
 from kit import *
+from kit import _rot
 from kit_k03 import lighter
 from kit_k04 import lathe, pipes
 from kit_k08 import cypress, hedge, orange
@@ -9,18 +10,21 @@ EXPOSURE, FLOOR = 1.7, 0.0
 TABLE, TZ = (1.15, -6.70), 9                                           # the table (2.1 x .92, .75 m high), a little askew
 FIRE = (-4.70, -8.10)                                                  # the place of bare earth
 GATE = (-2.6, -13.0)                                                   # the middle of the gate in the wall y = -13
+LANT = (.378, -6.944, .752)                                            # the lantern on the west end of the table
+TWO = ((-.75, -7.05), (-1.35, -7.65))                                 # the boy on the grass (face -45), the master beside him (face 135)
 BIN = (-.62, -12.45)                                                   # an open bin (1.02 m high) inside, beside the gate
 PANE = (0, .16, 4.62)                                                  # the upstairs window one looks through
 SHOTS = {
     "above": ((.16, 1.02, 5.02), (.86, -7.9, .10), 44, 1.25),          # from the upstairs window down on the table
-    "table": ((-2.15, -10.35, 1.42), (1.70, -2.6, 1.75), 50, 1.25),      # over the lawn to the table and the house
-    "near": ((3.55, -8.75, 1.28), (.05, -4.9, 1.02), 44, 1.28),         # close at the table, the garden door behind
+    "table": ((-2.15, -10.35, 1.42), (1.70, -2.6, 1.55), 56, 1.22),      # over the lawn to the table and the house
+    "near": ((1.35, -9.15, 1.02), (-.95, -7.0, .80), 44, 1.28),         # close: two people on the grass beside the table, the windows behind
+    "rev": ((-3.65, -5.15, 1.12), (-.80, -7.30, .85), 42, 1.28),        # the same two from the other side: the lantern, the table, the dark wall
     "gate": ((2.35, -8.30, 1.58), (-2.05, -13.2, 1.05), 46, 1.25),       # to the gate and the bins
     "wall": ((.75, -17.1, 1.52), (-3.15, -12.6, 1.72), 44, 1.25),        # outside: the wall, the closed gate
     "front": ((-8.05, -4.75, 1.32), (.60, -.35, 1.72), 52, 1.25),       # along the house: the cellar window, the doors, the kitchen window
     "fire": ((-7.35, -10.65, 1.10), (-3.05, -5.2, 1.52), 48, 1.25),      # the fire place, the house, the sky
 }
-PROBES = [(x, y) for x in (-6, -2.6, 1.2, 5) for y in (-11.4, -8.4, -5.2, -1.7)] + [(-3.4, -7.4), (-5.2, -9.4), (.2, -7.6), (2.6, -7.8), (-2.6, -14.2), (-1.0, -15.4), (0, -.9), (0, 1.2, 4.5)]
+PROBES = [(x, y) for x in (-6, -2.6, 1.2, 5) for y in (-11.4, -8.4, -5.2, -1.7)] + [(-3.4, -7.4), (-5.2, -9.4), (-.75, -7.05), (-1.4, -7.7), (.2, -7.6), (2.6, -7.8), (-2.6, -14.2), (-1.0, -15.4), (0, -.9), (0, 1.2, 4.5)]
 CENTRE, RADIUS = [0, -6, 2], 16.0
 
 
@@ -28,12 +32,12 @@ def build(s):
     r = np.random.default_rng(4); w = s.pbr("painted_plaster_wall", 2.6, "#d9c6a0", key="villa"); gw = s.pbr("medieval_wall_01", 2.8, "#b8a685", key="gwall", bump=.8); st = s.pbr("cobblestone_floor_04", 2.2, "#a39580", key="terr"); wood = s.plain("shut", "#33524a", .55); tr = s.plain("stonetrim", "#c9b890", .7); dark = s.plain("inside", "#14100c", .9); X, HH = 8.4, 6.7
     # the wall of the house with its holes (along x from -X)
     W = dict(salon=(-5.3, -3.2, .85, 2.45), hall=(-.62, .62, .16, 2.45), kitchen=(3.2, 4.9, 1.05, 2.35), room=(-5.0, -3.5, 3.95, 5.35), land=(-.66, .66, 3.92, 5.40), bath=(3.6, 4.4, 4.2, 5.2)); holes = [(a + X, b + X, z0, z1) for a, b, z0, z1 in W.values()]
-    s.wall((X, 0), (-X, 0), HH, w, holes=[(X - b, X - a, z0, z1) for a, b, z0, z1 in W.values()], t=.32) if False else s.wall((-X, .32), (X, .32), HH, w, holes=holes, t=.32)
+    s.wall((-X, .32), (X, .32), HH, w, holes=holes, t=.32)
     s.box(-X, .32, 0, -X + .3, 9, HH, w); s.box(X - .3, .32, 0, X, 9, HH, w); s.box(-X, 8.8, 0, X, 9, HH, w); s.box(-X, .3, HH - .1, X, 9, HH, w); s.box(-X, .33, 3.25, X, 9, 3.4, dark)
-    s.box(-X - .12, -.14, HH, X + .12, 9.1, HH + .16, tr, bevel=.02); s.box(-X - .02, -.04, 3.22, X + .02, .02, 3.40, tr, bevel=.01); s.box(-X - .02, -.05, 0, X + .02, .02, .42, s.pbr("cobblestone_floor_08", 1.6, "#9c8c72", key="plinth")) if False else None; s.box(-X, .0, HH + .16, X, .22, HH + .75, w); s.box(-X - .06, -.05, HH + .75, X + .06, .27, HH + .84, tr, bevel=.01)
+    s.box(-X - .12, -.14, HH, X + .12, 9.1, HH + .16, tr, bevel=.02); s.box(-X - .02, -.04, 3.22, X + .02, .02, 3.40, tr, bevel=.01); s.box(-X, .0, HH + .16, X, .22, HH + .75, w); s.box(-X - .06, -.05, HH + .75, X + .06, .27, HH + .84, tr, bevel=.01)
     tile = s.pbr("red_sandstone_wall", .5, "#4d7f62", rough=.3, key="greentile2", bump=.3)
     for x0, x1, z in ((-X, X, HH - .06), (-1.25, 1.25, 2.72)):                 # a line of green tiles under the roof, a little roof over the garden door
-        s.mesh("eave", [(x0, -.02, z + .30), (x1, -.02, z + .30), (x1, -.62, z), (x0, -.62, z)], [(3, 2, 1, 0)], tile); [s.box(x - .045, -.60, z + .02, x + .045, .0, z + .02 + .045, tile, bevel=.02) if False else None for x in ()]
+        s.mesh("eave", [(x0, -.02, z + .30), (x1, -.02, z + .30), (x1, -.62, z), (x0, -.62, z)], [(3, 2, 1, 0)], tile)
         for x in np.arange(x0 + .08, x1, .17):
             o = lathe(s, [(.058, 0), (.066, .66)], (x, -.03, z + .30), tile, "back", 8, name="tile"); o.rotation_euler = (rad(90 + 27), 0, 0)
     for k, (a, b, z0, z1) in W.items():
@@ -74,12 +78,12 @@ def build(s):
         s.put(m, x, y, .02, rz=x * 40, h=h)
     # the table of the family: five chairs, a cloth, plates, glasses, a lantern
     T = lambda q: _rot([q], TZ, (*TABLE, 0))[0]; wd = s.pbr("rough_wood", 1.2, "#8a6242", key="gtable")   # noqa: E731
-    slab(s, (2.1, .92, .045), T((0, 0, .705)), TZ, wd, bevel=.008); [slab(s, (.08, .08, .705), T((a, q, 0)), TZ, wd, bevel=.008) for a in (-.92, .92) for q in (-.36, .36)]; slab(s, (1.84, .72, .08), T((0, 0, .625)), TZ, wd, bevel=.004); s.cloth(TABLE[0] - .55, TABLE[1] - .50, TABLE[0] + .55, TABLE[1] + .50, .755, s.pbr("rough_linen", .8, "#c8b894", key="tcl"), drop=.16, wave=.006, rz=TZ) if False else slab(s, (.62, .94, .006), T((0, 0, .750)), TZ, s.pbr("rough_linen", .7, "#a2543c", key="runner"), bevel=.002)
+    slab(s, (2.1, .92, .045), T((0, 0, .705)), TZ, wd, bevel=.008); [slab(s, (.08, .08, .705), T((a, q, 0)), TZ, wd, bevel=.008) for a in (-.92, .92) for q in (-.36, .36)]; slab(s, (1.84, .72, .08), T((0, 0, .625)), TZ, wd, bevel=.004); slab(s, (.62, .94, .006), T((0, 0, .750)), TZ, s.pbr("rough_linen", .7, "#a2543c", key="runner"), bevel=.002)
     for a, q, rz in ((-.62, .74, 180), (.10, .78, 176), (.72, .72, 188), (-.60, -.76, 4), (.42, -.92, -24)):                      # they look to the table: a sitter at y > 0 looks to -y
         p = T((a, q, 0)); s.put("painted_wooden_chair_02", p[0], p[1], 0, rz=rz + TZ + 180, h=.88)
     pl = s.plain("plateg", "#d6cdb8", .3); [lathe(s, [(0, .0), (.07, .0), (.105, .016), (.108, .016), (.074, -.004)], T((a, q, .756)), pl, "back", 24) for a, q in ((-.62, .30), (.08, .31), (.70, .30), (-.62, -.30))]; from kit_k03 import glasses, teapot
     glasses(s, [tuple(T((a, q, 0))[:2]) for a, q in ((-.42, .24), (.28, .26), (.88, .22), (-.40, -.26))], .752); teapot(s, *T((-.18, -.02, .756)), 30); s.put("wooden_bowl_01", *T((.52, -.06, .752)), h=.08)
-    L = T((.16, -.10, .752)); s.put("wooden_lantern_01", L[0], L[1], L[2], rz=20, h=.32); o = lathe(s, [(.001, 0), (.013, .014), (.008, .04), (.001, .06)], (L[0], L[1], L[2] + .09), None, "back", 10); s.glow(o, "lantern", "#ffc070", 30); s.lamp("lantern", (L[0], L[1], L[2] + .46), 30, "#ffb058", size=.05)
+    L = T((-.80, -.12, .752)); s.lamp("lantern", (L[0], L[1], L[2] + .20), 30, "#ffb058", size=.05)      # the lantern itself is a live thing (it can fall)
     # the wall round the garden, the gate, the bins
     gx0, gx1 = GATE[0] - .95, GATE[0] + .95; [s.box(*q, gw) for q in ((-9.3, -13.24, 0, gx0, -13.0, 2.35), (gx1, -13.24, 0, 9.3, -13.0, 2.35), (-9.44, -13.24, 0, -9.2, .4, 2.35), (9.2, -13.24, 0, 9.44, .4, 2.35))]; [s.box(*q, tr, bevel=.015) for q in ((-9.36, -13.32, 2.35, gx0 - .02, -12.92, 2.45), (gx1 + .02, -13.32, 2.35, 9.36, -12.92, 2.45))]
     for x in (gx0 - .16, gx1 + .16):
@@ -87,7 +91,7 @@ def build(s):
     iron = s.plain("giron", "#1d1f1e", .45, .6); [s.box(x - .011, -13.13, .06, x + .011, -13.108, 2.28 + .10 * math.cos((x - GATE[0]) * 1.6), iron) for x in np.arange(gx0 + .05, gx1, .125)]; [s.box(gx0, -13.14, z, gx1, -13.10, z + .045, iron) for z in (.12, .95, 2.06)]; s.box(gx0, -13.125, .12, gx1, -13.115, .95, iron); s.box(GATE[0] - .09, -13.17, 1.02, GATE[0] + .09, -13.07, 1.18, s.plain("glock", "#4d463c", .4, .7), bevel=.01)
     for i, (x, y, c) in enumerate(((*BIN, "#34473c"), (BIN[0] + .78, BIN[1] + .02, "#3a3f46"))):                                        # two bins, the first one open
         m = s.plain("binm" + c, c, .5); lathe(s, [(.001, .05), (.22, .05), (.255, .98), (.285, 1.0), (.285, 1.02), (.245, 1.02), (.21, .10), (.001, .10)], (x, y, 0), m, "back", 28); lathe(s, [(.29, 1.03), (.29, 1.06), (.12, 1.11), (.001, 1.115)], (x, y, 0), m, "back", 28) if i else None; [s.box(x + a - .03, y - .04, 0, x + a + .03, y + .04, .10, s.plain("bwheel", "#111111", .8), bevel=.02) for a in (-.17, .17)]
-    s.put("trashbag", BIN[0] + 1.5, BIN[1] + .05, 0, rz=40, h=.5); s.put("wooden_ladder", 5.0, -12.85, 0, rz=0, tilt=(-5, 0), h=2.2) if False else None; s.put("rusted_spade_01", -8.6, -7.4, 0, rz=80, tilt=(0, 0), s=1.0) if False else None
+    s.put("trashbag", BIN[0] + 1.5, BIN[1] + .05, 0, rz=40, h=.5)
     # outside: a pavement, a street, a lamp, dark houses
     s.box(-40, -15.2, -.12, 40, -13.2, .0, s.pbr("concrete_floor_painted", 2.4, "#8a857a", key="pave5")); s.box(-40, -34, -.2, 40, -15.2, -.12, s.pbr("asphalt_02", 3.0, "#8d8c8a", key="road5")); iron2 = s.plain("lpost", "#20262a", .5, .4)
     for x in (-8.2, 6.8):

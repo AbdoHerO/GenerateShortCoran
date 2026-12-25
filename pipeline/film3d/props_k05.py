@@ -285,7 +285,7 @@ def page_turn(a, dur=1.15, col=(204, 184, 142), seed=5):
         from texts import _get
         k = (t - a) / dur
         if 0 < k < 1:
-            x = (-.62 + 2.24 * k) * E.w; w = max(abs(math.cos(k * math.pi * .92)) * E.w * 1.15, E.w * .10); w = int(w / 24) * 24 + 24; im = _get(("k05turn", seed, w), lambda: _get(("k05turn", seed), mk).resize((w, int(E.h * 1.12)), Image.BICUBIC)); E.text(("k05turn", seed, w), im, x, E.h / 2, 1.0)
+            x = (-.62 + 2.24 * k) * E.w; w = max(abs(math.cos(k * math.pi * .92)) * E.w * 1.15, E.w * .10); w = int(w / 24) * 24 + 24; im = _get(("k05turn", seed, w), lambda: _get(("k05turn", seed), mk).resize((w, int(E.h * 1.12)), Image.BICUBIC)); E.text(("k05turn", seed, w), im, int(x - im.width / 2), int(E.h / 2 - im.height / 2), 1.0)
     return f
 
 
