@@ -23,7 +23,6 @@ def build(s):
         for y0, y1 in ((-.16, .22), (-1.12, -.78)):                 # arm rests and handles
             a, b = sorted((g * .67, g * .76)); s.box(a, y0, .60, b, y1, .655, dark, "back", .018)
         W = [(np.array([(g * .785, 1.0, .87), (g * .74, .72, 1.12), (g * .655, .42, 1.40)]), np.array([.036, .034, .034])), (np.array([(g * .785, -.40, .86), (g * .745, -.41, 1.12), (g * .665, -.42, 1.42)]), np.array([.045, .042, .042])), (np.array([(g * .785, -1.36, .86), (g * .72, -1.36, 1.14), (g * .64, -1.30, 1.41)]), np.array([.05, .06, .07])), (np.array([(g * .66, .44, 1.415), (g * .665, -.4, 1.44), (g * .64, -1.32, 1.42)]), np.full(3, .034)), (np.array([(g * .785, -.42, .88), (g * .785, .98, .88)]), np.full(2, .010))]; pipes(s, W, head, "back", 12, "pillar")
-        s.box(*sorted((g * .60, g * .635))[:1], -1.75, .95, sorted((g * .60, g * .635))[1], -1.36, 1.40, head, "back") if False else None
     n = 15; xs = np.linspace(-.68, .68, n); ys = np.linspace(-1.42, .47, 16); X, Y = np.meshgrid(xs, ys, indexing="ij"); Z = 1.475 - .045 * (X / .68) ** 2 - .03 * ((Y + .45) / .95) ** 2; i = np.arange(n - 1)[:, None] * 16 + np.arange(15); s.add(fast("roof", np.stack([X, Y, Z], -1).reshape(-1, 3), np.stack([i, i + 1, i + 17, i + 16], -1).reshape(-1, 4), head, True), "back"); s.box(-.80, -1.6, 1.50, .80, .52, 1.53, paint, "back")
     s.box(-.68, -1.80, .90, .68, -1.36, .945, s.pbr("terry_cloth", .5, "#3a3835", key="shelfcl"), "back", .01); pipes(s, [(np.array([(-.70, -1.80, .95), (.70, -1.80, .95)]), np.full(2, .025)), (np.array([(-.60, -1.42, 1.40), (0, -1.42, 1.43), (.60, -1.42, 1.40)]), np.full(3, .03)), (np.array([(-.60, .455, 1.415), (0, .48, 1.445), (.60, .455, 1.415)]), np.full(3, .028))] + [(np.array([(g * .70, -1.80, .95), (g * .62, -1.42, 1.41)]), np.full(2, .035)) for g in (-1, 1)], head, "back", 12, "frame")
     # seats
@@ -40,7 +39,7 @@ def build(s):
     for g in (-1, 1):                                               # outer mirrors
         slab(s, (.16, .07, .10), (g * .93, .78, .93), 0, dark, "back", .02); slab(s, (.14, .003, .08), (g * .93, .742, .94), 0, s._mats["mir"], "back")
     s.box(-.80, 1.05, .80, .80, 2.1, .86, paint, "back", .04)          # the bonnet
-    pipes(s, [(np.array([(0, .49, 1.33), (.004, .488, 1.24)]), np.full(2, .0015))], s._mats["chr"], "dash", 5); s.pillow(.004, .488, 1.20, .035, .02, .05, mat=s.plain("charm", "#2f6f86", .5), layer="dash")
+    s.box(-.80, 1.08, -.05, .80, 1.12, .86, dark, "back"); s.box(-.70, -1.50, .05, .70, -1.42, .92, dark, "back")          # nothing of the outside shows under the dashboard or behind the seats
     s.world("#b4c8dc", .8, "day", seen=1.0); s.lamp("day", (0, 1.7, 1.5), 16, "#dbe8f5", size=(1.3, .6), kind="AREA", to=(0, 0, .9)); s.lamp("day", (1.5, -.6, 1.3), 14, "#dbe8f5", size=(1.6, .5), kind="AREA", to=(0, -.6, .8)); s.lamp("day", (-1.5, -.6, 1.3), 14, "#dbe8f5", size=(1.6, .5), kind="AREA", to=(0, -.6, .8))
     s.lamp("sun", (3.2, 3.0, 3.4), 900, "#ffd9a0", size=.06, kind="SPOT", to=(-.05, -.5, .85), angle=30); s.lamp("dash", (-.36, .53, .90), .9, "#a8e0b8", size=.10); s.lamp("dash", (.0, .52, .72), .35, "#ffa050", size=.06); s.lamp("moon", (-3.4, 1.4, 3.4), 170, "#8fb2ff", size=.2, kind="SPOT", to=(.1, -.6, .85), angle=36)
     s.lamp("pass", (2.6, 1.6, 2.5), 240, "#ffb060", size=.1, kind="SPOT", to=(-.1, -.5, .9), angle=44)

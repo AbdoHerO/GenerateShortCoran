@@ -103,8 +103,27 @@ def frames(film, a):
     print(f"worker done: {n} frames in {(time.time() - t0) / 60:.1f} min", flush=True)
 
 
+def names(film, F=None):
+    """Fast (no places needed): every movement, thing, grip and person of the film exists."""
+    F = F or load(film, gl=False); bad = []
+    from script import Moves
+    grips = json.loads((Path(__file__).parent / "grips.json").read_text())
+    for i, q in enumerate(F.shots):                               # the names, before any place is baked
+        for a in q.actors:
+            for d in a.do:
+                try:
+                    Moves.get(d[1], a.kind)
+                except KeyError as x:
+                    bad.append(f"shot {i} ({q.t:.1f} s) {a.name}: {x}")
+            for v in a.hold.values():
+                th, gr = v if isinstance(v, (tuple, list)) and len(v) == 2 else (v, v); bad += [f"shot {i} ({q.t:.1f} s): no thing {th!r}"] if isinstance(th, str) and not (eg.LIB / f"{th}.npz").exists() else []; bad += [f"shot {i} ({q.t:.1f} s): no grip {gr!r}"] if isinstance(gr, str) and gr not in grips else []
+        bad += [f"shot {i} ({q.t:.1f} s): no {n!r} in the library" for n in {a.name for a in q.actors} | {t.name for t in q.things} if not (eg.LIB / f"{n}.npz").exists()]
+    return bad
+
+
 def check(film):
     F = load(film); bad = []; L = [q.d for q in F.shots]
+    bad += names(film, F)
     for i, q in enumerate(F.shots):
         p = ROOT / "data/film3d/plates" / q.set / q.plate / "meta.json"
         if not p.exists():
@@ -170,4 +189,4 @@ if __name__ == "__main__":
     if mode == "frames" and "--jobs" in a:
         n = int(a[a.index("--jobs") + 1]); d = out(film) / "shots"; [f.unlink() for f in d.glob("*.lock") if not Path(f"/proc/{f.read_text() or 0}").exists()]; k = a.index("--jobs"); rest = a[:k] + a[k + 2:]
         P = [subprocess.Popen([sys.executable, "-X", "utf8", __file__, "frames", film, *rest]) for _ in range(n)]; r = [p.wait() for p in P]; print("FRAMES", film, "OK" if not any(r) else f"FAILED {r}", flush=True); sys.exit(any(r))
-    dict(frames=lambda: frames(film, a), check=lambda: sys.exit(not check(film)), sheet=lambda: sheet(film, a[0], a), voice=lambda: voice(film), join=lambda: join(film, a), sample=lambda: sample(film, a))[mode]()
+    dict(frames=lambda: frames(film, a), check=lambda: sys.exit(not check(film)), names=lambda: print(*(names(film) or ['NAMES OK']), sep=chr(10)), sheet=lambda: sheet(film, a[0], a), voice=lambda: voice(film), join=lambda: join(film, a), sample=lambda: sample(film, a))[mode]()

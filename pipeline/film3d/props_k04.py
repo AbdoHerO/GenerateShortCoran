@@ -144,7 +144,7 @@ def friends(size=(900, 600), seed=3):
     return lambda t: ("k04friends", mk)
 
 
-def footprints(n=7, bare=True, size=(256, 1024), seed=3, step=.0):
+def footprints(n=7, size=(1024, 1024), step=.0):
     """Small prints of bare feet in dust, one after the other (step = seconds between two; 0: all there)."""
     def mk(k):                                                     # noqa: E306
         im = Image.new("RGBA", size, (30, 22, 16, 0)); w, h = size
