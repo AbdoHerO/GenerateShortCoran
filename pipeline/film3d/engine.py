@@ -94,6 +94,9 @@ FS_BOK = HEAD + """in vec2 uv; out vec4 o; uniform sampler2D s; uniform vec2 px;
 void main(){ vec4 c0 = texture(s, uv); vec3 c = c0.rgb; float w = 1., R = maxc, near_ = 0.; if (R < .6) { o = c0; return; }
   for (int i = 1; i < 22; i++) { float a = float(i) * 2.399963, l = sqrt(float(i) / 21.) * R; vec4 q = texture(s, uv + vec2(cos(a), sin(a)) * l * px); float cc = q.a > c0.a + .5 ? abs(q.a) : min(abs(q.a), abs(c0.a) + .3); float k = smoothstep(l - 1., l + 1., cc); if (q.a > c0.a + .5) near_ = max(near_, k * clamp(q.a / R, 0., 1.)); c += q.rgb * k; w += k; }
   o = vec4(c / w, max(abs(c0.a), near_ * R)); }"""
+# closes the small gaps between the samples of the big blur
+FS_BOK2 = HEAD + """in vec2 uv; out vec4 o; uniform sampler2D s; uniform vec2 px; void main(){ vec4 c0 = texture(s, uv); float R = min(c0.a, 17.) * .24; if (R < .55) { o = c0; return; } vec3 c = c0.rgb; float w = 1.;
+  for (int i = 0; i < 7; i++) { float a = float(i) * .8976 + .4; vec4 q = texture(s, uv + vec2(cos(a), sin(a)) * R * (i % 2 == 0 ? 1. : .6) * px); float k = smoothstep(.2, .7, q.a / max(c0.a, .01)); c += q.rgb * k; w += k; } o = vec4(c / w, c0.a); }"""
 FS_BLUR = HEAD + "in vec2 uv; out vec4 o; uniform sampler2D s; uniform vec2 d; void main(){ o = texture(s, uv) * .227027 + (texture(s, uv + d * 1.384615) + texture(s, uv - d * 1.384615)) * .316216 + (texture(s, uv + d * 3.230769) + texture(s, uv - d * 3.230769)) * .070270; }"
 FS_BRIGHT = HEAD + "in vec2 uv; out vec4 o; uniform sampler2D s; uniform float th; void main(){ vec3 c = texture(s, uv).rgb; float l = max(c.r, max(c.g, c.b)); o = vec4(c * smoothstep(th, th * 3., l), 1); }"
 # light in the air: how much of a lamp's beam lies on the way of the eye (the beam knows the window, the blind and the actors)
@@ -221,7 +224,7 @@ class Engine:
         s.gl = g = moderngl.create_context(standalone=True, backend="egl"); s.w, s.h = size; g.enable(moderngl.DEPTH_TEST)
         P = lambda v, f, **k: g.program(vertex_shader=v, fragment_shader=f, **k)   # noqa: E731
         s.p_set, s.p_act, s.p_dep = P(VS_SET, FS_SET), P(VS_ACT, FS_ACT), P(VS_DEP, FS_DEP); s.p_skin = g.program(vertex_shader=VS_SKIN, varyings=["op", "on"])
-        s.q = g.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes()); s.pp = {k: P(VS_FULL, f) for k, f in dict(sky=FS_SKY, down=FS_DOWN, bok=FS_BOK, blur=FS_BLUR, bright=FS_BRIGHT, air=FS_AIR, final=FS_FINAL, edge=FS_EDGE, text=FS_TEXT).items()}
+        s.q = g.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes()); s.pp = {k: P(VS_FULL, f) for k, f in dict(sky=FS_SKY, down=FS_DOWN, bok=FS_BOK, bok2=FS_BOK2, blur=FS_BLUR, bright=FS_BRIGHT, air=FS_AIR, final=FS_FINAL, edge=FS_EDGE, text=FS_TEXT).items()}
         s.vq = {k: g.vertex_array(p, [(s.q, "2f", "a")]) for k, p in s.pp.items()}
         for p in [s.p_set, s.p_act, *s.pp.values()]:                 # fixed places of the pictures
             for i, n in enumerate(["G0", "G1", "G2", "G3", "A", "T", "S0", "S1", "D0", "D1", "D2", "NZ", "s", "b", "g0", "g1", "air", "lut", "dz"]):
@@ -324,6 +327,9 @@ class Engine:
                     a[q].use(12); s.full("blur", fb[1 - q], d=((1 + n) / a[0].width, 0.0) if q == 0 else (0.0, (1 + n) / a[0].height))
         if maxc > .6:
             s.half[0].use(12); s.full("bok", s.fhalf[1], px=(1 / hw, 1 / hh), maxc=maxc)
+        far_ = 1
+        if maxc > 3:
+            s.half[1].use(12); s.full("bok2", s.fhalf[0], px=(1 / hw, 1 / hh)); far_ = 0
         fg = S.get("fog", 0.0); P = s.pp["air"]; s.main.use(12); s.nz.use(11); al = [a for a in L if a["k"] in (0, 1, 3) and a["l"].get("air", a["k"] != 0)][:3] if fg else []
         if fg or S.get("haze"):
             shadows(P); P["nL"] = len(al); mi = {}
@@ -340,7 +346,7 @@ class Engine:
         gk = json.dumps(S.get("grade", {}), sort_keys=True)
         if gk not in s.luts:
             c = _lut(S.get("grade")); t = s.gl.texture3d((33, 33, 33), 3, c.tobytes(), dtype="f4"); t.repeat_x = t.repeat_y = t.repeat_z = False; s.luts[gk] = t
-        s.main.use(12); s.half[1].use(13); s.qt[0][0].use(14); s.qt[1][0].use(15); s.air[0].use(16); s.luts[gk].use(17)
+        s.main.use(12); s.half[far_].use(13); s.qt[0][0].use(14); s.qt[1][0].use(15); s.air[0].use(16); s.luts[gk].use(17)
         s.full("final", s.fldr, hazeC=tuple(S.get("haze_col", (0.0, 0.0, 0.0))), maxc=maxc, bloom=S.get("bloom", .35), vig=S.get("vignette", .55), expo=S["exposure"], flash=S.get("flash", (0.0,) * 4)); s.ldr.use(12); s.nz.use(11)
         s.full("edge", s.out, px=(1 / s.w, 1 / s.h), grain=S.get("grain", .035), fade=S.get("fade", 1.0), seed=float(int(S["t"] * 24) % 97), gs=(s.w / 256 / 1.5, s.h / 256 / 1.5))
 
