@@ -53,13 +53,18 @@
    "old_quarter",
    "table_top"
   ],
+  "k05": [],
   "k06": [
    "park_fog",
    "table_top"
   ],
-  "k08": [],
   "k07": [],
-  "k05": []
+  "k08": [
+   "bedroom_medina_house",
+   "car_cabin",
+   "hotel_room",
+   "table_top"
+  ]
  },
  "order": [
   "k02",
