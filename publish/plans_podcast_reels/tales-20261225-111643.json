@@ -1,0 +1,95 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261225-111643.zip",
+ "badges": [
+  {
+   "name": "قصص رعب",
+   "color": "#312E4A"
+  },
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - وشاية عند الخليفة - j10w - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_sahra",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "اتهم بأموال بني أمية، فقال للخليفة المنصور: أين الدليل؟"
+    },
+    {
+     "label": "YouTube description",
+     "text": "وصل إلى الخليفة أبي جعفر المنصور خبر عن رجل كبير في السن، قيل إنه يخفي عنده ودائع وأموالا لبني أمية. أمر الخليفة خادمه الربيع أن يحضره، فوقف الشيخ أمامه وطلب منه الخليفة المال كله. لم يرفع الشيخ صوته، بل سأل سؤالا هادئا سكت له الخليفة. فهل كان المال عنده حقا؟ ومن الذي نقل عنه هذا الخبر؟\n\nقصة يرويها الربيع عن مجلس الخليفة، نسمعها كما حكاها الراوي. فيها أن الكلمة الهادئة والحجة الواضحة قد تخرجان الإنسان من الضيق، وأن من يملك القوة يكبر حين يسمع ويعترف بالحق، وأن الحلم والعفو يتركان أثرا لا ينسى.\n\n⏱️ فصول القصة:\n0:00 خبر يصل إلى القصر\n1:08 شيخ أمام الخليفة\n2:10 أين الدليل؟\n3:14 طلب لم يتوقعه الخليفة\n4:21 من نقل الخبر؟\n\n🎙️ يرويها علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA report reaches the Abbasid caliph al-Mansur: an old man is said to be hiding money that belonged to the fallen Umayyads. Brought before the throne and told to hand over everything, he does not raise his voice; he asks for proof. Then he makes a request that the caliph did not expect. A story of calm words and patience, as the storyteller tells it, from the account of the caliph's servant ar-Rabi'.\n\n🎙️ Told by Ali Al-Tamimi\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص تاريخية, أبو جعفر المنصور, الخليفة المنصور, الدولة العباسية, بنو أمية, الربيع حاجب المنصور, قصص عن الحكمة, قصص العرب, فيلم رسوم متحركة, Abbasid caliph al-Mansur, Islamic history stories"
+    },
+    {
+     "label": "Note",
+     "text": "«وشاية عند الخليفة» · قصص حقيقية · j10w\nيرويها علي التميمي\nRecording 1196.8–1541.2 s · Al-Mansur is angry with an old man, and ar-Rabi', his servant, finds a small honest trick to get him out.\n\nFor the reviewer: Al-Mansur and ar-Rabi' (after the Companions) are faceless figures. An anecdote of the books of adab: told as a story, not as proven history.\nAudio rights: Owned by the storyteller or the channel that recorded it. Owner's request 2026-12-24: a 16:9 YouTube film of each story. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-sahra",
+    "desktop-16x9",
+    "shadow_play",
+    "j10w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "j10w · stories_sahra · video sha256 ca4b8dfcd0d0",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j10w/pub/qisas_j10w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j10w/pub/qisas_j10w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j10w/pub/qisas_j10w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j10w/pub/qisas_j10w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "j10w@v2"
+ ],
+ "_video_sha256": {
+  "j10w@v2": "ca4b8dfcd0d0b2889287a8d0ce00929b4d7e2b67d60bc61bb3634f8252e70774"
+ }
+}

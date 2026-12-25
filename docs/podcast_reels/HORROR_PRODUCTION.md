@@ -4,8 +4,9 @@ Owner request 2026-12-24. Six recordings of a storyteller (owner's Drive folder;
 YouTube's Videos tab, with the original voice, animated scenes, quiet self-made sound effects, the brand, and Creative Hub **drafts**. No reels.
 
 **Finished on 25 Dec 2026: the 17 films are drafts on the Creative Hub** (no reels). **Scheduled on YouTube at 18:00 UTC (owner, 25 Dec):** j03 on
-8 Jan 2027, j07 on 9, j08 on 10, j11 on 11, j15 on 12 (`publish/schedule/plan-2027-01-08_2027-01-12_stories.json`). The other twelve wait; when the owner decides one:
-`tales_schedule.py plan --ids … --from 2027-01-13 --decided …`. What the owner has to decide or hear first: `HORROR_REVIEW.md`. To correct a film: change its
+8 Jan 2027, j07 on 9, j08 on 10, j11 on 11, j15 on 12 (`publish/schedule/plan-2027-01-08_2027-01-12_stories.json`). Then, by the owner's « do the recommend » of 25 Dec: j13 on 13, j17 on 14, j10 on 15, j12 on 16. j14 on 17, j06 on 18, j01 on 19,
+j02 on 20, j04 on 21, j09 on 22, j05 on 23, j16 on 24: the owner asked to publish them without waiting for the review (« publish direct, I will see it later »),
+so the films with the heaviest questions (j05, j16) come last. To stop one, cancel its post in the Hub calendar before its date. The questions that stay open: `HORROR_REVIEW.md`. To correct a film: change its
 storyboard, let `tales_verify.py` pass, build it again (only the changed pieces are drawn) and upload it as « - v2 ».
 
 Each recording holds one to four stories told one after the other, so there is **one film per story**: the horror story of each recording in the series « قصص رعب »
