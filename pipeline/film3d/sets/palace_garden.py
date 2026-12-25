@@ -42,7 +42,11 @@ def build(s):
             hall_lamp(s, sg * 7.9, YA + (i + .5) * 3.357, 2.9, "lamps", 40, r=.21, h=.52, chain=5.6, col="#ffca92")
     # the wall of tiles with the lion's head (right side, instead of one tree)
     s.box(5.55, 1.55, 0, 5.95, 5.45, 3.1, w); s.box(5.51, 1.75, 0, 5.56, 5.25, 2.75, zb); arch(s, 5.50, 3.5, 1.9, 2.5, 3.0, 2.85, .10, "y", s.pbr(textures("k03_gebs"), .7, "#ecdcb8", bump=1.0, key="liongebs"), g); s.box(5.50, 2.6, 0, 5.53, 4.4, 2.3, s.pbr(textures("k03_zellige_green"), .42, "#ffffff", bump=.2, rough=.18, key="zgreen")); s.box(5.42, 1.45, 3.05, 6.05, 5.55, 3.2, w); [s.box(5.44, 1.5 + .28 * i, 3.2, 6.0, 1.62 + .28 * i, 3.36, s.pbr("red_sandstone_wall", .4, "#4d7a5a", key="gtile")) for i in range(15)]
-    s.put("lion_head", 5.36, 3.5, 1.18, rz=-90, h=.62); m = s.pbr("marble_01", 1.4, "#efe2c8", rough=.18, bump=.02, key="colmarble"); s.box(4.72, 2.55, 0, 5.52, 4.45, .46, zb); s.box(4.66, 2.49, .46, 5.55, 4.51, .54, m, bevel=.01); s.box(4.80, 2.63, .50, 5.44, 4.37, .545, wt); t = np.linspace(0, 1, 16); pipes(s, [(np.stack([5.10 - .16 * t, 3.5 + .003 * np.sin(t * 20), 1.38 - .84 * t ** 2], -1), .013 + .004 * np.sin(t * 14))], s.glass("jet", (.9, .96, 1), .02), n=8, name="jet")
+    m = s.pbr("marble_01", 1.4, "#efe2c8", rough=.18, bump=.02, key="colmarble"); q = s.put("lion_head", 5.36, 3.5, 1.10, rz=-90, h=.78); q = q if isinstance(q, (list, tuple)) else [q]
+    for o in q:                                                    # white marble on a plain dark disc, so that one reads it at night
+        o.data = o.data.copy(); o.data.materials.clear(); o.data.materials.append(m)
+    a = lathe(s, [(.001, 0), (.60, 0), (.60, .05), (.66, .06), (.66, .0)], (0, 0, 0), s.plain("lionback", "#0d3a33", .35), n=48, name="disc"); a.rotation_euler = (0, rad(-90), 0); a.location = (5.50, 3.5, 1.50); s.lamp("low", (4.55, 3.5, .85), 9, "#ffd6a0", size=.12)
+    s.box(4.72, 2.55, 0, 5.52, 4.45, .46, zb); s.box(4.66, 2.49, .46, 5.55, 4.51, .54, m, bevel=.01); s.box(4.80, 2.63, .50, 5.44, 4.37, .545, wt); t = np.linspace(0, 1, 16); pipes(s, [(np.stack([5.10 - .16 * t, 3.5 + .003 * np.sin(t * 20), 1.38 - .84 * t ** 2], -1), .013 + .004 * np.sin(t * 14))], s.glass("jet", (.9, .96, 1), .02), n=8, name="jet")
     for y in (1.95, 5.05):
         small_lamp(s, 5.30, y, 1.95, "low", 11); s.box(5.30, y - .012, 2.42, 5.56, y + .012, 2.45, g)
     ottoman(s, 3.75, 2.05, 62, tex="k03_brocade_blue"); ottoman(s, 3.62, 4.55, 118)
