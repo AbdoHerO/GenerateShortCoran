@@ -1,0 +1,179 @@
+{
+ "summary": {
+  "from": "2027-01-17",
+  "to": "2027-01-24",
+  "slot_utc": "18:00",
+  "stories": 8,
+  "note": "True stories, one a day: desktop film on YouTube, reel (if the story has one) on Facebook, Instagram, TikTok and YouTube Shorts (owner, 2026-12-24)."
+ },
+ "items": [
+  {
+   "at": "2027-01-17T18:00:00+00:00",
+   "story": "j14",
+   "film": "j14w",
+   "ledger_key": "j14w",
+   "creative_id": "cmy2hu84e070j0utjdbffkj2q",
+   "name": "قصص حقيقية - رزقك في العراق - j14w",
+   "title": "رزقك في العراق",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-18T18:00:00+00:00",
+   "story": "j06",
+   "film": "j06w",
+   "ledger_key": "j06w",
+   "creative_id": "cmy2iyib8071j0utjy72mk2ur",
+   "name": "قصص رعب - عرس خلف الجبل - j06w",
+   "title": "عرس خلف الجبل",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-19T18:00:00+00:00",
+   "story": "j01",
+   "film": "j01w",
+   "ledger_key": "j01w",
+   "creative_id": "cmy2mmrmx07430utj9gj65xfk",
+   "name": "قصص رعب - سجن القلعة - j01w",
+   "title": "سجن القلعة",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-20T18:00:00+00:00",
+   "story": "j02",
+   "film": "j02w",
+   "ledger_key": "j02w",
+   "creative_id": "cmy2gsav007000utj94yqdbrm",
+   "name": "قصص رعب - راكب المقعد المجاور - j02w",
+   "title": "راكب المقعد المجاور",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-21T18:00:00+00:00",
+   "story": "j04",
+   "film": "j04w",
+   "ledger_key": "j04w",
+   "creative_id": "cmy2ln7h007320utjudadqfyq",
+   "name": "قصص رعب - رحلة جني من الشام - j04w",
+   "title": "رحلة جني من الشام",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-22T18:00:00+00:00",
+   "story": "j09",
+   "film": "j09w",
+   "ledger_key": "j09w",
+   "creative_id": "cmy2lvjym073k0utj1ouzi27p",
+   "name": "قصص حقيقية - الذبابة والساعة - j09w",
+   "title": "الذبابة والساعة",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-23T18:00:00+00:00",
+   "story": "j05",
+   "film": "j05w",
+   "ledger_key": "j05w",
+   "creative_id": "cmy2jp6v807210utjhga482k9",
+   "name": "قصص رعب - ضوء في نافذة الحصن - j05w",
+   "title": "ضوء في نافذة الحصن",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-24T18:00:00+00:00",
+   "story": "j16",
+   "film": "j16w",
+   "ledger_key": "j16w",
+   "creative_id": "cmy2r0qdm077c0utj71vk4bpt",
+   "name": "قصص حقيقية - قصاص الأثر - j16w",
+   "title": "قصاص الأثر",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  }
+ ]
+}
