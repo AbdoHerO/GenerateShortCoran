@@ -90,13 +90,16 @@ PL = {
 shots = []
 
 
+LONG = ("wind", "night", "fire", "car", "rain", "room", "crowd", "dread", "hum", "tension", "sea", "insects", "city", "train", "tv", "drips", "servers", "forest", "horse")   # sounds that go on: sound.py wants their end, this film writes their length
+
+
 def sh(x, place, view, cam=None, act=(), snd=(), at=None, lv=None, bed=True, **k):
     """One shot: x = second of the recording where it begins (at = second of the film instead)."""
     s, L, d, b = PL[place]; d = {"aperture": .7, **d, **k}; act = list(act) if isinstance(act, (list, tuple)) else [act]
     if act and "focus" not in d:
         d["focus"] = act[0].id
     d["lamps"] = [(lambda l: (lambda t: {a: val(b, t) for a, b in (l(t) if callable(l) else l).items()}))(l) for l in d.get("lamps", ())]
-    shots.append(Shot((S(x) - .2) if at is None else at, s, view, cam=cam or Cam(push=.3), actors=act, levels={**L, **(lv or {})}, sound=(list(b) if bed else []) + list(snd), **d))
+    shots.append(Shot((S(x) - .2) if at is None else at, s, view, cam=cam or Cam(push=.3), actors=act, levels={**L, **(lv or {})}, sound=(list(b) if bed else []) + [(c[0], c[1], c[1] + c[2], *c[3:]) if c[0] in LONG and len(c) > 2 and c[2] is not None else c for c in snd], **d))
 
 
 # ------------------------------------------------------------------ things and small helpers
