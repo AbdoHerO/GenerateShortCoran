@@ -338,6 +338,10 @@ shots = [
     Shot(S(1179.4) + .5, "table_top", "low", cam=Cam(push=.12), levels={"lamp": .22, "cold": .35}, aperture=1.6, focus=.60, join="dip.8", sound=[("room", 0, None, .6), ("low_hit", .1, None, .5)], things=[flat("letter", .30, .14, .002, 10, struck(t0=-9))]),
 ]
 
+# these six papers and maps stay sharp while the camera comes nearer (the other shots were already drawn with a fixed distance)
+for i in (39, 71, 79, 109, 136, 149):
+    sorted(shots, key=lambda q: q.t)[i].focus = (0, 0, .004)
+
 FILM = dict(id="k02", focus_moves=True, look=dict(bounce=0), audio="data/film3d/films/k02/voice.wav", clean="data/film3d/voice/darkweb.wav", cut=CUT, duration=S(1179.4) + 9.5, shots=shots, over=[
     title("اعتراف مخترق", "قصة يرويها صاحبها", TI + .3, D0 - .5), note("إعادة تمثيل بالرسوم المتحركة · غُيّرت الأسماء والأوقات", D0 + .4, S(163) - .3),
     label("التسعينيات", "غرفة مراهق مولع بالحواسيب", S(163.0) + .4, S(168) - .4), brand(until=S(1179.4) + .4),

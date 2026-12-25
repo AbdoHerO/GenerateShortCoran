@@ -42,7 +42,7 @@ def build(s):
             hall_lamp(s, sg * 7.9, YA + (i + .5) * 3.357, 2.9, "lamps", 40, r=.21, h=.52, chain=5.6, col="#ffca92")
     # the wall of tiles with the lion's head (right side, instead of one tree)
     s.box(5.55, 1.55, 0, 5.95, 5.45, 3.1, w); s.box(5.51, 1.75, 0, 5.56, 5.25, 2.75, zb); arch(s, 5.50, 3.5, 1.9, 2.5, 3.0, 2.85, .10, "y", s.pbr(textures("k03_gebs"), .7, "#ecdcb8", bump=1.0, key="liongebs"), g); s.box(5.50, 2.6, 0, 5.53, 4.4, 2.3, s.pbr(textures("k03_zellige_green"), .42, "#ffffff", bump=.2, rough=.18, key="zgreen")); s.box(5.42, 1.45, 3.05, 6.05, 5.55, 3.2, w); [s.box(5.44, 1.5 + .28 * i, 3.2, 6.0, 1.62 + .28 * i, 3.36, s.pbr("red_sandstone_wall", .4, "#4d7a5a", key="gtile")) for i in range(15)]
-    m = s.pbr("marble_01", 1.4, "#efe2c8", rough=.18, bump=.02, key="colmarble"); q = s.put("lion_head", 5.36, 3.5, 1.10, rz=-90, h=.78); q = q if isinstance(q, (list, tuple)) else [q]
+    m = s.pbr("marble_01", 1.4, "#efe2c8", rough=.18, bump=.02, key="colmarble"); q = s.put("lion_head", 5.36, 3.5, 1.10, rz=-64, h=.78); q = q if isinstance(q, (list, tuple)) else [q]
     for o in q:                                                    # white marble on a plain dark disc, so that one reads it at night
         o.data = o.data.copy(); o.data.materials.clear(); o.data.materials.append(m)
     a = lathe(s, [(.001, 0), (.60, 0), (.60, .05), (.66, .06), (.66, .0)], (0, 0, 0), s.plain("lionback", "#0d3a33", .35), n=48, name="disc"); a.rotation_euler = (0, rad(-90), 0); a.location = (5.50, 3.5, 1.50); s.lamp("low", (4.55, 3.5, .85), 9, "#ffd6a0", size=.12)
