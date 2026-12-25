@@ -39,7 +39,7 @@ uniform int nS; uniform mat4 Sm[2]; uniform vec4 Sp[2]; uniform vec2 Sq[2]; unif
 float sh1(sampler2D m, int i, vec3 w, float rnd){
   vec4 q = Sm[i] * vec4(w, 1); if (q.w <= .02) return 1.; vec2 c = q.xy / q.w; if (max(abs(c.x), abs(c.y)) > .985) return 1.;
   float d = distance(w, Sp[i].xyz), pen = Sp[i].w * max(d - Sq[i].x + .35, .06) / Sq[i].x, r = clamp(pen / d * Sq[i].x / Sq[i].y * .5, .0035, .09), s = 0.; c = c * .5 + .5; float a0 = rnd * 6.283;
-  for (int k = 0; k < 9; k++) { float a = a0 + float(k) * 2.4, l = sqrt((float(k) + .5) / 9.) * r; s += step(d - .03 - .02 * d * r * 8., textureLod(m, c + vec2(cos(a), sin(a)) * l, 0.).r); }
+  for (int k = 0; k < 9; k++) { float a = a0 + float(k) * 2.4, l = sqrt((float(k) + .5) / 9.) * r; s += step(d - clamp(Sq[i].y * .025, .0015, .03) - .02 * min(d, Sq[i].y * 2.) * r * 8., textureLod(m, c + vec2(cos(a), sin(a)) * l, 0.).r); }
   vec2 e = smoothstep(vec2(1.), vec2(.86), abs(c * 2. - 1.)); return mix(1., s / 9., e.x * e.y);
 }
 """
@@ -162,7 +162,7 @@ class Body:
 
     def pose(s, E, bones):
         """bones (B, 4, 4): where every bone is, in the space of the actor."""
-        M = (bones @ s.m.irest).astype("f4").transpose(0, 2, 1); E.p_skin["B"].write(np.concatenate([M, np.zeros((80 - len(M), 4, 4), "f4")]).tobytes()); s.m.skin.transform(s.buf, moderngl.POINTS, s.m.n)
+        M = (bones @ s.m.irest).astype("f4").transpose(0, 2, 1); E.ms.use(); E.p_skin["B"].write(np.concatenate([M, np.zeros((80 - len(M), 4, 4), "f4")]).tobytes()); s.m.skin.transform(s.buf, moderngl.POINTS, s.m.n)
 
 
 class Place:

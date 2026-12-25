@@ -3,6 +3,6 @@ from script import *
 from texts import *
 
 FILM = dict(id="_test", duration=12.0, audio=None, shots=[
-    Shot(0, "hacker_room", "desk", cam=Cam(push=.22, truck=.06), aperture=1.0, fog=.5, levels={"lamp": .0, "screen": flicker(1, .12), "moon": 1.6, "street": 1.2}),
-    Shot(6, "hacker_room", "desk", cam=Cam(push=.2), aperture=1.0, levels={"lamp": failing(1.0), "screen": .2}),
-], over=[brand(), title("اعتراف مخترق", "قصص رعب", 1, 5), label("سان فرانسيسكو", "ليلا", 6.5, 11)])
+    Shot(0, "table_top", "top", cam=Cam(push=.05), levels={"lamp": flicker(1, .1), "cold": .5}, things=[Thing("letter", at=(0.05, 0, .003), tilt=(-90, 0), rz=8), Thing("phone", at=(-.18, .03, .008), tilt=(-90, 0), rz=-20)], focus=.7),
+    Shot(6, "server_hall", "aisle", cam=Cam(push=.5), actors=[Actor("_h", at=(.1, -2.2), face=180, do=[(0, "walk", (.1, 3)), ])], levels={"tube": 1, "led1": 1, "led2": flicker(1, .5)}, aperture=.7, fog=.3),
+], over=[brand()])

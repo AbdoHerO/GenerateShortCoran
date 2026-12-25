@@ -18,7 +18,7 @@ def screen(s, x, y, z, w, h, yaw, group, col, power, name):
         return [c + ex * u + ey * off + np.array([0, 0, v]) for u, v in ((dx0, dz0), (dx1, dz0), (dx1, dz1), (dx0, dz1))]
     f, b = quad(-w / 2 - .012, w / 2 + .012, -h / 2 - .012, h / 2 + .012, 0), quad(-w / 2 - .012, w / 2 + .012, -h / 2 - .012, h / 2 + .012, -.03)
     s.mesh("monitor", f + b, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], bl, "desk")
-    o = s.mesh("face", quad(-w / 2, w / 2, -h / 2, h / 2, .002), [(0, 1, 2, 3)], None, "desk"); o.data.materials.append(s.plain("off", "#000000")); s.glow(o, group, col, power); s.screens[name] = [list(map(float, q)) for q in quad(-w / 2, w / 2, -h / 2, h / 2, .004)]
+    o = s.mesh("face", quad(-w / 2, w / 2, -h / 2, h / 2, .002), [(0, 1, 2, 3)], None, "desk"); o.data.materials.append(s.plain("off", "#000000")); s.glow(o, group, col, power); o.visible_camera = False; s.screens[name] = [list(map(float, q)) for q in quad(-w / 2, w / 2, -h / 2, h / 2, .004)]
     s.box(x - .03, y - .0, z - h / 2 - .14, x + .03, y + .05, z - h / 2, bl, "desk"); s.box(x - .11, y - .08, .79, x + .11, y + .10, .802, bl, "desk")
 
 

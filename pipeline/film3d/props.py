@@ -88,6 +88,22 @@ def haven(name, model, h=None, longest=None, tris=9000, origin=(.5, .5, 0), rz=0
     write(name, parts)
 
 
+def ring(cx, cy, z, r, n=5, a0=18.0):
+    return [(cx + r * math.cos(math.radians(a0 + 360 * i / n)), cy + r * math.sin(math.radians(a0 + 360 * i / n)), z) for i in range(n)]
+
+
+def pad(w, d, h, z, y=0.0, crown=.03, tilt=0.0, up=False, **k):
+    """A soft cushion w x d x h, rounded at the edges; up=True: it stands (a chair's back)."""
+    n = 18; u = np.linspace(-1, 1, n); U, V = np.meshgrid(u, u, indexing="ij"); e = np.clip(1 - np.maximum(abs(U), abs(V)) ** 6, 0, 1) ** .4; q = lambda s: np.stack([U * w / 2 * (1 - .06 * (abs(V) ** 4)), V * d / 2 * (1 - .06 * (abs(U) ** 4)), s * (h / 2 * e + crown * (1 - U ** 2) * (1 - V ** 2) * (s > 0))], -1).reshape(-1, 3); i = np.arange(n - 1)[:, None] * n + np.arange(n - 1); f = np.stack([i, i + n, i + n + 1, i, i + n + 1, i + 1], -1).reshape(-1, 3)   # noqa: E731
+    P = np.concatenate([q(1), q(-1)]); I = np.concatenate([f, f[:, ::-1] + n * n]); P = np.stack([P[:, 0], -P[:, 2], P[:, 1]], -1) if up else P; a = math.radians(tilt); P = np.stack([P[:, 0], P[:, 1] * math.cos(a) - P[:, 2] * math.sin(a), P[:, 1] * math.sin(a) + P[:, 2] * math.cos(a)], -1) + [0, y, z]; N = np.zeros_like(P); t = P[I]; g = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); [np.add.at(N, I[:, j], g) for j in range(3)]; N /= np.linalg.norm(N, axis=1)[:, None] + 1e-12
+    return dict(pos=P, nrm=N, uv=np.tile(np.stack([U, V], -1).reshape(-1, 2) * .5 + .5, (2, 1)), idx=I, **k)
+
+
+def office_chair(seat=.47):
+    """Its middle at 0, 0; one sits facing -y (like an actor at rz 0)."""
+    f, m = dict(col=(.035, .037, .042), rough=.85, kind="cloth"), dict(col=(.02, .02, .023), rough=.4, kind="thing"); return [pad(.50, .48, .07, seat - .045, name="seat", **f), pad(.46, .58, .06, seat + .40, y=.27, tilt=-9, up=True, crown=.015, name="back", **f), tube([(0, 0, .09), (0, 0, seat - .08)], [.028, .028], name="column", **m), box(-.035, .10, seat - .10, .035, .30, seat - .08, name="arm", **m), box(-.03, .275, seat - .10, .03, .30, seat + .22, name="arm2", **m), *[tube([(0, 0, .10), (x * .93, y * .93, .065)], [.024, .017], name="leg", **m) for x, y, _ in ring(0, 0, 0, .30)], *[tube([(x - .014, y, .027), (x + .014, y, .027)], [.027, .027], name="wheel", **m) for x, y, _ in ring(0, 0, 0, .30)]]
+
+
 DARK, METAL = (.012, .013, .016), (.30, .31, .33)
 P = {
     "_quad": lambda: write("_quad", [dict(name="face", pos=np.array([(-.5, 0, -.5), (.5, 0, -.5), (.5, 0, .5), (-.5, 0, .5)]), nrm=np.array([(0, -1, 0)] * 4, float), uv=np.array([(0, 0), (1, 0), (1, 1), (0, 1)], float), idx=np.array([(0, 1, 2), (0, 2, 3)]), rough=.55, kind="thing")]),
@@ -100,6 +116,7 @@ P = {
     "door": lambda: write("door", [box(0, -.02, 0, .86, .02, 2.04, name="wood", col=(.28, .19, .12), rough=.55, kind="thing"), *[box(.12, -.026, a, .74, .026, b, name="panel", col=(.23, .15, .09), rough=.55, kind="thing") for a, b in ((.22, .92), (1.10, 1.84))], tube([(.79, -.07, 1.0), (.79, .07, 1.0)], [.011, .011], name="lock", col=METAL, rough=.3, kind="thing"), tube([(.79, -.065, 1.0), (.68, -.065, 1.0)], [.010, .009], name="handle", col=METAL, rough=.3, kind="thing"), tube([(.79, .065, 1.0), (.68, .065, 1.0)], [.010, .009], name="handle2", col=METAL, rough=.3, kind="thing")]),
     "cup": lambda: write("cup", [tube([(0, 0, 0), (0, 0, .001), (0, 0, .095)], [.0, .036, .042], n=20, name="cup", col=(.72, .70, .66), rough=.4, kind="thing")]),
     "paper_cup": lambda: write("paper_cup", [tube([(0, 0, 0), (0, 0, .001), (0, 0, .11)], [.0, .029, .041], n=20, name="cup", col=(.62, .60, .55), rough=.7, kind="thing"), tube([(0, 0, .03), (0, 0, .075)], [.0335, .0385], n=20, name="sleeve", col=(.25, .15, .08), rough=.9, kind="thing"), tube([(0, 0, .108), (0, 0, .118)], [.043, .040], n=20, name="lid", col=(.05, .05, .05), rough=.4, kind="thing")]),
+    "office_chair": lambda: write("office_chair", office_chair()), "school_chair": lambda: haven("school_chair", "SchoolChair_01", h=.82, rz=0), "dining_chair": lambda: haven("dining_chair", "dining_chair_02", h=.88), "wood_chair": lambda: haven("wood_chair", "painted_wooden_chair_02", h=.88),
     "lantern": lambda: haven("lantern", "wooden_lantern_01", h=.34, origin=(.5, .5, 1.0)), "oil_lamp": lambda: haven("oil_lamp", "vintage_oil_lamp", h=.36, origin=(.5, .5, 0)), "laptop": lambda: haven("laptop", "classic_laptop", longest=.36),
     "shovel": lambda: haven("shovel", "rusted_spade_01", longest=1.25), "suitcase": lambda: haven("suitcase", "vintage_suitcase", longest=.6, origin=(.5, .5, 1.0)), "chair": lambda: haven("chair", "WoodenChair_01", h=.95), "camera": lambda: haven("camera", "Camera_01", longest=.16),
 }
