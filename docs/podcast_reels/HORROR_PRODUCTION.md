@@ -5,7 +5,7 @@ YouTube's Videos tab, with the original voice, animated scenes, quiet self-made 
 
 Each recording holds one to four stories told one after the other, so there is **one film per story**: the horror story of each recording in the series « قصص رعب »
 (j01–j06), the others in the series « قصص حقيقية » as extra desktop films (j07–j17). The owner can still ask for one video per recording: the films of a recording then
-only need to be joined. State of every id: `python pipeline/tales_progress.py`; what is on the Hub: `publish/ledger_podcast.json`.
+only need to be joined. State of every id: `python pipeline/tales_progress.py`; what is on the Hub: `publish/ledger_podcast_reels.json`.
 
 | id | project | recording | film | title and what is special |
 |---|---|---|---|---|
@@ -54,7 +54,8 @@ New for these films: the places `fort`, `castle` (a historic castle with a high 
 
 **Redrawing little:** a film is drawn in pieces of 10 s named after what they show and after the version of the renderer. When a later change of the renderer does not touch a film, write the older
 versions that drew it into `out/tales/<film>/ENGINES` (one hash per line; `node renderer/tales_render.mjs count --crf 19 --data out/tales/<film>/render_data.json` prints the current one and what
-is still to be drawn). `tales_build.py <id> --only wide --finish` only redoes the cover, preview, review sheet and `release.json`. A file `out/tales/<film>/HOLD` keeps the queue away from a film, `REDO` builds it again.
+is still to be drawn). A long film is shared: a lane that finds
+nothing left to start draws pieces of the films of the other lanes (`tales_render.mjs help`; every piece has a `.lock` while it is drawn). `tales_build.py <id> --only wide --finish` only redoes the cover, preview, review sheet and `release.json`. A file `out/tales/<film>/HOLD` keeps the queue away from a film, `REDO` builds it again.
 
 **Reviews:** each film was read by an independent reviewer before it was drawn (25 Dec 2026). What they find most: a well-known scholar who is played by a figure on stage, modern things in old
 stories, captions that the recogniser misheard.
