@@ -604,5 +604,23 @@
   "status": "DRAFT (needs human review)",
   "uploaded": "2026-12-25",
   "version": "youtube (narration only)"
+ },
+ "ibrahim_part6_yt": {
+  "creative": "Story YouTube - إبراهيم عليه السلام - 6-7 نار عظيمة - ibrahim_part6_yt",
+  "url": "https://creatives.abdocloud.com/creatives/cmy29jwrs06w20utjmpjdrgts",
+  "import_id": "cmy29imcl05yk3dqbej5eeszh",
+  "video_sha256": "64430227fcea850beb396df040312d3156f5211806c7e3aeb1fb574f153cec71",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-25",
+  "version": "youtube (narration only)"
+ },
+ "ibrahim_part7_yt": {
+  "creative": "Story YouTube - إبراهيم عليه السلام - 7-7 بناء الكعبة - ibrahim_part7_yt",
+  "url": "https://creatives.abdocloud.com/creatives/cmy29k82i06wg0utjv4qy6bl7",
+  "import_id": "cmy29imcl05yk3dqbej5eeszh",
+  "video_sha256": "a8856a63730ce50feb840bafb3f1d19dcca91a111aa83e0a50b8d605176e8e51",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-25",
+  "version": "youtube (narration only)"
  }
 }

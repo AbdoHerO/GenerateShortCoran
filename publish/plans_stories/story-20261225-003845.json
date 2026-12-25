@@ -1,0 +1,173 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/story-20261225-003845.zip",
+ "badges": [
+  {
+   "name": "قصص الأنبياء",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "إبراهيم عليه السلام",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "YouTube version",
+   "color": "#7C3AED"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  },
+  {
+   "name": "Voice flagged",
+   "color": "#BE185D"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Story YouTube - إبراهيم عليه السلام - 6-7 نار عظيمة - ibrahim_part6_yt",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/ibrahim",
+   "badges": [
+    "قصص الأنبياء",
+    "إبراهيم عليه السلام",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review",
+    "Voice flagged"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "إبراهيم عليه السلام · الجزء ٦ من ٧: نار عظيمة | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "إبراهيم عليه السلام · الجزء ٦ من ٧: نار عظيمة\nسورة الأنبياء ٦٨–٧٠\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nتابع الجزء التالي 👇\n\nIbrahim (peace be upon him) · part 6/7: A great fire\nSurah Al-Anbya 68–70 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_إبراهيم #سورة_الأنبياء #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "إبراهيم عليه السلام · الجزء ٦ من ٧: نار عظيمة\nسورة الأنبياء ٦٨–٧٠\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\nتابع الجزء التالي 👇\n\nIbrahim (peace be upon him) · part 6/7: A great fire\nSurah Al-Anbya 68–70 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_إبراهيم #سورة_الأنبياء #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Ibrahim (peace be upon him) (Surah Al-Anbya 68–70). An AI Arabic voice reads Tafsir Al-Muyassar and Tafsir As-Sa'di. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it). Voice pieces to listen to: p6_06.\n- كومة الحطب اختيار للصورة لأنها وقود النار: التفسيران يذكران النار العظيمة ولا يذكران الحطب.\n- لا يُصوَّر الإلقاء في النار، ولا تتغير الصورة عند ٢١:٦٩.\n- في نسخة يوتيوب جملة «وقالوا: حرِّقوا إبراهيم بالنار»: سمع فحص النطق «حرّق» بدل «حرّقوا». يُرجى الاستماع إليها."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "ibrahim",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] ibrahim_part6_yt · verbatim slices of Tafsir Al-Muyassar and Tafsir As-Sa'di · Surah Al-Anbya 68–70 · video sha256 64430227fcea",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part6_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part6_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part6_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part6_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  },
+  {
+   "name": "Story YouTube - إبراهيم عليه السلام - 7-7 بناء الكعبة - ibrahim_part7_yt",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/ibrahim",
+   "badges": [
+    "قصص الأنبياء",
+    "إبراهيم عليه السلام",
+    "Reel 9:16",
+    "YouTube version",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "إبراهيم عليه السلام · الجزء ٧ من ٧: بناء الكعبة | قصص الأنبياء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "إبراهيم عليه السلام · الجزء ٧ من ٧: بناء الكعبة\nسورة البقرة ١٢٧–١٢٩\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\n\nIbrahim (peace be upon him) · part 7/7: Building the Kaaba\nSurah Al-Baqarah 127–129 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_إبراهيم #سورة_البقرة #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Instagram caption",
+     "text": "إبراهيم عليه السلام · الجزء ٧ من ٧: بناء الكعبة\nسورة البقرة ١٢٧–١٢٩\n\nالقصة بصوت الراوي من التفسير الميسر وتفسير السعدي\n\nIbrahim (peace be upon him) · part 7/7: Building the Kaaba\nSurah Al-Baqarah 127–129 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di (text: Quran Foundation, quran.com)\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_إبراهيم #سورة_البقرة #بدون_رياء #Shorts"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Ibrahim (peace be upon him) (Surah Al-Baqarah 127–129). An AI Arabic voice reads Tafsir Al-Muyassar and Tafsir As-Sa'di. No Quran recitation and no verse text. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "YouTube version (owner 2026-12-22): narration only, no Quran recitation (the Quran version goes to Facebook, Instagram and TikTok). Thumbnail: set the Cover by hand in YouTube Studio (the hub does not send it).\n- ٢:١٢٧ تُحكى من الميسر ولا تُتلى، لأن رسم الاسم في بيانات الآية يختلف بين المصدرين في علامة صغيرة، فلا يجتاز الفحص.\n- الجدار المنخفض من الحجر اختيار للصورة: التفسيران لا يصفان البناء. ولا يظهر ثوب ولا باب ولا أحد غير الضوءين.\n- «هذا الرسول الكريم» عند السعدي هو النبي محمد ﷺ. الفيلم لا يسمّيه، ولا يشير إليه شيء في الصورة."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "ibrahim",
+    "youtube-version",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir"
+   ],
+   "description": "[NEEDS REVIEW] ibrahim_part7_yt · verbatim slices of Tafsir Al-Muyassar and Tafsir As-Sa'di · Surah Al-Baqarah 127–129 · video sha256 a8856a63730c",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part7_yt.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part7_yt_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part7_yt_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part7_yt_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "ibrahim_part6_yt",
+  "ibrahim_part7_yt"
+ ],
+ "_video_sha256": {
+  "ibrahim_part6_yt": "64430227fcea850beb396df040312d3156f5211806c7e3aeb1fb574f153cec71",
+  "ibrahim_part7_yt": "a8856a63730ce50feb840bafb3f1d19dcca91a111aa83e0a50b8d605176e8e51"
+ }
+}
