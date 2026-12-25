@@ -18,7 +18,7 @@ for k in range(1,n+1):
     rd=json.load(open(f'{R}data/story_movie/{S}_p{k}{Y}/render_data.json')); d=rd['duration'] if k==n else round((rd['story']['story_end']-0.3)*30)/30
     P=pcm(f'{D}{S}_part{k}{Y}.mp4')[:int(d*48000)-(0 if k==n else 14400)]; i=int(round(t*48000)); P=P[:max(0,len(L)-i-1200)]      # the sound of the last part may end some ms before its picture
     fit=lambda off,q=1: max((float(np.corrcoef(P[24000:-24000:q],L[i+o+24000:i+o+len(P)-24000:q])[0,1]),o) for o in off if i+o>=0 and i+o+len(P)<=len(L))
-    best=fit(range(-960,961,24),4); best=fit(range(best[1]-24,best[1]+25,4),4); best=fit(range(best[1]-4,best[1]+5)); best=(best[0],best[1]/48)      # coarse, then single samples at 48 kHz: at 8 kHz a shift between two samples already reads as 0.96
+    best=fit(range(-960,961,24),4); best=fit(range(best[1]-30,best[1]+31)); best=(best[0],best[1]/48)      # coarse, then every sample at 48 kHz: at 8 kHz a shift between two samples reads as 0.96, and a steady high sound (wind) has false peaks a few samples away
     print(f'part {k}: at {t:.2f} s, sound as in its own film {best[0]:.4f} (shift {best[1]:.0f} ms)'); starts.append(t); t+=d
 print('sum',round(t,2),'film',round(len(L)/48000,2))
 ims=[]
