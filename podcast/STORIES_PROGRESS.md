@@ -1,13 +1,13 @@
-# True stories: progress (generated 2026-12-25 01:41 UTC by `pipeline/tales_progress.py`)
+# True stories: progress (generated 2026-12-25 02:20 UTC by `pipeline/tales_progress.py`)
 
 `built` counts films on this machine (out/ is not committed); `draft` = uploaded to Creative Hub (`publish/ledger_podcast_reels.json`).
 
-**Totals:** stories 53 · accurate words 53 · storyboards PASSED 52 · texts 53 · films built here 67 · uploaded 72 of 106
+**Totals:** stories 53 · accurate words 53 · storyboards PASSED 53 · texts 53 · films built here 67 · uploaded 72 of 106
 
 | id | title | desktop | reel | style | words | gate | texts | desktop film | reel |
 |---|---|---|---|---|---|---|---|---|---|
 | j06 | عرس خلف الجبل | 679 s | 679 s | shadow_play | yes | PASSED | yes | - | - |
-| j14 | كنز تحت المربط | 641 s | 641 s | diorama_3d | yes | PASSED | yes | - | - |
+| j14 | رزقك في العراق | 641 s | 641 s | diorama_3d | yes | PASSED | yes | - | - |
 | j15 | الشايب والسارق | 420 s | 420 s | cinematic_25d | yes | PASSED | yes | - | - |
 | s01 | عمل لا يعلمه أحد | 183 s | 172 s | shadow_play | yes | PASSED | yes | draft | draft |
 | s02 | العفو على الباب | 92 s | 92 s | shadow_play | yes | PASSED | yes | draft | draft |
@@ -42,7 +42,7 @@
 | j09 | الذبابة والساعة | 302 s | 302 s | diorama_3d | yes | PASSED | yes | - | - |
 | j10 | وشاية عند الخليفة | 342 s | 342 s | shadow_play | yes | PASSED | yes | - | - |
 | j04 | رحلة جني من الشام | 307 s | 307 s | cinematic_25d | yes | PASSED | yes | - | - |
-| j16 | قصاص الأثر | 1218 s | - | diorama_3d | yes | - | yes | - | - |
+| j16 | قصاص الأثر | 1218 s | 1218 s | diorama_3d | yes | PASSED | yes | - | - |
 | j17 | أسير في الجب | 426 s | 426 s | shadow_play | yes | PASSED | yes | - | - |
 | e01 | جرة العجوز | 114 s | 114 s | shadow_play | yes | PASSED | yes | draft v2 | draft v2 |
 | e02 | تحت سور النيل | 81 s | 81 s | cinematic_25d | yes | PASSED | yes | draft | draft |
