@@ -85,11 +85,11 @@ def loudness(path, af="anull"):
     return float(v[-1])
 
 
-def loud_filter(path):
+def loud_filter(path, enough=LOUD_MIN):
     """A quiet recording is lifted to -14 LUFS (what the platforms play) with a peak limiter; a clip that is already loud
     enough is left exactly as it is (None)."""
     now = loudness(path)
-    if now >= LOUD_MIN:
+    if now >= enough:
         return None
     gain, lim = LOUD - now, "alimiter=limit=0.82:attack=5:release=90:level=disabled"
     for _ in range(3):                                   # the limiter takes a little back: correct the gain

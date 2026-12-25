@@ -48,7 +48,7 @@ def voice(project, clip, sb, fmt, out):
     f.append(f"{''.join(lab)}concat=n={len(parts)}:v=0:a=1,adelay={ms}|{ms},apad=pad_dur={T.TAIL}[v]")
     raw, wav = out / "audio_raw.wav", out / "audio.wav"
     PB.run(["ffmpeg", "-v", "error", "-y", "-i", ROOT / PC.source(project)["audio"]["path"], "-filter_complex", ";".join(f), "-map", "[v]", "-ac", "2", "-ar", "48000", raw], "voice")
-    af = PB.loud_filter(raw)
+    af = PB.loud_filter(raw, -15.5 if sb.get("sound") else PB.LOUD_MIN)          # the horror films stand side by side on the channel: all at -14
     if af:
         PB.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", af, "-ac", "2", "-ar", "48000", wav], "loudness")
         raw.unlink()
