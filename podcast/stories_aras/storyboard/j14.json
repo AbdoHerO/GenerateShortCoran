@@ -3671,9 +3671,10 @@
     {
      "id": "sk",
      "kind": "bag",
+     "s": 0.8,
      "state": 1,
      "held_by": "S",
-     "on": "shoulder"
+     "on": "head"
     },
     {
      "id": "c1",
@@ -3926,10 +3927,10 @@
     {
      "id": "sj",
      "kind": "bag",
-     "s": 1.05,
+     "s": 0.85,
      "state": 1,
      "held_by": "S",
-     "on": "shoulder",
+     "on": "head",
      "hidden": true
     }
    ],
@@ -5016,12 +5017,12 @@
    },
    "cast": {
     "S": {
-     "x": 300,
+     "x": 270,
      "dir": 1,
-     "pose": "crouch"
+     "pose": "sit"
     },
     "F": {
-     "x": 840,
+     "x": 850,
      "dir": -1,
      "pose": "crouch"
     }
@@ -5110,8 +5111,11 @@
     {
      "at": 158.3,
      "do": "shot",
-     "shot": "detail",
-     "on": "bs",
+     "shot": "medium",
+     "on": [
+      "bs",
+      "bf"
+     ],
      "side": 0.3,
      "drift": "in"
     },
@@ -5713,8 +5717,11 @@
     {
      "at": 187.7,
      "do": "shot",
-     "shot": "medium",
-     "on": "S",
+     "shot": "full",
+     "on": [
+      "S",
+      "bg"
+     ],
      "side": -0.15,
      "drift": "in",
      "dur": 2.6
@@ -6603,7 +6610,7 @@
     {
      "at": 236.6,
      "do": "shot",
-     "shot": "medium",
+     "shot": "full",
      "on": "E",
      "side": 0.3,
      "drift": "in"
@@ -6966,7 +6973,7 @@
      "pose": "crouch"
     },
     "C": {
-     "x": 1010,
+     "x": 1150,
      "dir": -1,
      "depth": 0.4
     }
@@ -7306,7 +7313,7 @@
    },
    "cast": {
     "S": {
-     "x": 330,
+     "x": 250,
      "dir": 1
     }
    },
@@ -7316,31 +7323,33 @@
      "kind": "camel",
      "x": 760,
      "depth": 0.6,
-     "state": 1
+     "state": 1,
+     "dir": -1
     },
     {
      "id": "k2",
      "kind": "camel",
-     "x": 1200,
+     "x": 1240,
      "depth": 1.4,
-     "state": 1
+     "state": 1,
+     "dir": -1
     },
     {
      "id": "bk",
      "kind": "basket",
-     "state": 0,
+     "state": 1,
      "held_by": "S"
     },
     {
      "id": "hy",
      "kind": "firewood",
-     "x": 610,
-     "depth": -0.1
+     "x": 930,
+     "depth": -0.2
     },
     {
      "id": "la",
      "kind": "lantern",
-     "x": 170,
+     "x": 90,
      "depth": 0.2,
      "state": 1
     }
@@ -7376,8 +7385,11 @@
    "transition": "cut",
    "light": 1,
    "camera": {
-    "shot": "medium",
-    "on": "E",
+    "shot": "full",
+    "on": [
+     "E",
+     "S"
+    ],
     "side": 0.3,
     "drift": "in"
    },
@@ -7600,6 +7612,12 @@
      "do": "mood",
      "to": "gray",
      "dur": 0.8
+    },
+    {
+     "at": 276.3,
+     "do": "light",
+     "to": 1.3,
+     "dur": 0.6
     },
     {
      "at": 276.4,
@@ -7929,9 +7947,10 @@
     {
      "id": "sk",
      "kind": "bag",
+     "s": 0.8,
      "state": 1,
      "held_by": "S",
-     "on": "shoulder"
+     "on": "head"
     },
     {
      "id": "c1",
@@ -7951,8 +7970,8 @@
     {
      "id": "dt",
      "kind": "dates",
-     "x": 480,
-     "depth": -0.2
+     "x": 930,
+     "depth": -0.1
     }
    ],
    "beats": [
@@ -8064,16 +8083,18 @@
     {
      "id": "k1",
      "kind": "camel",
-     "x": 960,
+     "x": 1060,
      "depth": 0.7,
-     "state": 1
+     "state": 1,
+     "dir": -1
     },
     {
      "id": "k2",
      "kind": "camel",
-     "x": 1340,
+     "x": 1500,
      "depth": 1.3,
-     "state": 0
+     "state": 0,
+     "dir": -1
     },
     {
      "id": "b1",
@@ -8201,9 +8222,10 @@
     {
      "id": "k1",
      "kind": "camel",
-     "x": 1120,
+     "x": 1190,
      "depth": 0.9,
-     "state": 0
+     "state": 0,
+     "dir": -1
     },
     {
      "id": "b1",
@@ -8345,9 +8367,10 @@
     {
      "id": "k1",
      "kind": "camel",
-     "x": 1120,
+     "x": 1190,
      "depth": 0.9,
-     "state": 0
+     "state": 0,
+     "dir": -1
     },
     {
      "id": "bk",
@@ -8807,8 +8830,8 @@
    "transition": "dip",
    "light": 1,
    "camera": {
-    "shot": "detail",
-    "on": "bk",
+    "shot": "medium",
+    "on": "S",
     "side": 0.25,
     "drift": "in"
    },
@@ -8851,6 +8874,12 @@
     }
    ],
    "beats": [
+    {
+     "at": 343.35,
+     "do": "light",
+     "to": 1.3,
+     "dur": 0.1
+    },
     {
      "at": 343.4,
      "do": "gesture",
@@ -9211,7 +9240,7 @@
      "id": "c1",
      "kind": "crate",
      "x": 720,
-     "depth": 0.05,
+     "depth": 0.45,
      "s": 1,
      "state": 0
     },
@@ -9220,7 +9249,7 @@
      "kind": "chair",
      "x": 720,
      "y": 124,
-     "depth": 0.05,
+     "depth": 0.45,
      "s": 0.25
     }
    ],
@@ -9357,7 +9386,7 @@
      "dir": 1
     },
     "A": {
-     "x": 480,
+     "x": 540,
      "dir": 1
     }
    },
@@ -9395,7 +9424,7 @@
      "at": 377.6,
      "do": "walk_to",
      "who": "A",
-     "x": 800,
+     "x": 880,
      "dur": 4
     },
     {
@@ -9816,8 +9845,9 @@
     {
      "id": "la",
      "kind": "lantern",
-     "x": 560,
-     "y": 360,
+     "x": 1010,
+     "y": 430,
+     "depth": 2.4,
      "state": 0
     },
     {
@@ -10068,8 +10098,9 @@
     {
      "id": "la",
      "kind": "lantern",
-     "x": 560,
-     "y": 360,
+     "x": 1010,
+     "y": 430,
+     "depth": 2.4,
      "state": 0
     },
     {
@@ -10131,9 +10162,9 @@
    },
    "cast": {
     "S": {
-     "x": 760,
+     "x": 790,
      "dir": -1,
-     "pose": "crouch"
+     "pose": "sit"
     },
     "F": {
      "x": 1090,
@@ -10198,8 +10229,11 @@
     {
      "at": 422.9,
      "do": "shot",
-     "shot": "detail",
-     "on": "bs",
+     "shot": "medium",
+     "on": [
+      "bs",
+      "S"
+     ],
      "side": -0.3,
      "drift": "in"
     },
@@ -10225,7 +10259,6 @@
     "shot": "wide",
     "on": "ew",
     "side": 0.3,
-    "angle": "high",
     "drift": "left"
    },
    "cast": {
@@ -10276,8 +10309,11 @@
     {
      "at": 427.3,
      "do": "shot",
-     "shot": "medium",
-     "on": "S",
+     "shot": "full",
+     "on": [
+      "S",
+      "ew"
+     ],
      "side": 0.25,
      "drift": "in",
      "dur": 2.2
@@ -10340,8 +10376,9 @@
     {
      "id": "la",
      "kind": "lantern",
-     "x": 560,
-     "y": 360,
+     "x": 1010,
+     "y": 430,
+     "depth": 2.4,
      "state": 0
     },
     {
@@ -10429,8 +10466,9 @@
     {
      "id": "la",
      "kind": "lantern",
-     "x": 560,
-     "y": 360,
+     "x": 1010,
+     "y": 430,
+     "depth": 2.4,
      "state": 0
     },
     {
@@ -10472,10 +10510,7 @@
      "at": 441.7,
      "do": "shot",
      "shot": "medium",
-     "on": [
-      "S",
-      "la"
-     ],
+     "on": "S",
      "side": -0.2,
      "drift": "in"
     },
@@ -10542,8 +10577,9 @@
     {
      "id": "la",
      "kind": "lantern",
-     "x": 560,
-     "y": 360,
+     "x": 1010,
+     "y": 430,
+     "depth": 2.4,
      "state": 1
     },
     {
@@ -10688,8 +10724,9 @@
     {
      "id": "la",
      "kind": "lantern",
-     "x": 560,
-     "y": 360,
+     "x": 1010,
+     "y": 430,
+     "depth": 2.4,
      "state": 0.12
     },
     {
@@ -10789,8 +10826,9 @@
     {
      "id": "la",
      "kind": "lantern",
-     "x": 560,
-     "y": 360,
+     "x": 1010,
+     "y": 430,
+     "depth": 2.4,
      "state": 1
     },
     {
@@ -10858,23 +10896,15 @@
     {
      "id": "la",
      "kind": "lantern",
-     "x": 560,
-     "y": 360,
+     "x": 1010,
+     "y": 430,
+     "depth": 2.4,
      "state": 1
     },
     {
      "id": "cp",
      "kind": "cup",
      "held_by": "S"
-    },
-    {
-     "id": "sk",
-     "kind": "bag",
-     "x": 850,
-     "y": 150,
-     "depth": 1.2,
-     "s": 0.8,
-     "state": 0.4
     }
    ],
    "beats": [
@@ -11056,8 +11086,9 @@
     {
      "id": "la",
      "kind": "lantern",
-     "x": 560,
-     "y": 360,
+     "x": 1010,
+     "y": 430,
+     "depth": 2.4,
      "state": 1
     },
     {
@@ -11112,8 +11143,8 @@
      "at": 478.6,
      "do": "walk_to",
      "who": "S",
-     "x": 430,
-     "dur": 0.8
+     "x": 350,
+     "dur": 0.4
     },
     {
      "at": 479.6,
@@ -11178,7 +11209,7 @@
    },
    "cast": {
     "S": {
-     "x": 430,
+     "x": 350,
      "dir": 1
     },
     "A": {
@@ -11203,8 +11234,9 @@
     {
      "id": "la",
      "kind": "lantern",
-     "x": 560,
-     "y": 360,
+     "x": 1010,
+     "y": 430,
+     "depth": 2.4,
      "state": 1
     },
     {
@@ -11347,8 +11379,9 @@
     {
      "id": "la",
      "kind": "lantern",
-     "x": 560,
-     "y": 360,
+     "x": 1010,
+     "y": 430,
+     "depth": 2.4,
      "state": 1
     },
     {
@@ -12221,10 +12254,9 @@
     },
     {
      "id": "wj",
-     "kind": "water_jar",
-     "state": 0,
-     "held_by": "V1",
-     "on": "head"
+     "kind": "basket",
+     "state": 1,
+     "held_by": "V1"
     }
    ],
    "beats": [
@@ -12308,11 +12340,6 @@
     "V2": {
      "x": 420,
      "dir": 1
-    },
-    "V1": {
-     "x": -300,
-     "dir": 1,
-     "depth": 1
     }
    },
    "props": [
@@ -12434,17 +12461,16 @@
    },
    "cast": {
     "O": {
-     "x": 1320,
+     "x": 1200,
      "dir": -1,
      "pose": "sit",
-     "depth": 1.75,
-     "seat": 60
+     "depth": 1
     },
     "S": {
-     "x": 1070,
+     "x": 960,
      "dir": 1,
-     "pose": "crouch",
-     "depth": 0.9
+     "pose": "sit",
+     "depth": 0.3
     }
    },
    "props": [
@@ -12472,14 +12498,6 @@
      "y": 300,
      "depth": 2.5,
      "state": 0
-    },
-    {
-     "id": "sx",
-     "kind": "chair",
-     "x": 1330,
-     "y": 55,
-     "depth": 1.8,
-     "s": 0.25
     }
    ],
    "beats": [
@@ -12587,16 +12605,15 @@
    },
    "cast": {
     "O": {
-     "x": 1320,
+     "x": 1200,
      "dir": -1,
      "pose": "sit",
-     "depth": 1.75,
-     "seat": 60
+     "depth": 1
     },
     "S": {
-     "x": 1070,
+     "x": 985,
      "dir": 1,
-     "depth": 0.9
+     "depth": 0.3
     }
    },
    "props": [
@@ -12624,14 +12641,6 @@
      "y": 300,
      "depth": 2.5,
      "state": 0
-    },
-    {
-     "id": "sx",
-     "kind": "chair",
-     "x": 1330,
-     "y": 55,
-     "depth": 1.8,
-     "s": 0.25
     }
    ],
    "beats": [
@@ -12715,14 +12724,14 @@
    },
    "cast": {
     "S": {
-     "x": 1090,
+     "x": 1080,
      "dir": -1,
      "depth": 0.3
     },
     "O": {
-     "x": 1320,
+     "x": 1220,
      "dir": -1,
-     "depth": 1.2
+     "depth": 1
     }
    },
    "props": [
@@ -12789,11 +12798,8 @@
     {
      "at": 558.4,
      "do": "shot",
-     "shot": "medium",
-     "on": [
-      "S",
-      "tr"
-     ],
+     "shot": "full",
+     "on": "S",
      "side": -0.25,
      "drift": "in"
     },
@@ -13235,9 +13241,9 @@
    },
    "cast": {
     "S": {
-     "x": 600,
+     "x": 590,
      "dir": 1,
-     "pose": "crouch"
+     "pose": "sit"
     },
     "O": {
      "x": 1080,
@@ -13399,9 +13405,9 @@
    },
    "cast": {
     "S": {
-     "x": 610,
+     "x": 590,
      "dir": 1,
-     "pose": "crouch"
+     "pose": "sit"
     },
     "O": {
      "x": 1100,
@@ -13431,9 +13437,9 @@
      "id": "go",
      "kind": "gold",
      "x": 830,
-     "y": 34,
+     "y": 46,
      "depth": 0.6,
-     "s": 0.62,
+     "s": 0.52,
      "state": 0.1
     },
     {
@@ -13474,7 +13480,7 @@
      "do": "move",
      "id": "go",
      "x": 830,
-     "y": 35,
+     "y": 47,
      "dur": 0.05
     },
     {
@@ -14352,11 +14358,10 @@
      "depth": 0.3
     },
     "O": {
-     "x": 1320,
+     "x": 1180,
      "dir": -1,
      "pose": "sit",
-     "depth": 1.75,
-     "seat": 60
+     "depth": 1
     }
    },
    "props": [
@@ -14384,14 +14389,6 @@
      "y": 300,
      "depth": 2.5,
      "state": 0
-    },
-    {
-     "id": "sx",
-     "kind": "chair",
-     "x": 1330,
-     "y": 55,
-     "depth": 1.8,
-     "s": 0.25
     },
     {
      "id": "bk",
