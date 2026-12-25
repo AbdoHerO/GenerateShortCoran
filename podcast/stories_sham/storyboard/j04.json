@@ -31,6 +31,10 @@
  "only": "wide",
  "no_captions": [
   [
+   163.3,
+   165.95
+  ],
+  [
    236.7,
    236.8
   ]
@@ -506,6 +510,10 @@
   "X": {
    "kind": "elder",
    "look": 3
+  },
+  "C": {
+   "kind": "boy",
+   "look": 1
   }
  },
  "sound": [
@@ -1065,11 +1073,13 @@
     },
     {
      "id": "pk",
-     "kind": "cloak",
+     "kind": "book",
      "x": 110,
-     "y": 300,
+     "y": 352,
      "s": 0.9,
-     "depth": 0.95
+     "depth": 0.95,
+     "look": "bundle",
+     "state": 0
     },
     {
      "id": "ln",
@@ -1165,7 +1175,7 @@
      "dir": -1,
      "depth": 0.5
     },
-    "K": {
+    "C": {
      "x": -40,
      "dir": 1
     }
@@ -1207,7 +1217,7 @@
     {
      "at": 3.3,
      "do": "walk_to",
-     "who": "K",
+     "who": "C",
      "x": 270,
      "dur": 4.2
     },
@@ -1246,14 +1256,14 @@
      "side": 0.3,
      "drift": "left",
      "on": [
-      "K",
+      "C",
       "s1"
      ]
     },
     {
      "at": 7.9,
      "do": "gesture",
-     "who": "K",
+     "who": "C",
      "g": "call_out",
      "dur": 1
     }
@@ -1360,7 +1370,7 @@
     "drift": "in",
     "on": [
      "D",
-     "K"
+     "C"
     ]
    },
    "cast": {
@@ -1368,7 +1378,7 @@
      "x": 400,
      "dir": 1
     },
-    "K": {
+    "C": {
      "x": 980,
      "dir": -1
     }
@@ -1382,7 +1392,7 @@
     {
      "id": "ba",
      "kind": "basket",
-     "held_by": "K",
+     "held_by": "C",
      "state": 1
     },
     {
@@ -1410,7 +1420,7 @@
     {
      "at": 14.0,
      "do": "walk_to",
-     "who": "K",
+     "who": "C",
      "x": 690,
      "dur": 2.4
     },
@@ -1438,7 +1448,7 @@
     {
      "at": 17.2,
      "do": "gesture",
-     "who": "K",
+     "who": "C",
      "g": "nod",
      "dur": 1
     },
@@ -1567,12 +1577,7 @@
      "x": 300,
      "dir": 1
     },
-    "F": {
-     "x": 110,
-     "dir": 1,
-     "depth": 0.5
-    },
-    "K": {
+    "C": {
      "x": -60,
      "dir": 1
     }
@@ -1609,14 +1614,7 @@
     {
      "at": 23.55,
      "do": "walk_to",
-     "who": "F",
-     "x": 330,
-     "dur": 1.8
-    },
-    {
-     "at": 23.55,
-     "do": "walk_to",
-     "who": "K",
+     "who": "C",
      "x": 180,
      "dur": 1.8
     },
@@ -1687,7 +1685,7 @@
      "dir": -1,
      "pose": "sit"
     },
-    "K": {
+    "C": {
      "x": 980,
      "dir": -1,
      "pose": "sit",
@@ -1717,14 +1715,6 @@
      "kind": "cat",
      "x": 720,
      "depth": 1.6
-    },
-    {
-     "id": "bk",
-     "kind": "book",
-     "x": 455,
-     "state": 0,
-     "depth": -0.15,
-     "s": 0.9
     }
    ],
    "beats": [
@@ -2203,14 +2193,6 @@
      "kind": "cat",
      "x": 720,
      "depth": 1.6
-    },
-    {
-     "id": "bk",
-     "kind": "book",
-     "x": 455,
-     "state": 0,
-     "depth": -0.15,
-     "s": 0.9
     }
    ],
    "beats": [
@@ -2421,14 +2403,6 @@
      "kind": "cat",
      "x": 720,
      "depth": 1.6
-    },
-    {
-     "id": "bk",
-     "kind": "book",
-     "x": 455,
-     "state": 0,
-     "depth": -0.15,
-     "s": 0.9
     }
    ],
    "beats": [
@@ -2607,14 +2581,6 @@
      "depth": 0.25,
      "s": 0.85,
      "state": 1
-    },
-    {
-     "id": "bk",
-     "kind": "book",
-     "x": 455,
-     "state": 0,
-     "depth": -0.15,
-     "s": 0.9
     }
    ],
    "beats": [
@@ -2823,14 +2789,6 @@
      "depth": 0.25,
      "s": 0.85,
      "state": 1
-    },
-    {
-     "id": "bk",
-     "kind": "book",
-     "x": 455,
-     "state": 0,
-     "depth": -0.15,
-     "s": 0.9
     }
    ],
    "beats": [
@@ -2900,9 +2858,11 @@
    "props": [
     {
      "id": "pk",
-     "kind": "cloak",
+     "kind": "book",
      "x": 540,
-     "s": 1.1
+     "s": 1.1,
+     "look": "bundle",
+     "state": 0
     },
     {
      "id": "ln",
@@ -2996,14 +2956,6 @@
      "depth": 0.25,
      "s": 0.85,
      "state": 1
-    },
-    {
-     "id": "bk",
-     "kind": "book",
-     "x": 455,
-     "state": 0,
-     "depth": -0.15,
-     "s": 0.9
     }
    ],
    "beats": [
@@ -3123,11 +3075,13 @@
     },
     {
      "id": "pk",
-     "kind": "cloak",
+     "kind": "book",
      "x": -720,
-     "y": 300,
+     "y": 352,
      "s": 0.9,
-     "depth": 0.95
+     "depth": 0.95,
+     "look": "bundle",
+     "state": 0
     }
    ],
    "beats": [
@@ -3377,7 +3331,7 @@
      "dur": 1.4
     }
    ],
-   "extras": 4
+   "extras": 0
   },
   {
    "at": 102.36,
@@ -3472,9 +3426,11 @@
     },
     {
      "id": "pk",
-     "kind": "cloak",
+     "kind": "book",
      "x": 560,
-     "depth": 0.3
+     "depth": 0.3,
+     "look": "bundle",
+     "state": 0
     },
     {
      "id": "ln",
@@ -3482,21 +3438,9 @@
      "x": 690,
      "state": 1,
      "depth": 0.3
-    },
-    {
-     "id": "cu",
-     "kind": "cup",
-     "held_by": "T"
     }
    ],
    "beats": [
-    {
-     "at": 103.9,
-     "do": "gesture",
-     "who": "T",
-     "g": "drink",
-     "dur": 1.5
-    },
     {
      "at": 105.44,
      "do": "shot",
@@ -3611,9 +3555,11 @@
     },
     {
      "id": "pk",
-     "kind": "cloak",
+     "kind": "book",
      "x": 610,
-     "depth": 0.1
+     "depth": 0.1,
+     "look": "bundle",
+     "state": 0
     },
     {
      "id": "ln",
@@ -3744,14 +3690,6 @@
      "depth": 0.25,
      "s": 0.85,
      "state": 0.9
-    },
-    {
-     "id": "bk",
-     "kind": "book",
-     "x": 455,
-     "state": 0,
-     "depth": -0.15,
-     "s": 0.9
     }
    ],
    "beats": [
@@ -3923,14 +3861,6 @@
      "depth": 0.25,
      "s": 0.85,
      "state": 0.6
-    },
-    {
-     "id": "bk",
-     "kind": "book",
-     "x": 455,
-     "state": 0,
-     "depth": -0.15,
-     "s": 0.9
     }
    ],
    "beats": [
@@ -4145,14 +4075,6 @@
      "depth": 0.25,
      "s": 0.85,
      "state": 0.9
-    },
-    {
-     "id": "bk",
-     "kind": "book",
-     "x": 455,
-     "state": 0,
-     "depth": -0.15,
-     "s": 0.9
     }
    ],
    "beats": [
@@ -4581,8 +4503,7 @@
      "x": 700,
      "dir": -1,
      "pose": "sit",
-     "depth": 1.6,
-     "seat": 60
+     "depth": 0.9
     },
     "D": {
      "x": 960,
@@ -4642,13 +4563,6 @@
      "shot": "wide",
      "side": 0.25,
      "drift": "left"
-    },
-    {
-     "at": 160.6,
-     "do": "gesture",
-     "who": "E",
-     "g": "nod",
-     "dur": 1
     }
    ]
   },
@@ -4780,8 +4694,7 @@
      "x": 700,
      "dir": -1,
      "pose": "sit",
-     "depth": 1.6,
-     "seat": 60
+     "depth": 0.9
     },
     "D": {
      "x": 960,
@@ -4841,13 +4754,6 @@
      "dur": 1.6
     },
     {
-     "at": 170.6,
-     "do": "gesture",
-     "who": "E",
-     "g": "nod",
-     "dur": 0.8
-    },
-    {
      "at": 171.2,
      "do": "pose",
      "who": "R",
@@ -4870,13 +4776,6 @@
      "who": "K",
      "g": "listen",
      "dur": 1.6
-    },
-    {
-     "at": 173.0,
-     "do": "gesture",
-     "who": "E",
-     "g": "nod",
-     "dur": 0.8
     },
     {
      "at": 173.9,
@@ -4931,8 +4830,7 @@
      "x": 700,
      "dir": -1,
      "pose": "sit",
-     "depth": 1.6,
-     "seat": 60
+     "depth": 0.9
     },
     "D": {
      "x": 960,
@@ -5083,8 +4981,7 @@
      "x": 700,
      "dir": -1,
      "pose": "sit",
-     "depth": 1.6,
-     "seat": 60
+     "depth": 0.9
     },
     "D": {
      "x": 960,
@@ -5150,30 +5047,13 @@
     {
      "at": 186.0,
      "do": "shot",
-     "shot": "medium",
+     "shot": "full",
      "side": 0.3,
      "drift": "in",
-     "on": "E"
-    },
-    {
-     "at": 186.2,
-     "do": "gesture",
-     "who": "E",
-     "g": "listen",
-     "dur": 0.8
-    },
-    {
-     "at": 187.0,
-     "do": "face",
-     "who": "E",
-     "dir": 1
-    },
-    {
-     "at": 187.3,
-     "do": "gesture",
-     "who": "E",
-     "g": "think",
-     "dur": 0.9
+     "on": [
+      "bs",
+      "ln"
+     ]
     }
    ],
    "fear": 0.1
@@ -5201,10 +5081,12 @@
     },
     {
      "id": "pk",
-     "kind": "cloak",
+     "kind": "book",
      "x": 420,
      "y": 108,
-     "depth": 0.95
+     "depth": 0.95,
+     "look": "bundle",
+     "state": 0
     },
     {
      "id": "ln",
@@ -5249,7 +5131,7 @@
   {
    "at": 191.1,
    "set": "majlis",
-   "mood": "night",
+   "mood": "dusk",
    "transition": "cut",
    "light": 0.95,
    "camera": {
@@ -5269,8 +5151,7 @@
      "x": 700,
      "dir": -1,
      "pose": "sit",
-     "depth": 1.6,
-     "seat": 60
+     "depth": 0.9
     },
     "D": {
      "x": 960,
@@ -5351,7 +5232,7 @@
   {
    "at": 195.42,
    "set": "majlis",
-   "mood": "night",
+   "mood": "dusk",
    "transition": "cut",
    "light": 0.95,
    "camera": {
@@ -5375,8 +5256,7 @@
      "x": 700,
      "dir": -1,
      "pose": "sit",
-     "depth": 1.6,
-     "seat": 60
+     "depth": 0.9
     },
     "D": {
      "x": 960,
@@ -5516,10 +5396,11 @@
     {
      "id": "dr",
      "kind": "door",
-     "x": 860,
+     "x": 1013,
      "depth": 3.1,
-     "s": 0.9,
-     "state": 0
+     "s": 1.5,
+     "state": 0,
+     "look": "old"
     }
    ],
    "beats": [
@@ -5665,7 +5546,7 @@
   {
    "at": 210.4,
    "set": "majlis",
-   "mood": "night",
+   "mood": "dusk",
    "transition": "dip",
    "light": 0.9,
    "camera": {
@@ -5689,8 +5570,7 @@
      "x": 700,
      "dir": -1,
      "pose": "sit",
-     "depth": 1.6,
-     "seat": 60
+     "depth": 0.9
     },
     "D": {
      "x": 960,
@@ -5789,13 +5669,6 @@
      "id": "l2"
     },
     {
-     "at": 213.6,
-     "do": "gesture",
-     "who": "E",
-     "g": "nod",
-     "dur": 0.8
-    },
-    {
      "at": 213.8,
      "do": "walk_to",
      "who": "P",
@@ -5831,10 +5704,11 @@
     {
      "id": "dr",
      "kind": "door",
-     "x": 860,
+     "x": 1013,
      "depth": 3.1,
-     "s": 0.9,
-     "state": 0
+     "s": 1.5,
+     "state": 0,
+     "look": "old"
     },
     {
      "id": "l2",
@@ -5923,12 +5797,12 @@
    },
    "cast": {
     "P": {
-     "x": 590,
+     "x": 650,
      "dir": -1,
      "depth": 1.6
     },
     "Q": {
-     "x": 370,
+     "x": 430,
      "dir": 1,
      "depth": 1.5
     }
@@ -5937,10 +5811,11 @@
     {
      "id": "dr",
      "kind": "door",
-     "x": 860,
+     "x": 1013,
      "depth": 3.1,
-     "s": 0.9,
-     "state": 0
+     "s": 1.5,
+     "state": 0,
+     "look": "old"
     },
     {
      "id": "l2",
@@ -6013,10 +5888,12 @@
     },
     {
      "id": "pk",
-     "kind": "cloak",
+     "kind": "book",
      "x": 420,
      "y": 108,
-     "depth": 0.95
+     "depth": 0.95,
+     "look": "bundle",
+     "state": 0
     },
     {
      "id": "ln",
@@ -6071,17 +5948,17 @@
    },
    "cast": {
     "P": {
-     "x": 690,
+     "x": 770,
      "dir": 1,
      "depth": 2
     },
     "Q": {
-     "x": 480,
+     "x": 560,
      "dir": 1,
      "depth": 1.8
     },
     "T": {
-     "x": 870,
+     "x": 1000,
      "dir": -1,
      "depth": 2.9,
      "hidden": true
@@ -6091,10 +5968,11 @@
     {
      "id": "dr",
      "kind": "door",
-     "x": 860,
+     "x": 1013,
      "depth": 3.1,
-     "s": 0.9,
-     "state": 0
+     "s": 1.5,
+     "state": 0,
+     "look": "old"
     },
     {
      "id": "l2",
@@ -6105,7 +5983,7 @@
     {
      "id": "l3",
      "kind": "lantern",
-     "x": 930,
+     "x": 1080,
      "depth": 3,
      "state": 0,
      "hidden": true
@@ -6241,10 +6119,12 @@
     },
     {
      "id": "pk",
-     "kind": "cloak",
+     "kind": "book",
      "x": 420,
      "y": 108,
-     "depth": 0.95
+     "depth": 0.95,
+     "look": "bundle",
+     "state": 0
     },
     {
      "id": "ln",
@@ -6352,10 +6232,12 @@
     },
     {
      "id": "pk",
-     "kind": "cloak",
+     "kind": "book",
      "x": 420,
      "y": 108,
-     "depth": 0.95
+     "depth": 0.95,
+     "look": "bundle",
+     "state": 0
     },
     {
      "id": "ln",
@@ -6494,8 +6376,10 @@
    "props": [
     {
      "id": "pk",
-     "kind": "cloak",
-     "held_by": "P"
+     "kind": "book",
+     "held_by": "P",
+     "look": "bundle",
+     "state": 0
     },
     {
      "id": "l2",
@@ -6506,10 +6390,11 @@
     {
      "id": "dr",
      "kind": "door",
-     "x": 860,
+     "x": 1013,
      "depth": 3.1,
-     "s": 0.9,
-     "state": 0
+     "s": 1.5,
+     "state": 0,
+     "look": "old"
     }
    ],
    "beats": [
@@ -6574,7 +6459,7 @@
    "transition": "cut",
    "light": 0.9,
    "camera": {
-    "shot": "wide",
+    "shot": "full",
     "side": -0.2,
     "drift": "left"
    },
@@ -6587,11 +6472,10 @@
      "seat": 60
     },
     "E": {
-     "x": 700,
+     "x": 780,
      "dir": -1,
      "pose": "sit",
-     "depth": 1.6,
-     "seat": 60
+     "depth": 0.9
     },
     "D": {
      "x": 960,
@@ -6640,8 +6524,10 @@
     },
     {
      "id": "pk",
-     "kind": "cloak",
-     "held_by": "P"
+     "kind": "book",
+     "held_by": "P",
+     "look": "bundle",
+     "state": 0
     }
    ],
    "beats": [
@@ -6754,8 +6640,10 @@
    "props": [
     {
      "id": "pk",
-     "kind": "cloak",
-     "held_by": "X"
+     "kind": "book",
+     "held_by": "X",
+     "look": "bundle",
+     "state": 0
     },
     {
      "id": "ln",
@@ -6827,10 +6715,11 @@
     {
      "id": "d2",
      "kind": "door",
-     "x": 860,
+     "x": 1013,
      "depth": 3.1,
-     "s": 0.9,
-     "state": 0.5
+     "s": 1.5,
+     "state": 0.5,
+     "look": "old"
     },
     {
      "id": "ln",
@@ -6919,10 +6808,12 @@
     },
     {
      "id": "pk",
-     "kind": "cloak",
+     "kind": "book",
      "x": 330,
      "y": 94,
-     "depth": 0.3
+     "depth": 0.3,
+     "look": "bundle",
+     "state": 0
     }
    ],
    "beats": [
@@ -6968,7 +6859,7 @@
    "transition": "cut",
    "light": 0.95,
    "camera": {
-    "shot": "wide",
+    "shot": "full",
     "side": 0.25,
     "drift": "left"
    },
@@ -6981,11 +6872,10 @@
      "seat": 60
     },
     "E": {
-     "x": 700,
+     "x": 780,
      "dir": -1,
      "pose": "sit",
-     "depth": 1.6,
-     "seat": 60
+     "depth": 0.9
     },
     "D": {
      "x": 960,
@@ -7031,10 +6921,12 @@
     },
     {
      "id": "pk",
-     "kind": "cloak",
+     "kind": "book",
      "x": 330,
      "y": 94,
-     "depth": 0.3
+     "depth": 0.3,
+     "look": "bundle",
+     "state": 0
     },
     {
      "id": "sc",
@@ -7065,7 +6957,7 @@
      "drift": "in",
      "on": [
       "D",
-      "E"
+      "Q"
      ]
     },
     {
@@ -7132,8 +7024,7 @@
      "x": 700,
      "dir": -1,
      "pose": "sit",
-     "depth": 1.6,
-     "seat": 60
+     "depth": 0.9
     },
     "D": {
      "x": 960,
@@ -7181,10 +7072,12 @@
     },
     {
      "id": "pk",
-     "kind": "cloak",
+     "kind": "book",
      "x": 330,
      "y": 94,
-     "depth": 0.3
+     "depth": 0.3,
+     "look": "bundle",
+     "state": 0
     }
    ],
    "beats": [
@@ -7254,16 +7147,9 @@
      "side": -0.25,
      "drift": "in",
      "on": [
-      "E",
-      "D"
+      "bs",
+      "pk"
      ]
-    },
-    {
-     "at": 289.4,
-     "do": "gesture",
-     "who": "E",
-     "g": "nod",
-     "dur": 0.8
     }
    ]
   },
@@ -7316,10 +7202,12 @@
     },
     {
      "id": "pk",
-     "kind": "cloak",
+     "kind": "book",
      "held_by": "P",
      "depth": 2.1,
-     "s": 0.9
+     "s": 0.9,
+     "look": "bundle",
+     "state": 0
     }
    ],
    "beats": [
@@ -7513,11 +7401,13 @@
     },
     {
      "id": "pk",
-     "kind": "cloak",
+     "kind": "book",
      "x": 160,
-     "y": 300,
+     "y": 352,
      "s": 0.9,
-     "depth": 0.95
+     "depth": 0.95,
+     "look": "bundle",
+     "state": 0
     },
     {
      "id": "f",

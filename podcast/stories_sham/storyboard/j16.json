@@ -6301,7 +6301,7 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 560,
      "y": 60,
      "s": 1
@@ -7262,7 +7262,7 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
+     "kind": "finjan",
      "x": -90,
      "y": 60,
      "s": 1
@@ -8049,18 +8049,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -8832,18 +8824,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -8934,7 +8918,6 @@
    "camera": {
     "shot": "full",
     "on": [
-     "hu",
      "wd"
     ],
     "side": -0.15,
@@ -8955,18 +8938,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -9079,18 +9054,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -9186,18 +9153,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -9305,18 +9264,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -9683,18 +9634,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -9788,18 +9731,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -9848,18 +9783,10 @@
    "cast": {},
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -9948,18 +9875,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -10003,7 +9922,7 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 780,
      "held_by": "M",
      "hidden": true
@@ -10127,18 +10046,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -10333,18 +10244,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -10465,18 +10368,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -10643,18 +10538,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -10836,18 +10723,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -10951,18 +10830,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -11157,18 +11028,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -11322,18 +11185,10 @@
    "cast": {},
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -11460,18 +11315,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -14333,7 +14180,7 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
+     "kind": "finjan",
      "held_by": "M"
     }
    ],
@@ -15523,7 +15370,7 @@
     },
     {
      "id": "cp",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 1010,
      "depth": -0.5
     },
@@ -15858,7 +15705,7 @@
     },
     {
      "id": "cp",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 1010,
      "depth": -0.5
     }
@@ -16030,7 +15877,7 @@
     },
     {
      "id": "cp",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 1010,
      "depth": -0.5
     }
@@ -16278,7 +16125,7 @@
     },
     {
      "id": "cp",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 1010,
      "depth": -0.5
     }
@@ -16413,7 +16260,7 @@
     },
     {
      "id": "cp",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 1010,
      "depth": -0.5
     }
@@ -16491,7 +16338,7 @@
     },
     {
      "id": "cp",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 1010,
      "depth": -0.5
     }
@@ -16574,7 +16421,7 @@
     },
     {
      "id": "cp",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 1010,
      "depth": -0.5
     }
@@ -19403,7 +19250,7 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 840,
      "depth": 0.1
     }
@@ -19588,7 +19435,7 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 840,
      "depth": 0.1
     }
@@ -19740,7 +19587,7 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 840,
      "depth": 0.1
     }
@@ -19898,7 +19745,7 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 840,
      "depth": 0.1
     }
@@ -20075,7 +19922,7 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 840,
      "depth": 0.1
     }
@@ -21803,13 +21650,13 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 690,
      "depth": -0.1
     },
     {
      "id": "c2",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 480,
      "depth": -0.1
     },
@@ -21863,18 +21710,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {
@@ -22323,13 +22162,13 @@
     },
     {
      "id": "c1",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 470,
      "depth": -0.35
     },
     {
      "id": "c2",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 440,
      "depth": -0.55
     }
@@ -22879,7 +22718,7 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
+     "kind": "finjan",
      "held_by": "T"
     }
    ],
@@ -23160,7 +22999,7 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 730,
      "depth": -0.2
     },
@@ -23304,7 +23143,7 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 730,
      "depth": -0.2
     },
@@ -23470,7 +23309,7 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 730,
      "depth": -0.2
     },
@@ -23700,7 +23539,7 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 730,
      "depth": -0.2
     },
@@ -24828,7 +24667,7 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 730,
      "depth": -0.2
     },
@@ -24952,7 +24791,7 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 730,
      "depth": -0.2
     },
@@ -25131,7 +24970,7 @@
     },
     {
      "id": "cu",
-     "kind": "cup",
+     "kind": "finjan",
      "x": 730,
      "depth": -0.2
     },
@@ -25906,18 +25745,10 @@
    },
    "props": [
     {
-     "id": "hu",
-     "kind": "stones",
-     "x": 930,
-     "depth": 2.6,
-     "s": 5.2
-    },
-    {
      "id": "wd",
-     "kind": "door",
-     "x": 880,
-     "depth": 1.0,
-     "s": 0.78,
+     "kind": "stone_hut",
+     "x": 950,
+     "depth": 1.5,
      "state": 0
     },
     {

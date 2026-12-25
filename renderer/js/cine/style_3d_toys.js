@@ -173,6 +173,29 @@ export const TOYS = {
     const w = own(g, cache('glS', () => new THREE.CircleGeometry(0.086, 24).rotateX(-Math.PI / 2)), '#E8A63E', 0, 0.108, 0), r = new THREE.Mesh(ringG(), shine({ color: '#FFE3A6' })); r.position.y = 0.111; g.add(r);
     return { g, set(st, c) { const f = C01(st), q = (c.tau * 1.4) % 1; w.rotation.x = 0.1 * f * Math.sin(c.tau * 9); r.visible = f > 0.02; r.scale.setScalar(0.085 * (0.15 + 0.8 * q)); r.material.opacity = 0.6 * f * (1 - q); } };
   },
+  // the house of a shepherd in a wadi: walls of dry stones laid in courses, a flat roof of trunks, brushwood and mud, a plank door.
+  // 1080 px wide, 740 px high at size 1, its front at the prop's depth. state 0..1 = the door opens (dark inside by day, a lamp at night)
+  stone_hut() {
+    const g = new THREE.Group(), W = 1.8, H = 2.12, D = 1.7, SC = ['#B7A287', '#A48E74', '#C4B093', '#988470', '#AD9A84'], dw = 0.47, dh = 1.72;
+    const course = (k, len, at, hole, seed) => { let n = 0; for (let r = 0; r < 9; r++) { const h = H / 9, y = (r + 0.5) * h; let u = -len / 2 - 0.02; while (u < len / 2 - 0.05) { const w = Math.min(0.2 + 0.26 * seeded(n, seed), len / 2 + 0.04 - u), m = u + w / 2, sk = hole && y < dh + 0.02 && Math.abs(m) < dw + w * 0.42; n++; if (!sk) at(k, m, y, w, h, n); u += w; } } };
+    make((k) => {
+      k.add(rbox(W * 2 - 0.24, H - 0.05, D - 0.2, 0.03), '#6E5C49', 0, H / 2, -D / 2 - 0.12, { j: 0 });
+      const st = (k, x, y, z, w, h, n, side) => k.add(sph(0.5, 14, 10), SC[n % 5], x, y, z, { s: side ? [0.24, h * 1.16, w * 1.12] : [w * 1.12, h * 1.16, 0.26], rz: (seeded(n, 5) - 0.5) * 0.16, j: 0.1 });
+      course(k, W * 2, (k, u, y, w, h, n) => st(k, u, y, 0, w, h, n), true, 11); for (const s of [-1, 1]) course(k, D, (k, u, y, w, h, n) => st(k, s * (W - 0.06), y, -D / 2 + u, w, h, n + 3 * s, 1), false, 23 + s);
+      for (let i = 0; i < 9; i++) k.add(cyl(0.06, 0.065, 0.42, 10), '#7C5636', -W + 0.2 + i * 0.4, H + 0.05, 0.02, { rx: Math.PI / 2, j: 0.12 });
+      k.add(rbox(W * 2 + 0.24, 0.13, D + 0.3, 0.05, 2), '#B08E63', 0, H + 0.17, -D / 2 + 0.02, { j: 0 }); for (let i = 0; i < 26; i++) k.add(cyl(0.012, 0.016, 0.34 + 0.2 * seeded(i, 3), 6), i % 2 ? '#A98A52' : '#8E7444', -W - 0.05 + i * 0.147, H + 0.12, 0.16, { rx: 1.3 + 0.25 * seeded(i, 8), rz: (seeded(i, 9) - 0.5) * 0.5, j: 0.1 });
+      for (const s of [-1, 1]) k.add(rbox(0.1, dh, 0.2, 0.02), '#6B482D', s * (dw + 0.03), dh / 2, 0.04, { j: 0 }); k.add(rbox(dw * 2 + 0.52, 0.15, 0.3, 0.04, 2), '#76502F', 0, dh + 0.06, 0.04, { j: 0 }); k.add(rbox(dw * 2 + 0.3, 0.07, 0.4, 0.03, 2), '#A79880', 0, 0.03, 0.1, { j: 0 });
+      k.add(rbox(0.4, 0.34, 0.1, 0.02), '#2B211A', 1.16, 1.36, 0.1, { j: 0 }); for (const x of [-0.1, 0.1]) k.add(cyl(0.016, 0.016, 0.34, 8), '#76502F', 1.16 + x, 1.36, 0.16, { j: 0 }); k.add(rbox(0.56, 0.08, 0.14, 0.02), '#76502F', 1.16, 1.57, 0.12, { j: 0 });
+    }, g, 7);
+    const inn = lit(g, new THREE.PlaneGeometry(dw * 2, dh), '#E2A860', 0, dh / 2, 0.03), lf = grp(g, -dw, 0, 0.08), gl = glow('#FFC981', 1.9, 0, 0.9, 0.16, g);
+    make((k) => { for (let i = 0; i < 5; i++) k.add(rbox(dw * 0.4 - 0.006, dh - 0.04, 0.045, 0.01), i % 2 ? '#7B5232' : '#875C3A', dw * 0.2 + i * dw * 0.4, dh / 2 + 0.01, 0, { j: 0.06 }); for (const y of [0.32, 0.92, 1.44]) k.add(rbox(dw * 2 - 0.05, 0.1, 0.035, 0.01), '#6A452A', dw, y, 0.035, { j: 0 }); for (const y of [0.32, 0.92, 1.44]) for (let i = 0; i < 5; i++) k.add(sph(0.014, 8, 6), IRON, dw * 0.2 + i * dw * 0.4, y, 0.055, { m: 'g', j: 0 }); k.add(tor(0.045, 0.009, 8, 18), IRON, dw * 1.72, 0.82, 0.06, { m: 'g', j: 0 }); }, lf, 5);
+    return { g, foot: 0.4, set(st, c) { const o = C01(st), n = 1 - C01(c.M.lum); lf.rotation.y = -1.85 * o; inn.visible = o > 0.01; inn.material.color.set('#4A3524').lerp(_c.set('#F0B468'), n); setGlow(gl, 0.6 * o * n); } };
+  },
+  // a small coffee cup of the Arabs, without a handle
+  finjan() {
+    const g = new THREE.Group(); make((k) => { k.add(lathe([[0, 0], [0.026, 0], [0.03, 0.01], [0.048, 0.055], [0.054, 0.088], [0.047, 0.088], [0.042, 0.055], [0, 0.05]], 22), '#EFE3CC', 0, 0, 0, { j: 0 }); k.add(tor(0.044, 0.004, 6, 22), '#8E3B2C', 0, 0.046, 0, { rx: Math.PI / 2, j: 0 }); k.add(tor(0.0525, 0.004, 6, 22), GLD, 0, 0.084, 0, { rx: Math.PI / 2, j: 0 }); k.add(cyl(0.044, 0.044, 0.005, 16), '#5A331F', 0, 0.066, 0, { j: 0 }); }, g);
+    const s = steam(g, 3, 0.1, '#FFF3E0', 0.1); return { g, set(st, c) { s(c.tau, 0.3, 0.18); g.scale.setScalar(c.held ? 1.15 : 1.45); } };
+  },
   // an old long muzzle-loader: carved stock with brass bands, ramrod, leather strap; 1.42 m high, butt on the ground. It leans when nobody holds it.
   // look "wrapped" = rolled in a striped cloth, tied with cord
   musket(look) {

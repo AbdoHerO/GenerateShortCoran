@@ -20,7 +20,7 @@ import tales_common as T  # noqa: E402
 SCENE_MAX = 24.0                                  # s
 # things that only the miniature style can build, and those with several looks
 ONLY_3D = ("bucket", "packet", "puddle", "salt", "flood", "litter", "spill", "dough", "building", "crane", "helmet", "hen", "coop", "train",
-           "fly", "pocket_watch", "screws", "glue_pot", "musket")
+           "fly", "pocket_watch", "screws", "glue_pot", "musket", "stone_hut", "finjan")
 ONLY_25D = ("donkey",)
 LOOK_3D = {"musket": ("wrapped",), "bucket": ("copper",), "building": ("house", "block", "tower"), "hen": ("hen", "chick")}
 
@@ -58,7 +58,7 @@ def film(sb, dur, ws, other, E):
             if k in LOOK_3D:
                 if look is not None and look not in LOOK_3D[k]: E(f"scene {i}: {k}: look is one of {', '.join(LOOK_3D[k])}")
                 if not (isinstance(p.get("count", 1), int) and 1 <= p.get("count", 1) <= 8): E(f"scene {i}: {k}: count is 1..8")
-            elif look is not None and (k, look) != ("door", "iron") and not (k == "car" and look in ("taxi", "white", "red", "black")) and (k, look) != ("truck", "camel"): E(f"scene {i}: {k}: \"look\" is only \"iron\", for a door, taxi, white, red or black, for a car, and camel, for a truck")
+            elif look is not None and (k, look) not in (("door", "iron"), ("door", "old"), ("book", "bundle")) and not (k == "car" and look in ("taxi", "white", "red", "black")) and (k, look) != ("truck", "camel"): E(f"scene {i}: {k}: \"look\" is only \"iron\" or \"old\", for a door, bundle, for a book, taxi, white, red or black, for a car, and camel, for a truck")
             if text is not None and (k != "contract" or not re.fullmatch("[0-9]{1,4}", str(text))): E(f"scene {i}: {k}: \"text\" is a number of 1 to 4 digits, for a contract")
         # people on stage at once: each needs room to be seen
         xs = sorted((c.get("x", 540), k) for k, c in s.get("cast", {}).items() if not c.get("hidden"))
