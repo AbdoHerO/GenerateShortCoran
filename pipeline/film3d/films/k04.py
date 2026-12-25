@@ -55,7 +55,7 @@ PL = {
     "qE": ("old_quarter", dict(sky=(.24, .22, .32), sun=(.10, .06, .05), moon=0, lamp=1, window=1, street=1), dict(haze=.008, haze_col=(.05, .045, .07)), N(("city", .4), ("wind", .3))),
     "qN": ("old_quarter", dict(sky=(.02, .03, .06), sun=0, moon=.5, lamp=1, window=1, street=1), dict(haze=.010, haze_col=(.010, .014, .028)), N(("city", .3), ("night", .5))),
     "portD": ("old_port", dict(sky=1, sun=(1.0, 1.1, 1.25), moon=0, lamp=0, beacon=0), {}, N(("sea", .7))),
-    "portE": ("old_port", dict(sky=(.7, .55, .60), sun=.75, moon=0, lamp=.7, beacon=flicker(1, .8, .5)), dict(haze=.004, haze_col=(.26, .16, .14)), N(("sea", .7), ("wind", .4))),
+    "portE": ("old_port", dict(sky=(.85, .67, .74), sun=.95, moon=0, lamp=.7, beacon=flicker(1, .8, .5)), dict(haze=.004, haze_col=(.26, .16, .14)), N(("sea", .7), ("wind", .4))),
     "clayD": ("clay_house", dict(sky=1, sun=1, moon=0, window=0), dict(haze=.0025, haze_col=(.40, .38, .34)), N(("wind", .7))),
     "clayE": ("clay_house", dict(sky=(.42, .32, .36), sun=(.5, .28, .18), moon=0, window=.7), dict(haze=.005, haze_col=(.20, .13, .12)), N(("wind", .7))),
     "clayN": ("clay_house", dict(sky=(.014, .024, .055), sun=0, moon=.55, window=1), dict(haze=.008, haze_col=(.006, .010, .022)), N(("wind", .6), ("insects", .35))),
@@ -157,7 +157,7 @@ sh(42.6, "tab", "low", Cam(push=.10, truck=.06), snd=[("paper", .4, 1.0, .5), ("
 sh(46.0, "homeD", "desk", Cam(start=(.25, .0, .2), push=.25, truck=-.08), hero((-3.6, -.72), 180, "sit-desk-type"), snd=[("birds", .3, 5, .5), ("paper", 1.2, .8, .4)], things=[CHAIR()], join="dip.5", lv=dict(lamp=.2))
 sh(52.7, "salD", "wide", Cam(push=.35, truck=.10), expose=.88, act= [hero((.95, -.55), 170, "hold-letter", hold={"hand_l": "letter"}, look=(.4, .5, 1.5)), mother((.20, .22), 40, [(0, "greeting"), (2.2, "yes")], look=(.95, -.5, 1.5)), father((1.75, -.65), -75, "idle-foldarms", look=(.95, -.5, 1.5))], snd=[("birds", .3, 4, .4)])
 sh(61.1, "cafD", "table", Cam(push=.35, truck=.08), [hero((.10, 1.42), 90, "sit-calm", look=(1.6, 1.4, 1.2)), A_((.85, 2.10), 0, "sitting-talking", look=(.1, 1.4, 1.2)), B_((1.60, 1.42), -90, "sit-calm")], snd=[("glass", .6, None, .3)], focus="hero")
-sh(67.2, "portD", "quay", Cam(push=.6), [hero((-.10, .4), 0, [(0, "walk-relaxed", (-.35, -5.6))]), A_((.62, .9), 0, [(0, "walk", (.45, -5.4))], look=(-.2, -3, 1.5)), B_((-.85, .8), 0, [(0, "walk-relaxed", (-1.1, -5.6))])], snd=[("birds", .3, 5, .6), ("steps", .2, 5, .5)], focus="hero")
+sh(67.2, "portD", "quay", Cam(push=.6), [hero((.15, 2.6), 0, [(0, "walk-relaxed", (.22, -3.2))]), A_((.92, 3.0), 0, [(0, "walk-relaxed", (.95, -2.9))], look=(.2, -3, 1.5)), B_((-.58, 2.9), 0, [(0, "walk-relaxed", (-.50, -2.7))])], snd=[("birds", .3, 5, .6), ("steps", .2, 5, .5)], focus="hero")
 sh(74.2, "cafD", "wide", Cam(push=.45, truck=-.12), [hero((.10, 1.42), 90, "sitting-talking", look=(1.6, 1.4, 1.2)), A_((.85, 2.10), 0, "sit-calm", look=(.1, 1.4, 1.2)), B_((1.60, 1.42), -90, "sitting-idle", look=(.1, 1.4, 1.2)), waiter((-1.2, -.2), 60, [(0, "walk-relaxed", (2.0, .4))])], snd=[("glass", 1.0, None, .3)])
 MA = [(-6.84, 34.02, "الرباط"), (-6.45, 34.12, "غابة المعمورة")]
 MAP = lambda t0=.3, step=.5, pts=(), links=(), lon=-7.4, lat=33.65, span=6.8: [Pic(world(lon=lon, lat=lat, span=span, points=list(pts), links=list(links), t0=t0, step=step, fs=44), at=(0, .02, .004), size=(1.02, .574), tilt=(-90, 0), emit=1.9)]   # noqa: E731
@@ -369,11 +369,11 @@ sh(883.5, "salD", "wide", Cam(start=(-.05, .1, .2), push=.35, hand=.5), winter((
 sh(888.4, "salD", "table", Cam(start=(.10, .0, .2), push=.25), winter((.10, 2.0), 0, [(0, "sitting-enter"), (1.8, "sit-calm")], look=(-.4, 1, .6)), snd=[("tick", 0, 5, .6), ("cloth", .4, .5, .5)], focus="hero")
 
 # ================================================================== the old port
-sh(894.2, "portE", "quay", Cam(push=.8, truck=.15), winter((-.4, -3.6), 180, [(0, "walk-relaxed", (1.1, .3))]), snd=[("steps", .2, 3.6, .4), ("birds", .6, 5, .5)], focus="hero", join="dip.4")
+sh(894.2, "portE", "quay", Cam(push=.8, truck=.15), winter((.35, -3.2), 180, [(0, "walk-relaxed", (1.15, .4))]), snd=[("steps", .2, 3.6, .4), ("birds", .6, 5, .5)], focus="hero", join="dip.4")
 sh(897.6, "portE", "sea", Cam(push=.5, truck=-.15), winter((1.62, .5), 90, "sit-ground-crying"), snd=[("cry", .8, 2.4, .25), ("birds", .4, 3, .4)], focus="hero")
-sh(906.5, "portE", "edge", Cam(push=.35, truck=.10), winter((1.62, .5), 90, [(0, "sit-ground-idle")], look=(1.75, .1, .5)), things=[Thing("phone", on=("hero", "hand_r", "phone"), emit={"face": .6})], snd=[("power_up", .6, None, .4), ("beep", 2.0, None, .5)], lv=dict(sky=(.45, .36, .46), sun=.35), focus="hero")
+sh(906.5, "portE", "edge", Cam(push=.35, truck=-.12), winter((1.80, .5), 90, "sit-phone-read", lift=-.45), things=[Thing("phone", on=("hero", "hand_r", "sit-phone"), emit={"face": .6})], snd=[("power_up", .6, None, .4), ("beep", 2.0, None, .5)], lv=dict(sky=(.68, .54, .69), sun=.5), focus="hero")
 phone_shot(910.1, phone("أين أنت؟\nاتصلنا بك\nمرارا", who="صديق", t0=.4, time_="19:12"), lamp=.35, snd=[("beep", .2, None, .6), ("beep", 1.0, None, .5), ("beep", 1.7, None, .5)])
-sh(913.4, "portE", "edge", Cam(start=(.35, .05, .75), push=.2, truck=-.08), winter((1.62, .5), 90, [(0, "sit-ground-idle")], look=(1.75, .1, .5)), things=[Thing("phone", on=("hero", "hand_r", "phone"), emit={"face": .8})], snd=[("typing", 3.6, 2.4, .5)], lv=dict(sky=(.32, .28, .40), sun=.12), focus="hero")
+sh(913.4, "portE", "edge", Cam(start=(-.05, .02, .55), push=.2, truck=-.10), winter((1.80, .5), 90, "sit-phone-read", lift=-.45), things=[Thing("phone", on=("hero", "hand_r", "sit-phone"), emit={"face": .8})], snd=[("typing", 3.6, 2.4, .5)], lv=dict(sky=(.54, .47, .68), sun=.2), focus="hero")
 
 # ================================================================== a week of nights
 SLIDE = lambda x0, x1, y, t0, t1, a=0, s=1: (lambda t: (x0 + (x1 - x0) * float(np.clip((t - t0) / (t1 - t0), 0, 1)) ** 1.6, y, 0))   # noqa: E731
@@ -537,11 +537,11 @@ sh(1666.2, "qE", "home", Cam(start=(-.15, .05, 1.4), push=.45), [winter((-2.5, -
 sh(1670.9, "qE", "home", Cam(start=(-.60, .10, 2.4), push=.35, hand=.7), [winter((-2.5, -7.75), 10, [(0, "stand-calm"), (.5, "stand-look-down")]), B_((-2.80, -9.05), 190, [(0, "stand-look-down"), (2.4, "interact")], look=(-2.5, -7.8, 1.3))], snd=[("low_hit", .1, None, 1.0), ("silence", .3, 2.0, .7), ("breath", 2.0, 3, .6)], focus="hero")
 sh(1676.3, "campD", "fire", Cam(start=(.02, .02, .3), push=.35), round_fire("sitting-talking", "sitting-talking", "sit-calm", "sit-calm", look="a"), snd=[("reverse", 0, .6, .4), ("birds", .3, 2, .4)], grade=dict(sat=1.15, punch=.9), bloom=1.3, lv=dict(sun=(1.2, 1.0, .75)), focus="a")
 sh(1678.4, "portD", "quay", Cam(start=(.05, .0, 1.0), push=.4), [A_((.55, .4), 0, [(0, "walk-relaxed", (.35, -3.4))], look=(-.3, -2, 1.5)), hero((-.35, .2), 0, [(0, "walk-relaxed", (-.45, -3.6))], look=(.5, -2, 1.5))], snd=[("birds", .2, 2, .5)], grade=dict(sat=1.15, punch=.9), bloom=1.3, lv=dict(sun=(1.2, 1.05, .85)), focus="a")
-sh(1680.8, "portE", "sea", Cam(start=(.10, .02, .3), push=.35), winter((1.62, .5), 90, "sit-ground-crying"), lv=dict(sky=(.40, .36, .46), sun=.2, moon=.1), haze_col=(.16, .12, .14), snd=[("cry", .6, 2.2, .3)], focus="hero")
+sh(1680.8, "portE", "sea", Cam(start=(.10, .02, .3), push=.35), winter((1.62, .5), 90, "sit-ground-crying"), lv=dict(sky=(.62, .56, .72), sun=.3, moon=.15), haze_col=(.16, .12, .14), snd=[("cry", .6, 2.2, .3)], focus="hero")
 sh(1683.6, "friendD", "wide", Cam(start=(.05, .05, .3), push=.3), winter((.35, -.55), 140, [(0, "walk-injured", (-.45, .30)), (1.7, "stand-look-down")], look=[(1.4, (-1.3, 1.1, .5))]), snd=[("silence", 0, 2.4, .4), ("steps", .1, 1.4, .3)], focus="hero")
 
 # ================================================================== the last call
-sh(1691.2, "portE", "edge", Cam(start=(.10, .05, .1), push=.45, truck=.2), lv=dict(sky=lambda t: tuple(np.array([.70, .55, .60]) * (.35 + .65 * abs(math.cos(t * 1.1)))), sun=lambda t: .75 * max(0, math.cos(t * 1.1)), moon=lambda t: .5 * max(0, -math.cos(t * 1.1)), lamp=lambda t: float(math.cos(t * 1.1) < .1)), snd=[("whoosh", .2, 3.4, .3)], focus=5.0)
+sh(1691.2, "portE", "edge", Cam(start=(.0, .02, .0), push=.40, truck=-.18), lv=dict(sky=lambda t: tuple(np.array([.70, .55, .60]) * (.35 + .65 * abs(math.cos(t * 1.1)))), sun=lambda t: .75 * max(0, math.cos(t * 1.1)), moon=lambda t: .5 * max(0, -math.cos(t * 1.1)), lamp=lambda t: float(math.cos(t * 1.1) < .1)), snd=[("whoosh", .2, 3.4, .3)], focus=5.0)
 sh(1696.2, "qN", "home", Cam(start=(.10, .02, .6), push=.4), winter((2.2, -10.6), -95, [(0, "walk", (-.9, -10.2)), (2.2, "idle-talkingphone")]), things=[Thing("phone", on=("hero", "hand_r", "phone"), show=lambda t: t > 2.3, emit={"face": .8})], snd=[("steps", .1, 2.2, .5), ("phone", 1.6, 1.0, .7)], focus="hero")
 sh(1701.2, "qN", "home", Cam(start=(.45, .06, 2.8), push=.25), winter((-.9, -10.2), -95, [(0, "idle-talkingphone")]), things=[Thing("phone", on=("hero", "hand_r", "phone"), emit={"face": .8})], snd=[("low_hit", 3.0, None, .5), ("tension", 1.0, None, .5)], focus="hero")
 sh(1706.0, "flats", "up", Cam(push=.25, hand=.4), lv=dict(hall=flicker(.8, .3), flat=.0), snd=[("dread", 0, None, .6), ("beep", 4.2, None, .5)], focus=5.0)
