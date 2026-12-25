@@ -176,7 +176,7 @@ function compile() {
   for (let i = 0; i < n; i++) { a[i] = acc; const t = i * dt; let sp = 1; for (const [t0, t1, to] of slows) { const e = sm(prog(t, t0, t0 + 0.35)) * (1 - sm(prog(t, t1 - 0.35, t1))); sp = Math.min(sp, lerp(1, to, e)); } acc += sp * dt; }
   CLOCK = (t) => { const x = clamp(t, 0, end + 13) / dt, i = Math.floor(x); return lerp(a[i], a[Math.min(n - 1, i + 1)], x - i) + Math.min(0, t); };
 }
-const MOODS = ['day', 'warm', 'cold', 'night', 'dim', 'dusk', 'dawn', 'gray'];
+const MOODS = ['day', 'warm', 'cold', 'night', 'dim', 'dusk', 'dawn', 'gray', 'blackout'];     // blackout: only in 2.5D
 
 // ================================================================ what the world looks like at time t
 function actorState(A, t, tau) {

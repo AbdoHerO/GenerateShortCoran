@@ -325,7 +325,8 @@
   "dim",
   "dusk",
   "dawn",
-  "gray"
+  "gray",
+  "blackout"
  ],
  "transitions": [
   "cut",

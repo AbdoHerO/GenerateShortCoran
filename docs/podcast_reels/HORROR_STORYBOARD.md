@@ -55,3 +55,9 @@ The film gets a quiet bed under the voice, made by `pipeline/tales_sound.py` (sy
 No mocking of a people, a city or a dialect (the stories speak of Iraqis, Yemenis, Syrians, Saudis). Soldiers: uniforms and tents, no weapon in use, nobody hurt. No named family or tribe in a label.
 The film says « a story as it was told », it does not claim that it is proven.
 - **Moon:** the night sky of every 2.5D place already has its moon; never add the prop `moon` (the gate refuses it). A `lantern` can be carried (`held_by`, `hold`) in the 2.5D style.
+- **The set `car` in the wide 2.5D films is a saloon car with two rows** (a lorry's cab when the film has a `truck`, the old minibus when it has a `bus`): the driver at x 830; the
+  passenger beside him at x 712, `depth` -0.06 (nearer to us); on the back seat x 505 and, nearer, x 400 with `depth` -0.06. These places replace 250, 540 and -40 of the older guides.
+  A bag on the back seat: x 470, y 140. The film's props decide the colours: a `car` with `look: "taxi"` anywhere = a yellow taxi with a lit sign. `"variant": {"lamp": 0..1}` = the small
+  lamp in the roof at night (0.55 when nothing is said).
+- **A town without electricity:** `mood: "blackout"` (2.5D only) = the same night with no window and no lamp post lit; `{"do": "mood", "to": "blackout", "dur": 0.1}` puts the lights of a whole
+  street out on the word. Lanterns, fires, phones and headlights still shine. Give `light` 0.85 or more.
