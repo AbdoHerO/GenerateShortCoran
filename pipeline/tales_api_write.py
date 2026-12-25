@@ -44,9 +44,16 @@ def ask(name, system, user, max_tokens=64000, effort=EFFORT):
     if spent() > float(arg("--budget", "49")):
         raise SystemExit(f"budget reached: {spent():.2f} USD spent")
     t0 = dt.datetime.now(dt.timezone.utc)
-    with anthropic.Anthropic(max_retries=6, timeout=1800).messages.stream(model=MODEL, max_tokens=max_tokens, system=system, output_config={"effort": effort},
-                                                                          messages=[{"role": "user", "content": user}]) as s:
-        msg = s.get_final_message()
+    for k in range(3):                                        # a stream can break in the middle: asked again (what was written until then is billed, but not in the ledger)
+        try:
+            with anthropic.Anthropic(max_retries=6, timeout=1800).messages.stream(model=MODEL, max_tokens=max_tokens, system=system, output_config={"effort": effort},
+                                                                                  messages=[{"role": "user", "content": user}]) as s:
+                msg = s.get_final_message()
+            break
+        except anthropic.APIConnectionError as e:
+            print(f"{name}: the connection broke ({type(e).__name__}), try {k + 1}", flush=True)
+            if k == 2:
+                raise RuntimeError(f"{name}: no answer")
     u = msg.usage
     c = u.cache_creation
     w1, w5 = (c.ephemeral_1h_input_tokens or 0, c.ephemeral_5m_input_tokens or 0) if c else (0, u.cache_creation_input_tokens or 0)
