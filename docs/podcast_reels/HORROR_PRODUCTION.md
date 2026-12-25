@@ -4,7 +4,7 @@ Owner request 2026-12-24. Six recordings of a storyteller (owner's Drive folder;
 YouTube's Videos tab, with the original voice, animated scenes, quiet self-made sound effects, the brand, and Creative Hub **drafts**. No reels.
 
 Each recording holds one to four stories told one after the other, so there is **one film per story**: the horror story of each recording in the series « قصص رعب »
-(j01–j06), the others in the series « قصص حقيقية » as extra desktop films (j07–j15). The owner can still ask for one video per recording: the films of a recording then
+(j01–j06), the others in the series « قصص حقيقية » as extra desktop films (j07–j17). The owner can still ask for one video per recording: the films of a recording then
 only need to be joined. State of every id: `python pipeline/tales_progress.py`; what is on the Hub: `publish/ledger_podcast.json`.
 
 | id | project | recording | film | title and what is special |
@@ -12,10 +12,10 @@ only need to be joined. State of every id: `python pipeline/tales_progress.py`; 
 | j01 | `stories_ifrit` | 114 | 18.8 min | «سجن القلعة»: Iraq 1996, the deserted fort |
 | j02 | `stories_taxi` | 141 | 7.3 min | «راكب المقعد المجاور»: the passenger in the taxi (no animal and no change of shape is shown) |
 | j03 | `stories_sahra` | 163 | 9.4 min | «النور الذي يبتعد»: the driver and the light in the desert |
-| j04 | `stories_sham` | 306 | ? | **the file on Drive is empty (4 bytes): the owner must upload it again** |
+| j04 | `stories_sham` | 306 | 5.1 min | «رحلة جني من الشام»: a sheikh's journey with a companion on a donkey; no scholar of the story is drawn |
 | j05 | `stories_e318` | 318 | 5.8 min | «نافذة الحصن»: a heart that turns; the added end (the woman's conversion) has no source and is cut; **a scholar must look at it** |
 | j06 | `stories_aras` | gn | 11.3 min | «عرس خلف الجبل» (shadow theatre): the piper and the sack of coal |
-| j07 | `stories_taxi` | 141 | 6.9 min | «دعاء العجوز»: the taxi driver and the old woman |
+| j07 | `stories_taxi` | 141 | 6.9 min | «دعاء عجوز»: the taxi driver and the old woman |
 | j08 | `stories_sahra` | 163 | 3.8 min | «وصية منيرة»: a small shop as an endowment for 160 years |
 | j09 | `stories_sahra` | 163 | 5 min | «الذبابة والساعة»: the watch repairer and the fly |
 | j10 | `stories_sahra` | 163 | 5.7 min | «وشاية عند الخليفة»: al-Mansur and the old man |
@@ -24,6 +24,8 @@ only need to be joined. State of every id: `python pipeline/tales_progress.py`; 
 | j13 | `stories_e318` | 318 | 4.9 min | «غلام في مجلس مالك»: Hisham ibn Ammar (Imam Malik is not drawn) |
 | j14 | `stories_aras` | gn | 10.7 min | «كنز تحت المربط»: the dream of the treasure in Iraq |
 | j15 | `stories_aras` | gn | 7 min | «الشايب والسارق»: the old trader and the thief |
+| j16 | `stories_sham` | 306 | 20.3 min | «قصاص الأثر»: the desert tracker; it holds a statement of fiqh (waiting period, marriage, lineage): **a scholar must look at it** |
+| j17 | `stories_sham` | 306 | 7.1 min | «أسير في الجب»: the prince in the pit and the Bedouin's promise (Usama ibn Munqidh) |
 
 Several stories share one project: `data/podcast/<project>/api/` belongs to the first clip of `clips.json`, the others have `api/<id>/`; the words of the whole recording
 are copied as `clips/<id>.words.json`.
@@ -32,6 +34,7 @@ are copied as `clips/<id>.words.json`.
 - **Usage:** at **90 %** of the five-hour window stop the token work, leave renders running, schedule the resume at the reset + 1 minute, keep one pending resume.
 - **The owner's API credit is used first** (`pipeline/tales_api_write.py`, text only, spend log `data/podcast/api_spend.jsonl`), then the subscription. The key is never
   written into the repo, a log or a message; when the credit is used up, delete it and tell the owner to revoke it.
+  **Used up on 25 Dec 2026, 01:00 UTC** (49.75 USD); the key file is deleted; the films j09, j10, j12–j14, j04, j16, j17 are written on the subscription.
 - Direction and picture rules: `HORROR_STORYBOARD.md`. Nothing of the unseen is ever drawn.
 
 ## Steps
@@ -43,4 +46,4 @@ are copied as `clips/<id>.words.json`.
 
 Narrator of 114 and 163: **Ali Al-Tamimi** (credit «يرويها علي التميمي»); series on the cover «قصص رعب» (`series` in `clips.json`). `idea`, copy and labels never carry the family name of the person whose story it is.
 
-New for these films: the places `fort`, `castle` (a historic castle with a high lit window), `cell`, `shelter` (`style_25d_dark.js`), men's `look` 5 soldier, 6 shirt and trousers, 7 officer, the prop `truck` (camel lorry), standing lanterns, beat and scene field `fear`, the 2.5D saloon car with `look`, `"sound"` cues (`tales_sound.py`), `"only": "wide"`. In the shadow style: `coal` (a sack whose coal turns to gold) and `mizmar` (a reed pipe).
+New for these films: the places `fort`, `castle` (a historic castle with a high lit window), `cell`, `shelter` (`style_25d_dark.js`), men's `look` 5 soldier, 6 shirt and trousers, 7 officer, the prop `truck` (camel lorry), standing lanterns, beat and scene field `fear`, the 2.5D saloon car with `look`, `"sound"` cues (`tales_sound.py`), `"only": "wide"`. In the shadow style: `coal` (a sack whose coal turns to gold) and `mizmar` (a reed pipe). The set `pit` with its variants `lid`, `marks`, `tunnel`, `outside` (`style_shadow_pit.js`). In 2.5D: `donkey`, with a rider (`"ride": "<id of the donkey>"` in the scene's cast). In the miniature style: `musket`.
