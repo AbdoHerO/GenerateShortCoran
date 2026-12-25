@@ -27,7 +27,7 @@ def steps(z, h=2.2, k=.78):
 
 
 def ground(X, Y):
-    n = .10 * np.sin(X * .5 + Y * .3) * np.sin(Y * .42 + 1) + .035 * np.sin(X * 2.3 + Y) * np.sin(Y * 1.9 - X * .6) + .012 * np.sin(X * 7 + Y * 3) * np.sin(Y * 6); m = 2.5 * np.exp(-((X + 8.9) ** 2 / 9.0 + (Y + 12.2) ** 2 / 8.0) ** 2); d = Y - edge(X); c = np.clip(d / 3.4, 0, 1); w = .30 * np.sin(X * 1.3 + 2) + .18 * np.sin(X * 3.1); drop = 52 * (c + .02 * np.sin(c * 40 + w * 4)) ** 1.2; lip = .16 * np.exp(-((d + .7) / .6) ** 2) * (np.sin(X * 1.7) > -.2); road = np.exp(-((Y + .4 - .9 * np.sin(X * .13)) / 1.9) ** 4); return n * (1 - .8 * road) + m + lip - drop * (d > 0)
+    n = .10 * np.sin(X * .5 + Y * .3) * np.sin(Y * .42 + 1) + .035 * np.sin(X * 2.3 + Y) * np.sin(Y * 1.9 - X * .6) + .012 * np.sin(X * 7 + Y * 3) * np.sin(Y * 6); m = 2.5 * np.exp(-((X + 8.9) ** 2 / 9.0 + (Y + 12.2) ** 2 / 8.0) ** 2); d = Y - edge(X); c = np.clip(d / 3.4, 0, 1); w = .30 * np.sin(X * 1.3 + 2) + .18 * np.sin(X * 3.1); drop = 52 * np.maximum(c + .02 * np.sin(c * 40 + w * 4), 0) ** 1.2; lip = .16 * np.exp(-((d + .7) / .6) ** 2) * (np.sin(X * 1.7) > -.2); road = np.exp(-((Y + .4 - .9 * np.sin(X * .13)) / 1.9) ** 4); return n * (1 - .8 * road) + m + lip - drop * (d > 0)
 
 
 def far_land(X, Y):

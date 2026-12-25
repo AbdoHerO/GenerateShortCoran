@@ -190,16 +190,21 @@ def leaf(seed=9, last=False, tear=True):
     return lambda t: (f"k05leaf{seed}{last}{tear}", mk)
 
 
+def _mid(d, x, y, T, f, fill):
+    """A line of text with its middle at x, y."""
+    from pictures import ar
+    k = dict(direction="rtl", language="ar") if ar(T) else {}; b = d.textbbox((0, 0), T, font=f, **k); d.text((x - (b[0] + b[2]) / 2, y - (b[1] + b[3]) / 2), T, font=f, fill=fill, **k)
+
+
 def cover(line="عالم الجن", sub="", seed=7, font=None):
     """The front of the book with its name (the name is spoken in the story), a plain stamped frame, no sign."""
     def mk():
         from kit_k03 import _leather
         from pictures import font as F
-        from pictures import same
         a = np.asarray(_leather(col=(74, 36, 22), n=(720, 1024), seed=seed, frame=False)).astype("f4"); im = Image.fromarray(a.astype("u1")); L = Image.new("L", im.size, 0); d = ImageDraw.Draw(L); [d.rectangle((m, m, 720 - m, 1024 - m), outline=255, width=q) for m, q in ((40, 6), (58, 2), (86, 2))]; [d.line([(180, y), (540, y)], fill=230, width=4) for y in (310, 640)]
-        T = same(line); f = F("title", 128); b = d.textbbox((0, 0), T, font=f); d.text((360 - (b[0] + b[2]) / 2, 470 - (b[1] + b[3]) / 2), T, font=f, fill=255)
+        f = F("title", 128); _mid(d, 360, 470, line, f, 255)
         if sub:
-            f = F("key", 62); T = same(sub); b = d.textbbox((0, 0), T, font=f); d.text((360 - (b[0] + b[2]) / 2, 740 - (b[1] + b[3]) / 2), T, font=f, fill=235)
+            f = F("key", 62); _mid(d, 360, 740, sub, f, 235)
         r = np.random.default_rng(seed); wear = np.asarray(Image.fromarray((r.random((170, 120)) * 255).astype("u1")).resize((720, 1024), Image.BICUBIC).filter(ImageFilter.GaussianBlur(2))).astype("f4") / 255; m = (np.asarray(L.filter(ImageFilter.GaussianBlur(1.0))).astype("f4") / 255 * np.clip(.62 + .6 * wear, 0, 1))[..., None]; a = np.asarray(im).astype("f4") * (1 - m) + np.array((206, 158, 82), "f4") * m; return Image.fromarray(np.clip(a, 0, 255).astype("u1"))
     return lambda t: (f"k05cover{line}{sub}{seed}", mk)
 
@@ -208,10 +213,9 @@ def sheet(name, texts, size=(1000, 1360), seed=21, base=(222, 214, 196), stamp=F
     """A typed or written paper: texts = [(line, size, y 0..1, font, darkness)]; the rest = lines nobody can read."""
     def mk():
         from pictures import font as F
-        from pictures import same
         w, h = size; im = Image.fromarray(_paper(w, h, seed, base, .25).astype("u1")); d = ImageDraw.Draw(im); r = np.random.default_rng(seed)
         for T, z, y, fo, v in texts:
-            f = F(fo, z); T = same(T); b = d.textbbox((0, 0), T, font=f); d.text((w / 2 - (b[0] + b[2]) / 2, y * h - (b[1] + b[3]) / 2), T, font=f, fill=(v, v - 4, v - 8))
+            f = F(fo, z); _mid(d, w / 2, y * h, T, f, (v, v - 4, v - 8))
         L = Image.new("L", size, 0); q = ImageDraw.Draw(L); ys = [y * h for _, z, y, _, _ in texts]; hs = [z for _, z, _, _, _ in texts]
         for y in range(int(h * .12), int(h * .90), 46):
             if all(abs(y - a) > b * .75 + 30 for a, b in zip(ys, hs)):
@@ -220,7 +224,7 @@ def sheet(name, texts, size=(1000, 1360), seed=21, base=(222, 214, 196), stamp=F
                     z = int(r.integers(20, 90)); q.line([(x, y), (x - z, y + r.integers(-2, 3))], fill=int(r.integers(90, 150)), width=9); x -= z + 16
         m = np.asarray(L.filter(ImageFilter.GaussianBlur(3))).astype("f4")[..., None] / 255; a = np.asarray(im).astype("f4") * (1 - m) + np.array((60, 58, 62), "f4") * m; im = Image.fromarray(np.clip(a, 0, 255).astype("u1"))
         if stamp:
-            k = Image.new("RGBA", size, (0, 0, 0, 0)); q = ImageDraw.Draw(k); q.rounded_rectangle((w * .12, h * .80, w * .42, h * .885), 12, outline=(120, 32, 30, 190), width=7); f = F("key", 54); T = same(stamp); b = q.textbbox((0, 0), T, font=f); q.text((w * .27 - (b[0] + b[2]) / 2, h * .8425 - (b[1] + b[3]) / 2), T, font=f, fill=(120, 32, 30, 200)); k = k.rotate(6, Image.BICUBIC, center=(w * .27, h * .84)).filter(ImageFilter.GaussianBlur(.8)); im = im.convert("RGBA"); im.alpha_composite(k)
+            k = Image.new("RGBA", size, (0, 0, 0, 0)); q = ImageDraw.Draw(k); q.rounded_rectangle((w * .12, h * .80, w * .42, h * .885), 12, outline=(120, 32, 30, 190), width=7); f = F("key", 54); T = (stamp); _mid(q, w * .27, h * .8425, T, f, (120, 32, 30, 200)); k = k.rotate(6, Image.BICUBIC, center=(w * .27, h * .84)).filter(ImageFilter.GaussianBlur(.8)); im = im.convert("RGBA"); im.alpha_composite(k)
         if tear:
             im = im.convert("RGBA"); im.putalpha(_torn(w, h, seed, .04, tear))
         return im

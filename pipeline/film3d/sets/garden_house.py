@@ -15,7 +15,7 @@ TWO = ((-.75, -7.05), (-1.35, -7.65))                                 # the boy 
 BIN = (-.62, -12.45)                                                   # an open bin (1.02 m high) inside, beside the gate
 PANE = (0, .16, 4.62)                                                  # the upstairs window one looks through
 SHOTS = {
-    "above": ((.16, 1.02, 5.02), (.86, -7.9, .10), 44, 1.25),          # from the upstairs window down on the table
+    "above": ((.16, 1.02, 5.02), (-1.20, -7.9, .10), 50, 1.25),          # from the upstairs window down on the table
     "table": ((-2.15, -10.35, 1.42), (1.70, -2.6, 1.55), 56, 1.22),      # over the lawn to the table and the house
     "near": ((1.35, -9.15, 1.02), (-.95, -7.0, .80), 44, 1.28),         # close: two people on the grass beside the table, the windows behind
     "rev": ((-3.65, -5.15, 1.12), (-.80, -7.30, .85), 42, 1.28),        # the same two from the other side: the lantern, the table, the dark wall
@@ -61,7 +61,7 @@ def build(s):
     # the upstairs landing one looks out from: dark walls beside the window, its curtain
     [s.box(*q, dark) for q in ((-1.7, .32, 3.4, -1.6, 2.6, 6.5), (1.6, .32, 3.4, 1.7, 2.6, 6.5), (-1.7, 2.55, 3.4, 1.7, 2.6, 6.5))]; cl = s.pbr("rough_linen", .9, "#8f8468", key="landcur"); curtain(s, -.98, -.50, 3.55, 5.62, .43, cl, folds=5, depth=.03, seed=8); curtain(s, .52, .98, 3.55, 5.62, .43, cl, folds=5, depth=.03, seed=9); pipes(s, [(np.array([(-1.1, .43, 5.64), (1.1, .43, 5.64)]), np.full(2, .016))], s.plain("rodw", "#4a3020", .5), n=8)
     # the cellar window at the ground
-    s.box(-7.35, -.03, .10, -6.35, .01, .56, tr, bevel=.008); o = s.box(-7.24, -.036, .18, -6.46, -.032, .48, None); s.glow(o, "cellar", "#ffb060", 5.0); [s.box(x - .01, -.052, .16, x + .01, -.036, .50, s.plain("grille", "#1c1a18", .5, .6)) for x in np.arange(-7.13, -6.45, .13)]; s.lamp("cellar", (-6.85, -.10, .33), 9, "#ffa850", size=(.76, .3), kind="AREA", to=(-6.75, -3, .0))
+    s.box(-2.85, -.03, .10, -1.85, .01, .56, tr, bevel=.008); o = s.box(-2.74, -.036, .18, -1.96, -.032, .48, None); s.glow(o, "cellar", "#ffb060", 5.0); [s.box(x - .01, -.052, .16, x + .01, -.036, .50, s.plain("grille", "#1c1a18", .5, .6)) for x in np.arange(-2.63, -1.95, .13)]; s.lamp("cellar", (-2.35, -.10, .33), 9, "#ffa850", size=(.76, .3), kind="AREA", to=(-2.45, -3, .0))
     # terrace, path, lawn, bare earth
     s.box(-X, -2.7, -.1, X, 0, .02, st); s.box(-.75, -.75, 0, .75, 0, .16, tr, bevel=.02); f = lambda X_, Y_: .02 * np.sin(X_ * 1.3) * np.sin(Y_ * 1.1 + 1) - .012; field(s, f, -9.2, 9.2, -13.0, -2.62, s.pbr("brown_mud_leaves_01", 2.0, "#7f8a55", key="lawn5", bump=.8), .22)   # noqa: E731
     for i in range(9):                                                   # stepping stones from the door to the table and on to the gate
@@ -74,15 +74,15 @@ def build(s):
     for x, y, h, k in ((-7.3, -6.1, 3.3, 1), (6.4, -5.0, 3.2, 2), (5.6, -10.4, 3.5, 3), (-6.7, -11.6, 3.1, 4)):
         orange(s, x, y, 0, h, k, fruit=16)
     [cypress(s, x, y, 0, h, .60, k) for x, y, h, k in ((7.9, -8.0, 5.6, 5), (7.8, -11.9, 6.0, 6), (-8.2, -9.2, 5.8, 7), (3.4, -12.3, 5.2, 8), (7.7, -2.2, 5.4, 9))]; hedge(s, [(x, -12.55) for x in np.arange(1.0, 7.4, .42)] + [(8.7, y) for y in np.arange(-10.6, -3.4, .42)], seed=4)
-    for m, x, y, h in (("potted_plant_01", -1.35, -.55, .75), ("potted_plant_04", 1.35, -.52, .62), ("planter_pot_clay", 2.45, -.55, .45), ("potted_plant_02", 5.6, -.6, .8), ("ceramic_pot", -2.6, -.6, .5)):
+    for m, x, y, h in (("potted_plant_01", -1.35, -.55, .75), ("potted_plant_04", 1.35, -.52, .62), ("planter_pot_clay", 2.45, -.55, .45), ("potted_plant_02", 5.6, -.6, .8), ("ceramic_pot", -5.75, -.6, .5)):
         s.put(m, x, y, .02, rz=x * 40, h=h)
     # the table of the family: five chairs, a cloth, plates, glasses, a lantern
     T = lambda q: _rot([q], TZ, (*TABLE, 0))[0]; wd = s.pbr("rough_wood", 1.2, "#8a6242", key="gtable")   # noqa: E731
     slab(s, (2.1, .92, .045), T((0, 0, .705)), TZ, wd, bevel=.008); [slab(s, (.08, .08, .705), T((a, q, 0)), TZ, wd, bevel=.008) for a in (-.92, .92) for q in (-.36, .36)]; slab(s, (1.84, .72, .08), T((0, 0, .625)), TZ, wd, bevel=.004); slab(s, (.62, .94, .006), T((0, 0, .750)), TZ, s.pbr("rough_linen", .7, "#a2543c", key="runner"), bevel=.002)
-    for a, q, rz in ((-.62, .74, 180), (.10, .78, 176), (.72, .72, 188), (-.60, -.76, 4), (.42, -.92, -24)):                      # they look to the table: a sitter at y > 0 looks to -y
+    for a, q, rz in ((-.62, .74, 180), (.10, .78, 176), (.72, .72, 188), (1.42, .06, 96), (.42, -.92, -24)):                      # they look to the table: a sitter at y > 0 looks to -y
         p = T((a, q, 0)); s.put("painted_wooden_chair_02", p[0], p[1], 0, rz=rz + TZ + 180, h=.88)
-    pl = s.plain("plateg", "#d6cdb8", .3); [lathe(s, [(0, .0), (.07, .0), (.105, .016), (.108, .016), (.074, -.004)], T((a, q, .756)), pl, "back", 24) for a, q in ((-.62, .30), (.08, .31), (.70, .30), (-.62, -.30))]; from kit_k03 import glasses, teapot
-    glasses(s, [tuple(T((a, q, 0))[:2]) for a, q in ((-.42, .24), (.28, .26), (.88, .22), (-.40, -.26))], .752); teapot(s, *T((-.18, -.02, .756)), 30); s.put("wooden_bowl_01", *T((.52, -.06, .752)), h=.08)
+    pl = s.plain("plateg", "#d6cdb8", .3); [lathe(s, [(0, .0), (.07, .0), (.105, .016), (.108, .016), (.074, -.004)], T((a, q, .756)), pl, "back", 24) for a, q in ((-.62, .30), (.08, .31), (.70, .30), (.84, -.12))]; from kit_k03 import glasses, teapot
+    glasses(s, [tuple(T((a, q, 0))[:2]) for a, q in ((-.42, .24), (.28, .26), (.92, .26), (.80, -.30))], .752); teapot(s, *T((-.18, -.02, .756)), 30); s.put("wooden_bowl_01", *T((.52, -.06, .752)), h=.08)
     L = T((-.80, -.12, .752)); s.lamp("lantern", (L[0], L[1], L[2] + .20), 30, "#ffb058", size=.05)      # the lantern itself is a live thing (it can fall)
     # the wall round the garden, the gate, the bins
     gx0, gx1 = GATE[0] - .95, GATE[0] + .95; [s.box(*q, gw) for q in ((-9.3, -13.24, 0, gx0, -13.0, 2.35), (gx1, -13.24, 0, 9.3, -13.0, 2.35), (-9.44, -13.24, 0, -9.2, .4, 2.35), (9.2, -13.24, 0, 9.44, .4, 2.35))]; [s.box(*q, tr, bevel=.015) for q in ((-9.36, -13.32, 2.35, gx0 - .02, -12.92, 2.45), (gx1 + .02, -13.32, 2.35, 9.36, -12.92, 2.45))]

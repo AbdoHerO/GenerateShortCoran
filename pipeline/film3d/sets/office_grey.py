@@ -5,7 +5,8 @@ from kit_k07 import *
 EXPOSURE, FLOOR = 2.0, 0.0
 SEAT, RX = (0.0, -.52), 30.0                                        # RX: the registry's middle; the clerk sits at (RX, 1.45) and looks towards -y, the visitor at (RX - .1, -.55) looks towards +y
 SHOTS = {
-    "desk": ((1.35, .62, 1.32), (-.12, -.42, 1.02), 40, 1.25),      # his face behind the screen, the row of desks behind him
+    "desk": ((.76, .50, 1.27), (-.12, -.55, 1.08), 42, 1.25),       # his face over the desk, inside the fabric walls; the row behind him
+    "aisle": ((3.75, -1.50, 1.48), (-1.2, -1.72, 1.20), 42, 1.25),  # along the passage: people who stand, walk and quarrel
     "over": ((-.62, -1.95, 1.42), (.10, .55, 1.02), 40, 1.25),      # over his shoulder: screen, partition, clock
     "wide": ((-4.9, -4.6, 2.25), (1.2, 1.2, .75), 46, 1.25),        # the whole grey hall
     "dots": ((.06, -.62, 1.16), (.02, .55, 1.09), 30, 1.25),        # the screen fills the picture
