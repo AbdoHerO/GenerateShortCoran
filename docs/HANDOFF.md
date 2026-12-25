@@ -481,9 +481,9 @@ works, the 5 styles).
   - **Nuh (3D cinematic style, 2026-12-24):** 16 films on the hub (7 parts and the uncut film, both versions), **in the calendar at the owner's
     request (24 Dec)**: Parts 1–7 on 8–14 Jan 2027 and the uncut film on 15 Jan, 12:00 UTC; eight hadith reels moved to 15–22 Feb 2027
     (`publish/schedule/youtube_nuh.json`).
-  - **Ibrahim (3D cinematic style, 2026-12-25):** 16 films on the hub as drafts (7 parts and the uncut film, both versions). **Not in the
-    calendar yet: waits for the owner's word**; rehearsed for 16-23 Jan 2027, 12:00 UTC. State, how to go on: `docs/stories3d/PROGRESS.md`
-    (last lines first).
+  - **Ibrahim (3D cinematic style, 2026-12-25):** 16 films on the hub (7 parts and the uncut film, both versions), **in the calendar at the
+    owner's request (25 Dec)**: Parts 1–7 on 16–22 Jan 2027 and the uncut film on 23 Jan, 12:00 UTC; eight hadith reels moved to 23 Feb –
+    2 Mar 2027 (`publish/schedule/youtube_ibrahim.json`). State, how to go on: `docs/stories3d/PROGRESS.md` (last lines first).
   - **True stories (owner, 2026-12-24): a slot of their own, 18:00 UTC, one story a day** from 26 Dec 2026, planned with
     `pipeline/tales_schedule.py plan --ids … --from …` (then `check <plan>`): the desktop film on YouTube as a normal video
     (`YT_VIDEO`), the reel on Facebook, Instagram, TikTok and YouTube Shorts. Twelve stories until 6 Jan 2027

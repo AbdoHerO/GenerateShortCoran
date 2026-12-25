@@ -1,0 +1,77 @@
+{
+ "note": "narration-only version on YouTube (owner 2026-12-22)",
+ "items": {
+  "ibrahim_part1_yt": {
+   "done": true,
+   "kind": "YT_SHORT",
+   "at": "2027-01-16T12:00:00+00:00",
+   "post_ids": [
+    "cmy2ogsyo063n3dqbd680ymy2"
+   ],
+   "creative_id": "cmy29dg3p06u80utjzn1nz1p0"
+  },
+  "ibrahim_part2_yt": {
+   "done": true,
+   "kind": "YT_SHORT",
+   "at": "2027-01-17T12:00:00+00:00",
+   "post_ids": [
+    "cmy2ogt9k063q3dqbq2sc7s6p"
+   ],
+   "creative_id": "cmy29dpt306um0utj6r2q4lxm"
+  },
+  "ibrahim_part3_yt": {
+   "done": true,
+   "kind": "YT_SHORT",
+   "at": "2027-01-18T12:00:00+00:00",
+   "post_ids": [
+    "cmy2ogtk6063t3dqbxzuaglay"
+   ],
+   "creative_id": "cmy29e2vs06v10utjmd9v73f4"
+  },
+  "ibrahim_part4_yt": {
+   "done": true,
+   "kind": "YT_SHORT",
+   "at": "2027-01-19T12:00:00+00:00",
+   "post_ids": [
+    "cmy2ogtup063w3dqbd9ytkgbl"
+   ],
+   "creative_id": "cmy29gnhd06vk0utjd5xsghi2"
+  },
+  "ibrahim_part5_yt": {
+   "done": true,
+   "kind": "YT_SHORT",
+   "at": "2027-01-20T12:00:00+00:00",
+   "post_ids": [
+    "cmy2ogu5k063z3dqb7il38zyk"
+   ],
+   "creative_id": "cmy2asuev06xf0utjpazczd7p"
+  },
+  "ibrahim_part6_yt": {
+   "done": true,
+   "kind": "YT_SHORT",
+   "at": "2027-01-21T12:00:00+00:00",
+   "post_ids": [
+    "cmy2oguhf06423dqb7nk4bsv9"
+   ],
+   "creative_id": "cmy29jwrs06w20utjmpjdrgts"
+  },
+  "ibrahim_part7_yt": {
+   "done": true,
+   "kind": "YT_SHORT",
+   "at": "2027-01-22T12:00:00+00:00",
+   "post_ids": [
+    "cmy2ogurx06453dqbw7zpte19"
+   ],
+   "creative_id": "cmy29k82i06wg0utjv4qy6bl7"
+  },
+  "ibrahim_long_yt": {
+   "done": true,
+   "kind": "YT_VIDEO",
+   "at": "2027-01-23T12:00:00+00:00",
+   "post_ids": [
+    "cmy2ogv3606483dqb4lsttoyu"
+   ],
+   "creative_id": "cmy2c55t906yd0utjp68ozqer"
+  }
+ }
+}
