@@ -63,9 +63,12 @@ CHAIR = lambda x=-.02, y=1.35, a=180: Thing("office_chair", at=(x, y, 0), rz=a) 
 
 
 def pc(x, view="desk", mid=cip, left=log, right=logr, do="sit-desk-type", snd=(), look=None, cam=None, lv=None, hero=True, more=(), things=(), **k):
-    k = {**(dict(focus=1.2, aperture=.7) if view == "screens" else dict(focus=.95, aperture=.8) if view == "hands" else dict(focus="hero", aperture=.8, fog=.35, expose=1.4 if view == "wide" else 1.0)), **k}
-    return Shot(S(x) - .2, "hacker_room", view, cam=cam or Cam(push=.22), levels={**LV, **(lv or {})}, sound=NIGHT + list(snd), pics=[Pic(left or OFF, "left", emit=5), Pic(mid or OFF, "mid", emit=6), Pic(right or OFF, "right", emit=5)],
-                actors=([Actor(HERO, at=(-.02, 1.33), lift=.03, face=180, do=do, id="hero", look=look)] if hero and view != "screens" else []) + list(more), things=([CHAIR()] if view != "screens" else []) + list(things), **k)
+    k = {**(dict(focus=2.5, aperture=.7) if view == "screens" else dict(focus=1.24, aperture=.6) if view == "mid" else dict(focus=.95, aperture=.8) if view == "hands" else dict(focus="hero", aperture=.8, fog=.35, expose=1.4 if view == "wide" else 1.0)), **k}
+    cam = cam or Cam(push=.22)
+    if view == "front":                                           # he looks into the picture, not out of it; the screens are near his face
+        cam.aim, lv = (.24, .0), {"screen": flicker(.52, .12), **(lv or {})}
+    return Shot(S(x) - .2, "hacker_room", view, cam=cam, levels={**LV, **(lv or {})}, sound=NIGHT + list(snd), pics=[Pic(left or OFF, "left", emit=5), Pic(mid or OFF, "mid", emit=6), Pic(right or OFF, "right", emit=5)],
+                actors=([Actor(HERO, at=(-.02, 1.33), lift=.03, face=180, do=do, id="hero", look=look)] if hero and view not in ("screens", "mid") else []) + list(more), things=([CHAIR()] if view not in ("screens", "mid") else []) + list(things), **k)
 
 
 def amb(x, view="desk", pic=None, do="sit-desk-type", snd=(), look=None, cam=None, people=None, things=(), lv=None, **k):
@@ -98,8 +101,11 @@ def hotel(x, view="desk", a=None, b=None, scr=None, scr2=None, lv=None, snd=(), 
     T = [Thing("wood_chair", at=(.34, 1.52, 0), rz=180), Thing("wood_chair", at=(1.14, 1.52, 0), rz=180)] if chairs else []
     if books:
         T += [Thing("notebook", at=(.34, 2.02, .76), rz=0, pics={"face": scr or terminal("log", col=GREEN, seed=31)}, emit={"face": 4.0}), Thing("notebook", at=(1.14, 2.02, .76), rz=-4, pics={"face": scr2 or terminal("cipher", col=BLUE, seed=33)}, emit={"face": 4.0})]
-    return Shot(S(x) - .2, "hotel_room", view, cam=cam or Cam(push=.25), levels={"ceil": .35, "lamp": 1, "table": 1, "neon": flicker(1.0, .35, 2.2), "street": 1, "corridor": .0, **(lv or {})}, sound=[("room", 0, None, .6), ("city", 0, None, .35)] + list(snd), actors=P, things=T + list(things),
-                lamps=[dict(kind="POINT", loc=(.34, 1.86, .95), col=(.55, 1.0, .75), energy=2.2, size=.12, group="book"), dict(kind="POINT", loc=(1.14, 1.86, .95), col=(.5, .75, 1.0), energy=2.2, size=.12, group="book")] if books else [], **{**dict(focus=P[0].id if P else 3.0, aperture=.7, fog=.35), **k})
+    cam, G = cam or Cam(push=.25), .42 if view == "faces" else 1.0
+    if view == "faces":                                           # both whole in the frame
+        cam.start, cam.zoom = (0, .02, -.20), (1.02, .98)
+    return Shot(S(x) - .2, "hotel_room", view, cam=cam, levels={"ceil": .35, "lamp": 1, "table": 1, "neon": flicker(1.0, .35, 2.2), "street": 1, "corridor": .0, **(lv or {})}, sound=[("room", 0, None, .6), ("city", 0, None, .35)] + list(snd), actors=P, things=T + list(things),
+                lamps=[dict(kind="POINT", loc=(.34, 1.86, .95), col=(.55, 1.0, .75), energy=2.2 * G, size=.12, group="book"), dict(kind="POINT", loc=(1.14, 1.86, .95), col=(.5, .75, 1.0), energy=2.2 * G, size=.12, group="book")] if books else [], **{**dict(focus=P[0].id if P else 3.0, aperture=.7, fog=.35), **k})
 
 
 GREY = {"bulbs": .55, "sky": .8, "day": .8}
@@ -120,18 +126,18 @@ ERR = message("لا توجد نتائج", t0=.8, rate=16, fs=78, col=(150, 170, 
 shots = [
     Shot(0.0, "hacker_room", "wide", expose=1.4, cam=Cam(push=.35, hand=.2), levels=LV, sound=[("hum", 0, None, .7), ("typing", .1, 2.6, .6), ("rain", 0, None, .35)], fog=.45, aperture=.5, focus="hero",
          actors=[Actor(HERO, at=(-.02, 1.33), lift=.03, face=180, do="sit-desk-type", id="hero")], pics=[Pic(log, "left", emit=5), Pic(cip, "mid", emit=5), Pic(logr, "right", emit=5)], things=[Thing("office_chair", at=(-.02, 1.35, 0), rz=180)]),
-    Shot(H(418.6), "hacker_room", "screens", cam=Cam(push=.30), levels=LV, sound=[("hum", 0, None, .7), ("rain", 0, None, .35), ("beep", .2, None, .8), ("low_hit", .25, None, .6)], aperture=.7, focus=1.2, pics=[Pic(cip, "left", emit=4), Pic(q1, "mid", emit=6), Pic(logr, "right", emit=4)]),
+    Shot(H(418.6), "hacker_room", "mid", cam=Cam(push=.30), levels=LV, sound=[("hum", 0, None, .7), ("rain", 0, None, .35), ("beep", .2, None, .8), ("low_hit", .25, None, .6)], aperture=.6, focus=1.24, pics=[Pic(cip, "left", emit=4), Pic(q1, "mid", emit=6), Pic(logr, "right", emit=4)]),
     Shot(T2 - .4, "hacker_room", "desk", cam=Cam(push=.22, truck=-.06), sound=[("hum", 0, None, .7), ("rain", 0, None, .35), ("tension", 0, None, .6), ("typing", .1, 1.2, .5), ("beep", H(757) - T2 + .1, None, .9), ("heartbeat", 1.6, 4.0, .5)], levels={**LV, "screen": lambda t: flicker(1, .15)(t) * (1.0 if t < H(757) - T2 else 1.25)}, **desk,
-         actors=[Actor(HERO, at=(-.02, 1.33), lift=.03, face=180, do="sit-desk-type", id="hero", look=[(0, (0, 2.1, 1.15))])], pics=[Pic(log, "left", emit=5), Pic(q2, "mid", emit=6), Pic(logr, "right", emit=5)]),
-    Shot(FR - .5, "hacker_room", "screens", cam=Cam(push=.12, hand=1.2), sound=[("tension", 0, 2.2, .6), ("glitch", .4, 1.0, .8), ("glitch", 1.7, .5, .6), ("power_down", 2.1, 1.6, .9)], levels={**LV, "screen": dark(2.4)}, aperture=.7, focus=1.2,
+         actors=[Actor(HERO, at=(-.02, 1.33), lift=.03, face=180, do="sit-desk-type", id="hero", look=[(0, (0, 2.1, 1.15))])], things=[CHAIR()], pics=[Pic(log, "left", emit=5), Pic(q2, "mid", emit=6), Pic(logr, "right", emit=5)]),
+    Shot(FR - .5, "hacker_room", "mid", cam=Cam(push=.12, hand=1.2), sound=[("tension", 0, 2.2, .6), ("glitch", .4, 1.0, .8), ("glitch", 1.7, .5, .6), ("power_down", 2.1, 1.6, .9)], levels={**LV, "screen": dark(2.4)}, aperture=.6, focus=1.24,
          pics=[Pic(frozen(log, .5, hold=1.7), "left", emit=4), Pic(frozen(message("هذا ما احتجناه منك", t0=-9, fs=92), .8, hold=1.7), "mid", emit=6), Pic(frozen(logr, .3, hold=1.8), "right", emit=4)]),
-    Shot(FR + 2.6, "hacker_room", "wide", expose=2.0, cam=Cam(push=.5, start=(0, 0, .5), hand=.5), sound=[("rain", 0, None, .35), ("breath", .8, 4.0, .5), ("reverse", H(768.6) - FR - 4.4, 1.8, .7)], levels={"screen": .03, "lamp": failing(.5), "moon": 1.2, "street": 1}, fog=.5, aperture=.5, focus="hero",
-         actors=[Actor(HERO, at=(-.02, 1.33), lift=.03, face=180, do=[(0, "sit-calm")], id="hero", look=[(0, (0, 2.1, 1.1)), (1.0, "camera")])], pics=[Pic(lambda t: ("blk", lambda: Image.new("RGB", (8, 8), (2, 2, 3))), n) for n in ("left", "mid", "right")]),
+    Shot(FR + 2.6, "hacker_room", "wide", expose=2.0, cam=Cam(push=.5, start=(0, 0, .5), hand=.5), sound=[("rain", 0, None, .35), ("breath", .8, 4.0, .5), ("reverse", H(768.6) - FR - 4.4, 1.8, .7)], levels={"screen": .03, "lamp": failing(.5), "moon": 2.6, "street": 1.9}, fog=.5, aperture=.5, focus="hero",
+         actors=[Actor(HERO, at=(-.02, 1.33), lift=.03, face=180, do=[(0, "sit-calm")], id="hero", look=[(0, (0, 2.1, 1.1)), (1.0, "camera")])], things=[CHAIR()], pics=[Pic(lambda t: ("blk", lambda: Image.new("RGB", (8, 8), (2, 2, 3))), n) for n in ("left", "mid", "right")]),
     Shot(TI, "server_hall", "aisle", cam=Cam(push=1.0), levels={"tube": .22, "tubeb": .15, "led1": .30, "led2": flicker(.30, .5, 5)}, fog=.5, aperture=2.2, focus=1.0, join="dip.5", expose=.8, sound=[("servers", 0, None, .5), ("low_hit", .3, None, .7)]),
     Shot(D0 - .4, "table_top", "low", sound=[("room", 0, None, .7), ("paper", .5, 1.0, .5), ("tick", .3, 6.0, .5)], cam=Cam(push=.10, truck=.08), levels={"lamp": flicker(1, .08), "cold": .7}, aperture=1.4, focus=.72, join="dip.5", things=[Thing("letter", at=(.03, .04, .002), tilt=(-90, 0), rz=14, pics={"face": struck(t0=1.2, step=.42)}), Thing("letter", at=(-.09, .10, .0008), tilt=(-90, 0), rz=-16, pics={"face": struck(t0=-9, seed=8)})]),
     Shot(S(163.0) - .2, "teen_room", "desk", sound=[("room", 0, None, .6), ("birds", .2, 5.0, .6), ("typing", .3, 4.0, .5)], cam=Cam(push=.35, truck=.10), levels={"crt": flicker(.9, .1)}, aperture=.7, fog=.5, focus="teen", actors=[Actor(TEEN, at=(.12, 1.17), face=180, do="sit-desk-type", id="teen")], things=[Thing("wood_chair", at=(.12, 1.19, 0), rz=180)], pics=[Pic(editor98(), "crt", emit=2.2)]),
     Shot(S(168.0) - .2, "teen_room", "crt", sound=[("room", 0, None, .6), ("hum", 0, None, .5), ("typing", .1, 4.5, .5)], cam=Cam(push=.25), levels={"crt": flicker(.9, .1)}, aperture=1.0, focus=1.25, pics=[Pic(editor98(rate=4), "crt", emit=2.6)]),
-    Shot(S(173.0) - .2, "table_top", "top", sound=[("room", 0, None, .6), ("paper", .2, 1.0, .5)], cam=Cam(rise=-.05, truck=.05), levels={"lamp": 1.1, "cold": .5}, aperture=.8, focus=.7, things=[Thing("letter", at=(.02, 0, .002), tilt=(-90, 0), rz=-6, pics={"face": sums(2.0)}), Thing("phone", at=(-.24, .06, .006), tilt=(-90, 0), rz=24)]),
+    Shot(S(173.0) - .2, "table_top", "top", sound=[("room", 0, None, .6), ("paper", .2, 1.0, .5)], cam=Cam(rise=-.05, truck=.05), levels={"lamp": 1.1, "cold": .5}, aperture=.8, focus=.7, things=[Thing("letter", at=(.02, 0, .002), tilt=(-90, 0), rz=-6, pics={"face": sums(2.0)}), Thing("letter", at=(-.26, .05, .0008), tilt=(-90, 0), rz=19, pics={"face": sums(400, seed=11)})]),
     Shot(S(179.0) - .2, "teen_room", "desk", sound=[("room", 0, None, .6), ("birds", .2, 4.0, .5), ("typing", .3, 3.0, .5)], cam=Cam(start=(.35, .05, .55), push=.2, truck=-.12), levels={"crt": flicker(.9, .1)}, aperture=1.1, fog=.5, focus="teen", actors=[Actor(TEEN, at=(.12, 1.17), face=180, do="sit-desk-type", id="teen", look=[(1.2, (.3, 1.7, 1.1))])], things=[Thing("wood_chair", at=(.12, 1.19, 0), rz=180)], pics=[Pic(editor98(rate=5, seed=8), "crt", emit=2.2)]),
     Shot(S(184.0) - .2, "teen_room", "door", sound=[("room", 0, None, .6), ("door", .0, 1.2, .5), ("steps_wood", .5, 4.0, .6)], cam=Cam(push=.3, truck=-.1), levels={"crt": .8, "hall": 1.2}, aperture=.6, fog=.5, focus="teen", actors=[Actor(TEEN, at=(-.9, -3.4), face=180, do=[(.0, "walk-relaxed", (-.85, -1.2)), (3.2, "walk-relaxed", (.1, .3))], id="teen")], things=[Thing("door", at=(-1.34, -2.36, 0), rz=keys((0, 0), (1.1, 96)))]),
     Shot(S(189.0) - .2, "teen_room", "crt", sound=[("room", 0, None, .6), ("hum", 0, None, .5), ("beep", .2, None, .8)], cam=Cam(push=.35), levels={"crt": flicker(1.0, .1)}, aperture=1.0, focus=1.2, pics=[Pic(window98("مرحبا،\nنحن مجموعة نريد\nأن تنضم إلينا.", "رسالة جديدة", t0=.2, rate=20), "crt", emit=2.6)]),
@@ -139,15 +145,15 @@ shots = [
     Shot(S(203.0) - .2, "table_top", "flat", sound=[("servers", 0, None, .5), ("tension", 0, None, .4), *[("beep", .2 + .56 * i, None, .22) for i in range(8)]], cam=Cam(rise=.0, push=.10), levels={"lamp": .5, "cold": .8}, aperture=.5, focus=.82, pics=[Pic(world(points=[(-122.4, 37.8, None), (-73.9, 40.7, None), (-7, 33.6, None), (2.3, 48.8, None), (37.6, 55.7, None), (77.2, 28.6, None), (139.7, 35.7, None), (-46.6, -23.5, None), (151.2, -33.9, None)], links=[(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (1, 7), (6, 8), (0, 6)], t0=.2, step=.28, span=320), at=(0, .02, .004), size=(1.02, .574), tilt=(-90, 0), emit=2.0)]),
     Shot(S(208.0) - .2, "server_hall", "aisle", sound=[("servers", 0, None, .7), ("steps", .2, 5.6, .7)], cam=Cam(push=.4), levels={"tube": 1, "tubeb": 1, "led1": 1, "led2": flicker(1, .5, 5)}, fog=.4, aperture=.5, focus="a", actors=[Actor(HERO, at=(-.3, 5.2), face=0, do=[(0, "walk", (-.25, -1.5))], id="a"), Actor("man_shirt", at=(.42, 6.0), face=0, do=[(0, "walk-relaxed", (.4, -1.0))], id="b")]),
     Shot(S(214.0) - .2, "table_top", "low", sound=[("room", 0, None, .6), ("paper", .2, 1.0, .5), ("tick", .3, 6.0, .4)], cam=Cam(push=.12, truck=-.06), levels={"lamp": 1.1, "cold": .6}, aperture=1.4, focus=.70, things=[Thing("letter", at=(.02, .05, .002), tilt=(-90, 0), rz=10, pics={"face": sums(1.3, seed=11)})]),
-    Shot(S(221.0) - .2, "hacker_room", "desk", sound=[("hum", 0, None, .7), ("rain", 0, None, .35), ("typing", .1, 5.0, .6)], cam=Cam(push=.2, truck=.06), levels=LV, **desk, actors=[Actor(HERO, at=(-.02, 1.33), lift=.03, face=180, do="sit-desk-type", id="hero")], pics=[Pic(log, "left", emit=5), Pic(cip, "mid", emit=5), Pic(logr, "right", emit=5)]),
+    Shot(S(221.0) - .2, "hacker_room", "desk", sound=[("hum", 0, None, .7), ("rain", 0, None, .35), ("typing", .1, 5.0, .6)], cam=Cam(push=.2, truck=.06), levels=LV, **desk, actors=[Actor(HERO, at=(-.02, 1.33), lift=.03, face=180, do="sit-desk-type", id="hero")], things=[CHAIR()], pics=[Pic(log, "left", emit=5), Pic(cip, "mid", emit=5), Pic(logr, "right", emit=5)]),
     # ---- the years before Tor
     on_map(229.0, world(lon=-60, lat=40, span=170, points=[(-122.4, 37.8, None), (-87.6, 41.9, None), (-74, 40.7, None), (-0.1, 51.5, None), (13.4, 52.5, None), (24.9, 60.2, None)], links=[(0, 1), (1, 2), (2, 3), (3, 4), (4, 5)], t0=.1, step=.4), snd=[("typing", .2, 4, .35)]),
     pc(235.3, "screens", mid=terminal("cipher", col=GREEN, seed=41, rate=8), cam=Cam(push=.45), snd=[("typing", .1, 4.4, .6)]),
     pc(240.0, "wide", cam=Cam(push=.4, truck=-.15), snd=[("typing", .1, 3.0, .5), ("beep", 3.6, None, .7)], look=[(3.4, (0, 2.1, 1.2))]),
-    pc(246.2, "screens", mid=chat((.6, "him", "صدر المتصفح الجديد"), (2.0, "me", "تغيّر كل شيء"), who="المجموعة"), cam=Cam(push=.25, truck=.1), snd=[("beep", .5, None, .7)]),
-    pc(251.2, "front", do="sit-calm", look=[(0, (0, 2.1, .8)), (3.0, (-.9, .8, 1.1))], cam=Cam(push=.35), lv={"screen": .75}, snd=[("breath", 1.0, 3.0, .4)]),
+    pc(246.2, "mid", mid=chat((.6, "him", "صدر المتصفح الجديد"), (2.0, "me", "تغيّر كل شيء"), who="المجموعة"), cam=Cam(push=.25, truck=.1), snd=[("beep", .5, None, .7)]),
+    pc(251.2, "front", do="sit-calm", look=[(0, (0, 2.1, .8)), (3.0, (-.9, .8, 1.1))], cam=Cam(push=.35), lv={"screen": .42}, snd=[("breath", 1.0, 3.0, .4)]),
     ph(259.4, phone("أنا أعرف أين أنت", who="رقم مجهول", t0=1.0), lamp=.35, snd=[("phone", .6, 1.6, .7), ("tension", 0, None, .5)]),
-    pc(264.0, "screens", mid=message("ثم أطفأ الجهاز...\nلكن الشاشة بقيت مضيئة", t0=.3, rate=11, fs=70, col=(200, 220, 210)), cam=Cam(push=.3), snd=[("typing", .2, 5.0, .7)]),
+    pc(264.0, "mid", mid=message("ثم أطفأ الجهاز...\nلكن الشاشة بقيت مضيئة", t0=.3, rate=11, fs=70, col=(200, 220, 210)), cam=Cam(push=.3), snd=[("typing", .2, 5.0, .7)]),
     Shot(S(270.2) - .2, "teen_room", "desk", cam=Cam(push=.3, truck=.15), levels={"crt": flicker(1, .1), "sun": .9}, sound=[("room", 0, None, .6), ("birds", 0, 6, .5), ("typing", .3, 3.0, .4)], aperture=.7, fog=.5, focus="teen", pics=[Pic(editor98(rate=5, seed=12), "crt", emit=2.2)],
          actors=[Actor(TEEN, at=(.12, 1.17), face=180, do="sit-desk-type", id="teen", look=[(3.0, (1.0, 1.0, 1.5))]), Actor("man_teen2", at=(.95, .95), face=235, do=[(0, "idle-subtle"), (2.6, "clapping")], id="pal")], things=[Thing("wood_chair", at=(.12, 1.19, 0), rz=180)]),
     tab(277.4, "top", things=[flat("letter", .04, 0, .002, -8, struck(t0=.8, step=.5, seed=14)), flat("letter", -.16, .05, .0008, 12, struck(t0=-9, seed=15))], snd=[("paper", .3, 1.0, .5), ("tick", 0, None, .4)]),
@@ -155,12 +161,12 @@ shots = [
     Shot(S(283.5) - .2, "hacker_room", "wide", expose=1.7, cam=Cam(push=.3), levels={"screen": .3, "lamp": 1.0, "moon": .6, "street": 1}, sound=NIGHT + [("steps_wood", .2, 3.0, .5), ("switch", 2.8, None, .5)], fog=.35, aperture=.5, focus="hero", pics=[Pic(terminal("log", col=GREEN, seed=2, start=6, till=.1), "left", emit=2), Pic(OFF, "mid", emit=1), Pic(OFF, "right", emit=1)],
          actors=[Actor(HERO, at=(1.35, -.9), face=200, do=[(0, "walk-relaxed", (.35, .70)), (2.6, "idle-subtle", {"face": 180})], id="hero")], things=[CHAIR(a=150)]),
     pc(287.4, "hands", snd=[("typing", .1, 4.0, .6)], cam=Cam(push=.2, truck=.12)),
-    pc(292.2, "screens", mid=message("نظام مغلق\nأدخل المفتاح", t0=.5, rate=16, fs=84, col=(255, 176, 74), under=cip), cam=Cam(push=.4), snd=[("beep", .5, None, .7), ("typing", .8, 2.0, .5)]),
+    pc(292.2, "mid", mid=message("نظام مغلق\nأدخل المفتاح", t0=.5, rate=16, fs=84, col=(255, 176, 74), under=cip), cam=Cam(push=.4), snd=[("beep", .5, None, .7), ("typing", .8, 2.0, .5)]),
     pc(298.6, "desk", mid=message("التشفير: قديم", t0=2.6, rate=14, fs=88, col=(255, 176, 74), under=cip), look=[(2.4, (0, 2.1, 1.15))], cam=Cam(push=.3), snd=[("typing", .1, 2.4, .6), ("beep", 2.6, None, .6)]),
     pc(303.6, "wide", do="sit-calm", look=[(.4, (.9, -.2, 1.4))], cam=Cam(push=.2, truck=.1)),
     Shot(S(306.2) - .2, "alley_night", "low", cam=Cam(push=.5, rise=.05), levels={"inside": .7, "lampend": 1.1}, sound=[("city", 0, None, .4), ("drips", 0, None, .4), ("cat", 3.2, None, .5)], aperture=.8, fog=.5, focus="cat", actors=[Actor("cat", at=(-.9, 3.6), face=30, do=[(0, "walk", (.15, 1.0))], id="cat", kind="moves_cat")]),
     # ---- Ambulz
-    pc(311.3, "screens", mid=chat((.3, "me", "وجدت موقعا غريبا"), (2.4, "him", "أرني الموجّه"), who="المجموعة"), cam=Cam(push=.3), snd=[("typing", .2, 1.6, .5), ("beep", 2.4, None, .6)]),
+    pc(311.3, "mid", mid=chat((.3, "me", "وجدت موقعا غريبا"), (2.4, "him", "أرني الموجّه"), who="المجموعة"), cam=Cam(push=.3), snd=[("typing", .2, 1.6, .5), ("beep", 2.4, None, .6)]),
     amb(316.4, "desk", cam=Cam(push=.45, truck=.1), snd=[("typing", .3, 4.0, .5)]),
     amb(320.9, "crt", pic=terminal("cipher", col=GREEN, seed=51, rate=9, size=(800, 640)), cam=Cam(push=.3), snd=[("typing", .1, 4.6, .6)]),
     pc(325.9, "front", do="sit-calm", cam=Cam(push=.25, truck=-.08), look=[(1.2, (-.9, .8, 1.2))]),
@@ -175,17 +181,17 @@ shots = [
     ph(367.6, phone("توصلت إلى العنوان الحقيقي", time_="23:18", who="إيمبولز", t0=.8), lamp=.5, snd=[("phone", .4, 1.4, .7)]),
     pc(373.7, "front", do="sit-desk-read", cam=Cam(push=.35), snd=[("typing", .2, 1.6, .5), ("tick", 0, None, .4)]),
     on_map(379.3, world(lon=-98, lat=40, span=75, points=[(-118, 34, None), (-95, 30, None), (-81, 28, None), (-105, 40, None), (-84, 42, None), (-122, 47, None)], t0=0, step=.55), snd=[("glitch", 2.6, .5, .5), *[("beep", .3 + .55 * i, None, .3) for i in range(6)]]),
-    pc(385.4, "screens", mid=frozen(message("إشارة مشوشة", t0=-9, fs=100), .6, hold=99), cam=Cam(push=.2, hand=.8), snd=[("glitch", .5, 1.4, .6), ("glitch", 3.0, .6, .5)]),
+    pc(385.4, "mid", mid=frozen(message("إشارة مشوشة", t0=-9, fs=100), .6, hold=99), cam=Cam(push=.2, hand=.8), snd=[("glitch", .5, 1.4, .6), ("glitch", 3.0, .6, .5)]),
     pc(401.7, "wide", do="sit-calm", cam=Cam(push=.35, start=(.3, 0, 0)), look=[(0, (0, 2.1, 1.1))], things=[Thing("paper_cup", at=(.36, 1.66, .79)), Thing("paper_cup", at=(.45, 1.72, .79))], snd=[("tick", 0, None, .7)]),
     pc(408.0, "front", do="sit-calm", look=[(0, (0, 2.1, 1.1)), (3.4, (.1, 1.7, .8))], cam=Cam(push=.3, truck=-.1), snd=[("tick", 0, None, .6)]),
-    pc(415.7, "screens", left=None, right=None, mid=message("هل تستمتع بالتجول\nفي هذه الشبكة؟", t0=S(420.3) - S(415.7) - .2, rate=13, fs=88), lv={"screen": lambda t: .1 if t < 4.0 else 1.0}, cam=Cam(push=.5), snd=[("low_hit", 1.0, None, .7), ("beep", 4.5, None, .8), ("tension", 1.0, None, .5)]),
+    pc(415.7, "mid", left=None, right=None, mid=message("هل تستمتع بالتجول\nفي هذه الشبكة؟", t0=S(420.3) - S(415.7) - .2, rate=13, fs=88), lv={"screen": lambda t: .1 if t < 4.0 else 1.0}, cam=Cam(push=.5), snd=[("low_hit", 1.0, None, .7), ("beep", 4.5, None, .8), ("tension", 1.0, None, .5)]),
     pc(423.6, "hands", mid=terminal("log", col=GREEN, seed=61, rate=11), cam=Cam(push=.2, truck=.15), snd=[("typing", .1, 6.0, .7)]),
     pc(430.0, "screens", mid=terminal("cipher", col=BLUE, seed=62, rate=12), cam=Cam(push=.5), snd=[("typing", .1, 2.0, .5)]),
     amb(432.0, "crt", pic=terminal("log", col=BLUE, seed=63, rate=9, size=(800, 640)), cam=Cam(push=.25, truck=.08), snd=[("typing", .1, 3.0, .5)]),
     amb(435.1, "face", look=[(2.0, (.3, 1.7, 1.2))], cam=Cam(push=.3), snd=[("typing", .2, 2.0, .5), ("beep", 2.0, None, .5)]),
-    pc(439.4, "screens", left=log, right=terminal("log", col=(255, 190, 90), seed=64, rate=6), mid=chat((.2, "him", "سيساعدنا صديق لي"), (2.0, "me", "لنبدأ"), who="إيمبولز"), cam=Cam(push=.2, truck=-.1), snd=[("beep", .2, None, .6), ("typing", 1.8, 1.0, .5)]),
+    pc(439.4, "mid", left=log, right=terminal("log", col=(255, 190, 90), seed=64, rate=6), mid=chat((.2, "him", "سيساعدنا صديق لي"), (2.0, "me", "لنبدأ"), who="إيمبولز"), cam=Cam(push=.2, truck=-.1), snd=[("beep", .2, None, .6), ("typing", 1.8, 1.0, .5)]),
     pc(443.3, "front", cam=Cam(push=.25), snd=[("typing", .1, 3.0, .8), ("tension", 0, None, .5)]),
-    pc(446.4, "screens", left=None, right=None, mid=message("ليس هناك أي جدوى\nفي الاستمرار\nلن تجد أي شيء", t0=S(450.4) - S(446.4) - .2, rate=11, fs=74, under=frozen(cip, 1.2, hold=.5)), cam=Cam(push=.5), snd=[("glitch", 1.0, .8, .7), ("low_hit", 1.8, None, .7), ("typing", 4.1, 4.0, .4)]),
+    pc(446.4, "mid", left=None, right=None, mid=message("ليس هناك أي جدوى\nفي الاستمرار\nلن تجد أي شيء", t0=S(450.4) - S(446.4) - .2, rate=11, fs=74, under=frozen(cip, 1.2, hold=.5)), cam=Cam(push=.5), snd=[("glitch", 1.0, .8, .7), ("low_hit", 1.8, None, .7), ("typing", 4.1, 4.0, .4)]),
     pc(455.9, "wide", do=[(0, "sit-desk-type"), (3.0, "sit-calm")], cam=Cam(push=.3, truck=.15), lv={"moon": .6}, snd=[("typing", .1, 2.8, .5), ("tick", 0, None, .5)]),
     Shot(S(462.3) - .2, "hacker_room", "wide", cam=Cam(truck=.3), levels={"screen": .25, "lamp": 0, "moon": (7.0, 6.0, 5.2), "street": 0}, sound=[("birds", 0, 6, .5), ("steps_wood", 2.4, 3.0, .5)], fog=.5, aperture=.5, focus="hero", pics=[Pic(log, "left", emit=1.5), Pic(OFF, "mid", emit=1), Pic(OFF, "right", emit=1)],
          actors=[Actor(HERO, at=(.30, .85), face=170, do=[(0, "stand-look-down"), (2.2, "walk-relaxed", (1.6, -1.6))], id="hero")], things=[CHAIR(a=130)]),
@@ -199,7 +205,7 @@ shots = [
          things=[Thing("dining_chair", at=(.05, .95, 0), rz=0), Thing("envelope", at=(.03, .42, .95), tilt=(-35, 0), rz=4, tint={"face": (.75, .70, .62)}), Thing("note", at=lambda t: (.03 + .04 * noise(t, 2, 1.3), .40 - .10 * ease((t - 3.2) / 1.0), .93 - .175 * ease((t - 3.2) / 1.0)), tilt=lambda t: (-35 - 55 * ease((t - 3.4) / .8), 0), rz=lambda t: 30 * ease((t - 3.2) / 1.0), show=lambda t: t > 3.1)]),
     Shot(S(488.2) - .2, "kitchen_mail", "top", cam=Cam(push=.40, zoom=(1, .72)), levels={}, sound=[("room", 0, None, .6), ("low_hit", .3, None, .6), ("tension", 0, None, .5)], aperture=.9, focus="t", dist=.72, things=[flat("note", .02, .15, .752, 6, letter(CODE, size=(1000, 700), fs=112, font_="mono", old=.6, top=.22, align="ra"), s_=1.7), flat("envelope", -.20, .30, .752, -18, tint={"face": (.75, .70, .62)})]),
     pc(493.1, "desk", mid=ERR, snd=[("typing", .1, 1.0, .6), ("beep", 1.0, None, .5)], cam=Cam(push=.25)),
-    pc(497.6, "screens", mid=message("7F 3A 9C 04 K2 E8\n= ?", t0=.2, rate=14, fs=80, col=(190, 220, 255)), cam=Cam(push=.35), snd=[("typing", .1, 2.6, .6)]),
+    pc(497.6, "mid", mid=message("7F 3A 9C 04 K2 E8\n= ?", t0=.2, rate=14, fs=80, col=(190, 220, 255)), cam=Cam(push=.35), snd=[("typing", .1, 2.6, .6)]),
     # ---- the friend is gone
     pc(501.6, "desk", mid=chat((.3, "me", "انظر إلى هذا"), (6.2, "him", "لخت جصا..")), do=[(0, "sit-desk-type"), (2.0, "sit-calm")], look=[(2.0, (0, 2.1, 1.1))], cam=Cam(push=.35), snd=[("typing", .1, 1.4, .6), ("tick", 1.5, None, .6)]),
     amb(509.3, "crt", pic=chat((.3, "him", "ظرفف مث لل"), (2.4, "him", "ههو نفسسه"), (4.6, "him", "صديقي ااختفى"), who="محادثة"), cam=Cam(push=.3, hand=.8), snd=[("typing", .2, 5.6, .8), ("heartbeat", 0, 6, .4)]),
@@ -212,7 +218,7 @@ shots = [
     Shot(S(546.3) - .2, "server_hall", "aisle", cam=Cam(push=1.6), levels={"tube": .5, "tubeb": .4, "led1": 1, "led2": flicker(1, .5, 5)}, fog=.45, aperture=.6, focus=4.0, sound=[("servers", 0, None, .7), ("tension", 0, None, .4)]),
     pc(555.2, "wide", do="sit-calm", lv={"screen": .5, "moon": 1.3}, cam=Cam(push=-.35, start=(0, 0, .5)), look=[(0, (0, 2.1, .9))], snd=[("wind", 0, None, .4)]),
     pc(564.6, "desk", mid=chat((.4, "me", "ربما هي مجرد خدعة"), (3.2, "me", "لن نتوقف")), cam=Cam(push=.3, truck=.1), snd=[("typing", .2, 5.0, .6)]),
-    pc(572.4, "screens", mid=chat((-3, "me", "لن نتوقف"), (.8, "him", "...")), cam=Cam(push=.25), snd=[("typing", .1, 1.0, .4), ("beep", .8, None, .5)]),
+    pc(572.4, "mid", mid=chat((-3, "me", "لن نتوقف"), (.8, "him", "...")), cam=Cam(push=.25), snd=[("typing", .1, 1.0, .4), ("beep", .8, None, .5)]),
     amb(576.0, "door", people=[Actor(AMB, at=(-.75, -1.3), face=60, do=[(0, "walk-relaxed", (.75, -.6)), (2.6, "idle-subtle", {"face": 200}), (3.8, "walk-relaxed", (-.5, -1.2))], id="amb")], cam=Cam(push=.25), lv={"crt": 1.6, "hall": .5}, snd=[("steps_wood", .1, 5.0, .5), ("breath", 1, 3, .4)]),
     # ---- San Francisco
     on_map(581.6, world(lon=-113, lat=39, span=58, points=[SF], t0=1.4, step=.7), cam=Cam(push=.22), snd=[("beep", 1.5, None, .6)]),
