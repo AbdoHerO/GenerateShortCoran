@@ -1,0 +1,116 @@
+{
+ "summary": {
+  "from": "2027-01-08",
+  "to": "2027-01-12",
+  "slot_utc": "18:00",
+  "stories": 5,
+  "note": "True stories, one a day: desktop film on YouTube, reel (if the story has one) on Facebook, Instagram, TikTok and YouTube Shorts (owner, 2026-12-24)."
+ },
+ "items": [
+  {
+   "at": "2027-01-08T18:00:00+00:00",
+   "story": "j03",
+   "film": "j03w",
+   "ledger_key": "j03w",
+   "creative_id": "cmy2ghrwv06zh0utjs8zs2pvc",
+   "name": "قصص رعب - النور الذي يبتعد - j03w",
+   "title": "النور الذي يبتعد",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-09T18:00:00+00:00",
+   "story": "j07",
+   "film": "j07w",
+   "ledger_key": "j07w",
+   "creative_id": "cmy2objxf075l0utj2n49i2dl",
+   "name": "قصص حقيقية - دعاء عجوز - j07w",
+   "title": "دعاء عجوز",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-10T18:00:00+00:00",
+   "story": "j08",
+   "film": "j08w",
+   "ledger_key": "j08w",
+   "creative_id": "cmy2nf97r074l0utjuy8hs8ey",
+   "name": "قصص حقيقية - وصية منيرة - j08w",
+   "title": "وصية منيرة",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-11T18:00:00+00:00",
+   "story": "j11",
+   "film": "j11w",
+   "ledger_key": "j11w",
+   "creative_id": "cmy2ozy2707630utjaze57yar",
+   "name": "قصص حقيقية - رسالة إلى كينيا - j11w",
+   "title": "رسالة إلى كينيا",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-12T18:00:00+00:00",
+   "story": "j15",
+   "film": "j15w",
+   "ledger_key": "j15w",
+   "creative_id": "cmy2i9b0l07110utjixsupyco",
+   "name": "قصص حقيقية - الشايب والسارق - j15w",
+   "title": "الشايب والسارق",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -5,9 +5,10 @@
 
 Each story, in the order of --ids, takes one day: the desktop film goes to YouTube as a normal video (YT_VIDEO, its own title and
 description), the reel to Facebook, Instagram, TikTok and YouTube Shorts with the targets of the podcast reels. The newest version in
-publish/ledger_podcast_reels.json is used. A story named in part 1 or 2 of docs/podcast_reels/STORIES_REVIEW.md waits for the owner: it is
-refused unless --decided names it. Every post is checked by the Hub first (checkOnly). Re-running skips what is planned; nothing that is
-already in the calendar is moved."""
+publish/ledger_podcast_reels.json is used. A story that is only a desktop film (`"only": "wide"` in its
+storyboard, the j films) goes to YouTube alone. A story named in part 1 or 2 of docs/podcast_reels/STORIES_REVIEW.md or HORROR_REVIEW.md
+waits for the owner: it is refused unless --decided names it. Every post is checked by the Hub first (checkOnly). Re-running skips what is
+planned; nothing that is already in the calendar is moved."""
 import datetime as dt
 import json
 import re
@@ -29,8 +30,11 @@ def arg(name, default=None):
 
 def waiting():
     """Stories that the review list keeps for the owner or for a scholar."""
-    s = (ROOT / "docs" / "podcast_reels" / "STORIES_REVIEW.md").read_text(encoding="utf-8")
-    return set(re.findall(r"^\| ([emrst]\d\d) ", s[s.index("## 1. "):s.index("## 3. ")], re.M))
+    out = set()
+    for f in ("STORIES_REVIEW.md", "HORROR_REVIEW.md"):
+        s = (ROOT / "docs" / "podcast_reels" / f).read_text(encoding="utf-8")
+        out |= set(re.findall(r"^\| ([a-z]\d\d) ", s[s.index("## 1. "):s.index("## 3. ")], re.M))
+    return out
 
 
 def newest(led, film):
@@ -50,7 +54,7 @@ def cmd_plan():
     ids, d0, slot, dry = arg("--ids").split(","), dt.date.fromisoformat(arg("--from")), arg("--slot", "18:00"), "--dry" in sys.argv
     held = (waiting() & set(ids)) - set((arg("--decided") or "").split(","))
     if held:
-        raise SystemExit(f"FAILED: waiting for the owner (STORIES_REVIEW.md): {', '.join(sorted(held))}")
+        raise SystemExit(f"FAILED: waiting for the owner (STORIES_REVIEW.md, HORROR_REVIEW.md): {', '.join(sorted(held))}")
     led = json.loads((ROOT / "publish" / "ledger_podcast_reels.json").read_text(encoding="utf-8"))
     d1 = d0 + dt.timedelta(days=len(ids) - 1)
     planf = ROOT / "publish" / "schedule" / f"plan-{d0}_{d1}_stories.json"
@@ -59,7 +63,7 @@ def cmd_plan():
     items = []
     for n, sid in enumerate(ids):
         project, _ = T.story(sid)
-        for film in (sid + "w", sid + "r"):
+        for film in [sid + "w"] + ([] if T.board(project, sid).get("only") == "wide" else [sid + "r"]):                    # "only": "wide" = a story without a reel
             key = newest(led, film)
             if not key:
                 raise SystemExit(f"FAILED: {film} is not on the Hub")
@@ -77,7 +81,7 @@ def cmd_plan():
     if bad or dry:
         raise SystemExit(f"{len(items)} films checked, {bad} refused; nothing planned")
     planf.write_text(json.dumps({"summary": {"from": str(d0), "to": str(d1), "slot_utc": slot, "stories": len(ids),
-                                             "note": "True stories, one a day: desktop film on YouTube, reel on Facebook, Instagram, TikTok and YouTube Shorts (owner, 2026-12-24)."},
+                                             "note": "True stories, one a day: desktop film on YouTube, reel (if the story has one) on Facebook, Instagram, TikTok and YouTube Shorts (owner, 2026-12-24)."},
                                  "items": items}, ensure_ascii=False, indent=1), encoding="utf-8")
     for it in items:
         k = f"{it['at']}|{it['creative_id']}"
