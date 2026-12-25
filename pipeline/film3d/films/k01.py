@@ -39,7 +39,7 @@ night = (.03, .045, .085)
 PL = {                                                              # place, usual light, rest, usual sound
     "home": ("old_quarter", dict(sky=night, sun=0, moon=.7, lamp=1, window=.0, street=.55), dict(haze=.010, haze_col=(.012, .018, .034)), N(("night", .5), ("city", .3))),
     "homeW": ("old_quarter", dict(sky=night, sun=0, moon=.6, lamp=1, window=1, street=.35), dict(haze=.010, haze_col=(.012, .018, .034)), N(("night", .5), ("city", .3))),
-    "dark": ("house_upstairs", dict(day=(.17, .23, .34), hall=0, bath=0, lamp=0, moon=1.2), {}, N(("room", .5), ("dread", .4))),
+    "dark": ("house_upstairs", dict(day=(.17, .23, .34), hall=0, bath=0, lamp=0, moon=1.2), dict(expose=1.8), N(("room", .5), ("dread", .4))),
     "bed2": ("bedroom_medina_house", dict(moon=1.5, lamp=1, desk=0, bulb=0, clock=.6, screen=0, dawn=0), dict(expose=1.5, bounce=.14, fog=.3), N(("room", .5), ("wind", .25))),
     "cor": ("corridor_hotel", dict(lamps=.30, bad=0, moon=1, room=0), {}, N(("room", .5), ("hum", .25))),
     "cell": ("cellar_stair", dict(hall=0, bulb=0, cold=1, torch=1), dict(fog=.5), N(("drips", .6), ("dread", .45))),
@@ -52,7 +52,7 @@ PL = {                                                              # place, usu
     "fogN": ("forest_fog", dict(sky=(.10, .15, .23), sun=0, moon=.35), dict(haze=.070, haze_col=(.030, .048, .080)), N(("night", .4), ("wind", .4), ("dread", .4))),
     "teen": ("teen_room", dict(crt=flicker(3.0, .12), sky=(.75, .95, 1.25), sun=0, hall=.45), {}, N(("hum", .5), ("rain", .25))),
     "hall": ("hall_mirror", dict(l1=1, l2=1, l3=1, candle=fire(1.1), moon=1, room=0), {}, N(("room", .5), ("tick", .28))),
-    "bedE": ("house_upstairs", dict(day=(.05, .075, .13), hall=0, bath=0, lamp=.55, moon=1.7), {}, N(("room", .5), ("wind", .3))),
+    "bedE": ("house_upstairs", dict(day=(.05, .075, .13), hall=0, bath=0, lamp=.55, moon=1.7), dict(pics=[Pic(lambda t: ("night", lambda: __import__("PIL.Image").Image.new("RGB", (8, 8), (37, 61, 124))), at=(-6.75, -2.2, 1.6), size=(5, 3.6), rz=90, emit=.32)]), N(("room", .5), ("wind", .3))),
     "cafe": ("cafe_window", dict(sky=1.25, day=1.35, bulbs=.55), {}, N(("room", .7))),
     "salD": ("family_salon", dict(day=1.15, sun=.8, lamp=.1, hall=.3, moon=0, tv=0), {}, N(("room", .6))),
     "doc": ("doctor_office_medina", dict(day=1.0, sky=1.2, lamp=.6, box=1), {}, N(("hum", .5), ("room", .5))),
