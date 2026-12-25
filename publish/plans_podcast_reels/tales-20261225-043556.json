@@ -1,0 +1,95 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261225-043556.zip",
+ "badges": [
+  {
+   "name": "قصص رعب",
+   "color": "#312E4A"
+  },
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - الشايب والسارق - j15w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_aras",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "سرق مال الشايب وهرب في الليل، فلماذا رفض أن ينتظر الصباح؟"
+    },
+    {
+     "label": "YouTube description",
+     "text": "قبل مئة عام أو أكثر خرج تاجر كبير في السن من وادي الدواسر إلى بيشة، ومعه ولده وقريبه وخرج مقفل فيه ماله. وفي ليلة بلا قمر انضم إليهم رجل غريب، فلما ذهب الشابان للحطب وعلف الإبل هرب الغريب بالخرج واختفى في الظلام. أراد الشابان انتظار الصباح لتتبع أثره، لكن الشايب قال: امشوا الآن. فيم كان يفكر؟\n\nقصة كما رواها الراوي من زمن القوافل والجوع، عن عقل يسبق الغضب، وعن رجل يعرف كيف يطلب حقه من غير أن ينسى حاجة غيره. تابعوها إلى آخرها، ففي النهاية ما لم يتوقعه ولده.\n\n⏱️ فصول القصة:\n0:00 تاجر وخرج مقفل\n1:18 غريب على الطريق\n2:21 لحظة في الظلام\n3:27 لماذا لا ننتظر؟\n4:34 نار من بعيد\n5:36 ما أخرجه الشايب\n\n🎙️ يرويها علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA hundred years ago or more, an old trader set out from Wadi ad-Dawasir to Bisha with his son, a relative and a locked saddlebag holding his money. On a moonless night a stranger joined them, and while the young men were fetching firewood and fodder he ran off with the bag. The young men wanted to wait for daylight and follow his trail, but the old man told them to start walking at once. This is a story, as it was told, about patience, good sense and an ending his son did not expect.\n\n🎙️ Told by Ali Al-Tamimi\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصة الشايب والسارق, وادي الدواسر, بيشة, قصص قديمة, قصص البادية, حكمة كبار السن, قصص وعبر, قصص مؤثرة, قوافل الإبل, رسوم متحركة, Arabic stories, Bisha, Wadi ad-Dawasir"
+    },
+    {
+     "label": "Note",
+     "text": "«الشايب والسارق» · قصص حقيقية · j15w\nيرويها علي التميمي\nRecording 754.0–1274.1 s · On the road to Bisha a thief steals an old trader's saddlebag; the old man walks behind him all night and says nothing.\n\nFor the reviewer: Told as a true event of the road to Bisha. Theft without violence; the thief has no name.\nAudio rights: Owned by the storyteller or the channel that recorded it. Owner's request 2026-12-24: a 16:9 YouTube film of each story. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-aras",
+    "desktop-16x9",
+    "cinematic_25d",
+    "j15w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "j15w · stories_aras · video sha256 7426c3b4da81",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j15w/pub/qisas_j15w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j15w/pub/qisas_j15w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j15w/pub/qisas_j15w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j15w/pub/qisas_j15w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "j15w"
+ ],
+ "_video_sha256": {
+  "j15w": "7426c3b4da81bd8d605605ba3c2887ba7cfd44abbc7e085cb501b0b574f3c5e9"
+ }
+}
