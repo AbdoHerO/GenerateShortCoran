@@ -150,19 +150,25 @@ def _torn(w, h, seed=5, depth=.035, sides="lrtb"):
     a &= X > e(h)[:, None] if "l" in sides else a; a &= X < w - 1 - e(h)[:, None] if "r" in sides else a; a &= Y > e(w)[None] if "t" in sides else a; a &= Y < h - 1 - e(w)[None] if "b" in sides else a; return Image.fromarray((a * 255).astype("u1")).filter(ImageFilter.GaussianBlur(1.0))
 
 
-def lines(size=(900, 1240), seed=3, blur=4.2, gap=52, ink=(66, 42, 30), last=None, side=70):
-    """A page of an old book that nobody can read: brown strokes, much too soft for a letter. last = one darker line near the foot (the strange sentence), also unreadable."""
+def lines(size=(900, 1240), seed=3, blur=1.7, gap=52, ink=(66, 42, 30), last=None, side=70):
+    """A page of an old book that nobody can read: brown strokes, never a letter. last = one darker line near the foot (the strange sentence), also unreadable."""
     w, h = size; r = np.random.default_rng(seed); im = Image.new("L", size, 0); d = ImageDraw.Draw(im); y = 120; k = w / 900
     while y < h - (260 if last else 130):
         x = w - side - r.integers(0, 40)
         while x > side + (r.integers(0, 260) if r.random() < .18 else 0):
-            q = int(r.integers(18, 84) * k); v = int(r.integers(150, 235)); d.line([(x, y + r.integers(-4, 5)), (x - q * .45, y + r.integers(-8, 9)), (x - q, y + r.integers(-3, 4))], fill=v, width=int(r.integers(6, 12) * k), joint="curve"); x -= q + r.integers(11, 24)
+            q = int(r.integers(18, 84) * k); v = int(r.integers(150, 235)); W = int(r.integers(5, 9) * k); n = max(int(q / (9 * k)), 3); Q = [(x - q * i / (n - 1), y + float(r.normal(0, 4.6)) * k) for i in range(n)]; d.line(Q, fill=v, width=W, joint="curve")
+            for px, py in Q[::2]:                                  # small strokes up and down and a dot here and there: it looks written, it says nothing
+                if r.random() < .42:
+                    d.line([(px, py), (px + r.integers(-3, 4) * k, py - r.integers(-13, 20) * k)], fill=v, width=max(W - 1, 2))
+                elif r.random() < .22:
+                    d.ellipse((px - 3.4 * k, py - 15 * k, px + 3.4 * k, py - 8.4 * k), fill=v)
+            x -= q + r.integers(11, 24)
         y += int(gap * k)
     im = im.filter(ImageFilter.GaussianBlur(blur * k)); a = _paper(w, h, seed); m = np.asarray(im).astype("f4")[..., None] / 255
     if last:
         q = Image.new("L", size, 0); d = ImageDraw.Draw(q); x = w * .80
         while x > w * .22:
-            z = int(r.integers(30, 70) * k); d.line([(x, h - 170 * k + r.integers(-5, 6)), (x - z * .5, h - 170 * k + r.integers(-14, 15)), (x - z, h - 170 * k + r.integers(-5, 6))], fill=255, width=int(13 * k), joint="curve"); x -= z + r.integers(10, 18)
+            z = int(r.integers(44, 110) * k); n = max(int(z / (14 * k)), 3); Q = [(x - z * i / (n - 1), h - 170 * k + float(r.normal(0, 7)) * k) for i in range(n)]; d.line(Q, fill=255, width=int(9 * k), joint="curve"); [d.line([(px, py), (px + 3 * k, py - r.integers(-20, 34) * k)], fill=255, width=int(8 * k)) for px, py in Q[::2] if r.random() < .6]; x -= z + r.integers(16, 30)
         m = np.maximum(m, np.asarray(q.filter(ImageFilter.GaussianBlur(blur * k * .9))).astype("f4")[..., None] / 255 * 1.0)
     a = a * (1 - m * .82) + np.array(ink, "f4") * m * .82; return Image.fromarray(np.clip(a, 0, 255).astype("u1"))
 
@@ -183,11 +189,20 @@ def spread(seed=3, last=False, name="spread"):
     return lambda t: (f"k05{name}{seed}{last}", mk)
 
 
-def leaf(seed=9, last=False, tear=True):
-    """One loose page with torn edges."""
+def chapter(big, small, seed=17):
+    """The open book again: the right page is written, the left one carries only the title of the new part in ink."""
     def mk():
-        im = lines(seed=seed, last=last or None).convert("RGBA"); im.putalpha(_torn(*im.size, seed, .045)) if tear else None; return im
-    return lambda t: (f"k05leaf{seed}{last}{tear}", mk)
+        from pictures import font as F
+        a, b = Image.fromarray(_paper(900, 1240, seed + 5).astype("u1")), lines(seed=seed + 1); L = Image.new("L", a.size, 0); d = ImageDraw.Draw(L); _mid(d, 440, 540, big, F("title", 172), 255); _mid(d, 440, 760, small, F("key", 74), 225); d.line([(300, 655), (580, 655)], fill=170, width=5); m = np.asarray(L.filter(ImageFilter.GaussianBlur(.8))).astype("f4")[..., None] / 255; w, h = a.size
+        P = np.concatenate([np.asarray(a).astype("f4") * (1 - m * .9) + np.array((58, 26, 16), "f4") * m * .9, np.asarray(b).astype("f4")], 1); im = np.zeros((h + 90, 2 * w + 90, 4), "f4"); im[8:-8, 8:-8] = (44, 24, 15, 255); f = np.abs(np.arange(2 * w) - w) / w; im[45:45 + h, 45:45 + 2 * w, :3] = np.clip(P * (1 - .62 * np.exp(-f * 16))[None, :, None], 0, 255); return Image.fromarray(im.astype("u1"), "RGBA")
+    return lambda t: (f"k05chapter{seed}{big}", mk)
+
+
+def leaf(seed=9, last=False, tear=True, side=False):
+    """One loose page with torn edges (side = lying on its side, for a page that turns in the open book)."""
+    def mk():
+        im = lines(seed=seed, last=last or None).convert("RGBA"); im.putalpha(_torn(*im.size, seed, .045)) if tear else None; return im.rotate(90, expand=True) if side else im
+    return lambda t: (f"k05leaf{seed}{last}{tear}{side}", mk)
 
 
 def _mid(d, x, y, T, f, fill):

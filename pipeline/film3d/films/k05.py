@@ -5,7 +5,7 @@ import json
 
 from pictures import *
 from props_k04 import flames
-from props_k05 import cover, house, key, leaf, page_turn, sheet, sky, soot, spread
+from props_k05 import chapter, cover, house, key, leaf, sheet, sky, soot, spread
 from props_k08 import dust
 from script import *
 from texts import *
@@ -162,12 +162,13 @@ CHAIR = lambda x, y, rz, n="wood_chair", **k: Thing(n, at=(x, y, 0), rz=rz, id=f
 RCH = lambda: CHAIR(SEAT[0], SEAT[1] - .04, 180)   # noqa: E731  the chair at the table of the cellar
 OPEN = lambda at=READ, rz=180, id="open": Thing("k03_open", at=at, rz=rz, id=id)   # noqa: E731
 SHUT = lambda x, y, z, rz=0, id="shut": Thing("k03_book", at=(x, y, z + .036), rz=rz, tilt=(-90, 0), id=id)   # noqa: E731
-def PAGES(times, at=READ, seed=9):
-    """Pages of the open book that turn by themselves at these seconds."""
+def PAGES(times, at=READ, seed=9, w=.21, h=.33, dur=.6):
+    """Pages of the open book that turn by themselves at these seconds, from the left to the right as in an Arabic book."""
     def one(t0, i):
-        f = lambda t: math.radians(80 - 160 * ease((t - t0) / .6))   # noqa: E731
-        return Thing("k04_card", at=lambda t: (at[0] + .105 * math.sin(f(t)), at[1] + .015, at[2] + .035 + .105 * math.cos(f(t))), rz=90, tilt=lambda t: (math.degrees(f(t)), 0), s_=(.33, 1, .21), pics={"face": leaf(seed + i)}, show=lambda t: t0 < t < t0 + .6, id=f"page{i}{t0}")
+        f = lambda t: math.radians(-84 + 168 * ease((t - t0) / dur))   # noqa: E731
+        return Thing("k04_card", at=lambda t: (at[0] + w / 2 * math.sin(f(t)), at[1] + .015, at[2] + .035 + w / 2 * math.cos(f(t))), rz=90, tilt=lambda t: (math.degrees(f(t)), 0), s_=(h, 1, w), pics={"face": leaf(seed + i, False, False, True)}, show=lambda t: t0 < t < t0 + dur, id=f"page{i}{t0}")
     return [one(t0, i) for i, t0 in enumerate(times)]
+
 
 
 ROCK = lambda a=0: Thing("k05_rock", at=(3.05, 2.55, 0), rz=-48, tilt=lambda t: (val(a, t) * math.sin(t * 2.6), 0), id="rock")   # noqa: E731
@@ -252,7 +253,7 @@ sh(114.36, "upX", "stairs", Cam(start=(.02, .16, -.22), push=.25, hand=.6, aim=(
 sh(118.5, "up", "landing", Cam(start=(-.05, 0, .0), push=.5, hand=1.3), me((.0, 1.6), 0, [(0, "jog", (-.18, -.75))], look=(-1.2, -1.9, 1.3)), things=[ROOM(168), BATH(82)], snd=[("run", 0, 2.0, .7), ("breath", .4, 2, .5)])
 sh(121.2, "up", "bed", Cam(start=(.10, 0, 0), truck=-.35, push=.45, hand=1.3), (), snd=[("silence", .4, 1.6, .5), ("low_hit", 1.6, None, .5), ("breath", .1, 2, .5)], lv=dict(lamp=.9), focus=3.4)
 sh(133.04, "bed", "window", Cam(start=(-.05, 0, .1), push=.35, hand=.9), me((-.30, -.80), 160, [(0, "jog", (.52, 1.30)), (1.5, "lean-window")], look=(.7, 3, .8)), snd=[("run", 0, 1.2, .6), ("cloth", 1.6, None, .5)], lv=dict(lamp=.6))
-sh(136.8, "gar", "above", Cam(start=(0, 0, 0), push=.10, hand=.35, aim=(-1.0, .1), zoom=(.86, .78)), (), lv=dict(lantern=lambda t: flicker(1.1, .25, 3)(t) if t < R(136.8, 139.7) else 0.0, salon=.3, hall=.3), snd=[("wind", 0, None, .4), ("low_hit", R(136.8, 139.5), None, .8)], focus=9.0, aperture=.25)
+sh(136.8, "gar", "above", Cam(start=(0, 0, 0), push=.10, hand=.35, aim=(-.55, .1), zoom=(.86, .78)), (), lv=dict(lantern=lambda t: flicker(1.1, .25, 3)(t) if t < R(136.8, 139.7) else 0.0, salon=.3, hall=.3), snd=[("wind", 0, None, .4), ("low_hit", R(136.8, 139.5), None, .8)], focus=9.0, aperture=.25)
 sh(139.9, "bed", "window", Cam(start=(.30, .32, .95), push=.20, zoom=(.78, .70), hand=.5, aim=(0, .32)), me((.52, 1.36), 176, "lean-window", look=(.7, 3, .6)), lv=dict(lamp=.35, moon=1.6), snd=[("heartbeat", .1, 4, .7), ("silence", 0, None, .4)], expose=1.4)
 sh(143.3, "garX", "table", Cam(start=(0, 0, .3), push=-.3, rise=.15, hand=.15), (), lv=dict(room=lambda t: .9 if t < 1.6 else 0.0, moon=1.2), snd=[("dread", 0, None, .5), ("switch", 1.5, None, .4)], focus=9.0, aperture=.25)
 
@@ -289,7 +290,7 @@ sh(327.0, "up", "landing", Cam(start=(.0, 0, .1), push=.35, hand=.3), me((.05, 1
 COVER = [Thing("k03_cover", at=(-1.38, 1.0, .50), id="blanket")]
 sh(343.95, "bedX", "bed", Cam(push=.25, hand=.15), me(BED, 0, "sleeping", lift=.455), things=COVER, lv=dict(lamp=.05), snd=[("breath", .4, 3, .35)])
 sh(347.4, "bedX", "pillow", Cam(start=(.16, .02, .25), push=.38, truck=-.08, hand=.25), me(BED, 0, "sleeping", lift=.455), things=COVER, lv=dict(moon=lambda t: 1.7 + .35 * math.sin(t * .9)), snd=[("silence", .1, 2.2, .7), ("reverse", 2.0, 2.0, .4)], over=[word("لماذا أنت حزين؟", R(347.4, 350.8), R(347.4, 354.6), .5, .16, 76, "key", (226, 224, 226))])
-sh(354.2, "garX", "above", Cam(start=(0, 0, 0), push=.10, hand=.2, aim=(-.8, .1), zoom=(.90, .78)), (), lv=dict(moon=1.5, lantern=failing(.28, 6)), things=[Thing("wood_chair", at=(-.75, -5.75, .20), rz=40, tilt=(90, 0), id="fallen")], snd=[("wind", 0, None, .5), ("dread", 0, None, .4)], focus=9.0, aperture=.25)
+sh(354.2, "garX", "above", Cam(start=(0, 0, 0), push=.10, hand=.2, aim=(-.45, .1), zoom=(.90, .78)), (), lv=dict(moon=1.5, lantern=failing(.28, 6)), things=[Thing("wood_chair", at=(-.75, -5.75, .20), rz=40, tilt=(90, 0), id="fallen")], snd=[("wind", 0, None, .5), ("dread", 0, None, .4)], focus=9.0, aperture=.25)
 sh(358.8, "bedX", "clock", Cam(start=(.02, .02, 0), push=.16, hand=.3), (), snd=[("low_hit", .4, None, .5), ("tick", 0, None, .4)], ck=clock(0, 13), focus=(-.67, 1.61, .56))
 sh(367.16, "bedX", "wide", Cam(start=(-.18, .10, .80), push=.20, zoom=(.90, .86), hand=.3, aim=(0, .10)), me(BEDS, 80, [(0, "sit-bed-edge"), (2.8, "sit-calm")], lift=.05, look=[(0, (-.3, .5, .3)), (3.0, (.4, .1, 1.3))]), snd=[("breath", .3, 2.4, .4)], lv=dict(lamp=.12))
 sh(373.0, "up", "mirror", Cam(start=(.06, .02, .1), push=.30, hand=.25), [me((.84, 4.62), 90, "stand-calm", look=(1.5, 4.68, 1.5)), who("man_teen2", id="mme", tint=OCHRE, phase=.4)((2.16, 4.62), -90, "stand-calm", look=(1.5, 4.68, 1.5))], lv=dict(bath=flicker(.5, .18), hall=0), snd=[("hum", 0, None, .3), ("low_hit", 1.0, None, .4)], focus="mme", grade=dict(sat=.75))
@@ -419,13 +420,13 @@ BY = lambda look=(-.75, -7.05, .7), do="crouch-idle", **k: me(MX, 135, do, look=
 sh(1105.0, "gar", "table", Cam(start=(-.05, 0, .1), push=.6, hand=.6, aim=(0, -.35)), [SIT()], lv=dict(lantern=flicker(1, .1), room=flicker(.8, .4)), snd=[("cry", .3, 3, .35), ("steps_gravel", 1.6, 1.6, .5)])
 sh(1110.96, "gar", "near", Cam(start=(0, 0, -.1), push=.25, hand=.4, aim=(0, .10)), [SIT(), me((-2.3, -7.9), 100, [(0, "walk", MX), (.9, "crouch-idle", {"face": 135})], look=(-.75, -7.05, .8))], lv=dict(lantern=flicker(1, .08)), snd=[("steps_gravel", 0, 1.0, .5), ("cloth", 1.3, None, .4)], focus="boy")
 sh(1115.4, "gar", "rev", Cam(start=(.05, 0, .55), push=.25, hand=.35), [SIT(), BY()], lv=dict(lantern=flicker(1, .08)), snd=[("cry", .3, 2.6, .5), ("breath", 1, 3, .4)], focus="boy")
-sh(1134.08, "gar", "near", Cam(start=(-.12, .02, .75), push=.3, hand=.3), [BY(), SIT("sit-ground-idle", (-1.35, -7.65, .95))], lv=dict(lantern=flicker(1, .08)), snd=[("insects", 0, None, .4)], focus="me")
+sh(1134.08, "gar", "near", Cam(start=(-.05, .02, .12), push=.15, hand=.3, zoom=(.82, .76), aim=(-.05, 0)), [BY(), SIT("sit-ground-idle", (-1.35, -7.65, .95))], lv=dict(lantern=flicker(1, .08)), snd=[("insects", 0, None, .4)], focus="me")
 sh(1138.6, "gar", "rev", Cam(start=(-.30, -.06, 1.40), push=.22, hand=.35, aim=(-.26, 0)), [SIT("sit-ground-idle", [(0, (-1.35, -7.65, .95)), (2.6, (-1.9, -6.6, .3))])], lv=dict(lantern=flicker(1, .08)), snd=[("breath", .2, 3, .5)])
-sh(1165.8, "gar", "near", Cam(start=(-.16, .02, .65), push=.45, hand=.3, aim=(-.08, 0)), [BY([(0, (-.75, -7.05, .7)), (R(1165.8, 1170.4), (.4, -6.9, 1.0))]), SIT("sit-ground-idle", (-1.35, -7.65, .95))], lv=dict(lantern=lambda t: flicker(1, .08)(t) if t < R(1165.8, 1172.6) else failing(.8, 6)(t)), snd=[("dread", 2.0, None, .35)], focus="me", over=[word("ستكون آخر مرة", R(1165.8, 1169.6), R(1165.8, 1173.0), .5, .84, 76, "key", (240, 222, 190))])
+sh(1165.8, "gar", "near", Cam(start=(-.06, .02, .10), push=.15, hand=.3, zoom=(.82, .72), aim=(-.06, 0)), [BY([(0, (-.75, -7.05, .7)), (R(1165.8, 1170.4), (.4, -6.9, 1.0))]), SIT("sit-ground-idle", (-1.35, -7.65, .95))], lv=dict(lantern=lambda t: flicker(1, .08)(t) if t < R(1165.8, 1172.6) else failing(.8, 6)(t)), snd=[("dread", 2.0, None, .35)], focus="me", over=[word("ستكون آخر مرة", R(1165.8, 1169.6), R(1165.8, 1173.0), .30, .20, 76, "key", (240, 222, 190))])
 
 # ================================================================== the page turns: the same story from the other side of the door
 TC = S(1173.4)
-tab(0, "top", [CARD(spread(17), 0, .02, .66, .44, 0)], Cam(start=(0, 0, 0), push=.10), [("paper", .1, 1.2, .9), ("silence", 1.2, 1.2, .6)], at=TC + .35, place="tabC", lv=dict(lamp=.55), over=[page_turn(.05, 1.25), word("الحكاية من جديد", 1.0, 4.9, .5, .42, 118, "title", (54, 26, 12)), word("بعيني سلطان", 1.7, 4.9, .5, .60, 64, "key", (112, 44, 26))])
+tab(0, "top", [CARD(lambda t: (spread(17) if t < .45 else chapter("الحكاية من جديد", "بعيني سلطان"))(t), 0, .02, .66, .44, 0, id="book"), *PAGES((.45,), (0, .005, -.024), 17, .33, .44, .9)], Cam(start=(0, 0, 0), push=.10, zoom=(1.0, .84), aim=(-.30, .02)), [("paper", .4, 1.0, .9), ("silence", 1.4, 1.2, .6)], at=TC + .35, place="tabC", lv=dict(lamp=.75), focus=(-.12, .02, .01))
 sh(1177.6, "garD", "table", Cam(push=.35), boy((-1.0, -7.9), 118, [(0, "stand-look-down"), (1.4, "interact")], look=(-.4, -7.4, .3)), things=[Thing("k05_pot", at=(-.45, -7.55, 0), id="po"), Thing("k05_pot", at=(-.15, -7.75, 0), s_=.8, id="po2")], snd=[("birds", 0, None, .4), ("steps_gravel", .4, 1.2, .3)], focus="boy", over=[label("سلطان", "15 سنة", R(1177.6, 1182.4), R(1177.6, 1185.8))])
 sh(1183.6, "kitD", "table", Cam(push=.18, truck=.08), boy((.05, .95), 0, "sitting-writing", look=(.1, .40, .8)), things=[Thing("k05_tray", at=(.10, .34, .755), id="tray"), CHAIR(.05, .97, 0, "dining_chair")], snd=[("glass", .5, None, .4), ("splash", 1.4, .8, .2)])
 sh(1186.7, "gar", "table", Cam(start=(-.1, -.15, .1), push=.4, aim=(0, .3)), boy((-.95, -7.5), 172, "stand-calm", look=(0, 0, 3.4)), lv=dict(sky=(.16, .17, .28), salon=0, kitchen=0, hall=.12, room=.5, cellar=.8, moon=.6), snd=[("wind", 0, None, .4)], focus="boy", expose=1.25)
@@ -448,11 +449,11 @@ sh(1260.4, "gar", "front", Cam(start=(0, -.30, .0), push=.15, aim=(0, -.30)), me
 sh(1266.9, "gar", "rev", Cam(start=(0, -.10, .0), push=.12, aim=(0, .12)), [SIT(), me((-1.75, -6.2), 0, [(0, "jog", MX), (.8, "crouch-idle", {"face": 135})], look=(-.75, -7.05, .7))], lv=LAN, snd=[("steps_gravel", 0, .8, .6), ("cloth", 1.1, None, .6), ("cry", 1.5, 2.6, .5)], focus="boy")
 sh(1271.2, "gar", "table", Cam(start=(-.10, -.10, .9), push=.25, aim=(0, -.40)), [SIT(), BY()], lv=LAN, snd=[("cry", .6, 3, .3)], focus="boy")
 sh(1275.7, "st", "up", Cam(start=(0, .05, .3), push=.15, zoom=(.74, .70), aim=(0, .12)), boy((.0, -.42, 0), 180, "stand-look-down", look=(0, 2.4, -1.2)), things=[CDOOR(-88), TRAY()], lv=dict(hall=1.1, bulb=.3), snd=[("dread", 0, None, .3)], grade=dict(sat=.55), focus="boy")
-sh(1279.3, "gar", "near", Cam(start=(.05, -.08, .5), push=.2), [SIT("sit-ground-idle", (-1.35, -7.65, .9)), BY()], lv=LAN, snd=[("insects", 0, None, .3)], focus="me")
-sh(1284.0, "gar", "near", Cam(start=(-.62, -.02, 1.25), push=.25, hand=.5, aim=(-.42, 0)), BY([(0, (-.75, -7.05, .7)), (3.4, (.2, -5, 1.6))], phase=.6), lv=LAN, snd=[("breath", .2, 7.6, .9), ("heartbeat", 1.0, 6, .6)])
+sh(1279.3, "gar", "near", Cam(start=(.03, -.05, .2), push=.15, zoom=(.90, .84)), [SIT("sit-ground-idle", (-1.35, -7.65, .9)), BY()], lv=LAN, snd=[("insects", 0, None, .3)], focus="me")
+sh(1284.0, "gar", "near", Cam(start=(-.10, 0, .20), push=.12, hand=.5, zoom=(.70, .62), aim=(-.50, 0)), BY([(0, (-.75, -7.05, .7)), (3.4, (.2, -5, 1.6))], phase=.6), lv=LAN, snd=[("breath", .2, 7.6, .9), ("heartbeat", 1.0, 6, .6)])
 sh(1291.6, "gar", "above", Cam(push=.08, zoom=(.92, .84)), [SIT("sit-ground-idle"), BY(None)], lv=dict(lantern=flicker(1.05, .07)), snd=[("wind", 0, None, .35)], focus=9.0, aperture=.25)
 sh(1296.0, "gar", "rev", Cam(start=(-.05, -.10, .5), push=.3, aim=(0, -.10)), [SIT("sit-ground-idle", (-1.35, -7.65, .9)), BY()], lv=LAN, snd=[("insects", 0, None, .3)], focus="boy")
-sh(1302.6, "gar", "near", Cam(start=(-.12, -.10, .6), push=.35, aim=(0, -.10)), [BY(), SIT("sit-ground-idle", (-1.35, -7.65, .95))], lv=LAN, snd=[("silence", 3.0, 3, .3)], focus="me", over=[word("ستكون آخر مرة", R(1302.6, 1306.4), R(1302.6, 1310.6), .5, .84, 76, "key", (226, 230, 236))])
+sh(1302.6, "gar", "near", Cam(start=(-.05, -.06, .10), push=.15, zoom=(.82, .74), aim=(0, -.06)), [BY(), SIT("sit-ground-idle", (-1.35, -7.65, .95))], lv=LAN, snd=[("silence", 3.0, 3, .3)], focus="me", over=[word("ستكون آخر مرة", R(1302.6, 1306.4), R(1302.6, 1310.6), .30, .20, 76, "key", (226, 230, 236))])
 sh(1310.7, "gar", "rev", Cam(start=(-.10, .05, .70), push=.30, aim=(-.62, .10), zoom=(.70, .62)), (), lv=dict(lantern=keys((0, 1), (1.6, .55), (3.4, .85))), snd=[("silence", 0, 2.4, .7), ("wind", 1.4, None, .4)], focus=(.378, -6.944, .95))
 sh(1314.3, "gar", "rev", Cam(start=(-.30, -.10, 1.55), push=.15, aim=(-.28, -.10)), SIT("sit-ground-idle", [(0, (-1.35, -7.65, .95)), (4.0, (-1.35, -7.65, 1.35))]), lv=dict(lantern=.9), snd=[("tension", 0, None, .4)])
 sh(1319.8, "gar", "table", Cam(start=(-.10, -.05, .4), push=.3, hand=.5, aim=(0, -.12)), [me((-.55, -7.75), 150, [(0, "stand-calm"), (1.0, "idle-hurt")], look=(-.2, -7.2, .7)), SIT("sit-ground-idle", (-.55, -7.7, 1.3))], lv=dict(lantern=flicker(.9, .2)), snd=[("heartbeat", .2, None, 1.0), ("breath", .6, 3, .8), ("riser", .2, 4.6, .6)], focus="me")
@@ -500,7 +501,7 @@ sh(1535.4, "celT", "chest", Cam(start=(-.36, .36, 1.35), push=.15, zoom=(.60, .5
 sh(1539.0, "celT", "side", Cam(push=.2), boy((-2.62, 1.92), 218, [(0, "crouch-idle")], look=[(0, (-3.2, 2.6, .5)), (2.6, (-3.6, 1.0, 1.0))]), things=chest(104, 2), lamps=[TBEAM((-2.55, 2.35, 1.25), (-3.18, 2.62, .30), 26, 70), FILL((-3.3, 1.2, 1.9), 8)], snd=[("breath", .4, 3, .4)])
 
 sh(1573.72, "celT", "chest", Cam(start=(.10, -.30, -.10), push=.3, aim=(0, -.30)), boy((-2.42, 1.98), 40, "sit-ground-idle", look=(-1.2, .9, .8)), things=chest(104, 2), lamps=[TBEAM((-1.5, 1.0, 1.9), (-2.6, 2.2, .3), 38, 70)], snd=[("silence", .4, 3, .4)])
-sh(1580.0, "celT", "corner", Cam(start=(0, 0, .2), push=.2, zoom=(.80, .52), aim=(.05, -.10)), (), things=[RCH(), ROCK(2)], lamps=[TBEAM((-.6, .2, 1.2), (2.2, 1.6, .5), 320, 60)], snd=[("chair", .6, .5, .4), ("chair", 2.0, .5, .4), ("dread", 0, None, .5)], focus=(3.0, 2.5, .6))
+sh(1580.0, "celT", "corner", Cam(start=(0, 0, .2), push=.2, zoom=(.80, .52), aim=(.05, -.10)), (), things=[RCH(), ROCK(2)], lamps=[TBEAM((-.6, .2, 1.2), (2.2, 1.6, .5), 110, 60)], snd=[("chair", .6, .5, .4), ("chair", 2.0, .5, .4), ("dread", 0, None, .5)], focus=(3.0, 2.5, .6))
 sh(1583.2, "sha", "sheet", Cam(push=.3), who("man_teen2", id="me")((.05, -.95), 70, "hold-letter", look=(.6, -1.0, 1.1), hold=HOLD), lv=dict(sheet=keys((0, 1), (4.0, 1), (5.8, .12)), low=.0, cold=keys((3.8, 0), (6.0, .5))), snd=[("fire", 0, None, .2), ("reverse", 3.2, 2.4, .5)], focus="me")
 FB = lambda op=104, n=2: chest(op, n, at=FIREP, rz=-140, z=.03)   # noqa: E731
 sh(1591.1, "garE", "fire", Cam(push=.35), boy((-3.95, -7.35), -45, [(0, "interact"), (2.8, "stand-look-down")], look=(-4.7, -8.1, .5)), things=FB() + [Thing("k05_pile2", at=(-3.7, -8.7, .02), rz=30, id="p2")], lv=dict(sky=(.30, .26, .34), sun=.0), snd=[("knock", .8, .4, .5), ("cloth", .4, None, .4)])
