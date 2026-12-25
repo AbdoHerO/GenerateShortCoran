@@ -5,6 +5,7 @@
    "bedroom_medina_house",
    "cafe_window",
    "corridor_hotel",
+   "doctor_office_medina",
    "forest_fog",
    "hall_mirror",
    "hotel_room",
@@ -20,6 +21,7 @@
   "k03": [
    "bedroom_medina_house",
    "cafe_window",
+   "doctor_office_medina",
    "grandfather_library",
    "salon_moroccan",
    "table_top"
@@ -27,6 +29,7 @@
   "k04": [
    "bedroom_medina_house",
    "cafe_window",
+   "doctor_office_medina",
    "forest_camp",
    "forest_fog",
    "house_upstairs",
