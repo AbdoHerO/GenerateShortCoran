@@ -284,7 +284,7 @@ class Film:
     def __init__(s, E, mod):
         s.E, s.m = E, mod; F = mod.FILM; s.F = F; s.shots = F["shots"]; s.duration = float(F["duration"]); s.places = {}; s.warned = set()
         for i, q in enumerate(s.shots):
-            q.i = i; q.d = (s.shots[i + 1].t if i + 1 < len(s.shots) else s.duration) - q.t; assert q.d > 0, f"shot {i} at {q.t}"
+            q.i = q.more.get("seed", i); q.d = (s.shots[i + 1].t if i + 1 < len(s.shots) else s.duration) - q.t; assert q.d > 0, f"shot {i} at {q.t}"
 
     def place(s, q):
         k = (q.set, q.plate)

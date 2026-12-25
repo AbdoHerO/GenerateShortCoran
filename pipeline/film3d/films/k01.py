@@ -70,6 +70,10 @@ def sh(n, at, place, view, cam=None, act=(), snd=(), lv=None, bed=True, **k):
         d["focus"] = act[0].id
     if s == "bedroom_medina_house":
         d["pics"] = [Pic(red_clock(23, 47 if n == 2 and at > 40 else 46), "clock", emit=2.4), Pic(dark_screen, "laptop", emit=.2)]
+    if place == "stud" and view != "canvas":                        # the night behind the big window
+        d["pics"] = list(d.get("pics", ())) + [Pic(lambda t: ("night", lambda: __import__("PIL.Image").Image.new("RGB", (8, 8), (37, 61, 124))), at=(-3.5, .15, 1.6), size=(5, 3.6), rz=90, emit=.32)]
+    if s == "hall_mirror" and view == "hall":
+        d["pics"] = list(d.get("pics", ())) + [Pic(lambda t: ("night", lambda: __import__("PIL.Image").Image.new("RGB", (8, 8), (37, 61, 124))), at=(0, 3.6, 1.5), size=(3.4, 3), emit=.32)]
     shots.append(Shot(at, s, view, cam=cam or Cam(push=.3), actors=act, levels={**L, **(lv or {})}, sound=(list(b) if bed else []) + list(snd), **d))
 
 
@@ -154,7 +158,7 @@ sh(4, S(445.25), "sal", "table", Cam(start=(-.10, -.16, 1.15), push=.20, zoom=(.
 sh(4, S(448.2) - .15, "sal", "tv", Cam(start=(-.15, .02, -.05), zoom=(.98, .92), aim=(-.12, -.10), push=.20), [guest((.28, .20), 145, [(0, "sitting-idle")], look=(-.7, 1.4, .5))], snd=[("glass", 1.9, None, .5), ("switch", 4.1, None, .6)], things=[Thing("wood_chair", at=(.28, .18, 0), rz=145), Thing("cup", at=lambda t: (-.55 + .43 * ease((t - 1.0) / 1.2), 1.25 - .43 * ease((t - 1.0) / 1.2), .47))], pics=[Pic(news("wanted"), "tv", emit=lambda t: 2.2 if t < 4.15 else .0)], lv=dict(tv=lambda t: tv(1.3)(t) if t < 4.15 else 0.0, lamp=.36), dist=4.3, focus="guest")
 
 # ================================================================== 5  الرجل المبتسم
-T5 = S(544.65) - .9; ART = dict(at=(.15, 1.0, 1.38), size=(.98, 1.24)); STOOL = Thing("wood_chair", at=(.12, .10, 0), rz=180); thread = weave(.13)
+T5 = S(544.65) - .9; ART = dict(at=(.15, 1.0, 1.38), size=(.98, 1.24)); STOOL = Thing("wood_chair", at=(.12, .10, 0), rz=180); thread = weave(.06)
 art = lambda *k: Pic(steps(*k) if isinstance(k[0], tuple) else painting(k[0]), **ART)   # noqa: E731
 SDOOR = lambda a=0, b=None, t0=0, t1=1: leaf("sd", (-.13, -2.45, 0), a, b, t0, t1)   # noqa: E731
 SIT = lambda do="sit-calm", look=(.15, 1.0, 1.35), **k: painter((.12, .12), 180, do, look=look, **k)   # noqa: E731

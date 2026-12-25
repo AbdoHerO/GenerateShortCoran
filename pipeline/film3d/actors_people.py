@@ -1,6 +1,7 @@
 """Who is who: bodies, clothes and colours of the actors, and their variants (the same person's mesh in other colours)."""
 import functools
 import json
+from pathlib import Path
 
 import numpy as np
 
@@ -162,6 +163,7 @@ VARIANTS = {
     "man_shirt2": ("man_shirt", dict(shirt="#5c6350", trousers="#4b4033", hair="#120d0a", skin="olive", height=1.74)),
     "man_shirt3": ("man_shirt", dict(shirt="#d8d8d4", trousers="#1d1f24", hair="#4a3524", skin="light", height=1.82)),
     "man_shirt4": ("man_shirt", dict(shirt="#2f3a4c", trousers="#5d5648", hair="#0e0b09", skin="brown", height=1.78)),
+    "man_shirt5": ("man_shirt", dict(shirt=("#8e8e8e", "colours", ("#b04a38", "#3b6a92", "#c89a48", "#4a7a5e", "#c9c2b0", "#6d4a72"), 17), trousers="#4a4238", hair="#8f8c86", skin="light", height=1.75)),
     "man_hoodie2": ("man_hoodie", dict(hoodie="#6c6e70", pocket="#6c6e70", hood="#6c6e70", trousers="#17181b", hair="#3a2a1c", skin="warm", shoes="#2b2b2c", height=1.75)),
     "man_hoodie3": ("man_hoodie", dict(hoodie="#3e4636", pocket="#3e4636", hood="#3e4636", trousers="#37332c", hair="#0e0b09", skin="olive", shoes="#4a3a2a", height=1.81)),
     "man_teen2": ("man_teen", dict(shirt="#3b4148", trousers="#22252b", hair="#120e0b", skin="olive", height=1.68)),
@@ -191,13 +193,24 @@ def level(q):
     return 1.0 if not q["tex"] else {"hair": .35, "leather": .4}.get(q["kind"], .5)
 
 
+def many_colours(tex, tag, colours, n=9):
+    """A copy of a part's grey picture with coloured bands both ways (a shirt of many colours)."""
+    from PIL import Image
+    out = f"tex/{Path(tex).stem}_{tag}.jpg"; im = np.asarray(Image.open(LIB / tex).convert("RGB"), float) / 255; H, W = im.shape[:2]; y, x = np.mgrid[0:H, 0:W] / float(W); C = np.array([srgb(c) for c in colours]) / .5; k = len(C)
+    edge = lambda u: np.clip(np.abs(u % 1 - .5) * 2 * 9 - .5, 0, 1)[..., None]   # noqa: E731  a thin dark thread between the bands
+    a, b = C[np.floor(x * n * 2.2).astype(int) % k], C[(np.floor(y * n * 2.2).astype(int) * 2 + 1) % k]; col = (a * .55 + b * .45) * (.45 + .55 * edge(x * n * 2.2 + .5)) * (.45 + .55 * edge(y * n * 2.2 + .5))
+    Image.fromarray((np.clip(im ** 2.2 * col, 0, 1) ** (1 / 2.2) * 255).astype("u1")).save(LIB / out, quality=92); return out
+
+
 def variant(name, of=None, cols=None, height=None, **more):
     """A new actor from a finished one with other colours: cols = {part: '#rrggbb' or a skin tone}, a part's hem and lining follow it."""
     if of is None: of, cols = VARIANTS[name]
     cols = {**cols, **more}; height = cols.pop("height", height); z = dict(np.load(LIB / f"{of}.npz")); P = json.loads(str(z["parts"])); used = set()
     for q in P:
         for k, c in cols.items():
-            if q["name"] == k or q["name"] in (k + " hem", k + " lining", k + " collar"): q["col"] = [round(float(v) / level(q), 5) for v in srgb(SKIN.get(c, c))]; used.add(k)
+            if q["name"] == k or q["name"] in (k + " hem", k + " lining", k + " collar"): 
+                if isinstance(c, tuple): q["tex"], c = many_colours(q["tex"], *c[1:]), c[0]
+                q["col"] = [round(float(v) / level(q), 5) for v in srgb(SKIN.get(c, c))]; used.add(k)
     if set(cols) - used: raise SystemExit(f"{name}: no part {sorted(set(cols) - used)} in {of}: {sorted({q['name'] for q in P})}")
     z["parts"] = np.array(json.dumps(P))
     if height: k = np.float32(height / skin_height(z, P)); z["pos"] = z["pos"] * k; z["rest"] = z["rest"].copy(); z["rest"][:, :3, 3] *= k; z["height"] = z["height"] * k
