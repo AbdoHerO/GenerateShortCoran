@@ -467,15 +467,24 @@ def turn_out_from(p, c):
 
 
 # ------------------------------------------------------------------ robes, coats and what is sewn on them
-def robe(body, J, under=(), col="#0c0c0e", hem=None, ease=(.022, .035, .045), flare=(.07, .06), waves=(9, .014), grow=.05, frames=60, name="robe", side=.13, cuffs=False, high=None, tex=None, sleeve=1.0, waist=None, final=2, **sim):
-    """A long robe (thobe, djellaba, abaya, dress, coat) from the neck to the hem (height over the modelled ground). waist: (height, share) where a belt gathers it."""
+def robe(body, J, under=(), col="#0c0c0e", hem=None, ease=(.022, .035, .045), flare=(.07, .06), waves=(9, .014), grow=.05, frames=60, name="robe", side=.13, cuffs=False, high=None, tex=None, sleeve=1.0, waist=None, final=2, end=None, **sim):
+    """A long robe (thobe, djellaba, abaya, dress, coat) from the neck to the hem (height over the modelled ground). waist: (height, share) where a belt gathers it. end: the height of the
+    finished hem (the cloth stretches some 9 cm in the simulation; it is drawn back up to there)."""
     X = ab.rig().index; hem = J[X["foot_l"]][2] + .02 if hem is None else hem; high = high or neckline(J, .022, -.045); x, W, P, _ = shell(body, J, hem, ease=ease, flare=flare, waves=waves, smooth=18, skirt_side=side, high=high, sleeve=sleeve); wr = wrist_way(J)
     nk = J[X["neck_01"]]; pin = lambda q: np.clip(1.0 * ((np.hypot(q[:, 0], q[:, 1] - nk[1] + .01) < .125) & (q[:, 2] > nk[2] - .085)) + (sm(-.040, -.022, wr(q) - (sleeve - 1) * .25) if cuffs else 0), 0, 1)                      # noqa: E731
     if waist is not None: zb, k = waist; b = np.exp(-((x[:, 2] - zb) / .05) ** 2) * (np.abs(x[:, 0]) < .28); c = np.array([0, J[X["spine_01"]][1]]); x[:, :2] = c + (x[:, :2] - c) * (1 - (1 - k) * b)[:, None]; x = ac.push_out(x, mh(body), body_tris(), .006); pin0 = pin; pin = lambda q: np.clip(pin0(q) + (np.abs(q[:, 2] - zb) < .018) * (np.abs(q[:, 0]) < .28), 0, 1)     # noqa: E731
     y, W, P = dressed(x, W, P, J, body, under, grow=grow, frames=frames, pin=pin, final=final, **{**dict(mass=.3, stiff=12, bend=.12, dist=.005), **sim})
+    y = level_hem(y, P, J[X["pelvis"]][2] - .02, end) if end is not None else y
     y = soften(y, P, .6 * sm(J[X["pelvis"]][2] + .02, J[X["pelvis"]][2] - .08, y[:, 2]) * (np.abs(y[:, 0]) < .3), 8)
     y = soften(y, P, .85 * sm(.27, .33, np.abs(y[:, 0])) * (y[:, 2] > J[X["pelvis"]][2] - .02) * (1 - pin(y) * (np.abs(y[:, 0]) > .3)), 14); y = ac.push_out(y, mh(body), body_tris(), .006, .05, am.fan(P)[0]); y = even_edges(y, P)
     F, vt = world_uv(y, P, J); return [piece(name, y, W, P, F, vt, tex=tex or grain(), col=tuple(np.array(srgb(col)) / .5), rough=.92)]
+
+
+def level_hem(x, P, top, end):
+    """Draws the skirt (all below `top`) up or down so that its hem is level at the height `end`."""
+    from scipy.ndimage import gaussian_filter1d as g1
+    x = x.copy(); l = np.array(min(open_loops(P), key=lambda l: x[l][:, 2].mean())); c = x[l][:, :2].mean(0); az = lambda q: np.arctan2(q[:, 0] - c[0], q[:, 1] - c[1])                                # noqa: E731
+    o = np.argsort(az(x[l])); a = az(x[l])[o]; h = g1(x[l][o, 2], 1.0, mode="wrap"); m = (x[:, 2] < top) & (np.abs(x[:, 0]) < .45); z = np.interp(az(x[m]), a, h, period=2 * np.pi); x[m, 2] = top - (top - x[m, 2]) * (top - end) / (top - z); return x
 
 
 def clear_shoes(p, shoes, gap=.007, blend=14):

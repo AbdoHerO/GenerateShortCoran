@@ -99,13 +99,13 @@ def trousers_under(B, col): c, h = aw.wear("male_casualsuit01", B.b, {"trousers"
 
 def man_old():
     """An old Moroccan in a djellaba with its hood on the back."""
-    B = Body("olive", nose=.0055, age=.88, muscle=.30, weight=.50, height=.45); tr = trousers_under(B, "#4a4640"); s, h2 = aw.shoes("shoes03", B.b, "#5a3d22", top=.072); st = aw.stripes(); r = aw.robe(B.b, B.J, [], "#8a7a62", hem=B.floor + .125, ease=(.030, .045, .050), flare=(.05, .05), tex=st, side=.12, name="djellaba"); look = cloth("#8a7a62", st); z = B.at("neck_01")[2]
-    aw.clear_shoes(r[0], s); seam = aw.lay(r, np.linspace(-.006, .006, 4)[None] * np.ones((40, 1)), np.linspace(B.floor + .165, z - .055, 40)[:, None], "seam", .0010, .0012, .3, cloth("#5e5140")); hood = aw.hood_down(B.J, r[0], look, B.b)[:2]
+    B = Body("olive", nose=.0055, age=.88, muscle=.30, weight=.50, height=.45); tr = trousers_under(B, "#4a4640"); s, h2 = aw.shoes("shoes03", B.b, "#5a3d22", top=.072); st = aw.stripes(); r = aw.robe(B.b, B.J, [], "#8a7a62", hem=B.floor + .125, end=B.floor + .045, ease=(.030, .045, .050), flare=(.05, .05), tex=st, side=.12, name="djellaba"); look = cloth("#8a7a62", st); z = B.at("neck_01")[2]
+    aw.clear_shoes(r[0], s); seam = aw.lay(r, np.linspace(-.006, .006, 4)[None] * np.ones((40, 1)), np.linspace(B.floor + .075, z - .055, 40)[:, None], "seam", .0010, .0012, .3, cloth("#5e5140")); hood = aw.hood_down(B.J, r[0], look, B.b)[:2]
     return B, [B.skin(set(range(len(B.v))) & (B.under(wrist=.04) | h2)), thin(tr, B), s, aw.hair("short04", B.b, "#5d5a56")] + r + hood + [seam, aw.hem(r[0], .004, .03, lambda c: c[2] < z - .15)], 1.72
 
 
 def man_thobe():
-    B = Body("olive", nose=.0055, age=.56, muscle=.42, weight=.52, height=.55); tr = trousers_under(B, "#c9c6bd"); s, h2 = aw.shoes("shoes03", B.b, "#3a2718", top=.072); r = aw.robe(B.b, B.J, [], "#d4d2ca", hem=B.floor + .115, ease=(.022, .030, .024), flare=(.035, .04), waves=(9, .010), cuffs=True, name="thobe", high=aw.neckline(B.J, .034, -.030)); look = cloth("#d4d2ca"); z = B.at("neck_01")[2]
+    B = Body("olive", nose=.0055, age=.56, muscle=.42, weight=.52, height=.55); tr = trousers_under(B, "#c9c6bd"); s, h2 = aw.shoes("shoes03", B.b, "#3a2718", top=.072); r = aw.robe(B.b, B.J, [], "#d4d2ca", hem=B.floor + .115, end=B.floor + .050, ease=(.022, .030, .024), flare=(.035, .04), waves=(9, .010), cuffs=True, name="thobe", high=aw.neckline(B.J, .034, -.030)); look = cloth("#d4d2ca"); z = B.at("neck_01")[2]
     aw.clear_shoes(r[0], s); pl = aw.lay(r, np.linspace(-.015, .015, 6)[None] * np.ones((30, 1)), np.linspace(z - .33, z - .052, 30)[:, None], "placket", .0012, .0015, .3, look); co = aw.collar(r[0], B.J, look, stand=.030); hr = aw.hair("short01", B.b, "#15100d")
     return B, [B.skin(B.under(wrist=.03) | h2), thin(tr, B), s, hr] + r + [pl, co, aw.buttons([r[0], pl], [(0, q) for q in np.linspace(z - .30, z - .07, 4)], .005, "#b9b7af"), aw.hem(r[0], .004, .03, lambda c: c[2] < z - .15)], 1.78
 
@@ -119,24 +119,24 @@ def woman(tone, size=1.0, **k): return Body(tone, **{**dict(nose=.0035, gender=0
 
 
 def woman_scarf():
-    """A long buttoned coat and a headscarf that is tucked into its collar."""
+    """A long buttoned coat and a headscarf that lies on its shoulders."""
     B = woman("warm", age=.52, weight=.50, height=.5); tr = trousers_under(B, "#1f2024"); s, h2 = aw.shoes("shoes03", B.b, "#1c1512", top=.09); z = B.at("neck_01")[2]; w = B.at("spine_01")[2] + .03; col = "#5a4a3c"; look = cloth(col)
-    r = aw.robe(B.b, B.J, [], col, hem=B.floor + .20, ease=(.022, .028, .022), flare=(.05, .06), waves=(7, .012), cuffs=True, waist=(w, .93), name="coat", bend=.6, stiff=16, high=aw.neckline(B.J, .034, -.030)); sc = aw.scarf(B.J, [B.head()], r[0], cloth("#8c8274"), opening=(54, 47, 3), reach=(.085, .085), down=.02, room=lambda a, e: .005 + .010 * aw.sm(30, 80, e) + .018 * aw.sm(110, 170, np.abs(a)) * aw.sm(-25, 10, e) * aw.sm(60, 20, e))
-    pl = aw.lay(r, np.linspace(-.030, .038, 8)[None] * np.ones((46, 1)), np.linspace(B.floor + .215, z - .062, 46)[:, None], "placket", .0018, .0022, .12, look); belt = aw.girdle(r + [pl], B.J, w - .019, w + .019, cloth(col), lift=.005); co = aw.collar(r[0], B.J, look, stand=.034, fold=.050, open_=9, spread=.016, point=.012)
-    return B, [B.skin(B.face(.02) | h2), thin(tr, B), s] + r + [pl, belt, co, aw.buttons(r + [pl], [(.004, q) for q in np.linspace(B.floor + .55, z - .10, 6)], .0095, "#2e251d"), aw.hem(r[0], .004, .03, lambda c: c[2] < z - .15)] + sc, 1.66
+    r = aw.robe(B.b, B.J, [], col, hem=B.floor + .20, end=B.floor + .17, ease=(.022, .028, .022), flare=(.05, .06), waves=(7, .012), cuffs=True, waist=(w, .93), name="coat", bend=.6, stiff=16, high=aw.neckline(B.J, .034, -.030)); sc = aw.scarf(B.J, [B.head()], r[0], cloth("#8c8274"), opening=(54, 47, 3), reach=(.165, .155), grow=.05, down=.15)
+    pl = aw.lay(r, np.linspace(-.030, .038, 8)[None] * np.ones((46, 1)), np.linspace(B.floor + .215, z - .062, 46)[:, None], "placket", .0018, .0022, .12, look); belt = aw.girdle(r + [pl], B.J, w - .019, w + .019, cloth(col), lift=.002)
+    return B, [B.skin(B.face(.02) | h2), thin(tr, B), s] + r + [pl, belt, aw.buttons(r + [pl], [(.004, q) for q in np.linspace(B.floor + .55, z - .20, 5)], .0095, "#2e251d"), aw.hem(r[0], .004, .03, lambda c: c[2] < z - .15)] + sc, 1.66
 
 
 def woman_abaya():
-    B = woman("olive", age=.55, weight=.52, height=.5); tr = trousers_under(B, "#101012"); s, h2 = aw.shoes("shoes03", B.b, "#111010", top=.055); z = B.at("neck_01")[2]
-    r = aw.robe(B.b, B.J, [], "#101114", hem=B.floor + .035, ease=(.026, .045, .055), flare=(.08, .08), waves=(9, .018), name="abaya"); sc = aw.scarf(B.J, [B.head()], r[0], cloth("#17181c"), opening=(54, 47, 3), reach=(.185, .175), grow=.05, down=.22)
+    B = woman("olive", age=.55, weight=.52, height=.5); tr = trousers_under(B, "#101012"); s, h2 = aw.shoes("shoes03", B.b, "#111010", top=.078); z = B.at("neck_01")[2]
+    r = aw.robe(B.b, B.J, [], "#101114", hem=B.floor + .035, end=B.floor + .022, ease=(.026, .045, .055), flare=(.08, .08), waves=(9, .018), name="abaya"); sc = aw.scarf(B.J, [B.head()], r[0], cloth("#17181c"), opening=(54, 47, 3), reach=(.185, .175), grow=.05, down=.22)
     aw.clear_shoes(r[0], s, .016); return B, [B.skin(B.face(.04) | h2), thin(tr, B), s] + r + [aw.hem(r[0], .004, .03, lambda c: c[2] < z - .15)] + sc, 1.64
 
 
 def woman_1900():
     """Heavy, about 45: long dark dress with a high neck, belt, and a kerchief tied under the chin."""
     B = woman("light", age=.66, weight=.88, height=.5, cup=.5); tr = trousers_under(B, "#17161a"); s, h2 = aw.shoes("shoes03", B.b, "#14100e", top=.055); z = B.at("neck_01")[2]; w = B.at("spine_01")[2] + .035; col = "#33302f"; look = cloth(col)
-    r = aw.robe(B.b, B.J, [], col, hem=B.floor + .055, ease=(.016, .030, .014), flare=(.12, .13), waves=(11, .020), cuffs=True, waist=(w, .95), name="dress"); co = aw.collar(r[0], B.J, look, stand=.050, lean=.18); pl = aw.lay(r, np.linspace(-.012, .012, 5)[None] * np.ones((26, 1)), np.linspace(w + .02, z - .060, 26)[:, None], "placket", .001, .0015, .3, look)
-    belt = aw.girdle(r + [pl], B.J, w - .017, w + .017, cloth("#1d1b1b"), lift=.004); k = cloth("#6d6459"); sc = aw.scarf(B.J, [B.head()], r[0], k, opening=(60, 50, 6), reach=(.125, .125), grow=.03, down=.07)
+    r = aw.robe(B.b, B.J, [], col, hem=B.floor + .055, end=B.floor + .045, ease=(.016, .030, .014), flare=(.12, .13), waves=(11, .020), cuffs=True, waist=(w, .95), name="dress"); co = aw.collar(r[0], B.J, look, stand=.050, lean=.18); pl = aw.lay(r, np.linspace(-.012, .012, 5)[None] * np.ones((26, 1)), np.linspace(w + .02, z - .060, 26)[:, None], "placket", .001, .0015, .3, look)
+    belt = aw.girdle(r + [pl], B.J, w - .017, w + .017, cloth("#1d1b1b"), lift=.002); k = cloth("#6d6459"); sc = aw.scarf(B.J, [B.head()], r[0], k, opening=(60, 50, 6), reach=(.125, .125), grow=.03, down=.07)
     aw.clear_shoes(r[0], s, .012); return B, [B.skin(B.face(.02) | h2), thin(tr, B), s] + r + [co, pl, belt, aw.buttons(r + [pl], [(0, q) for q in np.linspace(w + .05, z - .075, 6)], .005, "#0f0e0e"), aw.hem(r[0], .004, .03, lambda c: c[2] < z - .15)] + sc, 1.63
 
 
@@ -146,7 +146,7 @@ def boy():
 
 
 def girl():
-    B = woman("light", age=.235, weight=.48, height=.5, cup=.0, size=1.32); tr = trousers_under(B, "#3a3a44"); s, h2 = aw.shoes("shoes05", B.b, "#5b5450", top=.10); z = B.at("neck_01")[2]; r = aw.robe(B.b, B.J, [], "#6a5a68", hem=B.floor + .30, ease=(.024, .034, .018), flare=(.08, .08), waves=(8, .016), cuffs=True, name="dress")
+    B = woman("light", age=.235, weight=.48, height=.5, cup=.0, size=1.32); tr = trousers_under(B, "#3a3a44"); s, h2 = aw.shoes("shoes05", B.b, "#5b5450", top=.10); z = B.at("neck_01")[2]; r = aw.robe(B.b, B.J, [], "#6a5a68", hem=B.floor + .30, end=B.floor + .24, ease=(.024, .034, .018), flare=(.08, .08), waves=(8, .016), cuffs=True, name="dress")
     sc = aw.scarf(B.J, [B.head()], r[0], cloth("#a89c90"), reach=(.16, .15), down=.14); return B, [B.skin(B.face(.02) | h2), tr.keep(tr.x[tr.tri][:, :, 2].max(1) < B.at("thigh_l")[2]), s] + r + [aw.hem(r[0], .004, .03, lambda c: c[2] < z - .15)] + sc, 1.32
 
 
@@ -173,8 +173,8 @@ VARIANTS = {
     "man_thobe2": ("man_thobe", dict(thobe="#a79a84", placket="#a79a84", collar="#a79a84", buttons="#7a6e5a", skin="brown", height=1.75)),
     "man_thobe3": ("man_thobe", dict(thobe="#4c5057", placket="#4c5057", collar="#4c5057", buttons="#2d3034", hair="#4c4a48", height=1.80)),
     "man_1900b": ("man_1900", dict(shirt="#8a8f94", waistcoat="#4b3b2c", placket="#4b3b2c", trousers="#2f2d2c", cap="#2f2e2e", visor="#2f2e2e", hair="#5c4a36", skin="light", height=1.71)),
-    "woman_scarf2": ("woman_scarf", dict(coat="#2f3f4a", placket="#2f3f4a", collar="#2f3f4a", belt="#2f3f4a", buttons="#141a1f", scarf="#b9aa98", skin="light", height=1.69)),
-    "woman_scarf3": ("woman_scarf", dict(coat="#6b2f33", placket="#6b2f33", collar="#6b2f33", belt="#6b2f33", buttons="#2a1214", scarf="#2b2a2d", skin="olive", height=1.62)),
+    "woman_scarf2": ("woman_scarf", dict(coat="#2f3f4a", placket="#2f3f4a", belt="#2f3f4a", buttons="#141a1f", scarf="#b9aa98", skin="light", height=1.69)),
+    "woman_scarf3": ("woman_scarf", dict(coat="#6b2f33", placket="#6b2f33", belt="#6b2f33", buttons="#2a1214", scarf="#2b2a2d", skin="olive", height=1.62)),
     "woman_abaya2": ("woman_abaya", dict(abaya="#2a2c3a", scarf="#5a5e70", skin="warm", height=1.61)),
     "woman_abaya3": ("woman_abaya", dict(abaya="#4d4037", scarf="#c3b6a2", skin="brown", height=1.67)),
     "woman_1900b": ("woman_1900", dict(dress="#4f4a52", placket="#4f4a52", collar="#4f4a52", scarf="#a59d92", height=1.60)),

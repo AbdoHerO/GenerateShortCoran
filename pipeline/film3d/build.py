@@ -123,6 +123,8 @@ def sheet(film, path, a):
     F = load(film); per = int(a[a.index("--per") + 1]) if "--per" in a else 1; im = []
     for i in pick(a, F):
         q = F.shots[i]
+        if not (eg.PLATES / q.set / q.plate / "meta.json").exists():
+            print(f"shot {i}: {q.set}/{q.plate} is not baked yet"); continue
         for k in range(per):
             t = q.t + q.d * ((k + .5) / per if per > 1 else .6); F.draw(t); m = Image.fromarray(F.E.read()).resize((640, 360), Image.LANCZOS); ImageDraw.Draw(m).text((8, 6), f"{i}  {t:.1f}s  {q.set}/{q.plate}", fill="yellow"); im.append(m)
     n = 3; W = Image.new("RGB", (640 * n, 360 * -(-len(im) // n))); [W.paste(m, (j % n * 640, j // n * 360)) for j, m in enumerate(im)]; W.save(path, quality=88); print(path, len(im))

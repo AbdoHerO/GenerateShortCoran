@@ -100,6 +100,14 @@ def moon_disc(s, at, size, group="moon", power=2.0, col="#e6ecff"):
     n = 40; a = np.arange(n) * 2 * np.pi / n; at = np.array(at, float); d = at / np.linalg.norm(at); u = np.cross(d, [0, 0, 1]); u /= np.linalg.norm(u); v = np.cross(u, d); P = at + (np.cos(a)[:, None] * u + np.sin(a)[:, None] * v) * size; o = s.mesh("moon", P, [tuple(range(n))], None); s.glow(o, group, col, power); o.visible_diffuse = o.visible_glossy = o.visible_shadow = False; return o
 
 
+def tufts(s, pts, gz, layer="back", seed=1, h=(.12, .38), n=46, w=.16, cols=("#8a7a4e", "#5f6638"), name="grass"):
+    """Dry grass: a tuft of bent blades at every point, all in one mesh."""
+    r = np.random.default_rng(seed); P = np.repeat(np.array([(x, y, float(gz(x, y))) for x, y in pts]), n, 0); m = len(P); H = np.repeat(r.uniform(*h, len(pts)), n) * r.uniform(.45, 1.15, m); a, q = r.uniform(0, 6.283, m), w * r.uniform(0, 1, m) ** .7; B = P + np.stack([np.cos(a) * q, np.sin(a) * q, 0 * q - .015], -1); d = a + r.normal(0, .7, m); D = np.stack([np.cos(d), np.sin(d), 0 * d], -1) * (H * r.uniform(.12, .75, m))[:, None]; T = np.stack([-np.sin(d), np.cos(d), 0 * d], -1) * r.uniform(.0022, .0048, m)[:, None]; Z = np.array([0, 0, 1.0]); V = []
+    for k in (0, .5, 1.0):
+        c = B + D * k * k + Z * (H * (k - .18 * k * k))[:, None]; f = 1 - .85 * k; V += [c - T * f, c + T * f]
+    V = np.stack(V, 1).reshape(-1, 3); i = np.arange(m)[:, None] * 6; return s.add(fast(name, V, np.concatenate([i + [0, 1, 3, 2], i + [2, 3, 5, 4]]), leaf_mat(s, "grass" + cols[0] + cols[1], *cols, trans=.3)), layer)
+
+
 # ------------------------------------------------------------------ camp
 def tent(s, x, y, rz, col="#5d6b3a", layer="mid", w=1.25, d=1.15, h=1.35, gz=0.0, door=True, glow=None, seed=1):
     """A dome tent, its door towards -y before turning; glow = (group, energy): a lamp inside."""
@@ -205,7 +213,7 @@ def heap(s, x, y, z, w, d, h, mat, layer="back", seed=1, n=60):
     """A heap (nets, sand, cloth)."""
     r = np.random.default_rng(seed); u = np.linspace(-1, 1, n); U, V = np.meshgrid(u, u, indexing="ij"); q = np.clip(1 - U ** 2 - V ** 2, 0, 1) ** .6; Z = q * h
     for _ in range(12):
-        a, k, p = r.uniform(0, 3.14), r.uniform(5, 16), r.uniform(0, 6.3); Z += q * .10 * h * np.sin((U * math.cos(a) + V * math.sin(a)) * k + p + np.sin(V * 5 + p))
+        a, k, p = r.uniform(0, 3.14), r.uniform(5, 16), r.uniform(0, 6.3); Z += q * .055 * h * np.sin((U * math.cos(a) + V * math.sin(a)) * k + p + np.sin(V * 5 + p))
     P = np.stack([x + U * w / 2, y + V * d / 2, z + Z - .01], -1).reshape(-1, 3); i = np.arange(n - 1)[:, None] * n + np.arange(n - 1); s.add(fast("heap", P, np.stack([i, i + n, i + n + 1, i + 1], -1).reshape(-1, 4), mat, True), layer)
 
 

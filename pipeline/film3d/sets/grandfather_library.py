@@ -51,7 +51,7 @@ def build(s):
                     pile(s, X0 + .19, e + .12, z + .03, 2, 88, seed=i + k, w=.2, d=.2)
     [pile(s, x, y, z, n, a0, seed=q) for x, y, z, n, a0, q in ((-1.62, 1.28, 0, 7, 80, 3), (-1.35, 1.52, 0, 4, 20, 8), (-1.70, -1.25, 0, 5, 100, 5), (X0 + .17, -1.1, 2.86, 3, 90, 2), (X0 + .17, .9, 2.86, 4, 86, 6))]
     # sofas, table, rug, chest, lantern, small things
-    sofa(s, .62, Y1 - .02, 3.1, 0, seed=2, cushions=[(-1.1, "#1f4e46"), (.35, "#b9822e"), (1.0, "#1f4e46")]); sofa(s, X1 - .02, -.15, 2.4, -90, seed=3, cushions=[(-.8, "#b9822e"), (.5, "#7a2420")]); rug(s, -.15, -.25, 1.75, 2.7, 0); z = tray_table(s, .72, .42, rz=25)
+    sofa(s, .62, Y1 - .02, 3.1, 0, seed=2, cushions=[(-1.1, "#1f4e46"), (.35, "#b9822e"), (1.0, "#1f4e46")]); sofa(s, X1 - .02, -.15, 2.4, -90, seed=3, cushions=[(-.8, "#b9822e"), (.5, "#7a2420")]); rug(s, -.15, -.25, 1.75, 2.7, 0); z = tray_table(s, .72, .42, "table", rz=25)
     chest(s, .15, -1.62, 0, 180); pile(s, -.02, -1.62, .60, 3, 170, seed=11); s.put("brass_vase_01", .42, -1.66, .60, h=.24); s.put("vintage_oil_lamp", 1.86, 1.55, .40 + .0, h=.40) if False else None
     lantern(s, .30, .62, 1.92, "lamp", 34, chain=H - .14, r=.17, h=.50); slab(s, (.34, .34, .52), (-1.05, 1.66, 0), 0, cedar, bevel=.008); s.put("vintage_oil_lamp", -1.05, 1.66, .52, h=.36); s.lamp("lamp", (-1.05, 1.60, .92), 10, "#ffae5c", size=.05)
     s.put("fancy_picture_frame_01", 2.17, -.2, 1.62, rz=-90, h=.55); s.put("ornate_mirror_01", 2.16, -1.05, 1.55, rz=-90, h=.75) if False else None; s.put("vintage_grandfather_clock_01", 1.82, -1.62, 0, rz=180 + 30, h=1.95) if False else None

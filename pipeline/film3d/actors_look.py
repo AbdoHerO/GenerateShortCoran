@@ -56,6 +56,7 @@ uniform sampler2D tex; uniform sampler2DShadow sh; uniform vec3 col, eye, L; uni
 void main() {
   vec4 a = has > 0 ? texture(tex, t) : vec4(1); if (cut > 0 && a.a < .45) discard;
   vec3 c = has > 0 ? pow(a.rgb, vec3(2.2)) * col : col, V = normalize(eye - w), N = normalize(n); if (!gl_FrontFacing) { N = -N; c *= .55; }
+  vec3 G = normalize(cross(dFdx(w), dFdy(w))); if (dot(G, V) < 0.) G = -G; if (mode != 3) N = normalize(mix(G, N, smoothstep(.25, .85, dot(N, G))));   // skinned normals of a skirt may point away from the way the cloth now faces
   if (mode == 1) { o = vec4(N * .5 + .5, 1); return; } if (mode == 2) { o = vec4(gl_FrontFacing ? vec3(.2, .7, .3) : vec3(1, .1, .1), 1); return; }
   vec3 q = s.xyz / s.w * .5 + .5; float k = 0.; vec2 px = 1. / vec2(textureSize(sh, 0)); for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) k += texture(sh, vec3(q.xy + vec2(i, j) * px * 1.3, q.z - .0012)); k /= 25.; if (any(lessThan(q.xy, vec2(.003))) || any(greaterThan(q.xy, vec2(.997))) || q.z > .999) k = 1.;
   vec3 H = normalize(L + V); float nl = max(dot(N, L), 0.), nh = max(dot(N, H), 0.), r2 = pow(rough, 4.), d = nh * nh * (r2 - 1.) + 1.; float sp = r2 / (3.1416 * d * d) * .04 * .25 * 3.;

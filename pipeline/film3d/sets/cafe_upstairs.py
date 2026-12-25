@@ -12,7 +12,7 @@ PROBES = [(x, y) for x in (-2.4, -.9, .4, 1.6, 2.6) for y in (-1.9, -.6, .7, 1.9
 
 
 def build(s):
-    wall = s.pbr("white_rough_plaster", 2.2, "#c9bfa6", key="cafewall"); s.room(-3.3, -2.7, 3.3, 2.8, 3.0, wall=wall, floor=s.pbr("old_mosaic_floor", 1.6, "#a89a86", key="cafefloor", rough=.32), holes={"n": [(.75, 5.85, .0, 2.55)], "s": [(4.95, 6.35, 0, 2.3)]}, skirting=None)
+    wall = s.pbr("painted_plaster_wall", 2.4, "#cbbd9c", key="cafewall"); s.room(-3.3, -2.7, 3.3, 2.8, 3.0, wall=wall, floor=s.pbr("old_mosaic_floor", 1.6, "#a89a86", key="cafefloor", rough=.32), holes={"n": [(.75, 5.85, .0, 2.55)], "s": [(4.95, 6.35, 0, 2.3)]}, skirting=None)
     z = s.pbr("square_tiles", .8, "#3f7d74", key="cafetile", rough=.2); s.box(-3.3, -2.7, 0, -3.285, 2.8, 1.15, z); s.box(3.285, -2.7, 0, 3.3, 2.8, 1.15, z); s.box(-1.55, -2.7, 0, 3.3, -2.685, 1.15, z); w2 = s.plain("cafewood", "#5a3a24", .45); s.box(-1.55, -2.68, 1.15, 3.28, -2.64, 1.2, w2); [s.box(min(a, a + .04 * g), -2.68, 1.15, max(a, a + .04 * g), 2.78, 1.2, w2) for a, g in ((-3.29, 1), (3.29, -1))]
     for x in (-2.48, -.02, 2.48):                                   # posts and the rail of the opening
         slab(s, (.14, .14, 2.55), (x, 2.86, 0), 0, w2, "back", .01)
@@ -26,7 +26,7 @@ def build(s):
     for x, y in ((.85, 1.42), (-1.75, 1.55), (-.2, -1.0)):
         s.put("hanging_industrial_lamp", x, y, 1.98, h=1.02); s.lamp("bulbs", (x, y, 1.94), 34, "#ffb872", size=.05)
     # the stairs come up through the opening of the south wall (x -3.05 .. -1.65)
-    m = s.pbr("marble_01", 1.3, "#a99d8b", key="cstep", rough=.35); [s.box(-3.1, -2.82 - (i + 1) * .27, -.19 * (i + 1) - .25, -1.6, -2.82 - i * .27, -.19 * (i + 1), m, bevel=.008) for i in range(9)]; hw = s.pbr("white_rough_plaster", 2.2, "#b3a68c", key="stairwall"); s.box(-3.25, -5.6, -2.5, -3.1, -2.82, 3.0, hw); s.box(-1.6, -5.6, -2.5, -1.45, -2.82, 3.0, hw); s.box(-3.25, -5.7, -2.5, -1.45, -5.6, 3.0, hw); s.box(-3.25, -5.7, 2.3, -1.45, -2.82, 2.4, s.plain("ceil", "#cfcac0", .9)); s.box(-3.3, -5.7, -2.1, -1.45, -5.0, -1.9, m); s.lamp("bulbs", (-2.35, -4.6, 1.6), 26, "#ffb872", size=.06)
+    m = s.pbr("marble_01", 1.3, "#a99d8b", key="cstep", rough=.35); [s.box(-3.1, -2.82 - (i + 1) * .27, -.19 * (i + 1) - .25, -1.6, -2.82 - i * .27, -.19 * (i + 1), m, bevel=.008) for i in range(9)]; hw = s.pbr("painted_plaster_wall", 2.4, "#b9a888", key="stairwall"); s.box(-3.25, -5.6, -2.5, -3.1, -2.82, 3.0, hw); s.box(-1.6, -5.6, -2.5, -1.45, -2.82, 3.0, hw); s.box(-3.25, -5.7, -2.5, -1.45, -5.6, 3.0, hw); s.box(-3.25, -5.7, 2.3, -1.45, -2.82, 2.4, s.plain("ceil", "#cfcac0", .9)); s.box(-3.3, -5.7, -2.1, -1.45, -5.0, -1.9, m); s.lamp("bulbs", (-2.35, -4.6, 1.6), 26, "#ffb872", size=.06)
     # roofs and the sea
     r = np.random.default_rng(12); R = [s.pbr("white_rough_plaster", 3.0, c, key="roof" + c) for c in ("#d6cdb9", "#c2b59b", "#b9a88c", "#cfc3b4")]; dk = s.plain("hw", "#23282c", .3)
     for i in range(80):
