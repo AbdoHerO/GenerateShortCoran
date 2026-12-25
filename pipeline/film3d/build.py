@@ -75,6 +75,10 @@ def pick(a, F):
 
 def frames(film, a):
     """One worker: takes the next shot nobody works on."""
+    try:                                                          # the kernel shares the processor between sessions first: `nice` alone does nothing
+        Path("/proc/self/autogroup").write_text("-8")
+    except OSError:
+        pass
     F = load(film); d = out(film) / "shots"; n = 0; t0 = time.time()
     for i in pick(a, F):
         lock = d / f"{i:03d}.lock"
@@ -99,8 +103,27 @@ def frames(film, a):
     print(f"worker done: {n} frames in {(time.time() - t0) / 60:.1f} min", flush=True)
 
 
+def names(film, F=None):
+    """Fast (no places needed): every movement, thing, grip and person of the film exists."""
+    F = F or load(film, gl=False); bad = []
+    from script import Moves
+    grips = json.loads((Path(__file__).parent / "grips.json").read_text())
+    for i, q in enumerate(F.shots):                               # the names, before any place is baked
+        for a in q.actors:
+            for d in a.do:
+                try:
+                    Moves.get(d[1], a.kind)
+                except KeyError as x:
+                    bad.append(f"shot {i} ({q.t:.1f} s) {a.name}: {x}")
+            for v in a.hold.values():
+                th, gr = v if isinstance(v, (tuple, list)) and len(v) == 2 else (v, v); bad += [f"shot {i} ({q.t:.1f} s): no thing {th!r}"] if isinstance(th, str) and not (eg.LIB / f"{th}.npz").exists() else []; bad += [f"shot {i} ({q.t:.1f} s): no grip {gr!r}"] if isinstance(gr, str) and gr not in grips else []
+        bad += [f"shot {i} ({q.t:.1f} s): no {n!r} in the library" for n in {a.name for a in q.actors} | {t.name for t in q.things} if not (eg.LIB / f"{n}.npz").exists()]
+    return bad
+
+
 def check(film):
     F = load(film); bad = []; L = [q.d for q in F.shots]
+    bad += names(film, F)
     for i, q in enumerate(F.shots):
         p = ROOT / "data/film3d/plates" / q.set / q.plate / "meta.json"
         if not p.exists():
@@ -123,6 +146,8 @@ def sheet(film, path, a):
     F = load(film); per = int(a[a.index("--per") + 1]) if "--per" in a else 1; im = []
     for i in pick(a, F):
         q = F.shots[i]
+        if not (eg.PLATES / q.set / q.plate / "meta.json").exists():
+            print(f"shot {i}: {q.set}/{q.plate} is not baked yet"); continue
         for k in range(per):
             t = q.t + q.d * ((k + .5) / per if per > 1 else .6); F.draw(t); m = Image.fromarray(F.E.read()).resize((640, 360), Image.LANCZOS); ImageDraw.Draw(m).text((8, 6), f"{i}  {t:.1f}s  {q.set}/{q.plate}", fill="yellow"); im.append(m)
     n = 3; W = Image.new("RGB", (640 * n, 360 * -(-len(im) // n))); [W.paste(m, (j % n * 640, j // n * 360)) for j, m in enumerate(im)]; W.save(path, quality=88); print(path, len(im))
@@ -146,9 +171,22 @@ def join(film, a):
     q = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,duration,nb_frames", "-of", "json", str(v)], capture_output=True, text=True).stdout)["streams"]; print(v, q); assert abs(float(q[0]["duration"]) - F.duration) < .2 and abs(float(q[1]["duration"]) - F.duration) < .3, "picture and sound differ in length"; print("JOINED", v, f"{v.stat().st_size / 1e6:.0f} MB")
 
 
+def sample(film, a):
+    """A part of the film with its sound: build.py sample k02 --shots 0-17 → out/film3d/k02/sample.mp4 (faded at both ends)."""
+    import sound
+    F = load(film); d = out(film); I = pick(a, F); files = [d / "shots" / f"{i:03d}_{mark(F, i)}.mp4" for i in I]; no = [i for i, f in zip(I, files) if not f.exists()]
+    if no:
+        raise SystemExit(f"FAILED: not drawn: {no}")
+    w = d / "sound.wav"
+    if "--keep-sound" not in a or not w.exists():
+        print(sound.mix(F, ROOT / F.F["audio"], w))
+    t0 = F.shots[I[0]].t; t1 = F.shots[I[-1] + 1].t if I[-1] + 1 < len(F.shots) else F.duration; L = t1 - t0; (d / "slist.txt").write_text("".join(f"file '{f}'\n" for f in files)); v = d / "sample.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(d / "slist.txt"), "-ss", f"{t0:.3f}", "-t", f"{L:.3f}", "-i", str(w), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", f"afade=t=out:st={L - 1.2:.2f}:d=1.2", "-c:a", "aac", "-b:a", "192k", "-t", f"{L:.3f}", "-movflags", "+faststart", str(v)], check=True); print("SAMPLE", v, f"{L:.1f}s {v.stat().st_size / 1e6:.0f} MB")
+
+
 if __name__ == "__main__":
     mode, film, *a = sys.argv[1:]
     if mode == "frames" and "--jobs" in a:
         n = int(a[a.index("--jobs") + 1]); d = out(film) / "shots"; [f.unlink() for f in d.glob("*.lock") if not Path(f"/proc/{f.read_text() or 0}").exists()]; k = a.index("--jobs"); rest = a[:k] + a[k + 2:]
         P = [subprocess.Popen([sys.executable, "-X", "utf8", __file__, "frames", film, *rest]) for _ in range(n)]; r = [p.wait() for p in P]; print("FRAMES", film, "OK" if not any(r) else f"FAILED {r}", flush=True); sys.exit(any(r))
-    dict(frames=lambda: frames(film, a), check=lambda: sys.exit(not check(film)), sheet=lambda: sheet(film, a[0], a), voice=lambda: voice(film), join=lambda: join(film, a))[mode]()
+    dict(frames=lambda: frames(film, a), check=lambda: sys.exit(not check(film)), names=lambda: print(*(names(film) or ['NAMES OK']), sep=chr(10)), sheet=lambda: sheet(film, a[0], a), voice=lambda: voice(film), join=lambda: join(film, a), sample=lambda: sample(film, a))[mode]()

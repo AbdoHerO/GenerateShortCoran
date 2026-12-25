@@ -55,7 +55,7 @@ def doorway(s, x, y, w=.94, h=2.08, axis="x", col="#6b5644", layer="back", t=.12
     m = s.plain("dframe" + col, col, .55)
     for dx in (-w / 2 - .04, w / 2 + .04):
         slab(s, (.09, t + .06, h + .08) if axis == "x" else (t + .06, .09, h + .08), (x + dx, y, 0) if axis == "x" else (x, y + dx, 0), 0, m, layer, .006)
-    slab(s, (w + .17, t + .06, .09) if axis == "x" else (t + .06, w + .17, .09), (x, y, h), 0, m, layer, .006)
+    slab(s, (w + .19, t + .076, .10) if axis == "x" else (t + .076, w + .19, .10), (x, y, h), 0, m, layer, .006)      # a little bigger than the posts: two faces in one plane turn black
 
 
 def books(s, x0, x1, y, z, rz=0, layer="back", seed=1, h=(.17, .27), d=.17, palette=("#5a2a22", "#23384a", "#3f4a2c", "#7a6238", "#2b2422", "#8a7f6a", "#432a44"), at=(0, 0)):

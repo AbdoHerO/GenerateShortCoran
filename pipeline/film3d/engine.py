@@ -94,6 +94,9 @@ FS_BOK = HEAD + """in vec2 uv; out vec4 o; uniform sampler2D s; uniform vec2 px;
 void main(){ vec4 c0 = texture(s, uv); vec3 c = c0.rgb; float w = 1., R = maxc, near_ = 0.; if (R < .6) { o = c0; return; }
   for (int i = 1; i < 22; i++) { float a = float(i) * 2.399963, l = sqrt(float(i) / 21.) * R; vec4 q = texture(s, uv + vec2(cos(a), sin(a)) * l * px); float cc = q.a > c0.a + .5 ? abs(q.a) : min(abs(q.a), abs(c0.a) + .3); float k = smoothstep(l - 1., l + 1., cc); if (q.a > c0.a + .5) near_ = max(near_, k * clamp(q.a / R, 0., 1.)); c += q.rgb * k; w += k; }
   o = vec4(c / w, max(abs(c0.a), near_ * R)); }"""
+# closes the small gaps between the samples of the big blur
+FS_BOK2 = HEAD + """in vec2 uv; out vec4 o; uniform sampler2D s; uniform vec2 px; void main(){ vec4 c0 = texture(s, uv); float R = min(c0.a, 17.) * .24; if (R < .55) { o = c0; return; } vec3 c = c0.rgb; float w = 1.;
+  for (int i = 0; i < 7; i++) { float a = float(i) * .8976 + .4; vec4 q = texture(s, uv + vec2(cos(a), sin(a)) * R * (i % 2 == 0 ? 1. : .6) * px); float k = smoothstep(.2, .7, q.a / max(c0.a, .01)); c += q.rgb * k; w += k; } o = vec4(c / w, c0.a); }"""
 FS_BLUR = HEAD + "in vec2 uv; out vec4 o; uniform sampler2D s; uniform vec2 d; void main(){ o = texture(s, uv) * .227027 + (texture(s, uv + d * 1.384615) + texture(s, uv - d * 1.384615)) * .316216 + (texture(s, uv + d * 3.230769) + texture(s, uv - d * 3.230769)) * .070270; }"
 FS_BRIGHT = HEAD + "in vec2 uv; out vec4 o; uniform sampler2D s; uniform float th; void main(){ vec3 c = texture(s, uv).rgb; float l = max(c.r, max(c.g, c.b)); o = vec4(c * smoothstep(th, th * 3., l), 1); }"
 # light in the air: how much of a lamp's beam lies on the way of the eye (the beam knows the window, the blind and the actors)
@@ -175,19 +178,36 @@ class Place:
             i = m["layers"][k]; w, h = i["w"], i["h"]
             if i.get("sky"):
                 s.sky = (g.texture((w, h), 3, rd(f"sky_{i['groups'][0]}", "f2").reshape(h, w, 3)[::-1].tobytes(), dtype="f2"), i["groups"][0]); continue
-            a = rd(f"{k}_a", "u1").reshape(h, w); q = rd(f"{k}_z", "f4").reshape(h, w); nx, ny = w // 5, h // 5; X, Y = np.meshgrid(np.linspace(0, 1, nx + 1), np.linspace(0, 1, ny + 1))
-            iq = q[np.clip((Y * h).astype(int), 0, h - 1), np.clip((X * w).astype(int), 0, w - 1)]; z = m["near"] / np.maximum(iq, 1e-6); P = s.p + z[..., None] * (s.f + ((X * 2 - 1) * T[0])[..., None] * s.r + ((1 - Y * 2) * T[1])[..., None] * s.u)
-            ii = np.arange(ny)[:, None] * (nx + 1) + np.arange(nx); F = np.stack([ii, ii + 1, ii + nx + 1, ii + 1, ii + nx + 2, ii + nx + 1], -1).reshape(-1, 6)
             from scipy import ndimage as nd
-            am = nd.maximum_filter(a, 7)[np.clip(((np.arange(ny) + .5) * h / ny).astype(int), 0, h - 1)][:, np.clip(((np.arange(nx) + .5) * w / nx).astype(int), 0, w - 1)].ravel() > 4; F = F[am]
-            v = np.concatenate([P, X[..., None], 1 - Y[..., None]], -1).astype("f4"); full = bool(a.min() > 250)
-            s.layers.append({"name": k, "groups": i["groups"], "wh": (w, h), "va": g.vertex_array(E.p_set, [(g.buffer(v.tobytes()), "3f 2f", "p", "t")], g.buffer(F.astype("u4").tobytes())), "full": full, "A": None if full else g.texture((w, h), 1, a[::-1].tobytes()), "tex": {}})
+            a = rd(f"{k}_a", "u1").reshape(h, w); q = rd(f"{k}_z", "f4").reshape(h, w); full = bool(a.min() > 250); near_, fill, qa, qb = s.split(q, a)
+            def relief(q, a, n=5):
+                nx, ny = w // n, h // n; X, Y = np.meshgrid(np.linspace(0, 1, nx + 1), np.linspace(0, 1, ny + 1)); iq = q[np.clip((Y * h).astype(int), 0, h - 1), np.clip((X * w).astype(int), 0, w - 1)]; z = m["near"] / np.maximum(iq, 1e-6)
+                P = s.p + z[..., None] * (s.f + ((X * 2 - 1) * T[0])[..., None] * s.r + ((1 - Y * 2) * T[1])[..., None] * s.u); ii = np.arange(ny)[:, None] * (nx + 1) + np.arange(nx); F = np.stack([ii, ii + 1, ii + nx + 1, ii + 1, ii + nx + 2, ii + nx + 1], -1).reshape(-1, 6)
+                am = nd.maximum_filter(a, 7)[np.clip(((np.arange(ny) + .5) * h / ny).astype(int), 0, h - 1)][:, np.clip(((np.arange(nx) + .5) * w / nx).astype(int), 0, w - 1)].ravel() > 4
+                return g.vertex_array(E.p_set, [(g.buffer(np.concatenate([P, X[..., None], 1 - Y[..., None]], -1).astype("f4").tobytes()), "3f 2f", "p", "t")], g.buffer(F[am].astype("u4").tobytes()))
+            one = {"name": k, "groups": i["groups"], "wh": (w, h), "va": relief(qa, a), "full": full, "A": None if full else g.texture((w, h), 1, a[::-1].tobytes()), "fill": fill, "near": None}
+            if near_ is not None:                                 # what stands in front of something far behind it: a second skin with a clean edge
+                b = np.minimum(a, (nd.gaussian_filter(near_.astype("f4"), .8) * 255).astype("u1")); one["near"] = {"va": relief(qb, b), "A": g.texture((w, h), 1, np.ascontiguousarray(b[::-1]).tobytes()), "full": False}
+            s.layers.append(one)
         L = json.loads((PLATES / name / "lights.json").read_text()) if (PLATES / name / "lights.json").exists() else {"groups": [], "lights": [], "floor": 0}; s.lights, s.groups, s.floor = L["lights"], L["groups"], L["floor"]; s.screens = L.get("screens", {}); s.exposure = m["exposure"]
         f = PLATES / name / "probes.npz"; s.probe = dict(np.load(f)) if f.exists() else None; s.maps = {}
         for i, l in enumerate(s.lights):
             f = PLATES / name / f"light{i}.npz"
             if f.exists():
                 z = np.load(f); D = z["d"].astype("f4"); s.maps[i] = (g.texture(D.shape[::-1], 1, D[::-1].tobytes(), dtype="f4"), z["m"], z["eye"]); s.maps[i][0].filter = (moderngl.NEAREST, moderngl.NEAREST)
+
+    @staticmethod
+    def split(q, a, D=56, k=1.12):
+        """The edges where the depth jumps: (mask of the near side within D pixels, index of the colour the far side gets there, depth of the far skin, depth of the near skin)."""
+        from scipy import ndimage as nd
+        q = nd.grey_closing(q, 7)                                 # slits thinner than a cell stay painted on their surface
+        hi, lo = nd.maximum_filter(q, 3), nd.minimum_filter(q, 3); E = (hi > lo * k) & (nd.minimum_filter(a, 3) > 200)
+        if E.mean() < 2e-4:
+            return None, None, q, q
+        mid = np.sqrt(hi * np.maximum(lo, 1e-6)); d, (y, x) = nd.distance_transform_edt(~E, return_indices=True); near = (d < D) & (q > mid[y, x]) & (a > 100); far = ~near & (a > 200); own = np.arange(q.size).reshape(q.shape)
+        y, x = nd.distance_transform_edt(~far, return_distances=False, return_indices=True); i = y * q.shape[1] + x; near &= q.ravel()[i] < q * .97; fill = np.where(near, i, own).astype("i4")
+        d, (y, x) = nd.distance_transform_edt(~near, return_indices=True); near |= (d < 16) & (q > q[y, x] * .96) & (a > 100)      # the two skins overlap where the surface goes on: no crack
+        y, x = nd.distance_transform_edt(~near, return_distances=False, return_indices=True); return near, fill, q.ravel()[fill], q[y, x]
 
     def pictures(s, E, levels, moving):
         """Per layer: [(texture, colour factor, group)]: what never changes during the shot is mixed once, the rest stays apart."""
@@ -197,14 +217,16 @@ class Place:
                 q.release()
             made, out = [], []
             for L in s.layers:
-                w, h = L["wh"]; base = np.zeros((h, w, 3), np.float32); li = []
+                w, h = L["wh"]; base = np.zeros((h, w, 3), np.float32); li, ln = [], []; two = L["near"] is not None
+                def tex(a, f=False):
+                    t = E.gl.texture((w, h), 3, np.ascontiguousarray((a.reshape(-1, 3)[L["fill"]] if f else a)[::-1]).astype("f2").tobytes(), dtype="f2"); made.append(t); return t
                 for grp in L["groups"]:
                     a = s.rd(f"{L['name']}_{grp}", "f2").reshape(h, w, 3)
                     if grp in moving:
-                        t = E.gl.texture((w, h), 3, a[::-1].tobytes(), dtype="f2"); made.append(t); li.append((t, grp))
+                        li.append((tex(a, two), grp)); two and ln.append((tex(a), grp))
                     else:
                         base += a * np.array(levels.get(grp, (1, 1, 1)), np.float32)
-                t = E.gl.texture((w, h), 3, base[::-1].astype("f2").tobytes(), dtype="f2"); made.append(t); out.append([(t, None)] + li)
+                out.append([(tex(base, two), None)] + li); L["near_li"] = [(tex(base), None)] + ln if two else None
             s.pics = {"key": key, "tex": made, "out": out}
         return s.pics["out"]
 
@@ -221,7 +243,7 @@ class Engine:
         s.gl = g = moderngl.create_context(standalone=True, backend="egl"); s.w, s.h = size; g.enable(moderngl.DEPTH_TEST)
         P = lambda v, f, **k: g.program(vertex_shader=v, fragment_shader=f, **k)   # noqa: E731
         s.p_set, s.p_act, s.p_dep = P(VS_SET, FS_SET), P(VS_ACT, FS_ACT), P(VS_DEP, FS_DEP); s.p_skin = g.program(vertex_shader=VS_SKIN, varyings=["op", "on"])
-        s.q = g.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes()); s.pp = {k: P(VS_FULL, f) for k, f in dict(sky=FS_SKY, down=FS_DOWN, bok=FS_BOK, blur=FS_BLUR, bright=FS_BRIGHT, air=FS_AIR, final=FS_FINAL, edge=FS_EDGE, text=FS_TEXT).items()}
+        s.q = g.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes()); s.pp = {k: P(VS_FULL, f) for k, f in dict(sky=FS_SKY, down=FS_DOWN, bok=FS_BOK, bok2=FS_BOK2, blur=FS_BLUR, bright=FS_BRIGHT, air=FS_AIR, final=FS_FINAL, edge=FS_EDGE, text=FS_TEXT).items()}
         s.vq = {k: g.vertex_array(p, [(s.q, "2f", "a")]) for k, p in s.pp.items()}
         for p in [s.p_set, s.p_act, *s.pp.values()]:                 # fixed places of the pictures
             for i, n in enumerate(["G0", "G1", "G2", "G3", "A", "T", "S0", "S1", "D0", "D1", "D2", "NZ", "s", "b", "g0", "g1", "air", "lut", "dz"]):
@@ -296,6 +318,8 @@ class Engine:
         g.enable(moderngl.BLEND); g.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA, moderngl.ONE, moderngl.ONE
         for L_, li in zip(pl.layers, pics):
             layer(L_, li)
+            if L_["near"]:
+                layer(L_["near"], L_["near_li"])
         g.disable(moderngl.BLEND)
         # --- the actors and the things
         P = s.p_act; P["VP"].write(VP); P["cp"] = tuple(p); shadows(P); P["ground"] = float(pl.floor); mp = [a for a in L if a["map"]][:3]
@@ -324,6 +348,9 @@ class Engine:
                     a[q].use(12); s.full("blur", fb[1 - q], d=((1 + n) / a[0].width, 0.0) if q == 0 else (0.0, (1 + n) / a[0].height))
         if maxc > .6:
             s.half[0].use(12); s.full("bok", s.fhalf[1], px=(1 / hw, 1 / hh), maxc=maxc)
+        far_ = 1
+        if maxc > 3:
+            s.half[1].use(12); s.full("bok2", s.fhalf[0], px=(1 / hw, 1 / hh)); far_ = 0
         fg = S.get("fog", 0.0); P = s.pp["air"]; s.main.use(12); s.nz.use(11); al = [a for a in L if a["k"] in (0, 1, 3) and a["l"].get("air", a["k"] != 0)][:3] if fg else []
         if fg or S.get("haze"):
             shadows(P); P["nL"] = len(al); mi = {}
@@ -340,7 +367,7 @@ class Engine:
         gk = json.dumps(S.get("grade", {}), sort_keys=True)
         if gk not in s.luts:
             c = _lut(S.get("grade")); t = s.gl.texture3d((33, 33, 33), 3, c.tobytes(), dtype="f4"); t.repeat_x = t.repeat_y = t.repeat_z = False; s.luts[gk] = t
-        s.main.use(12); s.half[1].use(13); s.qt[0][0].use(14); s.qt[1][0].use(15); s.air[0].use(16); s.luts[gk].use(17)
+        s.main.use(12); s.half[far_].use(13); s.qt[0][0].use(14); s.qt[1][0].use(15); s.air[0].use(16); s.luts[gk].use(17)
         s.full("final", s.fldr, hazeC=tuple(S.get("haze_col", (0.0, 0.0, 0.0))), maxc=maxc, bloom=S.get("bloom", .35), vig=S.get("vignette", .55), expo=S["exposure"], flash=S.get("flash", (0.0,) * 4)); s.ldr.use(12); s.nz.use(11)
         s.full("edge", s.out, px=(1 / s.w, 1 / s.h), grain=S.get("grain", .035), fade=S.get("fade", 1.0), seed=float(int(S["t"] * 24) % 97), gs=(s.w / 256 / 1.5, s.h / 256 / 1.5))
 

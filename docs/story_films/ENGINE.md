@@ -22,3 +22,8 @@ At most 30 000 vertices an actor, textures at most 1024 px. One skeleton for eve
 rest pose in MODEL space, as a quaternion (x, y, z, w): global rotation of bone b = q[f, b] * rest rotation; `<name>/p` f4 (F, 3) = the way of the pelvis from its rest place, divided by
 the leg length of the source; `<name>/fps`, `<name>/loop` (0/1), `<name>/speed` f4 (metres a second for a man of 1.75 m, 0 when he stays in place). The engine puts it on any actor:
 bone positions follow from the parents, the lengths of the actor are kept.
+
+## Speed: who gets the processor
+The kernel groups processes by session (`/proc/sys/kernel/sched_autogroup_enabled` = 1): `nice` only counts **inside** one session, so eight jobs in the
+background each take an eighth, whatever their nice. Give a whole job its place with `echo 12 > /proc/<pid>/autogroup` (19 = last, -20 = first). On 25 Dec
+2026 this made the drawing and the baking three times faster. Order: drawing -8, baking -6, looks 0, transcription and voice cleaning 10 to 19.

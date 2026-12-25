@@ -26,14 +26,13 @@ def turns(a, move, t, kind="moves"):
     B = len(a["parents"])
     if move in ("rest", ""): return np.tile([0, 0, 0, 1.0], (B, 1)), np.zeros(3)
     z = moves(kind); q, p = z[f"{move}/q"], z[f"{move}/p"]; fps, loop = float(z[f"{move}/fps"]), int(z[f"{move}/loop"]); n = len(q); f = t * fps
-    f = f % max(1, n - 1) if loop else min(f, n - 1); i = int(f); k = min(i + 1, n - 1); u = f - i
+    f = f % n if loop else min(f, n - 1); i = int(f); k = (i + 1) % n if loop else min(i + 1, n - 1); u = f - i                 # as in script.py: a loop goes from its last frame to its first
     return slerp(q[i].astype(float), q[k].astype(float), u), (p[i] * (1 - u) + p[k] * u) * leg(a)
 
 
 def leg(a):
-    r = a["rest"][:, :3, 3]; n = a["bones"]
-    if "thigh_l" not in n: return float(a["leg"]) if "leg" in a else 1.0
-    i = [n.index(x) for x in ("thigh_l", "calf_l", "foot_l")]; return float(np.linalg.norm(r[i[0]] - r[i[1]]) + np.linalg.norm(r[i[1]] - r[i[2]]))
+    """What the way of the pelvis is multiplied by (as in script.py): its height in the rest pose; for animals the height of the highest joint."""
+    r = a["rest"][:, 2, 3]; return float(r[a["bones"].index("pelvis")]) if "pelvis" in a["bones"] else float(r.max())
 
 
 def places(a, q, p):
@@ -57,6 +56,7 @@ uniform sampler2D tex; uniform sampler2DShadow sh; uniform vec3 col, eye, L; uni
 void main() {
   vec4 a = has > 0 ? texture(tex, t) : vec4(1); if (cut > 0 && a.a < .45) discard;
   vec3 c = has > 0 ? pow(a.rgb, vec3(2.2)) * col : col, V = normalize(eye - w), N = normalize(n); if (!gl_FrontFacing) { N = -N; c *= .55; }
+  vec3 G = normalize(cross(dFdx(w), dFdy(w))); if (dot(G, V) < 0.) G = -G; if (mode != 3) N = normalize(mix(G, N, smoothstep(.25, .85, dot(N, G))));   // skinned normals of a skirt may point away from the way the cloth now faces
   if (mode == 1) { o = vec4(N * .5 + .5, 1); return; } if (mode == 2) { o = vec4(gl_FrontFacing ? vec3(.2, .7, .3) : vec3(1, .1, .1), 1); return; }
   vec3 q = s.xyz / s.w * .5 + .5; float k = 0.; vec2 px = 1. / vec2(textureSize(sh, 0)); for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) k += texture(sh, vec3(q.xy + vec2(i, j) * px * 1.3, q.z - .0012)); k /= 25.; if (any(lessThan(q.xy, vec2(.003))) || any(greaterThan(q.xy, vec2(.997))) || q.z > .999) k = 1.;
   vec3 H = normalize(L + V); float nl = max(dot(N, L), 0.), nh = max(dot(N, H), 0.), r2 = pow(rough, 4.), d = nh * nh * (r2 - 1.) + 1.; float sp = r2 / (3.1416 * d * d) * .04 * .25 * 3.;
@@ -118,7 +118,7 @@ def sheet(out, cells, W=300, H=440, cols=8, mode=0):
     lk = Look(W, H); n = len(cells); cols = min(cols, n); rows = (n + cols - 1) // cols; im = Image.new("RGB", (cols * W, rows * H)); d = ImageDraw.Draw(im)
     for k, cell in enumerate(cells):
         s = cell.split(":") + [""] * 5; act, mv, t, yaw, view = s[0], s[1] or "rest", float(s[2] or 0), float(s[3] or 0), s[4] or "body"; a = load(act)
-        q, p = turns(a, mv, t, "moves" if "pelvis" in a["bones"] else "moves_animal"); x, nn, P = skin(a, q, p); r = axq([0, 0, 1], yaw); x, nn, P = qrot(r, x), qrot(r, nn), qrot(r, P)
+        q, p = turns(a, mv, t, "moves" if "pelvis" in a["bones"] else {"cat": "moves_cat", "horse": "moves_horse"}.get(act.rstrip("0123456789"), "moves_animal")); x, nn, P = skin(a, q, p); r = axq([0, 0, 1], yaw); x, nn, P = qrot(r, x), qrot(r, nn), qrot(r, P)
         h = float(a["height"]); lo, hi = x.min(0), x.max(0); mid = (lo + hi) / 2; b = a["bones"]
         if view == "head" and "head" in b: c = P[b.index("head")] + [0, 0, .09 * h / 1.75]; eye = c + np.array([.0, -1.5, .12]); fov = 17
         elif view == "top" and "spine_03" in b: c = P[b.index("spine_03")] + [0, 0, .02]; eye = c + np.array([.0, -2.6, .25]); fov = 24

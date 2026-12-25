@@ -1,0 +1,54 @@
+"""A dry valley outside the town at night: boulders, a thin stream that carries the moon, reeds, a flat stone to sit on, the lights of the town far away (film k03).
+Light groups: moon, night (the sky), town (warm windows and lamps far away)."""
+from kit import *
+from kit import _rot
+from kit_k03 import *
+
+EXPOSURE, FLOOR = 4.0, 0.0
+SEAT = (.35, .55)                                                   # the flat stone, .42 m high
+SHOTS = {
+    "wide": ((-3.6, -5.2, 1.55), (1.2, 6.5, 1.25), 44, 1.25),
+    "stone": ((2.35, -1.55, 1.15), (.15, .85, .78), 38, 1.28),
+}
+PROBES = [(x, y) for x in (-2.5, -1, .4, 1.8) for y in (-3.5, -1.5, .5, 2.5)] + [(.35, 5), (-1.5, 7)]
+CENTRE, RADIUS = [0, 1, .8], 9.0
+
+
+def ground(X, Y):
+    c = 2.2 + .9 * np.sin(Y * .28 + .6) + .35 * np.sin(Y * .8); d = X - c; z = -.42 * np.exp(-(d / 1.0) ** 2) + .10 * np.sin(X * 1.1 + Y * .5) * np.sin(Y * .9) * np.exp(-((X - .3) ** 2 + (Y - .4) ** 2) / 8 * 0) * .55 + np.clip((np.abs(d) - 4.5), 0, 99) ** 1.25 * .26 + .03 * np.sin(X * 5.1 + Y * 3) * np.sin(Y * 4.3 - X)
+    near = np.exp(-((X + .6) ** 2 / 5 + (Y + .8) ** 2 / 9)); return z * (1 - .8 * near)
+
+
+def build(s):
+    m = s.pbr("rocky_terrain_02", 3.2, "#c0a88c", key="wadi", bump=.7); field(s, ground, -26, 26, -10, 34, m, .22); field(s, lambda X, Y: -.30 + 0 * X, -4, 8, -10, 34, s.plain("stream", "#0a1216", .06), 1.0, name="water")
+    r = np.random.default_rng(6); g = lambda x, y: float(ground(np.array(x), np.array(y)))   # noqa: E731
+    slab(s, (.95, .62, .44), (SEAT[0], SEAT[1], -.02), 14, s.pbr("rocky_terrain_02", 1.2, "#cdb89c", key="seat", bump=.8), bevel=.07, name="seat stone")
+    pts = []
+    while len(pts) < 60:
+        x, y = float(r.uniform(-7, 8)), float(r.uniform(-7, 18)); c = 2.2 + .9 * math.sin(y * .28 + .6) + .35 * math.sin(y * .8)
+        if abs(x - c) < 1.7 or r.random() < .16:
+            if math.hypot(x - SEAT[0], y - SEAT[1]) > 1.1 and math.hypot(x + 3.6, y + 5.2) > 2.0 and math.hypot(x - 2.35, y + 1.55) > 1.0 and not (-1.6 < x < .9 and -4.5 < y < .2):
+                pts.append((x, y))
+    for i, (x, y) in enumerate(pts):
+        s.put(("namaqualand_boulder_02", "namaqualand_boulder_04", "namaqualand_boulder_05")[i % 3], x, y, g(x, y) - .10, rz=float(r.uniform(0, 360)), h=float(r.uniform(.18, .62)), tilt=(float(r.uniform(-14, 14)), float(r.uniform(-14, 14))))
+    for x, y in ((-1.7, 1.6), (-2.3, -.9), (.9, 3.2)):
+        s.put("namaqualand_stones_01", x, y, g(x, y) - .03, rz=float(r.uniform(0, 360)), h=.12)
+    # reeds along the water: bundles of thin leaves
+    V, F = [], []
+    for _ in range(1500):
+        y = float(r.uniform(-1.5, 24)); c = 2.2 + .9 * math.sin(y * .28 + .6) + .35 * math.sin(y * .8); x = c + float(r.choice((-1, 1))) * float(r.normal(1.25, .24)); k = math.sin(y * 1.7) + math.sin(y * .6 + 1)
+        if k < .15 or math.hypot(x - SEAT[0], y - SEAT[1]) < 1.0:
+            continue
+        h = float(r.uniform(.9, 2.1)); a = float(r.uniform(0, 6.28)); b = float(r.uniform(.05, .38)) * h; w = .011; zz = g(x, y) - .05; e, f = math.cos(a), math.sin(a); n = len(V); V += [(x - f * w, y + e * w, zz), (x + f * w, y - e * w, zz), (x + e * b * .35 + f * w * .8, y + f * b * .35 - e * w * .8, zz + h * .62), (x + e * b * .35 - f * w * .8, y + f * b * .35 + e * w * .8, zz + h * .62), (x + e * b, y + f * b, zz + h)]; F += [(n, n + 1, n + 2, n + 3), (n + 3, n + 2, n + 4)]
+    s.mesh("reeds", V, F, s.plain("reed", "#6a7040", .7)); scatter(s, "grass_medium_01", [(float(r.uniform(-6, 7)), float(r.uniform(-4, 14))) for _ in range(46)], (.7, 1.3), seed=5, gz=g, sink=.02)
+    s.put("dead_quiver_trunk", -2.6, 2.7, g(-2.6, 2.7) - .05, rz=40, h=.5); s.put("island_tree_02", -7.5, 11.0, g(-7.5, 11) - .1, rz=30, h=5.2)
+    # hills and the town: low houses with a few warm windows, a minaret's plain tower far away, lamps
+    hill = lambda X, Y: 1.0 + 3.2 * np.exp(-((X + 14) / 16) ** 2) + 2.3 * np.exp(-((X - 22) / 14) ** 2) + .5 * np.sin(X * .21 + Y * .1) + (Y - 60) * .05; field(s, hill, -90, 90, 34, 130, s.plain("hill", "#33302a", .95), 2.4, name="hills"); hm = [s.plain("house" + c, c, .9) for c in ("#6d5c4a", "#5c5348", "#7a6854")]; wn = s.plain("none", "#000000"); k = 0
+    for i in range(150):
+        x = float(r.normal(8, 17)); y = float(r.uniform(66, 104)); z = float(hill(np.array(x), np.array(y))); w, d, h = float(r.uniform(3, 6)), float(r.uniform(3, 6)), float(r.uniform(3, 8)); s.box(x - w / 2, y - d / 2, z - 1, x + w / 2, y + d / 2, z + h, hm[i % 3], name="house")
+        if r.random() < .75:
+            for _ in range(int(r.integers(1, 4))):
+                u, v = float(r.uniform(-w * .4, w * .4)), float(r.uniform(.8, h - .6)); o = s.box(x + u - .28, y - d / 2 - .05, z + v - .32, x + u + .28, y - d / 2 - .02, z + v + .32, wn, name="light"); s.glow(o, "town", ("#ffb35c", "#ffcf8a", "#ff9a48")[k % 3], 11); k += 1
+    for i in range(26):
+        x = -34 + i * 3.1 + float(r.uniform(-1, 1)); y = 62 + float(r.uniform(-1.5, 1.5)); z = float(hill(np.array(x), np.array(y))); s.box(x - .04, y - .04, z, x + .04, y + .04, z + 4.4, hm[1], name="post"); o = lathe(s, [(0, -.16), (.16, 0), (0, .16)], (x, y, z + 4.4), wn, n=8); s.glow(o, "town", "#ffc27a", 60)
+    s.world("qwantani_night_puresky", .55, "night", turn=60, tint=(.62, .78, 1.15)); s.lamp("moon", (0, 0, 0), .42, "#a9c4ff", size=.6, kind="SUN", to=(-.42, -.62, -.50))

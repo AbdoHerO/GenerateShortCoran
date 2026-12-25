@@ -32,8 +32,7 @@ def source(): return Rig(ANIM / "human_skeleton.glb")
 
 
 @functools.lru_cache(None)
-def leg_length():
-    p, x = rig().p, rig().index; return float(np.linalg.norm(p[x["thigh_l"]] - p[x["calf_l"]]) + np.linalg.norm(p[x["calf_l"]] - p[x["foot_l"]]))
+def leg_length(): return float(rig().p[rig().index["pelvis"], 2])                   # what `p` is divided by: the height of the source's pelvis (as script.py does it)
 
 
 def I(b): return rig().index[b]                                                     # noqa: E743
@@ -358,6 +357,7 @@ def build(actor="man_shirt", check=True, only=None):
     for n, (q, p, l, s) in sorted(M.items()):
         if only and n not in only: continue
         if check and n not in FREE: p = p.copy(); z = ground(A, q, p, FEET); p[:, 2] -= (z.min() + .004 if z.max() - z.min() > .02 else np.median(z) + .003) * ll / leg(A)
+        if l and len(q) > 2: q, p = q[:-1], p[:-1]                                      # the engine goes from the last frame to the first by itself
         o[f"{n}/q"] = qnorm(q).astype("f4"); o[f"{n}/p"] = (p / ll).astype("f4"); o[f"{n}/fps"] = np.float32(FPS); o[f"{n}/loop"] = np.int32(l); o[f"{n}/speed"] = np.float32(s); z = ground(A, q, p, FEET) if check else np.zeros(1)
-        rows.append((n, (len(q) - 1) / FPS, l, s, z.min(), z.max()))
+        rows.append((n, (len(q) - 1 + l) / FPS, l, s, z.min(), z.max()))
     np.savez(LIB / "moves.npz", **o); return rows
