@@ -113,7 +113,7 @@ def frames(film, a):
                 continue
             f0, f1 = span(F, i); tmp = f.with_suffix(".part.mp4"); ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{eg.W}x{eg.H}", "-r", str(FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-g", "48", "-threads", "1", str(tmp)], stdin=subprocess.PIPE); s0 = time.time(); prev = None; still = 0; dark = 0
             for k in range(f0, f1):
-                F.draw(k / FPS); im = F.E.read(); ff.stdin.write(im.tobytes()); s = im[::27, ::27].astype(int); still = still + 1 if prev is not None and abs(s - prev).mean() < .25 else 0; dark += s.mean() < 5; prev = s
+                F.draw(max(k / FPS, F.shots[i].t)); im = F.E.read(); ff.stdin.write(im.tobytes()); s = im[::27, ::27].astype(int); still = still + 1 if prev is not None and abs(s - prev).mean() < .25 else 0; dark += s.mean() < 5; prev = s
             ff.stdin.close(); assert ff.wait() == 0
             for old in d.glob(f"{i:03d}_*.mp4"):
                 old.unlink() if old != tmp else None

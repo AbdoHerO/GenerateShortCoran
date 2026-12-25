@@ -34,7 +34,7 @@ young, king = who(KING, "king", tint=RAGS), who(KING, "king", tint=ROYAL)
 
 def cat(p, face=0, do="sit", look=None, **k):
     """The black cat. The look of an animal is only a turn of its neck and head: a point, "camera", or [(t, point or None), ...] (the engine's own look knows people only)."""
-    a = Actor("cat", at=p, face=face, do=do, kind="moves_cat", **{**dict(id="cat", scale=1.2, lift=-.015), **k}); L = look if isinstance(look, list) else [(0.0, look)]; a.eye = None
+    a = Actor("cat", at=p, face=face, do=do, kind="moves_cat", **{**dict(id="cat", scale=1.2, lift=-.015, tint={"body": (.42, .43, .48)}), **k}); L = look if isinstance(look, list) else [(0.0, look)]; a.eye = None
 
     def turn(t):
         w, tot = np.zeros(2), 0.0
@@ -70,9 +70,9 @@ PL = {
     "garden": ("palace_garden", dict(moon=1, night=.9, lamps=.8, low=flicker(1.0, .10, 3)), dict(fill=(.085, .080, .080), haze=.0016, haze_col=(.02, .035, .07)), N(("night", .5), ("drips", .35), ("insects", .2))),
     "dining": ("palace_dining", dict(lamps=.62, candles=flicker(1.0, .12, 4), moon=.9), dict(fog=.3, fill=(.07, .055, .042)), N(("room", .5), ("fire", .12))),
     "silk": ("palace_bedroom", dict(lamps=.85, bed=.8, moon=1), dict(fog=.3, fill=(.06, .048, .040)), N(("room", .5), ("night", .3))),
-    "flat": ("bedroom_medina_house", dict(moon=0, lamp=0, desk=.35, bulb=0, clock=.4, screen=0, dawn=(3.2, 3.0, 2.6)), dict(fog=.25), N(("room", .5), ("city", .3))),
-    "flatN": ("bedroom_medina_house", dict(moon=1.2, lamp=1, desk=0, bulb=0, clock=1, screen=0, dawn=0), dict(fog=.3), N(("room", .5), ("insects", .3))),
-    "write": ("bedroom_medina_house", dict(moon=1, lamp=.35, desk=.6, bulb=0, clock=1, screen=.45, dawn=0), dict(fog=.3), N(("room", .5), ("city", .2))),
+    "flat": ("bedroom_medina_house", dict(moon=0, lamp=0, desk=.35, bulb=0, clock=.4, screen=0, dawn=(3.0, 2.8, 2.5)), dict(fog=.25, bounce=.15, pics=[Pic(lambda t: ("day", lambda: Image.new("RGB", (8, 8), (206, 214, 222))), at=(.65, 2.45, 1.7), size=(3.6, 3.0), emit=3.0)]), N(("room", .5), ("city", .3))),
+    "flatN": ("bedroom_medina_house", dict(moon=1.2, lamp=1, desk=0, bulb=0, clock=1, screen=0, dawn=0), dict(fog=.3, bounce=.15), N(("room", .5), ("insects", .3))),
+    "write": ("bedroom_medina_house", dict(moon=1, lamp=.35, desk=.6, bulb=0, clock=1, screen=.45, dawn=0), dict(fog=.3, bounce=.15), N(("room", .5), ("city", .2))),
     "hotel": ("hotel_room", dict(ceil=.25, lamp=1, table=.6, neon=flicker(.7, .2, 2.2), street=1, corridor=0), dict(fog=.35), N(("room", .55), ("city", .4))),
     "tab": ("table_top", dict(lamp=1, cold=.6), {}, N(("room", .6))),
     "carD": ("car_cabin", dict(day=1, sun=.8, dash=.2, moon=0, **{"pass": 0}), {}, N(("car", .8))),
@@ -225,13 +225,13 @@ sh(0, "hut", "wide", On("hero", -.42, .30, push=.25, zoom=(.72, .66), hand=.6), 
 sh(0, "hut", "hero", On("hero", .10, .15, push=.16, zoom=(.48, .43), hand=.8), [sat(bend=PRESS(-1), look=[(0, (-1.3, -2.2, 1.5)), (1.2, (.1, .6, .6))])], at=H(200.75), snd=[("heartbeat", 0, None, .8), ("riser", 1.4, 2.0, .5)], lv=dict(first=keys((0, 1), (3.0, .35)), day=.05))
 GO = lambda t0, lamp=(0, 0): {"upperarm_r": lambda t: (-62 * ease((t - t0) / 1.0), 0, 14 * ease((t - t0) / 1.0)), "lowerarm_r": lambda t: (-34 * ease((t - t0) / 1.0), 0, 0)}   # noqa: E731   he lifts his hand towards our eyes
 sh(0, "inside", "match", Cam(push=.10, hand=.35), [young((.02, .35), 0, [(0, "stand-calm"), (.5, "walk-relaxed", (.02, -1.72))], look="camera", bend=GO(2.1))], at=H(741.92) - .25, over=[hand_over(2.55, 3.85)], snd=[("heartbeat", .8, None, .6), ("whoosh", 2.7, None, .5)], lv=dict(lamp=flicker(1.6, .14, 4)), focus="king")
-sh(0, "duneN", "far", Cam(push=2.2, rise=.4, hand=.12), at=T0 - .25, snd=[("low_hit", .05, None, .9)], things=[door(0)], focus=40.0, aperture=.2, expose=1.5)
+sh(0, "duneN", "far", Cam(push=2.2, rise=.4, aim=(-.42, .26), zoom=(.90, .88), hand=.12), at=T0 - .25, snd=[("low_hit", .05, None, .9)], things=[door(0)], focus=40.0, aperture=.2, expose=1.5)
 
 # ================================================================== the paper in Rabat
 sh(32.50, "flat", "desk", Cam(push=.35, truck=.05), [hero((1.06, .88), 90, "sit-desk-type", look=(1.7, .86, .95))], pc=article("الدجل والشعوذة", .8, 9, body=5), lv=dict(screen=.25), snd=[("typing", .4, 4.2, .5), ("birds", .5, 5, .3)])
 CLIPS = [newspaper("بيوت الوهم", "من يدفع ثمن الخرافة؟", name="", seed=11), newspaper("ذهب ماله ولم يعد", "حكايات من صدّقوا الوعود", name="", seed=14), newspaper("طوابير أمام الباب", "تحقيق", name="", seed=17)]
 table(38.42, [sheet(CLIPS[0], -.17, .03, .27, .354, 5), sheet(CLIPS[1], .13, .05, .27, .354, -7, .004), sheet(CLIPS[2], .02, -.16, .25, .33, 11, .006)], cam=Cam(start=(-.05, 0, 0), truck=.10, push=.06, hand=.3), snd=[("paper", .2, .9, .6)])
-sh(41.05, "flat", "front", On("hero", -.10, .30, push=.16, zoom=(.92, .86)), [hero((1.06, .88), 90, "sit-desk-read", look=[(0, (1.4, .84, .8)), (2.6, (1.4, .6, .8)), (4.4, (1.4, .9, .8))])], pc=DARK, things=[flat("letter", 1.40, .84, .775, 84)], snd=[("paper", .5, .8, .4), ("tick", .4, 5, .25)])
+sh(41.05, "flat", "front", On("hero", -.10, .30, push=.16, zoom=(.92, .86)), [hero((1.06, .88), 90, "sit-desk-read", look=[(0, (2.1, .84, .95)), (2.6, (2.0, .45, .95)), (4.4, (2.1, .95, .95))])], pc=DARK, things=[flat("letter", 1.40, .84, .775, 84)], snd=[("paper", .5, .8, .4), ("tick", .4, 5, .25)])
 table(47.12, [sheet(notes("عناوين", ["- عنوان في سلا", "- عنوان في القنيطرة", "عنوان في الدار البيضاء"], -.3, 17, ring=3), 0, .0, .38, .50, -4)], cam=Cam(start=(.03, .05, .12), push=.05, look=(0, -.03), hand=.3), snd=[("paper", .1, .5, .4), ("tick", .4, 5, .25)])
 sh(53.97, "lane", "door", Cam(push=.45, hand=.2), waves(-.35, 3, 7.0, -.8, 2, 172), snd=[("tension", 0, None, .35)], lv=dict(sun=.55, sky=.6), haze=.02, haze_col=(.34, .30, .24), focus="q0")
 sh(58.33, "flat", "wide", Cam(push=.35, aim=(.10, 0)), [hero((.05, .30), 110, [(0, "interact"), (2.0, "idle-talking")], look=(.95, .1, 1.5)), tech((.98, .02), -70, "idle-listening", look=(.05, .3, 1.5)), driver((.95, -.95), -45, "idle-foldarms", look=(.05, .3, 1.5))], things=[Thing("suitcase", at=(.42, -.55, 0), rz=25)], snd=[("cloth", .3, None, .5), ("steps", .8, 1.0, .3)])
@@ -289,7 +289,7 @@ ride(315.45, "carE", "dusk", "front", Cam(push=.12, truck=.05, hand=.7), drv=(dr
 ride(319.55, "carE", "dusk", "front", FACE("hero", .1, .12, (.95, .84), side="passenger"), pas=(hero, "sit-calm", [(0, (1.8, 1.2, .7)), (5.0, (.4, 3, 1.0))]), drv=(driver, "driving", None), right=(tech, "sit-calm", [(0, (.2, .4, 1.2)), (4.2, (3, 1, 1))]), e=.6, focus="hero", snd=[("heartbeat", .5, 3.5, .3)])
 sh(327.35, "flatN", "door", Cam(push=.20, hand=.3), [hero((.62, -1.45), 160, [(0, "stand-calm"), (1.0, "walk-cautious", (.10, .2))], look=(-.6, 1.5, .4))], nochair=True, snd=[("door", .1, None, .5), ("steps", 1.1, 3.0, .35)], focus="hero")
 sh(333.65, "flatN", "bed", Cam(push=.22, hand=.25), [hero((-.98, .62), 75, "sit-bed-edge", look=(.4, .6, .1))], nochair=True, snd=[("tick", .4, 3.5, .35), ("breath", 1.2, 1.8, .35)], lv=dict(lamp=.6), focus="hero")
-sh(337.85, "flat", "window", Cam(push=.30, truck=.10, hand=.25), [hero((.15, .95), 160, "stand-hands-pockets", look=(.7, 3, 2.0))], nochair=True, snd=[("birds", .2, 4, .4)], focus="hero")
+sh(337.85, "flat", "window", Cam(push=.10, zoom=(.90, .82), hand=.25), [hero((.15, .95), 160, "stand-hands-pockets", look=(.7, 3, 2.0))], nochair=True, snd=[("birds", .2, 4, .4)], focus="hero")
 table(341.98, [sheet(notes("ما رأيته أمس", ["شموع تشتعل وحدها", "يد على كتفي", "ولا أحد خلفي", "- خدعة؟"], -.6, 24), 0, .0, .38, .50, 4)], cam=Cam(start=(0, .04, .13), push=.05, look=(0, -.04), hand=.3), snd=[("tick", .2, 4, .25), ("paper", .1, .4, .3)])
 sh(346.65, "flat", "front", On("hero", -.05, .20, push=.20, zoom=(.72, .66)), [hero((1.06, .88), 90, "sit-calm", look=[(0, (1.4, .84, .8)), (1.5, (1.9, 1.6, 1.4))])], pc=DARK, snd=[("chair", .3, None, .3)])
 table(350.35, [sheet(notes("السؤال الجديد", ["من هو الشيخ الثالث؟", "أين يعيش؟"], .1, 17, ring=1, seed=9), 0, .0, .38, .50, -5)], cam=Cam(start=(.02, .07, .16), push=.06, hand=.3), snd=[("tick", .2, 4, .25), ("tension", 0, None, .35)])
@@ -333,7 +333,7 @@ ride(542.75, "carS", "sea:noon", "back", On((-.62, .5, 1.24), -.10, .05, push=.1
 sh(547.55, "edge", "side", Cam(push=.10, truck=-.25, hand=.25), [bedu((-1.75, -.9), 180, [(0, "stand-calm"), (1.2, "walk-relaxed", (-1.2, 1.15)), (3.7, "walk-relaxed", (.62, 1.0)), (5.9, "walk-relaxed", (.72, -.9))], look=None)], things=[CARD((-.55, -1.9, .03), 180), TURB()], snd=[("steps_gravel", 1.2, None, .4)], focus="bedu")
 
 # ================================================================== the bedouin and the cat
-LAP = (.40, .335, .60)
+LAP = (.38, .33, .67)
 
 
 def two(x, cam, place="carS", land="sea:noon", h="driving", hl=(-.3, 3, 1.1), b="sit-calm", bl=None, c="sit", cl=None, cface=180, snd=(), speed=8.0, bend=None, **k):
@@ -414,7 +414,7 @@ sh(868.95, "hall", "gate", On((-6.35, 12.4, .75), .0, .0, push=.45, start=(.0, -
 sh(874.50, "duneN", "path", Cam(push=.90, zoom=(.90, .84), hand=.2), things=[door(OPEN)], lv=dict(lamp=flicker(1.4, .3, 6), sky=(.05, .08, .16)), snd=[("dread", 0, None, .6)], focus=9.0, aperture=.3, expose=1.6)
 sh(881.90, "garden", "walk", Cam(truck=.25, push=.45, hand=.25), [king((-2.35, -3.2), 172, [(0, "walk-formal", (-2.05, .6))], look=None), hero((-1.70, -3.75), 174, [(0, "walk-relaxed", (-1.45, .2))], look=(-2.2, 1.0, 1.6))], things=[CROWN()], snd=[("steps", 0, None, .35)], focus="hero")
 sh(886.75, "garden", "water", On("king", -.12, .22, push=.25, start=(-.2, .0, .3), zoom=(.52, .44), hand=.2), [king((-1.75, -4.6), 20, [(0, "stand-calm"), (2.2, "idle-talking")], look=[(0, (-.4, -2, -.1)), (2.0, (-.9, -7, 1.5))])], things=[CROWN()], snd=[("low_hit", 3.2, None, .4)])
-sh(892.85, "hall", "throne", On("king", .0, .12, push=.80, zoom=(.80, .64), hand=.15), [king((0, 23.18), 0, "sit-armchair", look=(-1.2, 19.8, 1.4), lift=.36)], things=[CROWN()], snd=[("cloth", .4, None, .4)])
+sh(892.85, "hall", "throne", On("king", .0, .12, push=.40, zoom=(.70, .54), hand=.15), [king((0, 23.18), 0, "sit-armchair", look=(-1.2, 19.8, 1.4), lift=.36)], things=[CROWN()], snd=[("cloth", .4, None, .4)])
 
 # ================================================================== questions
 SEAT = (1.30, 19.88)
@@ -457,7 +457,7 @@ sh(1234.35, "write", "desk", Cam(push=.40, truck=.05, hand=.2), [hero((1.06, .88
 table(1239.25, [sheet(notes("الأدلة", ["- تسجيل", "- صورة", "- شاهد"], -.8, 14, seed=15), .06, .0, .34, .45, -5)], [Thing("button", at=(-.23, -.03, .012), tilt=(-90, 0), s_=1.6)], cam=Cam(start=(.0, .05, .14), push=.06, hand=.3), snd=[("tick", .1, 2.5, .25)], lamp=.7)
 sh(1242.55, "write", "front", On("hero", -.05, .20, push=.25, zoom=(.74, .64), hand=.2), [hero((1.06, .88), 90, "sit-calm", look=[(0, (1.7, .86, .95)), (2.8, (1.1, 2.6, 1.6))])], pc=article("ليلة في قصر الرمال", -20, 9, body=9), snd=[("tick", .5, 5, .35)])
 END = S(1248.85) + .5
-sh(0, "duneN", "far", Cam(push=4.2, rise=.7, hand=.10), at=END, things=[door(0)], lv=dict(glim=lambda t: flicker(1.0, .15, 4)(t) * ease((t - 1.2) / 1.2)), snd=[("low_hit", 1.3, None, .5)], focus=44.0, aperture=.15, expose=1.5)
+sh(0, "duneN", "far", Cam(push=4.2, rise=.7, aim=(-.06, .32), zoom=(.90, .84), hand=.10), at=END, things=[door(0)], lv=dict(glim=lambda t: flicker(1.0, .15, 4)(t) * ease((t - 1.2) / 1.2)), snd=[("low_hit", 1.3, None, .5)], focus=44.0, aperture=.15, expose=1.5)
 
 # ================================================================== words over the pictures
 L_ = lambda a, b, x, n=4.2, side="right": label(a, b, S(x) + .1, S(x) + .1 + n, side)   # noqa: E731
