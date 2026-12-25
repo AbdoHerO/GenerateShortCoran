@@ -4,7 +4,7 @@
 import { TAU, clamp, lerp, noise1, hash, P, cr, pg, rr, dot, dots, row, almond, star, rosette, diamond, ell, arch, poly, mix, Pen, LN, QN, cv, hide, EDGE, HOLE } from './style_shadow_lib.js';
 import { VIEW } from './core.js';
 import { OBJECT_BOX, OBJECT_HAND_BOX, gait } from '../podcast_world.js';
-import { camel, hearth, mail, mailSparks, mudbricks, date, platter, coalSack, mizmar } from './style_shadow_things.js';
+import { camel, hearth, mail, mailSparks, mudbricks, date, platter, coalSack, mizmar, pickaxe } from './style_shadow_things.js';
 
 const MAD = '#B8301C', TEA = '#17807A', SAF = '#E0982A', IND = '#36489A', CREAM = '#F1DFB6', WOOD = '#8A4E26', DARK = '#4A2412', BRASS = '#D89A34', IRON = '#4B3A34', PAPER = '#F6E8C6';
 const c1 = (v, d = 1) => clamp(v ?? d);
@@ -115,6 +115,7 @@ const OWN = {
   mudbrick(p, st, t) { mudbricks(p, t, clamp(st)); },
   coal(p, st, t, x, inHand) { coalSack(p, t, clamp(st), inHand); },
   mizmar(p, st, t, x, inHand) { mizmar(p, inHand); },
+  pick(p, st, t, x, inHand) { pickaxe(p, inHand); },
   date(p, st, t, x, inHand, y) { date(p, x, y || 0); },
   fire(p, st, t) { p.g.save(); p.g.scale(1.45, 1.45); hearth(p, t, c1(st)); if (st > 0.1) for (let i = 0; i < 7; i++) { const u = (t * 0.32 + hash(i, 7)) % 1; p.g.globalAlpha = (1 - u) * c1(st); p.cut(circ(-50 + 100 * hash(i, 8) + 14 * Math.sin(t * 2 + i * 2), -60 - u * 210, 3.4 * (1 - u * 0.5)), '#FFB03C', { lw: 0, flat: 1 }); } p.g.restore(); },
 };

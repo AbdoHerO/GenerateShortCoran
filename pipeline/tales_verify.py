@@ -51,7 +51,7 @@ def film(sb, dur, ws, other, E):
         for p in s.get("props", []):
             k, look, text = p.get("kind"), p.get("look"), p.get("text")
             if (k in ("censer", "handbag", "truck") or look and k not in LOOK_3D or text) and sb.get("style") != "cinematic_25d": E(f"scene {i}: {k}: censer, handbag, truck, \"look\" and \"text\" exist only in the 2.5D style")
-            if k in ("mail_coat", "mudbrick", "date", "royal_cloak", "coal", "mizmar") and sb.get("style") != "shadow_play": E(f"scene {i}: {k} exists only in the shadow style")
+            if k in ("mail_coat", "mudbrick", "date", "royal_cloak", "coal", "mizmar", "pick") and sb.get("style") != "shadow_play": E(f"scene {i}: {k} exists only in the shadow style")
             if k in ONLY_25D and sb.get("style") != "cinematic_25d": E(f"scene {i}: {k} exists only in the 2.5D style")
             if k in ONLY_3D and sb.get("style") != "diorama_3d": E(f"scene {i}: {k} exists only in the miniature style")
             if k == "moon" and sb["clip"][0] == "j" and sb.get("style") == "cinematic_25d": E(f"scene {i}: moon: the night sky of the places has its own moon, two would hang there")

@@ -414,7 +414,7 @@ export default {
   project,
   fx: FXS,
   draw(g, S, v0) {
-    const v1 = near(v0), v = v1.set === 'old_room' && v1.variant.plain ? { ...v1, set: 'old_room~' } : v1.set === 'palace' && v1.variant.plain ? { ...v1, set: 'palace~' } : v1.set === 'pit' && v1.variant.outside ? { ...v1, set: 'pit~' } : v1, L = lamp(v); paintLamp(v, L); g.save(); g.beginPath(); g.rect(X, Y, W, SH + 1); g.clip();
+    const v1 = near(v0), v = v1.set === 'old_room' && v1.variant.plain ? { ...v1, set: 'old_room~' } : v1.set === 'palace' && v1.variant.plain ? { ...v1, set: 'palace~' } : v1.set === 'pit' && v1.variant.outside ? { ...v1, set: 'pit~' } : v1.set === 'shore' && v1.variant.old && SETS['shore~'] ? { ...v1, set: 'shore~' } : v1, L = lamp(v); paintLamp(v, L); g.save(); g.beginPath(); g.rect(X, Y, W, SH + 1); g.clip();
     const { B, G } = drawPlace(g, v, L); g.save(); drawCast(g, v, L); g.restore();
     // the ground this side of the puppets
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; const front = SETS[v.set]?.front; if (front) { g.save(); front(helper(g, v, L, B), g); at(g, v, 0); LIP = [FLOOR, g.getTransform()]; g.restore(); } else for (const t of ['b', 'c']) { g.save(); ground(g, v, G, t); g.restore(); }

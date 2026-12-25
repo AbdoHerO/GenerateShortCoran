@@ -158,6 +158,12 @@ export function coalSack(p, t, st = 0, inHand = false) {
   p.line(P((k) => { k.moveTo(-104, -80); k.quadraticCurveTo(-60, -60, -66, -8); k.moveTo(-20, -100); k.quadraticCurveTo(4, -56, -4, -6); }), INK, 2.4, 0.5); p.cut(P((k) => { k.ellipse(54, -50, 17, 46, 0.12, 0, TAU); }), '#2A1510', { lw: 3 }); p.line(P((k) => { k.ellipse(54, -50, 19, 48, 0.12, 0, TAU); }), '#A87A50', 4);
   for (const [i, x, y, r] of [[4, 58, -20, 20], [5, 64, -52, 17], [6, 92, -14, 21], [7, 124, -12, 18], [8, 106, -40, 17], [9, 152, -9, 14], [10, 78, -34, 18], [11, 176, -7, 10]]) lump(p, x, y, r, st, i, t);
 }
+// an old pickaxe: a wooden handle through a forged head with two points. 360 px long; on the floor it rests on its head and leans
+export function pickaxe(p, inHand = false) {
+  p.g.save(); if (inHand) { p.g.translate(0, 120); p.g.rotate(0.1); } else { p.g.translate(0, -14); p.g.rotate(Math.PI + 0.16); p.g.translate(0, 330); }
+  p.cut(cr([-9, 26, 1], [9, 26, 1], [7, -120], [9, -350, 1], [-9, -350, 1], [-7, -120]), '#9A6434', { lw: 2.8 }); p.line(LN([-2, 10], [-2, -300]), '#D8A868', 3, 0.5); for (const y of [-40, -52, -64]) p.line(LN([-8, y], [8, y - 4]), INK, 3, 0.7);
+  p.cut(cr([-122, -276, 1], [-70, -322], [-18, -338], [18, -338], [70, -322], [122, -276, 1], [66, -300], [16, -306], [-16, -306], [-66, -300]), '#5E5450', { lw: 3 }); p.line(P((k) => { k.moveTo(-100, -290); k.quadraticCurveTo(0, -352, 100, -290); }), '#B9ADA0', 2.6, 0.55); p.cut(rr(-15, -346, 30, 46, 5), '#4B3A34', { lw: 2.6 }); p.g.restore();
+}
 // the reed pipe of the Yemeni villages: two reeds bound side by side, with finger holes. 190 px long, held aslant
 export function mizmar(p, inHand = false) {
   p.g.save(); if (inHand) p.g.rotate(-0.9); else p.g.translate(0, -9); for (const y of [7, -7]) p.cut(rr(-92, y - 7, 176, 13, 5), '#C08A48', { lw: 2.4, holes: dots(row(-30, 62, y - 0.5, 18), 2.8) }); for (const x of [-70, -46, 70]) p.cut(rr(x, -15, 9, 30, 3), MAD, { lw: 1.8 }); p.cut(rr(-108, -6, 18, 12, 4), DARK, { lw: 2 }); for (const y of [9, -9]) p.cut(cr([82, y - 7, 1], [100, y - 9], [116, y - 17, 1], [120, y], [116, y + 17, 1], [100, y + 9], [82, y + 7, 1]), '#8A4E26', { lw: 2.4 }); p.g.restore();

@@ -166,7 +166,7 @@ const WIDE = {
   },
   shore: {
     sun: [[1130, 460], [1040, 650]], add: {
-      6: (p) => { p.cut(cr([-3300, 4, 1], [-2600, -190], [-1900, -120], [-1500, 4, 1]), CLAY); shift(p, -720, -106, () => { p.cut(cr([-30, 30, 1], [30, 30, 1], [18, -250, 1], [-18, -250, 1]), CREAM); for (const y of [-60, -150]) p.cut(rr(-24 + (y < -100 ? 3 : 0), y, 48 - (y < -100 ? 6 : 0), 34), MAD, { lw: 2 }); p.cut(rr(-26, -262, 52, 14, 3), DARK); const l = rr(-14, -300, 28, 38, 3); p.cut(l, mix(SAF, '#FFF0C8', 0.5)); p.lit(l, '#ffe0a0', 1); p.cut(cr([-22, -300, 1], [22, -300, 1], [0, -334, 1]), DARK); }); },
+      6: (p) => { p.cut(cr([-3300, 4, 1], [-2600, -190], [-1900, -120], [-1500, 4, 1]), CLAY); if (!noTower) shift(p, -720, -106, () => { p.cut(cr([-30, 30, 1], [30, 30, 1], [18, -250, 1], [-18, -250, 1]), CREAM); for (const y of [-60, -150]) p.cut(rr(-24 + (y < -100 ? 3 : 0), y, 48 - (y < -100 ? 6 : 0), 34), MAD, { lw: 2 }); p.cut(rr(-26, -262, 52, 14, 3), DARK); const l = rr(-14, -300, 28, 38, 3); p.cut(l, mix(SAF, '#FFF0C8', 0.5)); p.lit(l, '#ffe0a0', 1); p.cut(cr([-22, -300, 1], [22, -300, 1], [0, -334, 1]), DARK); }); },
       0.5: (p) => {
         // a palm-leaf shelter on one side, a boat drawn up on the sand on the other
         for (const x of [-520, -230]) p.cut(rr(x, -350, 14, 352, 3), DARK); p.cut(rr(-500, -46, 250, 12, 3), WOOD); cushion(p, -480, -92, 100, 48, MAD); cushion(p, -370, -92, 100, 48, TEA); thread(p, [-372, -360], [-372, -300]); lantern(p, -372, -262, 0.6); p.cut(cr([-590, -330, 1], [-480, -400], [-375, -424, 1], [-270, -400], [-160, -330, 1], [-200, -322], [-375, -350], [-550, -322]), '#A8803E', { holes: P((q) => { for (let i = 0; i < 9; i++) almond(q, -540 + i * 41, -352 - 34 * Math.sin((i / 8) * Math.PI), 34, 4, -0.5 + i * 0.12); }) }); for (let i = 0; i < 15; i++) p.line(LN([-586 + i * 30, -330], [-590 + i * 30, -300 + 8 * (i % 2)]), '#7A5A28', 5);
@@ -267,6 +267,7 @@ function lampStand(p, x) { p.cut(rr(x - 40, -12, 80, 12, 5), DARK); p.cut(rr(x -
 function plant2(p, x) { pot(p, x, 2.4, '#4A1A10'); shift(p, x, -170, () => leafyFore(p, 0, 0, 1.1, 21)); }
 
 // puts the sides on the sets (called once, before any set is built)
+let noTower = false;                                         // 'shore~' (scene variant {"old": true}): the beach without its lighthouse
 export function dress(SETS) {
   for (const [name, W] of Object.entries(WIDE)) {
     const S = SETS[name], both = (a, b) => (a && b ? (h) => { h.save?.(); a(h); b(h); } : a || b);
@@ -275,6 +276,7 @@ export function dress(SETS) {
     S.layers.sort((a, b) => b.d - a.d); if (W.solid) S.layers.find((l) => l.d === W.solid).solid = true;
     S.live = both(S.live, W.live); if (W.floor) S.floor = W.floor; if (W.fore) S.fore = W.fore; if (W.da) S.ground = { ...S.ground, da: W.da, walk: S.ground.da }; if (W.sun) S.sun = W.sun; if (W.halos) S.halos = [...(S.halos || []), ...W.halos]; if (W.beams) S.beams = [...(S.beams || []), ...W.beams];
   }
+  SETS['shore~'] = { ...SETS.shore, halos: SETS.shore.halos.filter((q) => q[0] !== -720), layers: SETS.shore.layers.map((l) => (l.d === 6 ? { ...l, paint(p) { noTower = true; l.paint(p); noTower = false; } } : l)) };
 }
 // (pieces that style_shadow_places.js uses too)
 export { shift, pane, door, chest, plant, dallah, lantern, mashrabiya, shrub, sack };
