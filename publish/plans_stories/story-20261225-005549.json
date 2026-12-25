@@ -1,0 +1,89 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/story-20261225-005549.zip",
+ "badges": [
+  {
+   "name": "قصص الأنبياء",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "إبراهيم عليه السلام",
+   "color": "#B08A43"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#7C3AED"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Story - إبراهيم عليه السلام - 5-7 أمام الناس - ibrahim_part5",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/ibrahim",
+   "badges": [
+    "قصص الأنبياء",
+    "إبراهيم عليه السلام",
+    "Reel 9:16",
+    "Needs review"
+   ],
+   "channels": [
+    "INSTAGRAM",
+    "FACEBOOK",
+    "TIKTOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "إبراهيم عليه السلام · الجزء ٥ من ٧: أمام الناس\nسورة الأنبياء ٦١–٦٧\n\nالقصة من التفسير الميسر وتفسير السعدي، والتلاوة بصوت القارئ ياسر الدوسري\nتابع الجزء التالي 👇\n\nIbrahim (peace be upon him) · part 5/7: Before the people\nSurah Al-Anbya 61–67 · narration: Tafsir Al-Muyassar and Tafsir As-Sa'di · recitation: Yasser ad-Dussary\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #قصة_إبراهيم #سورة_الأنبياء #بدون_رياء #القرآن_الكريم"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Ibrahim (peace be upon him) (Surah Al-Anbya 61–67). An AI Arabic voice reads Tafsir Al-Muyassar and Tafsir As-Sa'di and Yasser ad-Dussary recites the verses, shown word by word. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "Contains Quran recitation: do not publish to YouTube (copyright).\n- عند ٢١:٦٣ تبقى الصورة على ضوئه أمام الباب، ويقول الراوي قبلها وبعدها المقصد من كلامه من التفسيرين، حتى لا تُفهم العبارة خبرا."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "ibrahim",
+    "status-needs-review"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir",
+    "quran"
+   ],
+   "description": "[NEEDS REVIEW] ibrahim_part5 · verbatim slices of Tafsir Al-Muyassar and Tafsir As-Sa'di · Surah Al-Anbya 61–67 · video sha256 6b1441b9a29e",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part5.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part5_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part5_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/ibrahim/ibrahim_part5_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "ibrahim_part5"
+ ],
+ "_video_sha256": {
+  "ibrahim_part5": "6b1441b9a29e66ede915adbd6c4161e89ecfbc0778c948cf63f08a7406d0c475"
+ }
+}
