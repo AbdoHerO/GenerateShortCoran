@@ -38,11 +38,11 @@ def cover(film, out=None):
         x, y, w = q["crop"]; im = im.crop((int(x * W), int(y * H), int((x + w) * W), int((y + w) * H))).resize((W, H), Image.LANCZOS)
     a = np.asarray(im, "f4") / 255; a = np.clip(a * q.get("gain", 1.25), 0, 1) ** q.get("gamma", .92); x = np.linspace(0, 1, W)[None, :, None]; right = q.get("side", "right") == "right"
     s = np.clip(((x if right else 1 - x) - .30) / .55, 0, 1); a *= 1 - .80 * s * s; im = Image.fromarray((a * 255).astype("u1")); L = q["title"].split("\n"); size = q.get("size", 230)
-    T = [TX.img(t, "poster", size, tuple(q.get("col", (255, 236, 200))) if k == len(L) - 1 and len(L) > 1 else (255, 255, 255), pad=40, shadow=1.0, stroke=0) for k, t in enumerate(L)]; h = int(size * 1.12); y = int(H * .5 - h * len(L) / 2 - 60)
+    T = [TX.img(t, "poster", size, tuple(q.get("col", (255, 236, 200))) if k == len(L) - 1 and len(L) > 1 else (255, 255, 255), pad=40, shadow=1.0, stroke=0) for k, t in enumerate(L)]; h = int(size * 1.12); y = int(H * .5 - h * len(L) / 2 - 90)
     for t in T:
         im.paste(t, (W - 90 - t.width + 40 if right else 90 - 40, y), t); y += h
     if q.get("sub"):
-        t = TX.img(q["sub"], "key", 64, (255, 90, 70), pad=30); im.paste(t, (W - 90 - t.width + 30 if right else 60, y + 40), t)
+        t = TX.img(q["sub"], "key", 64, (255, 90, 70), pad=30); im.paste(t, (W - 90 - t.width + 30 if right else 60, y + 78), t)
     lg = Image.open(ROOT / "renderer/brand/without_riyaa_logo_round.png").convert("RGBA").resize((112, 112), Image.LANCZOS); im.paste(lg, (48 if right else W - 160, 44), lg); out = Path(out or build.out(film) / "cover.jpg"); im.save(out, quality=93); print("COVER", out, out.stat().st_size // 1024, "KB"); return out
 
 

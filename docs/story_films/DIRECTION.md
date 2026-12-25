@@ -74,3 +74,7 @@ does the picture show what the voice says at that second? anything of section 1?
 6. **Map labels** need room: the point at least 15 % from the edge.
 7. The hour on phones and clocks follows the story.
 8. `build.py names <film>` (seconds, no places needed) finds a movement, thing, grip or person that does not exist; run it after every change.
+9. **Everyone who sits needs a seat in the picture** (a chair as `Thing`, or a bench of the place), at the height of the movement.
+10. **No thing from another time.** A smartphone on a desk of the 1990s, a flat screen in 1908: look at every `Thing` with the year of the scene in mind.
+11. **Close faces:** aim a little beside the head (`aim=(.24, 0)`), so that the back of the head stays in the picture, and keep the light on the face soft (a screen ≤ .5): there is no face, only a form, and too much light makes it a white patch.
+12. **A dark establishing shot** still needs a rim of light on the person: more moon or street light, not more lamp.

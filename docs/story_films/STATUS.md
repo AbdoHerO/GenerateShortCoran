@@ -1,26 +1,26 @@
-# Story films: state
+# Story films (desktop, 3D): state
 
-Owner's request, 25 Dec 2026: eight recordings of stories (horror, crime, comic; never political) → one 16:9 film each for YouTube, in the
-3D style of the prophet films, combined with other styles; original voice; Creative Hub **drafts**. Skill: `.claude/skills/story-films`.
+Eight recordings from the owner (25 Dec 2026) → one 16:9 film each for YouTube's Videos tab, original voice, Creative Hub drafts.
+The recordings, transcripts and pictures are never in the repo; projects `data/podcast/horror_*`, audio `media/podcast/horror2/r1…r8.mp3`.
 
-| Film | Recording (project) | Story | State |
+| Film | Recording | Subject | State (25 Dec 2026, 10:45 UTC) |
 |---|---|---|---|
-| k01 | r1 `horror_films10` | a list of ten short films by other directors | last; only as an anthology of our own small scenes, narration only; tell the owner |
-| k02 | r2 `horror_darkweb` | « اعتراف مخترق » | script complete (162 shots, 16:49); places and frames being made |
-| k03 | r3 `horror_shams` | « كتاب شمس المعارف » | script and places being written |
-| k04 | r4 `horror_cemetery` | « ليلة في المقبرة » | script and places being written |
-| k05 | r5 `horror_book` | the book of the jinn | waits: a Wattpad story by a named author (her permission), and it tells rituals of sorcery (long cuts needed) → owner's decision; made last |
-| k06 | r6 `horror_gunness` | Belle Gunness | to read |
-| k07 | r7 `horror_hitman` | the hitman | to read |
-| k08 | r8 `horror_kings` | kings | to read |
+| k02 | r2 `horror_darkweb` | a hacker gets a message without a sender (≈17 min) | script, voice, places ready; shots being drawn |
+| k04 | r4 `horror_cemetery` | three friends, a forest, a cemetery (27:41) | script and texts written; places being baked; not yet looked at on real plates |
+| k03 | r3 `horror_shams` | a forbidden book | script being written |
+| k06 | r6 `horror_gunness` | the farm at La Porte, 1881–1908 | script being written |
+| k01 | r1 `horror_films10` | ten short horrors: a list of films by others → ten small original scenes, only the narrator's words (4–6 min) | script being written |
+| k08 | r8 `horror_kings` | – | transcript running |
+| k07 | r7 `horror_hitman` | – (54 min of voice) | transcript running |
+| k05 | r5 `horror_book` | a Wattpad story by a named writer, with sorcery rituals → rituals and gore cut; the writer's permission is an open question for the owner | last |
 
-## To tell the owner
-- The voices are other people's narrations: YouTube can treat them as reused content or claim them. The music under the voice is removed (it lowers
-  the risk of a music claim only). Upload as private first and look at the checks; best is the storyteller's permission.
-- Cuts of every film are written at the top of its file (`CUT`), with the reason.
+## To go on
+1. `python3 pipeline/film3d/bake.py list` (places waiting) → `build.py names|check|sheet <film>` → correct → `build.py voice <film>` →
+   `build.py frames <film> --jobs 2` (only shots whose places are baked are drawn; run it again later) → `join`.
+2. `finish.py cover <film> [out.jpg]`, `finish.py make <film>` (checks, cover, preview, review sheet), an independent look at the whole film,
+   `finish.py publish <film>` (draft on the Creative Hub, ledger `publish/ledger_podcast_reels.json`).
+3. Texts for YouTube: `pipeline/film3d/copy/<film>.json`.
 
-## How to resume
-- Recordings: `media/podcast/horror2/r1…r8.mp3` (git-ignored; the owner's Drive folder, ask for the link, never write it here).
-- Transcripts: `pipeline/podcast_transcribe.py <project>`; clean voices: `data/film3d/voice/*.wav` (`voice.py clean`).
-- Places: `python3 pipeline/film3d/bake.py list`, worker: `setsid nohup python3 pipeline/film3d/bake.py run &`.
-- Frames: `build.py frames k02 --jobs 3` goes on where it stopped (one file per shot in `out/film3d/<film>/shots/`).
+## For the owner to decide
+- Rights of the storytellers' voices on YouTube: upload as private first and read the copyright check.
+- k05: the story belongs to a writer named in the recording.
