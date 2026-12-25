@@ -337,7 +337,7 @@ def shape(kind, size=(1000, 1000)):
         elif kind == "train":
             d.rectangle((.02 * W, .40 * H, .52 * W, .78 * H), fill=255); d.rectangle((0, .37 * H, .54 * W, .41 * H), fill=255); [d.rectangle(((.05 + .075 * i) * W, .47 * H, (.10 + .075 * i) * W, .59 * H), fill=0) for i in range(6)]; d.rectangle((.58 * W, .34 * H, .72 * W, .78 * H), fill=255); d.rectangle((.56 * W, .31 * H, .74 * W, .35 * H), fill=255); d.rectangle((.61 * W, .42 * H, .69 * W, .54 * H), fill=0); d.rounded_rectangle((.70 * W, .50 * H, .95 * W, .70 * H), int(.03 * W), fill=255); d.polygon(X((.86, .50), (.85, .32), (.93, .32), (.92, .50)), fill=255); d.polygon(X((.90, .82), (.95, .70), (1, .86), (.90, .86)), fill=255); [d.ellipse(((x - .035) * W, .76 * H, (x + .035) * W, .84 * H), fill=255) for x in (.08, .18, .37, .47, .61, .70, .79, .88)]; d.rectangle((0, .84 * H, W, .855 * H), fill=255)
             r = np.random.default_rng(4); [d.ellipse(((.87 - .055 * i - .04 - .006 * i) * W, (.27 - .012 * i - .035) * H, (.87 - .055 * i + .04 + .006 * i) * W, (.27 - .012 * i + .045 + .004 * i) * H), fill=255) for i in range(10)]
-        m = m.resize(size, Image.LANCZOS); im = Image.new("RGBA", size, (2, 2, 3, 0)); im.putalpha(m); return im
+        m = m.resize(size, Image.LANCZOS); e = ImageDraw.Draw(m); [e.rectangle(b, fill=0) for b in ((0, size[1] - 5, size[0], size[1]), (0, 0, size[0], 3))]; im = Image.new("RGBA", size, (2, 2, 3, 0))      # empty edges: a dark bottom edge shows as a line at the top; im.putalpha(m); return im
     return lambda t: (f"shape{kind}{size}", mk)
 
 
