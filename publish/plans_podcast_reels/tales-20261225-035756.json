@@ -1,0 +1,95 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261225-035756.zip",
+ "badges": [
+  {
+   "name": "قصص رعب",
+   "color": "#312E4A"
+  },
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص رعب - راكب المقعد المجاور - j02w",
+   "category": "MARKETING_VIDEO",
+   "folder": "horror/desktop/stories_taxi",
+   "badges": [
+    "قصص رعب",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "أوصل راكبا غريبا في صنعاء المظلمة، فضحك العسكري مما رآه في المقعد المجاور"
+    },
+    {
+     "label": "YouTube description",
+     "text": "كانت الكهرباء مقطوعة في صنعاء، وكان سائق سيارة أجرة عائدا إلى بيته بعد أن أوصل أغراضا إلى أخته. في شارع مظلم وبارد أشار له رجل لا يعرفه، فتوقف وأركبه مع أن قلبه لم يطمئن إليه. وعند نقطة التفتيش نظر العسكري إلى السائق، ثم إلى المقعد المجاور، وضحك. فما الذي رآه؟\n\nتذكرنا هذه القصة بأن نصغي إلى ما نحس به قبل أن نفتح الباب لمن لا نعرفه، وبأن التفاتة واحدة قد تكون أصعب من طريق طويل. نقدمها كما رويت، ولا نجزم بصحتها، والتفسير الذي في آخرها رأي الراوي وحده. هل كنت ستتوقف لذلك الرجل؟\n\n⏱️ فصول القصة:\n0:00 ليلة بلا كهرباء\n1:04 رجل عند حافة الضوء\n2:38 ضحكة العسكري\n3:43 لا تلتفت إلى المقعد\n4:43 ماذا رأى العسكري؟\n5:51 رأي الراوي\n\n🎙️ يرويها علي التميمي\n🎬 سلسلة «قصص رعب»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nOn a cold night without electricity in Sanaa, a taxi driver on his way home stops for a man he does not know. Something about the passenger makes him uneasy, and at a checkpoint a soldier looks at the seat beside him and laughs. What did the soldier see? An animated film of a story as it was told; we do not claim that it is proven, and the explanation at the end is the storyteller's own opinion.\n\n🎙️ Told by Ali Al-Tamimi\n🎬 «Horror Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_رعب #قصص_مرعبة #رعب #HorrorStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص رعب, قصة رعب, قصص مخيفة, قصص صنعاء, قصص اليمن, سائق تاكسي, راكب غامض, نقطة تفتيش, قصص غامضة, رسوم متحركة, قصص قبل النوم للكبار, scary stories, Arabic horror story, animated horror story"
+    },
+    {
+     "label": "Note",
+     "text": "«راكب المقعد المجاور» · قصص رعب · j02w\nيرويها علي التميمي\nRecording 567.5–1051.8 s · On a night without electricity in Sanaa a taxi driver takes a stranger along; at the checkpoint the soldier looks at the seat beside him and laughs, and what he saw there was no man.\n\nFor the reviewer: A taxi driver's own story, no family name in captions or texts. The passenger who was no man is only an empty seat, a door and the cold light. Words of the Quran and the adhkar have no captions.\nAudio rights: Owned by the storyteller or the channel that recorded it. Owner's request 2026-12-24: a 16:9 YouTube film of each story. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "horror-stories",
+    "stories-taxi",
+    "desktop-16x9",
+    "cinematic_25d",
+    "j02w"
+   ],
+   "keywords": [
+    "horror stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "j02w · stories_taxi · video sha256 14f3d51728fa",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j02w/pub/qisas_j02w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j02w/pub/qisas_j02w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j02w/pub/qisas_j02w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j02w/pub/qisas_j02w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "j02w"
+ ],
+ "_video_sha256": {
+  "j02w": "14f3d51728fa96f097894704af2bf8e2f7314cc7a7372f28b1f978b95f5685c1"
+ }
+}
