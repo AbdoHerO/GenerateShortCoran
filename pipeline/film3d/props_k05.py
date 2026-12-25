@@ -295,19 +295,6 @@ def sky(top, low, name, size=(64, 256), stars=0, seed=2):
     return lambda t: (f"k05sky{name}", mk)
 
 
-# ------------------------------------------------------------------ over the picture
-def page_turn(a, dur=1.15, col=(204, 184, 142), seed=5):
-    """A page of the book is turned over the whole picture, from left to right (as an Arabic book is read)."""
-    def mk():
-        im = lines((760, 620), seed, 5, 44); g = np.asarray(im).astype("f4") * (np.array(col) / 214)[None, None]; x = np.linspace(0, 1, 760); g = g * (1 - .55 * np.exp(-(1 - x) * 9) - .35 * np.exp(-x * 14))[None, :, None]; return Image.fromarray(np.clip(g, 0, 255).astype("u1")).convert("RGBA")
-    def f(E, t, d):                                                  # noqa: E306
-        from texts import _get
-        k = (t - a) / dur
-        if 0 < k < 1:
-            x = (-.62 + 2.24 * k) * E.w; w = max(abs(math.cos(k * math.pi * .92)) * E.w * 1.15, E.w * .10); w = int(w / 24) * 24 + 24; im = _get(("k05turn", seed, w), lambda: _get(("k05turn", seed), mk).resize((w, int(E.h * 1.12)), Image.BICUBIC)); E.text(("k05turn", seed, w), im, int(x - im.width / 2), int(E.h / 2 - im.height / 2), 1.0)
-    return f
-
-
 def soot(n=46, seed=3, a=.55, up=.10):
     """Bits of burnt paper that rise."""
     from props_k08 import dust
