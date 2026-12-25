@@ -115,7 +115,8 @@ BS = {**BN, "sky": (.12, .13, .18), "lamp": 1.0}                   # the search 
 
 
 def burnt(x, view, cam=None, people=(), things=(), lv=BG, snd=(), **k):
-    return sh(x, "burnt_farm", view, cam or Cam(push=.6), people, things, lv, snd, (("wind", .6),), **{**dict(focus=people[0].id if people else 13.0, aperture=.45, fog=.6, expose=1.25 if lv is BN else 1.0), **k})
+    k = {**dict(focus=people[0].id if people else 13.0, aperture=.45, fog=.6, expose=1.25 if lv is BN else 1.0), **k}; k["fog"] *= .42 if lv is BG or lv is BD else .25   # some smoke stays over the ruin
+    return sh(x, "burnt_farm", view, cam or Cam(push=.6), people, things, lv, snd, (("wind", .6),), **k)
 
 
 # ---- the farm inside
