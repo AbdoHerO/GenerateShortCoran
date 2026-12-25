@@ -1,0 +1,95 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261225-061945.zip",
+ "badges": [
+  {
+   "name": "قصص رعب",
+   "color": "#312E4A"
+  },
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - الذبابة والساعة - j09w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_sahra",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "ذبابة طارت بمسمار ساعة الأمير، فركض خلفها الساعاتي في مكة"
+    },
+    {
+     "label": "YouTube description",
+     "text": "قبل نحو سبعين سنة غادر رجل مدينة بريدة خائفا، بعد أن وصل الخبر بأن عنده كتبا مشبوهة، واستأجر في مكة محلا صغيرا لصيانة الساعات. وذات يوم جاءته ساعة ثمينة لأحد الأمراء، واتفق على إصلاحها بعشرة ريالات. فكك الساعة وصف مساميرها الدقيقة أمامه، ثم جاءت ذبابة. فماذا يفعل رجل ضاع منه مسمار صغير لا تصلح الساعة بدونه؟\n\nقصة طريفة ومؤثرة نرويها كما حكيت، عن فكرة عابرة خطرت في نفس صاحبها، ثم جاءه جوابها درسا عمليا رآه بعينه. تذكرنا بأن الإنسان قد يعجز أمام أصغر المخلوقات، وبأن الأشياء التي نستهين بها قد تعلمنا الكثير.\n\n⏱️ فصول القصة:\n0:00 كتب أثارت الريبة\n0:40 رحيل إلى مكة\n1:20 فكرة عابرة\n2:05 أمانة في صندوق\n2:58 زائرة صغيرة\n4:07 البحث عن مسمار\n\n🎙️ يرويها علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nAbout seventy years ago, a man left Buraydah in fear because of some suspicious books and opened a small watch repair shop in Mecca. One day he was trusted with a prince's precious watch, took it apart, and laid out its tiny screws. Then a fly came in, and soon the neighbours saw him running down the lane after it. A true story, as it was told, about a passing thought and the very small teacher that answered it.\n\n🎙️ Told by Ali Al-Tamimi\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "الذبابة والساعة, قصة وعبرة, قصص واقعية, قصص قديمة, حكايات من مكة, حي المدعى, بريدة, ساعاتي, إصلاح الساعات, قصص مؤثرة, رسوم متحركة, true story, Arabic stories, animated story"
+    },
+    {
+     "label": "Note",
+     "text": "«الذبابة والساعة» · قصص حقيقية · j09w\nيرويها علي التميمي\nRecording 301.9–606.8 s · A man who fled Buraydah repairs watches in Mecca. A fly carries off the tiny screw of a prince's watch, and he runs after it through the lane, with the verse he prayed with that morning in his ears.\n\nFor the reviewer: Told by the man himself in his old age. The two passages of Surah al-Hajj 73, the words about the punishment of sorcerers and his inner objection (he asks forgiveness for it at once) have no captions; the voice is untouched. A scholar may say whether the objection should stay in the voice. The prayer is a mosque seen from outside.\nAudio rights: Owned by the storyteller or the channel that recorded it. Owner's request 2026-12-24: a 16:9 YouTube film of each story. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-sahra",
+    "desktop-16x9",
+    "diorama_3d",
+    "j09w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "j09w · stories_sahra · video sha256 a84967d8e1b9",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j09w/pub/qisas_j09w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j09w/pub/qisas_j09w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j09w/pub/qisas_j09w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j09w/pub/qisas_j09w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "j09w"
+ ],
+ "_video_sha256": {
+  "j09w": "a84967d8e1b9cecfcc4bbd72afe9e4e18605cf92b07469d3d489e04d60d7cae7"
+ }
+}
