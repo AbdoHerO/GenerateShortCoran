@@ -5,6 +5,7 @@ Same rules as kit.py: the Set `s` first, metres, degrees, z up. A wall goes from
 """
 from kit_k04 import *  # noqa: F401,F403
 from kit_k04 import _rot
+from props_k06 import BARN, HOUSE, PEN, ROAD, WING, farm_ground, pen_ground  # noqa: F401  (without bpy there, so that the film can use them)
 
 
 def basis(p, q):
@@ -309,27 +310,6 @@ def papers(s, x, y, z, n=4, rz=0.0, layer="table", seed=1, w=.21, d=.29, col="#c
 
 
 # ------------------------------------------------------------------ the farm: the same ground, fence, barn and trees for the house and for what is left of it
-ROAD = lambda y: -1.6 + 2.2 * np.sin(np.asarray(y, float) * .11 + .6)   # noqa: E731   x of the way to the house at y
-HOUSE = (-4.4, 0.0, 3.6, 7.6)                                      # x0, y0, x1, y1 of the main house; the kitchen wing stands east of it
-WING = (3.6, 1.6, 7.8, 6.6)
-BARN = (-20.0, 5.0, -11.0, 17.0)
-PEN = (12.5, -5.0, 25.0, 9.0)                                      # the fenced piece of ground
-_H = hills(23, .55, 13.0)
-
-
-def farm_ground(x, y):
-    x, y = np.asarray(x, float), np.asarray(y, float); d = np.abs(x - ROAD(y)); q = np.maximum(np.maximum(HOUSE[0] - 2.5 - x, x - WING[2] - 2.5), np.maximum(HOUSE[1] - 5.0 - y, y - HOUSE[3] - 2.5)); near = np.clip(np.maximum(q, 0) / 6, 0, 1); way = np.where(y < 0, np.clip((d - 1.0) / 2.5, 0, 1), 1); b = np.clip(np.maximum(np.maximum(BARN[0] - x, x - BARN[2]), np.maximum(BARN[1] - 2 - y, y - BARN[3])) / 4, 0, 1)
-    z = _H(x, y) * near * np.maximum(way, .12) * b + 2.6 * np.clip((np.hypot(x, y - 8) - 42) / 50, 0, 1) ** 1.4; rut = .05 * np.exp(-((d - .62) / .16) ** 2) * (y < -1); return z - rut
-
-
-def pen_ground(x, y):
-    """The ploughed, uneven soil inside the pen."""
-    r = np.random.default_rng(8); z = farm_ground(x, y) + .035 * np.sin(x * 9.0 + .5 * np.sin(y * 1.3)) * np.clip(np.sin(y * .7) + .8, 0, 1)
-    for _ in range(26):
-        a, b, w, h = r.uniform(PEN[0] + 1, PEN[2] - 1), r.uniform(PEN[1] + 1, PEN[3] - 1), r.uniform(.5, 1.1), r.uniform(.05, .20); z = z + h * np.exp(-((x - a) / w) ** 2 - ((y - b) / (w * .7)) ** 2)
-    return z
-
-
 def farm_land(s, seed=3, clear=(), pen=True, barn=True, trees=True):
     """Grass, the way, fences, bare trees, the barn and the pen; clear = [(x, y, radius)] stays free of trees and grass."""
     field(s, farm_ground, -70, 70, -44, 74, s.pbr("dry_ground_rocks", 3.4, "#8f8468", key="meadow", bump=.5), .5); r = np.random.default_rng(seed)

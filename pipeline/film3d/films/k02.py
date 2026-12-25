@@ -173,7 +173,7 @@ shots = [
     # ---- the site with the old lock
     Shot(S(283.5) - .2, "hacker_room", "wide", expose=1.7, cam=Cam(push=.3), levels={"screen": .3, "lamp": 1.0, "moon": .6, "street": 1}, sound=NIGHT + [("steps_wood", .2, 3.0, .5), ("switch", 2.8, None, .5)], fog=.35, aperture=.5, focus="hero", pics=[Pic(terminal("log", col=GREEN, seed=2, start=6, till=.1), "left", emit=2), Pic(OFF, "mid", emit=1), Pic(OFF, "right", emit=1)],
          actors=[Actor(HERO, at=(1.35, -.9), face=200, do=[(0, "walk-relaxed", (.35, .70)), (2.6, "idle-subtle", {"face": 180})], id="hero")], things=[CHAIR(a=150)]),
-    pc(287.4, "hands", snd=[("typing", .1, 4.0, .6)], cam=Cam(push=.2, truck=.12)),
+    pc(287.4, "hands", lv={"street": 0}, snd=[("typing", .1, 4.0, .6)], cam=Cam(push=.2, truck=.12)),
     pc(292.2, "mid", mid=message("نظام مغلق\nأدخل المفتاح", t0=.5, rate=16, fs=84, col=(255, 176, 74), under=cip), cam=Cam(push=.4), snd=[("beep", .5, None, .7), ("typing", .8, 2.0, .5)]),
     pc(298.6, "desk", mid=message("التشفير: قديم", t0=2.6, rate=14, fs=88, col=(255, 176, 74), under=cip), look=[(2.4, (0, 2.1, 1.15))], cam=Cam(push=.3), snd=[("typing", .1, 2.4, .6), ("beep", 2.6, None, .6)]),
     pc(303.6, "wide", do="sit-calm", look=[(.4, (.9, -.2, 1.4))], cam=Cam(push=.2, truck=.1)),
@@ -198,7 +198,7 @@ shots = [
     pc(401.7, "wide", do="sit-calm", cam=Cam(push=.35, start=(.3, 0, 0)), look=[(0, (0, 2.1, 1.1))], things=[Thing("paper_cup", at=(.36, 1.66, .79)), Thing("paper_cup", at=(.45, 1.72, .79))], snd=[("tick", 0, None, .7)]),
     pc(408.0, "front", do="sit-calm", look=[(0, (0, 2.1, 1.1)), (3.4, (.1, 1.7, .8))], cam=Cam(push=.3, truck=-.1), snd=[("tick", 0, None, .6)]),
     pc(415.7, "mid", left=None, right=None, mid=message("هل تستمتع بالتجول\nفي هذه الشبكة؟", t0=S(420.3) - S(415.7) - .2, rate=13, fs=88), lv={"screen": lambda t: .1 if t < 4.0 else 1.0}, cam=Cam(push=.5), snd=[("low_hit", 1.0, None, .7), ("beep", 4.5, None, .8), ("tension", 1.0, None, .5)]),
-    pc(423.6, "hands", mid=terminal("log", col=GREEN, seed=61, rate=11), cam=Cam(push=.2, truck=.15), snd=[("typing", .1, 6.0, .7)]),
+    pc(423.6, "hands", lv={"street": 0}, mid=terminal("log", col=GREEN, seed=61, rate=11), cam=Cam(push=.2, truck=.15), snd=[("typing", .1, 6.0, .7)]),
     pc(430.0, "screens", mid=terminal("cipher", col=BLUE, seed=62, rate=12), cam=Cam(push=.5), snd=[("typing", .1, 2.0, .5)]),
     amb(432.0, "crt", pic=terminal("log", col=BLUE, seed=63, rate=9, size=(800, 640)), cam=Cam(push=.25, truck=.08), snd=[("typing", .1, 3.0, .5)]),
     amb(435.1, "face", look=[(2.0, (.3, 1.7, 1.2))], cam=Cam(push=.3), snd=[("typing", .2, 2.0, .5), ("beep", 2.0, None, .5)]),
