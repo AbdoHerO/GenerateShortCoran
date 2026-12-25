@@ -568,5 +568,41 @@
   "status": "DRAFT (needs human review)",
   "uploaded": "2026-12-25",
   "version": "recitation (never YouTube)"
+ },
+ "ibrahim_part1_yt": {
+  "creative": "Story YouTube - إبراهيم عليه السلام - 1-7 حوار تحت النجوم - ibrahim_part1_yt",
+  "url": "https://creatives.abdocloud.com/creatives/cmy29dg3p06u80utjzn1nz1p0",
+  "import_id": "cmy29bxoq05ya3dqbu3loxf5j",
+  "video_sha256": "30cb85233234715100a0230fc2ab3b62f569134c463d8cb20b57ea0c81e87051",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-25",
+  "version": "youtube (narration only)"
+ },
+ "ibrahim_part2_yt": {
+  "creative": "Story YouTube - إبراهيم عليه السلام - 2-7 الشمس تغيب أيضا - ibrahim_part2_yt",
+  "url": "https://creatives.abdocloud.com/creatives/cmy29dpt306um0utj6r2q4lxm",
+  "import_id": "cmy29bxoq05ya3dqbu3loxf5j",
+  "video_sha256": "d7e85c7258b4cdfda0b152360b2e5b4701f72bb1dfc0c55707868e6badab1ea4",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-25",
+  "version": "youtube (narration only)"
+ },
+ "ibrahim_part3_yt": {
+  "creative": "Story YouTube - إبراهيم عليه السلام - 3-7 سؤال عن الأصنام - ibrahim_part3_yt",
+  "url": "https://creatives.abdocloud.com/creatives/cmy29e2vs06v10utjmd9v73f4",
+  "import_id": "cmy29bxoq05ya3dqbu3loxf5j",
+  "video_sha256": "707c40121a09ab4c82418d6ffe6a1729ae427699c353a0aa48472dfcbe64376f",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-25",
+  "version": "youtube (narration only)"
+ },
+ "ibrahim_part4_yt": {
+  "creative": "Story YouTube - إبراهيم عليه السلام - 4-7 الأصنام المحطمة - ibrahim_part4_yt",
+  "url": "https://creatives.abdocloud.com/creatives/cmy29gnhd06vk0utjd5xsghi2",
+  "import_id": "cmy29f70m05yf3dqbbqtyrlwv",
+  "video_sha256": "6cfc1965f13d0fb7c8750ab684afcdb4cf871f2d5fd38f6d3f9aee19d4cf1231",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-25",
+  "version": "youtube (narration only)"
  }
 }
