@@ -4228,6 +4228,12 @@
    },
    "props": [
     {
+     "id": "h1",
+     "kind": "house_front",
+     "x": 190,
+     "depth": 1.02
+    },
+    {
      "id": "d",
      "kind": "door",
      "x": 300,
@@ -4464,6 +4470,12 @@
     }
    },
    "props": [
+    {
+     "id": "h1",
+     "kind": "house_front",
+     "x": 190,
+     "depth": 1.02
+    },
     {
      "id": "d",
      "kind": "door",

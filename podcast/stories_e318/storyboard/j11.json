@@ -805,6 +805,12 @@
    },
    "props": [
     {
+     "id": "h1",
+     "kind": "house_front",
+     "x": 990,
+     "depth": 1.72
+    },
+    {
      "id": "hd",
      "kind": "door",
      "x": 860,
@@ -1942,6 +1948,12 @@
    },
    "props": [
     {
+     "id": "h1",
+     "kind": "house_front",
+     "x": 990,
+     "depth": 1.72
+    },
+    {
      "id": "hd",
      "kind": "door",
      "x": 860,
@@ -2509,6 +2521,12 @@
     }
    },
    "props": [
+    {
+     "id": "h1",
+     "kind": "house_front",
+     "x": 990,
+     "depth": 1.72
+    },
     {
      "id": "hd",
      "kind": "door",
@@ -3428,6 +3446,12 @@
    },
    "props": [
     {
+     "id": "h1",
+     "kind": "house_front",
+     "x": 990,
+     "depth": 1.72
+    },
+    {
      "id": "hd",
      "kind": "door",
      "x": 860,
@@ -4210,6 +4234,12 @@
    },
    "props": [
     {
+     "id": "h1",
+     "kind": "house_front",
+     "x": 990,
+     "depth": 1.72
+    },
+    {
      "id": "hd",
      "kind": "door",
      "x": 860,
@@ -4584,6 +4614,12 @@
    },
    "props": [
     {
+     "id": "h1",
+     "kind": "house_front",
+     "x": 990,
+     "depth": 1.72
+    },
+    {
      "id": "hd",
      "kind": "door",
      "x": 860,
@@ -4692,6 +4728,12 @@
     }
    },
    "props": [
+    {
+     "id": "h1",
+     "kind": "house_front",
+     "x": 990,
+     "depth": 1.72
+    },
     {
      "id": "hd",
      "kind": "door",

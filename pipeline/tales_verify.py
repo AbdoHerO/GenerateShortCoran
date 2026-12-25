@@ -21,7 +21,7 @@ SCENE_MAX = 24.0                                  # s
 # things that only the miniature style can build, and those with several looks
 ONLY_3D = ("bucket", "packet", "puddle", "salt", "flood", "litter", "spill", "dough", "building", "crane", "helmet", "hen", "coop", "train",
            "fly", "pocket_watch", "screws", "glue_pot", "musket", "stone_hut", "finjan", "plank_door")
-ONLY_25D = ("donkey",)
+ONLY_25D = ("donkey", "house_front")
 LOOK_3D = {"musket": ("wrapped",), "bucket": ("copper",), "building": ("house", "block", "tower"), "hen": ("hen", "chick")}
 
 

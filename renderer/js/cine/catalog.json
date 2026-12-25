@@ -137,6 +137,7 @@
   "bicycle": "bicycle",
   "fire": "campfire of logs; state 0..1 = burning (never in a Paradise or Hell passage)",
   "camel": "standing camel; state 0..1 = kneeling down",
+  "house_front": "2.5D only: the front of an old stone house with a flat roof and two small windows up, x -350..390 around its origin, 930 px high; put it behind a prop door (same x, depth + 0.12) so that the door belongs to a house",
   "stone_hut": "a shepherd's house of dry stones with a flat roof and a plank door, 1080 px wide and 740 px high at size 1; state 0..1 = the door opens (miniature only)",
   "plank_door": "old plank door in a timber frame, as large as door; state 0..1 = open; for stories of the past (miniature only)",
   "finjan": "small Arab coffee cup without a handle, for old stories (miniature only)",
