@@ -10,7 +10,7 @@ import { beyond } from './style_25d_old.js';
 function stone(x, R, X, Y, w, Yb, c, o = {}) {
   const h = Yb - Y, s = o.s ?? 36; mat(x, R, box(X, Y, w, h), dk(c, 0.22), [X, Y, w, h], { n: Math.min(900, (w * h) / 700), blobs: 10, form: [X, 0, X + w, 0, o.side ?? 0.16] }); x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip();
   for (let y = Y, j = 0; y < Yb; j++) { const q = s * (0.82 + R() * 0.36); for (let a = X - R() * s * 2; a < X + w;) { const b = s * (1.3 + R() * 1.5), t = R(); if (t > 0.03) { x.fillStyle = rgba(mixc(dk(c, 0.3), lt(c, 0.16), R()), 0.72); x.fill(box(a + 1.5, y + 1.5, b - 3, q - 3, s * 0.13)); x.fillStyle = 'rgba(255,238,206,0.13)'; x.fillRect(a + 5, y + 2.5, b - 10, 2.4); x.fillStyle = 'rgba(16,8,10,0.2)'; x.fillRect(a + 4, y + q - 5, b - 8, 2.6); } else { x.fillStyle = 'rgba(16,9,10,0.62)'; x.fill(box(a + 3, y + 3, b - 6, q - 6, 5)); } a += b; } y += q; }
-  for (let i = 0; i < (o.stain ?? 7); i++) { const a = X + R() * w, l = 60 + R() * 160; fade(x, a, Y, 16 + R() * 34, l, '#1a0f0e', 0.26, 0); } x.restore(); fade(x, X, Yb - 90, w, 90, '#2a1712', 0, 0.42);
+  for (let i = 0; i < (o.stain ?? 7); i++) { const a = X + R() * w, l = 60 + R() * 160; fade(x, a, Y, 16 + R() * 34, l, '#1a0f0e', 0.26, 0); } x.restore(); const f = Math.min(90, h); fade(x, X, Yb - f, w, f, '#2a1712', 0, 0.42);
 }
 // battlements: square teeth along the top of a wall, two of them broken
 const teeth = (x, R, X, Y, w, c, s = 46) => { for (let a = X, i = 0; a < X + w - s * 0.6; a += s * 1.55, i++) { const h = s * (R() < 0.16 ? 0.4 : 1); stone(x, R, a, Y - h, s, Y + 4, c, { s: 23, stain: 0, side: 0.3 }); x.fillStyle = 'rgba(255,238,206,0.2)'; x.fillRect(a, Y - h, s, 3); } };
@@ -23,10 +23,32 @@ const bags = (x, R, X, Yb, n, rows, w = 92, c = '#a08a62') => { for (let j = 0; 
 const drum = (x, R, X, Yb, h, c) => { const w = h * 0.68; shadow(x, X + w / 2, Yb, w * 0.7, 9, 0.6); mat(x, R, box(X, Yb - h, w, h, 6), c, [X, Yb - h, w, h], { n: 26, form: [X, 0, X + w, 0, 0.55] }); for (const q of [0.33, 0.66]) line(x, [[X, Yb - h * q], [X + w, Yb - h * q]], dk(c, 0.45), 4, 0.7); x.fillStyle = dk(c, 0.3); x.fill(oval(X + w / 2, Yb - h, w / 2, w * 0.1)); for (let i = 0; i < 5; i++) blob(x, X + R() * w, Yb - R() * h, 10, 16, '#8a4a28', 0.4); };
 
 const ST = '#b09372', D = 5.2;
+// the small window high in the wall of the castle, its two shutters open
+const KH = [880, 598, 33, 62];                                                 // centre x, foot y, half width, height up to the arch
+const khPath = (g = 0) => archP(KH[0] - KH[2] - g, KH[1] - KH[3] - KH[2] - g, 2 * (KH[2] + g), KH[3] + KH[2] + g, 1);
+function khawkha(x, R) {
+  x.strokeStyle = lt(ST, 0.24); x.lineWidth = 11; x.stroke(khPath(5)); x.fillStyle = '#120b0e'; x.fill(khPath()); block(x, R, KH[0] - 52, KH[1], 104, 11, lt(ST, 0.2), { n: 8 }); shadow(x, KH[0], KH[1] + 16, 50, 7, 0.5);
+  for (const s of [-1, 1]) { const a = KH[0] + s * (KH[2] + 6), P = poly([[a, KH[1] - KH[3] - 22], [a + s * 25, KH[1] - KH[3] - 30], [a + s * 25, KH[1] + 7], [a, KH[1] - 2]]); mat(x, R, P, '#4f3524', [Math.min(a, a + s * 25), KH[1] - 100, 25, 108], { n: 12, ang: 1.57 }); line(x, [[a + s * 12, KH[1] - KH[3] - 24], [a + s * 12, KH[1] + 2]], '#1c0f0a', 2, 0.6); }
+}
+const wallPt = (C, X, y, d) => [C.X(540 + (X - 540) * (1 + d / 6.25), d), C.Y(520 - (y - 570) * (1 + d / 6.25), d)];
+function windowLight(g, C, v) {
+  const a = clamp(v.variant?.window ?? 0) * (0.92 + 0.08 * Math.sin(v.tau * 2.3) * Math.sin(v.tau * 5.1)); if (a < 0.02) return; const k = C.k(D), [u, w] = wallPt(C, KH[0], KH[1], D), [u2, w2] = wallPt(C, KH[0] + KH[2], KH[1] - KH[3], D), hw = u2 - u, h = w - w2;
+  g.save(); const P = new Path2D(); P.moveTo(u - hw, w); P.lineTo(u - hw, w - h); P.arc(u, w - h, hw, Math.PI, 0); P.lineTo(u + hw, w); P.closePath(); const q = g.createLinearGradient(0, w - h - hw, 0, w); q.addColorStop(0, rgba('#ffb45c', a)); q.addColorStop(0.6, rgba('#ffd58c', a)); q.addColorStop(1, rgba('#c9702e', a)); g.fillStyle = q; g.fill(P);
+  g.clip(P); g.fillStyle = rgba('#7a3f22', 0.62 * a); const sw = Math.sin(v.tau * 0.9) * 0.08; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(u + s * hw, w - h - hw); g.quadraticCurveTo(u + s * hw * (0.1 + sw), w - h * 0.7, u + s * hw * 0.78, w - h * 0.34); g.lineTo(u + s * hw * (0.6 + sw * s), w); g.lineTo(u + s * hw, w); g.closePath(); g.fill(); } g.restore();
+  g.save(); g.globalCompositeOperation = 'screen'; blob(g, u, w - h * 0.6, 230 * k, 220 * k, '#ffa552', 0.42 * a); blob(g, u, w + 120 * k, 120 * k, 240 * k, '#ff9a48', 0.13 * a); g.restore();
+}
+// those who look down from the wall: heads and shoulders behind the battlements, without faces
+function parapet(g, C, v, M) {
+  const n = v.variant?.wall | 0; if (n < 1) return; const k = C.k(D + 0.05) * 1.05, day = clamp((M.ambO[1] - 0.12) * 1.6);
+  for (const [i, X] of [[0, 860], [1, 930], [2, 792]].slice(0, n)) { const [u, w] = wallPt(C, X, 462, D + 0.05), s = 1 - 0.04 * i, b = Math.sin(v.tau * 0.8 + i * 2) * 1.2 * k, robe = mixc('#1a1620', ['#2f7ba6', '#8a4a34', '#6a5a3a'][i], 0.22 + 0.7 * day), skin = mixc('#2c2126', '#c08a5e', 0.3 + 0.65 * day), hair = mixc('#120d12', ['#ece6da', '#3a2a22', '#4a3428'][i], i ? 0.6 : 0.25 + 0.65 * day);
+    g.save(); g.translate(u + b, w); g.scale(k * s, k * s); g.fillStyle = robe; g.beginPath(); g.moveTo(-46, 60); g.bezierCurveTo(-46, -34, -34, -52, -10, -58); g.lineTo(10, -58); g.bezierCurveTo(34, -52, 46, -34, 46, 60); g.fill(); g.fillStyle = skin; g.fillRect(-7, -70, 14, 18); g.beginPath(); g.ellipse(0, -88, 19, 24, 0, 0, 7); g.fill(); g.fillStyle = hair; g.beginPath(); g.ellipse(0, -100, 22, 17, 0, Math.PI, 0); g.lineTo(21, i ? -86 : -97); g.lineTo(-21, i ? -86 : -97); g.closePath(); g.fill(); g.strokeStyle = rgba('#ffd9a0', 0.24 * (1 - day)); g.lineWidth = 2.5; g.beginPath(); g.moveTo(-44, 10); g.bezierCurveTo(-42, -34, -32, -48, -12, -56); g.stroke(); g.restore(); }
+}
 export const DARK_PLACES = {
   // an old square fort of stone alone in the desert: one gate at x 540 (variant {"open": true} is not used), towers at the corners, torches at
   // the gate; an army tent at the left (x -330), sandbags and drums at the right (x 1250)
-  fort() {
+  // old = the place `castle`: the same stone in history, a fort of the Romans: no army things, a goat-hair tent and the baggage of travellers;
+  // a small arched window high in the wall at x 880 (variant {"window": 0..1} = its light) and heads behind the parapet (variant {"wall": 1..3})
+  fort(old = false) {
     const y = base(D), gate = archP(446, 566, 188, y - 562, 0.95);
     return { walk: [2, 2.6], ...outFx({ lamps: [[400, 640, 620, 0.95], [682, 640, 620, 0.95], [-330, 790, 420, 0.7]] }), planes: [sky(), clouds({ n: 6 }),
       { d: 30, b: [X0, 470, X1, 800], edge: 1, hz: 1.1, paint(x, R) { land(x, R, ridge(R, 610, 60, 260), 800, '#a98a70'); } },
@@ -34,18 +56,19 @@ export const DARK_PLACES = {
       // the walls behind the gate wall: the far tower and the keep, so that the fort has a body
       { d: 7.4, b: [-140, 200, 1240, 860], edge: 1, paint(x, R) { const q = base(7.4); stone(x, R, 300, 330, 480, q, dk(ST, 0.16)); teeth(x, R, 300, 332, 480, dk(ST, 0.16), 34); for (const X of [390, 520, 650]) slit(x, X, 380, 16, 46); stone(x, R, 90, 380, 120, q, dk(ST, 0.2)); teeth(x, R, 88, 382, 126, dk(ST, 0.2), 30); stone(x, R, 880, 392, 120, q, dk(ST, 0.2)); teeth(x, R, 878, 394, 126, dk(ST, 0.2), 30); } },
       { d: D, b: [-330, 220, 1420, 900], edge: 1, paint(x, R) {
-        shadow(x, 545, y + 4, 900, 26, 0.6); stone(x, R, -110, 452, 1310, y + 4, ST); teeth(x, R, -96, 454, 1290, ST, 44); block(x, R, -110, 494, 1310, 12, lt(ST, 0.12), { n: 30 }); fade(x, -110, 506, 1310, 34, '#1c0f0c', 0.4, 0); for (const X of [40, 190, 330, 736, 880, 1020]) slit(x, X, 580, 17, 62);
+        shadow(x, 545, y + 4, 900, 26, 0.6); stone(x, R, -110, 452, 1310, y + 4, ST); teeth(x, R, -96, 454, 1290, ST, 44); block(x, R, -110, 494, 1310, 12, lt(ST, 0.12), { n: 30 }); fade(x, -110, 506, 1310, 34, '#1c0f0c', 0.4, 0); for (const X of old ? [40, 190, 330, 760, 1040] : [40, 190, 330, 736, 880, 1020]) slit(x, X, 580, 17, 62); if (old) khawkha(x, R);
         for (const X of [-262, 1140]) { stone(x, R, X, 344, 206, y + 6, lt(ST, 0.05), { side: 0.34 }); block(x, R, X - 10, 340, 226, 16, lt(ST, 0.16), { n: 14 }); teeth(x, R, X - 6, 342, 220, lt(ST, 0.05), 40); fade(x, X, 356, 206, 40, '#1c0f0c', 0.4, 0); slit(x, X + 94, 430, 18, 66); slit(x, X + 94, 616, 18, 66); }
         // the gate: a deep arch, two leaves of dark wood with iron, a little way open
         stone(x, R, 392, 512, 296, y + 5, lt(ST, 0.1), { s: 40 }); x.strokeStyle = lt(ST, 0.24); x.lineWidth = 22; x.stroke(archP(438, 556, 204, y - 552, 0.95)); x.fillStyle = '#0d0809'; x.fill(gate); x.save(); x.clip(gate); for (const [a, w] of [[446, 88], [550, 84]]) { mat(x, R, box(a, 560, w, y - 556), '#4f3524', [a, 560, w, y - 556], { n: 60, ang: 1.57, angJ: 0.05, el: 12, form: [a, 0, a + w, 0, 0.3] }); for (let i = 1; i < 4; i++) line(x, [[a + (w * i) / 4, 560], [a + (w * i) / 4, y]], '#140a08', 2.4, 0.6); for (const Y of [640, 730, 820]) { x.fillStyle = '#2a2325'; x.fillRect(a, Y, w, 13); for (let i = 0; i < 5; i++) { x.fillStyle = '#7c7470'; x.fill(oval(a + ((i + 0.5) * w) / 5, Y + 6, 3, 3)); } } } fade(x, 446, 560, 188, 130, '#0a0506', 0.75, 0); x.restore();
         for (const X of [400, 682]) torch(x, X, 652); } },
-      { d: 3.3, b: [X0, 560, 60, 960], edge: 1, paint(x, R, em) { const q = base(3.3); tent(x, R, -330, q, 420, 236, '#5f6148', em); tent(x, R, -720, q - 6, 360, 200, '#565a44', em); drum(x, R, -96, q, 84, '#5b6650'); lantern(x, -330, q - 116, 44, 24); }, emit(x, M) { litLantern(x, -330, base(3.3) - 116, 44, M.lamp); } },
-      { d: 2.4, b: [1060, 760, X1, 1000], edge: 1, paint(x, R) { const q = base(2.4); shadow(x, 1380, q, 300, 14, 0.5); bags(x, R, 1150, q, 5, 4, 100); drum(x, R, 1660, q, 128, '#5b6650'); drum(x, R, 1752, q + 6, 124, '#6f5a44'); rock(x, R, 1980, q, 160, 70, '#8f7a66'); } },
+      { d: 3.3, b: [X0, 560, 60, 960], edge: 1, paint(x, R, em) { const q = base(3.3); tent(x, R, -330, q, 420, 236, old ? '#4a3a30' : '#5f6148', em); tent(x, R, -720, q - 6, 360, 200, old ? '#54423a' : '#565a44', em); if (old) { basket(x, R, -110, q, 70, 50, '#8a6a42'); basket(x, R, -44, q + 5, 54, 38, '#6f5636'); } else drum(x, R, -96, q, 84, '#5b6650'); lantern(x, -330, q - 116, 44, 24); }, emit(x, M) { litLantern(x, -330, base(3.3) - 116, 44, M.lamp); } },
+      { d: 2.4, b: [1060, 760, X1, 1000], edge: 1, paint(x, R) { const q = base(2.4); shadow(x, 1380, q, 300, 14, 0.5); if (old) { rock(x, R, 1240, q, 190, 92, '#8f7a66'); rock(x, R, 1390, q + 6, 120, 54, '#85705c'); basket(x, R, 1560, q, 120, 84, '#8a6a42'); basket(x, R, 1680, q + 4, 92, 62, '#6f5636'); } else { bags(x, R, 1150, q, 5, 4, 100); drum(x, R, 1660, q, 128, '#5b6650'); drum(x, R, 1752, q + 6, 124, '#6f5a44'); } rock(x, R, 1980, q, 160, 70, '#8f7a66'); } },
       { d: 1.3, b: [X0, 800, X1, 1060], edge: 1, sway: 0.002, paint(x, R) { const q = base(1.3); for (const [X, w, h] of [[-560, 150, 66], [-120, 74, 30], [1230, 96, 40], [1820, 190, 80]]) rock(x, R, X, q, w, h, '#8f7a66'); for (const X of [-420, -30, 1130, 1500]) grass(x, R, X, 70, q, 46, 26, ['#7d6f48', '#9a8a58', '#5f5838']); } },
-      ...edges((x, R) => { rock(x, R, -620, 1300, 620, 330, '#5c4a40'); }, (x, R) => { bags(x, R, 1560, 1300, 3, 5, 250, '#7a6a4c'); })],
-      lives: [400, 682].map((X) => [D - 0.05, (g, C, v, M) => flame(g, C, v, X, 648, D, M.lamp)]),
+      ...edges((x, R) => { rock(x, R, -620, 1300, 620, 330, '#5c4a40'); }, (x, R) => { if (old) rock(x, R, 1720, 1300, 560, 300, '#5c4a40'); else bags(x, R, 1560, 1300, 3, 5, 250, '#7a6a4c'); })],
+      lives: [...[400, 682].map((X) => [D - 0.05, (g, C, v, M) => flame(g, C, v, X, 648, D, M.lamp)]), ...(old ? [[D - 0.06, windowLight], [D + 0.05, parapet]] : [])],
       floor: { far: 30, paint(x, R) { ground(x, R, 30, '#c19a6c', { dabs: 1600 }); x.save(); x.clip(fq(120, 960, -4.4, D)); for (const [a, b] of [[330, 420], [640, 730]]) for (let d = -3.6; d < D; d += 0.16) { x.fillStyle = rgba('#7a5a3e', 0.13 + R() * 0.12); x.fill(fq(a + R() * 14, b - R() * 14, d, d + 0.12)); } x.restore(); for (let i = 0; i < 90; i++) { const u = R(), Y = 940 + u * 400; x.fillStyle = i % 2 ? 'rgba(90,62,42,0.3)' : 'rgba(255,236,200,0.2)'; x.fill(oval(X0 + R() * W, Y, 5 + u * 18, 2 + u * 5)); } } } };
   },
+  castle() { return DARK_PLACES.fort(true); },
   // a cell in the fort: bare stone under a low vault, a small barred window high up (x 800), an iron door at the right (x 1130..1290), a stone
   // bench along the wall at the left (x -330..120), straw on the floor, one lantern on a hook (x 430)
   cell: () => ({ indoor: 1, lights: (M) => [[800, 330, 900, M.win, 0.1 + M.winA * 0.8], [430, 470, 1150, '#ffb86a', 0.12 + 0.88 * M.lamp], [1210, 560, 520, LC, 0.5 * M.lamp]], beams: (M) => [[800, 330, 420, 1080, 60, 250, 1.3, M.win, M.winA * 0.85]], glows: (M) => [[430, 470, 2.4, 300, '#ffb35a', 0.7 * M.lamp, 1], [800, 330, 2.5, 200, M.win, 0.4 * M.winA, 0]],

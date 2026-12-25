@@ -54,3 +54,4 @@ The film gets a quiet bed under the voice, made by `pipeline/tales_sound.py` (sy
 ## 6. Respect
 No mocking of a people, a city or a dialect (the stories speak of Iraqis, Yemenis, Syrians, Saudis). Soldiers: uniforms and tents, no weapon in use, nobody hurt. No named family or tribe in a label.
 The film says « a story as it was told », it does not claim that it is proven.
+- **Moon:** the night sky of every 2.5D place already has its moon; never add the prop `moon` (the gate refuses it). A `lantern` can be carried (`held_by`, `hold`) in the 2.5D style.

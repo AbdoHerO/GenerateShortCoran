@@ -1,7 +1,7 @@
 {
  "clip": "j01",
  "style": "cinematic_25d",
- "title": "سجن القلعة المهجورة",
+ "title": "سجن القلعة",
  "summary": "A squad of soldiers digs its shelter near an abandoned stone fort that has become a prison, and two of them come back one after the other with the same impossible account of what they met in the dark. When the prison itself wakes up in terror, the commander who mocked them has to listen, and one prisoner pays the highest price.",
  "emphasis": [
   "جني",
@@ -3076,14 +3076,6 @@
      "x": 560,
      "depth": 0.2,
      "s": 0.45
-    },
-    {
-     "id": "MO",
-     "kind": "moon",
-     "x": 1150,
-     "y": 640,
-     "depth": 3,
-     "s": 0.6
     },
     {
      "id": "SL",
@@ -10500,14 +10492,6 @@
      "state": 1
     },
     {
-     "id": "moon",
-     "kind": "moon",
-     "x": 1150,
-     "y": 640,
-     "depth": 4,
-     "s": 0.6
-    },
-    {
      "id": "rock",
      "kind": "stones",
      "x": 1430,
@@ -12493,14 +12477,6 @@
      "x": 560,
      "depth": 0.2,
      "s": 0.6
-    },
-    {
-     "id": "moon",
-     "kind": "moon",
-     "x": 1150,
-     "y": 640,
-     "depth": 4,
-     "s": 0.6
     }
    ],
    "beats": [
@@ -13315,14 +13291,6 @@
      "x": 560,
      "depth": 0.2,
      "s": 0.6
-    },
-    {
-     "id": "moon",
-     "kind": "moon",
-     "x": 1150,
-     "y": 640,
-     "depth": 4,
-     "s": 0.6
     }
    ],
    "beats": [
@@ -13446,13 +13414,6 @@
      "depth": 4,
      "s": 0.4,
      "state": 1
-    },
-    {
-     "id": "MN",
-     "kind": "moon",
-     "x": 1150,
-     "y": 680,
-     "depth": 3
     }
    ],
    "beats": [
@@ -13598,13 +13559,6 @@
      "depth": 4,
      "s": 0.4,
      "state": 1
-    },
-    {
-     "id": "MN",
-     "kind": "moon",
-     "x": 1150,
-     "y": 680,
-     "depth": 3
     }
    ],
    "beats": [
@@ -13720,13 +13674,6 @@
      "depth": 4,
      "s": 0.4,
      "state": 1
-    },
-    {
-     "id": "MN",
-     "kind": "moon",
-     "x": 1150,
-     "y": 680,
-     "depth": 3
     }
    ],
    "beats": [
@@ -13850,13 +13797,6 @@
      "depth": 4,
      "s": 0.4,
      "state": 1
-    },
-    {
-     "id": "MN",
-     "kind": "moon",
-     "x": 1150,
-     "y": 680,
-     "depth": 3
     }
    ],
    "beats": [
@@ -13994,13 +13934,6 @@
      "depth": 4,
      "s": 0.4,
      "state": 1
-    },
-    {
-     "id": "MN",
-     "kind": "moon",
-     "x": 1150,
-     "y": 680,
-     "depth": 3
     }
    ],
    "beats": [
@@ -14143,13 +14076,6 @@
      "depth": 4,
      "s": 0.4,
      "state": 1
-    },
-    {
-     "id": "MN",
-     "kind": "moon",
-     "x": 1150,
-     "y": 680,
-     "depth": 3
     }
    ],
    "beats": [
@@ -14274,13 +14200,6 @@
      "depth": 4,
      "s": 0.4,
      "state": 1
-    },
-    {
-     "id": "MN",
-     "kind": "moon",
-     "x": 1150,
-     "y": 680,
-     "depth": 3
     }
    ],
    "beats": [
@@ -14395,13 +14314,6 @@
      "depth": 4,
      "s": 0.4,
      "state": 1
-    },
-    {
-     "id": "MN",
-     "kind": "moon",
-     "x": 1150,
-     "y": 680,
-     "depth": 3
     }
    ],
    "beats": [
@@ -14519,13 +14431,6 @@
      "depth": 4,
      "s": 0.4,
      "state": 1
-    },
-    {
-     "id": "MN",
-     "kind": "moon",
-     "x": 1150,
-     "y": 680,
-     "depth": 3
     }
    ],
    "beats": [
@@ -14636,13 +14541,6 @@
      "depth": 4,
      "s": 0.4,
      "state": 1
-    },
-    {
-     "id": "MN",
-     "kind": "moon",
-     "x": 1150,
-     "y": 680,
-     "depth": 3
     }
    ],
    "beats": [
@@ -15150,13 +15048,6 @@
      "depth": 4,
      "s": 0.4,
      "state": 0.4
-    },
-    {
-     "id": "MN",
-     "kind": "moon",
-     "x": 1150,
-     "y": 680,
-     "depth": 3
     }
    ],
    "beats": [
@@ -16257,13 +16148,6 @@
      "depth": 4,
      "s": 0.5,
      "state": 1
-    },
-    {
-     "id": "MN",
-     "kind": "moon",
-     "x": 1150,
-     "y": 620,
-     "depth": 4
     }
    ],
    "beats": [
@@ -21978,14 +21862,6 @@
      "s": 0.5
     },
     {
-     "id": "mo",
-     "kind": "moon",
-     "x": 1150,
-     "y": 620,
-     "depth": 4,
-     "s": 0.6
-    },
-    {
      "id": "SH",
      "kind": "lantern",
      "x": -380,
@@ -22213,14 +22089,6 @@
      "x": 560,
      "depth": 0.2,
      "s": 0.5
-    },
-    {
-     "id": "mo",
-     "kind": "moon",
-     "x": 1150,
-     "y": 620,
-     "depth": 4,
-     "s": 0.6
     },
     {
      "id": "SH",

@@ -112,7 +112,7 @@ def verify(cid, project=None, facts=None):
         if not (0 <= t0 < dur): E(f"scene {i} at {t0} outside the clip")
         if i and t0 <= scenes[i - 1]["at"]: E(f"scene {i} not after scene {i - 1}")
         if sc.get("set") not in CAT["sets"]: E(f"scene {i}: set {sc.get('set')}")
-        if sc.get("set") in ("fort", "cell", "shelter") and sb.get("style") != "cinematic_25d": E(f"scene {i}: the place {sc['set']} exists only in the 2.5D style")
+        if sc.get("set") in ("fort", "castle", "cell", "shelter") and sb.get("style") != "cinematic_25d": E(f"scene {i}: the place {sc['set']} exists only in the 2.5D style")
         if sc.get("mood", "day") not in CAT["moods"]: E(f"scene {i}: mood {sc.get('mood')}")
         if sc.get("transition", "cut") not in CAT["transitions"]: E(f"scene {i}: transition {sc.get('transition')}")
         times.append(t0)

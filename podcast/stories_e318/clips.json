@@ -3,16 +3,23 @@
  "clips": [
   {
    "id": "j05",
-   "start": 0.0,
-   "end": 1711.29,
-   "cut": [],
-   "title": "episode 318",
-   "style": "",
-   "idea": "",
+   "start": 406.02,
+   "end": 811.44,
+   "cut": [
+    [
+     727.79,
+     783.76
+    ]
+   ],
+   "title": "نافذة الحصن",
+   "style": "cinematic_25d",
+   "idea": "A young man known for his prayer and his reciting falls for a face in the high window of a castle and leaves everything for it: how a heart turns.",
    "series": "قصص رعب",
    "series_en": "Horror Stories",
    "credit": "يرويها علي التميمي",
-   "credit_en": "Told by Ali Al-Tamimi"
+   "credit_en": "Told by Ali Al-Tamimi",
+   "snapped": true,
+   "duration": 349.45
   }
  ]
 }
