@@ -8,7 +8,7 @@ SHOTS = {
     "row": ((-7.4, -1.5, 1.32), (3.0, -3.9, .95), 40, 1.25),        # through his car: the car between, the black pickup
     "front": ((-1.2, 6.4, 1.05), (.3, -5.0, 1.05), 44, 1.25),       # three pairs of lamps under the red light
     "over": ((-5.4, 5.8, 5.6), (.6, -4.4, .1), 46, 1.25),           # from the arm of the light: the row on the wet road
-    "signal": ((-.6, -8.2, 1.25), (1.3, 9.4, 5.0), 34, 1.25),       # the red light over the crossing, from the road
+    "signal": ((.9, -8.4, 1.25), (-.4, 4.0, 4.1), 40, 1.25),       # the red light over the crossing, from the road
     "wheel": ((-5.9, -5.9, .42), (-1.6, 4.0, .85), 46, 1.25),       # low behind his car: it drives off into the green
 }
 PROBES = [(x, y) for x in (-6.6, -3.5, 0, 3.5, 6.6) for y in (-9, -3, 3)] + [(-3.5, 12), (-3.5, 20)]
@@ -19,7 +19,7 @@ def build(s):
     s.box(-7, -80, -.3, 7, 120, 0, wet(s, water=.55)); s.box(-90, 4.2, -.3, 90, 17.6, .0, s._mats["wetroad"]); pv = s.pbr("concrete_floor_painted", 2.6, "#7d7b77", key="pavem", rough=.45); lines(s, [(-5.2, 0, 5.2, 0)], w=.42); lines(s, [(x, -34, x, -.6) for x in (-1.75, 1.75)]); lines(s, [(x, 1.0, x, 3.4) for x in np.arange(-6.2, 6.5, .92)], w=.44); lines(s, [(x, 18.2, x, 20.6) for x in np.arange(-6.2, 6.5, .92)], w=.44); lines(s, [(x, 22 + i * 6, x, 24.6 + i * 6) for x in (-1.75, 1.75) for i in range(9)])
     for x0, x1 in ((-60, -7), (7, 60)):
         kerb(s, x0, -80, x1, 4.2, .13, pv); kerb(s, x0, 17.6, x1, 90, .13, pv)
-    gantry(s, 7.7, 18.4, 180, 9.6, 5.8, (4.2, 7.7, 11.2)[:2], lit=(900, 300, 560)); gantry(s, 7.6, .9, 180, 1.2, 4.6, (), lit=(0, 0, 0)); signal_head(s, (7.45, .75, 3.4), 0)
+    gantry(s, -7.55, 3.9, 0, 11.0, 5.7, (4.1, 7.6, 10.8), lit=(420, 170, 300))
     # corners: lit shop fronts, dark offices above
     def side(x0, x1, y0, y1, h, col, shop, seed, sg):                # a house that looks towards the road (sg = -1: west side, looks +x)
         r = np.random.default_rng(seed); m = s.pbr("painted_plaster_wall", 3.0, col, key="blk" + col); s.box(x0, y0, -.3, x1, y1, h, m, name="block"); f = x1 if sg < 0 else x0; e = -sg * .03; s.box(min(f, f + e * 5), y0 - .1, 3.35, max(f, f + e * 5), y1 + .1, 3.65, s.plain("trim" + col, "#5b564f", .8)); n = int((y1 - y0) / 2.7); dk = s.plain("panedark", "#0a0e14", .12); fr = s.plain("pf#2c2f33", "#2c2f33", .5)
