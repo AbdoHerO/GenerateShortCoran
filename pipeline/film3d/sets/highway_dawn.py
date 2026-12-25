@@ -17,8 +17,8 @@ SHOTS = {
     "side": ((-1.95, .66, 1.16), (1.1, .14, .96), 38, 1.28),
     "close": ((-1.42, 2.05, 1.06), (-.22, .12, 1.02), 36, 1.28),
     "far": ((-7.5, 15.5, 2.0), (.6, .1, 1.05), 24, 1.25),
-    "ridge": ((6.5, -8.5, 4.2), (-8.0, 20.0, -2.0), 36, 1.25),       # from high behind: the small bench, the open land, the road and the town in the first light
-    "behind": ((1.35, -1.55, 1.48), (-1.09, 3.93, .64), 42, 1.28),   # behind the free half of the bench: he on the left, the empty place in the middle
+    "ridge": ((-2.2, -6.6, 3.4), (2.6, 20.0, -1.0), 36, 1.25),       # from high behind: the small bench, the open land, the road and the town in the first light
+    "behind": ((1.15, -1.75, 1.42), (-.90, 3.89, .25), 42, 1.28),   # behind the free half of the bench: he on the left, the empty place in the middle
 }
 PROBES = [(x, y) for x in (-2, 0, 1.8) for y in (-3, -.6, .8, 3, 8)] + [(-.4, .3)] + [(x, y) for x in (-10, -4, 2, 8) for y in (14, 24, 29.5)] + [(x, y, 2.7) for x in (-20, -10, -3, 3, 10, 20) for y in (33, 36)] + [(3, -6), (6, -10), (9, -16)]
 CENTRE, RADIUS = [0, 14, 2], 26.0
@@ -58,9 +58,9 @@ def build(s):
     # path, bench, wall
     s.box(-9, -1.45, -.1, 9, 1.05, .0, s.pbr("concrete_floor_painted", 2.4, "#a89f90", key="path", rough=.75)); s.box(-9, 1.02, -.1, 9, 1.18, .10, s.plain("kerb", "#a39c8e", .85)); wd = s.pbr("weathered_planks", 1.0, "#9a7a58", key="slatw"); ir = s.plain("iron", "#23272a", .5, .5)
     for i in range(4):
-        slab(s, (1.75, .085, .035), (BENCH[0], BENCH[1] - .16 + i * .105, .415), 0, wd, bevel=.006)
-    [slab(s, (1.75, .03, .09), (BENCH[0], BENCH[1] - .25 - .035 * i, .56 + i * .13), 0, wd, bevel=.006, tilt=(-10, 0)) for i in range(3)]; [slab(s, (.06, .44, .41), (BENCH[0] + u, BENCH[1], 0), 0, ir, bevel=.01) for u in (-.72, .72)]; [slab(s, (.04, .04, .56), (BENCH[0] + u, BENCH[1] - .26, .40), 0, ir, tilt=(-12, 0)) for u in (-.72, .72)]
-    s.box(-9, -2.35, 0, -1.6, -2.15, .85, s.pbr("clay_plaster", 2.0, "#c9a078", key="lowwall")); s.box(-9.02, -2.4, .85, -1.56, -2.1, .92, s.plain("cope", "#9a8a78", .8), bevel=.01); s.put("metal_trash_can", 1.45, .62, 0, rz=20, h=.62); post(s, 3.3, 1.7, 200, 5.6); s.lamp("lamp", (2.45, 1.39, 5.35), 120, "#ffb46a", size=.2, kind="SPOT", to=(1.4, .6, 0), angle=120, blend=.8)
+        slab(s, (1.75, .085, .035), (BENCH[0], BENCH[1] - .16 + i * .105, .415), 0, wd, "bench", bevel=.006)          # a layer of its own: clean edges when the camera moves
+    [slab(s, (1.75, .03, .09), (BENCH[0], BENCH[1] - .25 - .035 * i, .56 + i * .13), 0, wd, "bench", bevel=.006, tilt=(-10, 0)) for i in range(3)]; [slab(s, (.06, .44, .41), (BENCH[0] + u, BENCH[1], 0), 0, ir, "bench", bevel=.01) for u in (-.72, .72)]; [slab(s, (.04, .04, .56), (BENCH[0] + u, BENCH[1] - .26, .40), 0, ir, "bench", tilt=(-12, 0)) for u in (-.72, .72)]
+    s.box(-9, -2.35, 0, -1.6, -2.15, .85, s.pbr("clay_plaster", 2.0, "#c9a078", key="lowwall")); s.box(-9.02, -2.4, .85, -1.56, -2.1, .92, s.plain("cope", "#9a8a78", .8), bevel=.01); s.put("metal_trash_can", 3.0, 1.0, 0, rz=20, h=.62, layer="bench"); post(s, 3.3, 1.7, 200, 5.6); s.lamp("lamp", (2.45, 1.39, 5.35), 120, "#ffb46a", size=.2, kind="SPOT", to=(1.4, .6, 0), angle=120, blend=.8)
     lighter(s, "island_tree_02", .16); lighter(s, "shrub_01", .2); lighter(s, "namaqualand_boulder_04", .15)
     for x, y, h in ((-6.5, 5.2, 7.5), (6.8, 8.5, 8.2), (-12, 14, 9), (12.5, 3.0, 7.8), (16, 20, 9), (-19, 24, 8.5), (-7.5, -6.5, 7.5)):
         s.put("island_tree_02", x, y, g(x, y) - .1, rz=float(r.uniform(0, 360)), h=h)
@@ -82,7 +82,7 @@ def build(s):
         for i in range(-4, 4):
             x0 = i * 24 + 9; t = np.linspace(0, 1, 13); P = np.stack([x0 + 24 * t, np.full(13, 47.5 + q), z - 1.1 * 4 * t * (1 - t)], -1); [slab(s, (2.06, .025, .025), tuple((a + b) / 2), 0, s.plain("wire", "#101010", .6), tilt=(0, -math.degrees(math.atan2(b[2] - a[2], b[0] - a[0])))) for a, b in zip(P[:-1], P[1:])]
     # hills beyond, a few houses with a lamp
-    hill = lambda X, Y: -2 + 15 * np.exp(-((X + 70) / 46) ** 2) + 10 * np.exp(-((X - 60) / 52) ** 2) + 2.0 * np.sin(X * .06) + 1.0 * np.sin(X * .17 + Y * .05); field(s, hill, -240, 240, 150, 260, s.plain("hill", "#5b5a4e", .95), 5.0, name="hills"); hm = [s.plain("house" + c, c, .9) for c in ("#a8957c", "#94866f", "#b8a68c")]; wn = s.plain("none", "#000000")
+    hill = lambda X, Y: -4 + (2 + 15 * np.exp(-((X + 70) / 46) ** 2) + 10 * np.exp(-((X - 60) / 52) ** 2) + 2.0 * np.sin(X * .06) + 1.0 * np.sin(X * .17 + Y * .05)) * np.clip((Y - 150) / 30, 0, 1) ** .6; field(s, hill, -240, 240, 150, 260, s.plain("hill", "#9c948c", .95), 5.0, name="hills"); hm = [s.plain("house" + c, c, .9) for c in ("#a8957c", "#94866f", "#b8a68c")]; wn = s.plain("none", "#000000")
     dk = s.plain("housewin", "#14181c", .4)
     for i in range(38):
         house(s, float(r.uniform(-105, 105)), float(r.uniform(66, 128)), float(r.uniform(6, 14)), float(r.uniform(6, 10)), float(r.choice([3.6, 6.6, 6.8, 9.6])), hm[i % 3], r, wn, dk)

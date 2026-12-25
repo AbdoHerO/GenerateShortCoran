@@ -52,7 +52,8 @@ def build(s):
     s.mesh("reeds", V, F, s.plain("reed", "#4c5232", .7)); scatter(s, "grass_medium_01", [(float(r.uniform(-6, 7)), float(r.uniform(-4, 14))) for _ in range(46)], (.7, 1.3), seed=5, gz=g, sink=.02)
     lighter(s, "island_tree_02", .16); s.box(-130, 30, -2, 130, 150, -.36, s.plain("plain", "#2c2a25", .95), name="plain"); s.box(-130, -60, -2, 130, 30, -.62, s.plain("plain", "#2c2a25", .95), name="plain"); s.put("island_tree_02", -7.5, 11.0, g(-7.5, 11) - .1, rz=30, h=5.2)
     # hills and the town: low houses with a few warm windows, a minaret's plain tower far away, lamps
-    hill = lambda X, Y: 1.0 + 3.2 * np.exp(-((X + 14) / 16) ** 2) + 2.3 * np.exp(-((X - 22) / 14) ** 2) + .5 * np.sin(X * .21 + Y * .1) + (Y - 60) * .05; field(s, hill, -90, 90, 34, 130, s.plain("hill", "#33302a", .95), 2.4, name="hills"); hm = [s.plain("house" + c, c, .9) for c in ("#6d5c4a", "#5c5348", "#7a6854")]; wn = s.plain("none", "#000000"); k = 0
+    foot = lambda Y: np.clip((Y - 34) / 10, 0, 1) ** 2 * (3 - 2 * np.clip((Y - 34) / 10, 0, 1)); hill = lambda X, Y: -.7 + (1.7 + 3.2 * np.exp(-((X + 14) / 16) ** 2) + 2.3 * np.exp(-((X - 22) / 14) ** 2) + .5 * np.sin(X * .21 + Y * .1) + (Y - 60) * .05) * foot(Y);          # the foot goes down into the plain: no light of the horizon under the hills
+    field(s, hill, -90, 90, 34, 130, s.plain("hill", "#33302a", .95), 2.4, name="hills"); hm = [s.plain("house" + c, c, .9) for c in ("#6d5c4a", "#5c5348", "#7a6854")]; wn = s.plain("none", "#000000"); k = 0
     for i in range(150):
         x = float(r.normal(8, 17)); y = float(r.uniform(66, 104)); z = float(hill(np.array(x), np.array(y))); w, d, h = float(r.uniform(3, 6)), float(r.uniform(3, 6)), float(r.uniform(3, 8)); s.box(x - w / 2, y - d / 2, z - 1, x + w / 2, y + d / 2, z + h, hm[i % 3], name="house")
         if r.random() < .75:
