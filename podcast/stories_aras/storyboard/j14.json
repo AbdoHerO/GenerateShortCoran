@@ -7163,7 +7163,8 @@
      "x": 620,
      "depth": 0.1,
      "s": 1.1,
-     "state": 0
+     "state": 0,
+     "look": "copper"
     }
    ],
    "beats": [
@@ -9539,7 +9540,8 @@
      "x": 900,
      "depth": 0.3,
      "s": 1.2,
-     "state": 0.2
+     "state": 0.2,
+     "look": "copper"
     },
     {
      "id": "st",
@@ -13275,7 +13277,8 @@
      "y": -170,
      "depth": 0.6,
      "s": 2.8,
-     "state": 0
+     "state": 0,
+     "look": "copper"
     },
     {
      "id": "ti",
@@ -13439,7 +13442,8 @@
      "y": -170,
      "depth": 0.6,
      "s": 2.8,
-     "state": 0
+     "state": 0,
+     "look": "copper"
     },
     {
      "id": "go",

@@ -95,7 +95,7 @@ export function makePerson(kind, look) {
   });
   F.legs = [-1, 1].map((sd) => {
     const s = new THREE.Group(); s.position.set(sd * 0.088, HIP, 0); F.root.add(s); if (L.legs) make((k) => k.add(taper(0.088, 0.07, TH), L.legs, 0, 0, 0, { j: 0 }), s);
-    const e = new THREE.Group(); e.position.y = -TH; s.add(e); make((k) => k.add(taper(L.legs ? 0.069 : 0.045, L.legs ? 0.058 : 0.04, SN - 0.04), L.legs || (L.female ? K.mixHex(L.robe, '#000000', 0.3) : '#E9DFCC'), 0, 0, 0, { j: 0 }), e);
+    const e = new THREE.Group(); e.position.y = -TH; s.add(e); make((k) => k.add(taper(L.legs ? 0.069 : 0.045, L.legs ? 0.058 : 0.04, SN - 0.04), L.legs || (L.female ? K.mixHex(L.robe, '#000000', 0.3) : '#E9DFCC'), 0, 0, 0, { j: 0 }), e); if (robe && !L.female) make((k) => k.add(taper(0.049, 0.046, SN * 0.42), K.mixHex(L.robe, '#000000', 0.06), 0, 0, 0, { j: 0 }), e);   // a bent knee under the robe has the colour of the robe
     const h = new THREE.Group(); h.position.y = -SN; e.add(h); make((k) => k.add(rbox(0.095, 0.075, 0.215, 0.035, 2), L.shoe || (L.female ? '#3A2E33' : '#5A4030'), 0, -0.005, 0.045, { j: 0 }), h); return { s, e, h, sd };
   });
   if (robe) F.skirt = skirt(L.robe, F.root);
