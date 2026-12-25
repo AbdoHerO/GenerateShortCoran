@@ -184,7 +184,7 @@
   "flood": "water that fills the lightwell, cut open at the front: x 540, depth 0.9; state 0..1 = its height, 0.87 = the sill of the first kitchen windows, 1 = it runs in (3D only)",
   "litter": "wet leaves that fall and cover the drain (state 0..0.6), then an old board that comes down on them (state 1); drain of the lightwell = x 540, depth 0.65; with state 0.6 a heap of leaves anywhere (3D only)",
   "spill": "water that runs in at the window of the set kitchen, over the counter and down to the floor: x 255, depth 3; state = how far it has come (3D only)",
-  "bucket": "pail with a handle, can be held; state = water 0..1 (3D only)",
+  "bucket": "blue pail with a handle, can be held; state = water 0..1; look copper = an old cooking pot (3D only)",
   "fly": "a fat comic fly, 60 px long at s 1 (0.7 in a room, 2.5 or more on the bench), looks to dir; state 0 = sits on something and cleans its feet, 1 = flies (move it), 2 = flies with a small brass screw stuck to its feet; needs no support (3D only)",
   "pocket_watch": "golden pocket watch lying open, lid behind it, its little wheels to be seen, no numerals, 180 px wide; state 0 = stopped, 1 = it runs (3D only)",
   "screws": "seven tiny brass screws in a row on a blue cloth, 215 px wide; state 1 = all there, 0 = the place of the last one is empty (3D only)",

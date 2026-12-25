@@ -22,7 +22,7 @@ SCENE_MAX = 24.0                                  # s
 ONLY_3D = ("bucket", "packet", "puddle", "salt", "flood", "litter", "spill", "dough", "building", "crane", "helmet", "hen", "coop", "train",
            "fly", "pocket_watch", "screws", "glue_pot", "musket")
 ONLY_25D = ("donkey",)
-LOOK_3D = {"musket": ("wrapped",), "building": ("house", "block", "tower"), "hen": ("hen", "chick")}
+LOOK_3D = {"musket": ("wrapped",), "bucket": ("copper",), "building": ("house", "block", "tower"), "hen": ("hen", "chick")}
 
 
 def film(sb, dur, ws, other, E):

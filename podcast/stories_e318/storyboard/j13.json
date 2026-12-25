@@ -173,11 +173,6 @@
    "الناس."
   ],
   [
-   107.55,
-   "وهم",
-   "وهمّ"
-  ],
-  [
    110.15,
    "يقوم",
    "يقوم."
@@ -800,7 +795,7 @@
      "pose": "sit"
     },
     "P": {
-     "x": 520,
+     "x": 550,
      "dir": 1
     }
    },
@@ -914,12 +909,12 @@
     {
      "at": 2.3,
      "do": "shot",
-     "shot": "medium",
+     "shot": "full",
      "side": -0.3,
      "drift": "in",
      "on": [
-      "bn",
-      "P"
+      "P",
+      "bn"
      ]
     },
     {
@@ -953,7 +948,7 @@
    "at": 5.2,
    "set": "old_town",
    "mood": "day",
-   "transition": "sweep",
+   "transition": "push",
    "light": 1.0,
    "fear": 0,
    "camera": {
@@ -1237,7 +1232,7 @@
    "at": 15.4,
    "set": "old_room",
    "mood": "dusk",
-   "transition": "dip",
+   "transition": "push",
    "light": 1.0,
    "fear": 0,
    "camera": {
@@ -1331,8 +1326,8 @@
     {
      "at": 17.7,
      "do": "shot",
-     "shot": "medium",
-     "side": 0.35,
+     "shot": "close",
+     "side": 0.3,
      "drift": "in",
      "on": "F"
     },
@@ -1476,7 +1471,7 @@
      "kind": "purse",
      "state": 0,
      "held_by": "X",
-     "s": 0.75
+     "s": 1.2
     }
    ],
    "beats": [
@@ -1594,7 +1589,15 @@
      "y": 0,
      "depth": -0.1,
      "state": 0,
-     "s": 1.15
+     "s": 0.95
+    },
+    {
+     "id": "bh",
+     "kind": "purse",
+     "state": 0,
+     "held_by": "H",
+     "s": 2.7,
+     "hidden": true
     }
    ],
    "beats": [
@@ -1660,9 +1663,15 @@
     },
     {
      "at": 30.1,
-     "do": "hold",
-     "who": "H",
-     "id": "bn"
+     "do": "hide",
+     "id": "bn",
+     "dur": 0.12
+    },
+    {
+     "at": 30.1,
+     "do": "show",
+     "id": "bh",
+     "dur": 0.12
     },
     {
      "at": 30.2,
@@ -1717,11 +1726,11 @@
      "state": 1
     },
     {
-     "id": "bn",
+     "id": "bh",
      "kind": "purse",
      "state": 0,
      "held_by": "H",
-     "s": 1.15
+     "s": 2.7
     },
     {
      "id": "cr",
@@ -1960,7 +1969,15 @@
      "y": 0,
      "depth": 0.2,
      "state": 0,
-     "s": 1.15
+     "s": 0.95
+    },
+    {
+     "id": "bh",
+     "kind": "purse",
+     "state": 0,
+     "held_by": "H",
+     "s": 2.7,
+     "hidden": true
     },
     {
      "id": "bl",
@@ -2032,9 +2049,15 @@
     },
     {
      "at": 45.0,
-     "do": "hold",
-     "who": "H",
-     "id": "bn"
+     "do": "hide",
+     "id": "bn",
+     "dur": 0.12
+    },
+    {
+     "at": 45.0,
+     "do": "show",
+     "id": "bh",
+     "dur": 0.12
     }
    ]
   },
@@ -2046,7 +2069,7 @@
    "light": 1.0,
    "fear": 0,
    "camera": {
-    "shot": "detail",
+    "shot": "close",
     "side": 0.2,
     "drift": "in",
     "on": "m1"
@@ -2057,7 +2080,7 @@
      "dir": 1
     },
     "H": {
-     "x": 700,
+     "x": 720,
      "dir": -1
     }
    },
@@ -2065,8 +2088,8 @@
     {
      "id": "m1",
      "kind": "cup",
-     "x": 560,
-     "y": 165,
+     "x": 570,
+     "y": 95,
      "hidden": true
     },
     {
@@ -2171,18 +2194,18 @@
      "state": 0
     },
     {
-     "id": "bn",
+     "id": "bh",
      "kind": "purse",
      "state": 0,
      "held_by": "H",
-     "s": 1.15
+     "s": 2.7
     },
     {
      "id": "pu",
      "kind": "purse",
-     "state": 0,
+     "state": 1,
      "held_by": "F",
-     "s": 0.75
+     "s": 1.0
     },
     {
      "id": "bl",
@@ -2309,11 +2332,11 @@
      "state": 0
     },
     {
-     "id": "bn",
+     "id": "bh",
      "kind": "purse",
      "state": 0,
      "held_by": "H",
-     "s": 1.15
+     "s": 2.7
     },
     {
      "id": "bl",
@@ -2448,11 +2471,11 @@
      "depth": 2.6
     },
     {
-     "id": "bn",
+     "id": "bh",
      "kind": "purse",
      "state": 0,
      "held_by": "H",
-     "s": 1.15
+     "s": 2.7
     }
    ],
    "beats": [
@@ -2555,7 +2578,7 @@
      "y": 0,
      "depth": -0.2,
      "state": 0,
-     "s": 1.15
+     "s": 0.95
     }
    ],
    "beats": [
@@ -2645,11 +2668,11 @@
      "depth": 2.6
     },
     {
-     "id": "bn",
+     "id": "bh",
      "kind": "purse",
      "state": 0,
      "held_by": "H",
-     "s": 1.15
+     "s": 2.7
     }
    ],
    "beats": [
@@ -2745,11 +2768,11 @@
      "depth": 1.4
     },
     {
-     "id": "bn",
+     "id": "bh",
      "kind": "purse",
      "state": 0,
      "held_by": "H",
-     "s": 1.15
+     "s": 2.7
     }
    ],
    "beats": [
@@ -2882,7 +2905,7 @@
      "s": 0.4
     },
     {
-     "id": "bh",
+     "id": "bc",
      "kind": "bench",
      "x": 330,
      "y": 0,
@@ -2896,11 +2919,11 @@
      "depth": 1.6
     },
     {
-     "id": "bn",
+     "id": "bh",
      "kind": "purse",
      "state": 0,
      "held_by": "H",
-     "s": 1.15
+     "s": 2.7
     },
     {
      "id": "wj",
@@ -2985,11 +3008,11 @@
    },
    "props": [
     {
-     "id": "bn",
+     "id": "bh",
      "kind": "purse",
      "state": 0,
      "held_by": "H",
-     "s": 1.15
+     "s": 2.7
     }
    ],
    "beats": [
@@ -3057,12 +3080,12 @@
      "pose": "sit"
     },
     "L2": {
-     "x": 870,
+     "x": 845,
      "dir": -1,
      "pose": "sit"
     },
     "L3": {
-     "x": 1040,
+     "x": 1075,
      "dir": -1,
      "pose": "sit"
     },
@@ -3091,11 +3114,11 @@
      "s": 0.4
     },
     {
-     "id": "bn",
+     "id": "bh",
      "kind": "purse",
      "state": 0,
      "held_by": "H",
-     "s": 1.15
+     "s": 2.7
     }
    ],
    "beats": [
@@ -3156,7 +3179,7 @@
      "depth": -0.7
     },
     "L2": {
-     "x": 860,
+     "x": 930,
      "dir": -1,
      "pose": "sit",
      "depth": -0.7
@@ -3249,7 +3272,7 @@
      "at": 74.8,
      "do": "walk_to",
      "who": "S",
-     "x": 760,
+     "x": 790,
      "dur": 1.9
     },
     {
@@ -3312,12 +3335,12 @@
      "pose": "sit"
     },
     "L2": {
-     "x": 870,
+     "x": 845,
      "dir": -1,
      "pose": "sit"
     },
     "L3": {
-     "x": 1040,
+     "x": 1075,
      "dir": -1,
      "pose": "sit"
     },
@@ -3368,7 +3391,7 @@
      "y": 0,
      "depth": -0.2,
      "state": 0,
-     "s": 1.15
+     "s": 0.95
     }
    ],
    "beats": [
@@ -3459,12 +3482,12 @@
      "pose": "sit"
     },
     "L2": {
-     "x": 870,
+     "x": 845,
      "dir": -1,
      "pose": "sit"
     },
     "L3": {
-     "x": 1040,
+     "x": 1075,
      "dir": -1,
      "pose": "sit"
     },
@@ -3508,7 +3531,7 @@
      "y": 0,
      "depth": -0.2,
      "state": 0,
-     "s": 1.15
+     "s": 0.95
     },
     {
      "id": "bo",
@@ -3549,13 +3572,13 @@
    },
    "cast": {
     "L3": {
-     "x": 1010,
+     "x": 980,
      "dir": -1,
      "pose": "sit",
      "depth": 0.8
     },
     "L2": {
-     "x": 860,
+     "x": 830,
      "dir": -1,
      "pose": "sit",
      "depth": 0.8
@@ -3596,71 +3619,71 @@
     {
      "id": "w0",
      "kind": "oil_lamp",
-     "x": 1165,
+     "x": 1205,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42,
+     "s": 0.4,
      "hidden": true
     },
     {
      "id": "w1",
      "kind": "oil_lamp",
-     "x": 1209,
+     "x": 1285,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42,
+     "s": 0.4,
      "hidden": true
     },
     {
      "id": "w2",
      "kind": "oil_lamp",
-     "x": 1253,
+     "x": 1365,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42,
+     "s": 0.4,
      "hidden": true
     },
     {
      "id": "w3",
      "kind": "oil_lamp",
-     "x": 1297,
+     "x": 1445,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42,
+     "s": 0.4,
      "hidden": true
     },
     {
      "id": "w4",
      "kind": "oil_lamp",
-     "x": 1341,
+     "x": 1245,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42,
+     "s": 0.4,
      "hidden": true
     },
     {
      "id": "w5",
      "kind": "oil_lamp",
-     "x": 1385,
+     "x": 1325,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42,
+     "s": 0.4,
      "hidden": true
     },
     {
      "id": "w6",
      "kind": "oil_lamp",
-     "x": 1429,
+     "x": 1405,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42,
+     "s": 0.4,
      "hidden": true
     },
     {
@@ -3676,7 +3699,7 @@
      "at": 86.1,
      "do": "walk_to",
      "who": "S",
-     "x": 1110,
+     "x": 1165,
      "dur": 1.9
     },
     {
@@ -3761,20 +3784,20 @@
      "drift": "out"
     },
     {
-     "at": 92.1,
+     "at": 92.2,
+     "do": "walk_to",
+     "who": "S",
+     "x": 1330,
+     "dur": 1.0
+    },
+    {
+     "at": 93.25,
      "do": "face",
      "who": "S",
      "dir": -1
     },
     {
-     "at": 92.2,
-     "do": "walk_to",
-     "who": "S",
-     "x": 1000,
-     "dur": 1.0
-    },
-    {
-     "at": 93.3,
+     "at": 93.35,
      "do": "gesture",
      "who": "S",
      "g": "nod",
@@ -3805,12 +3828,12 @@
      "pose": "sit"
     },
     "L2": {
-     "x": 870,
+     "x": 845,
      "dir": -1,
      "pose": "sit"
     },
     "L3": {
-     "x": 1040,
+     "x": 1075,
      "dir": -1,
      "pose": "sit"
     },
@@ -3855,65 +3878,65 @@
     {
      "id": "w0",
      "kind": "oil_lamp",
-     "x": 1165,
+     "x": 1205,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w1",
      "kind": "oil_lamp",
-     "x": 1209,
+     "x": 1285,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w2",
      "kind": "oil_lamp",
-     "x": 1253,
+     "x": 1365,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w3",
      "kind": "oil_lamp",
-     "x": 1297,
+     "x": 1445,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w4",
      "kind": "oil_lamp",
-     "x": 1341,
+     "x": 1245,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w5",
      "kind": "oil_lamp",
-     "x": 1385,
+     "x": 1325,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w6",
      "kind": "oil_lamp",
-     "x": 1429,
+     "x": 1405,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "bn",
@@ -3922,7 +3945,7 @@
      "y": 0,
      "depth": -0.2,
      "state": 0,
-     "s": 1.15
+     "s": 0.95
     },
     {
      "id": "bo",
@@ -3943,8 +3966,8 @@
      "at": 96.9,
      "do": "gesture",
      "who": "L3",
-     "g": "open",
-     "dur": 1.4
+     "g": "look_up",
+     "dur": 1.0
     },
     {
      "at": 97.7,
@@ -4075,12 +4098,12 @@
      "pose": "sit"
     },
     "L2": {
-     "x": 870,
+     "x": 845,
      "dir": -1,
      "pose": "sit"
     },
     "L3": {
-     "x": 1040,
+     "x": 1075,
      "dir": -1,
      "pose": "sit"
     },
@@ -4125,65 +4148,65 @@
     {
      "id": "w0",
      "kind": "oil_lamp",
-     "x": 1165,
+     "x": 1205,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w1",
      "kind": "oil_lamp",
-     "x": 1209,
+     "x": 1285,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w2",
      "kind": "oil_lamp",
-     "x": 1253,
+     "x": 1365,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w3",
      "kind": "oil_lamp",
-     "x": 1297,
+     "x": 1445,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w4",
      "kind": "oil_lamp",
-     "x": 1341,
+     "x": 1245,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w5",
      "kind": "oil_lamp",
-     "x": 1385,
+     "x": 1325,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w6",
      "kind": "oil_lamp",
-     "x": 1429,
+     "x": 1405,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "bn",
@@ -4192,7 +4215,7 @@
      "y": 0,
      "depth": -0.2,
      "state": 0,
-     "s": 1.15
+     "s": 0.95
     }
    ],
    "beats": [
@@ -4232,13 +4255,13 @@
      "depth": 0.9
     },
     "L2": {
-     "x": 870,
+     "x": 845,
      "dir": -1,
      "pose": "sit",
      "depth": 0.9
     },
     "L3": {
-     "x": 1040,
+     "x": 1075,
      "dir": -1,
      "pose": "sit",
      "depth": 0.9
@@ -4284,65 +4307,65 @@
     {
      "id": "w0",
      "kind": "oil_lamp",
-     "x": 1165,
+     "x": 1205,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w1",
      "kind": "oil_lamp",
-     "x": 1209,
+     "x": 1285,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w2",
      "kind": "oil_lamp",
-     "x": 1253,
+     "x": 1365,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w3",
      "kind": "oil_lamp",
-     "x": 1297,
+     "x": 1445,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w4",
      "kind": "oil_lamp",
-     "x": 1341,
+     "x": 1245,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w5",
      "kind": "oil_lamp",
-     "x": 1385,
+     "x": 1325,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w6",
      "kind": "oil_lamp",
-     "x": 1429,
+     "x": 1405,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "bn",
@@ -4351,7 +4374,15 @@
      "y": 0,
      "depth": -0.2,
      "state": 0,
-     "s": 1.15
+     "s": 0.95
+    },
+    {
+     "id": "bh",
+     "kind": "purse",
+     "state": 0,
+     "held_by": "H",
+     "s": 2.7,
+     "hidden": true
     }
    ],
    "beats": [
@@ -4376,6 +4407,13 @@
      "dir": -1
     },
     {
+     "at": 107.2,
+     "do": "walk_to",
+     "who": "L1",
+     "x": -560,
+     "dur": 2.0
+    },
+    {
      "at": 107.3,
      "do": "pose",
      "who": "L3",
@@ -4383,18 +4421,11 @@
      "dur": 0.6
     },
     {
-     "at": 107.3,
-     "do": "walk_to",
-     "who": "L1",
-     "x": -560,
-     "dur": 2.6
-    },
-    {
      "at": 107.7,
      "do": "walk_to",
      "who": "L2",
      "x": -560,
-     "dur": 4.2
+     "dur": 4.6
     },
     {
      "at": 108.0,
@@ -4404,11 +4435,11 @@
      "dur": 1.8
     },
     {
-     "at": 108.4,
+     "at": 108.5,
      "do": "walk_to",
      "who": "L3",
      "x": -560,
-     "dur": 4.4
+     "dur": 5.2
     },
     {
      "at": 108.8,
@@ -4419,9 +4450,15 @@
     },
     {
      "at": 109.3,
-     "do": "hold",
-     "who": "H",
-     "id": "bn"
+     "do": "hide",
+     "id": "bn",
+     "dur": 0.12
+    },
+    {
+     "at": 109.3,
+     "do": "show",
+     "id": "bh",
+     "dur": 0.12
     },
     {
      "at": 109.4,
@@ -4564,72 +4601,72 @@
     {
      "id": "w0",
      "kind": "oil_lamp",
-     "x": 1165,
+     "x": 1205,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w1",
      "kind": "oil_lamp",
-     "x": 1209,
+     "x": 1285,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w2",
      "kind": "oil_lamp",
-     "x": 1253,
+     "x": 1365,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w3",
      "kind": "oil_lamp",
-     "x": 1297,
+     "x": 1445,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w4",
      "kind": "oil_lamp",
-     "x": 1341,
+     "x": 1245,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w5",
      "kind": "oil_lamp",
-     "x": 1385,
+     "x": 1325,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w6",
      "kind": "oil_lamp",
-     "x": 1429,
+     "x": 1405,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
-     "id": "bn",
+     "id": "bh",
      "kind": "purse",
      "state": 0,
      "held_by": "H",
-     "s": 1.15
+     "s": 2.7
     }
    ],
    "beats": [
@@ -4651,66 +4688,140 @@
      "do": "gesture",
      "who": "H",
      "g": "open",
-     "dur": 1.2
+     "dur": 0.8
+    },
+    {
+     "at": 115.4,
+     "do": "shot",
+     "shot": "close",
+     "side": 0.35,
+     "drift": "in",
+     "on": "H"
     },
     {
      "at": 115.6,
-     "do": "shot",
-     "shot": "full",
-     "side": 0.35,
-     "drift": "in",
-     "on": "H",
-     "angle": "high"
-    },
-    {
-     "at": 115.9,
      "do": "gesture",
      "who": "H",
      "g": "chest",
-     "dur": 1.2
+     "dur": 1.1
     },
     {
-     "at": 116.7,
+     "at": 116.4,
      "do": "talk",
      "who": "H",
-     "dur": 0.9
+     "dur": 0.4
     },
     {
-     "at": 117.7,
+     "at": 116.9,
      "do": "shot",
      "shot": "wide",
      "side": -0.25,
      "drift": "out"
     },
     {
-     "at": 118.0,
+     "at": 117.6,
      "do": "prop",
      "id": "ML",
      "state": 0.8,
-     "dur": 0.9
+     "dur": 1.0
     },
     {
-     "at": 118.7,
+     "at": 118.0,
      "do": "gesture",
      "who": "H",
      "g": "look_up",
      "dur": 1.2
+    },
+    {
+     "at": 118.2,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 1.6
     }
    ]
   },
   {
-   "at": 120.0,
+   "at": 119.75,
+   "set": "mosque_in",
+   "mood": "warm",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "full",
+    "side": 0.3,
+    "drift": "in",
+    "on": [
+     "L2",
+     "L3"
+    ]
+   },
+   "cast": {
+    "L1": {
+     "x": 340,
+     "dir": 1,
+     "depth": 0.4
+    },
+    "L2": {
+     "x": 600,
+     "dir": 1,
+     "depth": 0.4
+    },
+    "L3": {
+     "x": 880,
+     "dir": 1,
+     "depth": 0.4
+    }
+   },
+   "props": [],
+   "beats": [
+    {
+     "at": 119.8,
+     "do": "walk_to",
+     "who": "L1",
+     "x": 250,
+     "dur": 0.6
+    },
+    {
+     "at": 120.4,
+     "do": "face",
+     "who": "L1",
+     "dir": 1
+    },
+    {
+     "at": 121.0,
+     "do": "gesture",
+     "who": "L3",
+     "g": "point",
+     "dur": 1.3
+    },
+    {
+     "at": 121.3,
+     "do": "gesture",
+     "who": "L1",
+     "g": "open",
+     "dur": 0.8
+    },
+    {
+     "at": 121.6,
+     "do": "gesture",
+     "who": "L2",
+     "g": "shake_head",
+     "dur": 1.1
+    }
+   ]
+  },
+  {
+   "at": 122.75,
    "set": "palace",
    "mood": "warm",
    "transition": "cut",
    "light": 0.95,
    "fear": 0,
    "camera": {
-    "shot": "medium",
-    "side": -0.2,
-    "drift": "in",
-    "on": "H",
-    "angle": "high"
+    "shot": "wide",
+    "side": 0.35,
+    "drift": "in"
    },
    "cast": {
     "H": {
@@ -4753,96 +4864,75 @@
     {
      "id": "w0",
      "kind": "oil_lamp",
-     "x": 1165,
+     "x": 1205,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w1",
      "kind": "oil_lamp",
-     "x": 1209,
+     "x": 1285,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w2",
      "kind": "oil_lamp",
-     "x": 1253,
+     "x": 1365,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w3",
      "kind": "oil_lamp",
-     "x": 1297,
+     "x": 1445,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w4",
      "kind": "oil_lamp",
-     "x": 1341,
+     "x": 1245,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w5",
      "kind": "oil_lamp",
-     "x": 1385,
+     "x": 1325,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w6",
      "kind": "oil_lamp",
-     "x": 1429,
+     "x": 1405,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
-     "id": "bn",
+     "id": "bh",
      "kind": "purse",
      "state": 0,
      "held_by": "H",
-     "s": 1.15
+     "s": 2.7
     }
    ],
    "beats": [
-    {
-     "at": 120.3,
-     "do": "gesture",
-     "who": "H",
-     "g": "listen",
-     "dur": 1.2
-    },
-    {
-     "at": 121.5,
-     "do": "gesture",
-     "who": "H",
-     "g": "sad",
-     "dur": 1.4
-    },
-    {
-     "at": 122.8,
-     "do": "shot",
-     "shot": "wide",
-     "side": 0.35,
-     "drift": "in"
-    },
     {
      "at": 123.0,
      "do": "gesture",
@@ -4858,11 +4948,11 @@
      "dur": 0.8
     },
     {
-     "at": 124.1,
+     "at": 124.0,
      "do": "gesture",
      "who": "H",
-     "g": "look_up",
-     "dur": 0.9
+     "g": "sad",
+     "dur": 1.0
     },
     {
      "at": 125.1,
@@ -4870,21 +4960,22 @@
      "shot": "close",
      "side": 0.3,
      "drift": "in",
-     "on": "H"
+     "on": "H",
+     "angle": "high"
     },
     {
-     "at": 125.3,
+     "at": 125.6,
      "do": "gesture",
      "who": "H",
-     "g": "shake_head",
-     "dur": 1.0
+     "g": "look_up",
+     "dur": 0.9
     },
     {
-     "at": 126.5,
+     "at": 126.6,
      "do": "walk_to",
      "who": "H",
-     "x": 330,
-     "dur": 0.7
+     "x": 325,
+     "dur": 0.6
     },
     {
      "at": 127.0,
@@ -4941,11 +5032,11 @@
      "depth": 2.6
     },
     {
-     "id": "bn",
+     "id": "bh",
      "kind": "purse",
      "state": 0,
      "held_by": "H",
-     "s": 1.15
+     "s": 2.7
     }
    ],
    "beats": [
@@ -4973,13 +5064,13 @@
    "fear": 0,
    "camera": {
     "shot": "medium",
-    "side": 0.3,
+    "side": 0.35,
     "drift": "in",
     "on": "H"
    },
    "cast": {
     "H": {
-     "x": 330,
+     "x": 290,
      "dir": 1
     },
     "S": {
@@ -5018,72 +5109,72 @@
     {
      "id": "w0",
      "kind": "oil_lamp",
-     "x": 1165,
+     "x": 1205,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w1",
      "kind": "oil_lamp",
-     "x": 1209,
+     "x": 1285,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w2",
      "kind": "oil_lamp",
-     "x": 1253,
+     "x": 1365,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w3",
      "kind": "oil_lamp",
-     "x": 1297,
+     "x": 1445,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w4",
      "kind": "oil_lamp",
-     "x": 1341,
+     "x": 1245,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w5",
      "kind": "oil_lamp",
-     "x": 1385,
+     "x": 1325,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w6",
      "kind": "oil_lamp",
-     "x": 1429,
+     "x": 1405,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
-     "id": "bn",
+     "id": "bh",
      "kind": "purse",
      "state": 0,
      "held_by": "H",
-     "s": 1.15
+     "s": 2.7
     }
    ],
    "beats": [
@@ -5091,14 +5182,14 @@
      "at": 130.9,
      "do": "walk_to",
      "who": "H",
-     "x": 390,
+     "x": 335,
      "dur": 0.6
     },
     {
      "at": 131.6,
      "do": "talk",
      "who": "H",
-     "dur": 1.6
+     "dur": 1.4
     },
     {
      "at": 131.8,
@@ -5108,36 +5199,61 @@
      "dur": 1.2
     },
     {
-     "at": 133.2,
+     "at": 133.15,
      "do": "shot",
-     "shot": "full",
-     "side": -0.35,
+     "shot": "close",
+     "side": -0.3,
      "drift": "in",
-     "on": [
-      "H",
-      "ck"
-     ],
-     "angle": "low"
+     "on": "ML"
     },
     {
-     "at": 133.3,
-     "do": "gesture",
-     "who": "H",
-     "g": "chest",
-     "dur": 0.9
+     "at": 133.4,
+     "do": "move",
+     "id": "ML",
+     "dur": 0.4,
+     "x": 698
     },
     {
-     "at": 134.0,
-     "do": "talk",
-     "who": "H",
-     "dur": 0.6
+     "at": 133.4,
+     "do": "move",
+     "id": "MLr",
+     "dur": 0.4,
+     "x": 698
     },
     {
-     "at": 134.1,
+     "at": 133.5,
      "do": "prop",
      "id": "ML",
      "state": 0.6,
-     "dur": 0.4
+     "dur": 0.5
+    },
+    {
+     "at": 133.8,
+     "do": "move",
+     "id": "ML",
+     "dur": 0.4,
+     "x": 682
+    },
+    {
+     "at": 133.8,
+     "do": "move",
+     "id": "MLr",
+     "dur": 0.4,
+     "x": 682
+    },
+    {
+     "at": 134.2,
+     "do": "move",
+     "id": "ML",
+     "dur": 0.4,
+     "x": 690
+    },
+    {
+     "at": 134.2,
+     "do": "move",
+     "id": "MLr",
+     "dur": 0.4,
+     "x": 690
     }
    ]
   },
@@ -5155,7 +5271,7 @@
    },
    "cast": {
     "H": {
-     "x": 390,
+     "x": 335,
      "dir": 1
     },
     "S": {
@@ -5194,72 +5310,72 @@
     {
      "id": "w0",
      "kind": "oil_lamp",
-     "x": 1165,
+     "x": 1205,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w1",
      "kind": "oil_lamp",
-     "x": 1209,
+     "x": 1285,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w2",
      "kind": "oil_lamp",
-     "x": 1253,
+     "x": 1365,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w3",
      "kind": "oil_lamp",
-     "x": 1297,
+     "x": 1445,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w4",
      "kind": "oil_lamp",
-     "x": 1341,
+     "x": 1245,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w5",
      "kind": "oil_lamp",
-     "x": 1385,
+     "x": 1325,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w6",
      "kind": "oil_lamp",
-     "x": 1429,
+     "x": 1405,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
-     "id": "bn",
+     "id": "bh",
      "kind": "purse",
      "state": 0,
      "held_by": "H",
-     "s": 1.15
+     "s": 2.7
     }
    ],
    "beats": [
@@ -5274,7 +5390,7 @@
      "at": 135.8,
      "do": "walk_to",
      "who": "S",
-     "x": 60,
+     "x": 20,
      "dur": 2.0
     },
     {
@@ -5312,7 +5428,7 @@
      "at": 137.9,
      "do": "walk_to",
      "who": "S",
-     "x": 130,
+     "x": 80,
      "dur": 0.6
     },
     {
@@ -5348,11 +5464,11 @@
    },
    "cast": {
     "H": {
-     "x": 390,
+     "x": 335,
      "dir": 1
     },
     "S": {
-     "x": 130,
+     "x": 80,
      "dir": 1,
      "depth": 0.6
     }
@@ -5387,72 +5503,80 @@
     {
      "id": "w0",
      "kind": "oil_lamp",
-     "x": 1165,
+     "x": 1205,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w1",
      "kind": "oil_lamp",
-     "x": 1209,
+     "x": 1285,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w2",
      "kind": "oil_lamp",
-     "x": 1253,
+     "x": 1365,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w3",
      "kind": "oil_lamp",
-     "x": 1297,
+     "x": 1445,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w4",
      "kind": "oil_lamp",
-     "x": 1341,
+     "x": 1245,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w5",
      "kind": "oil_lamp",
-     "x": 1385,
+     "x": 1325,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w6",
      "kind": "oil_lamp",
-     "x": 1429,
+     "x": 1405,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
-     "id": "bn",
+     "id": "bh",
      "kind": "purse",
      "state": 0,
      "held_by": "H",
-     "s": 1.15
+     "s": 2.7
+    },
+    {
+     "id": "bs",
+     "kind": "purse",
+     "state": 0,
+     "held_by": "S",
+     "s": 1.9,
+     "hidden": true
     }
    ],
    "beats": [
@@ -5467,15 +5591,27 @@
      "at": 139.8,
      "do": "walk_to",
      "who": "S",
-     "x": 290,
-     "dur": 0.8
+     "x": 185,
+     "dur": 0.7
+    },
+    {
+     "at": 140.4,
+     "do": "gesture",
+     "who": "S",
+     "g": "reach",
+     "dur": 0.7
     },
     {
      "at": 140.9,
-     "do": "give",
-     "from": "H",
-     "to": "S",
-     "id": "bn"
+     "do": "hide",
+     "id": "bh",
+     "dur": 0.12
+    },
+    {
+     "at": 140.9,
+     "do": "show",
+     "id": "bs",
+     "dur": 0.12
     },
     {
      "at": 141.0,
@@ -5558,7 +5694,7 @@
      "s": 0.4
     },
     {
-     "id": "bh",
+     "id": "bc",
      "kind": "bench",
      "x": 330,
      "y": 0,
@@ -5579,11 +5715,21 @@
      "hidden": true
     },
     {
-     "id": "bn",
+     "id": "bs",
      "kind": "purse",
      "state": 0,
      "held_by": "S",
-     "s": 1.15,
+     "s": 1.9,
+     "hidden": true
+    },
+    {
+     "id": "bn",
+     "kind": "purse",
+     "x": 690,
+     "y": 130,
+     "depth": -0.1,
+     "state": 0,
+     "s": 0.95,
      "hidden": true
     }
    ],
@@ -5610,7 +5756,7 @@
     {
      "at": 143.3,
      "do": "show",
-     "id": "bn",
+     "id": "bs",
      "dur": 0.2
     },
     {
@@ -5650,10 +5796,21 @@
     },
     {
      "at": 144.2,
-     "do": "drop",
-     "who": "S",
+     "do": "hide",
+     "id": "bs",
+     "dur": 0.12
+    },
+    {
+     "at": 144.2,
+     "do": "show",
      "id": "bn",
-     "x": 680,
+     "dur": 0.12
+    },
+    {
+     "at": 144.2,
+     "do": "move",
+     "id": "bn",
+     "dur": 0.3,
      "y": 0
     },
     {
@@ -5767,65 +5924,65 @@
     {
      "id": "w0",
      "kind": "oil_lamp",
-     "x": 1165,
+     "x": 1205,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w1",
      "kind": "oil_lamp",
-     "x": 1209,
+     "x": 1285,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w2",
      "kind": "oil_lamp",
-     "x": 1253,
+     "x": 1365,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w3",
      "kind": "oil_lamp",
-     "x": 1297,
+     "x": 1445,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w4",
      "kind": "oil_lamp",
-     "x": 1341,
+     "x": 1245,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w5",
      "kind": "oil_lamp",
-     "x": 1385,
+     "x": 1325,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w6",
      "kind": "oil_lamp",
-     "x": 1429,
+     "x": 1405,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     }
    ],
    "beats": [
@@ -5871,8 +6028,8 @@
    },
    "cast": {
     "S": {
-     "x": 330,
-     "dir": 1,
+     "x": 1000,
+     "dir": -1,
      "depth": 0.9
     }
    },
@@ -5898,65 +6055,65 @@
     {
      "id": "w0",
      "kind": "oil_lamp",
-     "x": 1165,
+     "x": 1205,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w1",
      "kind": "oil_lamp",
-     "x": 1209,
+     "x": 1285,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w2",
      "kind": "oil_lamp",
-     "x": 1253,
+     "x": 1365,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w3",
      "kind": "oil_lamp",
-     "x": 1297,
+     "x": 1445,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w4",
      "kind": "oil_lamp",
-     "x": 1341,
+     "x": 1245,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w5",
      "kind": "oil_lamp",
-     "x": 1385,
+     "x": 1325,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w6",
      "kind": "oil_lamp",
-     "x": 1429,
+     "x": 1405,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "ck",
@@ -5969,8 +6126,8 @@
      "at": 148.05,
      "do": "walk_to",
      "who": "S",
-     "x": 560,
-     "dur": 0.9
+     "x": 775,
+     "dur": 0.8
     },
     {
      "at": 148.4,
@@ -6060,65 +6217,65 @@
     {
      "id": "w0",
      "kind": "oil_lamp",
-     "x": 1165,
+     "x": 1205,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w1",
      "kind": "oil_lamp",
-     "x": 1209,
+     "x": 1285,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w2",
      "kind": "oil_lamp",
-     "x": 1253,
+     "x": 1365,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w3",
      "kind": "oil_lamp",
-     "x": 1297,
+     "x": 1445,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w4",
      "kind": "oil_lamp",
-     "x": 1341,
+     "x": 1245,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w5",
      "kind": "oil_lamp",
-     "x": 1385,
+     "x": 1325,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w6",
      "kind": "oil_lamp",
-     "x": 1429,
+     "x": 1405,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     }
    ],
    "beats": [
@@ -6133,15 +6290,15 @@
      "at": 149.8,
      "do": "walk_to",
      "who": "L2",
-     "x": 870,
+     "x": 845,
      "dur": 1.0
     },
     {
      "at": 149.85,
      "do": "walk_to",
      "who": "L3",
-     "x": 1040,
-     "dur": 1.1
+     "x": 1075,
+     "dur": 1.0
     },
     {
      "at": 150.85,
@@ -6206,11 +6363,11 @@
    },
    "props": [
     {
-     "id": "bn",
+     "id": "bh",
      "kind": "purse",
      "state": 0,
      "held_by": "H",
-     "s": 1.15
+     "s": 2.7
     }
    ],
    "beats": [
@@ -6262,17 +6419,17 @@
    },
    "cast": {
     "L1": {
-     "x": 110,
+     "x": 50,
      "dir": 1,
      "pose": "sit"
     },
     "L2": {
-     "x": 870,
+     "x": 845,
      "dir": -1,
      "pose": "sit"
     },
     "L3": {
-     "x": 1040,
+     "x": 1075,
      "dir": -1,
      "pose": "sit"
     },
@@ -6317,72 +6474,82 @@
     {
      "id": "w0",
      "kind": "oil_lamp",
-     "x": 1165,
+     "x": 1205,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w1",
      "kind": "oil_lamp",
-     "x": 1209,
+     "x": 1285,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w2",
      "kind": "oil_lamp",
-     "x": 1253,
+     "x": 1365,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w3",
      "kind": "oil_lamp",
-     "x": 1297,
+     "x": 1445,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w4",
      "kind": "oil_lamp",
-     "x": 1341,
+     "x": 1245,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w5",
      "kind": "oil_lamp",
-     "x": 1385,
+     "x": 1325,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w6",
      "kind": "oil_lamp",
-     "x": 1429,
+     "x": 1405,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
+    },
+    {
+     "id": "bh",
+     "kind": "purse",
+     "state": 0,
+     "held_by": "H",
+     "s": 2.7
     },
     {
      "id": "bn",
      "kind": "purse",
+     "x": 400,
+     "y": 0,
+     "depth": -0.1,
      "state": 0,
-     "held_by": "H",
-     "s": 1.15
+     "s": 0.95,
+     "hidden": true
     }
    ],
    "beats": [
@@ -6402,11 +6569,15 @@
     },
     {
      "at": 155.45,
-     "do": "drop",
-     "who": "H",
+     "do": "hide",
+     "id": "bh",
+     "dur": 0.12
+    },
+    {
+     "at": 155.45,
+     "do": "show",
      "id": "bn",
-     "x": 385,
-     "y": 0
+     "dur": 0.12
     },
     {
      "at": 155.9,
@@ -6441,17 +6612,17 @@
    },
    "cast": {
     "L1": {
-     "x": 110,
+     "x": 50,
      "dir": 1,
      "pose": "sit"
     },
     "L2": {
-     "x": 870,
+     "x": 845,
      "dir": -1,
      "pose": "sit"
     },
     "L3": {
-     "x": 1040,
+     "x": 1075,
      "dir": -1,
      "pose": "sit"
     },
@@ -6496,74 +6667,74 @@
     {
      "id": "w0",
      "kind": "oil_lamp",
-     "x": 1165,
+     "x": 1205,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w1",
      "kind": "oil_lamp",
-     "x": 1209,
+     "x": 1285,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w2",
      "kind": "oil_lamp",
-     "x": 1253,
+     "x": 1365,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w3",
      "kind": "oil_lamp",
-     "x": 1297,
+     "x": 1445,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w4",
      "kind": "oil_lamp",
-     "x": 1341,
+     "x": 1245,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w5",
      "kind": "oil_lamp",
-     "x": 1385,
+     "x": 1325,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w6",
      "kind": "oil_lamp",
-     "x": 1429,
+     "x": 1405,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "bn",
      "kind": "purse",
-     "x": 385,
+     "x": 400,
      "y": 0,
      "depth": -0.1,
      "state": 0,
-     "s": 1.15
+     "s": 0.95
     }
    ],
    "beats": [
@@ -6658,17 +6829,17 @@
    },
    "cast": {
     "L1": {
-     "x": 110,
+     "x": 50,
      "dir": 1,
      "pose": "sit"
     },
     "L2": {
-     "x": 870,
+     "x": 845,
      "dir": -1,
      "pose": "sit"
     },
     "L3": {
-     "x": 1040,
+     "x": 1075,
      "dir": -1,
      "pose": "sit"
     },
@@ -6713,190 +6884,135 @@
     {
      "id": "w0",
      "kind": "oil_lamp",
-     "x": 1165,
+     "x": 1205,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w1",
      "kind": "oil_lamp",
-     "x": 1209,
+     "x": 1285,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w2",
      "kind": "oil_lamp",
-     "x": 1253,
+     "x": 1365,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w3",
      "kind": "oil_lamp",
-     "x": 1297,
+     "x": 1445,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w4",
      "kind": "oil_lamp",
-     "x": 1341,
+     "x": 1245,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w5",
      "kind": "oil_lamp",
-     "x": 1385,
+     "x": 1325,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w6",
      "kind": "oil_lamp",
-     "x": 1429,
+     "x": 1405,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "bn",
      "kind": "purse",
-     "x": 385,
+     "x": 400,
      "y": 0,
      "depth": -0.1,
      "state": 0,
-     "s": 1.15
+     "s": 0.95
     }
    ],
    "beats": [
     {
-     "at": 165.0,
+     "at": 164.9,
      "do": "pose",
      "who": "H",
      "p": "stand",
-     "dur": 0.6
-    },
-    {
-     "at": 165.7,
-     "do": "talk",
-     "who": "H",
-     "dur": 0.9
-    },
-    {
-     "at": 165.9,
-     "do": "gesture",
-     "who": "H",
-     "g": "chest",
-     "dur": 0.9
-    },
-    {
-     "at": 166.75,
-     "do": "shot",
-     "shot": "full",
-     "side": 0.35,
-     "drift": "in",
-     "on": [
-      "H",
-      "ML"
-     ]
-    },
-    {
-     "at": 166.85,
-     "do": "walk_to",
-     "who": "H",
-     "x": 360,
      "dur": 0.5
     },
     {
-     "at": 167.4,
-     "do": "gesture",
+     "at": 165.5,
+     "do": "talk",
      "who": "H",
-     "g": "open",
      "dur": 0.9
     },
     {
-     "at": 167.6,
-     "do": "face",
-     "who": "L1",
-     "dir": 1
-    },
-    {
-     "at": 167.8,
+     "at": 165.6,
      "do": "gesture",
-     "who": "L1",
-     "g": "listen",
-     "dur": 0.7
-    },
-    {
-     "at": 168.3,
-     "do": "shot",
-     "shot": "close",
-     "side": 0.3,
-     "drift": "in",
-     "on": "H"
-    },
-    {
-     "at": 168.35,
-     "do": "talk",
      "who": "H",
+     "g": "chest",
      "dur": 0.9
     }
    ]
   },
   {
-   "at": 169.35,
+   "at": 166.75,
    "set": "palace",
-   "mood": "gray",
+   "mood": "dusk",
    "transition": "cut",
    "light": 1.0,
    "fear": 0,
    "camera": {
-    "shot": "full",
-    "side": -0.2,
-    "drift": "in",
-    "on": "ML",
-    "angle": "low"
+    "shot": "wide",
+    "side": 0.3,
+    "drift": "in"
    },
    "cast": {
     "L1": {
-     "x": 110,
+     "x": 50,
      "dir": 1,
      "pose": "sit"
     },
     "L2": {
-     "x": 870,
+     "x": 845,
      "dir": -1,
      "pose": "sit"
     },
     "L3": {
-     "x": 1040,
+     "x": 1075,
      "dir": -1,
      "pose": "sit"
     },
     "H": {
-     "x": 360,
+     "x": 300,
      "dir": 1
     },
     "S": {
-     "x": -250,
+     "x": -330,
      "dir": 1,
-     "pose": "sit",
-     "depth": 1.2
+     "depth": 1.4
     }
    },
    "props": [
@@ -6906,7 +7022,7 @@
      "x": 690,
      "y": 430,
      "depth": 1,
-     "state": 0.8
+     "state": 0.7
     },
     {
      "id": "MLr",
@@ -6929,65 +7045,65 @@
     {
      "id": "w0",
      "kind": "oil_lamp",
-     "x": 1165,
+     "x": 1205,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w1",
      "kind": "oil_lamp",
-     "x": 1209,
+     "x": 1285,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w2",
      "kind": "oil_lamp",
-     "x": 1253,
+     "x": 1365,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w3",
      "kind": "oil_lamp",
-     "x": 1297,
+     "x": 1445,
      "y": 0,
-     "depth": 2,
+     "depth": 1.1,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w4",
      "kind": "oil_lamp",
-     "x": 1341,
+     "x": 1245,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w5",
      "kind": "oil_lamp",
-     "x": 1385,
+     "x": 1325,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "w6",
      "kind": "oil_lamp",
-     "x": 1429,
+     "x": 1405,
      "y": 0,
-     "depth": 2,
+     "depth": 0.7,
      "state": 0,
-     "s": 0.42
+     "s": 0.4
     },
     {
      "id": "bn",
@@ -6996,7 +7112,201 @@
      "y": 0,
      "depth": -0.1,
      "state": 0,
-     "s": 1.15
+     "s": 0.95
+    }
+   ],
+   "beats": [
+    {
+     "at": 166.9,
+     "do": "gesture",
+     "who": "H",
+     "g": "open",
+     "dur": 0.7
+    },
+    {
+     "at": 167.3,
+     "do": "gesture",
+     "who": "L3",
+     "g": "shake_head",
+     "dur": 0.9
+    },
+    {
+     "at": 167.6,
+     "do": "gesture",
+     "who": "L1",
+     "g": "listen",
+     "dur": 0.7
+    },
+    {
+     "at": 167.9,
+     "do": "shot",
+     "shot": "close",
+     "side": 0.3,
+     "drift": "in",
+     "on": "H"
+    },
+    {
+     "at": 168.0,
+     "do": "talk",
+     "who": "H",
+     "dur": 1.1
+    },
+    {
+     "at": 168.1,
+     "do": "gesture",
+     "who": "H",
+     "g": "chest",
+     "dur": 0.9
+    }
+   ]
+  },
+  {
+   "at": 169.35,
+   "set": "palace",
+   "mood": "gray",
+   "transition": "cut",
+   "light": 1.0,
+   "fear": 0,
+   "camera": {
+    "shot": "full",
+    "side": -0.2,
+    "drift": "in",
+    "on": "ML",
+    "angle": "low"
+   },
+   "cast": {
+    "L1": {
+     "x": 50,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "L2": {
+     "x": 845,
+     "dir": -1,
+     "pose": "sit"
+    },
+    "L3": {
+     "x": 1075,
+     "dir": -1,
+     "pose": "sit"
+    },
+    "H": {
+     "x": 300,
+     "dir": 1
+    },
+    "S": {
+     "x": -250,
+     "dir": 1,
+     "pose": "sit",
+     "depth": 1.2
+    }
+   },
+   "props": [
+    {
+     "id": "ML",
+     "kind": "lantern",
+     "x": 690,
+     "y": 430,
+     "depth": 1,
+     "state": 0.7
+    },
+    {
+     "id": "MLr",
+     "kind": "rope",
+     "x": 690,
+     "y": 748,
+     "depth": 1.02,
+     "x2": 690,
+     "y2": 1400,
+     "s": 0.4
+    },
+    {
+     "id": "ck",
+     "kind": "cloak",
+     "x": 668,
+     "y": 0,
+     "depth": 0.9,
+     "s": 0.85
+    },
+    {
+     "id": "w0",
+     "kind": "oil_lamp",
+     "x": 1205,
+     "y": 0,
+     "depth": 1.1,
+     "state": 0,
+     "s": 0.4
+    },
+    {
+     "id": "w1",
+     "kind": "oil_lamp",
+     "x": 1285,
+     "y": 0,
+     "depth": 1.1,
+     "state": 0,
+     "s": 0.4
+    },
+    {
+     "id": "w2",
+     "kind": "oil_lamp",
+     "x": 1365,
+     "y": 0,
+     "depth": 1.1,
+     "state": 0,
+     "s": 0.4
+    },
+    {
+     "id": "w3",
+     "kind": "oil_lamp",
+     "x": 1445,
+     "y": 0,
+     "depth": 1.1,
+     "state": 0,
+     "s": 0.4
+    },
+    {
+     "id": "w4",
+     "kind": "oil_lamp",
+     "x": 1245,
+     "y": 0,
+     "depth": 0.7,
+     "state": 0,
+     "s": 0.4
+    },
+    {
+     "id": "w5",
+     "kind": "oil_lamp",
+     "x": 1325,
+     "y": 0,
+     "depth": 0.7,
+     "state": 0,
+     "s": 0.4
+    },
+    {
+     "id": "w6",
+     "kind": "oil_lamp",
+     "x": 1405,
+     "y": 0,
+     "depth": 0.7,
+     "state": 0,
+     "s": 0.4
+    },
+    {
+     "id": "bn",
+     "kind": "purse",
+     "x": 400,
+     "y": 0,
+     "depth": -0.1,
+     "state": 0,
+     "s": 0.95
+    },
+    {
+     "id": "bs",
+     "kind": "purse",
+     "state": 0,
+     "held_by": "S",
+     "s": 1.9,
+     "hidden": true
     }
    ],
    "beats": [
@@ -7129,7 +7439,7 @@
      "at": 172.4,
      "do": "walk_to",
      "who": "S",
-     "x": 200,
+     "x": 175,
      "dur": 1.9
     },
     {
@@ -7157,10 +7467,16 @@
      "dur": 0.9
     },
     {
-     "at": 174.6,
-     "do": "hold",
-     "who": "S",
-     "id": "bn"
+     "at": 174.7,
+     "do": "hide",
+     "id": "bn",
+     "dur": 0.12
+    },
+    {
+     "at": 174.7,
+     "do": "show",
+     "id": "bs",
+     "dur": 0.12
     },
     {
      "at": 175.2,
@@ -7239,7 +7555,7 @@
      "s": 0.4
     },
     {
-     "id": "bh",
+     "id": "bc",
      "kind": "bench",
      "x": 330,
      "y": 0,
@@ -7255,11 +7571,11 @@
     {
      "id": "bn",
      "kind": "purse",
-     "x": 430,
+     "x": 480,
      "y": 0,
      "depth": 0,
      "state": 0,
-     "s": 1.2
+     "s": 0.95
     },
     {
      "id": "ct",
@@ -7470,7 +7786,7 @@
      "s": 0.4
     },
     {
-     "id": "bh",
+     "id": "bc",
      "kind": "bench",
      "x": 330,
      "y": 0,
@@ -7486,11 +7802,11 @@
     {
      "id": "bn",
      "kind": "purse",
-     "x": 430,
+     "x": 480,
      "y": 0,
      "depth": 0.1,
      "state": 0,
-     "s": 1.1
+     "s": 0.95
     }
    ],
    "beats": [
@@ -7589,7 +7905,7 @@
      "s": 0.4
     },
     {
-     "id": "bh",
+     "id": "bc",
      "kind": "bench",
      "x": 330,
      "y": 0,
@@ -7605,11 +7921,11 @@
     {
      "id": "bn",
      "kind": "purse",
-     "x": 430,
+     "x": 480,
      "y": 0,
      "depth": 0.1,
      "state": 0,
-     "s": 1.1
+     "s": 0.95
     }
    ],
    "beats": [
@@ -7623,7 +7939,7 @@
      "at": 192.3,
      "do": "walk_to",
      "who": "L3",
-     "x": 1130,
+     "x": 1145,
      "dur": 2.0
     },
     {
@@ -7642,7 +7958,7 @@
      "at": 193.1,
      "do": "walk_to",
      "who": "L2",
-     "x": 960,
+     "x": 965,
      "dur": 1.5
     },
     {
@@ -7723,12 +8039,12 @@
      "depth": 0.5
     },
     "L2": {
-     "x": 960,
+     "x": 965,
      "dir": -1,
      "depth": 0.5
     },
     "L3": {
-     "x": 1130,
+     "x": 1145,
      "dir": -1,
      "depth": 0.5
     }
@@ -7753,7 +8069,7 @@
      "s": 0.4
     },
     {
-     "id": "bh",
+     "id": "bc",
      "kind": "bench",
      "x": 330,
      "y": 0,
@@ -7769,11 +8085,11 @@
     {
      "id": "bn",
      "kind": "purse",
-     "x": 430,
+     "x": 480,
      "y": 0,
      "depth": 0.1,
      "state": 0,
-     "s": 1.1
+     "s": 0.95
     }
    ],
    "beats": [
@@ -7935,10 +8251,10 @@
    "light": 1.0,
    "fear": 0,
    "camera": {
-    "shot": "close",
+    "shot": "detail",
     "side": 0.2,
     "drift": "in",
-    "on": "pu"
+    "on": "m1"
    },
    "cast": {
     "H": {
@@ -7969,7 +8285,7 @@
      "s": 0.4
     },
     {
-     "id": "bh",
+     "id": "bc",
      "kind": "bench",
      "x": 330,
      "y": 0,
@@ -7983,20 +8299,27 @@
      "depth": 1.6
     },
     {
+     "id": "m1",
+     "kind": "cup",
+     "x": 400,
+     "y": 95,
+     "hidden": true
+    },
+    {
      "id": "bn",
      "kind": "purse",
-     "x": 430,
+     "x": 480,
      "y": 0,
      "depth": 0.1,
      "state": 0,
-     "s": 1.1
+     "s": 0.95
     },
     {
      "id": "pu",
      "kind": "purse",
      "state": 1,
      "held_by": "H",
-     "s": 0.75
+     "s": 2.2
     }
    ],
    "beats": [
@@ -8011,7 +8334,7 @@
      "at": 206.6,
      "do": "prop",
      "id": "pu",
-     "state": 0,
+     "state": 0.12,
      "dur": 0.9
     }
    ]
@@ -8143,11 +8466,11 @@
      "depth": 1
     },
     {
-     "id": "bn",
+     "id": "bh",
      "kind": "purse",
      "state": 0,
      "held_by": "H",
-     "s": 1.15
+     "s": 2.7
     }
    ],
    "beats": [
@@ -8221,12 +8544,12 @@
      "depth": 0.5
     },
     "L2": {
-     "x": 960,
+     "x": 965,
      "dir": -1,
      "depth": 0.5
     },
     "L3": {
-     "x": 1130,
+     "x": 1145,
      "dir": -1,
      "depth": 0.5
     },
@@ -8256,7 +8579,7 @@
      "s": 0.4
     },
     {
-     "id": "bh",
+     "id": "bc",
      "kind": "bench",
      "x": 330,
      "y": 0,
@@ -8272,11 +8595,11 @@
     {
      "id": "bn",
      "kind": "purse",
-     "x": 430,
+     "x": 480,
      "y": 0,
      "depth": 0.1,
      "state": 0,
-     "s": 1.1
+     "s": 0.95
     }
    ],
    "beats": [
@@ -8369,12 +8692,12 @@
      "depth": 0.5
     },
     "L2": {
-     "x": 960,
+     "x": 965,
      "dir": -1,
      "depth": 0.5
     },
     "L3": {
-     "x": 1130,
+     "x": 1145,
      "dir": -1,
      "depth": 0.5
     },
@@ -8404,7 +8727,7 @@
      "s": 0.4
     },
     {
-     "id": "bh",
+     "id": "bc",
      "kind": "bench",
      "x": 330,
      "y": 0,
@@ -8420,11 +8743,11 @@
     {
      "id": "bn",
      "kind": "purse",
-     "x": 250,
+     "x": 215,
      "y": 0,
-     "depth": 0.4,
+     "depth": 0,
      "state": 0,
-     "s": 1.1
+     "s": 0.95
     }
    ],
    "beats": [
@@ -8439,7 +8762,7 @@
      "at": 219.0,
      "do": "walk_to",
      "who": "H",
-     "x": 420,
+     "x": 455,
      "dur": 0.4
     },
     {
@@ -8488,7 +8811,7 @@
    },
    "cast": {
     "H": {
-     "x": 420,
+     "x": 455,
      "dir": 1
     },
     "L1": {
@@ -8497,12 +8820,12 @@
      "depth": 0.5
     },
     "L2": {
-     "x": 960,
+     "x": 965,
      "dir": -1,
      "depth": 0.5
     },
     "L3": {
-     "x": 1130,
+     "x": 1145,
      "dir": -1,
      "depth": 0.5
     },
@@ -8532,7 +8855,7 @@
      "s": 0.4
     },
     {
-     "id": "bh",
+     "id": "bc",
      "kind": "bench",
      "x": 330,
      "y": 0,
@@ -8548,11 +8871,11 @@
     {
      "id": "bn",
      "kind": "purse",
-     "x": 250,
+     "x": 215,
      "y": 0,
-     "depth": 0.4,
+     "depth": 0,
      "state": 0,
-     "s": 1.1
+     "s": 0.95
     }
    ],
    "beats": [
@@ -8709,7 +9032,7 @@
    },
    "cast": {
     "H": {
-     "x": 420,
+     "x": 455,
      "dir": 1
     },
     "L1": {
@@ -8718,12 +9041,12 @@
      "depth": 0.5
     },
     "L2": {
-     "x": 960,
+     "x": 965,
      "dir": -1,
      "depth": 0.5
     },
     "L3": {
-     "x": 1130,
+     "x": 1145,
      "dir": -1,
      "depth": 0.5
     },
@@ -8753,7 +9076,7 @@
      "s": 0.4
     },
     {
-     "id": "bh",
+     "id": "bc",
      "kind": "bench",
      "x": 330,
      "y": 0,
@@ -8769,11 +9092,11 @@
     {
      "id": "bn",
      "kind": "purse",
-     "x": 250,
+     "x": 215,
      "y": 0,
-     "depth": 0.4,
+     "depth": 0,
      "state": 0,
-     "s": 1.1
+     "s": 0.95
     }
    ],
    "beats": [
@@ -8797,7 +9120,7 @@
    "set": "palace",
    "mood": "night",
    "transition": "dip",
-   "light": 0.75,
+   "light": 0.6,
    "fear": 0,
    "camera": {
     "shot": "wide",
@@ -8843,9 +9166,9 @@
      "kind": "oil_lamp",
      "x": -370,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7,
+     "s": 0.75,
      "hidden": true
     },
     {
@@ -8853,9 +9176,9 @@
      "kind": "oil_lamp",
      "x": -150,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7,
+     "s": 0.75,
      "hidden": true
     },
     {
@@ -8863,9 +9186,9 @@
      "kind": "oil_lamp",
      "x": 70,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7,
+     "s": 0.75,
      "hidden": true
     },
     {
@@ -8873,9 +9196,9 @@
      "kind": "oil_lamp",
      "x": 510,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7,
+     "s": 0.75,
      "hidden": true
     },
     {
@@ -8883,9 +9206,9 @@
      "kind": "oil_lamp",
      "x": 730,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7,
+     "s": 0.75,
      "hidden": true
     },
     {
@@ -8893,9 +9216,9 @@
      "kind": "oil_lamp",
      "x": 950,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7,
+     "s": 0.75,
      "hidden": true
     },
     {
@@ -8903,9 +9226,9 @@
      "kind": "oil_lamp",
      "x": 1170,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7,
+     "s": 0.75,
      "hidden": true
     },
     {
@@ -8913,9 +9236,9 @@
      "kind": "oil_lamp",
      "x": 1390,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7,
+     "s": 0.75,
      "hidden": true
     },
     {
@@ -8923,9 +9246,9 @@
      "kind": "oil_lamp",
      "x": -260,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75,
+     "s": 0.85,
      "hidden": true
     },
     {
@@ -8933,9 +9256,9 @@
      "kind": "oil_lamp",
      "x": -40,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75,
+     "s": 0.85,
      "hidden": true
     },
     {
@@ -8943,9 +9266,9 @@
      "kind": "oil_lamp",
      "x": 180,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75,
+     "s": 0.85,
      "hidden": true
     },
     {
@@ -8953,9 +9276,9 @@
      "kind": "oil_lamp",
      "x": 400,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75,
+     "s": 0.85,
      "hidden": true
     },
     {
@@ -8963,9 +9286,9 @@
      "kind": "oil_lamp",
      "x": 840,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75,
+     "s": 0.85,
      "hidden": true
     },
     {
@@ -8973,9 +9296,9 @@
      "kind": "oil_lamp",
      "x": 1060,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75,
+     "s": 0.85,
      "hidden": true
     },
     {
@@ -8983,9 +9306,9 @@
      "kind": "oil_lamp",
      "x": 1280,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75,
+     "s": 0.85,
      "hidden": true
     }
    ],
@@ -9094,7 +9417,7 @@
    "set": "palace",
    "mood": "night",
    "transition": "cut",
-   "light": 0.7,
+   "light": 0.55,
    "fear": 0,
    "camera": {
     "shot": "full",
@@ -9144,142 +9467,152 @@
      "kind": "oil_lamp",
      "x": -370,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f-150",
      "kind": "oil_lamp",
      "x": -150,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f70",
      "kind": "oil_lamp",
      "x": 70,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f510",
      "kind": "oil_lamp",
      "x": 510,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f730",
      "kind": "oil_lamp",
      "x": 730,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f950",
      "kind": "oil_lamp",
      "x": 950,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f1170",
      "kind": "oil_lamp",
      "x": 1170,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f1390",
      "kind": "oil_lamp",
      "x": 1390,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "b-260",
      "kind": "oil_lamp",
      "x": -260,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "b-40",
      "kind": "oil_lamp",
      "x": -40,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "b180",
      "kind": "oil_lamp",
      "x": 180,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "b400",
      "kind": "oil_lamp",
      "x": 400,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "b840",
      "kind": "oil_lamp",
      "x": 840,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "b1060",
      "kind": "oil_lamp",
      "x": 1060,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "b1280",
      "kind": "oil_lamp",
      "x": 1280,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75
+     "s": 0.85
+    },
+    {
+     "id": "bh",
+     "kind": "purse",
+     "state": 0,
+     "held_by": "H",
+     "s": 2.7
     },
     {
      "id": "bn",
      "kind": "purse",
+     "x": 195,
+     "y": 0,
+     "depth": 0.1,
      "state": 0,
-     "held_by": "H",
-     "s": 1.15
+     "s": 0.95,
+     "hidden": true
     }
    ],
    "beats": [
@@ -9305,12 +9638,16 @@
      "dur": 0.7
     },
     {
-     "at": 238.3,
-     "do": "drop",
-     "who": "H",
+     "at": 238.4,
+     "do": "hide",
+     "id": "bh",
+     "dur": 0.12
+    },
+    {
+     "at": 238.4,
+     "do": "show",
      "id": "bn",
-     "x": 210,
-     "y": 0
+     "dur": 0.12
     },
     {
      "at": 238.6,
@@ -9339,7 +9676,7 @@
    "set": "palace",
    "mood": "night",
    "transition": "cut",
-   "light": 0.65,
+   "light": 0.5,
    "fear": 0,
    "camera": {
     "shot": "medium",
@@ -9386,144 +9723,144 @@
      "kind": "oil_lamp",
      "x": -370,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f-150",
      "kind": "oil_lamp",
      "x": -150,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f70",
      "kind": "oil_lamp",
      "x": 70,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f510",
      "kind": "oil_lamp",
      "x": 510,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f730",
      "kind": "oil_lamp",
      "x": 730,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f950",
      "kind": "oil_lamp",
      "x": 950,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f1170",
      "kind": "oil_lamp",
      "x": 1170,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f1390",
      "kind": "oil_lamp",
      "x": 1390,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 0,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "b-260",
      "kind": "oil_lamp",
      "x": -260,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "b-40",
      "kind": "oil_lamp",
      "x": -40,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "b180",
      "kind": "oil_lamp",
      "x": 180,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "b400",
      "kind": "oil_lamp",
      "x": 400,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "b840",
      "kind": "oil_lamp",
      "x": 840,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "b1060",
      "kind": "oil_lamp",
      "x": 1060,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "b1280",
      "kind": "oil_lamp",
      "x": 1280,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 0,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "bn",
      "kind": "purse",
-     "x": 210,
+     "x": 195,
      "y": 0,
-     "depth": 0.4,
+     "depth": 0.1,
      "state": 0,
-     "s": 1.15
+     "s": 0.95
     }
    ],
    "beats": [
@@ -9544,7 +9881,7 @@
     {
      "at": 239.6,
      "do": "light",
-     "to": 1.0,
+     "to": 0.8,
      "dur": 4.4
     },
     {
@@ -9679,7 +10016,7 @@
    "set": "palace",
    "mood": "night",
    "transition": "cut",
-   "light": 1.0,
+   "light": 0.8,
    "fear": 0,
    "camera": {
     "shot": "full",
@@ -9729,144 +10066,144 @@
      "kind": "oil_lamp",
      "x": -370,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 1,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f-150",
      "kind": "oil_lamp",
      "x": -150,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 1,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f70",
      "kind": "oil_lamp",
      "x": 70,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 1,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f510",
      "kind": "oil_lamp",
      "x": 510,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 1,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f730",
      "kind": "oil_lamp",
      "x": 730,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 1,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f950",
      "kind": "oil_lamp",
      "x": 950,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 1,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f1170",
      "kind": "oil_lamp",
      "x": 1170,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 1,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "f1390",
      "kind": "oil_lamp",
      "x": 1390,
      "y": 0,
-     "depth": 0.3,
+     "depth": 0.2,
      "state": 1,
-     "s": 0.7
+     "s": 0.75
     },
     {
      "id": "b-260",
      "kind": "oil_lamp",
      "x": -260,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 1,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "b-40",
      "kind": "oil_lamp",
      "x": -40,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 1,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "b180",
      "kind": "oil_lamp",
      "x": 180,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 1,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "b400",
      "kind": "oil_lamp",
      "x": 400,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 1,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "b840",
      "kind": "oil_lamp",
      "x": 840,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 1,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "b1060",
      "kind": "oil_lamp",
      "x": 1060,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 1,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "b1280",
      "kind": "oil_lamp",
      "x": 1280,
      "y": 0,
-     "depth": 1.6,
+     "depth": 1.7,
      "state": 1,
-     "s": 0.75
+     "s": 0.85
     },
     {
      "id": "bn",
      "kind": "purse",
-     "x": 210,
+     "x": 195,
      "y": 0,
-     "depth": 0.4,
+     "depth": 0.1,
      "state": 0,
-     "s": 1.15
+     "s": 0.95
     },
     {
      "id": "hl",
@@ -9956,7 +10293,7 @@
      "dur": 0.9
     },
     {
-     "at": 250.45,
+     "at": 250.3,
      "do": "drop",
      "who": "H",
      "id": "hl",
@@ -9965,7 +10302,18 @@
      "fall": 0.2
     },
     {
-     "at": 250.8,
+     "at": 250.45,
+     "do": "shot",
+     "shot": "close",
+     "side": 0.2,
+     "drift": "in",
+     "on": [
+      "hl",
+      "H"
+     ]
+    },
+    {
+     "at": 250.7,
      "do": "gesture",
      "who": "H",
      "g": "look_up",
@@ -10050,12 +10398,12 @@
      "pose": "sit"
     },
     "L2": {
-     "x": 870,
+     "x": 845,
      "dir": -1,
      "pose": "sit"
     },
     "L3": {
-     "x": 1040,
+     "x": 1075,
      "dir": -1,
      "pose": "sit"
     },
@@ -10098,11 +10446,21 @@
      "s": 0.85
     },
     {
-     "id": "bn",
+     "id": "bh",
      "kind": "purse",
      "state": 0,
      "held_by": "H",
-     "s": 1.15
+     "s": 2.7
+    },
+    {
+     "id": "bn",
+     "kind": "purse",
+     "x": 400,
+     "y": 0,
+     "depth": -0.1,
+     "state": 0,
+     "s": 0.95,
+     "hidden": true
     }
    ],
    "beats": [
@@ -10142,11 +10500,15 @@
     },
     {
      "at": 257.2,
-     "do": "drop",
-     "who": "H",
+     "do": "hide",
+     "id": "bh",
+     "dur": 0.12
+    },
+    {
+     "at": 257.2,
+     "do": "show",
      "id": "bn",
-     "x": 385,
-     "y": 0
+     "dur": 0.12
     },
     {
      "at": 258.0,
@@ -10163,7 +10525,7 @@
      "at": 258.1,
      "do": "gesture",
      "who": "L1",
-     "g": "pat",
+     "g": "nod",
      "dur": 1.0
     },
     {
@@ -10197,12 +10559,12 @@
      "pose": "sit"
     },
     "L2": {
-     "x": 870,
+     "x": 845,
      "dir": -1,
      "pose": "sit"
     },
     "L3": {
-     "x": 1040,
+     "x": 1075,
      "dir": -1,
      "pose": "sit"
     },
@@ -10251,7 +10613,7 @@
      "y": 0,
      "depth": 0.35,
      "state": 0,
-     "s": 1.15
+     "s": 0.95
     },
     {
      "id": "hl",
@@ -10375,7 +10737,7 @@
      "y": 0,
      "depth": 0.2,
      "state": 0,
-     "s": 1.15
+     "s": 0.95
     }
    ],
    "beats": [
@@ -10468,7 +10830,7 @@
      "y": 0,
      "depth": 0.2,
      "state": 0,
-     "s": 1.15
+     "s": 0.95
     }
    ],
    "beats": [
@@ -10543,7 +10905,7 @@
      "y": 0,
      "depth": 0.2,
      "state": 0,
-     "s": 1.15
+     "s": 0.95
     }
    ],
    "beats": [
@@ -10714,36 +11076,36 @@
    },
    "cast": {
     "U": {
-     "x": 430,
+     "x": 350,
      "dir": 1,
      "pose": "sit"
     },
     "F": {
-     "x": 700,
+     "x": 800,
      "dir": -1,
      "pose": "sit"
     },
     "B": {
-     "x": 860,
+     "x": 585,
      "dir": -1,
      "pose": "sit",
-     "depth": 0.7
+     "depth": 0.5
     }
    },
    "props": [
     {
      "id": "br",
      "kind": "bread",
-     "x": 565,
+     "x": 690,
      "y": 0,
-     "depth": 0.1
+     "depth": 0
     },
     {
      "id": "ol",
      "kind": "oil_lamp",
-     "x": 620,
+     "x": 470,
      "y": 0,
-     "depth": 0.4,
+     "depth": 0.1,
      "state": 1,
      "s": 0.6
     }
@@ -10798,12 +11160,12 @@
      "pose": "sit"
     },
     "L2": {
-     "x": 870,
+     "x": 845,
      "dir": -1,
      "pose": "sit"
     },
     "L3": {
-     "x": 1040,
+     "x": 1075,
      "dir": -1,
      "pose": "sit"
     },
@@ -10843,11 +11205,11 @@
     {
      "id": "bn",
      "kind": "purse",
-     "x": 385,
+     "x": 400,
      "y": 0,
      "depth": -0.1,
      "state": 0,
-     "s": 1.15
+     "s": 0.95
     },
     {
      "id": "bo",
@@ -10895,12 +11257,12 @@
      "pose": "sit"
     },
     "P": {
-     "x": 520,
+     "x": 620,
      "dir": -1,
      "pose": "sit"
     },
     "B": {
-     "x": 130,
+     "x": 60,
      "dir": 1,
      "pose": "sit",
      "depth": 0.6
@@ -10911,7 +11273,7 @@
      "id": "bn",
      "kind": "purse",
      "x": 600,
-     "y": 380,
+     "y": 400,
      "depth": 1,
      "state": 0,
      "s": 1.2
@@ -10929,7 +11291,7 @@
     {
      "id": "hl",
      "kind": "oil_lamp",
-     "x": 690,
+     "x": 760,
      "y": 0,
      "depth": 0.2,
      "state": 1,
