@@ -34,7 +34,7 @@ async function setup(K_, D) {
   K = K_;
   const L = K.lerp, io = K.ease.inOutSine, ss = K.sstep, dur = D.duration, { rec, said } = speech(K, D), hook = K.card('hook').end, out = K.card('outro').start;
   const Q = rec.flatMap((q) => q.words), word = (v, i) => rec.find((q) => (q.verse || q.key || '') === v).words[i].s, at = (v, i, x, d = 0) => (rec.length ? word(v, i) : said(x)) - d;
-  const T = { bring: hook + 0.12, sight: said('وهذا الذي أراد') - 0.30, ask: at('21:62', 0, 'وجيء بإبراهيم', 0.25), answer: at('21:63', 0, 'وتم لإبراهيم', 0.10), ask2: at('21:63', 4, 'فاسألوا', 0.10), silent: rec.length ? word('21:64', 0) - 0.06 : null, own: rec.length ? word('21:64', 3) - 0.10 : null,
+  const T = { bring: hook + 0.12, sight: said('وهذا الذي أراد') - 0.30, ask: at('21:62', 0, 'وجيء بإبراهيم', 0.25), answer: at('21:63', 0, 'وتم لإبراهيم', rec.length ? 0.10 : 0.36), ask2: at('21:63', 4, 'فاسألوا', 0.10), silent: rec.length ? word('21:64', 0) - 0.06 : null, own: rec.length ? word('21:64', 3) - 0.10 : null,
     aim: said('وهذا الكلام') - 0.30, dumb: said('وبدا لهم') - 0.30, admit: said('وأقروا على') - 0.15, turned: said('وسرعان') - 0.30, know: said('فقالوا: كيف') - 0.12, plain: at('21:66', 0, 'قال إبراهيم', 0.20), stones: at('21:67', 2, 'أصناما لا تنفع', 0.10), think: rec.length ? word('21:67', 8) - 0.12 : out - 2.2, end: out - 0.50 };
   const P = await people(K, CAST, { grade: BRIGHT, sun: [0.48, 0.52, -0.70], base: D.basePeople }), O = 'ib_hall_out', B = 'ib_hall_broken';
   const st = () => F.sets[O], HIM = [-1.42, -4.37], OUT = [-2.05, -5.00], z = (id) => st().groundZ(id, ...HIM);
