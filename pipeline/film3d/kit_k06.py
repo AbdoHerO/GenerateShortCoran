@@ -286,13 +286,14 @@ def frame(s, at, w, h, rz=0.0, pic="#8b8478", col="#3a281c", layer="back", tilt=
 
 def clock(s, x, y, z, r=.16, rz=0.0, layer="back", h=10, mi=10, col="#4a2f1c"):
     """A round wall clock; its face looks towards -y before turning."""
+    import bpy
     from mathutils import Matrix
     n0 = len(s.layers.get(layer, [])); lathe(s, [(r * 1.0, .0), (r * 1.14, .0), (r * 1.16, .03), (r * 1.06, .045), (r, .035)], (0, 0, 0), s.pbr("rough_wood", .6, col, key="clk" + col, rough=.35), layer, 48); lathe(s, [(r * 1.02, .03), (.001, .03)], (0, 0, 0), s.plain("dial", "#d8cfb8", .5), layer, 48); k = s.plain("hand", "#15120f", .5)
     for i in range(12):
         a = i * math.pi / 6; slab(s, (.006, r * (.15 if i % 3 == 0 else .08), .002), (.84 * r * math.sin(a), .84 * r * math.cos(a), .031), -math.degrees(a), k, layer)
     for ang, L, w in (((h % 12 + mi / 60) * 30, r * .5, .011), (mi * 6, r * .76, .007)):
         a = rad(ang); slab(s, (w, L, .002), (math.sin(a) * L * .42, math.cos(a) * L * .42, .034), -ang, k, layer)
-    M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(rad(rz), 4, "Z") @ Matrix.Rotation(rad(90), 4, "X")
+    M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(rad(rz), 4, "Z") @ Matrix.Rotation(rad(90), 4, "X"); bpy.context.view_layer.update()      # the places of marks and hands are only known after an update
     for q in s.layers[layer][n0:]:
         q.matrix_world = M @ q.matrix_world
 

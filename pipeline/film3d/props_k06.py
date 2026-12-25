@@ -140,6 +140,17 @@ def blanket(s):
     s.mesh("blanket", V, F[:cut * I], s.plain("wool", "#5a3630", .95), "a", True); s.mesh("sheet", [(x, y, h + .006) for x, y, h in V], F[cut * I:], s.plain("linen", "#c6bfae", .9), "a", True)
 
 
+def clock_hands(h, mi):
+    """The marks and hands of a wall clock of radius 1 that looks towards -y (kit_k06.clock lost them behind its dial in the first places that were baked)."""
+    def build(s):
+        k = s.plain("hand", "#15120f", .5)
+        def bar(a, r0, r1, w, y, n):
+            c, q = math.cos(a), math.sin(a); P = [(u * w, v) for u, v in ((-.5, r0), (.5, r0), (.5, r1), (-.5, r1))]; V = [(u * c + v * q, y0, -u * q + v * c) for y0 in (y, y - .01) for u, v in P]
+            s.mesh(n, V, [(4, 5, 6, 7), (0, 3, 2, 1), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], k, "a")
+        [bar(i * math.pi / 6, .92 - (.17 if i % 3 == 0 else .09), .92, .045 if i % 3 == 0 else .03, 0, f"m{i}") for i in range(12)]; bar(math.radians((h % 12 + mi / 60) * 30), -.08, .50, .075, -.012, "hour"); bar(math.radians(mi * 6), -.12, .78, .045, -.024, "minute")
+    return build
+
+
 def make():
     import kit_k06 as k
     from props_k04 import from_blender
@@ -150,6 +161,7 @@ def make():
         from_blender(n, lambda s, col=col, L=L, w=w, sd=sd: k.coat(s, 0, 0, 0, 0, col, L, w, "a", sd))
     for n, col, a, h, d, sd in (("k06_case", "#6b4a2f", .62, .42, .19, 1), ("k06_case_dark", "#33261f", .70, .46, .22, 2), ("k06_case_tan", "#94714a", .54, .36, .17, 3), ("k06_case_green", "#46503f", .60, .40, .19, 4)):
         from_blender(n, lambda s, col=col, a=a, h=h, d=d, sd=sd: k.suitcase(s, 0, 0, 0, 0, a, h, d, col, "a", False, sd))
+    [from_blender(f"k06_hands_{h}", clock_hands(h, mi)) for h, mi in ((11, 5), (10, 20), (9, 42))]
     from_blender("k06_case_h", lambda s: k.suitcase(s, 0, 0, -.462, 0, .60, .40, .18, "#5e4230", "a", False, 5))      # its handle at the origin: for a hand
     [colours(f"k06_{n}") for n in ("case_h", "bowler", "hat", "hat_grey", "straw", "coat", "coat_brown", "coat_small", "dress", "case", "case_dark", "case_tan", "case_green")]
     for n in ("bowler", "hat", "hat_grey", "straw", "candle", "coat", "coat_small", "dress", "case", "case_dark", "notes", "coins", "moneybox"):

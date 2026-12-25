@@ -81,8 +81,13 @@ GLOW = lambda x, y, z, e=26: dict(kind="POINT", loc=(x, y, z), col=(1.0, .72, .4
 FAR = {"prairie_farm/road": 22, "prairie_farm/yard": 11, "prairie_farm/pen": 13, "prairie_farm/porch": 7.5, "prairie_farm/window": 3.8, "burnt_farm": 14, "burnt_farm/road": 22, "prairie_station": 9, "prairie_station/bench": 4.5, "norway_fjord": 18, "chicago_candy_shop": 8, "chicago_candy_shop/counter": 3.6, "courthouse_1908": 4.5, "table_top": .72, "park_fog": 5}
 
 
+CLOCKS = {"case_office_1900/desk": ("k06_hands_11", (-.62, 2.562, 2.05), .17), "farm_kitchen/wide": ("k06_hands_9", (.02, 2.562, 1.86), .15), "farm_kitchen/table": ("k06_hands_9", (.02, 2.562, 1.86), .15), "courthouse_1908/court": ("k06_hands_10", (0, 5.458, 2.62), .24)}
+
+
 def sh(x, set_, view, cam=None, people=(), things=(), lv=None, snd=(), bed=(), at=None, **k):
     P = [p for p in people if p]; T = list(things)
+    if f"{set_}/{view}" in CLOCKS:
+        n, q, r = CLOCKS[f"{set_}/{view}"]; T.append(Thing(n, at=q, s_=r, casts=False, id="clock"))
     for a in P:
         if getattr(a, "wears", None):
             if (a.name, a.wears) not in _HM:
@@ -268,7 +273,7 @@ shots = [
     st(0, "train", Cam(push=.5), [belle((-.4, 1.35), -90, [(0, "walk-female", (-5.2, 1.0))], hold=CASE_L)], lv=SN, snd=[("steps_wood", 0, 3.2, .5)], at=H(1241.05) - .1, fog=.95),
     farm(0, "road", Cam(push=1.4, hand=.12), lv=dict(porch=0, window=keys((0, .42), (3.6, .40), (4.2, .0))), snd=[("switch", 3.7, None, .4)], at=TI, expose=1.05, focus=16.0),
     # ================================================================ who she was
-    off(20, "board", Cam(push=.35, truck=.10), [man("man_suit3", (-1.55, .30), -98, "stand-look-down", "det", look=(-2.75, -.6, 1.5))], board_=board(4, .2, .35), lv={**ON, "spot": 1.0, "lamp": .55}, focus=(-2.75, -.6, 1.5), snd=[("switch", .1, None, .5)], at=D0),
+    off(20, "board", Cam(push=.35, truck=.10), [man("man_suit3", (-1.55, .30), -98, "stand-look-down", "det", look=(-2.75, -.6, 1.5))], board_=board(4, .2, .35), lv={**ON, "spot": .42, "lamp": .55}, focus=(-2.75, -.6, 1.5), snd=[("switch", .1, None, .5)], at=D0),
     kit(33.3, "table", Cam(push=.30), [belle((.55, 1.08), 0, "sitting-writing", look=(.35, .55, .8))], [Thing("k06_moneybox", at=(.10, .52, KT), rz=8), notes_(.44, .52, 12, KT), notes_(.44, .52, 6, KT + .025), notes_(.68, .48, -14, KT), coins_(.30, .32, 20, KT)], snd=[("paper", .4, 2.2, .5), ("coins", 2.6, 1.2, .5)]),
     kit(38.0, "hooks", Cam(push=.25, zoom=(.52, .46), aim=(.42, -.96)), things=SMALL((-2.62, -.30, 76, 1), (-2.60, -.44, 84, 1), (-2.63, .02, 70, .84), (-2.61, -.10, 80, .84)), lv=dict(lamp=lambda t: 1.0 - .62 * ease((t - 1.0) / 2.0)), focus=(-2.6, -.2, .06), dist=4.4, expose=2.5),
     tab(41.4, "low", [flat("photo", -.04, .02, .012, 8, WOMAN), flat("letter", .10, .14, .002, -14, form("محضر", "", 8, seed=5, seal=None)), flat("envelope", -.24, .16, .006, 24, cover(3)), flat("photo", .20, .02, .008, -16, portrait(21, False, True), id="ph2"), CAND(.30, .24)], snd=[("paper", .2, .8, .5)]),
@@ -345,7 +350,7 @@ shots = [
     farm(449.3, "road", Cam(start=(2.5, -.1, 7.0), push=.5, zoom=(.92, .86), aim=(.4, -1.0)), kids(("girl2", -1.50, -8.5, 110, "idle-talking", 1.10, {}), ("girl", -.75, -8.6, -100, "idle-listening", 1.12, SKY)), how="gold"),
     sheet(455.2, [belle((.95, -.75), 178, "stand-calm"), peter((-.75, -.55), 176, "stand-calm")], [cut("table", .1, -.05, 0, 1.5, 1.15)], lv=dict(sheet=keys((0, .85), (2.2, .8), (2.7, .06))), snd=[("heartbeat", 0, 3, .6)]),
     farm(461.6, "road", Cam(start=(.4, .0, 6.2), push=.4, zoom=(.94, .90), aim=(0, -1.0)), kids(("girl2", -1.75, -8.2, 170, [(0, "stand-calm"), (.7, "walk-female", (-1.0, -5.0))], 1.10, {}), ("girl", -2.95, -9.6, 166, "stand-calm", 1.12, SKY)), how="dusk", focus="kid1"),
-    off(464.4, "desk", Cam(start=(.15, .0, .0), push=.3), [man("man_suit2", CH1, 0, "sitting-talking", "c1", look=(0, -.6, 1.2)), *kids(("girl2", .02, -.62, 176, "stand-look-down", 1.10, {})), sheriff((-1.35, .75), 95, "idle-subtle", look=(0, -.6, 1.2))], lv=OD),
+    off(464.4, "desk", Cam(start=(.15, .0, .0), push=.3), [man("man_suit2", CH1, 0, "sitting-talking", "c1", look=(0, -.6, 1.2)), *kids(("girl2", .02, -.62, 176, "stand-look-down", 1.10, {})), sheriff((-1.35, .75), 95, "idle-subtle", look=(0, -.6, 1.75))], lv=OD),
     off(469.1, "visitor", Cam(start=(.1, .02, .0), push=.25), [belle(CH2, 180, "sitting-talking", look=(.3, 1.3, 1.2)), sheriff((-1.55, -1.75), 140, "idle-foldarms", look=(-.25, -.6, 1.1))], lv=OD),
     off(473.2, "visitor", Cam(start=(-.35, -.05, 1.0), push=.25, zoom=(.80, .74), aim=(-.05, -.05)), [belle(CH2, 180, "sit-calm", bend={"neck_01": (18, 0, 0), "head": (14, 0, 0)})], lv={**OD, "sun": .4}, snd=[("cry", 1.4, 2.6, .35)]),
     farm(479.3, "porch", Cam(push=.35), [belle((-.42, -.75, .45), 178, [(0, "stand-calm"), (1.0, "open-door"), (3.4, "look-over-shoulder")])], how="dusk", lv=dict(porch=.8), snd=[("door", 1.2, 1.3, .5)]),
@@ -453,7 +458,7 @@ shots = [
     kit(1052.1, "table", Cam(start=(.15, .0, .3), push=.3), [belle((.05, 1.35), 0, "stand-look-down", look=(0, .5, .8))], [Thing("k06_moneybox", at=(-.02, .62, KT), rz=2), *[notes_(-.55 + .22 * (i % 5), .22 + .10 * (i // 5 % 2), 4 * i, KT + .025 * (i // 10)) for i in range(20)]], lv=dict(lamp=.9, moon=.3)),
     kit(1057.1, "wide", Cam(start=(.1, .0, .0), push=.25), [belle((.05, 1.45), 180, "stand-calm", look=(.1, 2.6, 1.6))], [Thing("k06_case_dark", at=(.0, .42, KT), rz=4)], lv=dict(lamp=keys((0, .8), (3.6, .8), (4.3, 0)), moon=1.0), snd=[("switch", .8, None, .5)]),
     read(1062.3, form("شهادة", "", 7, seed=31), rz=4, zoom=(.70, .62), more=[flat("photo", -.19, -.04, .006, 18, portrait(44, False, False))]),
-    off(1066.1, "board", Cam(start=(.1, .0, .1), push=.3), [man("man_suit3", (-1.55, .35), -20, "idle-talking", "det", look=(-1.6, -1.8, 1.5)), man("man_suit2", (-1.65, -1.95), 175, "reject", "d2", look=(-1.6, .3, 1.5))], board_=board(3, .5, .5), lv={**ON, "spot": 1.0, "lamp": .55}),
+    off(1066.1, "board", Cam(start=(.1, .0, .1), push=.3), [man("man_suit3", (-1.55, .35), -20, "idle-talking", "det", look=(-1.6, -1.8, 1.5)), man("man_suit2", (-1.65, -1.95), 175, "reject", "d2", look=(-1.6, .3, 1.5))], board_=board(3, .5, .5), lv={**ON, "spot": .42, "lamp": .55}),
     court(1071.1, "rail", Cam(start=(.1, .0, .3), push=.3), [lam((.9, .95), 176, "stand-calm", look=(-.5, 3.6, 1.8)), man("man_police2", (1.95, .75), 176, "stand-calm", "p1")], lv={**CD, "sun": .5}),
     # ================================================================ seen everywhere, found nowhere
     off(1076.3, "desk", Cam(start=(.05, .02, .4), push=.3), [man("man_suit2", CH1, 0, "sit-desk-read", "det", look=(0, .7, .8))], HEAP(24), snd=[("paper", .4, 2.6, .5)]),
@@ -478,10 +483,10 @@ shots = [
     read(1184.2, gel(), rz=-3, zoom=(.78, .68), more=[flat("envelope", -.20, .04, .003, 20, cover(3)), flat("photo", .19, -.02, .004, -14, WOMAN)], cold=1.0, lamp=.45),
     tab(1191.0, "low", [flat("photo", -.09, .06, .006, 8, WOMAN), flat("photo", .10, .07, .004, -7, portrait(13, True), id="ph2"), flat("letter", .0, .16, .001, 2, form("", "", 9, seed=8, seal=None))], cam=Cam(push=.12), cold=.9, lamp=.6),
     read(1196.3, cover(12, (226, 224, 216), back=True), "envelope", rz=-4, zoom=(.60, .52), aim=(0, .02), cold=1.0, lamp=.5, snd=[("tick", 0, None, .5)]),
-    off(1200.4, "board", Cam(push=.45, truck=-.08), [man("man_suit2", (-1.65, -1.95), 172, "idle-talking", "d2", look=(-1.5, .3, 1.5)), man("man_suit3", (-1.5, .35), -10, "idle-listening", "det", look=(-1.6, -1.9, 1.5))], board_=board(4, -9), lv={**ON, "spot": 1.0, "lamp": .5}),
+    off(1200.4, "board", Cam(push=.45, truck=-.08), [man("man_suit2", (-1.65, -1.95), 172, "idle-talking", "d2", look=(-1.5, .3, 1.5)), man("man_suit3", (-1.5, .35), -10, "idle-listening", "det", look=(-1.6, -1.9, 1.5))], board_=board(4, -9), lv={**ON, "spot": .42, "lamp": .5}),
     farm(1207.1, "window", Cam(start=(.05, .03, .1), push=1.0, zoom=(.80, .60), hand=.3), [belle((6.1, 2.75), 0, "stand-calm", lift=.40, look=(5.0, -1.0, 1.7))], lv=dict(window=.45, porch=0), snd=[("dread", 0, None, .5)]),
     sheet(1228.2, [belle((-.55, -.95), -120, "stand-calm"), lam((.45, -.95), 120, "idle-foldarms")], lv=dict(sheet=.8), cam=Cam(push=.35)),
-    off(1232.0, "board", Cam(start=(-.25, .05, 1.0), push=.5, zoom=(.80, .74)), board_=board(4, -9), lv={**ON, "spot": keys((0, 1.0), (2.0, .9), (2.6, .15)), "lamp": .25}, focus=(-2.75, -.6, 1.5)),
+    off(1232.0, "board", Cam(start=(-.25, .05, 1.0), push=.5, zoom=(.80, .74)), board_=board(4, -9), lv={**ON, "spot": keys((0, .45), (2.0, .42), (2.6, .08)), "lamp": .25}, focus=(-2.75, -.6, 1.5)),
     burnt(1235.0, "road", Cam(start=(.8, .0, 4.5), push=1.0), lv=BN, fog=1.0),
     farm(1241.1, "yard", Cam(start=(.1, .05, .2), push=.4), [belle((.4, -3.2), 40, [(0, "walk-female", (2.8, -5.4))], hold=CASE_L)], lv=dict(window=0, porch=.5), fog=1.0),
     st(1244.3, "train", Cam(push=.7), [belle((-.2, 1.35), -90, [(0, "walk-female", (-5.6, 1.0))], hold=CASE_L)], lv=SN, fog=1.0, snd=[("steps_wood", 0, 5, .4), ("horn", 3.0, 1.8, .3)]),
