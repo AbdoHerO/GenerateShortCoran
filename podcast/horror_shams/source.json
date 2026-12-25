@@ -1,0 +1,34 @@
+{
+ "project": "horror_shams",
+ "clip_prefix": "k",
+ "series": "قصص رعب",
+ "title": "قصة مرعبة - كتاب شمس المعارف الكبرى",
+ "show": "",
+ "youtube_id": "",
+ "speakers": {
+  "narrator": ""
+ },
+ "look": "set3d_wide",
+ "rights": "Owned by the storyteller or the channel that recorded it. Owner's request 2026-12-25: 16:9 YouTube films of the stories. The audio is never committed.",
+ "audio": {
+  "path": "media/podcast/horror2/r3.mp3",
+  "format": "mp3 192 kbps",
+  "duration_seconds": 1589.943,
+  "bytes": 38158673,
+  "sha256": "f04205c9a022e7e508a0c2aa61ea35362cc126a6dc7c25a8e1ef5c85761e8480",
+  "where": "Owner's Google Drive (link kept out of this public repo: ask the owner for it)"
+ },
+ "transcribe": {
+  "pass1": {
+   "model": "large-v3-turbo",
+   "compute_type": "int8",
+   "beam_size": 5,
+   "chunk_seconds": 600
+  },
+  "pass2": {
+   "model": "large-v3-turbo",
+   "compute_type": "int8",
+   "beam_size": 5
+  }
+ }
+}
