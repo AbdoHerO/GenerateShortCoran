@@ -20,8 +20,9 @@ def slab(s, size, at, rz=0.0, mat=None, layer="back", bevel=0.0, name="box", til
     w, d, h = size; o = s.box(-w / 2, -d / 2, 0, w / 2, d / 2, h, mat, layer, bevel, name); o.location = at; o.rotation_euler = (rad(tilt[0]), rad(tilt[1]), rad(rz)); return o
 
 
-def window(s, x0, x1, z0, z1, y, frame="#cfc9bd", bars=1, depth=.12, layer="back", glass=True, axis="x", sill=True):
-    """Frame, bars, glass and sill in a hole of a wall whose inner face is at y (axis "x": wall along x; "y": wall along y and `y` is its x)."""
+def window(s, x0, x1, z0, z1, y, frame="#cfc9bd", bars=1, depth=.12, layer="back", glass=False, axis="x", sill=True):
+    """Frame, bars, glass and sill in a hole of a wall whose inner face is at y (axis "x": wall along x; "y": wall along y and `y` is its x).
+    glass=True only for a dark night outside: before a lit street its reflections make the depth noisy and the view behind it tears."""
     m = s.plain("wframe" + frame, frame, .5); f = .045
     def b(a0, d0, c0, a1, d1, c1, mat=m, bv=.004):
         (s.box(a0, d0, c0, a1, d1, c1, mat, layer, bv) if axis == "x" else s.box(min(d0, d1), a0, c0, max(d0, d1), a1, c1, mat, layer, bv))

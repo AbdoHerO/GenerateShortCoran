@@ -7,7 +7,7 @@ PROBES = [(x, y) for x in (-.4, .4) for y in (-4.5, -2.5, -.5, 1.5, 4, 7)]
 
 
 def build(s):
-    s.room(-1.05, -7, 1.05, 11, 2.5, wall="painted_plaster_wall", floor="dirty_carpet", wall_tint="#b09a72", floor_tint="#8a3f34", holes={"n": [(.65, 1.45, 1.0, 2.1)], "e": [(7.35, 8.25, 0, 2.05)]}); window(s, -.4, .4, 1.0, 2.1, 11, bars=1)
+    s.room(-1.05, -7, 1.05, 11, 2.5, wall="painted_plaster_wall", floor="dirty_carpet", wall_tint="#b09a72", floor_tint="#8a3f34", holes={"n": [(.65, 1.45, 1.0, 2.1)], "e": [(7.35, 8.25, 0, 2.05)]}); window(s, -.4, .4, 1.0, 2.1, 11, bars=1, glass=True)
     d = s.pbr("dark_wooden_planks", 1.4, "#8a5f40", key="cd"); m = s.plain("brass", "#b08a4a", .3, .9); wn = s.pbr("dark_wooden_planks", 1.0, "#6e4c36", key="wains")
     for sx in (-1, 1):
         s.box(sx * 1.05, -7, 0, sx * 1.03, 11, .95, wn) if sx < 0 else [s.box(1.03, a, 0, 1.05, b, .95, wn) for a, b in ((-7, .3), (1.3, 11))]; [slab(s, (.03, 18, .04), (sx * 1.03, 2, .95), 0, wn)] if sx < 0 else [slab(s, (.03, b - a, .04), (1.03, (a + b) / 2, .95), 0, wn) for a, b in ((-7, .3), (1.3, 11))]

@@ -21,6 +21,10 @@ The recordings, transcripts and pictures are never in the repo; projects `data/p
    `finish.py publish <film>` (draft on the Creative Hub, ledger `publish/ledger_podcast_reels.json`).
 3. Texts for YouTube: `pipeline/film3d/copy/<film>.json`.
 
+4. Workers after a restart: `setsid nohup python3 pipeline/film3d/bake.py run &` (places); voices: `voice.clean('media/podcast/horror2/rN.mp3',
+   'data/film3d/voice/<name>.wav', model='data/film3d/kim_vocal_2.onnx')`; transcripts: `pipeline/podcast_transcribe.py <project>`; recordings:
+   ask the owner for the Drive link (never write it here).
+
 ## For the owner to decide
 - Rights of the storytellers' voices on YouTube: upload as private first and read the copyright check.
 - k05: the story belongs to a writer named in the recording.

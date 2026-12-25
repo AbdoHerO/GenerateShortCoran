@@ -2,7 +2,7 @@
 from kit import *
 
 EXPOSURE, FLOOR = 5.2, 0.0
-SHOTS = {"desk": ((-1.25, -.35, 1.36), (.75, 2.0, .86), 42, 1.25), "beds": ((2.0, 1.9, 1.55), (-1.2, -1.3, .55), 52, 1.22), "door": ((.6, 1.9, 1.35), (.1, -2.6, 1.05), 46, 1.25), "screens": ((.62, 1.02, 1.24), (.72, 2.2, .95), 36, 1.25), "faces": ((.70, 2.36, 1.34), (.74, .4, 1.04), 50, 1.25)}
+SHOTS = {"desk": ((-1.25, -.35, 1.36), (.75, 2.0, .86), 42, 1.25), "beds": ((2.0, 1.9, 1.55), (-1.2, -1.3, .55), 52, 1.22), "door": ((.6, 1.9, 1.35), (.1, -2.6, 1.05), 46, 1.25), "screens": ((.60, 1.36, 1.16), (.73, 2.12, .86), 40, 1.25), "faces": ((.70, 2.36, 1.34), (.74, .4, 1.04), 50, 1.25)}
 PROBES = [(x, y) for x in (-1.6, -.4, .8, 1.9) for y in (-1.9, -.6, .7, 1.5)]
 
 
@@ -20,6 +20,12 @@ def build(s):
     o = s.box(-.16, -.36, 2.44, .16, -.04, 2.53, None, bevel=.03); s.glow(o, "ceil", "#ffe0b0", 6); s.lamp("ceil", (0, -.2, 2.36), 38, "#ffd6a0", size=.16)
     s.put("desk_lamp_arm_01", 1.42, 2.14, .76, rz=150, h=.44); s.lamp("table", (1.30, 2.02, 1.12), 6, "#ffc890", size=.06)
     # outside: the other side of the street and its neon sign
-    s.box(-12, 9, -9, 14, 9.2, 6, s.plain("op", "#2a2426", .9)); [slab(s, (1.0, .05, 1.5), (x, 8.98, z), 0, s.plain("ow", "#0d1118", .3)) for x in np.arange(-10, 13, 1.9) for z in (-3, 0, 2.6)]
-    o = slab(s, (.28, .1, 2.6), (3.4, 8.7, -.4), 0, None); s.glow(o, "neon", "#ff4a3a", 14); s.lamp("neon", (3.2, 7.6, .9), 420, "#ff4a36", size=.6, kind="SPOT", to=(-.3, 0, 1.0), angle=44); s.lamp("street", (-2.6, 7.2, 4.4), 360, "#9db8f2", size=.3, kind="SPOT", to=(.6, .2, .4), angle=30); s.world("#121a2c", .5, "street", seen=.8)
+    s.box(-12, 9, -9, 14, 9.2, 6, s.plain("op", "#2a2426", .9)); fw = s.plain("ofr", "#5b5350", .8)
+    for i, x in enumerate(np.arange(-10, 13, 1.9)):                # windows with frames; a few people are still awake
+        for j, z in enumerate((-3, 0, 2.6)):
+            slab(s, (1.16, .05, 1.66), (x, 9.0, z - .08), 0, fw); o = slab(s, (1.0, .05, 1.5), (x, 8.97, z), 0, s.plain("ow", "#0d1118", .3)); slab(s, (.05, .05, 1.5), (x, 8.94, z), 0, fw); slab(s, (1.3, .16, .08), (x, 8.92, z - .16), 0, fw)
+            if (i * 5 + j * 3) % 7 == 2:
+                s.glow(o, "street", ("#ffcf8f", "#ffb870", "#ffdcae")[(i + j) % 3], .22)
+    slab(s, (.62, .12, 2.9), (3.4, 8.74, -.55), 0, s.plain("signbox", "#141012", .5)); [s.glow(slab(s, (.36, .05, .34), (3.4, 8.66, -.40 + .52 * k), 0, None), "neon", "#ff3a2a", 4.5) for k in range(5)]; [s.glow(slab(s, (.025, .05, 2.75), (3.4 + sx * .27, 8.66, -.48), 0, None), "neon", "#ff9a7a", 3) for sx in (-1, 1)]      # an upright sign: squares, no letters
+    s.lamp("neon", (3.2, 7.6, .9), 420, "#ff4a36", size=.6, kind="SPOT", to=(-.3, 0, 1.0), angle=44); s.lamp("street", (-2.6, 7.2, 4.4), 360, "#9db8f2", size=.3, kind="SPOT", to=(.6, .2, .4), angle=30); s.world("#121a2c", .5, "street", seen=.8)
     s.box(-1.4, -5.2, -.05, 1.6, -3.02, 0, s.pbr("dirty_carpet", 2.0, "#5b4038", key="cc")); s.box(-1.4, -5.3, 0, 1.6, -5.2, 2.5, s.plain("cw", "#a8977c", .8)); s.lamp("corridor", (.1, -4.3, 2.3), 40, "#ffd9a0", size=.3, kind="AREA", to=(.1, -3.6, 0))

@@ -3,6 +3,7 @@
 Surfaces are drawn here (nothing downloaded): textures("k03_zellige") writes data/plates3d/_assets/k03_*_{diff,rough,disp}.jpg, then s.pbr("k03_zellige", .5) finds them like any other surface.
 Things (a closed old book, an open one, a lorry, a heap of sand, a carved door, a stick, a shoe, a glass) are written once to data/actors3d/lib by things().
 """
+import json
 import math
 from pathlib import Path
 
@@ -464,7 +465,7 @@ def _lorry(pr):
         P.append(pr.tube([(x * .93, -3.38, 1.10), (x * .93, -3.49, 1.10)], [.16, .155], n=18, name="ring", col=C, rough=.35, kind="thing")); P.append(pr.tube([(x * .93, -3.48, 1.10), (x * .93, -3.505, 1.10), (x * .93, -3.512, 1.10)], [.13, .12, .0], n=18, name="lights", col=(1, .86, .62), rough=.2, kind="thing")); b(x * .80, 3.50, .86, x * 1.08, 3.55, .98, name="tail", col=(1, .05, .02)); b(x * .55, 3.36, .30, x * 1.12, 3.40, .84, name="flap", col=D, rough=.95)
         a = np.linspace(-.1, math.pi + .1, 9)
         for y, z in ((-2.65, .50), (1.35, .50), (2.50, .50)):
-            P.append(pr.tube([(x * .80, y, z), (x * .82, y, z), (x * .90, y, z), (x * 1.08, y, z), (x * 1.15, y, z), (x * 1.16, y, z)], [.40, .475, .50, .50, .475, .40], n=26, name="wheel", col=(.02, .019, .018), rough=.95, kind="thing")); P.append(pr.tube([(x * 1.13, y, z), (x * 1.165, y, z), (x * 1.125, y, z), (x * 1.115, y, z)], [.31, .295, .25, .10], n=20, name="rim", col=(.13, .11, .09), rough=.7, kind="thing")); P.append(pr.tube([(x * 1.11, y, z), (x * 1.18, y, z), (x * 1.19, y, z)], [.10, .085, .0], n=12, name="hub", col=(.09, .08, .07), rough=.6, kind="thing"))
+            P.append(pr.tube([(x * .80, y, z), (x * .82, y, z), (x * .90, y, z), (x * 1.08, y, z), (x * 1.15, y, z), (x * 1.16, y, z)], [.40, .475, .50, .50, .475, .40], n=26, name="wheel", col=(.02, .019, .018), rough=.95, kind="thing")); P.append(pr.tube([(x * 1.13, y, z), (x * 1.165, y, z), (x * 1.160, y, z), (x * 1.155, y, z)], [.31, .30, .24, .10], n=20, name="rim", col=(.055, .05, .045), rough=.7, kind="thing")); P.append(pr.tube([(x * 1.11, y, z), (x * 1.18, y, z), (x * 1.19, y, z)], [.10, .085, .0], n=12, name="hub", col=(.09, .08, .07), rough=.6, kind="thing"))
             P += [pr.tube([(x * 1.115, y + .175 * math.cos(q), z + .175 * math.sin(q)), (x * 1.145, y + .175 * math.cos(q), z + .175 * math.sin(q))], [.02, .017], n=6, name="nut", col=C, rough=.5, kind="thing") for q in np.linspace(0, 2 * math.pi, 9)[:-1]]
         for a0, a1 in zip(a[:-1], a[1:]):                               # the arch over the front wheel
             p, q = [np.array((-2.65 + .60 * math.cos(o), .52 + .58 * math.sin(o))) for o in (a0, a1)]; rod([(x * 1.02, *p), (x * 1.02, *q)], .035, "arch"); rod([(x * 1.14, *p), (x * 1.14, *q)], .030, "arch")
@@ -500,7 +501,14 @@ def _stain(n=512, seed=4):
     a = np.asarray(M.filter(ImageFilter.GaussianBlur(9))).astype("f4") / 255; a = np.clip(a * (1.0 + .5 * (_noise(n, 30, r) - .5)), 0, 1)[..., None]; c = np.asarray(im).astype("f4") * (.93 + .1 * _noise(n, 60, r)[..., None]); return Image.fromarray((c * (1 - a) + np.array((66, 20, 14), "f4") * a).clip(0, 255).astype("u1"))
 
 
-THINGS = {"k03_book": _book, "k03_open": _open, "k03_lorry": _lorry, "k03_sand": _sand, "k03_gate": _gate, "k03_stick": _small}
+def _brown_hands(pr):
+    """The hero with brown hands (the morning when the colour cannot be washed off): his skin split at the wrists."""
+    z = dict(np.load(LIB / "man_hoodie.npz")); parts, bones = json.loads(str(z["parts"])), json.loads(str(z["bones"])); H = np.array([b.split("_")[0] in ("hand", "index", "middle", "ring", "pinky", "thumb") for b in bones]); w = (z["weights"] * H[z["joints"]]).sum(1); k = next(j for j, q in enumerate(parts) if q["name"] == "skin")
+    q = parts[k]; F = z["idx"][q["first"]:q["first"] + q["count"]]; m = w[F].mean(1) > .5; z["idx"] = z["idx"].copy(); z["idx"][q["first"]:q["first"] + q["count"]] = np.concatenate([F[~m], F[m]]); n = int((~m).sum()); parts[k:k + 1] = [{**q, "count": n}, {**q, "name": "hands", "first": q["first"] + n, "count": int(m.sum()), "col": [.17, .068, .030]}]
+    z["parts"] = json.dumps(parts); np.savez_compressed(LIB / "k03_hero_hands.npz", **z); print("k03_hero_hands", int(m.sum()), "faces of the hands")
+
+
+THINGS = {"k03_book": _book, "k03_open": _open, "k03_lorry": _lorry, "k03_sand": _sand, "k03_gate": _gate, "k03_stick": _small, "k03_hero_hands": _brown_hands}
 
 
 def things(force=False):
