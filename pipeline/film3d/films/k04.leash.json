@@ -37,5 +37,15 @@
 "house_upstairs/stairs@115.80": 0.8,
 "house_upstairs/stairs@1535.40": 0.6,
 "house_upstairs/stairs@507.05": 0.8,
-"house_upstairs/stairs@856.85": 0.6
+"house_upstairs/stairs@856.85": 0.6,
+"old_quarter/home@123.90": 0.8,
+"old_quarter/home@1543.40": 0.8,
+"old_quarter/home@1573.70": 0.8,
+"old_quarter/lane@602.25": 0.45,
+"old_quarter/lane@610.35": 0.6,
+"old_quarter/lane@628.05": 0.45,
+"old_quarter/wall@596.15": 0.8,
+"old_quarter/wall@614.15": 0.45,
+"old_quarter/wall@623.25": 0.6,
+"old_quarter/wall@630.85": 0.18
 }

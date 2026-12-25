@@ -4,12 +4,14 @@
    "alley_night",
    "bedroom_medina_house",
    "cafe_window",
+   "cellar_stair",
    "corridor_hotel",
    "doctor_office_medina",
    "forest_fog",
    "hall_mirror",
    "hotel_room",
    "house_upstairs",
+   "old_quarter",
    "painter_studio",
    "salon_moroccan",
    "table_top",
@@ -33,6 +35,7 @@
    "forest_camp",
    "forest_fog",
    "house_upstairs",
+   "old_quarter",
    "table_top"
   ],
   "k06": [
