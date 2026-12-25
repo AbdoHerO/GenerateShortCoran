@@ -12,7 +12,7 @@ import { PLACES, CAB } from './style_25d_places.js';
 import { OLD_PLACES } from './style_25d_old.js';
 import { DARK_PLACES } from './style_25d_dark.js';
 import { lying, person } from './style_25d_people.js';
-import { sprite, held, lampOf, rim } from './style_25d_props.js';
+import { AGE, sprite, held, lampOf, rim } from './style_25d_props.js';
 import { idlePose, walkPose } from '../puppet.js';
 
 let K, tidy = false, OPEN = false; const ALL = { ...SETS, ...PLACES, ...OLD_PLACES, ...DARK_PLACES };
@@ -195,7 +195,7 @@ export default {
   // (clips e, m, r, t, s, j + number) a glass that is at state 1 at some moment holds milk; the older films keep their water, and the car of the street its old form
   // tidy: the street of the reels without its near post
   // OPEN (variant {"open": true} on the first scene, for the whole film): the floor shadow of a thing hung high fades with its height
-  async init(k, D, SC) { K = k; const story = /^[emrtsj]\d/.test(D.id); tidy = story; OPEN = D.scenes.some((s) => s.variant?.open); if (D.id[0] === 'j' && WIDE) { const all = D.scenes.flatMap((s) => s.props || []); CAB.wild = all.some((q) => q.kind === 'truck') ? 2 : all.some((q) => q.look === 'taxi') ? 1 : 0; CAB.two = CAB.wild < 2 && !all.some((q) => q.kind === 'bus'); CAB.sign = CAB.wild === 1; CAB.col = all.some((q) => q.kind === 'truck') ? ['#dcd6c8', '#c9c1b2'] : all.some((q) => q.look === 'taxi') ? ['#e2b53e', '#cf9a24'] : all.some((q) => q.kind === 'bus') ? null : ['#d9d6cc', '#b9b4a8']; } SC.forEach((S, i) => { for (const p of D.scenes[i].props || []) { const q = S.props[p.id]; q.look = p.kind === 'door' ? p.look : p.kind === 'contract' && p.text ? 'sheet:' + p.text : (p.kind === 'car' || p.kind === 'truck') && WIDE ? p.look : p.kind === 'car' && story && S.set !== 'street' ? 'form' : p.kind === 'lantern' && D.id[0] === 'j' && (p.y || 0) < 130 ? 'stand' : p.kind === 'tray' && p.state != null ? 'dish' : p.kind === 'glass' && story && q.st.some(([, s]) => s === 1) ? 'milk' : undefined; } }); },
+  async init(k, D, SC) { K = k; const story = /^[emrtsj]\d/.test(D.id); tidy = story; OPEN = D.scenes.some((s) => s.variant?.open); if (D.id[0] === 'j' && WIDE) { const all = D.scenes.flatMap((s) => s.props || []); CAB.wild = all.some((q) => q.kind === 'truck') ? 2 : all.some((q) => q.look === 'taxi') ? 1 : 0; CAB.two = CAB.wild < 2 && !all.some((q) => q.kind === 'bus'); CAB.sign = CAB.wild === 1; AGE.old = D.scenes.some((s) => s.set === 'castle'); CAB.col = all.some((q) => q.kind === 'truck') ? ['#dcd6c8', '#c9c1b2'] : all.some((q) => q.look === 'taxi') ? ['#e2b53e', '#cf9a24'] : all.some((q) => q.kind === 'bus') ? null : ['#d9d6cc', '#b9b4a8']; } SC.forEach((S, i) => { for (const p of D.scenes[i].props || []) { const q = S.props[p.id]; q.look = p.kind === 'door' ? p.look : p.kind === 'contract' && p.text ? 'sheet:' + p.text : (p.kind === 'car' || p.kind === 'truck') && WIDE ? p.look : p.kind === 'car' && story && S.set !== 'street' ? 'form' : p.kind === 'lantern' && D.id[0] === 'j' && (p.y || 0) < 130 ? 'stand' : p.kind === 'tray' && p.state != null ? 'dish' : p.kind === 'glass' && story && q.st.some(([, s]) => s === 1) ? 'milk' : undefined; } }); },
   project(v, x, y, d) { const C = camera(v); return { x: C.X(x, d), y: C.Y(y, d), k: C.k(d) }; },
   draw(g, SC, v) {
     for (const p of v.props) p.look = v.S.props[p.id].look;

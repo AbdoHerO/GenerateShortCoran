@@ -105,7 +105,7 @@ function kneeling(S, a, v) {
 // things put down at a height with nothing under them get a small table or a wooden block
 function supports(S) {
   if (S._sup) return S._sup; const out = [];
-  for (const p of Object.values(S.props)) { if (p.y.some(([, y]) => y !== p.y[0][1]) || p.kind === 'rope' || p.kind === 'balloon' || p.kind === 'bars' || p.kind === 'plane') continue; const y = p.y[0][1], x = p.x[0][1]; if (y < 18 || y > 380 || p.x.some(([, q]) => Math.abs(q - x) > 60)) continue; if (['sun', 'moon', 'cloud', 'heart'].includes(p.kind) || (HANG.has(p.kind) && y > BIGY)) continue;
+  for (const p of Object.values(S.props)) { if (p.y.some(([, y]) => y !== p.y[0][1]) || p.kind === 'rope' || p.kind === 'fly' || p.kind === 'balloon' || p.kind === 'bars' || p.kind === 'plane') continue; const y = p.y[0][1], x = p.x[0][1]; if (y < 18 || y > 380 || p.x.some(([, q]) => Math.abs(q - x) > 60)) continue; if (['sun', 'moon', 'cloud', 'heart'].includes(p.kind) || (HANG.has(p.kind) && y > BIGY)) continue;
     if (bases(S).some((b) => b !== S.props[p.id] && Math.abs(b.x[0][1] - x) < BASEW[b.kind] * b.s && Math.abs(b.depth - p.depth) < 0.8)) continue; const m = out.find((o) => Math.abs(o.x - x) < 170 && o.y === y && o.depth === p.depth); if (m) { m.x0 = Math.min(m.x0, x); m.x1 = Math.max(m.x1, x); m.x = (m.x0 + m.x1) / 2; } else out.push({ x, x0: x, x1: x, y, depth: p.depth, kind: p.kind, s: p.s, id: p.id }); }
   return (S._sup = out);
 }
