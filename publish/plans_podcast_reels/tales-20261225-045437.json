@@ -1,0 +1,95 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261225-045437.zip",
+ "badges": [
+  {
+   "name": "قصص رعب",
+   "color": "#312E4A"
+  },
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص رعب - عرس خلف الجبل - j06w",
+   "category": "MARKETING_VIDEO",
+   "folder": "horror/desktop/stories_aras",
+   "badges": [
+    "قصص رعب",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "عزف لغرباء خلف الجبل حتى قرب الفجر، فأعطوه كيسا ثقيلا أجرة له"
+    },
+    {
+     "label": "YouTube description",
+     "text": "في قرية قرب صنعاء عام 1998 كان شاب يعزف المزمار في الأعراس ليكسب رزقه. وعند المغرب ناداه ثلاثة رجال ودعوه إلى عرس خلف الجبل، وهو يعرف أن المكان خال لا شيء فيه. فلماذا مشى معهم؟ وماذا وجد في الكيس الثقيل الذي أعطوه إياه أجرة له؟\n\nقصة عن دعوة قبلها شاب دون أن يسأل عن أصحابها، وعن ليلة لم يعرف حين استيقظ أكانت حلما أم حقيقة. نرويها كما سمعت ونقلت إلى الراوي، ولا نجزم بصحتها.\n\n⏱️ فصول القصة:\n0:00 شاب يتعلم المزمار\n1:15 نداء وقت المغرب\n2:27 خلف الجبل\n3:46 أجرة ثقيلة\n5:11 قبل أن يطلع النور\n6:35 ما بقي في الجيب\n7:58 تاجر في السوق\n9:31 الطريق إلى صنعاء\n\n🎙️ يرويها علي التميمي\n🎬 سلسلة «قصص رعب»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nIn a village near Sanaa in 1998, a young piper is invited by three strangers to a wedding behind a mountain where he knows there is nothing. He plays for them until just before dawn and is paid with a heavy leather sack. When he wakes up, he cannot tell whether it was a dream, until he puts his hand in his pocket. An animated shadow-play film of a story told as it was heard; we do not claim that it is proven.\n\n🎙️ Told by Ali Al-Tamimi\n🎬 «Horror Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_رعب #قصص_مرعبة #رعب #HorrorStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص رعب, قصص غامضة, قصص يمنية, عرس خلف الجبل, حكايات شعبية, قصص مسموعة, رسوم متحركة, خيال الظل, اليمن, صنعاء, المزمار, Arabic horror story, Yemen folk tale, shadow puppet animation, animated scary story"
+    },
+    {
+     "label": "Note",
+     "text": "«عرس خلف الجبل» · قصص رعب · j06w\nيرويها علي التميمي\nRecording 1287.5–1995.8 s · A young piper near Sanaa is called at sunset to a wedding behind a mountain where nobody lives; his pay is a heavy bag of coal, and he throws most of it away.\n\nFor the reviewer: Told as a true event; the names of the contributors are left out of captions and texts. The guests of the wedding are ordinary silhouettes seen from afar, nothing of the jinn is drawn. The narrator says that instruments are forbidden: his own words, a question on which the owner decides.\nAudio rights: Owned by the storyteller or the channel that recorded it. Owner's request 2026-12-24: a 16:9 YouTube film of each story. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "horror-stories",
+    "stories-aras",
+    "desktop-16x9",
+    "shadow_play",
+    "j06w"
+   ],
+   "keywords": [
+    "horror stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "j06w · stories_aras · video sha256 199e457ce94b",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j06w/pub/qisas_j06w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j06w/pub/qisas_j06w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j06w/pub/qisas_j06w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j06w/pub/qisas_j06w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "j06w"
+ ],
+ "_video_sha256": {
+  "j06w": "199e457ce94b78da82bdd1a50e84c968b6b45d10cf78b71e5db1ccc81c40c287"
+ }
+}
