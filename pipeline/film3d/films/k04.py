@@ -50,7 +50,7 @@ PL = {
     "cafE": ("cafe_upstairs", dict(sky=(.20, .19, .27), sun=(.30, .16, .10), bulbs=1), {}, N(("crowd", .35), ("room", .4), ("sea", .25))),
     "rabat": ("cafe_window", dict(sky=1, day=1, bulbs=.8), {}, N(("crowd", .5), ("room", .4))),
     "carD": ("car_cabin", dict(day=1, sun=.8, dash=.2, moon=0, **{"pass": 0}), {}, N(("car", .8))),
-    "carN": ("car_cabin", dict(day=(.010, .015, .03), sun=0, dash=1, moon=.6, **{"pass": lambda t: .9 * max(0, math.sin(t * 1.35 + 1)) ** 9}), {}, N(("car", .8))),
+    "carN": ("car_cabin", dict(day=(.035, .052, .105), sun=0, dash=1.7, moon=1.8, **{"pass": lambda t: .9 * max(0, math.sin(t * 1.35 + 1)) ** 9}), {}, N(("car", .8))),
     "qD": ("old_quarter", dict(sky=.9, sun=1, moon=0, lamp=0, window=0, street=0), {}, N(("city", .5))),
     "qE": ("old_quarter", dict(sky=(.24, .22, .32), sun=(.10, .06, .05), moon=0, lamp=1, window=1, street=1), dict(haze=.008, haze_col=(.05, .045, .07)), N(("city", .4), ("wind", .3))),
     "qN": ("old_quarter", dict(sky=(.02, .03, .06), sun=0, moon=.5, lamp=1, window=1, street=1), dict(haze=.010, haze_col=(.010, .014, .028)), N(("city", .3), ("night", .5))),
@@ -126,13 +126,13 @@ def outside(kind, view, speed=24.0, e=.75, start=0.0):
     q = AHEAD if view == "back" else BEHIND; return [Thing("k04_ahead" if view == "back" else "k04_behind", at=(0, -.2, 0), pics={"face": drive(kind, speed, q, start=start)}, emit={"face": e / 2.4}, casts=False, soft=0.0, r=9.0)]
 
 
-DRV, PAS, RL, RR, RM = (-.36, .26), (.36, .02), (-.38, -1.0), (.38, -1.0), (0, -1.0)
+DRV, PAS = (-.36, .26), (.36, .02)
 SC = -.06
 
 
 def ride(x, kind, view, cam=None, driver=None, left=None, right=None, mid=None, passenger=None, snd=(), speed=24.0, e=.75, **k):
     """Inside the car: who = (person, movement, look)."""
-    P = []
+    P = []; RL, RR, RM = ((-.38, -1.0), (.38, -1.0), (0, -1.0)) if not mid else ((-.53, -1.04), (.53, -1.04), (0, -.84))
     for w, at, m in ((driver, DRV, "driving"), (passenger, PAS, "sit-calm"), (left, RL, "sit-calm"), (right, RR, "sit-calm"), (mid, RM, "sit-calm")):
         if w:
             f, mv, lk = (w if isinstance(w, tuple) else (w,)) + (None,) * (3 - len(w if isinstance(w, tuple) else (w,))); mv = mv or m; at = (at[0], at[1] + (.28 if mv.startswith("sitting") else 0)); P.append(f(at, 180, mv, look=lk, lift=SC))
@@ -388,7 +388,7 @@ sh(957.0, "homeN", "bed", Cam(start=(-.15, .0, .95), push=.3), winter((-4.88, -2
 
 # ================================================================== to the clay houses
 sh(963.4, "qD", "home", Cam(start=(.1, .0, .5), push=.35), [guide((-1.9, -10.3), 70, [(0, "walk-suitcase", (-.9, -10.1))]), winter((-2.85, -8.6), 20, [(0, "walk", (-2.65, -9.8))]), A_((.95, -10.2), -100, "idle-talking", look=(-.8, -9.9, 1.4))], lv=dict(sky=(.6, .6, .72), sun=.35), snd=[("door_slam", 1.4, None, .5), ("birds", .2, 3, .5)], focus="guide")
-ride(971.3, "bare", "front", Cam(start=(.06, .02, .05), push=.10, hand=.8), driver=guide, passenger=(winter, "sit-calm", (3, -.5, 1.0)), left=(A_, "sit-calm", (-3, -1, 1)), right=(B_, "sit-calm", (3, -1, 1)), speed=26, focus="hero")
+ride(971.3, "bare", "front", Cam(start=(.10, .02, -.04), push=.06, hand=.8), driver=guide, passenger=(winter, "sit-calm", (2.2, 1.9, 1.0)), left=(A_, "sit-calm", (-3, -1, 1)), right=(B_, "sit-calm", (3, -1, 1)), speed=26, focus="hero")
 sh(975.4, "clayD", "valley", Cam(push=.9, truck=.12), snd=[("birds", .5, 1.4, .3)], focus=14.0, aperture=.35)
 sh(983.4, "clayD", "front", Cam(push=.4, truck=.12), [guide((3.0, 2.6), 160, [(0, "walk", (1.0, 5.2))]), winter((3.9, 2.0), 150, [(0, "walk", (1.8, 4.4))]), cousin((.55, 6.6), 10, [(0, "greeting")], look=(1.4, 4.5, 1.5))], snd=[("steps_gravel", .2, 3.4, .5), ("door_slam", .1, None, .4)], focus="cousin")
 sh(992.4, "clayD", "yard", Cam(start=(.0, .02, .3), push=.35), [cousin((1.0, .2), 60, [(0, "idle-talking"), (2.8, "interact")], look=[(0, (1.3, 1.3, 1.5)), (2.6, (-6, -6, 1.4))]), winter((1.2, 1.4), -10, [(0, "idle-listening"), (3.4, "yes")], look=(1, .2, 1.5)), guide((1.95, -.35), -120, "idle-foldarms", look=(1, .2, 1.5))], snd=[("wind", 0, None, .4)], focus="cousin")
@@ -464,9 +464,9 @@ sh(1296.4, "roomD", "door", Cam(start=(.1, .05, .2), push=.3), [A_((8.75, -.6), 
 # ================================================================== back to the forest with the faqih
 sh(1302.4, "clayD", "front", Cam(start=(.3, .0, .4), push=.35), [cousin((.75, 6.0), 20, "greeting", look=(2.2, 3.5, 1.5)), winter((1.4, 4.7), 30, [(0, "greeting"), (1.8, "walk", (4.2, 2.0))]), guide((2.4, 3.8), 40, [(0, "walk", (5.0, 1.6))])], snd=[("steps_gravel", .4, 3, .5), ("door_slam", 3.4, None, .5)], focus="cousin")
 ride(1308.0, "bare", "back", Cam(start=(.05, 0, .05), push=.12, hand=.9), driver=(guide, None, None), passenger=(faqih, "sit-calm", (.4, 4, 1.1)), speed=29)
-ride(1315.3, "dusk", "rear", Cam(push=.14, hand=.8), left=(A_, "sit-calm", (-3, -1.2, .8)), mid=(winter, "sit-calm", (.2, 3, 1.0)), right=(B_, "sit-calm", (3, -1, .9)), snd=[("tension", 0, None, .3)], speed=27, focus="hero")
+ride(1315.3, "dusk", "rear", Cam(push=.14, hand=.8), left=(A_, "sit-calm", (-3, .6, .8)), mid=(winter, "sit-calm", (.2, 3, 1.0)), right=(B_, "sit-calm", (3, .6, .9)), snd=[("tension", 0, None, .3)], speed=27, focus="hero")
 sh(1320.4, "homeDark", "landing", Cam(start=(.05, .02, 1.4), push=.5), things=[BATH(30), ROOM(150)], lv=dict(moon=.7, hall=flicker(.12, .4)), snd=[("dread", 0, None, .5), ("reverse", 0, .7, .3)], focus=4.0)
-ride(1323.4, "dusk", "front", Cam(start=(.08, .03, .12), push=.10, hand=.8), driver=guide, passenger=(faqih, "sit-calm", (.4, -4, 1.1)), mid=(winter, "sit-calm", (-.1, -.2, 1.1)), right=(B_, "sit-calm", (3, -1.5, 1)), snd=[("tension", 0, None, .3)], speed=27, focus="faqih")
+ride(1323.4, "dusk", "front", Cam(start=(.10, .02, -.04), push=.06, hand=.8), driver=guide, passenger=(faqih, "sit-calm", (-1.5, .75, 1.1)), mid=(winter, "sit-calm", (-.1, -.2, 1.1)), right=(B_, "sit-calm", (3, -1.5, 1)), snd=[("tension", 0, None, .3)], speed=27, focus="faqih")
 sh(1330.4, "fogD", "facing", Cam(start=(.05, .0, .15), push=.35), [winter((-.25, 1.7), 85, "idle-talking", look=(.7, 1.8, 1.45)), faqih((.75, 1.8), -85, [(0, "idle-listening"), (3.4, "reject")], look=[(0, (-.2, 1.7, 1.5)), (3.8, (2.5, 0, .6))]), guide((-1.0, .4), 120, "idle-foldarms", look=(.6, 1.8, 1.5))], things=[CAR((-.4, -4.6, .02), 172)], haze=0.022, haze_col=(.27, .27, .26), lv=dict(sun=.5, sky=.7), snd=[("birds", .4, 3, .3)], focus="hero")
 sh(1339.4, "fogD", "tree", Cam(start=(.05, .02, .35), push=.3), [winter((.55, .30), -30, "stand-hands-pockets", look=(-1, -1.8, 1.4)), A_((1.35, .55), -40, "idle-foldarms", look=(.5, .3, 1.5))], haze=0.022, haze_col=(.27, .27, .26), lv=dict(sun=.5, sky=.7), snd=[("wind", 0, None, .4)], focus="hero")
 SACK = lambda who_="faqih": Thing("suitcase", on=(who_, "hand_r", "suitcase"), tint={"body": (.4, .3, .22)})   # noqa: E731
@@ -514,8 +514,8 @@ sh(1564.3, "tab", "low", Cam(push=.08, truck=.05), things=[Thing("k04_chest", at
 sh(1568.3, "cemD", "gate", Cam(start=(-.10, .05, 2.2), push=.4), [winter((.55, -1.9), 0, [(0, "walk-injured", (.85, -5.2))]), A_((1.3, -1.2), 0, [(0, "walk-injured", (1.25, -4.4))]), B_((-.1, -1.0), 0, [(0, "walk-relaxed", (.7, -4.0))]), guide((.7, -.2), 0, [(0, "walk-injured", (.8, -3.4))])], snd=[("steps_gravel", .2, 6, .5)], focus="hero")
 sh(1576.2, "campD", "lake", Cam(start=(.15, .05, .3), push=.7), [winter((-12.9, -2.3), -110, "sit-ground-idle"), A_((-13.1, -.6), -120, "stand-look-down", phase=.7), B_((-12.0, .55), -110, "sit-ground-idle"), guide((-11.0, -.7), -100, "stand-look-down")], lv=dict(sun=.8, sky=.9), snd=[("splash", .6, 5, .6), ("birds", .3, 6, .5)], focus="hero")
 sh(1582.3, "campD", "lake", Cam(start=(.15, .0, .6), push=.3, zoom=(.76, .70), aim=(-.05, -.07)), [winter((-12.9, -2.3), -110, "sit-ground-idle", phase=2.0), guide((-11.6, -.6), -100, "idle-foldarms")], snd=[("splash", .3, 4, .6), ("birds", .3, 4, .5)], focus="hero")
-ride(1587.2, "dusk", "front", Cam(start=(.02, .02, .06), push=.12, hand=.7), driver=A_, passenger=(winter, "sit-calm", (3, -1.5, .9)), right=(B_, "sit-calm", (3, -1, .8)), speed=25, focus="hero")
-ride(1593.2, "night", "back", Cam(start=(.02, .02, .02), push=.14, hand=.7), driver=(A_, None, None), passenger=(winter, "sit-calm", (2, 3, 1.0)), speed=22, snd=[("wind", 0, None, .4), ("low_hit", 2.4, None, .4)])
+ride(1587.2, "dusk", "front", Cam(start=(.08, .02, -.04), push=.06, hand=.7), driver=A_, passenger=(winter, "sit-calm", (2.2, 1.7, .9)), right=(B_, "sit-calm", (3, -1, .8)), speed=25, focus="hero")
+ride(1593.2, "night", "back", Cam(start=(.02, .02, .02), push=.14, hand=.7), driver=(A_, None, None), passenger=(winter, "sit-calm", (2, 3, 1.0)), speed=22, snd=[("wind", 0, None, .4), ("low_hit", 2.4, None, .4)], expose=1.45)
 
 # ================================================================== it was not over
 PL["friendN"] = ("bedroom_medina_house", dict(moon=1.2, lamp=0, desk=0, bulb=0, clock=0, screen=0, dawn=0), dict(fog=.3, expose=1.3, bounce=.15), N(("room", .5), ("night", .4)))
