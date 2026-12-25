@@ -77,7 +77,7 @@ def wear(name, body, cols=None, rough=.85, tex=True, **k):
 
 def hair(name, body, col, level=.35, rough=.55):
     f = find(name); g, _ = am.garment(glob.glob(str(f / "*.mhclo"))[0], body, "hair"); t = pictures(f)
-    g.tex = am.bake(t["diffuse"], f"tex/{name}.png", t.get("aomap"), t.get("normalmap"), 1024, [(None, level)], 0, .8, .2, alpha=True); g.cutout = True; g.kind = "hair"; g.rough = rough; g.col = tuple(np.array(srgb(col)) / level); return g
+    g.tex = am.bake(t["diffuse"], f"tex/{name}.png", t.get("aomap"), t.get("normalmap"), 1024, [(None, level)], 0, .5, .2, alpha=True); g.cutout = True; g.kind = "hair"; g.rough = rough; g.col = tuple(np.array(srgb(col)) / level); return g
 
 
 def shoes(name, body, col, top=None, rough=.5, sole=None):

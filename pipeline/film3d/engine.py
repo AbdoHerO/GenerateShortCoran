@@ -97,7 +97,7 @@ void main(){
       if (Lp[k].w > 1.5) E *= max(dot(-l, Ld[k].xyz), 0.) * 4.; else if (Lp[k].w > .5) E *= smoothstep(Ld[k].w, mix(Ld[k].w, 1., Lx[k].x), dot(-l, Ld[k].xyz)); }
     float nl = dot(n, l), wr = kind < .5 ? .22 : .12 + Lx[k].y * .5, f = max((nl + wr) / (1. + wr), 0.); f *= f > 0. ? 1. : 0.; if (f <= 0.) continue;
     float v = Lt[k] >= 0 ? still(k, w + n * .03, r) : Lx[k].z; if (Ls[k] >= 0) v *= s[Ls[k]];
-    vec3 h = normalize(l + V); float nh = max(dot(n, h), 0.), sp = pow(nh, gl) * (gl + 8.) * .04 * (.04 + .96 * pow(clamp(1. - dot(V, h), 0., 1.), 5.)) * max(nl, 0.);
+    vec3 h = normalize(l + V); float nh = max(dot(n, h), 0.), sp = pow(nh, gl) * (gl + 8.) * .04 * (.04 + .96 * pow(clamp(1. - dot(V, h), 0., 1.), 5.)) * max(nl, 0.) * (kind > 1.5 && kind < 2.5 ? .30 * smoothstep(.0, .45, tx.g) : 1.);   // hair: only a soft shine, on the strands, not a grey patch
     c += Lc[k] * E * v * (a * f * .3183 * (kind < .5 ? mix(vec3(1.), vec3(1.25, .92, .82), 1. - smoothstep(-.1, .45, nl)) : vec3(1)) + sp);
   }
   float rim = pow(clamp(1. - dot(n, V), 0., 1.), 3.); c += max(e, vec3(0)) * .3183 * rim * (kind > .5 && kind < 1.5 ? .10 : .05);

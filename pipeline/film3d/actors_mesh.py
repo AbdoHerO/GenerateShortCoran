@@ -112,7 +112,7 @@ def bake(src, out, ao=None, normal=None, size=1024, neutral=None, keep=0.0, gain
     if neutral:
         lum = rgb @ [.2126, .7152, .0722]; res = rgb.copy()
         for mask, level in neutral:
-            m = np.ones(lum.shape, bool) if mask is None else mask; g = np.exp(np.log(np.maximum(lum[m], 1e-4)).mean()); k = np.clip((lum / g) ** gain * level, 0, 1); res = np.where(m[..., None], k[..., None] * (1 - keep) + keep * rgb, res)
+            m = (a[..., 3] > .5 if alpha else np.ones(lum.shape, bool)) if mask is None else mask; g = np.exp(np.log(np.maximum(lum[m], 1e-4)).mean()); k = np.clip((lum / g) ** gain * level, 0, 1); res = np.where(m[..., None], k[..., None] * (1 - keep) + keep * rgb, res)
         rgb = res
     o = np.clip(rgb, 0, 1) ** (1 / 2.2) * 255; f.parent.mkdir(parents=True, exist_ok=True)
     if alpha: Image.fromarray(np.dstack([o, a[..., 3] * 255]).astype("u1"), "RGBA").save(f)

@@ -43,7 +43,7 @@ PL = {
     "cemS": ("old_cemetery", dict(sky=(.55, .42, .40), sun=(1.1, .7, .45), moon=0, lamp=0), dict(haze=.020, haze_col=(.26, .16, .11)), N(("wind", .6), ("tension", .3))),
     "homeD": ("house_upstairs", dict(day=1, hall=.12, bath=.5, lamp=.0, moon=0), {}, N(("room", .6))),
     "homeN": ("house_upstairs", dict(day=(.012, .02, .045), hall=0, bath=0, lamp=1, moon=1), {}, N(("room", .5), ("night", .45))),
-    "homeDark": ("house_upstairs", dict(day=(.012, .02, .045), hall=0, bath=0, lamp=0, moon=1.5), {}, N(("room", .45), ("dread", .45))),
+    "homeDark": ("house_upstairs", dict(day=(.02, .035, .08), hall=0, bath=0, lamp=0, moon=1.5), {}, N(("room", .45), ("dread", .45))),
     "salD": ("family_salon", dict(day=1, sun=1, lamp=.15, hall=.3, moon=0, tv=0), {}, N(("room", .6))),
     "salN": ("family_salon", dict(day=(.01, .018, .04), sun=0, lamp=1, hall=.4, moon=.6, tv=0), {}, N(("room", .6), ("night", .3))),
     "cafD": ("cafe_upstairs", dict(sky=.9, sun=.9, bulbs=.25), {}, N(("crowd", .45), ("room", .4))),
@@ -70,11 +70,23 @@ PL = {
 shots = []
 
 
+def sky_at(place, day, view):
+    """The sky behind the windows of the house (the plate shows a black hole there): as bright as the day of the shot, dark blue at night."""
+    f = day if callable(day) else (lambda t: day); c = np.ones(3) * np.asarray(f(0.0), "f4") if place == "homeD" else np.array([.16, .27, .55]); m = float(c.max()); col = tuple(int(v) for v in np.array([214, 220, 226]) * c / m)
+    at, rz = ((-6.75, -2.2, 1.6), 90) if view == "bed" else ((0, -9.5, 1.2), 180)
+    return Pic(lambda t: ("out%d-%d-%d" % col, lambda: Image.new("RGB", (8, 8), col)), at=at, size=(5, 3.6), rz=rz, emit=(lambda t: 2.4 * float(np.max(f(t)))) if place == "homeD" else .32)
+
+
 def sh(x, place, view, cam=None, act=(), snd=(), at=None, lv=None, bed=True, **k):
     """One shot: x = second of the recording where it begins (at = second of the film instead)."""
     s, L, d, b = PL[place]; d = {"aperture": .7, **d, **k}; act = list(act) if isinstance(act, (list, tuple)) else [act]
     if act and "focus" not in d:
         d["focus"] = act[0].id
+    if place == "homeDark" and view in ("bed", "landing"):              # a night one can read on a telephone
+        d.setdefault("expose", 1.6); d.setdefault("bounce", .25)
+        lv = {**(lv or {}), "day": (.05, .08, .18)} if view == "landing" else lv
+    if s == "house_upstairs" and view in ("bed", "stairs"):
+        d["pics"] = list(d.get("pics", ())) + [sky_at(place, (lv or {}).get("day", 1.0), view)]
     shots.append(Shot((S(x) - .2) if at is None else at, s, view, cam=cam or Cam(push=.3), actors=act, levels={**L, **(lv or {})}, sound=(list(b) if bed else []) + list(snd), **d))
 
 
@@ -230,7 +242,7 @@ sh(504.2, "salD", "wide", Cam(start=(.5, .1, .8), push=.25, truck=.1), [hero((1.
 sh(510.3, "homeD", "bath", Cam(push=.18, truck=.10), hero((.35, 4.45), 130, [(0, "stand-calm"), (1.0, "idle-subtle")], look=(1.4, 4.7, 1.4)), snd=[("splash", .1, 1.6, .5)], lv=dict(bath=flicker(.9, .06)), fog=.5, haze=.05, haze_col=(.10, .11, .10), focus="hero")
 sh(514.6, "homeD", "mirror", Cam(push=.42, truck=.12, hand=.3), hero((.84, 4.94), 92, [(0, "idle-subtle"), (1.8, "stand-calm")], look=[(0, (1.45, 4.68, 1.0)), (.7, (1.5, 4.80, 1.5))]), snd=[("silence", .7, 1.7, .8), ("low_hit", 2.4, None, 1.0), ("heartbeat", 2.4, 2.4, .7), ("riser", .3, 2.2, .5)], lv=dict(bath=lambda t: .9 if t < 2.4 else failing(.85, 3)(t)), focus=2.2)
 sh(519.6, "homeD", "landing", Cam(start=(0, 0, .4), push=-.3, hand=1.2), hero((-.05, 3.7), 0, [(0, "jog", (.05, -1.7))]), things=[BATH(80), ROOM(168)], lv=dict(bath=1), snd=[("steps_wood", .1, 1.6, .8), ("breath", .3, 2.4, .8), ("door_slam", .5, None, .6)], focus="hero")
-sh(523.2, "homeD", "stairs", Cam(push=.35, hand=.6), [mother((-.40, -6.1, -1.32), 180, [(0, "walk", (-.35, -3.9, 0)), (2.0, "walk-relaxed", (-.05, -2.8))], look=(.0, -1.5, 1.4)), hero((.1, -1.6), 0, "tired-hunched")], snd=[("steps_wood", .1, 3, .6)], focus="mother")
+sh(523.2, "homeD", "stairs", Cam(push=.35, hand=.6), [mother((-.40, -6.1, -1.32), 180, [(0, "walk", (-.35, -3.9, 0)), (2.0, "walk-relaxed", (-.05, -2.8))], look=(.0, -1.5, 1.4)), hero((.55, -1.35), -60, "stand-look-down", lean=6, look=(-.1, -2.9, 1.3))], snd=[("steps_wood", .1, 3, .6)], focus="mother")
 sh(528.2, "homeD", "landing", Cam(start=(.1, .02, 1.0), push=.3, hand=.6), [hero((-.10, -.35), 60, "angry", look=(.6, -.5, 1.5)), mother((.55, -.55), -70, "idle-listening", look=(-.1, -.4, 1.5))], things=[BATH(80), ROOM(168)], lv=dict(bath=1), snd=[("breath", .2, 3, .5)], focus="hero")
 sh(536.2, "homeD", "bath", Cam(start=(-.12, 0, .30), push=.15, hand=.6), [hero((.55, 4.60), 95, [(0, "reject"), (1.2, "stand-calm")], look=(1.5, 4.7, 1.45)), mother((-.10, 4.75), 95, "idle-listening", look=(1.5, 4.7, 1.4))], snd=[("steps", .1, 1.2, .5)], focus="mother")
 sh(538.4, "homeD", "mirror", Cam(start=(.06, .02, .12), push=.30, hand=.3), [hero((.84, 4.62), 90, "stand-calm", look=(1.5, 4.68, 1.5)), who("man_teen", id="mhero", phase=.4)((2.16, 4.62), -90, "stand-calm", look=(1.5, 4.68, 1.5)), mother((.30, 5.02), 84, "idle-subtle", look=(1.5, 4.8, 1.5)), who("woman_scarf2", id="mmother", phase=.4)((2.70, 5.02), -84, "idle-subtle", look=(1.5, 4.8, 1.5))], snd=[("reverse", .1, .8, .4), ("low_hit", .9, None, .5)], focus=2.0)
@@ -249,8 +261,8 @@ def cov(*who, low=()):
 
 
 HB = lambda do, y=-2.9, **k: hero((-5.4, y), 180, do, lift=.44, **k)   # noqa: E731   he lies in his own bed
-sh(557.4, "homeDark", "bed", Cam(push=.45, roll=(0, -3), hand=.5), HB("sleeping", y=-3.15), things=cov(HB("sleeping", y=-3.15)), snd=[("breath", .2, 3.4, .7), ("whoosh", 1.4, 1.8, .4)], lv=dict(moon=flicker(1.6, .5, 2)), focus="hero")
-sh(561.2, "homeD", "bed", Cam(start=(.35, .0, .75), push=.3), hero((-5.4, -2.9), 180, [(0, "wake-up")], lift=.44, look=[(3.4, (-5.4, -2.2, .8))]), things=cov(HB("wake-up"), low=("hero",)), snd=[("breath", .3, 1.6, .7), ("low_hit", 2.2, None, .6)], lv=dict(day=(.7, .72, .8)), focus="hero")
+sh(557.4, "homeDark", "bed", Cam(push=.45, roll=(0, -3), hand=.5), HB("sleeping", y=-3.15), snd=[("breath", .2, 3.4, .7), ("whoosh", 1.4, 1.8, .4)], lv=dict(moon=flicker(2.2, .5, 2), day=(.03, .05, .11)), focus="hero")
+sh(561.2, "homeD", "bed", Cam(start=(.35, .0, .75), push=.3), hero((-5.4, -2.9), 180, [(0, "wake-up")], lift=.44, look=[(3.4, (-5.4, -2.2, .8))]), snd=[("breath", .3, 1.6, .7), ("low_hit", 2.2, None, .6)], lv=dict(day=(.7, .72, .8)), focus="hero")
 sh(567.3, "homeD", "desk", Cam(push=.30, truck=.08), winter((-3.1, -1.5), 200, [(0, "stand-look-down"), (2.0, "stand-hands-pockets")]), snd=[("cloth", .3, 1.2, .6), ("birds", .5, 3, .4)], things=[CHAIR()], focus="hero")
 sh(571.4, "salD", "table", Cam(start=(.15, .02, .35), push=.25), [winter((.10, 2.0), 0, "sit-calm", look=(-.4, 1, .6)), mother((-1.15, 2.0), 0, "sitting-idle", look=(.1, 1.95, 1.0))], snd=[("glass", .6, None, .3)], focus="hero")
 sh(574.6, "homeN", "desk", Cam(start=(.10, .05, .1), push=.35), winter((-3.6, -.72), 180, "sit-desk-read"), things=[CHAIR()], lv=dict(day=lambda t: tuple(np.array([.012, .02, .045]) + np.array([1.0, .9, .78]) * max(0, math.sin(t * 2.4)) ** 3), lamp=lambda t: .2 + .8 * (math.sin(t * 2.4) < .1), moon=lambda t: max(0, -math.sin(t * 2.4))), snd=[("tick", 0, 5, .7), ("whoosh", .5, 2.0, .3)], focus="hero")
@@ -306,13 +318,13 @@ def game(i):
 
 sh(764.4, "salN", "tv", Cam(push=.30, truck=.08), [winter((-1.35, -.30), 0, "sit-cross-legged", look=(-.85, -2.1, .8)), A_((-.60, -.45), 0, "sit-cross-legged", look=(-.85, -2.1, .8)), B_((.15, -.20), -8, "sit-cross-legged", look=(-.85, -2.1, .8))], pics=GAME(), lv=dict(tv=tv(1.2), lamp=.35), snd=[("beep", .6, None, .2), ("beep", 1.4, None, .2), ("whoosh", 2.0, 1.0, .2)], focus="a")
 SLEEP = lambda a="sleeping", b="sleeping": [A_((-3.4, -2.85), 180, a, lift=.10), B_((-2.5, -2.85), 184, b, lift=.10, phase=1.7)]   # noqa: E731
-sh(772.4, "homeDark", "bed", Cam(start=(.10, .1, .1), push=.3), [winter((-5.4, -3.15), 180, "lie-back", lift=.44), A_((-3.4, -2.85), 180, "lie-side", lift=.10), B_((-2.5, -2.85), 184, "sleeping", lift=.10)], things=[Thing("k04_mattress", at=(-3.4, -2.75, 0)), Thing("k04_mattress", at=(-2.5, -2.75, 0), rz=2, tint={"mblanket": (.6, 1.1, .9)})] + cov(HB("lie-back", y=-3.15), *SLEEP("lie-side")), lv=dict(lamp=keys((0, .6), (1.8, 0)), moon=1.2), snd=[("switch", 1.2, None, .6)], focus="a")
+sh(772.4, "homeDark", "bed", Cam(start=(.10, .1, .1), push=.3), [winter((-5.4, -3.15), 180, "lie-back", lift=.44), A_((-3.4, -2.85), 180, "lie-side", lift=.10), B_((-2.5, -2.85), 184, "sleeping", lift=.10)], things=[Thing("k04_mattress", at=(-3.4, -2.75, 0)), Thing("k04_mattress", at=(-2.5, -2.75, 0), rz=2, tint={"mblanket": (.6, 1.1, .9)})] + cov(*SLEEP("lie-side")), lv=dict(lamp=keys((0, .6), (1.8, 0)), moon=1.2), snd=[("switch", 1.2, None, .6)], focus="a")
 
 # ================================================================== the bathroom door at night
 MATS = lambda: [Thing("k04_mattress", at=(-3.4, -2.75, 0), id="m1"), Thing("k04_mattress", at=(-2.5, -2.75, 0), rz=2, id="m2", tint={"mblanket": (.6, 1.1, .9)})]   # noqa: E731
 LINE = lambda e=5.0: Pic(lambda t: ("line", lambda: Image.new("RGB", (8, 8), (255, 214, 150))), at=(.0, 3.085, .007), size=(.84, .016), tilt=(-90, 0), emit=e)   # noqa: E731
 STAIN = lambda **k: Thing("k04_card", at=(.12, 5.985, 1.45), s_=1.35, pics={"face": stain()}, casts=False, soft=0.0, **k)   # noqa: E731
-sh(776.2, "homeDark", "bed", Cam(start=(.12, .05, .85), push=.3), [winter((-5.4, -2.9), 180, [(0, "sleeping"), (.6, "wake-up")], lift=.44)] + SLEEP("lie-side"), things=MATS() + cov(HB("sleeping"), *SLEEP("lie-side"), low=("hero",)), snd=[("tick", .2, 4, .5), ("cloth", 1.2, .8, .5)], lv=dict(moon=1.3), focus="hero")
+sh(776.2, "homeDark", "bed", Cam(start=(.12, .05, .85), push=.3), [winter((-5.4, -2.9), 180, [(0, "sleeping"), (.6, "wake-up")], lift=.44)] + SLEEP("lie-side"), things=MATS() + cov(*SLEEP("lie-side")), snd=[("tick", .2, 4, .5), ("cloth", 1.2, .8, .5)], lv=dict(moon=1.3), focus="hero")
 sh(780.2, "homeDark", "landing", Cam(push=.6, hand=.3), winter((-.75, -1.75), 90, [(0, "walk-cautious", (-.1, -1.3)), (1.6, "stand-calm")], look=(-.05, 3, 1.1)), things=[BATH(0), ROOM(168)], pics=[LINE(flicker(5, .3))], lv=dict(moon=.8, bath=.02), snd=[("steps_wood", .2, 1.4, .3), ("hum", .6, None, .4)], focus=4.6)
 sh(786.3, "homeDark", "bed", Cam(start=(.35, .10, 1.0), push=.2, truck=-.12), SLEEP("lie-side"), things=MATS() + cov(*SLEEP("lie-side")), snd=[("breath", .3, 2.6, .4)], lv=dict(moon=1.3), focus="a")
 sh(792.2, "homeDark", "landing", Cam(start=(.1, -.1, 1.6), push=.35, hand=.25), things=[BATH(0, 82, .7, 3.0), ROOM(168)], pics=[LINE(lambda t: 5.0 if t < .8 else 0)], lv=dict(moon=.8, bath=keys((0, .02), (.8, .05), (3.0, 1.0))), snd=[("silence", 0, .7, .8), ("door", .7, 2.4, .9), ("low_hit", 1.0, None, .6)], focus=3.2)
@@ -324,7 +336,7 @@ sh(825.0, "homeDark", "mirror", Cam(start=(.10, .0, .35), push=.2, hand=.6), win
 sh(828.3, "homeDark", "landing", Cam(start=(.02, .03, 2.7), push=.35, hand=.2), winter((-.02, 4.1), 178, [(0, "stand-calm"), (1.35, "idle-subtle")]), things=[BATH(82), ROOM(168)], lv=dict(moon=.5, bath=lambda t: .9 if t < 1.35 else failing(.5, 7)(t)), snd=[("silence", .1, 1.2, .9), ("cloth", 1.25, .5, .8), ("low_hit", 1.4, None, 1.0)], focus="hero")
 sh(832.3, "homeDark", "mirror", Cam(start=(.35, .02, .55), push=.15, hand=.8), winter((.30, 4.55), 15, [(0, "stand-calm"), (.3, "idle-subtle", {"face": -80, "turn": 1.4})], look=[(.6, (-.4, 3.0, 1.55))]), lv=dict(bath=keys((0, .5), (2.4, .03)), moon=.5), snd=[("riser", .1, 2.6, .8), ("breath", .2, 2, .7)], focus="hero")
 sh(835.2, "homeDark", "landing", Cam(start=(.0, .10, .9), push=-.6, hand=.4), things=[BATH(82, 30, 1.2, 4.0), ROOM(168)], lv=dict(moon=keys((0, .45), (3.6, .12)), bath=.0, hall=lambda t: .35 if .4 < t < .5 or 1.5 < t < 1.62 or 2.7 < t < 2.76 else 0), snd=[("low_hit", .05, None, .8), ("dread", 0, None, .8), ("switch", .4, None, .5), ("switch", 1.5, None, .5), ("door", 1.4, 2.2, .5)], focus=4.0)
-sh(839.2, "homeDark", "bed", Cam(start=(.9, .15, 1.4), push=.2, hand=.4), SLEEP("sleeping", "lie-side"), things=MATS() + cov(*SLEEP("sleeping", "lie-side")), lv=dict(moon=keys((0, .8), (3.2, .25), (5.2, 0))), expose=keys((0, 1), (3.4, .9), (5.4, .02)), snd=[("dread", 0, None, .9), ("whoosh", .3, 2, .4), ("heartbeat", 1.6, 3.0, .8), ("cloth", 3.5, .5, .9), ("low_hit", 3.6, None, .8)], focus="a")
+sh(839.2, "homeDark", "bed", Cam(start=(.9, .15, 1.4), push=.2, hand=.4), SLEEP("sleeping", "lie-side"), things=MATS() + cov(*SLEEP("sleeping", "lie-side")), lv=dict(moon=keys((0, .8), (3.2, .25), (5.2, 0))), expose=keys((0, 1.6), (3.4, 1.4), (5.4, .03)), snd=[("dread", 0, None, .9), ("whoosh", .3, 2, .4), ("heartbeat", 1.6, 3.0, .8), ("cloth", 3.5, .5, .9), ("low_hit", 3.6, None, .8)], focus="a")
 class Mark(Thing):
     """A small round mark on the palm of the left hand."""
 
@@ -348,7 +360,7 @@ sh(850.3, "homeD", "bed", Cam(start=(-.35, .0, 1.2), push=.2), winter((-4.35, -2
 sh(855.2, "homeD", "landing", Cam(start=(.05, .02, .85), push=.5, hand=.7), winter((-.8, -1.7), 120, [(0, "walk", (-.05, -.6)), (1.1, "walk", (.0, 3.4))]), things=[BATH(0, 82, 2.0, 2.9), ROOM(168)], lv=dict(bath=.6), snd=[("steps_wood", .1, 3, .6), ("door", 2.0, .8, .5)], focus="hero")
 sh(859.3, "homeD", "mirror", Cam(start=(.10, -.04, .25), push=.12), [winter((.84, 4.62), 90, [(0, "stand-look-down")], look=(1.2, 4.62, .9)), who("man_hoodie2", id="mhero", tint=RED)((2.16, 4.62), -90, "stand-look-down", look=(1.8, 4.62, .9))], snd=[("splash", .1, 3.2, .6)], lv=dict(day=.9, bath=.8), focus="hero")
 sh(862.4, "homeD", "sink", Cam(zoom=(.66, .56), aim=(.10, .12), hand=.5), winter((.95, 4.65), 60, "hold-letter", look=(1.28, 4.95, 1.2)), things=[HENNA()], snd=[("splash", .1, .8, .4), ("low_hit", .5, None, .5), ("tension", .3, None, .4), ("breath", 2.6, 2.4, .5)], lv=dict(day=.9, bath=.9), focus=1.05)
-sh(868.3, "homeD", "bed", Cam(start=(.15, .02, .7), push=.25), [winter((-4.35, -2.25), 80, "tired-kneeling", look=(-3.0, -2.8, .5)), A_((-3.4, -2.6), 178, [(0, "sleeping"), (.8, "sit-ground-idle")], look=[(1.4, (-4.3, -2.2, 1))]), B_((-2.5, -2.6), 178, [(0, "lie-side"), (1.4, "sit-ground-idle")], look=[(2.0, (-4.3, -2.2, 1))])], things=MATS(), snd=[("cloth", .3, 1.0, .5), ("cloth", 1.3, 1.0, .5)], lv=dict(day=(1.05, .95, .80)), focus="hero")
+sh(868.3, "homeD", "bed", Cam(start=(.15, .12, .25), push=.2), [winter((-4.45, -2.05), 100, "stand-look-down", lean=8, look=(-3.2, -2.7, .4)), A_((-3.4, -2.6), 178, [(0, "sleeping"), (.8, "sit-ground-idle")], look=[(1.4, (-4.3, -2.2, 1))]), B_((-2.5, -2.6), 178, [(0, "lie-side"), (1.4, "sit-ground-idle")], look=[(2.0, (-4.3, -2.2, 1))])], things=MATS(), snd=[("cloth", .3, 1.0, .5), ("cloth", 1.3, 1.0, .5)], lv=dict(day=(1.05, .95, .80)), focus="hero")
 sh(873.4, "homeD", "bed", Cam(start=(.55, .06, 1.35), push=.2), [A_((-3.4, -2.6), 178, "sit-ground-idle", look=(-4.3, -2.2, 1.0)), winter((-4.35, -2.25), 80, "sit-ground-idle", look=(-3.4, -2.6, .8)), B_((-2.5, -2.6), 178, "sit-ground-idle", look=(-3.4, -2.6, .8))], things=MATS(), snd=[("low_hit", 3.0, None, .5), ("tension", 0, None, .4)], lv=dict(day=(1.05, .95, .80)), focus="a")
 sh(880.2, "homeD", "stairs", Cam(start=(.0, .0, .2), push=.3, hand=.8), winter((-.3, -1.2), 0, [(0, "jog", (-.35, -3.6)), (.7, "jog", (-.35, -6.4, -1.5))]), snd=[("steps_wood", .1, 2.2, .9), ("breath", .2, 2, .5)], focus="hero")
 sh(883.5, "salD", "wide", Cam(start=(-.05, .1, .2), push=.35, hand=.5), winter((1.3, -2.1), 176, [(0, "jog", (1.15, -.6)), (.6, "confused")], look=[(.6, (-2, 1.5, 1)), (2.4, (2.2, 1.5, 1))]), snd=[("steps", .0, .9, .7), ("silence", 1.0, 2.0, .3)], focus="hero")
@@ -515,7 +527,7 @@ sh(1621.3, "cafE", "table", Cam(start=(.10, .03, .25), push=.25, truck=.06), [wi
 sh(1629.3, "cafE", "wide", Cam(start=(.10, .05, .5), push=-.3), [winter((.10, 1.42), 90, "sitting-talking", look=(1.6, 1.4, 1.2)), A_((.85, 2.10), 0, [(0, "sit-calm")], look=[(0, (.1, 1.4, 1.2)), (2.6, (3, 3, 1.4))]), B_((1.60, 1.42), -90, "sitting-idle", look=(.1, 1.4, 1.2))], lv=dict(sky=(.12, .12, .19), sun=.05), snd=[("tension", 0, None, .3)], focus="a")
 sh(1634.4, "qD", "lane", Cam(start=(.05, .02, .9), push=.4), winter((.3, 3.8), 0, [(0, "walk-relaxed", (-.1, -2.4))]), snd=[("crowd", 0, None, .4), ("birds", .3, 3, .4), ("steps", .2, 3, .4)], focus="hero")
 sh(1640.6, "fogF", "path", Cam(start=(.0, .05, .5), push=.5, hand=.15), A_((.65, 2.2), 178, [(0, "idle-subtle", {"face": 40, "turn": 1.0}), (1.9, "walk-relaxed", (.9, 8.0))], look=[(.3, (-.5, -6, 1.5)), (1.9, None)]), haze=0.046, haze_col=(.23, .21, .19), lv=dict(sky=(.55, .51, .48), sun=.25), snd=[("reverse", 0, .8, .4), ("whoosh", 1.6, 1.8, .3)], focus="a")
-sh(1643.6, "homeDark", "bed", Cam(start=(.40, .06, 1.35), push=.2, hand=.6), winter((-5.4, -2.95), 180, [(0, "wake-up", {"face": 180, "rate": 2.4})], lift=.44), things=cov(HB("wake-up"), low=("hero",)), snd=[("breath", .0, 1.6, .9), ("low_hit", .05, None, .6), ("beep", 1.4, None, .4)], lv=dict(moon=1.3, lamp=keys((0, 0), (1.0, 0), (1.1, .8))), focus="hero")
+sh(1643.6, "homeDark", "bed", Cam(start=(.40, .06, 1.35), push=.2, hand=.6), winter((-5.4, -2.95), 180, [(0, "wake-up", {"face": 180, "rate": 2.4})], lift=.44), snd=[("breath", .0, 1.6, .9), ("low_hit", .05, None, .6), ("beep", 1.4, None, .4)], lv=dict(moon=1.3, lamp=keys((0, 0), (1.0, 0), (1.1, .8))), focus="hero")
 sh(1649.3, "friendN", "wide", Cam(start=(-.10, .0, .5), push=.3), A_((-1.0, .85), 90, "sit-bed-edge", lift=.02, look=(.4, .6, .9)), lv=dict(lamp=.9), snd=[("tick", .2, 3, .5)], focus="a")
 sh(1655.4, "qD", "home", Cam(start=(.25, .05, .9), push=.4), winter((-2.55, -7.9), 0, [(0, "walk", (-1.0, -10.4)), (2.4, "walk", (1.2, -11.2))]), snd=[("steps", .2, 3, .5), ("birds", .3, 2.6, .4)], focus="hero")
 sh(1661.6, "homeD", "stairs", Cam(start=(.02, .02, .15), push=.35, hand=.6), winter((-.3, -1.4), 0, [(0, "jog", (-.35, -3.6)), (.75, "jog", (-.35, -6.4, -1.5))]), lv=dict(day=(.95, .74, .55)), snd=[("knock", 0, 1.0, .9), ("steps_wood", .6, 1.6, .7), ("knock", 2.2, 1.0, 1.0)], focus="hero")
