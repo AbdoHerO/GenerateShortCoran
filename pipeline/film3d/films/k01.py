@@ -74,6 +74,8 @@ def sh(n, at, place, view, cam=None, act=(), snd=(), lv=None, bed=True, **k):
         d["pics"] = list(d.get("pics", ())) + [Pic(lambda t: ("night", lambda: __import__("PIL.Image").Image.new("RGB", (8, 8), (37, 61, 124))), at=(-3.5, .15, 1.6), size=(5, 3.6), rz=90, emit=.32)]
     if s == "hall_mirror" and view == "hall":
         d["pics"] = list(d.get("pics", ())) + [Pic(lambda t: ("night", lambda: __import__("PIL.Image").Image.new("RGB", (8, 8), (37, 61, 124))), at=(0, 3.6, 1.5), size=(3.4, 3), emit=.32)]
+    if s == "family_salon" and not any(getattr(p, "at", None) == SILL["at"] for p in d.get("pics", ())):
+        dn = place == "salD"; d["pics"] = list(d.get("pics", ())) + [Pic(lambda t, c=(206, 214, 222) if dn else (37, 61, 124): (f"sky{c}", lambda: __import__("PIL.Image").Image.new("RGB", (8, 8), c)), at=(-3.5, -.2, 1.65), size=(4.6, 3.0), rz=90, emit=2.2 if dn else .32)]
     shots.append(Shot(at, s, view, cam=cam or Cam(push=.3), actors=act, levels={**L, **(lv or {})}, sound=(list(b) if bed else []) + list(snd), **d))
 
 
