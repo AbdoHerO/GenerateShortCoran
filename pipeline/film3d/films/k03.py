@@ -255,7 +255,7 @@ hook = [
 shots = hook + [
     # ---- before the story: not mine, do not search for the book
     tab(23.7, "low", [lying(.06, .06, 0, 16), Thing("k03_glass", at=(-.12, .14, 0))], lamp=.8, cold=.7, join="dip.5", snd=[("tick", .3, 5.0, .3)]),
-    tab(28.0, "top", [flat("phone", .0, .02, .006, -6, group(3, scroll=46, size=(480, 1032)), emit={"face": 3.0})], lamp=.45, cam=Cam(zoom=(.42, .34), aim=(0, .02), hand=.4), snd=[("beep", .5, None, .3)]),
+    tab(28.0, "top", [flat("phone", .0, .02, .006, -6, group(3, scroll=46, size=(480, 1032)), emit={"face": 5.5})], lamp=.45, cam=Cam(zoom=(.42, .34), aim=(0, .02), hand=.4), snd=[("beep", .5, None, .3)]),
     lib(37.4, "shelf", "night", cam=Cam(push=-.35, start=(0, 0, .45)), snd=[("dread", 0, None, .35)]),
     lib(41.3, "book", "low", cam=Cam(push=.12, truck=.05), snd=[("dread", 0, None, .4), ("low_hit", .2, None, .4)]),
     # ---- summer, the shoemaker
@@ -395,7 +395,7 @@ shots = hook + [
     bed(811.4, "desk", "pc", actors=[hero(DESK, 90, "sit-desk-type", look=(1.7, .86, .95))], pc_=group(5), cam=Cam(push=.3), snd=[("typing", .3, 5.0, .5)]),
     bed(818.2, "desk", "pc", chair=False, pc_=group(9, scroll=50), lv={"screen": .22, "desk": .8}, cam=Cam(start=(.32, -.06, 1.10), push=.30, zoom=(.62, .54)), snd=[("typing", .1, 4.5, .5)], focus=LAPTOP),
     bed(824.4, "wide", "pc", actors=[hero(DESK, 90, "sit-desk-type", look=(1.7, .86, .95))], pc_=group(5), cam=Cam(aim=(.32, 0), push=.3, start=(.1, 0, .4)), snd=[("beep", 3.6, None, .5)]),
-    tab(829.8, "top", [flat("phone", .0, .02, .006, 5, group(6, scroll=0, size=(480, 1032), pop=.8), emit={"face": 3.0})], lamp=.4, cam=Cam(zoom=(.42, .34), aim=(0, .02), hand=.4), snd=[("phone", .6, 1.0, .4)]),
+    tab(829.8, "top", [flat("phone", .0, .02, .006, 5, group(6, scroll=0, size=(480, 1032), pop=.8), emit={"face": 5.5})], lamp=.4, cam=Cam(zoom=(.42, .34), aim=(0, .02), hand=.4), snd=[("phone", .6, 1.0, .4)]),
     on_map(834.4, world(13.6, 37.2, 40, points=[(3.0, 36.7, "الجزائر"), (23.7, 38.0, "اليونان")], links=[(0, 1)], t0=.3, step=1.4)),
     hall(838.6, "back", "talk", actors=[Actor("man_suit2", at=(-2.10, 5.05, .62), face=0, do="idle-talking", id="sp", look=(0, -2, 1.2))] + [Actor(n, at=((k + .5) * .62, -4.6 + 1.05 * i + .04), face=180, do=("sit-calm", "sitting-idle")[j % 2], lift=.05, id=f"q{j}", look=(-1.5, 5, 1.9)) for j, (n, k, i) in enumerate((("man_suit3", -2, 2), ("woman_scarf2", 0, 2), ("man_shirt3", 2, 3), ("man_jacket2", -4, 3), ("man_suit", -1, 4)))], cam=Cam(push=.6), focus="sp"),
     hall(846.2, "mike", "dark", actors=[Actor("man_suit2", at=(-2.10, 5.05, .62), face=25, do="idle-talking", id="sp", look=(1, 0, 1.3))], cam=Cam(push=.35), focus="sp"),

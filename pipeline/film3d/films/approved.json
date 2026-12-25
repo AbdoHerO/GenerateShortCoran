@@ -1,0 +1,41 @@
+{
+ "ok": {
+  "k01": [
+   "alley_night",
+   "bedroom_medina_house",
+   "cafe_window",
+   "corridor_hotel",
+   "forest_fog",
+   "hotel_room",
+   "table_top",
+   "teen_room"
+  ],
+  "k02": [
+   "*"
+  ],
+  "k03": [
+   "bedroom_medina_house",
+   "cafe_window",
+   "grandfather_library",
+   "table_top"
+  ],
+  "k04": [
+   "bedroom_medina_house",
+   "cafe_window",
+   "forest_camp",
+   "forest_fog",
+   "table_top"
+  ],
+  "k06": [
+   "park_fog",
+   "table_top"
+  ]
+ },
+ "order": [
+  "k02",
+  "k01",
+  "k04",
+  "k03",
+  "k06"
+ ]
+}

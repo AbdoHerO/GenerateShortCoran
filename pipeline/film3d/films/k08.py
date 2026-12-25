@@ -63,8 +63,8 @@ PL = {
     "hutE": ("tin_hut", dict(first=CAN, own=flicker(.45, .16, 4), day=(.40, .20, .09), glow=flicker(.7, .12, 4)), dict(fog=.8), N(("room", .5), ("fire", .16), ("dread", .30))),
     "edge": ("desert_edge", dict(sun=1, sky=1, dawn=0), dict(haze=.0012, haze_col=(.62, .52, .40)), N(("wind", .55))),
     "grey": ("desert_edge", dict(sun=0, sky=(.40, .45, .53), dawn=.30), dict(haze=.009, haze_col=(.27, .30, .34)), N(("wind", .55))),
-    "dune": ("dune_hut", dict(sun=1, sky=1, lamp=1, gaps=1), dict(haze=.0016, haze_col=(.62, .40, .25)), N(("wind", .6))),
-    "duneN": ("dune_hut", dict(sun=0, sky=(.055, .085, .17), lamp=flicker(3.0, .15, 4), gaps=0), dict(haze=.0025, haze_col=(.012, .020, .045)), N(("wind", .55), ("night", .4))),
+    "dune": ("dune_hut", dict(sun=1, sky=1, moon=0, lamp=1, gaps=1), dict(haze=.0016, haze_col=(.62, .40, .25)), N(("wind", .6))),
+    "duneN": ("dune_hut", dict(sun=0, sky=(.024, .050, .125), moon=1.0, lamp=flicker(3.0, .15, 4), gaps=0), dict(haze=.0025, haze_col=(.012, .020, .045)), N(("wind", .55), ("night", .4))),
     "inside": ("dune_hut", dict(sun=.22, sky=.8, lamp=flicker(1.3, .14, 4), gaps=1.3), dict(expose=3.0, fog=.6), N(("room", .35), ("wind", .35))),
     "hall": ("palace_hall", dict(near=.62, mid=.62, far=.62, moon=.8), dict(fog=.35, fill=(.15, .115, .088)), N(("room", .55), ("drips", .16))),
     "garden": ("palace_garden", dict(moon=1, night=.9, lamps=.8, low=flicker(1.0, .10, 3)), dict(fill=(.085, .080, .080), haze=.0016, haze_col=(.02, .035, .07)), N(("night", .5), ("drips", .35), ("insects", .2))),
@@ -100,7 +100,10 @@ class On(Cam):
 
     def at(s, pl, t, d, dist, seed):
         k = s.curve(t / (s.till or d)); a = np.array(s.start, float) + (np.array([s.truck, s.rise, s.push]) * k if s.move is None else np.array(s.move(t))); h = s.hand; z = s.zoom[0] + (s.zoom[1] - s.zoom[0]) * k; asp = 16 / 9
-        a = a + np.array([noise(t, seed, .45) * .011, noise(t, seed + 1, .55) * .008, noise(t, seed + 2, .3) * .006]) * h; P = s.point(t) - pl.p; q = np.array([P @ pl.r, P @ pl.u, P @ pl.f]) - a; n = np.array([noise(t, seed + 3, .5), noise(t, seed + 4, .6)]) * .006 * h; T = []
+        P = s.point(t) - pl.p
+        if s.leash < 1:                                            # see tear.py: a shorter way, a narrower lens
+            b = a * s.leash; z = z * min(max(P @ pl.f - a[2], .3) / max(P @ pl.f - b[2], .3), 1.0); a = b
+        a = a + np.array([noise(t, seed, .45) * .011, noise(t, seed + 1, .55) * .008, noise(t, seed + 2, .3) * .006]) * h; q = np.array([P @ pl.r, P @ pl.u, P @ pl.f]) - a; n = np.array([noise(t, seed + 3, .5), noise(t, seed + 4, .6)]) * .006 * h; T = []
         for i, (f, e) in enumerate(((s.fx + s.look[0] * k, asp), (s.fy + s.look[1] * k, 1.0))):
             half = pl.th * z * e; v = math.atan(q[i] / max(q[2], .2)) - math.atan(f * half) + n[i]; lim = pl.th * pl.over * e * .985; g = max(s.deep - a[2], .5); w = math.atan(half); lo, hi = math.atan(max((-lim * s.deep - a[i]) / g, -lim)) + w, math.atan(min((lim * s.deep - a[i]) / g, lim)) - w; T.append(math.tan(min(max(v, lo), hi) if lo < hi else (lo + hi) / 2))
         return pl.p + pl.r * a[0] + pl.u * a[1] + pl.f * a[2], pl.f + pl.r * T[0] + pl.u * T[1], 2 * math.degrees(math.atan(pl.th * z))
@@ -127,6 +130,8 @@ def sh(x, place, view, cam=None, act=(), snd=(), at=None, lv=None, bed=True, **k
     for a in act:
         if a.name == "cat":                                        # where the lens is
             a.eye = np.array(importlib.import_module("sets." + s).SHOTS[view][0], float) + [0, 0, cam.start[1]]
+    if not act and not isinstance(cam, On) and "dist" not in d and isinstance(d.get("focus"), (int, float)) and d["focus"] > 3:      # nobody there: the camera keeps looking at what is sharp (the engine would turn round a point 3 m away)
+        d["dist"] = float(d["focus"]); cam.aim, cam.look = (tuple(v * d["dist"] / 3 for v in q) for q in (cam.aim, cam.look))
     if isinstance(cam, On):
         cam.deep = DEEP[s]; cam.who = next(a for a in act if a.id == cam.who) if isinstance(cam.who, str) else cam.who
     shots.append(Shot((S(x) - .2) if at is None else at, s, view, cam=cam, actors=act, levels={**L, **(lv or {})}, sound=(list(b) if bed else []) + list(snd), **d))
@@ -253,7 +258,7 @@ sh(146.50, "lane", "car", On("driver", -.10, .30, push=.6, zoom=(.66, .58), hand
 # ================================================================== among the candles
 sh(152.10, "lane", "door", Cam(move=lambda t: (.10 + .10 * t + .02 * math.sin(t * 7), .02 * math.sin(t * 7), .2 + .50 * t), aim=(.10, .0), zoom=(.80, .60), hand=1.8), over=[bodycam(96, glitch=[(.9, 1.1), (1.5, 2.4)], lost=2.2)], snd=[("steps", 0, 2.2, .5), ("glitch", 1.0, 1.3, .5), ("power_down", 2.15, None, .4)], lv=dict(sun=.62, hut=1.8), focus=3.0, aperture=.3)
 sh(155.15, "hut", "wide", Cam(truck=-.30, push=.22, hand=.25), [old(look="camera")], snd=[("low_hit", .1, None, .5)], focus="sheikh")
-sh(158.18, "hut", "candles", Cam(truck=.22, push=.12, hand=.25), [old()], snd=[("fire", 0, None, .2)], focus=1.75, aperture=1.0)
+sh(158.18, "hut", "candles", Cam(truck=.12, push=.08, hand=.25), [old()], snd=[("fire", 0, None, .2)], focus=1.75, aperture=1.0)
 sh(161.15, "hut", "wide", Cam(push=.22, zoom=(.98, .92)), [hero((.02, -2.1), 180, [(0, "walk-cautious", (.02, -1.15)), (2.6, "greeting"), (4.4, "stand-calm")], look=(0, 1.05, .9)), old(look=(0, -1.1, 1.5), bend={"lowerarm_r": lambda t: (-34 * ease((t - 3.2) / .6) * ease((5.4 - t) / .7), 0, 0)})], snd=[("steps", .1, 2.2, .35), ("cloth", .1, None, .4)], focus="sheikh")
 sh(167.10, "hut", "hero", On("hero", .15, .15, push=.20, zoom=(.92, .86)), [sat()], snd=[("cloth", .1, None, .3)])
 sh(171.55, "hut", "wide", On("sheikh", .28, .22, push=.20, truck=.06, zoom=(.80, .74)), [old(), sat()], focus="sheikh")
@@ -299,7 +304,7 @@ sh(385.45, "hutE", "hero", On("hero", .0, .28, push=.14, zoom=(.66, .60), hand=.
 sh(389.35, "hutE", "wide", On("sheikh", .28, .22, push=.24, truck=.05, zoom=(.80, .72)), [old(), sat()], focus="sheikh")
 sh(395.95, "hutE", "sheikh", On("sheikh", .0, .14, push=.20, zoom=(.66, .58), hand=.25), [old(look="camera", bend={"spine_03": lambda t: (2.2 * math.sin(t * 9) * ease((1.8 - t) / .6), 0, 0)})])
 sh(423.48, "hutE", "hero", On("hero", -.10, .16, push=.22, zoom=(.80, .72)), [sat()])
-sh(427.98, "hutE", "candles", Cam(truck=.22, push=.14, start=(.0, .04, .0), hand=.25), [old(bend={"neck_01": lambda t: (0, 0, 9 * math.sin(t * 4.2) * ease((t - 3.2) / .4) * ease((5.4 - t) / .5))})], focus=2.0, aperture=.9, snd=[("fire", 0, None, .25)])
+sh(427.98, "hutE", "candles", Cam(truck=-.12, push=.10, start=(.06, .04, .0), hand=.25), [old(bend={"neck_01": lambda t: (0, 0, 9 * math.sin(t * 4.2) * ease((t - 3.2) / .4) * ease((5.4 - t) / .5))})], focus=2.0, aperture=.9, snd=[("fire", 0, None, .25)])
 sh(433.65, "hutE", "wide", Cam(push=.35, hand=.5, zoom=(.92, .84)), [old(look=[(0, (0, -.6, .95)), (.35, (0, .3, 3.0))], bend={"spine_02": lambda t: (-9 * ease((t - .3) / .3) + 3 * math.sin(t * 7) * ease((t - 1.6) / .5), 0, 0)}), sat(look=(0, 1.05, 1.1), bend=STIFF)], lv=dict(first=lambda t: 1.0 if t < .35 else .16 + .10 * noise(t, 2, 9), own=lambda t: .45 if t < .35 else .05, glow=lambda t: .7 if t < .35 else .16, day=.25), snd=[("whoosh", .2, None, .7), ("low_hit", .35, None, .9), ("dread", .4, None, .8), ("riser", 2.6, 2.4, .5)], expose=1.5, focus="sheikh")
 sh(438.75, "hutE", "sheikh", On("sheikh", .0, .16, push=.20, zoom=(.72, .62), hand=.25), [old(look="camera")], lv=dict(first=lambda t: .16 + .84 * ease((t - .1) / .9), own=lambda t: .45 * ease((t - .4) / .9), glow=lambda t: .7 * ease(t / 1.0)), snd=[("fire", 0, None, .25)])
 sh(443.85, "dune", "path", Cam(push=.8, zoom=(.86, .80), hand=.15), things=[door(OPEN)], lv=dict(sun=(.55, .45, .38), sky=(.5, .5, .55)), haze=.014, haze_col=(.36, .29, .23), over=[veil((236, 224, 200), .55, .46)], snd=[("whoosh", 0, None, .3)], focus=11.0, aperture=.3)
@@ -404,7 +409,7 @@ two(843.45, FACE("bedu", .0, .02, (1.0, .92), .05, .6), bl=(.4, 4, 1.1), cl="cam
 sh(847.15, "hall", "throne", Cam(push=.35, hand=.2), [king((.15, 21.0), -20, "idle-talking", look=(-1.2, 19.4, 1.5)), hero((-1.15, 19.75), 165, "stand-calm", look=(.15, 21.0, 1.6))], things=[CROWN()], focus="king")
 sh(854.15, "edge", "tracks", Cam(push=.60, zoom=(.86, .80), hand=.15), lv=dict(sun=0, sky=(.035, .055, .12), dawn=0), haze=.004, haze_col=(.010, .016, .036), snd=[("night", 0, None, .4)], focus=14.0, aperture=.2, expose=1.7, things=[CARD((.55, -2.0, .03), 180, emit={"head": 1.5, "tail": 1.2})])
 FL8 = lightning(1.5, 3.1, 3.7, 5.6, v=1.0)
-sh(858.65, "duneN", "far", Cam(push=2.0, truck=-1.0, zoom=(.82, .78), hand=.2), things=[door(0)], lv=dict(sky=lambda t: tuple(v * (1 + 7 * FL8(t)) for v in (.05, .08, .17)), lamp=0), snd=[("dread", 0, None, .6), ("thunder", 1.8, None, .35), ("thunder", 4.1, None, .45), ("horse", 5.0, None, .15)], focus=60.0, aperture=.15, expose=1.5)
+sh(858.65, "duneN", "far", Cam(push=2.0, truck=-1.0, zoom=(.82, .78), hand=.2), things=[door(0)], lv=dict(sky=lambda t: tuple(v * (1 + 7 * FL8(t)) for v in (.024, .050, .125)), moon=lambda t: 1 + 5 * FL8(t), lamp=0), snd=[("dread", 0, None, .6), ("thunder", 1.8, None, .35), ("thunder", 4.1, None, .45), ("horse", 5.0, None, .15)], focus=60.0, aperture=.15, expose=1.5)
 sh(868.95, "hall", "gate", On((-6.35, 12.4, .75), .0, .0, push=.45, start=(.0, -.2, .8), zoom=(.56, .48), hand=.2), [cat((-6.05, 11.75), 40, "idle-alert", look="camera")], snd=[("sting", .1, None, .25)], focus="cat")
 sh(874.50, "duneN", "path", Cam(push=.90, zoom=(.90, .84), hand=.2), things=[door(OPEN)], lv=dict(lamp=flicker(1.4, .3, 6), sky=(.05, .08, .16)), snd=[("dread", 0, None, .6)], focus=9.0, aperture=.3, expose=1.6)
 sh(881.90, "garden", "walk", Cam(truck=.25, push=.45, hand=.25), [king((-2.35, -3.2), 172, [(0, "walk-formal", (-2.05, .6))], look=None), hero((-1.70, -3.75), 174, [(0, "walk-relaxed", (-1.45, .2))], look=(-2.2, 1.0, 1.6))], things=[CROWN()], snd=[("steps", 0, None, .35)], focus="hero")
