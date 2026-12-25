@@ -20,6 +20,61 @@
    "credit_en": "Told by Ali Al-Tamimi",
    "snapped": true,
    "duration": 349.45
+  },
+  {
+   "id": "j11",
+   "start": 86.84,
+   "end": 369.53,
+   "cut": [
+    [
+     338.08,
+     340.9
+    ]
+   ],
+   "title": "رسالة إلى كينيا",
+   "style": "cinematic_25d",
+   "idea": "A boy in a Kenyan village writes a letter to a scholar he has never met, and the answer changes his life.",
+   "series": "قصص حقيقية",
+   "series_en": "True Stories",
+   "credit": "يرويها علي التميمي",
+   "credit_en": "Told by Ali Al-Tamimi",
+   "snapped": true,
+   "duration": 282.69
+  },
+  {
+   "id": "j12",
+   "start": 875.05,
+   "end": 1382.9,
+   "cut": [],
+   "title": "ضيف على العشاء",
+   "style": "cinematic_25d",
+   "idea": "A judge on a journey is received by a stranger near Amman, and a mother asks him for one thing: her son, who is in prison.",
+   "series": "قصص حقيقية",
+   "series_en": "True Stories",
+   "credit": "يرويها علي التميمي",
+   "credit_en": "Told by Ali Al-Tamimi",
+   "snapped": true,
+   "duration": 507.85
+  },
+  {
+   "id": "j13",
+   "start": 1398.72,
+   "end": 1699.83,
+   "cut": [
+    [
+     1683.54,
+     1692.45
+    ]
+   ],
+   "title": "غلام في مجلس مالك",
+   "style": "shadow_play",
+   "idea": "A boy's father sells his house so that he can hear Imam Malik; the boy asks at the wrong moment and pays for it, and profits from it.",
+   "series": "قصص حقيقية",
+   "series_en": "True Stories",
+   "credit": "يرويها علي التميمي",
+   "credit_en": "Told by Ali Al-Tamimi",
+   "snapped": true,
+   "duration": 293.48
   }
  ]
 }

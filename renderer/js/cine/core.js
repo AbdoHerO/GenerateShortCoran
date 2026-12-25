@@ -403,10 +403,14 @@ function drawLabels(S, t) {
     const w = ctx.measureText(l.text).width + 64; if (B.capPlate) B.capPlate(ctx, 0, 0, w, 96, 1); else { ctx.fillStyle = c.plate; ctx.beginPath(); ctx.roundRect(-w / 2, -48, w, 96, 26); ctx.fill(); }
     ctx.fillStyle = c.key; ctx.fillText(l.text, 0, 4); ctx.restore(); }
 }
-// the cover of a night story is also a small picture among others: its scene is shown clearly lighter than in the film
+// the cover of a night story is also a small picture among others: its scene is shown clearly lighter than in the film, a scene by day as it is.
+// The measure is the mean of the cover's first frame, so that nothing flickers while the cover stands
+let liftBy = 0;
 function lift() {
   const { x0, y0, w, h } = VIEW, c = cv(ctx.canvas.width, ctx.canvas.height), x = c.getContext('2d'); x.drawImage(ctx.canvas, 0, 0);
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'brightness(1.62) contrast(1.06) saturate(1.22)'; ctx.drawImage(c, x0, y0, w, h); ctx.restore();
+  if (!liftBy) { const m = cv(32, 18), q = m.getContext('2d'); q.drawImage(c, 0, 0, 32, 18); const d = q.getImageData(0, 0, 32, 18).data; let a = 0; for (let i = 0; i < d.length; i += 4) a += 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; liftBy = clamp(90 / Math.max(1, a / 576), 1, 1.62); console.log('cover mean', (a / 576).toFixed(0), 'lift', liftBy.toFixed(2)); }
+  const u = (liftBy - 1) / 0.62; if (u < 0.05) return;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = `brightness(${liftBy}) contrast(${1 + 0.06 * u}) saturate(${1 + 0.22 * u})`; ctx.drawImage(c, x0, y0, w, h); ctx.restore();
 }
 function drawCounters(S, t) {
   const c = CAP();

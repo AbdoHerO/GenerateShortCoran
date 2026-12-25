@@ -148,8 +148,9 @@ The words of this part:
 {words}"""
 
 
-def work(project):
-    d = ROOT / "data" / "podcast" / project / "api"
+def work(project, sid):                             # the first story of a recording keeps the folder itself
+    d = ROOT / "data" / "podcast" / project / "api"; first = json.loads((ROOT / "podcast" / project / "clips.json").read_text(encoding="utf-8"))["clips"][0]["id"]
+    if sid != first: d = d / sid
     d.mkdir(parents=True, exist_ok=True)
     return d
 
@@ -168,16 +169,16 @@ def story_block(sid, plan=None):
 
 
 def cmd_cuts(sid, project, clip):
-    save(work(project) / "cuts.json", ask(f"{sid} cuts", "You edit recordings of Arabic storytellers for film. You answer with one JSON object and nothing else.", CUTS + "\n\n" + lines(sid, "--both"), effort="high"))
+    save(work(project, sid) / "cuts.json", ask(f"{sid} cuts", "You edit recordings of Arabic storytellers for film. You answer with one JSON object and nothing else.", CUTS + "\n\n" + lines(sid, "--both"), effort="high"))
 
 
 def cmd_plan(sid, project, clip):
     note = arg("--note")
-    save(work(project) / "plan.json", ask(f"{sid} plan", system(), story_block(sid) + "\n\n" + lines(sid, "--words").split("\n", 1)[0] + "\n\n" + PLAN + (f"\n\nFrom the producer: {Path(note).read_text(encoding='utf-8')}" if note else "")))
+    save(work(project, sid) / "plan.json", ask(f"{sid} plan", system(), story_block(sid) + "\n\n" + lines(sid, "--words").split("\n", 1)[0] + "\n\n" + PLAN + (f"\n\nFrom the producer: {Path(note).read_text(encoding='utf-8')}" if note else "")))
 
 
 def cmd_scenes(sid, project, clip):
-    d, only = work(project), arg("--only")
+    d, only = work(project, sid), arg("--only")
     plan = load(d / "plan.json")
     todo = [p for p in plan["parts"] if (str(p["n"]) in only.split(",") if only else not (d / f"part_{p['n']:02d}.json").exists())]
     sysb = system(story_block(sid, plan))
@@ -201,7 +202,7 @@ def cmd_scenes(sid, project, clip):
 
 
 def cmd_join(sid, project, clip):
-    d = work(project)
+    d = work(project, sid)
     plan, dur = load(d / "plan.json"), T.duration(clip)
     sb = {"clip": sid, "style": plan["style"], "title": plan["title"], "summary": plan["summary"], "emphasis": plan["emphasis"], "thumb_at": plan["thumb"]["at"], "only": "wide",
           "no_captions": [], "caption_fix_at": [], "caption_text": [], "cast": {k: {"kind": v["kind"], "look": v["look"]} for k, v in plan["cast"].items()}, "sound": [], "scenes": []}
@@ -238,7 +239,7 @@ def part_of(ln, plan, first, n):
 
 
 def cmd_fix(sid, project, clip):
-    d = work(project)
+    d = work(project, sid)
     plan, gate = load(d / "plan.json"), load(d / "gate.json")
     first, by, rest = {int(k): v for k, v in gate["first"].items()}, {}, []
     for ln in gate["text"].splitlines():

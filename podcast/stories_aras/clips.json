@@ -3,16 +3,62 @@
  "clips": [
   {
    "id": "j06",
-   "start": 0.0,
-   "end": 2314.3,
-   "cut": [],
-   "title": "a wedding behind the mountain",
-   "style": "",
-   "idea": "",
+   "start": 1287.49,
+   "end": 1995.81,
+   "cut": [
+    [
+     1462.33,
+     1481.75
+    ],
+    [
+     1654.68,
+     1664.69
+    ]
+   ],
+   "title": "عرس خلف الجبل",
+   "style": "shadow_play",
+   "idea": "A young piper near Sanaa is called at sunset to a wedding behind a mountain where nobody lives; his pay is a heavy bag of coal, and he throws most of it away.",
    "series": "قصص رعب",
    "series_en": "Horror Stories",
    "credit": "يرويها علي التميمي",
-   "credit_en": "Told by Ali Al-Tamimi"
+   "credit_en": "Told by Ali Al-Tamimi",
+   "snapped": true,
+   "duration": 680.25
+  },
+  {
+   "id": "j14",
+   "start": 106.32,
+   "end": 747.08,
+   "cut": [],
+   "title": "كنز تحت المربط",
+   "style": "diorama_3d",
+   "idea": "A poor orphan of Wadi ad-Dawasir is told in a dream that his fortune lies in Iraq; there a stranger laughs at a dream of his own.",
+   "series": "قصص حقيقية",
+   "series_en": "True Stories",
+   "credit": "يرويها علي التميمي",
+   "credit_en": "Told by Ali Al-Tamimi",
+   "snapped": true,
+   "duration": 642.42
+  },
+  {
+   "id": "j15",
+   "start": 753.95,
+   "end": 1274.07,
+   "cut": [
+    [
+     1136.72,
+     1237.0
+    ]
+   ],
+   "title": "الشايب والسارق",
+   "style": "cinematic_25d",
+   "idea": "On the road to Bisha a thief steals an old trader's saddlebag; the old man walks behind him all night and says nothing.",
+   "series": "قصص حقيقية",
+   "series_en": "True Stories",
+   "credit": "يرويها علي التميمي",
+   "credit_en": "Told by Ali Al-Tamimi",
+   "snapped": true,
+   "duration": 420.81
   }
  ]
 }

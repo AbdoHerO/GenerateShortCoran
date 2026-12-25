@@ -4,7 +4,7 @@
 import { TAU, clamp, lerp, noise1, hash, P, cr, pg, rr, dot, dots, row, almond, star, rosette, diamond, ell, arch, poly, mix, Pen, LN, QN, cv, hide, EDGE, HOLE } from './style_shadow_lib.js';
 import { VIEW } from './core.js';
 import { OBJECT_BOX, OBJECT_HAND_BOX, gait } from '../podcast_world.js';
-import { camel, hearth, mail, mailSparks, mudbricks, date, platter } from './style_shadow_things.js';
+import { camel, hearth, mail, mailSparks, mudbricks, date, platter, coalSack, mizmar } from './style_shadow_things.js';
 
 const MAD = '#B8301C', TEA = '#17807A', SAF = '#E0982A', IND = '#36489A', CREAM = '#F1DFB6', WOOD = '#8A4E26', DARK = '#4A2412', BRASS = '#D89A34', IRON = '#4B3A34', PAPER = '#F6E8C6';
 const c1 = (v, d = 1) => clamp(v ?? d);
@@ -113,6 +113,8 @@ const OWN = {
   camel(p, st, t) { const q = gait(st); camel(p, t, clamp(q.state), q.on ? q.u : null); },
   mail_coat(p, st, t, x, inHand, y) { mail(p, t, st, !(y > 0)); },   // folded it lies on what is under it, on the floor on its own chest
   mudbrick(p, st, t) { mudbricks(p, t, clamp(st)); },
+  coal(p, st, t, x, inHand) { coalSack(p, t, clamp(st), inHand); },
+  mizmar(p, st, t, x, inHand) { mizmar(p, inHand); },
   date(p, st, t, x, inHand, y) { date(p, x, y || 0); },
   fire(p, st, t) { p.g.save(); p.g.scale(1.45, 1.45); hearth(p, t, c1(st)); if (st > 0.1) for (let i = 0; i < 7; i++) { const u = (t * 0.32 + hash(i, 7)) % 1; p.g.globalAlpha = (1 - u) * c1(st); p.cut(circ(-50 + 100 * hash(i, 8) + 14 * Math.sin(t * 2 + i * 2), -60 - u * 210, 3.4 * (1 - u * 0.5)), '#FFB03C', { lw: 0, flat: 1 }); } p.g.restore(); },
 };
@@ -162,6 +164,7 @@ export function drawRope(g, a, b, k, t) { const sag = Math.min(140, Math.hypot(b
 const head = (x, y, on) => [[x + 300, y + 90, 460, '#ffd890', 0.36 * on], [x + 20, y, 210, '#ffe3a4', 0.6 * on], [x, y, 60, '#fffbe8', 0.9 * on]];
 export const EMIT = {
   mail_coat: mailSparks,
+  coal: (st) => (st > 0.05 ? [[70, -40, 240, '#ffc24a', 0.5 * st], [90, -24, 90, '#ffe9a8', 0.5 * st]] : []),
   old_door: (st) => [[0, -290, 560, '#ff9a3c', 0.6 * st], [-10, -270, 270, '#ffcf80', 0.7 * st]],
   fire: (st, t) => [[0, -130, 620, '#ff9a3c', (0.5 + 0.06 * noise1(t * 6, 2)) * c1(st)], [0, -150, 230, '#ff8a2c', 0.75 * c1(st)], [0, -80, 130, '#ffe0a0', 0.7 * c1(st)]], oil_lamp: (st, t) => [[112, -116, 300, '#ffae4e', (0.5 + 0.05 * noise1(t * 6, 4)) * c1(st)]], monitor: (st) => [[-10, -272, 210, '#8fe8b8', 0.3 * c1(st)]], bus: (st) => head(566, -187, c1(st)), pickup: (st) => head(437, -180, c1(st)), ambulance: (st, t) => { const b = c1(st) * (0.5 + 0.5 * Math.sin(t * 9)); return [[52, -530, 330, '#4a90ff', 0.6 * c1(st) * (1 - 0.8 * b)], [96, -530, 330, '#4a90ff', 0.75 * b], [96, -530, 70, '#d8ecff', 0.8 * b], ...head(514, -190, 0.7 * c1(st))]; },
   phone: (st) => [[0, 0, 95, '#bfe6ff', 0.5 * st]], book: (st) => (st > 0.5 ? [[0, -60, 130, '#fff0c0', 0.24]] : []), lamp: (st) => [[0, -410, 330, '#ffb85c', 0.62 * st], [0, -410, 110, '#ffe3a4', 0.6 * st]],

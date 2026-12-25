@@ -168,6 +168,8 @@
   "shovel": "shovel",
   "crate": "wooden crate; state 0..1 = full of goods",
   "firewood": "bundle of firewood",
+  "coal": "heavy sack of raw hide lying open, its lumps spilling out of the mouth, 300 px wide; state 0 = black coal, 1 = the same lumps are shining gold (animate the state for the change); held in the hand it is only three pieces (shadow only)",
+  "mizmar": "reed pipe of a village player: two reeds bound together, held or lying on something; no sound of music (shadow only)",
   "mudbrick": "four mud bricks in their wooden mould, 400 px long at size 1; state 0 = dry and light, 1 = wet and dark (shadow only)",
   "monitor": "hospital monitor with a running green line; state 0..1 = how lively the line is",
   "stretcher": "empty hospital bed on wheels; move it with move",

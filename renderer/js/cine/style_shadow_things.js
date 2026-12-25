@@ -144,3 +144,21 @@ export function platter(p) {
   const E = (y, a, b) => P((k) => { k.ellipse(0, y, a, b, 0, 0, TAU); }); p.cut(E(-15, 112, 15), '#6A3D1E'); p.cut(E(-30, 160, 28), BRASS, { holes: P((k) => { for (let i = -5; i <= 5; i++) dot(k, i * 26, -10.5 - i * i * 0.42, 2.8); }) }); p.cut(E(-35, 147, 22), mix(BRASS, '#FFE9B8', 0.35), { lw: 2.6 });
   p.line(E(-34, 112, 15), INK, 2, 0.45); p.punch(P((k) => { for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU; k.moveTo(130 * Math.cos(a) + 4, -34.5 + 18.4 * Math.sin(a)); k.ellipse(130 * Math.cos(a), -34.5 + 18.4 * Math.sin(a), 4, 1.9, 0, 0, TAU); } for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; k.moveTo(52 * Math.cos(a) + 13, -34 + 7 * Math.sin(a)); k.ellipse(52 * Math.cos(a), -34 + 7 * Math.sin(a), 13, 2.6, 0, 0, TAU); } }));
 }
+// lumps: st 0 = coal, 1 = the same pieces are gold. n of them around (x, y); r = size
+function lump(p, x, y, r, st, i, t) {
+  const pts = Array.from({ length: 6 }, (_, k) => { const a = (k / 6) * TAU + hash(i, 3) * 2, q = r * (0.8 + 0.34 * hash(i, k + 10)); return [x + Math.cos(a) * q, y + Math.sin(a) * q * 0.8, 1]; }), a0 = hash(i, 7) * 2;
+  p.cut(cr(...pts), mix(i % 3 ? '#2A2024' : '#3A2C2E', i % 3 ? '#E8AE34' : '#F6CC5C', st), { lw: 2.4, holes: st > 0.5 ? P((k) => star(k, x, y, r * 0.36, r * 0.16)) : null });
+  p.line(LN([x - r * 0.5 * Math.cos(a0), y - r * 0.42 * Math.sin(a0) - r * 0.2], [x + r * 0.34, y - r * 0.34]), mix('#6A5A60', '#FFF3C8', st), 2.6, 0.55 + 0.35 * st);
+  if (st > 0.3) { const z = Math.max(0, Math.sin(t * 1.9 + i * 2.4)) ** 6 * st; if (z > 0.05) p.cut(P((k) => star(k, x + r * 0.3, y - r * 0.4, 11 * z, 3 * z)), '#FFF8DC', { lw: 0, flat: 1 }); }
+}
+// a heavy sack of raw hide, open, its lumps spilling out of the mouth; in the hand only three pieces. 250 px wide, 130 high
+export function coalSack(p, t, st = 0, inHand = false) {
+  if (inHand) { for (const [i, x, y] of [[1, -15, -12], [2, 14, -10], [3, 1, -30]]) lump(p, x, y, 15, st, i, t); return; }
+  p.cut(cr([-128, 0, 1], [40, 0, 1], [58, -26], [64, -70], [46, -96, 1], [10, -104], [-50, -112], [-104, -88], [-134, -44]), '#6E4A32', { holes: P((k) => { for (let i = 0; i < 6; i++) almond(k, -96 + i * 26, -30 - 22 * (i % 2), 15, 2.4, 0.5); }) });
+  p.line(P((k) => { k.moveTo(-104, -80); k.quadraticCurveTo(-60, -60, -66, -8); k.moveTo(-20, -100); k.quadraticCurveTo(4, -56, -4, -6); }), INK, 2.4, 0.5); p.cut(P((k) => { k.ellipse(54, -50, 17, 46, 0.12, 0, TAU); }), '#2A1510', { lw: 3 }); p.line(P((k) => { k.ellipse(54, -50, 19, 48, 0.12, 0, TAU); }), '#A87A50', 4);
+  for (const [i, x, y, r] of [[4, 58, -20, 20], [5, 64, -52, 17], [6, 92, -14, 21], [7, 124, -12, 18], [8, 106, -40, 17], [9, 152, -9, 14], [10, 78, -34, 18], [11, 176, -7, 10]]) lump(p, x, y, r, st, i, t);
+}
+// the reed pipe of the Yemeni villages: two reeds bound side by side, with finger holes. 190 px long, held aslant
+export function mizmar(p, inHand = false) {
+  p.g.save(); if (inHand) p.g.rotate(-0.9); else p.g.translate(0, -9); for (const y of [7, -7]) p.cut(rr(-92, y - 7, 176, 13, 5), '#C08A48', { lw: 2.4, holes: dots(row(-30, 62, y - 0.5, 18), 2.8) }); for (const x of [-70, -46, 70]) p.cut(rr(x, -15, 9, 30, 3), MAD, { lw: 1.8 }); p.cut(rr(-108, -6, 18, 12, 4), DARK, { lw: 2 }); for (const y of [9, -9]) p.cut(cr([82, y - 7, 1], [100, y - 9], [116, y - 17, 1], [120, y], [116, y + 17, 1], [100, y + 9], [82, y + 7, 1]), '#8A4E26', { lw: 2.4 }); p.g.restore();
+}
