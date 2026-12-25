@@ -389,3 +389,41 @@ def wallpaper(s, key, ground="#8d8468", motif="#6d6448", light="#a39a7c", size=1
                             e = q * (.055 if k < 4 else .062); d.ellipse((x + u * q - e, yy + v * q - e * .75, x + u * q + e, yy + v * q + e * .75), fill=h(motif if k < 4 else light)); d.ellipse((x + u * q - e * .4, yy + v * q - e * .3, x + u * q + e * .4, yy + v * q + e * .3), fill=h(ground))
         r = np.random.default_rng(4); a = np.asarray(im.filter(ImageFilter.GaussianBlur(.8)), np.float32); N = sum(w * np.asarray(Image.fromarray(np.pad(r.normal(0, 1, (k, k)), ((0, 1), (0, 1)), "wrap").astype("f4")).resize((n, n), Image.BICUBIC)) for k, w in ((4, .07), (11, .05), (300, .025))); Image.fromarray(np.clip(a * (1 + N[..., None]), 0, 255).astype("u1")).save(f, quality=92)
     return s.pbr(f"k06_{key}", size, key="k06" + key, rough=.85, bump=0)
+
+
+# ------------------------------------------------------------------ water, a railway coach
+def water(s, x0, y0, x1, y1, z, step=.3, k=1.0, col="#0f2a33", rough=.07, layer="back"):
+    """A sheet of small waves."""
+    X, Y = np.meshgrid(np.arange(x0, x1 + step, step), np.arange(y0, y1 + step, step), indexing="ij"); Z = z + k * sum(a * np.sin((X * math.cos(d) + Y * math.sin(d)) * f + p) for a, f, d, p in ((.045, 1.1, .5, 0), (.030, 2.1, 1.3, 1), (.022, 3.4, -.4, 2), (.014, 5.6, .9, 3), (.010, 8.3, 2.0, 4), (.006, 12.5, .2, 5))); n, m = X.shape; i = np.arange(n - 1)[:, None] * m + np.arange(m - 1); s.add(fast("sea", np.stack([X, Y, Z], -1).reshape(-1, 3), np.stack([i, i + m, i + m + 1, i + 1], -1).reshape(-1, 4), s.plain("water" + col, col, rough), True), layer)
+
+
+def coach(s, x0, x1, y, z, group="train", col="#4a2e24", layer="train", w=2.7, side=1):
+    """A wooden railway coach of about 1905 along x, its middle at y, wheels on rails at height z; lit windows; side = which side (+1: +y) has the detail."""
+    m = s.pbr("wood_planks", 1.0, col, key="coach" + col, rough=.4, gain=1.1); tr = s.plain("coachtrim", "#b09a5e", .45, .3); rf = s.plain("coachroof", "#26272a", .7); ir = s.plain("ironh", "#1d1d1f", .45, .6); f = z + 1.12; yy = y + side * w / 2; Y = lambda o: yy + side * o   # noqa: E731
+    s.box(x0, y - w / 2, f, x1, y + w / 2, f + .95, m, layer, .01); s.box(x0, y - w / 2, f + 1.85, x1, y + w / 2, f + 2.35, m, layer, .01); n = int((x1 - x0 - .6) / 1.02); a = np.linspace(0, np.pi, 17)
+    P = [(x, y + (w / 2 + .12) * math.cos(t), f + 2.33 + .42 * math.sin(t) ** .7) for x in (x0 - .5, x1 + .5) for t in a]; s.mesh("croof", P, [(i, i + 1, 17 + i + 1, 17 + i) for i in range(16)] + [tuple(range(16, -1, -1)), tuple(range(17, 34))], rf, layer, True); s.box(x0 + .3, y - .55, f + 2.70, x1 - .3, y + .55, f + 3.02, rf, layer, .03)
+    for i in range(n + 1):
+        x = x0 + .3 + i * (x1 - x0 - .6) / n; s.box(x - .11, y - w / 2, f + .95, x + .11, y + w / 2, f + 1.85, m, layer, .006)
+        if i < n:
+            xb = x0 + .3 + (i + 1) * (x1 - x0 - .6) / n; o = s.box(x + .11, min(Y(-.10), Y(-.09)), f + .95, xb - .11, max(Y(-.10), Y(-.09)), f + 1.85, None, layer); s.glow(o, group, "#ffc98a", 2.6); s.box(x + .10, min(Y(-.06), Y(-.02)), f + 1.52, xb - .10, max(Y(-.06), Y(-.02)), f + 1.56, m, layer); s.box(x + .10, min(Y(-.085), Y(-.075)), f + 1.60, xb - .10, max(Y(-.085), Y(-.075)), f + 1.85, s.plain("cblind", "#5a4a30", .9), layer); s.box(x + .14, min(Y(0), Y(.012)), f + .12, xb - .14, max(Y(0), Y(.012)), f + .72, tr, layer, .004); s.box(x + .17, min(Y(.004), Y(.016)), f + .15, xb - .17, max(Y(.004), Y(.016)), f + .69, m, layer, .004)
+    s.box(x0, min(Y(-.01), Y(.03)), f + .82, x1, max(Y(-.01), Y(.03)), f + .88, tr, layer, .004); s.box(x0, min(Y(-.01), Y(.03)), f + 1.92, x1, max(Y(-.01), Y(.03)), f + 1.98, tr, layer, .004); s.box(x0 - .7, y - w / 2 + .1, f - .22, x1 + .7, y + w / 2 - .1, f, ir, layer, .02)
+    for e, q in ((x0, -1), (x1, 1)):                                # the end platforms: door, two panes, rail, steps
+        X = lambda o: e + q * o   # noqa: E731,B023
+        def eb(o0, o1, a, b, c, d, mm, bv=.004):                     # noqa: E306
+            return s.box(min(X(o0), X(o1)), a, c, max(X(o0), X(o1)), b, d, mm, layer, bv)
+        eb(-.01, .02, y - .48, y + .48, f, f + 2.12, tr); eb(0, .035, y - .41, y + .41, f + .02, f + 2.04, m); o = eb(.030, .040, y - .26, y + .26, f + 1.05, f + 1.85, None, 0); s.glow(o, group, "#ffc98a", 2.2); eb(.034, .046, y - .28, y + .28, f + .20, f + .90, tr); eb(.040, .050, y - .25, y + .25, f + .23, f + .87, m)
+        for sg in (-1, 1):
+            eb(-.01, .02, y + sg * .90 - .27, y + sg * .90 + .27, f + .98, f + 1.88, tr); o = eb(.012, .025, y + sg * .90 - .22, y + sg * .90 + .22, f + 1.03, f + 1.83, None, 0); s.glow(o, group, "#ffc98a", 2.2); eb(-.01, .015, y + sg * .90 - .27, y + sg * .90 + .27, f + .15, f + .82, tr); eb(.0, .022, y + sg * .90 - .23, y + sg * .90 + .23, f + .19, f + .78, m)
+        s.box(e + min(0, q * .75), y - w / 2 + .05, f - .02, e + max(0, q * .75), y + w / 2 - .05, f + .03, ir, layer); pipes(s, [(np.array([(e + q * .72, Y(-.1), f), (e + q * .72, Y(-.1), f + 1.05), (e + q * .72, y, f + 1.05)]), np.full(3, .018)), (np.array([(e + q * .72, Y(-.1), f + 1.05), (e + q * .72, Y(-.1), f + 2.4)]), np.full(2, .015)), (np.array([(e + q * .06, Y(.02), f + .1), (e + q * .06, Y(.06), f + .5), (e + q * .06, Y(.02), f + 1.3)]), np.full(3, .013))], tr, layer, 8, "crail"); [s.box(e + q * .38 - .28, min(Y(-.05 + .10 * i), Y(.18 + .10 * i)), f - .28 * (i + 1), e + q * .38 + .28, max(Y(-.05 + .10 * i), Y(.18 + .10 * i)), f - .28 * (i + 1) + .03, ir, layer, .004) for i in range(3)]
+    for c in (x0 + 1.6, x1 - 1.6):
+        for d in (-.62, .62):
+            lathe(s, [(.001, -.06), (.40, -.06), (.46, -.04), (.46, .04), (.40, .06), (.001, .06)], (0, 0, 0), ir, layer, 32); o = s.layers[layer][-1]; o.location = (c + d, Y(-.62), z + .46); o.rotation_euler = (rad(90), 0, 0); lathe(s, [(.001, 0), (.08, .0), (.09, .08), (.05, .11), (.001, .12)], (0, 0, 0), tr, layer, 16); o = s.layers[layer][-1]; o.location = (c + d, Y(-.56), z + .46); o.rotation_euler = (rad(-90 * side), 0, 0)
+        s.box(c - 1.0, min(Y(-.50), Y(-.42)), z + .40, c + 1.0, max(Y(-.50), Y(-.42)), z + .60, ir, layer, .01)
+
+
+def track(s, x0, x1, y, z, layer="back"):
+    """Sleepers, gravel and two rails along x."""
+    g = s.pbr("gravel_floor_02", 1.8, "#8a8276", key="ballast", bump=.9); field(s, lambda X, Y: z - .22 + .16 * np.clip(1 - np.maximum(np.abs(Y - y) - 1.25, 0) / .7, 0, 1) + .012 * np.sin(X * 9) * np.sin(Y * 11), x0, x1, y - 2.2, y + 2.0, g, .16, layer, "ballast"); r = np.random.default_rng(2); w = s.pbr("weathered_brown_planks", 1.3, "#7a6655", key="sleeper", bump=.6); [slab(s, (.24, 2.5, .16), (x + r.normal(0, .02), y + r.normal(0, .03), z - .16), r.normal(0, 1.2), w, layer, .012, "sleeper") for x in np.arange(x0, x1, .62)]
+    m = s.plain("railsteel", "#8c8f92", .22, .95); rs = s.plain("railrust", "#4a3226", .7, .4)
+    for d in (-.72, .72):
+        s.box(x0, y + d - .035, z + .10, x1, y + d + .035, z + .14, m, layer, .004); s.box(x0, y + d - .012, z + .02, x1, y + d + .012, z + .11, rs, layer); s.box(x0, y + d - .07, z - .002, x1, y + d + .07, z + .02, rs, layer)

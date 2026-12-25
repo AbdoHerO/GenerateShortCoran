@@ -128,7 +128,7 @@ SAL = {"day": {"sun": 1, "sky": 1, "lamp": .4}, "dusk": {"sun": (1.0, .48, .2), 
 MED = {"day": {"sun": 1, "sky": 1, "bulb": 1, "lantern": 0}, "late": {"sun": (1.1, .62, .30), "sky": (.8, .7, .75), "bulb": 1.2, "lantern": .4}, "night": {"sun": (.012, .02, .045), "sky": (.022, .036, .085), "bulb": 0, "lantern": flicker(1, .10)}}
 BED = {"lamp": {"moon": 1, "lamp": 1, "desk": 0, "bulb": 0, "clock": 1, "screen": 0, "dawn": 0}, "desk": {"moon": 1, "lamp": 0, "desk": 1, "bulb": 0, "clock": 1, "screen": 0, "dawn": 0}, "pc": {"moon": 1, "lamp": 0, "desk": .5, "bulb": 0, "clock": 1, "screen": 1, "dawn": 0},
        "dark": {"moon": 1.6, "lamp": 0, "desk": 0, "bulb": 0, "clock": 1, "screen": 0, "dawn": 0}, "bulb": {"moon": .6, "lamp": 0, "desk": 0, "bulb": 1, "clock": 1, "screen": 0, "dawn": .05}, "dawn": {"moon": .3, "lamp": 0, "desk": 0, "bulb": 0, "clock": 1, "screen": 0, "dawn": 1.2}, "day": {"moon": 0, "lamp": 0, "desk": 0, "bulb": 0, "clock": .6, "screen": 0, "dawn": (5.0, 4.4, 3.4)}}
-WADI = {"moon": 1, "night": 1, "town": 1}
+WADI = {"moon": (.95, 1.05, 1.25), "night": (.17, .24, .44), "town": 1.1}
 ROAD = {"dawn": {"sky": (.20, .26, .40), "sun": 0, "lamp": 1.5}, "sun": {"sky": (.74, .70, .70), "sun": 1.25, "lamp": .2}, "pale": {"sky": (.44, .48, .60), "sun": .0, "lamp": .9}}
 HALL = {"dark": {"stage": 1, "wall": 1, "house": .10, "aisle": 1}, "talk": {"stage": .25, "wall": 1.2, "house": .22, "aisle": 1}, "class": {"stage": .5, "wall": .4, "house": 1.1, "aisle": .4}}
 DOC = {"day": .7, "sky": 1, "lamp": 1, "box": 1}
@@ -188,7 +188,7 @@ def wadi(x, view="wide", actors=(), **k):
 
 
 def hall(x, view="back", L="talk", actors=(), pic=slide, lv=None, **k):
-    return make(x, "conference_hall", view, {**HALL[L], **(lv or {})}, [("room", 0, None, .7)], actors=actors, pics=[Pic(pic, "wall", emit=1.6 if L != "class" else .8)], **{**dict(fog=.3, aperture=.6, focus=actors[0].id if actors else 9.0), **k})
+    return make(x, "conference_hall", view, {**HALL[L], **(lv or {})}, [("room", 0, None, .7)], actors=actors, things=[Thing("k03_mike", at=(0, 4.60, .62))] if view in ("back", "mike") and L != "class" else [], pics=[Pic(pic, "wall", emit=1.6 if L != "class" else .8)], **{**dict(fog=.3, aperture=.6, focus=actors[0].id if actors else 9.0), **k})
 
 
 def doc(x, view="desk", actors=(), **k):
@@ -315,7 +315,7 @@ shots = hook + [
     lib(376.0, "door", "night", actors=[hero((-.25, -.40), -95, [(0, "stand-calm"), (4.6, "walk-cautious", (-.75, .05))], look=SPOT)], cam=Cam(push=.3), snd=[("tick", .2, 7, .35), ("steps", 4.8, 2.0, .4)]),
     # ---- fifteen days
     bed(389.2, "door", "day", actors=[hero((1.05, -3.0), 180, [(.4, "walk-relaxed", (.45, -.2))], look=[(1.6, (1.5, .8, .8))])], cam=Cam(push=.25), snd=[("steps", .4, 3.4, .5), ("door", .1, 1.0, .4)], join="dip.6"),
-    hall(395.4, "back", "class", actors=[], pic=lambda t: ("blk2", lambda: Image.new("RGB", (8, 8), (26, 32, 40))), cam=Cam(push=.5), lv={"house": keys((0, .9), (3.6, .12)), "stage": 0, "wall": 0}, snd=[("switch", 1.2, None, .5)]),
+    hall(395.4, "back", "class", actors=[], pic=lambda t: ("blk2", lambda: Image.new("RGB", (8, 8), (26, 32, 40))), cam=Cam(push=.5), lv={"house": keys((0, .9), (3.6, .12)), "stage": 0, "wall": 0}, expose=1.35, snd=[("switch", 1.2, None, .5)]),
     bed(400.2, "desk", "desk", actors=[hero(DESK, 90, "sit-calm", look=(1.45, .7, .8))], things=[lying(1.40, .52, .77, 86, id="kb"), flat("letter", 1.38, 1.05, .772, 80)], cam=Cam(push=.25), snd=[("paper", .3, 1.0, .5), ("chair", .1, .8, .4)]),
     bed(405.8, "wide", "desk", actors=[hero(DESK, 90, "sit-desk-read", look=(1.4, .8, .78))], things=[Thing("k03_open", at=(1.40, .86, .785), rz=90)], cam=Cam(aim=(.32, 0), push=.35, start=(.0, 0, .3)), snd=[("paper", .2, 1.0, .5), ("dread", 0, None, .3)]),
     bed(411.6, "front", "desk", actors=[hero(DESK, 90, "sit-desk-read", look=[(0, (1.4, .8, .78)), (2.4, (1.4, 1.0, .78)), (4.0, (1.4, .7, .78))])], things=[Thing("k03_open", at=(1.40, .86, .785), rz=90)], cam=Cam(push=.14), snd=[("paper", 1.6, .8, .5), ("tick", .2, 6, .35)]),

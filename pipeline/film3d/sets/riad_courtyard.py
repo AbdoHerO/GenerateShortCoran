@@ -24,10 +24,9 @@ def build(s):
     # four sides: north and west arches with a dark walk behind, south with the street door, east plain
     for k in range(3):
         arch(s, -2.0 + 2.0 * k, 2.95, 1.35, 2.62, 2.0, H, .30, "x", W, G)
-    [column(s, x, 2.95, 1.30, s.plain("marble", "#d8d0c0", .3), G, .10) for x in (-1.0, 1.0)] if False else None
     s.box(-3.0, 4.45, 0, 3.0, 4.55, H, s.pbr("painted_plaster_wall", 2.0, "#c9a57c", key="cback")); s.box(-3.0, 2.95, H - .35, 3.0, 4.5, H - .25, wd); carved_door(s, -2.0, 4.42, 1.05, 2.1); carved_door(s, 2.0, 4.42, 1.05, 2.1); s.box(-.75, 4.40, 0, .75, 4.44, 1.0, Z); sofa(s, 0, 4.40, 1.5, 0, seed=5)
-    s.wall((-2.95, 4.6), (-2.95, -3.1), H, W); s.wall((3.0, -3.1), (3.0, 4.6), H, W, [(3.55, 4.75, .95, 2.35)]); lattice(s, .45, 1.65, .95, 2.35, 3.04, wd, axis="y", pitch=.12, w=.016); s.box(3.02, .4, .9, 3.6, 1.7, 2.4, s.plain("dk", "#0c0806", .9)) if False else None
-    s.wall((-3.1, -3.0), (3.1, -3.0), H, W, [(3.1 + GATE[0] - .70, 3.1 + GATE[0] + .70, 0, 2.36)]); arch(s, GATE[0], -2.96, 1.40, 2.36, 2.1, 2.95, .10, "x", W, G, over=1.02) if False else None
+    s.wall((-2.95, 4.6), (-2.95, -3.1), H, W); s.wall((3.0, -3.1), (3.0, 4.6), H, W, [(3.55, 4.75, .95, 2.35)]); lattice(s, .45, 1.65, .95, 2.35, 3.04, wd, axis="y", pitch=.12, w=.016)
+    s.wall((-3.1, -3.0), (3.1, -3.0), H, W, [(3.1 + GATE[0] - .70, 3.1 + GATE[0] + .70, 0, 2.36)])
     for a, b, c, d, z0, z1 in ((GATE[0] - .86, GATE[0] - .70, -3.0, -2.86, 0, 2.50), (GATE[0] + .70, GATE[0] + .86, -3.0, -2.86, 0, 2.50), (GATE[0] - .86, GATE[0] + .86, -3.0, -2.86, 2.36, 2.52)):
         s.box(a, c, z0, b, d, z1, cedar, bevel=.01)
     s.box(GATE[0] - 1.05, -3.0, 2.52, GATE[0] + 1.05, -2.72, 2.60, wd, bevel=.01); [slab(s, (.10, .24, .22), (GATE[0] + u, -2.86, 2.30 + .0), 0, wd, bevel=.02) for u in (-.92, .92)]
@@ -43,7 +42,7 @@ def build(s):
     y = .62; s.box(-2.95, y - .72, 0, -2.90, y + .72, 2.05, s.pbr(textures("k03_zellige_green"), .42, "#ffffff", bump=.25, key="fz")); arch(s, -2.90, y, 1.10, 1.92, 1.62, 2.24, .10, "y", G, s.pbr(textures("k03_zellige"), .3, "#ffffff", bump=.25, key="fz2"), over=1.08)
     s.box(-2.92, y - .62, 0, -2.42, y + .62, .52, Z, bevel=.01); s.box(-2.92, y - .68, .52, -2.36, y + .68, .58, s.plain("marble", "#d8d0c0", .3), bevel=.012); s.box(-2.86, y - .52, .575, -2.46, y + .52, .585, s.plain("water", "#0e2a2c", .04))
     b = s.plain("brass", "#a8792e", .32, 1.0); o = lathe(s, [(0, 0), (.045, 0), (.045, .012), (.02, .02), (.017, .10), (.022, .12), (.022, .16), (0, .165)], (-2.86, y, 1.12), b, n=14, name="tap"); o.rotation_euler = (0, rad(90), 0); slab(s, (.026, .026, .07), (-2.72, y, 1.05), 0, b, bevel=.008); slab(s, (.012, .10, .012), (-2.75, y, 1.17), 0, b, bevel=.004)
-    s.put("brass_pot_01", -2.62, y + .36, .58, h=.17); s.box(-2.50, y - .50, .58, -2.40, y - .40, .61, s.plain("soap", "#b9b27a", .5), bevel=.012); s.put("wooden_bucket_01", -2.12, y - .62, 0, h=.33); s.cloth(-2.94, y + .82, -2.90, y + 1.10, 1.5, s.pbr("rough_linen", .6, "#d9d2c2", key="towel"), drop=.02) if False else curtain(s, y + .86, y + 1.16, 1.02, 1.55, -2.86, s.pbr("rough_linen", .6, "#c9bfa6", key="towel"), axis="y", folds=3, depth=.02)
+    s.put("brass_pot_01", -2.62, y + .36, .58, h=.17); s.box(-2.50, y - .50, .58, -2.40, y - .40, .61, s.plain("soap", "#b9b27a", .5), bevel=.012); s.put("wooden_bucket_01", -2.12, y - .62, 0, h=.33); curtain(s, y + .86, y + 1.16, 1.02, 1.55, -2.86, s.pbr("rough_linen", .6, "#c9bfa6", key="towel"), axis="y", folds=3, depth=.02)
     # pots and plants, a bench, a bicycle pump of daily life: basket, jug, slippers, washing line above
     def green(m, x, y, h, base=0.0, a=0):
         s.put(m, x, y, base, rz=a, h=h)

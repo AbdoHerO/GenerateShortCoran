@@ -501,6 +501,13 @@ def _stain(n=512, seed=4):
     a = np.asarray(M.filter(ImageFilter.GaussianBlur(9))).astype("f4") / 255; a = np.clip(a * (1.0 + .5 * (_noise(n, 30, r) - .5)), 0, 1)[..., None]; c = np.asarray(im).astype("f4") * (.93 + .1 * _noise(n, 60, r)[..., None]); return Image.fromarray((c * (1 - a) + np.array((66, 20, 14), "f4") * a).clip(0, 255).astype("u1"))
 
 
+def _mike(pr):
+    """A microphone on its stand, 1.5 m, the head turned to a speaker who stands at +y."""
+    S, D = (.20, .21, .215), (.03, .03, .032); u = np.array([0, .62, .79]); q = np.array([0, 0, 1.40]); P = lambda d: tuple(q + u * d)   # noqa: E731
+    pr.write("k03_mike", [pr.tube([(0, 0, 0), (0, 0, .001), (0, 0, .018), (0, 0, .034)], [0, .15, .15, .03], n=24, name="foot", col=D, rough=.6, kind="thing"), pr.tube([(0, 0, .03), (0, 0, .85), (0, 0, .86), (0, 0, 1.40)], [.013, .013, .009, .009], n=10, name="stand", col=S, rough=.35, kind="thing"), pr.tube([(0, 0, .83), (0, 0, .89)], [.02, .018], n=10, name="ring", col=D, rough=.5, kind="thing"),
+                          pr.tube([P(-.03), P(.0), P(.11), P(.125)], [.010, .014, .018, .024], n=14, name="handle", col=D, rough=.45, kind="thing"), pr.tube([P(.125), P(.14), P(.165), P(.182), P(.187)], [.024, .028, .028, .016, .0], n=16, name="head", col=(.10, .10, .105), rough=.55, kind="thing")])
+
+
 def _brown_hands(pr):
     """The hero with brown hands (the morning when the colour cannot be washed off): his skin split at the wrists."""
     z = dict(np.load(LIB / "man_hoodie.npz")); parts, bones = json.loads(str(z["parts"])), json.loads(str(z["bones"])); H = np.array([b.split("_")[0] in ("hand", "index", "middle", "ring", "pinky", "thumb") for b in bones]); w = (z["weights"] * H[z["joints"]]).sum(1); k = next(j for j, q in enumerate(parts) if q["name"] == "skin")
@@ -508,7 +515,7 @@ def _brown_hands(pr):
     z["parts"] = json.dumps(parts); np.savez_compressed(LIB / "k03_hero_hands.npz", **z); print("k03_hero_hands", int(m.sum()), "faces of the hands")
 
 
-THINGS = {"k03_book": _book, "k03_open": _open, "k03_lorry": _lorry, "k03_sand": _sand, "k03_gate": _gate, "k03_stick": _small, "k03_hero_hands": _brown_hands}
+THINGS = {"k03_book": _book, "k03_open": _open, "k03_lorry": _lorry, "k03_sand": _sand, "k03_gate": _gate, "k03_stick": _small, "k03_hero_hands": _brown_hands, "k03_mike": _mike}
 
 
 def things(force=False):

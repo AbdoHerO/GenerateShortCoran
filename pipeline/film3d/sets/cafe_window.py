@@ -11,16 +11,16 @@ PROBES = [(x, y) for x in (-2, -.6, .5, 1.6) for y in (-1.8, -.4, .7, 1.7)]
 
 
 def table(s, x, y, layer="back", col="#6a4a30"):
-    r = [(math.cos(a), math.sin(a)) for a in np.linspace(0, 2 * np.pi, 33)[:-1]]; P = np.array([(x + .38 * c, y + .38 * q, z) for z in (.72, .75) for c, q in r]); n = 32; f = [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]; s.mesh("ttop", P, f, s.pbr("rough_wood", 1.0, "#b58a5c", key="cafe_t", rough=.35), layer); m = s.plain("iron", "#17181b", .45, .6); slab(s, (.05, .05, .72), (x, y, 0), 0, m, layer, .01); slab(s, (.42, .42, .02), (x, y, 0), 45, m, layer, .008)
+    r = [(math.cos(a), math.sin(a)) for a in np.linspace(0, 2 * np.pi, 33)[:-1]]; P = np.array([(x + .38 * c, y + .38 * q, z) for z in (.72, .75) for c, q in r]); n = 32; f = [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]; s.mesh("ttop", P, f, s.pbr("rough_wood", 1.0, "#6a4a32", key="cafe_t", rough=.6), layer); m = s.plain("iron", "#17181b", .45, .6); slab(s, (.05, .05, .72), (x, y, 0), 0, m, layer, .01); slab(s, (.42, .42, .02), (x, y, 0), 45, m, layer, .008)
 
 
 def build(s):
     s.room(-4.2, -3.6, 3.2, 2.9, 3.2, wall="painted_plaster_wall", floor="wood_floor_worn", wall_tint="#8f8a78", floor_tint="#b08a66", holes={"n": [(.9, 3.6, .45, 2.75), (4.0, 6.9, .45, 2.75)]})
     fr = "#23282a"; window(s, -3.3, -.6, .45, 2.75, 2.9, frame=fr, bars=1); window(s, -.2, 2.7, .45, 2.75, 2.9, frame=fr, bars=1)
     s.box(-4.1, 2.45, 0, 3.1, 2.88, .44, s.pbr("rough_wood", 1.4, "#7a5a40", key="bench"), bevel=.01); [s.pillow(x, 2.66, .44, .5, .4, .10, mat=s.pbr("rough_linen", .7, c, key="cu" + c)) for x, c in ((-2.6, "#7c3b2c"), (-1.2, "#42564c"), (2.1, "#7c3b2c"))]
-    table(s, .75, 1.55, "table"); table(s, -1.9, 1.6); table(s, 2.35, .2); table(s, -2.7, -.6)
+    table(s, .75, 1.55, "table"); table(s, -1.9, 1.6); table(s, 2.35, .2); table(s, -2.7, -.6, "near")
     for x, y, a in ((-1.9, .85, 5), (-2.7, -1.3, -12), (-3.35, -.5, 80), (2.35, -.55, 8), (1.75, .3, -84)):
-        s.put("dining_chair_02", x, y, 0, rz=180 + a, h=.88)
+        s.put("dining_chair_02", x, y, 0, rz=180 + a, h=.88, layer="near" if x < -2.5 else "back")
     for x, y in ((-1.9, 1.6), (2.35, .2), (-.9, 1.7)):
         s.put("hanging_industrial_lamp", x, y, 2.05, h=1.15)
     [s.lamp("bulbs", (x, y, 2.0), 16, "#ffb468", size=.05) for x, y in ((-1.9, 1.6), (2.35, .2))]
@@ -28,6 +28,7 @@ def build(s):
     [s.picture(f"renderer/brand/none", "x") if False else slab(s, (.03, w, h), (3.18, y, z), 0, s.plain("fr" + c, c, .5), name="frame", bevel=.004) for y, z, w, h, c in ((1.6, 1.5, .5, .7, "#2a211b"), (.75, 1.6, .38, .5, "#1d1a18"), (-.1, 1.45, .55, .42, "#30261e"))]; [slab(s, (.034, w - .08, h - .08), (3.178, y, z + .04), 0, s.plain("pic" + c, c, .8), name="art") for y, z, w, h, c in ((1.6, 1.5, .5, .7, "#8c9a94"), (.75, 1.6, .38, .5, "#b59a70"), (-.1, 1.45, .55, .42, "#5b6f7c"))]
     s.lamp("bulbs", (-1.2, -1.0, 2.8), 40, "#ffb468", size=.5, kind="AREA", to=(-1.2, -1, 0))
     s.put("potted_plant_01", 2.85, 2.35, .44, h=.75); s.put("potted_plant_04", -3.8, 2.6, .44, h=.45)
+    n0 = len(s.layers["back"])
     # the street outside: wet ground, a pavement, houses in the mist, a lamp, a covered car
     s.box(-14, 3.0, -.35, 14, 5.4, -.18, s.pbr("concrete_floor_painted", 3.0, "#7d8286", rough=.35, key="pave")); s.box(-24, 5.4, -.45, 24, 13, -.33, s.pbr("asphalt_02", 4.0, "#6d7378", rough=.22, key="road")); m = [s.plain("h" + c, c, .9) for c in ("#8d7f74", "#6f7a80", "#94897c", "#787068")]; w = s.plain("hw", "#20262c", .2)
     for i in range(9):
@@ -40,5 +41,6 @@ def build(s):
         else:
             s.box(x + .55, 14.40, -.3, x + 1.5, 14.5, 2.0, s.plain("hdoor%d" % (i % 4), ("#3a4a44", "#5a3b2c", "#2f3a4a", "#4a4036")[i % 4], .6)); [(s.box(x + 2.0 + 1.35 * k - .08, 14.44, .72, x + 2.98 + 1.35 * k, 14.5, 2.5, tr), s.box(x + 2.0 + 1.35 * k, 14.42, .8, x + 2.9 + 1.35 * k, 14.46, 2.42, w)) for k in range(2)]
     s.put("street_lamp_01", -1.6, 5.0, -.18, h=4.6); s.put("covered_car", 3.6, 6.9, -.33, rz=92, h=1.45)
+    s.layers["street"] = s.layers["back"][n0:]; del s.layers["back"][n0:]          # a layer of its own: the window frames keep clean edges when the camera moves
     s.world("#aebccb", 1.0, "sky", seen=.9); s.lamp("day", (2.5, 9.5, 5.5), 950, "#cfdcea", size=4, kind="AREA", to=(0, 0, 0))
     [s.lamp("win", (x, 2.72, 1.75), 36, "#c9d8e8", size=1.6, kind="AREA", to=(x - .3, -1.5, .7)) for x in (-1.95, 1.25)]      # the soft daylight that the windows let in

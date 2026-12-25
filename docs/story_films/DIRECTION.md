@@ -78,3 +78,7 @@ does the picture show what the voice says at that second? anything of section 1?
 10. **No thing from another time.** A smartphone on a desk of the 1990s, a flat screen in 1908: look at every `Thing` with the year of the scene in mind.
 11. **Close faces:** aim a little beside the head (`aim=(.24, 0)`), so that the back of the head stays in the picture, and keep the light on the face soft (a screen ≤ .5): there is no face, only a form, and too much light makes it a white patch.
 12. **A dark establishing shot** still needs a rim of light on the person: more moon or street light, not more lamp.
+13. **Cut the voice in the breaths.** After the cut list is written: `build.py voice <film>`, then `pipeline/film3d/hear.py <film>` (python with faster_whisper) prints
+    every cut that lies inside a word or on a loud sound. Move the cut into the quiet place; a negative number between two pieces lets two breaths overlap.
+14. **A place outside a window has a layer of its own** (`s.layers["street"] = …`, end of `sets/cafe_window.py`): else the window frame and the curtain tear when the camera moves.
+15. **`focus` as a number is the distance at the start of the shot**; the sharp plane stays there when the camera pushes in. For small things (a screen, a letter) give the point: `focus=(x, y, z)`.

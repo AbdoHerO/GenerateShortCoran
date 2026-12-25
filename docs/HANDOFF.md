@@ -417,6 +417,13 @@ works, the 5 styles).
 
 ---
 
+### 8.7 Story films for YouTube's Videos tab (owner request 2026-12-25): films `k01`–`k08`
+Eight more recorded stories (horror, crime, a hacker, a fantastic tale) → one **16:9 film** each, 4 to 30 minutes, original voice, no running captions, real 3D places
+(Blender) with live faceless 3D actors, drafts on the Creative Hub. This is another engine than the first horror batch (`j01`–`j17`): `pipeline/film3d/`.
+- Skill: `.claude/skills/story-films`. State and how to go on: `docs/story_films/STATUS.md`. Direction rules: `DIRECTION.md`; engine: `ENGINE.md`; benchmark: `BENCHMARK.md`.
+- Each film = `pipeline/film3d/films/<id>.py` (cuts, shots, sounds, labels), its places in `pipeline/film3d/sets/`, its texts in `pipeline/film3d/copy/<id>.json`.
+- Never in the repo: the recordings, transcripts, rendered places and the Drive link (`media/`, `data/`, `out/`).
+
 ## 9. Creative Hub (the owner's media library)
 
 - **Web:** `https://creatives.abdocloud.com`.
