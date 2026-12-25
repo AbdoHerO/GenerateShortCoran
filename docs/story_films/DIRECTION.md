@@ -82,3 +82,8 @@ does the picture show what the voice says at that second? anything of section 1?
     every cut that lies inside a word or on a loud sound. Move the cut into the quiet place; a negative number between two pieces lets two breaths overlap.
 14. **A place outside a window has a layer of its own** (`s.layers["street"] = …`, end of `sets/cafe_window.py`): else the window frame and the curtain tear when the camera moves.
 15. **`focus` as a number is the distance at the start of the shot**; the sharp plane stays there when the camera pushes in. For small things (a screen, a letter) give the point: `focus=(x, y, z)`.
+16. **The camera leaves the picture's place: how far?** After the places are baked run `tear.py <film> --fix`: it finds the shots where the picture is pulled out like rubber or
+    ends in black, shortens the way of the camera and narrows the lens instead. Then look at those shots again: somebody may now be hidden behind a trunk or a pillar.
+17. **Fog hides more than one thinks.** `haze` .03–.05 for a thick fog in a forest, .06 at most; people 6 m away must keep their colours, and moonlight (`moon` .7–.95) gives them an edge.
+18. **A face against a window** gets light back from the room (`look=dict(bounce=.07)`, the default); more for a dark face in a bright picture, 0 for a pure silhouette.
+19. **Seats:** the hip 25 cm behind the front edge of the sofa, or the shins disappear in it; a book on the lap lies 6 cm above the thighs.
