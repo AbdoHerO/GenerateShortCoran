@@ -36,7 +36,7 @@ A = ROOT / "data" / "plates3d" / "_assets"
 OUT = ROOT / "data" / "film3d" / "plates"
 FW, FH, DENSITY = 1920, 1080, 0.8
 LIGHT = 0.6                                    # the light is computed at this part of the size, its forms and colours at full size
-SAMPLES = int(os.environ.get("SPP", 20))
+SAMPLES = int(os.environ.get("SPP", 16))
 rad = math.radians
 
 
@@ -351,7 +351,7 @@ class Set:
             if layer == "sky":
                 P, G, rgb = self._render(d / "_.exr", W // 2, H // 2, 4, transparent=False); g = next(k for k in G if G[k].max() > 0); put(f"sky_{g}", G[g].astype(np.float16)); info = {"groups": [g], "w": W // 2, "h": H // 2, "sky": True}
                 (d / "sky.json").write_text(json.dumps(info)); kept.append("sky"); continue
-            cy = self.sc.cycles; cy.max_bounces, cy.use_adaptive_sampling = 0, False; P, _, rgb = self._render(d / "_.exr", W, H, 6); cy.max_bounces, cy.use_adaptive_sampling = 5, True; al = P["Combined"]["A"]
+            cy = self.sc.cycles; on = [o for o in self.sc.objects if o.type == "LIGHT" and not o.hide_render]; [setattr(o, "hide_render", True) for o in on]; cy.max_bounces, cy.use_adaptive_sampling = 0, False; P, _, rgb = self._render(d / "_.exr", W, H, 6); cy.max_bounces, cy.use_adaptive_sampling = 5, True; [setattr(o, "hide_render", False) for o in on]; al = P["Combined"]["A"]
             if not (al > .02).any():
                 (d / f"{layer}.json").write_text("null"); print(f"{shot} {layer}: not in the frame", flush=True); continue
             ab, no = rgb("Denoising Albedo"), rgb("Denoising Normal"); z = (rgb("Position") - np.array(p, np.float32)) @ np.array(f, np.float32); good = (al > .98) & (z > .03); used = []; t1 = time.time()
