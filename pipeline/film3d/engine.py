@@ -83,11 +83,11 @@ float still(int k, vec3 q, float rnd){ vec4 c = Lm[k] * vec4(q, 1); if (c.w <= 0
   for (int i = 0; i < 6; i++) { vec2 e = u + R * K6[i]; float m = Lt[k] == 0 ? texture(D0, e).r : Lt[k] == 1 ? texture(D1, e).r : texture(D2, e).r; s += step(d - .05, m); } return s / 6.; }
 void main(){
   vec4 tx = hasT > 0 ? texture(T, uv) : vec4(1); if (cut > 0 && tx.a < .45) discard;
-  vec3 a = (hasT > 0 ? pow(tx.rgb, vec3(2.2)) : vec3(1)) * col, V = normalize(cp - w), n = normalize(N); if (!gl_FrontFacing) n = -n; vec3 G = normalize(cross(dFdx(w), dFdy(w))); if (dot(G, V) < 0.) G = -G; n = normalize(mix(G, n, smoothstep(.25, .85, dot(n, G))));     /* a robe that swings: its normals turn with the bones and may look away, the face of the cloth does not */ float r = hash(gl_FragCoord.xy + fract(w.xy));
+  vec3 a = (hasT > 0 ? pow(tx.rgb, vec3(2.2)) : vec3(1)) * col, V = normalize(cp - w), n = normalize(N); if (!gl_FrontFacing) n = -n; vec3 G = cross(dFdx(w), dFdy(w)); float gg = dot(G, G); G = gg > 1e-24 ? G / sqrt(gg) : n;          /* a sliver thinner than a pixel has no face: without this test it burns as a white spot */ if (dot(G, V) < 0.) G = -G; n = normalize(mix(G, n, smoothstep(.25, .85, dot(n, G))));     /* a robe that swings: its normals turn with the bones and may look away, the face of the cloth does not */ float r = hash(gl_FragCoord.xy + fract(w.xy));
   if (emit > 0.) { o = vec4(a * emit, 1); return; }
   vec3 e = sh[0] * .886227 + (sh[1] * n.y + sh[2] * n.z + sh[3] * n.x) * 1.023328 + (sh[4] * n.x * n.y + sh[5] * n.y * n.z + sh[7] * n.x * n.z) * .858086 + sh[6] * .247708 * (3. * n.z * n.z - 1.) + sh[8] * .429043 * (n.x * n.x - n.y * n.y);
   float ao = mix(.45, 1., smoothstep(0., .5, w.z - ground)) * (n.z < 0. ? 1. + .35 * n.z : 1.);
-  vec3 c = max(e, vec3(0)) * .3183 * a * ao; float ro = clamp(rough, .15, 1.), gl = 2. / (ro * ro * ro * ro) - 2.;
+  vec3 c = max(e, vec3(0)) * .3183 * a * ao; float ro = clamp(rough, .30, 1.)       /* lower: the mirror of a bulb becomes one burning pixel */, gl = 2. / (ro * ro * ro * ro) - 2.;
   float s[2]; s[0] = nS > 0 ? sh1(S0, 0, w + n * .035, r) : 1.; s[1] = nS > 1 ? sh1(S1, 1, w + n * .035, r) : 1.;
   for (int k = 0; k < nL; k++) {
     vec3 l; float E;
@@ -99,6 +99,7 @@ void main(){
     c += Lc[k] * E * v * (a * f * .3183 * (kind < .5 ? mix(vec3(1.), vec3(1.25, .92, .82), 1. - smoothstep(-.1, .45, nl)) : vec3(1)) + sp);
   }
   float rim = pow(1. - max(dot(n, V), 0.), 3.); c += max(e, vec3(0)) * .3183 * rim * (kind > .5 && kind < 1.5 ? .10 : .05);
+  if (!(dot(c, vec3(1)) < 1e6)) c = a * .02;
   o = vec4(c, 1);
 }"""
 VS_DEP = HEAD + "in vec3 p; uniform mat4 VP; uniform mat4 X; uniform vec3 lp; out float d; void main(){ vec4 w = X * vec4(p, 1); d = distance(w.xyz, lp); gl_Position = VP * w; }"

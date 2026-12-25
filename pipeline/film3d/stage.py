@@ -421,6 +421,7 @@ if __name__ == "__main__":
     clay = "--clay" in rest; rest = [r for r in rest if r != "--clay"]
     t0 = time.time(); S = Set(name); print(f"built {time.time() - t0:.0f}s, groups {S.groups}, layers {list(S.layers)}", flush=True)
     if mode == "look":
+        Path("/proc/self/oom_score_adj").write_text("600")        # when the memory is full, a quick look dies, not the drawing
         Path(rest[0]).mkdir(parents=True, exist_ok=True)
         for s in rest[1:] or list(S.m.SHOTS):
             t0 = time.time(); S.look(s, rest[0], lv, clay=clay); print(s, f"{time.time() - t0:.0f}s", flush=True)

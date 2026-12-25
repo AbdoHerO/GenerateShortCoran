@@ -30,6 +30,14 @@ def ball(s):
     lathe(s, [(.001, 0), (.20, .01), (.255, .06), (.26, .12), (.20, .19), (.02, .215), (.001, .205)], (0, 0, 0), s.plain("silk8", "#8d2430", .5)); lathe(s, [(.256, .08), (.264, .09), (.256, .10)], (0, 0, 0), s.plain("gold8", "#c08a34", .35, .8)); lathe(s, [(.03, .19), (.035, .215), (.001, .225)], (0, 0, 0), s.plain("gold8", "#c08a34", .35, .8))
 
 
+def wax(s):
+    """A candle .2 m high that stands on a tin dish, with runs of wax."""
+    from kit_k08 import lathe
+    lathe(s, [(.001, 0), (.050, 0), (.058, .010), (.052, .010), (.044, .004), (.001, .004)], (0, 0, 0), s.plain("dish8", "#7a6a50", .4, .7)); lathe(s, [(.032, .003), (.027, .010), (.0245, .03), (.024, .185), (.022, .196), (.012, .192), (.001, .190)], (0, 0, 0), s.plain("wax8", "#e6d2a4", .45)); lathe(s, [(.0016, .188), (.0016, .204), (.0005, .205)], (0, 0, 0), s.plain("wick8", "#1c1410", .9))
+    for x, y, h in ((.024, .004, .11), (-.012, .021, .14), (.006, -.024, .08)):
+        lathe(s, [(.004, h), (.0052, h + .012), (.003, h + .03), (.002, .19)], (x, y, 0), s.plain("wax8", "#e6d2a4", .45))
+
+
 def headcloth(s):
     """A wound head cloth (sits on a head: origin at its middle)."""
     r = np.random.default_rng(3); c = s.plain("cloth8", "#d9cba8", .9)
@@ -41,7 +49,7 @@ def headcloth(s):
 
 
 
-THINGS = {"k08_door": door, "k08_cushion": ball, "k08_turban": headcloth}
+THINGS = {"k08_door": door, "k08_cushion": ball, "k08_turban": headcloth, "k08_candle": wax}
 
 
 def things(force=False, only=None):

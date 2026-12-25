@@ -17,6 +17,8 @@ SHOTS = {
     "side": ((-1.95, .66, 1.16), (1.1, .14, .96), 38, 1.28),
     "close": ((-1.42, 2.05, 1.06), (-.22, .12, 1.02), 36, 1.28),
     "far": ((-7.5, 15.5, 2.0), (.6, .1, 1.05), 24, 1.25),
+    "ridge": ((6.5, -8.5, 4.2), (-8.0, 20.0, -2.0), 36, 1.25),       # from high behind: the small bench, the open land, the road and the town in the first light
+    "behind": ((1.35, -1.55, 1.48), (-1.09, 3.93, .64), 42, 1.28),   # behind the free half of the bench: he on the left, the empty place in the middle
 }
 PROBES = [(x, y) for x in (-2, 0, 1.8) for y in (-3, -.6, .8, 3, 8)] + [(-.4, .3)] + [(x, y) for x in (-10, -4, 2, 8) for y in (14, 24, 29.5)] + [(x, y, 2.7) for x in (-20, -10, -3, 3, 10, 20) for y in (33, 36)] + [(3, -6), (6, -10), (9, -16)]
 CENTRE, RADIUS = [0, 14, 2], 26.0

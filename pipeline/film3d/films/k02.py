@@ -5,6 +5,7 @@ from pictures import *
 from script import *
 from texts import *
 from voice import Cut
+from PIL import ImageFilter
 
 # left out: how a jammer is made, a drug scene, a sentence on a dealer, claims about the control of a state, a threat with gore, the channel's greeting and end
 CUT = Cut([(415.84, 423.7), .5, (754.4, 768.66), 4.12, (157.78, 392.12), -.12, (401.75, 623.5), .7, (637.9, 861.9), .5, (867.7, 1085.98), .02, (1095.4, 1106.36), -.06, (1112.5, 1148.1), .1, (1153.8, 1179.4)], lead=1.34)      # cut in the breaths (hear.py); a negative number lets two breaths overlap
@@ -33,6 +34,18 @@ AMB, TOM, MAN = "man_shirt", "man_jacket", "man_shirt4"
 OFF = lambda t: ("blk", lambda: Image.new("RGB", (8, 8), (2, 2, 3)))   # noqa: E731
 CODE = "7F-3A-9C-04\nK2-E8-51-BD\n0A-6F-D7-1C"
 CARDS = lambda k: (lambda t: (f"card{k}", lambda: card(k)))   # noqa: E731
+
+
+def photo_back(seed=3):
+    """The back of a photograph: the picture itself is never shown, only that somebody marked it with a red pencil."""
+    def mk():
+        r = np.random.default_rng(seed); W, H = 900, 640; im = paper(W, H, (222, 214, 198), seed, .12).copy(); f = font("text", 34); w = Image.new("L", (1400, 1400), 0); q = ImageDraw.Draw(w)
+        [q.text((x + (y // 90 % 2) * 120, y), "PHOTO PAPER", font=f, fill=80) for y in range(0, 1400, 90) for x in range(-100, 1400, 280)]; im.paste((160, 150, 136), (0, 0), w.rotate(28).crop((250, 380, 250 + W, 380 + H)))
+        ink = Image.new("L", (W, H), 0); q = ImageDraw.Draw(ink); a = np.arange(0, 128) / 20
+        for k in range(3):
+            q.line([tuple(v) for v in np.stack([450 + (210 + 9 * k) * np.cos(a + k) + r.uniform(-3, 3, 128), 320 + (150 + 8 * k) * np.sin(a + k) + r.uniform(-3, 3, 128)], 1)], fill=220, width=7)
+        q.line([(330, 220), (572, 425)], fill=230, width=9); q.line([(565, 214), (336, 430)], fill=230, width=9); im.paste((150, 28, 24), (0, 0), ink.filter(ImageFilter.GaussianBlur(1.2))); return im
+    return lambda t: (f"photoback{seed}", mk)
 
 
 def enve(kind="back", col=(214, 200, 170), seed=3):
@@ -224,8 +237,8 @@ shots = [
     amb(509.3, "crt", pic=chat((.3, "him", "ظرفف مث لل"), (2.4, "him", "ههو نفسسه"), (4.6, "him", "صديقي ااختفى"), who="محادثة"), cam=Cam(push=.3, hand=.8), snd=[("typing", .2, 5.6, .8), ("heartbeat", 0, 6, .4)]),
     hotel(516.2, "desk", people=[], books=False, chairs=False, lv={"ceil": 0, "lamp": 0, "neon": .5}, things=[Thing("wood_chair", at=(.62, 1.35, 0), rz=205), Thing("notebook", at=(.62, 2.02, .76), rz=6, pics={"face": terminal("log", col=(255, 190, 90), seed=64, rate=1.2)}, emit={"face": 4})], cam=Cam(push=.45), focus=2.6, snd=[("tension", 0, None, .5), ("drips", 0, None, .3)]),
     amb(520.4, "face", look=[(.6, (.9, .2, 1.4)), (3.0, (.3, 1.7, 1.1))], do="sit-calm", cam=Cam(push=.25, truck=.12), snd=[("breath", .5, 3.5, .5)]),
-    tab(525.6, "top", things=[flat("envelope", -.13, .07, .003, 14, tint={"face": (.75, .70, .62)}), flat("note", .06, .02, .003, -8, letter("C1-77-0E-4B\n9D-A2-F6-38\n5E-10-BB-62", size=(1000, 700), fs=112, font_="mono", old=.6, top=.22), s_=1.4)], cam=Cam(push=.14), snd=[("paper", .3, .8, .5), ("tension", 0, None, .4)]),
-    tab(533.7, "top", things=[flat("envelope", -.15, .08, .003, 14, tint={"face": (.75, .70, .62)}), flat("photo", .05, .02, .003, lambda t: -10 + 3 * ease(t / 3), s_=1.5, tint={"face": (.9, .86, .78)})], cam=Cam(push=.2, truck=.05), lamp=.7, snd=[("low_hit", .3, None, .7), ("heartbeat", .5, 6, .4)]),
+    tab(525.6, "top", things=[flat("envelope", -.13, .07, .003, 14, enve("back", (150, 122, 88)), tint={"face": (.9, .9, .9)}), flat("note", .06, .02, .003, -8, letter("C1-77-0E-4B\n9D-A2-F6-38\n5E-10-BB-62", size=(1000, 700), fs=112, font_="mono", old=.6, top=.22), s_=1.4)], cam=Cam(push=.14), snd=[("paper", .3, .8, .5), ("tension", 0, None, .4)]),
+    tab(533.7, "top", things=[flat("envelope", -.15, .08, .003, 14, enve("back", (150, 122, 88)), tint={"face": (.9, .9, .9)}), flat("photo", .05, .02, .003, lambda t: -10 + 3 * ease(t / 3), photo_back(), s_=1.5, tint={"face": (.8, .78, .74)})], cam=Cam(push=.2, truck=.05), lamp=.7, snd=[("low_hit", .3, None, .7), ("heartbeat", .5, 6, .4)]),
     hotel(539.4, "desk", people=[], books=False, chairs=False, lv={"ceil": 0, "lamp": 0, "table": lambda t: 1.0 if t < 1.4 else .0, "neon": .4}, things=[Thing("wood_chair", at=(.62, 1.35, 0), rz=205), Thing("notebook", at=(.62, 2.02, .76), rz=6, pics={"face": OFF})], cam=Cam(push=.2, start=(0, 0, .45)), focus=2.2, snd=[("switch", 1.3, None, .7), ("tension", 0, None, .5)]),
     tab(542.2, "low", things=[flat("letter", .03, .05, .002, 10, letter("لا تبحث أكثر", fs=170, rate=6, t0=-9, top=.34))], cam=Cam(push=.16), snd=[("paper", .4, 1.0, .5), ("tension", 0, None, .5)]),
     Shot(S(546.3) - .2, "server_hall", "aisle", cam=Cam(push=1.6), levels={"tube": .5, "tubeb": .4, "led1": 1, "led2": flicker(1, .5, 5)}, fog=.45, aperture=.6, focus=4.0, sound=[("servers", 0, None, .7), ("tension", 0, None, .4)]),

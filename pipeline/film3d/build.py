@@ -152,6 +152,7 @@ def check(film):
 
 def sheet(film, path, a):
     from PIL import Image, ImageDraw
+    Path("/proc/self/oom_score_adj").write_text("600")            # when the memory is full, a quick look dies, not the drawing
     F = load(film); per = int(a[a.index("--per") + 1]) if "--per" in a else 1; im = []
     for i in pick(a, F):
         q = F.shots[i]
@@ -197,5 +198,14 @@ if __name__ == "__main__":
     mode, film, *a = sys.argv[1:]
     if mode == "frames" and "--jobs" in a:
         n = int(a[a.index("--jobs") + 1]); d = out(film) / "shots"; [f.unlink() for f in d.glob("*.lock") if not Path(f"/proc/{f.read_text() or 0}").exists()]; k = a.index("--jobs"); rest = a[:k] + a[k + 2:]
-        P = [subprocess.Popen([sys.executable, "-X", "utf8", __file__, "frames", film, *rest]) for _ in range(n)]; r = [p.wait() for p in P]; print("FRAMES", film, "OK" if not any(r) else f"FAILED {r}", flush=True); sys.exit(any(r))
+        go = lambda: subprocess.Popen([sys.executable, "-X", "utf8", __file__, "frames", film, *rest]); P = [go() for _ in range(n)]; r = []; again = 0   # noqa: E731
+        while P:                                                  # a worker that the system stopped (memory) starts again and draws its shot anew
+            time.sleep(2)
+            for p in [p for p in P if p.poll() is not None]:
+                P.remove(p)
+                if p.returncode < 0 and again < 12:
+                    again += 1; [f.unlink() for f in d.glob("*.lock") if f.read_text() == str(p.pid)]; print(f"a worker was stopped ({p.returncode}): starts again", flush=True); time.sleep(20); P.append(go())
+                else:
+                    r.append(p.returncode)
+        print("FRAMES", film, "OK" if not any(r) else f"FAILED {r}", flush=True); sys.exit(any(r))
     dict(frames=lambda: frames(film, a), check=lambda: sys.exit(not check(film)), names=lambda: print(*(names(film) or ['NAMES OK']), sep=chr(10)), sheet=lambda: sheet(film, a[0], a), voice=lambda: voice(film), join=lambda: join(film, a), sample=lambda: sample(film, a))[mode]()
