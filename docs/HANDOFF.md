@@ -493,7 +493,8 @@ works, the 5 styles).
   - **Horror stories and more true stories as desktop films (owner, 2026-12-24):** 16:9 only, for YouTube, ids `j01`–`j17`, one film per story of six recordings.
     State, steps, titles: `docs/podcast_reels/HORROR_PRODUCTION.md`; direction: `HORROR_STORYBOARD.md`. All 17 are drafts since 25 Dec 2026;
     j03, j07, j08, j11 and j15 are on YouTube's calendar 8–12 Jan 2027 at 18:00 UTC
-    (`plan-2027-01-08_2027-01-12_stories.json`); the other twelve wait for the owner (`HORROR_REVIEW.md`). The 18:00 slot is free again from 13 Jan.
+    (`plan-2027-01-08_2027-01-12_stories.json`), j13, j17, j10 and j12 on 13–16 Jan, j14, j06, j01, j02, j04, j09, j05 and j16 on 17–24 Jan (one plan file per group). The owner chose to publish them before the review;
+    the open questions are in `HORROR_REVIEW.md`. The 18:00 slot is free again from 25 Jan.
 - **Problems:**
   - 401: the token is wrong. Stop and tell the owner.
   - 403: not allowed. Report what was refused.

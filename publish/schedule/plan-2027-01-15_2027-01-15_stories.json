@@ -1,0 +1,32 @@
+{
+ "summary": {
+  "from": "2027-01-15",
+  "to": "2027-01-15",
+  "slot_utc": "18:00",
+  "stories": 1,
+  "note": "True stories, one a day: desktop film on YouTube, reel (if the story has one) on Facebook, Instagram, TikTok and YouTube Shorts (owner, 2026-12-24)."
+ },
+ "items": [
+  {
+   "at": "2027-01-15T18:00:00+00:00",
+   "story": "j10",
+   "film": "j10w",
+   "ledger_key": "j10w@v2",
+   "creative_id": "cmy2whl6a077t0utjowbdo7xl",
+   "name": "قصص حقيقية - وشاية عند الخليفة - j10w - v2",
+   "title": "وشاية عند الخليفة",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  }
+ ]
+}
