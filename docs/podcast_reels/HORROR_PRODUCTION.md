@@ -3,6 +3,9 @@
 Owner request 2026-12-24. Six recordings of a storyteller (owner's Drive folder; the link stays out of this public repo) → one **desktop film (16:9)** each for
 YouTube's Videos tab, with the original voice, animated scenes, quiet self-made sound effects, the brand, and Creative Hub **drafts**. No reels.
 
+**Finished on 25 Dec 2026: the 17 films are drafts on the Creative Hub** (no reels). Nothing is scheduled. What the owner has to decide or hear first: `HORROR_REVIEW.md`. To correct a film: change its
+storyboard, let `tales_verify.py` pass, build it again (only the changed pieces are drawn) and upload it as « - v2 ».
+
 Each recording holds one to four stories told one after the other, so there is **one film per story**: the horror story of each recording in the series « قصص رعب »
 (j01–j06), the others in the series « قصص حقيقية » as extra desktop films (j07–j17). The owner can still ask for one video per recording: the films of a recording then
 only need to be joined. State of every id: `python pipeline/tales_progress.py`; what is on the Hub: `publish/ledger_podcast_reels.json`.

@@ -147,6 +147,7 @@ The owner wants the production to run without stopping and without their action:
 ## Horror stories told by a narrator: desktop films (owner request 2026-12-24)
 - Six recordings → one **16:9 film each for YouTube**, no reels, original voice, animated scenes, quiet synthesised sound effects (no music), Creative Hub drafts.
   Ids `j01`–`j17` (one film per story told). Read `docs/podcast_reels/HORROR_PRODUCTION.md` (state, steps) and `HORROR_STORYBOARD.md` (direction: jinn and the unseen are never drawn).
+- **Finished on 25 Dec 2026:** 17 films, all Creative Hub drafts. Publishing waits for the owner: `docs/podcast_reels/HORROR_REVIEW.md` (scholar questions, decisions, captions to hear).
 - Usage rule for this job: stop the token work at **90 %** of the five-hour window and resume at the reset + 1 minute. The owner's API credit is used
   first (text requests only), then the subscription; the key is never written anywhere in the repo.
 

@@ -1,8 +1,8 @@
-# True stories: progress (generated 2026-12-25 08:11 UTC by `pipeline/tales_progress.py`)
+# True stories: progress (generated 2026-12-25 08:51 UTC by `pipeline/tales_progress.py`)
 
 `built` counts films on this machine (out/ is not committed); `draft` = uploaded to Creative Hub (`publish/ledger_podcast_reels.json`).
 
-**Totals:** stories 53 · accurate words 53 · storyboards PASSED 53 · texts 53 · films built here 83 · uploaded 88 of 106
+**Totals:** stories 53 · accurate words 53 · storyboards PASSED 53 · texts 53 · films built here 84 · uploaded 89 of 106
 
 | id | title | desktop | reel | style | words | gate | texts | desktop film | reel |
 |---|---|---|---|---|---|---|---|---|---|
@@ -42,7 +42,7 @@
 | j09 | الذبابة والساعة | 302 s | 302 s | diorama_3d | yes | PASSED | yes | draft | - |
 | j10 | وشاية عند الخليفة | 342 s | 342 s | shadow_play | yes | PASSED | yes | draft | - |
 | j04 | رحلة جني من الشام | 307 s | 307 s | cinematic_25d | yes | PASSED | yes | draft | - |
-| j16 | قصاص الأثر | 1218 s | 1218 s | diorama_3d | yes | PASSED | yes | - | - |
+| j16 | قصاص الأثر | 1218 s | 1218 s | diorama_3d | yes | PASSED | yes | draft | - |
 | j17 | أسير في الجب | 426 s | 426 s | shadow_play | yes | PASSED | yes | draft | - |
 | e01 | جرة العجوز | 114 s | 114 s | shadow_play | yes | PASSED | yes | draft v2 | draft v2 |
 | e02 | تحت سور النيل | 81 s | 81 s | cinematic_25d | yes | PASSED | yes | draft | draft |
