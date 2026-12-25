@@ -9,7 +9,7 @@ PROBES = [(x, y) for x in (-1, .5) for y in (-6, -3, 0, 3, 7, 12)]
 def build(s):
     s.box(-2.4, -14, -.2, 2.4, 40, 0, s.pbr("asphalt_02", 3.0, "#6d6d72", rough=.34, key="wet", bump=.9)); b1, b2 = s.pbr("brick_wall_10", 2.4, "#a08a80"), s.pbr("brick_wall_10", 2.4, "#8b8690", key="bw2")
     s.wall((2.2, -14), (2.2, 22), 9, b1, holes=[(14.2, 15.1, 1.55, 2.35)]); s.wall((-2.2, 22), (-2.2, -14), 9, b2); s.box(-9, 30, 0, 9, 30.4, 11, s.pbr("brick_wall_10", 2.4, "#6f6a6c", key="bw3"))
-    window(s, .2, 1.1, 1.55, 2.35, 2.2, axis="y", frame="#d0c8b8", bars=1); s.box(2.33, -.6, 1.0, 4.4, -.5, 3.0, s.plain("bath", "#d8d3c4", .6)); s.box(4.3, -.6, 1.0, 4.4, 2, 3.0, s.plain("bath", "#d8d3c4", .6)); s.lamp("inside", (3.3, .65, 2.6), 130, "#ffd9a6", size=.2)
+    window(s, .2, 1.1, 1.55, 2.35, 2.2, axis="y", frame="#d0c8b8", bars=1, glass=True); s.box(2.33, -.6, 1.0, 4.4, -.5, 3.0, s.plain("bath", "#d8d3c4", .6)); s.box(4.3, -.6, 1.0, 4.4, 2, 3.0, s.plain("bath", "#d8d3c4", .6)); s.lamp("inside", (3.3, .65, 2.6), 130, "#ffd9a6", size=.2)
     r = np.random.default_rng(4); m = s.plain("iron2", "#20242a", .5, .6)
     for z in (3.0, 5.6):
         s.box(-2.1, 2, z, -1.2, 5.2, z + .05, m); [slab(s, (.03, .03, 1.0), (-1.2, 2 + .4 * i, z), 0, m) for i in range(9)]; s.box(-1.215, 2, z + .98, -1.185, 5.2, z + 1.02, m)

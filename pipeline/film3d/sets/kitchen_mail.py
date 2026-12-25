@@ -8,7 +8,7 @@ PROBES = [(x, y) for x in (-1.4, -.4, .7, 1.4) for y in (-1.3, -.4, .9)]
 
 def build(s):
     s.room(-2.3, -2.5, 2.3, 2.2, 2.6, wall="painted_plaster_wall", floor="floor_tiles_06", wall_tint="#8f9a8c", floor_tint="#c0b8a6", holes={"n": [(1.2, 2.5, 1.05, 2.05)], "e": [(1.0, 1.9, 0, 2.05)]})
-    window(s, -1.1, .2, 1.05, 2.05, 2.2, bars=1); blinds(s, -1.05, .15, 1.1, 2.03, 2.16, down=.45); doorway(s, 2.36, .75, .9, 2.05, axis="y")
+    window(s, -1.1, .2, 1.05, 2.05, 2.2, bars=1, glass=True); blinds(s, -1.05, .15, 1.1, 2.03, 2.16, down=.45); doorway(s, 2.36, .75, .9, 2.05, axis="y")
     w = s.pbr("rough_wood", 1.2, "#c29668", key="kt"); slab(s, (1.25, .8, .035), (.05, .25, .715), 0, w, "table", .008); [slab(s, (.05, .05, .715), (.05 + x, .25 + y, 0), 0, w, "table", .004) for x in (-.55, .55) for y in (-.33, .33)]
     c = s.plain("cab", "#5d6b64", .5); k = s.plain("knob", "#b79a5a", .3, .8); s.box(-2.2, 1.6, .08, 1.7, 2.18, .88, c); s.box(-2.25, 1.56, .88, 1.75, 2.18, .915, s.pbr("concrete_floor_painted", 1.5, "#8b857a", rough=.3, key="ctop"), bevel=.006)
     for i in range(7):

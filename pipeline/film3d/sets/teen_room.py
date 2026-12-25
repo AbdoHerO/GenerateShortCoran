@@ -13,7 +13,7 @@ PROBES = [(x, y) for x in (-1.3, -.3, .7, 1.5) for y in (-1.7, -.6, .5, 1.2)]
 
 def build(s):
     s.room(-2.1, -2.3, 2.1, 2.2, 2.6, wall="painted_plaster_wall", floor="herringbone_parquet", wall_tint="#a9b7a6", floor_tint="#c9a37a", holes={"e": [(1.0, 2.5, .95, 2.15)], "s": [(2.55, 3.45, 0, 2.05)]})
-    window(s, -.3, 1.2, .95, 2.15, 2.1, axis="y", bars=1); curtain(s, -.62, -.12, .3, 2.35, 2.0, s.pbr("rough_linen", .8, "#c98a4a"), axis="y", seed=2, folds=5); curtain(s, 1.02, 1.5, .3, 2.35, 2.0, s.pbr("rough_linen", .8, "#c98a4a"), axis="y", seed=4, folds=5)
+    window(s, -.3, 1.2, .95, 2.15, 2.1, axis="y", bars=1, glass=True); curtain(s, -.62, -.12, .3, 2.35, 2.0, s.pbr("rough_linen", .8, "#c98a4a"), axis="y", seed=2, folds=5); curtain(s, 1.02, 1.5, .3, 2.35, 2.0, s.pbr("rough_linen", .8, "#c98a4a"), axis="y", seed=4, folds=5)
     doorway(s, -.9, -2.36, .9, 2.05)
     wood = s.pbr("rough_wood", 1.3, "#c79b6b", key="deskw"); slab(s, (1.5, .68, .035), (.15, 1.82, .725), 0, wood, "desk", .006); [slab(s, (.035, .62, .725), (.15 + x, 1.82, 0), 0, wood, "desk", .004) for x in (-.72, .72)]; slab(s, (1.44, .02, .5), (.15, 2.12, .2), 0, wood, "desk")
     crt(s, "crt", .12, 1.72, .76, 0, "crt"); keyboard(s, .10, 1.58, .76, 0, "#cfc7b0"); slab(s, (.42, .40, .10), (.62, 1.86, .76), 4, s.plain("pc", "#b9b09a", .55), "desk", .008)

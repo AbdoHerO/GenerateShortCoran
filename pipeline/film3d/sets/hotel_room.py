@@ -12,7 +12,7 @@ def bed(s, x0, y0, col, seed):
 
 def build(s):
     s.room(-2.7, -2.9, 2.7, 2.5, 2.55, wall="painted_plaster_wall", floor="dirty_carpet", wall_tint="#a08f76", floor_tint="#7d4a40", holes={"n": [(2.3, 4.6, .95, 2.15)], "s": [(2.35, 3.25, 0, 2.05)]})
-    window(s, -.4, 1.9, .95, 2.15, 2.5, frame="#3a3a3a", bars=1); curtain(s, -.95, -.25, .3, 2.4, 2.4, s.pbr("rough_linen", .8, "#7a3f36", key="hc"), folds=6, seed=3); curtain(s, 1.75, 2.45, .3, 2.4, 2.4, s.pbr("rough_linen", .8, "#7a3f36", key="hc"), folds=6, seed=6); doorway(s, .1, -2.96, .9, 2.05)
+    window(s, -.4, 1.9, .95, 2.15, 2.5, frame="#3a3a3a", bars=1, glass=True); curtain(s, -.95, -.25, .3, 2.4, 2.4, s.pbr("rough_linen", .8, "#7a3f36", key="hc"), folds=6, seed=3); curtain(s, 1.75, 2.45, .3, 2.4, 2.4, s.pbr("rough_linen", .8, "#7a3f36", key="hc"), folds=6, seed=6); doorway(s, .1, -2.96, .9, 2.05)
     w = s.pbr("dark_wooden_planks", 1.2, "#a37c58", key="hdesk"); slab(s, (1.7, .62, .035), (.75, 2.08, .725), 0, w, "desk", .006); [slab(s, (.035, .56, .725), (.75 + x, 2.08, 0), 0, w, "desk", .004) for x in (-.82, .82)]
     bed(s, -2.55, -2.75, "#5c6a78", 4); bed(s, -1.15 + .0, -2.75, "#5c6a78", 9) if False else bed(s, 1.45, -2.75, "#5c6a78", 9)
     slab(s, (.42, .38, .5), (-1.1, -2.6, 0), 0, w, bevel=.006); s.put("desk_lamp_arm_01", -1.1, -2.62, .5, rz=200, h=.42); s.lamp("lamp", (-1.1, -2.45, .92), 7, "#ffb46a", size=.06)

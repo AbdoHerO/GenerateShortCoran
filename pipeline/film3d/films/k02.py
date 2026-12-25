@@ -35,6 +35,19 @@ CODE = "7F-3A-9C-04\nK2-E8-51-BD\n0A-6F-D7-1C"
 CARDS = lambda k: (lambda t: (f"card{k}", lambda: card(k)))   # noqa: E731
 
 
+def enve(kind="back", col=(214, 200, 170), seed=3):
+    """An envelope: its back with the flap, or its front with a stamp and an address nobody can read."""
+    def mk():
+        W, H = 900, 600; im = paper(W, H, col, seed, .25).copy(); d = ImageDraw.Draw(im); ln = tuple(int(v * .55) for v in col); li = tuple(min(255, int(v * 1.08)) for v in col)
+        if kind == "back":
+            [d.line(q, fill=ln, width=7) for q in (((0, H), (W * .42, H * .45)), ((W, H), (W * .58, H * .45)), ((0, 4), (W / 2, H * .60)), ((W, 4), (W / 2, H * .60)))]; [d.line(q, fill=li, width=3) for q in (((0, 12), (W / 2, H * .615)), ((W, 12), (W / 2, H * .615)))]
+        else:
+            r = np.random.default_rng(seed); d.rectangle((W - 190, 45, W - 50, 215), fill=((150, 60, 52), (56, 92, 130))[seed % 2], outline=(240, 236, 224), width=8); [d.arc((W - 330 + 14 * k, 70 + 6 * k, W - 170 + 14 * k, 210 + 6 * k), 0, 360, fill=(70, 66, 80), width=4) for k in range(2)]
+            [d.rounded_rectangle((300, 330 + 62 * k, 300 + int(r.uniform(180, 380)), 348 + 62 * k), 8, fill=(58, 60, 84)) for k in range(3)]
+        return im
+    return lambda t: (f"env{kind}{col}{seed}", mk)
+
+
 def card(k):
     """An identity card without a name: a grey head and bars."""
     c = ((150, 178, 190), (188, 170, 140), (160, 184, 150))[k]; im = Image.new("RGB", (600, 420), c); d = ImageDraw.Draw(im); d.rectangle((0, 0, 600, 70), fill=tuple(int(v * .45) for v in c)); d.rectangle((40, 110, 220, 340), fill=(214, 212, 204)); d.ellipse((90, 150, 170, 240), fill=(96, 98, 104)); d.pieslice((60, 240, 200, 420), 180, 360, fill=(96, 98, 104)); d.rectangle((40, 340, 220, 420), fill=c)
@@ -109,7 +122,7 @@ def hotel(x, view="desk", a=None, b=None, scr=None, scr2=None, lv=None, snd=(), 
 
 
 GREY = {"bulbs": .55, "sky": .8, "day": .8}
-WARM = {"bulbs": .8, "sky": (1.25, 1.10, .86), "day": (1.5, 1.22, .82)}
+WARM = {"bulbs": .8, "sky": (1.25, 1.10, .86), "day": (1.5, 1.22, .82), "win": (1.25, 1.02, .76)}
 SEAT_L, SEAT_R = (.10, 1.55), (1.40, 1.55)
 
 
@@ -199,11 +212,11 @@ shots = [
     Shot(S(467.8) - .2, "kitchen_mail", "wide", cam=Cam(push=.35), levels={"lamp": lambda t: 0.0 if t < 2.0 else 1.0, "fill": lambda t: .15 if t < 2 else 1.0, "hall": 1.2}, sound=[("insects", 0, None, .3), ("steps", .1, 2.6, .5), ("switch", 1.9, None, .7), ("paper", 3.4, .8, .5)], aperture=.5, fog=.35, focus="hero",
          actors=[Actor(HERO, at=(3.0, .75), face=-90, do=[(0, "walk", (1.05, .80)), (2.6, "hold-letter", {"face": -20})], hold={"hand_r": ("envelope", "letter")}, id="hero")]),
     Shot(S(474.0) - .2, "kitchen_mail", "table", cam=Cam(push=.3, truck=.1), levels={}, sound=[("room", 0, None, .6), ("paper", .4, 1.0, .6), ("paper", 2.4, 1.0, .5), ("tick", 0, None, .4)], aperture=.8, fog=.3, focus="hero", actors=[Actor(HERO, at=(.05, .93), face=0, do="sit-desk-read", id="hero", look=[(0, (.05, .2, .75))])],
-         things=[Thing("dining_chair", at=(.05, .95, 0), rz=0), flat("envelope", -.18, .20, .753, 12), flat("envelope", .02, .10, .754, -24, tint={"face": (1.2, 1.25, 1.35)}), flat("envelope", .22, .22, .753, 40, tint={"face": (1.3, 1.3, 1.3)}), flat("letter", .30, .02, .752, 8, letter("....", fs=30))]),
-    Shot(S(478.4) - .2, "kitchen_mail", "top", cam=Cam(push=.22), levels={}, sound=[("room", 0, None, .6), ("paper", .2, .8, .5), ("tension", .8, None, .5)], aperture=.9, focus="t", dist=.72, things=[Thing("envelope", at=(.02, .14, .753), tilt=(-90, 0), rz=8, tint={"face": (.75, .70, .62)}), flat("envelope", -.24, .30, .753, -30, tint={"face": (1.2, 1.25, 1.35)}), flat("envelope", .32, .32, .753, 24, tint={"face": (1.3, 1.3, 1.3)})]),
-    Shot(S(482.1) - .2, "kitchen_mail", "table", cam=Cam(start=(.25, -.05, .45), push=.25), levels={}, sound=[("room", 0, None, .6), ("paper", .1, 1.4, .7), ("paper", 3.6, .6, .4)], aperture=1.0, fog=.3, focus="hero", actors=[Actor(HERO, at=(.05, .93), face=0, do="sit-desk-read", id="hero", look=[(0, (.05, .2, .8))])],
-         things=[Thing("dining_chair", at=(.05, .95, 0), rz=0), Thing("envelope", at=(.03, .42, .95), tilt=(-35, 0), rz=4, tint={"face": (.75, .70, .62)}), Thing("note", at=lambda t: (.03 + .04 * noise(t, 2, 1.3), .40 - .10 * ease((t - 3.2) / 1.0), .93 - .175 * ease((t - 3.2) / 1.0)), tilt=lambda t: (-35 - 55 * ease((t - 3.4) / .8), 0), rz=lambda t: 30 * ease((t - 3.2) / 1.0), show=lambda t: t > 3.1)]),
-    Shot(S(488.2) - .2, "kitchen_mail", "top", cam=Cam(push=.40, zoom=(1, .72)), levels={}, sound=[("room", 0, None, .6), ("low_hit", .3, None, .6), ("tension", 0, None, .5)], aperture=.9, focus="t", dist=.72, things=[flat("note", .02, .15, .752, 6, letter(CODE, size=(1000, 700), fs=112, font_="mono", old=.6, top=.22, align="ra"), s_=1.7), flat("envelope", -.20, .30, .752, -18, tint={"face": (.75, .70, .62)})]),
+         things=[Thing("dining_chair", at=(.05, .95, 0), rz=0), flat("envelope", -.18, .20, .753, 12, enve("back", (150, 122, 88)), tint={"face": (.8, .8, .8)}), flat("envelope", .02, .10, .754, -24, enve("front", (196, 200, 206), 4), tint={"face": (.62, .62, .62)}), flat("envelope", .22, .22, .753, 40, enve("front", (208, 198, 174), 5), tint={"face": (.62, .62, .62)}), flat("letter", .30, .02, .752, 8, letter("....", fs=30), tint={"face": (.55, .55, .55)})]),
+    Shot(S(478.4) - .2, "kitchen_mail", "top", cam=Cam(push=.22), levels={}, sound=[("room", 0, None, .6), ("paper", .2, .8, .5), ("tension", .8, None, .5)], aperture=.9, focus="t", dist=.72, things=[flat("envelope", .02, .14, .753, 8, enve("back", (150, 122, 88)), tint={"face": (.8, .8, .8)}, s_=1.25), flat("envelope", -.24, .30, .753, -30, enve("front", (196, 200, 206), 4), tint={"face": (.62, .62, .62)}), flat("envelope", .32, .32, .753, 24, enve("front", (208, 198, 174), 5), tint={"face": (.62, .62, .62)})]),
+    Shot(S(482.1) - .2, "kitchen_mail", "table", cam=Cam(start=(.25, -.05, .45), push=.25), levels={}, sound=[("room", 0, None, .6), ("paper", .1, 1.4, .7), ("paper", 3.6, .6, .4)], aperture=1.0, fog=.3, focus="hero", actors=[Actor(HERO, at=(.05, .93), face=0, do="sit-phone-read", id="hero", look=[(0, (.05, .2, .8))])],
+         things=[Thing("dining_chair", at=(.05, .95, 0), rz=0), Thing("envelope", on=("hero", "hand_r", "sit-phone"), pics={"face": enve("back", (150, 122, 88))}, tint={"face": (.8, .8, .8)}), Thing("note", at=lambda t: (.03 + .04 * noise(t, 2, 1.3), .40 - .10 * ease((t - 3.2) / 1.0), .93 - .175 * ease((t - 3.2) / 1.0)), tilt=lambda t: (-35 - 55 * ease((t - 3.4) / .8), 0), rz=lambda t: 30 * ease((t - 3.2) / 1.0), show=lambda t: t > 3.1, tint={"face": (.6, .6, .6)})]),
+    Shot(S(488.2) - .2, "kitchen_mail", "top", cam=Cam(push=.40, zoom=(1, .72)), levels={}, sound=[("room", 0, None, .6), ("low_hit", .3, None, .6), ("tension", 0, None, .5)], aperture=.9, focus="t", dist=.72, things=[flat("note", .02, .15, .752, 6, letter(CODE, size=(1000, 700), fs=112, font_="mono", old=.3, top=.18, align="ra", col=(12, 10, 14)), s_=1.7, tint={"face": (.60, .60, .60)}), flat("envelope", -.20, .30, .752, -18, enve("back", (150, 122, 88)), tint={"face": (.8, .8, .8)})]),
     pc(493.1, "desk", mid=ERR, snd=[("typing", .1, 1.0, .6), ("beep", 1.0, None, .5)], cam=Cam(push=.25)),
     pc(497.6, "mid", mid=message("7F 3A 9C 04 K2 E8\n= ?", t0=.2, rate=14, fs=80, col=(190, 220, 255)), cam=Cam(push=.35), snd=[("typing", .1, 2.6, .6)]),
     # ---- the friend is gone

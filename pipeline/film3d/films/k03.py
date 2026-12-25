@@ -206,6 +206,7 @@ def on_map(x, pic, snd=(), cam=None, **k):
 flat = lambda n, x, y, z=.002, rz=0.0, pic=None, part="face", **k: Thing(n, at=(x, y, z), tilt=(-90, 0), rz=rz, pics={part: pic} if pic else {}, **k)   # noqa: E731
 hero = lambda at, face=0, do="stand-calm", **k: Actor(HERO, at=at, face=face, do=do, id="hero", **k)   # noqa: E731
 cap = lambda at, face=0, do="stand-calm", **k: Actor("man_hoodie_up", at=at, face=face, do=do, id="hero", **k)   # noqa: E731   the night walk: "a black jacket and a black cap"
+brown = lambda at, face=0, do="stand-calm", **k: Actor("k03_hero_hands", at=at, face=face, do=do, id="hero", **k)   # noqa: E731   the morning with the brown hands
 mom = lambda at, face=0, do="stand-calm", **k: Actor(MOM, at=at, face=face, do=do, id="mom", **k)   # noqa: E731
 friend = lambda at, face=0, do="stand-calm", **k: Actor(FRIEND, at=at, face=face, do=do, id="friend", **k)   # noqa: E731
 beard = lambda at, face=0, do="stand-calm", **k: Actor(BEARD, at=at, face=face, do=do, id="beard", tint=DARK_HAIR, scale=1.07, **k)   # noqa: E731
@@ -334,9 +335,9 @@ shots = hook + [
     court(504.4, "court", "dusk", actors=[hero((-.05, 3.95), 0, "sit-calm", lift=0, look=(-.3, 2.5, .3))], cam=Cam(start=(-.6, -.1, 1.2), push=.6)),
     bed(509.4, "clock", "dark", ck=clock(4, 17, jump=53), cam=Cam(push=.22), snd=[("tick", 0, 5, .6)]),
     sal(514.2, "wide", "dusk", actors=[hero(WS, 90, "sit-calm", lift=-.05, look=(-1.0, .3, .3)), mom((-.5, 1.42), 10, "sitting-talking", lift=-.05, look=(.55, 1.2, 1.1)), Actor("woman_scarf2", at=(.70, 1.42), face=-10, do="sitting-idle", lift=-.05, id="aunt", look=(-.5, 1.2, 1.1))], cam=Cam(push=.35), focus="hero"),
-    bed(523.5, "bed", "dawn", actors=[hero(BEDS, 90, "sit-bed-edge", lift=.05, look=(-.55, .6, .75), tint={"skin": (.62, .40, .27)})], cam=Cam(push=.3, aim=(0, .12)), snd=[("breath", 1.6, 3.0, .5), ("dread", 1.2, None, .4)]),
-    court(529.2, "tap", "day", actors=[hero((-2.02, .62), -90, "pickup-table", lean=12, look=(-2.6, .62, .7), tint={"skin": (.62, .40, .27)})], cam=Cam(push=.15, aim=(0, .12)), snd=[("splash", .3, 1.0, .5), ("splash", 1.8, 1.0, .5), ("drips", 0, None, .6)]),
-    sal(532.4, "door", "day", actors=[hero((.35, -.55), 60, "hold-letter", look=(.7, -.5, 1.2), tint={"skin": (.62, .40, .27)}), mom((1.22, -.75), -95, "confused", look=(.5, -.6, 1.2))], cam=Cam(push=.3), focus="mom"),
+    bed(523.5, "bed", "dawn", actors=[brown(BEDS, 90, "sit-bed-edge", lift=.05, look=(-.55, .6, .75))], cam=Cam(push=.3, aim=(0, .12)), snd=[("breath", 1.6, 3.0, .5), ("dread", 1.2, None, .4)]),
+    court(529.2, "tap", "day", actors=[brown((-2.02, .62), -90, "pickup-table", lean=12, look=(-2.6, .62, .7))], cam=Cam(push=.15, aim=(0, .12)), snd=[("splash", .3, 1.0, .5), ("splash", 1.8, 1.0, .5), ("drips", 0, None, .6)]),
+    sal(532.4, "door", "day", actors=[brown((.35, -.55), 60, "hold-letter", look=(.7, -.5, 1.2)), mom((1.22, -.75), -95, "confused", look=(.5, -.6, 1.2))], cam=Cam(push=.3), focus="mom"),
     sal(536.4, "tea", "day", actors=[mom(SM, 40, "sitting-idle", lift=-.05, look=(-.1, 1.35, 1.0)), hero(SH, 0, "sit-calm", lift=-.05, look=(-.1, .6, .5))], cam=Cam(push=.25), focus="mom"),
     sal(540.6, "wide", "dusk", actors=[mom((.55, -.35), 200, "idle-talkingphone", look=(.4, 1.2, 1.4)), hero(SH, 0, "sit-calm", lift=-.05, look=(.5, -.3, 1.3))], things=[CALL], cam=Cam(push=.25, start=(-.25, 0, .15)), focus="mom"),
     court(543.8, "gate", "dusk", gate=-86, actors=[faqih((.95, -4.3), 180, [(0, "walk-relaxed", (.55, -.6))])], cam=Cam(push=.2), snd=[("knock", 0, .6, .4), ("steps", .4, 3.0, .5)]),
@@ -426,14 +427,14 @@ shots = hook + [
     road(1076.2, "back", "dawn", actors=[hero((-.55, .95), 180, [(0, "stand-calm"), (1.6, "look-over-shoulder"), (4.4, "turn-right-90", {"face": 90})], look=[(.6, (2, .6, 1.4)), (2.8, (-3, -1, 1.4))])], cam=Cam(push=.3, hand=1.0), snd=[("breath", 0, 4.0, .6), ("heartbeat", .4, 5.0, .6)], focus="hero"),
     road(1083.2, "face", "dawn", actors=[hero(SEATB, 180, [(0, "sit-calm"), (3.0, "sit-calm")], lean=6, look=[(0, (1.0, 1.4, .9)), (5.2, (.0, 1.2, .5))])], cam=Cam(start=(.05, 0, .15), push=.3, hand=.8), snd=[("dread", 0, None, .6), ("cloth", 5.1, .8, .3), ("low_hit", 5.2, None, .5)], lv={"lamp": failing(1.0, seed=8), "sky": keys((0, .75), (4.8, .75), (5.7, .45))}, focus="hero"),
     road(1090.4, "campus", "dawn", actors=[hero((-1.2, -.2), 60, [(0, "run-look-back", (6.6, -6.5))])], cam=Cam(push=.4, hand=1.1), snd=[("run", 0, 4.0, .8), ("breath", .6, 4.0, .6)], focus="hero"),
-    road(1096.0, "bench", "dawn", actors=[hero((1.55, 2.2), 150, "tired-hunched", look=(1.6, 3, .1))], cam=Cam(start=(.55, -.1, 1.0), push=.3, hand=.6), snd=[("breath", 0, 5.0, .7), ("drips", 1.0, 3.0, .5)], focus="hero"),
+    road(1096.0, "bench", "dawn", actors=[hero((-1.0, 1.9), 115, "tired-hunched", look=(-.2, 2.2, .1))], cam=Cam(start=(.15, 0, .5), push=.3, hand=.6), snd=[("breath", 0, 5.0, .7), ("drips", 1.0, 3.0, .5)], focus="hero"),
     road(1102.4, "road", "dawn", cam=Cam(push=.6, zoom=(.9, .8)), focus=20.0, snd=[("dread", 0, None, .5), ("silence", .2, 1.2, 1)]),
     road(1107.2, "face", "dawn", actors=[], cam=Cam(push=.4, hand=.3), lv={"lamp": failing(1.0, seed=2)}, focus=(.35, .25, .6), snd=[("dread", 0, None, .4)]),
-    road(1112.4, "bench", "dawn", actors=[hero((1.55, 2.2), 150, [(0, "tired-kneeling")], look=(1.6, 3, .1))], cam=Cam(start=(.75, -.15, 1.5), push=.3, hand=.5), snd=[("breath", 0, 4, .5)], focus="hero"),
-    road(1119.2, "campus", "dawn", actors=[hero((.1, -1.0), 40, "sit-ground-crying")], cam=Cam(start=(.1, -.25, .3), push=.25), snd=[("cry", .2, 4, .3)], focus="hero"),
+    road(1112.4, "bench", "dawn", actors=[hero((-1.0, 1.9), 115, "tired-kneeling", look=(-.2, 2.2, .1))], cam=Cam(start=(.3, -.12, 1.3), push=.3, hand=.5), snd=[("breath", 0, 4, .5)], focus="hero"),
+    road(1119.2, "campus", "dawn", actors=[hero((1.1, -2.5), -105, "sit-ground-crying")], cam=Cam(start=(.1, -.05, .3), aim=(0, -.08), push=.3), snd=[("cry", .2, 4, .3)], focus="hero"),
     road(1132.2, "far", "dawn", actors=[hero((-.6, .85), 170, "sit-ground-crying", look=[(1.0, (1.0, .6, .9))])], cam=Cam(push=1.6), lv={"lamp": failing(1.0, seed=12)}, focus="hero", snd=[("dread", 0, None, .5)]),
     road(1139.4, "bench", "dawn", actors=[hero((1.0, 1.7), 90, "lie-side", lift=.02)], cam=Cam(start=(.5, -.2, .9), push=.2, hand=.2, roll=(0, 3)), fade=keys((0, 1), (1.2, 1), (3.6, .0)), snd=[("low_hit", .0, None, .7), ("heartbeat", .4, 3.2, .7)], focus="hero"),
-    road(1143.8, "face", "pale", actors=[hero((-.1, 1.0), 130, [(0, "lie-back"), (1.4, "laytoidle")], lift=.02)], cam=Cam(start=(-.1, -.1, 0), push=.15), fade=keys((0, 0), (1.4, 1)), snd=[("breath", .8, 4.0, .6)], focus="hero"),
+    road(1143.8, "face", "pale", actors=[hero((-.1, 1.0), 130, [(0, "lie-back"), (1.4, "laytoidle")], lift=.02)], cam=Cam(start=(-.1, .05, 0), aim=(0, .16), push=.12), fade=keys((0, 0), (1.4, 1)), snd=[("breath", .8, 4.0, .6)], focus="hero"),
     road(1150.2, "side", "pale", actors=[hero(SEATB, 180, "sit-calm", lean=8, look=(-.2, 2, .3))], cam=Cam(push=.2, start=(0, 0, .15)), focus="hero", snd=[("dread", 0, None, .35)]),
     road(1156.4, "close", "pale", actors=[hero(SEATB, 180, "sit-calm", look=[(0, (1.4, .7, 1.1)), (3.2, (-.3, 1.4, .3))])], cam=Cam(start=(-.05, 0, .1), push=.25), focus="hero"),
     # ---- the lorry
