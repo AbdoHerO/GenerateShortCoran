@@ -98,7 +98,14 @@ def build(s):
     for x in (-8.2, 6.8):
         pipes(s, [(np.array([(x, -14.9, 0), (x, -14.9, 4.6), (x, -14.6, 5.0), (x, -14.0, 5.1)]), np.array([.07, .05, .04, .035]))], iron2, n=12); o = s.box(x - .12, -14.2, 5.02, x + .12, -13.8, 5.06, None); s.glow(o, "street", "#ffc27a", 12); s.lamp("street", (x, -14.0, 4.95), 240, "#ffb566", size=.12, kind="SPOT", to=(x * .7, -14.0, 0), angle=140, blend=.8)
     for x0, x1, h, y in ((-30, -14, 8, -36), (-12, 3, 6.5, -37), (6, 20, 9, -36), (-26, -11.5, 7, 4), (11.5, 26, 6.0, 5), (-22, -11, 5.5, -8), (12, 24, 6.8, -9)):
-        s.box(x0, y - 6, 0, x1, y, h, s.plain("farhouse", "#4a4640", .9)); [s.glow(s.box(x0 + 1.2 + 2.6 * i, y + .01, 1.2 + 2.9 * j, x0 + 2.2 + 2.6 * i, y + .03, 2.5 + 2.9 * j, None), "street", "#ffc58a", .7) for i in range(int((x1 - x0 - 2) / 2.6)) for j in range(2) if r.random() < .3]
+        c = ("#8f7f6a", "#a08c72", "#84796c", "#9a8168")[int(abs(x0)) % 4]; s.box(x0, y - 6, 0, x1, y, h, s.pbr("painted_plaster_wall", 3.4, c, key="far" + c)); s.box(x0 - .14, y - 6.14, h - .05, x1 + .14, y + .14, h + .16, s.plain("farcorn", "#6d6050", .85)); fr, gl = s.plain("farframe", "#4b4338", .7), s.plain("farglass", "#10151c", .15); xs = x1 if x0 < 0 else x0; d = .02 if x0 < 0 else -.02
+        W = [("y", x0 + 1.2 + 2.6 * i, y, .03) for i in range(int((x1 - x0 - 2) / 2.6))] + [("y", x0 + 1.2 + 2.6 * i, y - 6, -.03) for i in range(int((x1 - x0 - 2) / 2.6))] + [("x", y - 5.3 + 2.3 * i, xs, d * 1.5) for i in range(2)]
+        for ax, u, at, e in W:
+            for j in range(int((h - .9) / 2.9)):
+                z = 1.2 + 2.9 * j; q = lambda k, dd: (u - k, min(at, at + dd), z - k, u + 1 + k, max(at, at + dd), z + 1.4 + k) if ax == "y" else (min(at, at + dd), u - k, z - k, max(at, at + dd), u + 1 + k, z + 1.4 + k)   # noqa: B023, E731
+                s.box(*q(.09, e), fr); g = s.box(*q(0, e * 1.5), None if (lit := r.random() < .22) else gl)
+                if lit:
+                    s.glow(g, "street", "#ffc58a", .7)
     s.box(-60, -60, -.4, 60, 60, -.2, s.plain("farground", "#2b2c26", .95))
     # light
     s.world("qwantani_dawn_puresky", 1.0, "sky", turn=70); s.lamp("moon", (0, 0, 0), .42, "#9fbcff", size=.7, kind="SUN", to=(.42, .60, -.62)); s.lamp("sun", (0, 0, 0), 2.6, "#ffc08a", size=1.2, kind="SUN", to=(-.80, .42, -.34)); s.lamp("fire", (FIRE[0], FIRE[1], .95), 90, "#ff9240", size=.25)
