@@ -33,11 +33,11 @@ PL = {
     "campD": ("forest_camp", dict(sky=1, sun=1, fire=.0, tent=0, moon=0), dict(haze=.005, haze_col=(.30, .35, .40)), N(("forest", .6), ("wind", .3))),
     "campE": ("forest_camp", dict(sky=(.40, .33, .36), sun=(.9, .55, .35), fire=fire(.35), tent=.5, moon=0), dict(haze=.010, haze_col=(.22, .15, .12)), N(("forest", .5), ("fire", .4))),
     "campN": ("forest_camp", dict(sky=nightsky, sun=0, fire=fire(1.0), tent=1, moon=.28), dict(haze=.012, haze_col=(.006, .010, .02)), N(("fire", .7), ("insects", .45), ("night", .4))),
-    "fogD": ("forest_fog", dict(sky=(.85, .88, .92), sun=1.0, moon=0), dict(haze=.006, haze_col=(.34, .36, .36)), N(("forest", .6), ("wind", .3))),
-    "fogM": ("forest_fog", dict(sky=(.7, .75, .8), sun=.35, moon=0), dict(haze=.026, haze_col=(.30, .33, .36)), N(("wind", .6))),
+    "fogD": ("forest_fog", dict(sky=(.85, .88, .92), sun=1.0, moon=0), dict(haze=.006, haze_col=(.34, .36, .36), expose=1.2, bounce=.16), N(("forest", .6), ("wind", .3))),
+    "fogM": ("forest_fog", dict(sky=(.7, .75, .8), sun=.35, moon=0), dict(haze=.026, haze_col=(.30, .33, .36), expose=1.15, bounce=.16), N(("wind", .6))),
     "fogF": ("forest_fog", dict(sky=(.55, .60, .66), sun=.15, moon=0), dict(haze=.046, haze_col=(.22, .25, .29)), N(("wind", .6), ("dread", .3))),
-    "fogE": ("forest_fog", dict(sky=(.20, .26, .34), sun=0, moon=.75), dict(haze=.040, haze_col=(.075, .098, .135), expose=1.2), N(("wind", .55), ("dread", .45))),
-    "fogN": ("forest_fog", dict(sky=(.10, .15, .23), sun=0, moon=.95), dict(haze=.036, haze_col=(.030, .047, .076), expose=1.35), N(("night", .5), ("dread", .45))),
+    "fogE": ("forest_fog", dict(sky=(.20, .26, .34), sun=0, moon=.75), dict(haze=.040, haze_col=(.075, .098, .135), expose=1.2, bounce=.5), N(("wind", .55), ("dread", .45))),
+    "fogN": ("forest_fog", dict(sky=(.10, .15, .23), sun=0, moon=.95), dict(haze=.036, haze_col=(.030, .047, .076), expose=1.75, bounce=.9), N(("night", .5), ("dread", .45))),
     "cemD": ("old_cemetery", dict(sky=(.6, .6, .65), sun=.8, moon=0, lamp=0), dict(haze=.035, haze_col=(.30, .27, .24)), N(("wind", .6), ("dread", .3))),
     "cemN": ("old_cemetery", dict(sky=(.07, .10, .15), sun=0, moon=.6, lamp=0), dict(haze=.032, haze_col=(.012, .020, .034)), N(("wind", .55), ("dread", .5))),
     "cemS": ("old_cemetery", dict(sky=(.55, .42, .40), sun=(1.1, .7, .45), moon=0, lamp=0), dict(haze=.020, haze_col=(.26, .16, .11)), N(("wind", .6), ("tension", .3))),
@@ -205,7 +205,7 @@ sh(365.4, "fogE", "facing", Cam(start=(.10, .0, .6), push=1.0, hand=.2), [girl((
 sh(372.3, "fogE", "path", Cam(start=(.05, .02, 1.6), push=.6, truck=.1), [girl((.15, -1.1), 176, "stand-calm"), hero((.95, 1.0), -18, [(0, "idle-talking"), (4.0, "idle-listening")], look=(.15, -1.0, 1.5))], focus="hero", snd=[("wind", 0, None, .35)])
 sh(379.6, "fogE", "facing", Cam(start=(.0, .02, .6), push=.4, truck=-.12), [girl((.55, 3.5), -6, "stand-calm"), hero((-.40, 1.5), 165, [(0, "idle-listening"), (2.6, "yes")], look=(.5, 3.5, 1.5))], focus="hero")
 sh(384.6, "fogE", "among", Cam(start=(.6, 0, 1.0), push=.35, truck=.2), [hero((-1.9, 6.7), 80, [(0, "idle-listening")], look=(.3, 7.6, 1.5)), girl((.2, 7.6), 120, "idle-subtle")], focus="hero")
-sh(391.6, "campN", "faces", Cam(start=(.75, .02, 1.05), push=.2), round_fire("sit-calm", "sit-calm", "sit-calm", "sitting-talking"), things=FL(.8), snd=[("reverse", 0, .7, .4), ("tension", 0, None, .4)], focus="guide", grade=dict(sat=.6, punch=1.35))
+sh(391.6, "campN", "faces", Cam(start=(.75, .02, 1.05), push=.2), round_fire("sit-calm", "sit-calm", "sit-calm", "sitting-talking"), things=FL(.8), snd=[("reverse", 0, .7, .4), ("tension", 0, None, .4)], focus="guide", expose=.75, grade=dict(sat=.7, punch=1.2))
 sh(396.8, "fogE", "path", Cam(start=(.05, .0, .2), push=1.1, roll=(0, 2.5)), [hero((.25, .2), 175, [(0, "stand-calm"), (1.0, "walk-relaxed", (.35, 5.8))]), girl((1.45, 4.6), 180, [(0, "walk-female", (1.75, 12.0))])], snd=[("riser", .4, 3.2, .4), ("steps_gravel", 1.0, 2.8, .5)], focus="hero")
 sh(404.4, "fogN", "meadow", Cam(push=1.2, hand=.4), [hero((-.1, 13.2), 180, [(0, "walk-relaxed", (.6, 17.2))]), girl((.9, 15.8), 180, [(0, "walk-female", (1.9, 21.0))])], snd=[("steps_gravel", .2, 5, .5), ("birds", 2.2, 1.0, .12)], focus="hero", haze=0.034)
 
@@ -410,9 +410,9 @@ sh(1172.3, "fogN", "tree", Cam(start=(-.1, .02, .3), push=.35, hand=.5), winter(
 sh(1178.4, "fogN", "path", Cam(start=(-.10, .0, 1.6), push=1.0, hand=.2), snd=[("dread", 0, None, .7), ("whoosh", .6, 2.4, .35)], lv=dict(moon=lambda t: .35 + .12 * math.sin(t * 1.3)), haze=0.042, focus=8.0)
 sh(1186.2, "fogN", "among", Cam(start=(.35, .02, .8), push=.25, hand=.4), winter((-1.6, 5.6), 40, "stand-look-down", look=[(2.0, (1.2, 9, 1.4))]), snd=[("heartbeat", 0, 3, .5)], lv=dict(moon=.45), focus="hero")
 sh(1190.3, "fogN", "tree", Cam(start=(.10, .02, .85), push=.25, hand=.5), winter((.75, .3), -20, [(0, "reject")], look=(-1.2, -3.5, 1.4)), lv=dict(moon=.4), snd=[("wind", 0, None, .4)], focus="hero")
-sh(1195.3, "fogN", "facing", Cam(push=.35, hand=.9, roll=(0, 4)), winter((.25, 1.8), 178, [(0, "idle-subtle"), (1.6, "tired-hunched")], look=(.4, 6, 1.6)), snd=[("riser", 0, 4, .8), ("heartbeat", .4, 4.6, .8)], lv=dict(moon=keys((0, .4), (4.6, .06)), sky=keys((0, .12), (4.6, .03))), focus="hero")
+sh(1195.3, "fogN", "facing", Cam(push=.35, hand=.9, roll=(0, 4)), winter((.25, 1.8), 178, [(0, "idle-subtle"), (1.6, "shiver")], look=(.4, 6, 1.6)), snd=[("riser", 0, 4, .8), ("heartbeat", .4, 4.6, .8)], lv=dict(moon=keys((0, .4), (4.6, .06)), sky=keys((0, .12), (4.6, .03))), focus="hero")
 sh(1201.3, "fogN", "path", Cam(start=(.1, .10, 1.2), push=1.4, hand=1.0), snd=[("low_hit", .1, None, .9), ("dread", 0, None, .8), ("thunder", 2.9, 2.0, .5)], lv=dict(sky=(.05, .07, .11), moon=lambda t: .15 + 1.6 * math.exp(-((t - 3.2) / .12) ** 2)), haze=0.05, focus=6.0)
-sh(1207.2, "fogN", "among", Cam(start=(.05, .10, .35), push=.45, hand=.8), winter((-1.6, 5.6), 40, "tired-hunched", look=(1.2, 9, 1.4)), snd=[("wind", 0, None, .6), ("heartbeat", 0, 5, .7)], lv=dict(moon=.25), haze=0.042, focus="hero")
+sh(1207.2, "fogN", "among", Cam(start=(.05, .10, .35), push=.45, hand=.8), winter((-1.6, 5.6), 40, "shiver", look=(1.2, 9, 1.4)), snd=[("wind", 0, None, .6), ("heartbeat", 0, 5, .7)], lv=dict(moon=.25), haze=0.042, focus="hero")
 
 # ================================================================== the road
 HEAD = lambda t, d=46.0, v=14.0: (1.75, d - v * t, .06)   # noqa: E731
