@@ -1,0 +1,95 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261225-051953.zip",
+ "badges": [
+  {
+   "name": "قصص رعب",
+   "color": "#312E4A"
+  },
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص رعب - ضوء في نافذة الحصن - j05w",
+   "category": "MARKETING_VIDEO",
+   "folder": "horror/desktop/stories_e318",
+   "badges": [
+    "قصص رعب",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "حفظ القرآن وقام الليل، ثم رفع رأسه إلى نافذة في الحصن فتغير كل شيء"
+    },
+    {
+     "label": "YouTube description",
+     "text": "خرجت سرية إلى أطراف بلاد الروم، وكان فيها شاب صغير السن، حافظ لكتاب الله، يصوم نهاره ويقوم ليله، وأصحابه يحبونه كأنه واحد من أبنائهم. نزلوا أمام حصن مرتفع، وفي إحدى الليالي رفع رأسه إلى نافذة عالية في الجدار. فماذا فعلت به تلك النظرة ليلة بعد ليلة؟\n\nقصة يرويها عبدة بن عبد الرحيم، وتنسب في كتب التاريخ إلى ما نقله ابن الجوزي، ونحن نقدمها كما حكيت من غير أن نجزم بثبوتها. وفيها تذكير هادئ بألا يغتر الإنسان بعمله، وألا يشمت بأحد، وأن يسأل الله الثبات في ذهابه ورجوعه.\n\n⏱️ فصول القصة:\n0:00 سرية على الطريق\n1:08 سراج آخر الليل\n2:10 أقرب إلى الجدار\n3:23 كلمة عند الباب\n4:30 العودة إلى الحصن\n\n🎙️ يرويها علي التميمي\n🎬 سلسلة «قصص رعب»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA company of soldiers camps before a castle on the border of the Roman lands, and the best of them is a young man who fasts by day and prays by night. One night he lifts his head towards a high window, and from then on he stands a little nearer to it each time. The story is told by Abdah ibn Abd al-Rahim and attributed to the history of Ibn al-Jawzi; we present it as it was told, without claiming that it is proven. Its lesson is not to trust in one's own deeds, not to gloat over anyone, and to ask Allah for a firm heart.\n\n🎙️ Told by Ali Al-Tamimi\n🎬 «Horror Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_رعب #قصص_مرعبة #رعب #HorrorStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص مؤثرة, قصة وعبرة, قصص من التاريخ, قصص التاريخ الإسلامي, ابن الجوزي, الثبات على الدين, نافذة الحصن, قصص غامضة, قصص رسوم متحركة, لا تغتر بعملك, Islamic stories, stories from history, animated story, Ibn al-Jawzi"
+    },
+    {
+     "label": "Note",
+     "text": "«ضوء في نافذة الحصن» · قصص رعب · j05w\nيرويها علي التميمي\nRecording 406.0–811.4 s · A young man known for his prayer and his reciting falls for a face in the high window of a castle and leaves everything for it: how a heart turns.\n\nFor the reviewer: A teaching story without a known source; the narrator adds the end himself. FOR A SCHOLAR before publishing. The man who fell is not judged by the texts; no prayer and no crime is acted.\nAudio rights: Owned by the storyteller or the channel that recorded it. Owner's request 2026-12-24: a 16:9 YouTube film of each story. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "horror-stories",
+    "stories-e318",
+    "desktop-16x9",
+    "cinematic_25d",
+    "j05w"
+   ],
+   "keywords": [
+    "horror stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "j05w · stories_e318 · video sha256 601c85841454",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j05w/pub/qisas_j05w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j05w/pub/qisas_j05w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j05w/pub/qisas_j05w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j05w/pub/qisas_j05w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "j05w"
+ ],
+ "_video_sha256": {
+  "j05w": "601c85841454268f08bac3ce8b7a840ab063b0465c13e1a0fe3139298bc4506f"
+ }
+}
