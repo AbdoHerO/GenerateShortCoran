@@ -3,16 +3,46 @@
  "clips": [
   {
    "id": "j02",
-   "start": 0.0,
-   "end": 2032.23,
-   "cut": [],
-   "title": "episode 141, a taxi driver's story",
-   "style": "",
-   "idea": "",
+   "start": 567.52,
+   "end": 1051.78,
+   "cut": [
+    [
+     653.2,
+     654.68
+    ],
+    [
+     658.3,
+     672.02
+    ],
+    [
+     740.52,
+     746.55
+    ],
+    [
+     844.42,
+     849.25
+    ],
+    [
+     928.05,
+     936.45
+    ],
+    [
+     952.5,
+     963.2
+    ],
+    [
+     965.2,
+     968.45
+    ]
+   ],
+   "title": "راكب نقطة التفتيش",
+   "style": "cinematic_25d",
+   "idea": "On a night without electricity in Sanaa a taxi driver takes a stranger along; at the checkpoint the soldier looks at the seat beside him and laughs, and what he saw there was no man.",
    "series": "قصص رعب",
    "series_en": "Horror Stories",
    "credit": "يرويها علي التميمي",
-   "credit_en": "Told by Ali Al-Tamimi"
+   "credit_en": "Told by Ali Al-Tamimi",
+   "snapped": true
   }
  ]
 }
