@@ -40,6 +40,7 @@
   "mosque_out": "mosque from outside: courtyard, dome, minaret, arched door (no writing)",
   "mosque_in": "inside a mosque: arches, carpet, hanging lamps (no writing; nobody prays)",
   "void": "an empty dark stage with one pool of light, for ideas and symbols",
+  "pit": "a prison pit cut through the earth (shadow_play only): bottle-shaped, floor x 250..830, narrow neck and stone lid above x 540. variant {\"lid\": 0..1} = how far it is open (light falls on the floor at x 540), {\"marks\": 0..60} = day strokes scratched on the wall at x 290..470, {\"tunnel\": 0..1} = dug from the ruin at x 1440 to the wall, 1 = broken through and one walks in from x 1300 to x 850; each value is a number, [from, to] over the scene, or [from, to, at, dur] in story seconds. {\"outside\": true} = above it at night: castle yard with the lid at x 540 and a ruined house at x 1300",
   "old_town": "lane of an old Arab town in history: mud-brick houses, arches, wooden doors, palms, clay jars (no cars, no electricity)",
   "old_room": "room of an old mud house or an old school: niche with an oil lamp, straw mats, a chest, books on a shelf; people sit on the floor. \"variant\": {\"plain\": true} = no books and no stand, for stories from the time of the Companions (all three styles)",
   "palace": "old hall of a governor or a judge: tall arches, carpets, an empty cushioned seat, hanging lanterns; people sit on cushions",

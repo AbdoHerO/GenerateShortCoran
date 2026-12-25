@@ -12,10 +12,11 @@ import { OBJECT_BOX } from '../podcast_world.js';
 import { SETS } from './style_shadow_sets.js';
 import { dress } from './style_shadow_wide.js';
 import { PLACES } from './style_shadow_places.js';
+import { PIT } from './style_shadow_pit.js';
 import { idlePose, walkPose, hands, keyed } from '../puppet.js';
 import { VIEW } from './core.js';
 if (VIEW.wide) dress(SETS);
-Object.assign(SETS, PLACES);
+Object.assign(SETS, PLACES, PIT);
 
 // The cloth, in stage coordinates: x X..X1, y Y..YB. Portrait: 1080 x 1500, the carved front is below it. Wide (a desktop film):
 // it fills the window, and a slim carved frame stands before its four edges.
@@ -159,7 +160,7 @@ function helper(g, v, L, B) {
   const flatAt = (x, d, sy, fn) => { const q = project(v, x, 0, d); g.setTransform(q.k, 0, 0, q.k * sy, q.x, q.y); fn(); };
   const line = (a, b, w, c, al) => { scr(); g.globalAlpha = al; g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); g.globalAlpha = 1; }, da = (SETS[v.set].ground?.da ?? 2.2);
   const H = {
-    tau: v.tau, t: v.t, lamp: L.dark, burn: L.burn, still: !!v.S?.still, pt, flat: flatAt, draw(fn) { scr(); fn(g); }, glow(x, y, r, c, a, sy = 1) { scr(); K.glow(g, x, y, r, c, a, 'screen', sy); },
+    tau: v.tau, t: v.t, lamp: L.dark, burn: L.burn, still: !!v.S?.still, v, pt, flat: flatAt, draw(fn) { scr(); fn(g); }, glow(x, y, r, c, a, sy = 1) { scr(); K.glow(g, x, y, r, c, a, 'screen', sy); },
     // still water: what stands on its far edge (layer i, foot on the line of depth d) upside down, in strips that waver. light = its lit windows
     mirror(i, d, h, a, light) {
       const l = B?.layers[i], T = l && (light ? l.em : l.b); if (!T) return; const o = project(v, 0, 0, d), k = o.k, f = 0.62, st = 9; scr(); g.globalAlpha = a;
@@ -413,7 +414,7 @@ export default {
   project,
   fx: FXS,
   draw(g, S, v0) {
-    const v1 = near(v0), v = v1.set === 'old_room' && v1.variant.plain ? { ...v1, set: 'old_room~' } : v1, L = lamp(v); paintLamp(v, L); g.save(); g.beginPath(); g.rect(X, Y, W, SH + 1); g.clip();
+    const v1 = near(v0), v = v1.set === 'old_room' && v1.variant.plain ? { ...v1, set: 'old_room~' } : v1.set === 'pit' && v1.variant.outside ? { ...v1, set: 'pit~' } : v1, L = lamp(v); paintLamp(v, L); g.save(); g.beginPath(); g.rect(X, Y, W, SH + 1); g.clip();
     const { B, G } = drawPlace(g, v, L); g.save(); drawCast(g, v, L); g.restore();
     // the ground this side of the puppets
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; const front = SETS[v.set]?.front; if (front) { g.save(); front(helper(g, v, L, B), g); at(g, v, 0); LIP = [FLOOR, g.getTransform()]; g.restore(); } else for (const t of ['b', 'c']) { g.save(); ground(g, v, G, t); g.restore(); }
