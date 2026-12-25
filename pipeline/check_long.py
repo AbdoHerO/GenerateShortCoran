@@ -6,7 +6,7 @@ S=sys.argv[1]; Y='_yt' if '_yt' in sys.argv else ''; R=str(__import__('pathlib')
 sh=lambda *a: sp.run(a,capture_output=True)
 print(sh('ffprobe','-v','error','-show_entries','stream=codec_name,width,height,r_frame_rate,duration','-of','csv=p=0',F).stdout.decode().strip())
 n=len(json.load(open(f'{R}pipeline/story/{S}.json'))['parts'])
-pcm=lambda f: np.frombuffer(sh('ffmpeg','-v','error','-i',f,'-vn','-ac','1','-ar','8000','-f','f32le','-').stdout,np.float32)
+pcm=lambda f: np.frombuffer(sh('ffmpeg','-v','error','-i',f,'-vn','-ac','1','-ar','48000','-f','f32le','-').stdout,np.float32)
 def loud(): 
     e=sh('ffmpeg','-hide_banner','-nostats','-i',F,'-vn','-af','ebur128=peak=true','-f','null','-').stderr.decode(); return 'loudness',re.findall(r'I:\s+(-?[\d.]+) LUFS',e)[-1],'peak',re.findall(r'Peak:\s+(-?[\d.]+)',e)[-1]
 def still():
@@ -16,11 +16,11 @@ L=pcm(F); print(loud(),flush=True)
 t=0; starts=[]
 for k in range(1,n+1):
     rd=json.load(open(f'{R}data/story_movie/{S}_p{k}{Y}/render_data.json')); d=rd['duration'] if k==n else round((rd['story']['story_end']-0.3)*30)/30
-    P=pcm(f'{D}{S}_part{k}{Y}.mp4')[:int(d*8000)-(0 if k==n else 2400)]; i=int(round(t*8000))
-    fit=lambda off: max(((float(np.corrcoef(P[4000:-4000],L[i+o+4000:i+o+len(P)-4000])[0,1]),o/8) for o in off if i+o>=0 and i+o+len(P)<=len(L)+1),default=(0,0))
-    best=fit(range(-160,161,8)); c=int(best[1]*8); best=fit(range(c-8,c+9))   # whole milliseconds first, then single samples (a join lies between two)
-    print(f'part {k}: at {t:.2f} s, sound as in its own film {best[0]:.3f} (shift {best[1]:.0f} ms)'); starts.append(t); t+=d
-print('sum',round(t,2),'film',round(len(L)/8000,2))
+    P=pcm(f'{D}{S}_part{k}{Y}.mp4')[:int(d*48000)-(0 if k==n else 14400)]; i=int(round(t*48000)); P=P[:max(0,len(L)-i-1200)]      # the sound of the last part may end some ms before its picture
+    fit=lambda off,q=1: max((float(np.corrcoef(P[24000:-24000:q],L[i+o+24000:i+o+len(P)-24000:q])[0,1]),o) for o in off if i+o>=0 and i+o+len(P)<=len(L))
+    best=fit(range(-960,961,24),4); best=fit(range(best[1]-24,best[1]+25,4),4); best=fit(range(best[1]-4,best[1]+5)); best=(best[0],best[1]/48)      # coarse, then single samples at 48 kHz: at 8 kHz a shift between two samples already reads as 0.96
+    print(f'part {k}: at {t:.2f} s, sound as in its own film {best[0]:.4f} (shift {best[1]:.0f} ms)'); starts.append(t); t+=d
+print('sum',round(t,2),'film',round(len(L)/48000,2))
 ims=[]
 for x in [q+o for q in starts for o in (-0.4,0.1,1.5,3.4,4.6)]+[t-3.0,t-0.5]:
     if x<0: continue
