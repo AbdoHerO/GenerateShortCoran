@@ -50,8 +50,8 @@ def picture(s, x, y, z, w, h, cols, seed=1, rz=0.0, tilt=(0, 0), layer="back", f
 
 
 def build(s):
-    wall = s.pbr("painted_plaster_wall", 2.6, "#b59a83", key="studio"); fl = s.pbr("laminate_floor_02", 2.0, "#a98a6a", key="sfloor", rough=.5)
-    s.room(-2.7, -2.4, 2.7, 2.4, 2.9, wall=wall, floor=fl, ceil=s.pbr("rough_wood", 1.6, "#77604a", key="roofw"), skirting="#5a4433", holes={"s": [(2.55, 3.45, 0, 2.06)], "w": [(1.15, 3.35, .70, 2.55)]})
+    wall = s.pbr("painted_plaster_wall", 2.6, "#b59a83", key="studio"); fl = s.pbr("wood_floor_worn", 2.2, "#a98a6a", key="sfloor", rough=.5)
+    s.room(-2.7, -2.4, 2.7, 2.4, 2.9, wall=wall, floor=fl, ceil=s.pbr("rough_wood", 1.6, "#77604a", key="roofw"), skirting="#5a4433", holes={"s": [(1.95, 2.85, 0, 2.06)], "w": [(1.15, 3.35, .70, 2.55)]})
     [s.box(x - .06, -2.4, 2.72, x + .06, 2.4, 2.9, s.pbr("rough_wood", 1.0, "#5a4532", key="beam"), bevel=.01) for x in (-1.8, -.6, .6, 1.8)]
     window(s, -.95, 1.25, .70, 2.55, -2.7, axis="y", depth=-.12, bars=3, frame="#4d4036"); [s.box(-2.765, -.95, z, -2.735, 1.25, z + .03, s._mats["wframe#4d4036"]) for z in (1.32, 1.94)]
     curtain(s, -1.42, -.92, .08, 2.7, -2.60, s.pbr("rough_linen", .8, "#6d3b2c", key="scurt"), axis="y", folds=5, depth=.05, seed=3)

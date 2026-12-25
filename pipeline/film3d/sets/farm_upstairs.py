@@ -6,11 +6,11 @@ from kit_k06 import *
 EXPOSURE, FLOOR, CENTRE, RADIUS = 2.8, 0.0, (-.5, .5, 1.0), 8.0
 SHOTS = {
     "corridor": ((.36, -2.35, 1.52), (-.12, 3.6, 1.12), 42, 1.22),
-    "stairs": ((.34, .75, 1.72), (-.10, -5.2, .05), 42, 1.22),
-    "bed": ((-1.22, .72, 1.52), (-3.75, 3.35, .72), 42, 1.22),
+    "stairs": ((.12, -1.42, 1.72), (-.10, -5.1, -1.15), 48, 1.22),
+    "bed": ((-1.20, 1.02, 1.52), (-3.75, 3.25, .74), 42, 1.22),
     "over": ((-3.72, 3.92, 1.10), (-1.75, .85, 1.28), 50, 1.24),
     "face": ((-2.30, 2.15, 1.06), (-3.55, 3.62, .60), 34, 1.24),
-    "boxroom": ((2.35, -3.75, 1.38), (5.0, -.2, .62), 46, 1.22),
+    "boxroom": ((3.25, -3.95, 1.36), (4.75, -.1, .66), 47, 1.22),
 }
 PROBES = [(x, y) for x in (-.35, .35) for y in (-1.8, -.4, 1.0, 2.6)] + [(0, -3.4, .3), (0, -4.6, -.6)] + [(x, y) for x in (-4.1, -2.4, -1.4) for y in (.9, 2.2, 3.4)] + [(-3.42, 3.0, .75), (-3.42, 3.6, .75), (3.0, -2.8), (4.2, -1.6), (5.2, -.6), (4.6, -3.0, .7)]
 H = 2.5
@@ -22,7 +22,7 @@ def build(s):
     s.room(-.72, -2.3, .72, 4.3, H, wall=dark, floor=fl, ceil=ce, holes={"w": [(2.88, 3.78, 0, 2.05)], "e": [(1.9, 2.8, 0, 2.05), (5.0, 5.9, 0, 2.05)], "n": [(.42, 1.02, 1.0, 1.95)]}, open_side="s", skirting="#4b3627"); window(s, -.30, .30, 1.0, 1.95, 4.3, frame="#8e8676", bars=0); s.box(-.30, 4.35, 1.46, .30, 4.39, 1.50, s._mats["wframe#8e8676"]); cl = s.pbr("rough_linen", .6, "#a59a84", key="ucurt"); curtain(s, -.44, -.14, .92, 2.1, 4.23, cl, folds=4, depth=.03, seed=3); curtain(s, .14, .44, .92, 2.1, 4.23, cl, folds=4, depth=.03, seed=5)
     for x, y, ax in ((-.79, 1.03, "y"), (.79, 1.95, "y"), (.79, -1.15, "y")):
         doorway(s, x, y, .88, 2.05, axis=ax, col="#5a4230", t=.16)
-    panel_door(s, .77, 1.95 - .43, 0, .86, 2.04, 90, "#5f4632"); panel_door(s, .77, -1.15 - .43, 0, .86, 2.04, 90, "#5f4632"); panel_door(s, -.90, 1.03 + .43, 0, .86, 2.04, 180 + 14, "#5f4632")                      # the guest's door stands open into the room
+    panel_door(s, .77, 1.95 - .43, 0, .86, 2.04, 90, "#5f4632"); panel_door(s, .77, -1.15 - .43, 0, .86, 2.04, 90, "#5f4632"); panel_door(s, -.92, 1.03 - .45, 0, .86, 2.04, 180 + 8, "#5f4632")                      # the guest's door stands open into the room
     s.cloth(-.42, -2.1, .42, 3.9, .010, s.pbr("floral_jacquard", .8, "#6e3a30", key="urunner"), drop=0, wave=.005, thick=.008); s.box(-.74, -2.36, .86, -.70, 4.3, .92, w); s.box(.70, -2.36, .86, .74, 4.3, .92, w); [slab(s, (.034, .60, .05), (-.705, y, .86), 0, w) for y in ()]
     frame(s, (-.70, -.9, 1.38), .36, .46, -90, "#6f7468"); frame(s, (.70, .45, 1.42), .30, .38, 90, "#8a7c62"); frame(s, (-.70, 2.9, 1.40), .42, .32, -90, "#5f6a70"); lathe(s, [(.001, 0), (.05, .005), (.045, .02), (.012, .03)], (0, 0, 0), s.plain("lbrass#7a5a2c", "#7a5a2c", .35, .75), "back", 20); o = s.layers["back"][-1]; o.location = (.715, .95, 1.62); o.rotation_euler = (0, rad(-90), 0); oil_lamp(s, .60, .95, 1.55, "hall", 10, "back", .30); pipes(s, [(np.array([(.71, .95, 1.62), (.66, .95, 1.54), (.60, .95, 1.545)]), np.full(3, .007))], s._mats["lbrass#7a5a2c"], "back", 8)
     # the stairs
@@ -34,13 +34,13 @@ def build(s):
     slab(s, (.88, .05, 1.95), (.55, -7.36, -2.54), 0, s.pbr("rough_wood", 1.1, "#4a3626", key="udoor"), "back", .01)
     # guest room
     s.room(-4.8, .2, -.86, 4.2, H, wall=sprig, floor=fl, ceil=ce, holes={"e": [(4.2 - .2 - 1.27, 4.2 - .2 - .39, 0, 2.05)], "w": [(1.0, 2.0, .95, 2.05)]}, skirting="#4b3627"); window(s, 1.2, 2.2, .95, 2.05, -4.8, frame="#8e8676", bars=1, axis="y", depth=-.12); s.box(-4.90, 1.2, 1.48, -4.86, 2.2, 1.52, s._mats["wframe#8e8676"]); c2 = s.pbr("rough_linen", .6, "#8f8a78", key="gcurt"); curtain(s, 1.02, 1.42, .30, 2.22, -4.70, c2, axis="y", folds=6, depth=.035, seed=3); curtain(s, 1.98, 2.38, .30, 2.22, -4.70, c2, axis="y", folds=6, depth=.035, seed=8); pipes(s, [(np.array([(-4.70, .95, 2.24), (-4.70, 2.45, 2.24)]), np.full(2, .012))], w, "back", 8)
-    x0, x1, y0, y1 = -3.96, -2.90, 1.98, 4.06; ir = s.plain("ironbed", "#1c1c1e", .4, .6); sh = s.pbr("cotton_jersey", .8, "#cbc4b4", key="gsheet"); s.box(x0 + .03, y0 + .03, .30, x1 - .03, y1 - .03, .50, sh, "bed", .06); s.box(x0 + .02, y0 + .02, .22, x1 - .02, y1 - .02, .30, ir, "bed", .01); s.pillow((x0 + x1) / 2, y1 - .36, .50, .74, .46, .16, rz=3, mat=s.pbr("cotton_jersey", .8, "#d8d2c4", key="gpw"), layer="bed"); s.cloth(x0 - .03, y0 - .01, x1 + .03, 2.95, .53, s.pbr("cotton_jersey", .6, "#6b4038", key="gblanket"), "bed", drop=.24, wave=.07, seed=4)
+    x0, x1, y0, y1 = -3.96, -2.90, 1.98, 4.06; ir = s.plain("ironbed", "#1c1c1e", .4, .6); sh = s.pbr("cotton_jersey", .8, "#cbc4b4", key="gsheet"); s.box(x0 + .03, y0 + .03, .30, x1 - .03, y1 - .03, .50, sh, "bed", .06); s.box(x0 + .02, y0 + .02, .22, x1 - .02, y1 - .02, .30, ir, "bed", .01); s.pillow((x0 + x1) / 2, y1 - .36, .50, .74, .46, .16, rz=3, mat=s.pbr("cotton_jersey", .8, "#d8d2c4", key="gpw"), layer="bed"); s.cloth(x0 - .03, y0 - .01, x1 + .03, 2.95, .53, s.pbr("cotton_jersey", .6, "#6b4038", key="gblanket"), "bed", drop=.24, wave=.035, seed=4)
     for y, h in ((y1, 1.22), (y0, .92)):
         a = np.linspace(np.pi, 0, 15); xm, rx = (x0 + x1) / 2, (x1 - x0) / 2; W = [(np.stack([xm + rx * np.cos(a), np.full(15, y), h - .22 + .22 * np.sin(a) ** .8], -1), np.full(15, .017)), (np.array([(x0, y, .55), (x1, y, .55)]), np.full(2, .010))] + [(np.array([(x, y, 0), (x, y, h - .2)]), np.full(2, .019)) for x in (x0, x1)] + [(np.array([(x0 + (x1 - x0) * k / 6, y, .55), (x0 + (x1 - x0) * k / 6, y, h - .22 + .22 * math.sin(math.acos(max(-1, min(1, 2 * k / 6 - 1)))) ** .8)]), np.full(2, .008)) for k in range(1, 6)]; pipes(s, W, ir, "bed", 10, "iron"); [lathe(s, [(.001, 0), (.028, .012), (.030, .035), (.018, .055), (.001, .062)], (x, y, h - .21), s.plain("lbrass#7a5a2c", "#7a5a2c", .35, .75), "bed", 18) for x in (x0, x1)]
     s.put("ClassicNightstand_01", -2.52, 3.88, 0, h=.60, layer="bed"); oil_lamp(s, -2.60, 3.92, .60, "lamp", 24, "bed", .36); lathe(s, [(.001, 0), (.030, 0), (.033, .10), (.030, .10), (.027, .01), (.001, .01)], (-2.40, 3.80, .60), s.glass("wglass", (.95, 1, 1)), "bed", 24)
     # wash stand, wardrobe hooks, a chair
     table(s, -4.45, 3.35, .62, .46, .74, 90, "#6d4f36", "back"); lathe(s, [(.001, .0), (.08, .0), (.17, .07), (.19, .085), (.165, .075), (.07, .012), (.001, .012)], (-4.45, 3.30, .74), s.plain("china", "#cfc8b4", .25), "back", 36); lathe(s, [(.001, 0), (.05, 0), (.075, .06), (.07, .13), (.045, .19), (.052, .25), (.047, .25), (.04, .19), (.001, .19)], (-4.52, 3.56, .74), s._mats["china"], "back", 30); s.put("ornate_mirror_01", -4.77, 3.38, 1.28, rz=90, h=.55)
-    HK = hooks(s, -2.0, 4.2 - .002, 4, .24, 1.70, 0, col="#4a3626"); s.put("WoodenChair_01", -1.35, 3.72, 0, rz=-150, h=.88); s.box(-4.62, 2.62, 0, -4.2, 3.0, .0, None) if False else None
+    HK = hooks(s, -2.0, 4.2 - .002, 4, .24, 1.70, 0, col="#4a3626"); chair(s, -1.38, 3.62, -25, "#5f4632", "back"); s.box(-4.62, 2.62, 0, -4.2, 3.0, .0, None) if False else None
     s.cloth(-2.75, .75, -1.35, 2.75, .012, s.pbr("quatrefoil_jacquard_fabric", .8, "#6b4a3e", key="grug"), drop=0, wave=.005, thick=.008); frame(s, (-1.95, .22, 1.40), .46, .36, 180, "#7a8074"); frame(s, (-3.43, 4.18, 1.62), .34, .42, 0, "#8a7f6a")
     # the box room under the roof
     raw = s.pbr("weathered_brown_planks", 1.6, "#a07e60", key="rawb", bump=.5); bf = s.pbr("old_planks_02", 1.7, "#8d765c", key="rawf"); X0, Y0, X1, Y1 = 2.0, -4.2, 6.4, .7; s.box(X0 - .2, Y0 - .2, -.1, X1 + .2, Y1 + .2, 0, bf); s.wall((X0, Y1), (X1, Y1), 3.2, raw, holes=[(1.75, 2.65, .85, 1.75)]); [s.wall(p, q, 3.2, raw) for p, q in (((X1, Y0), (X0, Y0)),)] if False else s.wall((X1, Y0), (X0, Y0), 3.2, raw); s.wall((X0, Y0), (X0, Y1), .7, raw); s.wall((X1, Y1), (X1, Y0), .7, raw); xm = (X0 + X1) / 2
