@@ -1,0 +1,95 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261225-034927.zip",
+ "badges": [
+  {
+   "name": "قصص رعب",
+   "color": "#312E4A"
+  },
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص رعب - النور الذي يبتعد - j03w",
+   "category": "MARKETING_VIDEO",
+   "folder": "horror/desktop/stories_sahra",
+   "badges": [
+    "قصص رعب",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "تعطلت شاحنته ليلا في الصحراء، فمشى نحو نور كلما سار إليه ابتعد"
+    },
+    {
+     "label": "YouTube description",
+     "text": "سائق سوداني متخصص في نقل الإبل حمل ناقة من النعيرية إلى الصمان، ومعه أخوه القادم حديثا من السودان. في الحادية عشرة ليلا تعطلت الشاحنة في طريق غير معبد، ثم لاح في الظلام نور يشبه النار. ترك أخاه عند الشاحنة ومشى يطلب المعونة، فمن كان يجلس عند ذلك النور؟\n\nتحكي القصة عن أخوين لم يكن لهما في تلك الليلة إلا أن يتماسكا، وعن رجل خرج في الظلام ليعينهما، وعن تحذير يتناقله أهل البر من السير وراء ضوء لا يعرف صاحبه. نرويها كما حكيت، ولا نجزم بصحتها، والله أعلم.\n\n⏱️ فصول القصة:\n0:00 سائق الإبل وسؤال المضيف\n1:09 ناقة إلى الصمان\n2:26 تعطلت في البرية\n3:31 نور لا يقترب\n4:37 سلام بلا جواب\n5:48 عند الضوء الوامض\n6:58 الماء حول الشاحنة\n8:03 حديث الصباح\n\n🎙️ يرويها علي التميمي\n🎬 سلسلة «قصص رعب»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA Sudanese driver who transports camels breaks down at night on a desert track between Nairyah and al-Summan in Saudi Arabia. He leaves his younger brother beside the flashing lorry and walks towards a distant light, but the light moves away as he walks. When he finally reaches it, nobody answers his greeting. This is a story as it was told; we do not claim that it is proven.\n\n🎙️ Told by Ali Al-Tamimi\n🎬 «Horror Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_رعب #قصص_مرعبة #رعب #HorrorStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص رعب, قصص جن, قصص البر, رعب الصحراء, أبو فانوس, أبو نويرة, الصمان, النعيرية, نقل الإبل, قصص مسموعة, رسوم متحركة رعب, Arabic horror story, desert horror, jinn stories, animated horror story"
+    },
+    {
+     "label": "Note",
+     "text": "«النور الذي يبتعد» · قصص رعب · j03w\nيرويها علي التميمي\nRecording 615.5–1186.8 s · A driver's truck dies at night in the Summan desert with a she-camel on its back. He walks to a light that keeps moving away.\n\nFor the reviewer: A driver's own story. The family by the fire is drawn as the driver took it: ordinary people around a tent; nothing is drawn of what they were. The words about the jinn who lead travellers astray are the teller's. Words of the Quran have no captions.\nAudio rights: Owned by the storyteller or the channel that recorded it. Owner's request 2026-12-24: a 16:9 YouTube film of each story. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "horror-stories",
+    "stories-sahra",
+    "desktop-16x9",
+    "cinematic_25d",
+    "j03w"
+   ],
+   "keywords": [
+    "horror stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "j03w · stories_sahra · video sha256 1ce4b51972f2",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j03w/pub/qisas_j03w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j03w/pub/qisas_j03w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j03w/pub/qisas_j03w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j03w/pub/qisas_j03w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "j03w"
+ ],
+ "_video_sha256": {
+  "j03w": "1ce4b51972f220f436e9418eac04af62a83f85d417c4e2226a3a3f227e57899f"
+ }
+}
