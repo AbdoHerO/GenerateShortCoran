@@ -187,8 +187,23 @@ COT, COTSIT, STOOL = (19.05, 1.05), (19.42, .6), (20.35, .78)
 PASTOR = lambda look=(19.4, .6, 1.1): man("man_suit", STOOL, -88, "sit-calm", "past", look=look)   # noqa: E731
 
 
+def town_view(size=(900, 420)):
+    """What the windows of the courthouse look at by day: a pale sky, far roofs and bare trees, out of focus."""
+    def mk():
+        from PIL import ImageDraw, ImageFilter
+        W, H = size; g = np.linspace(0, 1, H)[:, None, None]; a = (1 - g) * np.array([150, 170, 190.]) + g * np.array([232, 220, 198.]); im = Image.fromarray(np.repeat(a, W, 1).astype("uint8")); d = ImageDraw.Draw(im); r = np.random.default_rng(4)
+        for i in range(9):
+            x, w, h = i * W / 8.5 + r.uniform(-20, 20), r.uniform(70, 130), r.uniform(60, 120); c = tuple(int(v * r.uniform(.8, 1.05)) for v in (118, 104, 92)); d.rectangle((x, H * .82 - h, x + w, H), fill=c); d.polygon([(x - 8, H * .82 - h), (x + w / 2, H * .82 - h - 38), (x + w + 8, H * .82 - h)], fill=tuple(int(v * .72) for v in c))
+        for i in range(12):
+            x, h = r.uniform(0, W), r.uniform(150, 260); d.line((x, H, x, H - h), fill=(84, 74, 66), width=6); [d.line((x, H - h * f, x + s * h * .28, H - h * (f + .25)), fill=(92, 82, 74), width=3) for f in (.45, .6, .75) for s in (-1, 1)]
+        return im.filter(ImageFilter.GaussianBlur(3.2))
+    return lambda t: (f"townview{size}", mk)
+
+
 def court(x, view="court", cam=None, people=(), things=(), lv=CD, snd=(), **k):
-    return sh(x, "courthouse_1908", view, cam or Cam(push=.35), people, things, lv, snd, (("room", .7), ("drips", .35) if view in ("cell", "bars") else ("crowd", .12)), **{**dict(aperture=.55, fog=.2, focus=people[0].id if people else 4.0, expose=1.2 if lv is CN else 1.0), **k})
+    if view in ("court", "rail"):
+        k["pics"] = [*k.get("pics", ()), Pic(town_view(), at=(13.5, 1.0, 3.2), size=(26, 12), rz=-90, emit=lambda t, v=lv: 2.1 * (v["day"](t) if callable(v["day"]) else v["day"]))]
+    return sh(x, "courthouse_1908", view, cam or Cam(push=.35), people, things, lv, snd, (("room", .7), ("drips", .35) if view in ("cell", "bars") else ("crowd", .12)), **{**dict(aperture=.55, fog=.2, focus=people[0].id if people else 4.0, expose=1.2), **k})
 
 
 def public(*P):
