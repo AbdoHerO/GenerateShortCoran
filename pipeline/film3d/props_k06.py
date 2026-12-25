@@ -175,7 +175,9 @@ def on_head(name, up=.0, back=5.0, fwd=0.0):
     """The matrix that puts a hat on the head of a person of the library (rest pose: the hat level, its brim just above the ears)."""
     import engine as eg
     z = np.load(eg.LIB / f"{name}.npz"); import json
-    i = json.loads(str(z["bones"])).index("head"); R = z["rest"][i].astype(float); m = ((z["joints"] == i) * z["weights"]).sum(1) > .6; q = z["pos"][m]; top = q[:, 2].max(); X = np.eye(4); a = math.radians(back); X[1:3, 1:3] = [[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]]; X[:3, 3] = (0, q[:, 1].max() - .104 - fwd, top - .112 + up); return np.linalg.inv(R) @ X
+    i = json.loads(str(z["bones"])).index("head"); R = z["rest"][i].astype(float); m = ((z["joints"] == i) * z["weights"]).sum(1) > .6; q = z["pos"][m]; top = q[:, 2].max(); X = np.eye(4); a = math.radians(back); X[1:3, 1:3] = [[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]]; b = q[(q[:, 2] > top - .100) & (q[:, 2] < top - .055)]
+    y0, y1 = b[:, 1].min(), b[:, 1].max(); X[:3, :3] = X[:3, :3] @ np.diag([max(1, (np.abs(b[:, 0]).max() + .004) / .0886), max(1, ((y1 - y0) / 2 + .006) / .103), 1])      # wide and long enough for this head: no forehead through the band
+    X[:3, 3] = (0, (y0 + y1) / 2 - fwd, top - .100 + up); return np.linalg.inv(R) @ X
 
 
 # ------------------------------------------------------------------ pictures

@@ -161,7 +161,7 @@ BOARD = lambda: [Pic(sign("لابورت", (1200, 215), (44, 40, 34), (214, 196, 
 
 
 def st(x, view="train", cam=None, people=(), things=(), lv=SE, snd=(), quiet=False, **k):
-    return sh(x, "prairie_station", view, cam or Cam(push=.4), people, things, lv, snd, STILL if quiet else STEAM, pics=BOARD(), **{**dict(aperture=.55, fog=.65, focus=people[0].id if people else 7.0, expose=1.2 if lv is SN else 1.0), **k})
+    return sh(x, "prairie_station", view, cam or Cam(push=.4), people, things, lv, snd, STILL if quiet else STEAM, pics=BOARD(), **{**dict(aperture=.55, fog=.34 if lv is SN else .5, focus=people[0].id if people else 7.0, expose=1.2 if lv is SN else 1.0), **k})
 
 
 # ---- the office of the agent, the lawyer, the sheriff, the investigators
