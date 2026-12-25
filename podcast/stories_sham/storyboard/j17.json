@@ -1254,6 +1254,11 @@
    "gain": 0.25
   },
   {
+   "at": 397.6,
+   "kind": "door",
+   "gain": 0.35
+  },
+  {
    "at": 402,
    "to": 405.35,
    "kind": "room",
@@ -5226,7 +5231,7 @@
    "set": "pit",
    "mood": "dim",
    "transition": "cut",
-   "light": 1.15,
+   "light": 1.3,
    "variant": {
     "lid": 0.12,
     "marks": 36
@@ -5330,20 +5335,20 @@
    "set": "pit",
    "mood": "dim",
    "transition": "cut",
-   "light": 1.15,
+   "light": 1.3,
    "variant": {
     "lid": 0.12,
     "marks": 36
    },
    "fear": 0.12,
    "camera": {
-    "shot": "medium",
+    "shot": "full",
     "on": [
      "st",
      "B"
     ],
     "side": 0.1,
-    "drift": "none"
+    "drift": "in"
    },
    "cast": {
     "P": {
@@ -5399,11 +5404,8 @@
     {
      "at": 245.75,
      "do": "shot",
-     "shot": "full",
-     "on": [
-      "P",
-      "B"
-     ],
+     "shot": "medium",
+     "on": "B",
      "side": -0.25,
      "drift": "in"
     },
@@ -5593,8 +5595,11 @@
      "at": 260.5,
      "do": "shot",
      "shot": "medium",
-     "on": "P",
-     "side": 0.35,
+     "on": [
+      "P",
+      "B"
+     ],
+     "side": 0,
      "drift": "in"
     },
     {
@@ -7252,7 +7257,7 @@
     {
      "id": "pb",
      "kind": "stones",
-     "x": 770,
+     "x": 800,
      "y": 0,
      "depth": 0.1,
      "s": 0.22
@@ -7310,16 +7315,22 @@
     {
      "at": 356.0,
      "do": "shot",
-     "shot": "close",
+     "shot": "detail",
      "on": "pb",
-     "side": -0.2,
+     "side": -0.1,
      "drift": "none"
+    },
+    {
+     "at": 356.1,
+     "do": "light",
+     "to": 1.25,
+     "dur": 0.6
     },
     {
      "at": 357.1,
      "do": "move",
      "id": "pb",
-     "x": 766,
+     "x": 796,
      "y": 7,
      "dur": 0.05
     },
@@ -7332,7 +7343,7 @@
      "at": 357.17,
      "do": "move",
      "id": "pb",
-     "x": 766,
+     "x": 796,
      "y": 0,
      "dur": 0.08
     },
@@ -7340,7 +7351,7 @@
      "at": 358.3,
      "do": "move",
      "id": "pb",
-     "x": 761,
+     "x": 792,
      "y": 8,
      "dur": 0.05
     },
@@ -7353,7 +7364,7 @@
      "at": 358.37,
      "do": "move",
      "id": "pb",
-     "x": 761,
+     "x": 792,
      "y": 0,
      "dur": 0.08
     },
@@ -7421,7 +7432,7 @@
     {
      "id": "pb",
      "kind": "stones",
-     "x": 761,
+     "x": 792,
      "y": 0,
      "depth": 0.1,
      "s": 0.22
@@ -7432,8 +7443,8 @@
      "at": 359.4,
      "do": "walk_to",
      "who": "P",
-     "x": 660,
-     "dur": 1.5
+     "x": 570,
+     "dur": 1.3
     },
     {
      "at": 361.0,
@@ -7452,8 +7463,11 @@
      "at": 361.5,
      "do": "shot",
      "shot": "medium",
-     "on": "P",
-     "side": -0.3,
+     "on": [
+      "P",
+      "pb"
+     ],
+     "side": 0,
      "drift": "in"
     },
     {
@@ -7465,15 +7479,15 @@
      "at": 363.3,
      "do": "shot",
      "shot": "close",
-     "on": "pb",
-     "side": 0.2,
-     "drift": "none"
+     "on": "P",
+     "side": -0.2,
+     "drift": "in"
     },
     {
      "at": 363.42,
      "do": "move",
      "id": "pb",
-     "x": 756,
+     "x": 788,
      "y": 14,
      "dur": 0.05
     },
@@ -7486,7 +7500,7 @@
      "at": 363.5,
      "do": "move",
      "id": "pb",
-     "x": 756,
+     "x": 788,
      "y": 0,
      "dur": 0.1
     },
@@ -7500,7 +7514,7 @@
      "at": 364.54,
      "do": "move",
      "id": "pb",
-     "x": 748,
+     "x": 781,
      "y": 14,
      "dur": 0.05
     },
@@ -7513,7 +7527,7 @@
      "at": 364.62,
      "do": "move",
      "id": "pb",
-     "x": 748,
+     "x": 781,
      "y": 0,
      "dur": 0.1
     },
@@ -7548,8 +7562,11 @@
    "fear": 0,
    "camera": {
     "shot": "medium",
-    "on": "pb",
-    "side": -0.1,
+    "on": [
+     "P",
+     "B"
+    ],
+    "side": 0,
     "drift": "none"
    },
    "cast": {
@@ -7589,7 +7606,7 @@
     {
      "id": "pb",
      "kind": "stones",
-     "x": 720,
+     "x": 740,
      "y": 0,
      "depth": 0.1,
      "s": 0.22
@@ -7597,12 +7614,14 @@
     {
      "id": "sv",
      "kind": "shovel",
-     "held_by": "B"
+     "x": 930,
+     "y": 0,
+     "depth": 0.4
     },
     {
      "id": "ol",
      "kind": "oil_lamp",
-     "x": 960,
+     "x": 980,
      "y": 0,
      "depth": 0.3,
      "state": 1
@@ -8279,10 +8298,15 @@
    "at": 393.15,
    "set": "pit",
    "mood": "dim",
-   "transition": "dip",
-   "light": 0.9,
+   "transition": "cut",
+   "light": 1.2,
    "variant": {
-    "lid": 0.12,
+    "lid": [
+     0.12,
+     1,
+     397.6,
+     1.4
+    ],
     "tunnel": 1,
     "marks": 51
    },
@@ -8352,11 +8376,18 @@
      "depth": 0.4
     },
     {
+     "id": "rp",
+     "kind": "rope",
+     "x": 600,
+     "y": 935,
+     "x2": 600,
+     "y2": 960
+    },
+    {
      "id": "br",
      "kind": "bread",
-     "x": 620,
-     "y": 0,
-     "depth": 0.1,
+     "x": 600,
+     "y": 930,
      "s": 0.8
     }
    ],
@@ -8370,8 +8401,8 @@
     {
      "at": 394.6,
      "do": "light",
-     "to": 1.0,
-     "dur": 1.5
+     "to": 1.3,
+     "dur": 1.2
     },
     {
      "at": 395.7,
@@ -8415,12 +8446,18 @@
      "dur": 0.6
     },
     {
-     "at": 400.9,
-     "do": "shot",
-     "shot": "wide",
-     "side": 0.35,
-     "drift": "right",
-     "dur": 1.2
+     "at": 399.0,
+     "do": "move",
+     "id": "rp",
+     "y": 70,
+     "dur": 2.0
+    },
+    {
+     "at": 399.0,
+     "do": "move",
+     "id": "br",
+     "y": 0,
+     "dur": 2.0
     }
    ]
   },
