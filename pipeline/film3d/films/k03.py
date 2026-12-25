@@ -172,8 +172,9 @@ def sal(x, view="wide", L="day", actors=(), things=(), lv=None, **k):
 
 
 def med(x, view="shop", L="day", actors=(), things=(), man=True, lv=None, shoe_do="sitting-writing", **k):
-    m = [Actor(SHOEMAN, at=(2.42, 1.06, .30), face=-90, do=shoe_do if isinstance(shoe_do, (str, list)) else "sit-calm", id="shoeman", look=k.pop("slook", None))] if man and view != "corner" else (k.pop("slook", None), [])[1]
-    return make(x, "medina_shoemaker", view, {**MED[L], **(lv or {})}, [("crowd", 0, None, .30), ("birds", .5, 5.0, .25)] if L != "night" else [("wind", 0, None, .22), ("insects", 0, None, .3)], actors=list(actors) + m, things=things, **{**dict(fog=.35, aperture=.7, focus=actors[0].id if actors else "shoeman"), **k})
+    m = [Actor(SHOEMAN, at=(2.40, 1.40, .30) if view == "shop" else (2.42, 1.06, .30), face=-90 if view != "shop" else -102, do=shoe_do if isinstance(shoe_do, (str, list)) else "sit-calm", id="shoeman", look=k.pop("slook", None))] if man and view != "corner" else (k.pop("slook", None), [])[1]
+    LV = {**MED[L], **(lv or {})}; LV = {**LV, "bulb": LV.get("bulb", 1) * .42} if view == "inside" and not callable(LV.get("bulb", 1)) else LV
+    return make(x, "medina_shoemaker", view, LV, [("crowd", 0, None, .30), ("birds", .5, 5.0, .25)] if L != "night" else [("wind", 0, None, .22), ("insects", 0, None, .3)], actors=list(actors) + m, things=things, **{**dict(fog=.35, aperture=.7, focus=actors[0].id if actors else "shoeman"), **k})
 
 
 def bed(x, view="wide", L="lamp", actors=(), things=(), lv=None, ck=None, pc_=None, chair=True, **k):

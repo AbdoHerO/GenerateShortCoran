@@ -53,7 +53,7 @@ def build(s):
         slab(s, (.004, .004, .018), (1.52 + r.uniform(0, .42), .5 + r.uniform(0, 1.2), q), r.uniform(0, 180), s.plain("nails", "#9a9a98", .3, .9), "back", 0, "nail", (90, 0))
     lathe(s, [(0, 0), (.05, 0), (.05, .09), (.047, .09), (.047, .01), (0, .01)], (1.60, .54, q), s.plain("can", "#7a3a2c", .5, .4), n=18); [slab(s, (.008, .008, .19), (1.60 + .02 * i, .54 + .012 * i, q + .01), 0, s.plain("tool", "#8a6a44", .6), tilt=(6 * i, 9 * i - 12)) for i in range(3)]
     s.put("wooden_stool_01", 2.42, 1.08, .30, h=.42); s.put("wicker_basket_02", 2.95, .42, .30, h=.34)
-    for y, c, z in ((.32, "#7a4a22", 1.62), (.52, "#5a3218", 1.50), (1.98, "#c9a23c", 1.7)):   # hides and pairs that hang in the opening
+    for y, c, z in ((.32, "#7a4a22", 2.02), (.52, "#5a3218", 1.94), (1.98, "#c9a23c", 1.7)):   # hides and pairs that hang in the opening
         curtain(s, y - .10, y + .10, z, 2.38, R + .16, s.pbr("cotton_jersey", .5, c, key="hide" + c), axis="y", folds=2, depth=.02, seed=int(z * 10))
     s.box(2.44, 1.06, 2.05, 2.45, 1.07, 2.45, s.plain("wire", "#101010", .6)); o = lathe(s, [(0, 0), (.028, .01), (.034, .035), (.022, .07), (.014, .09), (0, .09)], (2.445, 1.065, 1.96), None, n=14); s.glow(o, "bulb", "#ffd29a", 60); s.lamp("bulb", (2.445, 1.065, 1.93), 62, "#ffc17c", size=.05)
     # the lane: reed roof, a beam arch, baskets, rugs on the wall, a cart, a chair, pots, wires
