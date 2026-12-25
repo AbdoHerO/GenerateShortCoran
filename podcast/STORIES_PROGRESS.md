@@ -1,25 +1,25 @@
-# True stories: progress (generated 2026-12-25 02:20 UTC by `pipeline/tales_progress.py`)
+# True stories: progress (generated 2026-12-25 08:11 UTC by `pipeline/tales_progress.py`)
 
 `built` counts films on this machine (out/ is not committed); `draft` = uploaded to Creative Hub (`publish/ledger_podcast_reels.json`).
 
-**Totals:** stories 53 · accurate words 53 · storyboards PASSED 53 · texts 53 · films built here 67 · uploaded 72 of 106
+**Totals:** stories 53 · accurate words 53 · storyboards PASSED 53 · texts 53 · films built here 83 · uploaded 88 of 106
 
 | id | title | desktop | reel | style | words | gate | texts | desktop film | reel |
 |---|---|---|---|---|---|---|---|---|---|
-| j06 | عرس خلف الجبل | 679 s | 679 s | shadow_play | yes | PASSED | yes | - | - |
-| j14 | رزقك في العراق | 641 s | 641 s | diorama_3d | yes | PASSED | yes | - | - |
-| j15 | الشايب والسارق | 420 s | 420 s | cinematic_25d | yes | PASSED | yes | - | - |
+| j06 | عرس خلف الجبل | 679 s | 679 s | shadow_play | yes | PASSED | yes | draft | - |
+| j14 | رزقك في العراق | 641 s | 641 s | diorama_3d | yes | PASSED | yes | draft | - |
+| j15 | الشايب والسارق | 420 s | 420 s | cinematic_25d | yes | PASSED | yes | draft | - |
 | s01 | عمل لا يعلمه أحد | 183 s | 172 s | shadow_play | yes | PASSED | yes | draft | draft |
 | s02 | العفو على الباب | 92 s | 92 s | shadow_play | yes | PASSED | yes | draft | draft |
 | s03 | يمين أبي بكر | 74 s | 74 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | s04 | زيارة وداع | 155 s | 155 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | s05 | سر في المنور | 89 s | 89 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | s06 | ملعقة ملح | 45 s | 45 s | diorama_3d | yes | PASSED | yes | draft | draft |
-| j05 | نافذة الحصن | 349 s | 349 s | cinematic_25d | yes | PASSED | yes | - | - |
-| j11 | رسالة إلى كينيا | 280 s | 280 s | cinematic_25d | yes | PASSED | yes | - | - |
-| j12 | ضيف على العشاء | 508 s | 508 s | cinematic_25d | yes | PASSED | yes | - | - |
-| j13 | غلام في مجلس مالك | 292 s | 292 s | shadow_play | yes | PASSED | yes | - | - |
-| j01 | سجن القلعة | 1126 s | 1126 s | cinematic_25d | yes | PASSED | yes | - | - |
+| j05 | نافذة الحصن | 349 s | 349 s | cinematic_25d | yes | PASSED | yes | draft | - |
+| j11 | رسالة إلى كينيا | 280 s | 280 s | cinematic_25d | yes | PASSED | yes | draft | - |
+| j12 | ضيف على العشاء | 508 s | 508 s | cinematic_25d | yes | PASSED | yes | draft | - |
+| j13 | غلام في مجلس مالك | 292 s | 292 s | shadow_play | yes | PASSED | yes | draft | - |
+| j01 | سجن القلعة | 1126 s | 1126 s | cinematic_25d | yes | PASSED | yes | draft | - |
 | m01 | خاطب بلا مال | 124 s | 124 s | shadow_play | yes | PASSED | yes | draft | draft |
 | m02 | ملح في الماء | 54 s | 54 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | m03 | لو زارك الليلة | 92 s | 92 s | diorama_3d | yes | PASSED | yes | draft | draft |
@@ -37,13 +37,13 @@
 | r08 | على الطاولة خياران | 161 s | 161 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | r09 | السهم العاشر | 97 s | 97 s | diorama_3d | yes | PASSED | yes | draft | draft |
 | r10 | شاة من القطيع | 49 s | 49 s | shadow_play | yes | PASSED | yes | draft | draft |
-| j03 | النور الذي يبتعد | 562 s | 562 s | cinematic_25d | yes | PASSED | yes | - | - |
-| j08 | وصية منيرة | 231 s | 231 s | diorama_3d | yes | PASSED | yes | - | - |
-| j09 | الذبابة والساعة | 302 s | 302 s | diorama_3d | yes | PASSED | yes | - | - |
-| j10 | وشاية عند الخليفة | 342 s | 342 s | shadow_play | yes | PASSED | yes | - | - |
-| j04 | رحلة جني من الشام | 307 s | 307 s | cinematic_25d | yes | PASSED | yes | - | - |
+| j03 | النور الذي يبتعد | 562 s | 562 s | cinematic_25d | yes | PASSED | yes | draft | - |
+| j08 | وصية منيرة | 231 s | 231 s | diorama_3d | yes | PASSED | yes | draft | - |
+| j09 | الذبابة والساعة | 302 s | 302 s | diorama_3d | yes | PASSED | yes | draft | - |
+| j10 | وشاية عند الخليفة | 342 s | 342 s | shadow_play | yes | PASSED | yes | draft | - |
+| j04 | رحلة جني من الشام | 307 s | 307 s | cinematic_25d | yes | PASSED | yes | draft | - |
 | j16 | قصاص الأثر | 1218 s | 1218 s | diorama_3d | yes | PASSED | yes | - | - |
-| j17 | أسير في الجب | 426 s | 426 s | shadow_play | yes | PASSED | yes | - | - |
+| j17 | أسير في الجب | 426 s | 426 s | shadow_play | yes | PASSED | yes | draft | - |
 | e01 | جرة العجوز | 114 s | 114 s | shadow_play | yes | PASSED | yes | draft v2 | draft v2 |
 | e02 | تحت سور النيل | 81 s | 81 s | cinematic_25d | yes | PASSED | yes | draft | draft |
 | e03 | صدقة ردت العافية | 178 s | 174 s | cinematic_25d | yes | PASSED | yes | draft | draft v2 |
@@ -57,5 +57,5 @@
 | t06 | الحافلة الثانية | 362 s | 175 s | diorama_3d | yes | PASSED | yes | draft | draft v3 |
 | t07 | السجين العشرون | 492 s | 172 s | shadow_play | yes | PASSED | yes | draft | draft v3 |
 | t08 | انتهت المقابلة | 565 s | 167 s | diorama_3d | yes | PASSED | yes | draft | draft |
-| j02 | راكب المقعد المجاور | 436 s | 436 s | cinematic_25d | yes | PASSED | yes | - | - |
-| j07 | دعاء عجوز | 413 s | 413 s | cinematic_25d | yes | PASSED | yes | - | - |
+| j02 | راكب المقعد المجاور | 436 s | 436 s | cinematic_25d | yes | PASSED | yes | draft | - |
+| j07 | دعاء عجوز | 413 s | 413 s | cinematic_25d | yes | PASSED | yes | draft | - |
