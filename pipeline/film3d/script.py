@@ -335,6 +335,8 @@ class Film:
         f = val(q.focus, t) if callable(q.focus) else q.focus
         if f is None or isinstance(f, str):
             a = A.get(f) or (q.actors[0] if q.actors else None); f = a.bone("head")[:3, 3] if a is not None and "head" in a.ix else (a.X[:3, 3] + [0, 0, .5] if a is not None else dist)
+        if np.isscalar(f) and not callable(q.focus) and q.cam.move is None and s.F.get("focus_moves") is not True:          # a number = the distance at the start: what is sharp stays sharp when the camera pushes in
+            c0 = q.cam.at(pl, 0.0, q.d, max(dist, .5), q.i); f = np.array(c0[0]) + np.array(c0[1]) / np.linalg.norm(c0[1]) * float(f)
         z = float(f) if np.isscalar(f) else float((np.array(f) - cam[0]) @ (cam[1] / np.linalg.norm(cam[1])))
         S = dict(t=q.t + t, place=pl, cam=cam, levels=lv, moving=mv, bodies=bodies, focus=max(z, .2), aperture=val(q.aperture, t), fog=val(q.fog, t), haze=val(q.haze, t), haze_col=q.haze_col, grade=q.grade or s.F.get("grade") or {}, exposure=pl.exposure * val(q.more.get("expose", 1.0), t), lamps=[val(l, t) for l in q.lamps], fade=val(q.fade, t) if q.fade is not None else 1.0)
         for k in ("bloom", "vignette", "grain", "fill", "flash", "glow_from"):
