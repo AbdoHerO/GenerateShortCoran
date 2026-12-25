@@ -13,7 +13,7 @@
    "quran": 84,
    "hadith": 46,
    "podcast": 38,
-   "story": 22
+   "story": 30
   },
   "quran_moved": 54,
   "quran_new": 30,
@@ -215,6 +215,62 @@
       "reel": "h5354_P",
       "from": "2027-01-15T12:00:00+00:00",
       "to": "2027-02-22T12:00:00+00:00"
+     }
+    ]
+   },
+   {
+    "ledger": "ledger_stories.json",
+    "ids": [
+     "ibrahim_part1",
+     "ibrahim_part2",
+     "ibrahim_part3",
+     "ibrahim_part4",
+     "ibrahim_part5",
+     "ibrahim_part6",
+     "ibrahim_part7",
+     "ibrahim_long"
+    ],
+    "from": "2027-01-16",
+    "hadith_moved": [
+     {
+      "reel": "h5346_P",
+      "from": "2027-01-16T12:00:00+00:00",
+      "to": "2027-02-23T12:00:00+00:00"
+     },
+     {
+      "reel": "h5351_P",
+      "from": "2027-01-17T12:00:00+00:00",
+      "to": "2027-02-24T12:00:00+00:00"
+     },
+     {
+      "reel": "h5326_P",
+      "from": "2027-01-18T12:00:00+00:00",
+      "to": "2027-02-25T12:00:00+00:00"
+     },
+     {
+      "reel": "h5036_P",
+      "from": "2027-01-19T12:00:00+00:00",
+      "to": "2027-02-26T12:00:00+00:00"
+     },
+     {
+      "reel": "h4939_P",
+      "from": "2027-01-20T12:00:00+00:00",
+      "to": "2027-02-27T12:00:00+00:00"
+     },
+     {
+      "reel": "h4723_P",
+      "from": "2027-01-21T12:00:00+00:00",
+      "to": "2027-02-28T12:00:00+00:00"
+     },
+     {
+      "reel": "h4719_P",
+      "from": "2027-01-22T12:00:00+00:00",
+      "to": "2027-03-01T12:00:00+00:00"
+     },
+     {
+      "reel": "h4717_P",
+      "from": "2027-01-23T12:00:00+00:00",
+      "to": "2027-03-02T12:00:00+00:00"
      }
     ]
    }
@@ -1846,11 +1902,11 @@
   },
   {
    "at": "2027-01-16T12:00:00+00:00",
-   "series": "hadith",
+   "series": "story",
    "source": "new",
-   "reel": "h5346_P",
-   "ledger_key": "h5346_P",
-   "creative_id": "cmxvv9vwy027m0utjri4j2ht0"
+   "story": "ibrahim_part1",
+   "creative_id": "cmy291oe106rw0utjpkfapj4n",
+   "name": "Story - إبراهيم عليه السلام - 1-7 حوار تحت النجوم - ibrahim_part1"
   },
   {
    "at": "2027-01-16T16:00:00+00:00",
@@ -1893,11 +1949,11 @@
   },
   {
    "at": "2027-01-17T12:00:00+00:00",
-   "series": "hadith",
+   "series": "story",
    "source": "new",
-   "reel": "h5351_P",
-   "ledger_key": "h5351_P",
-   "creative_id": "cmxvva97802800utj44v0ai9e"
+   "story": "ibrahim_part2",
+   "creative_id": "cmy291xf806s80utjk7cvag48",
+   "name": "Story - إبراهيم عليه السلام - 2-7 الشمس تغيب أيضا - ibrahim_part2"
   },
   {
    "at": "2027-01-17T16:00:00+00:00",
@@ -1926,11 +1982,11 @@
   },
   {
    "at": "2027-01-18T12:00:00+00:00",
-   "series": "hadith",
+   "series": "story",
    "source": "new",
-   "reel": "h5326_P",
-   "ledger_key": "h5326_P",
-   "creative_id": "cmxvv9f0102780utjjqqfet7w"
+   "story": "ibrahim_part3",
+   "creative_id": "cmy2927po06sl0utj72ynw1uz",
+   "name": "Story - إبراهيم عليه السلام - 3-7 سؤال عن الأصنام - ibrahim_part3"
   },
   {
    "at": "2027-01-18T16:00:00+00:00",
@@ -1959,11 +2015,11 @@
   },
   {
    "at": "2027-01-19T12:00:00+00:00",
-   "series": "hadith",
+   "series": "story",
    "source": "new",
-   "reel": "h5036_P",
-   "ledger_key": "h5036_P@v2",
-   "creative_id": "cmxvq7rdc01zv0utj71i2y62v"
+   "story": "ibrahim_part4",
+   "creative_id": "cmy297b0l06t20utjpszx5boz",
+   "name": "Story - إبراهيم عليه السلام - 4-7 الأصنام المحطمة - ibrahim_part4"
   },
   {
    "at": "2027-01-19T16:00:00+00:00",
@@ -1992,11 +2048,11 @@
   },
   {
    "at": "2027-01-20T12:00:00+00:00",
-   "series": "hadith",
+   "series": "story",
    "source": "new",
-   "reel": "h4939_P",
-   "ledger_key": "h4939_P",
-   "creative_id": "cmxvq7chn01zh0utjlm0f0y51"
+   "story": "ibrahim_part5",
+   "creative_id": "cmy2a5o3a06wz0utjetmbs0uz",
+   "name": "Story - إبراهيم عليه السلام - 5-7 أمام الناس - ibrahim_part5"
   },
   {
    "at": "2027-01-20T16:00:00+00:00",
@@ -2025,11 +2081,11 @@
   },
   {
    "at": "2027-01-21T12:00:00+00:00",
-   "series": "hadith",
+   "series": "story",
    "source": "new",
-   "reel": "h4723_P",
-   "ledger_key": "h4723_P@v2",
-   "creative_id": "cmxvmqmdh01wo0utjtdkaepbd"
+   "story": "ibrahim_part6",
+   "creative_id": "cmy297jys06te0utjdo106i0o",
+   "name": "Story - إبراهيم عليه السلام - 6-7 نار عظيمة - ibrahim_part6"
   },
   {
    "at": "2027-01-21T16:00:00+00:00",
@@ -2058,11 +2114,11 @@
   },
   {
    "at": "2027-01-22T12:00:00+00:00",
-   "series": "hadith",
+   "series": "story",
    "source": "new",
-   "reel": "h4719_P",
-   "ledger_key": "h4719_P@v2",
-   "creative_id": "cmxvq6u7q01z30utjqkm8imn3"
+   "story": "ibrahim_part7",
+   "creative_id": "cmy297wr206tr0utj425z0tg3",
+   "name": "Story - إبراهيم عليه السلام - 7-7 بناء الكعبة - ibrahim_part7"
   },
   {
    "at": "2027-01-22T16:00:00+00:00",
@@ -2091,11 +2147,11 @@
   },
   {
    "at": "2027-01-23T12:00:00+00:00",
-   "series": "hadith",
+   "series": "story",
    "source": "new",
-   "reel": "h4717_P",
-   "ledger_key": "h4717_P",
-   "creative_id": "cmxvq6fmi01yp0utjv02tcypv"
+   "story": "ibrahim_long",
+   "creative_id": "cmy2blvso06xx0utj3t34i7b9",
+   "name": "Story - إبراهيم عليه السلام - full - ibrahim_long"
   },
   {
    "at": "2027-01-23T16:00:00+00:00",
@@ -2571,6 +2627,78 @@
    "ledger_key": "h5354_P",
    "creative_id": "cmxvq89i902090utj19eaou5l",
    "moved_from": "2027-01-15T12:00:00+00:00"
+  },
+  {
+   "at": "2027-02-23T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5346_P",
+   "ledger_key": "h5346_P",
+   "creative_id": "cmxvv9vwy027m0utjri4j2ht0",
+   "moved_from": "2027-01-16T12:00:00+00:00"
+  },
+  {
+   "at": "2027-02-24T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5351_P",
+   "ledger_key": "h5351_P",
+   "creative_id": "cmxvva97802800utj44v0ai9e",
+   "moved_from": "2027-01-17T12:00:00+00:00"
+  },
+  {
+   "at": "2027-02-25T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5326_P",
+   "ledger_key": "h5326_P",
+   "creative_id": "cmxvv9f0102780utjjqqfet7w",
+   "moved_from": "2027-01-18T12:00:00+00:00"
+  },
+  {
+   "at": "2027-02-26T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h5036_P",
+   "ledger_key": "h5036_P@v2",
+   "creative_id": "cmxvq7rdc01zv0utj71i2y62v",
+   "moved_from": "2027-01-19T12:00:00+00:00"
+  },
+  {
+   "at": "2027-02-27T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h4939_P",
+   "ledger_key": "h4939_P",
+   "creative_id": "cmxvq7chn01zh0utjlm0f0y51",
+   "moved_from": "2027-01-20T12:00:00+00:00"
+  },
+  {
+   "at": "2027-02-28T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h4723_P",
+   "ledger_key": "h4723_P@v2",
+   "creative_id": "cmxvmqmdh01wo0utjtdkaepbd",
+   "moved_from": "2027-01-21T12:00:00+00:00"
+  },
+  {
+   "at": "2027-03-01T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h4719_P",
+   "ledger_key": "h4719_P@v2",
+   "creative_id": "cmxvq6u7q01z30utjqkm8imn3",
+   "moved_from": "2027-01-22T12:00:00+00:00"
+  },
+  {
+   "at": "2027-03-02T12:00:00+00:00",
+   "series": "hadith",
+   "source": "new",
+   "reel": "h4717_P",
+   "ledger_key": "h4717_P",
+   "creative_id": "cmxvq6fmi01yp0utjv02tcypv",
+   "moved_from": "2027-01-23T12:00:00+00:00"
   }
  ]
 }
