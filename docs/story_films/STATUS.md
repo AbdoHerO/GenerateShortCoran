@@ -3,16 +3,16 @@
 Eight recordings from the owner (25 Dec 2026) → one 16:9 film each for YouTube's Videos tab, original voice, Creative Hub drafts.
 The recordings, transcripts and pictures are never in the repo; projects `data/podcast/horror_*`, audio `media/podcast/horror2/r1…r8.mp3`.
 
-| Film | Recording | Subject | State (25 Dec 2026, 18:20 UTC) |
+| Film | Recording | Subject | State (25 Dec 2026, 20:20 UTC) |
 |---|---|---|---|
 | k02 | r2 `horror_darkweb` | « اعتراف مخترق »: a hacker gets a message without a sender (≈17 min) | **draft on the Creative Hub** (25 Dec, 17:51 UTC) |
 | k01 | r1 `horror_films10` | « عشر حكايات قصيرة »: ten small original scenes, only the narrator's words (5 min) | **draft on the Creative Hub** (25 Dec, 18:18 UTC) |
-| k04 | r4 `horror_cemetery` | « ليلة في المقبرة »: three friends, a forest, a cemetery (27:41) | script and texts written; forest, camp and lake, café, table, bedroom, house, old quarter, doctor, family salon, mountain road approved (drawing); voice ready; other places being baked |
-| k03 | r3 `horror_shams` | « كتاب شمس المعارف »: a forbidden book (21:28) | script, texts and voice ready; library, bedroom, salon, café, table approved (drawing); other places being baked |
-| k06 | r6 `horror_gunness` | « سر مزرعة لابورت »: the farm at La Porte, 1881–1908 (17:47) | script and texts written, facts checked; table and park approved (drawing); voice cut and checked; places waiting |
-| k08 | r8 `horror_kings` | « قصر الرمال » (16:24) | script and texts written (186 shots); voice cut and checked; eight places waiting |
-| k07 | r7 `horror_hitman` | a man hires a killer against himself (54 min of voice, fiction) | script being written |
-| k05 | r5 `horror_book` | a Wattpad story; rituals and gore cut. Owner, 25 Dec: make it and name the writer (the name stays in `data/film3d/credits.json`, never in the repo; `{writer}` in the copy) | script being written |
+| k04 | r4 `horror_cemetery` | « ليلة في المقبرة »: three friends, a forest, a cemetery (27:41) | script, texts and voice ready; every place approved; being drawn (76 of 302 shots) |
+| k03 | r3 `horror_shams` | « كتاب شمس المعارف »: a forbidden book (21:28) | script, texts and voice ready, joins heard; library, bedroom, salon, café, table approved; five places being baked |
+| k06 | r6 `horror_gunness` | « سر مزرعة لابورت »: the farm at La Porte, 1881–1908 (17:47) | script, texts and voice ready, joins heard; table and park approved; eleven places waiting (quick pictures seen) |
+| k08 | r8 `horror_kings` | « قصر الرمال » (16:24) | script, texts and voice ready (186 shots); eight places waiting (quick pictures seen) |
+| k07 | r7 `horror_hitman` | a man hires a killer against himself (54 min of voice, fiction) | « استأجرت قاتلي »: script and texts written (267 shots, 27:36); voice clean; nine places waiting |
+| k05 | r5 `horror_book` | a Wattpad story; rituals and gore cut. Owner, 25 Dec: make it and name the writer (the name stays in `data/film3d/credits.json`, never in the repo; `{writer}` in the copy) | « الكتاب في القبو »: script and texts written (226 shots, 18:12), three places waiting (quick pictures seen); voice being cleaned. Owner, 25 Dec: make it and name the writer (the name stays in `data/film3d/credits.json`, never in the repo; `{writer}` in the copy) |
 
 ## To go on
 1. `python3 pipeline/film3d/bake.py list` (places waiting) → `build.py names|check|sheet <film>` → correct → `build.py voice <film>` →
