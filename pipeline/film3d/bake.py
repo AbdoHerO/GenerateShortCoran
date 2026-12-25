@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]; D = ROOT / "data/film3d/jobs"; BP = 
 
 
 def add(kind, name, args):
-    D.mkdir(parents=True, exist_ok=True); n = f"{'0' if kind == 'set' else '1'}_{time.time():.2f}_{name}"; (D / f"{n}.json").write_text(json.dumps(dict(kind=kind, name=name, args=args))); print("queued", n)
+    D.mkdir(parents=True, exist_ok=True); n = f"{os.environ.get('BAKE_N', '7')}_{time.time():.2f}_{name}"; (D / f"{n}.json").write_text(json.dumps(dict(kind=kind, name=name, args=args))); print("queued", n)
 
 
 def lines():
