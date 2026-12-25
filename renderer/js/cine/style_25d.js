@@ -8,7 +8,7 @@
 import { TAU, clamp, lerp, WIDE, FLOOR_B, D0, HOR, EYE, X0, X1, k0, base, at, rng, cv, rgba, mixc, L3, addL, css, blob, bush, grainOver, shadow } from './style_25d_paint.js';
 import { SETS, G1 } from './style_25d_sets.js';
 import { DRESS } from './style_25d_wide.js';
-import { PLACES } from './style_25d_places.js';
+import { PLACES, CAB } from './style_25d_places.js';
 import { OLD_PLACES } from './style_25d_old.js';
 import { DARK_PLACES } from './style_25d_dark.js';
 import { lying, person } from './style_25d_people.js';
@@ -80,7 +80,7 @@ function levels(S, pl, W, blurPx, fn) {
 function drawPlane(g, S, pl, C, W, foc, v) {
   const tau = pl.run && v.variant?.still ? 0 : v.tau;                       // run: the landscape outside a moving car, with the jolts of the road
   const V = K.V, al = pl.fg ? clamp(WIDE ? (1.5 - C.z) / 0.25 : (2.15 - C.z) / 0.5) : 1; if (al <= 0.01) return; let [r, tx, ty] = C.tf(pl.d), [ax, ay, bx, by] = pl.b, w = bx - ax, h = by - ay;
-  if (pl.run && tau) ty += 1.1 * Math.sin(tau * 11) + 0.7 * Math.sin(tau * 17.3); if (WIDE && pl.fg) { const c = 540 * (1 - r), o = tx - c; tx = c + 170 * Math.tanh(o / 170); }                      // near pieces belong to the edges of a wide frame: they lean in, they never cross it
+  if (pl.run && tau) ty += 1.1 * Math.sin(tau * 11) + 0.7 * Math.sin(tau * 17.3); if (WIDE && pl.fg) { const c = 540 * (1 - r), o = tx - c; tx = c + 170 * Math.tanh(o / 170); if (ax <= X0) tx = Math.min(tx, V.x0 - ax * r); if (bx >= X1 - 1) tx = Math.max(tx, V.x1 - bx * r); if (by >= 1300) ty = Math.max(ty, V.y1 - by * r); }                      // near pieces belong to the edges of a wide frame: they lean in, they never cross it
   if (tx + bx * r < V.x0 || tx + ax * r > V.x1 || ty + ay * r > V.y1 || ty + by * r < V.y0) return;
   const sw = (pl.sway || 0) * (Math.sin(tau * 0.9 + pl.d * 3) + 0.4 * Math.sin(tau * 1.9 + pl.d)), foot = pl.sway < 0 ? ay : by; g.save(); if (WIDE && pl.sky && S.def.floor.far >= 13) { g.beginPath(); g.rect(V.x0, V.y0, V.w, C.Y(0, S.def.floor.far) + 130 - V.y0); g.clip(); }      // the sky ends where the ground begins
   if (pl.win) { const [q, a, c] = C.tf(pl.wd ?? 3), [X, Y, w2, h2] = pl.win; g.beginPath(); g.rect((X - 30) * q + a, (Y - 30) * q + c, (w2 + 60) * q, (h2 + 60) * q); g.clip(); }
@@ -91,7 +91,7 @@ function drawFloor(g, S, C, W, foc) {
   const V = K.V, pl = S.def.floorPl, F = S.def.floor.far, [ax, ay, bx] = pl.b, w = bx - ax, y0 = C.yh + C.eye * C.k(F), dAt = (y) => (C.f * C.eye) / Math.max(1, y - C.yh) - C.D, sy = (d) => Math.min(FLOOR_B - 2, HOR + EYE * k0(Math.max(-4.5, d)));
   let y = y0; g.save(); if (y0 < V.y0 - (WIDE ? 40 : 400)) y = V.y0 - 40;
   while (y < V.y1) {
-    const h = clamp((y - C.yh) * 0.02, 4, y > 1400 ? 24 : 11), y2 = Math.min(V.y1 + 1, y + h), da = Math.min(F, dAt(y)), db = dAt(y2), sa = sy(da), sb = sy(db); if (sb - sa < 0.4) { if (sa < FLOOR_B - 6) { y = y2; continue; } const [r, tx] = C.tf(WIDE ? -2.3 : -4.4), q = image(S, pl, W[0][0])[0]; g.globalAlpha = 1; g.setTransform(r, 0, 0, 1, tx, y); g.drawImage(q, 0, q.height - 130, q.width, 128, ax, -1, w, V.y1 + 2 - y); break; }
+    const h = clamp((y - C.yh) * 0.02, 4, y > 1400 ? 24 : 11), y2 = Math.min(V.y1 + 1, y + h), da = Math.min(F, dAt(y)), db = dAt(y2), sa = sy(da), sb = sy(db); if (sb - sa < 0.4) { if (sa < FLOOR_B - 6) { y = y2; continue; } let [r, tx] = C.tf(WIDE ? -2.3 : -4.4); const q = image(S, pl, W[0][0])[0]; if (WIDE) { const L = Math.min(tx + ax * r, V.x0), Q = Math.max(tx + bx * r, V.x1); r = (Q - L) / w; tx = L - ax * r; } g.globalAlpha = 1; g.setTransform(r, 0, 0, 1, tx, y); g.drawImage(q, 0, q.height - 130, q.width, 128, ax, -1, w, V.y1 + 2 - y); break; }
     if (y2 > V.y0 - 2) { const [ra, ta] = C.tf(da), [rb, tb] = C.tf(db), xm = clamp((540 - ta) / ra, ax, bx), rm = (ra + rb) / 2, xa = ra * xm + ta, xb = rb * xm + tb, dd = (y2 - y) / (sb - sa), c = (xb - xa) / (sb - sa), e = xa - rm * xm - c * sa, f = y - dd * sa, over = 1.6 / dd, sh = Math.min(FLOOR_B - sa, sb - sa + over);
       g.setTransform(rm, 0, c, dd, e, f); levels(S, pl, W, foc((da + db) / 2) / rm, (im, a) => { const q = im.width / w, put = () => g.drawImage(im, 0, (sa - ay) * q, im.width, Math.max(0.5, sh * q), ax, sa, w, sh); g.globalAlpha = a; put();
         for (const E of [ax, bx]) { const s = rm * E + c * sa + e, s2 = rm * E + c * sb + e; if (E === ax ? Math.max(s, s2) > V.x0 : Math.min(s, s2) < V.x1) { g.save(); g.transform(-1, 0, 0, 1, 2 * E + (E === ax ? 32 : -32), 0); put(); g.restore(); } } }); }  // past the painted edge the floor is mirrored
@@ -194,7 +194,7 @@ export default {
   // (clips e, m, r, t, s, j + number) a glass that is at state 1 at some moment holds milk; the older films keep their water, and the car of the street its old form
   // tidy: the street of the reels without its near post
   // OPEN (variant {"open": true} on the first scene, for the whole film): the floor shadow of a thing hung high fades with its height
-  async init(k, D, SC) { K = k; const story = /^[emrtsj]\d/.test(D.id); tidy = story; OPEN = D.scenes.some((s) => s.variant?.open); SC.forEach((S, i) => { for (const p of D.scenes[i].props || []) { const q = S.props[p.id]; q.look = p.kind === 'door' ? p.look : p.kind === 'contract' && p.text ? 'sheet:' + p.text : (p.kind === 'car' || p.kind === 'truck') && WIDE ? p.look : p.kind === 'car' && story && S.set !== 'street' ? 'form' : p.kind === 'lantern' && D.id[0] === 'j' && (p.y || 0) < 130 ? 'stand' : p.kind === 'tray' && p.state != null ? 'dish' : p.kind === 'glass' && story && q.st.some(([, s]) => s === 1) ? 'milk' : undefined; } }); },
+  async init(k, D, SC) { K = k; const story = /^[emrtsj]\d/.test(D.id); tidy = story; OPEN = D.scenes.some((s) => s.variant?.open); if (D.id[0] === 'j' && WIDE) { const all = D.scenes.flatMap((s) => s.props || []); CAB.wild = all.some((q) => q.kind === 'truck') ? 2 : all.some((q) => q.look === 'taxi') ? 1 : 0; CAB.col = all.some((q) => q.kind === 'truck') ? ['#dcd6c8', '#c9c1b2'] : all.some((q) => q.look === 'taxi') ? ['#e2b53e', '#cf9a24'] : all.some((q) => q.kind === 'bus') ? null : ['#d9d6cc', '#b9b4a8']; } SC.forEach((S, i) => { for (const p of D.scenes[i].props || []) { const q = S.props[p.id]; q.look = p.kind === 'door' ? p.look : p.kind === 'contract' && p.text ? 'sheet:' + p.text : (p.kind === 'car' || p.kind === 'truck') && WIDE ? p.look : p.kind === 'car' && story && S.set !== 'street' ? 'form' : p.kind === 'lantern' && D.id[0] === 'j' && (p.y || 0) < 130 ? 'stand' : p.kind === 'tray' && p.state != null ? 'dish' : p.kind === 'glass' && story && q.st.some(([, s]) => s === 1) ? 'milk' : undefined; } }); },
   project(v, x, y, d) { const C = camera(v); return { x: C.X(x, d), y: C.Y(y, d), k: C.k(d) }; },
   draw(g, SC, v) {
     for (const p of v.props) p.look = v.S.props[p.id].look;
