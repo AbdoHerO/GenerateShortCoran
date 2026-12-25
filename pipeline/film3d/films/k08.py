@@ -106,6 +106,11 @@ class On(Cam):
         return pl.p + pl.r * a[0] + pl.u * a[1] + pl.f * a[2], pl.f + pl.r * T[0] + pl.u * T[1], 2 * math.degrees(math.atan(pl.th * z))
 
 
+def AWAY(t):
+    """The car of shot 99 leaves the tar and climbs over the sand: how far, how high."""
+    y = -2.0 + 1.1 * max(t - .5, 0) + .55 * max(t - .5, 0) ** 2; x = .55 + .10 * max(t - .5, 0) + .09 * max(t - .5, 0) ** 2; g = importlib.import_module("sets.desert_edge").ground; return y, max(.03, float(g(np.array([[x - .7, x + .7]] * 2), np.array([[y - 1.2] * 2, [y + 1.2] * 2])).mean())) if y > 1.4 else .03
+
+
 shots = []
 
 
@@ -309,16 +314,16 @@ on_map(475.12, (False, True), snd=[("paper", .1, .6, .4), ("tension", 0, None, .
 # ================================================================== the road into the desert
 ride(482.12, "carD", "bare", "back", Cam(push=.16, hand=.7), drv=hero, speed=27, lv=dict(day=(.95, .88, .82), sun=(1.0, .8, .6)), snd=[("engine_start", .1, None, .4)])
 ride(486.10, "carS", "bare", "front", Cam(push=.14, truck=-.08, hand=.8), drv=(hero, "driving", [(0, (-.3, 3, 1.1)), (3.4, (-1.6, 1.6, 1.0)), (4.8, (-.3, 3, 1.1))]), speed=28, lv=dict(day=lambda t: (1.0, .90 - .02 * t, .80 - .03 * t), sun=lambda t: .7 + .08 * t), snd=[("wind", 2, None, .3)])
-sh(494.15, "edge", "high", Cam(push=1.2, rise=-.5, hand=.15), things=[CARD(lambda t: (.55, -34 + 32.0 * ease(t / 4.9), .03), 180)], snd=[("car", 0, 4.6, .5), ("brakes", 4.0, None, .30)], focus=18.0, aperture=.15)
-sh(499.85, "edge", "tracks", Cam(truck=.70, push=.35, hand=.2), things=[CARD((.55, -2.0, .03), 180)], snd=[("wind", 0, None, .4)], focus=14.0, aperture=.2)
+sh(494.15, "edge", "high", Cam(push=.9, zoom=(1.0, .94), hand=.15), things=[CARD(lambda t: (.55, -17 + 15.0 * ease(t / 4.9), .03), 180)], snd=[("car", 0, 4.6, .5), ("brakes", 4.0, None, .30)], focus=18.0, aperture=.15)
+sh(499.85, "edge", "tracks", Cam(truck=.30, push=.35, start=(.10, .0, .0), hand=.2), things=[CARD((.55, -2.0, .03), 180)], snd=[("wind", 0, None, .4)], focus=14.0, aperture=.2)
 ride(506.05, "carS", "sea:noon", "back", Cam(push=.20, zoom=(1.0, .92), hand=.35), drv=(hero, "sit-calm", [(0, (-1.5, 6, 1.1)), (2.2, (2.0, 6, 1.1))]), speed=0.0, bed=False, snd=[("wind", 0, None, .6), ("tick", .3, 4.5, .3)])
 sh(511.75, "edge", "side", Cam(push=.30, truck=.20, zoom=(1.0, .94), hand=.25), things=[CARD((-.55, -1.9, .03), 180)], snd=[("tension", 0, None, .35)], focus=5.0, aperture=.4)
 ride(516.75, "carS", "sea:noon", "front", FACE("hero", .05, .08, (.84, .68), .06, .25), drv=(hero, "sit-calm", (-.2, 3, 1.1)), speed=0.0, bed=False, snd=[("wind", 0, None, .3), ("silence", 2.0, 1.8, 1.0)])
 KN = at(520.75, 520.55) + .15
 ride(520.55, "carS", "sea:noon", "back", On((-.62, .5, 1.24), -.05, .05, push=.10, start=(-.20, .07, .02), zoom=(.80, .74), hand=1.0), drv=(hero, "sit-calm", [(0, (-.2, 3, 1.1)), (KN + .15, (-1.4, .7, 1.25))]), more=[bedu((-1.10, .62), 104, [(0, "knock"), (2.4, "stand-calm")], look=(-.36, .2, 1.1), lift=-.34, lean=14)], things=[TURB()], speed=0.0, bed=False, snd=[("wind", 0, None, .5), ("knock", KN, None, 1.0), ("low_hit", KN, None, .8), ("breath", KN + .3, 1.2, .7)])
-sh(526.55, "edge", "window", Cam(push=.18, truck=.12, hand=.25), [bedu((-1.72, -1.52), 82, "stand-calm", look=(-.9, -1.75, 1.15))], things=[CARD((-.42, -1.95, .03), 180), TURB()], snd=[("cloth", .4, None, .25)], focus="bedu")
+sh(526.55, "edge", "window", On("bedu", -.22, .30, push=.25, truck=.12, zoom=(.98, .90), hand=.25), [bedu((-1.72, -1.52), 82, "stand-calm", look=(-.9, -1.75, 1.15))], things=[CARD((-.42, -1.95, .03), 180), TURB()], snd=[("cloth", .4, None, .25)])
 ride(531.75, "carS", "sea:noon", "front", FACE("hero", .0, .12, (.92, .80), .05, .35), drv=(hero, "sit-calm", [(0, (-1.4, .4, 1.25)), (4.6, (-.4, 3, 1.1)), (5.4, (-1.4, .4, 1.25))]), speed=0.0, bed=False, snd=[("wind", 0, None, .55), ("glass", .1, .2, .12)])
-sh(537.70, "edge", "window", On("bedu", .05, .20, start=(.10, .02, .3), push=.12, zoom=(.78, .72), hand=.25), [bedu((-1.72, -1.52), 75, "idle-talking", look=[(0, (-.9, -1.75, 1.15)), (2.0, (6, 9, 1.6)), (3.6, (-.9, -1.75, 1.15))])], things=[CARD((-.42, -1.95, .03), 180), TURB()])
+sh(537.70, "edge", "window", On("bedu", -.12, .16, start=(.0, .02, .3), push=.20, zoom=(.62, .54), hand=.25), [bedu((-1.72, -1.52), 75, "idle-talking", look=[(0, (-.9, -1.75, 1.15)), (2.0, (6, 9, 1.6)), (3.6, (-.9, -1.75, 1.15))])], things=[CARD((-.42, -1.95, .03), 180), TURB()])
 ride(542.75, "carS", "sea:noon", "back", On((-.62, .5, 1.24), -.10, .05, push=.12, start=(-.18, .07, .08), zoom=(.76, .70), hand=.35), drv=(hero, "sit-calm", [(0, (-1.4, .7, 1.25)), (2.2, (.4, 6, 1.1)), (3.4, (-1.4, .7, 1.25))]), more=[bedu((-1.10, .62), 104, "idle-listening", look=(-.36, .2, 1.1), lift=-.34, lean=12)], things=[TURB()], speed=0.0, bed=False, snd=[("wind", 0, None, .5)])
 sh(547.55, "edge", "side", Cam(push=.10, truck=-.25, hand=.25), [bedu((-1.75, -.9), 180, [(0, "stand-calm"), (1.2, "walk-relaxed", (-1.2, 1.15)), (3.7, "walk-relaxed", (.62, 1.0)), (5.9, "walk-relaxed", (.72, -.9))], look=None)], things=[CARD((-.55, -1.9, .03), 180), TURB()], snd=[("steps_gravel", 1.2, None, .4)], focus="bedu")
 
@@ -334,7 +339,7 @@ def two(x, cam, place="carS", land="sea:noon", h="driving", hl=(-.3, 3, 1.1), b=
 GOLD = dict(place="carG", land="sea:gold")
 two(556.05, Cam(push=.08, start=(.0, .0, -.10), hand=.35), h="sit-calm", hl=(.4, .2, .9), bl=(-.3, .3, 1.1), cl=(-.36, .3, 1.1), speed=0.0, bed=False, snd=[("wind", 0, None, .4), ("door_slam", .5, None, .5), ("cat", 2.6, None, .5)], focus="bedu")
 two(560.35, CATC((.86, .72), .35), h="sit-calm", cl="camera", speed=0.0, bed=False, snd=[("wind", 0, None, .4), ("cat", .6, None, .5), ("low_hit", .2, None, .3), ("engine_start", 4.6, None, .4)])
-sh(565.95, "edge", "tracks", Cam(push=.25, rise=.35, hand=.2), things=[CARD(lambda t: (.55 + .10 * max(t - .5, 0) + .09 * max(t - .5, 0) ** 2, -2.0 + 1.1 * max(t - .5, 0) + .55 * max(t - .5, 0) ** 2, .02), lambda t: 180 - 13 * ease((t - .5) / 3.0))], snd=[("car", .3, None, .6)], focus=12.0, aperture=.2)
+sh(565.95, "edge", "tracks", Cam(push=.25, rise=.35, hand=.2), things=[CARD(lambda t: (.55 + .10 * max(t - .5, 0) + .09 * max(t - .5, 0) ** 2, *AWAY(t)), lambda t: 180 - 13 * ease((t - .5) / 3.0))], snd=[("car", .3, None, .6)], focus=12.0, aperture=.2)
 ride(571.15, "carS", "sea:noon", "back", Cam(push=.14, hand=1.0), drv=hero, pas=(bedu, "sit-calm", (1.5, 8, 1.1)), things=[TURB()], speed=8.0)
 shots[-1].actors[1].bend = {"upperarm_r": lambda t: (-58 * ease((t - .5) / .5) * ease((2.6 - t) / .5), 0, 0), "lowerarm_r": lambda t: (-12 * ease((t - .5) / .5) * ease((2.6 - t) / .5), 0, 0)}
 two(579.05, FACE("hero", .05, .14, (.96, .80), .06, .9), hl=[(0, (.4, .2, 1.2)), (1.4, (-.3, 3, 1.1)), (4.0, (.4, .2, 1.2))], bl=(.4, 4, 1.1), focus="hero")

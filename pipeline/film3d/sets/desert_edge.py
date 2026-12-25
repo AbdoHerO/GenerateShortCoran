@@ -10,7 +10,7 @@ SHOTS = {
     "side": ((4.7, -3.9, 1.35), (-1.1, -1.7, .92), 42, 1.25),
     "road": ((-2.1, 3.9, 1.30), (.55, -9.0, 1.15), 46, 1.25),
     "high": ((-8.5, -18.0, 8.4), (2.6, 12.0, -1.0), 44, 1.25),
-    "window": ((-2.75, -1.75, 1.42), (.6, -2.05, 1.02), 38, 1.22),
+    "window": ((-4.35, -3.75, 1.52), (-.75, -1.75, 1.22), 36, 1.25),
 }
 PROBES = [(x, y) for x in (-2.4, 0, 2.4) for y in (-7, -3.6, -1.5, 1.2, 4)] + [(0, 12), (6, -2), (-6, 2)]
 CENTRE, RADIUS = [0, -1, 1], 14.0
@@ -28,11 +28,11 @@ def way(X, Y):
 
 def ground(X, Y):
     q = np.hypot(X, np.clip(Y - 4, 0, None)); k = np.clip((Y - 34) / 70, 0, 1); k = k * k * (3 - 2 * k); side = np.clip((np.abs(X) - 40) / 80, 0, 1); z = dunes(X, Y, 13, 58, 8, 12) * np.maximum(k, side * .5 * np.clip((Y + 60) / 80, 0, 1)) + .10 * np.sin(X * .22 + 1) * np.sin(Y * .17) + .04 * np.sin(X * .9) * np.sin(Y * .7 + X * .3)
-    d = way(X, Y); z = z - .07 * np.exp(-((d - .72) / .20) ** 2) + .035 * np.exp(-((d - 1.05) / .18) ** 2); rd = np.clip((3.6 - np.abs(X)) / .8, 0, 1) * np.clip((1.0 - Y) / 1.6, 0, 1); return z * (1 - rd) - .06 * rd
+    d = way(X, Y); z = z - .07 * np.exp(-((d - .72) / .20) ** 2) + .035 * np.exp(-((d - 1.05) / .18) ** 2); u = np.clip((np.hypot(X, Y) - 185) / 130, 0, 1); z = z + 9.0 * u * u * (3 - 2 * u); rd = np.clip((3.6 - np.abs(X)) / .8, 0, 1) * np.clip((1.0 - Y) / 1.6, 0, 1); return z * (1 - rd) - .06 * rd
 
 
 def build(s):
-    ring_field(s, ground, sand(s, "esand", "#cda878", "#b28a5c", .15, .30), (0, 0), 0, 460, 560, 340)
+    ring_field(s, ground, sand(s, "esand", "#cb9c6a", "#ad8052", .15, .30), (0, 0), 0, 460, 560, 340)
     # the road: broken edge, patches of blown sand, a worn middle line
     r = np.random.default_rng(3); ys = np.linspace(-170, 1.6, 700); e = lambda sd, f: .10 * np.sin(ys * 1.3 + sd) + .07 * np.sin(ys * 3.7 + sd * 2) + .05 * np.sin(ys * 9.1 + sd) * f   # noqa: E731
     hw = 2.9 * np.clip((1.75 - ys) / .5, 0, 1) ** .4; L, R = -hw + e(1, 1), hw + e(5, 1); n = 24; P = []
@@ -49,7 +49,7 @@ def build(s):
     for y in np.arange(-150, -3, 9.0):
         s.box(-.06, y, .030, .06, y + 3.2, .042, ln)
     # sand that has blown over the tar
-    sm = sand(s, "esand", "#cda878", "#b28a5c", .15, .30)
+    sm = sand(s, "esand", "#cb9c6a", "#ad8052", .15, .30)
     for x, y, a, b, h in ((-2.2, -4.5, 1.5, 2.4, .06), (2.5, -8.5, 1.3, 3.6, .08), (1.9, .4, 1.6, 1.3, .07), (-1.2, .9, 1.9, .9, .06), (-2.6, -13, 1.6, 4, .10), (2.2, -20, 2.2, 3, .10)):
         u = np.linspace(-1, 1, 30); U, V = np.meshgrid(u, u, indexing="ij"); rr = np.hypot(U, V) * (1 + .15 * np.sin(np.arctan2(V, U) * 3 + x)); Z = .034 + h * np.clip(1 - rr ** 2, -.4, 1); i = np.arange(29)[:, None] * 30 + np.arange(29); s.mesh("drift", np.stack([x + U * a, y + V * b, Z], -1).reshape(-1, 3), np.stack([i, i + 30, i + 31, i + 1], -1).reshape(-1, 4), sm, smooth=True)
     # stones, dry bushes, an old post, a tyre, a drum

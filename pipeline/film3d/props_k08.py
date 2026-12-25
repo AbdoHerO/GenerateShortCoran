@@ -44,11 +44,11 @@ def headcloth(s, jewel=False):
     from kit_k08 import lathe
     c = s.plain("cloth8", "#d9cba8", .9); a = np.linspace(0, 2 * np.pi, 48)
     for k, (z, R) in enumerate(((-.012, .083), (.006, .091), (.020, .097), (.036, .099), (.050, .097), (.066, .090), (.080, .078), (.092, .060))):      # each turn leans another way: it is wound, not stacked
-        q = 2.4 * k; pipes(s, [(np.stack([R * np.cos(a), 1.16 * R * np.sin(a) + .006, z + .017 * np.cos(a + q)], -1), .0205 + .003 * np.cos(2 * a + q))], c, n=9)
-    lathe(s, [(.088, .02), (.092, .05), (.075, .088), (.045, .108), (.001, .114)], (0, .006, 0), c, n=28, squash=1.14)
+        q = 2.4 * k; pipes(s, [(np.stack([R * np.cos(a), 1.16 * R * np.sin(a) + .006, z - .30 * R * np.sin(a) + .017 * np.cos(a + q)], -1), .0205 + .003 * np.cos(2 * a + q))], c, n=9)
+    lathe(s, [(.088, .02), (.092, .05), (.075, .088), (.045, .108), (.001, .114)], (0, .006, 0), c, n=28, squash=1.14).rotation_euler = (math.radians(-14), 0, 0)
     if jewel:
-        g = s.plain("gold8", "#d29a3c", .28, 1.0); lathe(s, [(.001, 0), (.016, .003), (.019, .010), (.012, .016), (.001, .018)], (0, 0, 0), g, n=16, name="pin"); o = s.layers["back"][-1]; o.rotation_euler = (math.radians(90), 0, 0); o.location = (0, -.128, .030)
-        lathe(s, [(.001, 0), (.007, .003), (.001, .012)], (0, 0, 0), s.plain("ruby8", "#a01020", .1), n=10, name="stone"); o = s.layers["back"][-1]; o.rotation_euler = (math.radians(90), 0, 0); o.location = (0, -.142, .030)
+        g = s.plain("gold8", "#d29a3c", .28, 1.0); lathe(s, [(.001, 0), (.016, .003), (.019, .010), (.012, .016), (.001, .018)], (0, 0, 0), g, n=16, name="pin"); o = s.layers["back"][-1]; o.rotation_euler = (math.radians(90), 0, 0); o.location = (0, -.128, .066)
+        lathe(s, [(.001, 0), (.007, .003), (.001, .012)], (0, 0, 0), s.plain("ruby8", "#a01020", .1), n=10, name="stone"); o = s.layers["back"][-1]; o.rotation_euler = (math.radians(90), 0, 0); o.location = (0, -.142, .066)
 
 
 THINGS = {"k08_door": door, "k08_cushion": ball, "k08_turban": headcloth, "k08_crown": lambda s: headcloth(s, True), "k08_candle": wax}
