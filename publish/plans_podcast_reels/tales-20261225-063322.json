@@ -1,0 +1,95 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261225-063322.zip",
+ "badges": [
+  {
+   "name": "قصص رعب",
+   "color": "#312E4A"
+  },
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص رعب - سجن القلعة - j01w",
+   "category": "MARKETING_VIDEO",
+   "folder": "horror/desktop/stories_ifrit",
+   "badges": [
+    "قصص رعب",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "ناداه ثلاث مرات فلم يتوقف، ثم تجمدت يد الجندي قرب القلعة المهجورة"
+    },
+    {
+     "label": "YouTube description",
+     "text": "نقل فوج من الجيش العراقي إلى منطقة مقطوعة عند الموصل، فيها قلعة حجرية قديمة صارت سجنا للجنود المخالفين. وفي إحدى الليالي عاد جندي بالطعام عبر واد فيه بئر قديمة، فرأى خيمة لم تكن هناك حين مر أول مرة، ثم أحس بأنفاس خلفه. ضحك منه رفاقه، فخرج عريف الفصيل مكانه إلى الظلام وحده. فماذا وجد خلف التلة؟ وما الذي أفزع حارس السجن بعد ذلك؟\n\nهذه قصة كما رويت على لسان من يقول إنه عاشها، ننقلها كما سمعناها ولا نجزم بثبوتها. ويختمها الراوي بتذكير هادئ: ذكر الله يرافق المسلم في صباحه ومسائه وفي طريقه وبيته، وبه يقوى قلبه ويطمئن.\n\n⏱️ فصول القصة:\n0:00 قلعة في البرية\n2:10 ملجأ تحت الرمل\n4:16 رحلة الطعام عند المغرب\n6:15 أنفاس في الوادي\n9:16 شخص خلف التلة\n11:33 شكوى عند آمر الفوج\n13:06 ماذا رأى حارس السجن؟\n14:20 شهادة السجناء\n15:26 الرجل الذي لا يجيب\n17:12 ما الذي يحصنك؟\n\n🎙️ يرويها علي التميمي\n🎬 سلسلة «قصص رعب»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nA regiment moves to a deserted area near Mosul, where an old stone fort becomes a prison for soldiers who broke the rules. One evening a soldier fetching food sees a tent in a valley that was empty when he first passed, and then feels someone breathing behind him. His friends laugh, until their corporal goes out into the dark alone. This is a story as it was told; we do not claim that it is proven.\n\n🎙️ Told by Ali Al-Tamimi\n🎬 «Horror Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_رعب #قصص_مرعبة #رعب #HorrorStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص رعب, قصص جن, قلعة مهجورة, الموصل, قصص جنود, قصص من العراق, رعب الصحراء, سجن القلعة, قصص قبل النوم, أذكار, horror story Arabic, jinn story, animated horror story"
+    },
+    {
+     "label": "Note",
+     "text": "«سجن القلعة» · قصص رعب · j01w\nيرويها علي التميمي\nRecording 47.4–1354.2 s · Iraq, 1996: a battalion camps by an abandoned stone fort. A soldier sees something in the wadi, nobody believes him, until the corporal meets it himself.\n\nFor the reviewer: Told by a man who was a soldier in the battalion; his family name has no caption and is not in the texts. What the soldiers see is a claim about the jinn: never drawn, only the wadi, the lamp and the men's faces turned. Nobody is hurt in the picture.\nAudio rights: Owned by the storyteller or the channel that recorded it. Owner's request 2026-12-24: a 16:9 YouTube film of each story. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "horror-stories",
+    "stories-ifrit",
+    "desktop-16x9",
+    "cinematic_25d",
+    "j01w"
+   ],
+   "keywords": [
+    "horror stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "j01w · stories_ifrit · video sha256 41178b2b6259",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j01w/pub/qisas_j01w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j01w/pub/qisas_j01w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j01w/pub/qisas_j01w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j01w/pub/qisas_j01w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "j01w"
+ ],
+ "_video_sha256": {
+  "j01w": "41178b2b62596ac4679f19deec087b66b51ddb5abbc1bb77bb08e749f9328620"
+ }
+}
