@@ -53,7 +53,7 @@ PL = {
     "cafeE": ("cafe_window", dict(bulbs=1.1, sky=(.42, .24, .20), day=(.30, .16, .12), win=(.5, .3, .22)), dict(fog=.2, expose=1.15), N(("room", .6), ("crowd", .2), ("city", .4))),
     "cafeN": ("cafe_window", dict(bulbs=1.2, sky=(.05, .07, .13), day=.05), dict(fog=.2, expose=1.2), N(("room", .6), ("city", .35), ("rain", .22))),
     "up": ("cafe_upstairs", dict(sky=(.34, .27, .33), sun=(.40, .20, .12), bulbs=.9), dict(haze=.014, haze_col=(.30, .21, .23)), N(("room", .5), ("crowd", .3))),
-    "upD": ("cafe_upstairs", dict(sky=.8, sun=.34, bulbs=.6), dict(haze=.014, haze_col=(.62, .57, .50)), N(("room", .5), ("crowd", .3))),
+    "upD": ("cafe_upstairs", dict(sky=.8, sun=.13, bulbs=.6), dict(haze=.014, haze_col=(.62, .57, .50)), N(("room", .5), ("crowd", .3))),
     "off": ("office_grey", dict(panels=1, day=.55, screen=1, tube=0, blind=0, rlamp=0), dict(haze=.004, haze_col=(.20, .22, .24)), N(("hum", .45), ("room", .5), ("typing", .12))),
     "reg": ("office_grey", dict(panels=0, day=.3, screen=0, tube=.65, blind=1, rlamp=.7), dict(fog=.35), N(("hum", .3), ("room", .5), ("tick", .2))),
     "scr": ("office_grey", dict(panels=.05, day=.03, screen=0, tube=0, blind=0, rlamp=0), dict(aperture=.4, focus=1.17), N(("room", .4), ("servers", .22))),
@@ -80,7 +80,7 @@ PL = {
     "roomD": ("hotel_room", dict(ceil=.15, lamp=.15, table=.1, neon=0, street=(2.6, 2.4, 2.1), corridor=0), dict(fog=.45), N(("room", .55), ("birds", .2), ("city", .35))),
     "cor": ("corridor_hotel", dict(lamps=1, bad=failing(.7, 3), moon=1, room=0), dict(fog=.3), N(("room", .5), ("hum", .3))),
     "car": ("car_cabin", dict(day=(.010, .015, .03), sun=0, dash=1, moon=.7, **{"pass": lambda t: 1.1 * max(0, math.sin(t * 1.9 + 1)) ** 7}), dict(expose=1.25), N(("car", .75))),
-    "park": ("car_cabin", dict(day=(.050, .066, .115), sun=0, dash=.28, moon=1.1, **{"pass": .10}), dict(expose=1.4), N(("room", .5), ("night", .4))),
+    "park": ("car_cabin", dict(day=(.050, .066, .115), sun=0, dash=.42, moon=1.2, **{"pass": .10}), dict(expose=1.4), N(("room", .5), ("night", .4))),
     "tab": ("table_top", dict(lamp=1, cold=.6), {}, N(("room", .55))),
     "tabD": ("table_top", dict(lamp=.30, cold=1.1), dict(expose=1.15), N(("room", .4), ("dread", .3))),
     "rk": ("red_rocks", dict(sky=(.05, .06, .11), sun=0, moon=1, city=1, lamps=0), dict(haze=.0010, haze_col=(.030, .036, .070)), N(("wind", .55), ("insects", .2))),
@@ -544,7 +544,7 @@ sh(1970.0, "fo", "path", Cam(start=(0, 0, 0), push=.4, hand=.7), things=[TRUCK(l
 FL = lambda loc, e=900: [lambda t: dict(kind="POINT", loc=loc, col=(1.0, .46, .16), energy=e * fire(1.0, 3)(t), size=.8, group="boom")]   # noqa: E731
 sh(1978.6, "fo", "tree", Cam(start=(0, 0, .1), push=.35, hand=.7), [hood((3.6, 5.8), 0, [(0, "run-stealth", (1.7, 2.0)), (.8, "walk-cautious", (1.35, 1.1)), (3.4, "look-over-shoulder")], look=[(1.4, (-5, 1, 1.4)), (3.0, (5, 0, 1.4))])], lamps=FL((3.4, 7.5, 1.8)), lv=GLOW(lambda t: .55 * fire(1.0, 3)(t)), snd=[("run", 0, .9, .7), ("fire", 0, None, .6), ("breath", 1.2, 4, .7), ("silence", 5.2, 1.0, .4)], focus="me")
 sh(1986.5, "bkN", "atm", Cam(start=(-.05, .02, .35), push=.20, hand=.7), [hood((-.6, 9.6), 140, [(0, "run-stealth", (1.0, 11.7, .12)), (.9, "fixing-kneeling"), (3.6, "stand-look-down")], look=[(.8, (1.7, 12.1, .3))])], things=[Thing("k07_device", at=(1.75, 12.15, .125), rz=30, s_=1.5, emit={"lamp": lambda t: 16.0 * (math.sin(t * 6) > 0)}, show=lambda t: t < 2.9)], snd=[("run", 0, .9, .8), ("beep", .6, None, .4), ("cloth", 2.6, None, .5)], focus="me")
-sh(1993.6, "bkN", "road", Cam(start=(-.06, .03, 1.2), push=.25, hand=.8), [me((-5.0, .6), 60, [(0, "stand-calm"), (2.2, "sprint", (12.0, -2.4))], look=[(0, (30, 0, 2)), (2.2, None)])], lamps=BEACON((16, 1, 2.4), 2600), snd=[("reverse", .2, 1.4, .4), ("horn", 1.6, None, .3), ("run", 1.9, 2.6, .8)], focus="me", haze=.018)
+sh(1993.6, "bkN", "road", Cam(start=(-.06, .03, 1.2), push=.25, hand=.8), [me((-5.0, .6), 60, [(0, "stand-calm"), (3.2, "sprint", (12.0, -2.4))], look=[(0, (30, 0, 2)), (3.2, None)])], lamps=BEACON((16, 1, 2.4), 2600), snd=[("reverse", .2, 1.4, .4), ("horn", 1.6, None, .3), ("run", 3.1, 2.6, .8)], focus="me", haze=.018)
 
 # ---- somebody at the door
 room(2108.35, "beds", [me(BED, 180, [(0, "lie-back"), (1.5, "wake-up")], lift=.50, look=[(1.9, (.2, -2.6, 1.3))])], chair=False, place="roomB", cam=Cam(start=(.03, 0, .2), push=.25), snd=[("silence", 0, .5, .6), ("knock", .55, .8, 1.0), ("heartbeat", 1.6, 5, .8)], lv=dict(corridor=.8))
@@ -592,8 +592,8 @@ sh(2486.9, "rk", "track", Cam(start=(.02, .0, .2), push=.15, hand=1.0), [him((1.
 sh(2490.6, "rk", "edge", Cam(start=(.0, .0, .2), push=.2, hand=.9), [me((-4.4, 3.4, .05), 100, [(0, "run-stealth", (3.4, 6.2, .1))])], snd=[("run", 0, 2.4, .7), ("breath", .6, 3, .7)], focus="me")
 sh(2504.3, "rk", "track", Cam(start=(.12, .03, .7), push=.12, hand=.4), [him((4.5, -1.15), -60, [(0, "crouch-idle")], look=[(0, (-6, -9, 2.4)), (1.8, (0, 8, 1.2))])], things=[SUV()], snd=[("breath", .2, 2, .6), ("heartbeat", 0, 4, .7)], focus="him")
 sh(0, "rk", "far", Cam(start=(.05, .02, .5), push=.8), at=S(2508.2) + .1, things=[SUV()], lv=dict(sky=(.07, .08, .14)), lamps=[dict(kind="POINT", loc=(-3.5, 5.0, .9), col=(1.0, .78, .5), energy=lambda t: 1200 * flash(.45)(t), size=.1, group="shot")], snd=[("gun", .45, None, .8), ("silence", .9, 1.6, .8), ("birds", 1.0, 2.4, .5)], focus=20.0)
-sh(2524.8, "rkE", "track", Cam(start=(-.02, .0, .0), push=.25), [me((.2, -3.2), 120, [(0, "walk-cautious", (1.5, -2.3)), (2.8, "stand-calm")], look=(3.5, -1.4, .7)), him((3.5, -1.40), 20, "sit-ground-idle", look=(1.5, -2.3, 1.6))], things=[SUV()], snd=[("steps_gravel", 0, 2.8, .7), ("breath", 1.4, 3, .6)], focus="me", lv=dict(sky=(.16, .15, .22), sun=0, moon=.8))
-sh(2529.5, "rkE", "track", Cam(start=(.16, -.06, 1.3), push=.18), [him((3.5, -1.40), 20, "sit-ground-idle", look=[(0, (3.6, -2.8, .3)), (1.0, (1.5, -2.3, 1.6))]), me((1.5, -2.3), 114, "stand-calm", look=(3.5, -1.4, .8))], things=[SUV()], snd=[("breath", .3, 2, .6), ("dread", 0, None, .5)], focus="him", lv=dict(sky=(.18, .16, .23), sun=0, moon=.8))
+sh(2524.8, "rkE", "track", Cam(start=(-.02, .0, .0), push=.25), [me((-.5, -3.0), 120, [(0, "walk-cautious", (.60, -2.20)), (2.8, "stand-calm")], look=(3.5, -1.4, .7)), him((3.5, -1.40), 20, "sit-ground-idle", look=(.6, -2.2, 1.6))], things=[SUV()], snd=[("steps_gravel", 0, 2.8, .7), ("breath", 1.4, 3, .6)], focus="me", lv=dict(sky=(.16, .15, .22), sun=0, moon=.8))
+sh(2529.5, "rkE", "track", Cam(start=(.30, -.04, .75), push=.20, zoom=(.90, .86)), [him((3.5, -1.40), 20, "sit-ground-idle", look=[(0, (3.6, -2.8, .3)), (1.0, (.6, -2.2, 1.6))]), me((.60, -2.20), 106, "stand-calm", look=(3.5, -1.4, .8))], things=[SUV()], snd=[("breath", .3, 2, .6), ("dread", 0, None, .5)], focus="him", lv=dict(sky=(.18, .16, .23), sun=0, moon=.8))
 ride(2541.2, "rear", [me(DRV, 180, "driving", lift=SC), him(PAS, 180, "sit-calm", lift=SC, look=(.5, 3, 1.0), lean=6)], Cam(push=.12, hand=.5), speed=8, kind="way", snd=[("door_slam", .2, None, .6)], lv=dict(day=(.24, .18, .20)), focus="him")
 ride(2556.4, "front", [me(DRV, 180, "driving", lift=SC), him(PAS, 180, "sit-calm", lift=SC, look=[(0, (.5, 3, 1.0)), (3.0, (-.4, .8, 1.1))])], Cam(start=(0, 0, -.06), push=.08, hand=.7), speed=14, kind="way", snd=[("wind", 0, None, .3)], lv=dict(day=(.24, .18, .20)), focus="him")
 BR = (2.4, 4.6, .02)                                             # the car at the brink
