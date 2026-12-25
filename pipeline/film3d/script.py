@@ -106,15 +106,19 @@ def place(at, rz=0.0, tilt=(0, 0), s=1.0):
 # ------------------------------------------------------------------ camera
 class Cam:
     """How the film camera leaves the place of the plate: metres along its own right, up and forward axes. `push` forward, `truck` right, `rise` up over the whole shot (soft curve), `start` = (right, up, forward) at the beginning;
-    `look` = (right, up) metres the aim drifts at the distance of the focus; `zoom` (from, to) narrows the view; `hand` = how much the hand shakes; `roll` degrees from -> to; `move` = a function t -> (right, up, forward) in place of push/truck/rise."""
+    `look` = (right, up) metres the aim drifts at the distance of the focus; `zoom` (from, to) narrows the view; `hand` = how much the hand shakes; `roll` degrees from -> to; `move` = a function t -> (right, up, forward) in place of push/truck/rise.
+    `leash` (set by tear.py --fix, films/<film>.leash.json): the part of the way the camera really goes, where the plate has no picture further on; the lens narrows instead, so that the people keep their size."""
+    leash = 1.0
 
     def __init__(s, push=0.0, truck=0.0, rise=0.0, start=(0, 0, 0), look=(0, 0), aim=(0, 0), zoom=(1.0, 1.0), hand=.25, roll=(0, 0), move=None, curve=soft, till=None):
         s.push, s.truck, s.rise, s.start, s.look, s.aim, s.zoom, s.hand, s.roll, s.move, s.curve, s.till = push, truck, rise, start, look, aim, zoom, hand, roll, move, curve, till
 
     def at(s, pl, t, d, dist, seed):
-        k = s.curve(t / (s.till or d)); a = np.array(s.start, float) + np.array([s.truck, s.rise, s.push]) * k if s.move is None else np.array(s.start, float) + np.array(s.move(t)); h = s.hand
+        k = s.curve(t / (s.till or d)); a = np.array(s.start, float) + np.array([s.truck, s.rise, s.push]) * k if s.move is None else np.array(s.start, float) + np.array(s.move(t)); h = s.hand; near = 1.0
+        if s.leash < 1:
+            b = a * s.leash; near = min(max(dist - a[2], .3) / max(dist - b[2], .3), 1.0); a = b
         a = a + np.array([noise(t, seed, .45) * .011, noise(t, seed + 1, .55) * .008, noise(t, seed + 2, .3) * .006]) * h; aim = np.array(s.aim, float) + np.array(s.look) * k + np.array([noise(t, seed + 3, .5), noise(t, seed + 4, .6)]) * .006 * h * dist
-        p = pl.p + pl.r * a[0] + pl.u * a[1] + pl.f * a[2]; tg = pl.p + pl.f * dist + pl.r * aim[0] + pl.u * aim[1]; z = s.zoom[0] + (s.zoom[1] - s.zoom[0]) * k; return p, tg - p, 2 * math.degrees(math.atan(pl.th * z))
+        p = pl.p + pl.r * a[0] + pl.u * a[1] + pl.f * a[2]; tg = pl.p + pl.f * dist + pl.r * aim[0] + pl.u * aim[1]; z = (s.zoom[0] + (s.zoom[1] - s.zoom[0]) * k) * near; return p, tg - p, 2 * math.degrees(math.atan(pl.th * z))
 
 
 def follow(cam, **k):

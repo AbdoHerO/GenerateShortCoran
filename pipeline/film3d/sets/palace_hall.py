@@ -30,7 +30,7 @@ def build(s):
         s.box(-.86, y, 0, .86, y + .24, .035, zb)
     # the arcades and the wall above them
     for sg in (-1, 1):
-        arcade(s, Y0 + .2, 22.2, sg * AX, 8, 6.1, w=.80, hc=2.75, mat=w); s.box(*sorted((sg * (AX - .21), sg * (AX + .21)))[:1], Y0, 6.1, sorted((sg * (AX - .21), sg * (AX + .21)))[1], Y1, H, w); a = sg * (AX - .235)
+        arcade(s, Y0 + .2, 22.2, sg * AX, 8, 6.1, w=.80, hc=2.75, mat=w, layer="cols"); s.box(*sorted((sg * (AX - .21), sg * (AX + .21)))[:1], Y0, 6.1, sorted((sg * (AX - .21), sg * (AX + .21)))[1], Y1, H, w); a = sg * (AX - .235)
         s.box(min(a, a + sg * .03), Y0, 6.25, max(a, a + sg * .03), Y1, 6.95, geb, name="frieze"); [s.box(min(a - sg * .02, a + sg * .03), Y0, z, max(a - sg * .02, a + sg * .03), Y1, z + .05, g) for z in (6.18, 6.97)]
         for i in range(8):                                             # small lattices high up, the moon behind them
             y = Y0 + .2 + (i + .5) * 3.3; q = s.box(*sorted((sg * (AX - .19), sg * (AX - .20)))[:1], y - .42, 7.25, sorted((sg * (AX - .19), sg * (AX - .20)))[1], y + .42, 8.25, s.plain("none", "#000000"), name="clere"); q.location.x = -sg * .03; s.glow(q, "moon", "#8fb6ff", 1.6); lattice(s, y - .42, y + .42, 7.25, 8.25, sg * (AX - .26), ced, axis="y", pitch=.14, w=.022)

@@ -38,18 +38,20 @@ def wax(s):
         lathe(s, [(.004, h), (.0052, h + .012), (.003, h + .03), (.002, .19)], (x, y, 0), s.plain("wax8", "#e6d2a4", .45))
 
 
-def headcloth(s):
-    """A wound head cloth (sits on a head: origin at its middle)."""
-    r = np.random.default_rng(3); c = s.plain("cloth8", "#d9cba8", .9)
+def headcloth(s, jewel=False):
+    """A wound head cloth (sits on a head: origin at the middle of the skull, metres; it covers the hair down to the forehead)."""
     from kit_k04 import pipes
-    for k in range(7):
-        a = np.linspace(0, 2 * np.pi, 40); t = r.uniform(-.25, .25); q = r.uniform(0, 6.3); R = .098 + .006 * math.sin(k); pipes(s, [(np.stack([R * np.cos(a), 1.13 * R * np.sin(a) + .005, -.03 + k * .017 + .03 * t * np.cos(a + q) * 2], -1), np.full(40, .021))], c, n=8)
     from kit_k08 import lathe
-    lathe(s, [(.105, .02), (.095, .075), (.05, .105), (.001, .112)], (0, .005, 0), c, n=24)
+    c = s.plain("cloth8", "#d9cba8", .9); a = np.linspace(0, 2 * np.pi, 48)
+    for k, (z, R) in enumerate(((-.012, .083), (.006, .091), (.020, .097), (.036, .099), (.050, .097), (.066, .090), (.080, .078), (.092, .060))):      # each turn leans another way: it is wound, not stacked
+        q = 2.4 * k; pipes(s, [(np.stack([R * np.cos(a), 1.16 * R * np.sin(a) + .006, z + .017 * np.cos(a + q)], -1), .0205 + .003 * np.cos(2 * a + q))], c, n=9)
+    lathe(s, [(.088, .02), (.092, .05), (.075, .088), (.045, .108), (.001, .114)], (0, .006, 0), c, n=28, squash=1.14)
+    if jewel:
+        g = s.plain("gold8", "#d29a3c", .28, 1.0); lathe(s, [(.001, 0), (.016, .003), (.019, .010), (.012, .016), (.001, .018)], (0, 0, 0), g, n=16, name="pin"); o = s.layers["back"][-1]; o.rotation_euler = (math.radians(90), 0, 0); o.location = (0, -.128, .030)
+        lathe(s, [(.001, 0), (.007, .003), (.001, .012)], (0, 0, 0), s.plain("ruby8", "#a01020", .1), n=10, name="stone"); o = s.layers["back"][-1]; o.rotation_euler = (math.radians(90), 0, 0); o.location = (0, -.142, .030)
 
 
-
-THINGS = {"k08_door": door, "k08_cushion": ball, "k08_turban": headcloth, "k08_candle": wax}
+THINGS = {"k08_door": door, "k08_cushion": ball, "k08_turban": headcloth, "k08_crown": lambda s: headcloth(s, True), "k08_candle": wax}
 
 
 def things(force=False, only=None):
@@ -66,7 +68,7 @@ def things(force=False, only=None):
 
 
 # ------------------------------------------------------------------ things on a body
-def on_head(name, at=(0, .012, .155), rz=0.0, s=1.0, bone="head"):
+def on_head(name, at=(0, -.006, .098), rz=0.0, s=1.0, bone="head"):
     """The 4x4 matrix that sets a thing on the head of this person (metres from the joint of the head: right, back, up, in the rest pose)."""
     import json
     z = np.load(LIB / f"{name}.npz"); B = json.loads(str(z["bones"])) if "bones" in z.files else None; B = B or [str(b) for b in z["names"]]; R = z["rest"][B.index(bone)]; a = math.radians(rz); M = np.eye(4); M[:3, :3] = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]) * s; M[:3, 3] = R[:3, 3] + np.array(at); return np.linalg.inv(R) @ M

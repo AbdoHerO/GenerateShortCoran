@@ -6,6 +6,7 @@
   $BP -X utf8 pipeline/film3d/build.py frames <film> --jobs 3   the shots -> out/film3d/<film>/shots/NNN_<mark>.mp4 (a shot is drawn again only when its content changed)
   $BP -X utf8 pipeline/film3d/build.py join   <film>            sound + shots -> out/film3d/<film>/<film>.mp4 and its checks
 """
+import copy
 import functools
 import hashlib
 import importlib
@@ -30,7 +31,17 @@ def out(film):
 
 
 def load(film, gl=True):
-    return script.Film(eg.Engine() if gl else None, importlib.import_module(f"films.{film}"))
+    F = script.Film(eg.Engine() if gl else None, importlib.import_module(f"films.{film}")); f = Path(__file__).resolve().parent / "films" / f"{film}.leash.json"
+    if f.exists():                                                # how far the camera may go where the plate ends (tear.py --fix)
+        L = json.loads(f.read_text())
+        for q in F.shots:
+            if leash_key(q) in L:
+                q.cam = copy.copy(q.cam); q.cam.leash = L[leash_key(q)]
+    return F
+
+
+def leash_key(q):
+    return f"{q.set}/{q.plate}@{q.t:.2f}"
 
 
 class Pen:
