@@ -55,7 +55,7 @@ LIGHT = {"hand_r": "torch"}
 NIGHT, DAWN, DAYSKY = (.030, .050, .115), (.62, .46, .50), (1.5, 1.6, 1.75)
 B0 = dict(moon=1, lamp=0, desk=0, bulb=0, clock=.35, screen=0, dawn=0)
 G0 = dict(sky=NIGHT, moon=1, sun=0, salon=.8, kitchen=.6, room=.8, hall=.9, cellar=.9, lantern=0, street=1, fire=0)
-C0 = dict(bulb=flicker(1, .05), stair=.45, cold=.9, day=0, hand=0)
+C0 = dict(bulb=flicker(1, .05), stair=.45, cold=1.0, day=0, hand=.55)
 PL = {
     "bed": ("bedroom_medina_house", {**B0, "lamp": 1}, dict(fog=.3, bounce=.17, expose=1.25), N(("room", .5), ("insects", .25))),
     "desk": ("bedroom_medina_house", {**B0, "desk": 1}, dict(fog=.3, bounce=.17, expose=1.3), N(("room", .5), ("insects", .25))),
@@ -72,10 +72,10 @@ PL = {
     "kitD": ("kitchen_mail", dict(lamp=.25, fill=1.0, moon=(3.2, 3.6, 4.2), hall=.8), dict(fog=.3), N(("room", .55), ("birds", .2))),
     "st": ("cellar_stair", dict(hall=1, bulb=.9, cold=.8, torch=0), dict(fog=.2, expose=1.15), N(("room", .5), ("drips", .25))),
     "stT": ("cellar_stair", dict(hall=.0, bulb=.0, cold=1.3, torch=0), dict(fog=.25, expose=1.5), N(("room", .4), ("drips", .35), ("dread", .2))),
-    "cel": ("cellar_chest", C0, dict(fog=.2), N(("room", .5), ("drips", .25))),
-    "celD": ("cellar_chest", {**C0, "cold": 0, "day": 1.0, "stair": .7}, dict(fog=.2), N(("room", .5), ("drips", .2))),
-    "celX": ("cellar_chest", {**C0, "bulb": 0, "stair": .05, "cold": 2.2}, dict(fog=.25, expose=1.75, bounce=.25), N(("room", .35), ("dread", .55), ("drips", .2))),
-    "celT": ("cellar_chest", {**C0, "bulb": 0, "stair": .25, "cold": 1.5}, dict(fog=.22, expose=1.5, bounce=.2), N(("room", .4), ("drips", .35), ("dread", .2))),
+    "cel": ("cellar_chest", C0, dict(fog=.2, expose=1.15), N(("room", .5), ("drips", .25))),
+    "celD": ("cellar_chest", {**C0, "cold": 0, "day": 1.0, "stair": .7}, dict(fog=.2, expose=1.15), N(("room", .5), ("drips", .2))),
+    "celX": ("cellar_chest", {**C0, "bulb": 0, "stair": .05, "cold": 2.2, "hand": 0}, dict(fog=.25, expose=1.75, bounce=.25), N(("room", .35), ("dread", .55), ("drips", .2))),
+    "celT": ("cellar_chest", {**C0, "bulb": 0, "stair": .25, "cold": 1.7, "hand": 0}, dict(fog=.22, expose=1.5, bounce=.2), N(("room", .4), ("drips", .35), ("dread", .2))),
     "gar": ("garden_house", G0, dict(haze=.006, haze_col=(.010, .016, .034)), N(("night", .5), ("insects", .4))),
     "garX": ("garden_house", {**G0, "salon": 0, "kitchen": 0, "room": 0, "hall": 0, "cellar": 0, "moon": 1.5}, dict(haze=.008, haze_col=(.012, .020, .042), expose=1.35), N(("night", .5), ("wind", .3))),
     "garD": ("garden_house", {**G0, "sky": DAYSKY, "moon": 0, "sun": (1.0, 1.05, 1.15), "salon": .1, "kitchen": .1, "room": .1, "hall": .2, "cellar": .12, "street": 0}, dict(haze=.0015, haze_col=(.36, .40, .44)), N(("birds", .4), ("wind", .25))),
@@ -159,6 +159,14 @@ CHAIR = lambda x, y, rz, n="wood_chair", **k: Thing(n, at=(x, y, 0), rz=rz, id=f
 RCH = lambda: CHAIR(SEAT[0], SEAT[1] - .04, 180)   # noqa: E731  the chair at the table of the cellar
 OPEN = lambda at=READ, rz=180, id="open": Thing("k03_open", at=at, rz=rz, id=id)   # noqa: E731
 SHUT = lambda x, y, z, rz=0, id="shut": Thing("k03_book", at=(x, y, z + .036), rz=rz, tilt=(-90, 0), id=id)   # noqa: E731
+def PAGES(times, at=READ, seed=9):
+    """Pages of the open book that turn by themselves at these seconds."""
+    def one(t0, i):
+        f = lambda t: math.radians(80 - 160 * ease((t - t0) / .6))   # noqa: E731
+        return Thing("k04_card", at=lambda t: (at[0] + .105 * math.sin(f(t)), at[1] + .015, at[2] + .035 + .105 * math.cos(f(t))), rz=90, tilt=lambda t: (math.degrees(f(t)), 0), s_=(.33, 1, .21), pics={"face": leaf(seed + i)}, show=lambda t: t0 < t < t0 + .6, id=f"page{i}{t0}")
+    return [one(t0, i) for i, t0 in enumerate(times)]
+
+
 ROCK = lambda a=0: Thing("k05_rock", at=(3.05, 2.55, 0), rz=-48, tilt=lambda t: (val(a, t) * math.sin(t * 2.6), 0), id="rock")   # noqa: E731
 CARD = lambda pic, x, y, w, h, rz=0, z=.006, id=None, **k: Thing("k04_card", at=(x, y, z), rz=rz, tilt=(-90, 0), s_=(w, 1, h), pics={"face": pic}, id=id or f"card{x}{y}{z}", **k)   # noqa: E731
 ROOM = lambda a=168, b=None, t0=0, t1=1: Thing("door", at=(-1.13, -2.05, 0), rz=a if b is None else keys((t0, a), (t1, b)), id="droom", tint={"wood": (.8, .62, .5), "panel": (.8, .62, .5)})   # noqa: E731  (90 closed, 168 open)
@@ -331,7 +339,7 @@ cel(669.9, "read", pupil(SEAT, 180, "sit-calm", look=(-.35, 1.4, .7)), Cam(start
 cel(674.8, "back", pupil(SEAT, 180, "sit-calm", look=(-.35, 1.5, .85), bend={"neck_01": lambda t: (6 * ease((t - .6) / .4), 0, 7 * ease((t - .6) / .4))}), Cam(start=(.66, -.02, 2.35), push=.30, hand=.35), [("low_hit", .5, None, .9), ("silence", .9, 2.0, .8)], place="celX", lv=dict(stair=.0))
 cel(679.6, "corner", pupil(SEAT, 180, "sit-calm", look=(-.35, 1.5, .85)), Cam(start=(-.30, .05, .5), push=.2, truck=.12, hand=.4), [("cloth", .6, None, .5), ("heartbeat", 0, None, .8)], place="celX", focus="me", rock=0)
 cel(686.0, "foot", pupil(SEAT, 180, "sit-calm", look=(-.35, 1.5, .85)), Cam(start=(-1.35, -.10, 3.95), push=.25, hand=.3, aim=(0, -.10)), [("reverse", .2, 3.0, .5), ("dread", 0, None, .6)], place="celX", over=[word("مرحبا بك في عالمنا", R(686.0, 690.4), R(686.0, 694.4), .5, .84, 78, "key", (222, 226, 236))])
-cel(693.9, "read", (), Cam(start=(-.42, .10, 1.10), push=.12, zoom=(.62, .56), hand=.3, aim=(0, .10)), [("paper", .5, .7, .6), ("paper", 1.7, .7, .6), ("paper", 2.7, .7, .5), ("low_hit", 4.2, None, .6)], place="celX", focus=(-.35, .98, .77), expose=1.9)
+cel(693.9, "read", (), Cam(start=(-.05, 0, .85), push=.12, zoom=(.80, .72), aim=(-.06, -.36), hand=.3), [("paper", .5, .7, .6), ("paper", 1.7, .7, .6), ("paper", 2.7, .7, .5), ("low_hit", 4.2, None, .6)], place="celX", things=PAGES((.5, 1.7, 2.7, 3.2, 3.6)), focus=(-.35, .98, .77), expose=1.9)
 
 sh(726.6, "up", "mirror", Cam(start=(.40, -.02, .40), push=.16, hand=.5, aim=(.25, 0)), [pupil((.84, 4.62), 90, "stand-look-down", look=(1.35, 4.68, .95)), who("man_shirt", id="mme", scale=.95, phase=.4)((2.16, 4.62), -90, "stand-look-down", look=(1.65, 4.68, .95))], lv=dict(bath=flicker(.7, .15), hall=0), snd=[("splash", .2, 2.0, .5), ("breath", 1.0, 3, .5)], focus="mme", join="dip.6")
 SITP = (-.45, -.95)                                                    # on the floor against the cupboard

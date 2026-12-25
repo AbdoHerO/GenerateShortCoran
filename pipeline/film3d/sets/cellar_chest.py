@@ -60,4 +60,7 @@ def build(s):
     cu = s.plain("cpipe", "#6b4a34", .45, .5); pipes(s, [(np.array([(X0 + .10, Y0, 2.30), (X0 + .10, Y1 - .12, 2.30), (-2.2, Y1 - .12, 2.30)]), np.full(3, .036)), (np.array([(X1 - .12, Y0, 2.24), (X1 - .12, Y1, 2.24)]), np.full(2, .05))], cu, n=12); lathe(s, [(0, .004), (.52, .003), (.60, 0)], (2.55, -.35, 0), s.plain("puddle", "#1a1712", .03), "back", 30, sx=1.2, sy=.7, rz=24)
     for q in ((X0 + .004, 2.0, .9, .9, "x"), (X0 + .004, -.6, 1.5, 1.2, "x")):
         n = 24; a = np.linspace(0, 2 * np.pi, n + 1)[:-1]; R = 1 + .16 * np.sin(a * 3 + q[1]) + .10 * np.sin(a * 7); s.mesh("damp", [(q[0], q[1] + .5 * q[3] * k * math.cos(t), q[2] + .5 * q[3] * k * math.sin(t)) for t, k in zip(a, R)], [tuple(range(n))], s.plain("damp", "#544b3e", .5))
+    # the weak blue of the night that lets one read the walls and the dark corner
+    for q, to_, w, z in (((.2, -.9, 2.42), (-3.7, 1.3, .9), 9, 1.5), ((.6, .3, 2.42), (3.5, 2.7, .7), 9, 1.5), ((4.0, 1.25, 2.15), (3.0, 2.55, .35), 8, .30)):
+        s.lamp("cold", q, w, "#6f93dd", size=z, kind="AREA", to=to_)
     s.world("#0a0d14", .10, "cold")
