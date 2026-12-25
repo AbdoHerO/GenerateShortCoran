@@ -51,10 +51,10 @@ def build(s):
     P = [(float(r.uniform(-26, 26)), float(r.uniform(-24, 7))) for _ in range(150)]; P = [p for p in P if abs(p[1] + .4) > 2.6 and all(math.hypot(p[0] - q[0][0], p[1] - q[0][1]) > 2.0 for q in SHOTS.values()) and math.hypot(p[0] + 8.6, p[1] + 11.8) > 3.6 and p[1] < float(edge(np.array(p[0]))) - .7]; scatter(s, "shrub_01", P[:46], (.45, 1.0), seed=4, gz=g, sink=.03); [s.put(B[i % 3], x, y, g(x, y) - .05, rz=i * 41, h=float(r.uniform(.10, .38))) for i, (x, y) in enumerate(P[46:100])]
     for i in range(int(3)):
         s.put("dry_branches_medium_01", (-2.4, 6.4, 1.0)[i], (-8.2, -3.4, 5.4)[i], g((-2.4, 6.4, 1.0)[i], (-8.2, -3.4, 5.4)[i]) - .02, rz=i * 70, s=.7)
-    rt = s.pbr("sand_01", 2.0, "#a86e4a", key="rut")                 # two wheel tracks along the way
+    rt = s.pbr("sand_01", 2.0, "#7e4a31", key="rut")                 # two wheel tracks along the way
     x = np.linspace(-29, 29, 260)
     for o in (-.72, .72):
-        yy = -.4 + .9 * np.sin(x * .13) + o; F = np.linspace(-.15, .15, 4); X_, Y_ = np.repeat(x[:, None], 4, 1), yy[:, None] + F[None]; Z = ground(X_, Y_) + .012; j = np.arange(259)[:, None] * 4 + np.arange(3); s.mesh("rut", np.stack([X_, Y_, Z], -1).reshape(-1, 3), np.stack([j, j + 4, j + 5, j + 1], -1).reshape(-1, 4), rt, smooth=True)
+        yy = -.4 + .9 * np.sin(x * .13) + o; F = np.linspace(-.21, .21, 4); X_, Y_ = np.repeat(x[:, None], 4, 1), yy[:, None] + F[None] * (1 + .45 * np.sin(x * 2.3 + o * 9) * np.sin(x * .9 + o * 4))[:, None]; Z = ground(X_, Y_) + .012; j = np.arange(259)[:, None] * 4 + np.arange(3); s.mesh("rut", np.stack([X_, Y_, Z], -1).reshape(-1, 3), np.stack([j, j + 4, j + 5, j + 1], -1).reshape(-1, 4), rt, smooth=True)
     n0 = len(s.layers["back"]); skyline(s, 150, -70, 120, 60, 31, hi=16, k=7.0)                                                        # the far town lies on the valley floor
     for o in s.layers["back"][n0:]:
         o.location.z -= 50

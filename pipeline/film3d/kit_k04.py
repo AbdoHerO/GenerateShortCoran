@@ -254,8 +254,8 @@ def wall_lamp(s, at, group, power, col="#ffd9a8", layer="back", to=None, w=.36, 
     x, y, z = at; o = slab(s, (.05, w, .06) if axis == "y" else (w, .05, .06), (x, y, z), 0, None, layer, .01, "tube"); s.glow(o, group, col, 14); s.lamp(group, (x - .10, y, z) if axis == "y" else (x, y - .10, z), power, col, size=(w, .08), kind="AREA", to=to or (x - 1, y, z - .5))
 
 
-def table_lamp(s, x, y, z, group, power, col="#ffb673", layer="back", h=.36, shade="#d9b98a", r=.12):
-    lathe(s, [(.001, 0), (.06, 0), (.062, .015), (.022, .04), (.018, h * .55)], (x, y, z), s.plain("lampfoot", "#5a3a26", .4), layer, 24); o = lathe(s, [(r, h * .5), (r * .72, h)], (x, y, z), None, layer, 32); s.glow(o, group, shade, 5); s.lamp(group, (x, y, z + h * .62), power, col, size=.05)
+def table_lamp(s, x, y, z, group, power, col="#ffb673", layer="back", h=.36, shade="#d9b98a", r=.12, k=5):
+    lathe(s, [(.001, 0), (.06, 0), (.062, .015), (.022, .04), (.018, h * .55)], (x, y, z), s.plain("lampfoot", "#5a3a26", .4), layer, 24); o = lathe(s, [(r, h * .5), (r * .72, h)], (x, y, z), None, layer, 32); s.glow(o, group, shade, k); s.lamp(group, (x, y, z + h * .62), power, col, size=.05)
 
 
 def bed(s, x0, y0, x1, y1, head="n", cols=("#40586b", "#d8d4ca"), seed=2, layer="bed", frame="#5a3d28", rumple=.09):

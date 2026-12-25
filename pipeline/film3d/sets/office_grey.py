@@ -32,8 +32,8 @@ def desk(s, x, y, rz, layer, seed, scr=None):
         slab(s, (.21, .30, float(r.uniform(.01, .07))), q(-.58 + r.uniform(-.06, .06), .55 + r.uniform(-.12, .15), .75 + i * .0), rz + float(r.uniform(-14, 14)), s.plain("sheaf%d" % (i % 3), ("#d9d7cf", "#c9c6ba", "#b9c0c4")[i % 3], .9), layer, .002)
     for i in range(int(r.integers(2, 6))):
         slab(s, (.075, .004, .075), q(r.uniform(-.7, .7), .872, r.uniform(1.0, 1.2)), rz, s.plain("note%d" % (i % 3), ("#d8c25a", "#c98aa0", "#8fb8c8")[i % 3], .9), layer, tilt=(-3, 0))
-    if seed % 2:
-        s.put("potted_plant_02" if seed % 3 else "office_notepads", *q(.62, .72, .75), rz=20, h=.22 if seed % 3 else None, layer=layer)
+    if seed % 2 and seed % 3:
+        s.put("potted_plant_02", *q(.62, .72, .75), rz=20, h=.22, layer=layer)
 
 
 def build(s):
@@ -54,7 +54,7 @@ def build(s):
     doorway(s, X - .925, -2.56, .95, 2.08, "x", "#5d4a38"); s.box(X - 1.40, -2.63, 0, X - .45, -2.58, 2.08, s.pbr("oak_veneer_01", 1.2, "#8a6242", key="rdoor")); gl = s.box(X - 1.20, -2.575, 1.15, X - .65, -2.565, 1.95, None); s.glow(gl, "tube", "#c9d2cc", .6); s.box(X - 1.40 + .82, -2.56, .98, X - .52, -2.50, 1.04, s.plain("knobm", "#b8a066", .3, .9), bevel=.015)
     window(s, -.5, 1.7, .95, 2.15, X + 2.4, "#8b8878", 1, .12, axis="y"); blinds(s, -.5, 1.7, .95, 2.15, X + 2.34, down=.95, tilt=38, col="#c0bba8", axis="y"); o = s.box(X + 3.2, -2, 0, X + 3.22, 3, 3.4, None); s.glow(o, "blind", "#e2dcc4", 2.0); s.lamp("blind", (X + 4.6, .9, 3.3), 520, "#ffe6bc", size=.10, kind="SPOT", to=(X - .4, .3, .7), angle=44)
     wd = s.pbr("oak_veneer_01", 1.4, "#9a7048", key="rdesk"); s.box(X - .95, .42, .72, X + 1.05, 1.12, .76, wd, "rdesk", .008); s.box(X - .93, .46, 0, X + 1.03, .50, .72, wd, "rdesk"); [s.box(X + a, .46, 0, X + b, 1.08, .72, wd, "rdesk") for a, b in ((-.93, -.50), (.62, 1.03))]
-    screen(s, "reg", X + .62, .84, .76, .46, .29, 196, "rlamp", "#bcd0c4", .8, "rdesk"); keyboard(s, X + .10, .92, .76, 180, "#c9c2ae", "rdesk"); table_lamp(s, X - .70, .84, .76, "rlamp", 8, "#ffd08a", "rdesk", .38, "#3b6a4e", .12); [slab(s, (.24, .32, .035), (X - .32, .70, .76 + i * .036), 4 - i * 5, s.plain("fold%d" % (i % 3), ("#b99a62", "#a8895a", "#c4ab78")[i % 3], .85), "rdesk", .003) for i in range(4)]
+    screen(s, "reg", X + .62, .84, .76, .46, .29, 196, "rlamp", "#bcd0c4", .8, "rdesk"); keyboard(s, X + .10, .92, .76, 180, "#c9c2ae", "rdesk"); table_lamp(s, X - .70, .84, .76, "rlamp", 8, "#ffd08a", "rdesk", .38, "#3b6a4e", .12, 1.3); [slab(s, (.24, .32, .035), (X - .32, .70, .76 + i * .036), 4 - i * 5, s.plain("fold%d" % (i % 3), ("#b99a62", "#a8895a", "#c4ab78")[i % 3], .85), "rdesk", .003) for i in range(4)]
     for i in range(5):
         for j in range(4):
             x = X - 2.05 + i * .52; s.box(x - .24, 2.12, .04 + j * .40, x + .24, 2.66, .42 + j * .40, s.plain("cabg", "#6f776c", .4, .35), bevel=.006); s.box(x - .08, 2.095, .26 + j * .40, x + .08, 2.12, .285 + j * .40, s.plain("chr", "#b8bcc0", .2, .9)); s.box(x - .06, 2.112, .32 + j * .40, x + .06, 2.119, .37 + j * .40, s.plain("lab", "#e2dcc8", .9))

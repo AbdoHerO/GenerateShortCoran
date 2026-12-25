@@ -19,7 +19,7 @@ def build(s):
     # the counter
     s.box(-1.35, .62, 0, 1.95, 1.10, 1.02, wp, "counter"); s.box(-1.45, .52, 1.02, 2.05, 1.18, TOP, wd, "counter", .012); [s.box(-1.25 + i * .80, .595, .16, -.55 + i * .80, .625, .90, wd, "counter", .01) for i in range(4)]; s.box(-1.40, .58, 0, 2.0, .62, .10, ir, "counter")
     lathe(s, [(0, 0), (.055, 0), (.055, .010), (.012, .012), (.012, .02), (.05, .022), (.045, .045), (.02, .058), (0, .06)], (-.35, .80, TOP), br, "counter"); s.box(.85, .72, TOP, 1.25, 1.02, TOP + .022, s.plain("regi", "#5a2a22", .7), "counter", .004); s.box(.87, .735, TOP + .022, 1.23, 1.005, TOP + .028, s.plain("regp", "#e8e0cc", .9), "counter")
-    table_lamp(s, 1.62, .84, TOP, "lamp", 22, "#ffbe7a", "counter", .46, "#2f6a4c", .14); s.put("potted_plant_02", -1.12, .84, TOP, rz=20, h=.36, layer="counter"); s.put("CashRegister_01", -.88 + .0 - .0, 2.05 + .0, 0.0, rz=0, h=.0001) if False else None
+    table_lamp(s, 1.62, .84, TOP, "lamp", 22, "#ffbe7a", "counter", .46, "#2f6a4c", .14, 1.3); s.put("potted_plant_02", -1.12, .84, TOP, rz=20, h=.36, layer="counter"); s.put("CashRegister_01", -.88 + .0 - .0, 2.05 + .0, 0.0, rz=0, h=.0001) if False else None
     # the key rack
     s.box(-.85, 2.53, 1.38, 1.55, 2.60, 2.36, wd, "back", .01); r = np.random.default_rng(3)
     for j in range(4):
