@@ -640,5 +640,14 @@
   "status": "DRAFT (needs human review)",
   "uploaded": "2026-12-25",
   "version": "youtube (narration only)"
+ },
+ "ibrahim_long": {
+  "creative": "Story - إبراهيم عليه السلام - full - ibrahim_long",
+  "url": "https://creatives.abdocloud.com/creatives/cmy2blvso06xx0utj3t34i7b9",
+  "import_id": "cmy2bi7gt05yz3dqbadc80o9s",
+  "video_sha256": "b224e287072f3ac026e7c56b5f1847225c4e112b6c0c52ebf6c7a101a934f6a6",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-25",
+  "version": "recitation (never YouTube)"
  }
 }
