@@ -10,6 +10,8 @@ const MEN = [
   { robe: '#2F7F86', legs: '#39404E', head: 'hair', hair: '#2A211E', shoe: '#E3DCCE', collar: '#F0E7D6' },
   { robe: '#8B7A52', head: 'cap', cloth: '#F1E8D4', vest: '#4B382A', hair: '#2A211E', shoe: '#4A3427' },
   { robe: '#C0603A', legs: '#6B6250', head: 'hair', hair: '#5A3B26', scarf: '#E7CE9C', shoe: '#3B2C24' },
+  // 5 to 7: men of an old story, in robes
+  { robe: '#A8623F', head: 'turban', cloth: '#EADBB8', vest: '#553829', hair: '#2A211E', shoe: '#4A3427' }, { robe: '#66806F', head: 'ghutra', cloth: '#EFE3C8', agal: '#3A2C24', shoe: '#5A3E2C' }, { robe: '#CDB88E', head: 'turban', cloth: '#B8603F', vest: '#5E5136', hair: '#2A211E', shoe: '#4A3427' },
 ];
 const BOYS = [
   { robe: '#E0A93E', legs: '#3E5474', head: 'hair', hair: '#2A211E', shoe: '#D9503C' }, { robe: '#C9543C', legs: '#8A7B5E', head: 'hair', hair: '#4A3122', shoe: '#F0E7D6' },
@@ -22,7 +24,7 @@ const ELDERS = [
 const WOMEN = [{ robe: '#74405A', hijab: '#D9B1A6' }, { robe: '#2F5F69', hijab: '#E3D0AC' }, { robe: '#404D7E', hijab: '#C7C0DC' }, { robe: '#6A6440', hijab: '#EBDFC6' }];
 const OLDW = [{ robe: '#4F4652', hijab: '#CFC5C0', shawl: '#8C5A50' }, { robe: '#3E4C57', hijab: '#DCD4C6', shawl: '#A58A5E' }, { robe: '#5B4A3E', hijab: '#D6CBB6', shawl: '#6C7F74' }, { robe: '#45495A', hijab: '#D2D2DA', shawl: '#9A6C78' }];
 const GIRLS = [{ robe: '#C46A4C', hijab: '#F6E7CF' }, { robe: '#5F87B5', hijab: '#F3EBDD' }, { robe: '#79A078', hijab: '#F6E3B8' }, { robe: '#CB913C', hijab: '#EFE4DA' }];
-const pick = (kind, look) => { const i = (Math.max(1, look | 0) - 1) % 4, T = { man: MEN, boy: BOYS, elder: ELDERS, woman: WOMEN, elder_woman: OLDW, girl: GIRLS }[kind] || MEN;
+const pick = (kind, look) => { const i = kind === 'man' && look > 4 ? Math.min(look | 0, 7) - 1 : (Math.max(1, look | 0) - 1) % 4, T = { man: MEN, boy: BOYS, elder: ELDERS, woman: WOMEN, elder_woman: OLDW, girl: GIRLS }[kind] || MEN;
   return { ...T[i], skin: SKIN[(i + (kind === 'elder' ? 1 : 0)) % 4], female: /woman|girl/.test(kind), kid: kind === 'boy' || kind === 'girl', old: /^elder/.test(kind) }; };
 
 // ---------------------------------------------------------------- cloth over a head

@@ -139,6 +139,11 @@
    "عليكم."
   ],
   [
+   95.8,
+   "عليكم",
+   "عليكم"
+  ],
+  [
    98.64,
    "حالك",
    "حالك؟"
@@ -207,6 +212,11 @@
    124.01,
    "طبل",
    "طبل."
+  ],
+  [
+   129.55,
+   "معه",
+   "معهم"
   ],
   [
    131.53,
@@ -327,6 +337,16 @@
    224.4,
    "يحييكم",
    "يحييكم."
+  ],
+  [
+   227.88,
+   "قال",
+   "قالوا"
+  ],
+  [
+   228.74,
+   "لي",
+   "لي"
   ],
   [
    229.82,
@@ -641,7 +661,7 @@
   [
    382.8,
    "لي",
-   "لي."
+   "ذي"
   ],
   [
    392.36,
@@ -5791,7 +5811,7 @@
      "kind": "water_jar",
      "x": 930,
      "depth": 0.5,
-     "state": 1
+     "state": 0
     },
     {
      "id": "sk",
@@ -5920,7 +5940,7 @@
      "kind": "water_jar",
      "x": 930,
      "depth": 0.5,
-     "state": 1
+     "state": 0
     }
    ],
    "beats": [
@@ -6035,7 +6055,7 @@
      "kind": "water_jar",
      "x": 930,
      "depth": 0.5,
-     "state": 1
+     "state": 0
     }
    ],
    "beats": [
@@ -6117,7 +6137,7 @@
      "kind": "water_jar",
      "x": 930,
      "depth": 0.5,
-     "state": 1
+     "state": 0
     }
    ],
    "beats": [
@@ -6246,7 +6266,7 @@
      "kind": "water_jar",
      "x": 930,
      "depth": 0.5,
-     "state": 1
+     "state": 0
     }
    ],
    "beats": [
@@ -6348,7 +6368,7 @@
      "kind": "water_jar",
      "x": 930,
      "depth": 0.5,
-     "state": 1
+     "state": 0
     }
    ],
    "beats": [
@@ -6614,7 +6634,7 @@
      "kind": "water_jar",
      "x": 930,
      "depth": 0.5,
-     "state": 1
+     "state": 0
     }
    ],
    "beats": [
@@ -6746,7 +6766,7 @@
      "kind": "water_jar",
      "x": 930,
      "depth": 0.5,
-     "state": 1
+     "state": 0
     }
    ],
    "beats": [
@@ -6812,7 +6832,7 @@
      "kind": "water_jar",
      "x": 930,
      "depth": 0.5,
-     "state": 1
+     "state": 0
     }
    ],
    "beats": [
@@ -7793,7 +7813,7 @@
      "kind": "water_jar",
      "x": 930,
      "depth": 0.5,
-     "state": 1
+     "state": 0
     }
    ],
    "beats": [
@@ -8393,7 +8413,7 @@
      "kind": "water_jar",
      "x": 930,
      "depth": 0.5,
-     "state": 1
+     "state": 0
     }
    ],
    "beats": [
@@ -8466,7 +8486,7 @@
      "kind": "water_jar",
      "x": 930,
      "depth": 0.5,
-     "state": 1
+     "state": 0
     }
    ],
    "beats": [
@@ -8547,7 +8567,7 @@
      "kind": "water_jar",
      "x": 930,
      "depth": 0.5,
-     "state": 1
+     "state": 0
     }
    ],
    "beats": [
@@ -8610,7 +8630,7 @@
      "kind": "water_jar",
      "x": 930,
      "depth": 0.5,
-     "state": 1
+     "state": 0
     }
    ],
    "beats": [
@@ -8792,7 +8812,7 @@
      "kind": "water_jar",
      "x": 930,
      "depth": 0.5,
-     "state": 1
+     "state": 0
     },
     {
      "id": "sk",
@@ -11744,7 +11764,7 @@
      "kind": "water_jar",
      "x": 930,
      "depth": 0.5,
-     "state": 1
+     "state": 0
     },
     {
      "id": "co",

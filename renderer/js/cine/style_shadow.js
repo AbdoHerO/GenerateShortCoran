@@ -241,7 +241,7 @@ function drawSky(g, v, L, B, da) {
 }
 
 // ---------------------------------------------------------------- puppets and props: one sheet of dyed hide per depth, lit by the lamp
-const OLDEN = new Set(['old_town', 'old_room', 'old_room~', 'palace', 'river', 'camp', 'shop']);                // (their doors are of planks, under a stone arch)
+const OLDEN = new Set(['old_town', 'old_room', 'old_room~', 'palace', 'palace~', 'river', 'camp', 'shop']);                // (their doors are of planks, under a stone arch)
 const FOOT_AT = { camel: [-10, 330], palm: [6, 130], fire: [0, 190], plane: [0, 0], boat: [0, 0], baby: [0, 60], tray: [0, 60], stretcher: [0, 330], mail_coat: [0, 165], mudbrick: [0, 200], date: [0, 34], royal_cloak: [0, 165] };   // middle and half width of what touches the floor
 const footOf = (it) => { const b = OBJECT_BOX[it.kind]; return FOOT_AT[it.kind] || (b ? [0.93 * (b[0] + b[2]), 0.93 * (b[2] - b[0]) * 1.04] : [0, 120]); };
 function boxOf(v, it) {
@@ -414,7 +414,7 @@ export default {
   project,
   fx: FXS,
   draw(g, S, v0) {
-    const v1 = near(v0), v = v1.set === 'old_room' && v1.variant.plain ? { ...v1, set: 'old_room~' } : v1.set === 'pit' && v1.variant.outside ? { ...v1, set: 'pit~' } : v1, L = lamp(v); paintLamp(v, L); g.save(); g.beginPath(); g.rect(X, Y, W, SH + 1); g.clip();
+    const v1 = near(v0), v = v1.set === 'old_room' && v1.variant.plain ? { ...v1, set: 'old_room~' } : v1.set === 'palace' && v1.variant.plain ? { ...v1, set: 'palace~' } : v1.set === 'pit' && v1.variant.outside ? { ...v1, set: 'pit~' } : v1, L = lamp(v); paintLamp(v, L); g.save(); g.beginPath(); g.rect(X, Y, W, SH + 1); g.clip();
     const { B, G } = drawPlace(g, v, L); g.save(); drawCast(g, v, L); g.restore();
     // the ground this side of the puppets
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; const front = SETS[v.set]?.front; if (front) { g.save(); front(helper(g, v, L, B), g); at(g, v, 0); LIP = [FLOOR, g.getTransform()]; g.restore(); } else for (const t of ['b', 'c']) { g.save(); ground(g, v, G, t); g.restore(); }

@@ -46,7 +46,7 @@ const CACHE = new Map();
 function getSet(key) {                                                      // key = the name of the place, with ~ for its plain variant
   let s = CACHE.get(key); if (s) { CACHE.delete(key); CACHE.set(key, s); return s; }
   const name = key.replace('~', ''), def = (ALL[name] || SETS.void)(key !== name); s = { name, def, L: {}, long: WIDE || !SETS[name] }; // long: the hem of a seated woman reaches her shoes (portrait films in the first 17 sets keep their frames)
-  if (WIDE) DRESS[name]?.(def); else if (tidy && name === 'street') def.planes.find((p) => p.fg).paint = (x, R) => bush(x, R, -120, 1470, 480, 240, G1);     // the near post came in as a dark band when the camera went far right
+  if (WIDE) DRESS[name]?.(def, key !== name); else if (tidy && name === 'street') def.planes.find((p) => p.fg).paint = (x, R) => bush(x, R, -120, 1470, 480, 240, G1);     // the near post came in as a dark band when the camera went far right
   if (WIDE) for (const p of def.planes) if (!p.sky) p.b = [Math.max(p.b[0], X0), Math.max(p.b[1], -240), Math.min(p.b[2], X1), p.b[3]];     // what no camera of a wide film sees is not painted
   def.floorPl = { ...def.floor, d: 0, b: [X0, Math.floor(base(def.floor.far)) - 2, X1, FLOOR_B], isFloor: 1, seed: 77 };
   def.planes.forEach((p, i) => (p.seed ??= 101 + i * 37)); CACHE.set(key, s); while (CACHE.size > 4) CACHE.delete(CACHE.keys().next().value); return s;
@@ -200,7 +200,7 @@ export default {
   project(v, x, y, d) { const C = camera(v); return { x: C.X(x, d), y: C.Y(y, d), k: C.k(d) }; },
   draw(g, SC, v) {
     for (const p of v.props) p.look = v.S.props[p.id].look;
-    const V = K.V, S = getSet(v.set === 'old_room' && v.variant.plain ? 'old_room~' : v.set), C = camera(v), W = weights(v.mood), foc = focusFn(v, C), F = S.def.floor.far, M0 = MOOD[W[0][0]], items = []; g.fillStyle = '#0b080d'; g.fillRect(V.x0, V.y0, V.w, V.h);
+    const V = K.V, S = getSet(v.set === 'old_room' && v.variant.plain || v.set === 'desert' && v.variant.bare ? v.set + '~' : v.set), C = camera(v), W = weights(v.mood), foc = focusFn(v, C), F = S.def.floor.far, M0 = MOOD[W[0][0]], items = []; g.fillStyle = '#0b080d'; g.fillRect(V.x0, V.y0, V.w, V.h);
     const add = (d, f) => items.push([d, items.length, f]);
     for (const p of S.def.planes) if (!p.twin || !v.props.some((q) => q.kind === p.twin && !q.holder)) add(p.d, () => drawPlane(g, S, p, C, W, foc, v)); add(F - 0.001, () => drawFloor(g, S, C, W, foc)); if (S.def.live) add(Math.min(F - 0.002, S.def.live.name === 'sea' ? 3.45 : 2.3), () => S.def.live(g, C, v, M0, K)); for (const [d, f] of S.def.lives || []) add(d, () => f(g, C, v, M0, K)); S.now = S.def.flash?.(v, M0) || [];
     const tf = (X, Y, d) => { const [r, tx, ty] = C.tf(d); return [X * r + tx, Y * r + ty, r]; };

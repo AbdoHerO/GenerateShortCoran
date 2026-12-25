@@ -1144,7 +1144,8 @@
     }
    ],
    "variant": {
-    "open": true
+    "open": true,
+    "bare": true
    }
   },
   {
@@ -1342,7 +1343,10 @@
      "g": "look_up",
      "dur": 1
     }
-   ]
+   ],
+   "variant": {
+    "bare": true
+   }
   },
   {
    "at": 13.64,
@@ -3192,7 +3196,10 @@
      "dur": 0.5
     }
    ],
-   "fear": 0.25
+   "fear": 0.25,
+   "variant": {
+    "bare": true
+   }
   },
   {
    "at": 97.5,
@@ -4459,7 +4466,10 @@
      "kind": "birds",
      "dur": 1.6
     }
-   ]
+   ],
+   "variant": {
+    "bare": true
+   }
   },
   {
    "at": 153.6,
@@ -5647,7 +5657,10 @@
      "g": "shake_head",
      "dur": 0.9
     }
-   ]
+   ],
+   "variant": {
+    "bare": true
+   }
   },
   {
    "at": 210.4,
@@ -7606,7 +7619,10 @@
      "dur": 0.5
     }
    ],
-   "fear": 0.2
+   "fear": 0.2,
+   "variant": {
+    "bare": true
+   }
   }
  ]
 }

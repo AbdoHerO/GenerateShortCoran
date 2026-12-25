@@ -459,7 +459,7 @@ export const PLACES = {
     ground: { a: '#C08A60', b: '#6E2420', edge: 'scallop', orn: 'star', da: 2.4 }, fore(p) { for (const s of [-1, 1]) flowers(p, [0, 1, 2, 3].map((i) => [540 + s * (WD ? 1010 : 610) + s * 30 * hash(i, 2), 40 - i * 92, 84]), 60 + s, ['#5A1A1E', '#3A2A1E', '#5A1A1E']); },
   },
 };
-PLACES.palace.halos = HALL.map(([x, y, L, s]) => swingHalo(x, y, L, s, 1.7)); PLACES.shop.halos = SHOP.map(([x, y, L, s]) => swingHalo(x, y, L, s, 1.5));
+PLACES.palace.halos = HALL.map(([x, y, L, s]) => swingHalo(x, y, L, s, 1.7)); PLACES['palace~'] = { ...PLACES.palace, layers: PLACES.palace.layers.filter((l) => l.d !== 1.5) };      // plain (scene variant {"plain": true}): a hall without the raised seat PLACES.shop.halos = SHOP.map(([x, y, L, s]) => swingHalo(x, y, L, s, 1.5));
 // the field: furrows that run to the houses, and the water channel between its mud banks
 function furrows(h) {
   const line = (x) => { const a = h.pt(x, 0, 2.95), b = h.pt(540 + (x - 540) * 1.7, 0, -1.2); return [a, b]; }, ch = (d, k) => { const u = (2.95 - d) / 4.15, m = 520 - 330 * u - 90 * Math.sin(u * 3), w = (26 + 62 * u) * k; return [h.pt(m - w, 0, d), h.pt(m + w, 0, d)]; }, strip = (k) => { const L = [], R = []; for (let i = 0; i <= 14; i++) { const [a, b] = ch(lerp(2.95, -1.2, i / 14), k); L.push(a); R.unshift(b); } return P((p) => poly(p, [...L, ...R])); };

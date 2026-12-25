@@ -145,7 +145,7 @@ def words(project, clip, sb):
     at = sb.get("caption_fix_at", [])             # [[time, heard, right], ...]: one place only, when the same heard form is right elsewhere
     for w, q in zip(ws, mask):
         k = w["w"].strip(".،؟?! ")
-        one = next((r for t, h, r in at if h == k and abs(w["s"] - t) < 0.35), None)
+        one = min(((abs(w["s"] - t), r) for t, h, r in at if h == k and abs(w["s"] - t) < 0.35), default=(0, None))[1]      # the nearest: a word may be said twice in a row
         if one is not None or k in fix:
             w["asr"], w["w"] = w["w"], w["w"].replace(k, one if one is not None else fix[k])
         if q or any(a <= w["s"] <= b for a, b in nc):

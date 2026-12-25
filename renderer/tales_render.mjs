@@ -70,17 +70,21 @@ function engine() {
   const fl = [path.join(ROOT, 'renderer/cine.html'), path.join(d, 'core.js'), ...fs.readdirSync(d).filter((f) => f.startsWith(pre) && f.endsWith('.js')).sort().map((f) => path.join(d, f))];
   return sha(Buffer.concat(fl.map((f) => fs.readFileSync(f))));
 }
+// out/tales/<film>/ENGINES: engine versions whose pictures of this film are the same as today's (a later change that this film does not use);
+// pieces drawn by them are kept. Written by hand, after a check.
 function chunks() {
+  const same = path.join(DIR, 'ENGINES'), olds = fs.existsSync(same) ? fs.readFileSync(same, 'utf8').split(/\s+/).filter(Boolean) : [];
   const n = Math.round(D.duration * FPS), out = [], eng = engine(), slows = D.scenes.flatMap((s) => (s.beats || []).filter((b) => b.do === 'slow')), map = D.map || [[0, 0, D.duration]];
   for (let f0 = 0, k = 0; f0 < n; f0 += CHUNK * FPS, k++) {
     const f1 = Math.min(n, f0 + CHUNK * FPS), a = f0 / FPS - D.cover, b = f1 / FPS - D.cover, spans = map.filter((m) => m[0] < b + 0.2 && m[0] + m[2] > a - 0.2).map(([o, i, l]) => [i + Math.max(0, a - o) - 0.2, i + Math.min(l, b - o) + 0.6]);
     if (b >= D.duration - D.cover - 0.6 && spans.length) spans[spans.length - 1][1] += 3; if (a < 0.6) spans.push([(D.thumb_at ?? 0) - 0.1, (D.thumb_at ?? 0) + 1.2]);
     const hit = (x0, x1) => spans.some(([p, q]) => x0 < q && x1 > p), sc = D.scenes.filter((s, i) => { const e = D.scenes[i + 1]?.at ?? D.clip_duration + 10; return hit(s.at, e + 1.1); }), first = D.scenes.indexOf(sc[0]), prev = first > 0 ? D.scenes[first - 1] : null;
-    const words = D.words.filter((w) => hit(w.s - 3, w.e + 3)), last = Math.max(...spans.map((s) => s[1])), key = sha(JSON.stringify([eng, D.format, D.style, D.cast, FPS, CRF, f1 - f0, f0 % 4, map.filter((m) => m[0] < b + 0.2 && m[0] + m[2] > a - 0.2).map((m) => [m[0] - a, m[1], m[2]]), D.map ? 0 : a, slows.filter((s) => s.at < last), prev, sc, D.scenes[first + sc.length]?.at, words, D.emphasis, D.brand, a < 0.6 ? [D.title, D.series, D.credit, D.cover, D.thumb_at] : 0, D.map || b > D.clip_duration ? D.clip_duration : 0]));
-    out.push({ k, f0, f1, file: path.join(DIR, 'chunks', key + '.mp4') });
+    const words = D.words.filter((w) => hit(w.s - 3, w.e + 3)), last = Math.max(...spans.map((s) => s[1])), name = (eng) => sha(JSON.stringify([eng, D.format, D.style, D.cast, FPS, CRF, f1 - f0, f0 % 4, map.filter((m) => m[0] < b + 0.2 && m[0] + m[2] > a - 0.2).map((m) => [m[0] - a, m[1], m[2]]), D.map ? 0 : a, slows.filter((s) => s.at < last), prev, sc, D.scenes[first + sc.length]?.at, words, D.emphasis, D.brand, a < 0.6 ? [D.title, D.series, D.credit, D.cover, D.thumb_at] : 0, D.map || b > D.clip_duration ? D.clip_duration : 0]));
+    const file = [eng, ...olds].map((e) => path.join(DIR, 'chunks', name(e) + '.mp4')), have = file.find((f) => fs.existsSync(f)); out.push({ k, f0, f1, file: have || file[0] });
   }
   return out;
 }
+function count() { const all = chunks(), todo = all.filter((c) => !fs.existsSync(c.file)); console.log(`engine ${engine()}: ${all.length} pieces, ${todo.length} to draw: ${todo.map((c) => c.k).join(' ')}`); }
 async function video() {
   const out = path.resolve(ROOT, opt('out')), all = chunks(), lanes = Number(opt('lanes', 1)), t0 = Date.now(), dir = path.join(DIR, 'chunks'); fs.mkdirSync(dir, { recursive: true });
   const card = CARD && path.join(dir, 'card_' + sha(JSON.stringify([fs.readFileSync(path.join(ROOT, CARD.data), 'utf8'), CARD.dur, FPS, CRF, W, fs.readFileSync(path.join(ROOT, 'renderer/brand_card.html'), 'utf8')])) + '.mp4');
@@ -105,5 +109,5 @@ async function pictures() {
     if (mode === 'sheet') { const cols = Number(opt('cols', W > H ? 3 : 6)), tw = Number(opt('thumb', W > H ? 640 : 300)), rows = Math.ceil(times.length / cols), r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(tmp, 'f_%03d.jpg'), '-vf', `scale=${tw}:-2,pad=iw+4:ih+4:2:2:black,tile=${cols}x${rows}`, '-frames:v', '1', '-q:v', '3', out], { encoding: 'utf8' }); if (r.status) throw new Error(r.stderr); console.log(rel(out)); }
   } finally { await o.browser.close(); srv.close(); fs.rmSync(tmp, { recursive: true, force: true }); }
 }
-if (mode === 'video') await video(); else if (['sheet', 'still', 'perf'].includes(mode)) await pictures(); else { console.error('modes: video, sheet, still, perf'); process.exit(2); }
+if (mode === 'video') await video(); else if (mode === 'count') count(); else if (['sheet', 'still', 'perf'].includes(mode)) await pictures(); else { console.error('modes: video, count, sheet, still, perf'); process.exit(2); }
 process.exit(0);

@@ -22,7 +22,7 @@ only need to be joined. State of every id: `python pipeline/tales_progress.py`; 
 | j11 | `stories_e318` | 318 | 4.7 min | «رسالة إلى كينيا»: a scholar's letter for a boy (no scholar is drawn) |
 | j12 | `stories_e318` | 318 | 8.5 min | «ضيف على العشاء»: the mother in Ma'an and the judge |
 | j13 | `stories_e318` | 318 | 4.9 min | «غلام في مجلس مالك»: Hisham ibn Ammar (Imam Malik is not drawn) |
-| j14 | `stories_aras` | gn | 10.7 min | «كنز تحت المربط»: the dream of the treasure in Iraq |
+| j14 | `stories_aras` | gn | 10.7 min | «رزقك في العراق»: the dream of the treasure in Iraq |
 | j15 | `stories_aras` | gn | 7 min | «الشايب والسارق»: the old trader and the thief |
 | j16 | `stories_sham` | 306 | 20.3 min | «قصاص الأثر»: the desert tracker; it holds a statement of fiqh (waiting period, marriage, lineage): **a scholar must look at it** |
 | j17 | `stories_sham` | 306 | 7.1 min | «أسير في الجب»: the prince in the pit and the Bedouin's promise (Usama ibn Munqidh) |

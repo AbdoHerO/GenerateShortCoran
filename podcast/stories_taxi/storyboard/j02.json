@@ -45,6 +45,10 @@
  "only": "wide",
  "no_captions": [
   [
+   300.8,
+   301.2
+  ],
+  [
    391.5,
    395.87
   ],
@@ -672,7 +676,7 @@
   [
    298.35,
    "شاللي",
-   "ش اللي"
+   "وش اللي"
   ],
   [
    299.03,
@@ -7347,9 +7351,9 @@
   {
    "at": 427.2,
    "set": "road",
-   "mood": "day",
+   "mood": "night",
    "transition": "sweep",
-   "light": 1.0,
+   "light": 0.65,
    "fear": 0,
    "camera": {
     "shot": "full",
@@ -7370,11 +7374,11 @@
     {
      "id": "wc",
      "kind": "car",
-     "look": "white",
+     "look": "taxi",
      "x": 100,
      "depth": 0.6,
      "dir": 1,
-     "state": 0
+     "state": 1
     },
     {
      "id": "tr",
@@ -7394,7 +7398,7 @@
      "kind": "fire",
      "x": -380,
      "depth": 3,
-     "state": 0
+     "state": 0.6
     }
    ],
    "beats": [

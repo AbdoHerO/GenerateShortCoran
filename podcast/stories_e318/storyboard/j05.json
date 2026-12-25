@@ -911,21 +911,11 @@
    "transition": "cut",
    "light": 0.75,
    "camera": {
-    "shot": "full",
-    "on": [
-     "A",
-     "L"
-    ],
+    "shot": "wide",
     "side": 0.25,
     "drift": "in"
    },
-   "cast": {
-    "A": {
-     "x": 640,
-     "dir": 1,
-     "pose": "sit"
-    }
-   },
+   "cast": {},
    "props": [
     {
      "id": "L",
@@ -938,33 +928,31 @@
      "kind": "oil_lamp",
      "x": 320,
      "state": 0.9
+    },
+    {
+     "id": "bk",
+     "kind": "book",
+     "x": 560,
+     "state": 0
     }
    ],
    "beats": [
     {
      "at": 7.2,
-     "do": "gesture",
-     "who": "A",
-     "g": "think",
-     "dur": 2.0
+     "do": "fx",
+     "kind": "motes",
+     "dur": 3.0
     },
     {
      "at": 9.44,
      "do": "shot",
      "shot": "medium",
      "on": [
-      "A",
+      "bk",
       "L"
      ],
      "side": -0.3,
      "drift": "in"
-    },
-    {
-     "at": 9.7,
-     "do": "gesture",
-     "who": "A",
-     "g": "reach",
-     "dur": 1.9
     },
     {
      "at": 10.54,
@@ -977,23 +965,21 @@
      "at": 12.12,
      "do": "shot",
      "shot": "close",
-     "on": "A",
+     "on": "bl",
      "side": 0.2,
      "drift": "in"
     },
     {
-     "at": 13.0,
-     "do": "gesture",
-     "who": "A",
-     "g": "nod",
-     "dur": 1.0
+     "at": 13.4,
+     "do": "fx",
+     "kind": "motes",
+     "dur": 2.0
     },
     {
      "at": 14.3,
-     "do": "gesture",
-     "who": "A",
-     "g": "look_up",
-     "dur": 0.95
+     "do": "light",
+     "to": 0.9,
+     "dur": 0.9
     }
    ]
   },
@@ -4749,7 +4735,10 @@
    "fear": 0.35,
    "camera": {
     "shot": "medium",
-    "on": "A",
+    "on": [
+     "B",
+     "C"
+    ],
     "side": -0.2,
     "drift": "in"
    },
@@ -4759,11 +4748,6 @@
      "dir": 1,
      "pose": "sit",
      "depth": 0.8
-    },
-    "A": {
-     "x": 290,
-     "dir": -1,
-     "pose": "sit"
     },
     "C": {
      "x": 470,
@@ -4795,17 +4779,10 @@
      "dur": 2.6
     },
     {
-     "at": 218.3,
-     "do": "face",
-     "who": "A",
-     "dir": 1
-    },
-    {
-     "at": 218.7,
-     "do": "gesture",
-     "who": "A",
-     "g": "startle",
-     "dur": 0.8
+     "at": 218.6,
+     "do": "fx",
+     "kind": "embers",
+     "dur": 2.0
     },
     {
      "at": 219.3,
@@ -5373,7 +5350,7 @@
    "fear": 0.25,
    "variant": {
     "window": 0.4,
-    "wall": 2
+    "wall": 1
    },
    "camera": {
     "shot": "medium",
