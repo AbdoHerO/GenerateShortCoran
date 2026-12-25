@@ -1,0 +1,53 @@
+{
+ "summary": {
+  "from": "2027-01-13",
+  "to": "2027-01-14",
+  "slot_utc": "18:00",
+  "stories": 2,
+  "note": "True stories, one a day: desktop film on YouTube, reel (if the story has one) on Facebook, Instagram, TikTok and YouTube Shorts (owner, 2026-12-24)."
+ },
+ "items": [
+  {
+   "at": "2027-01-13T18:00:00+00:00",
+   "story": "j13",
+   "film": "j13w",
+   "ledger_key": "j13w",
+   "creative_id": "cmy2ela7906yx0utjzuxbys2o",
+   "name": "قصص حقيقية - غلام في مجلس مالك - j13w",
+   "title": "غلام في مجلس مالك",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-01-14T18:00:00+00:00",
+   "story": "j17",
+   "film": "j17w",
+   "ledger_key": "j17w",
+   "creative_id": "cmy2ntuyi07530utjt1factr0",
+   "name": "قصص حقيقية - أسير في الجب - j17w",
+   "title": "أسير في الجب",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  }
+ ]
+}
