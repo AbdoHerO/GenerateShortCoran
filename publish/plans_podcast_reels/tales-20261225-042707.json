@@ -1,0 +1,95 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261225-042707.zip",
+ "badges": [
+  {
+   "name": "قصص رعب",
+   "color": "#312E4A"
+  },
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - رزقك في العراق - j14w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_aras",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "سافر إلى العراق بسبب حلم، وهناك أخبره شيخ في السوق بحلم أعجب"
+    },
+    {
+     "label": "YouTube description",
+     "text": "قبل نحو مئة وخمسين سنة مات تاجر في وادي الدواسر وترك ابنه رضيعا في حضن أمه. خربت المزرعة وانطمر بئرها، وكبر الولد فقيرا، وعمل سنتين عند أهل الغوص واللؤلؤ فلم يحصل على شيء. ثم سمع في المنام من يقول له: رزقك في العراق. فهل يترك أهله ويسافر من أجل حلم؟\n\nقصة عن السعي في طلب الرزق، وعن شاب يخدم رفاق الطريق بيديه، وعن كلمة عابرة قد تغير حياة من يحسن الاستماع. ولا يزال أهل الوادي يضربون بها المثل حتى اليوم.\n\n⏱️ فصول القصة:\n0:00 تاجر ومزرعة\n1:23 إلى ساحل اللؤلؤ\n2:36 سنتان ثم حلم\n3:39 طباخ القافلة\n4:43 غريب في السوق\n5:52 أسئلة الشيخ\n7:05 حلم يقابله حلم\n8:13 العودة على عجل\n9:31 ضربات المعول\n\n🎙️ يرويها علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nAbout 150 years ago, a merchant in Wadi ad-Dawasir died and left behind a baby son and a farm that soon fell into ruin. The boy grew up poor and worked for two years on the pearl coast without success, until a voice in a dream told him that his fortune was in Iraq. He travelled there with the caravans as a cook and helper, and in a market in the south an old shopkeeper asked him what he was waiting for. The answer led to a second dream, and to a saying that people in the valley still use today.\n\n🎙️ Told by Ali Al-Tamimi\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصة وعبرة, وادي الدواسر, قصص قديمة, قصص من الجزيرة العربية, قصة حلم, رحلة إلى العراق, قوافل الإبل, الغوص واللؤلؤ, أمثال شعبية, حكايات الأجداد, قصص الرزق, Arabian folk story, animated Arabic story"
+    },
+    {
+     "label": "Note",
+     "text": "«رزقك في العراق» · قصص حقيقية · j14w\nيرويها علي التميمي\nRecording 106.3–747.1 s · A poor orphan of Wadi ad-Dawasir is told in a dream that his fortune lies in Iraq; there a stranger laughs at a dream of his own.\n\nFor the reviewer: The family name of the man has no caption and is not in the texts, but the voice says it about fifteen times (first at 2 s): the owner decides whether it stays. The voice in the dream is a window, a lamp and leaves. A story about a dream that comes true: told, not taught.\nAudio rights: Owned by the storyteller or the channel that recorded it. Owner's request 2026-12-24: a 16:9 YouTube film of each story. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-aras",
+    "desktop-16x9",
+    "diorama_3d",
+    "j14w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "j14w · stories_aras · video sha256 2ab627c2b397",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j14w/pub/qisas_j14w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j14w/pub/qisas_j14w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j14w/pub/qisas_j14w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j14w/pub/qisas_j14w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "j14w"
+ ],
+ "_video_sha256": {
+  "j14w": "2ab627c2b397e8e837dc652327509116b0215651a915449a14a8c76500e07ab4"
+ }
+}
