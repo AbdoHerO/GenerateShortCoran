@@ -29,6 +29,7 @@ def build(s):
         if abs(x - c) < 1.7 or r.random() < .16:
             if math.hypot(x - SEAT[0], y - SEAT[1]) > 1.1 and math.hypot(x + 3.6, y + 5.2) > 2.0 and math.hypot(x - 2.35, y + 1.55) > 1.0 and not (-1.6 < x < .9 and -4.5 < y < .2):
                 pts.append((x, y))
+    [lighter(s, "namaqualand_boulder_0%d" % k, .35) for k in (2, 4, 5)]
     for i, (x, y) in enumerate(pts):
         s.put(("namaqualand_boulder_02", "namaqualand_boulder_04", "namaqualand_boulder_05")[i % 3], x, y, g(x, y) - .10, rz=float(r.uniform(0, 360)), h=float(r.uniform(.18, .62)), tilt=(float(r.uniform(-14, 14)), float(r.uniform(-14, 14))))
     for x, y in ((-1.7, 1.6), (-2.3, -.9), (.9, 3.2)):

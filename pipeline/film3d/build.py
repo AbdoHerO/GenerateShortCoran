@@ -6,6 +6,7 @@
   $BP -X utf8 pipeline/film3d/build.py frames <film> --jobs 3   the shots -> out/film3d/<film>/shots/NNN_<mark>.mp4 (a shot is drawn again only when its content changed)
   $BP -X utf8 pipeline/film3d/build.py join   <film>            sound + shots -> out/film3d/<film>/<film>.mp4 and its checks
 """
+import functools
 import hashlib
 import importlib
 import json
@@ -42,10 +43,15 @@ class Pen:
         s.log.append((str(key), x, y, round(op, 2)))
 
 
+@functools.lru_cache(None)
+def content(f, stamp):
+    return hashlib.sha1(Path(f).read_bytes()).hexdigest()[:12]
+
+
 def mark(F, i):
     """A fingerprint of the content of a shot: the state at a few moments, its texts, its plates and people."""
     q = F.shots[i]; pl = eg.PLATES / q.set / q.plate if hasattr(eg, "PLATES") else ROOT / "data/film3d/plates" / q.set / q.plate; h = hashlib.sha1(); files = [pl / "meta.json", pl.parent / "probes.npz"] + [eg.LIB / f"{n}.npz" for n in sorted({a.name for a in q.actors} | {t.name for t in q.things})]
-    h.update(json.dumps([[str(f), os.path.getmtime(f) if f.exists() else 0] for f in files]).encode()); n = max(3, int(q.d / 1.5))
+    h.update(json.dumps([[f.name, content(f, os.path.getmtime(f)) if f.exists() else 0] for f in files] + [[f.name, f.stat().st_size] for f in sorted(pl.glob("*.zst"))]).encode()); n = max(3, int(q.d / 1.5))
     for t in np.linspace(0.02, q.d - .02, n):
         S = F.moment(q, float(t)); d = dict(cam=[np.round(np.asarray(v, float), 4).tolist() for v in S["cam"]], lv={k: np.round(v, 3).tolist() for k, v in S["levels"].items()}, rest=[repr(S[k]) if not isinstance(S[k], float) else round(S[k], 3) for k in ("focus", "aperture", "fog", "haze", "haze_col", "grade", "exposure", "fade")], more=[repr(np.round(np.asarray(S[k], float), 3).tolist()) for k in ("bloom", "vignette", "grain", "fill", "flash", "glow_from") if k in S], b=[(np.round(b["X"], 3).tolist(), np.round(b["bones"], 3).sum().item() if b.get("bones") is not None else 0, repr(b.get("tint")), repr(b.get("emit"))) for b in S["bodies"]], L=repr(S["lamps"])); h.update(json.dumps(d).encode())
         for p in [*q.pics, *[g for g in q.things if g.pics]]:
@@ -80,7 +86,10 @@ def frames(film, a):
     except OSError:
         pass
     F = load(film); d = out(film) / "shots"; n = 0; t0 = time.time()
+    wait = []
     for i in pick(a, F):
+        if not (ROOT / "data/film3d/plates" / F.shots[i].set / F.shots[i].plate / "meta.json").exists():
+            wait.append(i); continue
         lock = d / f"{i:03d}.lock"
         try:
             fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
@@ -100,7 +109,7 @@ def frames(film, a):
             tmp.rename(f); n += f1 - f0; print(f"shot {i:03d} {f1 - f0} frames {(time.time() - s0) / max(f1 - f0, 1) * 1000:.0f} ms{' STILL' if still > 40 else ''}{' DARK' if dark > (f1 - f0) * .6 else ''}", flush=True)
         finally:
             lock.unlink()
-    print(f"worker done: {n} frames in {(time.time() - t0) / 60:.1f} min", flush=True)
+    print(f"worker done: {n} frames in {(time.time() - t0) / 60:.1f} min" + (f"; places not baked yet for shots {wait}" if wait else ""), flush=True)
 
 
 def names(film, F=None):

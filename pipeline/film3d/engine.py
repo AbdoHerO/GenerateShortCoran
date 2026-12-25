@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import moderngl  # noqa: E402
 import numpy as np  # noqa: E402
 import zstandard  # noqa: E402
+from scipy.ndimage import minimum_filter  # noqa: E402
 
 import engine_math as em  # noqa: E402
 
@@ -36,24 +37,36 @@ VS_FULL = HEAD + "in vec2 a; out vec2 uv; void main(){ uv = a * .5 + .5; gl_Posi
 # shadow of the actors on anything: one small depth picture per lamp, aimed at the actors
 SHADOW = """
 uniform int nS; uniform mat4 Sm[2]; uniform vec4 Sp[2]; uniform vec2 Sq[2]; uniform sampler2D S0, S1;   // Sp: place of the lamp, size; Sq: distance of the actors, half width of the map in metres there
+const vec2 K9[9] = vec2[9](vec2(0.235702, 0.000000), vec2(-0.301040, 0.275757), vec2(0.046116, -0.525025), vec2(0.379374, 0.494939), vec2(-0.696279, -0.123268), vec2(0.659671, -0.419458), vec2(-0.220802, 0.820651), vec2(-0.420540, -0.810234), vec2(0.912758, 0.333642));   // the points of the soft edge, turned by one angle per pixel
 float sh1(sampler2D m, int i, vec3 w, float rnd){
   vec4 q = Sm[i] * vec4(w, 1); if (q.w <= .02) return 1.; vec2 c = q.xy / q.w; if (max(abs(c.x), abs(c.y)) > .985) return 1.;
-  float d = distance(w, Sp[i].xyz), pen = Sp[i].w * max(d - Sq[i].x + .35, .06) / Sq[i].x, r = clamp(pen / d * Sq[i].x / Sq[i].y * .5, .0035, .09), s = 0.; c = c * .5 + .5; float a0 = rnd * 6.283;
-  for (int k = 0; k < 9; k++) { float a = a0 + float(k) * 2.4, l = sqrt((float(k) + .5) / 9.) * r; s += step(d - clamp(Sq[i].y * .025, .0015, .03) - .02 * min(d, Sq[i].y * 2.) * r * 8., textureLod(m, c + vec2(cos(a), sin(a)) * l, 0.).r); }
+  float d = distance(w, Sp[i].xyz), pen = Sp[i].w * max(d - Sq[i].x + .35, .06) / Sq[i].x, r = clamp(pen / d * Sq[i].x / Sq[i].y * .5, .0035, .09), s = 0.; c = c * .5 + .5; float a0 = rnd * 6.283, lim = d - clamp(Sq[i].y * .025, .0015, .03) - .02 * min(d, Sq[i].y * 2.) * r * 8.; mat2 R = r * mat2(cos(a0), sin(a0), -sin(a0), cos(a0));
+  for (int k = 0; k < 9; k++) s += step(lim, textureLod(m, c + R * K9[k], 0.).r);
   vec2 e = smoothstep(vec2(1.), vec2(.86), abs(c * 2. - 1.)); return mix(1., s / 9., e.x * e.y);
 }
 """
 VS_SET = HEAD + "in vec3 p; in vec2 t; uniform mat4 VP; out vec2 uv; out vec3 w; void main(){ uv = t; w = p; gl_Position = VP * vec4(p, 1); }"
-FS_SET = HEAD + """in vec2 uv; in vec3 w; out vec4 o; uniform sampler2D A, G0, G1, G2, G3; uniform int nG; uniform vec3 lv[4]; uniform int sg[4]; uniform float hasA; uniform vec4 blob[4]; uniform int nB;
+FS_SET = """in vec2 uv; in vec3 w; out vec4 o; uniform sampler2D A, G0, G1, G2, G3; uniform vec3 lv[4]; uniform int sg[4]; uniform float hasA; uniform vec4 blob[4]; uniform int nB;
 """ + SHADOW + """
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 void main(){
   float a = hasA > .5 ? clamp((texture(A, uv).r - .5) * 2. + .5, 0., 1.) : 1.; if (a < .04) discard;
-  vec3 c = texture(G0, uv).rgb * lv[0]; float r = hash(gl_FragCoord.xy), s[2]; s[0] = nS > 0 ? sh1(S0, 0, w, r) : 1.; s[1] = nS > 1 ? sh1(S1, 1, w, r) : 1.;
-  if (nG > 1) c += texture(G1, uv).rgb * lv[1] * (sg[1] >= 0 ? mix(.12, 1., s[sg[1]]) : 1.);
-  if (nG > 2) c += texture(G2, uv).rgb * lv[2] * (sg[2] >= 0 ? mix(.12, 1., s[sg[2]]) : 1.);
-  if (nG > 3) c += texture(G3, uv).rgb * lv[3] * (sg[3] >= 0 ? mix(.12, 1., s[sg[3]]) : 1.);
+  vec3 c = texture(G0, uv).rgb * lv[0]; float s[2]; s[0] = s[1] = 1.;
+#if !PLAIN
+  float r = hash(gl_FragCoord.xy); if (nS > 0) s[0] = sh1(S0, 0, w, r); if (nS > 1) s[1] = sh1(S1, 1, w, r);
+#endif
+#if NG > 1
+  c += texture(G1, uv).rgb * lv[1] * (sg[1] >= 0 ? mix(.12, 1., s[sg[1]]) : 1.);
+#endif
+#if NG > 2
+  c += texture(G2, uv).rgb * lv[2] * (sg[2] >= 0 ? mix(.12, 1., s[sg[2]]) : 1.);
+#endif
+#if NG > 3
+  c += texture(G3, uv).rgb * lv[3] * (sg[3] >= 0 ? mix(.12, 1., s[sg[3]]) : 1.);
+#endif
+#if !PLAIN
   for (int i = 0; i < nB; i++) { vec3 d = w - vec3(blob[i].xy, blob[i].z); float q = length(d * vec3(1, 1, 1.6)) / blob[i].w; c *= 1. - .62 * exp(-q * q * 2.2); }   // where feet and bodies touch the ground
+#endif
   o = vec4(c, a);
 }"""
 FS_SKY = HEAD + "in vec2 uv; out vec4 o; uniform sampler2D G0; uniform vec3 lv; uniform mat3 M; uniform vec2 T; uniform vec2 tan_; void main(){ vec3 d = M * vec3((uv * 2. - 1.) * tan_, 1.); vec2 q = d.xy / d.z / T * .5 + .5; o = vec4(texture(G0, q).rgb * lv, 0.); }"
@@ -65,11 +78,12 @@ uniform vec3 cp, col; uniform float rough, kind, emit, wet; uniform int hasT, cu
 uniform int nL; uniform vec4 Lp[4], Ld[4]; uniform vec3 Lc[4]; uniform vec4 Lx[4]; uniform int Ls[4], Lt[4]; uniform mat4 Lm[4]; uniform sampler2D D0, D1, D2;   // Lp: place + kind; Ld: direction + cos of the cone; Lx: blend, size, visibility
 """ + SHADOW + """
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-float still(int k, vec3 q, float rnd){ vec4 c = Lm[k] * vec4(q, 1); if (c.w <= 0.) return 0.; vec2 u = c.xy / c.w * .5 + .5; if (min(u.x, u.y) < 0. || max(u.x, u.y) > 1.) return 0.; float d = distance(q, Lp[k].xyz), s = 0.;
-  for (int i = 0; i < 6; i++) { float a = rnd * 6.283 + float(i) * 2.4; vec2 e = u + vec2(cos(a), sin(a)) * .0045 * sqrt(float(i) + .3); float m = Lt[k] == 0 ? texture(D0, e).r : Lt[k] == 1 ? texture(D1, e).r : texture(D2, e).r; s += step(d - .05, m); } return s / 6.; }
+const vec2 K6[6] = vec2[6](vec2(0.002465, 0.000000), vec2(-0.003783, 0.003466), vec2(0.000597, -0.006798), vec2(0.004973, 0.006488), vec2(-0.009189, -0.001627), vec2(0.008742, -0.005559));
+float still(int k, vec3 q, float rnd){ vec4 c = Lm[k] * vec4(q, 1); if (c.w <= 0.) return 0.; vec2 u = c.xy / c.w * .5 + .5; if (min(u.x, u.y) < 0. || max(u.x, u.y) > 1.) return 0.; float d = distance(q, Lp[k].xyz), s = 0., a = rnd * 6.283; mat2 R = mat2(cos(a), sin(a), -sin(a), cos(a));
+  for (int i = 0; i < 6; i++) { vec2 e = u + R * K6[i]; float m = Lt[k] == 0 ? texture(D0, e).r : Lt[k] == 1 ? texture(D1, e).r : texture(D2, e).r; s += step(d - .05, m); } return s / 6.; }
 void main(){
   vec4 tx = hasT > 0 ? texture(T, uv) : vec4(1); if (cut > 0 && tx.a < .45) discard;
-  vec3 a = (hasT > 0 ? pow(tx.rgb, vec3(2.2)) : vec3(1)) * col, V = normalize(cp - w), n = normalize(N); if (dot(n, V) < 0. && cut > 0) n = -n; float r = hash(gl_FragCoord.xy + fract(w.xy));
+  vec3 a = (hasT > 0 ? pow(tx.rgb, vec3(2.2)) : vec3(1)) * col, V = normalize(cp - w), n = normalize(N); if (!gl_FrontFacing) n = -n; vec3 G = normalize(cross(dFdx(w), dFdy(w))); if (dot(G, V) < 0.) G = -G; n = normalize(mix(G, n, smoothstep(.25, .85, dot(n, G))));     /* a robe that swings: its normals turn with the bones and may look away, the face of the cloth does not */ float r = hash(gl_FragCoord.xy + fract(w.xy));
   if (emit > 0.) { o = vec4(a * emit, 1); return; }
   vec3 e = sh[0] * .886227 + (sh[1] * n.y + sh[2] * n.z + sh[3] * n.x) * 1.023328 + (sh[4] * n.x * n.y + sh[5] * n.y * n.z + sh[7] * n.x * n.z) * .858086 + sh[6] * .247708 * (3. * n.z * n.z - 1.) + sh[8] * .429043 * (n.x * n.x - n.y * n.y);
   float ao = mix(.45, 1., smoothstep(0., .5, w.z - ground)) * (n.z < 0. ? 1. + .35 * n.z : 1.);
@@ -168,6 +182,58 @@ class Body:
         M = (bones @ s.m.irest).astype("f4").transpose(0, 2, 1); E.ms.use(); E.p_skin["B"].write(np.concatenate([M, np.zeros((80 - len(M), 4, 4), "f4")]).tobytes()); s.m.skin.transform(s.buf, moderngl.POINTS, s.m.n)
 
 
+class Relief:
+    """The surface of a layer: triangles in blocks, so that the dear part of the shader (shadows of the actors, their feet) runs only in the blocks it can touch."""
+
+    def __init__(s, g, P, uv, T, at, shape, big=16):
+        s.g, s.at, s.va = g, at, {}; s.vb = g.buffer(np.concatenate([P, uv], -1).astype("f4").tobytes()); s.ib = g.buffer(T.astype("u4").tobytes()); ny, nx = P.shape[0] - 1, P.shape[1] - 1; k = np.linspace(0, big, 6).astype(int)
+        I = np.minimum(np.arange(shape[0])[:, None] * big + k, ny); J = np.minimum(np.arange(shape[1])[:, None] * big + k, nx); s.pts = P[I[:, None, :, None], J[None, :, None, :]].reshape(-1, 36, 3).astype("f4")      # points of every block
+
+    def touched(s, Sm, Sp, Sq, near, blobs):
+        """Blocks where a shadow or a foot may be; near[j]: the map of the lamp made small, the nearest thing in each part."""
+        P = s.pts; t = np.zeros(len(P), bool); H = np.concatenate([P, np.ones((*P.shape[:2], 1), "f4")], -1)
+        for M, q, (D, half), m in zip(Sm, Sp, Sq, near):
+            c = H @ M.T.astype("f4"); w = np.maximum(c[..., 3], 1e-3); u, v = c[..., 0] / w, c[..., 1] / w; n = len(m); ins = (c[..., 3] > .02) & (np.abs(u) < 1.02) & (np.abs(v) < 1.02); d = np.linalg.norm(P - np.array(q[:3], "f4"), axis=-1)
+            r = np.clip(q[3] * np.maximum(d - D + .35, .06) / D / d * D / half * .5, .0035, .09)[ins].max(initial=0); m = minimum_filter(m, 2 * math.ceil(r * n + .2) + 1, mode="nearest")      # as wide as the soft edge of the shadow (sh1)
+            t |= (ins & (m[np.clip(((v * .5 + .5) * n).astype(int), 0, n - 1), np.clip(((u * .5 + .5) * n).astype(int), 0, n - 1)] < d - min(max(half * .025, .0015), .03))).any(1)
+        for x, y, z, r in blobs:
+            t |= (np.linalg.norm((P - np.array([x, y, z], "f4")) * np.array([1, 1, 1.6], "f4"), axis=-1) < 1.9 * r + .1).any(1)
+        return t
+
+    def render(s, P, t):
+        """The blocks marked in t with the program P."""
+        v = s.va.get(P.glo)
+        if v is None:
+            v = s.va[P.glo] = s.g.vertex_array(P, [(s.vb, "3f 2f", "p", "t")], s.ib, skip_errors=True)
+        e = np.flatnonzero(np.diff(np.concatenate([[0], t.astype("i1"), [0]])))
+        for a, b in zip(s.at[e[::2]], s.at[e[1::2]]):
+            if b > a:
+                v.render(vertices=int(b - a) * 3, first=int(a) * 3)
+
+
+def few(iq, am, tol=5e-5, big=16):
+    """Triangles of a relief on a grid of points: large squares where the surface is flat (inverse depth is linear there), small ones at edges and curves; no gaps where the sizes meet.
+    iq (ny+1, nx+1): inverse depth of the points; am (ny, nx): the cells that are drawn. This renderer pays for every triangle and every cut 4x4 block, so a wall must not be 5000 squares."""
+    sw = np.lib.stride_tricks.sliding_window_view; ny, nx = am.shape; W1 = nx + 1; free = am.copy(); used = np.zeros((ny + 1, nx + 1), bool); leaves, bl = [], []; nb0 = (nx + big - 1) // big
+    S = big
+    while S > 1:
+        B = sw(iq, (S + 1, S + 1))[::S, ::S]; v = np.linspace(0, 1, S + 1); y, x = v[:, None], v[None]; c = lambda i, j: B[:, :, i, j][..., None, None]   # noqa: E731,B023
+        ok = np.abs(B - ((c(0, 0) * (1 - x) + c(0, -1) * x) * (1 - y) + (c(-1, 0) * (1 - x) + c(-1, -1) * x) * y)).max((2, 3)) < tol; ok &= sw(free, (S, S))[::S, ::S].all((2, 3)); q = np.argwhere(ok) * S
+        for i, j in q:
+            free[i:i + S, j:j + S] = False
+        leaves.append((S, q)); S //= 2
+    leaves.append((1, np.argwhere(free))); at = lambda i, j: i * W1 + j; out = []   # noqa: E731
+    for S, q in leaves:
+        for di, dj in ((0, 0), (0, S), (S, 0), (S, S)):
+            used[q[:, 0] + di, q[:, 1] + dj] = True
+    for S, q in leaves:
+        i, j = q[:, 0], q[:, 1]; ring = [(0, k) for k in range(S)] + [(k, S) for k in range(S)] + [(S, S - k) for k in range(S)] + [(S - k, 0) for k in range(S)]; R = np.array(ring); U = used[i[:, None] + R[:, 0], j[:, None] + R[:, 1]]; I = at(i[:, None] + R[:, 0], j[:, None] + R[:, 1]); four = U.sum(1) == 4
+        a, b, c, d = (I[four][:, k * S] for k in range(4)); out += [np.stack([a, b, d], 1), np.stack([b, c, d], 1)]; K = i // big * nb0 + j // big; bl += [K[four], K[four]]
+        for u, p, m, z in zip(U[~four], I[~four], at(i + S // 2, j + S // 2)[~four], K[~four]):
+            p = p[u]; out.append(np.stack([np.full(len(p), m), p, np.roll(p, -1)], 1)); bl.append(np.full(len(p), z))
+    T = np.concatenate(out); nb = nb0; k = np.concatenate(bl); o = np.argsort(k, kind="stable"); T, k = T[o], k[o]; ny_ = (ny + big - 1) // big; at_ = np.searchsorted(k, np.arange(ny_ * nb + 1)); return T, at_, (ny_, nb)
+
+
 class Place:
     """A shot of a set: its layers as relief, light groups as pictures."""
 
@@ -182,9 +248,9 @@ class Place:
             a = rd(f"{k}_a", "u1").reshape(h, w); q = rd(f"{k}_z", "f4").reshape(h, w); full = bool(a.min() > 250); near_, fill, qa, qb = s.split(q, a)
             def relief(q, a, n=5):
                 nx, ny = w // n, h // n; X, Y = np.meshgrid(np.linspace(0, 1, nx + 1), np.linspace(0, 1, ny + 1)); iq = q[np.clip((Y * h).astype(int), 0, h - 1), np.clip((X * w).astype(int), 0, w - 1)]; z = m["near"] / np.maximum(iq, 1e-6)
-                P = s.p + z[..., None] * (s.f + ((X * 2 - 1) * T[0])[..., None] * s.r + ((1 - Y * 2) * T[1])[..., None] * s.u); ii = np.arange(ny)[:, None] * (nx + 1) + np.arange(nx); F = np.stack([ii, ii + 1, ii + nx + 1, ii + 1, ii + nx + 2, ii + nx + 1], -1).reshape(-1, 6)
+                P = s.p + z[..., None] * (s.f + ((X * 2 - 1) * T[0])[..., None] * s.r + ((1 - Y * 2) * T[1])[..., None] * s.u); 
                 am = nd.maximum_filter(a, 7)[np.clip(((np.arange(ny) + .5) * h / ny).astype(int), 0, h - 1)][:, np.clip(((np.arange(nx) + .5) * w / nx).astype(int), 0, w - 1)].ravel() > 4
-                return g.vertex_array(E.p_set, [(g.buffer(np.concatenate([P, X[..., None], 1 - Y[..., None]], -1).astype("f4").tobytes()), "3f 2f", "p", "t")], g.buffer(F[am].astype("u4").tobytes()))
+                return Relief(g, P, np.stack([X, 1 - Y], -1), *few(iq, am.reshape(ny, nx)))
             one = {"name": k, "groups": i["groups"], "wh": (w, h), "va": relief(qa, a), "full": full, "A": None if full else g.texture((w, h), 1, a[::-1].tobytes()), "fill": fill, "near": None}
             if near_ is not None:                                 # what stands in front of something far behind it: a second skin with a clean edge
                 b = np.minimum(a, (nd.gaussian_filter(near_.astype("f4"), .8) * 255).astype("u1")); one["near"] = {"va": relief(qb, b), "A": g.texture((w, h), 1, np.ascontiguousarray(b[::-1]).tobytes()), "full": False}
@@ -242,10 +308,10 @@ class Engine:
     def __init__(s, size=(W, H)):
         s.gl = g = moderngl.create_context(standalone=True, backend="egl"); s.w, s.h = size; g.enable(moderngl.DEPTH_TEST)
         P = lambda v, f, **k: g.program(vertex_shader=v, fragment_shader=f, **k)   # noqa: E731
-        s.p_set, s.p_act, s.p_dep = P(VS_SET, FS_SET), P(VS_ACT, FS_ACT), P(VS_DEP, FS_DEP); s.p_skin = g.program(vertex_shader=VS_SKIN, varyings=["op", "on"])
+        s.p_set = {(q, n): P(VS_SET, HEAD + f"#define PLAIN {q}\n#define NG {n}\n" + FS_SET) for q in (0, 1) for n in (1, 2, 3, 4)}; s.p_act, s.p_dep = P(VS_ACT, FS_ACT), P(VS_DEP, FS_DEP); s.p_skin = g.program(vertex_shader=VS_SKIN, varyings=["op", "on"])
         s.q = g.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes()); s.pp = {k: P(VS_FULL, f) for k, f in dict(sky=FS_SKY, down=FS_DOWN, bok=FS_BOK, bok2=FS_BOK2, blur=FS_BLUR, bright=FS_BRIGHT, air=FS_AIR, final=FS_FINAL, edge=FS_EDGE, text=FS_TEXT).items()}
         s.vq = {k: g.vertex_array(p, [(s.q, "2f", "a")]) for k, p in s.pp.items()}
-        for p in [s.p_set, s.p_act, *s.pp.values()]:                 # fixed places of the pictures
+        for p in [*s.p_set.values(), s.p_act, *s.pp.values()]:                 # fixed places of the pictures
             for i, n in enumerate(["G0", "G1", "G2", "G3", "A", "T", "S0", "S1", "D0", "D1", "D2", "NZ", "s", "b", "g0", "g1", "air", "lut", "dz"]):
                 if n in p and isinstance(p[n], moderngl.Uniform) and p[n].fmt == "1i":
                     p[n] = i
@@ -278,7 +344,7 @@ class Engine:
                 b["body"].pose(s, b["bones"])
         # --- the lamps: the strongest on the actors; the first two that may cast a shadow get a map aimed at the actors
         at = np.mean([b["at"] for b in act], 0) if act else p + f * 3; rad = max([np.linalg.norm(np.array(b["at"]) - at) + b.get("r", 1.05) for b in act], default=1.0); L = []
-        for i, l in enumerate(pl.lights + S.get("lamps", [])):
+        for i, l in enumerate(pl.lights + [{"dir": (0, 0, -1), "angle": 360, "blend": .2, "size": .1, **q} for q in S.get("lamps", [])]):
             c = np.array(l["col"]) * l["energy"] * np.array(lv.get(l["group"], one)); q = np.array(l["loc"]); D = np.linalg.norm(q - at)
             if c.max() <= 0:
                 continue
@@ -295,6 +361,7 @@ class Engine:
             for b in act:
                 s.p_dep["X"].write(np.asarray(b["X"]).T.astype("f4").tobytes()); b["body"].vd.render()
             Sm.append(M); Sp.append((*a["q"], a["l"]["size"] * (1 if a["k"] != 3 else 1.0))); Sq.append((D, half * D)); a["s"] = j
+        near_ = [np.frombuffer(s.sm[j].read(), "f4").reshape(s.S // 16, 16, s.S // 16, 16).min((1, 3)) for j in range(len(sh))]
         slot = {a["i"]: a.get("s", -1) for a in L}
         for j in range(2):
             s.sm[j].use(6 + j)
@@ -307,14 +374,26 @@ class Engine:
         s.ms.use(); s.ms.clear(0, 0, 0, 0)
         if pl.sky:
             pl.sky[0].use(0); M = np.array([pl.r, pl.u, pl.f]) @ np.array([r, u, f]).T; P = s.pp["sky"]; P["M"].write(M.T.astype("f4").tobytes()); P["T"] = pl.T; P["tan_"] = (tx, ty); P["lv"] = tuple(lv.get(pl.sky[1], one)); g.disable(moderngl.DEPTH_TEST); s.vq["sky"].render(moderngl.TRIANGLE_STRIP); g.enable(moderngl.DEPTH_TEST)
-        P = s.p_set; P["VP"].write(VP); shadows(P); grp_s = {a["l"]["group"]: a["s"] for a in reversed(sh)}; blobs = [q for b in act for q in b.get("blobs", [])][:4]; P["nB"] = len(blobs); P["blob"].write(np.array(blobs + [(0,) * 4] * (4 - len(blobs)), "f4").tobytes()); mv = sorted(set(S["moving"]) | set(grp_s))[:3]; pics = pl.pictures(s, lv, mv)
+        grp_s = {a["l"]["group"]: a["s"] for a in reversed(sh)}; blobs = [q for b in act for q in b.get("blobs", [])][:4]; mv = sorted(set(S["moving"]) | set(grp_s))[:3]; pics = pl.pictures(s, lv, mv); told = set()
         def layer(L_, li):
-            P["hasA"] = 0.0 if L_["full"] else 1.0; P["nG"] = len(li); lev, sg = [], []
+            lev, sg = [], []
             if L_["A"]:
                 L_["A"].use(4)
             for i, (t, grp) in enumerate(li):
                 t.use(i); lev.append(one if grp is None else tuple(lv.get(grp, one))); sg.append(grp_s.get(grp, -1))
-            P["lv"].write(np.array(lev + [(0, 0, 0)] * (4 - len(lev)), "f4").tobytes()); P["sg"].write(np.array(sg + [-1] * (4 - len(sg)), "i4").tobytes()); L_["va"].render()
+            t = L_["va"].touched(Sm, Sp, Sq, near_, blobs)
+            for plain, m in ((1, ~t), (0, t)):
+                if not m.any():
+                    continue
+                P = s.p_set[plain, len(li)]
+                if P.glo not in told:
+                    told.add(P.glo); P["VP"].write(VP)
+                    if not plain:
+                        shadows(P); P["nB"] = len(blobs); P["blob"].write(np.array(blobs + [(0,) * 4] * (4 - len(blobs)), "f4").tobytes())
+                P["hasA"] = 0.0 if L_["full"] else 1.0; P["lv"].write(np.array(lev, "f4").tobytes()) if P["lv"].array_length == len(li) else P["lv"].write(np.array(lev + [(0, 0, 0)] * (4 - len(lev)), "f4").tobytes()[:P["lv"].array_length * 12])
+                if "sg" in P:
+                    P["sg"].write(np.array(sg + [-1] * (4 - len(sg)), "i4").tobytes()[:P["sg"].array_length * 4])
+                L_["va"].render(P, m)
         g.enable(moderngl.BLEND); g.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA, moderngl.ONE, moderngl.ONE
         for L_, li in zip(pl.layers, pics):
             layer(L_, li)

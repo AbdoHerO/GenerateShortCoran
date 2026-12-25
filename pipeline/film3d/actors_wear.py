@@ -583,7 +583,8 @@ def scarf(J, head, top, look, opening=(50, 45, 2), low=None, reach=(.165, .15), 
     y = ac.despike(y, tri); y = ac.relax(y, tri, 2, fixed=(pin >= 1)); y = ac.push_out(y, top.x, top.tri, .004, .05, tri)
     y = even_edges(y, P, 40, 3)
     for h in head: y = ac.push_out(y, h.x, h.tri, .005, .03)
-    y = ac.push_out(y, top.x, top.tri, .003, .05, tri); uv = np.stack([az / 360 * .75, el / 360 * .75], 1) / .35; p = turn_out_from(Piece(name, y, W, tri, uv[tri], **look), head_center(J)); return [p, hem(p, .0025, .009)]
+    y = ac.push_out(y, top.x, top.tri, .003, .05, tri); uv = np.stack([az / 360 * .75, el / 360 * .75], 1) / .35; p = turn_out_from(Piece(name, y, W, tri, uv[tri], **look), head_center(J))
+    k = am.components(p.tri, len(p.x)); p = p.keep(k[p.tri[:, 0]] == np.bincount(k[p.tri[:, 0]]).argmax()); return [p, hem(p, .0025, .009)]          # no scraps left by the cut
 
 
 def under_cap(p, J, zf, zb):

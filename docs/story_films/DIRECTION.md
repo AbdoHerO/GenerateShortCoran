@@ -63,3 +63,18 @@ and models of Poly Haven (names in `docs/story_films/MODELS.md`; `s.put(model, x
 ## 5. Checks before the film is drawn
 `BP=data/plates3d/_bvenv/bin/python`: `$BP -X utf8 pipeline/film3d/build.py check <id>` must print CHECK PASSED; `build.py sheet <id> out.jpg --shots 0-11` and **look at every shot**: person readable? feet on the floor, seat on the chair, hands on the thing? black at the borders?
 does the picture show what the voice says at that second? anything of section 1? Correct, look again. Only the director starts `build.py frames` (the machine has 4 processors: at most one Blender and one sheet at a time per person, never `frames`).
+
+## Lessons of the first film (k02): check these on every sheet
+1. **Two people talking must face each other.** `face` of A towards B = `degrees(atan2(dx, -dy))` with `(dx, dy) = B - A` (0 = towards -y). Someone "facing the camera" in a view that looks towards -y has face ≈ 180.
+2. **Heads.** A standing person needs about 4 m in a view that looks down at a desk or a bed; nearer than that the head is cut off: let them sit, or use a level view.
+3. **What is read must be sharp and big.** A screen, letter or phone that carries a message: `focus` = its real distance, and it fills at least a third of the width (a view of its own: `mid` in hacker_room; `ph()` in k02 for phones).
+   A letter that somebody finds is already written (`t0=-9`), it does not type itself.
+4. **The same framing at most three times in ten minutes.** Give a place that is used often 5–6 views (face from the front, hands, over the shoulder, wide, detail).
+5. **Darkness.** On the sheet the person and what they do must be seen at once; else `expose=1.4–1.8` or more lamp. A shot whose mean is under 5/255 is reported as DARK.
+6. **Map labels** need room: the point at least 15 % from the edge.
+7. The hour on phones and clocks follows the story.
+8. `build.py names <film>` (seconds, no places needed) finds a movement, thing, grip or person that does not exist; run it after every change.
+9. **Everyone who sits needs a seat in the picture** (a chair as `Thing`, or a bench of the place), at the height of the movement.
+10. **No thing from another time.** A smartphone on a desk of the 1990s, a flat screen in 1908: look at every `Thing` with the year of the scene in mind.
+11. **Close faces:** aim a little beside the head (`aim=(.24, 0)`), so that the back of the head stays in the picture, and keep the light on the face soft (a screen ≤ .5): there is no face, only a form, and too much light makes it a white patch.
+12. **A dark establishing shot** still needs a rim of light on the person: more moon or street light, not more lamp.

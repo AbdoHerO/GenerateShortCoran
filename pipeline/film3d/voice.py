@@ -26,7 +26,7 @@ class Separator:
 
     def __init__(s, model, threads=2):
         import onnxruntime as ort
-        o = ort.SessionOptions(); o.intra_op_num_threads = threads; o.inter_op_num_threads = 1; s.net = ort.InferenceSession(str(model), o, providers=["CPUExecutionProvider"]); s.w = np.hanning(s.N + 1)[:-1].astype("f4")
+        o = ort.SessionOptions(); o.intra_op_num_threads = threads; o.inter_op_num_threads = 1; o.enable_cpu_mem_arena = False; o.enable_mem_pattern = False; s.net = ort.InferenceSession(str(model), o, providers=["CPUExecutionProvider"]); s.w = np.hanning(s.N + 1)[:-1].astype("f4")
 
     def _fwd(s, x):
         x = np.pad(x, ((0, 0), (s.N // 2, s.N // 2)), "reflect"); i = np.arange(s.T)[:, None] * s.HOP + np.arange(s.N); z = np.fft.rfft(x[:, i] * s.w, axis=-1)[..., :s.F]; return np.stack([z.real, z.imag], 1).transpose(0, 1, 3, 2).reshape(4, s.F, s.T).astype("f4")

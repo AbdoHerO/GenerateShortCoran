@@ -288,8 +288,7 @@ class Film:
             if len(s.places) > 3:                                   # keep the memory small: the oldest place goes
                 o = s.places.pop(next(iter(s.places)))
                 for L in o.layers:
-                    if L["A"]:
-                        L["A"].release()
+                    [x["A"].release() for x in (L, L["near"]) if x and x["A"]]
                 for t in o.pics.get("tex", []):
                     t.release()
             s.places[k] = eg.Place(s.E, *k)
@@ -356,6 +355,8 @@ class Film:
             if len(c) > 40:
                 c.pop(next(iter(c))).release()
             c[key] = x
+        else:
+            c[key] = c.pop(key)                                   # used now = the last to go (a picture still in this frame must not be released)
         return c[key]
 
     def draw(s, t):

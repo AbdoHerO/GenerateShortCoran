@@ -35,7 +35,7 @@ def dry_wall(s, p, q, h=1.0, t=.42, seed=1, layer="back"):
 
 
 def build(s):
-    so = s.pbr("dry_ground_rocks", 2.6, "#aea692", key="soil", bump=.9); field(s, lambda x, y: ground(x, y) - .7 * (np.abs(x - DIG[0]) < 1.5) * (np.abs(y - DIG[1]) < 1.25), -40, 40, -34, 44, so, .28); field(s, lambda x, y: ground(x, y) + .004, DIG[0] - 2.0, DIG[0] + 2.0, DIG[1] - 1.75, DIG[1] + 1.75, so, .035); r = np.random.default_rng(6)
+    so = s.pbr("dry_ground_rocks", 2.6, "#aea692", key="soil", bump=.9); field(s, lambda x, y: ground(x, y) - .7 * (np.abs(x - DIG[0]) < 1.5) * (np.abs(y - DIG[1]) < 1.25), -40, 40, -34, 44, so, .28); field(s, lambda x, y: ground(x, y) + .006 - .05 * np.clip((np.maximum(np.abs(x - DIG[0]) / 2.0, np.abs(y - DIG[1]) / 1.75) + .025 * np.sin(x * 7) * np.sin(y * 6) - .84) / .14, 0, 1), DIG[0] - 2.0, DIG[0] + 2.0, DIG[1] - 1.75, DIG[1] + 1.75, so, .035); r = np.random.default_rng(6)
     for a, b, h, k in (((-7.2, -6.5), (GATE - 1.75, -6.5), 1.15, 1), ((GATE + 1.75, -6.5), (7.4, -6.5), 1.15, 2), ((-7.2, -6.5), (-7.6, 8.0), 1.05, 3), ((7.4, -6.5), (7.2, 8.2), 1.1, 4), ((-7.6, 8.0), (7.2, 8.2), 1.05, 5)):
         dry_wall(s, a, b, h, seed=k)
     lime = s.pbr("white_rough_plaster", 1.6, "#cfc7b6", key="lime", bump=.6)

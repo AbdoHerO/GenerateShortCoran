@@ -123,14 +123,12 @@ def drive(kind="day", speed=22.0, a=AHEAD, size=(704, 176), eye=1.1, r=9.0, z=(-
     name = f"drv{kind}{speed}{a[0]}{seed}{start}"; return lambda t: (f"{name}-{int(t * 24)}", lambda: mk(int(t * 24)))
 
 
-def stain(seed=4, size=(512, 512), drips=9):
-    """A dark stain on a wall that slowly runs down (no writing, nothing else)."""
-    w, h = size; X, Y = np.meshgrid(np.linspace(-1, 1, w), np.linspace(-1, 1, h)); r = np.random.default_rng(seed); A = np.arctan2(Y + .35, X); R0 = .40 + sum(r.uniform(.4, 1.0) * .075 / k ** .8 * np.sin(A * k + r.uniform(0, 6.3)) for k in range(1, 9)); D = [(r.uniform(-.40, .40), r.uniform(.3, 1.15), r.uniform(.010, .026), r.uniform(0, .5)) for _ in range(drips)]; N = np.random.default_rng(seed + 1).normal(0, 1, (h // 8, w // 8)); N = np.asarray(Image.fromarray(N.astype("f4")).resize((w, h), Image.BICUBIC))
+def stain(seed=4, size=(512, 512)):
+    """A dark damp stain on a wall that slowly gets larger (no writing, nothing runs down, nothing else)."""
+    w, h = size; X, Y = np.meshgrid(np.linspace(-1, 1, w), np.linspace(-1, 1, h)); r = np.random.default_rng(seed); N = sum(a * np.asarray(Image.fromarray(r.normal(0, 1, (n, n)).astype("f4")).resize((w, h), Image.BICUBIC)) for n, a in ((5, .17), (11, .10), (26, .055), (60, .03), (128, .018))); F = np.asarray(Image.fromarray(r.normal(0, 1, (170, 170)).astype("f4")).resize((w, h), Image.BICUBIC))
     def mk(i):                                                     # noqa: E306
-        k = i / 24; m = np.clip((R0 * (.86 + .14 * k) - np.hypot(X, (Y + .35) * 1.25)) * 18 + N * .35, 0, 1)
-        for x, L, wd, t0 in D:
-            q = L * np.clip((k - t0 * .5) / .8, 0, 1) ** .7; e = -.35 + q; m = np.maximum(m, np.clip((wd * (1 + .5 * (np.abs(Y - e) < .03)) - np.abs(X - x - .01 * np.sin(Y * 7 + x * 9))) * 70, 0, 1) * (Y > -.35) * (Y < e))
-        c = np.dstack([np.full_like(X, 44) + 10 * N, np.full_like(X, 7), np.full_like(X, 8), m * 255]); return Image.fromarray(np.clip(c, 0, 255).astype("u1"), "RGBA")
+        d = .42 + .16 * i / 24 - np.hypot(X * (1.05 - .1 * (Y > 0)), Y * np.where(Y > 0, .78, 1.15)) + N; m = np.clip(d * 5, 0, 1) * (.86 + .05 * F); rim = np.exp(-((d - .12) / .10) ** 2)
+        c = np.dstack([38 - 14 * rim + 4 * F, 13 - 6 * rim + 2 * F, 12 - 6 * rim + 2 * F, m * 235]); return Image.fromarray(np.clip(c, 0, 255).astype("u1"), "RGBA")
     return lambda t: (f"stain{seed}-{min(int(t * 6), 48)}", lambda: mk(min(int(t * 6), 48) / 2))
 
 
@@ -138,9 +136,16 @@ def friends(size=(900, 600), seed=3):
     """An old holiday photograph: three friends seen from behind against a low sun."""
     def mk():
         w, h = size; X, Y = np.meshgrid(np.linspace(-1.5, 1.5, w), np.linspace(-1, 1, h)); k = np.clip((Y + 1) / 1.25, 0, 1)[..., None]; im = np.array([116, 128, 150.0]) * (1 - k) + np.array([252, 186, 112.0]) * k; d = np.hypot(X - .25, Y + .02); im = im + (np.array([255, 236, 190.0]) - im) * np.exp(-(d / .30) ** 2)[..., None]; hill = Y > .22 - .10 * np.sin(X * 1.7 + 1) - .05 * np.sin(X * 4.1); im = np.where(hill[..., None], np.array([92, 66, 52.0]) * (1.25 - .5 * Y[..., None]), im); im = Image.fromarray(np.clip(im, 0, 255).astype("u1")); q = ImageDraw.Draw(im); c = (44, 32, 34)
-        for x, s in ((.30, 1.0), (.47, 1.07), (.635, .97)):
-            x, b = x * w, h * .93; H = h * .56 * s; r = H * .072; q.ellipse((x - r, b - H, x + r, b - H + 2.25 * r), fill=c); q.rounded_rectangle((x - H * .135, b - H * .835, x + H * .135, b - H * .43), int(H * .06), fill=c); q.rounded_rectangle((x - H * .115, b - H * .47, x - H * .012, b), 7, fill=c); q.rounded_rectangle((x + H * .012, b - H * .47, x + H * .115, b), 7, fill=c)
-        q.line([(w * .30, h * .505), (w * .47, h * .475), (w * .635, h * .515)], fill=c, width=int(h * .055), joint="curve"); im = im.filter(ImageFilter.GaussianBlur(1.6)); f = Image.new("RGB", (w + 80, h + 80), (232, 224, 206)); f.paste(im, (40, 40)); return f
+        def man(x, s, lean, legs):                                    # noqa: E306  seen from behind
+            H = h * .56 * s; b = h * .93; P = lambda u, v: (x * w + u * H + lean * H * v, b - v * H); r = .062 * H; cx, cy = P(0, .925); q.ellipse((cx - r, cy - 1.18 * r, cx + r, cy + 1.18 * r), fill=c)   # noqa: E731
+            q.polygon([P(-.03, .88), P(.03, .88), P(.045, .83), P(.125, .80), P(.145, .755), P(.115, .60), P(.105, .46), P(-.105, .46), P(-.115, .60), P(-.145, .755), P(-.125, .80), P(-.045, .83)], fill=c)
+            for g in (-1, 1):
+                q.polygon([P(g * .004, .48), P(g * .108, .48), P(g * (.085 + legs), .24), P(g * (.072 + legs), .02), P(g * (.10 + legs), 0), P(g * (.018 + legs), 0), P(g * (.022 + legs), .24)], fill=c)
+            return P
+        A, B, C = man(.32, 1.0, -.01, .02), man(.47, 1.06, .0, .035), man(.625, .97, .015, .015); lw = int(h * .034)
+        for L in ((A(.12, .77), A(.25, .74), B(-.05, .79)), (B(-.12, .77), B(-.28, .80), A(.02, .80)), (B(.12, .77), B(.27, .76), C(-.02, .79)), (C(-.12, .77), C(-.24, .72), B(.04, .77)), (A(-.13, .76), A(-.175, .60), A(-.15, .45)), (C(.13, .76), C(.21, .66), C(.115, .55))):
+            q.line(L, fill=c, width=lw, joint="curve"); [q.ellipse((x - lw / 2, y - lw / 2, x + lw / 2, y + lw / 2), fill=c) for x, y in L]
+        im = im.filter(ImageFilter.GaussianBlur(1.6)); f = Image.new("RGB", (w + 80, h + 80), (232, 224, 206)); f.paste(im, (40, 40)); return f
     return lambda t: ("k04friends", mk)
 
 

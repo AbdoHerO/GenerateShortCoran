@@ -386,6 +386,17 @@ def _tri(V, F, uv=None, **k):
     V = np.asarray(V, float); I = [(f[0], f[i], f[i + 1]) for f in F for i in range(1, len(f) - 1)]; I = np.array(I); n = np.cross(V[I[:, 1]] - V[I[:, 0]], V[I[:, 2]] - V[I[:, 0]]); N = np.zeros_like(V); [np.add.at(N, I[:, j], n) for j in range(3)]; N /= np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]; return dict(pos=V, nrm=N, uv=np.zeros((len(V), 2)) if uv is None else np.asarray(uv, float), idx=I, **k)
 
 
+def lighter(s, model, ratio, above=30000):
+    """Heavy models (trees: a million faces, several GB while they are drawn) with fewer faces, for things that stand far away. Call it once before s.put."""
+    import bpy
+    for o in s.load(model)[0]:
+        if o.type == "MESH" and len(o.data.polygons) > above:
+            old = o.data; n = len(old.polygons); q = bpy.data.objects.new("thin", old); bpy.context.scene.collection.objects.link(q); m = q.modifiers.new("thin", "DECIMATE"); m.ratio = ratio; bpy.context.view_layer.update()
+            o.data = bpy.data.meshes.new_from_object(q.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(q); print(model, n, "->", len(o.data.polygons), "faces")
+            if not old.users:
+                bpy.data.meshes.remove(old)
+
+
 def _tex(name, make):
     p = LIB / f"{name}.jpg"
     if not p.exists():
@@ -419,15 +430,46 @@ def _open(pr):
     pr.write("k03_open", P)
 
 
+def _paint(col, seed, n=512, boards=0):
+    """Old lorry paint (srgb colour): dust that rises from below, rain streaks, scratches down to the rust; `boards` = planks that lie along the side."""
+    r = np.random.default_rng(seed); yy, xx = np.mgrid[0:n, 0:n] / n; c = np.ones((n, n, 3), "f4") * np.array(col, "f4"); c *= (.80 + .28 * _noise(n, 7, r) + .10 * _noise(n, 90, r))[..., None]
+    if boards:
+        q = (yy * boards) % 1; c *= (np.where((q < .035) | (q > .965), .35, 1.0) * (.86 + .28 * r.random(boards))[(yy * boards).astype(int)] * (.90 + .2 * np.asarray(Image.fromarray(r.random((n, 9)).astype("f4")).resize((n, n), Image.BICUBIC))))[..., None]
+    st = np.asarray(Image.fromarray(r.random((6, 120)).astype("f4")).resize((n, n), Image.BICUBIC)); c = c * (1 - .22 * np.clip(st - .55, 0, 1) * 2)[..., None]
+    m = np.clip((_noise(n, 34, r) * .5 + _noise(n, 110, r) * .5 - .735) * 11, 0, 1)[..., None]; c = c * (1 - m) + np.array((72, 38, 22), "f4") * (.7 + .5 * _noise(n, 60, r))[..., None] * m
+    d = (np.clip(yy - .45 + .35 * (_noise(n, 9, r) - .5), 0, 1) ** 1.2 * 1.15)[..., None]; d = np.clip(d, 0, .8); c = c * (1 - d) + np.array((128, 104, 78), "f4") * (.75 + .3 * _noise(n, 40, r))[..., None] * d; return Image.fromarray(c.clip(0, 255).astype("u1"))
+
+
 def _lorry(pr):
-    """A tipper lorry loaded with sand, 7 m long, the front towards -y; its middle on the ground at 0."""
-    B, R, D, G, S = (.10, .20, .30), (.30, .10, .05), (.018, .018, .02), (.02, .03, .04), (.46, .33, .18); b = lambda *q, name, col, rough=.5, **k: pr.box(*q, name=name, col=col, rough=rough, kind="thing", **k); P = [b(-1.15, -3.5, .75, 1.15, -1.75, 2.55, name="cab", col=B), b(-1.05, -3.52, 1.65, 1.05, -3.48, 2.38, name="windscreen", col=G, rough=.15), b(-1.17, -3.1, 1.65, 1.17, -2.15, 2.35, name="side window", col=G, rough=.15), b(-1.2, -3.60, .55, 1.2, -3.42, .95, name="bumper", col=(.35, .35, .34)), b(-.7, -3.53, 1.0, .7, -3.49, 1.5, name="grille", col=D), b(-1.18, -3.52, 2.44, 1.18, -1.72, 2.62, name="roof", col=(.55, .55, .5)),
-         b(-.45, -3.4, .55, .45, 3.3, .85, name="chassis", col=D), b(-1.22, -1.6, 1.0, 1.22, 3.5, 1.12, name="bed", col=R, rough=.7), b(-1.25, -1.62, 1.0, 1.25, -1.54, 2.35, name="front board", col=R, rough=.7), b(-1.25, 3.44, 1.0, 1.25, 3.52, 2.0, name="back board", col=R, rough=.7)]
+    """An old tipper lorry loaded with sand, 7 m long, the front towards -y; its middle on the ground at 0."""
+    BL, RD = _tex("k03_lorry_blue", lambda: _paint((44, 74, 92), 5)), _tex("k03_lorry_red", lambda: _paint((104, 44, 28), 9, boards=5)); D, G, S, C = (.016, .016, .018), (.012, .018, .024), (.46, .33, .18), (.16, .16, .155); P = []
+    def b(*q, name, col=(1, 1, 1), rough=.55, bevel=.0, tex=None):
+        x0, y0, z0, x1, y1, z1 = q; P.append(pr.box(min(x0, x1), y0, z0, max(x0, x1), y1, z1, bevel=bevel, name=name, col=col, rough=rough, kind="thing", **({"tex": tex} if tex else {})))
+    def rod(pts, r, name="rod", col=D, rough=.6, n=8):
+        P.append(pr.tube(pts, r if isinstance(r, (list, tuple)) else [r] * len(pts), n=n, name=name, col=col, rough=rough, kind="thing"))
+    # the cab: body, roof, glass in dark frames, grille, bumper, a visor over the windscreen
+    b(-1.15, -3.42, .78, 1.15, -1.78, 2.50, name="cab", tex=BL, bevel=.10); b(-1.08, -3.36, 2.44, 1.08, -1.84, 2.66, name="roof", tex=BL, bevel=.09); b(-1.10, -3.445, 1.62, 1.10, -3.36, 2.36, name="frame", col=D, rough=.8); b(-1.03, -3.465, 1.68, -.02, -3.40, 2.30, name="windscreen", col=G, rough=.12); b(.02, -3.465, 1.68, 1.03, -3.40, 2.30, name="windscreen", col=G, rough=.12)
+    b(-1.10, -3.62, 2.36, 1.10, -3.34, 2.42, name="visor", col=(.05, .06, .07), rough=.7, bevel=.01); b(-1.20, -3.62, .50, 1.20, -3.40, .82, name="bumper", col=C, rough=.7, bevel=.03); b(-.78, -3.455, .94, .78, -3.40, 1.52, name="grille", col=D, rough=.8)
+    for i in range(6):
+        b(-.74, -3.485, .99 + i * .088, .74, -3.44, 1.025 + i * .088, name="bar", col=C, rough=.45)
+    [rod([(u, -3.475, 1.70), (u + .22, -3.475, 1.98)], .008, "wiper") for u in (-.72, .22)]; [b(u - .05, -3.40, 2.64, u + .05, -3.30, 2.70, name="top lights", col=(.9, .45, .10)) for u in (-.75, 0, .75)]
+    # chassis, tank, exhaust, the tipping bed with ribs and boards
+    [b(x * .30, -3.3, .62, x * .44, 3.35, .86, name="chassis", col=D, rough=.8) for x in (-1, 1)]; [b(-.42, y, .64, .42, y + .12, .82, name="chassis", col=D, rough=.8) for y in (-1.2, .2, 2.0, 3.2)]; b(-1.20, -1.62, 1.02, 1.20, 3.50, 1.14, name="bed", col=(.05, .03, .025), rough=.85); [b(-1.16, y, .92, 1.16, y + .10, 1.03, name="beam", col=D, rough=.8) for y in np.arange(-1.4, 3.4, .8)]
+    b(-1.24, -1.66, 1.02, 1.24, -1.58, 2.46, name="front board", tex=RD); b(-1.24, 3.44, 1.02, 1.24, 3.52, 2.02, name="back board", tex=RD); b(-1.10, -1.80, 2.40, 1.10, -1.58, 2.48, name="guard", col=(.07, .03, .02), rough=.8)
     for x in (-1, 1):
-        P += [b(min(x * 1.17, x * 1.25), -1.6, 1.0, max(x * 1.17, x * 1.25), 3.5, 2.0, name="side", col=R, rough=.7)] + [b(min(x * 1.24, x * 1.30), y - .05, .98, max(x * 1.24, x * 1.30), y + .05, 2.04, name="rib", col=(.22, .07, .035), rough=.7) for y in (-1.2, -.2, .8, 1.8, 2.8)]; P += [b(x * .85 - .16, -3.625, .98, x * .85 + .16, -3.52, 1.16, name="lights", col=(1, .86, .62)), b(x * 1.0 - .12, 3.52, .80, x * 1.0 + .12, 3.56, .92, name="tail", col=(1, .05, .02)), b(x * 1.3 - .05, -3.45, 1.6, x * 1.3 + .05, -3.35, 2.1, name="mirror", col=D)]
-        for y in (-2.65, 1.35, 2.55):
-            P.append(pr.tube([(x * .80, y, .50), (x * .82, y, .50), (x * 1.14, y, .50), (x * 1.16, y, .50)], [.42, .50, .50, .42], n=22, name="wheel", col=D, rough=.9, kind="thing")); P.append(pr.tube([(x * 1.15, y, .50), (x * 1.18, y, .50)], [.26, .22], n=16, name="hub", col=(.35, .33, .30), rough=.5, kind="thing"))
-    n = 22; u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, n), indexing="ij"); r = np.random.default_rng(3); z = 1.75 + .55 * np.sqrt(np.clip(1 - u ** 2, 0, 1)) * np.clip(1 - v ** 4, 0, 1) + r.normal(0, .012, u.shape); V = np.stack([u * 1.18, .95 + v * 2.5, z], -1).reshape(-1, 3); i = np.arange(n - 1)[:, None] * n + np.arange(n - 1); P.append(_tri(V, np.stack([i, i + n, i + n + 1, i + 1], -1).reshape(-1, 4), name="load", col=S, rough=.95, kind="cloth")); pr.write("k03_lorry", P); pr.write("k03_lorry_empty", P[:-1])
+        b(x * 1.17, -1.6, 1.02, x * 1.23, 3.48, 2.02, name="side", tex=RD); b(x * 1.16, -1.62, 2.00, x * 1.27, 3.52, 2.07, name="rail", col=(.09, .035, .02), rough=.8); b(x * 1.16, -1.62, 1.00, x * 1.27, 3.52, 1.07, name="rail", col=(.09, .035, .02), rough=.8); [b(x * 1.22, y - .045, 1.0, x * 1.29, y + .045, 2.06, name="rib", col=(.10, .04, .025), rough=.8) for y in np.arange(-1.45, 3.5, .70)]
+        # door: seams, glass, handle, mirror on its arms, step, headlight in a ring
+        b(x * 1.12, -3.06, 1.62, x * 1.158, -2.12, 2.34, name="frame", col=D, rough=.8); b(x * 1.13, -3.01, 1.67, x * 1.166, -2.17, 2.29, name="side window", col=G, rough=.12); [b(x * 1.14, y, .96, x * 1.156, y + .014, 2.40, name="seam", col=D, rough=.9) for y in (-3.12, -2.06)]; b(x * 1.14, -3.12, .96, x * 1.156, -2.06, .975, name="seam", col=D, rough=.9); b(x * 1.15, -2.24, 1.44, x * 1.18, -2.12, 1.475, name="handle", col=C, rough=.35)
+        rod([(x * 1.13, -3.30, 2.28), (x * 1.40, -3.40, 2.22), (x * 1.40, -3.40, 1.62), (x * 1.13, -3.30, 1.58)], .012, "arm"); b(x * 1.32, -3.43, 1.68, x * 1.48, -3.37, 2.14, name="mirror", col=D, rough=.5, bevel=.015); b(x * .92, -2.30, .42, x * 1.17, -1.95, .47, name="step", col=C, rough=.7)
+        P.append(pr.tube([(x * .93, -3.38, 1.10), (x * .93, -3.49, 1.10)], [.16, .155], n=18, name="ring", col=C, rough=.35, kind="thing")); P.append(pr.tube([(x * .93, -3.48, 1.10), (x * .93, -3.505, 1.10), (x * .93, -3.512, 1.10)], [.13, .12, .0], n=18, name="lights", col=(1, .86, .62), rough=.2, kind="thing")); b(x * .80, 3.50, .86, x * 1.08, 3.55, .98, name="tail", col=(1, .05, .02)); b(x * .55, 3.36, .30, x * 1.12, 3.40, .84, name="flap", col=D, rough=.95)
+        a = np.linspace(-.1, math.pi + .1, 9)
+        for y, z in ((-2.65, .50), (1.35, .50), (2.50, .50)):
+            P.append(pr.tube([(x * .80, y, z), (x * .82, y, z), (x * .90, y, z), (x * 1.08, y, z), (x * 1.15, y, z), (x * 1.16, y, z)], [.40, .475, .50, .50, .475, .40], n=26, name="wheel", col=(.02, .019, .018), rough=.95, kind="thing")); P.append(pr.tube([(x * 1.13, y, z), (x * 1.165, y, z), (x * 1.125, y, z), (x * 1.115, y, z)], [.31, .295, .25, .10], n=20, name="rim", col=(.13, .11, .09), rough=.7, kind="thing")); P.append(pr.tube([(x * 1.11, y, z), (x * 1.18, y, z), (x * 1.19, y, z)], [.10, .085, .0], n=12, name="hub", col=(.09, .08, .07), rough=.6, kind="thing"))
+            P += [pr.tube([(x * 1.115, y + .175 * math.cos(q), z + .175 * math.sin(q)), (x * 1.145, y + .175 * math.cos(q), z + .175 * math.sin(q))], [.02, .017], n=6, name="nut", col=C, rough=.5, kind="thing") for q in np.linspace(0, 2 * math.pi, 9)[:-1]]
+        for a0, a1 in zip(a[:-1], a[1:]):                               # the arch over the front wheel
+            p, q = [np.array((-2.65 + .60 * math.cos(o), .52 + .58 * math.sin(o))) for o in (a0, a1)]; rod([(x * 1.02, *p), (x * 1.02, *q)], .035, "arch"); rod([(x * 1.14, *p), (x * 1.14, *q)], .030, "arch")
+    P.append(pr.tube([(-.82, -1.30, .72), (-.82, -1.28, .72), (-.82, -.32, .72), (-.82, -.30, .72)], [.02, .24, .24, .02], n=20, name="tank", col=C, rough=.45, kind="thing")); rod([(.95, -1.72, .70), (.95, -1.72, 2.62), (.95, -1.66, 2.72)], [.045, .045, .042], "exhaust", (.10, .07, .05), .7, 12); b(.72, -1.35, .46, 1.12, -.55, .94, name="box", col=D, rough=.7, bevel=.02)
+    n = 34; u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, n), indexing="ij"); r = np.random.default_rng(3); z = 1.72 + (.50 + .14 * np.sin(v * 5.2 + 1) + .07 * np.sin(v * 11 + u * 3)) * np.sqrt(np.clip(1 - u ** 2, 0, 1)) * np.clip(1 - v ** 4, 0, 1) + r.normal(0, .014, u.shape); V = np.stack([u * 1.17, .95 + v * 2.48, z], -1).reshape(-1, 3); i = np.arange(n - 1)[:, None] * n + np.arange(n - 1); load = _tri(V, np.stack([i, i + n, i + n + 1, i + 1], -1).reshape(-1, 4), name="load", col=S, rough=.95, kind="cloth"); pr.write("k03_lorry", P + [load]); pr.write("k03_lorry_empty", P)
 
 
 def _sand(pr):

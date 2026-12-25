@@ -7,6 +7,7 @@ SHOTS = {                                             # camera, target, vertical
     "wide": ((1.75, -1.75, 1.55), (-0.45, 1.55, 0.95), 42, 1.28),
     "desk": ((-1.55, 0.35, 1.28), (0.15, 1.75, 0.98), 36, 1.25),
     "screens": ((0.05, -0.35, 1.45), (0.0, 2.2, 1.05), 40, 1.25),
+    "mid": ((0.13, 0.90, 1.33), (-0.01, 2.12, 1.13), 44, 1.25),        # the middle screen fills the frame: its words are read
     "front": ((0.62, 2.12, 1.40), (-0.16, 0.75, 1.10), 40, 1.25),      # his face, lit by the screens; the room behind him
     "hands": ((-0.62, 1.12, 1.22), (0.12, 1.78, 0.80), 40, 1.25),      # the keyboard, close
 }

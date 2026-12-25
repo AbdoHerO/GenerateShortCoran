@@ -27,3 +27,12 @@ bone positions follow from the parents, the lengths of the actor are kept.
 The kernel groups processes by session (`/proc/sys/kernel/sched_autogroup_enabled` = 1): `nice` only counts **inside** one session, so eight jobs in the
 background each take an eighth, whatever their nice. Give a whole job its place with `echo 12 > /proc/<pid>/autogroup` (19 = last, -20 = first). On 25 Dec
 2026 this made the drawing and the baking three times faster. Order: drawing -8, baking -6, looks 0, transcription and voice cleaning 10 to 19.
+
+## How the drawing was made faster (25 Dec 2026)
+Measured per frame on this machine (no graphics card, 4 processors): place 0.55–0.7 s, people 0.15–0.45 s, effects of the lens about 0.45 s. What helped:
+- `few()`: the relief of a layer is a mesh of big cells where the depth is even and small cells at edges, in place of one 5-pixel grid (−0.25 s).
+- `Relief`: the layer is drawn block by block; only blocks that the shadow of a person or thing can touch use the program with shadows.
+- The soft edge of a shadow is one fixed set of points turned by one angle per pixel (one sine, not eighteen).
+Together 35–40 % less work, pictures equal (largest difference of a point 2–11 of 255, under 0.02 % of the points above 8). What did not help: shaders with constants built in, a pyramid of the shadow map.
+Compare a changed engine with the old one before using it: same shots, both files, difference of the pixels.
+
