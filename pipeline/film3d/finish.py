@@ -5,7 +5,7 @@
   $BP -X utf8 pipeline/film3d/finish.py publish <film> [--dry]       upload; ledger publish/ledger_podcast_reels.json (a new render: k02@v2 = « - v2 »)
 
 pipeline/film3d/copy/<film>.json: title, idea, cover, youtube {title, ar [], en, chapters [[second of the recording or "=film second", name]], tags []}, review [], cuts [[a, b, why]], credit.
-Needs CREATIVE_HUB_URL and CREATIVE_HUB_TOKEN in the environment (never in a file, never printed)."""
+Needs CREATIVE_HUB_URL and CREATIVE_HUB_TOKEN in the environment (never in a file, never printed); in the cloud also NODE_USE_ENV_PROXY=1 (the network adds the key)."""
 import datetime
 import hashlib
 import json
