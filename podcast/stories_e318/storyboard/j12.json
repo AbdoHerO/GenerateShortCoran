@@ -1,0 +1,1066 @@
+{
+ "clip": "j12",
+ "style": "cinematic_25d",
+ "title": "ضيف على العشاء",
+ "summary": "t",
+ "emphasis": [
+  "معان"
+ ],
+ "thumb_at": 1,
+ "only": "wide",
+ "cast": {
+  "Y": {
+   "kind": "elder",
+   "look": 1
+  },
+  "B": {
+   "kind": "man",
+   "look": 2
+  },
+  "M": {
+   "kind": "elder_woman",
+   "look": 1
+  },
+  "S": {
+   "kind": "man",
+   "look": 6
+  },
+  "Q": {
+   "kind": "man",
+   "look": 1
+  },
+  "G": {
+   "kind": "man",
+   "look": 3
+  },
+  "H": {
+   "kind": "man",
+   "look": 4
+  },
+  "R": {
+   "kind": "elder",
+   "look": 3
+  },
+  "D": {
+   "kind": "elder",
+   "look": 2
+  },
+  "C": {
+   "kind": "elder",
+   "look": 4
+  }
+ },
+ "sound": [],
+ "scenes": [
+  {
+   "at": 0.0,
+   "set": "villa",
+   "mood": "dusk",
+   "light": 0.95,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "D": {
+     "x": 700,
+     "dir": -1,
+     "pose": "sit"
+    },
+    "Y": {
+     "x": 330,
+     "dir": 1,
+     "depth": 0.5
+    }
+   },
+   "props": [
+    {
+     "id": "yd",
+     "kind": "door",
+     "x": 330,
+     "depth": 1,
+     "state": 1
+    },
+    {
+     "id": "bn",
+     "kind": "bench",
+     "x": 700
+    },
+    {
+     "id": "bus",
+     "kind": "bus",
+     "x": 1250,
+     "depth": 1.2,
+     "state": 0
+    }
+   ],
+   "beats": [],
+   "variant": {
+    "open": true
+   }
+  },
+  {
+   "at": 2.0,
+   "set": "home",
+   "mood": "day",
+   "light": 1,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "Y": {
+     "x": 260,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "B": {
+     "x": 680,
+     "dir": -1,
+     "pose": "sit"
+    }
+   },
+   "props": [
+    {
+     "id": "tb",
+     "kind": "table",
+     "x": 470
+    },
+    {
+     "id": "dl",
+     "kind": "dallah",
+     "x": 430,
+     "y": 150
+    },
+    {
+     "id": "cp",
+     "kind": "cup",
+     "x": 500,
+     "y": 150
+    },
+    {
+     "id": "yp",
+     "kind": "phone",
+     "x": 550,
+     "y": 150,
+     "state": 0
+    },
+    {
+     "id": "ch",
+     "kind": "chair",
+     "x": 680,
+     "dir": -1
+    }
+   ],
+   "beats": []
+  },
+  {
+   "at": 4.0,
+   "set": "old_town",
+   "mood": "dusk",
+   "light": 0.95,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "B": {
+     "x": 470,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "hd",
+     "kind": "door",
+     "x": 210,
+     "depth": 1,
+     "state": 0.5
+    },
+    {
+     "id": "md",
+     "kind": "door",
+     "x": 860,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "mw",
+     "kind": "window",
+     "x": 730,
+     "y": 450,
+     "s": 0.55,
+     "depth": 1
+    },
+    {
+     "id": "hl",
+     "kind": "lantern",
+     "x": 730,
+     "y": 430,
+     "s": 0.6,
+     "depth": 0.9,
+     "state": 1
+    },
+    {
+     "id": "bn",
+     "kind": "bench",
+     "x": 380,
+     "depth": 0.3
+    },
+    {
+     "id": "bk",
+     "kind": "bicycle",
+     "x": 60,
+     "depth": 0.6
+    },
+    {
+     "id": "ct",
+     "kind": "cat",
+     "x": 700,
+     "depth": 0.4
+    }
+   ],
+   "beats": []
+  },
+  {
+   "at": 6.0,
+   "set": "old_town",
+   "mood": "blackout",
+   "light": 0.95,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "M": {
+     "x": 860,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "hd",
+     "kind": "door",
+     "x": 210,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "md",
+     "kind": "door",
+     "x": 860,
+     "depth": 1,
+     "state": 1
+    },
+    {
+     "id": "mw",
+     "kind": "window",
+     "x": 730,
+     "y": 450,
+     "s": 0.55,
+     "depth": 1
+    },
+    {
+     "id": "hl",
+     "kind": "lantern",
+     "x": 730,
+     "y": 430,
+     "s": 0.6,
+     "depth": 0.9,
+     "state": 1
+    },
+    {
+     "id": "bn",
+     "kind": "bench",
+     "x": 380,
+     "depth": 0.3
+    },
+    {
+     "id": "bk",
+     "kind": "bicycle",
+     "x": 60,
+     "depth": 0.6
+    },
+    {
+     "id": "ct",
+     "kind": "cat",
+     "x": 700,
+     "depth": 0.4
+    }
+   ],
+   "beats": []
+  },
+  {
+   "at": 8.0,
+   "set": "old_town",
+   "mood": "dawn",
+   "light": 1,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "M": {
+     "x": 860,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "hd",
+     "kind": "door",
+     "x": 210,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "md",
+     "kind": "door",
+     "x": 860,
+     "depth": 1,
+     "state": 1
+    },
+    {
+     "id": "mw",
+     "kind": "window",
+     "x": 730,
+     "y": 450,
+     "s": 0.55,
+     "depth": 1
+    },
+    {
+     "id": "hl",
+     "kind": "lantern",
+     "x": 730,
+     "y": 430,
+     "s": 0.6,
+     "depth": 0.9,
+     "state": 1
+    },
+    {
+     "id": "bn",
+     "kind": "bench",
+     "x": 380,
+     "depth": 0.3
+    },
+    {
+     "id": "bk",
+     "kind": "bicycle",
+     "x": 60,
+     "depth": 0.6
+    },
+    {
+     "id": "ct",
+     "kind": "cat",
+     "x": 700,
+     "depth": 0.4
+    }
+   ],
+   "beats": []
+  },
+  {
+   "at": 10.0,
+   "set": "kitchen",
+   "mood": "night",
+   "light": 0.95,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "M": {
+     "x": 620,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "S": {
+     "x": 900,
+     "dir": -1,
+     "pose": "sit"
+    }
+   },
+   "props": [
+    {
+     "id": "tb",
+     "kind": "table",
+     "x": 760
+    },
+    {
+     "id": "gl",
+     "kind": "glass",
+     "x": 820,
+     "y": 150,
+     "state": 0.9
+    },
+    {
+     "id": "br",
+     "kind": "bread",
+     "x": 755,
+     "y": 150
+    },
+    {
+     "id": "mp",
+     "kind": "phone",
+     "x": 695,
+     "y": 150,
+     "state": 0
+    }
+   ],
+   "beats": []
+  },
+  {
+   "at": 12.0,
+   "set": "old_room",
+   "mood": "night",
+   "light": 0.95,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "M": {
+     "x": 760,
+     "dir": 1,
+     "pose": "sit"
+    }
+   },
+   "props": [
+    {
+     "id": "hl",
+     "kind": "lantern",
+     "x": 860,
+     "y": 470,
+     "state": 1,
+     "s": 0.7,
+     "depth": 1
+    }
+   ],
+   "beats": []
+  },
+  {
+   "at": 14.0,
+   "set": "old_room",
+   "mood": "night",
+   "light": 0.95,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "M": {
+     "x": 760,
+     "dir": -1,
+     "pose": "sit"
+    },
+    "Q": {
+     "x": 470,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "B": {
+     "x": 160,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "G": {
+     "x": -30,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "H": {
+     "x": -220,
+     "dir": 1,
+     "pose": "sit"
+    }
+   },
+   "props": [
+    {
+     "id": "hl",
+     "kind": "lantern",
+     "x": 860,
+     "y": 470,
+     "state": 1,
+     "s": 0.7,
+     "depth": 1
+    },
+    {
+     "id": "tc",
+     "kind": "cup",
+     "x": 560
+    },
+    {
+     "id": "dl",
+     "kind": "dallah",
+     "x": 610
+    },
+    {
+     "id": "bo",
+     "kind": "book",
+     "x": 400,
+     "state": 0
+    },
+    {
+     "id": "sd",
+     "kind": "door",
+     "x": -380,
+     "depth": 1,
+     "state": 1
+    }
+   ],
+   "beats": []
+  },
+  {
+   "at": 16.0,
+   "set": "majlis",
+   "mood": "warm",
+   "light": 0.95,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "H": {
+     "x": 120,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "B": {
+     "x": 330,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "Q": {
+     "x": 750,
+     "dir": -1,
+     "pose": "sit"
+    },
+    "G": {
+     "x": 950,
+     "dir": -1,
+     "pose": "sit"
+    }
+   },
+   "props": [
+    {
+     "id": "tr",
+     "kind": "tray",
+     "x": 540,
+     "state": 1
+    },
+    {
+     "id": "dl",
+     "kind": "dallah",
+     "x": 640
+    },
+    {
+     "id": "wn",
+     "kind": "window",
+     "x": 540,
+     "y": 470,
+     "depth": 2.2
+    },
+    {
+     "id": "hl",
+     "kind": "lantern",
+     "x": 540,
+     "y": 470,
+     "s": 0.35,
+     "depth": 2.1,
+     "state": 1
+    },
+    {
+     "id": "bo",
+     "kind": "book",
+     "x": 830,
+     "state": 0
+    }
+   ],
+   "beats": []
+  },
+  {
+   "at": 18.0,
+   "set": "street",
+   "mood": "day",
+   "light": 1,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "G": {
+     "x": 700,
+     "dir": -1,
+     "depth": 0.3
+    },
+    "H": {
+     "x": 1060,
+     "dir": -1,
+     "depth": 0.3
+    },
+    "Q": {
+     "x": 500,
+     "dir": -1,
+     "depth": 0.3
+    }
+   },
+   "props": [
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 210,
+     "depth": 1,
+     "state": 0
+    },
+    {
+     "id": "p1",
+     "kind": "plant",
+     "x": 100,
+     "state": 0.6
+    },
+    {
+     "id": "p2",
+     "kind": "plant",
+     "x": 320,
+     "state": 0.6
+    },
+    {
+     "id": "car",
+     "kind": "car",
+     "x": 900,
+     "depth": 0.6,
+     "look": "white",
+     "state": 0
+    }
+   ],
+   "beats": [],
+   "extras": 3
+  },
+  {
+   "at": 20.0,
+   "set": "corridor",
+   "mood": "warm",
+   "light": 1,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "Q": {
+     "x": 120,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "H": {
+     "x": 365,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "G": {
+     "x": 600,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "s1",
+     "kind": "suitcase",
+     "x": 450
+    },
+    {
+     "id": "s2",
+     "kind": "suitcase",
+     "x": 500
+    },
+    {
+     "id": "pl",
+     "kind": "plant",
+     "x": 880,
+     "state": 0.6
+    }
+   ],
+   "beats": []
+  },
+  {
+   "at": 22.0,
+   "set": "rooftop",
+   "mood": "dusk",
+   "light": 0.95,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "G": {
+     "x": 330,
+     "dir": 1
+    },
+    "H": {
+     "x": 560,
+     "dir": -1
+    },
+    "Q": {
+     "x": 800,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "hl",
+     "kind": "lantern",
+     "x": 1010,
+     "y": 330,
+     "s": 0.25,
+     "depth": 3,
+     "state": 1
+    }
+   ],
+   "beats": []
+  },
+  {
+   "at": 24.0,
+   "set": "shop",
+   "mood": "night",
+   "light": 0.95,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "B": {
+     "x": 440,
+     "dir": 1
+    },
+    "C": {
+     "x": 900,
+     "dir": -1,
+     "depth": 1
+    }
+   },
+   "props": [
+    {
+     "id": "tr",
+     "kind": "tray",
+     "x": 800,
+     "y": 230,
+     "state": 1
+    },
+    {
+     "id": "br",
+     "kind": "bread",
+     "x": 690,
+     "y": 230
+    }
+   ],
+   "beats": []
+  },
+  {
+   "at": 26.0,
+   "set": "office",
+   "mood": "day",
+   "light": 1,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "dk",
+     "kind": "desk",
+     "x": 500
+    },
+    {
+     "id": "ch",
+     "kind": "chair",
+     "x": 290,
+     "dir": 1
+    },
+    {
+     "id": "lp",
+     "kind": "lamp",
+     "x": 390,
+     "y": 150,
+     "state": 1
+    },
+    {
+     "id": "bo",
+     "kind": "book",
+     "x": 460,
+     "y": 150,
+     "state": 0
+    },
+    {
+     "id": "ct",
+     "kind": "contract",
+     "x": 570,
+     "y": 150
+    },
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 1180,
+     "depth": 1,
+     "state": 0
+    }
+   ],
+   "beats": []
+  },
+  {
+   "at": 28.0,
+   "set": "cell",
+   "mood": "day",
+   "light": 1,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "gl",
+     "kind": "glass",
+     "x": 450,
+     "state": 0.5
+    }
+   ],
+   "beats": []
+  },
+  {
+   "at": 30.0,
+   "set": "street",
+   "mood": "gray",
+   "light": 0.95,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "S": {
+     "x": 480,
+     "dir": 1,
+     "depth": 2
+    },
+    "R": {
+     "x": 760,
+     "dir": 1,
+     "depth": 2
+    }
+   },
+   "props": [
+    {
+     "id": "ld",
+     "kind": "ladder",
+     "x": 250,
+     "depth": 1.5
+    },
+    {
+     "id": "cr",
+     "kind": "crate",
+     "x": 400,
+     "depth": 1.5,
+     "state": 1
+    },
+    {
+     "id": "sh",
+     "kind": "shovel",
+     "x": 560
+    },
+    {
+     "id": "st",
+     "kind": "stones",
+     "x": 640
+    },
+    {
+     "id": "pu",
+     "kind": "pickup",
+     "x": 1250,
+     "depth": 1.5,
+     "state": 0
+    },
+    {
+     "id": "fg",
+     "kind": "crate",
+     "x": -250,
+     "depth": -1
+    }
+   ],
+   "beats": []
+  },
+  {
+   "at": 32.0,
+   "set": "car",
+   "mood": "dawn",
+   "light": 1,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "D": {
+     "x": 830,
+     "dir": 1,
+     "pose": "sit"
+    },
+    "B": {
+     "x": 505,
+     "dir": 1,
+     "pose": "sit"
+    }
+   },
+   "props": [
+    {
+     "id": "bus",
+     "kind": "bus",
+     "x": 3000
+    }
+   ],
+   "beats": []
+  },
+  {
+   "at": 34.0,
+   "set": "road",
+   "mood": "dawn",
+   "light": 1,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {},
+   "props": [
+    {
+     "id": "bus",
+     "kind": "bus",
+     "x": 300,
+     "depth": 1,
+     "state": 1
+    },
+    {
+     "id": "c1",
+     "kind": "camel",
+     "x": 1250,
+     "depth": 2
+    },
+    {
+     "id": "c2",
+     "kind": "camel",
+     "x": 1400,
+     "depth": 2
+    },
+    {
+     "id": "pa",
+     "kind": "palm",
+     "x": -250,
+     "depth": 1.5
+    }
+   ],
+   "beats": []
+  },
+  {
+   "at": 36.0,
+   "set": "garden",
+   "mood": "dusk",
+   "light": 1,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "Y": {
+     "x": 620,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "bn",
+     "kind": "bench",
+     "x": 420
+    },
+    {
+     "id": "ph",
+     "kind": "phone",
+     "held_by": "Y",
+     "state": 1
+    }
+   ],
+   "beats": []
+  },
+  {
+   "at": 38.0,
+   "set": "mosque_out",
+   "mood": "day",
+   "light": 1,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "Y": {
+     "x": 500,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "bus",
+     "kind": "bus",
+     "x": 3000
+    }
+   ],
+   "beats": [],
+   "extras": 4
+  },
+  {
+   "at": 40.0,
+   "set": "mosque_in",
+   "mood": "day",
+   "light": 1,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "Y": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit"
+    }
+   },
+   "props": [
+    {
+     "id": "bo",
+     "kind": "book",
+     "held_by": "Y",
+     "state": 1
+    }
+   ],
+   "beats": [],
+   "extras": 4
+  },
+  {
+   "at": 42.0,
+   "set": "market",
+   "mood": "dusk",
+   "light": 1,
+   "transition": "cut",
+   "camera": {
+    "shot": "wide"
+   },
+   "cast": {
+    "B": {
+     "x": 440,
+     "dir": 1
+    }
+   },
+   "props": [
+    {
+     "id": "bus",
+     "kind": "bus",
+     "x": 3000
+    }
+   ],
+   "beats": [],
+   "extras": 4
+  }
+ ]
+}
