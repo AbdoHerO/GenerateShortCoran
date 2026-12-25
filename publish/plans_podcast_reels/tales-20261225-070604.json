@@ -1,0 +1,95 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/tales-20261225-070604.zip",
+ "badges": [
+  {
+   "name": "قصص رعب",
+   "color": "#312E4A"
+  },
+  {
+   "name": "قصص حقيقية",
+   "color": "#7A2B2B"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Reel 9:16",
+   "color": "#0F766E"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص حقيقية - وصية منيرة - j08w",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/desktop/stories_sahra",
+   "badges": [
+    "قصص حقيقية",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "محل اشتري بـ12 ريالا في بريدة.. ماذا بقي من وصية منيرة بعد 160 سنة؟"
+    },
+    {
+     "label": "YouTube description",
+     "text": "في عام 1282 للهجرة كتبت امرأة من بريدة اسمها منيرة وصيتها، وأوصت أخاها أن يجعل ثلث مالها في محل يؤجر، وأن تصرف أجرته كل سنة في أضحية وصدقة على الفقراء. اشتري المحل باثني عشر ريالا، ثم مرت السنوات وتغيرت المدينة كلها من حوله. فماذا بقي من تلك الوصية بعد أكثر من 160 سنة؟\n\nقصة هادئة عن نية صالحة، وعن أيد أمينة تسلمت الأمانة وحفظتها، وعن عمل صغير قد يمتد خيره أبعد مما يتخيله صاحبه. نرويها كما رويت في التسجيل، والصور تمثيل فني للمعنى.\n\n⏱️ فصول القصة:\n0:00 امرأة من بريدة\n0:25 ما أوصت به أخاها\n1:25 بعد 120 سنة\n2:04 يوم توسع الجامع\n2:38 من يطرق الأبواب؟\n3:22 ما السر؟\n\n🎙️ يرويها علي التميمي\n🎬 سلسلة «قصص حقيقية»\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nIn the year 1282 of the Hijra, a woman of Buraydah named Munira wrote her will: a third of her money was to buy one small shop, and its rent was to help the poor every year. The shop cost twelve riyals. Then the years passed and the whole city changed around it. This is the story, as it was told, of what became of her will more than 160 years later.\n\n🎙️ Told by Ali Al-Tamimi\n🎬 «True Stories» series · illustrated film, original voice\n📲 Instagram: @without_riya2\n\n#قصص_حقيقية #قصص_مؤثرة #TrueStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "وصية منيرة, قصة حقيقية, بريدة, القصيم, وقف, قصة وقف, صدقة جارية, الوصية بالثلث, قصص مؤثرة, قصص قديمة, جامع بريدة الكبير, true story, Buraydah, waqf story"
+    },
+    {
+     "label": "Note",
+     "text": "«وصية منيرة» · قصص حقيقية · j08w\nيرويها علي التميمي\nRecording 68.4–299.3 s · Buraydah, year 1282 of the Hijra: Munira leaves a third of what she owns for bread for the poor, and generations later people learn what became of it.\n\nFor the reviewer: The will of 1282 H. (the endowment of Munira) is told by a historian of the town; the document in the picture is only lines, no text. Names as spoken.\nAudio rights: Owned by the storyteller or the channel that recorded it. Owner's request 2026-12-24: a 16:9 YouTube film of each story. The audio is never committed.\nDesktop film (16:9): publish it as a normal YouTube video (kind YT_VIDEO, Videos tab), not as a Short.\nCheck the captions by ear (speech recognition of dialect): see the review sheet."
+    }
+   ],
+   "tags": [
+    "true-stories",
+    "stories-sahra",
+    "desktop-16x9",
+    "diorama_3d",
+    "j08w"
+   ],
+   "keywords": [
+    "true stories",
+    "animated story",
+    "faceless"
+   ],
+   "description": "j08w · stories_sahra · video sha256 e24c04bb643a",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j08w/pub/qisas_j08w.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j08w/pub/qisas_j08w_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j08w/pub/qisas_j08w_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/tales/j08w/pub/qisas_j08w_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "j08w"
+ ],
+ "_video_sha256": {
+  "j08w": "e24c04bb643a042fda0df4e3eacff25f1db5df7700d4e5b0daca78e34e45a450"
+ }
+}
