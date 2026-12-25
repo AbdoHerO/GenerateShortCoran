@@ -23,7 +23,7 @@ ONE = [(30.94, 42.22), .15, (47.08, 82.73), .45, (88.34, 108.54), .1, (114.36, 1
        (913.88, 920.7), .2, (924.3, 932.66), .5, (936.02, 946.46), .3, (954.52, 960.2), .9, (965.42, 970.82), .2, (974.04, 978.7), .7, (1003.3, 1008.5), .3, (1015.84, 1021.85), .5, (1029.12, 1045.9), .4, (1057.44, 1087.5), .4, (1091.16, 1108.35), .2, (1110.96, 1119.3), .4, (1134.08, 1143.88), .4, (1165.8, 1173.4), 2.2]
 TWO = [(1174.36, 1201.7), .2, (1205.5, 1230.74), .6, (1238.05, 1255.1), .4, (1260.4, 1362.2), .3, (1366.0, 1370.14), .9, (1390.46, 1412.24), .3, (1418.04, 1433.14), .2, (1435.28, 1439.05), .7, (1447.34, 1475.96), .5, (1479.3, 1495.05), .2, (1501.54, 1505.68), .2, (1515.28, 1543.5), .6, (1573.72, 1620.98)]
 CUT = Cut(HOOK + GREET + ONE + TWO, lead=1.0)
-TAIL = 16.0
+TAIL = 18.0
 
 
 def S(x):
@@ -515,7 +515,8 @@ sh(1608.0, "garE", "rev", Cam(start=(.05, 0, .5), push=.25, aim=(0, .35)), boy((
 sh(1612.6, "garE", "above", Cam(push=.06, zoom=(.90, .84), aim=(.5, .1)), boy((-3.3, -7.2), -57, "stand-calm", look=(-4.7, -8.1, .3)), things=FB(104, 0) + FL((-4.70, -8.10, .34), .45, 2.0, 3, .2), lv=dict(fire=fire(.4, 3), sky=DAWN, sun=(.6, .4, .3)), snd=[("wind", 0, None, .3)], focus=9.0, aperture=.25, over=[soot(22, 9, .4, .08)])
 sh(1617.7, "garE", "table", Cam(start=(0, -.1, .2), push=-.25, aim=(0, -.1)), boy((-1.3, -7.7), 0, [(0, "stand-calm"), (1.2, "walk-relaxed", (-3.5, -10.2))], look=[(0, (-1.2, -9, .9)), (2, (-3.4, -13, 1.2))]), lv=dict(sun=(.9, .6, .45)), snd=[("steps_gravel", 1.2, 3.6, .4)], focus="boy")
 TE = CUT.duration + .4
-sh(0, "garE", "above", Cam(push=.05, zoom=(.94, .88)), (), at=TE, lv=dict(sky=(lambda t: tuple(k * (1 - .72 * ease(t / 7)) for k in DAWN)), sun=lambda t: tuple(k * (1 - .8 * ease(t / 7)) for k in (.6, .4, .3)), fire=fire(.10, 3)), focus=9.0, aperture=.5, snd=[("wind", 0, None, .4), ("fire", 0, 6, .12)], over=[end(1.2, "هل كنت ستفتح الصندوق؟ اكتبوا رأيكم"), soot(16, 4, .35, .06)])
+sh(0, "celD", "corner", Cam(start=(0, 0, .1), push=.12, zoom=(.92, .74), aim=(.05, -.10)), (), at=TE, things=[RCH(), ROCK(lambda t: 5.0 * math.exp(-t * .9) * math.sin(t * 3.4))], lv=dict(bulb=0, day=1.5, stair=.5, hand=0), expose=1.5, snd=[("chair", .1, .5, .35), ("chair", 1.1, .5, .22), ("drips", 0, None, .4)], focus=(3.0, 2.5, .6))     # the cellar the morning after: the chair of the dark corner comes to rest
+sh(0, "garE", "above", Cam(push=.05, zoom=(.94, .88)), (), at=TE + 3.7, lv=dict(sky=(lambda t: tuple(k * (1 - .72 * ease(t / 7)) for k in DAWN)), sun=lambda t: tuple(k * (1 - .8 * ease(t / 7)) for k in (.6, .4, .3)), fire=fire(.10, 3)), focus=9.0, aperture=.5, snd=[("wind", 0, None, .4), ("fire", 0, 6, .12)], over=[end(1.2, "هل كنت ستفتح الصندوق؟ اكتبوا رأيكم"), soot(16, 4, .35, .06)])
 
 shots.sort(key=lambda q: q.t)
 FILM = dict(id="k05", audio="data/film3d/films/k05/voice.wav", clean="data/film3d/voice/book.wav", cut=CUT, duration=CUT.duration + TAIL, shots=shots, over=[brand(until=CUT.duration + .4)], sound=[])
