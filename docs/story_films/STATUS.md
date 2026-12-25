@@ -3,15 +3,15 @@
 Eight recordings from the owner (25 Dec 2026) → one 16:9 film each for YouTube's Videos tab, original voice, Creative Hub drafts.
 The recordings, transcripts and pictures are never in the repo; projects `data/podcast/horror_*`, audio `media/podcast/horror2/r1…r8.mp3`.
 
-| Film | Recording | Subject | State (25 Dec 2026, 15:30 UTC) |
+| Film | Recording | Subject | State (25 Dec 2026, 16:35 UTC) |
 |---|---|---|---|
-| k02 | r2 `horror_darkweb` | « اعتراف مخترق »: a hacker gets a message without a sender (≈17 min) | all 162 shots drawn except the last corrections; then join, review, draft |
-| k01 | r1 `horror_films10` | « عشر حكايات قصيرة »: ten small original scenes, only the narrator's words (5 min) | table, bedroom, hotel, alley, forest, café and salon shots seen and approved (drawing); 5 places being baked; voice still to check |
+| k02 | r2 `horror_darkweb` | « اعتراف مخترق »: a hacker gets a message without a sender (≈17 min) | reviewed by an independent reader; 23 of 164 shots corrected and being drawn again; then join, `finish.py make`, draft |
+| k01 | r1 `horror_films10` | « عشر حكايات قصيرة »: ten small original scenes, only the narrator's words (5 min) | 37 of 79 shots drawn; studio, mirror hall approved; cellar view « up » baked again; doctor's office, old quarter, family salon still to bake |
 | k04 | r4 `horror_cemetery` | « ليلة في المقبرة »: three friends, a forest, a cemetery (27:41) | script and texts written; forest, camp, café, table, bedroom approved (drawing); voice ready; other places being baked |
 | k03 | r3 `horror_shams` | « كتاب شمس المعارف »: a forbidden book (21:28) | script, texts and voice ready; library, bedroom, salon, café, table approved (drawing); other places being baked |
 | k06 | r6 `horror_gunness` | « سر مزرعة لابورت »: the farm at La Porte, 1881–1908 (17:47) | script and texts written, facts checked; table and park approved (drawing); voice cut and checked; places waiting |
-| k08 | r8 `horror_kings` | « ملك الصحراء » | script being written |
-| k07 | r7 `horror_hitman` | a man hires a killer against himself (54 min of voice, fiction) | script being written; end of the transcript being made |
+| k08 | r8 `horror_kings` | « قصر الرمال » (16:24) | script and texts written (186 shots); voice being cleaned; eight places waiting |
+| k07 | r7 `horror_hitman` | a man hires a killer against himself (54 min of voice, fiction) | transcript complete; script being written |
 | k05 | r5 `horror_book` | a Wattpad story by a named writer, with sorcery rituals → rituals and gore cut; the writer's permission is an open question for the owner | last |
 
 ## To go on
