@@ -66,7 +66,7 @@ def man_hoodie(hood="down"):
     B = Body("light", age=.48, muscle=.40, weight=.46, height=.6); c, h = aw.wear("male_casualsuit01", B.b, {"trousers": "#2b3a52"}, gain=.9); s, h2 = aw.shoes("shoes05", B.b, "#6e6e6c", top=.09); hr = aw.hair("short01", B.b, "#17110e")
     c["trousers"] = below(c["trousers"], B.at("thigh_l")[2] + .02); g = aw.hoodie(B.b, B.J, [c["trousers"]], [B.head(), hr], "#25272b", hood)
     if hood == "up": m = aw.head_center(B.J); hr = hr.keep((hr.x[hr.tri][:, :, 1] < m[1] - .02).any(1))
-    return B, [B.skin(h | h2), c["trousers"], s, hr] + g + [aw.hem(g[0], .004, .025)], 1.79
+    return B, [aw.covered(B.skin(h | h2), g[0], .035, .05), c["trousers"], s, hr] + g + [aw.hem(g[0], .004, .025)], 1.79      # no chest left under the cloth that a lively movement could push through it
 
 
 def cloth(col, tex=None, rough=.92): return dict(tex=tex or aw.grain(), col=tuple(np.array(srgb(col)) / .5), rough=rough)

@@ -11,10 +11,20 @@
 "grandfather_library/wide@1159.90": 0.6,
 "grandfather_library/wide@191.12": 0.6,
 "grandfather_library/wide@213.12": 0.6,
+"highway_dawn/bench@1122.40": 0.8,
+"highway_dawn/bench@998.96": 0.8,
+"highway_dawn/face@1135.40": 0.3,
+"highway_dawn/far@1101.40": 0.6,
+"highway_dawn/far@1262.35": 0.45,
+"highway_dawn/far@991.76": 0.45,
+"highway_dawn/ridge@1093.40": 0.6,
+"highway_dawn/ridge@1210.70": 0.6,
 "medina_shoemaker/inside@111.52": 0.45,
 "medina_shoemaker/inside@124.72": 0.6,
 "medina_shoemaker/inside@139.62": 0.45,
 "medina_shoemaker/inside@86.52": 0.6,
 "medina_shoemaker/lane@705.62": 0.8,
-"medina_shoemaker/lane@71.82": 0.6
+"medina_shoemaker/lane@71.82": 0.6,
+"medina_shoemaker/shop@119.72": 0.8,
+"medina_shoemaker/shop@133.62": 0.8
 }
