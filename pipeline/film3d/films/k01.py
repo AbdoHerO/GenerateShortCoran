@@ -40,7 +40,7 @@ PL = {                                                              # place, usu
     "home": ("old_quarter", dict(sky=night, sun=0, moon=.7, lamp=1, window=.0, street=.55), dict(haze=.010, haze_col=(.012, .018, .034)), N(("night", .5), ("city", .3))),
     "homeW": ("old_quarter", dict(sky=night, sun=0, moon=.6, lamp=1, window=1, street=.35), dict(haze=.010, haze_col=(.012, .018, .034)), N(("night", .5), ("city", .3))),
     "dark": ("house_upstairs", dict(day=(.17, .23, .34), hall=0, bath=0, lamp=0, moon=1.2), {}, N(("room", .5), ("dread", .4))),
-    "bed2": ("bedroom_medina_house", dict(moon=1.5, lamp=1, desk=0, bulb=0, clock=.6, screen=0, dawn=0), dict(expose=1.5, bounce=.14), N(("room", .5), ("wind", .25))),
+    "bed2": ("bedroom_medina_house", dict(moon=1.5, lamp=1, desk=0, bulb=0, clock=.6, screen=0, dawn=0), dict(expose=1.5, bounce=.14, fog=.3), N(("room", .5), ("wind", .25))),
     "cor": ("corridor_hotel", dict(lamps=.30, bad=0, moon=1, room=0), {}, N(("room", .5), ("hum", .25))),
     "cell": ("cellar_stair", dict(hall=0, bulb=0, cold=1, torch=1), dict(fog=.5), N(("drips", .6), ("dread", .45))),
     "alley": ("alley_night", dict(inside=.6, wall=1, lampend=1, moon=1.2, cars=0), {}, N(("city", .5), ("wind", .3))),

@@ -494,8 +494,8 @@ ride(1587.2, "dusk", "front", Cam(start=(.02, .02, .06), push=.12, hand=.7), dri
 ride(1593.2, "night", "back", Cam(start=(.02, .02, .02), push=.14, hand=.7), driver=(A_, None, None), passenger=(winter, "sit-calm", (2, 3, 1.0)), speed=22, snd=[("wind", 0, None, .4), ("low_hit", 2.4, None, .4)])
 
 # ================================================================== it was not over
-PL["friendN"] = ("bedroom_medina_house", dict(moon=1, lamp=0, desk=0, bulb=0, clock=1, screen=0, dawn=0), {}, N(("room", .5), ("night", .4)))
-PL["friendD"] = ("bedroom_medina_house", dict(moon=0, lamp=0, desk=.0, bulb=0, clock=.6, screen=0, dawn=1), {}, N(("room", .6)))
+PL["friendN"] = ("bedroom_medina_house", dict(moon=1.2, lamp=0, desk=0, bulb=0, clock=0, screen=0, dawn=0), dict(fog=.3, expose=1.3, bounce=.15), N(("room", .5), ("night", .4)))
+PL["friendD"] = ("bedroom_medina_house", dict(moon=0, lamp=0, desk=.0, bulb=0, clock=0, screen=0, dawn=(3.0, 2.8, 2.5)), dict(fog=.3, bounce=.15, pics=[Pic(lambda t: ("day", lambda: Image.new("RGB", (8, 8), (206, 214, 222))), at=(.65, 2.45, 1.7), size=(3.6, 3.0), emit=3.0)]), N(("room", .6)))
 PL["doctor"] = ("doctor_office_medina", dict(day=1, sky=1, lamp=.7, box=.3), {}, N(("room", .5), ("rain", .35)))
 sh(1598.4, "homeD", "desk", Cam(start=(-.05, .02, .15), push=.25), winter((-3.6, -.72), 180, [(0, "sit-desk-read"), (3.0, "sit-phone-read")]), things=[CHAIR(), Thing("phone", on=("hero", "hand_r", "sit-phone"), show=lambda t: t > 3.1)], lv=dict(day=(.62, .60, .60), lamp=.5), snd=[("phone", 2.0, 1.4, .6), ("paper", .4, .8, .4)], focus="hero", join="dip.5")
 sh(1603.6, "clayE", "front", Cam(start=(.05, .02, .3), push=.8), things=[lid("clay", (.14, 7.12, 0), -38, tint={"wood": (.55, .50, .45), "panel": (.5, .46, .42)})], lv=dict(sky=(.20, .18, .26), sun=.10, window=0), snd=[("low_hit", .2, None, .7), ("door", 1.6, 1.4, .5), ("wind", 0, None, .5)], focus=6.5)
