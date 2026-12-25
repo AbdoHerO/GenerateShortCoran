@@ -567,7 +567,11 @@ sh(1779.4, "cemS", "wide", Cam(start=(.02, .05, .1), push=.9, hand=.12), lv=dict
 END = S(1781.9) + 2.4
 sh(0, "cemN", "outside", Cam(start=(.10, .04, .2), push=1.4, hand=.10), at=END, haze=keys((0, .026), (12, .045)), expose=.8, focus=9.0, snd=[("insects", 0, None, .3)], join="dip1.0")
 
-FILM = dict(id="k04", audio="data/film3d/films/k04/voice.wav", clean="data/film3d/voice/cemetery.wav", cut=CUT, duration=END + 13.9, shots=shots, over=[
+# the picture for the cover alone: he stands before the open gate at night (not a shot of the film)
+sh(0, "cemN", "outside", Cam(start=(.5, -.05, 1.2), push=.01, aim=(.55, 0)), hero((.10, -9.9), 178, "stand-calm", look=(0, 2, 1.0)), at=0.0, haze=.030, expose=1.5, focus="hero")
+COVER = shots.pop()
+
+FILM = dict(id="k04", cover=COVER, audio="data/film3d/films/k04/voice.wav", clean="data/film3d/voice/cemetery.wav", cut=CUT, duration=END + 13.9, shots=shots, over=[
     title("ليلة في المقبرة", "قصة يرويها صاحبها", TI + .35, D0 - .5), note("رواية صاحب القصة، ولم يتسنّ التحقق منها · إعادة تمثيل بالرسوم المتحركة", D0 + .5, S(42.4) - .2),
     label("الجديدة", "صيف 2010", S(46.4), S(51.6)), label("الرباط", "الثامنة والنصف صباحا", S(156.8), S(161.4)), label("غابة المعمورة", "قرب الرباط", S(165.9), S(170.6)), label("حول النار", "حكاية المرشد", S(210.9), S(214.8)),
     label("الثانية بعد منتصف الليل", "غرفة الأصدقاء", S(776.6), S(779.9)), label("قرب الصويرة", "العاشرة صباحا", S(975.8), S(979.0)), label("اليوم الثاني", "بيت القريب", S(1089.8), S(1094.6)), label("بعد انتهاء العطلة", "الجديدة", S(1598.9), S(1603.0)),
