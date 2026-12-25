@@ -23,7 +23,8 @@
    "series": "قصص رعب",
    "series_en": "Horror Stories",
    "credit": "يرويها علي التميمي",
-   "credit_en": "Told by Ali Al-Tamimi"
+   "credit_en": "Told by Ali Al-Tamimi",
+   "review": "A driver's own story. The family by the fire is drawn as the driver took it: ordinary people around a tent; nothing is drawn of what they were. The words about the jinn who lead travellers astray are the teller's. Words of the Quran have no captions."
   },
   {
    "id": "j08",
@@ -38,7 +39,8 @@
    "credit": "يرويها علي التميمي",
    "credit_en": "Told by Ali Al-Tamimi",
    "snapped": true,
-   "duration": 230.88
+   "duration": 230.88,
+   "review": "The will of 1282 H. (the endowment of Munira) is told by a historian of the town; the document in the picture is only lines, no text. Names as spoken."
   },
   {
    "id": "j09",
@@ -52,13 +54,14 @@
    ],
    "title": "الذبابة والساعة",
    "style": "diorama_3d",
-   "idea": "A traveller's watch stops far from home; a repairer, a tiny part and a fly decide the rest.",
+   "idea": "A man who fled Buraydah repairs watches in Mecca. A fly carries off the tiny screw of a prince's watch, and he runs after it through the lane, with the verse he prayed with that morning in his ears.",
    "series": "قصص حقيقية",
    "series_en": "True Stories",
    "credit": "يرويها علي التميمي",
    "credit_en": "Told by Ali Al-Tamimi",
    "snapped": true,
-   "duration": 303.4
+   "duration": 303.4,
+   "review": "Told by the man himself in his old age. The two passages of Surah al-Hajj 73, the words about the punishment of sorcerers and his inner objection (he asks forgiveness for it at once) have no captions; the voice is untouched. A scholar may say whether the objection should stay in the voice. The prayer is a mosque seen from outside."
   },
   {
    "id": "j10",
@@ -78,7 +81,8 @@
    "credit": "يرويها علي التميمي",
    "credit_en": "Told by Ali Al-Tamimi",
    "snapped": true,
-   "duration": 341.96
+   "duration": 341.96,
+   "review": "Al-Mansur and ar-Rabi' (after the Companions) are faceless figures. An anecdote of the books of adab: told as a story, not as proven history."
   }
  ]
 }

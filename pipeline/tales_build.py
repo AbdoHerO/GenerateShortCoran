@@ -102,6 +102,30 @@ def film_times(rd, n):
     return [round(rd["cover"] + (rd["duration"] - rd["cover"] - 0.4) * (i + 0.5) / n, 2) for i in range(n)]
 
 
+def close(sid, fmt, clip, sb, rd, out, sb_sha, eng):
+    """What follows the drawing: cover, preview, review sheet and release.json."""
+    PB.run(["ffmpeg", "-v", "error", "-y", "-ss", "0.5", "-i", out / "video.mp4", "-frames:v", "1", "-q:v", "2", out / "cover.jpg"], "cover")
+    PB.run(["ffmpeg", "-v", "error", "-y", "-i", out / "video.mp4", "-vf", "scale=1280:720" if fmt == "wide" else "scale=720:1280", "-c:v", "libx264", "-crf", "28", "-preset", "veryfast",
+            "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", out / "preview.mp4"], "preview")
+    PB.review_pdf({**rd, "words": film_words(rd)}, clip, sb, out)
+    dur = float(PB.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out / "video.mp4"], "duration").strip())
+    rel = {"id": rd["id"], "story": sid, "format": fmt, "title": rd["title"], "style": rd["style"], "duration": round(dur, 2), "built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+           "video": "video.mp4", "video_sha256": PB.sha256(out / "video.mp4"), "preview": "preview.mp4", "cover": "cover.jpg", "review": "review_sheet.pdf",
+           "storyboard_sha256": sb_sha, "engine_sha256": eng,
+           "brand": {"version": BR.BRAND["version"], "handle": BR.BRAND["handle"], "end_card_s": CARD_S[fmt]}}
+    (out / "release.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"BUILD OK {rd['id']} -> {out.relative_to(ROOT)} ({dur:.1f} s)", flush=True)
+
+
+def finish(sid, fmt):
+    """The film is drawn and only the last steps failed: do them without drawing again. The storyboard must be older than the drawing."""
+    project, clip = T.story(sid)
+    f, out = ROOT / "podcast" / project / "storyboard" / f"{sid}.json", OUT / (sid + ("w" if fmt == "wide" else "r"))
+    if f.stat().st_mtime > (out / "render_data.json").stat().st_mtime:
+        raise SystemExit(f"FAILED: {sid}: the storyboard is newer than the drawing: build it again")
+    close(sid, fmt, clip, T.board(project, sid), json.loads((out / "render_data.json").read_text(encoding="utf-8")), out, PB.sha256(f), "closed later")
+
+
 def build(sid, fmt, lanes, sheet_only):
     project, clip = T.story(sid)
     sb_sha = PB.sha256(ROOT / "podcast" / project / "storyboard" / f"{sid}.json")    # taken first: a storyboard edited while this film renders must build again
@@ -124,17 +148,7 @@ def build(sid, fmt, lanes, sheet_only):
         print(f"  {rd['id']} {ln.rstrip()}", flush=True)
     if p.wait():
         raise SystemExit(f"FAILED at render {rd['id']}:\n{''.join(tail)}")
-    PB.run(["ffmpeg", "-v", "error", "-y", "-ss", "0.5", "-i", out / "video.mp4", "-frames:v", "1", "-q:v", "2", out / "cover.jpg"], "cover")
-    PB.run(["ffmpeg", "-v", "error", "-y", "-i", out / "video.mp4", "-vf", "scale=1280:720" if fmt == "wide" else "scale=720:1280", "-c:v", "libx264", "-crf", "28", "-preset", "veryfast",
-            "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", out / "preview.mp4"], "preview")
-    PB.review_pdf({**rd, "words": film_words(rd)}, clip, sb, out)
-    dur = float(PB.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out / "video.mp4"], "duration").strip())
-    rel = {"id": rd["id"], "story": sid, "format": fmt, "title": rd["title"], "style": rd["style"], "duration": round(dur, 2), "built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-           "video": "video.mp4", "video_sha256": PB.sha256(out / "video.mp4"), "preview": "preview.mp4", "cover": "cover.jpg", "review": "review_sheet.pdf",
-           "storyboard_sha256": sb_sha, "engine_sha256": eng,
-           "brand": {"version": BR.BRAND["version"], "handle": BR.BRAND["handle"], "end_card_s": CARD_S[fmt]}}
-    (out / "release.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"BUILD OK {rd['id']} -> {out.relative_to(ROOT)} ({dur:.1f} s)", flush=True)
+    close(sid, fmt, clip, sb, rd, out, sb_sha, eng)
 
 
 def main():
@@ -144,6 +158,9 @@ def main():
     if "PASSED" not in gate:
         raise SystemExit("FAILED at gate:\n" + gate)
     for fmt in [only] if only else ["reel", "wide"]:
+        if "--finish" in sys.argv:
+            finish(sid, fmt)
+            continue
         build(sid, fmt, lanes, "--sheet" in sys.argv)
 
 
