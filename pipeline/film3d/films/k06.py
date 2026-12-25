@@ -269,7 +269,7 @@ shots = [
     # ================================================================ who she was
     off(20, "board", Cam(push=.35, truck=.10), [man("man_suit3", (-1.55, .30), -98, "stand-look-down", "det", look=(-2.75, -.6, 1.5))], board_=board(4, .2, .35), lv={**ON, "spot": 1.0, "lamp": .55}, focus=(-2.75, -.6, 1.5), snd=[("switch", .1, None, .5)], at=D0),
     kit(33.3, "table", Cam(push=.30), [belle((.55, 1.08), 0, "sitting-writing", look=(.35, .55, .8))], [Thing("k06_moneybox", at=(.10, .52, KT), rz=8), notes_(.44, .52, 12, KT), notes_(.44, .52, 6, KT + .025), notes_(.68, .48, -14, KT), coins_(.30, .32, 20, KT)], snd=[("paper", .4, 2.2, .5), ("coins", 2.6, 1.2, .5)]),
-    kit(38.0, "hooks", Cam(push=.25, zoom=(.52, .46), aim=(.42, -.96)), things=SMALL((-2.62, -.30, 76, 1), (-2.60, -.44, 84, 1), (-2.63, .02, 70, .84), (-2.61, -.10, 80, .84)), lv=dict(lamp=lambda t: .9 - .75 * ease((t - 1.0) / 2.0)), focus=(-2.6, -.2, .06), dist=4.4, expose=1.5),
+    kit(38.0, "hooks", Cam(push=.25, zoom=(.52, .46), aim=(.42, -.96)), things=SMALL((-2.62, -.30, 76, 1), (-2.60, -.44, 84, 1), (-2.63, .02, 70, .84), (-2.61, -.10, 80, .84)), lv=dict(lamp=lambda t: 1.0 - .62 * ease((t - 1.0) / 2.0)), focus=(-2.6, -.2, .06), dist=4.4, expose=2.5),
     tab(41.4, "low", [flat("photo", -.04, .02, .012, 8, WOMAN), flat("letter", .10, .14, .002, -14, form("محضر", "", 8, seed=5, seal=None)), flat("envelope", -.24, .16, .006, 24, cover(3)), flat("photo", .20, .02, .008, -16, portrait(21, False, True), id="ph2"), CAND(.30, .24)], snd=[("paper", .2, .8, .5)]),
     read(48.4, NEWS, rz=-4, zoom=(.66, .56), more=[flat("photo", -.18, -.035, .008, 14, WOMAN)]),
     farm(56.7, "road", Cam(push=1.6, hand=.3), how="storm", lv=dict(flash=lightning(2.1, v=.8), window=.55), snd=[("thunder", 2.7, 3.2, .6)]),
@@ -331,7 +331,7 @@ shots = [
     farm(387.3, "yard", Cam(push=.4), [peter((1.0, -4.6), -60, [(0, "walk-carry", (-1.9, -3.2))])], [Load("peter")], how="day", snd=[("steps_gravel", 0, 3.6, .5)]),
     farm(391.4, "pen", Cam(push=.5), [peter(G(12.0, -7.0), 80, [(0, "walk-large", (17.0, -6.3))])], how="day", snd=[("birds", 1.6, 2.2, .3)]),
     farm(396.3, "porch", Cam(start=(-1.0, -.05, .2), push=.3, aim=(-.85, -.05)), kids(("girl2", -.62, -4.0, 176, "stand-calm", 1.0, {}), ("girl", -.05, -4.1, 184, "idle-subtle", .82, RED)), how="gold"),
-    kit(399.4, "hooks", Cam(start=(.2, -.1, .9), push=.35, zoom=(.80, .74), aim=(.1, -.25)), [], [Thing("k06_coat_small", at=(-2.78, .42, 1.28), rz=90), *SMALL((-2.60, .36, 80, 1), (-2.61, .50, 74, 1))], day=True, lv=dict(day=.55), snd=[("tick", 0, None, .4)], focus=(-2.75, .42, 1.0)),
+    kit(399.4, "hooks", Cam(start=(.2, -.1, .9), push=.35, zoom=(.80, .74), aim=(.1, -.25)), [], [Thing("k06_coat_small", at=(-2.78, .42, 1.28), rz=90), *SMALL((-2.60, .36, 80, 1), (-2.61, .50, 74, 1))], day=True, lv=dict(day=1.0), expose=2.5, snd=[("tick", 0, None, .4)], focus=(-2.75, .42, 1.0)),
     farm(404.3, "road", Cam(start=(1.0, .1, 3.5), push=.9), lv=dict(window=.55), snd=[("dog", 1.4, 1.2, .3)], fog=.9),
     kit(408.4, "range", Cam(push=.35, rise=.08), lv=dict(lamp=flicker(.8, .15), stove=.8), snd=[("dread", 0, None, .4)], focus=(2.7, .5, 1.6)),
     kit(413.2, "wide", Cam(start=(.1, .02, .1), push=.25), [belle((1.35, 1.75), -35, "idle-talking", look=(-.4, .6, 1.5)), man("man_jacket2", (-.95, 1.65), 60, "idle-listening", "n1", look=(1.3, 1.7, 1.5)), man("man_suit2", (-1.45, .55), 60, "idle-foldarms", "n2", look=(1.3, 1.7, 1.5))], lv=dict(lamp=.95)),
@@ -368,7 +368,7 @@ shots = [
     farm(570.1, "porch", Cam(start=(-.3, .0, .6), push=.35), [], [Thing("k06_case_dark", at=(-1.30, -.35, .45), rz=8), Thing("k06_bowler", at=(-1.30, -.35, .45 + .49), rz=30)], lv=dict(porch=keys((0, .8), (2.6, .8), (3.0, 0)), window=0), snd=[("door_slam", .3, None, .4), ("silence", 2.7, 1.0, .7)], focus=(-1.3, -.4, .9)),
     kit(574.2, "cups", Cam(start=(0, .10, -.18), push=.2), [man("man_suit3", (.55, 1.08), 0, "sitting-talking", "a", look=(-.4, .2, .9))], [notes_(.36, .60, 10, KT), notes_(.36, .60, 2, KT + .025), notes_(.14, .52, -20, KT), Thing("k06_bowler", at=(-.06, .60, KT + .006), rz=20), flat("envelope", .20, .30, KT + .002, 30, cover(6))], snd=[("paper", .6, 1.4, .5)]),
     up(581.2, "boxroom", Cam(push=.35), [], boxes(7, .62, .2), snd=[("knock", .2 + .62 * i, None, .4) for i in range(7)], focus=(4.4, -1.0, .3)),
-    kit(586.2, "hooks", Cam(start=(.0, .0, .3), push=.35), [], [Thing("k06_coat", at=(-2.78, .42, 1.62), rz=90), Thing("k06_bowler", at=(-2.62, .42, 1.63), rz=90)], lv=dict(lamp=.7, moon=.6), focus=(-2.75, 0, 1.3)),
+    kit(586.2, "hooks", Cam(start=(.0, .0, .3), push=.35), [], [Thing("k06_coat", at=(-2.78, .42, 1.62), rz=90), Thing("k06_bowler", at=(-2.62, .42, 1.63), rz=90)], lv=dict(lamp=1.0, moon=.8), expose=2.0, focus=(-2.75, 0, 1.3)),
     # ================================================================ the one who got away
     st(589.2, "train", Cam(start=(-.1, .0, .2), push=.3), [ander((-.9, 1.3), 80, [(0, "walk-suitcase", (1.35, 1.5))], hat=True, hold=CASE_R)], lv=SD, snd=[("steps_wood", 0, 3.2, .6)]),
     farm(593.3, "porch", Cam(start=(-.2, .05, .3), push=.35), [ander((-.1, -4.1), 172, "idle-subtle", hat=True, look=(-.6, -1.2, 1.9)), belle((-.65, -1.35, .45), 6, "stand-calm", look=(-.1, -4.0, 1.6))], [Thing("k06_case_tan", at=(-.70, -4.25, 0), rz=20)], how="day"),
