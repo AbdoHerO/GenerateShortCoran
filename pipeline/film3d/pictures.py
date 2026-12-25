@@ -277,7 +277,7 @@ def geo(name):
     return out
 
 
-STYLES = {"dark": dict(sea=(6, 10, 16), land=(20, 30, 42), edge=(70, 120, 160), line=(48, 74, 98), ink=(225, 235, 245), hot=(255, 84, 60)), "old": dict(sea=(196, 178, 142), land=(224, 208, 172), edge=(92, 68, 44), line=(150, 118, 84), ink=(52, 34, 24), hot=(176, 32, 24))}
+STYLES = {"dark": dict(sea=(6, 10, 16), land=(20, 30, 42), edge=(70, 120, 160), line=(48, 74, 98), ink=(225, 235, 245), hot=(255, 84, 60)), "coast": dict(sea=(12, 34, 58), land=(74, 62, 46), edge=(214, 186, 140), line=(104, 88, 66), ink=(250, 244, 232), hot=(255, 92, 60)), "old": dict(sea=(196, 178, 142), land=(224, 208, 172), edge=(92, 68, 44), line=(150, 118, 84), ink=(52, 34, 24), hot=(176, 32, 24))}
 
 
 @functools.lru_cache(12)
@@ -305,7 +305,7 @@ def map_base(lon, lat, span, size, style, states):
 
 
 def world(lon=10, lat=22, span=300, size=(1280, 720), style="dark", points=(), links=(), t0=.4, step=.45, states=False, fs=38):
-    """points = [(lon, lat, name | None)], appear one after the other; links = [(i, j)] lines that grow between them once both are there."""
+    """points = [(lon, lat, name | None)] (a name that starts with _ is written under its point), appear one after the other; links = [(i, j)] lines that grow between them once both are there."""
     def f(t):
         q = int(max(t - t0, 0) / step * 6); q = min(q, 6 * (len(points) + len(links) + 1)); b = int(t * 2.5) % 4
 
@@ -314,12 +314,12 @@ def world(lon=10, lat=22, span=300, size=(1280, 720), style="dark", points=(), l
             for j, (a, c) in enumerate(links):
                 k = min(max(q / 6 - max(a, c) - .6, 0), 1)
                 if k:
-                    A, B = P[a], P[c]; n = 40; mid = (A + B) / 2 - np.array([0, .22 * np.linalg.norm(B - A)]); pts = [tuple((1 - u) ** 2 * A + 2 * u * (1 - u) * mid + u * u * B) for u in np.linspace(0, k, n)]; d.line(pts, fill=C["hot"], width=4, joint="curve")
+                    A, B = P[a], P[c]; n = 40; mid = (A + B) / 2 - np.array([0, (-.16 if style == "coast" else .22) * np.linalg.norm(B - A)]); pts = [tuple((1 - u) ** 2 * A + 2 * u * (1 - u) * mid + u * u * B) for u in np.linspace(0, k, n)]; d.line(pts, fill=C["hot"], width=4, joint="curve")
             for i, (x, n) in enumerate(zip(P, [p[2] for p in points])):
                 k = min(max(q / 6 - i, 0), 1)
                 if k:
-                    r = 9 * k; e = r + 7 + 4 * b; d.ellipse((x[0] - e, x[1] - e, x[0] + e, x[1] + e), outline=tuple(int(c * .6) for c in C["hot"]), width=3); d.ellipse((x[0] - r, x[1] - r, x[0] + r, x[1] + r), fill=C["hot"]); n and k == 1 and put(d, (x[0], x[1] - fs * 1.75), n, font("key", fs), C["ink"], "ma")
-            return glow(im, 6, .35) if style == "dark" else im
+                    r = 9 * k; e = r + 7 + 4 * b; d.ellipse((x[0] - e, x[1] - e, x[0] + e, x[1] + e), outline=tuple(int(c * .6) for c in C["hot"]), width=3); d.ellipse((x[0] - r, x[1] - r, x[0] + r, x[1] + r), fill=C["hot"]); n and k == 1 and put(d, (x[0], x[1] + (fs * .6 if n[0] == "_" else -fs * 1.75)), n.lstrip("_"), font("key", fs), C["ink"], "ma")
+            return glow(im, 6, .35) if style in ("dark", "coast") else im
         return (f"map{lon}{lat}{span}{style}{same(tuple(points))}{q}{b}", mk)
     return f
 
