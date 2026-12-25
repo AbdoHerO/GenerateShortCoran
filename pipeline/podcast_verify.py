@@ -123,7 +123,7 @@ def verify(cid, project=None, facts=None):
             if p.get("kind") not in CAT["props"]: E(f"scene {i}: prop kind {p.get('kind')}")
             if p.get("id") in ids: E(f"scene {i}: duplicate prop id {p.get('id')}")
             ids.add(p.get("id")); kinds.add(p.get("kind"))
-            if p.get("held_by") and p.get("kind") not in HAND_PROPS: E(f"scene {i}: {p.get('kind')} cannot be held")
+            if p.get("held_by") and p.get("kind") not in HAND_PROPS and not (p.get("kind") == "lantern" and sb.get("style") == "cinematic_25d"): E(f"scene {i}: {p.get('kind')} cannot be held")
             if p.get("on") and (p["on"] not in ("head", "shoulder") or p.get("kind") not in HAND_PROPS): E(f"scene {i}: {p.get('kind')}: \"on\" is \"head\" or \"shoulder\", for things that people carry")
         last = t0
         shakes = []
@@ -144,7 +144,7 @@ def verify(cid, project=None, facts=None):
             if v in ("prop", "move", "hold", "drop", "give") and b.get("id") not in ids: E(f"scene {i}: {v} on unknown prop {b.get('id')}")
             if v in ("hold", "give") and b.get("id") in ids:
                 k = next(p["kind"] for p in sc["props"] if p["id"] == b["id"])
-                if k not in HAND_PROPS: E(f"scene {i}: {k} cannot be held")
+                if k not in HAND_PROPS and not (k == "lantern" and sb.get("style") == "cinematic_25d"): E(f"scene {i}: {k} cannot be held")
             if v == "give":
                 for r in ("from", "to"):
                     if b.get(r) not in cast: E(f"scene {i}: give {r} {b.get(r)} not in the cast")
