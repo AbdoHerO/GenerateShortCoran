@@ -140,8 +140,8 @@ The owner wants the production to run without stopping and without their action:
 - Nine recordings (« قصص حقيقية ») → **every** real story becomes a 9:16 reel **and** a 16:9 desktop film for YouTube's Videos tab, in the
   three cinematic styles, with the original voice, the brand and Creative Hub drafts. Projects `stories_*`, ids `e m r t s` + number.
 - Read `docs/podcast_reels/STORIES_PRODUCTION.md` (state, steps, how to resume) and `STORIES_STORYBOARD.md` (writers).
-- **Finished on 24 Dec 2026:** 36 stories, 72 films, all Creative Hub drafts. Publishing waits for the owner: `docs/podcast_reels/STORIES_REVIEW.md`
-  (which version to publish, open questions). New recordings of this kind: the same steps.
+- **Finished on 24 Dec 2026:** 36 stories, 72 films, all scheduled at 18:00 UTC, one story a day: 13 from 26 Dec 2026 to 7 Jan 2027, the other 23 from 25 Jan to 17 Feb 2027
+  (owner, 25 Dec). The open questions stay in `docs/podcast_reels/STORIES_REVIEW.md`. New recordings of this kind: the same steps.
 - The owner wants perfect quality and creativity, no stopping, and the tokens used before the weekly reset (Saturday 26 Dec 2026, 17:00 UTC).
 
 ## Horror stories told by a narrator: desktop films (owner request 2026-12-24)

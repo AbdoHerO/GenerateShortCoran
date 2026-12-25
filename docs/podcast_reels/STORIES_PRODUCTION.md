@@ -71,7 +71,7 @@ token work, leave builds running, keep one pending `send_later` at the window's 
 - **Scheduled (owner, 2026-12-24):** the 13 stories that need no decision, one a day at 18:00 UTC, 26 Dec 2026 → 7 Jan 2027, in this order: t02, r04, r01, s03,
   r06, t03, r09, r02, m06, r07, s06, r03, e04. Desktop film `YT_VIDEO`, reel on Facebook, Instagram, TikTok and YouTube Shorts; compared with the Hub
   calendar, no difference. Script `pipeline/tales_schedule.py`, plans `publish/schedule/plan-*_stories.json`.
-- Not done, waiting for the owner: the other 23 stories (parts 1 and 2 of `STORIES_REVIEW.md`). Schedule them from 8 Jan 2027 with `--decided`.
+- The other 23 stories: scheduled on 25 Dec 2026 by the owner, 25 Jan to 17 Feb 2027, one a day at 18:00 UTC (7 Feb is taken by b09). The questions of `STORIES_REVIEW.md` stay open; the six for a scholar come last (12 to 17 Feb).
 
 ## State 2026-12-24 07:55 UTC
 - All 36 stories (72 films) are written, pass the gate and were read and looked at: e01–e05, t01–t08, m01–m07, s01–s06, r01–r10. The restaged 3D

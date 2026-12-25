@@ -494,14 +494,15 @@ Eight more recorded stories (horror, crime, a hacker, a fantastic tale) → one 
   - **True stories (owner, 2026-12-24): a slot of their own, 18:00 UTC, one story a day** from 26 Dec 2026, planned with
     `pipeline/tales_schedule.py plan --ids … --from …` (then `check <plan>`): the desktop film on YouTube as a normal video
     (`YT_VIDEO`), the reel on Facebook, Instagram, TikTok and YouTube Shorts. Twelve stories until 6 Jan 2027
-    (`plan-2026-12-26_2027-01-06_stories.json`), e04 on 7 Jan (`plan-2027-01-07_2027-01-07_stories.json`). The other 23 wait for the owner's decisions
-    (`docs/podcast_reels/STORIES_REVIEW.md`): the script refuses them unless `--decided` names them. A reel longer than 180 s is
+    (`plan-2026-12-26_2027-01-06_stories.json`), e04 on 7 Jan (`plan-2027-01-07_2027-01-07_stories.json`). The other 23 follow from 25 Jan to 17 Feb 2027
+    (`plan-2027-01-25_2027-02-06_stories.json`, `plan-2027-02-08_2027-02-17_stories.json`; 7 Feb belongs to b09), decided by the owner on 25 Dec; the open questions stay in
+    `docs/podcast_reels/STORIES_REVIEW.md` (the script refuses its stories unless `--decided` names them). A reel longer than 180 s is
     not a Short and is left off YouTube.
   - **Horror stories and more true stories as desktop films (owner, 2026-12-24):** 16:9 only, for YouTube, ids `j01`–`j17`, one film per story of six recordings.
     State, steps, titles: `docs/podcast_reels/HORROR_PRODUCTION.md`; direction: `HORROR_STORYBOARD.md`. All 17 are drafts since 25 Dec 2026;
     j03, j07, j08, j11 and j15 are on YouTube's calendar 8–12 Jan 2027 at 18:00 UTC
     (`plan-2027-01-08_2027-01-12_stories.json`), j13, j17, j10 and j12 on 13–16 Jan, j14, j06, j01, j02, j04, j09, j05 and j16 on 17–24 Jan (one plan file per group). The owner chose to publish them before the review;
-    the open questions are in `HORROR_REVIEW.md`. The 18:00 slot is free again from 25 Jan.
+    the open questions are in `HORROR_REVIEW.md`. The 18:00 slot is free again from 18 Feb.
 - **Problems:**
   - 401: the token is wrong. Stop and tell the owner.
   - 403: not allowed. Report what was refused.
