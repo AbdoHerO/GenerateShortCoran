@@ -84,17 +84,74 @@ def colours(name):
     z["parts"] = json.dumps(P); np.savez_compressed(f, **z)
 
 
+def sign(text, size=(1600, 240), bg=(30, 48, 44), col=(206, 164, 86)):
+    """A painted board with one word (shop, station)."""
+    from pictures import font, put
+    def mk():
+        im = ImageChops.multiply(Image.new("RGB", size, bg), _im(*size, (255, 252, 244), 3, .9, 0)); d = ImageDraw.Draw(im); d.rectangle((14, 14, size[0] - 14, size[1] - 14), outline=tuple(int(v * .7) for v in col), width=5); put(d, (size[0] / 2, size[1] * .10), text, font("key", int(size[1] * .62)), col, "ma"); return im
+    return lambda t: (f"sign{text}{size}", mk)
+
+
+def gel(size=(840, 1184), seed=3):
+    """A sheet from a laboratory: lanes with bands, some of them nearly gone."""
+    def mk():
+        W, H = size; r = np.random.default_rng(seed); a = np.full((H, W), 34.0); y = np.arange(H)[:, None]; x = np.arange(W)[None]
+        for k in range(6):
+            cx = 120 + k * 120; lane = np.clip(1 - np.abs(x - cx) / 40, 0, 1) ** .3
+            for _ in range(9):
+                a = a + lane * np.exp(-((y - r.uniform(150, H - 120)) / r.uniform(5, 11)) ** 2) * (r.uniform(120, 200) if k < 3 else r.uniform(8, 42))
+        a = np.clip(a + r.normal(0, 5, a.shape), 0, 235); im = Image.fromarray(np.stack([a * .72, a * .92, a], -1).astype("u1")); m = Image.new("RGB", size, (226, 228, 230)); m.paste(im.crop((60, 100, W - 60, H - 90)), (60, 100)); return m
+    return lambda t: ("gel", mk)
+
+
+def crate(s):
+    """A crate of boards that a man carries before him (origin = its middle)."""
+    w = s.plain("crate", "#7d6445", .8); d = s.plain("crated", "#5e4a33", .85)
+    for z in (-.13, -.035, .06):
+        [s.box(*q, w, "a", .003) for q in ((-.24, -.17, z, .24, -.155, z + .085), (-.24, .155, z, .24, .17, z + .085), (-.24, -.17, z, -.225, .17, z + .085), (.225, -.17, z, .24, .17, z + .085))]
+    [s.box(x - .02, y - .02, -.14, x + .02, y + .02, .15, d, "a", .003) for x in (-.21, .21) for y in (-.14, .14)]; s.box(-.23, -.16, -.13, .23, .16, -.115, d, "a", 0); s.cloth(-.22, -.15, .22, .15, .10, s.plain("sackc", "#a3906a", .95), "a", drop=0, wave=.05, seed=4)
+
+
+def boot(s):
+    """A child's ankle boot of brown leather (its toe towards -y)."""
+    m, d = s.plain("bootl", "#3d2a1e", .55), s.plain("boots", "#1c1512", .8); n = 28; a = np.linspace(0, 2 * np.pi, n, endpoint=False); V = []; F = []
+    prof = [(0.0, -.062, .100, .036), (.012, -.062, .102, .038), (.030, -.056, .094, .038), (.045, -.042, .078, .036), (.058, -.022, .056, .034), (.072, -.004, .038, .032), (.100, .002, .033, .031), (.135, .003, .034, .033), (.160, .003, .036, .035), (.160, .003, .031, .030), (.120, .003, .029, .028)]
+    for z, cy, ly, lx in prof:
+        V += [(lx * np.sign(np.cos(q)) * abs(np.cos(q)) ** .85, cy + ly * np.sin(q), z + .010) for q in a]
+    k = len(prof); F = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(k - 1) for i in range(n)]; s.mesh("boot", V, F, m, "a", True)
+    S = [(.039 * np.sign(np.cos(q)) * abs(np.cos(q)) ** .8, -.062 + .106 * np.sin(q), z) for z in (0, .012) for q in a]; s.mesh("sole", S, [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)] + [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))], d, "a")
+    [s.box(-.016, y - .003, z, .016, y + .003, z + .004, d, "a", 0) for y, z in ((-.090, .066), (-.074, .078), (-.058, .088))]
+
+
+def china_cup(s):
+    """A small china cup with coffee on its saucer."""
+    from kit_k06 import lathe, pipes
+    c, k = s.plain("chinaw", "#cfc7b4", .22), s.plain("coffee", "#1d100a", .15)
+    lathe(s, [(.001, .004), (.030, .004), (.040, .005), (.070, .015), (.072, .017), (.040, .008), (.001, .007)], (0, 0, 0), c, "a", 36); lathe(s, [(.001, .008), (.022, .008), (.024, .014), (.036, .030), (.041, .052), (.042, .066), (.040, .066), (.038, .050), (.030, .028), (.001, .020)], (0, 0, 0), c, "a", 36); lathe(s, [(.001, .054), (.0385, .054)], (0, 0, 0), k, "a", 30)
+    a = np.linspace(-1.5, 1.5, 12); pipes(s, [(np.stack([.036 + .024 * np.cos(a), 0 * a, .038 + .018 * np.sin(a)], -1), np.full(12, .0032))], c, "a")
+
+
+def blanket(s):
+    """A wool blanket with a turned-down sheet over somebody who lies on his back: from the waist to the feet (origin: the middle of the body, on the mattress)."""
+    r = np.random.default_rng(5); nx, ny = 60, 70; X = np.linspace(-.60, .60, nx); Y = np.linspace(-1.14, .0, ny); H = np.interp(Y, [-1.13, -1.08, -.98, -.90, -.75, -.48, -.2, 0], [.03, .38, .47, .42, .32, .36, .31, .28]); W = np.full(ny, .37); q = r.uniform(0, 6, 8)
+    def z(x, j):
+        y = Y[j]; b = H[j] * np.exp(-(abs(x) / W[j]) ** 4.0) + .035 + .008 * np.sin(9 * y + 7 * x + q[0]) + .006 * np.sin(17 * x - 5 * y + q[1]) + .010 * np.sin(4 * y + 13 * x + q[2]) * (abs(x) > .2); return b - (max(abs(x) - .53, 0) * 3.6)
+    V = [(min(max(x, -.56), .56), Y[j], z(x, j)) for j in range(ny) for x in X]; F = [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1)]; cut = int(ny * .87); I = (nx - 1)
+    s.mesh("blanket", V, F[:cut * I], s.plain("wool", "#5a3630", .95), "a", True); s.mesh("sheet", [(x, y, h + .006) for x, y, h in V], F[cut * I:], s.plain("linen", "#c6bfae", .9), "a", True)
+
+
 def make():
     import kit_k06 as k
     from props_k04 import from_blender
-    from_blender("k06_candle", candle, {"flamec": ("flame", 24.0)}); from_blender("k06_notes", notes); from_blender("k06_coins", coins); from_blender("k06_moneybox", money_box)
+    from_blender("k06_candle", candle, {"flamec": ("flame", 24.0)}); from_blender("k06_notes", notes); from_blender("k06_coins", coins); from_blender("k06_moneybox", money_box); from_blender("k06_crate", crate); from_blender("k06_boot", boot); from_blender("k06_cup", china_cup); from_blender("k06_blanket", blanket)
     for n, kind, col, kk in (("k06_bowler", "bowler", "#1f1c1b", 1.03), ("k06_hat", "wide", "#4a3d30", 1.03), ("k06_hat_grey", "bowler", "#5a564e", 1.03), ("k06_straw", "straw", "#b59a62", 1.03)):
         from_blender(n, lambda s, kind=kind, col=col, kk=kk: k.hat(s, 0, 0, 0, 0, col, kind, "a", k=kk))
-    for n, col, L, w, sd in (("k06_coat", "#2f2b2a", 1.05, .46, 3), ("k06_coat_brown", "#5a4332", 1.0, .44, 6), ("k06_coat_small", "#6a4a42", .62, .30, 8), ("k06_dress", "#7a6a62", 1.28, .44, 12)):
+    for n, col, L, w, sd in (("k06_coat", "#2f2b2a", 1.05, .46, 3), ("k06_coat_brown", "#5a4332", 1.0, .44, 6), ("k06_coat_small", "#4a383a", .62, .30, 8), ("k06_dress", "#7a6a62", 1.28, .44, 12)):
         from_blender(n, lambda s, col=col, L=L, w=w, sd=sd: k.coat(s, 0, 0, 0, 0, col, L, w, "a", sd))
     for n, col, a, h, d, sd in (("k06_case", "#6b4a2f", .62, .42, .19, 1), ("k06_case_dark", "#33261f", .70, .46, .22, 2), ("k06_case_tan", "#94714a", .54, .36, .17, 3), ("k06_case_green", "#46503f", .60, .40, .19, 4)):
         from_blender(n, lambda s, col=col, a=a, h=h, d=d, sd=sd: k.suitcase(s, 0, 0, 0, 0, a, h, d, col, "a", False, sd))
-    [colours(f"k06_{n}") for n in ("bowler", "hat", "hat_grey", "straw", "coat", "coat_brown", "coat_small", "dress", "case", "case_dark", "case_tan", "case_green")]
+    from_blender("k06_case_h", lambda s: k.suitcase(s, 0, 0, -.462, 0, .60, .40, .18, "#5e4230", "a", False, 5))      # its handle at the origin: for a hand
+    [colours(f"k06_{n}") for n in ("case_h", "bowler", "hat", "hat_grey", "straw", "coat", "coat_brown", "coat_small", "dress", "case", "case_dark", "case_tan", "case_green")]
     for n in ("bowler", "hat", "hat_grey", "straw", "candle", "coat", "coat_small", "dress", "case", "case_dark", "notes", "coins", "moneybox"):
         import json
         import props
@@ -171,7 +228,7 @@ def advert(lines, t0=99.0, size=(900, 1180), seed=11, mark=1.2):
 
 def form(head, sub="", rows=7, size=(840, 1184), seed=5, seal=(150, 44, 36), t0=None, col=(218, 206, 178)):
     """A printed form of the time: its name, lines nobody can read, a wax seal; with t0 a pen signs it."""
-    from pictures import font, put
+    from pictures import font, put, same
     def f(t):
         k = 24 if t0 is None else int(min(max((t - t0) / 1.4, 0), 1) * 24)
         def mk():                                                  # noqa: E306
@@ -186,7 +243,7 @@ def form(head, sub="", rows=7, size=(840, 1184), seed=5, seal=(150, 44, 36), t0=
             if seal:
                 x, y = W - 220, H - 210; P = [(x + (74 + 7 * math.sin(5 * a + seed)) * math.cos(a), y + (74 + 7 * math.sin(5 * a + seed)) * math.sin(a)) for a in np.linspace(0, 6.283, 50)]; d.polygon(P, fill=seal); d.ellipse((x - 50, y - 50, x + 50, y + 50), outline=tuple(int(v * .62) for v in seal), width=7); d.line((x - 24, y + 20, x, y - 28, x + 24, y + 20), fill=tuple(int(v * .62) for v in seal), width=8)
             return im
-        return (f"form{hash((head, sub)) % 99991}{seed}{k}{rows}", mk)
+        return (f"form{same((head, sub, seal, col, size))}{seed}{k}{rows}", mk)
     return f
 
 

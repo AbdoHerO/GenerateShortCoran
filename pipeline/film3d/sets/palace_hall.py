@@ -49,19 +49,25 @@ def build(s):
         s.box(-dx, y, 0 if i == 0 else h - .12, dx, 25.4, h, s.pbr("marble_01", 1.6, "#e9d4ae", rough=.12, bump=.02, key="steps"), bevel=.012); s.box(-dx - .004, y - .006, h - .05, dx + .004, y, h - .02, g)
     rug(s, 0, 20.0, 1.5, 5.6, 0, z=.02, seed=21, ground=(116, 22, 28)); throne(s, 0, 23.25, .36)
     for sg in (-1, 1):
-        lathe(s, [(.22, 0), (.20, .03), (.05, .08), (.035, .5), (.055, .55), (.03, .62), (.03, 1.25), (.10, 1.34), (.18, 1.40), (.17, 1.42)], (sg * 1.55, 22.6, .36), g, n=24, name="stand"); lantern(s, sg * 1.55, 22.6, 1.80, "far", 26, r=.15, h=.42)
+        lathe(s, [(.22, 0), (.20, .03), (.05, .08), (.035, .5), (.055, .55), (.03, .62), (.03, 1.25), (.10, 1.34), (.18, 1.40), (.17, 1.42)], (sg * 1.55, 22.6, .36), g, n=24, name="stand"); small_lamp(s, sg * 1.55, 22.6, 1.95, "far", 26, r=.15, h=.42)
+    # the entrance behind the camera of "match": a tall carved door under an arch
+    arch(s, 0, Y0 - .10, 3.4, 6.2, 2 * AX, H, .3, "x", w, geb); s.box(-X, Y0 - .25, 0, -AX, Y0, 5.6, w); s.box(AX, Y0 - .25, 0, X, Y0, 5.6, w); carved_door(s, 0, Y0 - .15, 3.5, 5.0, "x"); s.box(-2, Y0 - .3, 5.0, 2, Y0 - .2, 6.4, ced)
     # a low seat for the guest
-    ottoman(s, 1.35, 19.9, 30); star_fountain(s, 0, 1.0, r=.01, h=.01) if False else None
+    ottoman(s, 1.35, 19.9, 30)
     # the carved door in the left wall, a lamp on each side, a stand with lances and shields
     s.box(-X - .2, 8.9, 0, -X + .12, 9.35, 4.4, w); s.box(-X - .2, 11.65, 0, -X + .12, 12.1, 4.4, w); arch(s, -X + .02, 10.5, 1.86, 3.4, 3.2, 4.6, .22, "y", w, geb); carved_door(s, -X + .02, 10.5, 1.92, 3.1, "y")
     for y in (9.05, 11.95):
-        lantern(s, -X + .42, y, 2.55, "mid", 26, r=.14, h=.40); s.box(-X, y - .015, 3.05, -X + .42, y + .015, 3.08, g)
+        small_lamp(s, -X + .42, y, 2.55, "mid", 22); s.box(-X, y - .015, 3.05, -X + .42, y + .015, 3.08, g)
     weapons(s, -X + .22, 12.95)
     # lamps in long lines
     for i in range(8):
-        y = Y0 + .2 + (i + .5) * 3.3; gr = "near" if y < 5.5 else "mid" if y < 14 else "far"; hall_lamp(s, 0, y, 4.55 if i % 2 else 4.95, gr, 105, r=.34, h=.80, chain=H)
+        y = Y0 + .2 + (i + .5) * 3.3; gr = "near" if y < 5.5 else "mid" if y < 14 else "far"; hall_lamp(s, 0, y, 4.55 if i % 2 else 4.95, gr, 135, r=.34, h=.80, chain=H, col="#ffd2a0")
         for sg in (-1, 1):
-            hall_lamp(s, sg * 5.35, y, 3.0, gr, 46, r=.22, h=.54, chain=5.5)
+            hall_lamp(s, sg * 5.35, y, 3.0, gr, 36, r=.22, h=.54, chain=5.5, col="#ffca92")
+    # silk hangings on the aisle walls, between the lamps
+    for sg in (-1, 1):
+        for i, y in enumerate((-.7, 2.6, 5.9, 15.8, 19.1) if sg < 0 else (-.7, 2.6, 5.9, 9.2, 12.5, 15.8, 19.1)):
+            tex = ("k03_brocade", "k03_brocade_blue")[i % 2]; m = s.pbr(textures(tex), .9, "#ffffff", bump=.3, key="hang" + tex); x = sg * (X - .06); k = 30; u = np.linspace(-.62, .62, k); P = [(x - sg * (.02 + .02 * math.sin(v * 21 + z)), y + v, z) for z in (2.55, 3.4, 4.3, 5.15) for v in u]; s.mesh("hanging", P, [(a * k + b, a * k + b + 1, (a + 1) * k + b + 1, (a + 1) * k + b) for a in range(3) for b in range(k - 1)], m, smooth=True); s.box(min(x, x - sg * .06), y - .70, 5.14, max(x, x - sg * .06), y + .70, 5.18, g)
     for sg, y, m, h in ((-1, 5.75, "brass_vase_01", .9), (1, 5.75, "brass_vase_03", .8), (1, 12.35, "brass_vase_01", .9), (-1, 15.65, "brass_vase_03", .8), (1, 18.95, "potted_plant_01", 1.5), (-1, 18.95, "potted_plant_01", 1.5)):
         s.put(m, sg * 4.35, y, 0, h=h, rz=y * 40)
-    s.world("#7f9fe0", .10, "moon"); s.lamp("moon", (X - .6, 8, 5.2), 70, "#8fb2ff", size=(2, 24), kind="AREA", to=(0, 8, 0)); s.lamp("moon", (0, 25.2, 5.4), 160, "#9dbcff", size=(2.8, 3.0), kind="AREA", to=(0, 14, 0))
+    s.world("#7f9fe0", .16, "moon"); s.lamp("moon", (X - .6, 8, 5.2), 190, "#8fb2ff", size=(2, 24), kind="AREA", to=(0, 8, 0)); s.lamp("moon", (0, 25.2, 5.4), 420, "#9dbcff", size=(2.8, 3.0), kind="AREA", to=(0, 14, 0))

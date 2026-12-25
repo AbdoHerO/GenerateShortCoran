@@ -387,6 +387,15 @@ def _tri(V, F, uv=None, **k):
     V = np.asarray(V, float); I = [(f[0], f[i], f[i + 1]) for f in F for i in range(1, len(f) - 1)]; I = np.array(I); n = np.cross(V[I[:, 1]] - V[I[:, 0]], V[I[:, 2]] - V[I[:, 0]]); N = np.zeros_like(V); [np.add.at(N, I[:, j], n) for j in range(3)]; N /= np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]; return dict(pos=V, nrm=N, uv=np.zeros((len(V), 2)) if uv is None else np.asarray(uv, float), idx=I, **k)
 
 
+def mark(s):
+    return len(s.layers.get("back", []))
+
+
+def beyond(s, n0, name="beyond"):
+    """What was built since mark() stands outside a window or a door: a layer of its own, so that frames and curtains keep clean edges when the camera moves."""
+    s.layers[name] = s.layers["back"][n0:]; del s.layers["back"][n0:]
+
+
 def lighter(s, model, ratio, above=30000):
     """Heavy models (trees: a million faces, several GB while they are drawn) with fewer faces, for things that stand far away. Call it once before s.put."""
     import bpy

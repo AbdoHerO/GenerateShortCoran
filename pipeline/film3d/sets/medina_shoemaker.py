@@ -10,7 +10,7 @@ SHOTS = {
     "shop": ((-1.12, -1.55, 1.56), (1.75, 1.05, 1.02), 46, 1.28),
     "inside": ((3.25, 1.78, 1.64), (.05, .50, 1.20), 52, 1.25),
     "bench": ((.92, .30, 1.42), (1.72, 1.15, .80), 36, 1.28),
-    "corner": ((.75, 5.6, .55), (-.35, -3.5, 1.35), 48, 1.25),
+    "corner": ((.15, 5.6, .66), (-.28, -3.5, 1.32), 46, 1.25),
 }
 PROBES = [(x, y) for x in (-.7, .6) for y in (-4.6, -3, -1.6, -.2, 1.2, 2.8, 4.4, 6)] + [(1.75, 1.0), (2.5, 1.0), (2.5, 1.7)]
 L, R, N, S_ = -1.35, 1.35, 9.0, -8.0
@@ -24,6 +24,8 @@ def build(s):
     carved_door(s, L - .06, -2.55, 1.3, 2.35, axis="y"); carved_door(s, L - .06, 3.7, 1.4, 2.3, axis="y"); lattice(s, -.5, .2, 2.9, 3.7, L + .02, wd, axis="y", pitch=.12, w=.015); s.box(L - .3, -.6, 2.8, L - .2, .3, 3.8, s.plain("dk", "#0b0806", .9))
     for y in (-2.55, 3.7):
         arch(s, L + .02, y, 1.36, 2.5, 1.9, 2.85, .08, "y", clay2, G, over=1.04)
+    # the south end: an arch and the wall of the next lane behind it (else the lane ends in a black hole)
+    arch(s, 0, -7.75, 1.9, 2.9, 2.72, 4.2, .4, "x", clay, G, over=1.04); s.box(-4, S_ - 1.95, 0, 4, S_ - 1.85, 4.2, clay2); s.box(-4, S_ - 1.86, 0, 4, S_ - 1.84, .85, low); carved_door(s, .15, S_ - 1.80, 1.1, 2.1)
     # east side: the shop, further on another shop and a door
     s.wall((R, S_), (R, -.05), 5.2, clay2, [(8 - 5.2, 8 - 3.9, 0, 2.3)]); s.wall((R, 2.2), (R, N), 5.2, clay, [(.7, 2.6, .55, 2.35)]); s.box(R, -.05, 2.42, R + .2, 2.2, 5.2, clay2); s.box(R - .02, S_, 0, R, -5.25, .85, low); s.box(R - .02, -3.85, 0, R, -.05, .85, low); s.box(R - .02, 2.2, 0, R, N, .55, low)
     carved_door(s, R + .06, -4.55, 1.3, 2.3, axis="y"); arch(s, R - .02, -4.55, 1.36, 2.45, 1.9, 2.8, .08, "y", clay, G, over=1.04)
@@ -69,7 +71,7 @@ def build(s):
         s.box(R - .34, 2.95, .55 + q * .0, R + .1, 4.75, .60, old) if q == 0 else s.put(("brass_pot_01", "brass_vase_01", "brass_vase_03", "brass_pot_02")[q - 1], R - .14, 3.05 + q * .33, .60, rz=q * 50, h=(.28, .34, .40, .26)[q - 1])
     s.box(R + .10, 2.6, .3, R + .2, 5.1, 2.7, s.plain("dk", "#0b0806", .9))
     # lanterns
-    b = s.plain("brass", "#a8792e", .32, 1.0); s.box(R - .55, -2.02, 2.92, R, -1.98, 2.96, s.plain("iron", "#17181b", .45, .6)); lantern(s, R - .50, -2.0, 2.36, "lantern", 46, chain=2.92, r=.13, h=.40); lantern(s, 0, 6.2, 2.32, "lantern", 26, chain=3.02, r=.13, h=.40)
+    b = s.plain("brass", "#a8792e", .32, 1.0); s.box(R - .55, -2.02, 2.92, R, -1.98, 2.96, s.plain("iron", "#17181b", .45, .6)); lantern(s, R - .50, -2.0, 2.36, "lantern", chain=2.92, r=.13, h=.40, light=False); s.lamp("lantern", (R - .50, -2.0, 2.24), 16, "#ffae5c", size=.08); lantern(s, 0, 6.2, 2.32, "lantern", chain=3.02, r=.13, h=.40, light=False); s.lamp("lantern", (0, 6.2, 2.20), 9, "#ffae5c", size=.08)
     s.box(-4, 13.0, 0, 4, 13.2, 6, clay2)
     s.world("#a9c6ee", 2.2, "sky", seen=1.4); s.lamp("sun", (0, 0, 0), 11, "#ffd49a", size=.55, kind="SUN", to=(.60, .30, -.95))
 

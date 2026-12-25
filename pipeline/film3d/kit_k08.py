@@ -16,7 +16,7 @@ rad = math.radians
 # ------------------------------------------------------------------ sand
 def _saw(u, k=.70, e=1.35):
     """The outline of a dune: a long back, a sharp crest, a short steep face (u = place in the wave)."""
-    u = u - np.floor(u); return np.where(u < k, (u / k) ** e, 1 - ((u - k) / (1 - k)) ** .92)
+    u = u - np.floor(u); return np.where(u < k, (u / k) ** e, 1 - np.clip((u - k) / (1 - k), 0, 1) ** .92)
 
 
 def dunes(X, Y, h=5.0, L=34.0, seed=1, turn=20.0):
@@ -49,7 +49,7 @@ def ring_field(s, f, mat, c=(0, 0), r0=.0, r1=260.0, n=420, k=300, a0=0.0, a1=36
 # ------------------------------------------------------------------ huts of corrugated iron
 def tin_mat(s, k=0):
     """Six old sheets: grey zinc, rust, faded paint."""
-    t = [("rusty_metal_sheet", "#c9c4ba"), ("corrugated_iron_02", "#d8d4cc"), ("rusty_metal_02", "#a98468"), ("rusty_metal_sheet", "#7fa3a6"), ("corrugated_iron_02", "#b98a62"), ("rusty_metal_sheet", "#a8b48c")][k % 6]; return s.pbr(t[0], 1.7, t[1], rough=.62, bump=.5, key=f"tin{k % 6}", metal=.25)
+    t = [("rusty_metal_sheet", "#e8e4dc"), ("corrugated_iron_02", "#ffffff"), ("rusty_metal_02", "#b7a08c"), ("rusty_metal_sheet", "#a9ccd0"), ("corrugated_iron_02", "#e0b890"), ("rusty_metal_sheet", "#d6dcc0")][k % 6]; return s.pbr(t[0], 1.7, t[1], rough=.62, bump=.5, key=f"tin{k % 6}", metal=.15, gain=1.25)
 
 
 def tin(s, p, q, h, seed=1, holes=(), z0=0.0, layer="back", w=.78, amp=.011, slope=0.0, inside=False, dark=1.0):
@@ -120,7 +120,7 @@ def plaster(s, tint="#efd9b0", size=2.4):
     return s.pbr("painted_plaster_wall", size, tint, key="pal" + tint)
 
 
-def polished(s, name="marblefloor", tex="marble_01", size=3.2, tint="#8a6a44", rough=.07, bump=.02):
+def polished(s, name="marblefloor", tex="marble_01", size=2.6, tint="#a88a66", rough=.07, bump=.02):
     """Stone so smooth that every lamp stands in it a second time."""
     return s.pbr(tex, size, tint, rough=rough, bump=bump, key=name)
 
@@ -149,9 +149,14 @@ def arcade(s, a0, a1, at, n, H, w=.78, hc=2.7, t=.42, axis="y", mat=None, trim=N
 
 def hall_lamp(s, x, y, z, group, power=30.0, r=.26, h=.62, chain=None, layer="back", col="#ffb465"):
     """A great pierced brass lamp with a tail and a small crown."""
-    lantern(s, x, y, z, group, power, col, r, h, None, layer, glass=("#ffc46a", "#ff9a44", "#ffd89a")); m = s.plain("brass", "#a8792e", .32, 1.0); lathe(s, [(.004, -.42), (.03, -.36), (.012, -.30), (.05, -.22), (.02, -.14), (.09, -.05), (.03, 0)], (x, y, z), m, layer, 12, "tail"); lathe(s, [(r * .5, h * 1.0), (r * .62, h * 1.10), (r * .20, h * 1.22), (.02, h * 1.36)], (x, y, z), m, layer, 12, "crown")
+    lantern(s, x, y, z, group, power, col, r, h, None, layer, glass=("#ffc46a", "#ff9a44", "#ffd89a"), light=False); s.lamp(group, (x, y, z - .52), power, col, size=.10); m = s.plain("brass", "#a8792e", .32, 1.0); lathe(s, [(.004, -.42), (.03, -.36), (.012, -.30), (.05, -.22), (.02, -.14), (.09, -.05), (.03, 0)], (x, y, z), m, layer, 12, "tail"); lathe(s, [(r * .5, h * 1.0), (r * .62, h * 1.10), (r * .20, h * 1.22), (.02, h * 1.36)], (x, y, z), m, layer, 12, "crown")
     if chain:
         s.box(x - .009, y - .009, z + h * 1.3, x + .009, y + .009, chain, m, layer, 0, "chain")
+
+
+def small_lamp(s, x, y, z, group, power=20.0, r=.14, h=.40, layer="back", col="#ffb465"):
+    """A small lantern that really lights the place: its lamp stands just below it (inside the panes it would stay shut in)."""
+    lantern(s, x, y, z, group, power, col, r, h, None, layer, light=False); s.lamp(group, (x, y, z - .12), power, col, size=.05)
 
 
 def star_fountain(s, x, y, layer="back", r=1.0, h=.34, group=None):
@@ -208,3 +213,105 @@ def weapons(s, x, y, layer="back"):
         n0 = len(s.layers[layer]); lathe(s, [(.001, .085), (.05, .075), (.07, .045), (.20, .030), (.24, .012), (.265, .022), (.27, .0), (.001, 0)], (0, 0, 0), s.pbr(textures("k03_cedar"), .3, "#e0b064", bump=1.0, key="shield", rough=.32, metal=.8), layer, 40, "shield")
         for o in s.layers[layer][n0:]:
             o.location = (x + .10, yy, 1.10); o.rotation_euler = (0, rad(90), 0)
+
+
+def lampion(s, x, y, z, group, layer="back", h=.24):
+    """A small oil lamp of glass and tin."""
+    t = s.plain("tin8", "#5d5a52", .5, .7); lathe(s, [(.001, 0), (.055, 0), (.06, .02), (.055, .065), (.02, .075), (.022, .09)], (x, y, z), t, layer, 20, "font"); o = lathe(s, [(.001, 0), (.009, .008), (.011, .022), (.005, .040), (.001, .052)], (x, y, z + .095), s.plain("none", "#000000"), layer, 8, "flame"); s.glow(o, group, "#ffbf6a", 26); lathe(s, [(.028, 0), (.036, .04), (.024, .10), (.02, .13)], (x, y, z + .088), s.glass(), layer, 20, "chimney")
+
+
+def bushes(s, pts, g, layer="back", seed=2):
+    """Low thorny desert bushes: (x, y, size)."""
+    from kit_k04 import fast, leaf_mat
+    r = np.random.default_rng(seed); V, F = [], []
+    for x, y, q in pts:
+        z = g(x, y)
+        for _ in range(420):
+            a, e = float(r.uniform(0, 6.283)), float(r.uniform(.25, 1.45)); l = q * float(r.uniform(.5, 1.05)); d = np.array([math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)]); b = np.array([x, y, z - .03]) + np.array([math.cos(a), math.sin(a), 0]) * q * .10; c = b + d * l * .6 + r.normal(0, .03, 3) * q; t = b + d * l + r.normal(0, .08, 3) * q; w = np.array([-math.sin(a), math.cos(a), 0]) * .006; n = len(V); V += [b - w, b + w, c + w * .8, c - w * .8, t, t]; F += [(n, n + 1, n + 2, n + 3), (n + 3, n + 2, n + 4, n + 5)]
+            for _ in range(3):
+                k = float(r.uniform(.35, 1)); m = b + (t - b) * k; h = r.normal(0, 1, 3); h /= np.linalg.norm(h); v = np.cross(h, d); n = len(V); V += [m, m + h * .022 + v * .006, m + h * .045, m + h * .022 - v * .006]; F.append((n, n + 1, n + 2, n + 3))
+    s.add(fast("bushes", V, F, leaf_mat(s, "thorn", "#7a7350", "#a0906a", trans=.1)), layer)
+
+
+def orange(s, x, y, z=0.0, h=2.9, seed=1, layer="back", fruit=26):
+    """A small round orange tree with fruit."""
+    from kit_k04 import oak
+    ob, size = oak(s, seed, h, h * .34, .07, 9000, .085, ("#24361c", "#4c6232"), "#6d5a44", .42, "orange"); s.put((ob, size), x, y, z, layer=layer); r = np.random.default_rng(seed); m = s.plain("fruit", "#d9772a", .45)
+    for _ in range(fruit):
+        a, e = r.uniform(0, 6.283), r.uniform(-.5, 1.2); R = h * .31 * r.uniform(.8, 1.05); lathe(s, [(.001, -.038), (.030, -.022), (.038, 0), (.030, .022), (.001, .038)], (x + R * math.cos(a) * math.cos(e), y + R * math.sin(a) * math.cos(e), z + h * .70 + R * .8 * math.sin(e)), m, layer, 10, "orange")
+
+
+def hedge(s, pts, h=.42, seed=1, layer="back"):
+    """A low cut hedge along the points."""
+    from kit_k04 import fast, leaf_mat
+    r = np.random.default_rng(seed); n = 420; V = []
+    for x, y in pts:
+        P = np.stack([x + r.uniform(-.24, .24, n), y + r.uniform(-.24, .24, n), r.uniform(.02, h, n)], -1); k = r.integers(0, 3, n); P[k == 0, 2] = h + r.normal(0, .015, (k == 0).sum()); P[k == 1, 0] = x + np.sign(P[k == 1, 0] - x) * (.25 + r.normal(0, .012, (k == 1).sum())); d = r.normal(0, 1, (n, 3)); d /= np.linalg.norm(d, axis=1)[:, None]; b = np.cross(d, r.normal(0, 1, (n, 3))); b /= np.linalg.norm(b, axis=1)[:, None]; V.append(np.stack([P - d * .028, P - b * .012, P + d * .028, P + b * .012], 1).reshape(-1, 3))
+    V = np.concatenate(V); s.add(fast("hedge", V, np.arange(len(V)).reshape(-1, 4), leaf_mat(s, "hedge", "#22341c", "#48603a", trans=.15)), layer)
+
+
+def eaves(s, x, y0, y1, z, side, layer="back"):
+    """The green tiled edge of a Moroccan roof along y; side = +1 / -1: towards which it falls."""
+    m = s.pbr("red_sandstone_wall", .5, "#3f7a5c", rough=.3, key="greentile", bump=.3); n = int((y1 - y0) / .17); V, F = [], []
+    for i in range(n):
+        y = y0 + i * .17; a = np.linspace(0, np.pi, 7); i0 = len(V)
+        for u, zz in ((0, .24), (.62, 0)):
+            V += [(x + side * u, y + .085 + .075 * math.cos(q), z + zz + .06 * math.sin(q)) for q in a]
+        F += [(i0 + j, i0 + j + 1, i0 + 8 + j, i0 + 7 + j) for j in range(6)]
+    from kit_k04 import fast
+    s.add(fast("eaves", V, F, m, True), layer); s.mesh("eavesbase", [(x, y0, z + .23), (x, y1, z + .23), (x + side * .62, y1, z - .01), (x + side * .62, y0, z - .01)], [(0, 1, 2, 3)], s.plain("eb", "#1d3a2c", .8), layer)
+
+
+def moonball(s, x, y, z, r, group="moon", strength=14.0, layer="back"):
+    """The moon as a pale disc with soft grey seas."""
+    import bpy
+    import stage
+    o = lathe(s, [(.001, -r)] + [(r * math.cos(a), r * math.sin(a)) for a in np.linspace(-1.4, 1.4, 20)] + [(.001, r)], (x, y, z), s.plain("none", "#000000"), layer, 40, "moon"); s.glow(o, group, "#dfe8f6", strength); return o
+
+
+def feast(s, y0, y1, z, r, layer="back", w=.70):
+    """Dishes on a long table: cone-lidded tajines, roast and rice on great plates, towers of fruit, honey cakes in rings, bowls, jugs, glasses."""
+    g = gold(s, .30); br = s.plain("brass", "#a8792e", .32, 1.0); cl = [s.pbr("clay_plaster", .5, c, key="taj" + c, rough=.32) for c in ("#b8562e", "#2f6d78", "#c99a3e", "#7a2f3a")]; wh = s.pbr(textures("k03_zellige"), .12, "#f2eee2", bump=.1, rough=.2, key="plz")
+    def heap(x, y, z0, R, H, q, col, n, seed, k=1.0):               # noqa: E306   a heap of small round things
+        gg = np.random.default_rng(seed)
+        for i in range(n):
+            u = i / n; a = i * 2.39996; rr = R * (1 - u) ** .5 * .95; hz = z0 + H * (1 - (rr / R) ** 1.6) * .92; lathe(s, [(.001, -q * k), (q * .72, -q * .7 * k), (q, 0), (q * .72, q * .7 * k), (.001, q * k)], (x + rr * math.cos(a), y + rr * math.sin(a), hz + q * .5), s.plain("f" + col[i % len(col)], col[i % len(col)], .42), layer, 9, "fruit", rz=float(gg.uniform(0, 360)))
+    def plate(x, y, R, m=None, h=.02):                              # noqa: E306
+        lathe(s, [(.001, 0), (R * .55, 0), (R * .96, h), (R, h + .006), (R * .94, h + .004), (R * .5, .008), (.001, .008)], (x, y, z), m or g, layer, 32, "plate")
+    def tajine(x, y, R, m, off=False):                              # noqa: E306
+        lathe(s, [(.001, 0), (R * .72, 0), (R, .055), (R * 1.03, .062), (R * .95, .062), (R * .7, .02), (.001, .02)], (x, y, z), m, layer, 32, "tajine")
+        if off:
+            heap(x, y, z + .035, R * .78, .075, .026, ("#8a4a22", "#c98a34", "#6f7a34", "#b5542a"), 34, int(abs(x * 97 + y * 31)), .8)
+        else:
+            lathe(s, [(R * .95, .062), (R * .80, .10), (R * .42, .20), (R * .20, .28), (R * .16, .30), (R * .22, .325), (R * .15, .35), (.001, .352)], (x, y, z), m, layer, 32, "lid")
+    def cakes(x, y, R, seed):                                       # noqa: E306   honey pastries in rings
+        plate(x, y, R); gg = np.random.default_rng(seed)
+        for k, (q, n) in enumerate(((.78, 12), (.50, 8), (.22, 4))):
+            for i in range(n):
+                a = i * 2 * math.pi / n + k * .3; c = ("#c98436", "#dba44e", "#a9642a")[int(gg.integers(0, 3))]; o = s.box(-.026, -.016, 0, .026, .016, .026, s.plain("cake" + c, c, .28), layer, .006, "cake"); o.location = (x + q * R * math.cos(a), y + q * R * math.sin(a), z + .014 + k * .016); o.rotation_euler = (0, 0, a + .8)
+    def stand(x, y, col, seed):                                     # noqa: E306   a golden foot bowl with a tower of fruit
+        lathe(s, [(.001, 0), (.075, 0), (.08, .012), (.02, .04), (.018, .13), (.06, .16), (.16, .20), (.175, .235), (.165, .235), (.05, .185), (.001, .18)], (x, y, z), g, layer, 32, "foot"); heap(x, y, z + .205, .15, .20, .034, col, 40, seed)
+    def jug(x, y):                                                  # noqa: E306
+        lathe(s, [(.001, 0), (.045, 0), (.05, .015), (.035, .03), (.075, .09), (.07, .15), (.028, .21), (.024, .27), (.034, .30), (.028, .30)], (x, y, z), br, layer, 24, "jug")
+    y, i = y0 + .62, 0; F = (("#c93a24", "#d8642c", "#a8281e"), ("#d98a2a", "#e0a23a"), ("#5b2a4a", "#3d2138", "#6f3a58"), ("#7e9a34", "#a5b448"))
+    while y < y1 - .4:
+        k = i % 4; sg = 1 if i % 2 else -1
+        if k == 0:
+            tajine(-.34, y, .17, cl[(i // 4) % 4]); cakes(.36, y + .05, .17, i + 1); stand(.02, y + .34, F[(i // 4) % 4], i)
+        elif k == 1:
+            plate(.30, y, .24, h=.03); heap(.30, y, z + .02, .19, .10, .018, ("#e6d8ae", "#dcc88e", "#e9dfc0"), 130, i, .7); heap(.30, y, z + .10, .08, .06, .032, ("#8a4a22", "#a35c2a"), 12, i + 3); jug(-.40, y + .16); s.put("food_pomegranate_01", -.30, y - .14, z, h=.075, rz=y * 90); s.put("food_pomegranate_01", -.40, y - .10, z, h=.07, rz=y * 40)
+        elif k == 2:
+            tajine(.33, y, .18, cl[(i // 4 + 1) % 4], True); cakes(-.34, y, .18, i + 1); stand(0, y + .30, F[(i // 4 + 2) % 4], i)
+        else:
+            plate(-.30, y, .21, wh, .03); heap(-.30, y, z + .02, .16, .08, .026, ("#5a3018", "#7a4424", "#432212"), 60, i, 1.4); tajine(.35, y + .10, .15, cl[(i // 4 + 2) % 4]); jug(.12, y - .22)
+        for q in (-.60, .60):
+            plate(q, y, .115, wh, .014); lathe(s, [(.001, 0), (.022, 0), (.030, .08), (.028, .08), (.020, .008), (.001, .008)], (q * .80, y + .17, z), s.plain("teaglass8", "#3f8f86", .12), layer, 18, "glass")
+        y += .62; i += 1
+
+
+def jewel(s, at, r, col, n=(0, -1, 0), layer="back"):
+    """A cut stone in a golden setting on a surface with the normal n."""
+    from mathutils import Vector
+    q = Vector(n).to_track_quat("Z", "Y").to_euler(); m = s.plain("jw" + col, col, .06)
+    for prof, mm, k in (([(r * 1.35, 0), (r * 1.30, r * .35), (r * 1.0, r * .45)], gold(s, .28), 16), ([(r * 1.02, r * .3), (r * .92, r * .62), (r * .5, r * .85), (.0001, r * .86)], m, 8)):
+        o = lathe(s, prof, (0, 0, 0), mm, layer, k, "jewel"); o.location = at; o.rotation_euler = q
