@@ -1296,7 +1296,7 @@
   {
    "at": 0.0,
    "set": "old_room",
-   "mood": "night",
+   "mood": "dim",
    "transition": "cut",
    "light": 0.3,
    "variant": {
@@ -1324,8 +1324,9 @@
     {
      "id": "ol",
      "kind": "oil_lamp",
-     "x": 690,
+     "x": 715,
      "y": 150,
+     "s": 0.6,
      "state": 0
     },
     {
@@ -1361,7 +1362,7 @@
     {
      "at": 0.2,
      "do": "light",
-     "to": 0.85,
+     "to": 1.0,
      "dur": 1.5
     },
     {
@@ -1790,9 +1791,9 @@
   {
    "at": 27.6,
    "set": "old_room",
-   "mood": "night",
+   "mood": "dim",
    "transition": "cut",
-   "light": 0.8,
+   "light": 0.95,
    "camera": {
     "shot": "full",
     "on": [
@@ -1818,8 +1819,9 @@
     {
      "id": "ol",
      "kind": "oil_lamp",
-     "x": 690,
+     "x": 715,
      "y": 150,
+     "s": 0.6,
      "state": 1
     },
     {
@@ -2293,9 +2295,10 @@
     {
      "id": "o1",
      "kind": "oil_lamp",
-     "x": 250,
+     "x": 225,
      "y": 150,
      "depth": 0.9,
+     "s": 0.55,
      "state": 1
     }
    ],
@@ -2352,7 +2355,7 @@
    "set": "mosque_out",
    "mood": "night",
    "transition": "dip",
-   "light": 0.6,
+   "light": 0.8,
    "camera": {
     "shot": "full",
     "side": -0.4,
@@ -2364,7 +2367,7 @@
      "id": "ln",
      "kind": "lantern",
      "x": 860,
-     "y": 470,
+     "y": 600,
      "state": 0.9
     },
     {
@@ -2436,16 +2439,16 @@
      "dir": 1
     },
     "W": {
-     "x": 930,
-     "dir": -1,
-     "depth": 0.8
+     "x": 800,
+     "dir": 1,
+     "depth": 1.2
     }
    },
    "props": [
     {
      "id": "bs",
      "kind": "basket",
-     "x": 900,
+     "x": -120,
      "y": 0,
      "depth": 0.3,
      "state": 1
@@ -2454,7 +2457,7 @@
      "id": "ln",
      "kind": "lantern",
      "x": 860,
-     "y": 470,
+     "y": 600,
      "state": 0
     }
    ],
@@ -2469,15 +2472,15 @@
      "at": 67.4,
      "do": "walk_to",
      "who": "H1",
-     "x": 640,
+     "x": 560,
      "dur": 5.2
     },
     {
-     "at": 68.6,
+     "at": 67.5,
      "do": "walk_to",
      "who": "W",
-     "x": 700,
-     "dur": 2.4
+     "x": 1180,
+     "dur": 4.6
     },
     {
      "at": 69.2,
@@ -2497,9 +2500,9 @@
   {
    "at": 73.0,
    "set": "old_room",
-   "mood": "night",
+   "mood": "dim",
    "transition": "dip",
-   "light": 0.75,
+   "light": 0.9,
    "camera": {
     "shot": "close",
     "on": "ol",
@@ -2516,8 +2519,9 @@
     {
      "id": "ol",
      "kind": "oil_lamp",
-     "x": 690,
+     "x": 715,
      "y": 150,
+     "s": 0.6,
      "state": 1
     },
     {
@@ -2562,6 +2566,12 @@
      "do": "light",
      "to": 0.42,
      "dur": 1
+    },
+    {
+     "at": 74.9,
+     "do": "mood",
+     "to": "night",
+     "dur": 1.2
     },
     {
      "at": 76.2,
@@ -3182,16 +3192,16 @@
    },
    "cast": {
     "P": {
-     "x": 420,
+     "x": 440,
      "dir": 1
     },
     "H1": {
-     "x": 130,
+     "x": 250,
      "dir": 1,
-     "depth": 1.4
+     "depth": 1.3
     },
     "H2": {
-     "x": -90,
+     "x": 90,
      "dir": 1,
      "depth": 1.8
     },
@@ -3223,9 +3233,9 @@
     {
      "id": "cm",
      "kind": "camel",
-     "x": 220,
+     "x": -170,
      "y": 0,
-     "depth": 0.8
+     "depth": 2.2
     },
     {
      "id": "k1",
@@ -3448,7 +3458,22 @@
     "side": -0.2,
     "drift": "none"
    },
-   "cast": {},
+   "cast": {
+    "R1": {
+     "x": 830,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 56,
+     "depth": 7.02
+    },
+    "R2": {
+     "x": 1070,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 56,
+     "depth": 7.02
+    }
+   },
    "props": [
     {
      "id": "rc",
@@ -3466,25 +3491,28 @@
      "id": "k0",
      "kind": "camel",
      "x": 820,
-     "y": -250,
-     "depth": 7.5,
-     "s": 0.7
+     "y": -320,
+     "depth": 7,
+     "s": 1,
+     "dir": 1
     },
     {
      "id": "k1",
      "kind": "camel",
-     "x": 990,
-     "y": -250,
-     "depth": 7.5,
-     "s": 0.7
+     "x": 1060,
+     "y": -320,
+     "depth": 7,
+     "s": 1,
+     "dir": 1
     },
     {
      "id": "k2",
      "kind": "camel",
-     "x": 1160,
-     "y": -250,
-     "depth": 7.5,
-     "s": 0.7
+     "x": 1300,
+     "y": -320,
+     "depth": 7,
+     "s": 1,
+     "dir": 1
     }
    ],
    "beats": [
@@ -3493,27 +3521,6 @@
      "do": "fx",
      "kind": "dust",
      "dur": 3.2
-    },
-    {
-     "at": 134.7,
-     "do": "move",
-     "id": "k0",
-     "x": 1250,
-     "dur": 5.5
-    },
-    {
-     "at": 134.7,
-     "do": "move",
-     "id": "k1",
-     "x": 1420,
-     "dur": 5.5
-    },
-    {
-     "at": 134.7,
-     "do": "move",
-     "id": "k2",
-     "x": 1590,
-     "dur": 5.5
     },
     {
      "at": 136.3,
@@ -3527,6 +3534,36 @@
      "do": "light",
      "to": 0.72,
      "dur": 1.5
+    },
+    {
+     "at": 137.0,
+     "do": "hide",
+     "id": "k0",
+     "dur": 1.1
+    },
+    {
+     "at": 137.0,
+     "do": "hide",
+     "id": "k1",
+     "dur": 1.1
+    },
+    {
+     "at": 137.0,
+     "do": "hide",
+     "id": "k2",
+     "dur": 1.1
+    },
+    {
+     "at": 137.0,
+     "do": "hide",
+     "who": "R1",
+     "dur": 1.1
+    },
+    {
+     "at": 137.0,
+     "do": "hide",
+     "who": "R2",
+     "dur": 1.1
     }
    ]
   },
@@ -3909,11 +3946,11 @@
    "set": "pit",
    "mood": "night",
    "transition": "cut",
-   "light": 1.1,
+   "light": 1.25,
    "variant": {
     "lid": [
      1,
-     0,
+     0.12,
      163.35,
      1.0
     ]
@@ -3987,7 +4024,7 @@
     {
      "at": 163.5,
      "do": "light",
-     "to": 0.95,
+     "to": 1.05,
      "dur": 1
     },
     {
@@ -4005,6 +4042,12 @@
      "who": "P",
      "g": "look_up",
      "dur": 2.4
+    },
+    {
+     "at": 165.6,
+     "do": "mood",
+     "to": "cold",
+     "dur": 1
     },
     {
      "at": 166.7,
@@ -4040,12 +4083,9 @@
    "set": "pit",
    "mood": "night",
    "transition": "dip",
-   "light": 0.7,
+   "light": 0.9,
    "variant": {
-    "lid": [
-     0.05,
-     0
-    ],
+    "lid": 0.12,
     "marks": [
      0,
      36,
@@ -4100,6 +4140,12 @@
    "beats": [
     {
      "at": 170.1,
+     "do": "mood",
+     "to": "dawn",
+     "dur": 0.6
+    },
+    {
+     "at": 170.1,
      "do": "light",
      "to": 1.15,
      "dur": 0.5
@@ -4121,7 +4167,13 @@
     {
      "at": 170.9,
      "do": "light",
-     "to": 0.65,
+     "to": 1.0,
+     "dur": 0.5
+    },
+    {
+     "at": 171.0,
+     "do": "mood",
+     "to": "dusk",
      "dur": 0.5
     },
     {
@@ -4134,7 +4186,13 @@
     {
      "at": 171.6,
      "do": "light",
-     "to": 1.15,
+     "to": 0.9,
+     "dur": 0.5
+    },
+    {
+     "at": 171.65,
+     "do": "mood",
+     "to": "night",
      "dur": 0.5
     },
     {
@@ -4146,8 +4204,14 @@
     },
     {
      "at": 172.3,
+     "do": "mood",
+     "to": "dawn",
+     "dur": 0.5
+    },
+    {
+     "at": 172.3,
      "do": "light",
-     "to": 0.65,
+     "to": 1.15,
      "dur": 0.5
     },
     {
@@ -4160,8 +4224,14 @@
     },
     {
      "at": 173.0,
+     "do": "mood",
+     "to": "dusk",
+     "dur": 0.5
+    },
+    {
+     "at": 173.0,
      "do": "light",
-     "to": 1.15,
+     "to": 1.05,
      "dur": 0.5
     },
     {
@@ -4172,9 +4242,15 @@
      "dur": 1.2
     },
     {
+     "at": 173.75,
+     "do": "mood",
+     "to": "night",
+     "dur": 0.6
+    },
+    {
      "at": 173.8,
      "do": "light",
-     "to": 0.8,
+     "to": 0.85,
      "dur": 0.6
     }
    ]
@@ -4283,11 +4359,11 @@
   {
    "at": 181.85,
    "set": "pit",
-   "mood": "night",
+   "mood": "cold",
    "transition": "dip",
-   "light": 0.95,
+   "light": 1.1,
    "variant": {
-    "lid": 0,
+    "lid": 0.12,
     "marks": 36
    },
    "fear": 0.12,
@@ -4368,12 +4444,12 @@
   {
    "at": 187.75,
    "set": "pit",
-   "mood": "night",
+   "mood": "cold",
    "transition": "cut",
-   "light": 0.9,
+   "light": 1.05,
    "variant": {
     "lid": [
-     0,
+     0.12,
      1,
      187.8,
      1.2
@@ -4429,8 +4505,14 @@
     {
      "at": 187.85,
      "do": "light",
-     "to": 1.2,
+     "to": 1.15,
      "dur": 1
+    },
+    {
+     "at": 187.9,
+     "do": "mood",
+     "to": "day",
+     "dur": 1.3
     },
     {
      "at": 188.0,
@@ -4462,7 +4544,7 @@
      "at": 189.31,
      "do": "walk_to",
      "who": "P",
-     "x": 310,
+     "x": 400,
      "dur": 0.6
     },
     {
@@ -4513,7 +4595,7 @@
      "at": 193.5,
      "do": "walk_to",
      "who": "B",
-     "x": 720,
+     "x": 700,
      "dur": 0.9
     },
     {
@@ -4527,28 +4609,28 @@
      "do": "shot",
      "shot": "medium",
      "on": "B",
-     "side": -0.25,
+     "side": -0.2,
      "drift": "in"
     },
     {
-     "at": 195.0,
+     "at": 194.7,
      "do": "gesture",
      "who": "B",
      "g": "look_up",
-     "dur": 1.4
+     "dur": 1.0
     }
    ]
   },
   {
    "at": 196.6,
    "set": "pit",
-   "mood": "night",
+   "mood": "day",
    "transition": "cut",
-   "light": 1.2,
+   "light": 1.15,
    "variant": {
     "lid": [
      1,
-     0,
+     0.12,
      196.9,
      1.1
     ],
@@ -4562,11 +4644,11 @@
    },
    "cast": {
     "P": {
-     "x": 310,
+     "x": 400,
      "dir": 1
     },
     "B": {
-     "x": 720,
+     "x": 700,
      "dir": -1
     }
    },
@@ -4605,7 +4687,7 @@
     {
      "at": 197.0,
      "do": "light",
-     "to": 1.0,
+     "to": 1.1,
      "dur": 1
     },
     {
@@ -4616,11 +4698,17 @@
      "dur": 1.2
     },
     {
+     "at": 197.1,
+     "do": "mood",
+     "to": "cold",
+     "dur": 1.2
+    },
+    {
      "at": 198.3,
      "do": "walk_to",
      "who": "P",
-     "x": 500,
-     "dur": 1.3
+     "x": 470,
+     "dur": 1.1
     },
     {
      "at": 200.1,
@@ -4697,27 +4785,30 @@
   {
    "at": 207.05,
    "set": "pit",
-   "mood": "night",
+   "mood": "cold",
    "transition": "cut",
-   "light": 1.05,
+   "light": 1.15,
    "variant": {
-    "lid": 0,
+    "lid": 0.12,
     "marks": 36
    },
    "fear": 0.12,
    "camera": {
-    "shot": "medium",
-    "on": "P",
+    "shot": "full",
+    "on": [
+     "st",
+     "P"
+    ],
     "side": 0.3,
     "drift": "in"
    },
    "cast": {
     "P": {
-     "x": 590,
+     "x": 620,
      "dir": -1
     },
     "B": {
-     "x": 780,
+     "x": 800,
      "dir": -1
     }
    },
@@ -4754,10 +4845,19 @@
     {
      "at": 208.5,
      "do": "shot",
-     "shot": "close",
-     "on": "st",
+     "shot": "medium",
+     "on": [
+      "st",
+      "P"
+     ],
      "side": -0.2,
      "drift": "in"
+    },
+    {
+     "at": 208.9,
+     "do": "counter",
+     "n": 2000,
+     "dur": 1.9
     },
     {
      "at": 209.4,
@@ -4860,11 +4960,11 @@
   {
    "at": 217.1,
    "set": "pit",
-   "mood": "night",
+   "mood": "dusk",
    "transition": "cut",
-   "light": 1.05,
+   "light": 1.1,
    "variant": {
-    "lid": 0,
+    "lid": 0.12,
     "marks": 36
    },
    "fear": 0.12,
@@ -4947,22 +5047,23 @@
      "dur": 1.8
     },
     {
-     "at": 221.2,
-     "do": "shot",
-     "shot": "close",
-     "on": [
-      "st",
-      "so"
-     ],
-     "side": 0,
-     "drift": "in"
-    },
-    {
      "at": 221.3,
      "do": "move",
      "id": "so",
      "x": 620,
      "dur": 0.8
+    },
+    {
+     "at": 221.4,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "so",
+      "B"
+     ],
+     "side": 0.1,
+     "drift": "in",
+     "angle": "low"
     },
     {
      "at": 222.9,
@@ -4976,11 +5077,11 @@
   {
    "at": 224.45,
    "set": "pit",
-   "mood": "night",
+   "mood": "dusk",
    "transition": "cut",
-   "light": 1.0,
+   "light": 1.05,
    "variant": {
-    "lid": 0,
+    "lid": 0.12,
     "marks": 36
    },
    "fear": 0.2,
@@ -5100,6 +5201,12 @@
      "drift": "in"
     },
     {
+     "at": 233.9,
+     "do": "mood",
+     "to": "dim",
+     "dur": 1.4
+    },
+    {
      "at": 233.95,
      "do": "gesture",
      "who": "B",
@@ -5109,19 +5216,19 @@
     {
      "at": 234.2,
      "do": "light",
-     "to": 0.8,
-     "dur": 1.4
+     "to": 0.9,
+     "dur": 1.2
     }
    ]
   },
   {
    "at": 235.95,
    "set": "pit",
-   "mood": "night",
+   "mood": "dim",
    "transition": "cut",
-   "light": 1.0,
+   "light": 1.15,
    "variant": {
-    "lid": 0,
+    "lid": 0.12,
     "marks": 36
    },
    "fear": 0.12,
@@ -5221,18 +5328,21 @@
   {
    "at": 243.5,
    "set": "pit",
-   "mood": "night",
+   "mood": "dim",
    "transition": "cut",
-   "light": 1.05,
+   "light": 1.15,
    "variant": {
-    "lid": 0,
+    "lid": 0.12,
     "marks": 36
    },
    "fear": 0.12,
    "camera": {
-    "shot": "close",
-    "on": "so",
-    "side": 0.2,
+    "shot": "medium",
+    "on": [
+     "st",
+     "B"
+    ],
+    "side": 0.1,
     "drift": "none"
    },
    "cast": {
@@ -5307,8 +5417,7 @@
     {
      "at": 247.9,
      "do": "shot",
-     "shot": "close",
-     "on": "st",
+     "shot": "wide",
      "side": 0.2,
      "drift": "in"
     },
@@ -5414,11 +5523,11 @@
   {
    "at": 257.6,
    "set": "pit",
-   "mood": "night",
+   "mood": "cold",
    "transition": "light",
-   "light": 1.0,
+   "light": 1.1,
    "variant": {
-    "lid": 0,
+    "lid": 0.12,
     "marks": 36
    },
    "fear": 0.12,
@@ -5573,11 +5682,11 @@
   {
    "at": 270.12,
    "set": "pit",
-   "mood": "night",
+   "mood": "cold",
    "transition": "cut",
-   "light": 1.0,
+   "light": 1.1,
    "variant": {
-    "lid": 0,
+    "lid": 0.12,
     "marks": 36
    },
    "fear": 0.12,
@@ -5659,12 +5768,12 @@
   {
    "at": 273.5,
    "set": "pit",
-   "mood": "night",
+   "mood": "cold",
    "transition": "cut",
-   "light": 0.95,
+   "light": 1.05,
    "variant": {
     "lid": [
-     0,
+     0.12,
      1,
      273.55,
      1.0
@@ -5728,8 +5837,14 @@
     {
      "at": 273.6,
      "do": "light",
-     "to": 1.2,
+     "to": 1.15,
      "dur": 0.9
+    },
+    {
+     "at": 273.65,
+     "do": "mood",
+     "to": "day",
+     "dur": 1.1
     },
     {
      "at": 273.8,
@@ -5818,8 +5933,8 @@
    "set": "palace",
    "mood": "dim",
    "transition": "dip",
-   "light": 0.8,
-   "fear": 0.15,
+   "light": 1.0,
+   "fear": 0.1,
    "camera": {
     "shot": "wide",
     "side": -0.3,
@@ -5846,12 +5961,23 @@
      "depth": 1
     },
     {
-     "id": "sc",
-     "kind": "scroll",
-     "x": 700,
+     "id": "bg",
+     "kind": "bag",
+     "x": 655,
      "y": 150,
      "depth": 0.9,
-     "state": 0
+     "s": 0.8,
+     "state": 0.9
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "x": 790,
+     "y": 150,
+     "depth": 0.85,
+     "s": 0.7,
+     "state": 0,
+     "hidden": true
     },
     {
      "id": "s1h",
@@ -5866,14 +5992,6 @@
      "x": 1290,
      "y": 0,
      "depth": 1.4
-    },
-    {
-     "id": "ol",
-     "kind": "oil_lamp",
-     "x": 770,
-     "y": 150,
-     "depth": 0.9,
-     "state": 1
     }
    ],
    "beats": [
@@ -5881,7 +5999,7 @@
      "at": 282.0,
      "do": "walk_to",
      "who": "P",
-     "x": 890,
+     "x": 900,
      "dur": 2.0
     },
     {
@@ -5910,11 +6028,11 @@
   {
    "at": 285.9,
    "set": "pit",
-   "mood": "night",
+   "mood": "dusk",
    "transition": "cut",
-   "light": 0.95,
+   "light": 1.05,
    "variant": {
-    "lid": 0,
+    "lid": 0.12,
     "marks": 36
    },
    "fear": 0.12,
@@ -5977,15 +6095,15 @@
    "set": "palace",
    "mood": "dim",
    "transition": "cut",
-   "light": 0.85,
-   "fear": 0.15,
+   "light": 1.05,
+   "fear": 0.1,
    "camera": {
-    "shot": "full",
+    "shot": "medium",
     "on": [
-     "L",
-     "P"
+     "bg",
+     "pu"
     ],
-    "side": 0.25,
+    "side": 0.1,
     "drift": "in"
    },
    "cast": {
@@ -5996,7 +6114,7 @@
      "seat": 62
     },
     "P": {
-     "x": 890,
+     "x": 900,
      "dir": -1
     }
    },
@@ -6009,12 +6127,23 @@
      "depth": 1
     },
     {
-     "id": "sc",
-     "kind": "scroll",
-     "x": 700,
+     "id": "bg",
+     "kind": "bag",
+     "x": 655,
      "y": 150,
      "depth": 0.9,
-     "state": 1
+     "s": 0.8,
+     "state": 0.9
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "x": 790,
+     "y": 150,
+     "depth": 0.85,
+     "s": 0.7,
+     "state": 0,
+     "hidden": true
     },
     {
      "id": "s1h",
@@ -6029,54 +6158,41 @@
      "x": 1290,
      "y": 0,
      "depth": 1.4
-    },
-    {
-     "id": "ol",
-     "kind": "oil_lamp",
-     "x": 770,
-     "y": 150,
-     "depth": 0.9,
-     "state": 1
     }
    ],
    "beats": [
     {
-     "at": 288.7,
-     "do": "talk",
-     "who": "P",
-     "dur": 1.4
+     "at": 288.75,
+     "do": "show",
+     "id": "pu",
+     "dur": 0.4
     },
     {
      "at": 288.9,
+     "do": "fx",
+     "kind": "glow",
+     "dur": 1.4
+    },
+    {
+     "at": 290.2,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "L",
+      "P"
+     ],
+     "side": 0.25,
+     "drift": "in"
+    },
+    {
+     "at": 290.4,
      "do": "gesture",
      "who": "P",
      "g": "open",
      "dur": 1.2
     },
     {
-     "at": 290.9,
-     "do": "gesture",
-     "who": "P",
-     "g": "point",
-     "dur": 1.4
-    },
-    {
-     "at": 291.4,
-     "do": "shot",
-     "shot": "medium",
-     "on": "L",
-     "side": -0.3,
-     "drift": "in"
-    },
-    {
-     "at": 291.6,
-     "do": "gesture",
-     "who": "L",
-     "g": "think",
-     "dur": 1.6
-    },
-    {
-     "at": 293.5,
+     "at": 292.4,
      "do": "shot",
      "shot": "medium",
      "on": "P",
@@ -6085,14 +6201,29 @@
      "angle": "low"
     },
     {
-     "at": 293.8,
+     "at": 292.6,
      "do": "gesture",
      "who": "P",
      "g": "chest",
      "dur": 1.5
     },
     {
-     "at": 295.5,
+     "at": 294.2,
+     "do": "gesture",
+     "who": "P",
+     "g": "point",
+     "dur": 1.0
+    },
+    {
+     "at": 295.2,
+     "do": "shot",
+     "shot": "close",
+     "on": "P",
+     "side": 0.3,
+     "drift": "in"
+    },
+    {
+     "at": 295.6,
      "do": "gesture",
      "who": "P",
      "g": "sad",
@@ -6105,7 +6236,7 @@
    "set": "old_town",
    "mood": "night",
    "transition": "cut",
-   "light": 0.62,
+   "light": 0.75,
    "camera": {
     "shot": "medium",
     "on": "A",
@@ -6157,12 +6288,15 @@
    "set": "palace",
    "mood": "dim",
    "transition": "cut",
-   "light": 0.85,
-   "fear": 0.15,
+   "light": 1.05,
+   "fear": 0.1,
    "camera": {
-    "shot": "close",
-    "on": "sc",
-    "side": 0.2,
+    "shot": "medium",
+    "on": [
+     "bg",
+     "pu"
+    ],
+    "side": -0.1,
     "drift": "in"
    },
    "cast": {
@@ -6173,7 +6307,7 @@
      "seat": 62
     },
     "P": {
-     "x": 890,
+     "x": 900,
      "dir": -1
     }
    },
@@ -6186,12 +6320,23 @@
      "depth": 1
     },
     {
-     "id": "sc",
-     "kind": "scroll",
-     "x": 700,
+     "id": "bg",
+     "kind": "bag",
+     "x": 655,
      "y": 150,
      "depth": 0.9,
-     "state": 1
+     "s": 0.8,
+     "state": 0.9
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "x": 790,
+     "y": 150,
+     "depth": 0.85,
+     "s": 0.7,
+     "state": 0,
+     "hidden": false
     },
     {
      "id": "s1h",
@@ -6206,26 +6351,31 @@
      "x": 1290,
      "y": 0,
      "depth": 1.4
-    },
-    {
-     "id": "ol",
-     "kind": "oil_lamp",
-     "x": 770,
-     "y": 150,
-     "depth": 0.9,
-     "state": 1
     }
    ],
    "beats": [
     {
-     "at": 299.7,
+     "at": 299.8,
      "do": "gesture",
-     "who": "L",
-     "g": "write",
-     "dur": 1.2
+     "who": "P",
+     "g": "reach",
+     "dur": 2.2
     },
     {
      "at": 300.9,
+     "do": "move",
+     "id": "pu",
+     "x": 742,
+     "dur": 0.8
+    },
+    {
+     "at": 301.7,
+     "do": "fx",
+     "kind": "sparkle",
+     "dur": 1
+    },
+    {
+     "at": 302.4,
      "do": "shot",
      "shot": "full",
      "on": [
@@ -6236,49 +6386,177 @@
      "drift": "in"
     },
     {
-     "at": 301.0,
-     "do": "gesture",
-     "who": "P",
-     "g": "point",
-     "dur": 1.4
+     "at": 302.8,
+     "do": "counter",
+     "n": 2050,
+     "dur": 1.9
     },
     {
-     "at": 302.5,
+     "at": 303.0,
      "do": "gesture",
      "who": "P",
      "g": "chest",
      "dur": 1.6
+    }
+   ]
+  },
+  {
+   "at": 305.0,
+   "set": "old_town",
+   "mood": "dusk",
+   "transition": "light",
+   "light": 0.95,
+   "extras": 2,
+   "camera": {
+    "shot": "wide",
+    "side": 0.25,
+    "drift": "left"
+   },
+   "cast": {
+    "A": {
+     "x": 350,
+     "dir": 1
+    },
+    "B": {
+     "x": 1010,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "dr",
+     "kind": "door",
+     "x": 170,
+     "y": 0,
+     "depth": 1,
+     "state": 1
     },
     {
-     "at": 304.0,
-     "do": "gesture",
-     "who": "L",
-     "g": "write",
-     "dur": 1.4
-    },
+     "id": "ln",
+     "kind": "lantern",
+     "x": 300,
+     "y": 470,
+     "state": 0.8
+    }
+   ],
+   "beats": [
     {
-     "at": 305.9,
-     "do": "shot",
-     "shot": "medium",
-     "on": "P",
-     "side": 0.35,
-     "drift": "in"
+     "at": 305.05,
+     "do": "walk_to",
+     "who": "B",
+     "x": 590,
+     "dur": 1.7
     },
     {
      "at": 306.2,
      "do": "gesture",
-     "who": "P",
-     "g": "beckon",
-     "dur": 1.3
+     "who": "A",
+     "g": "startle",
+     "dur": 0.8
     },
     {
-     "at": 307.8,
+     "at": 306.9,
+     "do": "shot",
+     "shot": "full",
+     "on": [
+      "A",
+      "B"
+     ],
+     "side": -0.2,
+     "drift": "in"
+    },
+    {
+     "at": 307.0,
      "do": "talk",
-     "who": "P",
-     "dur": 1.6
+     "who": "B",
+     "dur": 1.5
     },
     {
-     "at": 309.6,
+     "at": 307.2,
+     "do": "gesture",
+     "who": "B",
+     "g": "open",
+     "dur": 1.3
+    }
+   ]
+  },
+  {
+   "at": 308.95,
+   "set": "palace",
+   "mood": "dim",
+   "transition": "light",
+   "light": 1.05,
+   "fear": 0.1,
+   "camera": {
+    "shot": "medium",
+    "on": "P",
+    "side": 0.35,
+    "drift": "in"
+   },
+   "cast": {
+    "L": {
+     "x": 540,
+     "dir": 1,
+     "pose": "sit",
+     "seat": 62
+    },
+    "P": {
+     "x": 900,
+     "dir": -1
+    }
+   },
+   "props": [
+    {
+     "id": "tb",
+     "kind": "table",
+     "x": 700,
+     "y": 0,
+     "depth": 1
+    },
+    {
+     "id": "bg",
+     "kind": "bag",
+     "x": 655,
+     "y": 150,
+     "depth": 0.9,
+     "s": 0.8,
+     "state": 0.9
+    },
+    {
+     "id": "pu",
+     "kind": "purse",
+     "x": 742,
+     "y": 150,
+     "depth": 0.85,
+     "s": 0.7,
+     "state": 0,
+     "hidden": false
+    },
+    {
+     "id": "s1h",
+     "kind": "shield",
+     "x": 1180,
+     "y": 0,
+     "depth": 1.2
+    },
+    {
+     "id": "s2h",
+     "kind": "shield",
+     "x": 1290,
+     "y": 0,
+     "depth": 1.4
+    }
+   ],
+   "beats": [
+    {
+     "at": 309.1,
+     "do": "gesture",
+     "who": "P",
+     "g": "chest",
+     "dur": 1.2
+    },
+    {
+     "at": 310.45,
      "do": "shot",
      "shot": "close",
      "on": "L",
@@ -6286,20 +6564,20 @@
      "drift": "in"
     },
     {
-     "at": 309.8,
+     "at": 310.6,
      "do": "gesture",
      "who": "L",
      "g": "think",
      "dur": 1.7
     },
     {
-     "at": 311.8,
+     "at": 312.3,
      "do": "pose",
      "who": "L",
      "p": "stand"
     },
     {
-     "at": 312.0,
+     "at": 312.5,
      "do": "shot",
      "shot": "full",
      "on": [
@@ -6342,9 +6620,9 @@
   {
    "at": 316.15,
    "set": "pit",
-   "mood": "night",
+   "mood": "day",
    "transition": "dip",
-   "light": 1.15,
+   "light": 1.12,
    "variant": {
     "lid": 1,
     "marks": 36
@@ -6524,9 +6802,9 @@
   {
    "at": 329.85,
    "set": "pit",
-   "mood": "night",
+   "mood": "day",
    "transition": "cut",
-   "light": 1.1,
+   "light": 1.12,
    "variant": {
     "lid": 1,
     "marks": 36
@@ -6679,13 +6957,13 @@
   {
    "at": 341.0,
    "set": "pit",
-   "mood": "night",
+   "mood": "day",
    "transition": "cut",
    "light": 1.1,
    "variant": {
     "lid": [
      1,
-     0,
+     0.12,
      341.05,
      1.0
     ],
@@ -6736,9 +7014,15 @@
      "dur": 1.3
     },
     {
+     "at": 341.1,
+     "do": "mood",
+     "to": "cold",
+     "dur": 1.1
+    },
+    {
      "at": 341.2,
      "do": "light",
-     "to": 0.75,
+     "to": 1.0,
      "dur": 1
     },
     {
@@ -6755,9 +7039,9 @@
    "set": "pit",
    "mood": "night",
    "transition": "dip",
-   "light": 0.7,
+   "light": 0.9,
    "variant": {
-    "lid": 0,
+    "lid": 0.12,
     "marks": [
      36,
      42,
@@ -6806,33 +7090,51 @@
    "beats": [
     {
      "at": 343.2,
+     "do": "mood",
+     "to": "dawn",
+     "dur": 0.45
+    },
+    {
+     "at": 343.2,
      "do": "light",
      "to": 1.15,
-     "dur": 0.35
+     "dur": 0.4
     },
     {
-     "at": 343.6,
-     "do": "light",
-     "to": 0.7,
-     "dur": 0.35
+     "at": 343.75,
+     "do": "mood",
+     "to": "dusk",
+     "dur": 0.45
     },
     {
-     "at": 344.0,
-     "do": "light",
-     "to": 1.15,
-     "dur": 0.35
+     "at": 344.3,
+     "do": "mood",
+     "to": "night",
+     "dur": 0.45
     },
     {
-     "at": 344.4,
+     "at": 344.3,
      "do": "light",
-     "to": 0.7,
-     "dur": 0.35
+     "to": 0.95,
+     "dur": 0.4
     },
     {
-     "at": 344.8,
+     "at": 344.85,
+     "do": "mood",
+     "to": "dawn",
+     "dur": 0.45
+    },
+    {
+     "at": 344.9,
      "do": "light",
-     "to": 1.0,
-     "dur": 0.5
+     "to": 1.1,
+     "dur": 0.4
+    },
+    {
+     "at": 345.4,
+     "do": "mood",
+     "to": "dusk",
+     "dur": 0.6
     },
     {
      "at": 345.8,
@@ -6859,17 +7161,21 @@
     {
      "at": 349.4,
      "do": "shot",
-     "shot": "close",
-     "on": "so",
+     "shot": "medium",
+     "on": [
+      "st",
+      "P"
+     ],
      "side": 0.2,
-     "drift": "in"
+     "drift": "in",
+     "angle": "high"
     },
     {
-     "at": 350.2,
+     "at": 349.8,
      "do": "gesture",
      "who": "P",
-     "g": "reach",
-     "dur": 1.0
+     "g": "point",
+     "dur": 1.2
     },
     {
      "at": 351.3,
@@ -6877,6 +7183,12 @@
      "shot": "wide",
      "side": 0.2,
      "drift": "out"
+    },
+    {
+     "at": 351.4,
+     "do": "mood",
+     "to": "night",
+     "dur": 1.2
     },
     {
      "at": 351.5,
@@ -6891,9 +7203,9 @@
    "set": "pit",
    "mood": "night",
    "transition": "dip",
-   "light": 0.65,
+   "light": 0.9,
    "variant": {
-    "lid": 0,
+    "lid": 0.12,
     "marks": [
      42,
      51,
@@ -6948,39 +7260,51 @@
    ],
    "beats": [
     {
+     "at": 353.15,
+     "do": "mood",
+     "to": "dawn",
+     "dur": 0.35
+    },
+    {
      "at": 353.2,
      "do": "light",
-     "to": 1.1,
+     "to": 1.15,
      "dur": 0.3
     },
     {
      "at": 353.55,
-     "do": "light",
-     "to": 0.65,
-     "dur": 0.3
+     "do": "mood",
+     "to": "dusk",
+     "dur": 0.35
     },
     {
-     "at": 353.9,
-     "do": "light",
-     "to": 1.1,
-     "dur": 0.3
+     "at": 353.95,
+     "do": "mood",
+     "to": "night",
+     "dur": 0.35
     },
     {
-     "at": 354.25,
-     "do": "light",
-     "to": 0.65,
-     "dur": 0.3
+     "at": 354.35,
+     "do": "mood",
+     "to": "dawn",
+     "dur": 0.35
     },
     {
-     "at": 354.6,
-     "do": "light",
-     "to": 1.1,
-     "dur": 0.3
+     "at": 354.75,
+     "do": "mood",
+     "to": "dusk",
+     "dur": 0.35
     },
     {
-     "at": 354.95,
+     "at": 355.15,
+     "do": "mood",
+     "to": "night",
+     "dur": 0.6
+    },
+    {
+     "at": 355.2,
      "do": "light",
-     "to": 0.8,
+     "to": 1.0,
      "dur": 0.4
     },
     {
@@ -7054,9 +7378,9 @@
    "set": "pit",
    "mood": "night",
    "transition": "cut",
-   "light": 0.95,
+   "light": 1.1,
    "variant": {
-    "lid": 0,
+    "lid": 0.12,
     "marks": 51
    },
    "fear": 0.35,
@@ -7215,9 +7539,9 @@
    "set": "pit",
    "mood": "night",
    "transition": "cut",
-   "light": 1.1,
+   "light": 1.15,
    "variant": {
-    "lid": 0,
+    "lid": 0.12,
     "tunnel": 1,
     "marks": 51
    },
@@ -7304,6 +7628,12 @@
     },
     {
      "at": 366.0,
+     "do": "mood",
+     "to": "dim",
+     "dur": 0.7
+    },
+    {
+     "at": 366.0,
      "do": "gesture",
      "who": "P",
      "g": "startle",
@@ -7325,7 +7655,7 @@
     {
      "at": 367.0,
      "do": "light",
-     "to": 1.05,
+     "to": 1.2,
      "dur": 1.5
     },
     {
@@ -7348,11 +7678,11 @@
   {
    "at": 370.0,
    "set": "pit",
-   "mood": "night",
+   "mood": "dim",
    "transition": "cut",
-   "light": 1.1,
+   "light": 1.2,
    "variant": {
-    "lid": 0,
+    "lid": 0.12,
     "tunnel": 1,
     "marks": 51
    },
@@ -7529,9 +7859,9 @@
    "set": "pit",
    "mood": "night",
    "transition": "push",
-   "light": 1.05,
+   "light": 1.1,
    "variant": {
-    "lid": 0,
+    "lid": 0.12,
     "tunnel": [
      0.04,
      0.94,
@@ -7629,22 +7959,22 @@
      "dur": 1.6
     },
     {
-     "at": 379.4,
-     "do": "light",
-     "to": 0.85,
-     "dur": 0.5
+     "at": 379.1,
+     "do": "mood",
+     "to": "dawn",
+     "dur": 0.6
     },
     {
-     "at": 380.0,
-     "do": "light",
-     "to": 1.1,
-     "dur": 0.5
+     "at": 379.8,
+     "do": "mood",
+     "to": "dusk",
+     "dur": 0.6
     },
     {
-     "at": 380.7,
-     "do": "light",
-     "to": 0.85,
-     "dur": 0.5
+     "at": 380.5,
+     "do": "mood",
+     "to": "night",
+     "dur": 0.6
     },
     {
      "at": 381.0,
@@ -7654,21 +7984,27 @@
      "dur": 1.8
     },
     {
-     "at": 381.3,
-     "do": "light",
-     "to": 1.1,
-     "dur": 0.5
+     "at": 381.2,
+     "do": "mood",
+     "to": "dawn",
+     "dur": 0.6
+    },
+    {
+     "at": 382.0,
+     "do": "mood",
+     "to": "dusk",
+     "dur": 0.7
     }
    ]
   },
   {
    "at": 383.3,
    "set": "pit",
-   "mood": "night",
+   "mood": "dawn",
    "transition": "cut",
    "light": 1.1,
    "variant": {
-    "lid": 0,
+    "lid": 0.12,
     "tunnel": 1,
     "marks": 51
    },
@@ -7777,9 +8113,12 @@
     "outside": true
    },
    "camera": {
-    "shot": "detail",
-    "on": "c1",
-    "side": -0.1,
+    "shot": "close",
+    "on": [
+     "c1",
+     "c2"
+    ],
+    "side": 0,
     "drift": "none"
    },
    "cast": {
@@ -7798,19 +8137,14 @@
     {
      "id": "c1",
      "kind": "chain",
-     "x": 1010
+     "x": 930,
+     "y": -75
     },
     {
      "id": "c2",
      "kind": "chain",
-     "x": 1120
-    },
-    {
-     "id": "sv",
-     "kind": "shovel",
-     "x": 880,
-     "y": 0,
-     "depth": 0.3
+     "x": 1288,
+     "y": -75
     }
    ],
    "beats": [
@@ -7818,8 +8152,8 @@
      "at": 388.68,
      "do": "move",
      "id": "c2",
-     "x": 1300,
-     "y": 26,
+     "x": 1345,
+     "y": -42,
      "dur": 0.12
     },
     {
@@ -7837,9 +8171,9 @@
      "at": 388.8,
      "do": "move",
      "id": "c2",
-     "x": 1310,
-     "y": 0,
-     "dur": 0.12
+     "x": 1352,
+     "y": -75,
+     "dur": 0.14
     }
    ]
   },
@@ -7946,9 +8280,9 @@
    "set": "pit",
    "mood": "dim",
    "transition": "dip",
-   "light": 0.8,
+   "light": 0.9,
    "variant": {
-    "lid": 0,
+    "lid": 0.12,
     "tunnel": 1,
     "marks": 51
    },
@@ -7986,26 +8320,36 @@
     {
      "id": "l1",
      "kind": "oil_lamp",
-     "x": 1235,
+     "x": 1220,
      "y": 0,
      "depth": 0.3,
+     "s": 0.5,
      "state": 0
     },
     {
      "id": "l2",
      "kind": "oil_lamp",
-     "x": 1080,
+     "x": 1090,
      "y": 0,
      "depth": 0.3,
+     "s": 0.5,
      "state": 0
     },
     {
      "id": "l3",
      "kind": "oil_lamp",
-     "x": 930,
+     "x": 960,
      "y": 0,
      "depth": 0.3,
+     "s": 0.5,
      "state": 0
+    },
+    {
+     "id": "sv",
+     "kind": "shovel",
+     "x": 1330,
+     "y": 0,
+     "depth": 0.4
     },
     {
      "id": "br",
@@ -8045,6 +8389,18 @@
      "dur": 0.6
     },
     {
+     "at": 396.6,
+     "do": "mood",
+     "to": "dawn",
+     "dur": 2.6
+    },
+    {
+     "at": 397.0,
+     "do": "light",
+     "to": 1.2,
+     "dur": 2.4
+    },
+    {
      "at": 397.2,
      "do": "prop",
      "id": "l2",
@@ -8059,18 +8415,6 @@
      "dur": 0.6
     },
     {
-     "at": 398.9,
-     "do": "mood",
-     "to": "dawn",
-     "dur": 2.2
-    },
-    {
-     "at": 399.2,
-     "do": "light",
-     "to": 1.2,
-     "dur": 1.5
-    },
-    {
      "at": 400.9,
      "do": "shot",
      "shot": "wide",
@@ -8083,11 +8427,11 @@
   {
    "at": 402.0,
    "set": "pit",
-   "mood": "night",
+   "mood": "dusk",
    "transition": "light",
    "light": 1.1,
    "variant": {
-    "lid": 0,
+    "lid": 0.12,
     "tunnel": [
      0.8,
      0.86
