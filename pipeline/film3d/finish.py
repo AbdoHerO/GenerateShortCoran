@@ -45,7 +45,7 @@ def cover(film, out=None):
     for t in T:
         im.paste(t, (W - 90 - t.width + 110 if right else 90 - 110, y - 70), t); y += h
     if q.get("sub"):
-        t = TX.img(q["sub"], "key", 64, (255, 90, 70), pad=30); im.paste(t, (W - 90 - t.width + 30 if right else 60, y + 78), t)
+        t = TX.img(q["sub"], "key", 64, (255, 90, 70), pad=30); im.paste(t, (W - 90 - t.width + 30 if right else 60, y + q.get("sub_y", 78)), t)
     lg = Image.open(ROOT / "renderer/brand/without_riyaa_logo_round.png").convert("RGBA").resize((112, 112), Image.LANCZOS); im.paste(lg, (48 if right else W - 160, 44), lg); out = Path(out or build.out(film) / "cover.jpg"); im.save(out, quality=93); print("COVER", out, out.stat().st_size // 1024, "KB"); return out
 
 
