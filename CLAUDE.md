@@ -102,8 +102,7 @@ The owner wants the production to run without stopping and without their action:
   original voice. It is separate from the Quran scope above.
 - **Read `docs/podcast_reels/README.md` first.** It holds the rules, the files, how to resume and the current state.
 - Its output was for private use only (2026-12-18). **Owner decision 2026-12-20:** the « - v2 » reels are now
-  published (Facebook, Instagram, TikTok and YouTube) by the daily calendar (docs/HANDOFF.md → Creative Hub →
-  « Publishing calendar »); the owner accepted the risk on Thmanyah's audio.
+  published (Facebook, Instagram, TikTok and YouTube) by the calendar (section "Publishing style"); the owner accepted the risk on Thmanyah's audio.
 - Never commit its audio, video or transcript (`media/` and `data/` are git-ignored), nor the Drive link.
 - **Owner decisions (2026-12-18, second round):**
   - each clip gets the style that fits it;
@@ -188,9 +187,7 @@ The owner wants the production to run without stopping and without their action:
 - **Publishing-status badges (owner request 2026-12-20):** every without_riyaa creative carries one tag
   (`status-ready`, `status-needs-review`, `status-not-modified`, `status-superseded`) for the scheduling agent.
   Re-run `pipeline/wr_status.py --apply` after every upload (docs/without_riyaa/SPEC.md → "Publishing-status badges").
-- **Daily publishing calendar (owner decision 2026-12-20):** 08:00 Quran, 12:00 hadith, 16:00 podcast, 20:00 Quran
-  (UTC), planned with `pipeline/hub_schedule.py`; Quran never on YouTube, hadith and podcast also on YouTube
-  (docs/HANDOFF.md → Creative Hub → « Publishing calendar »).
+- **Publishing:** section "Publishing style" below (it replaces the calendar of 2026-12-20).
 - **Autonomous operation** (owner, 2026-12-18): renders, voices and builds run in background queues and may finish
   later.
   - Check the 5-hour usage at every turn.
@@ -199,6 +196,25 @@ The owner wants the production to run without stopping and without their action:
   - Always keep one pending resume.
   - Never wait for the owner.
   - State and queues: scratchpad `WR_PENDING.md`.
+
+## Publishing style (owner decision 2026-12-26, in force from 27 Dec 2026)
+Every session that makes or schedules videos follows this. Details, stock and sources: `docs/PUBLISHING_STRATEGY.md`. Times are UTC, which is Morocco's time.
+- **One place for everything:** one Facebook page, one Instagram, one TikTok, one YouTube channel. Never propose a second channel or page. The owner will make the
+  programming courses on the channel private.
+- **Every type has its fixed place** (Facebook, Instagram and TikTok; everything except the Quran also as a YouTube Short):
+  - 08:00 and 21:00 Quran, surah by surah, Al-Kahf on Fridays. **Never on YouTube.**
+  - 13:00 hadith (Tue, Thu, Fri, Sun) or podcast, old and new style in turn (Mon, Wed, Sat).
+  - **18:00 the best and newest:** cinematic podcast; true story on Fri and Sun; a prophet story every night while it runs.
+  - Long films, YouTube only: Fri and Sun 17:00 (the film of the day's true story, or an old tale), Tue 19:30 (horror and crime).
+- **Ramadan** (about 8 Feb – 9 Mar 2027): 10:00 Quran, 16:00 « تذوق العبادات », 19:30 true story (Fri, Sun), 21:30 prophet story, 23:00 Quran. No horror or crime.
+- **A new type or a new series** takes a turn in the 18:00 slot if it is the newest style, else in the 13:00 slot; its long films take a free long-film day. Four reels a
+  day at most (five on the Fridays and Sundays of Ramadan). Keep the best first: a strong episode opens each series.
+- **Every YouTube post carries its cover:** `POST /creatives/:id/posts` with `thumbnailFileId`, or `pipeline/yt_cover.py` after planning. The `/plan` route cannot send it.
+- **TikTok:** the account stays private, because the app may only post « Only me »; the owner makes each video public by hand. At most about 15 posts in 24 hours.
+- **The plan file** is `publish/schedule/strategy-2027.json`. Change the calendar only through it: `pipeline/strategy_plan.py` builds it, `strategy_apply.py apply` puts it on the
+  Hub, `strategy_apply.py check` compares. The older `plan-*.json` files are history: their `check` no longer agrees.
+- **Make new videos when four weeks of a type are left** (table in the strategy document). First need: three prophet stories ready by 5 Feb 2027.
+- **Every two weeks** compare the views per type: a type under half of the average loses a weekly slot, one over 1.5 times gains one. Tell the owner before changing it.
 
 ## Working conventions
 - **Start of a session:** `bash scripts/cloud-setup.sh` must print `SETUP OK`. Then work on the branch

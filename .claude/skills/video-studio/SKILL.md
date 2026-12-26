@@ -172,7 +172,9 @@ runs hidden automatically, hadith and misheard meaning-changing words hidden wit
 - **If an upload is cut off:** list `GET /imports?limit=5`. If yours is COMPLETED, record it with
   `podcast_publish.py record <plan> <importId>`; never upload it again.
 
-## Publishing calendar (owner decision 2026-12-20)
+## Publishing calendar
+**In force since 27 Dec 2026: `CLAUDE.md` → "Publishing style".** The table below is the old calendar (20–26 Dec 2026), kept for the tools it explains.
+
 Four reels a day, planned on Creative Hub with `pipeline/hub_schedule.py` (`plan --from … --to …`, then `apply` and
 `check`; plans and state files in `publish/schedule/`). Times are UTC, as the hub shows them:
 

@@ -1,6 +1,6 @@
 """Publishing strategy 2027: builds the proposed day-by-day calendar from the live stock. Writes a file only, never the Hub.
 
-  python pipeline/strategy_plan.py <posts.json> [--from 2027-01-01]      # -> publish/schedule/strategy-2027.json + a summary
+  python pipeline/strategy_plan.py <posts.json> [--from 2026-12-27]      # -> publish/schedule/strategy-2027.json + a summary
 
 `posts.json` is the full list of the Hub's posts (GET /posts, every page). Times are UTC, which is Morocco's time since
 20 Sep 2026 (Egypt +2, Gulf +3). Rules and reasons: docs/PUBLISHING_STRATEGY.md.
@@ -34,14 +34,14 @@ def main(posts_file, d0):
     used = {p["creative"]["id"] for p in posts if p.get("creative") and p["status"] in ("QUEUED", "PUBLISHED", "FAILED", "RUNNING")}
     q = {}
     for p in sorted(live, key=lambda p: p["scheduledFor"]):
-        e = q.setdefault(p["creative"]["id"], {"id": p["creative"]["id"], "name": p["creative"]["name"], "at": p["scheduledFor"], "kinds": []})
-        e["kinds"].append(p["kind"])
+        e = q.setdefault(p["creative"]["id"], {"id": p["creative"]["id"], "name": p["creative"]["name"], "at": p["scheduledFor"], "kinds": [], "posts": []})
+        e["kinds"].append(p["kind"]); e["posts"].append({"id": p["id"], "kind": p["kind"], "from": p["scheduledFor"][:16]})
     start = d0.isoformat()
     todo = [e for e in q.values() if e["at"][:10] >= start]
     S = collections.defaultdict(collections.deque)
     # --- stock by type, in the order it should go out
     quran = [dict(e, sv=re.search(r"(\d+):(\d+)", e["name"])) for e in todo if re.search(r"Dussary", e["name"]) and e["name"].startswith("Reel")]
-    quran += [{"id": x["creative_id"], "name": x["name"], "sv": re.search(r"(\d+):(\d+)", x["name"]), "kinds": []} for x in H.quran_pool(used)]
+    quran += [{"id": x["creative_id"], "name": x["name"], "sv": re.search(r"(\d+):(\d+)", x["name"]), "kinds": [], "new": "quran"} for x in H.quran_pool(used)]
     by = collections.defaultdict(list)
     for e in quran:
         s, v = int(e["sv"][1]), int(e["sv"][2])
@@ -55,7 +55,7 @@ def main(posts_file, d0):
     had_ids = {e["id"] for e in had_q}
     hname = {H.cid_of(e["url"]): e["creative"] for e in json.loads((H.ROOT / "publish" / "ledger_without_riyaa.json").read_text(encoding="utf-8")).values() if e.get("url")}
     S["hadith"].extend(had_q)
-    S["hadith"].extend({"id": h["creative_id"], "name": hname.get(h["creative_id"], h["reel"]), "kinds": []} for h in H.hadith_pool()
+    S["hadith"].extend({"id": h["creative_id"], "name": hname.get(h["creative_id"], h["reel"]), "kinds": [], "new": "hadith"} for h in H.hadith_pool()
                        if h["creative_id"] not in used and h["creative_id"] not in had_ids)
     ser = lambda e: e["name"].split(" - ")[0]
     S["old"].extend(e for e in todo if ser(e) == "علاقات")
@@ -93,12 +93,13 @@ def main(posts_file, d0):
     out, last = [], {}
 
     def put(day, hh, typ, e, plat, note=""):
-        out.append({"day": day.isoformat(), "at": hh, "type": typ, "name": e["name"], "creative_id": e.get("id"), "platforms": plat, **({"note": note} if note else {})})
+        out.append({"day": day.isoformat(), "at": hh, "type": typ, "name": e["name"], "creative_id": e.get("id"), "platforms": plat,
+                    **({"posts": e["posts"]} if e.get("posts") else {}), **({"new": e["new"]} if e.get("new") else {}), **({"note": note} if note else {})})
         last[typ] = day.isoformat()
     SOC, ALL, YT = "FB IG", "FB IG YTS", "YT"
     seq = {}
-    for st, first in (("yunus", dt.date(2027, 1, 1)), ("nuh", dt.date(2027, 1, 16)), ("ibrahim", dt.date(2027, 2, 8))):
-        n = sum(1 for k in prophets if k[0] == st and k[1].startswith("part"))
+    for st, first in (("musa_khidr", dt.date(2026, 12, 25)), ("yunus", dt.date(2027, 1, 1)), ("nuh", dt.date(2027, 1, 16)), ("ibrahim", dt.date(2027, 2, 8))):
+        n = max([int(k[1][4:]) for k in prophets if k[0] == st and k[1].startswith("part")] or [0])       # Musa: parts 1 and 2 are out already
         for i in range(n):
             seq[first + dt.timedelta(days=i)] = (st, f"part{i+1}")
         seq[first + dt.timedelta(days=n)] = (st, "long")
@@ -125,7 +126,7 @@ def main(posts_file, d0):
         tale_day = fri or sun
         if star:
             es = prophets[star]
-            put(day, t[2], "prophet", {"name": f"{star[0]} {star[1]}", "id": "+".join(e["id"] for e in es)}, "FB IG " + ("YT" if star[1] == "long" else "YTS"))
+            put(day, t[2], "prophet", {"name": f"{star[0]} {star[1]}", "id": "+".join(e["id"] for e in es), "posts": [p for e in es for p in e["posts"]]}, "FB IG " + ("YT" if star[1] == "long" else "YTS"))
         if ram:
             if day == dt.date(2027, 2, 8) and S["ramadan_clip"]:
                 put(day, t[1], "cine", S["ramadan_clip"].popleft(), ALL)
@@ -137,14 +138,14 @@ def main(posts_file, d0):
                 put(day, t[2], "prophet_new", {"name": "قصة نبي جديدة (تنتج قبل 5 فبراير)"}, ALL)
             if tale_day and S["tale"]:
                 x = take(S["tale"], day)
-                put(day, "19:30", "tale", {"name": x["name"], "id": x["reel"] and x["reel"]["id"]}, ALL)
+                put(day, "19:30", "tale", dict(x["reel"] or {}, name=x["name"]), ALL)
                 if x["film"]:
                     put(day, "22:30", "tale_film", x["film"], YT)
         else:
             if not star:
                 if tale_day and S["tale"]:
                     x = take(S["tale"], day)
-                    put(day, t[2], "tale", {"name": x["name"], "id": x["reel"] and x["reel"]["id"]}, ALL)
+                    put(day, t[2], "tale", dict(x["reel"] or {}, name=x["name"]), ALL)
                     if x["film"]:
                         put(day, "17:00", "tale_film", x["film"], YT)
                 elif S["cine"]:
@@ -169,7 +170,7 @@ def main(posts_file, d0):
         day += dt.timedelta(days=1)
     left = {k: len(v) for k, v in S.items() if v}
     dest = H.OUTDIR / "strategy-2027.json"
-    dest.write_text(json.dumps({"status": "PROPOSAL, not applied", "from": start, "ramadan": [d.isoformat() for d in RAMADAN], "stock": stock0,
+    dest.write_text(json.dumps({"status": "owner's decision of 26 Dec 2026: apply from 27 Dec; pipeline/strategy_apply.py", "from": start, "ramadan": [d.isoformat() for d in RAMADAN], "stock": stock0,
                                 "last_day": last, "left_after": left, "items": out}, ensure_ascii=False, indent=0), encoding="utf-8")
     print("stock", json.dumps(stock0, ensure_ascii=False)); print("last day", json.dumps(last)); print("left", left)
     seen = collections.Counter(o["creative_id"] for o in out if o.get("creative_id"))
@@ -180,4 +181,4 @@ def main(posts_file, d0):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    main(a[0], dt.date.fromisoformat(a[a.index("--from") + 1]) if "--from" in a else dt.date(2027, 1, 1))
+    main(a[0], dt.date.fromisoformat(a[a.index("--from") + 1]) if "--from" in a else dt.date(2026, 12, 27))

@@ -1,8 +1,11 @@
-# Publishing strategy 2027 (owner request 26 Dec 2026): PROPOSAL, not applied
+# Publishing strategy 2027 (owner decision 26 Dec 2026, in force from 27 Dec 2026)
 
 Page for the owner (Arabic, private): « خطة النشر 2027 ». Day-by-day file: `publish/schedule/strategy-2027.json`, written by `pipeline/strategy_plan.py
-<posts.json>` from the live stock; it never touches the Hub. **Move posts only after the owner's go-ahead**, then update HANDOFF §9 and the plan files that the
-`check` commands read, and tell the « podcast » session (it agreed not to move posts meanwhile).
+<posts.json>` from the live stock. `pipeline/strategy_apply.py apply` moves the planned posts and creates the missing ones (state in `strategy-2027_state.json`,
+re-runnable, 50 changes a minute because the Hub allows about 60); `check` compares the live calendar with the file.
+
+Owner's answers of 26 Dec: start on 27 Dec; one YouTube channel and one page for everything (the programming courses will be made private); TikTok stays private and
+the owner opens each video by hand; the failed TikTok videos go out again over the next days.
 
 ## Facts found on 26 Dec 2026
 - Times: UTC is Morocco's time since 20 Sep 2026 (Egypt +2, Gulf +3).
@@ -11,7 +14,8 @@ Page for the owner (Arabic, private): « خطة النشر 2027 ». Day-by-day f
 - Audiences: YouTube 53 subscribers (the channel also holds French programming courses), Facebook page 2 followers, TikTok 3,231 followers.
 - **TikTok:** the app is not audited: every post is « Only me » and the account must be private at that moment, else 403 (50 posts failed 12–26 Dec for this reason). About 15 posts
   per account in 24 h. To make such a video public the owner opens the account and changes each video by hand. TikTok's guidelines refuse apps that only upload to one's own
-  accounts, so the audit will probably fail. Proposed instead: `TIKTOK_DRAFT` (the owner finishes the post in the app; at most 5 waiting in 24 h). To be tested with a public account.
+  accounts, so the audit will probably fail. An alternative kept in reserve: `TIKTOK_DRAFT` (the owner finishes the post in the app; at most 5 waiting in 24 h).
+  The 40 videos still failed on 26 Dec are retried nine each evening after 21:15 (`pipeline/tiktok_retry.mjs 9`), so that the day's own four posts keep their places under the cap.
 - **YouTube covers:** `POST /creatives/:id/plan` always sends `thumbnailFileId: null`; only `POST /creatives/:id/posts` takes it. `pipeline/yt_cover.py --from … --to …` replaces
   queued posts by the same post with its cover (state `publish/schedule/yt_covers.json`). Done for 27 Dec as a test; the rest after the first one is seen on YouTube.
   Every future YouTube post must be planned with its cover.
@@ -27,11 +31,11 @@ Page for the owner (Arabic, private): « خطة النشر 2027 ». Day-by-day f
 | Type | Last day | Start making new ones |
 |---|---|---|
 | Prophet stories | 15 Feb | 10 Jan: 3 stories (about 21 parts) ready by 5 Feb for the last 22 nights of Ramadan |
-| True stories | 25 Apr | 25 Mar |
-| Horror and crime | 11 May | 10 Apr |
-| Old-style podcast | 2 Jun | none |
-| Cinematic podcast | 16 Jun | 15 May (two episodes) |
-| Hadith | 1 Jul | owner's decision of 20 Dec: no new episodes |
+| True stories (reel and film) | 14 May | 10 Apr |
+| Horror and crime (then 6 old tales until 25 May) | 4 May | 5 Apr |
+| Old-style podcast | 21 Jun | none |
+| Cinematic podcast | 22 Jun | 20 May (two episodes) |
+| Hadith | 30 Jun | owner's decision of 20 Dec: no new episodes |
 | Quran | 11 Aug | 1 Jul (surahs 16 and later) |
 
 Rule: start when four weeks are left. Every two weeks compare the median views per type: under half of the average loses one slot a week, over 1.5 times gains one.
