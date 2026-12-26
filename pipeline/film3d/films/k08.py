@@ -467,4 +467,4 @@ OVER = [
     L_("فندق في الدار البيضاء", "الليلة التي قبل السفر", 470.9, 3.6), L_("صباح اليوم التالي", "سبع ساعات إلى الجنوب", 482.4, 3.4), L_("آخر الأسفلت", "حافة الصحراء", 494.6), L_("بعد ساعتين بين الكثبان", "", 625.9, 4.2), L_("الصباح", "", 1219.9, 2.8), L_("الرباط", "بعد أيام", 1234.6, 3.8),
     brand(END, after=T0 + 5), end(END + 1.2, "هل كان حلما؟ اكتبوا رأيكم في التعليقات"),
 ]
-FILM = dict(id="k08", audio="data/film3d/films/k08/voice.wav", clean="data/film3d/voice/kings.wav", cut=CUT, duration=CUT.duration + 15.5, shots=sorted(shots, key=lambda q: q.t), over=OVER, sound=[], grade={}, look={})
+FILM = dict(id="k08", audio="data/film3d/films/k08/voice.wav", clean="data/film3d/voice/kings.wav", cut=CUT, duration=CUT.duration + 14.3, shots=sorted(shots, key=lambda q: q.t), over=OVER, sound=[], grade={}, look={})
