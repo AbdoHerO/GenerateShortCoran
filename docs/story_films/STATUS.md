@@ -5,13 +5,13 @@ The recordings, transcripts and pictures are never in the repo; projects `data/p
 
 | Film | Recording | Subject | State (26 Dec 2026, 01:50 UTC) |
 |---|---|---|---|
-| k02 | r2 `horror_darkweb` | « اعتراف مخترق »: a hacker gets a message without a sender (≈17 min) | **draft on the Creative Hub** (25 Dec, 17:51 UTC) |
-| k01 | r1 `horror_films10` | « عشر حكايات قصيرة »: ten small original scenes, only the narrator's words (5 min) | **draft on the Creative Hub** (25 Dec, 18:18 UTC) |
-| k04 | r4 `horror_cemetery` | « ليلة في المقبرة »: three friends, a forest, a cemetery (27:41) | **draft on the Creative Hub** (26 Dec, 02:51 UTC). Being corrected: about 12 shots with a sand-like grain on cloth and skin (light through leaves); they are drawn again and the film goes up as « - v2 » |
-| k03 | r3 `horror_shams` | « كتاب شمس المعارف »: a forbidden book (21:28) | script, texts and voice ready, joins heard; every place approved; being drawn (226 shots) |
+| k02 | r2 `horror_darkweb` | « اعتراف مخترق »: a hacker gets a message without a sender (≈17 min) | **draft on the Creative Hub** (25 Dec, 17:51 UTC). v2 in work: 28 shots drawn again (grain, trousers at the hoodie hem, hair); waits for the decision on « The KKK » |
+| k01 | r1 `horror_films10` | « عشر حكايات قصيرة »: ten small original scenes, only the narrator's words (5 min) | **draft on the Creative Hub** (25 Dec, 18:18 UTC). v2 in work: 7 shots drawn again (the woman's scarf tore when she leaned) |
+| k04 | r4 `horror_cemetery` | « ليلة في المقبرة »: three friends, a forest, a cemetery (27:41) | **draft on the Creative Hub** (26 Dec, 02:51 UTC). v2 being joined: 21 shots drawn again (grain on cloth and skin) |
+| k03 | r3 `horror_shams` | « كتاب شمس المعارف »: a forbidden book (21:28) | script, texts and voice ready, joins heard; every place approved; being drawn (226 shots, 70 done) |
 | k06 | r6 `horror_gunness` | « سر مزرعة لابورت »: the farm at La Porte, 1881–1908 (17:47) | script, texts and voice ready, joins heard; every place approved, cover done, whole script checked (216 shots ready); drawn after k03 |
-| k08 | r8 `horror_kings` | « قصر الرمال » (16:24) | script, texts and voice ready (186 shots, 145 of them ready to draw); the four palace places are being baked |
-| k07 | r7 `horror_hitman` | a man hires a killer against himself (54 min of voice, fiction) | « استأجرت قاتلي »: script and texts written (267 shots, 27:36); voice ready; 88 shots ready to draw; nine places waiting |
+| k08 | r8 `horror_kings` | « قصر الرمال » (16:24) | every place approved, cover done, whole script checked (186 shots ready); drawn after k06 |
+| k07 | r7 `horror_hitman` | a man hires a killer against himself (54 min of voice, fiction) | « استأجرت قاتلي »: script and texts written (267 shots, 27:36); voice ready; 109 shots ready to draw; eight places being baked |
 | k05 | r5 `horror_book` | a Wattpad story; rituals and gore cut. Owner, 25 Dec: make it and name the writer (the name stays in `data/film3d/credits.json`, never in the repo; `{writer}` in the copy) | « الكتاب في القبو »: script and texts written (226 shots, 18:12), eight places approved (117 shots ready), three waiting (quick pictures seen); voice cut and heard (61 pieces, words whole). Owner, 25 Dec: make it and name the writer (the name stays in `data/film3d/credits.json`, never in the repo; `{writer}` in the copy) |
 
 ## To go on
