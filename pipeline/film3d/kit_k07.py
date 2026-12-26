@@ -90,7 +90,7 @@ def pickup(s, x=0, y=0, z=0.0, rz=0.0, col="#0d0e10", layer="back", name="truck"
     """A big black pickup, 5.5 m long; its front looks towards -y before turning. Lens names as in kit_k04.car (lens#fff.. in front, lens#7a.. behind)."""
     if "paint" + col not in s._mats:
         m = s.plain("paint" + col, col, .22, .2); b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Coat Weight"].default_value = .8; b.inputs["Coat Roughness"].default_value = .05
-    m, gl, bk, ch, rb = s._mats["paint" + col], s.plain("carglass", "#07090b", .05), s.plain("carblack", "#101113", .55), s.plain("chrome2", "#a9adb2", .2, .9), s.plain("tyre", "#131314", .85); at = (x, y, z); hw = lambda h: .985 if h < .62 else .985 - .03 * (h - .62) / .5 if h < 1.12 else .945 - (h - 1.12) * .30   # noqa: E731
+    m, gl, bk, ch, rb = s._mats["paint" + col], s.plain("carglass", "#07090b", .05), s.plain("carblack", "#101113", .32), s.plain("chrome2", "#a9adb2", .2, .9), s.plain("tyre", "#131314", .32); at = (x, y, z); hw = lambda h: .985 if h < .62 else .985 - .03 * (h - .62) / .5 if h < 1.12 else .945 - (h - 1.12) * .30   # noqa: E731
     def ext(poly, bevel=.04, mat=m):                                 # noqa: E306   a side outline [(length, height)] pulled across the car
         n = len(poly); P = [(sg * hw(h), l, h) for sg in (-1, 1) for l, h in poly]; F = [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(i, n + i, n + (i + 1) % n, (i + 1) % n) for i in range(n)]; o = s.mesh(name, T(P, rz, at), F, mat, layer, smooth=True); v = o.modifiers.new("b", "BEVEL"); v.width = bevel; v.segments = 3; v.limit_method = "ANGLE"; v.angle_limit = rad(18); w = o.modifiers.new("w", "WEIGHTED_NORMAL"); w.keep_sharp = False
     ext([(-2.66, .46), (-2.74, .62), (-2.72, .98), (-2.58, 1.12), (-1.30, 1.20), (.95, 1.20), (.95, .46)], .05); ext([(.98, .52), (.98, 1.20), (2.70, 1.20), (2.74, .60), (2.66, .52)], .035); ext([(-1.36, 1.17), (-.62, 1.80), (-.36, 1.87), (.62, 1.87), (.80, 1.80), (.93, 1.17)], .05)
@@ -107,8 +107,8 @@ def pickup(s, x=0, y=0, z=0.0, rz=0.0, col="#0d0e10", layer="back", name="truck"
             a, b = sorted((sg * a, sg * b)); bx(a, y0, z0, b, y1, z1, s.plain("lens" + c, c, .15), .012)
         bx(sg * 1.06 - .09, -1.08, 1.20, sg * 1.06 + .09, -.94, 1.42, bk, .03); [bx(sg * .985 - .014, l, 1.02, sg * .985 + .014, l + .17, 1.045, ch, .004) for l in (-.32, .52)]; [bx(sg * .978 - .006, l - .005, .52, sg * .978 + .006, l + .005, 1.20, bk, 0) for l in (-1.10, -.06, .84)]; bx(sg * 1.0 - .04, -1.25, .42, sg * 1.0 + .04, 1.0, .48, bk, .015)
         for l in (-1.78, 1.78):
-            for q, d, mt, w in ((.50, .992, bk, .012), (.40, .955, rb, .27), (.22, 1.0, ch, .05), (.09, 1.02, bk, .03)):
-                n = 30; a = np.arange(n) * 2 * np.pi / n; P = [(sg * (d - w * k), l + q * math.cos(t), .40 + q * math.sin(t)) for k in (0, 1) for t in a]; s.mesh("wheel", T(P, rz, at), [tuple(range(n)) if sg > 0 else tuple(range(n - 1, -1, -1)), tuple(range(2 * n - 1, n - 1, -1)) if sg > 0 else tuple(range(n, 2 * n))] + [(i, n + i, n + (i + 1) % n, (i + 1) % n) for i in range(n)], mt, layer)
+            for q, d, mt, w in ((.47, .992, bk, .012), (.40, 1.007, rb, .27), (.22, 1.016, ch, .05), (.09, 1.032, bk, .03)):
+                n = 30; a = np.arange(n) * 2 * np.pi / n; P = [(sg * (d - w * k), l + q * math.cos(t), max(.40 + q * math.sin(t), .40 if q == .47 else -9)) for k in (0, 1) for t in a]; s.mesh("wheel", T(P, rz, at), [tuple(range(n)) if sg > 0 else tuple(range(n - 1, -1, -1)), tuple(range(2 * n - 1, n - 1, -1)) if sg > 0 else tuple(range(n, 2 * n))] + [(i, n + i, n + (i + 1) % n, (i + 1) % n) for i in range(n)], mt, layer)
     bx(-.75, -2.4, .30, .75, 2.5, .48, bk, 0)                        # the dark underside
 
 
