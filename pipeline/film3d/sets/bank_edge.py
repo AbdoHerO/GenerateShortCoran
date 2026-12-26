@@ -9,6 +9,7 @@ SHOTS = {
     "atm": ((-1.3, 8.0, 1.55), (1.75, 13.0, 1.30), 38, 1.25),       # the machine
     "trees": ((-.7, -11.6, 1.35), (.9, 13.0, 1.45), 34, 1.25),      # out of the wood: dark trunks, the lit bank
     "yard": ((-15.8, -.2, 1.55), (-24.2, 8.2, 1.25), 42, 1.25),     # the house and the car for sale
+    "porch": ((-21.6, 3.3, 1.50), (-25.1, 8.2, 1.15), 40, 1.25),    # near: the steps, the door, who lives there
 }
 PROBES = [(x, y) for x in (-6, -1, 2, 6) for y in (-10, -6.5, 0, 6.5, 11.5)] + [(-25.4, 6.6), (-25.4, 8.0), (-22, 3.4), (-18, 2.5)]
 CENTRE, RADIUS = [-6, 3, 2], 24.0
