@@ -179,15 +179,20 @@ def voice(film):
     m = importlib.import_module(f"films.{film}").FILM; p = ROOT / m["audio"]; p.parent.mkdir(parents=True, exist_ok=True); m["cut"].write(ROOT / m["clean"], p, tail=max(m["duration"] - m["cut"].duration, 0)); print("VOICE", p)
 
 
-def join(film, a):
+def _mix(film, a):
+    """The sound of a film, in a program of its own (memory)."""
     import sound
+    F = load(film, gl=False); print(sound.mix(F, ROOT / F.F["audio"], out(film) / "sound.wav"))
+
+
+def join(film, a):
     F = load(film); d = out(film); files = []
     for i in range(len(F.shots)):
         f = d / "shots" / f"{i:03d}_{mark(F, i)}.mp4"
         if not f.exists():
             raise SystemExit(f"FAILED: shot {i} is not drawn (frames first)")
         files.append(f)
-    print(sound.mix(F, ROOT / F.F["audio"], d / "sound.wav")); (d / "list.txt").write_text("".join(f"file '{f}'\n" for f in files)); v = d / f"{film}.mp4"
+    subprocess.run([sys.executable, "-X", "utf8", __file__, "_mix", film], check=True); (d / "list.txt").write_text("".join(f"file '{f}'\n" for f in files)); v = d / f"{film}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(d / "list.txt"), "-i", str(d / "sound.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{F.duration:.3f}", "-movflags", "+faststart", str(v)], check=True)
     q = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,duration,nb_frames", "-of", "json", str(v)], capture_output=True, text=True).stdout)["streams"]; print(v, q); assert abs(float(q[0]["duration"]) - F.duration) < .2 and abs(float(q[1]["duration"]) - F.duration) < .3, "picture and sound differ in length"; print("JOINED", v, f"{v.stat().st_size / 1e6:.0f} MB")
 
@@ -219,4 +224,4 @@ if __name__ == "__main__":
                 else:
                     r.append(p.returncode)
         print("FRAMES", film, "OK" if not any(r) else f"FAILED {r}", flush=True); sys.exit(any(r))
-    dict(frames=lambda: frames(film, a), check=lambda: sys.exit(not check(film)), names=lambda: print(*(names(film) or ['NAMES OK']), sep=chr(10)), sheet=lambda: sheet(film, a[0], a), voice=lambda: voice(film), join=lambda: join(film, a), sample=lambda: sample(film, a))[mode]()
+    dict(frames=lambda: frames(film, a), check=lambda: sys.exit(not check(film)), names=lambda: print(*(names(film) or ['NAMES OK']), sep=chr(10)), sheet=lambda: sheet(film, a[0], a), voice=lambda: voice(film), join=lambda: join(film, a), _mix=lambda: _mix(film, a), sample=lambda: sample(film, a))[mode]()

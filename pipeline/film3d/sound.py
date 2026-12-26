@@ -165,7 +165,34 @@ def cues_of(F):
 
 
 def mix(F, voice, out):
-    c = cues_of(F); e = T.check(c, F.duration); assert not e, "\n".join(e); return T.mix(voice, c, 0.0, out)
+    """The same mix as tales_sound.mix, piece by piece: a film of half an hour must not fill the memory."""
+    cues = cues_of(F); e = T.check(cues, F.duration); assert not e, "\n".join(e)
+    raw = T.subprocess.run(["ffmpeg", "-v", "error", "-i", str(voice), "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout; v = np.frombuffer(raw, np.float32).reshape(-1, 2)
+    n, hop = len(v), SR // 100; lev = np.sqrt((v[:n // hop * hop].mean(1).reshape(-1, hop) ** 2).mean(1)); talk = np.clip(T.sosfiltfilt(T.butter(1, 1.4, "lowpass", fs=100, output="sos"), (lev > .012).astype(float)), 0, 1)
+    duck = 10 ** (-5 * talk / 20); r, loops, back, x = np.random.default_rng(7), {}, np.zeros((n, 2), "f4"), np.arange(len(duck)) / 100
+    for c in cues:
+        if c["kind"] == "silence":
+            a, b = c["at"], c["at"] + c.get("dur", 1.5); duck = duck * 1.0; hush = np.clip(np.maximum((a - x) / .25, (x - b) / 1.2), 0, 1); loops.setdefault("_hush", np.ones(len(duck))); loops["_hush"] = np.minimum(loops["_hush"], hush)
+    duck = duck * loops.pop("_hush", 1.0); env = lambda i, j: np.interp(np.arange(i, j), np.arange(len(duck)) * hop, duck).astype("f4")[:, None]   # noqa: E731
+    for c in cues:
+        if c["kind"] in T.BEDS:
+            if c["kind"] not in loops:
+                loops[c["kind"]] = T.bed(c["kind"], r).astype("f4")
+            L = loops[c["kind"]]; i, j = max(0, int(c["at"] * SR)), min(n, int(c["to"] * SR)); f = min(int(1.6 * SR), (j - i) // 2)
+            for p in range(i, j, 30 * SR):
+                q = min(j, p + 30 * SR); k = np.arange(p, q); back[p:q] += L[k % len(L)] * np.minimum(1, np.minimum((k - i) / f, (j - k) / f)).astype("f4")[:, None] * c.get("gain", .7) * env(p, q)
+    loops.clear()
+    for c in cues:
+        if c["kind"] in T.EVENTS and c["kind"] != "silence":
+            e = T.event(c["kind"], r, c.get("dur")) * c.get("gain", .7); i = int(c["at"] * SR); j = min(n, i + len(e))
+            if i < n:
+                back[i:j] += e[:j - i]
+    w = T.subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-i", "-", "-c:a", "pcm_s16le", str(out)], stdin=T.subprocess.PIPE); sv = sb = top = 0.0
+    for p in range(0, n, 30 * SR):
+        y = v[p:p + 30 * SR] + back[p:p + 30 * SR]; pk = np.abs(y); over = pk > .89; y[over] = np.sign(y[over]) * (.89 + .1 * np.tanh((pk[over] - .89) / .1)); w.stdin.write(y.astype("f4").tobytes())
+        sv += float((v[p:p + 30 * SR].astype(float) ** 2).sum()); sb += float((back[p:p + 30 * SR].astype(float) ** 2).sum()); top = max(top, float(np.abs(y).max()))
+    w.stdin.close(); assert w.wait() == 0; s = lambda z: round(20 * np.log10(np.sqrt(z / (2 * n)) + 1e-9), 1)   # noqa: E731
+    return {"voice_db": s(sv), "bed_db": s(sb), "peak": round(top, 3)}
 
 
 if __name__ == "__main__":
