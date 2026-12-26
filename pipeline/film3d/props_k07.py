@@ -142,7 +142,7 @@ def citymap(kind="hunt", t0=.4, dur=6.0, size=(1280, 720), marks=(), me=True, hi
             q = n / 15; W, H = size; im = base[0].copy(); gl = Image.new("RGB", size); d = ImageDraw.Draw(im); e = ImageDraw.Draw(gl); k = _soft((q - t0) / dur) if dur else 1.0; pu = .5 + .5 * math.sin(q * 5)
             for u, v, tx, tt in marks:
                 if q > tt:
-                    x, y = u * W, v * H; s = 1 + .6 * (1 - _soft((q - tt) / .5)); d.ellipse((x - 9 * s, y - 9 * s, x + 9 * s, y + 9 * s), outline=(255, 206, 130), width=4); put(d, (x, y + 14), tx, font("key", fs), (255, 222, 170), "ma") if tx else None
+                    x, y = u * W, v * H; s = 1 + .6 * (1 - _soft((q - tt) / .5)); d.ellipse((x - 9 * s, y - 9 * s, x + 9 * s, y + 9 * s), outline=(255, 206, 130), width=4); put(d, (x, y + 16), tx, font("key", int(fs * 1.5)), (255, 222, 170), "ma") if tx else None
             for P, col, on in ((A, RED, him), (B, WHITE, me)):
                 if on:
                     p, tr = at(P, k); L = [(x * W, y * H) for x, y in (*tr, tuple(p))]; d.line(L, fill=tuple(int(c * .55) for c in col), width=5) if len(L) > 1 else None; x, y = p[0] * W, p[1] * H; e.ellipse((x - 26, y - 26, x + 26, y + 26), fill=tuple(int(c * (.35 + .25 * pu)) for c in col)); R = 13 + 16 * (q * 1.1 % 1); d.ellipse((x - R, y - R, x + R, y + R), outline=tuple(int(c * (1 - q * 1.1 % 1)) for c in col), width=3); d.ellipse((x - 10, y - 10, x + 10, y + 10), fill=col)

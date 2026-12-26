@@ -121,7 +121,8 @@ POST = lambda n: page(n, ["…"], t0=99, rate=0)   # noqa: E731
 
 def scr(x, pic, cam=None, emit=5.0, snd=(), **k):
     """The screen of a computer in the dark fills the picture."""
-    sh(x, "scr", "dots", cam or Cam(push=.05), snd=snd, pics=[Pic(pic, "main", emit=emit)] + list(k.pop("pics", [])), **k)
+    cam = cam or Cam(push=.05); cam.zoom = ((.84, .80) if k.get("over") else (.72, .68)) if cam.zoom == (1.0, 1.0) else cam.zoom; cam.aim = (0, 0 if k.get("over") else -.042) if cam.aim == (0, 0) else cam.aim
+    sh(x, "scr", "dots", cam, snd=snd, pics=[Pic(pic, "main", emit=emit)] + list(k.pop("pics", [])), **k)
 
 
 def cafe(x, place, view, pic=None, do="sit-desk-type", cam=None, snd=(), look=None, more=(), things=(), man=True, **k):
@@ -198,11 +199,11 @@ def office(x, view, do="sit-desk-type", cam=None, pic=None, look=(0, .3, 1.05), 
 
 
 office(71.25, "wide", cam=Cam(start=(0, 0, -.1), push=.8), snd=[("tick", 0, None, .4), ("phone", 2.6, 1.6, .2)], more=[boss((2.9, 3.1), -120, [(0, "walk-formal", (-1.0, .92))])])
-sh(77.4, "scr", "dots", Cam(start=(.0, .0, .02), push=.30, truck=.02), snd=[("tick", 0, None, .6), ("hum", 0, None, .4)], pics=[Pic(dots(), "main", emit=5.0)])
+sh(77.4, "scr", "dots", Cam(start=(.0, .0, .02), push=.12, truck=.02, zoom=(.72, .60), aim=(0, -.045)), snd=[("tick", 0, None, .6), ("hum", 0, None, .4)], pics=[Pic(dots(), "main", emit=5.0)])
 office(82.0, "desk", [(0, "sit-calm")], cam=Cam(start=(.02, .0, -.05), push=.14), look=[(0, (0, .3, 1.05)), (2.2, (-1.4, 1.2, .9)), (4.4, (0, .3, .9))], snd=[("breath", 1.4, 2.2, .5), ("tick", 0, None, .4)])
 office(88.0, "over", cam=Cam(start=(-.03, 0, 0), push=.22, truck=.10), snd=[("typing", .2, 6, .5), ("tick", 0, None, .5)])
 office(94.9, "aisle", [(0, "sitting-writing")], cam=Cam(start=(-.05, .0, .5), push=.35), snd=[("paper", .6, .8, .4), ("paper", 3.4, .8, .4), ("steps", 1.0, 4.0, .4)], more=[boss((-3.9, -1.95), 90, [(0, "walk-formal", (.5, -2.05))])], look=(0, -.1, .8))
-office(101.7, "wide", [(0, "sit-calm")], cam=Cam(start=(.35, -.25, 1.2), push=.45), snd=[("switch", 1.2, None, .5), ("switch", 2.7, None, .5), ("power_down", 2.8, 1.4, .3)], lv=dict(panels=lambda t: 1.0 if t < 1.2 else .55 if t < 2.7 else .20, day=keys((0, .5), (3, .10))), expose=1.25)
+office(101.7, "wide", [(0, "sit-calm")], cam=Cam(push=.12, zoom=(.78, .70), aim=(.35, .10)), snd=[("switch", 1.2, None, .5), ("switch", 2.7, None, .5), ("power_down", 2.8, 1.4, .3)], lv=dict(panels=lambda t: 1.0 if t < 1.2 else .55 if t < 2.7 else .20, day=keys((0, .5), (3, .10))), expose=1.25)
 home(107.0, "wide", None, "sit-calm", cam=Cam(push=.35, truck=.10), snd=[("tick", 0, None, .6), ("drips", 0, None, .3)], look=(.05, .2, .75), things=[CUP(.22, .40, .753, "cup")], lv=dict(lamp=.7))
 home(112.8, "table", None, [(0, "sit-calm")], cam=Cam(start=(.10, .02, .50), push=.22), snd=[("breath", .6, 1.6, .4)], look=[(0, (.05, .2, .75)), (1.5, (-.9, -2.2, 1.7))], things=[CUP(.22, .40, .753, "cup")], lv=dict(lamp=.36))
 
@@ -285,10 +286,10 @@ sh(251.3, "al", "long", Cam(push=.4, hand=.4), [me((.25, 1.2), 0, [(0, "walk-cau
 chess(257.9, "low", white=lambda t: (.0, -.5, -84 * ease((t - 1.5) / .45)), red=(.95, .5), cam=Cam(start=(.06, .0, .25), push=.10, truck=.02), snd=[("knock", 1.85, .4, .9), ("low_hit", 1.9, None, .7), ("silence", 2.6, 1.2, .6)], lamp=dict(lamp=keys((0, .5), (3.6, .22))))
 
 # ---- the last day at the office
-office(264.3, "wide", at_=(-6.6, -3.0), face=90, do=[(0, "walk-happy", (-1.0, -1.55)), (4.9, "stand-calm")], look=[(4.6, (2.0, -1.2, 1.5))], cam=Cam(start=(.0, 0, .10), push=.35), more=[boss((1.6, -1.75), -90, "idle-foldarms", look=(-3, -2, 1.5))], snd=[("door", .1, None, .5), ("steps", .3, 4.6, .7)], focus="me", pics=[])
+office(264.3, "wide", at_=(-5.3, -2.35), face=90, do=[(0, "walk-happy", (-1.0, -1.55)), (4.9, "stand-calm")], look=[(4.6, (2.0, -1.2, 1.5))], cam=Cam(start=(.0, 0, .10), push=.35), more=[boss((1.6, -1.75), -90, "idle-foldarms", look=(-3, -2, 1.5))], snd=[("door", .1, None, .5), ("steps", .3, 4.6, .7)], focus=5.2, pics=[])
 R7 = np.random.default_rng(7)
 SHEETS = [Thing("letter", at=(lambda q: (lambda t: (-.2 + q[0] * .8 + q[1] * (t - q[4]) * .5, -1.45 + q[2] * .5 + .10 * (t - q[4]), 1.05 + max(0, 2.4 * (t - q[4]) - 1.55 * (t - q[4]) ** 2 * (.35 if t - q[4] > .8 else 1)) if t > q[4] else -3.0)))(R7.uniform(-1, 1, 4).tolist() + [1.5 + .03 * i]), rz=(lambda a, b: (lambda t: a + b * t))(R7.uniform(0, 360), R7.uniform(-160, 160)), tilt=(lambda a, b: (lambda t: (a + b * t, 20 * math.sin(3 * t + a))))(R7.uniform(0, 360), R7.uniform(-200, 200)), id=f"sheet{i}") for i in range(16)]
-office(270.9, "aisle", at_=(-.2, -1.55), face=60, do=[(0, "stand-look-down"), (1.1, "help-two-arms"), (2.8, "stand-hands-pockets")], cam=Cam(start=(.0, .02, .15), push=.35, hand=.5), look=[(0, (.1, -1.5, .9)), (1.2, (.2, -1.0, 2.6)), (3.4, (-1.9, -1.8, 1.5))], things=SHEETS, more=[boss((-1.75, -1.95), 95, [(0, "idle-foldarms"), (1.8, "angry")], look=(-.2, -1.5, 1.6))], snd=[("paper", 1.4, 1.2, 1.0), ("whoosh", 1.4, .6, .7), ("paper", 2.4, 2.0, .7)], focus="me")
+office(270.9, "aisle", at_=(-.15, -1.25), face=60, do=[(0, "stand-look-down"), (1.1, "help-two-arms"), (2.8, "stand-hands-pockets")], cam=Cam(start=(.0, .02, .15), push=.35, hand=.5), look=[(0, (.1, -1.5, .9)), (1.2, (.2, -1.0, 2.6)), (3.4, (-1.9, -1.8, 1.5))], things=SHEETS, more=[boss((-1.55, -2.20), 115, [(0, "idle-foldarms"), (1.8, "angry")], look=(-.15, -1.25, 1.6))], snd=[("paper", 1.4, 1.2, 1.0), ("whoosh", 1.4, .6, .7), ("paper", 2.4, 2.0, .7)], focus="me")
 sh(284.85, "stE", "house", Cam(start=(-.05, 0, .1), push=.35, truck=.15), [me((-2.4, 3.4), 90, [(0, "walk-happy", (5.2, 5.7))], look=[(3.4, (5.6, 9, 1.6))])], snd=[("steps", .1, 6.6, .5), ("birds", 1.0, 3, .3)], lv=dict(window=0), focus="me")
 BUY = lambda t0, q: (lambda t: (q[0], q[1], q[2] if t > t0 else -2.0))   # noqa: E731
 tabl(303.45, [Thing("camera", at=BUY(1.4, (-.21, .07, .003)), rz=24), Thing("camera", at=BUY(2.0, (-.06, .17, .003)), rz=-14, id="cam2"), Thing("k07_device", at=BUY(4.0, (.03, .02, .003)), rz=8, emit={"lamp": 0}), Thing("k07_tracker", at=BUY(6.2, (.20, .08, .003)), rz=-18, s_=1.2, emit={"lamp": lambda t: 14.0 * (math.sin(t * 6) > 0)}), Thing("k07_tracker", at=BUY(6.7, (.22, -.03, .003)), rz=14, s_=1.2, id="tr2", emit={"lamp": lambda t: 14.0 * (math.sin(t * 6 + 1) > 0)})], "low", Cam(start=(.03, .02, -.08), push=.10, truck=.05), snd=[("knock", 1.4, .25, .5), ("knock", 2.0, .25, .5), ("knock", 4.0, .25, .5), ("beep", 6.3, None, .5), ("beep", 6.8, None, .5)], focus=(.05, .06, .03))
@@ -296,7 +297,7 @@ home(318.0, "wide", target(), cam=Cam(start=(-.05, 0, .35), push=.30), snd=[("ra
 scr(324.3, target(t0=1.0, rows=("كثير الحركة", "أريد أفضل قاتل لديكم")), cam=Cam(start=(.0, .0, .02), push=.16), snd=[("typing", .4, 5.6, .6), ("dread", 3, None, .5)])
 home(333.7, "table", BLANK, [(0, "sit-calm")], cam=Cam(start=(.04, .0, .35), push=.22), look=[(0, (-1.0, -.6, 1.2)), (1.3, (.05, .4, .9))], snd=[("tick", 0, None, .5), ("beep", 1.0, None, .7), ("breath", 2.6, 1.6, .4)], lv=dict(lamp=.4), lit=1.6)
 scr(342.1, message("لن تتوقف العملية\nلأي سبب.", t0=.7, rate=15, fs=88, col=(255, 96, 76)), cam=Cam(start=(0, 0, .08), push=.10), snd=[("typing", .5, 1.8, .4), ("low_hit", 2.8, None, .7)])
-scr(355.3, target(t0=-20, rows=("كثير الحركة", "أريد أفضل قاتل لديكم"), stamp="تمّ الاتفاق"), cam=Cam(start=(-.10, .04, .30), push=.10), snd=[("switch", 1.0, None, .7), ("beep", 1.2, None, .5)])
+scr(355.3, target(t0=-20, rows=("كثير الحركة", "أريد أفضل قاتل لديكم"), stamp="تمّ الاتفاق"), cam=Cam(start=(-.02, .0, .04), push=.10), snd=[("switch", 1.0, None, .7), ("beep", 1.2, None, .5)])
 sh(359.1, "al", "low", Cam(start=(0, .0, .1), push=.35, hand=.2), him((.55, 10.5), 0, [(0, "walk-formal", (.12, 2.6))]), snd=[("steps", .1, 6.6, .9), ("dread", 0, None, .8), ("low_hit", 5.4, None, .5)], lv=dict(lampend=1.6, wall=.5, inside=.4), focus="him")
 cafe(373.75, "cafeE", "wide", cam=Cam(start=(.02, .02, .25), push=.30), snd=[("typing", .2, 2.0, .4)], look=[(0, (.66, 1.5, .9)), (2.8, (2.2, 4.2, 1.3))])
 cafe(379.4, "cafeE", "window", man=False, more=[me((.48, 1.0), 0, [(0, "stand-look-down"), (1.4, "walk", (-1.6, -.55))]), him((1.9, 5.6), 0, "stand-hands-pockets", look=(.6, 1.4, 1.2))], cam=Cam(start=(.06, .02, .0), push=.25), snd=[("chair", .1, .8, .6), ("steps_wood", 1.4, 3, .5), ("bell_shop", 4.2, None, .4), ("dread", 2.6, None, .6)], lv=dict(sky=(.20, .15, .20), day=(.10, .07, .09)))
@@ -670,8 +671,8 @@ sh(3092.2, "lot", "tele", Cam(start=(-.02, .0, .3), zoom=(.86, .80), hand=.5), [
 room(3128.9, "beds", [me((-1.42, -1.55), 90, "sit-bed-edge", look=[(0, (-.6, -1.5, .2)), (3.4, (.6, .4, 1.5))])], chair=False, place="roomB", cam=Cam(start=(.02, .02, .05), push=.06, zoom=(.79, .73)), snd=[("tick", 0, None, .6), ("rain", 0, None, .3)])
 MEMORY = dict(grade=dict(punch=1.05, sat=.35, shadow=(.92, 1.0, 1.10), light=(1.06, 1.02, .94)), bed=True)
 WOMAN = lambda at, f, do, **k: lady(at, f, do, **k)   # noqa: E731
-office(3134.5, "wide", cam=Cam(start=(.12, -.02, .7), push=.45), more=[WOMAN((3.4, 2.95), -90, [(0, "walk-female", (-3.0, .95))], look=[(2.0, (0, -.5, 1.2))])], snd=[("reverse", 0, .6, .5), ("steps", .3, 6, .4)], focus="lady", expose=.85, lv=dict(panels=.7), **{k: v for k, v in MEMORY.items() if k != "bed"})
-office(3141.7, "aisle", [(0, "sit-calm")], cam=Cam(start=(.0, .02, .5), push=.35), look=[(0, (0, .3, 1.05)), (1.4, (-.7, -2.1, 1.5)), (4.6, (.6, 1.2, 1.2))], more=[boss((-1.35, -2.05), 100, "idle-talking", look=(-.3, -2.1, 1.5)), WOMAN((-.30, -2.12), -80, [(0, "idle-listening"), (4.4, "stand-calm")], look=[(0, (-1.35, -2.05, 1.6)), (4.4, "camera")])], snd=[("low_hit", 4.6, None, .7), ("dread", 2.0, None, .6)], focus="me", **{k: v for k, v in MEMORY.items() if k != "bed"})
+office(3134.5, "wide", cam=Cam(push=.10, zoom=(.90, .80), aim=(.1, .10)), more=[WOMAN((3.4, 2.95), -90, [(0, "walk-female", (-3.0, .95))], look=[(2.0, (0, -.5, 1.2))])], snd=[("reverse", 0, .6, .5), ("steps", .3, 6, .4)], focus="lady", expose=.85, lv=dict(panels=.7), **{k: v for k, v in MEMORY.items() if k != "bed"})
+office(3141.7, "aisle", [(0, "sit-calm")], cam=Cam(start=(.0, .02, .5), push=.35), look=[(0, (0, .3, 1.05)), (1.4, (-.7, -2.1, 1.5)), (4.6, (.6, 1.2, 1.2))], more=[boss((-1.45, -1.40), 130, "idle-talking", look=(-.6, -2.2, 1.5)), WOMAN((-.62, -2.22), -50, [(0, "idle-listening"), (4.4, "stand-calm")], look=[(0, (-1.45, -1.40, 1.6)), (4.4, "camera")])], snd=[("low_hit", 4.6, None, .7), ("dread", 2.0, None, .6)], focus="me", **{k: v for k, v in MEMORY.items() if k != "bed"})
 room(3162.9, "screens", [], page("", ["…"], t0=99, bg=(6, 6, 8)), chair=False, place="roomB", cam=Cam(start=(-.26, .02, .02), push=.14), snd=[("typing", .1, 2.4, .5), ("glitch", 3.6, .5, .7), ("silence", 4.4, 1.0, .6)], focus=(.34, 2.0, .9))
 scr(3169.0, message("نحتاج للتحدث.\nغدا، العاشرة ليلا.\nتعال بمفردك.", t0=2.4, rate=8, fs=82, col=(236, 238, 242)), cam=Cam(start=(0, 0, .03), push=.18), snd=[("typing", 2.2, 5.6, .5), ("dread", 1.0, None, .8)])
 
