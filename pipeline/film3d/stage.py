@@ -150,6 +150,7 @@ class Set:
         return self.add(o, layer)
 
     def box(self, x0, y0, z0, x1, y1, z1, mat=None, layer="back", bevel=0.0, name="box"):
+        self.boxes = getattr(self, "boxes", 0) + 1; e = (self.boxes % 29) * 4e-5; (x0, x1), (y0, y1), (z0, z1) = ((min(p, q) - e, max(p, q) + e) for p, q in ((x0, x1), (y0, y1), (z0, z1)))      # less than a millimetre, never the same for neighbours: two faces in one plane would come out black (twin.py finds them)
         v = [(x, y, z) for z in (z0, z1) for y in (y0, y1) for x in (x0, x1)]; f = [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)]
         o = self.mesh(name, v, f, mat, layer)
         if bevel:

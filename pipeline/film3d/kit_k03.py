@@ -213,7 +213,7 @@ def arch(s, x, y, w, h, W, H, t=.32, axis="x", mat=None, trim=None, layer="back"
     wall(I, O, -t / 2, t / 2, mat, "arch")
     if trim:
         J = I.copy(); d = I - np.array([0, zc]); L = np.linalg.norm(d, axis=1); up = I[:, 1] > zc - w * .3; J[up] = I[up] + d[up] / L[up][:, None] * .13; J[~up, 0] += np.sign(J[~up, 0]) * .13
-        for f0, f1 in ((-t / 2 - .02, -t / 2 + .01), (t / 2 - .01, t / 2 + .02)):
+        for f0, f1 in ((-t / 2 - .02, -t / 2 + .0002), (t / 2 - .0002, t / 2 + .02)):
             wall(I, J, f0, f1, trim, "arch trim")
 
 
