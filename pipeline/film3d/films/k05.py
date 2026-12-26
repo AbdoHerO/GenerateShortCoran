@@ -520,3 +520,5 @@ sh(0, "garE", "above", Cam(push=.05, zoom=(.94, .88)), (), at=TE + 3.7, lv=dict(
 
 shots.sort(key=lambda q: q.t)
 FILM = dict(id="k05", audio="data/film3d/films/k05/voice.wav", clean="data/film3d/voice/book.wav", cut=CUT, duration=CUT.duration + TAIL, shots=shots, over=[brand(until=CUT.duration + .4)], sound=[])
+# the cover: the open chest from the side, a warm light out of it on the one who looks in
+FILM["cover"] = Shot(0, "cellar_chest", "side", cam=Cam(start=(0, 0, 0), hand=0, zoom=(.84, .84), aim=(.33, -.22)), actors=[opener("crouch-idle", p=(-2.62, 1.92), look=(-3.05, 2.35, .62))], things=chest(104, 2), levels={**PL["cel"][1], "bulb": .55, "hand": .4, "cold": 1.6}, aperture=.5, focus="me", lamps=[dict(kind="POINT", loc=(-3.08, 2.44, .66), col=(1.0, .72, .38), energy=20, size=.35, group="shot")], **PL["cel"][2])
