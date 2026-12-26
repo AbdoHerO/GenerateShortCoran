@@ -6,7 +6,7 @@ The recordings, transcripts and pictures are never in the repo; projects `data/p
 | Film | Recording | Subject | State (26 Dec 2026, 01:50 UTC) |
 |---|---|---|---|
 | k02 | r2 `horror_darkweb` | « اعتراف مخترق »: a hacker gets a message without a sender (≈17 min) | **draft on the Creative Hub** (25 Dec, 17:51 UTC). v2 in work: 28 shots drawn again (grain, trousers at the hoodie hem, hair); waits for the decision on « The KKK » |
-| k01 | r1 `horror_films10` | « عشر حكايات قصيرة »: ten small original scenes, only the narrator's words (5 min) | **draft on the Creative Hub** (25 Dec, 18:18 UTC). v2 in work: 7 shots drawn again (the woman's scarf tore when she leaned) |
+| k01 | r1 `horror_films10` | « عشر حكايات قصيرة »: ten small original scenes, only the narrator's words (5 min) | **draft on the Creative Hub: use « - v2 »** (26 Dec, 04:17 UTC; the woman's scarf no longer tears); the first draft can be deleted |
 | k04 | r4 `horror_cemetery` | « ليلة في المقبرة »: three friends, a forest, a cemetery (27:41) | **draft on the Creative Hub** (26 Dec, 02:51 UTC). v2 being joined: 21 shots drawn again (grain on cloth and skin) |
 | k03 | r3 `horror_shams` | « كتاب شمس المعارف »: a forbidden book (21:28) | script, texts and voice ready, joins heard; every place approved; being drawn (226 shots, 70 done) |
 | k06 | r6 `horror_gunness` | « سر مزرعة لابورت »: the farm at La Porte, 1881–1908 (17:47) | script, texts and voice ready, joins heard; every place approved, cover done, whole script checked (216 shots ready); drawn after k03 |

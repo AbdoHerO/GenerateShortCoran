@@ -1,0 +1,86 @@
+{
+ "platform": "podcast_reels",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/film3d-20261226-041735.zip",
+ "badges": [
+  {
+   "name": "قصص رعب",
+   "color": "#312E4A"
+  },
+  {
+   "name": "Desktop 16:9",
+   "color": "#1D4ED8"
+  },
+  {
+   "name": "Needs review",
+   "color": "#CA8A04"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "قصص رعب - ليلة في المقبرة - k04 - v2",
+   "category": "MARKETING_VIDEO",
+   "folder": "horror/desktop/films3d",
+   "badges": [
+    "قصص رعب",
+    "Desktop 16:9",
+    "Needs review"
+   ],
+   "channels": [
+    "YOUTUBE"
+   ],
+   "copies": [
+    {
+     "label": "YouTube title",
+     "text": "ليلة في المقبرة: ثلاثة أصدقاء ضاعوا في الضباب فاستيقظوا بين القبور | قصة رعب مغربية"
+    },
+    {
+     "label": "YouTube description",
+     "text": "خرج ثلاثة أصدقاء للتخييم في الغابة، فحكى لهم المرشد عن مقبرة لا يقترب منها أحد.\n\nبعد أيام نزل الضباب، واختفى كل واحد منهم عن الآخر، وكان الصباح بين القبور. ثم بدأت الأشياء الغريبة في البيت: مرآة، وباب مضاء، وأثاث يتحرك.\n\nالقصة كما رواها صاحبها، ولا نجزم بصحة أحداثها. حذفنا منها مشاهد لا تليق، ولم نرسم الجن ولا أي شيء من الغيب.\n\n⏱️ فصول القصة:\n00:00 المرآة\n00:30 رحلة الأصدقاء\n03:25 حكاية المرشد\n04:51 الضباب\n06:45 صباح بين القبور\n08:15 الوجه الذي غاب\n09:43 طريق المقهى\n12:40 باب مضاء في الليل\n14:53 أسبوع من الخوف\n15:34 الرجل في البيت الطيني\n17:41 بكاء في الليل\n19:45 ضوء على الطريق\n21:39 العودة إلى المقبرة\n23:14 الصندوق اختفى\n26:09 المكالمة الأخيرة\n\n🎙️ الصوت: صاحب التسجيل الأصلي\n\n🎬 سلسلة «قصص رعب» · إعادة تمثيل بالرسوم المتحركة\n📲 تابعنا على إنستغرام: @without_riya2\n\n━━━━━━━━━━━━\n\nThree friends go camping in a Moroccan forest. The guide tells them about a cemetery that nobody goes near. Then the fog comes down, and in the morning they wake up among the graves.\n\nA narrated horror story, re-enacted in 3D animation. It is told as the storyteller gave it; we do not claim that the events are true.\n\n📲 Instagram: @without_riya2\n\n#قصص_رعب #قصص_مرعبة #قصص_مخيفة #HorrorStories"
+    },
+    {
+     "label": "YouTube tags",
+     "text": "قصص رعب, قصص مرعبة, قصص رعب مغربية, ليلة في المقبرة, قصص مخيفة, رعب, قصص قبل النوم, horror stories, Moroccan horror story, cemetery story, animated horror story, 3D"
+    },
+    {
+     "label": "Note",
+     "text": "« ليلة في المقبرة » · قصص رعب · k04\nثلاثة أصدقاء يخيمون في غابة، ويضيعون في الضباب، ثم يستيقظون في مقبرة. ما حدث بعد ذلك لم يبق في الغابة. قصة مروية بصوت الراوي الأصلي.\n\nFor the reviewer:\n- الصوت لصاحب التسجيل. ارفع الفيلم أولا « خاص » وانظر إلى فحص حقوق النشر في يوتيوب؛ الأفضل إذن صاحب الصوت.\n- الأسماء الأولى تُسمع في الصوت (يوسف، أشرف، محمد، سعد، سمير). لم نكتبها على الشاشة.\n- اسمع كلمات العناوين مرة: « صيف 2010 »، « غابة المعمورة »، « الثامنة والنصف صباحا ».\n- بقي في الصوت كلام المرشد عن المقبرة (من 239 إلى 278) وقول الراوي عن الفقيه إنه خدعهم. القصة تحذر من الذهاب إلى من يدّعي العلاج، ولم نعرض أي طقس.\n- قرب النهاية يُفهم أن الصديق مات ولا يُرى ذلك: باب يُغلق ثم ظلام. هل هذا واضح ومناسب؟\n\nDesktop film (16:9): publish it as a normal YouTube video (Videos tab), not as a Short. Upload it as PRIVATE first and look at YouTube's copyright checks: the voice belongs to its storyteller."
+    }
+   ],
+   "tags": [
+    "horror-stories",
+    "film-3d",
+    "desktop-16x9",
+    "k04"
+   ],
+   "keywords": [
+    "horror stories",
+    "animated story",
+    "3D"
+   ],
+   "description": "k04 · video sha256 1cbbc52156b3",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/film3d/k04/pub/film_k04_v2.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/film3d/k04/pub/film_k04_v2_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/film3d/k04/pub/film_k04_v2_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/film3d/k04/pub/film_k04_v2_review_sheet.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "k04@v2"
+ ],
+ "_video_sha256": {
+  "k04@v2": "1cbbc52156b3255be5575522516baef99e3575aa5304b97df8ac965712e5c02f"
+ }
+}
