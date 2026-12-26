@@ -218,10 +218,10 @@ faqih = lambda at, face=0, do="stand-calm", **k: Actor(FAQIH, at=at, face=face, 
 HEAD = lambda x, y, z=1.55: (x, y, z)   # noqa: E731
 
 
-def lorry(x0=26, v=5.4, y=33.7, turn=None, load=True):
+def lorry(x0=26, v=5.4, y=33.7, turn=None, load=True, near=False):
     """The lorry drives towards -x; from `turn` on it falls on its side and slides on a little."""
     if turn is None:
-        return [Thing("k03_lorry" if load else "k03_lorry_empty", at=lambda t: (x0 - v * t, y, 1.6), rz=-90, emit={"lights": 14, "tail": 5})]
+        return [Thing("k03_lorry" if load else "k03_lorry_empty", at=lambda t: (x0 - v * t, y, 1.6), rz=-90, emit={"lights": 14, "tail": 5}, blob=((0, 2.6, -.03, 1.7), (0, 0, -.03, 1.6), (0, -2.6, -.03, 1.7)) if near else ())]
     xt = x0 - v * turn; k = lambda t: min(max((t - turn) / 1.25, 0), 1) ** 1.8   # noqa: E731
     return [Thing("k03_lorry", at=lambda t: (x0 - v * min(t, turn) - 3.4 * (1 - math.exp(-max(t - turn, 0) * 1.1)), y - .5 * k(t), 1.6 + 1.25 * k(t)), rz=lambda t: -90 + 9 * k(t), tilt=lambda t: (0, -88 * k(t)), emit={"lights": 14, "tail": 5})]
 
@@ -445,7 +445,7 @@ shots = hook + [
     road(1166.8, "behind", "pale", actors=[hero(SEATB, 180, "sit-calm", look=[(0, (0, 3, .4)), (3.6, (12, 33, 2.4))])], cam=Cam(push=.35, start=(-.1, 0, .1)), snd=[("silence", 0, 1.4, 1), ("low_hit", 3.2, None, .5)], focus="hero"),
     road(1172.3, "road", "pale", things=lorry(17), cam=Cam(push=1.0), focus=20.0, snd=[("car", 0, None, .4), ("tension", 0, None, .4)]),
     road(1177.0, "back", "pale", actors=[hero((-.4, .9), 180, [(0, "stand-calm"), (2.2, "jog", (-1.3, 16))], look=(-4, 33, 2.2))], things=lorry(15), cam=Cam(push=.3, hand=.7), snd=[("steps_gravel", 2.2, 3.0, .6), ("tension", 0, None, .5)], focus="hero"),
-    road(1182.4, "wreck", "pale", things=lorry(14.5), cam=Cam(push=.3, hand=.5), focus=11.0, snd=[("tension", 0, None, .8)]),
+    road(1182.4, "wreck", "pale", things=lorry(14.5, near=True), cam=Cam(push=.3, hand=.5), focus=11.0, snd=[("tension", 0, None, .8)]),
     road(1186.0, "road", "pale", things=lorry(17, turn=2.95), cam=Cam(push=.5, zoom=(.86, .74), hand=.7), focus=20.0, snd=[("tension", 0, 2.9, .9), ("brakes", 2.8, 1.2, .9), ("boom", 3.7, None, 1.0), ("glass", 3.9, 1.0, .6)]),
     road(1189.4, "wreck", "pale", things=wreck(), cam=Cam(start=(.3, 0, -.4), push=.5, hand=.6), focus=11.0, snd=[("silence", 0, .6, 1), ("wind", 0, None, .3)]),
     road(1193.6, "behind", "pale", actors=[hero((-.2, .95), 170, "stand-calm", look=(-3, 30, 2.0))], things=wreck(), cam=Cam(push=.3, aim=(.10, .30), zoom=(.96, .90), hand=.6), focus="hero", snd=[("breath", 0, 4, .6), ("heartbeat", 0, 3.8, .5)]),
@@ -496,4 +496,4 @@ FILM = dict(id="k03", audio="data/film3d/films/k03/voice.wav", clean="data/film3
     title("كتاب شمس المعارف", "قصة منقولة عن صاحبها", T0 + .5, D0 - .7), note("رواية صاحب القصة، ولم يتسنّ التحقق منها · إعادة تمثيل بالرسوم المتحركة", D0 + .6, D0 + 7.2), brand(until=END + .4),
     label("صيف العام الماضي", "مدينة في جنوب المغرب", S(46.2), S(50.8)), word("بعد ثلاثة أيام", S(73.6), S(76.6), y=.80, size=84), label("عام دراسي جديد", "الجامعة", S(161.5), S(164.7)), label("مكتبة الجد", "في منزل العائلة", S(166.2), S(170.4)), word(SHAMS, S(182.9), S(185.8), y=.82, size=98, col=(240, 214, 160)),
     word("خمسة عشر يوما", S(439.4), S(443.2), y=.80, size=92), word("سبع وعشرون لغة", S(881.2), S(884.6), y=.82, size=92), label("قرابة السادسة صباحا", "الطريق إلى الجامعة", S(1052.6), S(1057.6)), label("قرب مدينة العرائش", "شمال المغرب", S(1202.9), S(1206.4)),
-    *[word(q, S(a), S(a) + 1.05, y=.80, size=170, col=(255, 96, 78)) for q, a in (("١", 1185.1), ("٢", 1186.55), ("٣", 1187.5))], word("٢٤٠ سنة", S(1398.6), S(1400.6) + .3, y=.80, size=110), end(END + 2.2)])
+    *[word(q, S(a), S(a) + 1.05, y=.80, size=140, col=(255, 96, 78)) for q, a in (("واحد", 1185.1), ("اثنان", 1186.55), ("ثلاثة", 1187.5))], word("٢٤٠ سنة", S(1398.6), S(1400.6) + .3, y=.80, size=110), end(END + 2.2)])
