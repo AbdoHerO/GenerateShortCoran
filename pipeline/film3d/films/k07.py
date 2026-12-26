@@ -41,7 +41,7 @@ NAVY = {"jacket": (1.7, 1.8, 2.2), "trousers": (1.3, 1.3, 1.3)}
 me, him = who("man_jacket", id="me", tint=NAVY), who("man_suit", id="him", tint={"tie": (2.2, .5, .4)})
 hood = who("man_hoodie_up", id="me")
 boss, friend, clerk, host = who("man_suit2", id="boss"), who("man_shirt2", id="friend"), who("man_shirt4", id="clerk"), who("man_jacket3", id="host")
-hostess, maid, farmer, child = who("woman_scarf", id="hostess"), who("woman_scarf2", id="maid"), who("man_jacket2", id="farmer"), who("girl", id="child")
+hostess, maid, farmer, child = who("woman_scarf", id="hostess"), who("woman_scarf2", id="maid", tint={"scarf": (.30, .42, .62), "scarf hem": (.30, .42, .62)}), who("man_jacket2", id="farmer"), who("girl", id="child")
 teen1, teen2, cook1, cook2, cook3 = who("man_teen", id="t1", scale=.93), who("man_teen2", id="t2", scale=.92), who("man_shirt3", id="c1"), who("man_shirt", id="c2"), who("man_shirt4", id="c3")
 cop, lady = who("man_police", id="cop"), who("woman_scarf3", id="lady")
 N = lambda *a: [(k, 0, None, g) for k, g in a]   # noqa: E731
@@ -458,12 +458,12 @@ sh(1387.84, "x", "wheel", Cam(start=(0, 0, 0), push=.25), things=[CAR(lambda t: 
 ride(1394.2, "front", [me(DRV, 180, "driving", lift=SC, look=[(0, (0, 3, 1.1)), (1.4, (.1, 2, 2.2)), (3.8, (0, 3, 1.1))])], Cam(start=(.16, .02, -.12), push=.10, hand=.9, aim=(.07, 0), zoom=(.80, .76)), speed=18, lv=dict(day=(.05, .066, .115)), snd=[("breath", .3, 3, .8), ("cloth", 2.0, None, .3)])
 ride(1400.0, "back", cam=Cam(start=(.03, .02, .10), push=.20, hand=.8), speed=20, snd=[("city", 0, None, .3)], focus=2.6)
 chess(1405.8, "low", white=lambda t: (-1.5 + ease((t - 6.8) / .7), .5, 0), red=(1.5, .5), cam=Cam(start=(-.03, .0, .12), push=.12, truck=.03), snd=[("tick", 0, None, .4), ("knock", 7.35, .3, .9)], lamp=dict(lamp=.55), place="tabD")
-room(1415.0, "beds", [me((-1.42, -1.55), 90, "sit-bed-edge", look=[(0, (-.5, -1.4, .2)), (3.0, (.4, .6, 1.4))])], chair=False, place="roomB", cam=Cam(start=(-.05, .0, .5), push=.30), snd=[("breath", .8, 2.4, .6), ("tick", 0, None, .4)])
+room(1415.0, "beds", [me((-1.42, -1.55), 90, "sit-bed-edge", look=[(0, (-.5, -1.4, .2)), (3.0, (.4, .6, 1.4))])], chair=False, place="roomB", cam=Cam(start=(-.05, .0, .05), push=.08, zoom=(.90, .84)), snd=[("breath", .8, 2.4, .6), ("tick", 0, None, .4)])
 tabl(1440.3, [CARDT((.0, .03, .004), -8)], "flat", Cam(start=(.03, 0, .16), push=.12), snd=[("beep", .5, None, .5), ("beep", 2.3, None, .5), ("dread", 0, None, .6), ("low_hit", 3.6, None, .5)], lamps=RADAR(.4), place="tabD", lv=dict(lamp=.35))
 
 # ---- the call
 BED = (-2.0, -1.72)                                              # the left bed, his head towards -y
-room(1457.7, "beds", [me(BED, 180, "lie-back", lift=.50, look=[(0, (-1.6, -1.4, 2.4)), (4.6, (-1.0, -1.5, .7))])], chair=False, place="roomB", cam=Cam(start=(-.20, -.05, .7), push=.30), snd=[("phone", 4.1, 2.6, .8)], things=[Thing("phone", at=(-1.25, -1.45, .56), tilt=(-90, 0), rz=30, emit={"face": lambda t: 6.0 if t > 4.1 else 0}, pics={"face": BLANK})], lamps=[glow((-1.25, -1.45, .85), e=lambda t: 2.4 * (t > 4.1 and math.sin(t * 9) > -.4))])
+room(1457.7, "beds", [me(BED, 180, "lie-back", lift=.50, look=[(0, (-1.6, -1.4, 2.4)), (4.6, (-1.0, -1.5, .7))])], chair=False, place="roomB", cam=Cam(start=(-.05, -.02, .05), push=.08, zoom=(.86, .80), aim=(-.06, .0)), snd=[("phone", 4.1, 2.6, .8)], things=[Thing("phone", at=(-1.25, -1.45, .56), tilt=(-90, 0), rz=30, emit={"face": lambda t: 6.0 if t > 4.1 else 0}, pics={"face": BLANK})], lamps=[glow((-1.25, -1.45, .85), e=lambda t: 2.4 * (t > 4.1 and math.sin(t * 9) > -.4))])
 CALL = lambda t0=0, over_=None: (lambda t: (f"call{int(t * 6) % 3 if over_ is None or t < over_ else 9}", lambda: _call(int(t * 6) % 3, over_ is not None and t > over_)))   # noqa: E731
 
 
@@ -477,7 +477,7 @@ def _call(n, done=False):
 
 FON = lambda pic, rz=6: Thing("phone", at=(0, .02, .006), tilt=(-90, 0), rz=rz, pics={"face": pic}, emit={"face": 4.5})   # noqa: E731
 tabl(1464.7, [FON(CALL())], "top", Cam(zoom=(.42, .35), aim=(0, .035), hand=.5), snd=[("phone", 0, 4.6, .9)], place="tabD", focus=.70)
-room(1469.8, "beds", [me((-1.0, -.45), 120, [(0, "idle-talkingphone")], look=(.6, 1, 1.4), hold={"hand_r": "phone"})], chair=False, place="roomB", cam=Cam(start=(.02, .03, .95), push=.15), snd=[("switch", .3, None, .5), ("dread", 1.6, None, .6)])
+room(1469.8, "beds", [me((-1.0, -.45), 120, [(0, "idle-talkingphone")], look=(.6, 1, 1.4), hold={"hand_r": "phone"})], chair=False, place="roomB", cam=Cam(start=(.02, .02, .05), push=.05, zoom=(.81, .78)), snd=[("switch", .3, None, .5), ("dread", 1.6, None, .6)])
 
 
 def killer_line(**k):
@@ -552,10 +552,10 @@ sh(1993.6, "bkN", "road", Cam(start=(-.06, .03, 1.2), push=.25, hand=.8), [hood(
 # ---- somebody at the door
 room(2108.35, "beds", [me(BED, 180, [(0, "lie-back"), (1.5, "wake-up")], lift=.50, look=[(1.9, (.2, -2.6, 1.3))])], chair=False, place="roomB", cam=Cam(start=(.03, 0, .2), push=.25), snd=[("silence", 0, .5, .6), ("knock", .55, .8, 1.0), ("heartbeat", 1.6, 5, .8)], lv=dict(corridor=.8))
 sh(2114.5, "cor", "door", Cam(start=(0, 0, .3), push=.25, hand=.3), snd=[("keys", .3, 1.6, .9), ("dread", 0, None, .8), ("switch", 2.8, None, .6)], act=[maid((.50, .45), 60, [(0, "stand-look-down")])], lv=dict(lamps=.22, bad=failing(.5, 5)), focus="maid")
-room(2119.6, "beds", [me((-1.75, -.30), 32, [(0, "crouch-idle")], look=(.2, -2.7, 1.2))], chair=False, place="roomB", cam=Cam(start=(.24, -.10, 1.3), push=.15, hand=.6), snd=[("breath", 0, 2.4, .8), ("heartbeat", 0, 5, 1.0), ("keys", 1.0, .8, .6), ("silence", 3.6, 1.4, .7)], lv=dict(corridor=1.2, lamp=.12))
-room(2125.1, "door", [maid((.15, -3.35), 180, [(0, "stand-calm"), (1.0, "greeting")], look=(-.6, -1.2, 1.2))], chair=False, place="roomB", cam=Cam(start=(0, 0, .2), push=.25), snd=[("door", .0, 1.0, .8), ("bell_shop", .9, None, .2)], lv=dict(corridor=1.6, ceil=.2))
-room(2129.0, "door", [me((-.55, -.7), 20, [(0, "crouch-idle"), (1.0, "stand-calm"), (6.0, "reject")], look=[(0, (-.6, -.9, .4)), (3.6, (.15, -3.3, 1.5))]), maid((.15, -3.35), 180, [(0, "idle-subtle"), (8.4, "yes")], look=(-.55, -.7, 1.5))], chair=False, place="roomB", cam=Cam(start=(.10, .02, -.1), push=.20), snd=[("breath", .2, 3, .6), ("tick", 0, None, .4)], lv=dict(corridor=1.6, ceil=.25), focus="me")
-room(2138.65, "beds", [me((-1.42, -1.55), 90, [(0, "sit-bed-edge")], look=[(0, (.2, -2.7, 1.3)), (2.6, (-.6, -1.5, .2))])], chair=False, place="roomB", cam=Cam(start=(-.12, .02, .9), push=.20), snd=[("door", .1, None, .7), ("breath", .8, 2.4, .8)], lv=dict(corridor=0))
+room(2119.6, "beds", [me((-1.75, -.30), 32, [(0, "crouch-idle")], look=(.2, -2.7, 1.2))], chair=False, place="roomB", cam=Cam(start=(.0, .0, .0), push=.0, zoom=(.76, .70), hand=.25), snd=[("breath", 0, 2.4, .8), ("heartbeat", 0, 5, 1.0), ("keys", 1.0, .8, .6), ("silence", 3.6, 1.4, .7)], lv=dict(corridor=1.2, lamp=.12))
+room(2125.1, "door", [maid((-.08, -3.30), 180, [(0, "stand-calm"), (1.0, "greeting")], look=(-.6, -1.2, 1.2))], chair=False, place="roomB", cam=Cam(start=(0, 0, .2), push=.25), snd=[("door", .0, 1.0, .8), ("bell_shop", .9, None, .2)], lv=dict(corridor=1.6, ceil=.2))
+room(2129.0, "door", [me((-.55, -.7), 20, [(0, "crouch-idle"), (1.0, "stand-calm"), (6.0, "reject")], look=[(0, (-.6, -.9, .4)), (3.6, (.15, -3.3, 1.5))]), maid((-.08, -3.30), 180, [(0, "idle-subtle"), (8.4, "yes")], look=(-.55, -.7, 1.5))], chair=False, place="roomB", cam=Cam(start=(.10, .02, -.1), push=.20), snd=[("breath", .2, 3, .6), ("tick", 0, None, .4)], lv=dict(corridor=1.6, ceil=.25), focus="me")
+room(2138.65, "beds", [me((-1.42, -1.55), 90, [(0, "sit-bed-edge")], look=[(0, (.2, -2.7, 1.3)), (2.6, (-.6, -1.5, .2))])], chair=False, place="roomB", cam=Cam(start=(-.04, .02, .05), push=.05, zoom=(.82, .77)), snd=[("door", .1, None, .7), ("breath", .8, 2.4, .8)], lv=dict(corridor=0))
 
 # ---- he follows the hunter
 CROWD = lambda: [friend((-2.0, 7.4), 90, [(0, "walk-relaxed", (5.2, 8.6))]), who("man_jacket2", id="p2")((5.6, 9.8), -90, [(0, "walk-relaxed", (-1.4, 10.6))]), who("woman_abaya2", id="p3")((3.6, 12.0), -60, [(0, "walk-female", (.4, 13.8))]), who("man_shirt4", id="p4")((-3.8, 12.6), 60, "idle-talking", look=(-3, 13.4, 1.5)), who("man_hoodie", id="p5")((-3.0, 13.5), -120, "idle-listening", look=(-3.8, 12.6, 1.5))]   # noqa: E731
@@ -667,7 +667,7 @@ sh(3072.7, "lot", "yard", Cam(start=(.10, .02, .9), push=.4, hand=.4), [me((6.2,
 room(3081.4, "door", [me((.1, -3.6), 180, [(0, "sprint", (.0, -1.0)), (.7, "walk-cautious", (-.5, .2))], look=[(1.4, (-1.6, 3, 1.5))])], chair=False, place="roomB", cam=Cam(start=(-.05, .0, .1), push=.1, hand=.9), snd=[("door_slam", .1, None, .9), ("run", 0, .6, .7), ("breath", .7, 3, .9)], lv=dict(corridor=lambda t: 1.2 if t < .7 else 0.0))
 sh(3085.0, "lot", "window", Cam(start=(.03, .01, .55), push=.30, hand=.4), [me((-.75, -.85, R0), 170, [(0, "walk-cautious", (-.45, -.60, R0)), (.8, "stand-calm")], look=(1.4, 13, 1)), him((1.6, 14.2), 0, "stand-calm", look=(0, 0, 4.6))], snd=[("cloth", .6, None, .7), ("heartbeat", 1, 6, .8), ("silence", 3.2, 1.0, .5)], focus=14.0)
 sh(3092.2, "lot", "tele", Cam(start=(-.02, .0, .3), zoom=(.86, .80), hand=.5), [him((1.9, 14.6), 0, [(0, "stand-calm"), (1.6, "idle-talkingphone"), (4.8, "walk-formal", (-2.0, 18.4))], look=[(0, (0, 0, 4.6)), (4.6, None)], hold={"hand_r": "phone"})], snd=[("dread", 0, None, .7), ("steps", 4.8, 1.8, .4)], focus="him")
-room(3128.9, "beds", [me((-1.42, -1.55), 90, "sit-bed-edge", look=[(0, (-.6, -1.5, .2)), (3.4, (.6, .4, 1.5))])], chair=False, place="roomB", cam=Cam(start=(.02, .02, 1.05), push=.25), snd=[("tick", 0, None, .6), ("rain", 0, None, .3)])
+room(3128.9, "beds", [me((-1.42, -1.55), 90, "sit-bed-edge", look=[(0, (-.6, -1.5, .2)), (3.4, (.6, .4, 1.5))])], chair=False, place="roomB", cam=Cam(start=(.02, .02, .05), push=.06, zoom=(.79, .73)), snd=[("tick", 0, None, .6), ("rain", 0, None, .3)])
 MEMORY = dict(grade=dict(punch=1.05, sat=.35, shadow=(.92, 1.0, 1.10), light=(1.06, 1.02, .94)), bed=True)
 WOMAN = lambda at, f, do, **k: lady(at, f, do, **k)   # noqa: E731
 office(3134.5, "wide", cam=Cam(start=(.12, -.02, .7), push=.45), more=[WOMAN((3.4, 2.95), -90, [(0, "walk-female", (-3.0, .95))], look=[(2.0, (0, -.5, 1.2))])], snd=[("reverse", 0, .6, .5), ("steps", .3, 6, .4)], focus="lady", expose=.85, lv=dict(panels=.7), **{k: v for k, v in MEMORY.items() if k != "bed"})
