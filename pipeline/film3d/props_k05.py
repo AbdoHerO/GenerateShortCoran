@@ -57,7 +57,7 @@ def _links(s, pts, mat, r=.022, w=.0062):
 
 def chain(s):
     """The chain round the closed chest, its ends hanging in front with a padlock."""
-    m = s.plain("k5link", "#6d6058", .38, .7); d, z = D / 2, H + .18; [_links(s, [(x, d + .03, .10), (x, d + .03, H), (x * .96, d * .5, z - .012), (x * .93, 0, z + .004), (x * .9, -d * .55, z - .02), (x * .80, -d - .05, H - .02), (x * .45, -d - .055, H - .13), (.02 * np.sign(x), -d - .058, H - .20)], m) for x in (-.40, .40)]
+    m = s.plain("k5link", "#6d6058", .38, .7); d, z = D / 2, H + .18; [_links(s, [(x, d + .03, .10), (x, d + .03, H), (x * .96, d * .5, z - .012), (x * .93, 0, z + .004), (x * .9, -d * .55, z - .018), (x * .87, -d * .82, H + .105), (x * .85, -d * .98, H + .080), (x * .84, -d - .036, H + .058), (x * .80, -d - .05, H - .02), (x * .45, -d - .055, H - .13), (.02 * np.sign(x), -d - .058, H - .20)], m) for x in (-.40, .40)]
     b = s.plain("k5lock", "#5a4a30", .4, .7); s.box(-.045, -d - .088, H - .33, .045, -d - .045, H - .235, b, bevel=.012); _links(s, [(-.026, -d - .066, H - .24), (-.026, -d - .066, H - .19), (0, -d - .066, H - .165), (.026, -d - .066, H - .19), (.026, -d - .066, H - .24)], s.plain("k5bow", "#8a8078", .3, .8), .012, .006); s.box(-.008, -d - .092, H - .30, .008, -d - .086, H - .265, s.plain("k5hole", "#050404", .9))
 
 
@@ -72,8 +72,8 @@ def cloth(s, down=.46, seed=5):
 def heap(s, seed=3):
     """The same cloth thrown on the floor."""
     from kit_k04 import fast
-    n = 60; u = np.linspace(-1, 1, n); U, V = np.meshgrid(u, u, indexing="ij"); R = np.hypot(U, V * 1.1); A = np.arctan2(V, U); z = .13 * np.clip(1 - R, 0, 1) ** .7 * (1 + .55 * np.sin(U * 9 + 2 * np.sin(V * 5)) * np.cos(V * 8 + 1)) + .03 * np.clip(1 - R, 0, 1) * np.sin(A * 9); e = 1 + .12 * np.sin(A * 5 + 1) + .06 * np.sin(A * 11); i = np.arange(n - 1)[:, None] * n + np.arange(n - 1); F = np.stack([i, i + n, i + n + 1, i + 1], -1).reshape(-1, 4); k = (R.reshape(-1)[F] < 1.02).all(1)
-    s.add(fast("k5heap", np.stack([U * .52 * e, V * .38 * e, np.maximum(z, 0) + .008], -1).reshape(-1, 3), F[k], s.plain("k5linen", "#7a6b56", .95), True), "back")
+    n, m = 36, 150; R, A = np.meshgrid(np.linspace(0, 1, n), np.arange(m) * 2 * np.pi / m, indexing="ij"); U, V = R * np.cos(A), R * np.sin(A) / 1.1; z = .13 * np.clip(1 - R, 0, 1) ** .7 * (1 + .55 * np.sin(U * 9 + 2 * np.sin(V * 5)) * np.cos(V * 8 + 1)) + .03 * np.clip(1 - R, 0, 1) * np.sin(A * 9); e = 1 + .12 * np.sin(A * 5 + 1) + .06 * np.sin(A * 11); i, j = np.arange(n - 1)[:, None] * m, np.arange(m); q = (j + 1) % m; F = np.stack([i + j, i + m + j, i + m + q, i + q], -1).reshape(-1, 4)
+    s.add(fast("k5heap", np.stack([U * .52 * e, V * .38 * e, np.maximum(z, 0) + .008], -1).reshape(-1, 3), F, s.plain("k5linen", "#7a6b56", .95), True), "back")
 
 
 def key(s):

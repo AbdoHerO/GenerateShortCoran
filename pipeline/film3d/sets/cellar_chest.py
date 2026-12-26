@@ -14,6 +14,7 @@ SHOTS = {
     "chest": ((-1.28, .98, 1.56), (-3.30, 2.86, .42), 46, 1.25),       # over a shoulder on the chest
     "side": ((-3.92, .72, 1.02), (-2.30, 2.95, .74), 50, 1.25),        # beside the chest: who opens it, against the lamp
     "read": ((1.02, -.38, 1.30), (-.62, 1.30, .88), 42, 1.28),          # close at the reading place
+    "over": ((1.02, -.78, 1.50), (-.98, 1.42, .86), 44, 1.25),          # close behind him: his shoulder, the book on the table, the chest and the casks
     "corner": ((-1.62, -.60, 1.52), (3.10, 2.72, .92), 50, 1.28),        # past the table into the dark corner
     "back": ((-2.72, 2.72, 1.42), (2.30, -1.75, 1.10), 54, 1.25),       # from the chest back to the table and the stair
 }
