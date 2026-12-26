@@ -21,6 +21,17 @@ def land(X, Y):
     k = np.clip((Y - 15) / 10, 0, 1); return -.05 - .55 * k * k * (3 - 2 * k) + .35 * np.sin(X * .10 + 1) * np.sin(Y * .09) * k + np.clip((Y - 60) / 90, 0, 1) ** 2 * 9
 
 
+def tent_roof(s, cx, cy, z, a, b, h):
+    """The four-sided roof of a Moroccan pavilion: rows of round clay tiles that run up to one point."""
+    m = s.pbr("red_sandstone_wall", .5, "#b06a42", key="roofclay", bump=.5, rough=.7); s.mesh("tent", [(cx - a, cy - b, z), (cx + a, cy - b, z), (cx + a, cy + b, z), (cx - a, cy + b, z), (cx, cy, z + h)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (3, 2, 1, 0)], m); W = []
+    for sg in (-1, 1):
+        for n, q, o in ((int(a / .13), a, b), (int(b / .13), b, a)):
+            for e in np.linspace(-q + .06, q - .06, n):
+                t = np.linspace(1.03, min(abs(e) / q, .985), 9); P = [np.full(9, e), sg * o * t, z + h * (1 - t) + .02]
+                W.append((np.stack([cx + (P[0] if q == a else P[1]), cy + (P[1] if q == a else P[0]), P[2]], -1), np.full(9, .062)))
+    pipes(s, W, m, n=8, name="tiles"); pipes(s, [(np.linspace((cx + i * a * 1.03, cy + j * b * 1.03, z + .05), (cx, cy, z + h + .06), 8), np.full(8, .10)) for i in (-1, 1) for j in (-1, 1)], m, n=10, name="hips")
+
+
 def build(s):
     r = np.random.default_rng(8); w = plaster(s, "#e6d2ac"); g = gold(s); fl = polished(s, "gardenfl", "marble_01", 1.8, "#8f8672", .16, .05); zb = s.pbr(textures("k03_zellige"), .5, "#ffffff", bump=.1, rough=.14, key="zblue"); zf = s.pbr(textures("k03_floor"), .8, "#d8d0c0", bump=.06, rough=.18, key="zfloorg"); wt = s.plain("gwater", "#071820", .02)
     # the long water, its tiled border, walks on both sides, beds with trees
@@ -54,12 +65,12 @@ def build(s):
     for y in np.arange(-7.6, 8.4, 2.0):
         for sg in (-1, 1):
             lathe(s, [(.001, 0), (.06, 0), (.075, .03), (.055, .045)], (sg * .97, y, .05), g, n=18, name="cup"); o = lathe(s, [(.001, 0), (.008, .010), (.004, .032), (.001, .042)], (sg * .97, y, .09), s.plain("none", "#000000"), n=8, name="flame"); s.glow(o, "low", "#ffc070", 40); s.lamp("low", (sg * .97, y, .22), 1.7, "#ffb468", size=.03, actors=False)
-    # the pavilion at the end: open arches, one great lamp, a dome
+    # the pavilion at the end: open arches, one great lamp, a four-sided tiled roof (no green dome: that shape belongs to the Mosque of Madinah)
     for x in (-2.6, 2.6):
         arcade(s, 10.6, 14.4, x, 1, 5.0, w=.80, hc=2.75, mat=w)
     for y in (10.6, 14.4):
         arcade(s, -2.6, 2.6, y, 1, 5.0, w=.80, hc=2.75, axis="x", mat=w)
-    s.box(-3.0, 10.2, 5.0, 3.0, 14.8, 5.22, w); s.box(-3.1, 10.1, 5.22, 3.1, 14.9, 5.32, g); lathe(s, [(2.0, 5.3), (2.0, 5.7), (2.06, 5.74), (1.96, 5.8), (1.90, 6.3), (1.66, 6.9), (1.25, 7.4), (.7, 7.75), (.12, 7.95), (.05, 8.0)], (0, 12.5, 0), s.pbr(textures("k03_zellige_green"), .8, "#9fc0ac", bump=.2, rough=.25, key="dome"), n=48, name="dome"); lathe(s, [(.05, 0), (.13, .12), (.04, .24), (.09, .36), (.03, .46), (.05, .54), (.005, .8)], (0, 12.5, 8.0), g, n=20); hall_lamp(s, 0, 12.5, 3.3, "lamps", 95, r=.32, h=.74, chain=5.0)
+    s.box(-3.0, 10.2, 5.0, 3.0, 14.8, 5.22, w); s.box(-3.1, 10.1, 5.22, 3.1, 14.9, 5.32, g); tent_roof(s, 0, 12.5, 5.32, 3.35, 2.60, 2.15); lathe(s, [(.05, 0), (.13, .12), (.04, .24), (.09, .36), (.03, .46), (.05, .54), (.005, .8)], (0, 12.5, 7.42), g, n=20); hall_lamp(s, 0, 12.5, 3.3, "lamps", 95, r=.32, h=.74, chain=5.0)
     # the park behind it: lawns, lone trees, cypresses, pools that carry the moon, a line of small lights
     field(s, land, -90, 90, 15.0, 150, s.pbr("rocky_terrain_02", 4, "#5b6e4a", key="lawn", bump=.5), .75); L = lambda x, y: float(land(np.array(float(x)), np.array(float(y))))   # noqa: E731
     for x, y, h, q in ((-9.5, 24, 7.0, 1), (7.5, 27, 7.8, 2), (12.5, 39, 7.0, 3), (-15, 38, 8.2, 4), (3.6, 52, 7.5, 6), (-4.5, 58, 7.0, 7), (22, 50, 8.0, 8), (-3.4, 25, 5.6, 9), (4.4, 38, 6.6, 10), (-19, 27, 7.4, 11), (18, 30, 6.8, 12)):

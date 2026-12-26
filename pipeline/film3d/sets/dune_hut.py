@@ -36,6 +36,32 @@ def drifts(s, mat):
         s.add(fast(name, np.stack([A, B, Z], -1).reshape(-1, 3), np.stack([i, i + k, i + k + 1, i + 1], -1).reshape(-1, 4), mat, True), "back")
 
 
+def thatch(s, b, seed=6):
+    """A steep straw roof with its gable to the front, over the flat planks: from far away the hut reads as a hut and never as a dark cube in the sand."""
+    from kit_k04 import fast
+    g = np.random.default_rng(seed); top, low, ex, ya, yb = 4.15, 2.45, X + .62, Y0 - .55, Y1 + .55; k = (top - low) / ex; nr = np.array([k, 1.0]) / math.hypot(k, 1)
+    under = s.pbr("riet_01", .7, "#a5814a", key="thatchu", bump=1.0)
+    for sg in (-1, 1):
+        P = [(0, ya, top - .10), (sg * ex, ya, low - .10), (sg * ex, yb, low - .10), (0, yb, top - .10)]; s.mesh("thatchbase", P + [(x, y, z + .10) for x, y, z in P], [(0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], under)
+    for col, key, n in (("#c39c5a", "straw1", 9000), ("#8f6d3c", "straw2", 7000), ("#d8b878", "straw3", 3500)):
+        sg = g.choice([-1.0, 1.0], n); row = g.integers(0, 15, n) / 15 + g.uniform(-.012, .012, n); u = np.clip(row, 0, 1) * ex; L = g.uniform(.36, .62, n) * np.where(row > .88, .75, 1); y = g.uniform(ya - .03, yb + .03, n); da = g.normal(0, .10, n); w = g.uniform(.007, .014, n)
+        u1 = u + L * np.cos(da) / math.hypot(1, k); y1 = y + L * np.sin(da); h0, h1 = .01 + g.uniform(0, .02, n), .035 + g.uniform(0, .05, n)
+        at = lambda uu, yy, h: np.stack([sg * (uu + nr[0] * h), yy, top - k * uu + nr[1] * h], -1)    # noqa: E731
+        V = np.concatenate([at(u, y - w, h0), at(u, y + w, h0), at(u1, y1 + w * .6, h1), at(u1, y1 - w * .6, h1)]); i = np.arange(n); s.add(fast(key, V, np.stack([i, i + n, i + 2 * n, i + 3 * n], -1), s.plain(key, col, .85), False), "back")
+    for y, sd in ((Y0 - .03, 4), (Y1 + .03, 9)):                                                       # the boards of the two gables
+        a = -X - .10; q = np.random.default_rng(sd)
+        while a < X + .10:
+            w = float(q.uniform(.13, .20)); c = a + w / 2; h = top - .12 - k * abs(c) - 2.40; slab(s, (w - .012, .026, max(h, .05)), (c, y, 2.40), 0, b, "back", .003); a += w
+    for y in (ya + .10, yb - .10):                                                                     # the poles that carry it, a little too long
+        for sg in (-1, 1):
+            beam(s, (-sg * .14, y, top - .02), (sg * (ex + .10), y, low - .20), .045)
+
+
+def beam(s, p, q, r):
+    from kit_k04 import pipes
+    pipes(s, [(np.linspace(p, q, 6), np.full(6, r))], s.pbr("rough_wood", 1.0, "#7a6148", key="thatchp", bump=.8), name="pole")
+
+
 def build(s):
     ds = sand(s, "dsand", "#d39a5e", "#b47842", .17, .42); ring_field(s, ground, ds, (0, -6), 0, 420, 520, 340); drifts(s, ds)
     # the hut: grey boards with gaps, posts, a roof of planks and palm leaves, a door that hangs a little open
@@ -63,6 +89,7 @@ def build(s):
     for _ in range(900):
         x, y = float(r.uniform(-X - .35, X + .35)), float(r.uniform(Y0 - .45, Y1 + .35)); a = float(r.normal(1.57, .5)); l = float(r.uniform(.35, .8)); z = H + .25 + (x + X) * .03 + float(r.uniform(0, .05)); e, f = math.cos(a) * l, math.sin(a) * l; n = len(V); V += [(x - f * .02, y + e * .02, z), (x + f * .02, y - e * .02, z), (x + e, y + f, z + float(r.uniform(-.06, .05)))]; F.append((n, n + 1, n + 2))
     s.mesh("roofleaves", V, F, lf)
+    thatch(s, b)
     fr = s.pbr("rough_wood", 1.0, "#6f5a44", key="hutfr"); x0, x1 = -X + door[0], -X + door[1]
     for x in (x0 - .05, x1 + .05):
         slab(s, (.09, .13, 2.08), (x, Y0, 0), 0, fr, bevel=.008)
