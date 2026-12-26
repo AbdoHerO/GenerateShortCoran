@@ -97,7 +97,7 @@ ROOM = lambda a=168, b=None, t0=0, t1=1: leaf("room", (-1.13, -2.05, 0), a, b, t
 step_ = lambda v=.55, h=.022: (lambda t: (.012 * math.sin(t * 5.4), h * abs(math.sin(t * 5.4)), v * t))   # noqa: E731  (a camera that is worn while walking)
 
 # ================================================================== hook
-patient = who("woman_scarf", id="her"); painter = who("woman_scarf2", id="her", tint={"coat": (2.6, 1.3, .8), "placket": (2.6, 1.3, .8), "belt": (2.0, 1.0, .6), "coat hem": (2.6, 1.3, .8)}); little, sister = who("girl", id="little"), who("girl2", id="sister", tint={"dress": (1.6, .9, .9), "dress hem": (1.6, .9, .9)})
+patient = who("woman_abaya_sit", id="her", tint={"abaya": (5, 5, 5.5), "abaya hem": (5, 5, 5.5), "scarf": (4.4, 4.4, 4.6), "scarf hem": (4.4, 4.4, 4.6)}); painter = who("woman_scarf2", id="her", tint={"coat": (2.6, 1.3, .8), "placket": (2.6, 1.3, .8), "belt": (2.0, 1.0, .6), "coat hem": (2.6, 1.3, .8)}); little, sister = who("girl", id="little"), who("girl2", id="sister", tint={"dress": (1.6, .9, .9), "dress hem": (1.6, .9, .9)})
 BEDS = (-.98, .62)
 QUILT = lambda n, at: Thing(n, at=(*at, .505), rz=180, s_=.78, tint={"wool0": (.35, 3.2, 7.5), "wool1": (.35, 2.6, 5.5), "wool2": (.5, 2, 3)})   # noqa: E731   a blue blanket over the sister
 sh(2, 0.0, "bed2", "wide", Cam(push=.35, start=(-.2, 0, .3)), patient(BEDS, 90, "sit-bed-edge", lift=.05, look=(.2, .4, .5)), snd=[("wind", 0, None, .3), ("reverse", .2, 1.3, .35)], lv=dict(lamp=flicker(.9, .25, 6)), note="the whisper")
