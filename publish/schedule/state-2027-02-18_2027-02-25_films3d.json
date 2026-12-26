@@ -1,0 +1,72 @@
+{
+ "2027-02-18T18:00:00+00:00|cmy3wpv1z07b30utj8bg49zp1": {
+  "done": true,
+  "film": "k01",
+  "kinds": [
+   "YT_VIDEO"
+  ],
+  "post_ids": [
+   "cmy4sg3qy06gi3dqbbo1o5aei"
+  ]
+ },
+ "2027-02-19T18:00:00+00:00|cmy4jlg5w07ex0utjtk8v9dvt": {
+  "done": true,
+  "film": "k02",
+  "kinds": [
+   "YT_VIDEO"
+  ],
+  "post_ids": [
+   "cmy4sg3x706gl3dqbvmjtcpn7"
+  ]
+ },
+ "2027-02-20T18:00:00+00:00|cmy4ei9zn07cz0utjunxnfxxm": {
+  "done": true,
+  "film": "k03",
+  "kinds": [
+   "YT_VIDEO"
+  ],
+  "post_ids": [
+   "cmy4sg43k06go3dqbrwqhpouk"
+  ]
+ },
+ "2027-02-21T18:00:00+00:00|cmy4hc4cn07dy0utjzsqwrjvc": {
+  "done": true,
+  "film": "k04",
+  "kinds": [
+   "YT_VIDEO"
+  ],
+  "post_ids": [
+   "cmy4sg4ag06gr3dqbwx0ktye6"
+  ]
+ },
+ "2027-02-23T18:00:00+00:00|cmy4fhddo07dh0utj61513s9l": {
+  "done": true,
+  "film": "k06",
+  "kinds": [
+   "YT_VIDEO"
+  ],
+  "post_ids": [
+   "cmy4sg4gq06gu3dqbwm9v72zs"
+  ]
+ },
+ "2027-02-24T18:00:00+00:00|cmy4nus4v07fp0utj4qjmtcdj": {
+  "done": true,
+  "film": "k07",
+  "kinds": [
+   "YT_VIDEO"
+  ],
+  "post_ids": [
+   "cmy4sg4n906gx3dqb2shih7s1"
+  ]
+ },
+ "2027-02-25T18:00:00+00:00|cmy4igagn07eg0utjpd1p7811": {
+  "done": true,
+  "film": "k08",
+  "kinds": [
+   "YT_VIDEO"
+  ],
+  "post_ids": [
+   "cmy4sg4t906h03dqb5mxa02jw"
+  ]
+ }
+}

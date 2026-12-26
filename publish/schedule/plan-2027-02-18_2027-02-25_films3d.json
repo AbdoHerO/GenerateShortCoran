@@ -1,0 +1,144 @@
+{
+ "summary": {
+  "from": "2027-02-18",
+  "to": "2027-02-25",
+  "slot_utc": "18:00",
+  "stories": 8,
+  "note": "Story films in 3D (k01 …), one a day on YouTube (owner, 2026-12-26)."
+ },
+ "items": [
+  {
+   "at": "2027-02-18T18:00:00+00:00",
+   "film": "k01",
+   "ledger_key": "k01@v2",
+   "creative_id": "cmy3wpv1z07b30utj8bg49zp1",
+   "name": "قصص رعب - عشر حكايات قصيرة - k01 - v2",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-19T18:00:00+00:00",
+   "film": "k02",
+   "ledger_key": "k02@v2",
+   "creative_id": "cmy4jlg5w07ex0utjtk8v9dvt",
+   "name": "قصص رعب - اعتراف مخترق - k02 - v2",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-20T18:00:00+00:00",
+   "film": "k03",
+   "ledger_key": "k03@v2",
+   "creative_id": "cmy4ei9zn07cz0utjunxnfxxm",
+   "name": "قصص رعب - كتاب شمس المعارف - k03 - v2",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-21T18:00:00+00:00",
+   "film": "k04",
+   "ledger_key": "k04@v3",
+   "creative_id": "cmy4hc4cn07dy0utjzsqwrjvc",
+   "name": "قصص رعب - ليلة في المقبرة - k04 - v3",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-23T18:00:00+00:00",
+   "film": "k06",
+   "ledger_key": "k06",
+   "creative_id": "cmy4fhddo07dh0utj61513s9l",
+   "name": "قصص رعب - سر مزرعة لابورت - k06",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-24T18:00:00+00:00",
+   "film": "k07",
+   "ledger_key": "k07",
+   "creative_id": "cmy4nus4v07fp0utj4qjmtcdj",
+   "name": "قصص رعب - استأجرت قاتلي - k07",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
+   "at": "2027-02-25T18:00:00+00:00",
+   "film": "k08",
+   "ledger_key": "k08",
+   "creative_id": "cmy4igagn07eg0utjpd1p7811",
+   "name": "قصص رعب - قصر الرمال - k08",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  }
+ ]
+}
