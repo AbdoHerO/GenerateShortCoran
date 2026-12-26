@@ -7,7 +7,7 @@ The recordings, transcripts and pictures are never in the repo; projects `data/p
 |---|---|---|---|
 | k02 | r2 `horror_darkweb` | « اعتراف مخترق »: a hacker gets a message without a sender (≈17 min) | **draft on the Creative Hub** (25 Dec, 17:51 UTC) |
 | k01 | r1 `horror_films10` | « عشر حكايات قصيرة »: ten small original scenes, only the narrator's words (5 min) | **draft on the Creative Hub** (25 Dec, 18:18 UTC) |
-| k04 | r4 `horror_cemetery` | « ليلة في المقبرة »: three friends, a forest, a cemetery (27:41) | script, texts and voice ready; every place approved; all 302 shots drawn and looked at; 21 of them drawn a second time after small corrections, then finish and upload |
+| k04 | r4 `horror_cemetery` | « ليلة في المقبرة »: three friends, a forest, a cemetery (27:41) | **draft on the Creative Hub** (26 Dec, 02:51 UTC). Being corrected: about 12 shots with a sand-like grain on cloth and skin (light through leaves); they are drawn again and the film goes up as « - v2 » |
 | k03 | r3 `horror_shams` | « كتاب شمس المعارف »: a forbidden book (21:28) | script, texts and voice ready, joins heard; every place approved; being drawn (226 shots) |
 | k06 | r6 `horror_gunness` | « سر مزرعة لابورت »: the farm at La Porte, 1881–1908 (17:47) | script, texts and voice ready, joins heard; every place approved, cover done, whole script checked (216 shots ready); drawn after k03 |
 | k08 | r8 `horror_kings` | « قصر الرمال » (16:24) | script, texts and voice ready (186 shots, 145 of them ready to draw); the four palace places are being baked |
