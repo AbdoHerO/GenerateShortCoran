@@ -11,7 +11,7 @@ The recordings, transcripts and pictures are never in the repo; projects `data/p
 | k03 | r3 `horror_shams` | « كتاب شمس المعارف »: a forbidden book (21:28) | script, texts and voice ready, joins heard; every place approved; being drawn (226 shots, 70 done) |
 | k06 | r6 `horror_gunness` | « سر مزرعة لابورت »: the farm at La Porte, 1881–1908 (17:47) | script, texts and voice ready, joins heard; every place approved, cover done, whole script checked (216 shots ready); drawn after k03 |
 | k08 | r8 `horror_kings` | « قصر الرمال » (16:24) | every place approved, cover done, whole script checked (186 shots ready); drawn after k06 |
-| k07 | r7 `horror_hitman` | a man hires a killer against himself (54 min of voice, fiction) | « استأجرت قاتلي »: script and texts written (267 shots, 27:36); voice ready; 263 shots ready to draw; being baked: bank_edge/porch (4 shots: 165-168, look at them when it is there); cover done |
+| k07 | r7 `horror_hitman` | a man hires a killer against himself (54 min of voice, fiction) | « استأجرت قاتلي »: script and texts written (267 shots, 27:36); voice ready; all 267 shots ready to draw; cover done |
 | k05 | r5 `horror_book` | a Wattpad story; rituals and gore cut. Owner, 25 Dec: make it and name the writer (the name stays in `data/film3d/credits.json`, never in the repo; `{writer}` in the copy) | « الكتاب في القبو »: script and texts written (226 shots, 18:12), eight places approved (117 shots ready), three waiting (quick pictures seen); voice cut and heard (61 pieces, words whole). Owner, 25 Dec: make it and name the writer (the name stays in `data/film3d/credits.json`, never in the repo; `{writer}` in the copy) |
 
 ## To go on
