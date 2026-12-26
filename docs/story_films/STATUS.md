@@ -36,3 +36,10 @@ The recordings, transcripts and pictures are never in the repo; projects `data/p
 - Rights of the storytellers' voices on YouTube: upload as private first and read the copyright check.
 - k05: the spelling of the writer's name (heard in the recording).
 - k02: the voice names the hacker group « The KKK », also the name of a real hate organisation: keep it in the voice or mute it (it is not on the screen). It is said four times (1:05, 1:11, 3:04, 9:10); the mute is ready and tried: `FILM["mute"] = NAME` in films/k02.py.
+
+## Creative Hub disk full (26 Dec 2026, 08:26 UTC)
+- First upload of k03: the storage refused the film and its preview (only the cover and the review sheet arrived; draft
+  `cmy45fve707cb0utjzq0z7c4t`). Second upload: import `cmy45ogp606fc3dqb41r9wlmz` FAILED with « ENOSPC: no space left on device ».
+- **Do not try again before the owner says that the server has room** (about 20 GB for the rest: every try fills the disk that
+  the daily publishing uses). Then: `finish.py publish k03` (becomes « - v2 »), k04 (« - v3 »), k06, k08, k07, k05, k02.
+- The finished films wait in `out/film3d/<film>/` (the shots are kept: `build.py join` + `finish.py make` make the film again).
