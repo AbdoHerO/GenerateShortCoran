@@ -22,12 +22,22 @@ X, Y0, Y1, H = 1.95, -3.45, 1.95, 2.35                               # the hut; 
 def ground(X_, Y_):
     """A hollow between the dunes; the hut stands on its floor, the way to it comes from -y."""
     q = np.hypot((X_ + 0) / 1.0, (Y_ + 2.5) / 1.5); k = np.clip((q - 6.5) / 26, 0, 1); k = k * k * (3 - 2 * k); way = np.exp(-((X_ + .18 * (Y_ + 4)) / 5.5) ** 2) * np.clip((-Y_ - 4) / 6, 0, 1) * np.clip((58 + Y_) / 30, 0, 1); z = dunes(X_, Y_, 14.0, 46, 5, 24) * k * (1 - .80 * way) + 2.4 * k * np.clip(Y_ / 40, 0, 1.4)
-    sm = .10 * np.sin(X_ * .55 + 1) * np.sin(Y_ * .4) + .03 * np.sin(X_ * 1.7 + Y_ * .8); drift = .42 * np.exp(-((X_ + 2.35) / .75) ** 2) * (np.abs(Y_ + .8) < 3.6) + .30 * np.exp(-((Y_ - 2.5) / .8) ** 2) * (np.abs(X_) < 2.6); ins = (np.abs(X_) < X + .02) & (Y_ > Y0 - .02) & (Y_ < Y1 + .02)
-    return np.where(ins, -.03, z + sm * np.clip(q / 5 - .7, 0, 1) + drift - .02)
+    sm = .10 * np.sin(X_ * .55 + 1) * np.sin(Y_ * .4) + .03 * np.sin(X_ * 1.7 + Y_ * .8); ins = (np.abs(X_) < X + .02) & (Y_ > Y0 - .02) & (Y_ < Y1 + .02)
+    return np.where(ins, -.03, z + sm * np.clip(q / 5 - .7, 0, 1) - .02)
+
+
+def drifts(s, mat):
+    """Sand that the wind heaped against the hut from outside: soft ends, cut exactly at the boards (nothing comes through)."""
+    from kit_k04 import fast
+    end = lambda a, h, w: 1 / (1 + np.exp((np.abs(a) - h) / w))    # noqa: E731
+    for name, xs, ys, f in (("driftl", np.linspace(-X - 2.6, -X - .03, 90), np.linspace(-6.4, 4.2, 200), lambda x, y: .42 * np.exp(-((x + 2.30) / .72) ** 2) * end(y + .7 + .18 * np.sin(x * 2.1), 2.5, .30) * (1 + .12 * np.sin(y * 1.3))),
+                            ("driftb", np.linspace(-4.2, 4.2, 170), np.linspace(Y1 + .03, Y1 + 2.8, 80), lambda x, y: .30 * np.exp(-((y - 2.45) / .75) ** 2) * end(x + .15 * np.sin(y * 2), 2.3, .30))):
+        A, B = np.meshgrid(xs, ys, indexing="ij"); Z = ground(A, B) + f(A, B) - .012; n, k = A.shape; i = np.arange(n - 1)[:, None] * k + np.arange(k - 1)
+        s.add(fast(name, np.stack([A, B, Z], -1).reshape(-1, 3), np.stack([i, i + k, i + k + 1, i + 1], -1).reshape(-1, 4), mat, True), "back")
 
 
 def build(s):
-    ring_field(s, ground, sand(s, "dsand", "#d39a5e", "#b47842", .17, .42), (0, -6), 0, 420, 520, 340)
+    ds = sand(s, "dsand", "#d39a5e", "#b47842", .17, .42); ring_field(s, ground, ds, (0, -6), 0, 420, 520, 340); drifts(s, ds)
     # the hut: grey boards with gaps, posts, a roof of planks and palm leaves, a door that hangs a little open
     b = s.pbr("weathered_planks", 1.5, "#b59a7c", key="hutb", bump=.8); b2 = s.pbr("old_planks_02", 1.3, "#a68a6a", key="hutb2", bump=.8); r = np.random.default_rng(4); door = (X - .42, X + .52)            # along the front wall (from the left as seen from outside)
     def planks(p, q, h0, h1, holes=(), seed=1):                     # noqa: E306   upright boards with gaps
@@ -62,7 +72,7 @@ def build(s):
     s.box(-X, Y0, -.06, X, Y1, -.012, s.pbr("dirt_floor", 1.6, "#a9835a", key="hutfl", bump=.6)); mt = s.pbr("hessian_230", .30, "#f0bd72", key="mat8", bump=1.0); s.cloth(-.78, -.92, .78, .98, .004, mt, "back", 0, .006, 3); [s.box(-.78, yy, .012, .78, yy + .05, .016, s.plain("matline", "#7c3b26", .95)) for yy in (-.82, .82)]
     s.put("wooden_bucket_02", -1.55, 1.45, 0, h=.30)
     lathe(s, [(.001, 0), (.10, .01), (.15, .10), (.16, .18), (.10, .30), (.05, .34), (.055, .40), (.045, .41)], (1.52, 1.45, 0), s.pbr("clay_plaster", .5, "#b0673c", key="jar"), n=28, name="jar"); lampion(s, -1.32, 1.18, 0, "lamp")
-    bg = s.pbr("rough_linen", .5, "#6e5a44", key="sack"); s.pillow(1.35, .55, .13, .55, .40, .26, 20, bg, tilt=14)
+    bg = s.pbr("rough_linen", .5, "#6e5a44", key="sack"); s.pillow(1.35, .55, -.02, .55, .40, .26, 20, bg, tilt=9)
     # tufts, a dead bush, stones outside
     scatter(s, "dry_branches_medium_01", [(-4.6, -6.6), (3.9, -5.9), (5.4, -10.2)], (.5, .9), seed=3, gz=lambda x, y: float(ground(np.array(x), np.array(y))), sink=.03)
     # light
