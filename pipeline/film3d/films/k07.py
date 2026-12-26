@@ -83,7 +83,7 @@ PL = {
     "park": ("car_cabin", dict(day=(.050, .066, .115), sun=0, dash=.42, moon=1.2, **{"pass": .10}), dict(expose=1.4), N(("room", .5), ("night", .4))),
     "tab": ("table_top", dict(lamp=1, cold=.6), {}, N(("room", .55))),
     "tabD": ("table_top", dict(lamp=.30, cold=1.1), dict(expose=1.15), N(("room", .4), ("dread", .3))),
-    "rk": ("red_rocks", dict(sky=(.05, .06, .11), sun=0, moon=1, city=1, lamps=0), dict(haze=.0010, haze_col=(.030, .036, .070)), N(("wind", .55), ("insects", .2))),
+    "rk": ("red_rocks", dict(sky=(.066, .078, .135), sun=0, moon=1.7, city=1, lamps=0), dict(haze=.0010, haze_col=(.034, .040, .075), expose=1.12), N(("wind", .55), ("insects", .2))),
     "rkE": ("red_rocks", dict(sky=(.42, .32, .36), sun=(.35, .18, .12), moon=.3, city=.8, lamps=0), dict(haze=.0012, haze_col=(.20, .13, .13)), N(("wind", .55), ("birds", .12))),
     "pk": ("park_fog", dict(lamp=1, moon=1), dict(haze=.030, haze_col=(.020, .026, .040)), N(("night", .5), ("wind", .35))),
 }
@@ -107,8 +107,8 @@ flat = lambda n, x, y, z, rz, pic=None, **k: Thing(n, at=(x, y, z), rz=rz, tilt=
 PAINT = "paint8f979b"                                             # the part of k04_car that has the colour
 DULL = {"chrome2": (.16, .16, .17), "plate": (.35, .35, .35)}
 RUST, SAND, PALE = (.36, .13, .065), (.17, .17, .16), (.72, .70, .64)   # his car (his friend's old one), a car between, the woman's car
-CAR = lambda at, rz=0, head=0, tail=0, tint=None, **k: Thing("k04_car", at=at, rz=rz, emit={"head": head, "tail": tail}, r=2.4, tint={**DULL, **(tint or {})}, **k)   # noqa: E731
-TRUCK = lambda at, rz=0, head=0, tail=0, **k: Thing("k07_truck", at=at, rz=rz, emit={"head": head, "tail": tail}, r=3.0, tint={**DULL, "paint0d0e10": (2.4, 2.4, 2.6)}, **{"id": "truck", **k})   # noqa: E731
+CAR = lambda at, rz=0, head=0, tail=0, tint=None, **k: Thing("k04_car", at=at, rz=rz, emit={"head": head, "tail": tail}, r=2.4, tint={**DULL, **(tint or {})}, **{"blob": ((0, 1.15, -.03, 1.35), (0, -1.15, -.03, 1.35)), **k})   # noqa: E731
+TRUCK = lambda at, rz=0, head=0, tail=0, **k: Thing("k07_truck", at=at, rz=rz, emit={"head": head, "tail": tail}, r=3.0, tint={**DULL, "paint0d0e10": (2.4, 2.4, 2.6)}, **{"id": "truck", "blob": ((0, 1.6, -.03, 1.55), (0, 0, -.03, 1.5), (0, -1.6, -.03, 1.55)), **k})   # noqa: E731
 go = lambda t0, t1, a, b: (lambda t: tuple(p + (q - p) * ease((t - t0) / (t1 - t0)) for p, q in zip(a, b)))   # noqa: E731  from a to b between two seconds
 turn = lambda t0, t1, a, b: (lambda t: a + (b - a) * ease((t - t0) / (t1 - t0)))   # noqa: E731
 CUP = lambda x, y, z=.755, n="paper_cup": Thing(n, at=(x, y, z), id=f"cup{x}{y}")   # noqa: E731
@@ -584,7 +584,7 @@ def _comic():
     return im
 
 
-sh(2399.8, "rk", "hide", Cam(start=(.08, -.02, 1.6), push=.2, hand=.2), [me((HX, HY - .5, HZ), 170, [(0, "sit-ground-idle")], look=[(0, (HX + .3, HY + .3, HZ + .5)), (4.4, (3, 0, 0))])], things=[Thing("lantern", at=(HX + .9, HY - .7, HZ + .02), s_=.8)], lamps=[glow((HX + .6, HY - .5, HZ + .7), (1.0, .66, .34), 5.0, .1, "lan")], snd=[("paper", 1.0, .6, .5), ("paper", 3.6, .6, .5), ("insects", 0, None, .3)], focus="me")
+sh(2399.8, "rk", "hide", Cam(start=(.08, -.02, 1.6), push=.2, hand=.2), [me((HX, HY - .5, HZ), 170, [(0, "sit-ground-idle")], look=[(0, (HX + .3, HY + .3, HZ + .5)), (4.4, (3, 0, 0))])], snd=[("paper", 1.0, .6, .5), ("paper", 3.6, .6, .5), ("insects", 0, None, .3)], focus="me")
 ARR = lambda t: go(.3, 6.2, (30, .3, 0), (3.4, .2, .02))(t)   # noqa: E731
 SUV = lambda at=(3.4, .2, .02), rz=290, **k: TRUCK(at, rz, **k)   # noqa: E731
 sh(2406.5, "rk", "track", Cam(start=(.05, .0, -.1), push=.3), things=[SUV(ARR, turn(4.6, 6.2, 270, 290), head=1.0, tail=.6)], snd=[("car", .8, 5.6, .8), ("dread", 1.0, None, .8)], focus=(4, .4, .9), over=[label("الثانية والنصف", "بعد منتصف الليل", S(2407.2), S(2411.4))])

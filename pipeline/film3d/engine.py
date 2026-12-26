@@ -46,7 +46,7 @@ float sh1(sampler2D m, int i, vec3 w, float rnd){
 }
 """
 VS_SET = HEAD + "in vec3 p; in vec2 t; uniform mat4 VP; out vec2 uv; out vec3 w; void main(){ uv = t; w = p; gl_Position = VP * vec4(p, 1); }"
-FS_SET = """in vec2 uv; in vec3 w; out vec4 o; uniform sampler2D A, G0, G1, G2, G3; uniform vec3 lv[4]; uniform int sg[4]; uniform float hasA; uniform vec4 blob[4]; uniform int nB;
+FS_SET = """in vec2 uv; in vec3 w; out vec4 o; uniform sampler2D A, G0, G1, G2, G3; uniform vec3 lv[4]; uniform int sg[4]; uniform float hasA; uniform vec4 blob[8]; uniform int nB;
 """ + SHADOW + """
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 void main(){
@@ -385,7 +385,7 @@ class Engine:
         s.ms.use(); s.ms.clear(0, 0, 0, 0)
         if pl.sky:
             pl.sky[0].use(0); M = np.array([pl.r, pl.u, pl.f]) @ np.array([r, u, f]).T; P = s.pp["sky"]; P["M"].write(M.T.astype("f4").tobytes()); P["T"] = pl.T; P["tan_"] = (tx, ty); P["lv"] = tuple(lv.get(pl.sky[1], one)); g.disable(moderngl.DEPTH_TEST); s.vq["sky"].render(moderngl.TRIANGLE_STRIP); g.enable(moderngl.DEPTH_TEST)
-        grp_s = {a["l"]["group"]: a["s"] for a in reversed(sh)}; blobs = [q for b in act for q in b.get("blobs", [])][:4]; mv = sorted(set(S["moving"]) | set(grp_s))[:3]; pics = pl.pictures(s, lv, mv); told = set()
+        grp_s = {a["l"]["group"]: a["s"] for a in reversed(sh)}; blobs = [q for b in act for q in b.get("blobs", [])][:8]; mv = sorted(set(S["moving"]) | set(grp_s))[:3]; pics = pl.pictures(s, lv, mv); told = set()
         def layer(L_, li):
             lev, sg = [], []
             if L_["A"]:
@@ -400,7 +400,7 @@ class Engine:
                 if P.glo not in told:
                     told.add(P.glo); P["VP"].write(VP)
                     if not plain:
-                        shadows(P); P["nB"] = len(blobs); P["blob"].write(np.array(blobs + [(0,) * 4] * (4 - len(blobs)), "f4").tobytes())
+                        shadows(P); P["nB"] = len(blobs); P["blob"].write(np.array(blobs + [(0,) * 4] * (8 - len(blobs)), "f4").tobytes())
                 P["hasA"] = 0.0 if L_["full"] else 1.0; P["lv"].write(np.array(lev, "f4").tobytes()) if P["lv"].array_length == len(li) else P["lv"].write(np.array(lev + [(0, 0, 0)] * (4 - len(lev)), "f4").tobytes()[:P["lv"].array_length * 12])
                 if "sg" in P:
                     P["sg"].write(np.array(sg + [-1] * (4 - len(sg)), "i4").tobytes()[:P["sg"].array_length * 4])
