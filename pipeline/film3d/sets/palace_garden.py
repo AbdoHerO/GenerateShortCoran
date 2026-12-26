@@ -46,7 +46,7 @@ def build(s):
     for o in q:                                                    # white marble on a plain dark disc, so that one reads it at night
         o.data = o.data.copy(); o.data.materials.clear(); o.data.materials.append(m)
     a = lathe(s, [(.001, 0), (.60, 0), (.60, .05), (.66, .06), (.66, .0)], (0, 0, 0), s.plain("lionback", "#0d3a33", .35), n=48, name="disc"); a.rotation_euler = (0, rad(-90), 0); a.location = (5.50, 3.5, 1.50); s.lamp("low", (4.55, 3.5, .85), 9, "#ffd6a0", size=.12)
-    s.box(4.72, 2.55, 0, 5.52, 4.45, .46, zb); s.box(4.66, 2.49, .46, 5.55, 4.51, .54, m, bevel=.01); s.box(4.80, 2.63, .50, 5.44, 4.37, .545, wt); t = np.linspace(0, 1, 16); pipes(s, [(np.stack([5.10 - .16 * t, 3.5 + .003 * np.sin(t * 20), 1.38 - .84 * t ** 2], -1), .013 + .004 * np.sin(t * 14))], s.glass("jet", (.9, .96, 1), .02), n=8, name="jet")
+    s.box(4.72, 2.55, 0, 5.52, 4.45, .46, zb); s.box(4.66, 2.49, .46, 5.55, 4.51, .54, m, bevel=.01); s.box(4.80, 2.63, .50, 5.44, 4.37, .545, wt); t = np.linspace(0, 1, 16); pipes(s, [(np.stack([5.215 - .20 * t, 3.385 - .16 * t, 1.435 - .90 * t ** 2], -1), .010 + .003 * np.sin(t * 14))], s.plain("jet", "#d4e8f2", .12), n=8, name="jet")   # from the lip of the lion; light, not glass: glass reads as a crack in the tiles
     for y in (1.95, 5.05):
         small_lamp(s, 5.30, y, 1.95, "low", 11); s.box(5.30, y - .012, 2.42, 5.56, y + .012, 2.45, g)
     ottoman(s, 3.75, 2.05, 62, tex="k03_brocade_blue"); ottoman(s, 3.62, 4.55, 118)

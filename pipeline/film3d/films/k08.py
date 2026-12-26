@@ -394,7 +394,7 @@ sh(771.35, "hall", "arcade", On((-4.7, 3.6, 1.55), .05, .22, push=.45, truck=.10
 sh(780.05, "hall", "match", On("king", -.05, .22, push=.26, zoom=(.56, .48), start=(.2, .0, .5), hand=.2), [king((.55, .15), -10, "idle-talking", look="camera")], things=[CROWN()])
 sh(786.45, "hall", "arcade", Cam(truck=.30, push=.70, hand=.3), [king((-4.75, 3.4), 180, [(0, "walk-formal", (-4.75, 9.4))]), hero((-5.55, 2.2), 180, [(0, "walk-relaxed", (-5.45, 7.4))], look=[(0, (-7, 6, 2.5)), (2.4, (-2, 9, 4.6))])], things=[CROWN()], snd=[("steps", 0, None, .4)], focus="hero")
 sh(791.85, "garden", "water", Cam(push=.35, zoom=(1.0, .86), hand=.12), snd=[("low_hit", .1, None, .4), ("birds", 1.2, 1.6, .15)], focus=12.0, aperture=.2, over=[dust(40, 15, (190, 210, 255), .25)])
-sh(795.85, "garden", "park", Cam(push=.35, truck=-.15, zoom=(.80, .68), hand=.15), [horse((3.4, 27.0), 250, "eating", 1), horse((-1.6, 30.5), 120, [(0, "walk", (2.2, 33.5))], 2), horse((-6.4, 25.5), 60, "idle", 3)], snd=[("horse", .8, None, .5)], focus="horse1", aperture=.3)
+sh(795.85, "garden", "park", Cam(push=.35, truck=-.15, zoom=(.80, .68), hand=.15), [horse((3.4, 27.0, -.38), 250, "eating", 1), horse((-1.6, 30.5, -.50), 120, [(0, "walk", (2.2, 33.5, -.56))], 2), horse((-4.5, 25.0, -.49), 60, "idle", 3)], snd=[("horse", .8, None, .5)], focus="horse1", aperture=.3)
 sh(799.85, "hall", "guest", Cam(push=.35, hand=.12), lv={**light_up(.5, .75, .62, ("far", "mid", "near"), .04), "moon": .9}, snd=[("fire", .5, None, .3), ("cloth", 1.4, None, .4), ("steps", 1.8, 2.0, .15), ("door", 3.0, None, .25)], focus=9.0, aperture=.25)
 
 # ================================================================== the guard
