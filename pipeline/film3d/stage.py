@@ -338,6 +338,18 @@ class Set:
         al, no = rgb("Denoising Albedo"), rgb("Denoising Normal"); c = sum(denoise(G[g], al, no) * levels.get(g, 1.0) for g in G if levels.get(g, 1.0))
         Image.fromarray((em.tonemap(c * (1 if clay else getattr(self.m, "EXPOSURE", 1.0))) * 255).astype(np.uint8)).save(Path(out) / f"look_{self.name}_{shot}.jpg", quality=90)
 
+    def matt(self):
+        """Every material without its shine, until the function given back is called: the renderer takes the colour of a shining floor from what stands in it."""
+        kept = []
+        for m in bpy.data.materials:
+            for n in (m.node_tree.nodes if m.node_tree else ()):
+                if n.type == "BSDF_PRINCIPLED":
+                    for k, v in (("Specular IOR Level", 0.0), ("Roughness", max(n.inputs["Roughness"].default_value, .5)), ("Metallic", 0.0), ("Coat Weight", 0.0), ("Sheen Weight", 0.0)):
+                        q = n.inputs.get(k)
+                        if q is not None and not q.is_linked:
+                            kept.append((q, q.default_value)); q.default_value = v
+        return lambda: [setattr(q, "default_value", v) for q, v in kept]
+
     def plate(self, shot):
         from scipy import ndimage as nd
         p, tg, fov = self.m.SHOTS[shot][:3]; over = self.m.SHOTS[shot][3] if len(self.m.SHOTS[shot]) > 3 else 1.25; d = OUT / self.name / shot; d.mkdir(parents=True, exist_ok=True)
@@ -352,17 +364,17 @@ class Set:
             if layer == "sky":
                 P, G, rgb = self._render(d / "_.exr", W // 2, H // 2, 4, transparent=False); g = next(k for k in G if G[k].max() > 0); put(f"sky_{g}", G[g].astype(np.float16)); info = {"groups": [g], "w": W // 2, "h": H // 2, "sky": True}
                 (d / "sky.json").write_text(json.dumps(info)); kept.append("sky"); continue
-            cy = self.sc.cycles; on = [o for o in self.sc.objects if o.type == "LIGHT" and not o.hide_render]; [setattr(o, "hide_render", True) for o in on]; cy.max_bounces, cy.use_adaptive_sampling = 0, False; P, _, rgb = self._render(d / "_.exr", W, H, 6); cy.max_bounces, cy.use_adaptive_sampling = 5, True; [setattr(o, "hide_render", False) for o in on]; al = P["Combined"]["A"]
+            cy = self.sc.cycles; on = [o for o in self.sc.objects if o.type == "LIGHT" and not o.hide_render]; [setattr(o, "hide_render", True) for o in on]; cy.max_bounces, cy.use_adaptive_sampling = 0, False; back = self.matt(); w, h = int(W * LIGHT), int(H * LIGHT); P, _, rgb = self._render(d / "_.exr", w, h, 32); ga, gn = rgb("Denoising Albedo"), rgb("Denoising Normal"); P, _, rgb = self._render(d / "_.exr", W, H, 6); back(); cy.max_bounces, cy.use_adaptive_sampling = 5, True; [setattr(o, "hide_render", False) for o in on]; al = P["Combined"]["A"]
             if not (al > .02).any():
                 (d / f"{layer}.json").write_text("null"); print(f"{shot} {layer}: not in the frame", flush=True); continue
             ab, no = rgb("Denoising Albedo"), rgb("Denoising Normal"); z = (rgb("Position") - np.array(p, np.float32)) @ np.array(f, np.float32); good = (al > .98) & (z > .03); used = []; t1 = time.time()
-            w, h = int(W * LIGHT), int(H * LIGHT); P, G, rgb = self._render(d / "_.exr", w, h, SAMPLES); la, ln = rgb("Denoising Albedo"), rgb("Denoising Normal"); lA = np.maximum(la, .03); fA = np.maximum(ab / np.maximum(al, .02)[..., None], .03); lz = (rgb("Position") - np.array(p, np.float32)) @ np.array(f, np.float32); lal = P["Combined"]["A"]; t2 = time.time()
+            P, G, rgb = self._render(d / "_.exr", w, h, SAMPLES); la, ln = rgb("Denoising Albedo"), rgb("Denoising Normal"); soft = lambda a: nd.uniform_filter(a, (7, 7, 1)); s = np.clip((np.abs(soft(la) - soft(ga)).max(-1, keepdims=True) - .02) / .03, 0, 1); lA = np.maximum(la * (1 - s) + ga * s, .03); fA = np.maximum(ab / np.maximum(al, .02)[..., None], .03); lz = (rgb("Position") - np.array(p, np.float32)) @ np.array(f, np.float32); lal = P["Combined"]["A"]; t2 = time.time()
             glass = (ab.max(-1) < .02) & (al > .5)                  # water, mirrors, polished metal: their own colour is counted as black, so the light they send back is kept as it is
             Y, X = np.meshgrid((np.arange(H) + .5) * h / H - .5, (np.arange(W) + .5) * w / W - .5, indexing="ij"); y0, x0 = np.floor(Y).astype(int), np.floor(X).astype(int); fy, fx = (Y - y0).astype(np.float32), (X - x0).astype(np.float32); taps, sw = [], 1e-6      # every full-size point takes the light of the small points that lie on the same surface
             for dy in (0, 1):
                 for dx in (0, 1):
                     j = np.clip(y0 + dy, 0, h - 1) * w + np.clip(x0 + dx, 0, w - 1); k = (fy if dy else 1 - fy) * (fx if dx else 1 - fx) + .02
-                    k = k * np.clip((ln.reshape(-1, 3)[j] * no).sum(-1), .02, 1) ** 6 * np.exp(-np.abs(lz.ravel()[j] - z) / (np.abs(z) * .015 + .01)) * np.where(glass, 1, np.exp(-np.abs(lA.reshape(-1, 3)[j] - fA).sum(-1) * 3)) * (lal.ravel()[j] + .01) + 1e-7; taps.append((j, k)); sw = sw + k
+                    k = k * np.clip((gn.reshape(-1, 3)[j] * no).sum(-1), .02, 1) ** 6 * np.exp(-np.abs(lz.ravel()[j] - z) / (np.abs(z) * .015 + .01)) * np.where(glass, 1, np.exp(-np.abs(lA.reshape(-1, 3)[j] - fA).sum(-1) * 3)) * (lal.ravel()[j] + .01) + 1e-7; taps.append((j, k)); sw = sw + k
             solid = al > .5; edge = nd.distance_transform_edt(~solid, return_distances=False, return_indices=True) if al.min() < .999 and solid.any() and not solid.all() else None
             for g in G:
                 if G[g].max() < 1e-5:
