@@ -356,16 +356,19 @@ class Set:
                 (d / f"{layer}.json").write_text("null"); print(f"{shot} {layer}: not in the frame", flush=True); continue
             ab, no = rgb("Denoising Albedo"), rgb("Denoising Normal"); z = (rgb("Position") - np.array(p, np.float32)) @ np.array(f, np.float32); good = (al > .98) & (z > .03); used = []; t1 = time.time()
             w, h = int(W * LIGHT), int(H * LIGHT); P, G, rgb = self._render(d / "_.exr", w, h, SAMPLES); la, ln = rgb("Denoising Albedo"), rgb("Denoising Normal"); lA = np.maximum(la, .03); fA = np.maximum(ab / np.maximum(al, .02)[..., None], .03); lz = (rgb("Position") - np.array(p, np.float32)) @ np.array(f, np.float32); lal = P["Combined"]["A"]; t2 = time.time()
+            glass = (ab.max(-1) < .02) & (al > .5)                  # water, mirrors, polished metal: their own colour is counted as black, so the light they send back is kept as it is
             Y, X = np.meshgrid((np.arange(H) + .5) * h / H - .5, (np.arange(W) + .5) * w / W - .5, indexing="ij"); y0, x0 = np.floor(Y).astype(int), np.floor(X).astype(int); fy, fx = (Y - y0).astype(np.float32), (X - x0).astype(np.float32); taps, sw = [], 1e-6      # every full-size point takes the light of the small points that lie on the same surface
             for dy in (0, 1):
                 for dx in (0, 1):
                     j = np.clip(y0 + dy, 0, h - 1) * w + np.clip(x0 + dx, 0, w - 1); k = (fy if dy else 1 - fy) * (fx if dx else 1 - fx) + .02
-                    k = k * np.clip((ln.reshape(-1, 3)[j] * no).sum(-1), .02, 1) ** 6 * np.exp(-np.abs(lz.ravel()[j] - z) / (np.abs(z) * .015 + .01)) * np.exp(-np.abs(lA.reshape(-1, 3)[j] - fA).sum(-1) * 3) * (lal.ravel()[j] + .01) + 1e-7; taps.append((j, k)); sw = sw + k
+                    k = k * np.clip((ln.reshape(-1, 3)[j] * no).sum(-1), .02, 1) ** 6 * np.exp(-np.abs(lz.ravel()[j] - z) / (np.abs(z) * .015 + .01)) * np.where(glass, 1, np.exp(-np.abs(lA.reshape(-1, 3)[j] - fA).sum(-1) * 3)) * (lal.ravel()[j] + .01) + 1e-7; taps.append((j, k)); sw = sw + k
             solid = al > .5; edge = nd.distance_transform_edt(~solid, return_distances=False, return_indices=True) if al.min() < .999 and solid.any() and not solid.all() else None
             for g in G:
                 if G[g].max() < 1e-5:
                     continue
-                q = (np.clip(denoise(G[g], la, ln), 0, 4000) / np.maximum(lal, .05)[..., None] / lA).reshape(-1, 3); q = sum(q[j] * (k / sw)[..., None] for j, k in taps) * fA
+                c = np.clip(denoise(G[g], la, ln), 0, 4000) / np.maximum(lal, .05)[..., None]; q = (c / lA).reshape(-1, 3); q = sum(q[j] * (k / sw)[..., None] for j, k in taps) * fA; c = c.reshape(-1, 3)
+                if glass.any():
+                    q = np.where(glass[..., None], sum(c[j] * (k / sw)[..., None] for j, k in taps), q)
                 if edge is not None:                               # the colour runs on a little past the edges: no dark or bright rim
                     q[~solid] = q[tuple(edge)][~solid]
                 put(f"{layer}_{g}", np.clip(q, 0, 4000).astype(np.float16)); used.append(g)

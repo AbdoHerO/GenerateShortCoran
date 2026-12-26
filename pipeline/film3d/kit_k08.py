@@ -120,8 +120,8 @@ def plaster(s, tint="#efd9b0", size=2.4):
     return s.pbr("painted_plaster_wall", size, tint, key="pal" + tint)
 
 
-def polished(s, name="marblefloor", tex="marble_01", size=2.6, tint="#a88a66", rough=.07, bump=.02):
-    """Stone so smooth that every lamp stands in it a second time."""
+def polished(s, name="marblefloor", tex="marble_01", size=2.6, tint="#a88a66", rough=.085, bump=.02):
+    """Stone so smooth that every lamp stands in it a second time (below .08 the renderer counts its colour as black)."""
     return s.pbr(tex, size, tint, rough=rough, bump=bump, key=name)
 
 

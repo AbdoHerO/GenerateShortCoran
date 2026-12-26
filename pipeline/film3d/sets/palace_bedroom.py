@@ -21,7 +21,7 @@ def silk(s, name, col, rough=.28):
 
 def build(s):
     r = np.random.default_rng(4); w = plaster(s, "#e4cfa6"); g = gold(s, .26); geb = s.pbr(textures("k03_gebs"), .8, "#f0dcb4", bump=1.0, key="bigebs"); ced = s.pbr(textures("k03_cedar"), 1.1, "#d29a62", bump=.8, key="bigcedar"); zb = s.pbr(textures("k03_zellige"), .5, "#ffffff", bump=.25, rough=.2, key="walz")
-    s.box(-X, Y0, -.1, X, Y1, 0, polished(s, "bedfloor", tint="#8f7352")); rug(s, 0, -.6, 3.4, 4.6, 90, z=.012, seed=61, ground=(104, 26, 40)); rug(s, -2.9, 1.3, 1.4, 2.6, 0, z=.014, seed=62, ground=(28, 46, 78))
+    s.box(-X - .5, Y0, -.1, X + .5, Y1 + .6, 0, polished(s, "bedfloor", tint="#8f7352")); rug(s, 0, -.6, 3.4, 4.6, 90, z=.012, seed=61, ground=(104, 26, 40)); rug(s, -2.9, 1.3, 1.4, 2.6, 0, z=.014, seed=62, ground=(28, 46, 78))
     # walls: a great arch behind the bed, lattices left, a silk hung door right
     s.box(-X, Y1 + .55, 0, X, Y1 + .65, H, w); arch(s, 0, Y1 + .2, 3.7, 4.3, 2 * X, H, .5, "x", w, geb); s.box(-1.9, Y1 + .50, 0, 1.9, Y1 + .54, 2.2, zb); s.box(-1.9, Y1 + .48, 2.2, 1.9, Y1 + .54, 2.6, geb); s.box(-X, Y0 - .1, 0, X, Y0, H, w)
     for sg in (-1, 1):

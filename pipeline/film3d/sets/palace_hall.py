@@ -55,7 +55,7 @@ def build(s):
     # a low seat for the guest
     ottoman(s, 1.35, 19.9, 30)
     # the carved door in the left wall, a lamp on each side, a stand with lances and shields
-    s.box(-X - .2, 8.9, 0, -X + .12, 9.35, 4.4, w); s.box(-X - .2, 11.65, 0, -X + .12, 12.1, 4.4, w); arch(s, -X + .02, 10.5, 1.86, 3.4, 3.2, 4.6, .22, "y", w, geb); carved_door(s, -X + .02, 10.5, 1.92, 3.1, "y")
+    s.box(-X - .2, 8.9, 0, -X + .12, 9.35, 4.4, w); s.box(-X - .2, 11.65, 0, -X + .12, 12.1, 4.4, w); arch(s, -X + .02, 10.5, 1.86, 3.4, 3.12, 4.6, .22, "y", w, geb); carved_door(s, -X + .02, 10.5, 1.92, 3.1, "y")
     for y in (9.05, 11.95):
         small_lamp(s, -X + .42, y, 2.55, "mid", 22); s.box(-X, y - .015, 3.05, -X + .42, y + .015, 3.08, g)
     weapons(s, -X + .22, 12.95)

@@ -31,7 +31,7 @@ def _rot_(a, b, rz, x, y):
 
 def build(s):
     r = np.random.default_rng(5); w = plaster(s); g = gold(s); geb = s.pbr(textures("k03_gebs"), .8, "#f0dcb4", bump=1.0, key="bigebs"); ced = s.pbr(textures("k03_cedar"), 1.1, "#d29a62", bump=.8, key="bigcedar"); zb = s.pbr(textures("k03_zellige"), .56, "#ffffff", bump=.25, rough=.22, key="walz"); bas = s.pbr("marble_01", 1.4, "#efe2c8", rough=.18, bump=.02, key="colmarble")
-    s.box(-X, Y0, -.1, X, Y1, 0, polished(s)); [s.box(*sorted((sg * 2.6, sg * 3.2))[:1], Y0, 0, sorted((sg * 2.6, sg * 3.2))[1], Y1, .004, s.pbr(textures("k03_floor"), .8, "#ffffff", bump=.05, rough=.10, key="zfloor")) for sg in (-1, 1)]; rug(s, 0, 1.3, 3.6, 11.4, 0, z=.012, seed=52, ground=(30, 44, 74))
+    s.box(-X - .5, Y0, -.1, X + .5, Y1 + .1, 0, polished(s)); [s.box(*sorted((sg * 2.6, sg * 3.2))[:1], Y0, 0, sorted((sg * 2.6, sg * 3.2))[1], Y1, .004, s.pbr(textures("k03_floor"), .8, "#ffffff", bump=.05, rough=.10, key="zfloor")) for sg in (-1, 1)]; rug(s, 0, 1.3, 3.6, 11.4, 0, z=.012, seed=52, ground=(30, 44, 74))
     # walls: blind arches, silk in them, zellij below, gebs above; three tall lattices in the left wall
     for sg in (-1, 1):
         s.box(*sorted((sg * (X + .45), sg * (X + .5)))[:1], Y0, 0, sorted((sg * (X + .45), sg * (X + .5)))[1], Y1, H, w)
