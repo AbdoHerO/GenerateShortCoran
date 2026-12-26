@@ -61,7 +61,7 @@ PL = {
     "laneE": ("tin_lane", dict(sun=(1.15, .62, .30), sky=(.56, .43, .44), hut=1.6), dict(expose=1.2, haze=.006, haze_col=(.20, .13, .09)), N(("wind", .35), ("insects", .25))),
     "hut": ("tin_hut", dict(first=CAN, own=0, day=.40, glow=flicker(.55, .12, 4)), dict(fog=.8), N(("room", .5), ("fire", .16), ("dread", .30))),
     "hutE": ("tin_hut", dict(first=CAN, own=flicker(.45, .16, 4), day=(.40, .20, .09), glow=flicker(.7, .12, 4)), dict(fog=.8), N(("room", .5), ("fire", .16), ("dread", .30))),
-    "edge": ("desert_edge", dict(sun=1, sky=1, dawn=0), dict(haze=.0012, haze_col=(.62, .52, .40)), N(("wind", .55))),
+    "edge": ("desert_edge", dict(sun=1, sky=1, dawn=0), dict(haze=.0012, haze_col=(.62, .52, .40), expose=1.22), N(("wind", .55))),
     "grey": ("desert_edge", dict(sun=0, sky=(.40, .45, .53), dawn=.30), dict(haze=.009, haze_col=(.27, .30, .34)), N(("wind", .55))),
     "dune": ("dune_hut", dict(sun=1, sky=1, moon=0, glim=0, lamp=1, gaps=1), dict(haze=.0016, haze_col=(.62, .40, .25)), N(("wind", .6))),
     "duneN": ("dune_hut", dict(sun=0, sky=(.024, .050, .125), moon=(4.4, 5.2, 6.4), glim=flicker(1.0, .15, 4), lamp=flicker(3.0, .15, 4), gaps=0), dict(haze=.0025, haze_col=(.012, .020, .045)), N(("wind", .55), ("night", .4))),
@@ -153,7 +153,7 @@ def clock_(h, m):
 # ------------------------------------------------------------------ the car
 DRV, PAS, RL, RR = (-.36, .26), (.36, .02), (-.38, -1.0), (.38, -1.0)
 SC = -.06
-CARD = lambda at, rz=180, **k: Thing("k04_car", at=at, rz=rz, r=2.4, **{**dict(emit={"head": 0, "tail": 0}), **k})   # noqa: E731
+CARD = lambda at, rz=180, **k: Thing("k04_car", at=at, rz=rz, r=2.4, blob=((0, 1.15, -.03, 1.35), (0, -1.15, -.03, 1.35)), **{**dict(emit={"head": 0, "tail": 0}), **k})   # noqa: E731
 
 
 FACE = lambda who, fx=0.0, fy=.12, z=(.90, .80), push=.05, hand=.8, side=None: On(who, fx + (.14 if (who == "hero") == (side is None) else -.14), fy, start=((.17 if (who == "hero") == (side is None) else -.17), .0, -.02), push=push, zoom=z, hand=hand)   # noqa: E731   a face from the front: the camera goes over to his side (hero = driver unless side is given)
@@ -320,7 +320,7 @@ on_map(475.12, (False, True), snd=[("paper", .1, .6, .4), ("tension", 0, None, .
 ride(482.12, "carD", "bare", "back", Cam(push=.16, hand=.7), drv=hero, speed=27, lv=dict(day=(.95, .88, .82), sun=(1.0, .8, .6)), snd=[("engine_start", .1, None, .4)])
 ride(486.10, "carS", "bare", "front", Cam(push=.14, truck=-.08, hand=.8), drv=(hero, "driving", [(0, (-.3, 3, 1.1)), (3.4, (-1.6, 1.6, 1.0)), (4.8, (-.3, 3, 1.1))]), speed=28, lv=dict(day=lambda t: (1.0, .90 - .02 * t, .80 - .03 * t), sun=lambda t: .7 + .08 * t), snd=[("wind", 2, None, .3)])
 sh(494.15, "edge", "high", Cam(push=.9, zoom=(1.0, .94), hand=.15), things=[CARD(lambda t: (.55, -17 + 15.0 * ease(t / 4.9), .03), 180)], snd=[("car", 0, 4.6, .5), ("brakes", 4.0, None, .30)], focus=18.0, aperture=.15)
-sh(499.85, "edge", "tracks", Cam(truck=.30, push=.35, start=(.10, .0, .0), hand=.2), things=[CARD((.55, -2.0, .03), 180)], snd=[("wind", 0, None, .4)], focus=14.0, aperture=.2)
+sh(499.85, "edge", "tracks", Cam(push=.30, aim=(.16, .0), hand=.2), things=[CARD((.55, -2.0, .03), 180)], snd=[("wind", 0, None, .4)], focus=14.0, aperture=.2)
 ride(506.05, "carS", "sea:noon", "back", Cam(push=.20, zoom=(1.0, .92), hand=.35), drv=(hero, "sit-calm", [(0, (-1.5, 6, 1.1)), (2.2, (2.0, 6, 1.1))]), speed=0.0, bed=False, snd=[("wind", 0, None, .6), ("tick", .3, 4.5, .3)])
 sh(511.75, "edge", "side", Cam(push=.30, truck=.20, zoom=(1.0, .94), hand=.25), things=[CARD((-.55, -1.9, .03), 180)], snd=[("tension", 0, None, .35)], focus=5.0, aperture=.4)
 ride(516.75, "carS", "sea:noon", "front", FACE("hero", -.10, .08, (.82, .62), .06, .25), drv=(hero, "driving", (-.2, 3, 1.1)), speed=0.0, bed=False, snd=[("wind", 0, None, .3), ("silence", 2.0, 1.8, 1.0)])
@@ -344,7 +344,7 @@ def two(x, cam, place="carS", land="sea:noon", h="driving", hl=(-.3, 3, 1.1), b=
 GOLD = dict(place="carG", land="sea:gold")
 two(556.05, Cam(push=.08, start=(.0, .0, -.10), hand=.35), h="sit-calm", hl=(.4, .2, .9), bl=(-.3, .3, 1.1), cl=(-.36, .3, 1.1), speed=0.0, bed=False, snd=[("wind", 0, None, .4), ("door_slam", .5, None, .5), ("cat", 2.6, None, .5)], focus="bedu")
 two(560.35, CATC((.86, .72), .35), h="sit-calm", cl="camera", speed=0.0, bed=False, snd=[("wind", 0, None, .4), ("cat", .6, None, .5), ("low_hit", .2, None, .3), ("engine_start", 4.6, None, .4)])
-sh(565.95, "edge", "tracks", Cam(push=.25, rise=.35, hand=.2), things=[CARD(lambda t: (.55 + .10 * max(t - .5, 0) + .09 * max(t - .5, 0) ** 2, *AWAY(t)), lambda t: 180 - 13 * ease((t - .5) / 3.0))], snd=[("car", .3, None, .6)], focus=12.0, aperture=.2)
+sh(565.95, "edge", "tracks", Cam(push=.25, rise=.06, aim=(.16, .0), hand=.2), things=[CARD(lambda t: (.55 + .10 * max(t - .5, 0) + .09 * max(t - .5, 0) ** 2, *AWAY(t)), lambda t: 180 - 13 * ease((t - .5) / 3.0))], snd=[("car", .3, None, .6)], focus=12.0, aperture=.2)
 ride(571.15, "carS", "sea:noon", "back", Cam(push=.14, hand=1.0), drv=hero, pas=(bedu, "sit-calm", (1.5, 8, 1.1)), things=[TURB()], speed=8.0)
 shots[-1].actors[1].bend = {"upperarm_r": lambda t: (-58 * ease((t - .5) / .5) * ease((2.6 - t) / .5), 0, 0), "lowerarm_r": lambda t: (-12 * ease((t - .5) / .5) * ease((2.6 - t) / .5), 0, 0)}
 two(579.05, FACE("hero", .05, .14, (.96, .80), .06, .9), hl=[(0, (.4, .2, 1.2)), (1.4, (-.3, 3, 1.1)), (4.0, (.4, .2, 1.2))], bl=(.4, 4, 1.1), focus="hero")

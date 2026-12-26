@@ -259,7 +259,8 @@ GRIPS = json.loads((Path(__file__).parent / "grips.json").read_text()) if (Path(
 class Thing:
     """A mesh of the library that is not part of the plate: a door, a phone, a car. at / rz / tilt may be functions of the time; `on` = (actor id, bone, matrix 4x4 | grip name) carries it; `pics` = {part: picture function or path}; `emit` = {part: strength}."""
 
-    def __init__(s, name, at=(0, 0, 0), rz=0.0, tilt=(0, 0), s_=1.0, on=None, pics=None, emit=None, tint=None, show=None, casts=True, soft=1.0, id=None, r=None):
+    def __init__(s, name, at=(0, 0, 0), rz=0.0, tilt=(0, 0), s_=1.0, on=None, pics=None, emit=None, tint=None, show=None, casts=True, soft=1.0, id=None, r=None, blob=None):
+        s.blob = blob                                              # dark places where it stands on the ground: [(x, y, z, radius)] of its own, two or three
         s.name, s.at, s.rz, s.tilt, s.s, s.on, s.pics, s.emit, s.tint, s.show, s.casts, s.soft, s.id, s.r = name, at, rz, tilt, s_, on, pics or {}, emit or {}, tint or {}, show, casts, soft, id or name, r; s.body = None
 
     def matrix(s, t, actors):
@@ -326,6 +327,8 @@ class Film:
             h.body = h.body or eg.Body(E, h.name); X = h.matrix(t, A); m = h.body.m; c = (X @ np.array([*(m.lo + m.hi) / 2, 1]))[:3]; b = dict(body=h.body, X=X, at=c, tint=h.tint, emit={k: val(v, t) for k, v in h.emit.items()}, soft=h.soft, casts=h.casts, r=h.r or float(np.linalg.norm((m.hi - m.lo) * np.linalg.norm(X[:3, 0]))) / 2)
             if h.pics:
                 b["skins"] = {k: s.skin(v, t) for k, v in h.pics.items()}
+            if h.blob:
+                b["blobs"] = [(*(X @ np.array([*q[:3], 1.0]))[:3].tolist(), q[3]) for q in h.blob]
             bodies.append(b)
         for h in q.pics:
             if h.show and not val(h.show, t):
