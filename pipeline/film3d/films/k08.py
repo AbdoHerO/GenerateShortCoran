@@ -26,7 +26,7 @@ at = lambda x, y: S(x) - S(y)   # noqa: E731
 # ------------------------------------------------------------------ people
 HERO, TECH, DRIVER, DOOR, OLD, BEDU, KING = "man_jacket2", "man_hoodie3", "man_shirt4", "man_thobe3", "man_old", "man_old3", "man_thobe"
 RAGS = {"thobe": (.27, .20, .135), "placket": (.24, .18, .12), "collar": (.24, .18, .12), "thobe hem": (.20, .15, .10), "buttons": (.2, .16, .1), "trousers": (.3, .24, .18), "shoes": (.6, .5, .4)}
-ROYAL = {"thobe": (.36, .030, .045), "placket": (1.05, .62, .16), "collar": (1.05, .62, .16), "thobe hem": (1.5, .85, .22), "buttons": (1.8, 1.2, .4), "trousers": (.9, .7, .35), "shoes": (3.0, 1.6, .5)}
+ROYAL = {"thobe": (.36, .030, .045), "placket": (1.05, .62, .16), "collar": (1.05, .62, .16), "thobe hem": (1.5, .85, .22), "buttons": (1.8, 1.2, .4), "trousers": (.30, .026, .042), "shoes": (3.0, 1.6, .5)}
 who = lambda name, ident, **d: (lambda p, face=0, do="idle-subtle", **k: Actor(name, at=p, face=face, do=do, **{**dict(id=ident), **d, **k}))   # noqa: E731
 hero, tech, driver, guard, sheikh, bedu = who(HERO, "hero"), who(TECH, "tech"), who(DRIVER, "driver"), who(DOOR, "guard", scale=1.10), who(OLD, "sheikh"), who(BEDU, "bedu")
 young, king = who(KING, "king", tint=RAGS), who(KING, "king", tint=ROYAL)
@@ -393,7 +393,7 @@ sh(766.15, "hall", "match", On((-.10, -.2, 1.55), .0, .22, push=.30, zoom=(.84, 
 sh(771.35, "hall", "arcade", On((-4.7, 3.6, 1.55), .05, .22, push=.45, truck=.10, zoom=(.80, .70), hand=.3), [hero((-5.15, 3.15), 40, [(0, "idle-listening"), (3.3, "idle-talking")], look=[(0, (-4.3, 4, 1.6)), (5.2, (-2, 9, 5)), (7.4, (-4.3, 4, 1.6))]), king((-4.30, 4.05), -45, [(0, "idle-talking"), (3.2, "idle-listening")], look=(-5.15, 3.1, 1.5))], things=[CROWN()], focus="hero")
 sh(780.05, "hall", "match", On("king", -.05, .22, push=.26, zoom=(.56, .48), start=(.2, .0, .5), hand=.2), [king((.55, .15), -10, "idle-talking", look="camera")], things=[CROWN()])
 sh(786.45, "hall", "arcade", Cam(truck=.30, push=.70, hand=.3), [king((-4.75, 3.4), 180, [(0, "walk-formal", (-4.75, 9.4))]), hero((-5.55, 2.2), 180, [(0, "walk-relaxed", (-5.45, 7.4))], look=[(0, (-7, 6, 2.5)), (2.4, (-2, 9, 4.6))])], things=[CROWN()], snd=[("steps", 0, None, .4)], focus="hero")
-sh(791.85, "garden", "water", Cam(push=.9, rise=.15, zoom=(1.0, .90), hand=.15), snd=[("low_hit", .1, None, .4), ("birds", 1.2, 1.6, .15)], focus=12.0, aperture=.2, over=[dust(40, 15, (190, 210, 255), .25)])
+sh(791.85, "garden", "water", Cam(push=.35, zoom=(1.0, .86), hand=.12), snd=[("low_hit", .1, None, .4), ("birds", 1.2, 1.6, .15)], focus=12.0, aperture=.2, over=[dust(40, 15, (190, 210, 255), .25)])
 sh(795.85, "garden", "park", Cam(push=.35, truck=-.15, zoom=(.80, .68), hand=.15), [horse((3.4, 27.0), 250, "eating", 1), horse((-1.6, 30.5), 120, [(0, "walk", (2.2, 33.5))], 2), horse((-6.4, 25.5), 60, "idle", 3)], snd=[("horse", .8, None, .5)], focus="horse1", aperture=.3)
 sh(799.85, "hall", "guest", Cam(push=.35, hand=.12), lv={**light_up(.5, .75, .62, ("far", "mid", "near"), .04), "moon": .9}, snd=[("fire", .5, None, .3), ("cloth", 1.4, None, .4), ("steps", 1.8, 2.0, .15), ("door", 3.0, None, .25)], focus=9.0, aperture=.25)
 
@@ -412,7 +412,7 @@ FL8 = lightning(1.5, 3.1, 3.7, 5.6, v=1.0)
 sh(858.65, "duneN", "far", Cam(push=2.0, truck=-1.0, zoom=(.82, .78), hand=.2), things=[door(0)], lv=dict(sky=lambda t: tuple(v * (1 + 7 * FL8(t)) for v in (.024, .050, .125)), moon=lambda t: tuple(v * (1 + 4 * FL8(t)) for v in (3.6, 4.4, 5.6)), glim=0, lamp=0), snd=[("dread", 0, None, .6), ("thunder", 1.8, None, .35), ("thunder", 4.1, None, .45), ("horse", 5.0, None, .15)], focus=60.0, aperture=.15, expose=1.5)
 sh(868.95, "hall", "gate", On((-6.35, 12.4, .75), .0, .0, push=.45, start=(.0, -.2, .8), zoom=(.56, .48), hand=.2), [cat((-6.05, 11.75), 40, "idle-alert", look="camera")], snd=[("sting", .1, None, .25)], focus="cat")
 sh(874.50, "duneN", "path", Cam(push=.90, zoom=(.90, .84), hand=.2), things=[door(OPEN)], lv=dict(lamp=flicker(1.4, .3, 6), sky=(.05, .08, .16)), snd=[("dread", 0, None, .6)], focus=9.0, aperture=.3, expose=1.6)
-sh(881.90, "garden", "walk", Cam(truck=.25, push=.45, hand=.25), [king((-2.35, -3.2), 172, [(0, "walk-formal", (-2.05, .6))], look=None), hero((-1.70, -3.75), 174, [(0, "walk-relaxed", (-1.45, .2))], look=(-2.2, 1.0, 1.6))], things=[CROWN()], snd=[("steps", 0, None, .35)], focus="hero")
+sh(881.90, "garden", "walk", Cam(push=.18, zoom=(.94, .86), aim=(.08, .0), hand=.15), [king((-2.35, -3.2), 172, [(0, "walk-formal", (-2.05, .6))], look=None), hero((-1.70, -3.75), 174, [(0, "walk-relaxed", (-1.45, .2))], look=(-2.2, 1.0, 1.6))], things=[CROWN()], snd=[("steps", 0, None, .35)], focus="hero")
 sh(886.75, "garden", "water", On("king", -.12, .22, push=.25, start=(-.2, .0, .3), zoom=(.52, .44), hand=.2), [king((-1.75, -4.6), 20, [(0, "stand-calm"), (2.2, "idle-talking")], look=[(0, (-.4, -2, -.1)), (2.0, (-.9, -7, 1.5))])], things=[CROWN()], snd=[("low_hit", 3.2, None, .4)])
 sh(892.85, "hall", "throne", On("king", .0, .12, push=.40, zoom=(.70, .54), hand=.15), [king((0, 23.18), 0, "sit-armchair", look=(-1.2, 19.8, 1.4), lift=.36)], things=[CROWN()], snd=[("cloth", .4, None, .4)])
 
@@ -432,7 +432,7 @@ sh(1118.35, "hut", "hero", On("hero", .0, .15, push=.22, zoom=(.70, .62), hand=.
 sh(1122.15, "hall", "arcade", On((-4.7, 3.6, 1.55), .0, .22, push=.45, start=(.0, .0, -.2), zoom=(.92, .84), hand=.2), [hero((-5.10, 3.3), 40, [(0, "stand-hands-pockets")], look=[(0, (-2, 9, 5)), (2.2, (-4.3, 4.1, 1.6))]), king((-4.25, 4.1), -45, "idle-talking", look=(-5.1, 3.3, 1.5))], things=[CROWN()], focus="hero")
 
 # ================================================================== the table and the bed
-sh(1162.05, "garden", "walk", Cam(push=.55, truck=-.12, hand=.25), [king((-2.40, -2.6), 176, [(0, "stand-calm"), (1.1, "walk-formal", (-2.2, .6))], bend=HAND(.1, 1.6)), hero((-1.55, -3.3), 176, [(0, "stand-calm"), (1.6, "walk-relaxed", (-1.5, -.8))], look=(-2.3, 0, 1.5))], things=[CROWN()], snd=[("steps", 1.2, None, .35)], focus="king")
+sh(1162.05, "garden", "walk", Cam(push=.18, zoom=(.90, .84), aim=(.08, .0), hand=.15), [king((-2.40, -2.6), 176, [(0, "stand-calm"), (1.1, "walk-formal", (-2.2, .6))], bend=HAND(.1, 1.6)), hero((-1.55, -3.3), 176, [(0, "stand-calm"), (1.6, "walk-relaxed", (-1.5, -.8))], look=(-2.3, 0, 1.5))], things=[CROWN()], snd=[("steps", 1.2, None, .35)], focus="king")
 sh(1165.25, "dining", "table", Cam(push=.40, rise=.10, zoom=(1.0, .86), hand=.2), lv=dict(lamps=lambda t: .10 + .52 * ease((t - .5) / .8), candles=lambda t: flicker(1.0, .12, 4)(t) * ease((t - 1.3) / .7)), snd=[("fire", .5, None, .3), ("low_hit", .5, None, .45)], focus=6.0, aperture=.3)
 sh(1170.05, "dining", "dishes", Cam(truck=-.10, push=.15, zoom=(1.0, .88), hand=.2), focus=1.9, aperture=.7)
 EAT, KHEAD = (-1.06, -2.62), (0, -4.30)
