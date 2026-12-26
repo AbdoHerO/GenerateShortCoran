@@ -2106,11 +2106,19 @@
  "k03": {
   "creative": "قصص رعب - كتاب شمس المعارف - k03",
   "import_id": "cmy44ufks06f73dqbbwquho95",
+  "note": "INCOMPLETE: the storage failed for the film and its preview (only the cover and the review sheet arrived); the film is in k03@v2",
   "published_at": "2026-12-26T08:25:49+00:00",
   "status": "DRAFT (needs human review)",
   "url": "https://creatives.abdocloud.com/creatives/cmy45fve707cb0utjzq0z7c4t",
-  "video_sha256": "",
-  "note": "INCOMPLETE: the storage failed for the film and its preview (only the cover and the review sheet arrived); the film is in k03@v2"
+  "video_sha256": ""
+ },
+ "k03@v2": {
+  "creative": "قصص رعب - كتاب شمس المعارف - k03 - v2",
+  "import_id": "cmy4dw81r06fh3dqb0jddc45t",
+  "published_at": "2026-12-26T12:39:22+00:00",
+  "status": "DRAFT (needs human review)",
+  "url": "https://creatives.abdocloud.com/creatives/cmy4ei9zn07cz0utjunxnfxxm",
+  "video_sha256": "957529d6520ef3574b1d584a26db453c5a29672b5a9da59c1056ffd809c88809"
  },
  "k04": {
   "creative": "قصص رعب - ليلة في المقبرة - k04",
