@@ -13,5 +13,16 @@
 "kitchen_mail/table@140.39": 0.6,
 "kitchen_run/run@762.63": 0.6,
 "park_fog/bench@1633.80": 0.8,
-"park_fog/wide@1637.70": 0.6
+"park_fog/wide@1637.70": 0.6,
+"red_crossing/over@1435.36": 0.45,
+"red_crossing/over@1465.66": 0.08,
+"red_crossing/over@1535.67": 0.45,
+"red_crossing/over@21.16": 0.0,
+"red_crossing/over@811.94": 0.0,
+"red_crossing/row@1476.94": 0.45,
+"red_crossing/row@1499.97": 0.6,
+"red_crossing/row@1530.37": 0.6,
+"red_crossing/row@820.19": 0.6,
+"red_crossing/wheel@1492.87": 0.6,
+"red_crossing/wheel@1510.87": 0.6
 }
