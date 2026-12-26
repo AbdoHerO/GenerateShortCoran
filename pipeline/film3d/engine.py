@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import moderngl  # noqa: E402
 import numpy as np  # noqa: E402
 import zstandard  # noqa: E402
-from scipy.ndimage import minimum_filter  # noqa: E402
+from scipy.ndimage import maximum_filter, minimum_filter  # noqa: E402
 
 import engine_math as em  # noqa: E402
 
@@ -78,11 +78,9 @@ uniform vec3 cp, col; uniform float rough, kind, emit, wet; uniform int hasT, cu
 uniform int nL; uniform vec4 Lp[4], Ld[4]; uniform vec3 Lc[4]; uniform vec4 Lx[4]; uniform int Ls[4], Lt[4]; uniform mat4 Lm[4]; uniform sampler2D D0, D1, D2;   // Lp: place + kind; Ld: direction + cos of the cone; Lx: blend, size, visibility
 """ + SHADOW + """
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-const vec2 K6[6] = vec2[6](vec2(0.002465, 0.000000), vec2(-0.003783, 0.003466), vec2(0.000597, -0.006798), vec2(0.004973, 0.006488), vec2(-0.009189, -0.001627), vec2(0.008742, -0.005559));
 float still(int k, vec3 q, float rnd){ vec4 c = Lm[k] * vec4(q, 1); if (c.w <= 0.) return 0.; vec2 u = c.xy / c.w * .5 + .5; if (min(u.x, u.y) < 0. || max(u.x, u.y) > 1.) return 0.; float d = distance(q, Lp[k].xyz), s = 0., a = rnd * 6.283; mat2 R = mat2(cos(a), sin(a), -sin(a), cos(a));
-  for (int i = 0; i < 6; i++) { vec2 e = u + R * K6[i]; float m = Lt[k] == 0 ? texture(D0, e).r : Lt[k] == 1 ? texture(D1, e).r : texture(D2, e).r; s += step(d - .05, m); }
-  if (s < .5 || s > 5.5) return s / 6.;      // at the edge of a shadow, under a lattice or leaves: many more points, or the cloth looks like sand
-  for (int i = 0; i < 20; i++) { float g = a + float(i) * 2.39996; vec2 e = u + vec2(cos(g), sin(g)) * .0115 * sqrt((float(i) + .5) / 20.); float m = Lt[k] == 0 ? texture(D0, e).r : Lt[k] == 1 ? texture(D1, e).r : texture(D2, e).r; s += step(d - .05, m); } return s / 26.; }
+  vec3 m = Lt[k] == 0 ? texture(D0, u).rgb : Lt[k] == 1 ? texture(D1, u).rgb : texture(D2, u).rgb; if (d - .05 <= m.g) return 1.; if (d - .05 > m.b) return 0.;      // g, b: the nearest and the farthest thing within the soft edge: the same light all round
+  for (int i = 0; i < 32; i++) { float g = a + float(i) * 2.39996; vec2 e = u + vec2(cos(g), sin(g)) * .0115 * sqrt((float(i) + .5) / 32.); s += step(d - .05, Lt[k] == 0 ? texture(D0, e).r : Lt[k] == 1 ? texture(D1, e).r : texture(D2, e).r); } return s / 32.; }
 void main(){
   vec4 tx = hasT > 0 ? texture(T, uv) : vec4(1); if (cut > 0 && tx.a < .45) discard;
   vec3 a = (hasT > 0 ? pow(tx.rgb, vec3(2.2)) : vec3(1)) * col, V = normalize(cp - w), n = normalize(N); if (!gl_FrontFacing) n = -n; vec3 G = cross(dFdx(w), dFdy(w)); float gg = dot(G, G); G = gg > 1e-24 ? G / sqrt(gg) : n;          /* a sliver thinner than a pixel has no face: without this test it burns as a white spot */ if (dot(G, V) < 0.) G = -G; n = normalize(mix(G, n, smoothstep(.25, .85, dot(n, G))));     /* a robe that swings: its normals turn with the bones and may look away, the face of the cloth does not */ float r = hash(gl_FragCoord.xy + fract(w.xy));
@@ -263,7 +261,7 @@ class Place:
         for i, l in enumerate(s.lights):
             f = PLATES / name / f"light{i}.npz"
             if f.exists():
-                z = np.load(f); D = z["d"].astype("f4"); s.maps[i] = (g.texture(D.shape[::-1], 1, D[::-1].tobytes(), dtype="f4"), z["m"], z["eye"]); s.maps[i][0].filter = (moderngl.NEAREST, moderngl.NEAREST)
+                z = np.load(f); D = z["d"].astype("f4"); q = 2 * math.ceil(.0115 * D.shape[0]) + 3; D = np.dstack([D, minimum_filter(D, q, mode="nearest"), maximum_filter(D, q, mode="nearest")]); s.maps[i] = (g.texture(D.shape[1::-1], 3, D[::-1].copy().tobytes(), dtype="f4"), z["m"], z["eye"]); s.maps[i][0].filter = (moderngl.NEAREST, moderngl.NEAREST)
 
     @staticmethod
     def split(q, a, D=56, k=1.12):
