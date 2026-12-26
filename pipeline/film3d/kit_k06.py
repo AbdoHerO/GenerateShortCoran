@@ -168,10 +168,11 @@ def panel_door(s, x, y, z0=0.0, w=.92, h=2.06, rz=0.0, col="#5a4030", layer="bac
 # ------------------------------------------------------------------ things of a house about 1900
 def oil_lamp(s, x, y, z, group, power=30.0, layer="back", h=.42, col="#ffb469", shade=None, body="#7a5a2c"):
     """A paraffin lamp: brass foot, glass bowl, burner, flame, chimney; shade = colour of a glass shade."""
-    b = s.plain("lbrass" + body, body, .35, .75); k = h / .42; lathe(s, [(.001, 0), (.062, 0), (.066, .012), (.034, .03), (.018, .06), (.030, .085), (.056, .11), (.062, .145), (.050, .175), (.022, .19), (.024, .215), (.034, .225), (.030, .24)], (x, y, z), b, layer, 28); g = s.layers[layer][-1]; g.scale = (k,) * 3
-    f = lathe(s, [(.001, .245), (.010, .255), (.011, .275), (.005, .30), (.0008, .318)], (x, y, z), None, layer, 12); f.scale = (k,) * 3; s.glow(f, group, "#ffd39a", 26); c = lathe(s, [(.026, .235), (.036, .27), (.036, .30), (.024, .345), (.020, .42)], (x, y, z), s.glass("lglass", (1, .97, .92)), layer, 24); c.scale = (k,) * 3
+    b = s.plain("lbrass" + body, body, .35, .75); k = h / .42; K = lambda q: [(r * k, z_ * k) for r, z_ in q]   # noqa: E731  (the outline is scaled: the points are already in the room)
+    lathe(s, K([(.001, 0), (.062, 0), (.066, .012), (.034, .03), (.018, .06), (.030, .085), (.056, .11), (.062, .145), (.050, .175), (.022, .19), (.024, .215), (.034, .225), (.030, .24)]), (x, y, z), b, layer, 28)
+    f = lathe(s, K([(.001, .245), (.010, .255), (.011, .275), (.005, .30), (.0008, .318)]), (x, y, z), None, layer, 12); s.glow(f, group, "#ffd39a", 26); lathe(s, K([(.026, .235), (.036, .27), (.036, .30), (.024, .345), (.020, .42)]), (x, y, z), s.glass("lglass", (1, .97, .92)), layer, 24)
     if shade:
-        o = lathe(s, [(.125, .27), (.11, .33), (.045, .385)], (x, y, z), None, layer, 36); o.scale = (k,) * 3; s.glow(o, group, shade, 3.2)
+        o = lathe(s, K([(.125, .27), (.11, .33), (.045, .385)]), (x, y, z), None, layer, 36); s.glow(o, group, shade, 3.2)
     s.lamp(group, (x, y, z + .285 * k), power, col, size=.045)
 
 
