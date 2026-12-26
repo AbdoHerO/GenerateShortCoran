@@ -291,11 +291,7 @@ class Film:
         k = (q.set, q.plate)
         if k not in s.places:
             if len(s.places) > 1:                                   # keep the memory small: the oldest place goes
-                o = s.places.pop(next(iter(s.places)))
-                for L in o.layers:
-                    [x["A"].release() for x in (L, L["near"]) if x and x["A"]]
-                for t in o.pics.get("tex", []):
-                    t.release()
+                s.places.pop(next(iter(s.places))).release()
             s.places[k] = eg.Place(s.E, *k)
         return s.places[k]
 

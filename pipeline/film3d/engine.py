@@ -263,6 +263,16 @@ class Place:
             if f.exists():
                 z = np.load(f); D = z["d"].astype("f4"); q = 2 * math.ceil(.0115 * D.shape[0]) + 3; D = np.dstack([D, minimum_filter(D, q, mode="nearest"), maximum_filter(D, q, mode="nearest")]); s.maps[i] = (g.texture(D.shape[1::-1], 3, D[::-1].copy().tobytes(), dtype="f4"), z["m"], z["eye"]); s.maps[i][0].filter = (moderngl.NEAREST, moderngl.NEAREST)
 
+    def release(s):
+        """Give everything of the place back (a film of 300 shots goes through hundreds of places)."""
+        for L in s.layers:
+            for x in (L, L["near"]):
+                if x:
+                    [o.release() for o in (x["A"], x["va"].vb, x["va"].ib, *x["va"].va.values()) if o]
+        for t in [*s.pics.get("tex", []), *[m[0] for m in s.maps.values()], *([s.sky[0]] if s.sky else [])]:
+            t.release()
+        s.layers, s.maps, s.pics, s.sky = [], {}, {}, None
+
     @staticmethod
     def split(q, a, D=56, k=1.12):
         """The edges where the depth jumps: (mask of the near side within D pixels, index of the colour the far side gets there, depth of the far skin, depth of the near skin)."""
