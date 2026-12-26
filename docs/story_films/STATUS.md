@@ -35,4 +35,4 @@ The recordings, transcripts and pictures are never in the repo; projects `data/p
 ## For the owner to decide
 - Rights of the storytellers' voices on YouTube: upload as private first and read the copyright check.
 - k05: the spelling of the writer's name (heard in the recording).
-- k02: the voice names the hacker group « The KKK », also the name of a real hate organisation: keep it in the voice or mute it (it is not on the screen).
+- k02: the voice names the hacker group « The KKK », also the name of a real hate organisation: keep it in the voice or mute it (it is not on the screen). It is said four times (1:05, 1:11, 3:04, 9:10); the mute is ready and tried: `FILM["mute"] = NAME` in films/k02.py.

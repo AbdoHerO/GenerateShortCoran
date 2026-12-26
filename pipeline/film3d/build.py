@@ -176,7 +176,7 @@ def sheet(film, path, a):
 
 def voice(film):
     import voice as V
-    m = importlib.import_module(f"films.{film}").FILM; p = ROOT / m["audio"]; p.parent.mkdir(parents=True, exist_ok=True); m["cut"].write(ROOT / m["clean"], p, tail=max(m["duration"] - m["cut"].duration, 0)); print("VOICE", p)
+    m = importlib.import_module(f"films.{film}").FILM; p = ROOT / m["audio"]; p.parent.mkdir(parents=True, exist_ok=True); m["cut"].write(ROOT / m["clean"], p, tail=max(m["duration"] - m["cut"].duration, 0)); V.mute(p, m.get("mute")); print("VOICE", p)
 
 
 def _mix(film, a):

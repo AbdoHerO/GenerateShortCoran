@@ -80,6 +80,17 @@ class Cut:
         p = Path(out).with_suffix(".raw.wav"); save(p, y); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(p), "-af", f"highpass=f=70,acompressor=threshold=-22dB:ratio=2.2:attack=8:release=140:makeup=1.6,loudnorm=I={lufs}:TP=-1.5:LRA=9", "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(out)], check=True); p.unlink(); return out
 
 
+def mute(f, spans):
+    """Words that must not be heard: (from, to) seconds of the FILM become quiet, with a very soft digital crackle in their place."""
+    if not spans:
+        return
+    sr = 48000; x = read(f, sr=sr, ch=1); g = np.random.default_rng(7); e = int(.018 * sr)
+    for a, b in spans:
+        i, j = int(a * sr), int(b * sr); w = np.ones(j - i, "f4"); r = .5 - .5 * np.cos(np.linspace(0, np.pi, e)); w[:e] = r; w[-e:] = r[::-1]; n = (j - i) // 1200 + 1
+        k = np.repeat(g.standard_normal(n * 60) * np.repeat(g.random(n) > .45, 60), 20)[:j - i].astype("f4") * .022; x[:, i:j] = x[:, i:j] * (1 - w) + k * w
+    save(f, x)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "clean":
         q = [float(v) for v in sys.argv[4:6]]; clean(sys.argv[2], sys.argv[3], *(q or (0.0, None)), model=Path(__file__).resolve().parents[2] / "data/film3d/kim_vocal_2.onnx")
