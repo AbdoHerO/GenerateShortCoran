@@ -3,14 +3,14 @@
 Eight recordings from the owner (25 Dec 2026) → one 16:9 film each for YouTube's Videos tab, original voice, Creative Hub drafts.
 The recordings, transcripts and pictures are never in the repo; projects `data/podcast/horror_*`, audio `media/podcast/horror2/r1…r8.mp3`.
 
-| Film | Recording | Subject | State (26 Dec 2026, 00:40 UTC) |
+| Film | Recording | Subject | State (26 Dec 2026, 01:50 UTC) |
 |---|---|---|---|
 | k02 | r2 `horror_darkweb` | « اعتراف مخترق »: a hacker gets a message without a sender (≈17 min) | **draft on the Creative Hub** (25 Dec, 17:51 UTC) |
 | k01 | r1 `horror_films10` | « عشر حكايات قصيرة »: ten small original scenes, only the narrator's words (5 min) | **draft on the Creative Hub** (25 Dec, 18:18 UTC) |
-| k04 | r4 `horror_cemetery` | « ليلة في المقبرة »: three friends, a forest, a cemetery (27:41) | script, texts and voice ready; every place approved; being drawn (267 of 302 shots, all looked at up to 267) |
-| k03 | r3 `horror_shams` | « كتاب شمس المعارف »: a forbidden book (21:28) | script, texts and voice ready, joins heard; every place approved (226 shots ready); drawn after k04 |
+| k04 | r4 `horror_cemetery` | « ليلة في المقبرة »: three friends, a forest, a cemetery (27:41) | script, texts and voice ready; every place approved; all 302 shots drawn and looked at; 21 of them drawn a second time after small corrections, then finish and upload |
+| k03 | r3 `horror_shams` | « كتاب شمس المعارف »: a forbidden book (21:28) | script, texts and voice ready, joins heard; every place approved; being drawn (226 shots) |
 | k06 | r6 `horror_gunness` | « سر مزرعة لابورت »: the farm at La Porte, 1881–1908 (17:47) | script, texts and voice ready, joins heard; every place approved, cover done, whole script checked (216 shots ready); drawn after k03 |
-| k08 | r8 `horror_kings` | « قصر الرمال » (16:24) | script, texts and voice ready (186 shots, 115 of them ready to draw); six places waiting (quick pictures seen) |
+| k08 | r8 `horror_kings` | « قصر الرمال » (16:24) | script, texts and voice ready (186 shots, 145 of them ready to draw); the four palace places are being baked |
 | k07 | r7 `horror_hitman` | a man hires a killer against himself (54 min of voice, fiction) | « استأجرت قاتلي »: script and texts written (267 shots, 27:36); voice ready; 88 shots ready to draw; nine places waiting |
 | k05 | r5 `horror_book` | a Wattpad story; rituals and gore cut. Owner, 25 Dec: make it and name the writer (the name stays in `data/film3d/credits.json`, never in the repo; `{writer}` in the copy) | « الكتاب في القبو »: script and texts written (226 shots, 18:12), eight places approved (117 shots ready), three waiting (quick pictures seen); voice cut and heard (61 pieces, words whole). Owner, 25 Dec: make it and name the writer (the name stays in `data/film3d/credits.json`, never in the repo; `{writer}` in the copy) |
 
@@ -23,7 +23,8 @@ The recordings, transcripts and pictures are never in the repo; projects `data/p
 2. `finish.py cover <film> [out.jpg]`, `finish.py make <film>` (checks, cover, preview, review sheet), an independent look at the whole film,
    `finish.py publish <film>` (draft on the Creative Hub, ledger `publish/ledger_podcast_reels.json`). The upload needs `CREATIVE_HUB_URL`, a placeholder `CREATIVE_HUB_TOKEN` (the network adds the real key) and
    `NODE_USE_ENV_PROXY=1` (without it the answer is « A valid API token is required »).
-   Before the long bake of a place: `stage.py look <set> <dir> --clay` (seconds): furniture turned to its table? A model stands with its back at +y and looks towards −y at `rz=0`,
+   Before the long bake of a place: `twin.py <set>` (seconds): faces lying in one plane come out as black patches (0 expected; tiny ones of a centimetre do not matter). Then:
+   `stage.py look <set> <dir> --clay` (seconds): furniture turned to its table? A model stands with its back at +y and looks towards −y at `rz=0`,
    as people do with `face`: a chair has the `rz` of its sitter's `face`. What is seen through a window or an opening goes on its own layer (`s.layers["out"]`), otherwise it smears when the camera moves.
 3. Texts for YouTube: `pipeline/film3d/copy/<film>.json`.
 
