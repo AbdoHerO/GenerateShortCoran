@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hub_schedule as H  # noqa: E402
 
 PLAN, STATE, LOCK = H.OUTDIR / "strategy-2027.json", H.OUTDIR / "strategy-2027_state.json", threading.Lock()
+RUNNING = H.ROOT / "out" / "strategy-2027_running.json"          # the state while a run lasts (git-ignored); copied to STATE at the end
 
 
 def arg(name, default):
@@ -93,7 +94,11 @@ def one(it, state, dry):
 
 def apply(items, dry):
     COVERS.update(covers())
-    state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {"moved": {}, "created": {}}
+    state = {"moved": {}, "created": {}}
+    for f in (STATE, RUNNING):
+        if f.exists():
+            for k, v in json.loads(f.read_text(encoding="utf-8")).items():
+                state[k].update(v)
     ok, bad = 0, []
     with cf.ThreadPoolExecutor(int(arg("--threads", 4))) as ex:
         futs = {ex.submit(one, it, state, dry): it for it in items if it.get("posts") or it.get("new")}
@@ -109,10 +114,11 @@ def apply(items, dry):
                 print(line, flush=True)
             if i % 10 == 0 and not dry:
                 with LOCK:
-                    STATE.write_text(json.dumps(state, indent=0), encoding="utf-8")
+                    RUNNING.write_text(json.dumps(state, indent=0), encoding="utf-8")
                 print(f"{i}/{len(futs)}", flush=True)
     if not dry:
         STATE.write_text(json.dumps(state, indent=0), encoding="utf-8")
+        RUNNING.unlink(missing_ok=True)
     print(f"{'dry: ' if dry else ''}{ok} films done, {len(bad)} not done")
 
 
