@@ -7,7 +7,7 @@ The recordings, transcripts and pictures are never in the repo; projects `data/p
 |---|---|---|---|
 | k02 | r2 `horror_darkweb` | « اعتراف مخترق »: a hacker gets a message without a sender (≈17 min) | **draft on the Creative Hub** (25 Dec, 17:51 UTC). v2 in work: 28 shots drawn again (grain, trousers at the hoodie hem, hair); waits for the decision on « The KKK » |
 | k01 | r1 `horror_films10` | « عشر حكايات قصيرة »: ten small original scenes, only the narrator's words (5 min) | **draft on the Creative Hub: use « - v2 »** (26 Dec, 04:17 UTC; the woman's scarf no longer tears); the first draft can be deleted |
-| k04 | r4 `horror_cemetery` | « ليلة في المقبرة »: three friends, a forest, a cemetery (27:41) | **draft on the Creative Hub** : v2 (26 Dec, 04:47 UTC), 21 shots drawn again (grain on cloth and skin); v1 (02:51 UTC) is superseded |
+| k04 | r4 `horror_cemetery` | « ليلة في المقبرة »: three friends, a forest, a cemetery (27:41) | **draft on the Creative Hub** : v2 (26 Dec, 04:47 UTC), 21 shots drawn again (grain on cloth and skin); v1 (02:51 UTC) is superseded **v3 at the end of the work:** shot 259 (24:02, two men walked through each other) is corrected and drawn again; then `fin.sh k04` and upload. |
 | k03 | r3 `horror_shams` | « كتاب شمس المعارف »: a forbidden book (21:28) | script, texts and voice ready, joins heard; every place approved; being drawn (226 shots, 70 done) |
 | k06 | r6 `horror_gunness` | « سر مزرعة لابورت »: the farm at La Porte, 1881–1908 (17:47) | script, texts and voice ready, joins heard; every place approved, cover done, whole script checked (216 shots ready); drawn after k03 |
 | k08 | r8 `horror_kings` | « قصر الرمال » (16:24) | every place approved, cover done, whole script checked (186 shots ready); drawn after k06 |
@@ -18,7 +18,7 @@ The recordings, transcripts and pictures are never in the repo; projects `data/p
 1. `python3 pipeline/film3d/bake.py list` (places waiting) → `build.py names|check|sheet <film>` → correct → `build.py voice <film>` →
    `draw.py ok <film> <place>…` for every place whose shots were seen and are good → the queue `draw.py run 3` draws them by itself (`draw.py list` = state) →
    when all are drawn: `build.py frames <film> --jobs 3` once (redraws what changed since) → `join`.
-   Before the drawing: `hear.py <film>` (voice cuts) and `tear.py <film> --fix` (torn pictures: writes `films/<film>.leash.json`); after it: `blink.py <shots…>` (white specks).
+   Before the drawing: `hear.py <film>` (voice cuts) `close.py <film>` (people walking through each other) and `tear.py <film> --fix` (torn pictures: writes `films/<film>.leash.json`); after it: `blink.py <shots…>` (white specks).
    **Always `build.py voice <film>` again before `join`** when a cut, a gap or the length changed (the join check « picture and sound differ in length » catches it).
 2. `finish.py cover <film> [out.jpg]`, `finish.py make <film>` (checks, cover, preview, review sheet), an independent look at the whole film,
    `finish.py publish <film>` (draft on the Creative Hub, ledger `publish/ledger_podcast_reels.json`). The upload needs `CREATIVE_HUB_URL`, a placeholder `CREATIVE_HUB_TOKEN` (the network adds the real key) and
