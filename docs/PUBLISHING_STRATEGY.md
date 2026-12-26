@@ -1,0 +1,37 @@
+# Publishing strategy 2027 (owner request 26 Dec 2026): PROPOSAL, not applied
+
+Page for the owner (Arabic, private): « خطة النشر 2027 ». Day-by-day file: `publish/schedule/strategy-2027.json`, written by `pipeline/strategy_plan.py
+<posts.json>` from the live stock; it never touches the Hub. **Move posts only after the owner's go-ahead**, then update HANDOFF §9 and the plan files that the
+`check` commands read, and tell the « podcast » session (it agreed not to move posts meanwhile).
+
+## Facts found on 26 Dec 2026
+- Times: UTC is Morocco's time since 20 Sep 2026 (Egypt +2, Gulf +3).
+- YouTube Shorts, public views of 13 videos: hadith median about 1050 (4), 3D prophet stories about 1000 (2, one in 9 h), old-style podcasts 604 (6, from 249 to 1100),
+  true story 254 after 3 h (1). Small sample: measure again two weeks after the start. The Hub gives no view numbers; Facebook and Instagram need the owner's screenshots.
+- Audiences: YouTube 53 subscribers (the channel also holds French programming courses), Facebook page 2 followers, TikTok 3,231 followers.
+- **TikTok:** the app is not audited: every post is « Only me » and the account must be private at that moment, else 403 (50 posts failed 12–26 Dec for this reason). About 15 posts
+  per account in 24 h. To make such a video public the owner opens the account and changes each video by hand. TikTok's guidelines refuse apps that only upload to one's own
+  accounts, so the audit will probably fail. Proposed instead: `TIKTOK_DRAFT` (the owner finishes the post in the app; at most 5 waiting in 24 h). To be tested with a public account.
+- **YouTube covers:** `POST /creatives/:id/plan` always sends `thumbnailFileId: null`; only `POST /creatives/:id/posts` takes it. `pipeline/yt_cover.py --from … --to …` replaces
+  queued posts by the same post with its cover (state `publish/schedule/yt_covers.json`). Done for 27 Dec as a test; the rest after the first one is seen on YouTube.
+  Every future YouTube post must be planned with its cover.
+
+## The plan (UTC)
+- Normal day, Facebook + Instagram: 08:00 Quran · 13:00 hadith (Tue Thu Fri Sun) or podcast, old and new style in turn (Mon Wed Sat) · 18:00 the best film: new cinematic podcast, true story on
+  Fri and Sun, a prophet story every night while it runs · 21:00 Quran. Friday Quran: Al-Kahf. Quran runs surah by surah.
+- YouTube: Shorts at 13:00 and 18:00, never Quran; long films Fri and Sun 17:00 (with the reel of the same story) and Tue 19:30 (horror and crime).
+- Ramadan (about 8 Feb – 9 Mar): 10:00 Quran · 16:00 « تذوق العبادات » · 19:30 true story Fri and Sun · 21:30 prophet story · 23:00 Quran. No horror or crime: k01–k08 (18–25 Feb today) move out.
+- Never earlier than their dates of 26 Dec: j01 j02 j04 j05 j09 j16 (scholar), j14 (family name), m01 s05 t05 m04 s01 m07 (scholar). The builder enforces it.
+
+## Stock and production (with this plan)
+| Type | Last day | Start making new ones |
+|---|---|---|
+| Prophet stories | 15 Feb | 10 Jan: 3 stories (about 21 parts) ready by 5 Feb for the last 22 nights of Ramadan |
+| True stories | 25 Apr | 25 Mar |
+| Horror and crime | 11 May | 10 Apr |
+| Old-style podcast | 2 Jun | none |
+| Cinematic podcast | 16 Jun | 15 May (two episodes) |
+| Hadith | 1 Jul | owner's decision of 20 Dec: no new episodes |
+| Quran | 11 Aug | 1 Jul (surahs 16 and later) |
+
+Rule: start when four weeks are left. Every two weeks compare the median views per type: under half of the average loses one slot a week, over 1.5 times gains one.

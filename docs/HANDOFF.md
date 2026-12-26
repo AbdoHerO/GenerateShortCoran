@@ -458,6 +458,8 @@ Eight more recorded stories (horror, crime, a hacker, a fantastic tale) → one 
   1. List the latest imports: `GET /imports?limit=5`, with a Bearer token, using curl.
   2. If yours is COMPLETED, record it: `podcast_publish.py record <plan> <importId>`.
   3. **Never upload the same plan twice.**
+- **New strategy proposed on 26 Dec 2026, waiting for the owner:** `docs/PUBLISHING_STRATEGY.md` (hours, days, Ramadan, stock, TikTok, YouTube covers with
+  `pipeline/yt_cover.py`). Until the owner agrees, the calendar below stays.
 - **Publishing calendar (owner decision 2026-12-20):** 4 reels a day, planned with `pipeline/hub_schedule.py`
   (`plan --from … --to …`, then `apply <plan>` and `check <plan>`; plans and their state files are in
   `publish/schedule/`). Times are UTC:
