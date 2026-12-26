@@ -27,6 +27,7 @@ One recording = one film for YouTube's Videos tab. The **narrator's voice is the
 7. Danger: the viewer sees it before the person (a door ajar behind him, a light that goes out at the end of the corridor). One strong shock at most every 2 minutes; before it take the sound layers away (`silence`).
 8. People **do** what the voice says at that moment (sits, opens, runs, digs, turns his head, reads), and they look at something (`look`). Never a shot of a person who only stands while the voice tells an action.
    Two or more people: they face each other, one speaks (`idle-talking`), the other listens (`stand-calm` with a `look`; not `idle-listening` or `confused`: their knees bend and the arm goes behind the head).
+   Something carried with both hands (tray, books, box): `bear(actor)` + `Borne(thing, "id")` of `films/k05.py`; never a thing at a fixed place or tied to the back bone: it floats or hangs behind the legs. Look at every carried thing in a large picture.
 9. Words on screen: title; `label` (place and time) when the story moves; a key word or a short message exactly as told (number, year, text of a letter); « إعادة تمثيل بالرسوم المتحركة » once near the start. **No running captions**
    (speech recognition makes mistakes; correct every word you write by sense and grammar). Arabic without vowel signs. At most one text at a time, at least 1.6 s on screen.
 10. End: the last picture of the story holds, then `end(...)` over a dark quiet place for 14–18 s (YouTube puts its own cards left and right).
