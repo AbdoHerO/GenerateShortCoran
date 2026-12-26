@@ -25,7 +25,7 @@ def arg(name, default):
     return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
 
 
-PACE, NEXT, COVERS = threading.Lock(), [0.0], {}
+PACE, NEXT, COVERS, COVERED_AT = threading.Lock(), [0.0], {}, {}
 
 
 def write(method, path, body):
@@ -40,7 +40,9 @@ def write(method, path, body):
 
 def covers():
     f = H.OUTDIR / "yt_covers.json"
-    return {k: v["new"] for k, v in json.loads(f.read_text(encoding="utf-8")).items()} if f.exists() else {}
+    c = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    COVERED_AT.update({v["new"]: v["at"] for v in c.values()})
+    return {k: v["new"] for k, v in c.items()}
 
 
 def live_id(pid, cov):
@@ -55,7 +57,8 @@ def one(it, state, dry):
     out = []
     for p in it.get("posts", []):
         pid = live_id(p["id"], COVERS)
-        if state["moved"].get(pid) == at or state["moved"].get(p["id"]) == at or p["from"] == at[:16]:
+        now = state["moved"].get(pid) or (COVERED_AT[pid] if pid in COVERED_AT else p["from"])       # where the live post stands
+        if now[:16] == at[:16]:
             continue
         if not dry:
             r = write("PATCH", f"/posts/{pid}", {"scheduledFor": at})
