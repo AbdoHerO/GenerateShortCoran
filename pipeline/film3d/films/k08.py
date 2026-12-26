@@ -433,7 +433,7 @@ sh(1122.15, "hall", "arcade", On((-4.7, 3.6, 1.55), .0, .22, push=.45, start=(.0
 
 # ================================================================== the table and the bed
 sh(1162.05, "garden", "walk", Cam(push=.18, zoom=(.90, .84), aim=(.08, .0), hand=.15), [king((-2.40, -2.6), 176, [(0, "stand-calm"), (1.1, "walk-formal", (-2.2, .6))], bend=HAND(.1, 1.6)), hero((-1.55, -3.3), 176, [(0, "stand-calm"), (1.6, "walk-relaxed", (-1.5, -.8))], look=(-2.3, 0, 1.5))], things=[CROWN()], snd=[("steps", 1.2, None, .35)], focus="king")
-sh(1165.25, "dining", "table", Cam(push=.40, rise=.10, zoom=(1.0, .86), hand=.2), lv=dict(lamps=lambda t: .10 + .52 * ease((t - .5) / .8), candles=lambda t: flicker(1.0, .12, 4)(t) * ease((t - 1.3) / .7)), snd=[("fire", .5, None, .3), ("low_hit", .5, None, .45)], focus=6.0, aperture=.3)
+sh(1165.25, "dining", "table", Cam(push=.14, zoom=(1.0, .78), aim=(.10, .02), hand=.15), lv=dict(lamps=lambda t: .10 + .52 * ease((t - .5) / .8), candles=lambda t: flicker(1.0, .12, 4)(t) * ease((t - 1.3) / .7)), snd=[("fire", .5, None, .3), ("low_hit", .5, None, .45)], focus=6.0, aperture=.3)
 sh(1170.05, "dining", "dishes", Cam(truck=-.10, push=.15, zoom=(1.0, .88), hand=.2), focus=1.9, aperture=.7)
 EAT, KHEAD = (-1.06, -2.62), (0, -4.30)
 esit = lambda do="sit-calm", **k: hero(EAT, 90, do, **{**dict(look=(0, -4.2, 1.2)), **k})   # noqa: E731
