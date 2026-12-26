@@ -62,6 +62,22 @@ class Bearer(Actor):
         return q, p, pos, f
 
 
+class Climber(Actor):
+    """A person who goes up a wall from the second `t0`: up (climb-ladder), squats on its top (y, z of `top`), jumps down behind it."""
+
+    def state(s, t):
+        q, p, pos, f = super().state(min(t, s.t0)); x = t - s.t0
+        if x > 0:
+            at = lambda mv, u: Moves.at(Moves.get(mv, "moves"), u)   # noqa: E731
+            u, g = at("climb-ladder", x * 1.25), at("crouch-idle", .4); k, j = ease(x / .3), ease((x - 1.35) / .45); q, p = qmix(q, u[0], k), p + (u[1] - p) * k; q, p = qmix(q, g[0], j), p + (g[1] - p) * j
+            y, z = s.top; up = ease(x / 1.5) * (z - .95); over = ease((x - 1.3) / .5); fall = max(x - 2.05, 0.0); pos = np.array([pos[0], pos[1] + (y - pos[1]) * over + 1.5 * fall, up + (z - (z - .95)) * over - 4.9 * fall ** 2]); f = 180 + (f - 180) * (1 - k)
+        return q, p, pos, f
+
+
+def climb(a, t0, top):
+    a.__class__ = Climber; a.t0, a.top = t0, top; return a
+
+
 ARMS = list(range(4, 52))                                        # from the left collar bone to the right thumb
 
 
@@ -509,7 +525,7 @@ sh(1366.0, "garD", "wall", Cam(push=.3), boy((-2.2, -13.95), 175, [(0, "stand-ca
 
 # ------------------------------------------------------------------ over the wall, into the cellar
 TL = lambda e=700: dict(hold=LIGHT)   # noqa: E731
-sh(1390.46, "garX", "wall", Cam(start=(-.55, 0, 0), push=.3, hand=.3, aim=(-.70, .1)), boy((-3.6, -14.6), -165, [(0, "walk", (-4.55, -13.72)), (1.7, "climb-ladder", (-4.55, -13.66, 1.0))], look=(-4.6, -13, 2.6)), snd=[("steps", 0, 1.6, .5), ("cloth", 2.0, None, .6), ("breath", 2.2, 2, .5), ("dog", 1.0, None, .15)], lv=dict(street=1.2))
+sh(1390.46, "garX", "wall", Cam(start=(-.55, 0, 0), push=.3, hand=.3, aim=(-.70, .1)), climb(boy((-3.6, -14.6), -165, [(0, "walk", (-4.55, -13.72))], look=(-4.6, -13, 2.6)), 1.75, (-13.12, 2.45)), snd=[("steps", 0, 1.6, .5), ("cloth", 2.0, None, .6), ("breath", 2.2, 2, .5), ("dog", 1.0, None, .15)], lv=dict(street=1.2))
 sh(1395.4, "garX", "gate", Cam(start=(0, 0, 0), push=.15, hand=.3, zoom=(.94, .90), aim=(.70, 0)), boy((-4.2, -12.3), 150, [(0, "crouch-idle"), (.9, "walk-flashlight", (-1.6, -9.8))], look=(0, -5, 1.2), hold=LIGHT), lamps=[TORCH((.5, -6, .4), at_(.8, 0, 900)), FILL((.8, -10.2, 2.2), 30)], snd=[("steps_gravel", .1, .3, .9), ("steps_gravel", 1.0, 2.6, .5)], over=[label("الثامنة مساء", "", .4, 3.4)])
 sh(1398.7, "garX", "table", Cam(start=(0, -.1, .1), push=.35, aim=(0, -.1)), boy((-1.35, -8.0), 170, [(0, "walk-flashlight", (-.15, -2.4))], look=(0, 0, 1.4), hold=LIGHT), lamps=[TORCH((0, .2, 1.2), 1300), FILL((-2.6, -9.6, 2.3), 30)], snd=[("steps_gravel", 0, 4, .5), ("wind", 0, None, .3)])
 sh(1402.6, "stT", "down", Cam(push=.35, hand=.35), boy((.05, .5, -.45), 180, [(0, "walk-flashlight", (.0, 3.2, -2.3))], look=(0, 5, -2.2), hold=LIGHT), things=[CDOOR(-88)], lv=dict(torch=flicker(.12, .06)), lamps=[TORCH((0, 5.6, -2.4), 520, 46), FILL((.1, -1.2, 1.9), 4.5)], snd=[("steps_wood", 0, 4, .5), ("door", 0, .8, .4)])
@@ -517,7 +533,7 @@ sh(1405.3, "celT", "foot", Cam(push=.3), boy((2.25, -1.45), 215, [(0, "walk-flas
 sh(1418.04, "celT", "back", Cam(start=(0, 0, .2), push=.3), boy((.3, .2), 140, [(0, "walk-flashlight", (-1.75, 1.45))], look=(-3.1, 2.6, .5), hold=LIGHT), things=[RCH(), ROCK(), *chest(0, cloth=True)], lamps=[TORCH((-3.0, 2.5, .5), 330), FILL((-1.6, -.6, 2.0), 22)], snd=[("steps", 0, 3.4, .4)])
 sh(1423.8, "celT", "chest", Cam(start=(0, 0, .0), push=.2), boy((-2.62, 1.92), 218, "fixing-kneeling", look=(-3.2, 2.6, .5)), things=[Thing("k05_cloth", at=go(1.5, 2.0, (*CHEST, 0), (-2.35, 2.85, -.02)), rz=turn(1.5, 2.0, CRZ, CRZ + 25), s_=lambda t: (1, 1, 1 - .75 * ease((t - 1.6) / .4)), show=lambda t: t < 2.0, id="cloth"), Thing("k05_heap", at=(-2.25, 2.95, 0), rz=30, show=lambda t: t >= 1.95, id="heap"), *chest(0, chain=True)], lamps=[TORCH((-3.18, 2.62, .35), 80, 62), FILL((-1.6, .6, 2.0), 14)], snd=[("cloth", 1.45, None, .9), ("whoosh", 1.5, .5, .4), ("low_hit", 2.1, None, .5)], over=[dust(50, 6, (220, 220, 220), .5)], focus="boy")
 sh(1429.4, "celT", "chest", Cam(start=(-.34, .10, 1.42), push=.15, zoom=(.66, .56), aim=(.02, .0)), (), things=[Thing("k05_heap", at=(-2.25, 2.95, 0), rz=30, id="heap"), *chest(0, chain=True)], lamps=[TBEAM((-1.9, 1.3, 1.25), (-3.0, 2.38, .35), 34, 40)], snd=[("keys", .4, None, .6), ("keys", 1.4, None, .4)], focus=(-2.98, 2.36, .38))
-sh(1435.28, "celT", "corner", Cam(push=.25), boy((1.1, .75), 60, [(0, "walk-flashlight", (2.35, 1.75)), (1.8, "hold-flashlight")], look=[(0, (3.9, 2.8, .8)), (2.4, (3.9, 1.1, 1.2))], hold=LIGHT), things=[RCH(), ROCK(keys((1.8, 0), (2.4, 3))), *chest(0, chain=True)], lamps=[TORCH(lambda t: (3.9, 2.8 - 1.5 * ease((t - 2.2) / 1.2), .8), 1000), FILL((.6, 1.6, 2.0), 14)], snd=[("steps", 0, 1.8, .4), ("chair", 2.1, .6, .4)])
+sh(1435.28, "celT", "corner", Cam(push=.25), boy((1.1, .75), 60, [(0, "walk-flashlight", (2.35, 1.75)), (1.8, "hold-flashlight")], look=[(0, (3.9, 2.8, .8)), (2.4, (3.9, 1.1, 1.2))], hold=LIGHT), things=[RCH(), ROCK(keys((1.8, 0), (2.4, 3))), *chest(0, chain=True)], lamps=[TORCH(lambda t: (3.9, 2.8 - 1.5 * ease((t - 2.2) / 1.2), .8), 1000), FILL((.6, 1.6, 2.0), 14)], snd=[("steps", 0, 1.8, .4), ("chair", 2.1, .6, .4)], fog=.05)
 
 sh(1447.34, "celT", "back", Cam(start=(.05, 0, .25), push=.2), boy((-1.15, .65), 226, "stand-calm", look=[(0, (-3.0, 2.4, .5)), (1.8, (-3.4, .6, 1.1))], hold=LIGHT), things=[RCH(), ROCK(), *chest(0, chain=True)], lamps=[TORCH((-3.0, 2.5, .4), 330, 50), FILL((-1.9, -.4, 2.0), 20)], snd=[("drips", 0, None, .4)])
 sh(1450.9, "garX", "front", Cam(push=.25), boy((-2.6, -4.2), 140, [(0, "stand-calm"), (1.6, "walk", (-.1, -.9))], look=(0, 0, 1.4)), lv=dict(hall=.7, moon=1.2), snd=[("steps_gravel", 1.6, 3, .5), ("wind", 0, None, .3)])
@@ -542,13 +558,13 @@ sh(1573.72, "celT", "chest", Cam(start=(.10, -.30, -.10), push=.3, aim=(0, -.30)
 sh(1580.0, "celT", "corner", Cam(start=(0, 0, .2), push=.2, zoom=(.80, .52), aim=(.05, -.10)), (), things=[RCH(), ROCK(2)], lamps=[TBEAM((-1.5, -.5, 1.25), (3.05, 2.5, .55), 200, 26), FILL((2.1, 1.5, 1.9), 22)], snd=[("chair", .6, .5, .4), ("chair", 2.0, .5, .4), ("dread", 0, None, .5)], lv=dict(cold=2.2, stair=1.0), fog=.05, focus=(3.0, 2.5, .6))
 sh(1583.2, "sha", "sheet", Cam(push=.2, zoom=(1.0, .94), aim=(0, -.16)), who("man_teen2", id="me")((.05, -.95), 70, "hold-letter", look=(.6, -1.0, 1.1), hold=HOLD), lv=dict(sheet=keys((0, 1), (4.0, 1), (5.8, .12)), low=.0, cold=keys((3.8, 0), (6.0, .5))), snd=[("fire", 0, None, .2), ("reverse", 3.2, 2.4, .5)], focus="me")
 FB = lambda op=104, n=2: chest(op, n, at=FIREP, rz=-140, z=.03)   # noqa: E731
-sh(1591.1, "garE", "fire", Cam(push=.35), boy((-3.95, -7.35), -45, [(0, "interact"), (2.8, "stand-look-down")], look=(-4.7, -8.1, .5)), things=FB() + [Thing("k05_pile2", at=(-3.7, -8.7, .02), rz=30, id="p2")], lv=dict(sky=(.30, .26, .34), sun=.0), snd=[("knock", .8, .4, .5), ("cloth", .4, None, .4)])
+sh(1591.1, "garE", "fire", Cam(push=.35), boy((-5.02, -7.0), 16, [(0, "interact"), (2.8, "stand-look-down")], look=(-4.7, -8.1, .5)), things=FB() + [Thing("k05_pile2", at=(-3.7, -8.7, .02), rz=30, id="p2")], lv=dict(sky=(.30, .26, .34), sun=.0), snd=[("knock", .8, .4, .5), ("cloth", .4, None, .4)])
 GF = lambda k=1.0, e=3.4, show=None: [Thing("k04_flame", at=(-4.70 - .766 * a + .643 * b, -8.10 - .643 * a - .766 * b, .30), rz=-38 + 13 * (-1) ** i, s_=(.60, .60, 1.25 * k * h), pics={"face": flames(1 + 2 * i)}, emit={"face": e}, casts=False, show=show, id=f"gf{i}") for i, (a, b, h) in enumerate(((-.36, .08, .85), (-.20, -.09, 1.1), (-.04, .07, 1.25), (.10, -.08, 1.0), (.24, .05, 1.15), (.38, -.04, .8)))]   # noqa: E731  the fire stays between the walls of the chest
-sh(1596.1, "garE", "fire", Cam(start=(.08, -.05, .7), push=.35), boy((-3.55, -7.05), -48, "stand-calm", look=(-4.7, -8.1, .7)), things=FB() + GF(), lv=dict(fire=lambda t: ease(t / 1.2) * fire(1, 3)(t), sky=(.32, .27, .35), sun=.0), snd=[("whoosh", .1, .7, .8), ("fire", .2, None, .9)], over=[soot(40, 2, .7, .12)])
+sh(1596.1, "garE", "fire", Cam(start=(.08, -.05, .7), push=.35), boy((-5.02, -7.0), 16, "stand-calm", look=(-4.7, -8.1, .7)), things=FB() + GF(), lv=dict(fire=lambda t: ease(t / 1.2) * fire(1, 3)(t), sky=(.32, .27, .35), sun=.0), snd=[("whoosh", .1, .7, .8), ("fire", .2, None, .9)], over=[soot(40, 2, .7, .12)])
 BK = R(1598.6, 1601.0)
 BLK = lambda t: BK - .1 < t < BK + .85   # noqa: E731  the split second in which the fire has no light
 sh(1598.6, "garE", "fire", Cam(start=(.14, -.10, 1.35), push=.4, aim=(0, -.10)), (), things=FB() + GF(1.1, show=lambda t: not BLK(t)), lv=dict(fire=lambda t: 0.0 if BLK(t) else fire(1, 3)(t), sky=lambda t: (.020, .034, .085) if BLK(t) else (.34, .28, .36), sun=0), snd=[("fire", 0, BK - .1, .9), ("reverse", BK - 1.1, 1.0, .7), ("silence", BK - .1, .95, 1.0), ("boom", BK - .1, None, .7), ("whoosh", BK + .8, .7, .8), ("fire", BK + .9, None, .9)], focus=(-4.7, -8.1, .6))
-sh(1604.0, "garE", "fire", Cam(start=(-.05, .0, .3), push=.25, rise=.12), boy((-3.55, -7.05), -48, "stand-calm", look=(-4.7, -8.1, .7)), things=FB(104, 1) + GF(.75, 2.8), lv=dict(fire=fire(.75, 3), sky=(.44, .35, .42), sun=(.25, .15, .10)), snd=[("fire", 0, None, .6)], over=[soot(60, 5, .7, .14)])
+sh(1604.0, "garE", "fire", Cam(start=(-.05, .0, .3), push=.25, rise=.12), boy((-5.02, -7.0), 16, "stand-calm", look=(-4.7, -8.1, .7)), things=FB(104, 1) + GF(.75, 2.8), lv=dict(fire=fire(.75, 3), sky=(.44, .35, .42), sun=(.25, .15, .10)), snd=[("fire", 0, None, .6)], over=[soot(60, 5, .7, .14)])
 sh(1608.0, "garE", "rev", Cam(start=(.05, 0, .5), push=.25, aim=(0, .35)), boy((-1.05, -7.25), -60, [(0, "phone-read"), (3.0, "stand-look-down")], look=[(0, (-1.35, -7.45, 1.05)), (3.2, (-4.7, -8.1, .3))], hold={"hand_r": ("phone", "phone")}), lv=dict(sky=(.52, .42, .48), sun=(.4, .25, .17)), snd=[("beep", .8, None, .2), ("fire", 0, None, .15)])
 sh(1612.6, "garE", "above", Cam(push=0, zoom=(.90, .84), aim=(.5, .1)), boy((-3.3, -7.2), -57, "stand-calm", look=(-4.7, -8.1, .3)), things=FB(104, 0) + FL((-4.70, -8.10, .34), .45, 2.0, 3, .2, face=-28), lv=dict(fire=fire(.4, 3), sky=DAWN, sun=(.6, .4, .3)), snd=[("wind", 0, None, .3)], focus=9.0, aperture=.25, over=[soot(22, 9, .4, .08)])
 sh(1617.7, "garE", "table", Cam(start=(0, -.1, .2), push=-.25, aim=(0, -.1)), boy((-1.3, -7.7), 0, [(0, "stand-calm"), (1.2, "walk-relaxed", (-3.5, -10.2))], look=[(0, (-1.2, -9, .9)), (2, (-3.4, -13, 1.2))]), lv=dict(sun=(.9, .6, .45)), snd=[("steps_gravel", 1.2, 3.6, .4)], focus="boy")
