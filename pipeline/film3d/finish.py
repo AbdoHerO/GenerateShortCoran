@@ -9,6 +9,7 @@ Needs CREATIVE_HUB_URL and CREATIVE_HUB_TOKEN in the environment (never in a fil
 import datetime
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -22,7 +23,20 @@ import texts as TX
 
 ROOT, SER, HANDLE = eg.ROOT, "قصص رعب", TX.HANDLE
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()   # noqa: E731
-copy = lambda f: json.loads((Path(__file__).parent / "copy" / f"{f}.json").read_text(encoding="utf-8"))   # noqa: E731
+
+
+def names(film):
+    """{placeholder: name}: names that must not be in the public repo (data/film3d/credits.json, git-ignored)."""
+    p = ROOT / "data/film3d/credits.json"; return {"{" + k + "}": v for k, v in (json.loads(p.read_text(encoding="utf-8")).get(film, {}) if p.exists() else {}).items()}
+
+
+def copy(film):
+    """The texts of a film, with the names in place of their {placeholders}."""
+    s = (Path(__file__).parent / "copy" / f"{film}.json").read_text(encoding="utf-8")
+    for k, v in names(film).items():
+        s = s.replace(k, json.dumps(v, ensure_ascii=False)[1:-1])
+    assert not (q := re.findall(r"\{[a-z_]+\}", s)), f"no name for {q} in data/film3d/credits.json"; return json.loads(s)
+
 run = lambda *c: subprocess.run([str(x) for x in c], check=True, capture_output=True, text=True)   # noqa: E731
 
 
@@ -119,7 +133,10 @@ def publish(film):
     q = subprocess.run([sys.executable, str(PP.TOOLS / "build_creative_zip.py"), str(p)], capture_output=True, text=True, encoding="utf-8")
     if q.returncode:
         raise SystemExit("the Creative Hub ZIP did not validate:\n" + q.stdout[-1500:] + q.stderr[-500:])
-    PP.cmd_upload(p.relative_to(ROOT))
+    s = p.read_text(encoding="utf-8")
+    for k, v in names(film).items():                              # the archive has the names; the plan that is committed has the placeholders again
+        s = s.replace(json.dumps(v, ensure_ascii=False)[1:-1], k)
+    p.write_text(s, encoding="utf-8"); PP.cmd_upload(p.relative_to(ROOT))
 
 
 if __name__ == "__main__":
