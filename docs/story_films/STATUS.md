@@ -5,7 +5,7 @@ The recordings, transcripts and pictures are never in the repo; projects `data/p
 
 | Film | Recording | Subject | State (26 Dec 2026, 01:50 UTC) |
 |---|---|---|---|
-| k02 | r2 `horror_darkweb` | « اعتراف مخترق »: a hacker gets a message without a sender (≈17 min) | **draft on the Creative Hub** (25 Dec, 17:51 UTC). v2 drawn (28 shots again); owner, 26 Dec 12:36 UTC: **keep the group name as the narrator says it, do not mute**; to join and upload as « - v2 » |
+| k02 | r2 `horror_darkweb` | « اعتراف مخترق »: a hacker gets a message without a sender (≈17 min) | **draft on the Creative Hub: use « - v2 »** (26 Dec, 15:01 UTC; the group name kept as the narrator says it, owner 26 Dec 12:36 UTC); the first one (25 Dec) is superseded |
 | k01 | r1 `horror_films10` | « عشر حكايات قصيرة »: ten small original scenes, only the narrator's words (5 min) | **draft on the Creative Hub: use « - v2 »** (26 Dec, 04:17 UTC; the woman's scarf no longer tears); the first draft can be deleted |
 | k04 | r4 `horror_cemetery` | « ليلة في المقبرة »: three friends, a forest, a cemetery (27:41) | **draft on the Creative Hub: use « - v3 »** (26 Dec, 14:00 UTC; shot 259, 24:02, two men no longer walk through each other); v1 and v2 are superseded |
 | k03 | r3 `horror_shams` | « كتاب شمس المعارف »: a forbidden book (21:28) | script, texts and voice ready, joins heard; every place approved; all 226 shots drawn and looked at; finished (21:28), looked at; **draft on the Creative Hub: use « - v2 »** (26 Dec, 12:39 UTC; the first draft is incomplete) |
