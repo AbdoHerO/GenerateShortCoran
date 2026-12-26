@@ -62,4 +62,5 @@ def build(s):
             a, l = float(r.uniform(0, 6.28)), float(r.uniform(.2, .42)); q = float(r.uniform(.02, .10)); n = len(V); V += [(x - .006, y, H - .1), (x + .006, y, H - .1), (x + q * math.cos(a), y + q * math.sin(a), H - .1 - l)]; F.append((n, n + 1, n + 2))
         s.mesh("herbs", V, F, lf)
     # light: the door, thin beams through the holes, the candle haze
-    s.world("#0b0e14", .4, "day"); s.lamp("day", (0, Y0 - 1.4, 1.5), 30, "#ffe3b8", size=(1.2, 1.8), kind="AREA", to=(.1, 0, .7)); s.lamp("glow", (0, .9, 1.5), 9, "#ff9d52", size=(1.6, 1.2), kind="AREA", to=(0, .9, 0)); s.lamp("glow", (-1.9, 1.6, 1.2), 3, "#ff9d52", size=.4)
+    s.world("#0b0e14", .4, "day"); s.lamp("day", (0, Y0 - 1.4, 1.5), 30, "#ffe3b8", size=(1.2, 1.8), kind="AREA", to=(.1, 0, .7)); s.lamp("glow", (0, .9, 1.5), 9, "#ff9d52", size=(1.6, 1.2), kind="AREA", to=(0, .9, 0), actors=False); s.lamp("glow", (.35, -.35, 1.55), 3, "#ff9d52", size=(1.6, 1.2), kind="AREA", to=(0, 1.05, .87));      # the second one for the faces (straight above the old man it would burn a spot on his forehead)
+    s.lamp("glow", (-1.9, 1.6, 1.2), 3, "#ff9d52", size=.4)
