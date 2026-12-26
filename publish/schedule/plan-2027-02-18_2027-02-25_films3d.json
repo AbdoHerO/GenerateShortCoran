@@ -84,6 +84,25 @@
    ]
   },
   {
+   "at": "2027-02-22T18:00:00+00:00",
+   "film": "k05",
+   "ledger_key": "k05",
+   "creative_id": "cmy4ttppv07gi0utjjrodxs7j",
+   "name": "قصص رعب - الكتاب في القبو - k05",
+   "targets": [
+    {
+     "accountId": "cmxc2t4pi00033epfkh9t32t8",
+     "kind": "YT_VIDEO",
+     "template": {
+      "titleLabel": "YouTube title",
+      "descriptionLabel": "YouTube description",
+      "categoryId": "27",
+      "privacy": "public"
+     }
+    }
+   ]
+  },
+  {
    "at": "2027-02-23T18:00:00+00:00",
    "film": "k06",
    "ledger_key": "k06",

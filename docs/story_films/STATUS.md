@@ -1,9 +1,11 @@
 # Story films (desktop, 3D): state
 
+**Finished on 26 Dec 2026: the eight films are drafts on the Creative Hub and in the calendar, 18–25 Feb 2027, 18:00 UTC, YouTube only (`pipeline/film3d/calendar_plan.py`).**
+
 Eight recordings from the owner (25 Dec 2026) → one 16:9 film each for YouTube's Videos tab, original voice, Creative Hub drafts.
 The recordings, transcripts and pictures are never in the repo; projects `data/podcast/horror_*`, audio `media/podcast/horror2/r1…r8.mp3`.
 
-| Film | Recording | Subject | State (26 Dec 2026, 01:50 UTC) |
+| Film | Recording | Subject | State (26 Dec 2026, 19:50 UTC) |
 |---|---|---|---|
 | k02 | r2 `horror_darkweb` | « اعتراف مخترق »: a hacker gets a message without a sender (≈17 min) | **draft on the Creative Hub: use « - v2 »** (26 Dec, 15:01 UTC; the group name kept as the narrator says it, owner 26 Dec 12:36 UTC); the first one (25 Dec) is superseded |
 | k01 | r1 `horror_films10` | « عشر حكايات قصيرة »: ten small original scenes, only the narrator's words (5 min) | **draft on the Creative Hub: use « - v2 »** (26 Dec, 04:17 UTC; the woman's scarf no longer tears); the first draft can be deleted |
@@ -12,7 +14,7 @@ The recordings, transcripts and pictures are never in the repo; projects `data/p
 | k06 | r6 `horror_gunness` | « سر مزرعة لابورت »: the farm at La Porte, 1881–1908 (17:47) | script, texts and voice ready, joins heard; every place approved, cover done, whole script checked (216 shots ready); finished (17:47), looked at; **draft on the Creative Hub** (26 Dec) |
 | k08 | r8 `horror_kings` | « قصر الرمال » (16:24) | finished (16:23), looked at; **draft on the Creative Hub** (26 Dec, 14:28 UTC). The hut in the dunes has a straw gable roof and the pavilion a clay roof: a dark cube and a green dome must never appear in these films |
 | k07 | r7 `horror_hitman` | a man hires a killer against himself (54 min of voice, fiction) | « استأجرت قاتلي » (267 shots, 27:36): finished, every shot and the whole film looked at; **draft on the Creative Hub** (26 Dec) |
-| k05 | r5 `horror_book` | a Wattpad story; rituals and gore cut. Owner, 25 Dec: make it and name the writer (the name stays in `data/film3d/credits.json`, never in the repo; `{writer}` in the copy) | « الكتاب في القبو »: script and texts written (226 shots, 18:12), every place approved (226 shots ready), cover done; voice cut and heard (61 pieces, words whole). Owner, 25 Dec: make it and name the writer (the name stays in `data/film3d/credits.json`, never in the repo; `{writer}` in the copy) |
+| k05 | r5 `horror_book` | a Wattpad story; rituals and gore cut. Owner, 25 Dec: make it and name the writer (the name stays in `data/film3d/credits.json`, never in the repo; `{writer}` in the copy) | script, texts and voice ready; all 226 shots drawn and looked at; finished (18:13), looked at; **draft on the Creative Hub** (26 Dec, 19:48 UTC) |
 
 ## To go on
 1. `python3 pipeline/film3d/bake.py list` (places waiting) → `build.py names|check|sheet <film>` → correct → `build.py voice <film>` →

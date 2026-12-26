@@ -504,8 +504,7 @@ Eight more recorded stories (horror, crime, a hacker, a fantastic tale) → one 
     (`plan-2027-01-08_2027-01-12_stories.json`), j13, j17, j10 and j12 on 13–16 Jan, j14, j06, j01, j02, j04, j09, j05 and j16 on 17–24 Jan (one plan file per group). The owner chose to publish them before the review;
     the open questions are in `HORROR_REVIEW.md`.
   - **Story films in 3D (owner, 2026-12-26):** `k01`–`k08`, 16:9, YouTube only, 18–25 Feb 2027 at 18:00 UTC, planned with
-    `pipeline/film3d/calendar_plan.py --ids k01,…,k08 --from 2027-02-18` (`plan-2027-02-18_2027-02-25_films3d.json`; k05 keeps 22 Feb: run the
-    same line again after its upload). State: `docs/story_films/STATUS.md`. The 18:00 slot is free again from 26 Feb.
+    `pipeline/film3d/calendar_plan.py --ids k01,…,k08 --from 2027-02-18` (`plan-2027-02-18_2027-02-25_films3d.json`). State: `docs/story_films/STATUS.md`. The 18:00 slot is free again from 26 Feb.
 - **Problems:**
   - 401: the token is wrong. Stop and tell the owner.
   - 403: not allowed. Report what was refused.
