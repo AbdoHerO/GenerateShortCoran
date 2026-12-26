@@ -286,7 +286,7 @@ def house(lit=(), man=None, boy=None, size=(1600, 900), wall=(24, 32, 48), seed=
     from pictures import same
 
     def f(t):                                                        # noqa: E306
-        L = tuple(lit(t)) if callable(lit) else tuple(lit); q = round(t * 12) / 12 if callable(man) or callable(boy) else 0; P = [at(v, q) if v else None for v in (man, boy)]; return (f"k05house{same((L, P, size, wall, seed))}", lambda: mk(q, L))
+        L = tuple(lit(t)) if callable(lit) else tuple(lit); q = round(t * 12) / 12 if callable(man) or callable(boy) else 0; P = tuple(at(v, q) if v else None for v in (man, boy)); return (f"k05house{same((L, P, size, wall, seed))}", lambda: mk(q, L))
     return f
 
 
