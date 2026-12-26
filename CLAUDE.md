@@ -201,7 +201,7 @@ The owner wants the production to run without stopping and without their action:
 Every session that makes or schedules videos follows this. Details, stock and sources: `docs/PUBLISHING_STRATEGY.md`. Times are UTC, which is Morocco's time.
 - **One place for everything:** one Facebook page, one Instagram, one TikTok, one YouTube channel. Never propose a second channel or page. The owner will make the
   programming courses on the channel private.
-- **Every type has its fixed place** (Facebook, Instagram and TikTok; everything except the Quran also as a YouTube Short):
+- **Every type has its fixed place** (hours for Facebook and Instagram; everything except the Quran also as a YouTube Short):
   - 08:00 and 21:00 Quran, surah by surah, Al-Kahf on Fridays. **Never on YouTube.**
   - 13:00 hadith (Tue, Thu, Fri, Sun) or podcast, old and new style in turn (Mon, Wed, Sat).
   - **18:00 the best and newest:** cinematic podcast; true story on Fri and Sun; a prophet story every night while it runs.
@@ -210,7 +210,9 @@ Every session that makes or schedules videos follows this. Details, stock and so
 - **A new type or a new series** takes a turn in the 18:00 slot if it is the newest style, else in the 13:00 slot; its long films take a free long-film day. Four reels a
   day at most (five on the Fridays and Sundays of Ramadan). Keep the best first: a strong episode opens each series.
 - **Every YouTube post carries its cover:** `POST /creatives/:id/posts` with `thumbnailFileId`, or `pipeline/yt_cover.py` after planning. The `/plan` route cannot send it.
-- **TikTok:** the account stays private, because the app may only post « Only me »; the owner makes each video public by hand. At most about 15 posts in 24 hours.
+- **TikTok (owner, 26 Dec): all uploads of a day go up together in the evening, 21:00, 21:05, 21:10, 21:15 UTC**, whatever the hour on the other platforms, in Ramadan too. The app
+  may only post « Only me » and only while the account is private: the owner makes it private from 20:55 to about 22:00, then public again, and opens the new videos by
+  hand. Late or failed videos: from 21:20, never at another hour. At most about 15 posts in 24 hours. `strategy_apply.py` sets these hours itself.
 - **The plan file** is `publish/schedule/strategy-2027.json`. Change the calendar only through it: `pipeline/strategy_plan.py` builds it, `strategy_apply.py apply` puts it on the
   Hub, `strategy_apply.py check` compares. The older `plan-*.json` files are history: their `check` no longer agrees.
 - **Make new videos when four weeks of a type are left** (table in the strategy document). First need: three prophet stories ready by 5 Feb 2027.

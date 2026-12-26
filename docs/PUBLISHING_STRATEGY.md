@@ -1,11 +1,11 @@
 # Publishing strategy 2027 (owner decision 26 Dec 2026, in force from 27 Dec 2026)
 
 Page for the owner (Arabic, private): « خطة النشر 2027 ». Day-by-day file: `publish/schedule/strategy-2027.json`, written by `pipeline/strategy_plan.py
-<posts.json>` from the live stock. `pipeline/strategy_apply.py apply` moves the planned posts and creates the missing ones (state in `strategy-2027_state.json`,
-re-runnable, 50 changes a minute because the Hub allows about 60); `check` compares the live calendar with the file.
+<posts.json>` from the live stock. `pipeline/strategy_apply.py apply` moves the planned posts and creates the missing ones (re-runnable: it
+changes only what differs from the live calendar, 50 changes a minute because the Hub allows about 60); `check` compares the live calendar with the file.
 
-Owner's answers of 26 Dec: start on 27 Dec; one YouTube channel and one page for everything (the programming courses will be made private); TikTok stays private and
-the owner opens each video by hand; the failed TikTok videos go out again over the next days.
+Owner's answers of 26 Dec: start on 27 Dec; one YouTube channel and one page for everything (the programming courses will be made private); TikTok uploads
+grouped at 21:00–21:15 every evening, the account private only from 20:55 to about 22:00, and the owner opens each video by hand; the failed TikTok videos go out again over the next days.
 
 ## Facts found on 26 Dec 2026
 - Times: UTC is Morocco's time since 20 Sep 2026 (Egypt +2, Gulf +3).
