@@ -95,7 +95,8 @@
    "dune_hut",
    "hotel_room",
    "table_top",
-   "tin_hut"
+   "tin_hut",
+   "tin_lane"
   ]
  },
  "order": [

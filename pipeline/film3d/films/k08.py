@@ -57,8 +57,8 @@ PRESS = lambda t0: {"clavicle_r": lambda t: (0, 13 * ease((t - t0) / .25) + 1.2 
 N = lambda *q: [(n, 0, None, g) for n, g in q]   # noqa: E731
 CAN = flicker(1.0, .16, 5)
 PL = {
-    "lane": ("tin_lane", dict(sun=1, sky=1, hut=1), {}, N(("crowd", .30), ("wind", .22))),
-    "laneE": ("tin_lane", dict(sun=(1.15, .62, .30), sky=(.56, .43, .44), hut=1.6), dict(haze=.006, haze_col=(.20, .13, .09)), N(("wind", .35), ("insects", .25))),
+    "lane": ("tin_lane", dict(sun=1.15, sky=1, hut=1), dict(expose=1.38), N(("crowd", .30), ("wind", .22))),
+    "laneE": ("tin_lane", dict(sun=(1.15, .62, .30), sky=(.56, .43, .44), hut=1.6), dict(expose=1.2, haze=.006, haze_col=(.20, .13, .09)), N(("wind", .35), ("insects", .25))),
     "hut": ("tin_hut", dict(first=CAN, own=0, day=.40, glow=flicker(.55, .12, 4)), dict(fog=.8), N(("room", .5), ("fire", .16), ("dread", .30))),
     "hutE": ("tin_hut", dict(first=CAN, own=flicker(.45, .16, 4), day=(.40, .20, .09), glow=flicker(.7, .12, 4)), dict(fog=.8), N(("room", .5), ("fire", .16), ("dread", .30))),
     "edge": ("desert_edge", dict(sun=1, sky=1, dawn=0), dict(haze=.0012, haze_col=(.62, .52, .40)), N(("wind", .55))),
@@ -248,10 +248,10 @@ sh(95.22, "lane", "lane", Cam(move=lambda t: (.10 * math.sin(t * 3.4), .018 * ma
 sh(99.77, "lane", "door", Cam(push=.60, hand=.2), [guard((1.34, 7.45), 10, "idle-foldarms", look=(-.6, 5.5, 1.5)), *waves(-.15, 3, 6.9, -.85, 5)], snd=[("tension", 0, None, .35)], focus="guard")
 sh(103.65, "lane", "queue", Cam(truck=-.35, push=.15, rise=.10, hand=.25), [hero((-.05, -.4), 180, [(0, "walk-relaxed", (.20, 4.4))], look=[(0, (-1.8, 2, 1.6)), (2.2, (1.7, 5, 1.5))])], snd=[("steps", .1, None, .4), ("cloth", 1.2, None, .25)])
 sh(108.50, "lane", "door", Cam(truck=.40, push=.25, start=(-.1, .05, -.2), hand=.3), [*waves(-.12, 6, 7.15, -.70, 9, 172), guard((1.32, 7.42), -20, "idle-listening", look=(-.2, 6.6, 1.5))], snd=[("crowd", 0, None, .55)], focus="q1")
-sh(116.15, "lane", "door", On("guard", .10, .45, start=(.05, -.40, .5), rise=.15, push=.30, zoom=(.62, .54), hand=.3), [guard((1.00, 7.35), -15, [(0, "idle-foldarms"), (3.6, "idle-talking")], look=[(0, "camera"), (3.4, (-.6, 6.2, 1.4))]), *waves(-.45, 2, 7.0, -.8, 11)], snd=[("low_hit", .15, None, .45)])
+sh(116.15, "lane", "door", On("guard", .10, .45, start=(.12, -.22, .08), rise=.10, push=.14, zoom=(.56, .49), hand=.3), [guard((1.00, 7.35), -15, [(0, "idle-foldarms"), (3.6, "idle-talking")], look=[(0, "camera"), (3.4, (-.6, 6.2, 1.4))]), *waves(-.45, 2, 7.0, -.8, 11)], snd=[("low_hit", .15, None, .45)])
 sh(122.70, "lane", "door", On((.70, 7.0, 1.30), .0, .05, push=.45, zoom=(.76, .46), hand=.35), [hero((-.30, 5.35), 160, [(0, "walk-relaxed", (.36, 6.80)), (1.95, "stand-calm", {"face": 128, "turn": .5})], bend=HAND(2.0, 6.0), look=(1.10, 7.4, 1.6), hold={"hand_r": "note"}), guard((1.12, 7.36), -48, "idle-listening", bend=HAND(2.6, 5.6), look=[(0, (.3, 6.7, 1.5)), (3.6, (.7, 7.0, 1.0)), (5.6, (.3, 6.7, 1.6))])], snd=[("steps", .1, 1.5, .5), ("paper", 4.2, .6, .6)], focus="hero")
 sh(129.95, "lane", "queue", Cam(push=-.10, truck=.20, hand=.25), [hero((-1.05, 4.35), 95, [(0, "stand-look-down"), (1.7, "idle-subtle")], look=[(0, (-.4, 4.1, .2)), (1.8, (.8, 7.6, 1.6))]), *waves(-.70, 3, 2.7, -1.1, 15, 178)], snd=[("tick", .2, 2.2, .4)], lv=dict(sun=keys((0, 1.0), (2.8, .62))), focus="hero")
-sh(132.95, "lane", "door", On("guard", .10, .35, start=(.05, -.20, .3), push=.25, zoom=(.68, .60), hand=.3), [guard((1.18, 7.40), -30, [(0, "idle-talking"), (3.4, "stand-calm")], bend=HAND(3.6), look=(-.3, 4.6, 1.5))], snd=[("crowd", 0, .8, .4), ("cloth", 3.9, None, .5)], lv=dict(sun=.62))
+sh(132.95, "lane", "door", On("guard", .10, .35, start=(.08, -.10, .06), push=.12, zoom=(.63, .56), hand=.3), [guard((1.18, 7.40), -30, [(0, "idle-talking"), (3.4, "stand-calm")], bend=HAND(3.6), look=(-.3, 4.6, 1.5))], snd=[("crowd", 0, .8, .4), ("cloth", 3.9, None, .5)], lv=dict(sun=.62))
 sh(138.35, "lane", "queue", On("hero", .10, .25, follow=True, push=-.10, zoom=(.80, .56), hand=.4), [hero((-.10, 3.6), 180, [(0, "walk-relaxed", (.42, 5.75)), (3.4, "stand-calm")], look=[(0, (.6, 8, 1.4)), (4.5, (1.6, 7.4, 1.7))]), *waves(-.95, 2, 2.6, -1.2, 15, 178)], snd=[("steps", .1, 3.0, .5), ("dread", 3.5, None, .5), ("low_hit", 4.5, None, .5)], lv=dict(sun=.62))
 sh(146.50, "lane", "car", On("driver", -.10, .30, push=.6, zoom=(.66, .58), hand=.3), [driver((.05, -12.95), -35, "stand-hands-pockets", look=[(0, (-6, -8, 1.4)), (2.6, "camera")]), tech((2.55, -10.45), -100, "idle-talkingphone")], things=[CARD((1.35, -11.1, 0), 105)], lv=dict(sun=.62), snd=[("tension", 0, None, .4)])
 
