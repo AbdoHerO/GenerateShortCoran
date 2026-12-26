@@ -283,8 +283,10 @@ def house(lit=(), man=None, boy=None, size=(1600, 900), wall=(24, 32, 48), seed=
             if p:
                 x, y = p; d.ellipse((x - .068 * H0, y - H0, x + .068 * H0, y - .84 * H0), fill=c); d.rounded_rectangle((x - .13 * H0, y - .82 * H0, x + .13 * H0, y - .42 * H0), 9, fill=c); d.rectangle((x - .10 * H0, y - .45 * H0, x - .02 * H0, y), fill=c); d.rectangle((x + .02 * H0, y - .45 * H0, x + .10 * H0, y), fill=c)
         return im.convert("RGB")
+    from pictures import same
+
     def f(t):                                                        # noqa: E306
-        L = tuple(lit(t)) if callable(lit) else tuple(lit); q = round(t * 12) / 12 if callable(man) or callable(boy) else 0; return (f"k05house{L}{q}{id(man) if man else 0}{id(boy) if boy else 0}", lambda: mk(q, L))
+        L = tuple(lit(t)) if callable(lit) else tuple(lit); q = round(t * 12) / 12 if callable(man) or callable(boy) else 0; P = [at(v, q) if v else None for v in (man, boy)]; return (f"k05house{same((L, P, size, wall, seed))}", lambda: mk(q, L))
     return f
 
 

@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).parent))
-from pictures import font, paper, put, wrap  # noqa: E402
+from pictures import font, paper, put, same, wrap  # noqa: E402
 
 RED, WHITE, INK = (255, 62, 44), (238, 240, 244), (38, 34, 40)
 AHEAD, BEHIND = (-58, 58), (98, 262)
@@ -202,7 +202,7 @@ def page(head, lines, t0=.5, rate=13.0, size=(1024, 640), bg=(20, 22, 27), ink=(
             if button and n >= len(text):
                 w2 = d.textlength(button, font=font("key", 34), direction="rtl", language="ar") + 70; d.rounded_rectangle((44, H - 104, 44 + w2, H - 40), 14, fill=accent); put(d, (44 + w2 - 35, H - 100), button, font("key", 34), (255, 255, 255))
             return im
-        return (f"pg{hash((head, text)) % 99991}{n}{c}", mk)
+        return (f"pg{same((head, text))}{n}{c}", mk)
     return f
 
 
@@ -212,7 +212,7 @@ def darkpage(text="إن كانت لديك مشكلة…", under="استأجر ع
         a, b = int(12 * _soft((t - t0) / 1.0)), int(12 * _soft((t - t0 - 1.7) / 1.0)); j = int(t * 9) if int(t * 9) % 7 == 0 else 0
         def mk():                                                  # noqa: E306
             W, H = size; im = Image.new("RGB", size, (5, 5, 7)); d = ImageDraw.Draw(im); y, x = np.mgrid[0:H, 0:W]; r = np.random.default_rng(3); [d.rounded_rectangle((W * .5 - q / 2, H * .82 + i * 26, W * .5 + q / 2, H * .82 + 8 + i * 26), 4, fill=(24, 24, 28)) for i, q in enumerate((r.integers(260, 420), r.integers(140, 260)))]; put(d, (W / 2 + (3 if j else 0), H * .26), text, font("key", 74), tuple(int(v * a / 12) for v in (232, 232, 236)), "ma"); put(d, (W / 2 - (3 if j else 0), H * .48), under, font("key", 62), tuple(int(v * b / 12) for v in (240, 60, 46)), "ma"); return Image.fromarray(np.clip(np.asarray(im, "f4") + 10 * np.exp(-((x / W - .5) ** 2 + (y / H - .5) ** 2) * 5)[..., None], 0, 255).astype("u1"))
-        return (f"dark{hash((text, under)) % 9973}{a}{b}{j}", mk)
+        return (f"dark{same((text, under))}{a}{b}{j}", mk)
     return f
 
 
@@ -229,7 +229,7 @@ def target(t0=.5, size=(1024, 640), head="الهدف", rows=("الاسم: أنا
             if st:
                 put(d, (W - 60, H - 118), stamp, font("key", 54), (120, 220, 150))
             return im
-        return (f"tgt{len(rows)}{hash(rows) % 997}{stamp}{n}{k}{int(bool(st))}", mk)
+        return (f"tgt{len(rows)}{same(rows)}{stamp}{n}{k}{int(bool(st))}", mk)
     return f
 
 
@@ -334,7 +334,7 @@ def split(other, side="left", line=True, tilt=70):
     """Two pictures side by side: this shot and `other` (a Shot; its t is ignored). `side` = the side on which this shot stays. The dark line between them leans by `tilt` pixels."""
     def f(E, t, d):
         if not hasattr(E, "picture"):                              # the check with a pen: only notes that something moves here
-            E.text(f"split{id(other)}{int(t * 12)}", Image.new("RGBA", (8, 8)), 0, 0); return
+            E.text(f"split{same((other.set, other.plate, side))}{int(t * 12)}", Image.new("RGBA", (8, 8)), 0, 0); return
         import script
         k = id(other); own = E.read(); own = own if isinstance(own, np.ndarray) else np.frombuffer(own, "u1"); W, H = E.w, E.h; own = own.reshape(H, W, -1)[..., :3]
         if k not in _FILMS:
