@@ -27,6 +27,8 @@ grouped at 21:00–21:15 every evening, the account private only from 20:55 to a
     **Fix written on 27 Dec** (owner's word) in the Hub's repository `cdn_creative_platfo`, branch `claude/youtube-shorts-cover` (from `main-abdou`, the live version 1.10.1): it waits for the
     processing, and a Short can take a cover in the dialog and in the `/plan` template (`"thumbnail": true`). Merged into `main-abdou` the same day at 16:09 UTC (commit `514be8b`, owner's word). Not live before the owner deploys it with Jenkins (`GET /api/version` shows the running commit).
     After that: `yt_cover.py` for the queued posts, then check `sardefault.jpg` of the next Short.
+    **Live since 27 Dec, 16:47 UTC** (deployed by the owner; `/api/version` = `514be8b`).
+  - **Long films: good.** The film of 27 Dec, 17:00 shows our cover (stored at 17:03:36, with the upload). The same evening `yt_cover.py` puts the cover on every queued YouTube post from 30 Dec on.
   - How to check a video: the `etag` of each picture on `i.ytimg.com/vi/<id>/` is the time it was stored; `sardefault.jpg` = a Short's own cover.
 
 ## The plan (UTC)
