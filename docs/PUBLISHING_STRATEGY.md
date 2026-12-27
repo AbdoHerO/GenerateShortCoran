@@ -25,7 +25,7 @@ grouped at 21:00–21:15 every evening, the account private only from 20:55 to a
     ([thumbnails.set](https://developers.google.com/youtube/v3/docs/thumbnails/set)). The fix is in the Creative Hub's own code (wait for the processing, then send the cover); the agent API
     has no call to send a cover later. Until then: by hand in YouTube Studio.
     **Fix written on 27 Dec** (owner's word) in the Hub's repository `cdn_creative_platfo`, branch `claude/youtube-shorts-cover` (from `main-abdou`, the live version 1.10.1): it waits for the
-    processing, and a Short can take a cover in the dialog and in the `/plan` template (`"thumbnail": true`). Not live before the owner deploys it (`GET /api/version` shows the running commit).
+    processing, and a Short can take a cover in the dialog and in the `/plan` template (`"thumbnail": true`). Merged into `main-abdou` the same day at 16:09 UTC (commit `514be8b`, owner's word). Not live before the owner deploys it with Jenkins (`GET /api/version` shows the running commit).
     After that: `yt_cover.py` for the queued posts, then check `sardefault.jpg` of the next Short.
   - How to check a video: the `etag` of each picture on `i.ytimg.com/vi/<id>/` is the time it was stored; `sardefault.jpg` = a Short's own cover.
 
