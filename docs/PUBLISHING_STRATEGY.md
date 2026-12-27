@@ -19,6 +19,12 @@ grouped at 21:00–21:15 every evening, the account private only from 20:55 to a
 - **YouTube covers:** `POST /creatives/:id/plan` always sends `thumbnailFileId: null`; only `POST /creatives/:id/posts` takes it. `pipeline/yt_cover.py --from … --to …` replaces
   queued posts by the same post with its cover (state `publish/schedule/yt_covers.json`). Done for 27 Dec as a test; the rest after the first one is seen on YouTube.
   Every future YouTube post must be planned with its cover.
+  - **Test of 27 Dec, 13:00, a Short: the cover arrives but not where Shorts are shown.** The Hub sent it at 13:00:18, right after the upload; YouTube finished processing about 13:03.
+    The 16:9 picture (`maxresdefault.jpg`) is our cover, but the channel's Shorts page shows an automatic frame (`oar2.jpg`): the Shorts picture (`sardefault.jpg`) does not exist.
+    Shorts whose cover was set by hand in Studio have it. YouTube's rule: for a Short, call `thumbnails.set` only after `processingDetails.processingStatus` is `succeeded`
+    ([thumbnails.set](https://developers.google.com/youtube/v3/docs/thumbnails/set)). The fix is in the Creative Hub's own code (wait for the processing, then send the cover); the agent API
+    has no call to send a cover later. Until then: by hand in YouTube Studio.
+  - How to check a video: the `etag` of each picture on `i.ytimg.com/vi/<id>/` is the time it was stored; `sardefault.jpg` = a Short's own cover.
 
 ## The plan (UTC)
 - Normal day, Facebook + Instagram: 08:00 Quran · 13:00 hadith (Tue Thu Fri Sun) or podcast, old and new style in turn (Mon Wed Sat) · 18:00 the best film: new cinematic podcast, true story on
