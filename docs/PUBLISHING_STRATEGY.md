@@ -11,6 +11,10 @@ grouped at 21:00–21:15 every evening, the account private only from 20:55 to a
 - Times: UTC is Morocco's time since 20 Sep 2026 (Egypt +2, Gulf +3).
 - YouTube Shorts, public views of 13 videos: hadith median about 1050 (4), 3D prophet stories about 1000 (2, one in 9 h), old-style podcasts 604 (6, from 249 to 1100),
   true story 254 after 3 h (1). Small sample: measure again two weeks after the start. The Hub gives no view numbers; Facebook and Instagram need the owner's screenshots.
+- **Instagram, owner's screenshots of 27 Dec 23:31 (views, age in hours).** Prophet stories 1,388 (59 h), 1,321 (35 h), 220 (5.5 h) · true story 1,269 (29 h) · old podcast 1,367 (55 h), 402 (79 h),
+  143 (31 h) · hadith 24 (83 h), 54 (10 h) · Quran 52–310, median 204 (7 older than a day), 168 (15 h), 65 (2.5 h). Hadith is weak here and good on YouTube. YouTube at the same minute: Musa part 1 1,200,
+  part 2 1,000, part 3 939 after only 5.5 h. The owner saw fewer views on 27 Dec than on the 26th: mostly the age of the posts, and one story reel less a day (the calendar before 27 Dec had
+  a prophet part at 12:00 **and** a true story at 18:00). To compare: the same screenshot on 28 Dec at 23:30 (part 3 will be 29 h old, like the true story here).
 - Audiences: YouTube 53 subscribers (the channel also holds French programming courses), Facebook page 2 followers, TikTok 3,231 followers.
 - **TikTok:** the app is not audited: every post is « Only me » and the account must be private at that moment, else 403 (50 posts failed 12–26 Dec for this reason). About 15 posts
   per account in 24 h. To make such a video public the owner opens the account and changes each video by hand. TikTok's guidelines refuse apps that only upload to one's own
