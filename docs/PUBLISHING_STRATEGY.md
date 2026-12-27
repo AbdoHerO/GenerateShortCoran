@@ -30,7 +30,7 @@ grouped at 21:00–21:15 every evening, the account private only from 20:55 to a
 ## Stock and production (with this plan)
 | Type | Last day | Start making new ones |
 |---|---|---|
-| Prophet stories | 15 Feb | 10 Jan: 3 stories (about 21 parts) ready by 5 Feb for the last 22 nights of Ramadan |
+| Prophet stories | 15 Feb | Yusuf, Sulayman, Ayyub (owner, 27 Dec): 19 parts and 3 uncut films for 16 Feb – 9 Mar, ready by 5 Feb: `docs/stories3d/PLAN_RAMADAN.md` |
 | True stories (reel and film) | 14 May | 10 Apr |
 | Horror and crime (then 6 old tales until 25 May) | 4 May | 5 Apr |
 | Old-style podcast | 21 Jun | none |

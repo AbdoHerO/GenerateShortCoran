@@ -215,7 +215,8 @@ Every session that makes or schedules videos follows this. Details, stock and so
   hand. Late or failed videos: from 21:20, never at another hour. At most about 15 posts in 24 hours. `strategy_apply.py` sets these hours itself.
 - **The plan file** is `publish/schedule/strategy-2027.json`. Change the calendar only through it: `pipeline/strategy_plan.py` builds it, `strategy_apply.py apply` puts it on the
   Hub, `strategy_apply.py check` compares. The older `plan-*.json` files are history: their `check` no longer agrees.
-- **Make new videos when four weeks of a type are left** (table in the strategy document). First need: three prophet stories ready by 5 Feb 2027.
+- **Make new videos when four weeks of a type are left** (table in the strategy document). First need: Yusuf, Sulayman and Ayyub
+  (owner, 27 Dec) for the nights of 16 Feb – 9 Mar, ready by 5 Feb 2027: `docs/stories3d/PLAN_RAMADAN.md`.
 - **Every two weeks** compare the views per type: a type under half of the average loses a weekly slot, one over 1.5 times gains one. Tell the owner before changing it.
 
 ## Working conventions
