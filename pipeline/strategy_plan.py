@@ -2,6 +2,8 @@
 
   python pipeline/strategy_plan.py <posts.json> [--from 2026-12-27]      # -> publish/schedule/strategy-2027.json + a summary
 
+  python pipeline/strategy_plan.py extra-tales 2026-12-29,2026-12-31,… 2027-07-01,…   # edits the plan file: see extra_tales(); run it again after a rebuild
+
 `posts.json` is the full list of the Hub's posts (GET /posts, every page). Times are UTC, which is Morocco's time since
 20 Sep 2026 (Egypt +2, Gulf +3). Rules and reasons: docs/PUBLISHING_STRATEGY.md.
 Normal day: 08:00 Quran · 13:00 hadith or podcast · 18:00 the best film of the day · 21:00 Quran; long films Tue, Fri, Sun 17:00.
@@ -179,6 +181,40 @@ def main(posts_file, d0):
     print("queued today but not in the plan:", len(un), un[:12])
 
 
+def extra_tales(days, hadith_days):
+    """Owner, 27 Dec 2026: while a prophet story holds the 18:00 slot, a true story takes the 13:00 slot of the hadith on Facebook, Instagram and TikTok
+    (stories bring the views there). YouTube does not change: hadith Short at 13:00, each true story with its film. So on the social pages the
+    true stories run ahead of YouTube by len(days) and end earlier; the hadiths taken out go to `hadith_days`, 13:00."""
+    dest = H.OUTDIR / "strategy-2027.json"
+    plan = json.loads(dest.read_text(encoding="utf-8")); items = plan["items"]
+    assert len(days) == len(hadith_days) and not any(o["type"] == "tale" and o["at"] == "13:00" for o in items), "already done, or lists of different length"
+    yt = lambda p: p["kind"].startswith("YT")
+    split = lambda o: ([p for p in o["posts"] if not yt(p)], [p for p in o["posts"] if yt(p)])
+    tales = sorted((o for o in items if o["type"] == "tale"), key=lambda o: o["day"])
+    queue = [{"name": o["name"], "creative_id": o["creative_id"], "posts": split(o)[0]} for o in tales]
+    for d, late in zip(days, hadith_days):
+        h = next(o for o in items if o["day"] == d and o["at"] == "13:00" and o["type"] == "hadith")
+        soc, tube = split(h)
+        assert len(soc) == 3 and len(tube) == 1 and not any(o["day"] == late and o["at"] == "13:00" for o in items), (d, late)
+        items.append({**h, "day": late, "platforms": "FB IG", "posts": soc}); h.update(platforms="YTS", posts=tube)
+    slots = sorted([(d, "13:00") for d in days] + [(o["day"], o["at"]) for o in tales])
+    for o in tales:
+        o.update(type="tale_short", platforms="YTS", posts=split(o)[1])
+    for d, at in slots:
+        i = next((i for i, e in enumerate(queue) if NOT_BEFORE.get(e["name"].split(" - ")[2][:3], "") <= d), None)
+        if i is not None:
+            items.append({"day": d, "at": at, "type": "tale", **queue.pop(i), "platforms": "FB IG"})
+    assert not queue, queue
+    items.sort(key=lambda o: (o["day"], o["at"]))
+    for t in ("tale", "tale_short", "hadith"):
+        plan["last_day"][t] = max(o["day"] for o in items if o["type"] == t)
+    dest.write_text(json.dumps(plan, ensure_ascii=False, indent=0), encoding="utf-8")
+    print("last day", json.dumps(plan["last_day"]), "| items", len(items))
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a[0] == "extra-tales":
+        extra_tales(a[1].split(","), a[2].split(","))
+        sys.exit()
     main(a[0], dt.date.fromisoformat(a[a.index("--from") + 1]) if "--from" in a else dt.date(2026, 12, 27))

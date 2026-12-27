@@ -42,17 +42,21 @@ grouped at 21:00–21:15 every evening, the account private only from 20:55 to a
   Fri and Sun, a prophet story every night while it runs · 21:00 Quran. Friday Quran: Al-Kahf. Quran runs surah by surah.
 - YouTube: Shorts at 13:00 and 18:00, never Quran; long films Fri and Sun 17:00 (with the reel of the same story) and Tue 19:30 (horror and crime).
 - Ramadan (about 8 Feb – 9 Mar): 10:00 Quran · 16:00 « تذوق العبادات » · 19:30 true story Fri and Sun · 21:30 prophet story · 23:00 Quran. No horror or crime: k01–k08 (18–25 Feb today) move out.
+- **Extra true stories (owner, 27 Dec 2026):** on 29 and 31 Dec, 1, 3, 5 and 7 Jan a true story takes the 13:00 slot of the hadith on Facebook, Instagram and TikTok, because stories bring the views
+  there and a prophet story holds 18:00. YouTube is unchanged: the hadith Short stays at 13:00 and each true story keeps its date there with its film. So the social pages run six true stories ahead of
+  YouTube and end on 23 Apr instead of 14 May; the six hadiths go to 1–9 Jul on the social pages. `strategy_plan.py extra-tales …` made it (run it again if the plan is ever rebuilt).
 - Never earlier than their dates of 26 Dec: j01 j02 j04 j05 j09 j16 (scholar), j14 (family name), m01 s05 t05 m04 s01 m07 (scholar). The builder enforces it.
 
 ## Stock and production (with this plan)
 | Type | Last day | Start making new ones |
 |---|---|---|
 | Prophet stories | 15 Feb | Yusuf, Sulayman, Ayyub (owner, 27 Dec): 19 parts and 3 uncut films for 16 Feb – 9 Mar, ready by 5 Feb: `docs/stories3d/PLAN_RAMADAN.md` |
-| True stories (reel and film) | 14 May | 10 Apr |
+| True stories (reels: Facebook, Instagram, TikTok) | 23 Apr | 20 Mar |
+| True stories (YouTube: Short and film) | 14 May | 10 Apr |
 | Horror and crime (then 6 old tales until 25 May) | 4 May | 5 Apr |
 | Old-style podcast | 21 Jun | none |
 | Cinematic podcast | 22 Jun | 20 May (two episodes) |
-| Hadith | 30 Jun | owner's decision of 20 Dec: no new episodes |
+| Hadith | 30 Jun (social pages 9 Jul) | owner's decision of 20 Dec: no new episodes |
 | Quran | 11 Aug | 1 Jul (surahs 16 and later) |
 
 Rule: start when four weeks are left. Every two weeks compare the median views per type: under half of the average loses one slot a week, over 1.5 times gains one.
