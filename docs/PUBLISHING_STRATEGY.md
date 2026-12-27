@@ -29,6 +29,8 @@ grouped at 21:00–21:15 every evening, the account private only from 20:55 to a
     After that: `yt_cover.py` for the queued posts, then check `sardefault.jpg` of the next Short.
     **Live since 27 Dec, 16:47 UTC** (deployed by the owner; `/api/version` = `514be8b`).
   - **Long films: good.** The film of 27 Dec, 17:00 shows our cover (stored at 17:03:36, with the upload). The same evening `yt_cover.py` puts the cover on every queued YouTube post from 30 Dec on.
+  - **Shorts: good since the fix.** First real test, 27 Dec, 18:00 (Musa and al-Khidr, part 3): `sardefault.jpg` = our cover, stored at 18:00:56, and the channel's Shorts page shows it. All 392 YouTube posts
+    queued from 30 Dec to 30 Jun were given their cover the same evening (`strategy_apply.py check`: 0 different, no post twice).
   - How to check a video: the `etag` of each picture on `i.ytimg.com/vi/<id>/` is the time it was stored; `sardefault.jpg` = a Short's own cover.
 
 ## The plan (UTC)
