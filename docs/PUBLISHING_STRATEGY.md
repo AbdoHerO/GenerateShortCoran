@@ -20,6 +20,9 @@ grouped at 21:00–21:15 every evening, the account private only from 20:55 to a
   per account in 24 h. To make such a video public the owner opens the account and changes each video by hand. TikTok's guidelines refuse apps that only upload to one's own
   accounts, so the audit will probably fail. An alternative kept in reserve: `TIKTOK_DRAFT` (the owner finishes the post in the app; at most 5 waiting in 24 h).
   The 40 videos still failed on 26 Dec are retried nine each evening after 21:15 (`pipeline/tiktok_retry.mjs 9`), so that the day's own four posts keep their places under the cap.
+- **YouTube connection (28 Dec):** the 18:00 Short went out at 20:30, right after the owner connected YouTube again in the Hub (20:29:39). Most likely cause: the Google app is in « Testing », whose
+  connections end after 7 days ([Google](https://developers.google.com/identity/protocols/oauth2#expiration)): 21 Dec 16:26 + 7 days. Next end: 4 Jan 2027, 20:29. Lasting fix, by the owner: Google Cloud
+  console, Google Auth Platform, Audience, « Publish app », then connect YouTube once more. `GET /connectors` shows `connectedAt`. A post that fails for more than an hour needs `POST /posts/:id/retry`.
 - **YouTube covers:** `POST /creatives/:id/plan` always sends `thumbnailFileId: null`; only `POST /creatives/:id/posts` takes it. `pipeline/yt_cover.py --from … --to …` replaces
   queued posts by the same post with its cover (state `publish/schedule/yt_covers.json`). Done for 27 Dec as a test; the rest after the first one is seen on YouTube.
   Every future YouTube post must be planned with its cover.
