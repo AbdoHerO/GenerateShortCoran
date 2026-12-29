@@ -23,6 +23,9 @@ grouped at 21:00–21:15 every evening, the account private only from 20:55 to a
 - **YouTube connection (28 Dec):** the 18:00 Short went out at 20:30, right after the owner connected YouTube again in the Hub (20:29:39). Most likely cause: the Google app is in « Testing », whose
   connections end after 7 days ([Google](https://developers.google.com/identity/protocols/oauth2#expiration)): 21 Dec 16:26 + 7 days. Next end: 4 Jan 2027, 20:29. Lasting fix, by the owner: Google Cloud
   console, Google Auth Platform, Audience, « Publish app », then connect YouTube once more. `GET /connectors` shows `connectedAt`. A post that fails for more than an hour needs `POST /posts/:id/retry`.
+- **Facebook cuts Reels at 90 s (29 Dec):** the Hub sends `FB_REEL` through Meta's Reels API and cuts the video at 90 seconds. Two true stories lost their end there: « وعد الطبيب » (26 Dec) and
+  « أرض بربع الثمن » (29 Dec). In the calendar 131 more were longer: 99 Quran, 25 true stories, 7 of the prophet stories. `pipeline/fb_long.py` makes each of them a `FB_VIDEO` (whole film, same hour and
+  caption, Story kept). Run it after every new plan. Instagram takes 15 minutes, so nothing is cut there.
 - **YouTube covers:** `POST /creatives/:id/plan` always sends `thumbnailFileId: null`; only `POST /creatives/:id/posts` takes it. `pipeline/yt_cover.py --from … --to …` replaces
   queued posts by the same post with its cover (state `publish/schedule/yt_covers.json`). Done for 27 Dec as a test; the rest after the first one is seen on YouTube.
   Every future YouTube post must be planned with its cover.

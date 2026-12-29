@@ -5,7 +5,7 @@
 
 A film already planned keeps its posts: only their time changes (PATCH scheduledFor). A film never planned (Quran, hadith) gets its posts with the
 targets of hub_schedule.py: Quran on Facebook, Instagram and TikTok, hadith also as a YouTube Short. YouTube posts get their cover afterwards
-(pipeline/yt_cover.py). Nothing is cancelled here.
+(pipeline/yt_cover.py), and films longer than 90 s become videos on Facebook (pipeline/fb_long.py). Nothing is cancelled here.
 
 TikTok (owner, 26 Dec): the videos of a day all go up together in the evening, 21:00, 21:05, 21:10 …, whatever the hour of the film on the other
 platforms: the account has to be private while the app uploads, and the owner keeps it public the rest of the day.
@@ -46,7 +46,7 @@ def read(items, d0, d1):
     days = collections.defaultdict(list)
     for it in items:
         at = f"{it['day']}T{it['at']}"
-        keys = [(owner[p["id"]], p["kind"]) for p in it.get("posts", [])]
+        keys = [(owner[p["id"]], same(p["kind"])) for p in it.get("posts", [])]
         if it.get("new"):
             keys += [(it["creative_id"], k) for k in KINDS[it["new"]]]
             new[it["creative_id"]] = it
@@ -58,9 +58,14 @@ def read(items, d0, d1):
             want[k] = (t0 + dt.timedelta(minutes=TT_STEP * i)).strftime("%Y-%m-%dT%H:%M")
     live = {}
     for p in posts:
-        if p["status"] in ON and ((p["creative"]["id"], p["kind"]) in want or d0 <= (p.get("scheduledFor") or p["createdAt"])[:10] <= d1):
-            live[(p["creative"]["id"], p["kind"])] = p
+        if p["status"] in ON and ((p["creative"]["id"], same(p["kind"])) in want or d0 <= (p.get("scheduledFor") or p["createdAt"])[:10] <= d1):
+            live[(p["creative"]["id"], same(p["kind"]))] = p
     return want, new, live
+
+
+def same(kind):
+    """On Facebook a film longer than 90 s is a video, not a Reel (pipeline/fb_long.py): the same place in the plan."""
+    return "FB_REEL" if kind == "FB_VIDEO" else kind
 
 
 def when(p):
