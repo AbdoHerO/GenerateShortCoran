@@ -1,4 +1,4 @@
-// NODE_USE_ENV_PROXY=1 node pipeline/tiktok_retry.mjs <how many>   (docs/PUBLISHING_STRATEGY.md: 9 an evening, about 15 posts per account in 24 h)
+// NODE_USE_ENV_PROXY=1 node pipeline/tiktok_retry.mjs <how many>   (docs/PUBLISHING_STRATEGY.md: 8 an evening from 21:30 UTC: 15 posts per account in any 24 h)
 // retries the failed TikTok posts, newest first, one after the other; stops at the first new refusal
 const H={Authorization:"Bearer proxy-injected","Content-Type":"application/json"},B="https://creatives.abdocloud.com/api/agent/v1";
 const api=async(m,p,b)=>{for(let i=0;i<5;i++){const r=await fetch(B+p,{method:m,headers:H,body:b});if(r.status==429||r.status>=500){await new Promise(x=>setTimeout(x,5000*(i+1)));continue}return [r.status,await r.json()]}return [0,null]};

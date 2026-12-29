@@ -20,6 +20,7 @@ grouped at 21:00–21:15 every evening, the account private only from 20:55 to a
   per account in 24 h. To make such a video public the owner opens the account and changes each video by hand. TikTok's guidelines refuse apps that only upload to one's own
   accounts, so the audit will probably fail. An alternative kept in reserve: `TIKTOK_DRAFT` (the owner finishes the post in the app; at most 5 waiting in 24 h).
   The 40 videos still failed on 26 Dec are retried nine each evening after 21:15 (`pipeline/tiktok_retry.mjs 9`), so that the day's own four posts keep their places under the cap.
+  **The cap is 15 app posts in any 24 hours** (29 Dec: the 16th was refused at 21:27), counted from the hour of each post: so the retries start at 21:30, 8 an evening, on 30 and 31 Dec.
 - **YouTube connection (28 Dec):** the 18:00 Short went out at 20:30, right after the owner connected YouTube again in the Hub (20:29:39). Most likely cause: the Google app is in « Testing », whose
   connections end after 7 days ([Google](https://developers.google.com/identity/protocols/oauth2#expiration)): 21 Dec 16:26 + 7 days. Next end: 4 Jan 2027, 20:29. Lasting fix, by the owner: Google Cloud
   console, Google Auth Platform, Audience, « Publish app », then connect YouTube once more. `GET /connectors` shows `connectedAt`. A post that fails for more than an hour needs `POST /posts/:id/retry`.
