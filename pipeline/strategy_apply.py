@@ -40,7 +40,8 @@ def write(method, path, body):
 
 def read(items, d0, d1):
     """want and live: {(creative, kind): time}, and the live posts themselves."""
-    posts = [p for p in H.all_posts() if p.get("creative") and p["connector"] != "ETSY" and p["kind"] not in ("FB_STORY", "IG_STORY")]
+    again = {p["id"] for p in json.loads(PLAN.read_text(encoding="utf-8")).get("again", [])}      # a film sent a second time on the owner's word
+    posts = [p for p in H.all_posts() if p.get("creative") and p["id"] not in again and p["connector"] != "ETSY" and p["kind"] not in ("FB_STORY", "IG_STORY")]
     owner = {p["id"]: p["creative"]["id"] for p in posts}
     want, new = {}, {}
     days = collections.defaultdict(list)
