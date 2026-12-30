@@ -27,6 +27,7 @@ grouped at 21:00–21:15 every evening, the account private only from 20:55 to a
 - **Facebook cuts Reels at 90 s (29 Dec):** the Hub sends `FB_REEL` through Meta's Reels API and cuts the video at 90 seconds. Two true stories lost their end there: « وعد الطبيب » (26 Dec) and
   « أرض بربع الثمن » (29 Dec). In the calendar 131 more were longer: 99 Quran, 25 true stories, 7 of the prophet stories. `pipeline/fb_long.py` makes each of them a `FB_VIDEO` (whole film, same hour and
   caption, Story kept). Run it after every new plan. Instagram takes 15 minutes, so nothing is cut there.
+  First one, 30 Dec 08:00 (96 s): published at 08:01 without the « cut » warning, its Story at 08:07. The length on Facebook itself is not visible without an account: the owner looks (1:36).
 - **YouTube covers:** `POST /creatives/:id/plan` always sends `thumbnailFileId: null`; only `POST /creatives/:id/posts` takes it. `pipeline/yt_cover.py --from … --to …` replaces
   queued posts by the same post with its cover (state `publish/schedule/yt_covers.json`). Done for 27 Dec as a test; the rest after the first one is seen on YouTube.
   Every future YouTube post must be planned with its cover.
