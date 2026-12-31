@@ -658,5 +658,14 @@
   "status": "DRAFT (needs human review)",
   "uploaded": "2026-12-25",
   "version": "youtube (narration only)"
+ },
+ "musa_khidr_long@v2_fb": {
+  "creative": "Story - موسى والخضر - full - musa_khidr_long - v2 - Facebook",
+  "url": "https://creatives.abdocloud.com/creatives/cmyc4endp004o0toax2v43igp",
+  "import_id": "cmyc4ckgk00c53dkd1l1yx2zo",
+  "video_sha256": "193245a26ceaba1f97ea7ef2a1b08af9d872f4a90f450cefdcea07f0348790f0",
+  "status": "DRAFT (needs human review)",
+  "uploaded": "2026-12-31",
+  "version": "recitation (never YouTube), lighter file for Facebook"
  }
 }
