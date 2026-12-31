@@ -29,6 +29,8 @@ grouped at 21:00–21:15 every evening, the account private only from 20:55 to a
   caption, Story kept). Run it after every new plan. Instagram takes 15 minutes, so nothing is cut there.
   First one, 30 Dec 08:00 (96 s): published at 08:01 without the « cut » warning, its Story at 08:07. The length on Facebook itself is not visible without an account: the owner looks (1:36).
   The two cut stories go out again whole, on the owner's word (30 Dec), Facebook only, no second Story: « أرض بربع الثمن » 30 Dec 19:30, « وعد الطبيب » 31 Dec 15:30 (`again` in the plan file).
+  **Too big for this way (31 Dec):** the uncut Musa film (251 MB) was refused at 18:11, « Meta 413 Request Entity Too Large »; 173 MB passed. Over 170 MB: a lighter file through
+  `pipeline/story_fb.py`. Three films: Musa, Nuh (23 Jan, 280 MB), Ibrahim (15 Feb, 269 MB). To watch: « رقم في المنام », 179 MB, 11 Apr.
 - **YouTube covers:** `POST /creatives/:id/plan` always sends `thumbnailFileId: null`; only `POST /creatives/:id/posts` takes it. `pipeline/yt_cover.py --from … --to …` replaces
   queued posts by the same post with its cover (state `publish/schedule/yt_covers.json`). Done for 27 Dec as a test; the rest after the first one is seen on YouTube.
   Every future YouTube post must be planned with its cover.
