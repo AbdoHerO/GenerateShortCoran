@@ -30,7 +30,7 @@ grouped at 21:00–21:15 every evening, the account private only from 20:55 to a
   First one, 30 Dec 08:00 (96 s): published at 08:01 without the « cut » warning, its Story at 08:07. The length on Facebook itself is not visible without an account: the owner looks (1:36).
   The two cut stories go out again whole, on the owner's word (30 Dec), Facebook only, no second Story: « أرض بربع الثمن » 30 Dec 19:30, « وعد الطبيب » 31 Dec 15:30 (`again` in the plan file).
   **Too big for this way (31 Dec, 1 Jan):** the uncut Musa film was refused twice, « Meta 413 Request Entity Too Large ». The Hub converts every film itself before sending it in one request, so only the
-  size after ITS conversion counts (`pipeline/story_fb.py` measures it): 124 MB was refused. A 720p film (68 MB) goes out on 1 Jan 19:30. At risk, sizes as sent: Yunus film 90 MB (7 Jan),
+  size after ITS conversion counts (`pipeline/story_fb.py` measures it): 124 MB was refused. A 720p film (68 MB) passed on 1 Jan at 19:33. At risk, sizes as sent: Yunus film 90 MB (7 Jan),
   Nuh part 5 104 MB (20 Jan), Nuh film (23 Jan) and Ibrahim film (15 Feb) above 124 MB. The lasting fix is in the Hub: send the video in pieces (upload_phase start / transfer / finish); else 720p films.
 - **YouTube covers:** `POST /creatives/:id/plan` always sends `thumbnailFileId: null`; only `POST /creatives/:id/posts` takes it. `pipeline/yt_cover.py --from … --to …` replaces
   queued posts by the same post with its cover (state `publish/schedule/yt_covers.json`). Done for 27 Dec as a test; the rest after the first one is seen on YouTube.
