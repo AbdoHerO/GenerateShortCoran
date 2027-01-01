@@ -1,0 +1,98 @@
+{
+ "platform": "without_riyaa",
+ "zip": "/home/user/GenerateShortCoran/out/_publish/story-20270101-160053.zip",
+ "badges": [
+  {
+   "name": "قصص الأنبياء",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "موسى والخضر",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "Long video",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "Needs review",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "Voice flagged",
+   "color": "#1F4D3F"
+  },
+  {
+   "name": "Facebook version",
+   "color": "#1F4D3F"
+  }
+ ],
+ "creatives": [
+  {
+   "name": "Story - موسى والخضر - full - musa_khidr_long - v2 - Facebook 2",
+   "category": "MARKETING_VIDEO",
+   "folder": "stories/musa_khidr",
+   "badges": [
+    "قصص الأنبياء",
+    "موسى والخضر",
+    "Long video",
+    "Needs review",
+    "Voice flagged",
+    "Facebook version"
+   ],
+   "channels": [
+    "FACEBOOK"
+   ],
+   "copies": [
+    {
+     "label": "Instagram caption",
+     "text": "موسى والخضر · القصة كاملة\nسورة الكهف ٦٠–٨٢\n\nالقصة من التفسير الميسر، والتلاوة بصوت القارئ ياسر الدوسري\n\nMusa and al-Khidr · the full story\nSurah Al-Kahf 60–82 · narration: Tafsir Al-Muyassar · recitation: Yasser ad-Dussary\n\n📲 تابعنا على إنستغرام: @without_riya2\n\n#قصص_الأنبياء #موسى_والخضر #سورة_الكهف #بدون_رياء #القرآن_الكريم"
+    },
+    {
+     "label": "Alt text",
+     "text": "Vertical animated film: the story of Musa and al-Khidr (Surah Al-Kahf 60–82). An AI Arabic voice reads Tafsir Al-Muyassar and Yasser ad-Dussary recites the verses, shown word by word. Prophets appear only as labelled light figures; other people are faceless."
+    },
+    {
+     "label": "Note",
+     "text": "Contains Quran recitation: do not publish to YouTube (copyright). Voice pieces to listen to: p1_02.\n- المبيت بعد الصخرة (١٨:٦٢) غير مذكور في التفسير الميسر ولا في تفسير السعدي. مصدره الحديث الذي أورده ابن كثير في تفسير الآية ١٨:٦٥: «فانطلقا بقية يومهما وليلتهما ، حتى إذا كان من الغد قال موسى لفتاه».\n- عند الصخرة يظهر النهار، وعبارة السعدي في ١٨:٦٣ «حين آوانا الليل إلى تلك الصخرة». المطلوب رأي المراجع: هل يبقى المشهد نهارا؟\n- التفسيران يختلفان في إقامة الجدار (١٨:٧٧): الميسر «فعدَّل الخَضِر مَيْلَه حتى صار مستويًا»، والسعدي «بناه وأعاده جديدا». الصورة تتبع الميسر، وهو النص المقروء: يعتدل الجدار وتبقى شقوقه القديمة.\n- في ١٨:٨٢ يقول السعدي على لسان الخضر «هدمت الجدار، واستخرجت ما تحته من كنزهما، وأعدته مجانا». الفيلم يعرض الجدار قائما والكنز تحته، ولا يصور هدما ولا استخراجا."
+    }
+   ],
+   "tags": [
+    "prophet-stories",
+    "musa_khidr",
+    "status-needs-review",
+    "facebook-version"
+   ],
+   "keywords": [
+    "prophets",
+    "story",
+    "tafsir",
+    "quran"
+   ],
+   "description": "[NEEDS REVIEW] musa_khidr_long · verbatim slices of Tafsir Al-Muyassar · Surah Al-Kahf 60–82 · lighter file for Facebook · video sha256 b304bfad41d1",
+   "files": [
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/fb/musa_khidr_long_720.mp4"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_long_preview.mp4",
+     "versionType": "PREVIEW"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_long_cover.jpg",
+     "label": "Cover"
+    },
+    {
+     "source": "/home/user/GenerateShortCoran/out/story_movie/musa_khidr/musa_khidr_long_review.pdf",
+     "label": "Review sheet"
+    }
+   ]
+  }
+ ],
+ "_ids": [
+  "musa_khidr_long@v2_fb2"
+ ],
+ "_video_sha256": {
+  "musa_khidr_long@v2_fb2": "b304bfad41d10d65e0c5de8469d19b83934a8ce5a5ea8615c540c0e51e8bd455"
+ }
+}
